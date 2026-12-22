@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710119dc88,268,drafts/game/UnkTU2734/fn_710119dc88.cpp,operations,56.7,28,match-fd-pilot1,first draft: First write: lookup of the actor's entry in a hash table keyed by its CActorDef's key (same shape as fn_710119dd94); wit
+0x710119dc88,268,drafts/game/UnkTU2734/UnkTU2734_HasActor_l19dc88.cpp,control flow,68.7,15,anyu1222b,entry search and result: original keeps current and next entry pointers (mov x10;x8; post-index) and tests fou

@@ -15,6 +15,7 @@
 #include "game/UnkDoorLifeOwner_b56.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU794.h"
+#include "game/CForcedMovementAreaComponent.h"
 #include "types.h"
 
 struct UnkCentralUnitDoor_b46a2;
@@ -40,8 +41,6 @@ struct UnkIdHolder_b56dl {
 
 struct UnkDoorLife_l8d8190;
 void fn_71008d8190(UnkDoorLife_l8d8190* self);
-struct UnkDoorLifeShield_b56;
-void fn_71007e9ea0(UnkDoorLifeShield_b56* shield, bool flag);
 
 void fn_71008ca0b8(UnkDoorLife_b56* self, bool closed) {
     if (self->eMode == 1) {

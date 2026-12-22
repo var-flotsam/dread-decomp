@@ -25,13 +25,16 @@ static inline void CallVf78(void* composition, s32 a, bool b) {
     reinterpret_cast<void (*)(void*, s32, bool)>(vtable[0x78 / 8])(composition, a, b);
 }
 
+// CLEANUP(steering): inlining: each function has its own inlined copy of the set-up.
 template <s32 Value>
 __attribute__((always_inline)) static inline bool SetUpForMenu(UnkMenuScreen* self, const char* name) {
-    UnkGuiDisplayObject*& composition = self->composition;
-    composition = fn_71011b69d8(g_unk_717271e8f8, CRntString(name)).Get();
-    if (!composition)
+    self->composition = fn_71011b69d8(g_unk_717271e8f8, CRntString(name)).Get();
+    UnkGuiDisplayObjectContainer* const& composition = self->composition;
+    // Tested as a display object: the original then reloads the slot through its address.
+    UnkGuiDisplayObject* object = composition;
+    if (!object)
         return false;
-    fn_71011cdce8(composition, 0);
+    fn_71011cdce8(object, 0);
     fn_71011cf2a4(composition, 0);
     fn_71011cf364(composition, Value);
     CallVf78(composition, -1500, true);
@@ -43,16 +46,14 @@ __attribute__((always_inline)) static inline bool SetUpForMenu(UnkMenuScreen* se
     return true;
 }
 
-// NON_MATCHING(minor): the original addresses the slot through a pointer to it (x19 + 8, written
-// back).
+// CLEANUP(steering): inlining: each function has its own inlined copy of the set-up.
 bool fn_7100b4ce74(UnkMenuScreen* self) { return SetUpForMenu<0>(self, "ChozoArchivesGalleryComposition"); }
-// NON_MATCHING(minor): the original addresses the slot through a pointer to it (x19 + 8, written
-// back).
+// CLEANUP(steering): inlining: each function has its own inlined copy of the set-up.
 bool fn_7100b4f2cc(UnkMenuScreen* self) { return SetUpForMenu<-1>(self, "ExtrasMenuComposition"); }
-// NON_MATCHING(minor): the original addresses the slot through a pointer to it (x19 + 8, written
-// back).
+// CLEANUP(steering): inlining: each function has its own inlined copy of the set-up.
 bool fn_7100b4fa9c(UnkMenuScreen* self) { return SetUpForMenu<0>(self, "GammaAdjustComposition"); }
 
+// CLEANUP(steering): inlining: each function has its own inlined copy of the set-up.
 template <s32 Value, s32 Vf78>
 __attribute__((always_inline)) static inline bool SetUpOnce(UnkMenuScreen* self, const char* name) {
     if (self->composition)
@@ -68,6 +69,9 @@ __attribute__((always_inline)) static inline bool SetUpOnce(UnkMenuScreen* self,
     return true;
 }
 
+// CLEANUP(steering): inlining: each function has its own inlined copy of the set-up.
 bool fn_7100b49730(UnkMenuScreen* self) { return SetUpOnce<-1, -2000>(self, "ChozoArchivesInspectorComposition"); }
+// CLEANUP(steering): inlining: each function has its own inlined copy of the set-up.
 bool fn_7100b517ec(UnkMenuScreen* self) { return SetUpOnce<-1, -2000>(self, "PopUpComposition"); }
+// CLEANUP(steering): inlining: each function has its own inlined copy of the set-up.
 bool fn_7100b519bc(UnkMenuScreen* self) { return SetUpOnce<0, -1500>(self, "SlotOptionsComposition"); }

@@ -15,17 +15,15 @@
 using base::global::CRntString;
 using base::reflection::CClass;
 
-// The header's fn_71011d968c (container, child), called through an untyped view: calling it with
-// the typed arguments changes the NON_MATCHING(minor) functions below (the last reloads of the slot
-// lose the x20 address).
-static inline void AddChild(void* menu, void* composition) {
-    reinterpret_cast<void (*)(void*, void*)>(fn_71011d968c)(menu, composition);
+// Adds a composition to its menu, which is the display-object container here.
+static inline void AddChild(void* menu, UnkGuiDisplayObject* composition) {
+    fn_71011d968c(static_cast<UnkGuiDisplayObject*>(menu), composition);
 }
 
 template <u32 Offset>
 struct UnkMenu {
     u8 unk_0x0[Offset];
-    UnkGuiDisplayObject* composition;
+    UnkGuiDisplayObjectContainer* composition;
 };
 
 // vf_0x78 of a composition (called with -1500 and true by the variant below).
@@ -37,9 +35,10 @@ static inline void CallVf78(void* composition, s32 a, bool b) {
 template <u32 Offset, s32 Value, bool Vf78 = false>
 static inline void SetUp(UnkMenu<Offset>* self, const char* name) {
     self->composition = fn_71011b69d8(g_unk_717271e8f8, CRntString(name)).Get();
-    UnkGuiDisplayObject* const& composition = self->composition;
-    if (composition) {
-        fn_71011cdce8(composition, 0);
+    UnkGuiDisplayObjectContainer* const& composition = self->composition;
+    // Tested as a display object: the original then reloads the slot through its address.
+    if (UnkGuiDisplayObject* object = composition) {
+        fn_71011cdce8(object, 0);
         fn_71011cf2a4(composition, 0);
         fn_71011cf364(composition, Value);
         if (Vf78)
@@ -49,22 +48,16 @@ static inline void SetUp(UnkMenu<Offset>* self, const char* name) {
     }
 }
 
-// NON_MATCHING(minor): the original reloads the slot through its address register (x20) for the
-// fn_71011cf2a4 and fn_71011cde44 calls; ours addresses those loads from the menu (and, in the
-// vf_0x78 variants, swaps one load's form with the vf_0x78 one). Same behaviour. (With
-// fn_71011cde44 declared to take a void* the second load kept x20: 98.2%, not 96.5%.)
 void fn_7100b2c6a0(UnkMenu<0x290>* self) { SetUp<0x290, -1>(self, "ConfigMenuComposition"); }
-// NON_MATCHING(minor): as fn_7100b2c6a0.
 void fn_7100b2c784(UnkMenu<0x2c8>* self) { SetUp<0x2c8, -1>(self, "ConfigMenuBossRush"); }
-// NON_MATCHING(minor): as fn_7100b2c6a0.
 void fn_7100b2c964(UnkMenu<0x2a0>* self) { SetUp<0x2a0, 0>(self, "SystemMenuComposition"); }
-// NON_MATCHING(minor): as fn_7100b2c6a0.
 void fn_7100b2cc40(UnkMenu<0x2c0>* self) { SetUp<0x2c0, -1>(self, "SamusMenuComposition"); }
-// NON_MATCHING(minor): as fn_7100b2c6a0.
+// NON_MATCHING(minor): the original loads the slot from the menu for the vf_0x78 call; ours loads it through
+// the slot's address register (x20). Same behaviour.
 void fn_7100b2c868(UnkMenu<0x298>* self) { SetUp<0x298, 0, true>(self, "GammaAdjustComposition"); }
-// NON_MATCHING(minor): as fn_7100b2c6a0.
+// NON_MATCHING(minor): as fn_7100b2c868.
 void fn_7100b2ca48(UnkMenu<0x2a8>* self) { SetUp<0x2a8, 0, true>(self, "AmiiboComposition"); }
-// NON_MATCHING(minor): as fn_7100b2c6a0.
+// NON_MATCHING(minor): as fn_7100b2c868.
 void fn_7100b2cb44(UnkMenu<0x2b0>* self) { SetUp<0x2b0, -1, true>(self, "ControlsMenuComposition"); }
 
 // The mission menu (0x490) and the power description (0x488) are kept as handles (assigned by
@@ -99,7 +92,7 @@ void CIngameMenu_SetUpIconsHudComposition(UnkMenu<0x2d0>* self) {
     UnkGuiDisplayObject* obj = fn_71011b69d8(g_unk_717271e8f8, CRntString("IconsHudComposition")).Get();
     if (!obj)
         return;
-    self->composition = fn_710009d50c(obj->GetClass(), fn_71011dce90()) ? obj : nullptr;
+    self->composition = fn_710009d50c(obj->GetClass(), fn_71011dce90()) ? static_cast<UnkGuiDisplayObjectContainer*>(obj) : nullptr;
     fn_71011cdce8(self->composition, 0);
     fn_71011cf2a4(self->composition, 0);
     fn_71011cf364(self->composition, 0);

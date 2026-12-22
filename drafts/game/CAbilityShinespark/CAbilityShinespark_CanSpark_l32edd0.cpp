@@ -1,6 +1,6 @@
-// CAbilityShinespark unit: whether a shinespark may start for the given masks; with cool shinesparks on,
-// only while the actor's name has none recorded in "ExecutedCoolShinesparks". Names and layouts are
-// placeholders.
+// CAbilityShinespark unit: whether a shinespark may start for the given direction and kind masks; with
+// the tunable set, only while "ExecutedCoolShinesparks" has nothing recorded under the actor's name. Names
+// and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
@@ -26,6 +26,8 @@ struct UnkSparkTunable_l32edd0 {
 struct UnkSparkMovement_l32edd0 {
     u8 pad_0x0[0x10];
     s32 state;  // 0x10
+
+    s32 State() const { return state; }
 };
 
 struct UnkSparkVec3_l32edd0 {
@@ -60,6 +62,11 @@ static inline u32 AimDir(UnkShinesparkCheck_l32edd0* self) {
     return fn_710032f678(reinterpret_cast<UnkShinespark_b56*>(self), reinterpret_cast<const UnkDirOut_b56*>(&aim));
 }
 
+static inline bool IsAllowed(const UnkShinesparkCheck_l32edd0* self, u32 dir, const u32* dirs) {
+    return (self->allowed_dirs & (1u << dir)) && (*dirs & (1u << dir));
+}
+
+// CLEANUP(steering): barrier: keeps the second load of the state before its test against 5
 bool fn_710032edd0(UnkShinesparkCheck_l32edd0* self, const u32* dirs, const u32* kinds) {
     if (!(self->allowed_kinds & *kinds))
         return false;
@@ -67,31 +74,33 @@ bool fn_710032edd0(UnkShinesparkCheck_l32edd0* self, const u32* dirs, const u32*
     if (!movement)
         return false;
     u32 dir;
-    if (movement->state == 4)
+    if (movement->state == 4) {
         dir = AimDir(self);
-    else if (movement->state == 3)
+    } else if (movement->state == 3) {
         dir = 0;
-    else if (movement->state == 5)
+    } else {
+        // The state is read again here, not reused from the tests above.
+        asm volatile("" ::: "memory");
+        if (movement->state != 5)
+            return false;
         dir = AimDir(self);
-    else
-        return false;
-    if (!(self->allowed_dirs & (1u << dir)))
-        return false;
-    if (!(*dirs & (1u << dir)))
+    }
+    if (!IsAllowed(self, dir, dirs))
         return false;
 
     const UnkSparkTunable_l32edd0* tunable = reinterpret_cast<const UnkSparkTunable_l32edd0*>(&g_unk_71726b0378);
-    if (!tunable->cool_sparks_once)
-        return true;
-    if (self->name.data == base::global::CStrId::Empty().data)
-        return true;
-
-    UnkGameManager* manager = g_unk_7101d47310;
-    bool executed = false;
-    CBlackboard* blackboard = &manager->field_0x968;
-    CStrId section_id = fn_71011a2fbc(manager->field_0x608);
-    UnkSubId_7100fc4b34 key = SubId(g_unk_71727594f8, self->name);
-    if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
-        fn_710006d11c(s, &key.id, &executed);
-    return !executed;
+    if (tunable->cool_sparks_once && self->name.data != base::global::CStrId::Empty().data) {
+        bool executed = false;
+        {
+            UnkGameManager* manager = g_unk_7101d47310;
+            CBlackboard* blackboard = &manager->field_0x968;
+            CStrId section_id = fn_71011a2fbc(manager->field_0x608);
+            UnkSubId_7100fc4b34 key = SubId(g_unk_71727594f8, self->name);
+            if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
+                fn_710006d11c(s, &key.id, &executed);
+        }
+        if (executed)
+            return false;
+    }
+    return true;
 }

@@ -320,7 +320,7 @@ address,size,name,name_source,subsystem,status
 0x710060b214,96,fn_710060b214,unknown,game/ai?,O
 0x710060b274,208,CNailongThornsAttack_CanStart,inferred,game/ai?,O
 0x710060b344,1652,fn_710060b344,unknown,game/ai?,U
-0x710060b9b8,884,fn_710060b9b8,unknown,game/ai?,U
+0x710060b9b8,884,fn_710060b9b8,unknown,game/ai?,O
 0x710060bd2c,1168,fn_710060bd2c,unknown,game/ai?,U
 0x710060c1bc,1380,fn_710060c1bc,unknown,game/ai?,U
 0x710060c720,1552,fn_710060c720,unknown,game/ai?,m
@@ -4689,7 +4689,7 @@ address,size,name,name_source,subsystem,status
 0x71006c1a90,372,fn_71006c1a90,unknown,game/ai?,U
 0x71006c1c04,1224,fn_71006c1c04,unknown,game/ai?,U
 0x71006c20cc,452,fn_71006c20cc,unknown,game/ai?,m
-0x71006c2290,832,fn_71006c2290,unknown,game/ai?,U
+0x71006c2290,832,fn_71006c2290,unknown,game/ai?,O
 0x71006c25d0,300,CSluggerSpitAttack_Update,inferred,game/ai?,O
 0x71006c26fc,2980,fn_71006c26fc,unknown,game/ai?,O
 0x71006c32a0,904,fn_71006c32a0,unknown,game/ai?,U
@@ -5190,7 +5190,7 @@ address,size,name,name_source,subsystem,status
 0x71006d5168,60,fn_71006d5168,unknown,game/ai?,O
 0x71006d51a4,448,fn_71006d51a4,unknown,game/ai?,O
 0x71006d5364,224,fn_71006d5364,unknown,game/ai?,O
-0x71006d5444,652,fn_71006d5444,unknown,game/ai?,U
+0x71006d5444,652,fn_71006d5444,unknown,game/ai?,O
 0x71006d56d0,296,fn_71006d56d0,unknown,game/ai?,O
 0x71006d57f8,184,fn_71006d57f8,unknown,game/ai?,O
 0x71006d58b0,68,fn_71006d58b0,unknown,game/ai?,O

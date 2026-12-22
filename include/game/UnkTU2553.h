@@ -120,3 +120,4 @@ s32 fn_7100df71d4(UnkGameManager* manager, const base::global::CRntString& name)
 struct UnkMgr_0xf18;
 void fn_7100fdd250(UnkMgr_0xf18* manager, u32 kind, f32 time);
 void fn_7100dffe04(UnkGameManager* manager, s32 value);
+void fn_7100e01fc8(UnkGameManager* self);

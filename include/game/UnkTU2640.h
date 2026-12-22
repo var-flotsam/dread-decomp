@@ -41,3 +41,4 @@ void fn_71010017f4(UnkElemArray<UnkElem78>* self);
 void fn_7100fed7b0(void* dst, const void* src);
 void fn_7100fed9dc(void* dst, const void* src);
 void fn_7100fee558(void*, void*);
+void fn_7100ff5b70(char*);
