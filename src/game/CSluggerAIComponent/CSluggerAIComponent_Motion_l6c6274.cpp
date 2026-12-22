@@ -7,15 +7,9 @@
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
+#include "game/UnkTimeline.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-struct UnkTimeline {
-    u8 pad_0x0[0x24];
-    s32 frame_count;
-    u8 pad_0x28[0x58];
-    UnkMotionTracks* tracks;  // 0x80
-};
 
 // The motion's transform; assigning it to itself does nothing.
 struct UnkSluggerTransform_l6c6274 {

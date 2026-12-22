@@ -4,36 +4,12 @@
 #include "base/math/CVector.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkPolygonHit.h"
 #include "game/malloc.h"
 #include "types.h"
 
-using base::math::CVector3D;
-
-struct UnkPolygon2D;
-
-struct UnkContact_710012be70 {
-    CVector3D point;
-    CVector3D normal_a;
-    CVector3D normal_b;
-    u32 field_0x24;
-    u32 flags;
-};
-static_assert(sizeof(UnkContact_710012be70) == 0x2c, "UnkContact_710012be70 layout");
-
-struct UnkLeafHit_ld66bc4 {
-    const UnkPolygon2D* polygon;
-    u32 handle;
-    UnkContact_710012be70 point;
-
-    // The contact is taken by value and stored word by word.
-    UnkLeafHit_ld66bc4(const UnkPolygon2D* p, u32 h, UnkContact_710012be70 c)
-        : polygon(p), handle(h), point{{c.point.x, c.point.y, c.point.z},
-                                       {c.normal_a.x, c.normal_a.y, c.normal_a.z},
-                                       {c.normal_b.x, c.normal_b.y, c.normal_b.z},
-                                       c.field_0x24,
-                                       c.flags} {}
-};
-static_assert(sizeof(UnkLeafHit_ld66bc4) == 0x38, "UnkLeafHit_ld66bc4 layout");
+// The contact under the name the segment test's signature gives it.
+struct UnkContact_710012be70 : UnkContactPoint {};
 
 // The contact the segment test finds, as a list of at most one.
 struct UnkContactList_ld66bc4 {
@@ -72,7 +48,7 @@ bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_7100
 struct UnkHitQuery_ld66bc4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual UnkColliderResult vf_0x10(const UnkLeafHit_ld66bc4& hit);
+    virtual UnkColliderResult vf_0x10(const UnkPolygonHit& hit);
     u8 pad_0x8[0x10];
     const void* field_0x18;
     void* field_0x20;
@@ -101,7 +77,7 @@ static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
 }
 
 // The sink's answer to a hit.
-inline u32 Report(UnkHitQuery_ld66bc4* query, const UnkLeafHit_ld66bc4& hit) {
+inline u32 Report(UnkHitQuery_ld66bc4* query, const UnkPolygonHit& hit) {
     return query->vf_0x10(hit).bits;
 }
 
@@ -137,7 +113,7 @@ bool fn_7100d66bc4(UnkLeafVisitor<UnkSegment2D, bool>* visitor, const UnkTreeNod
                 auto* pool = reinterpret_cast<UnkPool_0x48*>(const_cast<void*>(query->field_0x18));
                 const auto* polygon =
                     reinterpret_cast<const UnkPolygon2D*>(ResolveHandleToPoolSlot(pool, LeafHandle(node)));
-                answer = Report(query, UnkLeafHit_ld66bc4(polygon, LeafHandle(node), *contact));
+                answer = Report(query, UnkPolygonHit(polygon, LeafHandle(node), *contact));
             }
             self->result.bits |= answer;
         }

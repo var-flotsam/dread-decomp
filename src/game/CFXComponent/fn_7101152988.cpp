@@ -96,7 +96,8 @@ void CFXComponent_AddNamedEffect(UnkRinkaControl_ovb0090* control, UnkFxObject_o
 
 struct UnkFxHandle_ovb0103;
 UnkFxHandle_ovb0103* fn_71011a9c2c(UnkModelManager* self, u32 id, const CFilePathStrId* path, u32 kind, u32 flags);
-void fn_71001f751c(void* shape, f32 size, f32 scale, f32 limit);
+struct UnkMarkerShape_lab8b88;
+void fn_71001f751c(UnkMarkerShape_lab8b88* shape, f32 size, f32 scale, f32 limit);
 
 struct UnkCreateEffect_l15439c;
 struct UnkCreateEffectVtable_l15439c {
@@ -250,7 +251,8 @@ void fn_710115439c(UnkCreateComponent_l15439c* self, UnkCreateDesc_l15439c* desc
     if (desc->delay > 0.0f)
         effect->vtable->set_delay(effect, desc->delay);
 
-    fn_71001f751c(effect->shape, desc->size, desc->field_0x48, desc->field_0x44);
+    fn_71001f751c(reinterpret_cast<UnkMarkerShape_lab8b88*>(effect->shape), desc->size, desc->field_0x48,
+                  desc->field_0x44);
     effect->color = NonNegative(CColor4F(desc->color));
     effect->field_0x1ac = desc->field_0x4c;
     effect->field_0x1ac = desc->field_0x50 != 0.0f;
