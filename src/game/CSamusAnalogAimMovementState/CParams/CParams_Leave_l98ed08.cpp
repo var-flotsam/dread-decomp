@@ -15,6 +15,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
+#include "game/UnkTU2689.h"
 
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_l98ed08() {
@@ -97,7 +98,6 @@ struct UnkAimMoving_l98ed08 {
     f32 field_0x1e0;  // 0x1e0
 };
 
-extern base::reflection::UnkTunable g_unk_7172a03d80;
 struct UnkGroundRequest_ovb0138;
 bool fn_71009ed058(UnkGroundMovement_ovb0138* movement, UnkGroundRequest_ovb0138* req);
 

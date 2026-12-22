@@ -22,7 +22,6 @@ using base::DeferredCallback;
 using base::DeferredSet;
 using base::reflection::ReflectedObject;
 
-extern ActionBlendTime g_action_blend_time_default;  // reached through the GOT
 
 struct UnkSamusGunOwner_l859e2c {
     u8 pad_0x0[0x220];
@@ -47,8 +46,11 @@ struct UnkAutofocusCtrl_l859e2c : ReflectedObject {
     bool field_0x240;
 };
 
-u64 fn_710085a1e8(UnkSamusGun_l859e2c* self);
-u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkSamusGun_l859e2c* self);
+// Two keys of the gun, under the names their own files give the object.
+struct UnkEnergyGun_A4_b76;
+struct UnkSamusGun_b58;
+u64 fn_710085a1e8(UnkEnergyGun_A4_b76* self);
+u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkSamusGun_b58* self);
 
 static inline CGameBBPropID& Qid_l859e2c(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
@@ -88,7 +90,7 @@ void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
         // The value argument is a 4-byte id in an 8-byte-aligned slot.
         alignas(8) u32 focus_value;
         UnkReflTypeIdArg focus_type;
-        hash = fn_710085a1e8(self);
+        hash = fn_710085a1e8(reinterpret_cast<UnkEnergyGun_A4_b76*>(self));
         focus_value = 0x80;
         focus_type.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, hash, 0x5d523009b8f43e5f, reinterpret_cast<UnkReflTypeIdArg*>(&focus_value),
@@ -101,7 +103,7 @@ void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
     alignas(8) u32 idle_value;
     UnkReflTypeIdArg idle_type;
 aim:
-    hash = CSamusGunComponent_GetPrimaryWeaponKey(self);
+    hash = CSamusGunComponent_GetPrimaryWeaponKey(reinterpret_cast<UnkSamusGun_b58*>(self));
     aim_value = 0x80;
     aim_type.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, 0x5d523009b8f43e5f, reinterpret_cast<UnkReflTypeIdArg*>(&aim_value),
@@ -109,7 +111,7 @@ aim:
     return;
 idle:
     self->field_0x384 = 0.25f;
-    hash = fn_710085a1e8(self);
+    hash = fn_710085a1e8(reinterpret_cast<UnkEnergyGun_A4_b76*>(self));
     idle_value = 0x80;
     idle_type.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, hash, 0x5d523009b8f43e5f, reinterpret_cast<UnkReflTypeIdArg*>(&idle_value),

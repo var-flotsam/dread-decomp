@@ -4,9 +4,8 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
+#include "game/UnkTU2599.h"
 
-extern char g_unk_7101cab220[];
-extern char g_unk_7101cab338[];
 
 template <char* Vtable, u64 Size>
 struct UnkIdValueEraseTag_b0196;

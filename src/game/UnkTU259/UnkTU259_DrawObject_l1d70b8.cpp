@@ -5,6 +5,7 @@
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
 #include "types.h"
+#include "base/tunable/CTunable.h"
 
 using base::global::CStrId;
 
@@ -32,12 +33,7 @@ struct UnkGfxV_b0154 {
 };
 
 extern CStrId g_unk_716e595b98 __attribute__((visibility("hidden")));
-extern f32 g_unk_7101a1e720[] __attribute__((visibility("hidden")));
 
-u32 fn_7100132fc0();
-u32 fn_7100132fd0();
-void fn_710015a090(s32 a, s32 b, s32 c, s32 d);
-void fn_7100160ab0(u32 index, s32 mode, u32 group);
 
 void fn_71001d70b8(void* gfx, void* object_slot, u32* value_slot, bool flag, f32 a, f32 scale) {
     UnkGfxV_b0154* self = static_cast<UnkGfxV_b0154*>(gfx);

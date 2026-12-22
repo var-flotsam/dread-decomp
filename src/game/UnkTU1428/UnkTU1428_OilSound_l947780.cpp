@@ -8,12 +8,12 @@
 #include "game/sound/UnkSoundDesc.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
+#include "game/UnkTU2523.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkEntityWithSound;
-base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 struct UnkBallSoundOwner {
     u8 pad_0x0[0x30];

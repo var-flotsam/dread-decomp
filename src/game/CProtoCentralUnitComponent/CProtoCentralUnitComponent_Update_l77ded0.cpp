@@ -9,12 +9,12 @@
 #include "game/UnkTU372.h"
 #include "game/UnkTU437.h"
 #include "types.h"
+#include "game/CNavMeshItemComponent.h"
+#include "game/UnkTU2730.h"
 
 using UnkRef = base::UnkRefPtrMember;
 struct UnkProtoCentralUnitBase_ovb0265;
 void fn_71007744d0(UnkProtoCentralUnitBase_ovb0265* self);
-void fn_71009c0f1c(void* object, u64 id);
-bool fn_7101196fd8(void* manager);
 
 struct UnkProtoUiManager {
     u8 pad_0x0[0xb14];

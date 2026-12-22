@@ -25,6 +25,16 @@
 #include "game/UnkTU2656.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
+#include "game/UnkTU23.h"
+#include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkBufferStringPool.h"
+#include "game/UnkTU2547.h"
+#include "game/CAutsharpAIComponent.h"
+#include "game/UnkTU2553.h"
+#include "game/CAbilityGhostAura.h"
+#include "game/UnkTU0.h"
+#include "game/UnkTU2768.h"
+#include "game/CAbilityShinespark.h"
 
 using base::global::CStrId;
 
@@ -302,9 +312,6 @@ struct UnkRushEvent_b0195 {
 };
 
 extern f32 g_unk_7101aa94a4;
-extern f32 g_unk_7101aa94a8;
-extern f32 g_unk_7101aa949c;
-extern f32 g_unk_7101aa94a0;
 
 
 struct UnkRushTunables_b0195 {
@@ -359,7 +366,6 @@ void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* configuration, UnkSurvivalObj
 
 s32 fn_7100dd2ca8(UnkRushSub_b0195* sub);
 
-void fn_7100dcc2cc(UnkRush_b0195* self);
 
 struct UnkRushStageParams_b0195 {
     u8 pad_0x0[8];
@@ -421,7 +427,6 @@ struct UnkRushBoard_b0195 {
 };
 
 struct UnkSoundMgr;
-extern UnkSoundMgr* g_unk_7101d4d820;
 
 struct UnkRushBehavior_b0195 {
     u8 pad_0x0[0x100];
@@ -444,17 +449,11 @@ struct UnkRushNodeSlot_b0195 {
     UnkRushActor_b0195* field_0x30;
 };
 struct UnkNodeSet695_b43a1;
-void fn_71011a664c(char* instance);
-extern char* g_unk_71726b2398;
 struct UnkDoorRegistry_b61;
-void fn_7100ddb6dc(UnkDoorRegistry_b61* self);
-extern UnkDoorRegistry_b61* g_unk_71726bee10;
 struct UnkUnit2547;
 struct UnkCentralUnit;
-UnkCentralUnit* fn_7100ddb768(UnkUnit2547* self);
 struct UnkZiplineLink_b49;
 struct UnkZiplineLinkTarget_b49;
-UnkZiplineLinkTarget_b49** fn_71003b0c4c(UnkZiplineLink_b49* source);
 
 struct UnkRushLinkNode_b0195 {
     u8 pad_0x0[0x10];
@@ -462,7 +461,6 @@ struct UnkRushLinkNode_b0195 {
 };
 
 struct UnkPlayer;
-UnkPlayer* fn_7100dec788(UnkGameManager*);
 struct UnkRushPlayerStats_b0195 {
     u8 pad_0x0[0x54];
     f32 field_0x54;
@@ -473,7 +471,6 @@ struct UnkRushPlayer_b0195 {
 };
 
 struct UnkOwner;
-UnkOwner* fn_7100defcd4(UnkGameManager*);
 extern u64 g_unk_710164bcb0;
 
 // A record of six string ids, and two lists (+0x58, +0x80) of items handed back to their sinks.
@@ -531,17 +528,12 @@ __attribute__((always_inline)) static inline void DestroyParam_b0195(UnkRushPara
 
 extern void* g_unk_7101aa94b8[];
 extern void* g_unk_7101aa9660[];
-extern void* g_unk_7101a22d48[];
 void fn_7100dd27ec(UnkRushSub_b0195* sub);
 struct UnkRushRecord_b0195;
 void fn_7100db8374(UnkRushRecord_b0195* record);
 
 // The user data's owner, created on first use (as src/game/CBossRushManager_SurvivalReset_b49.cpp has it).
 struct UnkUserDataOwner;
-extern UnkUserDataOwner* g_unk_7101d47308;
-void fn_710120320c(UnkUserDataOwner* self);  // constructor
-CBlackboard* fn_710120384c(UnkUserDataOwner* self);
-void fn_7101203854(UnkUserDataOwner* self);
 
 static inline UnkUserDataOwner* GetOwner() {
     if (!g_unk_7101d47308) {
@@ -557,7 +549,6 @@ struct UnkTypedValue {
     const base::reflection::CType* type;
     void* value;
 };
-void fn_7100332c80(CBlackboard::CSection* section, UnkPropertyName* name, const UnkTypedValue* value);
 
 // "SurvivalRushRecord", "SurvivalRushTime" and the section's id (as CBossRushManager.cpp has them).
 
@@ -582,9 +573,6 @@ __attribute__((always_inline)) static inline void Store(CBlackboard* data, UnkPr
     }
 }
 
-extern UnkPropertyName g_unk_71727bd270;
-extern UnkPropertyName g_unk_71727bd288;
-extern UnkPropertyName g_unk_71727bd2a0;
 
 template <UnkPropertyName* Name>
 __attribute__((always_inline)) static inline void SetFlag_b0195(CBlackboard* data) {

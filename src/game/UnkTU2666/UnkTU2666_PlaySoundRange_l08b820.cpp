@@ -10,6 +10,9 @@
 #include "base/snd/SoundHandle.h"
 #include "types.h"
 #include "../../../src/game_aca57c/UnkBufferString.h"
+#include "game/UnkBufferStringPool.h"
+#include "game/UnkTU2523.h"
+#include "game/sound/UnkSoundDesc.h"
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
@@ -18,10 +21,8 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 using base::global::StrIdBase;
 
-extern void* g_unk_7101a1b750[];
 
 struct UnkEntityWithSound;
-base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 // A string id built from a string's text (fn_7100000850), released when it goes.
 struct UnkTextId_l08b820 {
@@ -42,46 +43,6 @@ struct UnkTextId_l08b820 {
         }
     }
 };
-
-// The parameters a sound is played with (0x70 bytes).
-struct UnkSoundParams_l08b820 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u64 field_0x8;
-    u32 field_0x10;
-    CStrId id;             // 0x18
-    CFilePathStrId path;   // 0x20
-    f32 field_0x28;
-    f32 field_0x2c;
-    f32 field_0x30;
-    f32 field_0x34;
-    f32 field_0x38;
-    f32 field_0x3c;
-    f32 field_0x40;
-    f32 field_0x44;
-    f32 field_0x48;
-    f32 field_0x4c;
-    f32 field_0x50;
-    f32 field_0x54;
-    f32 field_0x58;
-    f32 field_0x5c;
-    f32 field_0x60;
-    f32 field_0x64;
-    f32 field_0x68;
-    bool field_0x6c;
-    bool field_0x6d;
-    bool field_0x6e;
-
-    UnkSoundParams_l08b820()
-        : field_0x0(0), field_0x4(0), field_0x8(0), field_0x10(0), id(g_empty_str_id),
-          path(g_empty_file_path_id), field_0x28(0.0f), field_0x2c(0.0f), field_0x30(0.0f),
-          field_0x34(-1.0f), field_0x38(1.0f), field_0x3c(500.0f), field_0x40(2000.0f),
-          field_0x44(1.0f), field_0x48(0.0f), field_0x4c(0.0f), field_0x50(0.0f), field_0x54(-1.0f),
-          field_0x58(-1.0f), field_0x5c(-1.0f), field_0x60(0.5f), field_0x64(5.0f), field_0x68(10.0f),
-          field_0x6c(false), field_0x6d(false), field_0x6e(false) {}
-    ~UnkSoundParams_l08b820() asm("fn_710034e0b8");
-};
-static_assert(sizeof(UnkSoundParams_l08b820) == 0x70, "UnkSoundParams_l08b820 layout");
 
 // The entity with that name's hash.
 inline UnkWeakTarget* FindEntity(UnkGameManager* manager, const UnkTextId_l08b820& name) {
@@ -118,8 +79,8 @@ s32 fn_710108b820(lua_State* L) {
     UnkBufferString<0x80, g_unk_7101a1b750> name(entity_name);
     UnkWeakTarget* entity = FindEntity(g_unk_7101d47310, UnkTextId_l08b820(*name.Str()));
     if (entity) {
-        static UnkSoundParams_l08b820 s_params;
-        s_params.field_0x0 = 4;
+        static UnkSoundDesc s_params;
+        s_params.kind.field_0x0 = 4;
         s_params.path = CFilePathStrId(file, true);
         s_params.field_0x6d = true;
         s_params.field_0x38 = value_0x38;

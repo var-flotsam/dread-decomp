@@ -16,6 +16,7 @@
 #include "base/snd/SoundHandle.h"
 #include "game/UnkTU101.h"
 #include "types.h"
+#include "game/UnkTU2523.h"
 
 using base::global::CRntVector;
 using base::global::CStrId;
@@ -23,7 +24,6 @@ using base::global::StringPoolEntry;
 using base::math::CVector3D;
 
 struct UnkEntityWithSound;
-base::snd::SoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
 
 // A playing sound as this function sees it: its name.
 struct UnkSwarmPlayingSound_l74a6b8 {

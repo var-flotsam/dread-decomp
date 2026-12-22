@@ -19,6 +19,7 @@
 #include "game/animtree/CBoneControl.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
+#include "game/animtree/CAnimTreeControl.h"
 
 struct UnkPlayer;
 struct UnkMovement3_ovb0048;
@@ -28,7 +29,6 @@ struct UnkWaterEntry_b57;
 void fn_7100976344(char* p0);
 void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 void fn_71010db084(void* unused, void* arg);
-void fn_71002d60c4(UnkLegNode* self, f32 weight);
 bool fn_710033e288(UnkAbility* ability);
 extern __attribute__((visibility("hidden"))) char g_unk_71727394b0[];
 
@@ -39,7 +39,6 @@ struct UnkWaterLevel_b57 {
     u64 field_0x28;
     u8 pad_0x30[0x10];
 };
-UnkWaterLevel_b57 fn_71002e2958(UnkWaterEntry_b57* entry);
 
 struct UnkBallBone_293c {
     void** vtable;
