@@ -19,12 +19,13 @@ struct UnkMoveParams_l978aa8 {
 };
 static_assert(sizeof(UnkMoveParams_l978aa8) == 0x5c, "layout");
 
-struct UnkOwner_l9e13b4 {
+// This function's view of the owner and the body the header declares.
+struct UnkMoveOwner_l978aa8 {
     u8 pad_0x0[0x38];
     UnkMoveParams_l978aa8 params;  // 0x38
 };
 
-struct UnkBody_l9e13b4 {
+struct UnkMoveBody_l978aa8 {
     f32 weight;                            // 0x0
     UnkMoveParams_l978aa8 params;          // 0x4
     base::math::CVector3D offset;          // 0x60
@@ -35,9 +36,11 @@ struct UnkBody_l9e13b4 {
     u8 field_0x115;
     u8 valid;                              // 0x116
 };
-static_assert(__builtin_offsetof(UnkBody_l9e13b4, valid) == 0x116, "layout");
+static_assert(__builtin_offsetof(UnkMoveBody_l978aa8, valid) == 0x116, "layout");
 
-void fn_7100978aa8(UnkBody_l9e13b4* body, UnkOwner_l9e13b4* owner, f32 dt) {
+void fn_7100978aa8(UnkBody_l9e13b4* movement_body, UnkOwner_l9e13b4* movement_owner, f32 dt) {
+    auto* body = reinterpret_cast<UnkMoveBody_l978aa8*>(movement_body);
+    const auto* owner = reinterpret_cast<const UnkMoveOwner_l978aa8*>(movement_owner);
     body->weight = dt;
     body->params = owner->params;
     body->transform = base::math::Matrix44{};

@@ -435,7 +435,7 @@ address,size,name,name_source,subsystem,status
 0x7100711978,252,fn_7100711978,unknown,game/components?,O
 0x7100711a74,172,fn_7100711a74,unknown,game/components?,O
 0x7100711b20,4,fn_7100711b20,unknown,game/components?,O
-0x7100711b24,356,fn_7100711b24,unknown,game/components?,m
+0x7100711b24,356,fn_7100711b24,unknown,game/components?,U
 0x7100711c88,376,fn_7100711c88,unknown,game/components?,O
 0x7100711e00,8,fn_7100711e00,unknown,game/components?,O
 0x7100711e08,8,fn_7100711e08,unknown,game/components?,O
@@ -1030,7 +1030,7 @@ address,size,name,name_source,subsystem,status
 0x7100736e4c,604,fn_7100736e4c,unknown,game/characters?,O
 0x71007370a8,36,fn_71007370a8,unknown,game/characters?,O
 0x71007370cc,900,fn_71007370cc,unknown,game/characters?,U
-0x7100737450,648,fn_7100737450,unknown,game/characters?,O
+0x7100737450,648,fn_7100737450,unknown,game/characters?,U
 0x71007376d8,8,fn_71007376d8,unknown,game/characters?,O
 0x71007376e0,28,CCharClassSwarmControllerComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x71007376fc,8,CCharClassSwarmControllerComponent::refl_Equals,reflection,game/characters,O

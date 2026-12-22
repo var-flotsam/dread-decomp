@@ -2407,7 +2407,7 @@ address,size,name,name_source,subsystem,status
 0x7100b7be7c,4,fn_7100b7be7c,unknown,gui?,O
 0x7100b7be80,36,fn_7100b7be80,unknown,gui?,O
 0x7100b7bea4,1780,fn_7100b7bea4,unknown,gui?,U
-0x7100b7c598,176,fn_7100b7c598,unknown,gui?,O
+0x7100b7c598,176,fn_7100b7c598,unknown,gui?,U
 0x7100b7c648,92,fn_7100b7c648,unknown,gui?,O
 0x7100b7c6a4,28,GUI::CSlotOptionsComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b7c6c0,8,GUI::CSlotOptionsComposition::refl_Equals,reflection,gui,O

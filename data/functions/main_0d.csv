@@ -2742,7 +2742,7 @@ address,size,name,name_source,subsystem,status
 0x7100d5c6dc,392,fn_7100d5c6dc,unknown,unknown,O
 0x7100d5c864,4,fn_7100d5c864,unknown,unknown,O
 0x7100d5c868,32,fn_7100d5c868,unknown,game?,O
-0x7100d5c888,224,fn_7100d5c888,unknown,game?,O
+0x7100d5c888,224,fn_7100d5c888,unknown,game?,U
 0x7100d5c968,4,fn_7100d5c968,unknown,game/world?,O
 0x7100d5c96c,456,fn_7100d5c96c,unknown,ai/navmesh?,O
 0x7100d5cb34,4,operator.delete,symbol,unknown,O

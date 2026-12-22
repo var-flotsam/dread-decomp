@@ -3,6 +3,7 @@
 // releases both lists, calls the script's leave function and restarts the cooldown.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
+#include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CPickableComponent.h"
@@ -11,17 +12,13 @@
 #include "game/UnkTU604.h"
 #include "types.h"
 
-struct UnkCollectList_ovb0065 {
-    struct Node {
-        u64 value;
-        Node* next;
-    };
-    char* vtable;
-    u32 count;
-    Node* head;
-    Node* tail;
-    base::IAllocator* allocator;
-    u32 flags;
+struct UnkCollectList_ovb0065Node {
+    u64 value;
+    UnkCollectList_ovb0065Node* next;
+};
+
+struct UnkCollectList_ovb0065 : base::UnkVtableList<UnkCollectList_ovb0065Node> {
+    using Node = UnkCollectList_ovb0065Node;
 
     UnkCollectList_ovb0065() {
         vtable = reinterpret_cast<char*>(g_unk_7101a32680) + 0x10;
@@ -44,6 +41,7 @@ struct UnkCollectList_ovb0065 {
         }
     }
 };
+
 
 struct UnkSpawnGroupTrigger_ovb0065;
 struct UnkSpawnGroupUpdate_ovb0065;

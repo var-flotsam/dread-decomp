@@ -529,14 +529,14 @@ address,size,name,name_source,subsystem,status
 0x710032df00,220,fn_710032df00,unknown,unknown,O
 0x710032dfdc,580,fn_710032dfdc,unknown,unknown,O
 0x710032e220,264,fn_710032e220,unknown,unknown,O
-0x710032e328,848,fn_710032e328,unknown,engine/reflection?,m
+0x710032e328,848,fn_710032e328,unknown,engine/reflection?,U
 0x710032e678,772,fn_710032e678,unknown,engine/reflection?,U
 0x710032e97c,292,fn_710032e97c,unknown,unknown,O
 0x710032eaa0,484,fn_710032eaa0,unknown,unknown,O
 0x710032ec84,332,fn_710032ec84,unknown,unknown,U
 0x710032edd0,560,fn_710032edd0,unknown,unknown,U
 0x710032f000,860,fn_710032f000,unknown,unknown,U
-0x710032f35c,368,fn_710032f35c,unknown,unknown,m
+0x710032f35c,368,fn_710032f35c,unknown,unknown,U
 0x710032f4cc,428,CAbilityShinespark_SnapDirectionToTunableAngle,inferred,unknown,O
 0x710032f678,408,fn_710032f678,unknown,game/player?,U
 0x710032f810,416,fn_710032f810,unknown,unknown,O
