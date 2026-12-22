@@ -7,6 +7,7 @@
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU110.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkPolygonHit.h"  // UnkContact2D is laid out as its UnkContactPoint
 #include "types.h"
 
 // The empty result (game/logic/collision/UnkColliderResult.h).
@@ -14,22 +15,6 @@ inline const UnkColliderResult& NoContact() {
     static UnkColliderResult s_none;
     return s_none;
 }
-
-// What the sink receives: the polygon, the edge (polygon index << 16 | edge index) and the contact.
-struct UnkPolygonHit {
-    const UnkPolygon2D* polygon;
-    u32 handle;
-    UnkContact2D point;
-    UnkPolygonHit(const UnkPolygon2D* p, u32 h, UnkContact2D c)
-        : polygon(p),
-          handle(h),
-          point{{c.point.x, c.point.y, c.point.z},
-                {c.normal_a.x, c.normal_a.y, c.normal_a.z},
-                {c.normal_b.x, c.normal_b.y, c.normal_b.z},
-                c.param,
-                c.flags} {}
-};
-static_assert(sizeof(UnkPolygonHit) == 0x38, "UnkPolygonHit layout");
 
 // The number of edges: an open polygon has none from its last vertex back to the first.
 static inline u32 EdgeCount(const UnkPolygon2D& p) {
@@ -52,7 +37,7 @@ UnkColliderResult fn_7100d65d50(UnkPolygonCollection2D* self, const UnkQueryBox*
             UnkContact2D contact = {};
             if (fn_710012bcd0(reinterpret_cast<const UnkSweep2D*>(box), &edge, &contact)) {
                 if (query)
-                    result.bits |= query->vf_0x10(UnkPolygonHit(p, base + i, contact)).bits;
+                    result.bits |= query->vf_0x10(UnkPolygonHit(p, base + i, reinterpret_cast<const UnkContactPoint&>(contact))).bits;
                 else
                     result.bits |= 3;
             }

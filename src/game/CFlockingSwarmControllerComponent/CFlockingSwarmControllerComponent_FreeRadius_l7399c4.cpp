@@ -13,10 +13,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkShape_7100d56604;
-struct UnkWorld;
-UnkFlags_d56604 fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape_7100d56604* shape, const UnkMtx34* xf, void* arg, u32 arg2);
-
 extern void* g_unk_7101a23080[];
 // The sixteen directions the rays are cast in.
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164a968[16];

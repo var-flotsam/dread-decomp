@@ -2,6 +2,7 @@
 // queries from its position, up and down by its radius plus 30. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
+#include "game/CDredhedDiveAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"

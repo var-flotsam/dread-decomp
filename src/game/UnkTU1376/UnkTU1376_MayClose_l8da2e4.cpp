@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/IsNear.h"
 #include "game/CEnemyMovement.h"
+#include "game/CNavMeshItemComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU372.h"
@@ -20,7 +21,6 @@ struct UnkContactPointA5_b61;
 template <u32 N>
 struct UnkContactBuffer;
 
-ReflectedObject* fn_71009c0e24(void* owner, u64 id);
 bool fn_71009c5ca0(ReflectedObject* item, u16 cell);
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172731778[2];

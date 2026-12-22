@@ -15,7 +15,8 @@
 
 using base::reflection::ReflectedObject;
 
-struct UnkHangMoveState_A6_b70 {
+// An UnkHangMoveState_A6_b70, with the id base::FindState looks for.
+struct UnkHangState_l56a6a8 {
     void* vtable;
     u8 pad_0x8[0x8];
     s32 id;  // 0x10
@@ -23,9 +24,9 @@ struct UnkHangMoveState_A6_b70 {
 
 struct UnkHangMove_l56a6a8 {
     u8 pad_0x0[0x2d08];
-    UnkHangMoveState_A6_b70* current;  // 0x2d08
+    UnkHangState_l56a6a8* current;  // 0x2d08
     u8 pad_0x2d10[0x2d18 - 0x2d10];
-    base::UnkCountedArray<UnkHangMoveState_A6_b70*, 15> states;  // 0x2d18
+    base::UnkCountedArray<UnkHangState_l56a6a8*, 15> states;  // 0x2d18
 };
 
 // The tunable's mode (+0x38).
@@ -96,8 +97,9 @@ s32 fn_710056a6a8(UnkEmmyAttack_l56a6a8* self, UnkActor* other, UnkHitSource_l56
         if (move && *source && (*source)->kind) {
             const u32 kind = fn_71009a60fc();
             if (kind <= 14) {
-                UnkHangMoveState_A6_b70* state = base::FindState(move->states, kind);
-                if (state && move->current == state && fn_71009ad440(state)) {
+                UnkHangState_l56a6a8* state = base::FindState(move->states, kind);
+                if (state && move->current == state &&
+                    fn_71009ad440(reinterpret_cast<UnkHangMoveState_A6_b70*>(state))) {
                     const u64 hash = (*source)->kind->hash;
                     if (hash == 0x88ab87ce686750f7 || hash == 0x3b85cb706bc00f98)
                         return 0;

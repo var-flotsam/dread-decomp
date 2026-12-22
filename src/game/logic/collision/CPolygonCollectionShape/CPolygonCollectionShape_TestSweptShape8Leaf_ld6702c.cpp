@@ -6,6 +6,7 @@
 #include "base/spatial/CPolygonCollection2D.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkPolygonHit.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -14,15 +15,6 @@ using base::math::CVector3D;
 
 struct UnkPolygon2D;
 struct UnkPolygonProbe;
-
-struct UnkContactPoint {
-    CVector3D point;
-    CVector3D normal_a;
-    CVector3D normal_b;
-    u32 field_0x24;
-    u32 flags;
-};
-static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
 
 struct UnkLeafHit_ld6702c {
     const UnkPolygon2D* polygon;

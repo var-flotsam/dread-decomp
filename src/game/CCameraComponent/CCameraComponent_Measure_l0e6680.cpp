@@ -14,11 +14,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkWorld;
-struct UnkShape_7100d56604;
-UnkFlags_d56604 fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape_7100d56604* shape,
-                              const UnkMtx34* xf, void* arg, u32 arg2);
-
 static inline UnkShapeTester_A5_b68* Tester() {
     UnkShapeTester_A5_b68* t = g_unk_71726a47a0;
     if (!t) {

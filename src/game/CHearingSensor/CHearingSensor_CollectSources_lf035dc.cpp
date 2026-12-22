@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CHearingSensor.h"
+#include "game/UnkHearingEvent_b49.h"
 #include "types.h"
 
 extern char g_unk_7101caa330[];  // the holder's base vtable
@@ -103,11 +104,6 @@ static inline void Append(base::global::CRntVector<UnkHearingEntry>& list, const
     new (&list.data[list.count]) UnkHearingEntry(value);
     ++list.count;
 }
-
-struct UnkHearingEvent_b49 {
-    UnkHearingSource** data;
-    u64 count;
-};
 
 struct UnkHearingListener_b49 {
     u8 pad_0x0[0x8];

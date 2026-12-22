@@ -1,6 +1,7 @@
 // Unit 2772 (nn::atk wrappers): sets a voice's mix volumes on its final or sub mix from a table of gains.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"
 
@@ -30,7 +31,8 @@ struct UnkAtkSystemFlag_l22faa0 {
     bool field_0x950;
 };
 
-struct UnkAtkVoice {
+// The members this function reads of an UnkAtkVoice.
+struct UnkAtkVoiceMix_l22faa0 {
     u8 pad_0x0[0x20];
     u8 voice[0xa0];                    // 0x20
     UnkAtkMixTarget_l22faa0* target;   // 0xc0
@@ -42,7 +44,8 @@ inline f32 Clamp(f32 v, f32 lo, f32 hi) {
     return __builtin_fminf(v, hi);
 }
 
-void fn_710122faa0(UnkAtkVoice* self, void* table, u32 mode) {
+void fn_710122faa0(UnkAtkVoice* base_voice, void* table, u32 mode) {
+    UnkAtkVoiceMix_l22faa0* self = reinterpret_cast<UnkAtkVoiceMix_l22faa0*>(base_voice);
     const f32* gains = static_cast<const f32*>(table);
     s32 sources = 1;
     if (static_cast<UnkAtkSystemFlag_l22faa0*>(fn_71001039f8())->field_0x950)

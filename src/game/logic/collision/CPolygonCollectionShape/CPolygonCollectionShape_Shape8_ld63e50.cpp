@@ -2,13 +2,11 @@
 // polygon of a collection; every point found goes to the query's sink. Names and layouts are
 // placeholders.
 #include "base/math/UnkSegment2D.h"
-#include "base/math/Vector3.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkLocalQuery.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkPolygonHit.h"
 #include "types.h"
-
-using base::math::Vector3;
 
 // The empty result (game/logic/collision/UnkColliderResult.h).
 inline const UnkColliderResult& NoContact() {
@@ -16,39 +14,10 @@ inline const UnkColliderResult& NoContact() {
     return s_none;
 }
 
-struct UnkContactPoint {
-    Vector3 point;
-    Vector3 normal_a;
-    Vector3 normal_b;
-    u32 field_0x24;
-    u32 flags;
-    UnkContactPoint(const UnkContactPoint& o)
-        : point(o.point), normal_a(o.normal_a), normal_b(o.normal_b), field_0x24(o.field_0x24), flags(o.flags) {}
-};
-static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
-
-// What the sink receives: the polygon, the edge (polygon index << 16 | edge index) and the point.
-struct UnkPolygonHit {
-    const UnkPolygon2D* polygon;
-    u32 handle;
-    UnkContactPoint point;
-    UnkPolygonHit(const UnkPolygon2D* p, u32 h, UnkContactPoint c) : polygon(p), handle(h), point(c) {}
-};
-static_assert(sizeof(UnkPolygonHit) == 0x38, "UnkPolygonHit layout");
-
 struct UnkShape8Geometry {
     f32 x, y;
     f32 field_0x8;
     f32 field_0xc;
-};
-
-// Up to N points, built in place.
-template <u32 N>
-struct UnkContactBuffer {
-    u32 count;
-    u8 storage[N * sizeof(UnkContactPoint)];
-    const UnkContactPoint* begin() const { return reinterpret_cast<const UnkContactPoint*>(storage); }
-    const UnkContactPoint* end() const { return begin() + count; }
 };
 
 bool fn_710012c760(const UnkShape8Geometry* a, const void* b, UnkContactBuffer<4>* out, bool flag);
@@ -72,9 +41,9 @@ UnkColliderResult fn_7100d63e50(UnkPolygonCollection2D* self, const UnkShape8Geo
          ++p, ++index) {
         for (u32 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
             UnkSegment2D edge = EdgeAt(*p, i);
-            UnkContactBuffer<2> found;
+            UnkContactStorage<2> found;
             found.count = 0;
-            if (!fn_710012c760(shape, &edge, reinterpret_cast<UnkContactBuffer<4>*>(&found), flag))
+            if (!fn_710012c760(shape, &edge, reinterpret_cast<UnkContactBuffer<4>*>(found.Out()), flag))
                 continue;
             for (const UnkContactPoint* c = found.begin(); !(result.bits & 2) && c != found.end(); ++c) {
                 if (query)

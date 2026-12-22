@@ -22,6 +22,7 @@
 #include "game/logic/collision/CShape.h"
 #include "game/malloc.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkPolygonHit.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -32,17 +33,6 @@ inline const UnkColliderResult& NoContact() {
     static UnkColliderResult s_none;
     return s_none;
 }
-
-// The contact a pair test fills (as in src/game/UnkCollisionContacts.cpp): the point, the two
-// shapes' normals and flags.
-struct UnkContactPoint {
-    CVector3D point;
-    CVector3D normal_a;
-    CVector3D normal_b;
-    u32 field_0x24;
-    u32 flags;
-};
-static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
 
 // The same contact under the names the pair tests' own sources give it (their signatures).
 struct UnkContact_710012be70 : UnkContactPoint {};
@@ -62,23 +52,6 @@ static inline UnkSegment2D EdgeAt(const UnkPolygon2D& p, u32 i) {
     const UnkPolygonVertex& start = p.vertices[i];
     return UnkSegment2D(start.pos, i == p.count - 1 ? p.vertices->pos : p.vertices[i + 1].pos);
 }
-
-// What the sink gets for a hit: the polygon, the edge's handle (the polygon's index in bits 16 to
-// 30, the edge's in the low bits) and the contact.
-struct UnkPolygonHit {
-    const UnkPolygon2D* polygon;
-    u32 handle;
-    UnkContactPoint point;
-    UnkPolygonHit(const UnkPolygon2D* p, u32 h, UnkContactPoint c)
-        : polygon(p),
-          handle(h),
-          point{{c.point.x, c.point.y, c.point.z},
-                {c.normal_a.x, c.normal_a.y, c.normal_a.z},
-                {c.normal_b.x, c.normal_b.y, c.normal_b.z},
-                c.field_0x24,
-                c.flags} {}
-};
-static_assert(sizeof(UnkPolygonHit) == 0x38, "UnkPolygonHit layout");
 
 // A tree node: its box and, at 0x10, where the walk goes on when the box misses (< 0 for a leaf,
 // which is followed by the next node).
@@ -292,14 +265,6 @@ static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
 }
 
 // The points a pair test finds, up to N, built in place.
-template <u32 N>
-struct UnkContactBuffer {
-    u32 count;
-    u8 storage[N * sizeof(UnkContactPoint)];
-    const UnkContactPoint* begin() const { return reinterpret_cast<const UnkContactPoint*>(storage); }
-    const UnkContactPoint* end() const { return begin() + count; }
-};
-
 // The edge of a handle (fn_710012436c, returned in memory), the type-8 shape's pair test against a segment
 // (fn_7100129910) and the polygon of a handle (fn_710012431c, src/game_s7/fn_710012431c.cpp).
 bool fn_7100129910(const void* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
@@ -311,13 +276,13 @@ struct UnkStruct_0x48;
 bool fn_7100d668d4(UnkLeafVisitor<UnkShape8Geometry, bool>* self, const UnkTreeNode_d636d8* node) {
     // Against one segment the test finds at most two points: the buffer has room for two only
     // (fn_7100129910's declaration in src/game/UnkCollisionContacts.cpp names a four-point one).
-    UnkContactBuffer<2> found;
+    UnkContactStorage<2> found;
     found.count = 0;
     bool hit;
     {
         const auto* polygons = static_cast<const UnkPolygonCollection2D*>(self->query->field_0x18);
         UnkSegment2D edge = fn_710012436c(polygons, LeafHandle(node));
-        hit = fn_7100129910(&edge, self->shape, reinterpret_cast<UnkContactBuffer<4>*>(&found), self->extra);
+        hit = fn_7100129910(&edge, self->shape, reinterpret_cast<UnkContactBuffer<4>*>(found.Out()), self->extra);
     }
     if (hit) {
         for (const UnkContactPoint* p = found.begin(); !(self->result.bits & 2) && p != found.end(); ++p) {
