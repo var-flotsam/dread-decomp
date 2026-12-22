@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71005c6ffc,228,drafts/game/CInfesterShootAttack/CInfesterShootAttack_SetState_l5c6ffc.cpp,operations,59.6,23,lean-nt400,original keeps string id pointer in register across the call; ours reloads it from the stack slot and the glob

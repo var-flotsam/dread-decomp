@@ -410,13 +410,14 @@ void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
 }
 
 bool fn_71003caa58(UnkAutsharpAI_b0117* self);
-void fn_71003cb250(UnkAutsharpAI_b0117* self);
+struct UnkAutsharp_l3cb250;
+void fn_71003cb250(UnkAutsharp_l3cb250* self);
 
 void fn_71003ca3e0(UnkAutsharpAI_b0117* self, f32 dt) {
     self->timer += dt;
     if (self->timer >= self->tuning->field_0x530) {
         self->timer = 0.0f;
-        fn_71003cb250(self);
+        fn_71003cb250(reinterpret_cast<UnkAutsharp_l3cb250*>(self));
         if (self->state != 4)
             self->state = 4;
         return;

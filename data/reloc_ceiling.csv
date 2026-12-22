@@ -6106,6 +6106,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100d9bffc,unresolved,7,
 0x7100da2fb0,unresolved,4,
 0x7100daa2ac,unresolved,10,"classes: inline-static-dtor 5, own-static 5; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static"
+0x7100dab040,unresolved,3,classes: own-static 3; by: var-flotsam; on: 2026-12-22; why: the function's own s_name static and its guard
 0x7100dadb30,unresolved,7,
 0x7100db2c28,unresolved,2,
 0x7100db8700,unresolved,23,
