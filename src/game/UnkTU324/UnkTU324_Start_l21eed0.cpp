@@ -5,12 +5,14 @@
 #include <string.h>
 
 #include "base/ErasedValueVector.h"
+#include "base/UnkCountedArray.h"
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU259.h"
 #include "game/UnkTU324.h"
+#include "game/UnkTU330.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
 
@@ -22,14 +24,7 @@ struct UnkMediaTrack_l21eed0 {
     u8 pad_0x8[0x98];
 };
 
-struct UnkMediaTrackTable_l21eed0 {
-    u32 count;
-    UnkMediaTrack_l21eed0 tracks[10];  // 0x4
-    u8 pad_0x644[4];
-
-    UnkMediaTrack_l21eed0* begin() { return tracks; }
-    UnkMediaTrack_l21eed0* end() { return tracks + count; }
-};
+using UnkMediaTrackTable_l21eed0 = base::UnkCountedArray<UnkMediaTrack_l21eed0, 10>;
 
 struct UnkMediaTrackList_l21eed0 {
     UnkMediaTrack_l21eed0** data;
@@ -52,8 +47,9 @@ struct UnkMediaTrackList_l21eed0 {
         }
     }
     void PushBack(UnkMediaTrack_l21eed0* track) {
+        u32 c = count;
         u32 n = capacity;
-        if (count >= capacity && step != 0)
+        if (n <= c && step != 0)
             n = (count / step + 1) * step;
         if ((s32)count >= (s32)n)
             for (;;) {
@@ -77,6 +73,7 @@ struct UnkMedia324_l21eed0 {
     s32 previous_state;  // 0x30
     u8 pad_0x34[0x54];
     UnkMediaTrackTable_l21eed0 track_table;  // 0x88
+    u8 pad_0x6cc[4];
     UnkMediaTrackList_l21eed0 by_kind[2];    // 0x6d0
     UnkMediaListener_l21eed0* listeners;     // 0x720
     u32 listener_count;                      // 0x728
@@ -95,11 +92,8 @@ struct UnkMovieTextureOwner_l21eed0 {
     base::core::CAsset* texture;  // 0x10
 };
 
-struct UnkMoviePlayer_l2250ac;
 struct UnkMedia324Worker;
 void fn_7100224d44(UnkMedia324_l21eed0* self);
-void fn_71002250ac(UnkMoviePlayer_l2250ac* self, void* tracks);
-void fn_7100066674(void* event, bool flag);
 void fn_710021f1f8(UnkMedia324Worker* worker);
 
 static inline void SetState(UnkMedia324_l21eed0* self, s32 state) {

@@ -107,7 +107,6 @@ void fn_710097170c(UnkUnit1444_ovb0177* self, const UnkUnit1444Msg_ovb0177* msg,
 
 void fn_71009738ec(UnkUnit1444_ovb0177* self);
 struct UnkUnit1444_Event;
-void fn_7100973f30(UnkUnit1444_ovb0177* self);
 
 // Tells the owner's AI about the pending state: the kind is 2 when the stored object's byte at +0x1c is
 // set, else 1 (slot 0x5a8).
@@ -162,7 +161,7 @@ void fn_7100973e28(UnkUnit1444_ovb0177* self) {
     bool ready = self->field_0x1fe;
     self->field_0x1fd = false;
     if (ready || (self->field_0x1fe = fn_7100971ee8(reinterpret_cast<UnkUnit1444_Event*>(self))))
-        fn_7100973f30(self);
+        fn_7100973f30(reinterpret_cast<UnkUnit1444_l973f30*>(self));
     if (self->field_0x201) {
         fn_71009738ec(self);
         UnkOwner_ovb0177* now = self->owner;

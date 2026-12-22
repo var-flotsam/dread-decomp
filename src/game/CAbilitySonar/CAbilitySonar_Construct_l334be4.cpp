@@ -18,16 +18,6 @@ using base::global::StringPoolEntry;
 
 struct UnkGhostAuraBase_b0040;
 
-
-// The sonar's tunable values.
-struct UnkSonarTunable_l334be4 {
-    u8 pad_0x0[0x24];
-    u32 field_0x24;
-    u8 pad_0x28[0x60 - 0x28];
-    u32 field_0x60;
-};
-extern UnkSonarTunable_l334be4 g_unk_71726b0c48;
-
 // A string id copied from a global id, its count incremented unless it is the pool's empty string.
 struct UnkSonarId_l334be4 {
     StringPoolEntry* data;
