@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CQuetzoaAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTUProperty.h"
@@ -61,8 +62,6 @@ struct UnkQuetzoaDodgeAI_A3_b76 {
     u8 pad_0x1350[0x14ae8 - 0x1260 - sizeof(CBlackboard)];
     UnkQuetzoaDodge_A3_b76 dodge;  // 0x14ae8
 };
-
-UnkQuetzoaVec_A3_b76 fn_710064b0b4(UnkQuetzoaDodgeAI_A3_b76* self, const UnkQuetzoaPos_A3_b76& pos);
 
 bool fn_710064ba50(UnkQuetzoaDodgeAI_A3_b76* self, const u32* message) {
     if (*message != 1)

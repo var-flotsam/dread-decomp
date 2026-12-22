@@ -1,205 +1,83 @@
-// The base::animation::CSkeletalAnimation unit: creates a playback of the animation resource a holder
-// points to, taken from the unit's block pool and owned by a pointer whose std::function-style deleter
-// gives it back, and sets its step from the resource's length. Names and layouts are placeholders.
+// The base::animation::CSkeletalAnimation unit: makes a playback of an animation resource, taken from the
+// unit's block pool and given back by its owner's deleter. Names and layouts are placeholders.
 #include <new>
-#include <utility>
 
-#include "base/core/CAsset.h"
+// This unit calls its own copy of libc++'s std::__throw_bad_function_call, at 0x7100014160, so it is
+// declared under that address before <functional> defines it.
+namespace std {
+inline namespace __1 {
+[[noreturn]] void __throw_bad_function_call() asm("fn_7100014160");
+}  // namespace __1
+}  // namespace std
+
+#include <functional>
+#include <memory>
+
+#include "base/UnkAssetResRef.h"
+#include "base/UnkBlockArrayPool.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/operator_new.h"
 #include "types.h"
 
-[[noreturn]] void fn_7100014160();  // throws bad_function_call
+using base::reflection::ReflectedObject;
 
-extern char g_unk_7101a19380[];
-extern char g_unk_7101a19410[];
+extern UnkBlockArrayPool g_unk_7101d4d418;
 extern f32 g_unk_7101647568;
 
-// The pool the playbacks come from: its blocks at +0x10 and how many may still be taken at +0x60.
-struct UnkPlaybackPool_l013734 {
-    u8 pad_0x0[0x10];
-    u8 blocks[0x50];  // 0x10
-    u64 free_count;   // 0x60
-};
-extern UnkPlaybackPool_l013734 g_unk_7101d4d418;
+// The playback object (base::animation::CSkeletalAnimation): a counted resource, a rate and the step the
+// resource's length gives.
+struct UnkSharedFnPointee2 {  // vtable g_unk_7101a19380
+    virtual ~UnkSharedFnPointee2();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual void vf_0x28();
+    virtual void vf_0x30();
+    virtual f32 GetLength();  // 0x38
 
-// A counted reference to a resource (count at +0x54).
-struct UnkResourceRef_l013734 {
-    base::core::CAsset* resource;
-
-    explicit UnkResourceRef_l013734(base::core::CAsset* r) : resource(r) {
-        if (resource)
-            resource->ref_count++;
-    }
-    ~UnkResourceRef_l013734() {
-        if (resource && --resource->ref_count == 0)
-            fn_710001737c(resource);
-    }
-    UnkResourceRef_l013734& operator=(const UnkResourceRef_l013734& other) {
-        if (resource != other.resource) {
-            if (other.resource)
-                other.resource->ref_count++;
-            if (resource && --resource->ref_count == 0)
-                fn_710001737c(resource);
-            resource = other.resource;
-        }
-        return *this;
-    }
+    UnkAssetResRef resource;  // 0x8
+    f32 rate = 1.0f;          // 0x10
+    f32 step = 0.0f;          // 0x14
+    u32 field_0x18 = 0;       // 0x18
 };
 
-struct UnkPlayback_l013734;
-
-struct UnkPlaybackVtable_l013734 {
-    void* slots[7];
-    f32 (*GetLength)(UnkPlayback_l013734* self);  // 0x38
-};
-
-struct UnkPlayback_l013734 {
-    const UnkPlaybackVtable_l013734* vtable;  // 0x0
-    UnkResourceRef_l013734 resource;          // 0x8
-    f32 rate;                                 // 0x10
-    f32 step;                                 // 0x14
-    u32 field_0x18;                           // 0x18
-
-    UnkPlayback_l013734()
-        : vtable(reinterpret_cast<const UnkPlaybackVtable_l013734*>(g_unk_7101a19380 + 0x10)), resource(nullptr),
-          rate(1.0f), step(0.0f), field_0x18(0) {}
-};
-
-// The callable a std::function<void(UnkPlayback*)> holds, as libc++ lays out its interface.
-struct UnkFnTarget_l013734;
-
-struct UnkFnTargetVtable_l013734 {
-    void* dtors[2];
-    void* clone;
-    void (*clone_into)(const UnkFnTarget_l013734* self, UnkFnTarget_l013734* dst);  // 0x18
-    void (*destroy)(UnkFnTarget_l013734* self);                                     // 0x20
-    void (*destroy_deallocate)(UnkFnTarget_l013734* self);                          // 0x28
-    void (*call)(UnkFnTarget_l013734* self, UnkPlayback_l013734** arg);             // 0x30
-};
-
-struct UnkFnTarget_l013734 {
-    const UnkFnTargetVtable_l013734* vtable;
-
-    explicit UnkFnTarget_l013734(char* table) : vtable(reinterpret_cast<const UnkFnTargetVtable_l013734*>(table)) {}
-};
-
-// The deleter's callable: gives a playback back to the pool it captures.
-struct UnkPoolReturn_l013734 : UnkFnTarget_l013734 {
-    UnkPlaybackPool_l013734* pool;
-
-    explicit UnkPoolReturn_l013734(UnkPlaybackPool_l013734* p) : UnkFnTarget_l013734(g_unk_7101a19410 + 0x10), pool(p) {}
-};
-
-// std::function<void(UnkPlayback*)>: a small buffer, then the target.
-struct UnkPlaybackDeleter_l013734 {
-    alignas(16) u8 buf[0x20];
-    UnkFnTarget_l013734* target;
-
-    UnkPlaybackDeleter_l013734() : target(nullptr) {}
-    explicit UnkPlaybackDeleter_l013734(UnkPlaybackPool_l013734* pool) { target = new (buf) UnkPoolReturn_l013734(pool); }
-    UnkPlaybackDeleter_l013734(UnkPlaybackDeleter_l013734&& other) { Take(other); }
-    ~UnkPlaybackDeleter_l013734() {
-        if (target == Buffer())
-            target->vtable->destroy(target);
-        else if (target)
-            target->vtable->destroy_deallocate(target);
-    }
-
-    UnkFnTarget_l013734* Buffer() { return reinterpret_cast<UnkFnTarget_l013734*>(buf); }
-
-    void Clear() {
-        UnkFnTarget_l013734* t = target;
-        target = nullptr;
-        if (t == Buffer())
-            t->vtable->destroy(t);
-        else if (t)
-            t->vtable->destroy_deallocate(t);
-    }
-
-    void Take(UnkPlaybackDeleter_l013734& other) {
-        if (!other.target) {
-            target = nullptr;
-        } else if (other.target == other.Buffer()) {
-            target = Buffer();
-            other.target->vtable->clone_into(other.target, target);
-        } else {
-            target = other.target;
-            other.target = nullptr;
-        }
-    }
-
-    UnkPlaybackDeleter_l013734& operator=(UnkPlaybackDeleter_l013734&& other) {
-        Clear();
-        Take(other);
-        return *this;
-    }
-
-    void operator()(UnkPlayback_l013734* playback) {
-        if (!target)
-            fn_7100014160();
-        target->vtable->call(target, &playback);
-    }
-};
-
-// std::unique_ptr<UnkPlayback, std::function<void(UnkPlayback*)>>.
-struct UnkPlaybackPtr_l013734 {
-    UnkPlayback_l013734* ptr;
-    UnkPlaybackDeleter_l013734 deleter;
-
-    UnkPlaybackPtr_l013734() : ptr(nullptr) {}
-    UnkPlaybackPtr_l013734(UnkPlayback_l013734* p, UnkPlaybackPool_l013734* pool) : ptr(p), deleter(pool) {}
-    UnkPlaybackPtr_l013734(UnkPlaybackPtr_l013734&& other) : ptr(other.Release()), deleter(std::move(other.deleter)) {}
-    ~UnkPlaybackPtr_l013734() { Reset(nullptr); }
-
-    void Reset(UnkPlayback_l013734* p) {
-        UnkPlayback_l013734* old = ptr;
-        ptr = p;
-        if (old)
-            deleter(old);
-    }
-    UnkPlayback_l013734* Release() {
-        UnkPlayback_l013734* p = ptr;
-        ptr = nullptr;
-        return p;
-    }
-    UnkPlaybackPtr_l013734& operator=(UnkPlaybackPtr_l013734&& other) {
-        Reset(other.Release());
-        deleter = std::move(other.deleter);
-        return *this;
-    }
-};
-
-struct UnkResourceHolder_l013734 {
-    base::reflection::ReflectedObject* resource;
-};
-
-static inline base::core::CAsset* AsAnimationResource(base::reflection::ReflectedObject* object) {
-    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710000430c()))
-        return reinterpret_cast<base::core::CAsset*>(object);
-    return nullptr;
-}
+using UnkMadeUnique_lc965a0 = std::unique_ptr<UnkSharedFnPointee2, std::function<void(UnkSharedFnPointee2*)>>;
 
 // Takes a playback from the pool (while it allows), owned by a pointer that gives it back.
-static inline UnkPlaybackPtr_l013734 NewPlayback() {
-    UnkPlaybackPool_l013734* pool = &g_unk_7101d4d418;
-    void* mem = nullptr;
-    if (pool->free_count != 0) {
-        pool->free_count--;
-        mem = BlockFreeList_Pop(reinterpret_cast<UnkVoicePool_b56*>(pool->blocks));
+inline UnkMadeUnique_lc965a0 NewPlayback(UnkBlockArrayPool* pool) {
+    void* memory = nullptr;
+    if (pool->count != 0) {
+        --pool->count;
+        memory = BlockFreeList_Pop(reinterpret_cast<UnkVoicePool_b56*>(&pool->list));
     }
-    return UnkPlaybackPtr_l013734(new (mem) UnkPlayback_l013734(), pool);
+    return UnkMadeUnique_lc965a0(new (memory) UnkSharedFnPointee2, [pool](UnkSharedFnPointee2* playback) {
+        playback->~UnkSharedFnPointee2();
+        BlockFreeList_Push(reinterpret_cast<UnkVoicePool_b56*>(&pool->list),
+                           reinterpret_cast<UnkSoundVoice2_b56*>(playback));
+        ++pool->count;
+    });
 }
 
-UnkPlaybackPtr_l013734 fn_7100013734(const UnkResourceHolder_l013734* holder) {
-    UnkPlaybackPtr_l013734 playback;
-    if (holder->resource) {
-        playback = NewPlayback();
-        playback.ptr->resource = UnkResourceRef_l013734(AsAnimationResource(holder->resource));
-        UnkPlayback_l013734* p = playback.ptr;
-        f32 length = p->vtable->GetLength(p);
-        playback.ptr->step = length / (g_unk_7101647568 * p->rate);
+// A counted reference to the resource when it is an animation, else an empty one.
+static inline UnkAssetResRef AsAnimation(base::core::CAsset* resource) {
+    UnkAssetResRef ref;
+    if (resource && fn_710009d50c(reinterpret_cast<ReflectedObject*>(resource)->refl_GetDynamicClass(),
+                                  fn_710000430c())) {
+        ++resource->ref_count;
+        ref.ptr = resource;
+    }
+    return ref;
+}
+
+UnkMadeUnique_lc965a0 fn_7100013734(UnkAssetResRef asset) {
+    UnkMadeUnique_lc965a0 playback;
+    if (asset.ptr) {
+        playback = NewPlayback(&g_unk_7101d4d418);
+        playback->resource = AsAnimation(asset.ptr);
+        UnkSharedFnPointee2* created = playback.get();
+        playback->step = created->GetLength() / (g_unk_7101647568 * created->rate);
     }
     return playback;
 }

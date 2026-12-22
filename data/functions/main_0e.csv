@@ -2531,12 +2531,12 @@ address,size,name,name_source,subsystem,status
 0x7100e9d6f8,260,fn_7100e9d6f8,unknown,unknown,m
 0x7100e9d7fc,1040,fn_7100e9d7fc,unknown,unknown,U
 0x7100e9dc0c,960,fn_7100e9dc0c,unknown,unknown,U
-0x7100e9dfcc,408,fn_7100e9dfcc,unknown,unknown,U
+0x7100e9dfcc,408,fn_7100e9dfcc,unknown,unknown,O
 0x7100e9e164,8812,fn_7100e9e164,unknown,unknown,U
 0x7100ea03d0,1488,fn_7100ea03d0,unknown,engine/reflection?,U
 0x7100ea09a0,1872,fn_7100ea09a0,unknown,engine/reflection?,U
 0x7100ea10f0,2724,fn_7100ea10f0,unknown,engine/reflection?,U
-0x7100ea1b94,484,fn_7100ea1b94,unknown,unknown,U
+0x7100ea1b94,484,fn_7100ea1b94,unknown,unknown,O
 0x7100ea1d78,7212,fn_7100ea1d78,unknown,unknown,U
 0x7100ea39a4,1496,fn_7100ea39a4,unknown,unknown,U
 0x7100ea3f7c,312,fn_7100ea3f7c,unknown,engine/reflection?,O
@@ -3346,7 +3346,7 @@ address,size,name,name_source,subsystem,status
 0x7100ece124,1328,fn_7100ece124,unknown,unknown,U
 0x7100ece654,424,fn_7100ece654,unknown,unknown,U
 0x7100ece7fc,1016,fn_7100ece7fc,unknown,unknown,U
-0x7100ecebf4,604,fn_7100ecebf4,unknown,unknown,U
+0x7100ecebf4,604,fn_7100ecebf4,unknown,unknown,O
 0x7100ecee50,924,fn_7100ecee50,unknown,unknown,O
 0x7100ecf1ec,488,fn_7100ecf1ec,unknown,unknown,m
 0x7100ecf3d4,124,fn_7100ecf3d4,unknown,unknown,O

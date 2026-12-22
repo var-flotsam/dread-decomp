@@ -5,6 +5,8 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2523.h"
+#include "game/UnkTU308.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"
 #include "game/UnkVec3Bits.h"
@@ -13,9 +15,7 @@
 #include <math.h>
 
 struct UnkBossOwner_b49;
-bool fn_7100d7b184(UnkBossOwner_b49* owner);
 struct UnkScaledRecord;
-void fn_710021688c(f32 scale, UnkScaledRecord* self, const u32* vec);
 struct UnkFrustumView;
 struct UnkBoundSphere;
 // The original passes a third argument (null) that the definition in base/spatial/UnkFrustumCull.cpp lacks.

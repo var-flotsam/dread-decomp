@@ -7,6 +7,7 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU118.h"
 #include "game/UnkTU2550.h"
 #include "types.h"
 
@@ -17,7 +18,6 @@ struct UnkOwner118;
 void fn_7100141aac(UnkTaggedWidgetObject* self, UnkWidgetArg* arg);
 char* fn_71001f4260(char* p0);
 bool fn_7100141b64(UnkOwner118* self, const base::global::CFilePathStrId* path);
-void fn_7100141b04(UnkTaggedObject* self);
 
 // The object: the scene node's header, then the widget's node.
 struct UnkWidgetObject_ldde5d0 : UnkSceneNode {

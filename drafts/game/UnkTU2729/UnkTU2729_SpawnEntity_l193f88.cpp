@@ -13,6 +13,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSubAreaGuiCache.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU341.h"
@@ -38,11 +39,8 @@ bool fn_71000edda0(const base::global::CRntFile* source, const UnkTypedObject* o
 extern UnkParseCallbacks g_unk_7172a0ba80 __attribute__((visibility("hidden")));
 bool fn_710119daa0(UnkObjectSet* self, UnkSetObject* const* object);
 void* fn_710119db5c(UnkSubAreaGuiCache* cache, const base::UnkStrIdMember* id);
-void* fn_7100dea8d0(UnkGameManager* manager, const char* name, void* char_class, bool flag);
 void fn_7100dea774(UnkGameManager* manager, void* object);
 void fn_71002337c4(void* entity, bool value);
-void fn_71002324f0(void* entity);
-void fn_71002325f8(void* entity);
 
 struct UnkEntityComponentSlot {
     u8 pad_0x0[0x10];

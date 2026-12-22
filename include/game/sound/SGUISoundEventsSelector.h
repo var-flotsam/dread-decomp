@@ -29,6 +29,8 @@ extern unk_static_init::UnkEnumType g_unk_71729f01d0;
 extern unk_static_init::UnkEnumType g_unk_71729f01e8;  // The "OnDeleteGame" sound event.
 extern unk_static_init::UnkEnumType g_unk_71729f01f0;  // A profile button's sound event: an empty slot.
 extern unk_static_init::UnkEnumType g_unk_71729f01f8;  // A profile button's sound event: a used slot.
+extern unk_static_init::UnkEnumType g_unk_71729f0200;  // The map menu's zoom sound event.
+extern unk_static_init::UnkEnumType g_unk_71729f0208;  // The map menu's scroll sound event.
 extern unk_static_init::UnkEnumType g_unk_71729f0228;
 extern unk_static_init::UnkEnumType g_unk_71729f0278;
 extern unk_static_init::UnkEnumType g_unk_71729f0248;  // The global map's open sound event.

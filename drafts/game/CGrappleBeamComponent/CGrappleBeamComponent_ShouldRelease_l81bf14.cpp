@@ -1,37 +1,32 @@
-// CGrappleBeamComponent's unit: decides from a contact whether the grapple should give way: the other
-// actor must lie on the far side along the beam's axis, and the motion must push across it.
-// Names and layouts are placeholders.
+// CGrappleBeamComponent's unit: decides from a contact whether the grapple should give way to the
+// other actor, from the geometry across the beam's axis. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkGrappleTransform_l81bf14 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
+struct UnkGrappleActor_l81bf14 {
+    u8 pad_0x0[0x38];
+    f32 placement[16];  // 0x38
 };
 
-struct UnkGrappleActor_l81bf14 {
+struct UnkGrappleEntity_l81bf14 {
     u8 pad_0x0[0x30];
-    UnkGrappleTransform_l81bf14* transform;  // 0x30
+    UnkGrappleActor_l81bf14* actor;  // 0x30
 };
 
 struct UnkGrappleMovement_l81bf14 {
     u8 pad_0x0[0x9ec];
-    f32 vel_x;  // 0x9ec
-    f32 vel_y;  // 0x9f0
+    CVector2D velocity;  // 0x9ec
 };
 
 struct UnkGrappleTarget_l81bf14 {
     u8 pad_0x0[0x10c];
-    CVector3D dir;  // 0x10c
+    CVector3D direction;  // 0x10c
 };
 
 struct UnkGrappleComponents_l81bf14 {
@@ -48,7 +43,7 @@ struct UnkGrappleOwner_l81bf14 {
 
 struct UnkGrappleBeam_l81bf14 {
     u8 pad_0x0[0x30];
-    UnkGrappleTransform_l81bf14* transform;  // 0x30
+    UnkGrappleActor_l81bf14* actor;  // 0x30
     u8 pad_0x38[0x8];
     CVector3D axis;  // 0x40
     u8 pad_0x4c[0x4e4];
@@ -64,11 +59,18 @@ struct UnkGrappleContact_l81bf14 {
 
 struct UnkGrappleMessage_l81bf14 {
     u32 kind;                         // 0x0
-    UnkGrappleActor_l81bf14* other;  // 0x8
+    UnkGrappleEntity_l81bf14* other;  // 0x8
 };
 
-static inline CVector3D Translation(const UnkGrappleTransform_l81bf14* t) {
-    return CVector3D{t->x, t->y, t->z};
+inline CVector3D Position(const UnkGrappleActor_l81bf14* actor) {
+    return CVector3D{actor->placement[3], actor->placement[7], actor->placement[11]};
+}
+
+inline CVector2D Velocity(const UnkGrappleMovement_l81bf14* movement) {
+    if (movement != nullptr) {
+        return movement->velocity;
+    }
+    return CVector2D{0.0f, 0.0f};
 }
 
 bool fn_710081bf14(UnkGrappleBeam_l81bf14* self, const UnkGrappleContact_l81bf14* contact,
@@ -87,56 +89,50 @@ bool fn_710081bf14(UnkGrappleBeam_l81bf14* self, const UnkGrappleContact_l81bf14
 
     CVector2D self_pos;
     {
-        CVector3D pos = Translation(self->transform);
-        fn_710007b430(&self_pos, &pos);
+        const CVector3D position = Position(self->actor);
+        fn_710007b430(&self_pos, &position);
     }
     CVector2D other_pos;
     {
-        CVector3D pos = Translation(msg->other->transform);
-        fn_710007b430(&other_pos, &pos);
+        const CVector3D position = Position(msg->other->actor);
+        fn_710007b430(&other_pos, &position);
     }
-    f32 dx = other_pos.x - self_pos.x;
+    const CVector2D delta = base::math::operator-(other_pos, self_pos);
     {
         CVector2D point;
         fn_710007b430(&point, &contact->point);
-        if (!(dx * (point.x - self_pos.x) >= 0.0f)) {
+        if (!(delta.x * (point.x - self_pos.x) >= 0.0f)) {
             return false;
         }
     }
 
-    UnkGrappleTarget_l81bf14* target = self->owner->components->target;
+    const UnkGrappleTarget_l81bf14* target = self->owner->components->target;
     if (target == nullptr) {
         return false;
     }
-    CVector2D dir;
-    fn_710007b430(&dir, &target->dir);
-    if (!(dir.x * dir.x + dir.y * dir.y > 1.1920929e-7f)) {
+    CVector2D direction;
+    fn_710007b430(&direction, &target->direction);
+    if (!(base::math::LengthSq(direction) > 1.1920929e-7f)) {
         return false;
     }
 
-    f32 dy = other_pos.y - self_pos.y;
-    f32 perp_x = -axis.y;
-    f32 perp_y = axis.x;
-    UnkGrappleMovement_l81bf14* movement = self->owner->components->movement;
-    f32 vel_x = 0.0f;
-    f32 vel_y = 0.0f;
-    if (movement != nullptr) {
-        vel_x = movement->vel_x;
-        vel_y = movement->vel_y;
+    const CVector2D side{-axis.y, axis.x};
+    const CVector2D velocity = Velocity(self->owner->components->movement);
+
+    CVector2D heading = delta;
+    const f32 length = base::math::Length(heading);
+    if (length != 0.0f) {
+        const f32 scale = 1.0f / length;
+        heading.x *= scale;
+        heading.y *= scale;
     }
 
-    f32 len = sqrtf(dx * dx + dy * dy);
-    f32 nx = dx;
-    if (len != 0.0f) {
-        nx = dx * (1.0f / len);
-    }
+    const f32 offset = base::math::Dot(delta, side);
+    const f32 direction_across = base::math::Dot(direction, side);
+    const f32 velocity_across = base::math::Dot(velocity, side);
 
-    f32 side = dx * perp_x + dy * perp_y;
-    f32 dir_side = dir.x * perp_x + perp_y * dir.y;
-    f32 vel_side = vel_x * perp_x + perp_y * vel_y;
-
-    bool pushing = (side * dir_side > 0.0f) & (fabsf(dir_side) >= 10.0f);
-    bool moving = side * vel_side > 0.0f;
-    bool toward = vel_x * nx > 0.0f;
-    return moving | pushing | toward;
+    const bool pushed = (offset * direction_across > 0.0f) & (fabsf(direction_across) >= 10.0f);
+    const bool moving = offset * velocity_across > 0.0f;
+    const bool closing = velocity.x * heading.x > 0.0f;
+    return closing | moving | pushed;
 }

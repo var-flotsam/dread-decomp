@@ -16,7 +16,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 
 extern base::global::StrIdBase g_unk_71727c4668;
-extern CStrId g_unk_71727c81e0;
 extern CStrId g_unk_71727c83d0;
 
 struct UnkMinimapHiddenView_e9c43c {

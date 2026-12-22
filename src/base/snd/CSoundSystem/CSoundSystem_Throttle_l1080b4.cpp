@@ -12,11 +12,6 @@
 
 using base::snd::SoundHandle;
 
-// The sound a handle is on, null once it is gone.
-inline UnkSound* SoundHandle::Get() const {
-    return ref && ref->serial == serial && serial != -1 ? ref->object : nullptr;
-}
-
 struct UnkFrameTimer_l1080b4 {
     u8 pad_0x0[0x2c];
     f32 time;  // 0x2c

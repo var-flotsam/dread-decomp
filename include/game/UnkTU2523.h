@@ -10,6 +10,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
+struct UnkBossOwner_b49;
 struct UnkEntityCollided;
 struct UnkEntry_b43a3;
 struct UnkSpawnedActor_ovb0065;
@@ -57,3 +58,4 @@ extern void* g_unk_7101aa8e80[];
 base::math::Vector3 fn_7100d7c7a0(const UnkEntityCollided* self);
 void* fn_7100d7c214(char* self);
 base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
+bool fn_7100d7b184(UnkBossOwner_b49* owner);

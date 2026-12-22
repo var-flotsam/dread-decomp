@@ -1394,7 +1394,7 @@ address,size,name,name_source,subsystem,status
 0x7100b34230,244,GUI::CMainMenu::refl_GetClass,reflection,gui,O
 0x7100b34324,4,GUI::CMainMenu::refl_AddFields,reflection,gui,O
 0x7100b34328,352,GUI::CMainMenu::refl_InitClass,reflection,gui,O
-0x7100b34488,632,fn_7100b34488,unknown,gui?,U
+0x7100b34488,632,fn_7100b34488,unknown,gui?,m
 0x7100b34700,400,fn_7100b34700,unknown,gui?,O
 0x7100b34890,20,fn_7100b34890,unknown,gui?,O
 0x7100b348a4,36,fn_7100b348a4,unknown,gui?,O
@@ -1489,7 +1489,7 @@ address,size,name,name_source,subsystem,status
 0x7100b40574,276,fn_7100b40574,unknown,engine/reflection?,O
 0x7100b40688,180,fn_7100b40688,unknown,gui?,O
 0x7100b4073c,4,fn_7100b4073c,unknown,unknown,O
-0x7100b40740,1472,fn_7100b40740,unknown,unknown,U
+0x7100b40740,1472,fn_7100b40740,unknown,unknown,O
 0x7100b40d00,556,fn_7100b40d00,unknown,unknown,O
 0x7100b40f2c,1468,fn_7100b40f2c,unknown,unknown,U
 0x7100b414e8,16,fn_7100b414e8,unknown,unknown,O
@@ -3010,7 +3010,7 @@ address,size,name,name_source,subsystem,status
 0x7100b91ee8,760,fn_7100b91ee8,unknown,unknown,U
 0x7100b921e0,2396,fn_7100b921e0,unknown,gui?,m
 0x7100b92b3c,124,fn_7100b92b3c,unknown,unknown,O
-0x7100b92bb8,648,fn_7100b92bb8,unknown,unknown,U
+0x7100b92bb8,648,fn_7100b92bb8,unknown,unknown,m
 0x7100b92e40,52,fn_7100b92e40,unknown,unknown,O
 0x7100b92e74,40,fn_7100b92e74,unknown,unknown,O
 0x7100b92e9c,3796,fn_7100b92e9c,unknown,gui?,U

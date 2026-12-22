@@ -37,7 +37,7 @@ address,size,name,name_source,subsystem,status
 0x7100f03390,244,CHearingSensor::refl_GetClass,reflection,game,O
 0x7100f03484,4,CHearingSensor::refl_AddFields,reflection,game,O
 0x7100f03488,340,CHearingSensor::refl_InitClass,reflection,game,O
-0x7100f035dc,572,fn_7100f035dc,unknown,game?,U
+0x7100f035dc,572,fn_7100f035dc,unknown,game?,O
 0x7100f03818,56,fn_7100f03818,unknown,game?,O
 0x7100f03850,100,fn_7100f03850,unknown,game?,O
 0x7100f038b4,8,fn_7100f038b4,unknown,game?,O
@@ -3642,7 +3642,7 @@ address,size,name,name_source,subsystem,status
 0x7100f89374,220,base::reflection::refl_GetType<CEnvironmentMusicPresets const*>,reflection,engine/reflection,O
 0x7100f89450,552,fn_7100f89450,unknown,game?,O
 0x7100f89678,416,fn_7100f89678,unknown,game?,O
-0x7100f89818,400,fn_7100f89818,unknown,game?,U
+0x7100f89818,400,fn_7100f89818,unknown,game?,O
 0x7100f899a8,700,fn_7100f899a8,unknown,game?,O
 0x7100f89c64,480,fn_7100f89c64,unknown,game?,O
 0x7100f89e44,404,fn_7100f89e44,unknown,game?,O

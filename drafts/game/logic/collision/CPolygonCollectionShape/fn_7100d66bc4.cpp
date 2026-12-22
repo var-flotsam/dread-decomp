@@ -4,6 +4,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU109.h"
+#include "game/malloc.h"
 #include "types.h"
 
 struct UnkPoint3 {
@@ -66,8 +67,6 @@ struct UnkContactBuffer {
     UnkContactPoint points[N];
 };
 
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
 UnkSegment2D fn_710012436c(const UnkPolygonCollection2D* polygons, u32 handle);
 
 static inline u32 LeafHandle(const UnkTreeNode* node) {

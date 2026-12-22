@@ -12,12 +12,6 @@ struct UnkSoundList_lfcd710 {
     u32 count;
 };
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && ref->serial == serial && serial != -1)
-        return ref->object;
-    return nullptr;
-}
-
 void fn_7100fcd710(void* list) {
     UnkSoundList_lfcd710* self = static_cast<UnkSoundList_lfcd710*>(list);
     if (self->count != 0) {

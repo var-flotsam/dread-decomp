@@ -9,6 +9,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
 #include "game/UnkContact2D.h"
+#include "game/malloc.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
 
@@ -26,8 +27,6 @@ struct UnkUnit443Self;
 struct UnkContact_710012be70;
 
 UnkUnit443Vec3 CAISmartObjectComponent_GetUseOffsetPosition(const UnkUnit443Self* self);
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
 
 // A point of the path: polymorphic, 0x20 bytes, destroyed in place.
 struct UnkPathPoint_l3c4b58 {

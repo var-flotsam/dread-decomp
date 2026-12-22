@@ -11,14 +11,13 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIAttackComponent.h"
 #include "game/CAIManager/CTunableAIManager.h"
+#include "game/CChozoWarriorAIComponent.h"
 #include "game/CChozoWarriorXAIComponent.h"
 #include "game/UnkManager_71726af468.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-struct UnkWarriorXAI_ovb0092;
-void fn_71004990ac(UnkWarriorXAI_ovb0092* self);
 struct UnkSelf_710048ecbc;
 struct UnkCommanderPlayer_b67a2;
 
@@ -59,8 +58,8 @@ struct UnkWarriorXAI_ovb0092 {
 };
 static_assert(__builtin_offsetof(UnkWarriorXAI_ovb0092, entry) == 0x14dd0, "layout");
 
-void fn_710048f3c4(UnkWarriorXAI_ovb0092* self) {
-    fn_71004990ac(self);
+void fn_710048f3c4(UnkWarriorXAI_ovb0092* self, f32 dt) {
+    fn_71004990ac(reinterpret_cast<UnkChozoWarriorAI_l4990ac*>(self), dt);
     if (fn_7100da9260(Manager_ovb0092()) != 0.0f) {
         UnkWarriorXPlayer_ovb0092* player = self->owner->player;
         bool grabbing = false;

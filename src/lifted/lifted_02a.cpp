@@ -237,11 +237,6 @@ char* fn_71002a7880(char* p0) {
     return ((char* (*)(char*))(r22_1))(r20_0);
 }
 
-namespace noret { [[noreturn]] void fn_7101238e20(); }
-void fn_71002a7bf0() {
-    noret::fn_7101238e20();
-}
-
 void fn_71002a7d4c() {
     return;
 }

@@ -22,12 +22,6 @@
 
 using base::global::CStrId;
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && ref->serial == serial && serial != -1)
-        return ref->object;
-    return nullptr;
-}
-
 // The timeline ids of the shot, reached through the GOT.
 extern const u64 g_unk_710164acb0;
 extern const u64 g_unk_710164acb8;

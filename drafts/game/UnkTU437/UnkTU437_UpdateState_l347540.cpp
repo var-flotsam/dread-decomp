@@ -2,6 +2,7 @@
 // state machine there; a move to state 3 is followed by a forced second pick that also resets the gun.
 // Names and layouts are placeholders.
 #include "base/RefCounted.h"
+#include "game/CGunComponent.h"
 #include "game/UnkStateMachineFind.h"
 #include "types.h"
 
@@ -90,7 +91,6 @@ struct UnkAim_l347540 {
 static_assert(__builtin_offsetof(UnkAim_l347540, field_0x680) == 0x680, "layout");
 
 s32 fn_7100345820(UnkAim_l347540* self, s32 current, bool forced);
-void fn_710083ec2c(void* gun);
 
 bool fn_7100347540(UnkAim_l347540* self) {
     bool changed = false;

@@ -35,7 +35,6 @@ struct UnkBossOwner_b49;
 struct UnkBreakableTile;
 struct UnkTileGroupC;
 
-bool fn_7100d7b184(UnkBossOwner_b49* owner);
 void fn_7100c9fe00(UnkBreakableTile* self, s32 kind, s32 mode, bool flag, bool force);
 void fn_7100ca35ec(UnkTileGroupC* self, u32 from, u32 kind, s32 a, s32 b);
 

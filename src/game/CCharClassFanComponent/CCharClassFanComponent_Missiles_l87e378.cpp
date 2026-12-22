@@ -15,9 +15,6 @@ using base::reflection::ReflectedObject;
 // As src/game/CCharClassFanComponent/CFanComponent_Update_A4_b74.cpp declares it.
 struct UnkFan_A4_b74;
 
-// As src/lifted/lifted_0ab.cpp defines it.
-char* fn_7100aba0a8();
-
 struct UnkFanArea_l87e378 {
     virtual void vf_0x0();
     virtual void vf_0x8();

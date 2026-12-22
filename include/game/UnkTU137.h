@@ -6,5 +6,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkTaggedObject;
 struct UnkModelInstance;
 void fn_7100147c4c(UnkModelInstance* self, const base::global::CStrId* name);
+void fn_7100147ca4(UnkTaggedObject* self);

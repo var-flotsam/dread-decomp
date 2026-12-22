@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
+#include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -12,7 +13,6 @@ using base::reflection::CClass;
 struct UnkLineOfFire_l477e48;
 
 // Checks the line of fire towards `pos` (fn_7100464be8).
-bool fn_7100464be8(UnkLineOfFire_l477e48* self, const base::math::Vector3* pos, void* ignore, u32 flags);
 
 struct UnkSoldierAI_l477e48 {
     virtual const CClass* vf_0x0();

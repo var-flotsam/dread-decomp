@@ -102,5 +102,5 @@ void fn_7100b6d26c(UnkSamusMenuComposition_b0101* self) {
     map->buckets.Free();
     self->field_0x238.Reset();
     self->field_0x230.Reset();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

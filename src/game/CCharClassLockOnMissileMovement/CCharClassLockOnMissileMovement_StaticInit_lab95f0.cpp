@@ -4,6 +4,7 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CCharClassLockOnMissileMovement.h"
 
 using namespace unk_static_init;
 
@@ -33,7 +34,6 @@ struct UnkLockOnMissileTunable : UnkTunable {
     u32 field_0x2c;
 };
 static_assert(__builtin_offsetof(UnkLockOnMissileTunable, field_0x2c) == 0x2c, "layout");
-extern UnkTunable g_unk_7172754868;
 extern void* g_unk_7101a95e50[];
 
 extern UnkEnumType g_unk_71727548d8;

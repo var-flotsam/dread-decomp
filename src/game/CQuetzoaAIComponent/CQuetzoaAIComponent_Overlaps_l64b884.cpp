@@ -6,6 +6,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -14,7 +15,6 @@
 #include "types.h"
 
 struct UnkQuetzoaPart_l64b884;
-UnkTree* fn_710110c498(UnkQuetzoaPart_l64b884* part);
 
 struct UnkHitObj_l64b884 {
     virtual void vf_0x0();

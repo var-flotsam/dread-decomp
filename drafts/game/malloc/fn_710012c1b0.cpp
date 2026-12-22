@@ -2,6 +2,7 @@
 // parallel ones overlap along the part of each that lies on the other. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -14,8 +15,6 @@ f32 fn_7100126238(UnkCachedSegment2D* self);
 UnkVec2Result fn_7100126298(const UnkSegment2D* seg);
 
 struct UnkContact_710012be70;
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
 
 struct UnkMeetContact {
     CVector3D point;

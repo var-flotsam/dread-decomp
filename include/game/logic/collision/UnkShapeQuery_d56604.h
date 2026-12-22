@@ -33,3 +33,16 @@ struct UnkMtx34 {
     f32 m[12];
     Vec3_d56604 GetTranslation() const { return Vec3_d56604{m[3], m[7], m[11]}; }
 };
+
+struct UnkWorld;
+struct UnkShape_7100d56604;
+struct UnkShape10;
+struct UnkQueryBox;
+struct UnkLocalQuery;
+struct UnkColliderResult;
+
+// The dispatch by the shape's type (src/game_hi/fn_7100d56604.cpp).
+UnkFlags_d56604 fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape_7100d56604* shape,
+                              const UnkMtx34* xf, void* arg, u32 arg2);
+// The polygon collection shape's query (src/game/logic/collision/CPolygonCollectionShape.cpp).
+UnkColliderResult fn_7100d65b70(UnkShape10* self, const UnkQueryBox* box, UnkLocalQuery* query);

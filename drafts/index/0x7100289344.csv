@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100289344,420,drafts/game/UnkTU365/fn_7100289344.cpp,control flow,13.3,89,lean-o1,prev-edge index: original keeps i==0 branch recomputing edge count; ours folds it; edge-count cset order
+0x7100289344,420,drafts/game/UnkTU365/UnkTU365_TurnsOneWay_l289344.cpp,control flow,55.2,44,anyu1222l,PrevEdge's i==0 test: orig keeps cbz x20 inside the prev path (8 branches vs 7); computing prevIndex before th

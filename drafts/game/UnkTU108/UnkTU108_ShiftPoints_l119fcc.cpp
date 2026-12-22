@@ -1,87 +1,56 @@
-// Unit 108: moves every point of a polygon by an offset, passing each through an optional mapping
-// function first, then marks the polygon dirty. The mapping function is held the way a std::function
-// holds it (a small buffer, a pointer to the callable that is the buffer when it fits). Names and
-// layouts are placeholders.
-#include <new>
+// Unit 108: moves every point of a polygon by an offset, passing each through a mapping function when
+// a filter is given, then marks the polygon dirty. Names and layouts are placeholders.
+#include <functional>
 
+#include "base/math/CVector.h"
+#include "base/math/UnkSegment2D.h"
 #include "game/UnkTU55.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-extern char g_unk_7101a1bdc0[] __attribute__((visibility("hidden")));
+using base::math::CVector2D;
 
-struct UnkVec2_108 {
-    f32 x;
-    f32 y;
-};
+struct UnkPolygon2D_A1b71;
 
-struct UnkPoint108 {
+struct UnkPoint_l119fcc {
     f32 x, y, z;
 };
 
-// The callable's interface: the slots of a std::function's callable base.
-struct UnkCallableBase108 {
-    virtual void vf_0x0() = 0;
-    virtual void vf_0x8() = 0;
-    virtual void vf_0x10() = 0;
-    virtual void vf_0x18() = 0;
-    virtual void DestroyInPlace() = 0;
-    virtual void DestroyAndFree() = 0;
-    virtual base::math::Vector3 Call(const base::math::Vector3& v) = 0;
-};
-
-struct UnkPointMapper108 {
-    u8 pad_0x0[0x20];
-    UnkCallableBase108* callable;  // 0x20
-};
-
-// What the mapper's lambda holds: the mapper itself.
-struct UnkMapperCallable108 {
-    char* vtable;
-    UnkPointMapper108* mapper;
-    explicit UnkMapperCallable108(UnkPointMapper108* m) : vtable(g_unk_7101a1bdc0), mapper(m) {}
-};
-
-struct UnkMapFunction108 {
-    alignas(8) u8 buffer[0x20];
-    UnkCallableBase108* callable;  // 0x20
-
-    explicit UnkMapFunction108(UnkPointMapper108* mapper) {
-        if (mapper->callable) {
-            new (buffer) UnkMapperCallable108(mapper);
-            callable = reinterpret_cast<UnkCallableBase108*>(buffer);
-        } else {
-            callable = nullptr;
-        }
-    }
-
-    ~UnkMapFunction108() {
-        if (reinterpret_cast<void*>(callable) == buffer)
-            callable->DestroyInPlace();
-        else if (callable)
-            callable->DestroyAndFree();
-    }
-};
-
-struct UnkPolyPoints108 {
-    UnkPoint108* data;
+struct UnkPoints_l119fcc {
+    UnkPoint_l119fcc* data;
     u32 count;  // 0x8
     u8 pad_0xc[0x1c];
     f32 field_0x28;
     u8 pad_0x2c;
-    u8 dirty;  // 0x2d
+    bool dirty;  // 0x2d
 };
 
-void fn_7100119fcc(UnkPolyPoints108* poly, const UnkVec2_108* offset, UnkPointMapper108* mapper) {
-    f32 dx = offset->x;
-    f32 dy = offset->y;
-    UnkMapFunction108 map(mapper);
-    for (UnkPoint108* p = poly->data; p < poly->data + poly->count; ++p) {
-        base::math::Vector3 v(p->x + dx, p->y + dy, 0.0f);
-        if (map.callable)
-            v = map.callable->Call(v);
+// The mapping step built from the filter; its call is a function of its own.
+struct UnkFilterMap_l119fcc {
+    const std::function<bool(const CVector2D&)>& filter;
+    base::math::Vector3 operator()(const base::math::Vector3& v) const;
+};
+
+using UnkMap_l119fcc = std::function<base::math::Vector3(const base::math::Vector3&)>;
+
+inline void ShiftPoints(UnkPoints_l119fcc* self, const UnkVec2Result& offset,
+                        const UnkMap_l119fcc& map) {
+    for (UnkPoint_l119fcc* p = self->data; p < self->data + self->count; ++p) {
+        base::math::Vector3 v(p->x + offset.x, p->y + offset.y, 0.0f);
+        if (map)
+            v = map(v);
         fn_710007b444(p, reinterpret_cast<const UnkVec3*>(&v));
     }
-    poly->field_0x28 = poly->field_0x28 + 0.0f;
-    poly->dirty = 1;
+    self->field_0x28 = self->field_0x28 + 0.0f;
+    self->dirty = true;
+}
+
+void fn_7100119fcc(UnkPolygon2D_A1b71* polygon, const CVector2D* point,
+                   const std::function<bool(const CVector2D&)>& filter) {
+    UnkPoints_l119fcc* self = reinterpret_cast<UnkPoints_l119fcc*>(polygon);
+    const UnkVec2Result offset(reinterpret_cast<const UnkVec2Result&>(*point));
+    if (filter)
+        ShiftPoints(self, offset, UnkFilterMap_l119fcc{filter});
+    else
+        ShiftPoints(self, offset, UnkMap_l119fcc());
 }

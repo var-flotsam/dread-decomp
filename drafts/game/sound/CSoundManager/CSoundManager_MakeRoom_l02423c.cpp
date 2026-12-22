@@ -14,9 +14,10 @@
 using base::global::CRntVector;
 using base::snd::SoundHandle;
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && serial != -1 && ref->serial == serial)
-        return ref->object;
+// The handle's sound, testing the empty count before the slot's: not the order SoundHandle::Get() has.
+static inline UnkSound* SoundOf_l02423c(const SoundHandle& handle) {
+    if (handle.ref && handle.serial != -1 && handle.ref->serial == handle.serial)
+        return handle.ref->object;
     return nullptr;
 }
 
@@ -64,7 +65,7 @@ void fn_710102576c(UnkDropTarget* self, SoundHandle handle);
 
 // The sound's volume; the largest float when the handle no longer plays.
 static inline f32 Volume(const SoundHandle& handle) {
-    UnkSound* sound = handle.Get();
+    UnkSound* sound = SoundOf_l02423c(handle);
     return sound ? reinterpret_cast<UnkPlayingSound_l02423c*>(sound)->volume : FLT_MAX;
 }
 
@@ -100,7 +101,7 @@ bool fn_710102423c(UnkDropTarget* self, UnkAudioPreset_b0038* preset) {
             loudest = handle;
         }
     }
-    UnkSound* sound = loudest.Get();
+    UnkSound* sound = SoundOf_l02423c(loudest);
     if (!sound)
         return false;
     fn_7100105a80(sound, 0.2f, 0.0f);

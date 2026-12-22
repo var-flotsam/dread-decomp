@@ -351,5 +351,5 @@ void fn_7100b63694(UnkPowerDescCompositionDtor* self) {
     self->list_2.Free();
     self->list_1.Free();
     self->links.Free();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

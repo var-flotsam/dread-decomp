@@ -55,7 +55,7 @@ void fn_7100b55bdc(UnkMissionLog_ovb0079* self) {
         self->refs[i].~UnkRefPtrMember();
     fn_7100b55d4c(reinterpret_cast<UnkElem38Array*>(self->entries_0x270));
     fn_7100b55d4c(reinterpret_cast<UnkElem38Array*>(self->entries_0x248));
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }
 
 extern CStrId g_unk_7172765068 __attribute__((visibility("hidden")));

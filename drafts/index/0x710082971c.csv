@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710082971c,400,drafts/game/CDoorGrapplePointComponent/CDoorGrapplePointComponent_Closest_l82971c.cpp,registers or order,91.0,9,lean-c2,s10/s11 swapped for centre x/y in loop; csel of best scheduled after loop-end loads

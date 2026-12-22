@@ -8,6 +8,7 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkFadeTarget.h"
+#include "game/UnkTU136.h"
 #include "game/UnkTU2557.h"
 #include "types.h"
 
@@ -15,7 +16,6 @@ struct UnkTaggedWidgetObject;
 struct UnkWidgetArg;
 struct UnkTaggedObject;
 void fn_7100147b0c(UnkTaggedWidgetObject* self, UnkWidgetArg* arg);
-void fn_7100147b5c(UnkTaggedObject* self);
 void fn_71001c3438(void* p);
 bool fn_7100e13c10(UnkResHolder2* self, const base::global::CFilePathStrId& path);
 

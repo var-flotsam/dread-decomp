@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710012bcd0,412,drafts/game/malloc/fn_710012bcd0.cpp,control flow,23.1,79,lean-callee1,between-ends test compiles to two branches; original one fcmp/fccmp chain; operand order of the cross products
+0x710012bcd0,412,drafts/game/malloc/malloc_SweepSegment_l12bcd0.cpp,operations,63.1,38,anyu1222l,103/103 insns; normal.y is fneg of ex in original (ours fsub); negDenom*negDenom product order; fmul operand o

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710006e590,532,drafts/game/UnkTU46/UnkTU46_IsPressed_l06e590.cpp,control flow,6.8,92,lean-s,98% opcodes in order but 3 extra insns: original hoists the u32 zext of the pad index above the switch; draft
+0x710006e590,532,drafts/game/UnkTU46/UnkTU46_IsPressed_l06e590.cpp,operations,74.4,34,anyu1222m,same length (133 insns): original ldrsw x9 + and x8;x9;#0xffffffff; ours ldr w8 + sxtw x9; so sext/zext of pad

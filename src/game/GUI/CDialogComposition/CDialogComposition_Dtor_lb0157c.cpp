@@ -72,5 +72,5 @@ void fn_7100b0157c(UnkDialogComposition_lb0157c* self) {
     self->page.~CStrId();
     self->field_0x248.~UnkDlgCallback_lb0157c();
     self->field_0x230.~UnkDlgCallback_lb0157c();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

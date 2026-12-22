@@ -1,6 +1,7 @@
 // A CDredhedDiveAttack check: the base attack's check (fn_7100360b84) passes, fn_71004e468c does
 // not, and the target's object at +0x1c0, when it is accepted by fn_7101161088, is not further
 // than half the attack's range (+0x4c). Names and layouts are placeholders.
+#include "game/CDredhedDiveAttack.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/CAttack.h"
@@ -16,8 +17,6 @@ struct UnkDredhedDiveAttack {
     u8 pad_0x10[0x3c];
     f32 field_0x4c;
 };
-
-bool fn_71004e468c(UnkDredhedDiveAttack* self);
 
 bool CDredhedDiveAttack_CanStart(UnkDredhedDiveAttack* self, void* a, u32 b) {
     bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(self), a, b);

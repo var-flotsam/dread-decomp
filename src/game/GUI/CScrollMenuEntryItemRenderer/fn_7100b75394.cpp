@@ -28,6 +28,6 @@ struct UnkListScreen {
 void CScrollMenuEntryItemRenderer_DestroyAndDelete(UnkListScreen* self) {
     self->vtable = g_unk_7101a9ebd8 + 2;
     self->field_0x238.~UnkNodeList_b75394();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
     operator delete(self);
 }

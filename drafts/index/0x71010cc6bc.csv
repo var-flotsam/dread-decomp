@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010cc6bc,644,drafts/game/CEnemyMovement/fn_71010cc6bc.cpp,operations,65.8,51,lean-callee1,melee clamp tail: original keeps per-branch load of +0x6c via pre-indexed pointer and one shared store; ours h
+0x71010cc6bc,644,drafts/game/CEnemyMovement/CEnemyMovement_ClampStep_l0cc6bc.cpp,operations,66.5,52,anyu1222m,2 instructions short (159 vs 161) in the x clamp tail: original makes &applied.x in each arm (mov x8;x19; ldr

@@ -496,7 +496,7 @@ address,size,name,name_source,subsystem,status
 0x7100011384,20,base::reflection::ValueOps<unsigned long>::CopyAssign,reflection,engine/reflection,O
 0x7100011398,20,base::reflection::ValueOps<unsigned long>::MoveAssign,reflection,engine/reflection,O
 0x71000113b0,936,CBlendSpaceResource_InitStatics,inferred,engine/reflection?,O
-0x7100011760,128,fn_7100011760,unknown,unknown,U
+0x7100011760,128,fn_7100011760,unknown,unknown,O
 0x71000117e0,68,fn_71000117e0,unknown,unknown,O
 0x7100011824,168,fn_7100011824,unknown,engine/base?,O
 0x71000118cc,4,operator.delete,symbol,unknown,O
@@ -1276,7 +1276,7 @@ address,size,name,name_source,subsystem,status
 0x710002ec40,156,fn_710002ec40,unknown,engine/base?,O
 0x710002ecdc,188,fn_710002ecdc,unknown,engine/base?,O
 0x710002ed98,304,fn_710002ed98,unknown,engine/base?,O
-0x710002eec8,532,fn_710002eec8,unknown,engine/base?,U
+0x710002eec8,532,fn_710002eec8,unknown,engine/base?,O
 0x710002f0dc,180,fn_710002f0dc,unknown,engine/base?,O
 0x710002f190,8,fn_710002f190,unknown,engine/base?,O
 0x710002f198,120,fn_710002f198,unknown,engine/base?,O

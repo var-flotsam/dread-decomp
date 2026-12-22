@@ -82,5 +82,5 @@ void fn_7100af21a8(UnkArchivesInspectorFull_ovb0043* self) {
     self->linked.Free();
     self->second.~UnkArchivesCallback_ovb0043();
     self->first.~UnkArchivesCallback_ovb0043();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

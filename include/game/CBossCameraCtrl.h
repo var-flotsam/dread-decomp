@@ -5,5 +5,9 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "types.h"
+
+struct UnkBossCameraCtrl_ovb0008;
+
 extern void* g_unk_7101a6df08[];  // A vtable.
 extern base::global::CStrId g_unk_7172710f50 __attribute__((visibility("hidden")));
+void fn_710074f550(UnkBossCameraCtrl_ovb0008* self);

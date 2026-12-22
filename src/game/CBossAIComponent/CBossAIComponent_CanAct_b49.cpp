@@ -10,6 +10,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -24,7 +25,6 @@ struct UnkBossOwner_b49 {
     u8 pad_0x1c0[0x60];
     UnkAnimationComponent* animation;
 };
-bool fn_7100d7b184(UnkBossOwner_b49* owner);
 
 struct UnkBossSettings_b49 {
     u8 pad_0x0[0x50d];

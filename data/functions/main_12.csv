@@ -1259,7 +1259,7 @@ address,size,name,name_source,subsystem,status
 0x710122f79c,268,fn_710122f79c,unknown,unknown,O
 0x710122f8a8,312,fn_710122f8a8,unknown,unknown,O
 0x710122f9e0,192,fn_710122f9e0,unknown,unknown,U
-0x710122faa0,580,fn_710122faa0,unknown,unknown,U
+0x710122faa0,580,fn_710122faa0,unknown,unknown,O
 0x710122fce4,256,fn_710122fce4,unknown,unknown,O
 0x710122fde4,16,fn_710122fde4,unknown,unknown,O
 0x710122fdf4,24,fn_710122fdf4,unknown,unknown,O

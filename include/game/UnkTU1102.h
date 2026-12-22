@@ -7,6 +7,7 @@
 #include "base/CountedRef.h"
 #include "types.h"
 
+struct UnkXParasiteKeyed_8208;
 struct UnkTgmRefVector_b205;
 struct UnkRefPtrList_b50;
 struct UnkActor;
@@ -25,3 +26,5 @@ base::CountedRef* fn_71006eb8cc(base::CountedRef* self, const base::CountedRef* 
 void fn_71006ebe54(UnkRefPtrList_b50* list, u32 capacity);
 UnkTgmRefVector_b205* fn_71006e9fb4();
 extern void* g_unk_7101a6a1c8[];
+void fn_71006e808c(UnkXParasiteAI* self);
+extern UnkXParasiteKeyed_8208* g_unk_717270b910[2] __attribute__((visibility("hidden")));
