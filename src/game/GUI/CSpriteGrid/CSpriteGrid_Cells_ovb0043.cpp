@@ -154,8 +154,6 @@ struct UnkGridSize_ovb0043 {
     }
 };
 
-UnkGridSize_ovb0043 fn_71011cf214(UnkSpriteGrid_ovb0043* self, const UnkGridSize_ovb0043* size);
-
 // The size of one cell (not matched here).
 UnkGridSize_ovb0043 fn_71011fd160(UnkSpriteGrid_ovb0043* self);
 

@@ -472,7 +472,7 @@ address,size,name,name_source,subsystem,status
 0x71008189a4,276,fn_71008189a4,unknown,game/components?,O
 0x7100818ab8,264,fn_7100818ab8,unknown,game/components?,O
 0x7100818bc0,304,CGrappleBeamComponent_StoreTargetHandleAndNotifyTarget,inferred,game/components?,O
-0x7100818cf0,1268,fn_7100818cf0,unknown,game/components?,U
+0x7100818cf0,1268,fn_7100818cf0,unknown,game/components?,O
 0x71008191e4,260,fn_71008191e4,unknown,game/components?,O
 0x71008192e8,512,fn_71008192e8,unknown,game/components?,O
 0x71008194e8,688,fn_71008194e8,unknown,game/components?,m
@@ -2705,7 +2705,7 @@ address,size,name,name_source,subsystem,status
 0x710087e21c,36,fn_710087e21c,unknown,game/components?,O
 0x710087e240,116,fn_710087e240,unknown,game/components?,O
 0x710087e2b4,196,fn_710087e2b4,unknown,game/components?,O
-0x710087e378,720,fn_710087e378,unknown,game/components?,U
+0x710087e378,720,fn_710087e378,unknown,game/components?,O
 0x710087e648,1008,fn_710087e648,unknown,game/components?,U
 0x710087ea38,364,fn_710087ea38,unknown,game/components?,O
 0x710087eba4,428,fn_710087eba4,unknown,game/components?,U
@@ -4377,7 +4377,7 @@ address,size,name,name_source,subsystem,status
 0x71008d498c,1160,fn_71008d498c,unknown,game/components?,O
 0x71008d4e14,976,fn_71008d4e14,unknown,game/components?,U
 0x71008d51e4,28,fn_71008d51e4,unknown,game/components?,O
-0x71008d5200,1100,fn_71008d5200,unknown,game/components?,U
+0x71008d5200,1100,fn_71008d5200,unknown,game/components?,O
 0x71008d564c,544,fn_71008d564c,unknown,game/components?,O
 0x71008d586c,788,fn_71008d586c,unknown,game/components?,m
 0x71008d5b80,156,fn_71008d5b80,unknown,game/components?,O

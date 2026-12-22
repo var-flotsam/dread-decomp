@@ -9,6 +9,7 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 
+struct WeakHandle;
 struct UnkCollisionRecord;
 struct UnkPowerBombCollider_ovb0127;
 struct UnkPowerBombColliders_ovb0127;
@@ -47,3 +48,4 @@ using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;
 void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8* self, void* const* key, UnkOut_71008651c8* out);
 UnkCollisionObject* CCollisionComponent_AddFlagsToFirstObjectWithId(UnkCollisionContainer* self, const base::global::CStrId* id, const u32* extra);
 char* fn_7100861048(char* p0);
+void fn_7100864cec(base::global::CRntVector<WeakHandle*>* self, u32 capacity);

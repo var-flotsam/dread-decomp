@@ -1,8 +1,8 @@
 // CSamusMagnetGloveMovementState::CParams unit: builds the action request of the current surface kind (+0x1c0),
 // turning the mover's facing on the way, and sends it to the owner's animation component (+0x220).
 // Names and layouts are placeholders.
-#include "../../../../src/game_s2/UnkSpitSend.h"
-#include "base/math/CVector.h"
+#include "base/global/timeline/TLayers.h"
+#include "base/math/CVectorOps.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "types.h"
@@ -11,22 +11,88 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::operator-;
+using base::math::operator*;
 
 struct UnkMagnetTrackState_ovb0082;
 struct UnkSegment2D;
+struct UnkStruct_7101176ea8;
+struct UnkRequest_7101176ea8;
 
 ActionInsertRequest fn_71009ac5f8(UnkMagnetTrackState_ovb0082* self);
 
 struct UnkMagnetMover_l9aca44 {
-    void** vtable;
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual void vf_0x28();
+    virtual void vf_0x30();
+    virtual void vf_0x38();
+    virtual void vf_0x40();
+    virtual void vf_0x48();
+    virtual void vf_0x50();
+    virtual void vf_0x58();
+    virtual void vf_0x60();
+    virtual void vf_0x68();
+    virtual void vf_0x70();
+    virtual void vf_0x78();
+    virtual void vf_0x80();
+    virtual void vf_0x88();
+    virtual void vf_0x90();
+    virtual void vf_0x98();
+    virtual void vf_0xa0();
+    virtual void vf_0xa8();
+    virtual void vf_0xb0();
+    virtual void vf_0xb8();
+    virtual void vf_0xc0();
+    virtual void vf_0xc8();
+    virtual void vf_0xd0();
+    virtual void vf_0xd8();
+    virtual void vf_0xe0();
+    virtual void vf_0xe8();
+    virtual void vf_0xf0();
+    virtual void vf_0xf8();
+    virtual void vf_0x100();
+    virtual void vf_0x108();
+    virtual void vf_0x110();
+    virtual void vf_0x118();
+    virtual void vf_0x120();
+    virtual void vf_0x128();
+    virtual void vf_0x130();
+    virtual void vf_0x138();
+    virtual void vf_0x140();
+    virtual void vf_0x148();
+    virtual void vf_0x150();
+    virtual void vf_0x158();
+    virtual void vf_0x160();
+    virtual void vf_0x168();
+    virtual void vf_0x170();
+    virtual void vf_0x178();
+    virtual void vf_0x180();
+    virtual void vf_0x188();
+    virtual void vf_0x190();
+    virtual void vf_0x198();
+    virtual void vf_0x1a0();
+    virtual void vf_0x1a8();
+    virtual void vf_0x1b0();
+    virtual void vf_0x1b8();
+    virtual void vf_0x1c0();
+    virtual void vf_0x1c8();
+    virtual void vf_0x1d0();
+    virtual void vf_0x1d8();
+    virtual void vf_0x1e0();
+    virtual void vf_0x1e8();
+    virtual void vf_0x1f0();
+    virtual void vf_0x1f8();
+    virtual void vf_0x200();
+    virtual void vf_0x208(const CVector3D& dir);
     u8 pad_0x8[0x50];
     CVector3D facing;  // 0x58
     u8 pad_0x64[0x280 - 0x64];
     u8 frame[0x10];  // 0x280
 
-    void vf_0x208(const CVector3D* dir) {
-        reinterpret_cast<void (*)(UnkMagnetMover_l9aca44*, const CVector3D*)>(vtable[0x208 / 8])(this, dir);
-    }
 };
 
 struct UnkMagnetOwner_l9aca44 {
@@ -39,10 +105,10 @@ struct UnkMagnetState_l9aca44 {
     UnkMagnetOwner_l9aca44* owner;  // 0x30
     UnkMagnetMover_l9aca44* mover;  // 0x38
     u8 pad_0x40[0x180];
-    s32 surface;  // 0x1c0
+    s32 surface;     // 0x1c0
     CVector3D back;  // 0x1c4
-    u8 pad_0x1d0[0x260 - 0x1d0];
-    CVector2D dir;  // 0x260
+    u8 segment[0x260 - 0x1d0];  // 0x1d0
+    CVector2D dir;              // 0x260
 };
 
 bool fn_71009ad000(UnkMagnetState_l9aca44* self, const CVector2D* dir, const UnkSegment2D* seg, const CVector2D* push,
@@ -52,9 +118,7 @@ void fn_71009acd24(UnkMagnetState_l9aca44* self, f32 angle, const UnkSegment2D* 
                    bool allowBack, bool allowForward, const void* frame, ActionInsertRequest* request, bool* fell,
                    bool* turned);
 
-static inline CVector3D Negated(const CVector3D& v) {
-    return {-v.x, -v.y, -v.z};
-}
+
 
 bool fn_71009aca44(UnkMagnetState_l9aca44* self, bool turn) {
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
@@ -63,34 +127,30 @@ bool fn_71009aca44(UnkMagnetState_l9aca44* self, bool turn) {
         f32 angle = atan2f(self->dir.y, fabsf(self->dir.x));
         CVector2D push;
         {
-            CVector3D away = Negated(self->mover->facing);
+            const CVector3D away = -self->mover->facing;
             fn_710007b430(&push, &away);
         }
-        const UnkSegment2D* seg = reinterpret_cast<const UnkSegment2D*>(reinterpret_cast<u8*>(self) + 0x1d0);
-        bool fell;
-        bool refresh = false;
+        const UnkSegment2D* seg = reinterpret_cast<const UnkSegment2D*>(self->segment);
+        bool unused;
         switch (self->surface) {
-        case 0: {
-            CVector3D back = Negated(self->back);
-            self->mover->vf_0x208(&back);
-            refresh = true;
-            break;
-        }
         case 1:
-            fn_71009acd24(self, angle, seg, &push, false, false, self->mover->frame, &request, &fell, &fell);
+            fn_71009acd24(self, angle, seg, &push, false, false, self->mover->frame, &request, &unused, &unused);
             break;
-        case 2:
-            if (fn_71009ad000(self, &self->dir, seg, &push, false, false, self->mover->frame, &request, &fell, &fell) &&
-                request.action == -1) {
+        case 2: {
+            const bool moved = fn_71009ad000(self, &self->dir, seg, &push, false, false, self->mover->frame, &request,
+                                             &unused, &unused);
+            if (request.action == -1 && moved) {
                 request = fn_71009ac5f8(reinterpret_cast<UnkMagnetTrackState_ovb0082*>(self));
-                f32 x = self->mover->facing.x;
-                CVector3D face = {-x, x * 0.0f, x * 0.0f};
-                self->mover->vf_0x208(&face);
+                const CVector3D side = {-1.0f, 0.0f, 0.0f};
+                self->mover->vf_0x208(side * self->mover->facing.x);
             }
             break;
         }
-        if (refresh)
+        case 0:
+            self->mover->vf_0x208(-self->back);
             request = fn_71009ac5f8(reinterpret_cast<UnkMagnetTrackState_ovb0082*>(self));
+            break;
+        }
     } else {
         request = fn_71009ac5f8(reinterpret_cast<UnkMagnetTrackState_ovb0082*>(self));
     }

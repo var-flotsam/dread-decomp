@@ -10,12 +10,11 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/CEmmyChaseAction.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-extern char g_unk_71726debe0[];
 
 struct UnkSource_7100286798;
 u32 fn_7100413fd0(UnkSource_7100286798* self);

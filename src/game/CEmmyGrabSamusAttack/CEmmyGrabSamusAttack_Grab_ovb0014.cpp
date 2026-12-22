@@ -27,6 +27,7 @@
 #include "game/CBreakableTileGroup.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGrabVec_b58a3.h"
@@ -565,8 +566,6 @@ void fn_710050c06c(UnkGrabAttack10_ovb0014* self) {
 
 struct UnkComponent_7100286798;
 struct UnkQueryObj;
-
-bool fn_71002882d0(void* map, u16 cell, u8 side);
 
 // The parts of a cell read here: its id and the tile it lies on (+0x68).
 struct UnkNavCellView_ovb0014 {

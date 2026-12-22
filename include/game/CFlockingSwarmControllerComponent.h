@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkEntryList_fs;
 struct UnkRedenkiSwarm_b46a2;
 struct UnkArray_fs;
 struct UnkGroup_fs;
@@ -32,3 +33,4 @@ struct UnkRedenkiScratch_ovb0084;
 bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, base::math::CVector2D* from, base::math::CVector2D* to,
                    UnkRedenkiScratch_ovb0084* scratch, bool flag);
 void fn_7100738164(void* list, u32 count);
+UnkEntryList_fs* fn_7100738c9c(UnkArray_fs* array, u32 index);

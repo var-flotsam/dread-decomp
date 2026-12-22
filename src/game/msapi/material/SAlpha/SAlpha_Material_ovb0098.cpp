@@ -298,7 +298,7 @@ struct UnkMatProgramOwner_ovb0098 {
 };
 
 static inline void SetFloats(void* state, u32 stage, const UnkMatUniform_ovb0098* u) {
-    fn_710015e1f0(state, stage, u->location[stage], u->count, static_cast<const f32*>(u->values));
+    fn_710015e1f0(static_cast<UnkUniformTables*>(state), stage, u->location[stage], u->count, static_cast<const f32*>(u->values));
 }
 
 static inline void SetInts(void* state, u32 stage, const UnkMatUniform_ovb0098* u) {

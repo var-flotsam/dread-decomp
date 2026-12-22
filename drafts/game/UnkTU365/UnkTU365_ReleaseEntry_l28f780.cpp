@@ -14,8 +14,6 @@ extern char g_unk_7101a20ff0[];
 struct UnkNavGenerator_ovb0229;
 struct UnkTileOutlineList;
 
-void fn_710028e928(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* part_b);
-
 struct UnkNode30_l28f780 {
     u8 pad_0x0[0x30];
     UnkNode30_l28f780* next;  // 0x30

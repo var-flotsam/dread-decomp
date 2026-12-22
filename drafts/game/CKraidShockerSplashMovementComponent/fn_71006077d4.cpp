@@ -11,6 +11,7 @@
 #include "game/CFXComponent.h"
 #include "game/CProjectileMovement.h"
 #include "game/CShockWaveComponent.h"
+#include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU1370.h"
@@ -25,7 +26,6 @@ using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
 struct UnkSlots;
-bool fn_71001c2a2c(UnkSlots* self, u32 kind, const CColor4F* color, u32 mode);
 
 struct UnkReflField;
 struct UnkReflFieldObject;

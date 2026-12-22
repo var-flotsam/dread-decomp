@@ -50,7 +50,7 @@ static inline UnkStandMoveState_A6_b70* FindState(UnkStandMove_A6_b70* self, s32
 }
 
 void fn_71009b3b48(UnkStandState_A6_b70* self, s32 kind) {
-    fn_710099d6f0(self);
+    fn_710099d6f0(self, kind);
     if (kind == 8) {
         UnkStandMove_A6_b70* m = *reinterpret_cast<UnkStandMove_A6_b70**>(reinterpret_cast<char*>(self) + 0x38);
         if (UnkStandMoveState_A6_b70* state = FindState(m, 8))

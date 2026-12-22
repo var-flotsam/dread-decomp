@@ -31,7 +31,7 @@ void fn_7100108b0c(UnkSoundMgr* self, u32 kind, f32 time);
 void fn_7100108a84(UnkMgr*, UnkHandle_7100fdd2b4*, f32);
 void fn_7100108abc(UnkMgr*, UnkHandle_7100fdd2b4*, f32, f32);
 void fn_7100108ae8(UnkSoundMgr* mgr, u32 kind, f32 time, f32 delay, bool flag);
-void fn_7100107b74(UnkSoundMgr* self, const base::global::CFilePathStrId* path);
+bool fn_7100107b74(UnkSoundMgr* self, const base::global::CFilePathStrId* path);
 void fn_710010807c(UnkSoundMgr* mgr, const base::math::CVector3D* pos, const base::math::CVector3D* a, const base::math::CVector3D* b);
 UnkSoundRef_A5_b76 fn_7100108aa4(UnkSoundMgr* self, const base::global::CFilePathStrId* path, bool flag);
 void fn_7100108c2c(UnkSoundMgr* self, const u32* mask, u32 v, f32 f);

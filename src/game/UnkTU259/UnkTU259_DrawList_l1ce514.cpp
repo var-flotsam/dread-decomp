@@ -38,7 +38,7 @@ struct UnkDrawPass_l1ce514 {
     u8 pad_0x350[0x470 - 0x350];
     u64 matrix_location;  // 0x470
     u8 pad_0x478[0x5f0 - 0x478];
-    void* state;    // 0x5f0
+    UnkUniformTables* state;    // 0x5f0
     void* program;  // 0x5f8
 };
 

@@ -7,6 +7,7 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
+struct UnkMapMenuController_ovb0203;
 struct UnkMapTimersController_b43a3;
 struct UnkIdsArraysRecord;
 struct UnkIdValuesArray;
@@ -31,3 +32,4 @@ extern base::global::StrIdBase g_unk_7172763cf0;
 extern base::global::StrIdBase g_unk_7172763cf8;
 extern base::global::StrIdBase g_unk_7172763d00;
 extern base::global::StrIdBase g_unk_7172763d08;
+void fn_7100b45cf8(UnkMapMenuController_ovb0203* self, f32 a, f32 b, f32 c);

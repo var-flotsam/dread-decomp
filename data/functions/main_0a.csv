@@ -1891,7 +1891,7 @@ address,size,name,name_source,subsystem,status
 0x7100a47164,4,fn_7100a47164,unknown,game/components?,O
 0x7100a47168,4,fn_7100a47168,unknown,game/components?,O
 0x7100a4716c,4,fn_7100a4716c,unknown,game/components?,O
-0x7100a47170,476,fn_7100a47170,unknown,game/components?,U
+0x7100a47170,476,fn_7100a47170,unknown,game/components?,O
 0x7100a4734c,428,fn_7100a4734c,unknown,game/components?,O
 0x7100a474f8,104,fn_7100a474f8,unknown,game/components?,O
 0x7100a47560,1008,fn_7100a47560,unknown,game/components?,U
@@ -5537,7 +5537,7 @@ address,size,name,name_source,subsystem,status
 0x7100aeafec,504,"base::reflection::refl_InitType<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>",reflection,engine/reflection,O
 0x7100aeb1e4,1448,fn_7100aeb1e4,unknown,engine/reflection?,U
 0x7100aeb78c,744,fn_7100aeb78c,unknown,unknown,U
-0x7100aeba74,448,fn_7100aeba74,unknown,engine/reflection?,U
+0x7100aeba74,448,fn_7100aeba74,unknown,engine/reflection?,O
 0x7100aebc34,152,fn_7100aebc34,unknown,unknown,O
 0x7100aebccc,256,fn_7100aebccc,unknown,engine/reflection?,O
 0x7100aebdcc,28,CGameBlackboard::refl_GetDynamicClass,reflection,game/core,O

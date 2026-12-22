@@ -19,7 +19,6 @@ struct UnkReflPath_ovb0106;
 struct UnkTypedPair_A6_b72;
 
 void ConstructValueArrayFromSeparatedText(ErasedValueVector* self, const CRntString* text);
-UnkResolvedValue fn_7100ad7cc0(UnkReflPath_ovb0106* path);
 s32 fn_7100fbde70(void* state, UnkTypedPair_A6_b72* value, s32 arg0, s32 arg1);
 
 namespace {

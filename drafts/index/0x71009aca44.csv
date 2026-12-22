@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009aca44,736,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_Request_l9aca44.cpp,operations,22.7,142,nodraft1220,switch order on +0x1c0 (case 0 compares first in original) and stack slot sharing of the vec3/request temporar
+0x71009aca44,736,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_Request_l9aca44.cpp,operations,52.4,87,anyu1222h,opcodes 96% in order; 1 extra insn: order/pairing of the request copy after fn_71009ac5f8 in case 2 and the pl

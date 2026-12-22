@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fcd7f0,836,drafts/game/UnkTU2626/fn_7100fcd7f0.cpp,operations,12.4,181,lean-r2kf,same template as 710101e7d8; first loop: != gives an LSR down-counter; < gives the end-pointer compare but b.h
+0x7100fcd7f0,836,drafts/game/UnkTU2626/fn_7100fcd7f0.cpp,operations,94.3,12,anyu1222h,erase loop by hand: better than the earlier draft; not a match yet

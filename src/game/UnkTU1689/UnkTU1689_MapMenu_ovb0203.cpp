@@ -308,9 +308,7 @@ void fn_7100b464e0(UnkMapMenuController_ovb0203* self) {
 }
 
 // ---- fn_7100b46998
-void fn_7100b45cf8(UnkMapMenuController_ovb0203* self, f32 a, f32 b, f32 c);
 extern u8 g_unk_710164b918[] __attribute__((visibility("hidden")));
-void fn_7100e910fc(UnkMapData* map, const void* name);
 // A rectangle given as float bits (the compiler keeps these four stores apart that way).
 struct UnkRect_ovb0203 {
     u32 x0, y0, x1, y1;

@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkUnit2547;
 struct UnkDoorLifeA5_b61;
 struct UnkDoorRegistry_b61;
 void fn_7100ddb6f8(UnkDoorRegistry_b61* self, UnkDoorLifeA5_b61* door);
+void fn_7100ddbabc(UnkUnit2547* self, u32 state, f32 value);

@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCharClassAttackComponent.h"
+#include "game/CCharClassChozoWarriorXLandAttack.h"
 #include "game/CShockWaveComponent.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -17,7 +18,6 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 struct UnkTunable;
-extern UnkTunable g_unk_71726ce200;
 extern CStrId g_unk_71726cf060 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726cf068 __attribute__((visibility("hidden")));
 

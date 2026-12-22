@@ -28,8 +28,6 @@ struct UnkFlockingSwarm_fs {
     UnkArray_fs field_0x1a8;
 };
 
-UnkEntryList_fs* fn_7100738c9c(UnkArray_fs* array, u32 index);
-
 void fn_7100741008(UnkFlockingSwarm_fs* self) {
     for (u32 i = 0; i < self->field_0x1a8.count; ++i) {
         if (!fn_71007410a4(&self->field_0x1a8, i)->count)

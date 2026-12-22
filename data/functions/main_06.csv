@@ -2112,7 +2112,7 @@ address,size,name,name_source,subsystem,status
 0x71006587bc,392,fn_71006587bc,unknown,game/components?,m
 0x7100658944,136,fn_7100658944,unknown,game/components?,O
 0x71006589cc,1608,fn_71006589cc,unknown,game/components?,U
-0x7100659014,536,fn_7100659014,unknown,game/components?,U
+0x7100659014,536,fn_7100659014,unknown,game/components?,m
 0x710065922c,2052,fn_710065922c,unknown,game/components?,U
 0x7100659a30,2380,fn_7100659a30,unknown,game/components?,U
 0x710065a37c,408,fn_710065a37c,unknown,game/components?,O
@@ -3795,7 +3795,7 @@ address,size,name,name_source,subsystem,status
 0x7100691da4,36,fn_7100691da4,unknown,game/ai?,O
 0x7100691dc8,448,CScorpiusAIComponent_RegisterAttacksFromCharClass,inferred,game/ai?,O
 0x7100691f88,368,fn_7100691f88,unknown,game/ai?,U
-0x71006920f8,1704,fn_71006920f8,unknown,game/ai?,U
+0x71006920f8,1704,fn_71006920f8,unknown,game/ai?,O
 0x71006927a0,76,fn_71006927a0,unknown,game/ai?,O
 0x71006927ec,684,fn_71006927ec,unknown,game/ai?,M
 0x7100692a98,280,CScorpiusAIComponent_SetPartColorFromCubedAmount,inferred,game/ai?,O
@@ -4201,7 +4201,7 @@ address,size,name,name_source,subsystem,status
 0x71006a7ee4,1528,fn_71006a7ee4,unknown,game/ai?,U
 0x71006a84dc,644,fn_71006a84dc,unknown,game/ai?,U
 0x71006a8760,596,fn_71006a8760,unknown,game/ai?,U
-0x71006a89b4,992,fn_71006a89b4,unknown,game/ai?,U
+0x71006a89b4,992,fn_71006a89b4,unknown,game/ai?,O
 0x71006a8d94,256,fn_71006a8d94,unknown,game/ai?,O
 0x71006a8e94,324,CShakernautPiercingLaserAttack_PlayLaserToGroundShockInitByFacing,inferred,game/ai?,O
 0x71006a8fd8,560,fn_71006a8fd8,unknown,game/ai?,O
@@ -4647,7 +4647,7 @@ address,size,name,name_source,subsystem,status
 0x71006beed8,4,fn_71006beed8,unknown,game/ai?,O
 0x71006beedc,36,fn_71006beedc,unknown,game/ai?,O
 0x71006bef00,120,fn_71006bef00,unknown,game/ai?,O
-0x71006bef78,320,fn_71006bef78,unknown,game/ai?,U
+0x71006bef78,320,fn_71006bef78,unknown,game/ai?,O
 0x71006bf0b8,128,fn_71006bf0b8,unknown,game/ai?,O
 0x71006bf138,28,CShineonAIComponent::refl_GetDynamicClass,reflection,game/ai,O
 0x71006bf154,132,fn_71006bf154,unknown,game/ai?,O
@@ -4777,7 +4777,7 @@ address,size,name,name_source,subsystem,status
 0x71006c5d20,12,fn_71006c5d20,unknown,game/ai?,O
 0x71006c5d2c,172,fn_71006c5d2c,unknown,game/ai?,O
 0x71006c5dd8,36,fn_71006c5dd8,unknown,game/ai?,O
-0x71006c5dfc,1144,fn_71006c5dfc,unknown,game/ai?,U
+0x71006c5dfc,1144,fn_71006c5dfc,unknown,game/ai?,O
 0x71006c6274,932,fn_71006c6274,unknown,game/ai?,U
 0x71006c6618,4,fn_71006c6618,unknown,game/ai?,O
 0x71006c661c,4,fn_71006c661c,unknown,game/ai?,O
@@ -5828,7 +5828,7 @@ address,size,name,name_source,subsystem,status
 0x71006ef540,40,fn_71006ef540,unknown,game/ai?,O
 0x71006ef568,1612,fn_71006ef568,unknown,game/ai?,O
 0x71006efbb4,204,fn_71006efbb4,unknown,game/ai?,O
-0x71006efc80,408,fn_71006efc80,unknown,game/ai?,U
+0x71006efc80,408,fn_71006efc80,unknown,game/ai?,O
 0x71006efe18,384,fn_71006efe18,unknown,game/ai?,U
 0x71006eff98,2612,fn_71006eff98,unknown,game/ai?,U
 0x71006f09cc,232,fn_71006f09cc,unknown,game/ai?,M
@@ -5989,20 +5989,20 @@ address,size,name,name_source,subsystem,status
 0x71006f8120,904,fn_71006f8120,unknown,unknown,O
 0x71006f84a8,508,fn_71006f84a8,unknown,unknown,O
 0x71006f86a4,32,fn_71006f86a4,unknown,unknown,O
-0x71006f86c4,640,fn_71006f86c4,unknown,game/world?,U
+0x71006f86c4,640,fn_71006f86c4,unknown,game/world?,m
 0x71006f8944,432,fn_71006f8944,unknown,unknown,O
 0x71006f8af4,428,fn_71006f8af4,unknown,unknown,O
 0x71006f8ca0,416,MoveConstructObjectRegistry,inferred,script/bindings?,O
 0x71006f8e40,228,fn_71006f8e40,unknown,script/bindings?,O
 0x71006f8f24,548,fn_71006f8f24,unknown,unknown,O
-0x71006f9148,428,fn_71006f9148,unknown,unknown,U
+0x71006f9148,428,fn_71006f9148,unknown,unknown,O
 0x71006f92f4,36,fn_71006f92f4,unknown,unknown,O
 0x71006f9318,8,fn_71006f9318,unknown,unknown,O
 0x71006f9320,72,fn_71006f9320,unknown,unknown,O
 0x71006f9368,424,CreateAndRegisterObjectByNameAndId,inferred,unknown,O
 0x71006f9510,20,fn_71006f9510,unknown,script/bindings?,O
 0x71006f9524,1116,fn_71006f9524,unknown,unknown,U
-0x71006f9980,456,fn_71006f9980,unknown,unknown,U
+0x71006f9980,456,fn_71006f9980,unknown,unknown,O
 0x71006f9b48,336,fn_71006f9b48,unknown,unknown,O
 0x71006f9c98,1124,fn_71006f9c98,unknown,script/bindings?,U
 0x71006fa0fc,1140,fn_71006fa0fc,unknown,script/bindings?,U
@@ -6013,7 +6013,7 @@ address,size,name,name_source,subsystem,status
 0x71006facbc,308,RefreshRegistryObjectGraphNodeIndices,inferred,game/world?,O
 0x71006fadf0,128,fn_71006fadf0,unknown,game/world?,O
 0x71006fae70,232,fn_71006fae70,unknown,game/world?,O
-0x71006faf58,324,fn_71006faf58,unknown,unknown,U
+0x71006faf58,324,fn_71006faf58,unknown,unknown,O
 0x71006fb09c,500,fn_71006fb09c,unknown,unknown,U
 0x71006fb290,312,fn_71006fb290,unknown,unknown,O
 0x71006fb3c8,36,fn_71006fb3c8,unknown,unknown,O

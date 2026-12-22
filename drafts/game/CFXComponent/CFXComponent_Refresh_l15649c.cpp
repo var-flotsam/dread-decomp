@@ -9,7 +9,6 @@
 #include "types.h"
 
 struct UnkFXComponent_ovb51;
-void fn_7101150180(UnkFXComponent_ovb51* self);
 
 struct UnkRefreshScene_l15649c {
     u8 pad_0x0[0x50];

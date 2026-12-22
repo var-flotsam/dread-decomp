@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100389ccc,928,drafts/game/behaviortree/CInFuryPatrolAction/fn_7100389ccc.cpp,operations,36.2,147,lean-r2kg,anim null check hoisted above track!=-1 check (one insn); send mode/mask and blackboard flag stack slots diffe
+0x7100389ccc,928,drafts/game/behaviortree/CInFuryPatrolAction/CInFuryPatrolAction_Update_l389ccc.cpp,conditions,37.9,143,anyu1222h,ours tests animation before track != -1 (orig: track first; no jump threading of the animation null test); so

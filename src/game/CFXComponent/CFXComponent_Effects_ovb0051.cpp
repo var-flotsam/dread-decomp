@@ -304,8 +304,6 @@ void fn_7101156a28(UnkFXComponent_ovb51* self, bool on, bool restart) {
     }
 }
 
-void fn_7101150180(UnkFXComponent_ovb51* self);
-
 // Pauses (saving each effect's state) or resumes the effects that can be paused.
 void fn_7101150294(UnkFXComponent_ovb51* self, bool on) {
     UnkFXEntry_ovb51* end = self->effects.End();
