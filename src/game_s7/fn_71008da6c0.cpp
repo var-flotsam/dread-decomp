@@ -46,7 +46,6 @@ void fn_71008cac70(void* p);
 namespace CDoorLifeComponent { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_unk_7172731200");
 extern UnkProperty g_unk_71727311b0;
-extern UnkProperty g_unk_71727311d8;
 inline const CStrId& StaticName_71726a47a8() {
     static CStrId s("LIFE", true);
     return s;

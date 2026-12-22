@@ -1,6 +1,6 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the GUI root's helpers. fn_71011b5d94 drops the focus (and the
 // follow-up reference) when it is on the object and unlinks the object's weak handle from the root's
-// list (fn_71011b77e8); fn_71011bbf08 names an object, attaches it to its parent and queues it on the
+// list (fn_71011b77e8); fn_71011bbf08 names an object, applies its properties and queues it on the
 // root; fn_71011b94ac creates a counted record in a string-id map and fn_71011b97bc counts one more use
 // of the record a name has, or creates it; fn_71011b6030 loads a composition from a script and hands
 // out its weak handle; fn_71011b63c4 builds a display object by copying a reflected definition.
@@ -112,12 +112,12 @@ struct UnkQueuedObject_b0210 {
 };
 
 void fn_71011bbf08(UnkGuiRootQueue_b0210* root, UnkQueuedObject_b0210* item, const CStrId* id,
-                   UnkGuiDisplayObject* parent) {
+                   PropertyBag* properties) {
     if (!item)
         return;
     item->id = *id;
-    if (parent)
-        fn_71011cd424(item->Object(), parent);
+    if (properties)
+        fn_71011cd424(item->Object(), properties);
     if (!item->field_0x187 &&
         (item->field_0x188 || item->field_0x184 ||
          (fn_71011cde14(item->Object())->field_0x3c &&

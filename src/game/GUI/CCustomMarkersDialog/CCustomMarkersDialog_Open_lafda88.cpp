@@ -84,7 +84,7 @@ static inline void Refresh(UnkGuiDisplayObject* button, bool enabled, f32 disabl
 }
 
 void fn_7100afda88(UnkMarkersDialog_lafda88* self, UnkGuiEvent_b49* event) {
-    auto* container = reinterpret_cast<UnkGuiDisplayObject*>(self);
+    auto* container = reinterpret_cast<UnkGuiDisplayObjectContainer*>(self);
     fn_71011d99e4(container, event);
     if (event->kind != 2)
         return;

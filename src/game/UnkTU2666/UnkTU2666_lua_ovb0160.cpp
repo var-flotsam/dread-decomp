@@ -255,8 +255,6 @@ s32 PlayGUISound(lua_State* L) {
 }  // namespace lua_bind
 
 struct UnkLuaNode_b0160;
-base::math::Vector3 fn_71008a32f8(UnkLuaNode_b0160* node);
-base::math::Vector3 fn_71008a3314(UnkLuaNode_b0160* node);
 
 namespace lua_bind {
 s32 GetLandmarkPosition(lua_State* L) {

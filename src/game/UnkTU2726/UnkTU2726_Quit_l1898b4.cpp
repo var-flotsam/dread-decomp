@@ -50,7 +50,7 @@ static inline UnkModes_l1898b4* Modes() {
 
 struct UnkPromptHolder_l1898b4 {
     u8 pad_0x0[0x10];
-    UnkGuiDisplayObject* prompt;
+    UnkGuiDisplayObjectContainer* prompt;
 };
 struct UnkGame_l1898b4 {
     u8 pad_0x0[0x2258];
@@ -114,7 +114,7 @@ static inline void* Music() {
 }
 
 // Saves the fade screen's colour and turns it black, once (while the saved colour is still the default).
-static void DarkenFadeScreen(UnkGuiDisplayObject* prompt) {
+static void DarkenFadeScreen(UnkGuiDisplayObjectContainer* prompt) {
     UnkColorStore_l1898b4& color = g_unk_7172a0b7f8;
     if (color.a == g_unk_710164d1cc.a) {
         UnkGuiDisplayObject* fade;
@@ -146,7 +146,7 @@ void fn_71011898b4(UnkMenu_l18a284* self) {
     UnkPromptHolder_l1898b4* holder = reinterpret_cast<UnkGame_l1898b4*>(g_unk_7101d47310)->holder;
     if (!holder)
         return;
-    UnkGuiDisplayObject* prompt = holder->prompt;
+    UnkGuiDisplayObjectContainer* prompt = holder->prompt;
     if (!prompt)
         return;
     fn_71011cdce8(prompt, true);

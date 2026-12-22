@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
 
 struct Transform;

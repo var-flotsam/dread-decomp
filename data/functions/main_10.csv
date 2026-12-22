@@ -65,8 +65,8 @@ address,size,name,name_source,subsystem,status
 0x7101002358,212,fn_7101002358,unknown,unknown,O
 0x710100242c,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<sound::TBossMusicTrack>>::Begin,reflection,engine/reflection,O
 0x7101002438,24,fn_7101002438,unknown,unknown,O
-0x7101002450,408,fn_7101002450,unknown,unknown,U
-0x71010025e8,420,fn_71010025e8,unknown,unknown,U
+0x7101002450,408,fn_7101002450,unknown,unknown,O
+0x71010025e8,420,fn_71010025e8,unknown,unknown,O
 0x710100278c,12,sound::TBossMusicSubStateConfig::refl_Equals,reflection,audio,O
 0x7101002798,8,sound::TBossMusicSubStateConfig::refl_Hash,reflection,audio,O
 0x71010027a0,12,sound::TBossMusicSubStateConfig::refl_TypeOf,reflection,audio,O
@@ -108,7 +108,7 @@ address,size,name,name_source,subsystem,status
 0x71010035b4,48,fn_71010035b4,unknown,unknown,O
 0x71010035e4,88,fn_71010035e4,unknown,unknown,O
 0x710100363c,288,fn_710100363c,unknown,unknown,O
-0x710100375c,288,fn_710100375c,unknown,unknown,U
+0x710100375c,288,fn_710100375c,unknown,unknown,O
 0x710100387c,12,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSubStateConfig>>::Equals",reflection,engine/reflection,O
 0x7101003888,8,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSubStateConfig>>::Hash",reflection,engine/reflection,O
 0x7101003890,12,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSubStateConfig>>::TypeOf",reflection,engine/reflection,O
@@ -2821,7 +2821,7 @@ address,size,name,name_source,subsystem,status
 0x710107b500,1392,lua_bind::GetPlayerCurrentModeGuns,string,script/bindings,U
 0x710107ba70,412,lua_bind::GetPlayerSpecialEnergyStatus,string,script/bindings,O
 0x710107bc10,68,lua_bind::SetPlayerMaxLifeOverride,string,script/bindings,O
-0x710107bc60,400,lua_bind::SetPlayerMaxLife,string,script/bindings,U
+0x710107bc60,400,lua_bind::SetPlayerMaxLife,string,script/bindings,O
 0x710107bdf0,28,lua_bind::GetPlayerMaxLifeOverride,string,script/bindings,O
 0x710107be10,360,lua_bind::OnGunsPropertiesChanged,string,script/bindings,O
 0x710107bf80,1260,lua_bind::GetPlayerAbilityStatus,string,script/bindings,U
@@ -2855,7 +2855,7 @@ address,size,name,name_source,subsystem,status
 0x710107de40,368,lua_bind::TeleportEntityToStartPoint,string,script/bindings,O
 0x710107dfb0,676,lua_bind::TeleportEntityToLandmark,string,script/bindings,U
 0x710107e260,392,lua_bind::TeleportEntityToRawPos,string,script/bindings,O
-0x710107e3f0,1092,lua_bind::Teleport,string,script/bindings,U
+0x710107e3f0,1092,lua_bind::Teleport,string,script/bindings,O
 0x710107e840,244,lua_bind::SetLandmarkTransform,string,script/bindings,O
 0x710107e940,204,lua_bind::GetLandmarkPosition,string,script/bindings,O
 0x710107ea10,204,lua_bind::GetLandmarkOrientation,string,script/bindings,O
@@ -3411,7 +3411,7 @@ address,size,name,name_source,subsystem,status
 0x710109af90,456,lua_bind::WriteEmmyDeathToBlackboard,string,script/bindings,O
 0x710109b160,56,lua_bind::SkipMessage,string,script/bindings,O
 0x710109b1a0,540,lua_bind::AddEmmyMissionLogEntry,string,script/bindings,O
-0x710109b3c0,968,lua_bind::AddDialogMissionLogEntry,string,script/bindings,U
+0x710109b3c0,968,lua_bind::AddDialogMissionLogEntry,string,script/bindings,O
 0x710109b790,212,lua_bind::SetSamusMenuCompositionLuaCallbackOnClosed,string,script/bindings,O
 0x710109b870,188,fn_710109b870,unknown,script/bindings?,M
 0x710109b92c,100,fn_710109b92c,unknown,script/bindings?,O

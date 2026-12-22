@@ -655,6 +655,7 @@ void fn_71010d2f84(UnkResetMovement2_ovb0048* self, bool) {
     self->step = UnkBlendStep_ovb0048();
 }
 
+
 struct UnkWeightedXform_ovb0048 {
     u8 pad_0x0[0x6c];
     f32 time;

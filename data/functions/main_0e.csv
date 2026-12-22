@@ -1674,7 +1674,7 @@ address,size,name,name_source,subsystem,status
 0x7100e5b8d0,116,fn_7100e5b8d0,unknown,engine/reflection?,O
 0x7100e5b944,324,fn_7100e5b944,unknown,engine/reflection?,U
 0x7100e5ba88,532,fn_7100e5ba88,unknown,engine/reflection?,O
-0x7100e5bc9c,340,fn_7100e5bc9c,unknown,engine/reflection?,U
+0x7100e5bc9c,340,fn_7100e5bc9c,unknown,engine/reflection?,O
 0x7100e5bdf0,548,fn_7100e5bdf0,unknown,engine/reflection?,O
 0x7100e5c014,268,fn_7100e5c014,unknown,engine/reflection?,O
 0x7100e5c120,248,fn_7100e5c120,unknown,engine/reflection?,O
@@ -3046,7 +3046,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb01b8,20,fn_7100eb01b8,unknown,engine/reflection?,O
 0x7100eb01cc,216,fn_7100eb01cc,unknown,engine/reflection?,O
 0x7100eb02a4,224,fn_7100eb02a4,unknown,engine/reflection?,O
-0x7100eb0384,308,base::reflection::KeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_Equals,reflection,engine/reflection,U
+0x7100eb0384,308,base::reflection::KeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_Equals,reflection,engine/reflection,O
 0x7100eb04b8,8,base::reflection::KeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_Hash,reflection,engine/reflection,O
 0x7100eb04c0,12,base::reflection::KeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_TypeOf,reflection,engine/reflection,O
 0x7100eb04cc,8,base::reflection::KeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_Construct,reflection,engine/reflection,O
@@ -3058,7 +3058,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb072c,800,fn_7100eb072c,unknown,engine/reflection?,O
 0x7100eb0a4c,80,fn_7100eb0a4c,unknown,engine/reflection?,O
 0x7100eb0a9c,56,fn_7100eb0a9c,unknown,engine/reflection?,O
-0x7100eb0ad4,308,base::reflection::ConstKeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_Equals,reflection,engine/reflection,U
+0x7100eb0ad4,308,base::reflection::ConstKeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_Equals,reflection,engine/reflection,O
 0x7100eb0c08,8,base::reflection::ConstKeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_Hash,reflection,engine/reflection,O
 0x7100eb0c10,12,base::reflection::ConstKeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_TypeOf,reflection,engine/reflection,O
 0x7100eb0c1c,8,base::reflection::ConstKeyElementValue<CMinimapManager::TGlobalMapIcons>::refl_Construct,reflection,engine/reflection,O
@@ -3880,7 +3880,7 @@ address,size,name,name_source,subsystem,status
 0x7100eeb15c,232,fn_7100eeb15c,unknown,script/bindings?,O
 0x7100eeb244,8,fn_7100eeb244,unknown,game?,O
 0x7100eeb24c,228,fn_7100eeb24c,unknown,script/bindings?,O
-0x7100eeb330,360,fn_7100eeb330,unknown,script/bindings?,U
+0x7100eeb330,360,fn_7100eeb330,unknown,script/bindings?,O
 0x7100eeb498,472,fn_7100eeb498,unknown,unknown,m
 0x7100eeb670,136,CSubAreaManager_GetPositiveValuesByKeyPair,inferred,game?,O
 0x7100eeb6f8,56,CSubAreaManager_FindRecordByKey,inferred,game/components?,O

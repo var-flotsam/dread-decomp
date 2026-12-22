@@ -185,12 +185,12 @@ struct UnkMenuItem_ovb0186 {
     bool field_0x188;
 };
 
-void fn_7101192420(UnkGuiRoot* root, UnkMenuItem_ovb0186* item, const CStrId* id, UnkGuiDisplayObject* parent) {
+void fn_7101192420(UnkGuiRoot* root, UnkMenuItem_ovb0186* item, const CStrId* id, PropertyBag* properties) {
     if (!item)
         return;
     item->id = *id;
-    if (parent)
-        fn_71011cd424(item->Object(), parent);
+    if (properties)
+        fn_71011cd424(item->Object(), properties);
     if (!item->field_0x187 &&
         (item->field_0x188 || item->field_0x184 ||
          (fn_71011cde14(item->Object())->field_0x3c &&
