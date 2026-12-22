@@ -8,4 +8,7 @@
 struct UnkUnit1444_Event;
 void fn_7100974798(UnkUnit1444_Event* self, u32 mode);
 bool fn_7100971ee8(UnkUnit1444_Event* self);
+struct UnkUnit1444_l973f30;
+// Switches off the broadphase entries whose time the animation has passed.
+void fn_7100973f30(UnkUnit1444_l973f30* self);
 extern void* g_unk_7101a853b8[];  // The class's vtable.
