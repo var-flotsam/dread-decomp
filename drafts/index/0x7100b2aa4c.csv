@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b2aa4c,704,drafts/game/GUI/CGlobalMapComposition/fn_7100b2aa4c.cpp,operations,45.9,91,lean-r2kf,behaves (functional; re-judged 2026-12-04); held: would add a second declaration of g_unk_7172762d04; whose type UnkStatics_7100b2bc80 is defined in a src/ file (needs a layout header; decl_check)

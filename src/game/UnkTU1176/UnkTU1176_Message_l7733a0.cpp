@@ -18,7 +18,8 @@ struct UnkEntity_l7733a0 {
 };
 
 struct UnkEntity_b0165;
-void fn_71004065f4(void* arg);
+struct UnkCentralUnit_l4065f4;
+void fn_71004065f4(UnkCentralUnit_l4065f4* self);
 
 struct UnkMsgEvent_l7733a0 {
     u8 pad_0x0[0x38];
@@ -135,7 +136,7 @@ bool fn_71007733a0(UnkUnit_l7733a0* self, UnkMsg_l7733a0* message) {
         TakeTarget_l7733a0(self);
         target = static_cast<UnkUnitTarget_l7733a0*>(self->target.ptr);
         if (void* result = fn_710077368c(reinterpret_cast<UnkEntity_b0165*>(target ? target->Get() : nullptr)))
-            fn_71004065f4(result);
+            fn_71004065f4(static_cast<UnkCentralUnit_l4065f4*>(result));
         ignored = false;
     }
     return ignored;

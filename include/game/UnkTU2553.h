@@ -90,7 +90,7 @@ void fn_7100df28d0(UnkGameManager* manager, const base::global::CRntString& a, c
 void fn_7100dfd174(UnkGameManager* self, base::global::CRntString* name, base::global::CRntString* tag, bool flag, u32 kind, const UnkSaveGamePair_b54& extra);
 UnkCamCtrl_ovb5* fn_7100df2404(UnkGameManager* manager, const base::global::CStrId& id);
 base::global::CRntString fn_7100dfb330(UnkGameManager* self);
-bool fn_7100dfc0c8(UnkGameManager* self, const base::UnkNamedEntry* a, const base::UnkNamedEntry* b, bool c, bool d, bool e, bool f, bool g, s32 mode);
+bool fn_7100dfc0c8(UnkGameManager* self, const base::UnkNamedEntry* a, const base::UnkNamedEntry* b, bool c, bool d, bool e, bool f, u32 slot, s32 mode);
 bool fn_7100dfc344(UnkGameManager* manager, const char* const& a, const char* const& b, const base::global::CRntString& name, bool flag);
 void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const base::global::CRntString* name, const base::global::CRntString* tag);
 s32 fn_7100dff1a8(UnkGameManager* self, const base::UnkNamedEntry* key, bool a, bool b);

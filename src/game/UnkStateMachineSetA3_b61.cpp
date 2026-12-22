@@ -9,6 +9,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/CInputComponent.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkColorIn_710050f26c.h"
@@ -276,7 +277,6 @@ struct UnkHydrogigaSm_b61 {
 // Asks for state 4 once the level of the two linked parts (+0x149a8, +0x149b0; looked up by id with
 // fn_71005c1008) is at most 0.2: fn_7100a68874 of the first flagged one (+0x44), else the first part's
 // value at +0x178.
-f32 fn_7100a68874(char*);
 
 struct UnkHydrogigaPartRef_b61 {
     u8 pad_0x0[0x18];

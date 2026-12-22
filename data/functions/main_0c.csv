@@ -4099,7 +4099,7 @@ address,size,name,name_source,subsystem,status
 0x7100c6e8c4,8380,fn_7100c6e8c4,unknown,unknown,U
 0x7100c70980,2644,fn_7100c70980,unknown,unknown,U
 0x7100c713d4,876,fn_7100c713d4,unknown,unknown,U
-0x7100c71740,340,fn_7100c71740,unknown,unknown,U
+0x7100c71740,340,fn_7100c71740,unknown,unknown,O
 0x7100c71894,880,fn_7100c71894,unknown,unknown,U
 0x7100c71c04,728,fn_7100c71c04,unknown,unknown,U
 0x7100c71edc,612,fn_7100c71edc,unknown,unknown,U

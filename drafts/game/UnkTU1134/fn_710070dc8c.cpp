@@ -110,7 +110,6 @@ struct UnkTU1134_b257a {
 };
 
 bool fn_7100c95ed8(UnkPlayer_b42*);
-f32 fn_7100c95f34(UnkPlayer_b42*);
 f32 fn_7100b8aff0(f32, const UnkAnimTiming*);
 void fn_7100b8b3bc(UnkTimeline*, void*, UnkMotionTracks*, const u32*, f32, f32);
 void fn_71007142e8(UnkStruct_71007142e8*);

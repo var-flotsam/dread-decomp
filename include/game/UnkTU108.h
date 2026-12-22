@@ -8,6 +8,7 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 
+struct UnkPolygon108;
 struct UnkPointSet_b61;
 struct UnkShakernautArea_b65a4;
 struct UnkArgObj;
@@ -36,3 +37,4 @@ bool fn_71001176e8(UnkShakernautArea_b65a4* area, const base::math::CVector2D* p
 void fn_710011ddc0(base::reflection::CFunction* fn);
 void* fn_7100118950(UnkPointSet_b61* self, u32 index);
 extern base::reflection::CType g_unk_7108b6da30;
+u32 fn_71001186d8(const UnkPolygon108* poly, u32 index, const base::math::CVector2D* v);

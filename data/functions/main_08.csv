@@ -1488,7 +1488,7 @@ address,size,name,name_source,subsystem,status
 0x7100846e64,24,fn_7100846e64,unknown,game?,O
 0x7100846e7c,36,fn_7100846e7c,unknown,game?,O
 0x7100846ea0,32,fn_7100846ea0,unknown,game?,O
-0x7100846ec0,1044,fn_7100846ec0,unknown,game?,U
+0x7100846ec0,1044,fn_7100846ec0,unknown,game?,O
 0x71008472d4,1132,fn_71008472d4,unknown,game?,U
 0x7100847740,2740,fn_7100847740,unknown,game?,U
 0x71008481f4,404,fn_71008481f4,unknown,game?,O
@@ -1517,7 +1517,7 @@ address,size,name,name_source,subsystem,status
 0x7100848f58,12,CHyperBeamGun::CTunableHyperBeam::refl_Destroy,reflection,game,O
 0x7100848f64,8,CHyperBeamGun::CTunableHyperBeam::refl_CopyAssign,reflection,game,O
 0x7100848f6c,8,CHyperBeamGun::CTunableHyperBeam::refl_MoveAssign,reflection,game,O
-0x7100848f74,952,fn_7100848f74,unknown,game?,U
+0x7100848f74,952,fn_7100848f74,unknown,game?,O
 0x7100849330,628,fn_7100849330,unknown,game?,O
 0x71008495a4,4,CIceMissileGun::refl_AddAttributes,reflection,game,O
 0x71008495a8,244,CIceMissileGun::refl_GetClass,reflection,game,O
@@ -3392,7 +3392,7 @@ address,size,name,name_source,subsystem,status
 0x71008996ec,148,fn_71008996ec,unknown,game?,O
 0x7100899780,1236,fn_7100899780,unknown,game?,O
 0x7100899c54,100,fn_7100899c54,unknown,game?,O
-0x7100899cb8,1272,fn_7100899cb8,unknown,game?,U
+0x7100899cb8,1272,fn_7100899cb8,unknown,game?,O
 0x710089a1b0,220,fn_710089a1b0,unknown,game?,O
 0x710089a28c,884,fn_710089a28c,unknown,game?,U
 0x710089a600,448,fn_710089a600,unknown,game?,O
@@ -4102,7 +4102,7 @@ address,size,name,name_source,subsystem,status
 0x71008be49c,68,fn_71008be49c,unknown,game/components?,O
 0x71008be4e0,1916,fn_71008be4e0,unknown,game/components?,U
 0x71008bec5c,2208,fn_71008bec5c,unknown,game/components?,U
-0x71008bf4fc,1096,fn_71008bf4fc,unknown,game/components?,U
+0x71008bf4fc,1096,fn_71008bf4fc,unknown,game/components?,O
 0x71008bf944,4,fn_71008bf944,unknown,game/components?,O
 0x71008bf948,4,fn_71008bf948,unknown,game/components?,O
 0x71008bf94c,28,CChozoCommanderXLifeComponent::refl_GetDynamicClass,reflection,game/components,O
@@ -4225,7 +4225,7 @@ address,size,name,name_source,subsystem,status
 0x71008c5184,656,CDemolitionBlockLifeComponent_InitTableAndPathResources,inferred,game/components?,O
 0x71008c5414,456,fn_71008c5414,unknown,game/components?,O
 0x71008c55dc,52,fn_71008c55dc,unknown,game/components?,O
-0x71008c5610,648,fn_71008c5610,unknown,game/components?,U
+0x71008c5610,648,fn_71008c5610,unknown,game/components?,O
 0x71008c5898,216,fn_71008c5898,unknown,game/components?,U
 0x71008c5970,244,CDemolitionBlockLifeComponent_GetBlackboardDeadFlag,inferred,game/components?,O
 0x71008c5a64,108,fn_71008c5a64,unknown,game/components?,O

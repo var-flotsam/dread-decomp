@@ -3,6 +3,7 @@
 // linked parts. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU883.h"
@@ -14,7 +15,6 @@ struct UnkZiplineComponent_b0080;
 void fn_710091c8b8(UnkZiplineComponent_b0080* self, f32 value);
 void fn_710091c8c0(UnkZiplineComponent_b0080* self, f32 value);
 char* fn_71005c1008(u64 id);
-f32 fn_7100a68874(char* object);
 
 struct UnkHydrogigaPartRef_l5bf13c {
     u8 pad_0x0[0x18];

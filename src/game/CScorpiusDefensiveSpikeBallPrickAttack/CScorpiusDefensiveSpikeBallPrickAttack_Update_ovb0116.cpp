@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttack.h"
+#include "game/CScorpiusAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "reflected/CCharClassOverrideSamusMeleeActionTrack.h"
@@ -25,8 +26,6 @@ struct UnkMeleeTarget_sdp {
     u8 pad_0x0[0x2f8];
     UnkMeleeOverride_sdp* melee_override;  // 0x2f8
 };
-
-void fn_710068685c(CAttack* self, f32 dt);
 
 void CScorpiusDefensiveSpikeBallPrickAttack_SetTargetOverrideFromTrackAndUpdate(CAttack* self, f32 dt) {
     UnkMeleeTarget_sdp* target = reinterpret_cast<UnkMeleeTarget_sdp*>(fn_7100d7c990(OwnerActor(self)));

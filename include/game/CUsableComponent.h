@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct CBlackboard;
+struct UnkMapAcquisition_la8593c;
 struct UnkUsable_A5_b73;
 struct UnkWeakTarget;
 struct UnkElectricGeneratorUpd_ovb0120;
@@ -51,3 +53,4 @@ bool fn_7100aa3330(UnkLifeRecharge_b45a2* self);  // The recharge test of a link
 extern const u64 g_unk_710164b648[];
 extern const u8 g_unk_710164b590[] __attribute__((visibility("hidden")));  // The last argument of fn_7100aa0b04.
 bool fn_7100aa1098(UnkUsable_A5_b73* self, UnkWeakTarget* target);
+void fn_7100a9eff4(UnkMapAcquisition_la8593c* self, CBlackboard* blackboard);

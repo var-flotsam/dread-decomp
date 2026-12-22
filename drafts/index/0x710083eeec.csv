@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710083eeec,588,drafts/game/CGunComponent/fn_710083eeec.cpp,control flow,20.4,111,lean-sib2,original re-tests the weapon for null before vf_0x120 on the flag-clear path (no jump threading); every source
+0x710083eeec,588,drafts/game/CGunComponent/CGunComponent_Equip_l83eeec.cpp,control flow,59.2,56,anyu1222g,notify tail: original loads the manager before the id copy but adds 0x1ba8 after it (pass the manager to the s

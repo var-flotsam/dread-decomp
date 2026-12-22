@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a5f960,876,drafts/game/CTriggerComponent/fn_7100a5f960.cpp,control flow,58.2,91,lean-r2k,find_if empty check on count not on byte size (records base not kept); all/any loop block layout (jumps 8 vs 1
+0x7100a5f960,876,drafts/game/CTriggerComponent/CTriggerComponent_Leave_la5f960.cpp,control flow,59.5,88,anyu1222g,control flow: jumps 8 vs 11; 880 B vs 876 B (likely the allowed/active loop exit); record base and iterator re

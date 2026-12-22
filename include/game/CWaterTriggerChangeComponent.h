@@ -8,3 +8,4 @@
 extern void* g_unk_7101a8f860[];
 // Reads the u32 under sub-id `name` of a blackboard section into *out (src/game/CGameManager.cpp reads its values so).
 bool fn_7100a68fb0(CBlackboard::CSection* section, const void* name, u32* out);
+f32 fn_7100a68874(char*);

@@ -349,7 +349,7 @@ address,size,name,name_source,subsystem,status
 0x710070d8a8,200,fn_710070d8a8,unknown,game?,O
 0x710070d970,192,fn_710070d970,unknown,unknown,O
 0x710070da30,68,fn_710070da30,unknown,game?,O
-0x710070da74,536,fn_710070da74,unknown,game?,U
+0x710070da74,536,fn_710070da74,unknown,game?,O
 0x710070dc8c,364,fn_710070dc8c,unknown,unknown,U
 0x710070ddf8,292,fn_710070ddf8,unknown,unknown,O
 0x710070df1c,32,fn_710070df1c,unknown,game/components?,O

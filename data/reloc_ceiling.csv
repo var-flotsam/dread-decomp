@@ -6123,6 +6123,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100e01164,unresolved,8,
 0x7100e01978,unresolved,8,
 0x7100e05430,unresolved,3,
+0x7100e14908,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: the shared string pool's inline static and its guard, compared in the approved classes"
 0x7100e1b2e0,unresolved,4,
 0x7100e3e25c,unresolved,4,
 0x7100e45270,unresolved,4,
@@ -6203,6 +6204,7 @@ generated:0x71012040c8,unresolved,3,
 0x7101091740,unresolved,8,
 0x7101091ae0,unresolved,15,
 0x7101095cf0,unresolved,4,
+0x7101095fb0,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: the shared string pool's inline static and its guard, compared in the approved classes"
 0x7101096d68,unresolved,3,
 0x710109a560,unresolved,4,
 0x71010a6440,unresolved,1,
@@ -6214,6 +6216,7 @@ generated:0x71012040c8,unresolved,3,
 0x71010e81e8,unresolved,12,"classes: inline-static-dtor 12; by: coordinator; on: 2026-12-22; why: Function-local statics of the original: the guard, the object and its exit registration, compared with the original's own"
 0x71010e8ff8,unresolved,10,
 0x71010e917c,unresolved,10,
+0x71010ed044,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: the shared string pool's inline static and its guard, compared in the approved classes"
 0x71010f41a0,unresolved,37,"classes: inline-static-dtor 37; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7101100544,unresolved,7,classes: own-static 7; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static
 0x7101104d58,unresolved,20,

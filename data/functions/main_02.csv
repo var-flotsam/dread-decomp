@@ -863,7 +863,7 @@ address,size,name,name_source,subsystem,status
 0x710021c2fc,20,base::reflection::ValueOps<media::EMovieStatus>::CopyAssign,reflection,engine/reflection,O
 0x710021c310,20,base::reflection::ValueOps<media::EMovieStatus>::MoveAssign,reflection,engine/reflection,O
 0x710021c330,412,InitEMovieStatusStatics,inferred,media?,O
-0x710021c4cc,828,fn_710021c4cc,unknown,media?,U
+0x710021c4cc,828,fn_710021c4cc,unknown,media?,O
 0x710021c808,212,fn_710021c808,unknown,media?,O
 0x710021c8dc,252,fn_710021c8dc,unknown,media?,O
 0x710021c9d8,224,fn_710021c9d8,unknown,media?,O
@@ -3451,7 +3451,7 @@ address,size,name,name_source,subsystem,status
 0x710027dab8,1212,fn_710027dab8,unknown,ai/navmesh?,m
 0x710027df74,184,fn_710027df74,unknown,ai/navmesh?,O
 0x710027e02c,352,fn_710027e02c,unknown,ai/navmesh?,O
-0x710027e18c,176,fn_710027e18c,unknown,ai/navmesh?,U
+0x710027e18c,176,fn_710027e18c,unknown,ai/navmesh?,O
 0x710027e23c,28,navmesh::CNavMesh::refl_GetDynamicClass,reflection,ai/navmesh,O
 0x710027e258,472,fn_710027e258,unknown,ai/navmesh?,O
 0x710027e430,8,navmesh::CNavMesh::refl_Equals,reflection,ai/navmesh,O

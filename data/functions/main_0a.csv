@@ -4121,7 +4121,7 @@ address,size,name,name_source,subsystem,status
 0x7100aa6898,404,fn_7100aa6898,unknown,game/components?,O
 0x7100aa6a2c,496,fn_7100aa6a2c,unknown,game/components?,O
 0x7100aa6c1c,16,fn_7100aa6c1c,unknown,game/components?,O
-0x7100aa6c2c,792,fn_7100aa6c2c,unknown,game/components?,U
+0x7100aa6c2c,792,fn_7100aa6c2c,unknown,game/components?,O
 0x7100aa6f44,28,CWaterPlatformUsableComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100aa6f60,132,fn_7100aa6f60,unknown,game/components?,O
 0x7100aa6fe4,8,CWaterPlatformUsableComponent::refl_Equals,reflection,game/components,O
@@ -5436,7 +5436,7 @@ address,size,name,name_source,subsystem,status
 0x7100ae09a4,1512,fn_7100ae09a4,unknown,unknown,U
 0x7100ae0f8c,544,fn_7100ae0f8c,unknown,unknown,U
 0x7100ae11ac,8,fn_7100ae11ac,unknown,unknown,O
-0x7100ae11b4,468,fn_7100ae11b4,unknown,script/bindings?,U
+0x7100ae11b4,468,fn_7100ae11b4,unknown,script/bindings?,O
 0x7100ae1388,212,fn_7100ae1388,unknown,unknown,O
 0x7100ae145c,8,fn_7100ae145c,unknown,unknown,O
 0x7100ae1464,8,fn_7100ae1464,unknown,unknown,O

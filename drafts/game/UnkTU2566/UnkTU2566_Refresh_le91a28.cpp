@@ -15,6 +15,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkMapData.h"
 #include "game/UnkSubId_7100fc4b34.h"
+#include "game/UnkTU1645.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
@@ -33,7 +34,6 @@ struct UnkSetFlagDef_b0200 : GameBBPropDef {
 extern UnkSetFlagDef_b0200 g_unk_71727c9968;
 
 // "ShowRemainingEmmis".
-extern UnkPropertyEx<> g_unk_71727593b8;
 
 struct UnkDoorEntry_le91a28 {
     u8 pad_0x0[0x10];

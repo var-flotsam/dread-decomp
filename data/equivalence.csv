@@ -150,6 +150,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71001d70b8,a3:c7e101368b74a1678da590959dd028b1,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71001d8000,a3:ae2855e76b0280fa0ee2d8003eedbe7a,inconclusive,13,a register only the bound holds: call 0 to 0x7100076020: argument register v3 (0x0 vs 0xc0800000); which the c,,
 0x71001d8e18,a3:eec8c5c1f70f43ab98d3f9b107bd0763,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
+0x71001da260,a3:dad17af6b32a96a3d3e78d009e83ddb9,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71001dc0a0,a3:384050ddaa2c7fda4209df3854a68713,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71001dea8c,a3:efb9bc6a96a9af3d3dd58b20283f4ada,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71001def5c,a3:678020462d6b9dffa6d30d8bc85a927a,inconclusive,13,only 42% of the original's instructions ran on inputs that were compared,,
@@ -309,6 +310,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71005c4494,a3:2f4cc0afa53752c29a5955455b9441e4,tested,13,tested (renaming not proved: +0x190 csel: reads x10 where ours reads x9; which does not hold its value) (symbo,,
 0x71005fb718,a3:ba575b7f4083e4a002cf9aeab18c1bb1,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71006049a4,a3:65aa1c1eabc11f2da922d76430096238,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
+0x71006066b4,a3:74a4dbb4bb32e0712d184273e42635be,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710060c720,a3:8cb72e5b69bf26ed770aca18528f6d0c,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710060ce44,a3:2c08bf8b4c111a2ac966be73dbbb1e1a,inconclusive,13,a register only the bound holds: call 3 to 0x710119438c: argument register v3 (0x2072c600 vs 0x382f4f330d595ef,,
 0x710061c428,a3:e8fd2b3542543fb86483d80110093364,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass

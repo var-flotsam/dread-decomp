@@ -128,8 +128,6 @@ struct UnkWaterPlatform2_b0105 {
 };
 static_assert(__builtin_offsetof(UnkWaterPlatform2_b0105, block) == 0x5c8, "layout");
 
-void fn_7100aa6a2c(UnkWaterPlatform2_b0105* self, f32 t);
-
 static inline void Ease(UnkTimedCurve* curve, f32 start, f32 target, f32 duration,
                         const base::global::CRntString& modifiers) {
     fn_7100075f78(start, target, duration, curve, &modifiers);

@@ -41,7 +41,6 @@ void fn_71001d09d0(UnkRenderTargetA1* target, f32 a);
 
 extern u32 g_unk_716e595ff4;
 extern u32 g_unk_716e595ff8;
-f32 fn_71001d0ac0(UnkRenderTargetA1* target);
 struct UnkRenderOwner_b0237;
 void fn_71001da83c(UnkRenderOwner_b0237* self, bool a, bool b, u32* values, f32 scale);
 
