@@ -2023,7 +2023,7 @@ address,size,name,name_source,subsystem,status
 0x710064cb40,80,fn_710064cb40,unknown,game/components?,O
 0x710064cb90,4,fn_710064cb90,unknown,game/components?,O
 0x710064cb94,156,fn_710064cb94,unknown,game/components?,O
-0x710064cc30,504,fn_710064cc30,unknown,game/components?,U
+0x710064cc30,504,fn_710064cc30,unknown,game/components?,O
 0x710064ce28,204,fn_710064ce28,unknown,game/components?,O
 0x710064cef4,72,fn_710064cef4,unknown,game/components?,O
 0x710064cf3c,28,CQuetzoaEnergyWaveMovementComponent::refl_GetDynamicClass,reflection,game/components,O
@@ -3602,7 +3602,7 @@ address,size,name,name_source,subsystem,status
 0x7100689ea8,216,fn_7100689ea8,unknown,game/ai?,O
 0x7100689f80,636,fn_7100689f80,unknown,game/ai?,U
 0x710068a1fc,4,fn_710068a1fc,unknown,game/ai?,O
-0x710068a200,1144,fn_710068a200,unknown,game/ai?,U
+0x710068a200,1144,fn_710068a200,unknown,game/ai?,O
 0x710068a678,28,CScorpiusPoisonousGasAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x710068a694,100,fn_710068a694,unknown,game/ai?,O
 0x710068a6f8,92,fn_710068a6f8,unknown,game/ai?,O
