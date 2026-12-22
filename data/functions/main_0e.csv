@@ -3886,7 +3886,7 @@ address,size,name,name_source,subsystem,status
 0x7100eeb6f8,56,CSubAreaManager_FindRecordByKey,inferred,game/components?,O
 0x7100eeb730,260,fn_7100eeb730,unknown,game?,O
 0x7100eeb834,72,fn_7100eeb834,unknown,game?,O
-0x7100eeb87c,820,fn_7100eeb87c,unknown,unknown,O
+0x7100eeb87c,820,fn_7100eeb87c,unknown,unknown,U
 0x7100eebbb0,36,fn_7100eebbb0,unknown,unknown,O
 0x7100eebbd4,3072,fn_7100eebbd4,unknown,unknown,U
 0x7100eec7d4,820,fn_7100eec7d4,unknown,unknown,O

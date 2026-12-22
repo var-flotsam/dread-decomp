@@ -1278,7 +1278,7 @@ address,size,name,name_source,subsystem,status
 0x710103ea38,464,"base::reflection::refl_InitType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>>",reflection,engine/reflection,O
 0x710103ec08,220,"base::reflection::refl_GetType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>*>",reflection,engine/reflection,O
 0x710103ece4,220,"base::reflection::refl_GetType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset> const*>",reflection,engine/reflection,O
-0x710103edc0,896,fn_710103edc0,unknown,unknown,O
+0x710103edc0,896,fn_710103edc0,unknown,unknown,U
 0x710103f140,860,fn_710103f140,unknown,unknown,O
 0x710103f49c,872,fn_710103f49c,unknown,unknown,m
 0x710103f804,376,fn_710103f804,unknown,audio?,O

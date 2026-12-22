@@ -1669,7 +1669,7 @@ address,size,name,name_source,subsystem,status
 0x710007265c,352,base::input::CRumbleManager::CTunableRumbleManager::refl_AddFields,reflection,engine/base,O
 0x71000727bc,388,base::input::CRumbleManager::CTunableRumbleManager::refl_InitClass,reflection,engine/base,O
 0x7100072940,696,fn_7100072940,unknown,engine/base?,O
-0x7100072c00,1184,fn_7100072c00,unknown,engine/base?,O
+0x7100072c00,1184,fn_7100072c00,unknown,engine/base?,U
 0x71000730a0,564,fn_71000730a0,unknown,engine/base?,O
 0x71000732d4,272,fn_71000732d4,unknown,engine/base?,O
 0x71000733e4,500,fn_71000733e4,unknown,engine/base?,O
