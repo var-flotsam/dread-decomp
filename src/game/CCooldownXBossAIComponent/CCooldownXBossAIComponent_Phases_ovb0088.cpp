@@ -18,6 +18,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/CCooldownXBossAIComponent.h"
 #include "game/CDamageSourceFactor.h"
 #include "game/CGrabComponent.h"
 #include "game/CModelUpdaterComponent.h"
@@ -287,7 +288,6 @@ struct UnkCooldownXMsg_ovb0088 {
 };
 
 void fn_71004d1b38(UnkCooldownXMsgAI_ovb0088* self, bool flag);
-void fn_71004d0cf4(UnkCooldownXMsgAI_ovb0088* self, bool a, bool b);
 void fn_71004d2258(UnkCooldownXMsgAI_ovb0088* self, f32 value);
 
 bool fn_71004d4814(UnkCooldownXMsgAI_ovb0088* self, const UnkCooldownXMsg_ovb0088* msg) {

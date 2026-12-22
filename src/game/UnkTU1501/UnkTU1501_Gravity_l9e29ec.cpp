@@ -1,0 +1,81 @@
+// Unit 1501 (CSamusMovement): applies gravity to the movement's velocity while airborne, tweaked by the
+// gravity, grapple and no-jumping-gravity tracks, and kept along the slope when sliding.
+// Names and layouts are placeholders.
+#include "game/CMeleeComponent.h"
+#include "game/CMovementComponent.h"
+#include "game/CSamusGrappleMovementState.h"
+#include "game/UnkAnimationComponent.h"
+#include "game/UnkSamusMovement_l9e13b4.h"
+#include "game/UnkTU1501.h"
+#include "reflected/CCharClassApplyNoJumpingGravityFactorTrack.h"
+#include "reflected/CCharClassHangTrack.h"
+#include "reflected/CCharClassTweakGravityTrack.h"
+#include "base/reflection/UnkClassGetters.h"
+#include "base/math/Vector3.h"
+#include "types.h"
+
+// The grapple movement tunable (g_unk_717273ba88).
+struct UnkGrappleTunable_l9e29ec {
+    u8 pad_0x0[0xa8];
+    f32 gravity_factor;
+};
+
+static inline bool InGrappleTrack(UnkSamusMovement_l9e13b4* self) {
+    UnkAnimationComponent* anim = self->owner->animation;
+    return anim && fn_710117b348(anim, fn_7100d001f8());
+}
+
+static const f32 kGravity = 3700.0f;
+
+void fn_71009e29ec(UnkSamusMovement_l9e13b4* self, const base::math::Vector3* normal) {
+    if (fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)))
+        return;
+    UnkAnimationComponent* anim = self->owner->animation;
+    if (anim && fn_710117b348(anim, CCharClassHangTrack::refl_GetClass()))
+        return;
+    if (!self->vtable->vf_0x180(self)) {
+        self->field_0x1dc = 0.0f;
+        return;
+    }
+
+    UnkTrackQuery query = {CCharClassTweakGravityTrack::refl_GetClass(), nullptr, -1.0f};
+    f32 tweak = kGravity;
+    f32 min_air_time = 0.0f;
+    UnkAnimationComponent* tracks = self->owner->animation;
+    if (tracks) {
+        fn_710117b08c(tracks, &query);
+        if (query.result) {
+            CCharClassTweakGravityTrack* track = static_cast<CCharClassTweakGravityTrack*>(query.result);
+            tweak = track->fGravity;
+            min_air_time = track->fMinTimeOnAirToApply;
+        }
+    }
+    f32 gravity = self->air_time < min_air_time ? kGravity : tweak;
+
+    if (InGrappleTrack(self))
+        gravity = reinterpret_cast<const UnkGrappleTunable_l9e29ec&>(g_unk_717273ba88).gravity_factor * kGravity;
+
+    anim = self->owner->animation;
+    if (anim && fn_710117b348(anim, CCharClassApplyNoJumpingGravityFactorTrack::refl_GetClass())) {
+        gravity *= self->value;
+    } else if (self->field_0x1dc > 0.0f) {
+        if ((!self->field_0x22fa && !InGrappleTrack(self) && !fn_710092b604(self->owner->melee)) ||
+            self->jump.field_0x8)
+            gravity *= self->value;
+    }
+
+    f32 dz = gravity * 0.0f;
+    f32 dy = -gravity;
+    f32 dx = dz;
+    if (self->sliding && !self->field_0x6f4) {
+        f32 dot = dx * normal->x + normal->y * dy + dx * normal->z;
+        f32 px = normal->x * dot;
+        f32 py = normal->y * dot;
+        f32 pz = normal->z * dot;
+        dz = dz - pz;
+        dx = dx - px;
+        dy = dy - py;
+    }
+    UnkVec3_l9e29ec v = self->velocity;
+    self->velocity = {dx + v.x, dy + v.y, dz + v.z};
+}

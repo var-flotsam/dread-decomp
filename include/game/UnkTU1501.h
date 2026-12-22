@@ -14,6 +14,7 @@ struct UnkHelper;
 struct UnkSamusMovement;
 struct UnkGroundMovement_ovb0138;
 struct UnkSamusMovementUpdate;
+struct UnkSamusMovement_l9e13b4;
 bool fn_71009e6434(UnkHelper* helper);
 bool fn_71009e75e8(UnkFlagged*);
 bool fn_71009e6f9c(UnkHelper* helper);
@@ -36,3 +37,6 @@ bool fn_71009e1fd4(UnkGroundPlayer_b52* player);
 base::math::Vector3 fn_71009ebe68(UnkHelper* helper);
 bool fn_71009e1310(void* self);
 bool fn_71009e8524(void*);
+bool fn_71009e9bb8(UnkSamusMovement_l9e13b4* movement);
+// Applies gravity to the movement's velocity while airborne.
+void fn_71009e29ec(UnkSamusMovement_l9e13b4* movement, const base::math::Vector3* normal);
