@@ -4,6 +4,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/CCollisionComponent.h"
 #include "game/UnkTU2510.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -50,7 +51,6 @@ static_assert(__builtin_offsetof(UnkTU2510Owner, field_0x5c) == 0x5c, "UnkTU2510
 static_assert(__builtin_offsetof(UnkTU2510Owner, field_0x90) == 0x90, "UnkTU2510Owner layout");
 
 // Grows the array to at least `capacity` elements.
-void fn_7100864cec(base::global::CRntVector<WeakHandle*>* self, u32 capacity);
 void fn_710010d6e8(UnkBoxVector_b0236* tree, base::global::CRntVector<UnkItem_l10d6e8*>* items);
 
 // A counted reference to a weak handle, held while it is appended.

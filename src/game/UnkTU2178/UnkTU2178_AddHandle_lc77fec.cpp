@@ -3,6 +3,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/CCollisionComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -35,7 +36,6 @@ struct UnkHandleRef_lc77fec {
 using UnkHandleVector_lc77fec = base::global::CRntVector<UnkHandleRef_lc77fec>;
 
 // Grows the array to hold at least `capacity` handles.
-void fn_7100864cec(base::global::CRntVector<WeakHandle*>* self, u32 capacity);
 
 struct UnkHandlerList_lc77fec {
     u8 unk_0x0[0x10];
