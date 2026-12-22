@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CMorphBallMovement's unit: snaps a direction to the nearest of four axes in the xy plane (up, right
 // and the two diagonals) with the direction's sign along it; the up and right components count only
 // beyond 0.995. Names and layouts are placeholders.

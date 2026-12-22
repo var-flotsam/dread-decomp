@@ -47,8 +47,9 @@ LUA_FLAGS = ["-fno-strict-aliasing"]
 
 # A few sources match only with type-based alias analysis: their code keeps a value in a register across a
 # store of another type. Such a source says so in its first lines with `// build-flags: strict-aliasing`;
-# data/unit_flags.csv lists the units and the evidence for each.
-SOURCE_FLAGS = {"strict-aliasing": ["-fstrict-aliasing"]}
+# data/unit_flags.csv lists the units and the evidence for each. `debug-info` is for code that keeps an address
+# computation of its own where a build without debug information folds it into the next load or store.
+SOURCE_FLAGS = {"strict-aliasing": ["-fstrict-aliasing"], "debug-info": ["-g"]}
 SOURCE_FLAGS_LINES = 40
 
 

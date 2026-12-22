@@ -5,30 +5,16 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkCubeMapLoader.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
 #include <string.h>
 
+using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::FilePathStrIdBase;
 using base::global::StringPool;
-
-struct UnkCubeMapResource_l7a0428 {
-    u8 pad_0x0[0x10];
-    CRntString name;  // 0x10
-    u8 pad_0x40[0x4];
-    u32 use_count;  // 0x44
-};
-static_assert(__builtin_offsetof(UnkCubeMapResource_l7a0428, use_count) == 0x44, "layout");
-
-struct UnkCubeMapLoader_l7a0428 {
-    u8 pad_0x0[0x88];
-    UnkCubeMapResource_l7a0428* resource;  // 0x88
-};
-
-void fn_71007a0068(UnkCubeMapLoader_l7a0428* self, const FilePathStrIdBase* path);
-void fn_710079fca8(UnkCubeMapLoader_l7a0428* self, const FilePathStrIdBase* path);
 
 // A file-path id that can be emptied and built again.
 struct UnkPathSlot_l7a0428 {
@@ -71,9 +57,9 @@ void fn_71007a0428(UnkCubeMapLoader_l7a0428* self) {
 
     UnkPathSlot_l7a0428 path;
     path.Build(*diffuse.Str());
-    fn_71007a0068(self, &path.id);
+    fn_71007a0068(self, static_cast<const CFilePathStrId&>(path.id));
     path.Reset();
     path.Build(*specular.Str());
-    fn_710079fca8(self, &path.id);
+    fn_710079fca8(self, static_cast<const CFilePathStrId&>(path.id));
     path.Reset();
 }
