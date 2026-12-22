@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71000cb7ac,116,drafts/game/UnkTU83/fn_71000cb7ac.cpp,operations,48.3,14,lean-measure,loop data load and count-1 reuse scheduling differ
+0x71000cb7ac,116,drafts/game/UnkTU83/UnkTU83_EraseAt_l0cb7ac.cpp,registers or order,41.4,17,anyu1222e,hand text: loop data load and count reuse differ (twins 7100120280; 71003edc30 have the same loop)

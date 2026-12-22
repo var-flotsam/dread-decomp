@@ -10,6 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBossCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "base/math/CVectorOps.h"
 #include "types.h"
 
 extern base::reflection::UnkTunable g_unk_71726c91d0;
@@ -60,13 +61,21 @@ static inline bool HasCommanderClass(UnkKiCommanderAI_l42e8bc* ai) {
     return charClass ? fn_710009d50c(charClass->refl_GetDynamicClass(), fn_710044d0c0()) : false;
 }
 
+static inline base::math::CVector3D Position_l42e8bc(const UnkActor* actor) {
+    return base::math::CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
+}
+
+static inline f32 DistanceSq_l42e8bc(const base::math::CVector3D& a, const base::math::CVector3D& b) {
+    f32 dx = a.x - b.x;
+    f32 dy = a.y - b.y;
+    f32 dz = a.z - b.z;
+    return dx * dx + dy * dy + dz * dz;
+}
+
 // Whether the player is within the counter range of the owner.
 static inline bool IsInRange(const UnkActor* player, const UnkActor* owner) {
-    f32 dx = player->field_0x44 - owner->field_0x44;
-    f32 dy = player->field_0x54 - owner->field_0x54;
-    f32 dz = player->field_0x64 - owner->field_0x64;
-    f32 range = reinterpret_cast<const UnkKiRange_l42e8bc*>(&g_unk_71726c4890)->field_0x28;
-    return dx * dx + dy * dy + dz * dz <= range * range;
+    const UnkKiRange_l42e8bc* limits = reinterpret_cast<const UnkKiRange_l42e8bc*>(&g_unk_71726c4890);
+    return DistanceSq_l42e8bc(Position_l42e8bc(player), Position_l42e8bc(owner)) <= limits->field_0x28 * limits->field_0x28;
 }
 
 bool fn_710042e8bc(UnkKiCounterAttack_l42e8bc* self) {
