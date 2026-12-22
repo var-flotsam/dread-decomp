@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100f9a560,376,drafts/game/UnkTU2607/UnkTU2607_FadeTwoVec_lf9a560.cpp,operations,42.6,54,lean-ready-20261214,original reloads g_unk_7101d47300 through the GOT slot after the first call and hoists to.x load above t<0 tes
+0x7100f9a560,376,drafts/game/UnkTU2607/UnkTU2607_FadeTwoVec_lf9a560.cpp,registers or order,89.4,10,anyu1222l,one instruction short: original loads first.r.to (0xa8) in both arms before the done store (s4; then mov v0;v4

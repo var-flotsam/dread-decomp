@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkMorphBall_l93f98c;
 struct UnkMorphBall_eb64;
 struct UnkEventOwner_m_ovb0137;
 struct UnkEnergyWaveCompB_b49;
@@ -14,3 +15,4 @@ void* fn_710094c9ac(UnkEventOwner_m_ovb0137* owner);
 void fn_710094b508(void* object);
 void fn_710093ed64(UnkMorphBall_eb64* self);
 void fn_710093efdc(UnkMorphBall_eb64* self, u32 a, u32 b, u32 c);
+void fn_710093fab8(UnkMorphBall_l93f98c* self, bool a, f32 b);

@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CLifeComponent.h"
+#include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -46,7 +47,6 @@ static_assert(__builtin_offsetof(UnkTakumakuAI_l6ce824, field_0x14759) == 0x1475
 
 const CStrId* fn_71006d3e3c(UnkTakumakuAI_l6ce824* ai);
 struct UnkTakumakuAI_ovb0135;
-const CStrId* fn_71006d40cc(UnkTakumakuAI_ovb0135* ai);
 const CStrId* fn_71006d40d8(UnkTakumakuAI_l6ce824* ai);
 
 struct UnkTakumakuDashPick_l6ce824 {

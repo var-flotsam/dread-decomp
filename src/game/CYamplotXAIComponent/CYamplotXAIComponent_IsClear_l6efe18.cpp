@@ -3,6 +3,8 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "game/CYamplotXAIComponent.h"
+#include "game/UnkBox2D.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
@@ -12,15 +14,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-__attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_717270c498;
-
-struct UnkBox2D {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
 
 struct UnkBox3_l6efe18 {
     CVector3D min;
@@ -99,10 +92,10 @@ bool fn_71006efe18(UnkYamplotX_l6f0cc4* yamplot) {
         fn_710007b430(&lo, &first.min);
         const UnkBox3_l6efe18 second = bounded->Bounds();
         fn_710007b430(&hi, &second.max);
-        box.min_x = lo.x;
-        box.min_y = lo.y;
-        box.max_x = hi.x;
-        box.max_y = hi.y;
+        box.x0 = lo.x;
+        box.y0 = lo.y;
+        box.x1 = hi.x;
+        box.y1 = hi.y;
     }
     UnkCollisionShape shape;
     fn_7100d5e260(&shape, &placement, &box);

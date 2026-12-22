@@ -6,7 +6,9 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkSwitchObject116;
 struct UnkTaggedObject116_ovb0168;
 
 extern char g_unk_7101a1be28[];
 void fn_7100140bbc(UnkTaggedObject116_ovb0168* self, const base::global::CStrId* name);
+void fn_7100140e4c(UnkSwitchObject116* self, bool enable);

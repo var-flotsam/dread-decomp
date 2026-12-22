@@ -9,6 +9,7 @@
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU39.h"
+#include "game/UnkTU437.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -18,9 +19,7 @@ struct UnkGrappleSmOwner_ovb0047;
 struct UnkDrainNotify_l7738c8;
 
 extern u64 g_unk_71016490f0;
-void fn_710083ec2c(void* gun);
 void fn_710081b808(UnkGrappleSmOwner_ovb0047* self);
-void fn_710034ff84(UnkDrainNotify_l7738c8* self, s32 state);
 
 struct UnkGrappleState_l3516b8 {
     u8 pad_0x0[0x10];

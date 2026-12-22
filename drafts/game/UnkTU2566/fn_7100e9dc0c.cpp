@@ -5,13 +5,13 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkMinimapIconKinds.h"
+#include "game/UnkTU2564.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::math::CVector2D;
 
-extern CStrId g_unk_71727c80a0;
 extern const f32 g_unk_7101647774;  // the tolerance positions are compared with
 
 struct UnkIconRect_le9dc0c {

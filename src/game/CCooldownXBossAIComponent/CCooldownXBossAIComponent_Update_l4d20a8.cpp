@@ -2,6 +2,7 @@
 // phase's rate or moves the target position, then runs the timer and checks. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "game/CAttackComponent.h"
+#include "game/CCooldownXBossAIComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkCooldownXTunable.h"
 #include "types.h"
@@ -12,6 +13,7 @@ struct UnkBossAI_l3ae15c;
 struct UnkCooldownXMsgAI_ovb0088;
 struct UnkCooldownXBoundsAI_ovb0088;
 struct UnkMover;
+struct UnkCooldownXAI_l4d4a98;
 
 struct UnkCooldownXValueObject_l4d20a8 {
     struct VTable {
@@ -60,10 +62,7 @@ static_assert(__builtin_offsetof(UnkCooldownXAI_l4d20a8, position) == 0x15820, "
 static_assert(__builtin_offsetof(UnkCooldownXAI_l4d20a8, leave_grab) == 0x15836, "layout");
 
 void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
-void fn_71004d2258(UnkCooldownXMsgAI_ovb0088* self, f32 value);
-void fn_71004d24d0(UnkMover* self, CVector3D* position, f32 scale);
 void fn_71004d262c(UnkCooldownXAI_l4d20a8* self, CVector3D* position, f32 dt);
-void fn_71004d28cc(UnkCooldownXAI_l4d20a8* self);
 void fn_71004d29dc(UnkCooldownXAI_l4d20a8* self);
 void fn_71004d2cc4(UnkCooldownXBoundsAI_ovb0088* self);
 
@@ -110,7 +109,7 @@ void fn_71004d20a8(UnkCooldownXAI_l4d20a8* self, f32 dt) {
         if (phase_state.timer < 0.0f)
             phase_state.timer = 0.0f;
     }
-    fn_71004d28cc(self);
+    fn_71004d28cc(reinterpret_cast<UnkCooldownXAI_l4d4a98*>(self));
     fn_71004d29dc(self);
     fn_71004d2cc4(reinterpret_cast<UnkCooldownXBoundsAI_ovb0088*>(self));
 }

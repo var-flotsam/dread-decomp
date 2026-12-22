@@ -51,8 +51,6 @@ struct UnkMorphBall_l93f98c {
     }
 };
 
-void fn_710093fab8(UnkMorphBall_l93f98c* self, bool a, f32 b);
-
 void fn_710093f98c(UnkMorphBall_l93f98c* self) {
     if (self->held) {
         self->held->in_use = false;

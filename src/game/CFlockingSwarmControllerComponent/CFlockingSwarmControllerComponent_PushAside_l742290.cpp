@@ -3,6 +3,7 @@
 // towards the point's side, by the gap (at most field_0x5c). Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/CSwarmControllerComponent.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -39,7 +40,6 @@ struct UnkFlockingSwarm_l742290 {
 struct UnkFlockingSwarm_l73f888;
 struct UnkSwarmNodeKey_l73f888;
 struct UnkSwarmNode_l73f888;
-UnkSwarmNode_l73f888* fn_7100749e44(UnkFlockingSwarm_l73f888* self, UnkSwarmNodeKey_l73f888* id);
 
 inline UnkSwarmMember_l742290* FindMember(UnkFlockingSwarm_l742290* self, u64* id) {
     return reinterpret_cast<UnkSwarmMember_l742290*>(fn_7100749e44(

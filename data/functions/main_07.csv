@@ -1291,7 +1291,7 @@ address,size,name,name_source,subsystem,status
 0x710074efb4,164,CBossCameraCtrl_Destroy,inferred,game?,O
 0x710074f058,172,CBossCameraCtrl_DestroyAndDelete,inferred,game?,O
 0x710074f104,492,fn_710074f104,unknown,game?,O
-0x710074f2f0,404,fn_710074f2f0,unknown,game?,U
+0x710074f2f0,404,fn_710074f2f0,unknown,game?,O
 0x710074f484,204,fn_710074f484,unknown,game?,O
 0x710074f550,372,fn_710074f550,unknown,game?,U
 0x710074f6c4,328,fn_710074f6c4,unknown,game?,O

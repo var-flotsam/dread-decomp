@@ -1,6 +1,5 @@
-// From unit 2607 of tools/tu_map.py: per-frame update of the environment fade's channel 5 (two sets of four
-// floats, interleaved with their end values): it advances the channel by the frame time, blends the floats
-// and hands the two vectors to the render manager. Names and layouts are placeholders.
+// Unit 2607: per-frame update of the environment fade's channel 5 (two colours, each float interleaved with
+// its end value): advances the channel, blends and hands both to the render manager. Names and layouts are placeholders.
 #include "base/math/CVector4D.h"
 #include "game/UnkRenderManager.h"
 #include "types.h"
@@ -16,11 +15,28 @@ void fn_71002192bc(UnkRenderManager* self, const CVector4D* value);
 struct UnkFadePair_f9a560 {
     f32 from;
     f32 to;
+
+    f32 At(f32 t) const {
+        const f32 end = to;
+        if (t >= 1.0f)
+            return end;
+        if (t < 0.0f)
+            return from;
+        return from * (1.0f - t) + end * t;
+    }
+};
+
+struct UnkFadeColor_f9a560 {
+    UnkFadePair_f9a560 r;
+    UnkFadePair_f9a560 g;
+    UnkFadePair_f9a560 b;
+    UnkFadePair_f9a560 a;
 };
 
 struct UnkFadeLayout_f9a560 {
     u8 pad_0x0[0xa4];
-    UnkFadePair_f9a560 field_0xa4[8];  // 0xa4: channel 5
+    UnkFadeColor_f9a560 field_0xa4;  // 0xa4
+    UnkFadeColor_f9a560 field_0xc4;  // 0xc4
     u8 pad_0xe4[0x264];
     f32 progress[29];  // 0x348
     f32 duration[29];  // 0x3bc
@@ -31,46 +47,25 @@ static_assert(__builtin_offsetof(UnkFadeLayout_f9a560, done) == 0x430, "placehol
 
 void fn_7100f9a560(f32 dt, UnkEnvironmentFade* fade) {
     UnkFadeLayout_f9a560* self = reinterpret_cast<UnkFadeLayout_f9a560*>(fade);
-    f32 t = 1.0f;
-    bool finished = true;
-    if (!(self->duration[5] <= 0.001f)) {
-        t = dt / self->duration[5] + self->progress[5];
-        self->progress[5] = t;
-        finished = t >= 0.99f;
-    }
-    if (finished) {
+    f32 t;
+    if (!(self->duration[5] <= 0.001f) &&
+        !(t = dt / self->duration[5] + self->progress[5], self->progress[5] = t, t >= 0.99f)) {
+        self->done[5] = false;
+    } else {
         t = 1.0f;
         self->progress[5] = 1.0f;
+        self->done[5] = true;
     }
-    self->done[5] = finished;
-    UnkFadePair_f9a560* p = self->field_0xa4;
-    f32 to0 = p[0].to;
-    f32 x0, x1, x2, y0, y1, y2;
-    if (t >= 1.0f) {
-        x0 = to0;
-        x1 = p[1].to;
-        x2 = p[2].to;
-        y0 = p[4].to;
-        y1 = p[5].to;
-        y2 = p[6].to;
-    } else if (t < 0.0f) {
-        x0 = p[0].from;
-        x1 = p[1].from;
-        x2 = p[2].from;
-        y0 = p[4].from;
-        y1 = p[5].from;
-        y2 = p[6].from;
-    } else {
-        f32 k = 1.0f - t;
-        x0 = to0 * t + p[0].from * k;
-        x1 = k * p[1].from + t * p[1].to;
-        x2 = k * p[2].from + t * p[2].to;
-        y0 = k * p[4].from + t * p[4].to;
-        y1 = k * p[5].from + t * p[5].to;
-        y2 = k * p[6].from + t * p[6].to;
-    }
-    CVector4D value = {x0, x1, x2, p[3].to};
+    const UnkFadeColor_f9a560& first = self->field_0xa4;
+    const UnkFadeColor_f9a560& second = self->field_0xc4;
+    const f32 r0 = first.r.At(t);
+    const f32 g0 = first.g.At(t);
+    const f32 b0 = first.b.At(t);
+    const f32 r1 = second.r.At(t);
+    const f32 g1 = second.g.At(t);
+    const f32 b1 = second.b.At(t);
+    CVector4D value = {r0, g0, b0, first.a.to};
     fn_71002192b0(g_unk_7101d47300, &value);
-    value = {y0, y1, y2, p[7].to};
+    value = {r1, g1, b1, second.a.to};
     fn_71002192bc(g_unk_7101d47300, &value);
 }

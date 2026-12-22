@@ -6,10 +6,6 @@
 
 using base::global::CStrId;
 
-extern CStrId g_unk_71727c80f8;
-extern CStrId g_unk_71727c8100;
-extern CStrId g_unk_71727c81e0;
-
 struct UnkTypeEntry_lea1b94 {
     u8 bytes[0xc8];
 };

@@ -1,23 +1,23 @@
 // Unit 122: destroys every object in a list of tagged entries (the entry's top byte says which kind of
 // object it holds), then empties the list. Names and layouts are placeholders.
+#include "game/UnkTU118.h"
+#include "game/UnkTU123.h"
 #include "game/UnkTU126.h"
+#include "game/UnkTU135.h"
+#include "game/UnkTU136.h"
+#include "game/UnkTU137.h"
+#include "game/UnkTU138.h"
 #include "types.h"
 
 struct UnkTaggedObject;
 struct UnkTaggedObject124;
 struct UnkHolder_b0187a;
 
-void fn_71001429bc(UnkTaggedObject* self);
 void fn_7100142aac(UnkTaggedObject124* self);
-void fn_7100147900(UnkTaggedObject* self);
-void fn_7100147b5c(UnkTaggedObject* self);
-void fn_7100147ca4(UnkTaggedObject* self);
-void fn_7100147df4(UnkHolder_b0187a* self);
 void fn_7100141d7c(UnkTaggedObject* self);
 void fn_7100147f48(UnkTaggedObject* self);
 void fn_71001419b4(UnkTaggedObject* self);
 void fn_7100141c8c(UnkTaggedObject* self);
-void fn_7100141b04(UnkTaggedObject* self);
 
 // A polymorphic object: slot 1 destroys and frees it, slot 3 releases it.
 struct UnkPolyObject_1421e0 {

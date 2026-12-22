@@ -5,8 +5,10 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
+#include "game/CCharClassLockOnMissileMovement.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU116.h"
 #include "game/UnkTU252.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -25,15 +27,12 @@ struct UnkSwitchObject116;
 struct UnkSwitchObject116_ovb0168;
 struct UnkLinkSource116_ovb0168;
 void fn_7100140f00(UnkSwitchObject116_ovb0168* self, UnkLinkSource116_ovb0168* source, void* extra, u32 flag, u32 mode);
-void fn_7100140e4c(UnkSwitchObject116* self, bool enable);
 void fn_7100140eac(UnkSwitchObject116* self, bool enable);
 
 struct UnkMarkerShape_lab8b88;
 void fn_71001f751c(UnkMarkerShape_lab8b88* shape, f32 size, f32 scale, f32 limit);
 
 struct UnkTunable;
-extern UnkTunable g_unk_7172754868;
-extern const u64 g_unk_7172754a68[] __attribute__((visibility("hidden")));
 
 struct UnkLockOnTunable_lab8b88 {
     u8 pad_0x0[0x24];

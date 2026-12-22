@@ -15,6 +15,7 @@
 #include "game/UnkAIPath.h"
 #include "game/UnkActor.h"
 #include "game/UnkContact2D.h"
+#include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -45,8 +46,6 @@ struct UnkSelf;
 struct UnkAutclastAction_ovb0088;
 
 f32 fn_7100125f00(UnkCachedSegment2D* self, const UnkVec2fP* p);
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
 void fn_71003b50c4(f32* pos, const f32* dir);
 f32 fn_710035e5f8(const UnkAIPath* self, u32 edge_from, u32 edge_to, f32 t_from, f32 t_to);
 void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);

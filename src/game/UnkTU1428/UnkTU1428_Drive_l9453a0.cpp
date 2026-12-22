@@ -6,7 +6,6 @@
 #include "types.h"
 
 struct UnkMorphBall_l93f98c;
-void fn_710093fab8(UnkMorphBall_l93f98c* self, bool a, f32 b);
 
 struct UnkDriveBall_l9453a0 {
     u8 pad_0x0[0x1a4];

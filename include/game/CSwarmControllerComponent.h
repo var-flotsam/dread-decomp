@@ -6,6 +6,9 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkFlockingSwarm_l73f888;
+struct UnkSwarmNodeKey_l73f888;
+struct UnkSwarmNode_l73f888;
 struct UnkShotWeakRef;
 struct UnkMessage_579d08;
 struct UnkSelf;
@@ -21,3 +24,4 @@ void fn_710074e190(void* self, void* effect, f32 value);
 UnkShotWeakRef* fn_7100748064(base::global::CRntVector<UnkShotWeakRef>* self, u32 i);
 extern char g_unk_7101a6dee0[];
 extern void* g_unk_7101a6dc58[];
+UnkSwarmNode_l73f888* fn_7100749e44(UnkFlockingSwarm_l73f888* self, UnkSwarmNodeKey_l73f888* id);

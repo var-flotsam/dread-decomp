@@ -2575,7 +2575,7 @@ address,size,name,name_source,subsystem,status
 0x7100479480,332,CChozoRobotSoldierBeamMovementComponent_TriggerImpact,inferred,game/components?,O
 0x71004795cc,316,fn_71004795cc,unknown,game/components?,O
 0x7100479708,688,fn_7100479708,unknown,game/components?,O
-0x71004799b8,444,fn_71004799b8,unknown,game/components?,U
+0x71004799b8,444,fn_71004799b8,unknown,game/components?,m
 0x7100479b74,28,CChozoRobotSoldierBeamMovementComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100479b90,132,fn_7100479b90,unknown,game/components?,O
 0x7100479c14,8,CChozoRobotSoldierBeamMovementComponent::refl_Equals,reflection,game/components,O

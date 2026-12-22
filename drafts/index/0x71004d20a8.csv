@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004d20a8,432,drafts/game/CCooldownXBossAIComponent/fn_71004d20a8.cpp,operations,64.2,38,lean-fam0a,phase switch: original loads each case's range and joins (default 0;0) before one fsub/fdiv; ours either selec; any-kind test (RULES 11; 2026-12-03): fail; call 4 gets another value in argument v2; not to be promoted unchanged

@@ -8,28 +8,28 @@
 
 struct UnkSearch_b0068;
 
-struct UnkSearchNode_b0068 {
+struct UnkSearchNode_l51cc5c {
     void* vtable;
     void* item;   // 0x8
     void* owner;  // 0x10
     f32 cost;      // 0x18
     f32 estimate;  // 0x1c
-    UnkSearchNode_b0068* next;  // 0x20
+    UnkSearchNode_l51cc5c* next;  // 0x20
 };
 
 struct UnkCostsMore_l51cc5c {
-    bool operator()(const UnkSearchNode_b0068* a, const UnkSearchNode_b0068* b) const {
+    bool operator()(const UnkSearchNode_l51cc5c* a, const UnkSearchNode_l51cc5c* b) const {
         return a->cost + a->estimate > b->cost + b->estimate;
     }
 };
 
 // The open list: a count with the node pointers behind it, unaligned.
-typedef base::UnkCountedArray<UnkSearchNode_b0068*, 100> UnkSearchOpenList_l51cc5c;
+typedef base::UnkCountedArray<UnkSearchNode_l51cc5c*, 100> UnkSearchOpenList_l51cc5c;
 
 inline void Resize(UnkSearchOpenList_l51cc5c& list, u32 count) {
     const u32 old = list.count;
     for (u32 i = old; i < count; ++i)
-        new (&list.begin()[i]) UnkSearchNode_b0068*();
+        new (&list.begin()[i]) UnkSearchNode_l51cc5c*();
     list.count = count;
 }
 

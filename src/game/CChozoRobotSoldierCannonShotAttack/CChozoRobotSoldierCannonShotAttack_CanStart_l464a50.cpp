@@ -7,22 +7,20 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAttack.h"
+#include "game/CChozoRobotSoldierAIComponent.h"
+#include "game/CChozoRobotSoldierCannonShotAttack.h"
+#include "game/CChozoRobotSoldierCannonShotPattern.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
 struct UnkRobotSoldierAI_b49;
-bool fn_71004718fc(UnkRobotSoldierAI_b49* self);
 struct UnkRobotSoldierAI_ovb0002;
-bool fn_7100472fa4(UnkRobotSoldierAI_b49* self);
 bool fn_7100474ae0(UnkRobotSoldierAI_ovb0002* self);
 bool fn_7100474b20(UnkRobotSoldierAI_ovb0002* self);
 f32 fn_71004738b8(UnkRobotSoldierAI_ovb0002* self);
 
 struct UnkLineOfFire_l477e48;
-bool fn_7100464be8(UnkLineOfFire_l477e48* self, const base::math::Vector3* pos, void* ignore, u32 flags);
-
-extern UnkTunable g_unk_71726ca688;  // the cannon shot pattern's tunables
 
 struct UnkCannonShotTunable_l464a50 {
     u8 pad_0x0[0x30];
@@ -60,7 +58,6 @@ struct UnkCannonShotList_l464a50 {
     UnkCannonShotListEntry_l464a50** begin() const { return data; }
     UnkCannonShotListEntry_l464a50** end() const { return data + count; }
 };
-UnkCannonShotList_l464a50* fn_710046eee4();
 
 struct UnkCannonShot_l464a50 {
     void** vtable;
@@ -92,7 +89,7 @@ bool fn_7100464a50(UnkCannonShot_l464a50* self, void* arg, u32 mode) {
         const bool held = fn_7100474b20(AsAI(ai));
         u32 free = !held;
         if (!held && !fn_7100474ae0(AsAI(ai))) {
-            for (UnkCannonShotListEntry_l464a50* entry : *fn_710046eee4()) {
+            for (UnkCannonShotListEntry_l464a50* entry : *reinterpret_cast<const UnkCannonShotList_l464a50*>(fn_710046eee4())) {
                 UnkCannonShotAI_l464a50* other = entry ? entry->ai : nullptr;
                 if (other == reinterpret_cast<UnkCannonShotAI_l464a50*>(ai))
                     continue;

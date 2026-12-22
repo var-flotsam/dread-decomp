@@ -20,8 +20,8 @@ struct UnkLaserDir_l44450c {
     f32 y;
     f32 z;
 };
-extern UnkLaserDir_l44450c g_unk_7101649670;
-extern UnkLaserDir_l44450c g_unk_7101649688;
+__attribute__((visibility("hidden"))) extern const UnkLaserDir_l44450c g_unk_7101649670;
+__attribute__((visibility("hidden"))) extern const UnkLaserDir_l44450c g_unk_7101649688;
 
 // The reflected point target (CAIGotoPointNavigationState::SPointTarget).
 struct UnkPointTarget_l44450c {
@@ -63,24 +63,27 @@ struct UnkLaserParams_l44450c {
     bool field_0x88;
 
     UnkLaserParams_l44450c() {
-        field_0x1c = false;
-        vtable = g_unk_7101a25b38 + 2;
-        field_0x3c = false;
-        value = base::reflection::refl_EmptyValue();
-        field_0x3e = false;
-        field_0x40 = false;
+        field_0x30 = false;
+        __builtin_memset(field_0x20, 0, 16);
         field_0x68 = false;
+        vtable = g_unk_7101a25b38 + 2;
+        value = base::reflection::refl_EmptyValue();
+        __builtin_memset(field_0x48, 0, 16);
         field_0x6a = false;
         field_0x58 = false;
         field_0x88 = false;
         field_0x34 = 1;
-        field_0x30 = true;
-        __builtin_memset(field_0x48, 0, 16);
-        __builtin_memset(field_0x20, 0, 16);
     }
     ~UnkLaserParams_l44450c() {
         vtable = g_unk_7101a25b38 + 2;
         fn_71000a1c60(&value);
+    }
+
+    inline void SetPoint(const UnkPointTarget_l44450c& point) {
+        field_0x88 = true;
+        const base::reflection::CClass* type = fn_7100701c54();
+        fn_71000a1c60(&value);
+        fn_71000a18d4(&value, type, &point, 0);
     }
 };
 
@@ -113,11 +116,10 @@ void fn_710044450c(UnkZeroLaserAttack_l44450c* self) {
     self->target_z = z;
 
     UnkLaserParams_l44450c params;
-    params.field_0x30 = false;
     params.field_0x3d = false;
     params.field_0x3e = true;
-    params.field_0x18 = 1.2f;
     params.field_0x1c = true;
+    params.field_0x18 = 1.2f;
     bool flipped = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(self->owner->field_0x220), 4);
     params.field_0x14 = true;
     params.field_0x3f = false;
@@ -128,10 +130,6 @@ void fn_710044450c(UnkZeroLaserAttack_l44450c* self) {
 
     f32 dx = self->scale * self->tunable->reach;
     self->target_x += dx / tanf(self->tunable->angle * 3.141592653589793 / 180.0);
-    UnkPointTarget_l44450c point(self->target_x, self->target_y + self->tunable->reach, self->target_z);
-    params.field_0x88 = true;
-    const base::reflection::CClass* type = fn_7100701c54();
-    fn_71000a1c60(&params.value);
-    fn_71000a18d4(&params.value, type, &point, 0);
+    params.SetPoint(UnkPointTarget_l44450c(self->target_x, self->target_y + self->tunable->reach, self->target_z));
     fn_71006f4b0c(self->owner->field_0x298, &params, 1);
 }

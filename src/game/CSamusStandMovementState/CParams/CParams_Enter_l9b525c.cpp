@@ -12,7 +12,6 @@
 #include "types.h"
 
 struct UnkSlideState_ovb0004;
-void fn_71009b1ae8(UnkSlideState_ovb0004* state, const u64* event);
 char* fn_710033e494(char* ability);  // stops the speed boost
 
 // A track the animation reports: which (-1: none), its layer (0xff: none) and how far it has run.
