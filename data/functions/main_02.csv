@@ -8,13 +8,13 @@ address,size,name,name_source,subsystem,status
 0x7100200160,28,fn_7100200160,unknown,engine/reflection?,O
 0x710020017c,324,fn_710020017c,unknown,engine/reflection?,U
 0x71002002c0,300,fn_71002002c0,unknown,engine/reflection?,O
-0x71002003ec,236,fn_71002003ec,unknown,engine/reflection?,U
+0x71002003ec,236,fn_71002003ec,unknown,engine/reflection?,O
 0x71002004d8,28,fn_71002004d8,unknown,engine/reflection?,O
 0x71002004f4,8320,fn_71002004f4,unknown,engine/reflection?,U
 0x7100202574,8,fn_7100202574,unknown,engine/reflection?,O
 0x710020257c,336,fn_710020257c,unknown,engine/reflection?,O
 0x71002026cc,220,fn_71002026cc,unknown,engine/reflection?,O
-0x71002027a8,244,fn_71002027a8,unknown,engine/reflection?,U
+0x71002027a8,244,fn_71002027a8,unknown,engine/reflection?,O
 0x710020289c,40,fn_710020289c,unknown,engine/reflection?,O
 0x71002028c4,168,fn_71002028c4,unknown,engine/reflection?,O
 0x710020296c,148,fn_710020296c,unknown,engine/reflection?,O
@@ -3429,7 +3429,7 @@ address,size,name,name_source,subsystem,status
 0x710027a710,540,fn_710027a710,unknown,ai/navmesh?,O
 0x710027a92c,1172,fn_710027a92c,unknown,ai/navmesh?,U
 0x710027adc0,536,fn_710027adc0,unknown,ai/navmesh?,U
-0x710027afe0,356,fn_710027afe0,unknown,ai/navmesh?,U
+0x710027afe0,356,fn_710027afe0,unknown,ai/navmesh?,O
 0x710027b144,576,fn_710027b144,unknown,ai/navmesh?,U
 0x710027b384,1020,fn_710027b384,unknown,ai/navmesh?,U
 0x710027b780,1136,fn_710027b780,unknown,ai/navmesh?,O
@@ -3735,7 +3735,7 @@ address,size,name,name_source,subsystem,status
 0x71002ac53c,144,fn_71002ac53c,unknown,ai/navmesh?,O
 0x71002ac5cc,88,fn_71002ac5cc,unknown,ai/navmesh?,O
 0x71002ac624,252,fn_71002ac624,unknown,ai/navmesh?,O
-0x71002ac720,300,fn_71002ac720,unknown,ai/navmesh?,U
+0x71002ac720,300,fn_71002ac720,unknown,ai/navmesh?,O
 0x71002ac84c,472,fn_71002ac84c,unknown,ai/navmesh?,O
 0x71002aca24,28,fn_71002aca24,unknown,ai/navmesh?,O
 0x71002aca40,364,fn_71002aca40,unknown,ai/navmesh?,O
