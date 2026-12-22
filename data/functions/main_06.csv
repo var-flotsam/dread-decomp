@@ -2670,7 +2670,7 @@ address,size,name,name_source,subsystem,status
 0x710066c96c,12,CRodotukSuckAttack::refl_Destroy,reflection,game/ai,O
 0x710066c978,48,CRodotukSuckAttack::refl_CopyAssign,reflection,game/ai,O
 0x710066c9a8,48,CRodotukSuckAttack::refl_MoveAssign,reflection,game/ai,O
-0x710066c9d8,248,fn_710066c9d8,unknown,game/ai?,U
+0x710066c9d8,248,fn_710066c9d8,unknown,game/ai?,O
 0x710066cad0,140,fn_710066cad0,unknown,game/ai?,O
 0x710066cb5c,368,fn_710066cb5c,unknown,game/ai?,O
 0x710066ccd0,160,fn_710066ccd0,unknown,game/ai?,O
@@ -5181,7 +5181,7 @@ address,size,name,name_source,subsystem,status
 0x71006d44a0,40,fn_71006d44a0,unknown,game/ai?,O
 0x71006d44c8,296,fn_71006d44c8,unknown,game/ai?,O
 0x71006d45f0,144,fn_71006d45f0,unknown,game/ai?,O
-0x71006d4680,704,fn_71006d4680,unknown,game/ai?,U
+0x71006d4680,704,fn_71006d4680,unknown,game/ai?,O
 0x71006d4940,164,fn_71006d4940,unknown,game/ai?,O
 0x71006d49e4,872,fn_71006d49e4,unknown,game/ai?,U
 0x71006d4d4c,608,fn_71006d4d4c,unknown,game/ai?,O

@@ -5284,7 +5284,7 @@ address,size,name,name_source,subsystem,status
 0x71005f67cc,236,CKraidSpinningNailsAttack_TakeNextPatternNailsDef,inferred,game/ai?,O
 0x71005f68b8,4,fn_71005f68b8,unknown,game/ai?,O
 0x71005f68bc,100,fn_71005f68bc,unknown,game/ai?,O
-0x71005f6920,320,fn_71005f6920,unknown,game/ai?,U
+0x71005f6920,320,fn_71005f6920,unknown,game/ai?,O
 0x71005f6a60,1308,fn_71005f6a60,unknown,game/ai?,U
 0x71005f6f7c,220,fn_71005f6f7c,unknown,game/ai?,O
 0x71005f7058,980,fn_71005f7058,unknown,game/ai?,U

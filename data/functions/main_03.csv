@@ -377,7 +377,7 @@ address,size,name,name_source,subsystem,status
 0x710031fad0,504,fn_710031fad0,unknown,game?,O
 0x710031fcd0,996,fn_710031fcd0,unknown,game?,O
 0x71003200b4,4,operator.delete,symbol,game?,O
-0x71003200b8,436,fn_71003200b8,unknown,game?,U
+0x71003200b8,436,fn_71003200b8,unknown,game?,O
 0x710032026c,4,CAbilityOpticCamouflage::refl_AddAttributes,reflection,game,O
 0x7100320270,244,CAbilityOpticCamouflage::refl_GetClass,reflection,game,O
 0x7100320364,4,CAbilityOpticCamouflage::refl_AddFields,reflection,game,O
@@ -4400,7 +4400,7 @@ address,size,name,name_source,subsystem,status
 0x71003ca8a8,432,fn_71003ca8a8,unknown,game/ai?,O
 0x71003caa58,1776,fn_71003caa58,unknown,game/ai?,U
 0x71003cb148,264,fn_71003cb148,unknown,game/ai?,O
-0x71003cb250,680,fn_71003cb250,unknown,game/ai?,U
+0x71003cb250,680,fn_71003cb250,unknown,game/ai?,O
 0x71003cb4f8,552,fn_71003cb4f8,unknown,game/ai?,U
 0x71003cb720,324,fn_71003cb720,unknown,game/ai?,O
 0x71003cb864,568,fn_71003cb864,unknown,game/ai?,U
