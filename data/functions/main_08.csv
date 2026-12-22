@@ -852,7 +852,7 @@ address,size,name,name_source,subsystem,status
 0x7100829568,120,fn_7100829568,unknown,game/components?,O
 0x71008295e0,208,CDoorGrapplePointComponent_CheckGrappleColliderAndMagnitude,inferred,game/components?,O
 0x71008296b0,108,fn_71008296b0,unknown,game/components?,O
-0x710082971c,400,fn_710082971c,unknown,game/components?,U
+0x710082971c,400,fn_710082971c,unknown,game/components?,O
 0x71008298ac,8,fn_71008298ac,unknown,game/components?,O
 0x71008298b4,48,fn_71008298b4,unknown,game/components?,O
 0x71008298e4,160,fn_71008298e4,unknown,game/components?,O

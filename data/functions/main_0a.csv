@@ -4106,7 +4106,7 @@ address,size,name,name_source,subsystem,status
 0x7100aa55a4,372,fn_7100aa55a4,unknown,game/components?,O
 0x7100aa5718,120,fn_7100aa5718,unknown,game/components?,O
 0x7100aa5790,112,fn_7100aa5790,unknown,game/components?,O
-0x7100aa5800,384,fn_7100aa5800,unknown,game/components?,U
+0x7100aa5800,384,fn_7100aa5800,unknown,game/components?,O
 0x7100aa5980,652,fn_7100aa5980,unknown,game/components?,U
 0x7100aa5c0c,52,fn_7100aa5c0c,unknown,game/components?,O
 0x7100aa5c40,360,fn_7100aa5c40,unknown,game/components?,m
@@ -4419,7 +4419,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab804c,16,fn_7100ab804c,unknown,game?,O
 0x7100ab805c,352,fn_7100ab805c,unknown,game?,O
 0x7100ab81bc,2508,fn_7100ab81bc,unknown,game?,U
-0x7100ab8b88,404,fn_7100ab8b88,unknown,game?,U
+0x7100ab8b88,404,fn_7100ab8b88,unknown,game?,O
 0x7100ab8d1c,28,CLockOnMissileMovement::refl_GetDynamicClass,reflection,game,O
 0x7100ab8d38,132,fn_7100ab8d38,unknown,game?,O
 0x7100ab8dbc,28,CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_GetDynamicClass,reflection,game,O

@@ -1044,7 +1044,7 @@ address,size,name,name_source,subsystem,status
 0x710012dbd0,416,fn_710012dbd0,unknown,unknown,O
 0x710012dd70,312,fn_710012dd70,unknown,game/components?,U
 0x710012deb0,1352,fn_710012deb0,unknown,unknown,m
-0x710012e400,440,fn_710012e400,unknown,unknown,U
+0x710012e400,440,fn_710012e400,unknown,unknown,O
 0x710012e5c0,1400,fn_710012e5c0,unknown,unknown,m
 0x710012eb40,256,fn_710012eb40,unknown,unknown,O
 0x710012ec40,240,fn_710012ec40,unknown,unknown,O
@@ -1541,7 +1541,7 @@ address,size,name,name_source,subsystem,status
 0x7100141f1c,444,fn_7100141f1c,unknown,game/components?,O
 0x71001420d8,260,fn_71001420d8,unknown,unknown,O
 0x71001421dc,4,fn_71001421dc,unknown,unknown,O
-0x71001421e0,444,fn_71001421e0,unknown,unknown,U
+0x71001421e0,444,fn_71001421e0,unknown,unknown,O
 0x710014239c,360,fn_710014239c,unknown,unknown,O
 0x7100142504,324,EraseChainedMapNodeByU64Key,inferred,unknown,O
 0x7100142648,336,fn_7100142648,unknown,unknown,O
@@ -3544,8 +3544,8 @@ address,size,name,name_source,subsystem,status
 0x71001aa3c0,16,fn_71001aa3c0,unknown,msapi?,O
 0x71001aa3d0,64,fn_71001aa3d0,unknown,msapi?,O
 0x71001aa410,112,fn_71001aa410,unknown,msapi?,O
-0x71001aa480,416,fn_71001aa480,unknown,msapi?,U
-0x71001aa620,680,fn_71001aa620,unknown,msapi?,U
+0x71001aa480,416,fn_71001aa480,unknown,msapi?,O
+0x71001aa620,680,fn_71001aa620,unknown,msapi?,O
 0x71001aa8c8,276,fn_71001aa8c8,unknown,msapi?,U
 0x71001aa9dc,260,fn_71001aa9dc,unknown,msapi?,M
 0x71001aaae0,48,fn_71001aaae0,unknown,msapi?,O
@@ -3591,7 +3591,7 @@ address,size,name,name_source,subsystem,status
 0x71001ac1e8,16,fn_71001ac1e8,unknown,msapi?,O
 0x71001ac1f8,64,fn_71001ac1f8,unknown,msapi?,O
 0x71001ac238,112,fn_71001ac238,unknown,msapi?,O
-0x71001ac2a8,416,fn_71001ac2a8,unknown,msapi?,U
+0x71001ac2a8,416,fn_71001ac2a8,unknown,msapi?,O
 0x71001ac448,688,fn_71001ac448,unknown,msapi?,U
 0x71001ac6f8,260,fn_71001ac6f8,unknown,msapi?,M
 0x71001ac7fc,344,fn_71001ac7fc,unknown,msapi?,M

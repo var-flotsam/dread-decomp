@@ -465,7 +465,7 @@ address,size,name,name_source,subsystem,status
 0x710051cb3c,268,fn_710051cb3c,unknown,ai/behaviortree?,O
 0x710051cc48,4,operator.delete,symbol,ai/behaviortree?,O
 0x710051cc4c,16,fn_710051cc4c,unknown,ai/behaviortree?,O
-0x710051cc5c,380,fn_710051cc5c,unknown,ai/behaviortree?,U
+0x710051cc5c,380,fn_710051cc5c,unknown,ai/behaviortree?,O
 0x710051cdd8,376,fn_710051cdd8,unknown,ai/behaviortree?,O
 0x710051cf50,996,fn_710051cf50,unknown,ai/behaviortree?,U
 0x710051d334,8,behaviortree::CEmmySearchingAction::refl_Equals,reflection,ai/behaviortree,O
@@ -1277,7 +1277,7 @@ address,size,name,name_source,subsystem,status
 0x7100560a78,268,fn_7100560a78,unknown,unknown,O
 0x7100560b84,4,operator.delete,symbol,unknown,O
 0x7100560b88,16,fn_7100560b88,unknown,unknown,O
-0x7100560b98,380,fn_7100560b98,unknown,unknown,U
+0x7100560b98,380,fn_7100560b98,unknown,unknown,O
 0x7100560d14,376,fn_7100560d14,unknown,unknown,O
 0x7100560e8c,988,fn_7100560e8c,unknown,unknown,U
 0x7100561268,20,base::reflection::ValueOps<EIceMode>::Equals,reflection,engine/reflection,O
@@ -2293,7 +2293,7 @@ address,size,name,name_source,subsystem,status
 0x710058a9fc,2736,fn_710058a9fc,unknown,game?,U
 0x710058b4ac,320,fn_710058b4ac,unknown,game?,O
 0x710058b5ec,956,CGoliathXBurstProjectionBombMovement_RecordOwnerPositionAndShowNextModel,inferred,game?,O
-0x710058b9a8,424,fn_710058b9a8,unknown,game?,U
+0x710058b9a8,424,fn_710058b9a8,unknown,game?,O
 0x710058bb50,172,fn_710058bb50,unknown,game?,O
 0x710058bbfc,132,fn_710058bbfc,unknown,game?,O
 0x710058bc80,620,fn_710058bc80,unknown,game?,U

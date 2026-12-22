@@ -1562,7 +1562,7 @@ address,size,name,name_source,subsystem,status
 0x7100944ca0,872,fn_7100944ca0,unknown,game?,U
 0x7100945008,560,fn_7100945008,unknown,game?,m
 0x7100945238,360,CMorphBallMovement_DampVectorComponentAlongDir,inferred,game?,O
-0x71009453a0,380,fn_71009453a0,unknown,game?,U
+0x71009453a0,380,fn_71009453a0,unknown,game?,O
 0x710094551c,1180,fn_710094551c,unknown,game?,U
 0x71009459b8,840,fn_71009459b8,unknown,game?,O
 0x7100945d00,1900,fn_7100945d00,unknown,game?,U
@@ -1581,9 +1581,9 @@ address,size,name,name_source,subsystem,status
 0x7100947f30,52,fn_7100947f30,unknown,game?,O
 0x7100947f64,448,fn_7100947f64,unknown,game?,U
 0x7100948124,396,fn_7100948124,unknown,game?,O
-0x71009482b0,476,fn_71009482b0,unknown,game?,U
-0x710094848c,652,fn_710094848c,unknown,game?,U
-0x7100948718,448,fn_7100948718,unknown,game?,U
+0x71009482b0,476,fn_71009482b0,unknown,game?,O
+0x710094848c,652,fn_710094848c,unknown,game?,O
+0x7100948718,448,fn_7100948718,unknown,game?,O
 0x71009488d8,656,fn_71009488d8,unknown,game?,O
 0x7100948b68,744,fn_7100948b68,unknown,game?,O
 0x7100948e50,2848,fn_7100948e50,unknown,game?,U
@@ -2943,7 +2943,7 @@ address,size,name,name_source,subsystem,status
 0x710099f254,92,CSamusGroundMovementState::CParams::refl_CopyAssign,reflection,game/player,O
 0x710099f2b0,92,CSamusGroundMovementState::CParams::refl_MoveAssign,reflection,game/player,O
 0x710099f310,200,fn_710099f310,unknown,game/player?,O
-0x710099f3e0,432,fn_710099f3e0,unknown,game/player?,U
+0x710099f3e0,432,fn_710099f3e0,unknown,game/player?,O
 0x710099f590,4,CSamusHangMovementState::CParams::refl_AddAttributes,reflection,game/player,O
 0x710099f594,244,CSamusHangMovementState::CParams::refl_GetClass,reflection,game/player,O
 0x710099f688,4,CSamusHangMovementState::CParams::refl_AddFields,reflection,game/player,O
@@ -3272,7 +3272,7 @@ address,size,name,name_source,subsystem,status
 0x71009b49dc,372,fn_71009b49dc,unknown,game/player?,O
 0x71009b4b50,656,fn_71009b4b50,unknown,game/player?,U
 0x71009b4de0,1148,fn_71009b4de0,unknown,game/player?,U
-0x71009b525c,392,fn_71009b525c,unknown,game/player?,U
+0x71009b525c,392,fn_71009b525c,unknown,game/player?,O
 0x71009b53e4,20,fn_71009b53e4,unknown,game/player?,O
 0x71009b53f8,104,fn_71009b53f8,unknown,game/player?,O
 0x71009b5460,176,fn_71009b5460,unknown,game/player?,O

@@ -56,7 +56,7 @@ address,size,name,name_source,subsystem,status
 0x71011061ac,8,fn_71011061ac,unknown,game/ai?,O
 0x71011061b4,8,fn_71011061b4,unknown,game/ai?,O
 0x71011061bc,20,fn_71011061bc,unknown,game/ai?,O
-0x71011061d0,468,fn_71011061d0,unknown,game/ai?,U
+0x71011061d0,468,fn_71011061d0,unknown,game/ai?,O
 0x71011063a4,184,fn_71011063a4,unknown,game/ai?,M
 0x710110645c,52,fn_710110645c,unknown,game/ai?,O
 0x7101106490,188,fn_7101106490,unknown,game/ai?,O

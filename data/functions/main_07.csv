@@ -1103,7 +1103,7 @@ address,size,name,name_source,subsystem,status
 0x710074124c,2140,fn_710074124c,unknown,game/components?,U
 0x7100741aa8,544,fn_7100741aa8,unknown,game/components?,O
 0x7100741cc8,1480,fn_7100741cc8,unknown,game/components?,U
-0x7100742290,432,fn_7100742290,unknown,game/components?,U
+0x7100742290,432,fn_7100742290,unknown,game/components?,O
 0x7100742440,516,CFlockingSwarmControllerComponent_UpdateMemberRotation,inferred,game/components?,O
 0x7100742644,28,CFlockingSwarmControllerComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100742660,132,fn_7100742660,unknown,game/components?,O
