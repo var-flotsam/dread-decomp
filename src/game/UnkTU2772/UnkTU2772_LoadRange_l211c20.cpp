@@ -12,7 +12,7 @@ struct UnkAtkIdRange {
 };
 
 bool fn_7101206f40(UnkAtkArchive* archive, u32 id, UnkAtkIdRange* out);
-s32 fn_7101206a60(UnkAtkArchive* archive, u32 id);
+u32 fn_7101206a60(UnkAtkArchive* archive, u32 id);
 bool fn_710121166c(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg);
 bool fn_7101211880(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg, u32 set_id);
 

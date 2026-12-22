@@ -8,7 +8,7 @@
 
 extern char g_unk_710b372fa8[];
 
-void fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
+bool fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
 
 namespace {
 

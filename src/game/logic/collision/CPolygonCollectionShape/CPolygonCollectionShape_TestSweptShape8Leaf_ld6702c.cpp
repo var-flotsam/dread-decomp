@@ -22,26 +22,26 @@ struct UnkContactPoint {
 };
 static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
 
-struct UnkPolygonHit {
+struct UnkLeafHit_ld6702c {
     const UnkPolygon2D* polygon;
     u32 handle;
     UnkContactPoint point;
 
     // The contact is taken by value and stored word by word.
-    UnkPolygonHit(const UnkPolygon2D* p, u32 h, UnkContactPoint c)
+    UnkLeafHit_ld6702c(const UnkPolygon2D* p, u32 h, UnkContactPoint c)
         : polygon(p), handle(h), point{{c.point.x, c.point.y, c.point.z},
                                        {c.normal_a.x, c.normal_a.y, c.normal_a.z},
                                        {c.normal_b.x, c.normal_b.y, c.normal_b.z},
                                        c.field_0x24,
                                        c.flags} {}
 };
-static_assert(sizeof(UnkPolygonHit) == 0x38, "UnkPolygonHit layout");
+static_assert(sizeof(UnkLeafHit_ld6702c) == 0x38, "UnkLeafHit_ld6702c layout");
 
 // The query as the walk sees it: the sink's third virtual takes the hit by reference.
-struct UnkHitQuery {
+struct UnkHitQuery_ld6702c {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual UnkColliderResult vf_0x10(const UnkPolygonHit& hit);
+    virtual UnkColliderResult vf_0x10(const UnkLeafHit_ld6702c& hit);
     u8 pad_0x8[0x10];
     const void* field_0x18;
     void* field_0x20;
@@ -60,10 +60,14 @@ struct UnkShape8Geometry {
 };
 
 template <class G, class E>
-struct UnkLeafVisitor {
+struct UnkLeafVisitor;  // src/game/logic/collision/CPolygonCollectionShape.cpp
+
+// The visitor as this walk uses it.
+template <class G, class E>
+struct UnkLeafView_ld6702c {
     const G* shape;
     E extra;
-    UnkHitQuery* query;
+    UnkHitQuery_ld6702c* query;
     UnkColliderResult result;
 };
 
@@ -77,12 +81,13 @@ static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
 }
 
 // The sink's answer to a hit.
-inline u32 Report(UnkHitQuery* query, const UnkPolygonHit& hit) {
+inline u32 Report(UnkHitQuery_ld6702c* query, const UnkLeafHit_ld6702c& hit) {
     return query->vf_0x10(hit).bits;
 }
 
 // False when the walk is to stop.
-bool fn_7100d6702c(UnkLeafVisitor<UnkShape8Geometry, CVector2D>* self, const UnkTreeNode_d636d8* node) {
+bool fn_7100d6702c(UnkLeafVisitor<UnkShape8Geometry, CVector2D>* visitor, const UnkTreeNode_d636d8* node) {
+    auto* self = reinterpret_cast<UnkLeafView_ld6702c<UnkShape8Geometry, CVector2D>*>(visitor);
     UnkContactPoint contact = {};
     bool hit;
     {
@@ -95,7 +100,7 @@ bool fn_7100d6702c(UnkLeafVisitor<UnkShape8Geometry, CVector2D>* self, const Unk
     if (hit) {
         auto* collection = static_cast<UnkPolygonCollection2D*>(const_cast<void*>(self->query->field_0x18));
         if (fn_71001244ac(collection, LeafHandle(node), reinterpret_cast<const UnkPolygonProbe*>(&contact))) {
-            UnkHitQuery* query = self->query;
+            UnkHitQuery_ld6702c* query = self->query;
             u32 answer;
             if (!query->field_0x20) {
                 answer = 3;
@@ -103,7 +108,7 @@ bool fn_7100d6702c(UnkLeafVisitor<UnkShape8Geometry, CVector2D>* self, const Unk
                 auto* pool = reinterpret_cast<UnkPool_0x48*>(const_cast<void*>(query->field_0x18));
                 const auto* polygon =
                     reinterpret_cast<const UnkPolygon2D*>(ResolveHandleToPoolSlot(pool, LeafHandle(node)));
-                answer = Report(query, UnkPolygonHit(polygon, LeafHandle(node), contact));
+                answer = Report(query, UnkLeafHit_ld6702c(polygon, LeafHandle(node), contact));
             }
             self->result.bits |= answer;
         }

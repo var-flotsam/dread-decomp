@@ -8,16 +8,8 @@
 #include "game/UnkCamMask_b0101.h"
 #include "game/UnkMask.h"
 #include "game/UnkTU2611.h"
+#include "game/UnkSubArea.h"
 #include "types.h"
-
-struct UnkSubArea {
-    base::global::CStrId id;
-    u8 pad_0x8[0x179];
-    bool field_0x181;
-    u8 pad_0x182[6];
-};
-static_assert(sizeof(UnkSubArea) == 0x188, "layout");
-static_assert(__builtin_offsetof(UnkSubArea, field_0x181) == 0x181, "layout");
 
 struct UnkSubAreaMgr_leed7b0 {
     u8 pad_0x0[0x860];
@@ -32,7 +24,7 @@ struct UnkSubAreaNamed_leed7b0 {
 
     bool operator()(const UnkSubArea& area) const {
         u64 key = name->data->Key();
-        return area.id.data->Key() == key;
+        return area.field_0x0.data->Key() == key;
     }
 };
 

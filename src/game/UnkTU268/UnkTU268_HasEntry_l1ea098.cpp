@@ -2,31 +2,31 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkOwnerInfo {
+struct UnkOwnerInfo_l1ea098 {
     u8 pad_0x0[0x1be];
     bool field_0x1be;
 };
 
-struct UnkOwner {
+struct UnkOwner_l1ea098 {
     u8 pad_0x0[0x78];
-    UnkOwnerInfo* field_0x78;
+    UnkOwnerInfo_l1ea098* field_0x78;
 };
 
-struct UnkSlotEntry {
+struct UnkSlotEntry_l1ea098 {
     void* field_0x0;
-    UnkOwner* field_0x8;
+    UnkOwner_l1ea098* field_0x8;
 };
 
-struct UnkSlotTable {
+struct UnkSlotTable_l1ea098 {
     u8 pad_0x0[0xd8];
-    UnkSlotEntry entries[10];
+    UnkSlotEntry_l1ea098 entries[10];
     u32 count;
     bool field_0x17c;
 };
-static_assert(__builtin_offsetof(UnkSlotTable, count) == 0x178);
-static_assert(__builtin_offsetof(UnkSlotTable, field_0x17c) == 0x17c);
+static_assert(__builtin_offsetof(UnkSlotTable_l1ea098, count) == 0x178);
+static_assert(__builtin_offsetof(UnkSlotTable_l1ea098, field_0x17c) == 0x17c);
 
-bool fn_71001ea098(UnkSlotTable* table, UnkOwner* owner) {
+bool fn_71001ea098(UnkSlotTable_l1ea098* table, UnkOwner_l1ea098* owner) {
     bool found = false;
     if (owner->field_0x78->field_0x1be || table->field_0x17c) {
         if (table->count != 0) {

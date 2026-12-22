@@ -23,7 +23,8 @@ void fn_71001ec378(UnkTree_l1ec378* self, UnkTreeEntry_l1ec378** entries, u32 co
 
 constexpr u32 kPoolSize_l1ec218 = 25000;
 
-struct UnkPool_ovb0254 {
+// The pool as the cull reads it.
+struct UnkPoolView_l1ec218 {
     u8 pad_0x0[0x588048];
     UnkTreeEntry_l1ec378* tableA[kPoolSize_l1ec218];  // 0x588048
     UnkTreeEntry_l1ec378* tableB[kPoolSize_l1ec218];  // 0x5b8d88
@@ -40,8 +41,8 @@ struct UnkPool_ovb0254 {
     u8 changed;                                       // 0x5e9b87
     base::global::CRntVector<UnkTreeNode_l1eaca8> tree;  // 0x5e9b88
 };
-static_assert(__builtin_offsetof(UnkPool_ovb0254, seen) == 0x5e9ac8, "pool layout");
-static_assert(__builtin_offsetof(UnkPool_ovb0254, tree) == 0x5e9b88, "pool layout");
+static_assert(__builtin_offsetof(UnkPoolView_l1ec218, seen) == 0x5e9ac8, "pool layout");
+static_assert(__builtin_offsetof(UnkPoolView_l1ec218, tree) == 0x5e9b88, "pool layout");
 
 void fn_71001ebe80(UnkPool_ovb0254* self, UnkFrustum_ovb0254* view, UnkPoolEntry_ovb0254** out1, u32 capacity,
                    void** out2, UnkNoArg, u32* count1, u32* count2);
@@ -56,7 +57,7 @@ struct UnkTimeScale_l1ec218 {
     f32 scale;  // 0x38
 };
 
-void fn_71001ec218(UnkPool_ovb0254* self, UnkFrustum_ovb0254* view) {
+void fn_71001ec218(UnkPoolView_l1ec218* self, UnkFrustum_ovb0254* view) {
     if (self->disabled)
         return;
     self->seenCount = 0;
@@ -71,10 +72,10 @@ void fn_71001ec218(UnkPool_ovb0254* self, UnkFrustum_ovb0254* view) {
         self->changed = 0;
     }
     if (self->useTables) {
-        fn_71001ec09c(self, view, self->seen, UnkNoArg(), self->seenObjects, UnkNoArg(),
+        fn_71001ec09c(reinterpret_cast<UnkPool_ovb0254*>(self), view, self->seen, UnkNoArg(), self->seenObjects, UnkNoArg(),
                       &self->seenCount, &self->seenObjectCount);
     } else {
-        fn_71001ebe80(self, view, self->seen, kPoolSize_l1ec218, self->seenObjects, UnkNoArg(), &self->seenCount,
+        fn_71001ebe80(reinterpret_cast<UnkPool_ovb0254*>(self), view, self->seen, kPoolSize_l1ec218, self->seenObjects, UnkNoArg(), &self->seenCount,
                       &self->seenObjectCount);
     }
     u32 n = self->seenObjectCount;

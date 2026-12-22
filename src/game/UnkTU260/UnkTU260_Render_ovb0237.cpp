@@ -54,7 +54,7 @@ struct UnkParamB_b0237 {
     u8 field_0x24;
 };
 
-void fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
+bool fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
 
 
 static_assert(sizeof(UnkBindList_b0237) == 0x90, "UnkBindList_b0237 layout");

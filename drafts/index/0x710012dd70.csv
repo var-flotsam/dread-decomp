@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710012dd70,312,drafts/game/malloc/malloc_CircleSweep_l12dd70.cpp,operations,10.3,67,lean-j,b's center is held in GPRs (ldp w22;w23) across the call in the original; ours keeps floats or copies 8 bytes
+0x710012dd70,312,drafts/game/malloc/malloc_CircleSweep_l12dd70.cpp,registers or order,97.4,2,anyu1222k,two instructions with other registers

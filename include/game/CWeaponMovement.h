@@ -21,4 +21,4 @@ UnkSphereList* fn_7100ac73b0();
 bool fn_7100ac79d8(void* self, void* actor, void* info);
 char* fn_7100ac77c0();
 s32 fn_7100ac7f08(UnkGrappleBeamHit_ovb0047* self, void* object, UnkGrappleHitData_ovb0047* hit, void* extra);
-void fn_7100ac7db8(UnkGrappleBeamHit_ovb0047* self, base::reflection::ReflectedObject* tiles, void* a, void* b, UnkGrappleHitData_ovb0047* hit);
+bool fn_7100ac7db8(UnkGrappleBeamHit_ovb0047* self, base::reflection::ReflectedObject* tiles, void* a, void* b, UnkGrappleHitData_ovb0047* hit);
