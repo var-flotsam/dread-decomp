@@ -306,8 +306,9 @@ void fn_71001de3a8(UnkRenderOwner_b0237* self) {
         fn_7100160ab0(0, 0, 1);
         fn_7100160990(0, 0, true);
         UnkRenderTargetA1* target = self->target;
-        fn_71001d4dbc(target, fn_710015c450(reinterpret_cast<UnkBoundTarget*>(self->field_0x418)),
-                      &self->rect_0x100);
+        fn_71001d4dbc(reinterpret_cast<UnkGfxR_b0154*>(target),
+                      fn_710015c450(reinterpret_cast<UnkBoundTarget*>(self->field_0x418)),
+                      reinterpret_cast<UnkViewport_b0154r*>(&self->rect_0x100));
         fn_71001cdd18(self->target);
     }
     PopStateStackAndApplyNewTop(true);
