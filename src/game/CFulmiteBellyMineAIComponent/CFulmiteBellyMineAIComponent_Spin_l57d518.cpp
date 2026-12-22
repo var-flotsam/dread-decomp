@@ -83,7 +83,7 @@ inline UnkBoneControl_l57d518* FindBoneControl(UnkFulmiteBellyMine_l57d518* self
     return fn_710009d50c(control->vf_0x0(), fn_71002e2544()) ? control : nullptr;
 }
 
-inline void RotateMatrix(base::math::Matrix44* matrix, const CVector3D& angles) {
+inline void RotateMatrix_l57d518(base::math::Matrix44* matrix, const CVector3D& angles) {
     base::math::CopyMatrix(matrix, fn_71000127c8(fn_7100078e54(angles.x, angles.y, angles.z), *matrix));
 }
 
@@ -111,7 +111,7 @@ void fn_710057d518(UnkFulmiteBellyMine_l57d518* self, f32 distance) {
     base::math::Matrix44* matrix = reinterpret_cast<base::math::Matrix44*>(&level);
     if (!fn_71002d603c(reinterpret_cast<UnkLookAtPosControl_b69*>(control)))
         fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->model), control->key, matrix, 0);
-    RotateMatrix(matrix, angles);
+    RotateMatrix_l57d518(matrix, angles);
     fn_71002e28d0(reinterpret_cast<char*>(control), reinterpret_cast<char*>(matrix));
     control->vf_0x78();
 }
