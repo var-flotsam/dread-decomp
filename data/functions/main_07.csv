@@ -1752,8 +1752,8 @@ address,size,name,name_source,subsystem,status
 0x710075ef58,60,fn_710075ef58,unknown,engine/reflection?,O
 0x710075ef94,192,fn_710075ef94,unknown,engine/reflection?,O
 0x710075f054,76,fn_710075f054,unknown,engine/reflection?,O
-0x710075f0a0,448,fn_710075f0a0,unknown,engine/reflection?,U
-0x710075f260,448,fn_710075f260,unknown,engine/reflection?,U
+0x710075f0a0,448,fn_710075f0a0,unknown,engine/reflection?,O
+0x710075f260,448,fn_710075f260,unknown,engine/reflection?,O
 0x710075f420,336,fn_710075f420,unknown,engine/reflection?,O
 0x710075f570,12,fn_710075f570,unknown,engine/reflection?,O
 0x710075f57c,20,fn_710075f57c,unknown,engine/reflection?,O
