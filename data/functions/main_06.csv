@@ -2112,7 +2112,7 @@ address,size,name,name_source,subsystem,status
 0x71006587bc,392,fn_71006587bc,unknown,game/components?,m
 0x7100658944,136,fn_7100658944,unknown,game/components?,O
 0x71006589cc,1608,fn_71006589cc,unknown,game/components?,U
-0x7100659014,536,fn_7100659014,unknown,game/components?,U
+0x7100659014,536,fn_7100659014,unknown,game/components?,m
 0x710065922c,2052,fn_710065922c,unknown,game/components?,U
 0x7100659a30,2380,fn_7100659a30,unknown,game/components?,U
 0x710065a37c,408,fn_710065a37c,unknown,game/components?,O
@@ -5989,7 +5989,7 @@ address,size,name,name_source,subsystem,status
 0x71006f8120,904,fn_71006f8120,unknown,unknown,O
 0x71006f84a8,508,fn_71006f84a8,unknown,unknown,O
 0x71006f86a4,32,fn_71006f86a4,unknown,unknown,O
-0x71006f86c4,640,fn_71006f86c4,unknown,game/world?,U
+0x71006f86c4,640,fn_71006f86c4,unknown,game/world?,m
 0x71006f8944,432,fn_71006f8944,unknown,unknown,O
 0x71006f8af4,428,fn_71006f8af4,unknown,unknown,O
 0x71006f8ca0,416,MoveConstructObjectRegistry,inferred,script/bindings?,O

@@ -4395,7 +4395,7 @@ address,size,name,name_source,subsystem,status
 0x71007d2e0c,8,CElectrifyingAreaComponent::refl_Equals,reflection,game/components,O
 0x71007d2e14,8,CElectrifyingAreaComponent::refl_Hash,reflection,game/components,O
 0x71007d2e1c,28,CElectrifyingAreaComponent::refl_TypeOf,reflection,game/components,O
-0x71007d2e38,244,CElectrifyingAreaComponent::refl_Construct,reflection,game/components,U
+0x71007d2e38,244,CElectrifyingAreaComponent::refl_Construct,reflection,game/components,O
 0x71007d2f2c,4,CElectrifyingAreaComponent::refl_CopyConstruct,reflection,game/components,O
 0x71007d2f30,4,CElectrifyingAreaComponent::refl_MoveConstruct,reflection,game/components,O
 0x71007d2f34,12,CElectrifyingAreaComponent::refl_Destroy,reflection,game/components,O
