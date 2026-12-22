@@ -143,7 +143,7 @@ struct UnkGameManagerView_l188c2c {
 
 struct UnkPromptHolder_l188c2c {
     u8 pad_0x0[0x10];
-    UnkGuiDisplayObject* prompt;  // 0x10
+    UnkGuiDisplayObjectContainer* prompt;  // 0x10
 };
 
 struct UnkFadeTarget_l188c2c {
@@ -408,7 +408,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         UnkPromptHolder_l188c2c* holder = static_cast<UnkPromptHolder_l188c2c*>(g_unk_7101d47310->field_0x2258);
         if (!holder)
             break;
-        UnkGuiDisplayObject* prompt = holder->prompt;
+        UnkGuiDisplayObjectContainer* prompt = holder->prompt;
         if (!prompt)
             break;
         if (self->field_0x2b8 < 0.0f) {

@@ -6,3 +6,7 @@
 
 namespace base { namespace reflection { struct UnkTunable; } }
 extern base::reflection::UnkTunable g_unk_717273ba88;
+
+struct UnkGrappleState_b65a6;
+struct UnkGrappleParams_b65a6;
+void CSamusGrappleMovementState_SetParams(UnkGrappleState_b65a6* self, const UnkGrappleParams_b65a6* params);

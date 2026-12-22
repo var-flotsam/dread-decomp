@@ -102,7 +102,7 @@ struct UnkGlobalMapView {
     s32 state;    // 0x58c
     f32 timer;    // 0x590
     u8 pad_0x594[0x5e0 - 0x594];
-    UnkGuiDisplayObject* root;  // 0x5e0
+    UnkGuiDisplayObjectContainer* root;  // 0x5e0
     u8 pad_0x5e8[0x6f8 - 0x5e8];
     CStrId area_name;  // 0x6f8
     CStrId scenario;   // 0x700

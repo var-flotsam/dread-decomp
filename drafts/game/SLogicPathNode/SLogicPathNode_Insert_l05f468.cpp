@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
+
 struct UnkPathPoint {
     void** vtable;
     u32 field_0x8;
@@ -18,16 +19,21 @@ struct UnkPathPoint {
     void Destroy() { reinterpret_cast<void (*)(UnkPathPoint*)>(vtable[1])(this); }
 };
 
+// Two of the cleared words.
+struct UnkPathRange_l05f468 {
+    u64_a4 field_0x0;
+    u64_a4 field_0x8;
+};
+
 // Three cleared words.
 struct UnkPathTail_l05f468 {
     u64_a4 field_0x0;
-    u64_a4 field_0x8;
-    u64_a4 field_0x10;
+    UnkPathRange_l05f468 range;
 
     void Clear() {
         field_0x0 = 0;
-        field_0x8 = 0;
-        field_0x10 = 0;
+        range.field_0x0 = 0;
+        range.field_0x8 = 0;
     }
 };
 
@@ -47,19 +53,10 @@ static_assert(sizeof(UnkPathEntry_l05f468) == 0x50, "layout");
 
 using UnkPathEntries_l05f468 = base::global::CRntVector<UnkPathEntry_l05f468>;
 
-// Builds `dst` by moving `src` into it, clearing the three words one by one.
+// Builds `dst` by moving `src` into it, clearing the three words.
 static inline void Relocate(UnkPathEntry_l05f468* dst, UnkPathEntry_l05f468* src) {
     new (dst) UnkPathEntry_l05f468(static_cast<UnkPathEntry_l05f468&&>(*src));
     dst->tail.Clear();
-}
-
-// Builds `dst` by moving `src` into it, clearing the three words as one block.
-static inline void Emplace(UnkPathEntry_l05f468* dst, UnkPathEntry_l05f468* src) {
-    new (dst) UnkPathEntry_l05f468(static_cast<UnkPathEntry_l05f468&&>(*src));
-    u64_a4* words = &dst->tail.field_0x0;
-    words[0] = 0;
-    words[1] = 0;
-    words[2] = 0;
 }
 
 // Allocates new_capacity entries and moves the entries over, freeing the old array.
@@ -96,7 +93,7 @@ void fn_710105f468(UnkPathEntries_l05f468* self, UnkPathEntry_l05f468* value, u3
         } else {
             p = self->data;
         }
-        Emplace(&p[index], value);
+        Relocate(&p[index], value);
     } else {
         if (cap <= n && self->step != 0) {
             u32 grown = (n / self->step + 1) * self->step;
@@ -115,7 +112,7 @@ void fn_710105f468(UnkPathEntries_l05f468* self, UnkPathEntry_l05f468* value, u3
             if (i == 0)
                 break;
         }
-        Emplace(&self->data[index], value);
+        Relocate(&self->data[index], value);
     }
     ++self->count;
 }

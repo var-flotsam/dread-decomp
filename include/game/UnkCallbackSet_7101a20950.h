@@ -8,7 +8,7 @@
 #include "base/ErasedValueVector.h"
 #include "game/UnkCallbackBase.h"
 
-struct UnkCallbackSet_7101a20950 : UnkCallbackBase {
+struct UnkCallbackSet_7101a20950 : UnkCallbackBase {  // vtable g_unk_7101a20950
     virtual void vf8();
     UnkRefCounted* owner;
 

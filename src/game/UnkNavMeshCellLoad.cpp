@@ -9,43 +9,12 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"
 #include "base/math/CVector.h"
+#include "game/UnkNavEdgeRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-// A point of an edge record, copied component by component.
-struct UnkNavEdgePoint {
-    f32 x, y;
-
-    UnkNavEdgePoint(const CVector2D& v) : x(v.x), y(v.y) {}
-    UnkNavEdgePoint(const UnkNavEdgePoint& other) : x(other.x), y(other.y) {}
-    UnkNavEdgePoint& operator=(const UnkNavEdgePoint& other) {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
-};
-
-// The edge record (UnkNavMeshEdge's layout, with the members this unit sets).
-struct UnkNavEdgeRecord {
-    u8 index;
-    u16 neighbour;
-    u8 field_0x4;
-    f32 field_0x8;
-    UnkNavEdgePoint field_0xc;
-    u64 field_0x18[4] = {};
-
-    UnkNavEdgeRecord(UnkNavEdgePoint field_0xc_, u8 index_, u16 neighbour_, u8 field_0x4_, f32 field_0x8_)
-        : index(index_), neighbour(neighbour_), field_0x4(field_0x4_), field_0x8(field_0x8_), field_0xc(field_0xc_) {}
-};
-static_assert(sizeof(UnkNavEdgeRecord) == 0x38, "UnkNavEdgeRecord placeholder layout");
-
-using UnkNavEdgeVector = base::global::CRntVector<UnkNavEdgeRecord>;
-
-// Resizes the table to `n` records (same unit, not decompiled yet).
-void fn_71002b0e78(UnkNavEdgeVector* v, u32 n);
 
 static inline UnkNavEdgeVector* Edges(UnkNavMeshCell* cell) {
     return reinterpret_cast<UnkNavEdgeVector*>(reinterpret_cast<char*>(cell) + 0x30);

@@ -396,7 +396,7 @@ void fn_7100b2dad0(UnkStateOwner* self) {
 
 // A composition is a display object (game/UnkGuiDisplayObject.h); this file keeps its own view of it.
 static inline UnkComposition* FindChildById(UnkComposition* composition, u64 id) {
-    return reinterpret_cast<UnkComposition*>(fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObject*>(composition), id));
+    return reinterpret_cast<UnkComposition*>(fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObjectContainer*>(composition), id));
 }
 
 // A child of a composition found by name, if it is a label.

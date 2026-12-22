@@ -5,6 +5,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game_s2/WeakHandle.h"
+#include "game/CCollisionComponent.h"
 #include "types.h"
 
 struct UnkTakumakuRequest;
@@ -16,7 +17,6 @@ struct UnkColliderShape_b44a2;
 struct UnkCollisionComponent_b44a2;
 UnkColliderShape_b44a2* fn_71008642c4(UnkCollisionComponent_b44a2* self, u32 mask);
 
-char* fn_7100861048(char* p0);
 
 struct UnkMeleeActor_l92b738 {
     u8 pad_0x0[0x2a0];

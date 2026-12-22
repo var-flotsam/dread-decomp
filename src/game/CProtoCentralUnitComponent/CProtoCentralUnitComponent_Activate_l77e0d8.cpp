@@ -7,7 +7,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU437.h"
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 struct UnkWeakTarget;
@@ -66,16 +66,10 @@ void fn_710077e0d8(UnkProtoCentralUnit_l77e0d8* self, s32 mode) {
     if (!linked)
         return;
     const u64 id = 0x6909d27d2c787fba;
-    base::reflection::UnkReflTypeIdArg send_mode;
-    base::reflection::UnkReflTypeIdArg mask;
     if (UnkAnimationComponent* character = linked->character) {
-        if (!fn_710117ae38(character, id, false)) {
-            UnkAnimationComponent* target = self->link.Linked()->character;
-            send_mode.id = 0;
-            mask.id = base::global::timeline::AllLayers().bits;
-            CAnimationComponent_SendActionToTrack(target, 0xa0e33be014f44bd7, 0xf4061ff25a2163d6, &send_mode,
-                                                  &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
-        }
+        if (!fn_710117ae38(character, id, false))
+            UnkSendAction(self->link.Linked()->character, 0xa0e33be014f44bd7, 0xf4061ff25a2163d6, 0,
+                          base::global::timeline::AllLayers().bits);
     }
     if (void* target = fn_71002b3b84(self->link.Get()))
         fn_71009c0f1c(target, id);

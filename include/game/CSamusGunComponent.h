@@ -14,4 +14,8 @@ extern u64 g_unk_710164ad50;
 extern u64 g_unk_710164ad58;
 extern u64 g_unk_710164ad60;
 extern u64 g_unk_710164ad68;
-u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkSamusGun_b58* self);
+
+struct UnkEnergyGun_ovb0070;
+struct UnkEnergyGun_A4_b76;
+u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkEnergyGun_ovb0070* self);
+u64 fn_710085a1e8(UnkEnergyGun_A4_b76* self);

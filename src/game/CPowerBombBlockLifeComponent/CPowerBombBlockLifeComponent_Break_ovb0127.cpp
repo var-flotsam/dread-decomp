@@ -64,17 +64,6 @@ void fn_71008e3034(UnkPowerBombBlockLife_ovb0127* self) {
     fn_710115f91c(self);
 }
 
-// A string id's entry (base::global::StringPoolEntry in base/global/StringPool.h) as these
-// functions see it: the use count at +0x44 is a union member, as its store makes the original reload
-// the entry pointer.
-struct UnkPowerBombNameEntry_ovb0127 {
-    u8 pad_0x0[0x10];
-    base::global::CRntString buffer;  // 0x10
-    u8 pad_0x40[0x4];
-    union {
-        u32 uses;  // 0x44
-    };
-};
 using UnkStringEntry = UnkPowerBombNameEntry_ovb0127;
 
 struct UnkStruct_7100233684;
@@ -116,12 +105,6 @@ static inline void HidePart(UnkPowerBombModel_ovb0127* model, UnkPowerBombPart_o
     fn_7101172780(reinterpret_cast<UnkFlagTarget*>(model), reinterpret_cast<const char*>(&key));
 }
 
-struct UnkPowerBombBlockLifeParts_ovb0127 {
-    void** vtable;
-    u8 pad_0x8[0x28];
-    UnkStruct_7100233684* owner;  // 0x30
-};
-
 void CPowerBombBlockLifeComponent_SwitchModelToBreakParts(UnkPowerBombBlockLifeParts_ovb0127* self) {
     auto* model = reinterpret_cast<UnkPowerBombModel_ovb0127*>(fn_7100233684(self->owner));
     if (!model)
@@ -137,16 +120,6 @@ void CPowerBombBlockLifeComponent_SwitchModelToBreakParts(UnkPowerBombBlockLifeP
             HidePart(model, part);
     }
 }
-
-struct UnkPowerBombCollider_ovb0127 {
-    u8 pad_0x0[0x20];
-    UnkStringEntry* name;  // 0x20
-};
-
-struct UnkPowerBombColliders_ovb0127 {
-    u8 pad_0x0[0x50];
-    u32 count;  // 0x50
-};
 
 struct UnkPowerBombOwner_ovb0127 {
     u8 pad_0x0[0x2a0];

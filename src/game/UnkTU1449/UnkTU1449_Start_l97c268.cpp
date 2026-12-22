@@ -10,9 +10,6 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkGrappleState_b65a6;
-void CSamusGrappleMovementState_SetParams(UnkGrappleState_b65a6* self, const UnkGrappleParams_b65a6* params);
-
 // The grapple movement tunable (g_unk_717273ba88).
 struct UnkGrappleTunable_l97c268 {
     u8 pad_0x0[0x24];
