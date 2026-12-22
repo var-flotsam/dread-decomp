@@ -51,24 +51,19 @@ void fn_710074f550(UnkBossCameraCtrl_l74f550* self) {
             ++it;
             continue;
         }
-        u32 pos = it - data;
-        u32 idx = static_cast<u32>(pos);
-        if (count > pos) {
+        u32 idx = static_cast<u32>(it - data);
+        if (idx < count) {
             ReleaseSlot(data[idx]);
-            if (list->field_0x2a8 - 1 > pos) {
-                u64 i = idx;
-                do {
-                    UnkSlot_l74f550* d = list->field_0x2a0;
-                    d[i].field_0x0 = nullptr;
-                    AssignSlot(d[i], d[i + 1]);
-                    ReleaseSlot(list->field_0x2a0[i + 1]);
-                    ++i;
-                } while (i < list->field_0x2a8 - 1);
+            for (u64 i = idx; i < list->field_0x2a8 - 1; ++i) {
+                UnkSlot_l74f550* d = list->field_0x2a0;
+                d[i].field_0x0 = nullptr;
+                AssignSlot(d[i], d[i + 1]);
+                ReleaseSlot(list->field_0x2a0[i + 1]);
             }
             count = list->field_0x2a8 - 1;
+            list->field_0x2a8 = count;
+            data = list->field_0x2a0;
         }
-        data = list->field_0x2a0;
-        list->field_0x2a8 = count;
         it = data + idx;
     }
 }

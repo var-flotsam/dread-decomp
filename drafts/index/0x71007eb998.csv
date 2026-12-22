@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71007eb998,884,drafts/game/CForcedMovementAreaComponent/fn_71007eb998.cpp,control flow,20.8,160,lean-r2ke,find_if over the entry list: original peels the first element check (loop shape); rest shifts
+0x71007eb998,884,drafts/game/CForcedMovementAreaComponent/CForcedMovementAreaComponent_OnEnter_l7eb998.cpp,control flow,26.0,162,anyu1222c,find_if over UnkIter now peels the first check (opcodes 95.1% in order); original computes entry end (add x10)

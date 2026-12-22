@@ -3,6 +3,9 @@
 // CCooldownXBossAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 754,
 // 0x71004cee70-0x71004d65b0). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include <initializer_list>
+
+#include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkCooldownXRecord_ovb0088;
@@ -12,3 +15,13 @@ struct UnkCooldownActor_l4d43dc;
 void fn_71004d43dc(UnkCooldownXBossAI_l4d43dc* self, UnkCooldownActor_l4d43dc* actor);
 void fn_71004d0b00(UnkCooldownXRecord_ovb0088* self);
 extern void* g_unk_7101a3ed58[];
+
+struct UnkCooldownXMsgAI_ovb0088;
+void fn_71004d0cf4(UnkCooldownXMsgAI_ovb0088* self, bool a, bool b);
+// The unit's static ids, laid out as one block (fn_71004d57f0 builds it).
+struct UnkStatics_71004d57f0;
+extern UnkStatics_71004d57f0 g_unk_71726d86d8 __attribute__((visibility("hidden")));
+
+struct UnkIdList4_l4cee70;
+// Fills `self` with up to four ids.
+void fn_71004cee70(UnkIdList4_l4cee70* self, std::initializer_list<base::global::CStrId> list);

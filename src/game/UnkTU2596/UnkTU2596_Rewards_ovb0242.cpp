@@ -40,7 +40,6 @@ bool fn_7100f14f80(s32 kind, s32 variant);
 
 // The music manager (as src/base/input/UnkPadVibration.cpp declares it).
 struct UnkStruct_0x128;
-bool fn_7100f0220c(UnkStruct_0x128*, u32);
 void fn_7100132af0(bool);
 
 static inline UnkStruct_0x128* MusicCold() {

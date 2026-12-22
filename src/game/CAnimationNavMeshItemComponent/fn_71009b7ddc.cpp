@@ -2,6 +2,7 @@
 // appends it to that array of owning pointers. Four copies, one per owner type, each with its own
 // child constructor.
 #include "base/global/CRntVector.h"
+#include "game/CNavMeshItemStage.h"
 
 struct UnkChild_9b7ddc {
     virtual void vf0();
@@ -86,7 +87,6 @@ static inline void AddChild(UnkChildOwner* self, void* arg) {
 
 void fn_71009b88e0(UnkChild_9b7ddc* self, u32 index, void* arg, UnkChildOwner* owner);
 void fn_71009bd530(UnkChild_9b7ddc* self, u32 index, void* arg, UnkChildOwner* owner);
-void fn_71009c5a24(UnkChild_9b7ddc* self, u32 index, void* arg, UnkChildOwner* owner);
 void fn_71009c734c(UnkChild_9b7ddc* self, u32 index, void* arg, UnkChildOwner* owner);
 
 void fn_71009b7ddc(UnkChildOwner* self, void* arg) {

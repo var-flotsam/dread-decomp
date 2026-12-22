@@ -22,6 +22,7 @@
 #include "game/UnkDoorList_b0193.h"
 #include "game/UnkEmmyAI_b0193.h"
 #include "game/UnkEmmyOwner_b0193.h"
+#include "game/UnkEmmyStateAI_b0193.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkNavMeshCell.h"
@@ -147,19 +148,8 @@ static inline UnkSound* GetSound_b0193(const base::snd::SoundHandle* handle) {
     return nullptr;
 }
 
-struct UnkEmmyStateAI_b0193 {
-    u8 unk_0x0[0x30];
-    UnkShipRechargeEntity_b49a4* field_0x30;
-    u8 unk_0x38[0x14c54 - 0x38];
-    u32 field_0x14c54;
-    u8 field_0x14c58;
-    u8 unk_0x14c59[0x294e8 - 0x14c59];
-    base::snd::SoundHandle field_0x294e8[2];
-};
-
 void fn_7100559518(UnkEmmyStateAI_b0193* self);
 void fn_71005596c4(UnkEmmyStateAI_b0193* self);
-void fn_7100559c58(UnkEmmyStateAI_b0193* self);
 struct UnkHandleAI_b0193;  // the same AI, as fn_7100541e64 (below) reads it
 
 bool fn_71005593f0(UnkEmmyStateAI_b0193* self, bool force, u32 id) {

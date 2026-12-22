@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004faea8,808,drafts/game/CEmmyProtoAIComponent/fn_71004faea8.cpp,operations,16.3,168,lean-sib4,opcodes 96.8% in order but an extra callee-saved register: ours keeps &self->owner in x22 (pre-indexed loads)

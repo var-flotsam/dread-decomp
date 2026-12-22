@@ -27,7 +27,6 @@ s32 CommitSaveData(const char* name);
 
 using base::global::CRntString;
 
-CRntString fn_710002df80(void* table, CRntString path);
 u32 fn_710002e168(void* table, CRntString* path);
 bool fn_710008e374(const CRntString* path, CRntString* dir, CRntString* name, CRntString* ext);
 

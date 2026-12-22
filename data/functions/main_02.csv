@@ -2833,7 +2833,7 @@ address,size,name,name_source,subsystem,status
 0x7100260f18,120,fn_7100260f18,unknown,engine/reflection?,O
 0x7100260f90,20,fn_7100260f90,unknown,engine/reflection?,O
 0x7100260fa4,20,fn_7100260fa4,unknown,engine/reflection?,O
-0x7100260fb8,100,fn_7100260fb8,unknown,engine/reflection?,U
+0x7100260fb8,100,fn_7100260fb8,unknown,engine/reflection?,m
 0x710026101c,16,fn_710026101c,unknown,engine/reflection?,O
 0x710026102c,24,fn_710026102c,unknown,engine/reflection?,O
 0x7100261044,4,fn_7100261044,unknown,engine/reflection?,O
@@ -3383,7 +3383,7 @@ address,size,name,name_source,subsystem,status
 0x71002737b0,400,fn_71002737b0,unknown,ai/navmesh?,O
 0x7100273940,404,fn_7100273940,unknown,ai/navmesh?,O
 0x7100273ad4,220,fn_7100273ad4,unknown,ai/navmesh?,O
-0x7100273bb0,272,fn_7100273bb0,unknown,unknown,U
+0x7100273bb0,272,fn_7100273bb0,unknown,unknown,O
 0x7100273cc0,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<navmesh::CFixedDynamicSmartLinkRule::SMask>>::Begin,reflection,engine/reflection,O
 0x7100273ccc,24,fn_7100273ccc,unknown,unknown,O
 0x7100273ce4,216,fn_7100273ce4,unknown,unknown,O
@@ -3623,7 +3623,7 @@ address,size,name,name_source,subsystem,status
 0x710029a3c0,4636,fn_710029a3c0,unknown,ai/navmesh?,U
 0x710029b5dc,2228,fn_710029b5dc,unknown,ai/navmesh?,U
 0x710029be90,1292,fn_710029be90,unknown,ai/navmesh?,U
-0x710029c39c,292,fn_710029c39c,unknown,ai/navmesh?,U
+0x710029c39c,292,fn_710029c39c,unknown,ai/navmesh?,O
 0x710029c4c0,1768,fn_710029c4c0,unknown,ai/navmesh?,U
 0x710029cba8,324,fn_710029cba8,unknown,ai/navmesh?,O
 0x710029ccec,6692,fn_710029ccec,unknown,ai/navmesh?,U
@@ -3769,7 +3769,7 @@ address,size,name,name_source,subsystem,status
 0x71002ae194,8,fn_71002ae194,unknown,ai/navmesh?,O
 0x71002ae19c,4,fn_71002ae19c,unknown,ai/navmesh?,O
 0x71002ae1a0,16,fn_71002ae1a0,unknown,ai/navmesh?,O
-0x71002ae1b0,268,fn_71002ae1b0,unknown,ai/navmesh?,U
+0x71002ae1b0,268,fn_71002ae1b0,unknown,ai/navmesh?,O
 0x71002ae2bc,28,navmesh::SNavMeshPath::refl_GetDynamicClass,reflection,ai/navmesh,O
 0x71002ae2d8,8,fn_71002ae2d8,unknown,ai/navmesh?,O
 0x71002ae2e0,8,fn_71002ae2e0,unknown,ai/navmesh?,O
@@ -3831,8 +3831,8 @@ address,size,name,name_source,subsystem,status
 0x71002b17a0,508,fn_71002b17a0,unknown,unknown,O
 0x71002b199c,160,fn_71002b199c,unknown,unknown,M
 0x71002b1a3c,576,GrowOwnedListArrayAndGetListAt,inferred,unknown,O
-0x71002b1c7c,356,fn_71002b1c7c,unknown,game?,U
-0x71002b1de0,204,fn_71002b1de0,unknown,game?,U
+0x71002b1c7c,356,fn_71002b1c7c,unknown,game?,O
+0x71002b1de0,204,fn_71002b1de0,unknown,game?,O
 0x71002b1eac,536,fn_71002b1eac,unknown,unknown,O
 0x71002b20c4,336,fn_71002b20c4,unknown,unknown,O
 0x71002b2220,140,fn_71002b2220,unknown,unknown,O

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001708fc,1424,drafts/game/UnkTU210/UnkTU210_Billboards_l1708fc.cpp,operations,30.3,246,lean-k,2 instructions short (354 vs 356) and 2 extra stack slots later in the loop; position.data load scheduled earl
+0x71001708fc,1424,drafts/game/UnkTU210/UnkTU210_Billboards_l1708fc.cpp,operations,74.4,87,anyu1222c,4 instructions short (356 vs 352); position.values load is hoisted earlier than original

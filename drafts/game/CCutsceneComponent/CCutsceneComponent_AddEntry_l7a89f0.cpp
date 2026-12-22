@@ -1,0 +1,82 @@
+// CCutsceneComponent's unit: appends a new, empty entry to the list at 0xd0 and returns it. When the
+// component has a source (0x200), the entry takes it and gets that many zeroed bytes.
+// Names and layouts are placeholders.
+#include "base/global/CRntVector.h"
+#include "base/global/CStrId.h"
+#include "base/global/UnkTwoStepStrId.h"
+#include "game/CCutsceneComponent.h"
+#include "game/UnkTU341.h"
+#include "types.h"
+
+using base::global::CRntVector;
+
+struct UnkCutsceneEntryRef_ovb0077;
+void fn_71007acd14(CRntVector<UnkCutsceneEntryRef_ovb0077>* self, const UnkCutsceneEntryRef_ovb0077* value);
+
+extern char g_unk_7101a700a0[];
+
+struct UnkCutsceneSource_l7a89f0 {
+    u8 pad_0x0[0x130];
+    u32 size;  // 0x130
+};
+
+struct UnkCutsceneCallbacksBase_l7a89f0 {
+    void** vtable = g_unk_7101a20998 + 2;
+    CRntVector<void*> list{15};  // 0x8
+    u32 field_0x30 = 0;
+};
+
+struct UnkCutsceneCallbacks_l7a89f0 : UnkCutsceneCallbacksBase_l7a89f0 {
+    UnkCutsceneCallbacks_l7a89f0() { vtable = g_unk_7101a20950 + 2; }
+
+    u64 field_0x38 = 0;
+    UnkCutsceneSource_l7a89f0* source = nullptr;  // 0x40
+    u8 field_0x48 = 0;
+    u8 field_0x49 = 1;
+    u8 field_0x4a = 1;
+};
+
+struct UnkCutsceneEntry_l7a89f0 {
+    char* vtable = g_unk_7101a700a0 + 0x10;
+    CRntVector<u8> bytes{15};  // 0x8
+    UnkEmptyStrId name;  // 0x30
+    UnkCutsceneCallbacks_l7a89f0 callbacks;  // 0x38
+
+    ~UnkCutsceneEntry_l7a89f0() { fn_71007a8eec(this); }
+};
+static_assert(sizeof(UnkCutsceneEntry_l7a89f0) == 0x88, "layout");
+
+static inline void Append(CRntVector<UnkCutsceneEntry_l7a89f0>& v, const UnkCutsceneEntry_l7a89f0& entry) {
+    fn_71007acd14(reinterpret_cast<CRntVector<UnkCutsceneEntryRef_ovb0077>*>(&v),
+                  reinterpret_cast<const UnkCutsceneEntryRef_ovb0077*>(&entry));
+}
+
+struct UnkCutsceneComponent_l7a89f0 {
+    u8 pad_0x0[0xd0];
+    CRntVector<UnkCutsceneEntry_l7a89f0> entries;  // 0xd0
+    u8 pad_0xf8[0x108];
+    UnkCutsceneSource_l7a89f0* source;  // 0x200
+};
+static_assert(__builtin_offsetof(UnkCutsceneComponent_l7a89f0, source) == 0x200, "layout");
+
+static inline UnkCutsceneEntry_l7a89f0& Back(CRntVector<UnkCutsceneEntry_l7a89f0>& v) {
+    u32 n = v.count;
+    UnkCutsceneEntry_l7a89f0* end = &v.data[n];
+    return n ? end[-1] : *end;
+}
+
+static inline void Zero(CRntVector<u8>& bytes, u32 n) {
+    for (u32 i = 0; i < n; ++i)
+        bytes.GrowAt(i) = 0;
+}
+
+UnkCutsceneEntry_l7a89f0* fn_71007a89f0(UnkCutsceneComponent_l7a89f0* self) {
+    Append(self->entries, UnkCutsceneEntry_l7a89f0());
+    if (self->source) {
+        Back(self->entries).callbacks.source = self->source;
+        u32 n = self->source->size;
+        Back(self->entries).bytes.Resize(n);
+        Zero(Back(self->entries).bytes, n);
+    }
+    return &Back(self->entries);
+}

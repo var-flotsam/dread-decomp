@@ -2,6 +2,7 @@
 // registrations (helpers in UnkStaticInitS7.h). Layouts are placeholders.
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CCooldownXBossAIComponent.h"
 
 using namespace unk_static_init;
 
@@ -36,8 +37,9 @@ struct UnkStatics_71004d57f0 {
     u8 pad_0x168[0x18];
     u8 field_0x180[8];
 };
-extern UnkStatics_71004d57f0 g_unk_71726d86d8 __attribute__((visibility("hidden")));
-void fn_71004cee70(void* self, const StrIdBase* ids, u32 count);
+// fn_71004cee70 as called here: the list's memory, then the array and its size
+// (game/CCooldownXBossAIComponent.h declares what it takes).
+using MakeIdList = void (*)(void*, const StrIdBase*, u32);
 void fn_71004cf1d4(void* self);  // its destructor, as registered
 extern char g_unk_71726d86d0[];
 
@@ -49,37 +51,37 @@ void CCooldownXBossAIComponent_InitStatics() {
     InitId(&g_unk_71726d86d8.field_0x30, "CooldownXBoss");
     [] {
         UnkStrIdTmp ids[] = {UnkStrIdTmp("WeakPoint_LeftUp", true), UnkStrIdTmp("WeakPoint_LeftDown", true), UnkStrIdTmp("WeakPoint_RightUp", true), UnkStrIdTmp("WeakPoint_RightDown", true)};
-        fn_71004cee70(g_unk_71726d86d8.field_0xa0, ids, 4);
+        reinterpret_cast<MakeIdList>(&fn_71004cee70)(g_unk_71726d86d8.field_0xa0, ids, 4);
     }();
     __cxa_atexit(fn_71004cf1d4, g_unk_71726d86d8.field_0xa0, g_unk_7101a19000);
     [] {
         UnkStrIdTmp ids[] = {UnkStrIdTmp("DC_L_Hand", true), UnkStrIdTmp("DC_L_Foot", true), UnkStrIdTmp("DC_R_Hand", true), UnkStrIdTmp("DC_R_Foot", true)};
-        fn_71004cee70(g_unk_71726d86d8.field_0xc0, ids, 4);
+        reinterpret_cast<MakeIdList>(&fn_71004cee70)(g_unk_71726d86d8.field_0xc0, ids, 4);
     }();
     __cxa_atexit(fn_71004cf1d4, g_unk_71726d86d8.field_0xc0, g_unk_7101a19000);
     [] {
         UnkStrIdTmp ids[] = {UnkStrIdTmp("L01_Arm_Hand_WeakPoint_02_MESH", true), UnkStrIdTmp("L02_Arm_Hand_WeakPoint_02_MESH", true), UnkStrIdTmp("R01_Arm_Hand_WeakPoint_02_MESH", true), UnkStrIdTmp("R02_Arm_Hand_WeakPoint_02_MESH", true)};
-        fn_71004cee70(g_unk_71726d86d8.field_0xe0, ids, 4);
+        reinterpret_cast<MakeIdList>(&fn_71004cee70)(g_unk_71726d86d8.field_0xe0, ids, 4);
     }();
     __cxa_atexit(fn_71004cf1d4, g_unk_71726d86d8.field_0xe0, g_unk_7101a19000);
     [] {
         UnkStrIdTmp ids[] = {UnkStrIdTmp("L01_Arm", true), UnkStrIdTmp("L02_Arm", true), UnkStrIdTmp("R01_Arm", true), UnkStrIdTmp("R02_Arm", true)};
-        fn_71004cee70(g_unk_71726d86d8.field_0x100, ids, 4);
+        reinterpret_cast<MakeIdList>(&fn_71004cee70)(g_unk_71726d86d8.field_0x100, ids, 4);
     }();
     __cxa_atexit(fn_71004cf1d4, g_unk_71726d86d8.field_0x100, g_unk_7101a19000);
     [] {
         UnkStrIdTmp ids[] = {UnkStrIdTmp("L01_Arm_FX", true), UnkStrIdTmp("L02_Arm_FX", true), UnkStrIdTmp("R01_Arm_FX", true), UnkStrIdTmp("R02_Arm_FX", true)};
-        fn_71004cee70(g_unk_71726d86d8.field_0x120, ids, 4);
+        reinterpret_cast<MakeIdList>(&fn_71004cee70)(g_unk_71726d86d8.field_0x120, ids, 4);
     }();
     __cxa_atexit(fn_71004cf1d4, g_unk_71726d86d8.field_0x120, g_unk_7101a19000);
     [] {
         UnkStrIdTmp ids[] = {UnkStrIdTmp("L01_ArmScales", true), UnkStrIdTmp("L02_ArmScales", true), UnkStrIdTmp("R01_ArmScales", true), UnkStrIdTmp("R02_ArmScales", true)};
-        fn_71004cee70(g_unk_71726d86d8.field_0x140, ids, 4);
+        reinterpret_cast<MakeIdList>(&fn_71004cee70)(g_unk_71726d86d8.field_0x140, ids, 4);
     }();
     __cxa_atexit(fn_71004cf1d4, g_unk_71726d86d8.field_0x140, g_unk_7101a19000);
     [] {
         UnkStrIdTmp ids[] = {UnkStrIdTmp("onimpact_weakpoint_leftup", true), UnkStrIdTmp("onimpact_weakpoint_leftdown", true), UnkStrIdTmp("onimpact_weakpoint_rightup", true), UnkStrIdTmp("onimpact_weakpoint_rightdown", true)};
-        fn_71004cee70(g_unk_71726d86d8.field_0x160, ids, 4);
+        reinterpret_cast<MakeIdList>(&fn_71004cee70)(g_unk_71726d86d8.field_0x160, ids, 4);
     }();
     __cxa_atexit(fn_71004cf1d4, g_unk_71726d86d8.field_0x160, g_unk_7101a19000);
     InitId(&g_unk_71726d86d8.field_0x38, "cooldownxbossweakpoint");

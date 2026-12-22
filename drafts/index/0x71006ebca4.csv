@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006ebca4,432,drafts/game/UnkTU1102/fn_71006ebca4.cpp,operations,27.8,66,lean-r2kf,binding move: original copies colours word by word; keeps the pool across iterations yet reloads the moved-fro
+0x71006ebca4,432,drafts/game/UnkTU1102/UnkTU1102_GrowBindings_l6ebca4.cpp,registers or order,66.7,36,anyu1222c,draft (attempt 1) is KIND order; same size: original loads g_file_path_pool once before the move loop (reloads

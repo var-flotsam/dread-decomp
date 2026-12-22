@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710074f550,372,drafts/game/CBossCameraCtrl/CBossCameraCtrl_RemoveDeadRefs_l74f550.cpp,operations,52.1,44,lean-nt400,idx/loop-counter register split and u32 loop entry compare; ours has one extra insn (draft is near attempt 2;
+0x710074f550,372,drafts/game/CBossCameraCtrl/CBossCameraCtrl_RemoveDeadRefs_l74f550.cpp,operations,71.3,26,anyu1222c,erase-loop guard: for-loop compares u64 (orig 32-bit cmp w8;w22); one extra insn; explicit if+do-while scored

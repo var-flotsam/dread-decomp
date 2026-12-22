@@ -2,6 +2,7 @@
 // 2D value, an empty bounding box, a member object, four value holders and a listener bound to this object.
 // Names and layouts are placeholders.
 #include "base/core/CBaseObject.h"
+#include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CLifeComponent.h"
 #include "types.h"
@@ -10,12 +11,7 @@ extern void* g_unk_7101a7c210[];
 extern void* g_unk_7101a7c4a8[];
 extern void* g_unk_7101a7c3f8[];
 
-struct UnkMushroomVec2_l88ccd8 {
-    f32 x;
-    f32 y;
-};
-
-extern UnkMushroomVec2_l88ccd8 g_unk_7101647778;
+extern const base::math::CVector2D g_unk_7101647778;
 
 void fn_710088cea8();
 
@@ -62,10 +58,10 @@ struct UnkMushroomListener_l88ccd8 {
 struct UnkMushroomPlatform_l88ccd8 {
     void** vtable;
     u8 pad_0x8[0x238];
-    UnkMushroomVec2_l88ccd8 field_0x240;
-    UnkMushroomVec2_l88ccd8 field_0x248;
-    UnkMushroomVec2_l88ccd8 box_min;  // 0x250
-    UnkMushroomVec2_l88ccd8 box_max;  // 0x258
+    base::math::CVector2D field_0x240;
+    base::math::CVector2D field_0x248;
+    base::math::CVector2D box_min;     // 0x250
+    base::math::CVector2D box_max;     // 0x258
     UnkMushroomMember_l88ccd8 member;  // 0x260
     u8 pad_0x288[0x7c];
     s32 field_0x304;
@@ -106,10 +102,10 @@ void fn_710088ccd8(UnkMushroomPlatform_l88ccd8* self) {
     fn_710115f7bc(self);
     self->vtable = g_unk_7101a7c210 + 2;
 
-    const f32 x = g_unk_7101647778.x;
-    const f32 y = g_unk_7101647778.y;
-    self->field_0x240 = {x, y};
-    self->field_0x248 = {x, y};
+    self->field_0x240.x = g_unk_7101647778.x;
+    self->field_0x240.y = g_unk_7101647778.y;
+    self->field_0x248.x = g_unk_7101647778.x;
+    self->field_0x248.y = g_unk_7101647778.y;
     self->box_min = {3.4028235e38f, 3.4028235e38f};
     self->box_max = {-3.4028235e38f, -3.4028235e38f};
 

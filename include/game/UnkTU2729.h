@@ -28,3 +28,6 @@ UnkPowerUpLifeEntry_b52* fn_710119438c(UnkActorDefFactory* factory, const char* 
 // Creates an entity named `name` from the character class `char_class`.
 void* fn_7101193f88(UnkActorDefFactory* factory, const base::global::CRntString* name, void* char_class,
                     const UnkSpawnFlags_le0014c& flags, void* extra);
+struct UnkRef_caed8;
+struct UnkKey_caed8;
+UnkRef_caed8 fn_71011934b0(UnkActorDefFactory* self, UnkKey_caed8* const* key);

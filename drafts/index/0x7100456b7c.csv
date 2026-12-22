@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100456b7c,1448,drafts/game/CChozoCommanderAIComponent/fn_7100456b7c.cpp,control flow,4.7,345,lean-w1c-20261204,loop index form (subs/b.mi vs sxtw) and fn_7100457124 inlined/offset; control flow 18 vs 16 jumps
+0x7100456b7c,1448,drafts/game/CChozoCommanderAIComponent/CChozoCommanderAIComponent_Dispatch_l456b7c.cpp,operations,72.3,99,anyu1222d,removed-list loop keeps an extra copy of the listener count (2 insns over); 'count > i' compare operand order;

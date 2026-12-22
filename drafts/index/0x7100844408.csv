@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100844408,1508,drafts/game/CHyperBeamGun/fn_7100844408.cpp,operations,0.5,373,lean-w1t-20261204,original keeps a large member offset in a callee-saved register; ours re-adds it (377 vs 375 instructions)
