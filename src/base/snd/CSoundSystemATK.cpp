@@ -20,6 +20,7 @@
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "base/snd/UnkSoundVoiceDesc.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkMutexLock.h"
@@ -1989,35 +1990,6 @@ void fn_71000f9e84(UnkSoundSystemATK* self) {
 struct UnkSoundVoice2_b56;
 struct UnkVoicePool_b56;
 
-// What the voice is started from (placeholder names).
-struct UnkSoundVoiceDesc {
-    s32 voice_group;  // +0x0, the group whose fades and pauses it follows
-    u32 key;          // +0x4
-    s32 group;        // +0x8
-    s32 channel;      // +0xc
-    s32 fade_level;   // +0x10
-    u8 pad_0x14[0x4];
-    base::global::CStrId name;          // +0x18
-    base::global::CFilePathStrId path;  // +0x20
-    u32 field_0x28;
-    u32 field_0x2c;
-    u32 field_0x30;
-    u8 pad_0x34[0x4];
-    f32 volume;  // +0x38
-    f32 field_0x3c;
-    f32 field_0x40;
-    f32 field_0x44;
-    f32 field_0x48;
-    f32 fade_time;  // +0x4c
-    u8 pad_0x50[0x4];
-    f32 priority;   // +0x54
-    f32 countdown;  // +0x58
-    u8 pad_0x5c[0x10];
-    u8 field_0x6c;
-    u8 field_0x6d;
-};
-static_assert(__builtin_offsetof(UnkSoundVoiceDesc, field_0x6d) == 0x6d, "");
-
 struct UnkSoundStartedVoice {
     f32 field_0x0;
     f32 field_0x4;
@@ -2223,7 +2195,7 @@ struct UnkTrackList {
 };
 
 // Command 0x13's payload: the voice's settings and the tracks, each by its file's key.
-struct UnkTrack {
+struct UnkSoundTrack {
     u64 key;
     u32 field_0x8;
     u32 field_0xc;
@@ -2236,7 +2208,7 @@ struct UnkTracksPayload {
     f32 volume;
     u32 variant;
     u32 track_count;
-    UnkTrack tracks[8];
+    UnkSoundTrack tracks[8];
 };
 
 // Starts a sound made of up to eight tracks, on the path's voice or a new one as fn_71000fd43c does,
