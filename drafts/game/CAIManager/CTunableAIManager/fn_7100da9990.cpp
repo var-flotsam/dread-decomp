@@ -9,6 +9,8 @@
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2704.h"
+#include "game/UnkTU308.h"
 #include "game/UnkTU341.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
@@ -18,7 +20,6 @@ using base::reflection::ReflectedObject;
 struct UnkNavComponent;
 struct UnkNavGroupInfo;
 UnkNavGroupInfo* fn_710110c3d8(UnkNavComponent* component);
-bool fn_710112baa0(void* actor);
 
 struct UnkScaledRecord {
     void* vtable;
@@ -37,7 +38,6 @@ struct UnkScaledRecord {
     u8 isZero;
     u8 field_0x4d;
 };
-void fn_710021688c(f32 scale, UnkScaledRecord* self, const u32* vec);
 
 struct UnkFrustumView;
 struct UnkBoundSphere;

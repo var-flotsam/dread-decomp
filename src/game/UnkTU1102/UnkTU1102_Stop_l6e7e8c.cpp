@@ -8,6 +8,7 @@
 #include "game/CFXComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSwitchObject.h"
+#include "game/UnkTU1102.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
@@ -19,7 +20,6 @@ struct UnkXParasiteKeyed_8208 {
     u8 pad_0x0[0x30];
     u64 key;  // 0x30
 };
-extern UnkXParasiteKeyed_8208* g_unk_717270b910[2] __attribute__((visibility("hidden")));
 
 struct UnkXParasitePartHandle_8208 {
     u8 pad_0x0[0xb];
@@ -28,8 +28,6 @@ struct UnkXParasitePartHandle_8208 {
 
 extern const u64 g_unk_710164a838;
 extern UnkSpawnGroupKey g_unk_717270b8b0 __attribute__((visibility("hidden")));
-
-void fn_71006e808c(UnkXParasiteAI* self);
 
 // The owner's id in the player's list.
 struct UnkXParasiteOwnerId_l6e7e8c {

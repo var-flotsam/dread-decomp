@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100946d58,600,drafts/game/UnkTU1428/UnkTU1428_BoostFx_l946d58.cpp,operations,69.3,45,anyu1222m,150 vs 149 insns: original makes &velocity (self+0x1d8) once in x20 before the playing test; boost/manager reg

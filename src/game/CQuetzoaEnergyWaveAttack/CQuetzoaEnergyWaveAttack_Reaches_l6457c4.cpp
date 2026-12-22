@@ -5,6 +5,7 @@
 #include "game/CQuetzoaEnergyWaveAttack.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/logic/collision/CCircleShape2D.h"
@@ -13,7 +14,6 @@
 #include "types.h"
 
 struct UnkQuetzoaPart_l64b884;
-UnkTree* fn_710110c498(UnkQuetzoaPart_l64b884* part);
 
 struct UnkVec3_ovb0102 {
     f32 x, y, z;

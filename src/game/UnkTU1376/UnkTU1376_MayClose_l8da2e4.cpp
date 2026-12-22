@@ -7,6 +7,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkTU1376.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU376.h"
 #include "game/malloc.h"
@@ -22,8 +23,6 @@ template <u32 N>
 struct UnkContactBuffer;
 
 bool fn_71009c5ca0(ReflectedObject* item, u16 cell);
-
-__attribute__((visibility("hidden"))) extern CStrId g_unk_7172731778[2];
 
 // A contact buffer: only the count is set here.
 struct UnkDoorContacts_l8da2e4 {

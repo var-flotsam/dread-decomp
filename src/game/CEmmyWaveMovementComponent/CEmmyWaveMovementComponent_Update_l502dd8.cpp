@@ -8,6 +8,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMovementComponent.h"
 #include "game/UnkTU108.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU2547.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
@@ -19,7 +20,6 @@ using base::math::CVector3D;
 
 bool fn_7100ddb860(UnkUnit2547* self);
 struct UnkBossOwner_b49;
-bool fn_7100d7b184(UnkBossOwner_b49* owner);
 struct UnkEmmyWaveMovement_l502a30;
 void fn_7100502a30(UnkEmmyWaveMovement_l502a30* self);
 

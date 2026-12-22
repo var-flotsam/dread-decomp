@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004706d4,532,drafts/game/CChozoRobotSoldierAIComponent/CChozoRobotSoldierAIComponent_Update_l4706d4.cpp,control flow,13.5,105,lean-x,block layout of the flag/track/life-state checks: original duplicates the timer test per branch and keeps a po
+0x71004706d4,532,drafts/game/CChozoRobotSoldierAIComponent/CChozoRobotSoldierAIComponent_Update_l4706d4.cpp,control flow,14.3,110,anyu1222m,control flow (opcodes 93.9% in order): original makes &timers (x22) at entry and &running (+0x14b1c; x21) by p

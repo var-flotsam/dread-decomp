@@ -12,6 +12,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkScaledRecord.h"
 #include "game/UnkTU2702.h"
+#include "game/UnkTU2704.h"
+#include "game/UnkTU308.h"
 #include "game/UnkTU341.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
@@ -20,12 +22,9 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 using base::reflection::ReflectedObject;
 
-bool fn_710112baa0(void* actor);
-
 struct UnkFrustumView;
 struct UnkBoundSphere;
 s32 fn_71001bab30(const UnkFrustumView* self, UnkBoundSphere* sphere);
-void fn_710021688c(f32, UnkScaledRecord*, const u32*);
 
 namespace {
 

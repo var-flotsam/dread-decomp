@@ -27,3 +27,4 @@ void fn_7100ca9158(base::UnkPairArrays* pairs, u32 capacity);  // Reserves room 
 UnkObserverGroupItems_ovb0055* fn_7100ca7510(UnkObserverGroupOwner_ovb0055* self, const base::global::CStrId* key);
 // Answers the value the hash map at +0x8 keeps under `key`, or null.
 void* fn_7100ca7634(UnkOwner_7100ca7634* self, const base::global::CStrId* key);
+void* fn_7100ca719c(void* manager, u32 id);

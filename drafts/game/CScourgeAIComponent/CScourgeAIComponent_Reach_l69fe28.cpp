@@ -1,11 +1,12 @@
-// CScourgeAIComponent's unit (tools/tu_map.py): casts a circle as wide as `width` from `origin` along
-// `dir` turned by `angle` degrees (towards `ref`'s side) through the collision tree and writes how far
-// it gets (-1 when it cannot be cast). Names and layouts are placeholders.
+// CScourgeAIComponent's unit: casts a circle as wide as `width` from `pos` along `forward` turned by `angle`
+// degrees (towards `up`'s side) through the collision tree and writes how far it gets (-1 when it cannot
+// be cast). Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CScourgeAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
@@ -15,6 +16,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
 // CScourgeAIComponent's class object, which its refl_GetClass returns (reached PC-relative).
@@ -33,8 +35,10 @@ struct UnkScourgeHits_l69fe28 {
 
 // A circle: its centre and radius.
 struct UnkCircle_l69fe28 {
-    CVector2D center;
+    UnkVec2Result center;
     f32 radius;
+
+    UnkCircle_l69fe28(const UnkVec2Result& c, f32 r) : center(c), radius(r) {}
 };
 
 struct UnkCircleShape_l69fe28;
@@ -61,41 +65,57 @@ inline ReflectedObject* ScourgeAI_l69fe28(ReflectedObject* component) {
         return nullptr;
     const base::reflection::CType* cls = component->refl_GetDynamicClass();
     fn_710069ef44();
-    return fn_710009d50c(cls, reinterpret_cast<const base::reflection::CType*>(g_unk_7172704f50)) ? component : nullptr;
+    bool is_scourge = fn_710009d50c(cls, reinterpret_cast<const base::reflection::CType*>(g_unk_7172704f50));
+    return is_scourge ? component : nullptr;
 }
 
-bool fn_710069fe28(UnkScourgeAI_l69fe28* self, const CVector3D* origin, f32 angle, f32 length, f32 width,
-                   const CVector3D* dir, const CVector3D* ref, u32 mask, UnkScourgeHits_l69fe28* hits, f32* out) {
-    *out = -1.0f;
-    ReflectedObject* ai = ScourgeAI_l69fe28(static_cast<ReflectedObject*>(self->owner->field_0x240));
+// Whether the shape hits something when it moves by `delta`.
+inline bool SweepBy_l69fe28(UnkTree* tree, u32 mask, UnkCircleShape_l69fe28* shape, const CVector2D& delta,
+                            UnkScourgeHits_l69fe28* hits) {
+    return SweepShapeAgainstCollisionTree(tree, mask, reinterpret_cast<UnkShape*>(shape),
+                                          reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680),
+                                          reinterpret_cast<const Vec2*>(&delta), hits, false);
+}
+
+// Moves the shape `travel` along `heading`; when it hits something, adds the way it got to `reach`.
+inline bool Sweep_l69fe28(UnkTree* tree, u32 mask, UnkCircleShape_l69fe28* shape, const UnkVec2Result& heading, f32 travel,
+                          UnkScourgeHits_l69fe28* hits, f32& reach) {
+    if (!SweepBy_l69fe28(tree, mask, shape, CVector2D{travel * heading.x, travel * heading.y}, hits))
+        return false;
+    reach = reach + travel * hits->fraction;
+    return true;
+}
+
+bool fn_710069fe28(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, const Vector3* pos,
+                   const Vector3* forward, const Vector3* up, u32 mask, UnkProbeQuery_l6a01f8* query, f32* distance,
+                   bool flag) {
+    *distance = -1.0f;
+    auto* component = reinterpret_cast<UnkScourgeAI_l69fe28*>(self);
+    auto* hits = reinterpret_cast<UnkScourgeHits_l69fe28*>(query);
+    ReflectedObject* ai = ScourgeAI_l69fe28(static_cast<ReflectedObject*>(component->owner->field_0x240));
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
-    if (!sub || !ai)
+    if (!sub)
         return false;
     UnkTree* tree = static_cast<UnkTree*>(sub->field_0x820);
-    if (!tree || !self->owner->field_0x218)
-        return false;
+    if (ai && tree) {
+        if (!component->owner->field_0x218)
+            return false;
 
-    f32 cross = dir->x * ref->y - dir->y * ref->x;
-    UnkVec2Result r = Turned_l69fe28(dir, cross, angle);
-    CVector2D p;
-    fn_710007b430(&p, origin);
-    f32 radius = width * 0.5f;
-    UnkCircleShape_l69fe28 shape(UnkCircle_l69fe28{p, radius});
-    f32 reach = radius;
-    bool found = QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&shape),
-                                                               reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), hits, 0);
-    if (!found) {
-        f32 travel = length - radius;
-        CVector2D delta;
-        delta.x = travel * r.x;
-        delta.y = travel * r.y;
-        found = SweepShapeAgainstCollisionTree(tree, mask, reinterpret_cast<UnkShape*>(&shape),
-                                               reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680),
-                                               reinterpret_cast<const Vec2*>(&delta), hits, false);
-        if (found)
-            reach = radius + travel * hits->fraction;
+        const f32 forward_y = forward->y;
+        f32 cross = up->y * forward->x - forward_y * up->x;
+        UnkVec2Result heading = Turned_l69fe28(reinterpret_cast<const CVector3D*>(forward), cross, angle);
+        CVector2D center;
+        fn_710007b430(&center, reinterpret_cast<const CVector3D*>(pos));
+        f32 reach = width * 0.5f;
+        UnkCircleShape_l69fe28 shape(UnkCircle_l69fe28(reinterpret_cast<const UnkVec2Result&>(center), reach));
+        bool found = false;
+        if (QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&shape),
+                                                          reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), hits, 0) ||
+            Sweep_l69fe28(tree, mask, &shape, heading, range - reach, hits, reach)) {
+            *distance = reach;
+            found = true;
+        }
+        return found;
     }
-    if (found)
-        *out = reach;
-    return found;
+    return false;
 }

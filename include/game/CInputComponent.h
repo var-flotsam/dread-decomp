@@ -3,6 +3,7 @@
 // CInputComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1326,
 // 0x710087043c-0x71008748b8). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkInputComponentState;
@@ -22,3 +23,4 @@ void fn_7100871d7c(UnkInputComponentState* self);
 extern void* g_unk_7101a7a568[];
 extern void* g_unk_7101a7a710[];
 extern char g_unk_7101a7a730[];
+bool fn_71008723f4(void* object, const base::global::CStrId* id);

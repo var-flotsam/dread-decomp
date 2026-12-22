@@ -17,7 +17,6 @@
 using base::global::CStrId;
 
 void fn_71002fddd4(char* p0, u32 p1);
-bool fn_71008723f4(void* object, const CStrId* id);
 char* fn_7100a0a2d0();
 bool fn_710097a56c(char* p0);
 void* AllocateObject(u64 size, u32 flags);

@@ -20,8 +20,6 @@ struct UnkDevice_710002e0f8 {
     bool field_0x41;
 };
 
-u32 fn_710002e168(void* table, base::global::CRntString* path);
-
 u32 fn_710002e0f8(UnkDevice_710002e0f8* self, UnkDeviceFile_710002e0f8** handle) {
     void* table = &self->table;
     UnkAliasU32* count = &(*handle)->use_count;

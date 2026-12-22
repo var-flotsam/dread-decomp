@@ -4123,7 +4123,7 @@ address,size,name,name_source,subsystem,status
 0x71008bfef8,252,CChozoCommanderXLifeComponent::refl_Construct,reflection,game/components,O
 0x71008bfff4,12,CChozoCommanderXLifeComponent::refl_Destroy,reflection,game/components,O
 0x71008c0000,4,fn_71008c0000,unknown,game/components?,O
-0x71008c0004,612,fn_71008c0004,unknown,game/components?,U
+0x71008c0004,612,fn_71008c0004,unknown,game/components?,m
 0x71008c0268,4,fn_71008c0268,unknown,game/components?,O
 0x71008c0270,652,CChozoCommanderXLifeComponent_InitStatics,inferred,game/components?,O
 0x71008c04fc,716,fn_71008c04fc,unknown,engine/reflection?,O

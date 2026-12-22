@@ -7,6 +7,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
@@ -25,30 +26,6 @@ struct UnkOwner_71010e2278;
 struct UnkArg1_71010e2278;
 struct UnkArg2_71010e2278;
 
-// A counted reference to a resource whose destructor reads the pointer once.
-struct UnkSpawnDefRef_b52 {
-    base::core::CAsset* ptr;
-
-    UnkSpawnDefRef_b52& operator=(const UnkSpawnDefRef_b52& other) {
-        base::core::CAsset* p = other.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            base::core::CAsset* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-        return *this;
-    }
-    ~UnkSpawnDefRef_b52() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
-
-UnkSpawnDefRef_b52 fn_7100e051b4(UnkActorDefFactory* factory, const CStrId* name);
 void* fn_7100dea8d0(UnkGameManager* manager, const char* name, void* char_class, bool flag);
 void fn_71002324f0(void* entity);
 void fn_71002325f8(void* entity);

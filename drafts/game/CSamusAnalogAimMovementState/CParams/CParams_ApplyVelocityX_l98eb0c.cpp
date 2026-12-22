@@ -1,9 +1,8 @@
 // In the CSamusAnalogAimMovementState::CParams unit: fn_710098eb0c sets the movement's horizontal velocity
 // from the input while aiming, capping a turn-around at the top speed. Names and layouts are placeholders.
+#include "base/math/Vector3.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
-#include "base/math/Vector3.h"
-#include "game/UnkMovementVec_71010d08d4.h"
 #include "game/UnkTU1501.h"
 #include "reflected/CCharClassIgnoreAirMovementTrack.h"
 #include "types.h"
@@ -41,17 +40,30 @@ struct UnkAimParams_l98eb0c {
     UnkAimMovement_l98eb0c* movement;  // 0x38
 };
 
+static inline void SetVelocity(UnkAimMovement_l98eb0c* movement, const base::math::Vector3& velocity) {
+    fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(movement),
+                  reinterpret_cast<const UnkMovementVec_71010d08d4*>(&velocity), true);
+}
+
+static inline f32 TargetSpeed(UnkAimParams_l98eb0c* self, f32 groundInput, f32 airInput, f32 inputScale,
+                              f32 maxSpeed) {
+    if (fn_71009e75e8(reinterpret_cast<UnkFlagged*>(self->movement)))
+        return airInput * maxSpeed;
+    if (inputScale > 0.0f)
+        return groundInput * maxSpeed;
+    return 0.0f;
+}
+
 void fn_710098eb0c(UnkAimParams_l98eb0c* self) {
     if (self->movement->vf_0x3b0()) {
         UnkTrackQuery query = {CCharClassIgnoreAirMovementTrack::refl_GetClass(), nullptr, -1.0f};
         UnkAnimationComponent* animation = self->owner->animation;
-        if (animation == nullptr || !fn_710117b08c(animation, &query))
-            return;
-        if (!static_cast<CCharClassIgnoreAirMovementTrack*>(query.result)->bResetPhysicsVelocityX)
-            return;
-        UnkAimMovement_l98eb0c* movement = self->movement;
-        UnkMovementVec_71010d08d4 velocity = {0.0f, movement->velocity.y, movement->velocity.z};
-        fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(movement), &velocity, true);
+        if (animation && fn_710117b08c(animation, &query) &&
+            static_cast<CCharClassIgnoreAirMovementTrack*>(query.result)->bResetPhysicsVelocityX) {
+            base::math::Vector3 velocity = self->movement->velocity;
+            velocity.x = 0.0f;
+            SetVelocity(self->movement, velocity);
+        }
         return;
     }
 
@@ -61,33 +73,24 @@ void fn_710098eb0c(UnkAimParams_l98eb0c* self) {
     f32 airInput = movement->field_0x58;
     f32 inputScale = movement->field_0x7c;
     f32 maxSpeed = fn_71009e754c(reinterpret_cast<UnkMove_b152*>(movement));
-
-    f32 target;
-    if (fn_71009e75e8(reinterpret_cast<UnkFlagged*>(self->movement)))
-        target = airInput * maxSpeed;
-    else if (inputScale > 0.0f)
-        target = groundInput * maxSpeed;
-    else
-        target = 0.0f;
+    f32 target = TargetSpeed(self, groundInput, airInput, inputScale, maxSpeed);
 
     f32 current = velocity.x;
     movement = self->movement;
     bool allowed = true;
     if (movement->field_0x2334 > 0.0f)
-        allowed = target * movement->field_0x2330 <= 0.0f;
+        allowed = !(target * movement->field_0x2330 > 0.0f);
     bool turning = (current <= 0.0f && target > 0.0f) || (target < 0.0f && current >= 0.0f);
-    bool change = turning | fn_71009e75e8(reinterpret_cast<UnkFlagged*>(movement)) ||
-                  __builtin_fabsf(current) < __builtin_fabsf(target);
-    if (!(allowed & change))
-        return;
-
-    if ((target > 0.0f && current < 0.0f) || (target < 0.0f && current > 0.0f)) {
-        f32 speed = __builtin_fabsf(current);
-        speed = speed < maxSpeed ? speed : maxSpeed;
-        velocity.x = target > 0.0f ? speed : -speed;
-    } else {
-        velocity.x = target;
+    bool stronger = fn_71009e75e8(reinterpret_cast<UnkFlagged*>(movement)) ||
+                    __builtin_fabsf(current) < __builtin_fabsf(target);
+    if (allowed & (turning | stronger)) {
+        if ((target > 0.0f && current < 0.0f) || (target < 0.0f && current > 0.0f)) {
+            f32 speed = __builtin_fabsf(current);
+            speed = speed < maxSpeed ? speed : maxSpeed;
+            velocity.x = target > 0.0f ? speed : -speed;
+        } else {
+            velocity.x = target;
+        }
+        SetVelocity(self->movement, velocity);
     }
-    fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(self->movement),
-                  reinterpret_cast<const UnkMovementVec_71010d08d4*>(&velocity), true);
 }

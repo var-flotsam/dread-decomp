@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CAbilityComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -60,7 +61,6 @@ struct UnkEnergyWaveTunables_ovb22 {
     u8 pad_0x0[0x34];
     f32 field_0x34;
 };
-extern UnkEnergyWaveTunables_ovb22 g_unk_71726aeb90;
 struct UnkMelee3_ovb0041;
 
 struct UnkMeleeTrack_l9299bc {
@@ -70,7 +70,6 @@ struct UnkMeleeTrack_l9299bc {
 
 char* fn_71009ed4dc(char* weapon);
 bool fn_71009e69c4(UnkMove_b152* self);
-bool fn_7100df34c8(UnkGameManager* self, void* a, void* b, void* c, void* d, bool e, bool f);
 
 static inline bool IsPlayerReady_l9299bc(UnkMeleePlayer_l9299bc* player) {
     if (player->field_0x208 &&

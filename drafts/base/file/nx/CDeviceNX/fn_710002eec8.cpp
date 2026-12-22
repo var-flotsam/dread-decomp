@@ -27,7 +27,6 @@ s32 CommitSaveData(const char* name);
 
 using base::global::CRntString;
 
-u32 fn_710002e168(void* table, CRntString* path);
 bool fn_710008e374(const CRntString* path, CRntString* dir, CRntString* name, CRntString* ext);
 
 // A string built empty out of line (fn_710007e6c4).

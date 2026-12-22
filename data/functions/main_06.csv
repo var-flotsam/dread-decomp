@@ -1853,7 +1853,7 @@ address,size,name,name_source,subsystem,status
 0x71006464e4,244,behaviortree::CQuetzoaFollowInPathAction::refl_GetClass,reflection,ai/behaviortree,O
 0x71006465d8,4,behaviortree::CQuetzoaFollowInPathAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71006465dc,388,behaviortree::CQuetzoaFollowInPathAction::refl_InitClass,reflection,ai/behaviortree,O
-0x7100646760,588,fn_7100646760,unknown,ai/behaviortree?,U
+0x7100646760,588,fn_7100646760,unknown,ai/behaviortree?,m
 0x71006469ac,408,fn_71006469ac,unknown,ai/behaviortree?,U
 0x7100646b44,4,fn_7100646b44,unknown,ai/behaviortree?,O
 0x7100646b48,876,fn_7100646b48,unknown,ai/behaviortree?,U

@@ -20,9 +20,6 @@ struct UnkSamusTunable_l9ea3e4 {
     bool field_0x54;
 };
 
-f32 fn_7100d60238(void* shape);
-f32 fn_7100d60230(void* shape);
-
 struct UnkMovementOwner_b45a3;
 bool fn_71010dca80(UnkMovementOwner_b45a3* self, const void* arg);
 

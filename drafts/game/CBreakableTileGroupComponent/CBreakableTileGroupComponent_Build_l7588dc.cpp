@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
+#include "game/CBTObserverComponent.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -12,7 +13,6 @@ struct UnkObserverById_ovb0055;
 struct UnkTileGroupB;
 
 u32 fn_7100ca6f00(UnkObserverById_ovb0055* self, u32 id);
-void* fn_7100ca719c(void* manager, u32 id);
 void fn_7100ca2554(char* p0, u32 p1);
 void fn_7100ca0b44(UnkTileGroup* self, bool enable);
 void CBreakableTileGroup_AllocTileArrays(UnkTileGroupB* self, u32 capacity);
