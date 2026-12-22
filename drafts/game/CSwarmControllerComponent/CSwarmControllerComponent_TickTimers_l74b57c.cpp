@@ -43,6 +43,9 @@ struct UnkSwarmParams_l74b57c {
     u8 pad_0x0[0xf0];
     f32 rateA;  // 0xf0
     f32 rateB;  // 0xf4
+
+    // Whether these params tick the timers of `group`.
+    bool Drives(const UnkSwarmGroup_l74b57c& group) const { return rateB > 0.0f && group.enabled; }
 };
 
 struct UnkSwarmController_l74b57c {
@@ -58,7 +61,9 @@ void fn_710074b680(UnkSwarmController_l74b57c* self, UnkSwarmMember_l74b57c* mem
 
 void fn_710074b57c(UnkSwarmController_l74b57c* self, f32 dt, s32 index) {
     UnkSwarmGroup_l74b57c* group = self->Swarm()->Get(index);
-    if (!group || !(self->params->rateA > 0.0f) || !(self->params->rateB > 0.0f) || !group->enabled)
+    if (!group || !(self->params->rateA > 0.0f))
+        return;
+    if (!self->params->Drives(*group))
         return;
     for (u64 i = 0; i < group->memberCount; ++i) {
         UnkSwarmMember_l74b57c* member = group->members[i];
