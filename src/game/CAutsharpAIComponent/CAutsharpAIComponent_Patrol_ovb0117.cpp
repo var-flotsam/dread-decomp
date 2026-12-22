@@ -387,7 +387,8 @@ void fn_71003c9eac(UnkAutsharpAI_b0117* self, bool flag) {
 
 struct UnkAutsharpAI_b61a2;
 void fn_71003ca540(UnkAutsharpAI_b61a2* self, bool on);
-void fn_71003ca6e4(UnkAutsharpAI_b0117* self, f32 dt, f32 speed);
+struct UnkAutsharpAI_l3ca6e4;
+void fn_71003ca6e4(UnkAutsharpAI_l3ca6e4* self, f32 dt, f32 speed);
 void fn_7100a145a8(base::reflection::ReflectedObject* spawn_point);
 
 void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
@@ -395,7 +396,7 @@ void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
     speed = ScaledSpeed_b0117(speed, self->field_0x14710 / self->field_0x14720);
     self->field_0x14710 += dt;
     if (!(self->field_0x14710 >= self->field_0x14720)) {
-        fn_71003ca6e4(self, dt, speed);
+        fn_71003ca6e4(reinterpret_cast<UnkAutsharpAI_l3ca6e4*>(self), dt, speed);
         return;
     }
     if (self->state != 2)
@@ -427,7 +428,7 @@ void fn_71003ca3e0(UnkAutsharpAI_b0117* self, f32 dt) {
         self->field_0x14728 = self->tuning->GetSpeed(self->owner);
     } else if (fn_71003cb4f8(self)) {
         f32 speed = self->tuning->GetSpeed(self->owner) * self->field_0x1472c;
-        fn_71003ca6e4(self, dt, ScaledSpeed_b0117(speed, self->field_0x14710 / self->field_0x14720));
+        fn_71003ca6e4(reinterpret_cast<UnkAutsharpAI_l3ca6e4*>(self), dt, ScaledSpeed_b0117(speed, self->field_0x14710 / self->field_0x14720));
         return;
     } else {
         self->timer = 0.0f;

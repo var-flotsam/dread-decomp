@@ -17,7 +17,6 @@
 struct UnkModelInstance;
 struct UnkModelNode;
 struct UnkTaggedObject;
-void fn_7100147ca4(UnkTaggedObject* self);
 
 struct UnkResHolder2;
 bool fn_710035db30(UnkResHolder2* self, const base::global::CFilePathStrId& path);

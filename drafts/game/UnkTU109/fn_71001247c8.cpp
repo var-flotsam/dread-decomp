@@ -57,9 +57,6 @@ struct UnkContact_710012be70 {
     }
 };
 
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out,
-                   bool collinear, f32 tolerance);
-
 struct UnkPolygonList_l1247c8 {
     UnkPolygon2D* polygons;
     u32 count;

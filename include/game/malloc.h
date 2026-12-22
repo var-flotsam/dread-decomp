@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkContact_710012be70;
 struct UnkShape8Geometry;
 struct UnkSegment2D_71001262e0;
 struct UnkSweep2D;
@@ -53,3 +54,4 @@ extern nn::mem::StandardAllocator g_unk_710ab70000 __attribute__((visibility("hi
 // The moving point against a circle (`mode` 2 at the corners).
 bool fn_710012c840(const UnkSweep2D* sweep, const UnkCircle2D* circle, UnkContact2D* out, s32 mode);
 bool fn_710012f750(const UnkShape8Geometry* shape, const UnkVec2Result& step, const UnkSegment2D* seg, UnkContactPoint* out);
+bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear, f32 tolerance);

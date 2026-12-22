@@ -50,8 +50,6 @@ struct UnkContact2D : UnkContactPoint {};
 
 // The pair tests against one edge: a segment (fn_710012be70), and a circle, a box and a type-8 shape
 // moving by a step (fn_710012f260, fn_710012ce70, fn_710012f750).
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
 
 // The polygons and their collection: base/spatial/UnkPolygon2D.h.
 // The number of edges: an open polygon has none from its last vertex back to the first.

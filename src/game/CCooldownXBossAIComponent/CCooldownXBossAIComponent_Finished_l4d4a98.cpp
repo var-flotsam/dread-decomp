@@ -10,6 +10,7 @@
 #include "game/CAIAttackComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/CCooldownXBossAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
@@ -57,8 +58,6 @@ struct UnkCooldownXAI_l4d4a98 {
     s32 choice;  // 0x1568c
 };
 static_assert(__builtin_offsetof(UnkCooldownXAI_l4d4a98, choice) == 0x1568c, "layout");
-
-void fn_71004d28cc(UnkCooldownXAI_l4d4a98* self);
 
 static inline f32 RandUnit() { return (rand() & 0x7fff) * (1.0 / 32767.0); }
 

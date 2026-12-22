@@ -11,6 +11,7 @@
 #include "game/CCharClassChozoWarriorXUltimateGrabAttack.h"
 #include "game/CChozoWarriorXAIComponent.h"
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
+#include "game/CCooldownXBossAIComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"
@@ -630,7 +631,7 @@ struct UnkSmLava_A1_b64 {
     UnkSmLavaSink_A1_b64* sink;
 };
 
-void fn_71004d24d0(UnkSmLavaAI_A1_b64*, CVector3D*, f32);
+struct UnkMover;
 
 static inline UnkSmLavaAI_A1_b64* LavaAI_A1_b64(UnkActor* actor) {
     UnkSmLavaAI_A1_b64* ai = static_cast<UnkSmLavaAI_A1_b64*>(actor->field_0x240);
@@ -641,7 +642,7 @@ static inline UnkSmLavaAI_A1_b64* LavaAI_A1_b64(UnkActor* actor) {
 
 void fn_71004c7ba4(UnkSmLava_A1_b64* self, f32 dt) {
     self->time += dt;
-    fn_71004d24d0(LavaAI_A1_b64(self->actor), &self->position, dt);
+    fn_71004d24d0(reinterpret_cast<UnkMover*>(LavaAI_A1_b64(self->actor)), &self->position, dt);
     if (self->time >= self->tunable->field_0x100)
         RequestState_A1_b64<4, 5>(&self->machine, 2);
 }
@@ -649,7 +650,7 @@ void fn_71004c7ba4(UnkSmLava_A1_b64* self, f32 dt) {
 void fn_71004c7ee4(UnkSmLava_A1_b64* self, f32 dt) {
     self->time += dt;
     UnkSmLavaAI_A1_b64* ai = LavaAI_A1_b64(self->actor);
-    fn_71004d24d0(ai, &self->position, dt);
+    fn_71004d24d0(reinterpret_cast<UnkMover*>(ai), &self->position, dt);
     if (self->time >= self->tunable->field_0x104) {
         if (UnkActor* target = fn_7100d7c990(self->actor)) {
             CVector3D t = {target->field_0x44, target->field_0x54, target->field_0x64};

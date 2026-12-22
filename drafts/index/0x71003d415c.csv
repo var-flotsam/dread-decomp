@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003d415c,420,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_UpdateAim_l3d415c.cpp,control flow,66.7,35,anyu1222l,control flow: original keeps ready in w20 (0 on the not-free path; separate store-1 block) and tests it with c

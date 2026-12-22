@@ -1103,7 +1103,7 @@ address,size,name,name_source,subsystem,status
 0x710074124c,2140,fn_710074124c,unknown,game/components?,U
 0x7100741aa8,544,fn_7100741aa8,unknown,game/components?,O
 0x7100741cc8,1480,fn_7100741cc8,unknown,game/components?,U
-0x7100742290,432,fn_7100742290,unknown,game/components?,U
+0x7100742290,432,fn_7100742290,unknown,game/components?,O
 0x7100742440,516,CFlockingSwarmControllerComponent_UpdateMemberRotation,inferred,game/components?,O
 0x7100742644,28,CFlockingSwarmControllerComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100742660,132,fn_7100742660,unknown,game/components?,O
@@ -1291,7 +1291,7 @@ address,size,name,name_source,subsystem,status
 0x710074efb4,164,CBossCameraCtrl_Destroy,inferred,game?,O
 0x710074f058,172,CBossCameraCtrl_DestroyAndDelete,inferred,game?,O
 0x710074f104,492,fn_710074f104,unknown,game?,O
-0x710074f2f0,404,fn_710074f2f0,unknown,game?,U
+0x710074f2f0,404,fn_710074f2f0,unknown,game?,O
 0x710074f484,204,fn_710074f484,unknown,game?,O
 0x710074f550,372,fn_710074f550,unknown,game?,U
 0x710074f6c4,328,fn_710074f6c4,unknown,game?,O

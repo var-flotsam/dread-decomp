@@ -4,6 +4,7 @@
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
+#include "game/CChozoRobotSoldierCannonShotPattern.h"
 #include "game/UnkTUProperty.h"
 
 using namespace unk_static_init;
@@ -46,7 +47,6 @@ extern TypeConverter g_unk_71726ca660;
 UnkEnumType* fn_710045d29c();
 void fn_71004603f0(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726ca680[];
-extern UnkTunable g_unk_71726ca688;
 extern void* g_unk_7101a38178[];
 extern char g_unk_71726ca6c1[];
 

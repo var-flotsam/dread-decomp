@@ -7,6 +7,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU135.h"
 #include "types.h"
 
 struct UnkTaggedObject135;
@@ -17,7 +18,6 @@ struct UnkGuiSubObject_l1bd3b8;
 
 void fn_71001478bc(UnkTaggedObject135* self, UnkWidgetArg* arg);
 void fn_71001bcd94(UnkGuiSubObject_l1bd3b8* sub);
-void fn_7100147900(UnkTaggedObject* self);
 bool fn_71011bd500(UnkFrameHolder* self, const base::global::CFilePathStrId& path);
 
 struct UnkGuiObject_l1bd3b8 {

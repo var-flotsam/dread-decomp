@@ -79,7 +79,6 @@ struct UnkBossCameraCtrl_ovb0008 {
 };
 static_assert(__builtin_offsetof(UnkBossCameraCtrl_ovb0008, speed) == 0x354, "UnkBossCameraCtrl_ovb0008 layout");
 
-void fn_710074f550(UnkBossCameraCtrl_ovb0008* self);  // drops the targets that are gone
 f32 fn_710074f2f0(UnkBossCameraCtrl_ovb0008* self);   // the framing distance
 template <class Tag>
 struct UnkSlotArray;

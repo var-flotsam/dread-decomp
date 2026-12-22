@@ -1,3 +1,4 @@
+#include "game/UnkTU138.h"
 #include "types.h"
 #include "base/core/AssetName.h"
 #include "base/global/CRntVector.h"
@@ -11,7 +12,6 @@ struct UnkHolder_b0187a;
 
 void fn_7100147d9c(UnkTaggedWidgetObject* self, UnkWidgetArg* arg);
 bool fn_71011bd900(UnkResHolder2* self, const base::global::CFilePathStrId& path);
-void fn_7100147df4(UnkHolder_b0187a* self);
 
 // The allocator the map takes its nodes from (only the slot at 0x40 is used here).
 struct UnkGuiAllocator_71011bd7b8 {

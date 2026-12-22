@@ -27,7 +27,8 @@ struct Unk0_710119b1cc {
     u32 field_0x8c;     // 0x8c
 
     Unk0_710119b1cc() : field_0x0(0), field_0x4(0), field_0x8(0), field_0x8c(0xfe) {
-        __builtin_memset(field_0xc, 0, sizeof(field_0xc));
+        for (f32& value : field_0xc)
+            value = 0.0f;
     }
 };
 

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710044450c,456,drafts/game/CChozoCommanderZeroLaserAttack/CChozoCommanderZeroLaserAttack_Aim_l44450c.cpp,operations,81.6,21,lean-f,g_unk_7101649670/688 should be hidden (PC-relative) not GOT; rest is store scheduling of the params block
+0x710044450c,456,drafts/game/CChozoCommanderZeroLaserAttack/CChozoCommanderZeroLaserAttack_Aim_l44450c.cpp,registers or order,93.9,7,anyu1222l,saved draft is order-only (93.9%; 456 B): store of +0x30 vs +0x68 around vtable load; and 12-byte direction co

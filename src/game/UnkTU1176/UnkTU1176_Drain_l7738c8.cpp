@@ -12,13 +12,13 @@
 #include "game/UnkTU1645.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU437.h"
 #include "types.h"
 
 struct UnkInventory;
 struct UnkEnergyWaveFxComp_b49;
 
 struct UnkDrainNotify_l7738c8;
-void fn_710034ff84(UnkDrainNotify_l7738c8* self, s32 state);
 
 struct UnkDrainPlayer_l7738c8 {
     u8 pad_0x0[0x220];

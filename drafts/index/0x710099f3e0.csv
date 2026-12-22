@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710099f3e0,432,drafts/game/CSamusHangMovementState/CParams/CParams_Clearance_l99f3e0.cpp,control flow,7.2,100,lean-c,start copied as int pairs not floats (original loads floats); one extra branch at the end; frame 0xa0 vs 0xb0

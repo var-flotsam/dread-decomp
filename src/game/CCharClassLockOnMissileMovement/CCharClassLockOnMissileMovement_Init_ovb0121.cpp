@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"
+#include "game/CCharClassLockOnMissileMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
@@ -58,7 +59,6 @@ void fn_7100ab6bb8(UnkLockOnMovement_ovb0121* self) {
 using base::reflection::CType;
 
 extern CType g_unk_7172754a80 __attribute__((visibility("hidden")));  // the class's type
-extern const u64 g_unk_7172754a68[] __attribute__((visibility("hidden")));
 
 struct UnkLockOnCharClass_ovb0121 {
     u8 pad_0x0[0xd4];
