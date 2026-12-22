@@ -2,6 +2,7 @@
 // for three keys, sets the enabled flag (switching the component on or off), or looks a member up by name.
 // Names and layouts are placeholders.
 #include "../../game_s7/UnkPropS7.h"
+#include "base/core/CBaseObject.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
@@ -12,10 +13,6 @@
 using namespace unk_prop;
 using base::reflection::CClass;
 using base::reflection::ReflectedObject;
-
-struct UnkNode_ldb40dc;
-struct UnkNodeField;
-void fn_7100023d2c(UnkNode_ldb40dc* node, UnkNodeField* field, base::global::CRntFile* file);
 
 // The entity the component belongs to, as far as the enabled state depends on it.
 struct UnkEntity_l24fc10 {

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006dd3f8,584,drafts/game/CVulkranAIComponent/CVulkranAIComponent_PickPattern_l6dd3f8.cpp,control flow,19.9,113,lean-j,null-owner path: original sinks the -1.0f/false local stores past the owner cbz into a separate return block;
+0x71006dd3f8,584,drafts/game/CVulkranAIComponent/CVulkranAIComponent_PickPattern_l6dd3f8.cpp,control flow,25.3,109,anyu1222i,jumps 5 vs 4: the separate return-false block (mov w0;wzr) after the loop head is merged into the found-result

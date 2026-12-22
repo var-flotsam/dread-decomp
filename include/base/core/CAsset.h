@@ -30,5 +30,5 @@ void fn_710001737c(base::core::CAsset* resource);
 // The resource the ids name (fn_710002038c in the resource registry) when both are set; an empty
 // reference otherwise. `self` is not read.
 UnkAssetResRef fn_7100017878(void* self, const base::core::AssetID* ids);
-// Defined in this unit and called from other units' files (placeholder name).
-void fn_7100017390(UnkRefCounted_2f7324* object, base::UnkLoadRequest* visitor);
+// Defined in this unit and called from other units' files (placeholder name). Returns a flag.
+bool fn_7100017390(UnkRefCounted_2f7324* object, base::UnkLoadRequest* visitor);

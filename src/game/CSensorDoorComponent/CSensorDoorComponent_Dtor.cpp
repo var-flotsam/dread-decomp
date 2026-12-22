@@ -6,13 +6,12 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/CSensorDoorComponent.h"
 #include "game/UnkComponent.h"
 #include "types.h"
 
 
-extern char g_unk_7101a70a88[];  // the component's vtable
 extern char g_unk_7101a70c58[];  // the value holders' vtable
-extern char g_unk_7101a70cb0[];  // the member's vtable
 
 struct UnkSensorPair {
     u64 a, b;

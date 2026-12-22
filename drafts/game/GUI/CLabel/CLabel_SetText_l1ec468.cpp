@@ -35,9 +35,7 @@ struct UnkDialogText : UnkGuiText {
 };
 
 struct UnkWideTextCmp;
-bool fn_7100067130(const UnkWideTextCmp* self, const UnkWideTextCmp* other);
 bool fn_71000671a0(const UnkWideTextCmp* self, const UnkWideTextCmp* other);
-void fn_7100067430(UnkLayoutText* self, u32 c);
 // Appends a text.
 void fn_7100067204(UnkLayoutText* self, const UnkGuiText* other);
 CRntString fn_710006c080(const u32* text);

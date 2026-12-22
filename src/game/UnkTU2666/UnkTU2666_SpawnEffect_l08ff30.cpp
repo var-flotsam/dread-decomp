@@ -10,11 +10,10 @@
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU134.h"
+#include "game/UnkTU2666.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU2739.h"
 #include "types.h"
-
-void* fn_71010973c0(void* self, const void* path, u32 a, u32 b);
 
 // A vector handed to the spawn helpers by value.
 struct UnkPlacementVector : base::math::CVector3D {

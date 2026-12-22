@@ -1,6 +1,5 @@
 // CGroundShockerAIComponent's unit: fn_71005a514c tells whether a hit by an object counts: the shocker must be
-// vulnerable and not frozen, and the object's collision id is checked against three ids.
-// Names and layouts are placeholders.
+// vulnerable, and while it is not held frozen the object's collision id decides. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCollisionComponent.h"
@@ -12,7 +11,8 @@ using base::global::CStrId;
 
 struct UnkFrostbiteComponent;
 
-__attribute__((visibility("hidden"))) extern CStrId g_unk_71726e88e0[3];
+__attribute__((visibility("hidden"))) extern CStrId g_unk_71726e88e0[2];
+__attribute__((visibility("hidden"))) extern CStrId g_unk_71726e88f0;
 
 struct UnkShockerOwner_l5a514c {
     u8 pad_0x0[0x220];
@@ -42,15 +42,24 @@ static inline bool IsVulnerable(UnkShockerAI_l5a514c* self) {
     return false;
 }
 
-bool fn_71005a514c(UnkShockerAI_l5a514c* self, void* object) {
+static inline bool IsThawed(UnkFrostbiteComponent* frostbite) {
+    if (frostbite && fn_71007f9f20(frostbite))
+        return fn_71007f9fd0(frostbite);
+    return true;
+}
+
+u32 fn_71005a514c(UnkShockerAI_l5a514c* self, void* object) {
     bool vulnerable = IsVulnerable(self);
     UnkFrostbiteComponent* frostbite = self->owner->frostbite;
     UnkCollisionContainer* collision = self->owner->collision;
-    bool thawed = !frostbite || !fn_71007f9f20(frostbite) || fn_71007f9fd0(frostbite);
-    if (vulnerable && collision && object && thawed) {
-        CStrId* id = fn_7100864018(collision, object);
-        if (!(*id == g_unk_71726e88e0[0]) && !(*id == g_unk_71726e88e0[1]))
-            return *id == g_unk_71726e88e0[2];
+    const bool thawed = IsThawed(frostbite);
+    if (vulnerable) {
+        const bool hit = object && thawed;
+        if (collision && hit) {
+            CStrId* id = fn_7100864018(collision, object);
+            if (!(*id == g_unk_71726e88e0[0]) && !(*id == g_unk_71726e88e0[1]) && !(*id == g_unk_71726e88f0))
+                return false;
+        }
     }
     return vulnerable;
 }

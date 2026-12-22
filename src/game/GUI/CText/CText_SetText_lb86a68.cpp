@@ -8,11 +8,7 @@
 
 struct UnkWideTextCmp;
 
-extern char g_unk_7101a9fcd0[];
-char* fn_7100066a30(char* p0, char* p1);
 void fn_7100067040(char* p0, char* p1);
-void fn_7100066eac(char* p0);
-bool fn_7100067130(const UnkWideTextCmp* self, const UnkWideTextCmp* other);
 
 struct UnkTextEntry_lb86a68 {
     u8 pad_0x0[0x10];

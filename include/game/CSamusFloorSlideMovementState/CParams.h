@@ -15,3 +15,4 @@ void fn_7100992724(UnkSlideState_ovb0004* self);
 // The slide collider's name.
 extern const base::global::CStrId g_unk_717273b7c0 __attribute__((visibility("hidden")));
 void fn_710099230c(UnkSlideState_ovb0004* self);
+void fn_7100994db8(UnkSlideState_ovb0004* self, bool flag);

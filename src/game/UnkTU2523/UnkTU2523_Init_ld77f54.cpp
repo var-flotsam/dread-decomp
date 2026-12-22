@@ -22,7 +22,7 @@ void fn_71002337c4(UnkActor_7100232160* self, bool flag);
 
 // A sound path the character class lists.
 struct UnkPathNode_CEntity_2 {
-    CFilePathStrId path;
+    base::global::CFilePathStrId path;
     UnkPathNode_CEntity_2* next;
 };
 
@@ -78,13 +78,6 @@ static inline UnkCharClass_ld77f54* AsCharClass(ReflectedObject* object) {
                : nullptr;
 }
 
-// fn_710010808c, which base/snd/CSoundSystem.h declares void: the original reads its result, whether
-// the sound system took the path.
-static inline bool TakePath(UnkPathNode_CEntity_2* node) {
-    using TakeFn = bool (*)(UnkSoundMgr*, UnkPathNode_CEntity_2*);
-    return reinterpret_cast<TakeFn>(fn_710010808c)(g_unk_7101d4d820, node);
-}
-
 bool fn_7100d77f54(UnkEntity_ld77f54* self, const UnkSource_ld77f54* source) {
     bool ok = fn_7100232160(reinterpret_cast<UnkActor_7100232160*>(self),
                             reinterpret_cast<const UnkSource_7100232160*>(source));
@@ -106,7 +99,7 @@ bool fn_7100d77f54(UnkEntity_ld77f54* self, const UnkSource_ld77f54* source) {
             self->field_0x9c = v;
         }
         for (UnkPathNode_CEntity_2* node = AsCharClass(self->def)->paths; node; node = node->next) {
-            if (!TakePath(node))
+            if (!fn_710010808c(g_unk_7101d4d820, node))
                 continue;
             void* mem = self->paths.allocator->Allocate(sizeof(UnkPathNode_CEntity_2), 8, self->paths.flags);
             if (mem)

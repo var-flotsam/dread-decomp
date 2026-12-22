@@ -20,6 +20,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU437.h"
+#include "game/UnkTU883.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -106,7 +107,6 @@ struct UnkSubAreaManager_l5c33b0 {
 // Declared with these types in src/game/UnkTU883/UnkTU883_Hydrogiga_ovb0166.cpp.
 struct UnkHydrogigaAI_b0166;
 struct UnkActorWith_b0166;
-void fn_71005c18dc(UnkHydrogigaAI_b0166* self, UnkActorWith_b0166* actor);
 
 static inline UnkSubAreaManager_l5c33b0* SubAreaManager_l5c33b0() {
     void* manager = g_unk_7101d47360;

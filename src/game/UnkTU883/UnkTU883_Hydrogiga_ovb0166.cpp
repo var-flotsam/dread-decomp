@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
+#include "game/CMaterialFXComponent.h"
 #include "game/UnkHydrogigaAI_b0166.h"
 #include "game/UnkHydrogigaEntry_b0166.h"
 #include "game/UnkTU108.h"
@@ -114,8 +115,6 @@ s32 fn_71005c0f2c(UnkHydrogigaAI_b0166* self) {
 struct UnkTable_926874;
 struct UnkKey;
 struct UnkPolygon2D;
-void fn_7100926874(UnkTable_926874* self, const UnkKey& key, u32 id, const base::math::CVector4D& a, const base::math::CVector4D& b,
-                   u32 kind, u32 value, f32 weight);
 
 // The key as fn_7100926874.cpp's, with its id released in two steps.
 struct UnkMaterialKey_b0166 {

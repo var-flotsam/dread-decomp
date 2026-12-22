@@ -29,13 +29,11 @@ struct UnkSetFlagDef_b0200 : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };
-extern UnkSetFlagDef_b0200 g_unk_71727c9968;
 
 struct UnkNamedId_b0200 : GameBBPropDef {
     u64 field_0x8;
     CGameBBPropID qid;
 };
-extern UnkNamedId_b0200 g_unk_71727ca210;
 
 static inline UnkSubId_7100fc4b34 SubId(UnkSetFlagDef_b0200& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])

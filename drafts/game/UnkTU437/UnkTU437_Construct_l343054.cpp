@@ -3,11 +3,10 @@
 // listener, two listeners, the string ids and the reference list, then requests state 1.
 // Names and layouts are placeholders.
 #include <new>
+#include "base/UnkCountedArray.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/StrIdInline.h"
-#include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityLayout.h"
@@ -44,109 +43,96 @@ void fn_7100354808(void* self);
 struct UnkAimDelegate_l343054 {
     void* object;
     void (*function)(void* object);
-
-    void Set(void* o, void (*f)(void*)) {
-        object = o;
-        function = f;
-    }
 };
 
 struct UnkAimMachine_l343054;
+struct UnkAimState_l343054;
+
+struct UnkAimStateVtable_l343054 {
+    void (*vf_0x0)();
+    void (*vf_0x8)();
+    void (*entered)(UnkAimState_l343054* self, u32 previous);
+    void (*left)(UnkAimState_l343054* self, u32 next);
+};
 
 // A state of the machine (0x70 bytes): its id and four callbacks.
 struct UnkAimState_l343054 {
-    void** vtable;
+    const UnkAimStateVtable_l343054* vtable;
     UnkAimMachine_l343054* machine;  // 0x8
     u32 id;                          // 0x10
-    base::reflection::UnkReflValue value;  // 0x18
+    u64 field_0x18;
+    u64 field_0x20;
+    u32 field_0x28;
+    u32 field_0x2c;
     UnkAimDelegate_l343054 on_enter;   // 0x30
     UnkAimDelegate_l343054 on_leave;   // 0x40
     UnkAimDelegate_l343054 on_update;  // 0x50
     UnkAimDelegate_l343054 on_event;   // 0x60
+};
+static_assert(sizeof(UnkAimState_l343054) == 0x70, "layout");
 
-    void Init(u32 state_id) {
-        vtable = g_unk_7101a23d08 + 2;
-        machine = nullptr;
-        id = state_id;
-        value.data = nullptr;
-        value.type = nullptr;
-        value.kind = 2;
-        value.by_reference = 1;
-        on_enter.Set(nullptr, nullptr);
-        on_leave.Set(nullptr, nullptr);
-        on_update.Set(nullptr, nullptr);
-        on_event.Set(nullptr, nullptr);
-    }
+static inline void InitState(UnkAimState_l343054* state, u32 id) {
+    state->machine = nullptr;
+    state->id = id;
+    state->field_0x18 = 0;
+    state->field_0x20 = 0;
+    state->field_0x28 = 2;
+    state->field_0x2c = 1;
+    state->vtable = reinterpret_cast<const UnkAimStateVtable_l343054*>(g_unk_7101a23d08 + 2);
+    state->on_enter = {nullptr, nullptr};
+    state->on_leave = {nullptr, nullptr};
+    state->on_update = {nullptr, nullptr};
+    state->on_event = {nullptr, nullptr};
+}
 
-    void Entered(s32 previous) {
-        typedef void (*Fn)(UnkAimState_l343054*, s32);
-        reinterpret_cast<Fn>(vtable[2])(this, previous);
-    }
-    void Left(s32 next) {
-        typedef void (*Fn)(UnkAimState_l343054*, s32);
-        reinterpret_cast<Fn>(vtable[3])(this, next);
-    }
+struct UnkAimMachineVtable_l343054 {
+    void (*vf_0x0)();
+    void (*vf_0x8)();
+    void (*vf_0x10)();
+    void (*vf_0x18)();
+    void (*entered)(UnkAimMachine_l343054* self, UnkAimState_l343054* previous, UnkAimState_l343054* next);
+    void (*leaving)(UnkAimMachine_l343054* self, UnkAimState_l343054* current, UnkAimState_l343054* next);
 };
 
-typedef UnkAimState_l343054* __attribute__((aligned(4))) UnkAimStatePtr_l343054;
-
 struct UnkAimMachine_l343054 {
-    void** vtable;
-    void* owner;                    // 0x8
-    UnkAimState_l343054* current;   // 0x10
-    UnkAimState_l343054* previous;  // 0x18
-    u32 count;                      // 0x20
-    UnkAimStatePtr_l343054 states[16];
-    s32 pending;  // 0xa4
+    const UnkAimMachineVtable_l343054* vtable;
+    void* owner;                     // 0x8
+    UnkAimState_l343054* current;    // 0x10
+    UnkAimState_l343054* previous;   // 0x18
+    base::UnkCountedArray<UnkAimState_l343054*, 16> states;  // 0x20
+    u32 pending;  // 0xa4
     bool busy;    // 0xa8
     bool field_0xa9;
 
-    void AfterEnter(UnkAimState_l343054* prev, UnkAimState_l343054* next) {
-        typedef void (*Fn)(UnkAimMachine_l343054*, UnkAimState_l343054*, UnkAimState_l343054*);
-        reinterpret_cast<Fn>(vtable[4])(this, prev, next);
+    // Registers `state` unless one with its id is registered already.
+    void Add(UnkAimState_l343054* state) {
+        UnkAimState_l343054** end = states.end();
+        for (UnkAimState_l343054** p = states.begin(); p != end; ++p)
+            if ((*p)->id == state->id)
+                return;
+        state->machine = this;
+        *end = state;
+        ++states.count;
     }
-    void AfterLeave(UnkAimState_l343054* cur, UnkAimState_l343054* next) {
-        typedef void (*Fn)(UnkAimMachine_l343054*, UnkAimState_l343054*, UnkAimState_l343054*);
-        reinterpret_cast<Fn>(vtable[5])(this, cur, next);
+
+    void ChangeState(u32 state_id) {
+        if (current && current->id == state_id)
+            return;
+        UnkAimState_l343054* next = base::FindState(states, state_id);
+        if (!next)
+            return;
+        if (current) {
+            current->vtable->left(current, state_id);
+            vtable->leaving(this, current, next);
+        }
+        previous = current;
+        current = next;
+        u32 previous_id = previous ? previous->id : 5;
+        next->vtable->entered(next, previous_id);
+        vtable->entered(this, previous, next);
     }
 };
-
-static inline UnkAimState_l343054* FindState(UnkAimMachine_l343054* self, u32 id) {
-    u64 bytes = (u64)self->count * sizeof(UnkAimStatePtr_l343054);
-    for (UnkAimStatePtr_l343054* p = self->states; bytes != 0; ++p, bytes -= sizeof(UnkAimStatePtr_l343054)) {
-        if ((*p)->id == id)
-            return *p;
-    }
-    return nullptr;
-}
-
-static inline void AddState(UnkAimMachine_l343054* self, UnkAimState_l343054* state) {
-    if (FindState(self, state->id))
-        return;
-    state->machine = self;
-    self->states[self->count] = state;
-    ++self->count;
-}
-
-static inline void RequestState(UnkAimMachine_l343054* self, s32 id) {
-    self->pending = id;
-    if (self->busy)
-        return;
-    UnkAimState_l343054* cur = self->current;
-    if (!cur || cur->id != (u32)id) {
-        if (UnkAimState_l343054* next = FindState(self, id)) {
-            if (cur) {
-                cur->Left(id);
-                self->AfterLeave(self->current, next);
-            }
-            self->previous = self->current;
-            self->current = next;
-            next->Entered(self->previous ? self->previous->id : 5);
-            self->AfterEnter(self->previous, next);
-        }
-    }
-    self->pending = 5;
-}
+static_assert(sizeof(UnkAimMachine_l343054) == 0xb0, "layout");
 
 // A listener with a bound callback and the counted link it registers through (+0x18).
 struct UnkAimListener_l343054 {
@@ -161,6 +147,32 @@ struct UnkAimRefPtr_l343054 {
     UnkAimRef_l343054* ptr;
 };
 
+// The input listener and what the component keeps with it.
+struct UnkAimInput_l343054 {
+    UnkAbilityInputListener listener;
+    UnkAimTarget_l343054* target;  // 0x48
+    u64 field_0x50;
+    u64 field_0x58;
+    u32 field_0x60;
+    bool field_0x64;
+    bool field_0x65;
+};
+
+// Eleven values and a count, all zero at first.
+struct UnkAimValues_l343054 {
+    u64 values[11] = {};
+    u32 count = 0;
+
+    UnkAimValues_l343054() {}
+};
+static_assert(sizeof(UnkAimValues_l343054) == 0x60, "layout");
+
+struct UnkAimSlots_l343054 {
+    u32 slots[16] = {};
+
+    UnkAimSlots_l343054() {}
+};
+
 struct UnkAim_l343054 : UnkBaseComponent {
     UnkAimMachine_l343054 machine;  // 0x40
     UnkAimState_l343054 state_1;    // 0xf0
@@ -173,15 +185,10 @@ struct UnkAim_l343054 : UnkBaseComponent {
     f32 field_0x2c4;
     bool field_0x2c8;
     f32 field_0x2cc;
-    u8 pad_0x2d0[4];
+    u32 field_0x2d0;
     bool field_0x2d4;
     u32 field_0x2d8;
-    UnkAbilityInputListener input;  // 0x2e0
-    UnkAimTarget_l343054* target;   // 0x328
-    u64 field_0x330;
-    u64 field_0x338;
-    u32 field_0x340;
-    u16 field_0x344;
+    UnkAimInput_l343054 input;      // 0x2e0
     u64 field_0x348;
     u64 field_0x350;
     u32 field_0x358;
@@ -206,11 +213,10 @@ struct UnkAim_l343054 : UnkBaseComponent {
     bool field_0x570;
     u32 field_0x574;
     u32 field_0x578;
-    u64 field_0x580[7];
-    u32 field_0x5b8;
+    u8 pad_0x57c[4];
+    u32 field_0x580[15];
     CStrId field_0x5c0;
-    u64 field_0x5c8[11];
-    u32 field_0x620;
+    UnkAimValues_l343054 field_0x5c8;
     u32 field_0x628;
     bool field_0x62c;
     void* field_0x630;
@@ -229,8 +235,10 @@ struct UnkAim_l343054 : UnkBaseComponent {
     bool field_0x692;
     u32 field_0x694;
     u64 field_0x698;
-    u32 field_0x6a0;
-    u32 field_0x6a4[16];
+    bool field_0x6a0;
+    bool field_0x6a1;
+    bool field_0x6a2;
+    UnkAimSlots_l343054 field_0x6a4;
     u8 pad_0x6e4[4];
     u8 field_0x6e8[0xb0];
     u8 field_0x798[0xb0];
@@ -248,7 +256,6 @@ struct UnkAim_l343054 : UnkBaseComponent {
 };
 static_assert(__builtin_offsetof(UnkAim_l343054, state_1) == 0xf0, "layout");
 static_assert(__builtin_offsetof(UnkAim_l343054, input) == 0x2e0, "layout");
-static_assert(__builtin_offsetof(UnkAim_l343054, field_0x35c) == 0x35c, "layout");
 static_assert(__builtin_offsetof(UnkAim_l343054, field_0x368) == 0x368, "layout");
 static_assert(__builtin_offsetof(UnkAim_l343054, field_0x4e0) == 0x4e0, "layout");
 static_assert(__builtin_offsetof(UnkAim_l343054, listener_a) == 0x530, "layout");
@@ -263,7 +270,7 @@ static_assert(__builtin_offsetof(UnkAim_l343054, field_0x990) == 0x990, "layout"
 
 static inline void InitListener(UnkAimListener_l343054* listener, void** vtable) {
     listener->vtable = vtable;
-    listener->callback.Set(nullptr, nullptr);
+    listener->callback = {nullptr, nullptr};
     listener->link = nullptr;
 }
 
@@ -272,40 +279,43 @@ void fn_7100343054(UnkAim_l343054* self) {
     self->vtable = g_unk_7101a23ab0 + 2;
 
     UnkAimMachine_l343054* machine = &self->machine;
-    machine->vtable = g_unk_7101a23db8 + 2;
+    machine->vtable = reinterpret_cast<const UnkAimMachineVtable_l343054*>(g_unk_7101a23db8 + 2);
     machine->owner = nullptr;
     machine->current = nullptr;
     machine->previous = nullptr;
-    machine->count = 0;
+    machine->states.count = 0;
     machine->pending = 5;
     machine->busy = false;
     machine->field_0xa9 = false;
-    self->state_1.Init(1);
-    self->state_2.Init(2);
-    self->state_3.Init(3);
-    self->state_4.Init(4);
+    InitState(&self->state_1, 1);
+    InitState(&self->state_2, 2);
+    InitState(&self->state_3, 3);
+    InitState(&self->state_4, 4);
     self->field_0x2b0 = 0;
     self->field_0x2b8 = 0;
     self->field_0x2c0 = -1.0f;
     self->field_0x2c4 = -1.0f;
     self->field_0x2c8 = false;
     self->field_0x2cc = 1.5707964f;
+    self->field_0x2d0 = 0;
     self->field_0x2d4 = false;
     self->field_0x2d8 = 0;
 
-    self->input.vtable = g_unk_7101a22878 + 2;
-    CRntString_ConstructFromCString(&self->input.name, "AIM_INPUT");
-    self->input.capacity = 20;
+    UnkAimInput_l343054& input = self->input;
+    input.listener.vtable = g_unk_7101a22878 + 2;
+    CRntString_ConstructFromCString(&input.listener.name, "AIM_INPUT");
+    input.listener.capacity = 20;
     // An array of 20 0x1c-byte entries, after its element count.
     u64* block = static_cast<u64*>(AllocateArray(0x238, 5));
     *block = 20;
-    self->input.entries = block + 1;
-    self->input.vtable = g_unk_7101a22858 + 2;
-    self->target = nullptr;
-    self->field_0x330 = 0;
-    self->field_0x338 = 0;
-    self->field_0x340 = 0;
-    self->field_0x344 = 0;
+    input.listener.entries = block + 1;
+    input.listener.vtable = g_unk_7101a22858 + 2;
+    input.target = nullptr;
+    input.field_0x50 = 0;
+    input.field_0x58 = 0;
+    input.field_0x60 = 0;
+    input.field_0x64 = false;
+    input.field_0x65 = false;
     self->field_0x348 = 0;
     self->field_0x350 = 0;
     self->field_0x358 = 0;
@@ -320,8 +330,8 @@ void fn_7100343054(UnkAim_l343054* self) {
     self->field_0x4d0 = -1.0f;
     self->field_0x4d4 = 0;
     self->field_0x4d8 = false;
-    new (&self->field_0x4e0) CStrId(base::global::StrIdInline(), "", true);
-    new (&self->field_0x4e8) CStrId(base::global::StrIdInline(), "", true);
+    new (&self->field_0x4e0) CStrId();
+    new (&self->field_0x4e8) CStrId();
     for (u64& v : self->field_0x4f0)
         v = 0;
     self->field_0x528 = false;
@@ -330,13 +340,10 @@ void fn_7100343054(UnkAim_l343054* self) {
     self->field_0x570 = false;
     self->field_0x574 = 0;
     self->field_0x578 = 0;
-    for (u64& v : self->field_0x580)
+    for (u32& v : self->field_0x580)
         v = 0;
-    self->field_0x5b8 = 0;
     new (&self->field_0x5c0) CStrId(g_empty_text, true);
-    for (u64& v : self->field_0x5c8)
-        v = 0;
-    self->field_0x620 = 0;
+    new (&self->field_0x5c8) UnkAimValues_l343054();
     self->field_0x628 = 0;
     self->field_0x62c = false;
     self->field_0x630 = nullptr;
@@ -355,9 +362,10 @@ void fn_7100343054(UnkAim_l343054* self) {
     self->field_0x692 = true;
     self->field_0x694 = 0;
     self->field_0x698 = 0;
-    self->field_0x6a0 = 0;
-    for (u32& v : self->field_0x6a4)
-        v = 0;
+    self->field_0x6a0 = false;
+    self->field_0x6a1 = false;
+    self->field_0x6a2 = false;
+    new (&self->field_0x6a4) UnkAimSlots_l343054();
     fn_710002f4e4(self->field_0x6e8);
     fn_710002f4e4(self->field_0x798);
     self->field_0x848 = 0;
@@ -374,23 +382,27 @@ void fn_7100343054(UnkAim_l343054* self) {
     self->field_0x988 = 0;
     self->field_0x990 = false;
 
-    self->listener_a.callback.Set(self, fn_7100354634);
-    self->listener_b.callback.Set(self, fn_71003546d8);
+    self->listener_a.callback = {self, fn_7100354634};
+    self->listener_b.callback = {self, fn_71003546d8};
     machine->owner = self;
-    AddState(machine, &self->state_1);
-    self->state_1.on_update.Set(self, fn_7100354754);
-    self->state_1.on_event.Set(self, fn_7100354778);
-    AddState(machine, &self->state_2);
-    self->state_2.on_enter.Set(self, fn_710035477c);
-    self->state_2.on_leave.Set(self, fn_7100354788);
-    self->state_2.on_update.Set(self, fn_71003547f0);
-    self->state_2.on_event.Set(self, fn_71003547f4);
-    AddState(machine, &self->state_3);
-    self->state_3.on_enter.Set(self, fn_71003547f8);
-    self->state_3.on_leave.Set(self, fn_71003547fc);
-    self->state_3.on_update.Set(self, fn_7100354800);
-    self->state_3.on_event.Set(self, fn_7100354804);
-    AddState(machine, &self->state_4);
-    self->state_4.on_update.Set(self, fn_7100354808);
-    RequestState(machine, 1);
+    machine->Add(&self->state_1);
+    self->state_1.on_update = {self, fn_7100354754};
+    self->state_1.on_event = {self, fn_7100354778};
+    machine->Add(&self->state_2);
+    self->state_2.on_enter = {self, fn_710035477c};
+    self->state_2.on_leave = {self, fn_7100354788};
+    self->state_2.on_update = {self, fn_71003547f0};
+    self->state_2.on_event = {self, fn_71003547f4};
+    machine->Add(&self->state_3);
+    self->state_3.on_enter = {self, fn_71003547f8};
+    self->state_3.on_leave = {self, fn_71003547fc};
+    self->state_3.on_update = {self, fn_7100354800};
+    self->state_3.on_event = {self, fn_7100354804};
+    machine->Add(&self->state_4);
+    self->state_4.on_update = {self, fn_7100354808};
+    machine->pending = 1;
+    if (!machine->busy) {
+        machine->ChangeState(1);
+        machine->pending = 5;
+    }
 }

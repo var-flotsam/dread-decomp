@@ -2,10 +2,9 @@
 // key and value arrays) and, when it is a CLayerNode, forwards the value to it. Names are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAutsniperAIComponent.h"
 #include "game/animtree/CLayerNode.h"
 #include "types.h"
-
-extern __attribute__((visibility("hidden"))) u64 g_unk_71726bfcb0;
 
 using base::reflection::ReflectedObject;
 

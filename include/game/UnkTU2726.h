@@ -41,14 +41,6 @@ struct UnkMenuItem_l187f44 : UnkItemBase_71011a91c4 {
     UnkCameraHolder_l1898b4* holder;  // 0x178
 };
 
-// The in-game menu's GUI objects: two added to the GUI root and two toggled items.
-struct UnkMenuObjects_l187f44 {
-    void* field_0x0;
-    void* field_0x8;
-    UnkMenuItem_l187f44* items[2];  // 0x10
-};
-__attribute__((visibility("hidden"))) extern UnkMenuObjects_l187f44 g_unk_7172a0b8e0;
-
 // The two render items the in-game menu shows on layer 2.
 __attribute__((visibility("hidden"))) extern UnkMenuItem_l187f44* g_unk_7172a0b8f0[2];
 extern UnkColorStore_l1898b4 g_unk_7172a0b7f8;

@@ -54,7 +54,7 @@ struct UnkMusicPathList_l08cdc0 : UnkCopyVec_b56<UnkMusicPath_l08cdc0> {
 };
 
 // A music request (0x60 bytes).
-struct UnkMusicRequest_l08cdc0 {
+struct UnkMusicRequest_lfd95c4 {
     u32 field_0x0 = 0;
     u32 field_0x4 = 1;
     f32 field_0x8 = 1.0f;
@@ -71,7 +71,7 @@ struct UnkMusicRequest_l08cdc0 {
     void* field_0x50 = nullptr;
     CStrId name{g_empty_text, true};  // 0x58
 };
-static_assert(sizeof(UnkMusicRequest_l08cdc0) == 0x60, "UnkMusicRequest_l08cdc0 layout");
+static_assert(sizeof(UnkMusicRequest_lfd95c4) == 0x60, "UnkMusicRequest_lfd95c4 layout");
 
 // A word taken by value; its copy constructor makes a caller pass a copy's address.
 struct UnkMusicKind_l08cdc0 {
@@ -107,8 +107,6 @@ struct UnkMusicDef_fd95c4 {
 struct UnkMusicSlotOwner_fd8720;
 struct UnkMusicSlots_b0019;
 
-void fn_7100fd5d7c(UnkMusicSlots_b0019* self, u32 index, const u64* id);
-
 bool fn_7100fd95c4(f32 a, f32 b, void* music, UnkMusicDef_fd95c4* def, u32 channel, const UnkMusicMode* mode, u32 e,
                    u32 f, void* g) {
     auto* self = static_cast<UnkMusicManager*>(music);
@@ -124,7 +122,7 @@ bool fn_7100fd95c4(f32 a, f32 b, void* music, UnkMusicDef_fd95c4* def, u32 chann
         if (part.slot > 1)
             continue;
 
-        UnkMusicRequest_l08cdc0 request;
+        UnkMusicRequest_lfd95c4 request;
         request.name = *fn_7100fed648(reinterpret_cast<UnkIdObject_lfd9aa0*>(def));
         request.field_0x4 = e != 0 ? e : part.field_0x48;
         request.field_0x10 = b >= 0.0f ? b : part.field_0x30;
@@ -146,7 +144,7 @@ bool fn_7100fd95c4(f32 a, f32 b, void* music, UnkMusicDef_fd95c4* def, u32 chann
         }
         fn_7100fd5d7c(reinterpret_cast<UnkMusicSlots_b0019*>(self), part.slot,
                       reinterpret_cast<const u64*>(&request.name));
-        fn_7100fd54c4(self, part.slot, &request, mode->kind);
+        fn_7100fd54c4(self, part.slot, reinterpret_cast<const UnkMusicRequest_l08cdc0*>(&request), mode->kind);
         played = true;
     }
     return played;

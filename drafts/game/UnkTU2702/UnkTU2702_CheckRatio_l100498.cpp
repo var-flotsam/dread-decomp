@@ -1,6 +1,6 @@
 // Unit 2702 (hint CAIComponent): when a ratio on the component leaves 0..1, runs the component's
-// slot 0x668 unless the owner's frozen component says otherwise or (unless forced) the owner's
-// target has no active component. Names and layouts are placeholders.
+// slot 0x668 unless the owner is frozen or (unless forced) the owner's target has no active
+// component. Names and layouts are placeholders.
 #include "game/CFrozenComponent.h"
 #include "types.h"
 
@@ -41,14 +41,15 @@ static inline bool TargetActive(UnkSelf_l100498* self) {
 
 void fn_7101100498(UnkSelf_l100498* self, bool forced) {
     f32 ratio = self->ratio;
-    if (!(ratio <= 1.0f) || ratio < 0.0f) {
-        void* frozen = self->owner->field_0x2c8;
-        bool ok;
-        if (frozen && fn_71007f9f20(frozen))
-            ok = false;
-        else
-            ok = forced || TargetActive(self);
-        if (ok)
-            self->vf_0x668();
+    if (ratio <= 1.0f && ratio >= 0.0f)
+        return;
+    void* frost = self->owner->field_0x2c8;
+    bool frozen = frost && fn_71007f9f20(frost);
+    if (frozen || forced) {
+        if (frozen)
+            return;
+    } else if (!TargetActive(self)) {
+        return;
     }
+    self->vf_0x668();
 }

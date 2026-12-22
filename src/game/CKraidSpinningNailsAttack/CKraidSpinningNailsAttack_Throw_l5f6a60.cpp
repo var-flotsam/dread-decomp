@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CKraidAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
@@ -91,7 +92,6 @@ void fn_7100ac397c(UnkProjectileMovement3_b46a3* self, UnkWeakTarget* target);
 void fn_7100ac64cc(UnkProjectileMovement* self);
 
 struct UnkKraidAI_l5f7058;
-base::math::Vector3 fn_71005fd8c0(UnkKraidAI_l5f7058* kraid);
 
 struct UnkKraidNailsAttack_l5f6a60 {
     u8 pad_0x0[0x8];

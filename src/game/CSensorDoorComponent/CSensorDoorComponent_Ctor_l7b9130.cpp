@@ -3,12 +3,11 @@
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
 #include "game/CComponent.h"
+#include "game/CSensorDoorComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-extern char g_unk_7101a70a88[];
-extern char g_unk_7101a70cb0[];
 extern void* g_unk_7101a70c00[];
 extern const CVector2D g_unk_7101647778;
 

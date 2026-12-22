@@ -25,8 +25,6 @@ struct UnkContactBuffer {
 extern const u64 g_unk_710164b0d8;
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_7172731720;
 
-bool fn_71008d4e14(UnkDoorLife_b44a2* self);
-
 struct UnkSenseShape_l8d9f54 {
     virtual void vf_0x0();
     u8 pad_0x8[0x40 - 0x8];

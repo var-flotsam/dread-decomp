@@ -79,8 +79,6 @@ struct UnkRumbleParams {
     u16 field_0x40;
 };
 
-void fn_7100072484(char* p0, char* p1);
-
 // A rumble the component started (0x68 bytes): its handle, what it was played from, the name and flags.
 struct UnkRumbleRecord_l9da8f4 {
     UnkHandle handle;
@@ -101,7 +99,6 @@ struct UnkRumbleRecords_l9da8f4 : base::global::CRntVector<UnkRumbleRecord_l9da8
 };
 
 struct UnkRumbleRecords;
-void fn_71009dbdb8(UnkRumbleRecords* self, u32 count);  // resizes
 
 struct UnkRumbleOwner_l9da8f4 {
     u8 pad_0x0[0x44];

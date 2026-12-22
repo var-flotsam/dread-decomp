@@ -24,7 +24,6 @@
 struct UnkMeleeHit_ovb0041;
 struct UnkGrappleMoveState_B71a6;
 void fn_7100931d54(void* self, const UnkMeleeHit_ovb0041* hit);
-bool fn_71009ad430(UnkGrappleMoveState_B71a6* state);
 
 // The two melee-fail actions of the id table.
 struct UnkIdTable_l92fff4 {

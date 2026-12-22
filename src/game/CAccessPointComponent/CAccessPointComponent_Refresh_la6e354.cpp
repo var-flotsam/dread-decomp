@@ -11,15 +11,13 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkTU1645.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-extern UnkPropertyEx<> g_unk_71727592f8;
-extern UnkProperty g_unk_717274ec10;
 
 struct UnkNamedIds;
 struct UnkDoorLife_b48;

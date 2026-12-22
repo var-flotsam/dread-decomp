@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CKraidAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkXformNode.h"
@@ -25,8 +26,6 @@ struct UnkKraidAI_l5f7058 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1140 - 0x8];
     u32 phase;  // 0x1140
 };
-
-base::math::Vector3 fn_71005fd8c0(UnkKraidAI_l5f7058* kraid);
 
 // The nail entry taken last: its track kind (1 to 4) and side.
 struct UnkKraidNailEntry_l5f7058 {

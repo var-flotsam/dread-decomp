@@ -9,7 +9,6 @@
 #include "game/UnkUserId_b0235.h"
 #include "types.h"
 
-u64 fn_7100fc3510();
 void fn_7101047988(CBlackboard* self, base::global::CRntFile* file);
 
 struct UnkSaveState_lfc6d38 {

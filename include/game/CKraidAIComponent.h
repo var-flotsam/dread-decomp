@@ -5,8 +5,10 @@
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
 #include "base/global/CStrId.h"
+#include "base/math/Vector3.h"
 #include "types.h"
 
+struct UnkKraidAI_l5f7058;
 struct UnkKraidAI_ovb0118;
 
 bool fn_71005ff8c0(base::reflection::ReflectedObject* ai);
@@ -18,3 +20,4 @@ struct UnkFlagListKey;
 }  // namespace unk_flag_list
 extern unk_flag_list::UnkFlagListKey g_unk_71726f37a0 __attribute__((visibility("hidden")));
 extern void* g_unk_7101a54408[];  // the component's vtable
+base::math::Vector3 fn_71005fd8c0(UnkKraidAI_l5f7058* kraid);

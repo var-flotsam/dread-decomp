@@ -2,6 +2,8 @@
 // additions, and plays a random event when its timer runs out. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
+#include "game/CActorComponent.h"
+#include "game/CTimelineComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU2523.h"
@@ -9,14 +11,10 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-struct UnkBaseComponent;
-void fn_710024fb28(UnkBaseComponent*);  // the actor component base step
-
 struct UnkTimelinePlayer_ovb0089;
 void fn_7100a2b564(UnkTimelinePlayer_ovb0089* self);
 
 struct UnkTimelineRandom_ovb0089;
-void fn_7100a2b9a8(UnkTimelineRandom_ovb0089* self, const u32* value);
 
 void fn_7100a2b3bc(UnkTimelineComponent* self, f32 dt);
 

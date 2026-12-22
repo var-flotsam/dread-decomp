@@ -1,13 +1,15 @@
 // Unit 2510: registers an actor with the tracker. It keeps a weak reference to the actor, links the
 // actor back to the tracker and either refreshes the tracker or keeps a second weak reference, or
 // hands the actor to the tracker's records. Names and layouts are placeholders.
+#include "game/CCollisionComponent.h"
+#include "game/UnkTU2178.h"
 #include "game/UnkTU2510.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 template <class Tag>
 struct UnkSlotArray {
-    WeakHandle** data;
+    UnkRefPtr* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -17,12 +19,15 @@ struct UnkSlotArray {
 };
 struct UnkTag_71007ed25c;
 struct UnkTag_7100864cec;
+struct UnkRefPtr;
 void fn_71007ed25c(UnkSlotArray<UnkTag_71007ed25c>* self, u32 capacity);
-void fn_7100864cec(UnkSlotArray<UnkTag_7100864cec>* self, u32 capacity);
+
+// fn_7100864cec reserves the CRntVector of handles that linked_actors is laid out as.
+static inline void ReserveLinked(UnkSlotArray<UnkTag_7100864cec>* self, u32 capacity) {
+    fn_7100864cec(reinterpret_cast<base::global::CRntVector<WeakHandle*>*>(self), capacity);
+}
 
 struct UnkHandleList_c782d0;
-void fn_7100c782d0(void* self, UnkWeakTarget* target);
-bool fn_7100c77e78(UnkHandleList_c782d0* self, UnkWeakTarget* target);
 
 struct UnkActor_ld59994 : UnkWeakTarget {
     virtual void vf_0x30();
@@ -113,7 +118,7 @@ static inline void Append(UnkSlotArray<Tag>* self, const UnkHeldRef_ld59994& val
         for (;;) {
         }
     Reserve(self, c);
-    WeakHandle** slot = &self->data[self->count];
+    WeakHandle** slot = reinterpret_cast<WeakHandle**>(self->data) + self->count;
     *slot = nullptr;
     AssignRef(slot, value.handle);
     ++self->count;
@@ -135,7 +140,7 @@ void fn_7100d59994(UnkTracker_71008618cc* self, base::reflection::ReflectedObjec
                 return;
             }
         }
-        Append<UnkTag_7100864cec, fn_7100864cec>(&self->linked_actors, UnkHeldRef_ld59994(GetWeakHandle(actor)));
+        Append<UnkTag_7100864cec, ReserveLinked>(&self->linked_actors, UnkHeldRef_ld59994(GetWeakHandle(actor)));
     } else {
         actor->Link(self, 0);
         for (UnkTrackedGroup_ld59994& group : self->groups) {

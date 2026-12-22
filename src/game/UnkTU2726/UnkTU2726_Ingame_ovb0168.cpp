@@ -23,6 +23,7 @@
 #include "game/CActorComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
+#include "game/CCameraComponent.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkCallback_kr.h"
@@ -182,13 +183,11 @@ extern "C" void __cxa_guard_release(u64* guard);
 bool fn_71008723f4(void* object, const CStrId* id);
 // Returns a flag: the caller tests it as a bool (the lifted scaffolding gives it a u32 result).
 bool fn_7100dcc0c8(char* p0, u32 p1);
-void fn_7100df5e50(UnkGameManager* manager, const char* name);
 void fn_7100df6c48(UnkGameManager* manager);
 void fn_7100df6c6c(UnkGameManager* self);
 void fn_7100defe10(UnkGameManager* self);
 void fn_7100ecb00c(UnkResourceGroup* self);
 void fn_71010e21f0(char* p0);
-void fn_71010e51e4(UnkCamComp7_ovb5* self);
 void fn_7101187644(char* self);
 void fn_7101187c30();
 void fn_710118aabc(UnkIngameMenu_ovb0168* self);
@@ -201,7 +200,6 @@ char* fn_710118fd2c(char* p0);
 void fn_7101198654(void* manager);
 bool fn_7101198674(void* manager);
 void fn_71011a5648(UnkObj_71011a50cc* self);
-void fn_71011eec50(UnkGuiDisplayObject* label, f32 scale);
 
 // The unit's own statics (the last ids its initialiser fn_710118fe30 builds, in its order): the prompts' text ids,
 // the game over pictures by language, the two labels and the two render items. The compiler merges them into one

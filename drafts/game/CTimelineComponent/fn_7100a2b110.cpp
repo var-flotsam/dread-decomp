@@ -5,6 +5,7 @@
 // it, else the all-flags mask. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
+#include "game/CTimelineComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineCalls.h"
@@ -18,7 +19,6 @@ struct UnkTimelinePlayer_ovb0089;
 void fn_7100a2b564(UnkTimelinePlayer_ovb0089* self);
 
 struct UnkTimelineRandom_ovb0089;
-void fn_7100a2b9a8(UnkTimelineRandom_ovb0089* self, const u32* value);
 
 struct UnkUnit1134Upd_b68a4;
 void fn_710070d970(UnkUnit1134Upd_b68a4* self, f32 dt);

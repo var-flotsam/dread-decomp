@@ -6,6 +6,7 @@
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
+#include "game/CSamusFloorSlideMovementState/CParams.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -113,7 +114,6 @@ struct UnkGroundState_l99;
 struct UnkGroundEvent_l99d420;
 struct UnkSlideState_ovb0004;
 bool fn_710099d420(UnkGroundState_l99* self, const UnkGroundEvent_l99d420* event);
-void fn_7100994db8(UnkSlideState_ovb0004* self, bool flag);
 
 void fn_710099506c(UnkSlideState_l99506c* self, const UnkSlideEvent_l99506c* event) {
     if (!event->obj)

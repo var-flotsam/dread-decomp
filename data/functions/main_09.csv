@@ -1572,7 +1572,7 @@ address,size,name,name_source,subsystem,status
 0x7100946d58,600,fn_7100946d58,unknown,game?,U
 0x7100946fb0,744,fn_7100946fb0,unknown,game?,O
 0x7100947298,52,fn_7100947298,unknown,game?,O
-0x71009472cc,740,fn_71009472cc,unknown,game?,O
+0x71009472cc,740,fn_71009472cc,unknown,game?,U
 0x71009475b0,464,fn_71009475b0,unknown,game?,O
 0x7100947780,804,fn_7100947780,unknown,game?,U
 0x7100947aa4,800,fn_7100947aa4,unknown,game?,U
@@ -3999,7 +3999,7 @@ address,size,name,name_source,subsystem,status
 0x71009d0e28,1724,fn_71009d0e28,unknown,game/components?,U
 0x71009d14e4,428,fn_71009d14e4,unknown,game/components?,O
 0x71009d1690,52,fn_71009d1690,unknown,game/components?,O
-0x71009d16c4,1220,fn_71009d16c4,unknown,game/components?,O
+0x71009d16c4,1220,fn_71009d16c4,unknown,game/components?,U
 0x71009d1b88,4,fn_71009d1b88,unknown,game/components?,O
 0x71009d1b8c,2508,fn_71009d1b8c,unknown,game/components?,O
 0x71009d2558,1672,fn_71009d2558,unknown,game/components?,U
@@ -4105,7 +4105,7 @@ address,size,name,name_source,subsystem,status
 0x71009d65c0,120,fn_71009d65c0,unknown,game?,O
 0x71009d6638,1780,fn_71009d6638,unknown,game?,U
 0x71009d6d2c,2720,fn_71009d6d2c,unknown,game?,U
-0x71009d77cc,388,fn_71009d77cc,unknown,game?,U
+0x71009d77cc,388,fn_71009d77cc,unknown,game?,m
 0x71009d7950,4,fn_71009d7950,unknown,game?,O
 0x71009d7954,28,CRailCameraCtrl::refl_GetDynamicClass,reflection,game,O
 0x71009d7970,8,CRailCameraCtrl::refl_Equals,reflection,game,O

@@ -1,6 +1,7 @@
 // CCharacterMovement unit: contact handler. Runs the contact query, then removes from the
 // velocity (at +0x2c) its component into the contact normal (at +0x20). Names and layouts are placeholders.
 #include "base/math/CVectorOps.h"
+#include "game/CCharacterMovement.h"
 #include "types.h"
 
 struct UnkContact_l9778e8 {
@@ -12,8 +13,6 @@ struct UnkMoveState_l9778e8 {
     u8 pad_0x0[0x2c];
     base::math::CVector3D velocity;
 };
-
-void fn_710097762c(UnkContact_l9778e8* contact, void* b, void* a, void* d, UnkMoveState_l9778e8* state, void* extra);
 
 u32 fn_7100977864(UnkContact_l9778e8* contact, void* a, void* b, void* c, void* d, UnkMoveState_l9778e8* state,
                   void* extra) {

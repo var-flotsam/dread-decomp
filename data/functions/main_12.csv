@@ -583,7 +583,7 @@ address,size,name,name_source,subsystem,status
 0x7101211d30,280,fn_7101211d30,unknown,unknown,U
 0x7101211e48,384,fn_7101211e48,unknown,unknown,O
 0x7101211fc8,356,fn_7101211fc8,unknown,unknown,O
-0x710121212c,288,fn_710121212c,unknown,unknown,U
+0x710121212c,288,fn_710121212c,unknown,unknown,m
 0x710121224c,652,fn_710121224c,unknown,unknown,U
 0x71012124d8,516,fn_71012124d8,unknown,unknown,O
 0x71012126dc,192,fn_71012126dc,unknown,unknown,O

@@ -21,7 +21,7 @@ namespace base::snd { struct SoundHandle; }
 struct UnkSoundMgr;
 struct UnkSoundRequest_b50;
 struct UnkSoundSystemPlayView_ovb0074;
-void fn_710010808c(UnkSoundMgr* self, UnkPathNode_CEntity_2* node);  // Takes a path.
+bool fn_710010808c(UnkSoundMgr* self, UnkPathNode_CEntity_2* node);  // Takes a path; true when it did.
 void fn_7100108094(UnkSoundMgr* self, UnkPathNode_CEntity_2* node);  // Releases a path.
 void fn_710010806c(UnkSoundMgr* self, f32 amount);
 base::snd::SoundHandle fn_71001080b0(UnkSoundMgr* mgr, const UnkSoundRequest_b50* request);

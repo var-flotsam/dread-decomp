@@ -13,6 +13,7 @@ inline namespace __1 {
 #include <functional>
 #include <memory>
 
+#include "base/UnkSharedFn.h"
 #include "base/core/CAsset.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -26,17 +27,6 @@ void fn_7100068e08(UnkEventDispatchA1* self);
 
 struct UnkBlendTransformer_b66a1;
 void fn_7100003a40(UnkBlendTransformer_b66a1* self, const std::shared_ptr<void>& shared);
-
-struct UnkSharedFnPointee2;
-
-template <class T>
-struct UnkSharedFnPtr {
-    T* ptr;
-    void* ctrl;
-};
-
-void fn_7100008ea4(UnkSharedFnPtr<UnkSharedFnPointee2>* self,
-                   std::unique_ptr<UnkSharedFnPointee2, std::function<void(UnkSharedFnPointee2*)>>* r);
 
 void fn_710070da30(char* p0, char* p1);
 
@@ -59,11 +49,7 @@ struct UnkMadeShared_lc965a0 {
     std::__shared_weak_count* ctrl;
 
     explicit UnkMadeShared_lc965a0(UnkMadeUnique_lc965a0&& made) {
-        // The constructor is called with libc++'s unused nullptr_t argument.
-        using Construct = void (*)(UnkSharedFnPtr<UnkSharedFnPointee2>*, UnkMadeUnique_lc965a0*,
-                                   decltype(nullptr));
-        reinterpret_cast<Construct>(&fn_7100008ea4)(
-            reinterpret_cast<UnkSharedFnPtr<UnkSharedFnPointee2>*>(this), &made, nullptr);
+        fn_7100008ea4(reinterpret_cast<UnkSharedFnPtr<UnkSharedFnPointee2>*>(this), &made, nullptr);
     }
     ~UnkMadeShared_lc965a0() {
         if (ctrl)
