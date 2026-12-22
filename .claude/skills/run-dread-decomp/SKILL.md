@@ -3,7 +3,7 @@ name: run-dread-decomp
 description: Build, check and drive the dread-decomp matching toolchain. Use when asked to run, build or test dread-decomp, check for regressions, try/match a function, diff an object against the original, run objdiff, view Ghidra's decompilation, show progress, or screenshot objdiff.
 ---
 
-dread-decomp has no runnable game yet (the PC port is empty). What you run is the matching
+What you run here is the matching
 toolchain: compile `src/` with the project's Clang 9.0.1 and diff it against the user's dump.
 Drive it with `.claude/skills/run-dread-decomp/smoke.py`, which checks the setup, proves that the
 match loop catches a mismatch, runs the full regression check and reports progress. All paths
@@ -28,7 +28,7 @@ the commands that need them. The full from-scratch rebuild is in `docs/reference
 
 ## Run (agent path)
 
-Everything at once (about 40 s; exit 0 = PASS):
+Everything at once (run it in the background; exit 0 = PASS):
 
 ```bash
 .venv/Scripts/python .claude/skills/run-dread-decomp/smoke.py all
@@ -38,7 +38,7 @@ Everything at once (about 40 s; exit 0 = PASS):
 |---|---|
 | `env` | prerequisites (see above) |
 | `selftest` | `trymatch` on a known-matching source (expects `1/1 functions match`, exit 0) and on a copy with one store changed (expects `0/1`, exit 1) |
-| `check` | `tools/check.py`: builds all of `src/` (~36 s), fails on any `REGRESSION` line, prints the `O/m/M/W` totals |
+| `check` | `tools/check.py`: builds all of `src/`, fails on any `REGRESSION` line, prints the `O/m/M/W` totals |
 | `try FILE [-v] [-- flags]` | `tools/trymatch.py` on one source (in `src/` or a scratch file) |
 | `objdiff UNIT` | `objdiff-cli` one-shot diff of one unit; match % per function |
 | `progress` | `tools/progress.py --no-headline`: the count, done and `U` left (game code only, `L` excluded). `tools/progress.py` alone adds the headline, which needs check.py's cache and takes minutes when its memo is stale; `--status` adds the matching line and the table by status |
@@ -77,8 +77,7 @@ Generated sources: after changing `tools/refl_attrs.py`, `tools/gen_reflection.p
 reflection headers, regenerate and check again:
 
 ```bash
-.venv/Scripts/python tools/gen_reflection.py --version 2.1.0
-.venv/Scripts/python .claude/skills/run-dread-decomp/smoke.py check
+.venv/Scripts/python tools/verify.py --version 2.1.0 --regen gen_reflection
 ```
 
 Before committing `src/` changes, record the statuses (rewrites `data/functions/`):

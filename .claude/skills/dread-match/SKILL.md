@@ -13,11 +13,11 @@ Run Python as `.venv/Scripts/python` from the repository root (Git Bash; forward
 (`tools/verify.py`, `tools/check.py`: 8 to 13 minutes) go in the background; don't edit `src/` or `include/`
 while one runs.
 
-## Inputs (ask once if missing)
+## Inputs
 
 - What to match: a unit, a class, or a list of addresses. Any status-`U` function may be chosen, best first by
   similarity to matched code (owner, 2026-12-15); `python tools/hubs.py --version 2.1.0 --ready` lists those whose
-  callees are done. The boot path has no priority while the port is on hold.
+  callees are done.
 - The branch: `claude/<topic>-<YYYYMMDD>`, from `origin/main`.
 
 ## Hard rules (short form)
@@ -97,8 +97,7 @@ What the last `KIND` line says decides where the function goes.
      passed, no proof held) is tier 3 and does not count. The prover and tier-3 machinery is frozen (owner,
      2026-12-15): no new provers or rule rises.
 2. **Anything else, or no `proved`:** it does not count, and it is a draft, not a source of `src/` (owner,
-   2026-11-13). There is no exception for a function the port needs while the port is on hold (owner,
-   2026-11-17; `CLAUDE.md`, "Purpose and completion").
+   2026-11-13). There is no exception for a function the port needs.
    A draft:
    `python tools/drafts.py --version 2.1.0 add <file.cpp> <addr> --from <topic> --note "<what differs>" --remove`
    files it under `drafts/` with a graded row, where nothing builds it and the work is not lost.
@@ -118,8 +117,6 @@ When the work is ready to review (a class, a hub cluster, or any coherent set):
 git fetch origin main && git merge origin/main
 python tools/verify.py --version 2.1.0                    # generators, check --update, progress, policy, decl_check
 python tools/decl_check.py --conflicts --base origin/main # no new conflicting declaration (a copy is reported)
-python tools/name_check.py --version 2.1.0 --strict
-python tools/port_sweep.py --version 2.1.0 --jobs 8       # the sources still compile for x86-64
 python -m unittest discover -s tools/tests -t .           # when a tool changed
 ```
 
@@ -132,7 +129,7 @@ the statuses again; never merge them by hand. Then:
 - Commit with a message that says what changed. The pull request's "What this changes" is its record (what
   matched, what did not and why, anything reusable); leave `docs/JOURNAL.md` and `docs/HANDOFF.md` alone unless
   you are the session that merges.
-- `git push -u origin <branch>`, then open the pull request with the template's headings (there is no "Cost" line); give done before and after from `tools/progress.py` (done, the headline and `U` left;
+- `git push -u origin <branch>`, then open the pull request with the template's headings; give done before and after from `tools/progress.py` (done, the headline and `U` left;
   `--status` adds the matching line and the table by status).
 - **Who merges:** the coordinator of the work, by the `/dread-merge` procedure
   (`bash .claude/skills/dread-merge/merge.sh <n>`: `CLEAN` at the checked head, `--match-head-commit`), never

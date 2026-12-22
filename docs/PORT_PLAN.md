@@ -5,12 +5,11 @@ a few months**. This page says what a running build needs, which of two routes c
 that time, what each milestone is gated on, and which decisions are the owner's. Current numbers
 are in `docs/HANDOFF.md`; the day-to-day rules are in `CLAUDE.md`.
 
-**Status, 2026-12-15.** Port work was on hold from 2026-11-17 until 95% of the code matched (from
+**Status, 2026-12-21.** Port work was on hold from 2026-11-17 until 95% of the code matched (from
 2026-11-19: matched, verified equivalent and functional together at 95%, matched and verified equivalent at 85%).
-The owner lifted that hold on 2026-12-15 (the friction audit's decision 1): port work resumes once all the
-audit's fix packages have landed, at most one port session at a time, using 10 to 15% of the weekly
-allowance, and decompilation keeps priority until it nears a dead end (`docs/reference.md`, "Decisions
-made"). The port sweep (`tools/port_sweep.py`) runs in a pull request's `compile` job whenever it changes a
+The owner replaced those gates on 2026-12-15 and 2026-12-21: port work resumes when the owner says so,
+at most one port session at a time, using 10 to 15% of the weekly allowance, and decompilation keeps
+priority until it nears a dead end (`docs/reference.md`, "Decisions made"). The port sweep (`tools/port_sweep.py`) runs in a pull request's `compile` job whenever it changes a
 compile input (#1277). The boot run is by hand: `boot-nightly.yml` was deleted on 2026-12-15 (#1268). The
 sections below are the plan as written from 2026-10-24; "What this changes for the streams" is superseded where
 it says so.

@@ -264,8 +264,9 @@ The owner's decisions of 2026-12-15 on the friction audit, as they bear on how t
 re-judge, 7 the freeze, 8 the keyed family reads), and decision 9 accepts 2.9 to 2.14; the numbers below are the
 audit's.
 
-- **Matching first** (2.3). A matching batch runs whenever the coordinator is free, and each is pushed as soon as
-  its `finish` passes, waiting on no other pull request. Tool work is frozen, except fixes for a failure of the
+- **Matching first** (2.3). Batches overlap: the next one's workers start when the last one's queue runs dry,
+  and each is pushed as soon as its `finish` passes, waiting on no other pull request. Making generated and lifted
+  code readable runs beside them (owner, 2026-12-21). Other tool work is frozen, except fixes for a failure of the
   kinds the audit calls L (game data or excerpts getting in), C (wrong bytes counting, or a match lost) or D (shared
   state lost or corrupted), fixes that unblock landing, and tool work that could yield new matches. A new gate starts
   on `main` and nightly ("Gate admission", above), with no review round.
@@ -274,8 +275,8 @@ audit's.
   dollars-per-KB stop line or a cap on Opus sessions; a per-pool stop (tokens per matched KB) stops only the worst
   pool, and larger functions open one similarity slice at a time, each with its own stop. The model choices stand:
   an Opus coordinator, no Fable. Landing and `finish` jobs run on Sonnet.
-- **The port** (2.1). The hold lifts once every fix package of the audit has landed: then at most one port session
-  at a time, on 10-15% of the weekly allowance, with port fixes only in `port/` or `build/`. Matching keeps priority.
+- **The port** (2.1). It waits until the owner starts it: then at most one port session at a time, on 10-15% of the
+  weekly allowance, with port fixes only in `port/` or `build/`. Matching keeps priority.
 - **Reviews.** One independent review round (`.claude/agents/adversarial-reviewer.md`), only for a change to
   `tools/check.py` and its comparers, the relocation and statics verification, the provers, the counting code
   (`tools/progress.py` and what its figures read), `tools/table_merge.py`, `tools/policy_check.py` or the git hooks
@@ -288,13 +289,14 @@ audit's.
   ceiling classes, and a review, before it merges, of every pull request that touches `.claude/settings.json` or
   `tools/hooks/` (the main checkout's settings take effect as soon as it is fast-forwarded).
 - **Steer by done** (2.10): matching, plus the minors proved equivalent. The default report is three figures
-  (`tools/progress.py`): done, the headline (matching and clean in form) and U left. Readability is read at
-  milestones, not as a gate on progress.
-- **State between sessions** is one file under the main checkout's `build/`, overwritten each time; there are no
-  handover notes.
+  (`tools/progress.py`): done, the headline (matching and clean in form) and U left. Readability is work
+  of its own beside matching, never a gate on it.
+- **State between sessions** is `build/coordinator-state.md` in the main checkout, kept current as work changes
+  (`CLAUDE.md`, "State and handoffs"); there are no other handover notes.
 - **Jobs for a cloud session** go through comments on an issue, not through the owner relaying messages.
-- **"Next" and "Needs the owner"** go to one pinned issue, and stay in `docs/HANDOFF.md` until it is open
-  ("Merging a pull request", above). Briefs name the job and its inputs and carry no process rules: those live in
+- **"Next" and "Needs the owner"** are kept in that state file; their public copy goes to one pinned issue, and
+  stays in `docs/HANDOFF.md` until it is open ("Merging a pull request", above). Briefs name the job and its
+  inputs and carry no process rules: those live in
   the skills, the kit's documents and this page.
 
 ## Claude Code automations

@@ -16,9 +16,7 @@ this document only. In a command, type the path itself, never a `PY=` variable.
 
 ## Commands that never wait for approval
 
-There is no command guard any more: the owner deleted `tools/hooks/bash_guard.py`, its older reader and the
-home-path edit hook on 2026-12-15 (#1270), and `tools/hooks/` holds only the git hooks `pre-commit` and
-`pre-push`. A command now meets `.claude/settings.json` (a user-level or `.claude/settings.local.json` rule
+A command meets `.claude/settings.json` (a user-level or `.claude/settings.local.json` rule
 overrides it) and the session's permission mode. In a mode that asks, a command no rule allows waits for the
 owner, and an unattended session stops there.
 
@@ -140,7 +138,7 @@ fix what fails. What CI runs, by job:
 - Write the body to a new file under `build/<job>/` (Write tool; `build/` is gitignored) with the template's
   headings (`.github/pull_request_template.md`). "What this changes" is the pull request's record: what matched,
   what did not and why, anything reusable (nothing copies it into a tracked file; `docs/JOURNAL.md` is frozen
-  history). The template has no "Cost" heading any more: leave it out. Then `gh pr create --base main --title "<what changed>" --body-file build/<job>/pr.md`.
+  history). Then `gh pr create --base main --title "<what changed>" --body-file build/<job>/pr.md`.
 - Leave `docs/JOURNAL.md`, `docs/HANDOFF.md` and `data/tu_status.csv` alone: the merging session updates them.
 - Never merge (the coordinator does), never force-push, never `--no-verify`, never `--admin`. If a hook or a
   check refuses, fix what it reports or stop and say so.
