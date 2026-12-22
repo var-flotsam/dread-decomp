@@ -68,10 +68,10 @@ void fn_7100b7bea4(UnkSlotOptions_lb7bea4* self, UnkGuiEvent_b49* event) {
     fn_71011d99e4(self, event);
     if (event->kind != 2)
         return;
-    UnkGuiDisplayObject* content = As<fn_71011d7b84>(fn_71011d94d4(self, CStrId("Content", true)));
+    UnkGuiDisplayObject* content = As<fn_71011d7b84>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self), CStrId("Content", true)));
     if (!content)
         return;
-    if (UnkGuiDisplayObject* title = As<fn_71011e8dfc>(fn_71011d94d4(content, CStrId("FileSelect", true)))) {
+    if (UnkGuiDisplayObject* title = As<fn_71011e8dfc>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(content), CStrId("FileSelect", true)))) {
         CRntString text("#GUI_FILESELECT_OPTIONS_TITLE_FILE_");
         fn_710007f634(&text, self->slot + 1);
         fn_71011ec424(title, text);
@@ -82,11 +82,11 @@ void fn_7100b7bea4(UnkSlotOptions_lb7bea4* self, UnkGuiEvent_b49* event) {
         first.ReleaseAndTake(CStrId("SecondSlotButton", true));
         second.ReleaseAndTake(CStrId("FirstSlotButton", true));
     }
-    UnkGuiDisplayObject* list = As<fn_71011fe904>(fn_71011d94d4(content, CStrId("ListComposition", true)));
+    UnkGuiDisplayObject* list = As<fn_71011fe904>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(content), CStrId("ListComposition", true)));
     if (!list)
         return;
     // The two copy buttons, labelled with the slots one and two after the selected one.
-    if (UnkGuiDisplayObject* object = As<fn_7100afadc8>(fn_71011d94d4(list, first))) {
+    if (UnkGuiDisplayObject* object = As<fn_7100afadc8>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(list), first))) {
         UnkSlotButton_lb7bea4* button = static_cast<UnkSlotButton_lb7bea4*>(object);
         s32 slot = (self->slot + 1) % 3;
         CRntString text("#GUI_FILESELECT_OPTIONS_LABEL_COPY_");
@@ -95,7 +95,7 @@ void fn_7100b7bea4(UnkSlotOptions_lb7bea4* self, UnkGuiEvent_b49* event) {
         button->SetSlots(self->slot, slot);
         fn_71011ec424(fn_71011c08dc(reinterpret_cast<UnkMissionLogButton_ovb0079*>(button)), text);
     }
-    if (UnkGuiDisplayObject* object = As<fn_7100afadc8>(fn_71011d94d4(list, second))) {
+    if (UnkGuiDisplayObject* object = As<fn_7100afadc8>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(list), second))) {
         UnkSlotButton_lb7bea4* button = static_cast<UnkSlotButton_lb7bea4*>(object);
         s32 slot = (self->slot + 2) % 3;
         CRntString text("#GUI_FILESELECT_OPTIONS_LABEL_COPY_");
@@ -104,7 +104,7 @@ void fn_7100b7bea4(UnkSlotOptions_lb7bea4* self, UnkGuiEvent_b49* event) {
         button->SetSlots(self->slot, slot);
         fn_71011ec424(fn_71011c08dc(reinterpret_cast<UnkMissionLogButton_ovb0079*>(button)), text);
     }
-    if (UnkGuiDisplayObject* object = As<fn_7100b00714>(fn_71011d94d4(list, CStrId("DeleteSlotButton", true)))) {
+    if (UnkGuiDisplayObject* object = As<fn_7100b00714>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(list), CStrId("DeleteSlotButton", true)))) {
         UnkSlotButton_lb7bea4* button = static_cast<UnkSlotButton_lb7bea4*>(object);
         button->source = self->slot;
         UnkGuiDisplayObject* label = fn_71011c08dc(reinterpret_cast<UnkMissionLogButton_ovb0079*>(button));
