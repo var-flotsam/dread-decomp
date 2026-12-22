@@ -171,7 +171,7 @@ address,size,name,name_source,subsystem,status
 0x71001082a8,444,CSoundSystem_SetGroupsMuted,inferred,engine/base?,O
 0x7100108464,444,fn_7100108464,unknown,engine/base?,O
 0x7100108620,392,CSoundSystem_PlayOrRestartSound,inferred,engine/base?,O
-0x71001087a8,300,fn_71001087a8,unknown,engine/base?,U
+0x71001087a8,300,fn_71001087a8,unknown,engine/base?,O
 0x71001088d4,416,fn_71001088d4,unknown,engine/base?,O
 0x7100108a74,8,fn_7100108a74,unknown,engine/base?,O
 0x7100108a7c,8,fn_7100108a7c,unknown,engine/base?,O
@@ -2459,8 +2459,8 @@ address,size,name,name_source,subsystem,status
 0x710015dd00,180,fn_710015dd00,unknown,unknown,O
 0x710015ddc0,380,FindUniformLocationByName,inferred,msapi?,O
 0x710015df40,224,fn_710015df40,unknown,msapi?,O
-0x710015e020,228,fn_710015e020,unknown,unknown,U
-0x710015e110,212,fn_710015e110,unknown,msapi?,U
+0x710015e020,228,fn_710015e020,unknown,unknown,O
+0x710015e110,212,fn_710015e110,unknown,msapi?,O
 0x710015e1f0,212,fn_710015e1f0,unknown,msapi?,O
 0x710015e2d0,232,fn_710015e2d0,unknown,unknown,O
 0x710015e3c0,4,fn_710015e3c0,unknown,unknown,O
@@ -3817,7 +3817,7 @@ address,size,name,name_source,subsystem,status
 0x71001bdd50,152,fn_71001bdd50,unknown,unknown,O
 0x71001bdde8,44,fn_71001bdde8,unknown,game/components?,O
 0x71001bde20,140,fn_71001bde20,unknown,unknown,O
-0x71001bdeac,372,fn_71001bdeac,unknown,unknown,U
+0x71001bdeac,372,fn_71001bdeac,unknown,unknown,O
 0x71001be020,88,fn_71001be020,unknown,unknown,O
 0x71001be078,340,fn_71001be078,unknown,engine?,O
 0x71001be1cc,604,fn_71001be1cc,unknown,engine?,O
@@ -4107,7 +4107,7 @@ address,size,name,name_source,subsystem,status
 0x71001d8880,196,fn_71001d8880,unknown,unknown,O
 0x71001d8944,1236,fn_71001d8944,unknown,unknown,U
 0x71001d8e18,736,fn_71001d8e18,unknown,unknown,m
-0x71001d90f8,540,fn_71001d90f8,unknown,unknown,U
+0x71001d90f8,540,fn_71001d90f8,unknown,unknown,O
 0x71001d9314,8,fn_71001d9314,unknown,unknown,O
 0x71001d931c,4,fn_71001d931c,unknown,unknown,O
 0x71001d9320,4,fn_71001d9320,unknown,unknown,O

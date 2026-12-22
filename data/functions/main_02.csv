@@ -868,7 +868,7 @@ address,size,name,name_source,subsystem,status
 0x710021c8dc,252,fn_710021c8dc,unknown,media?,O
 0x710021c9d8,224,fn_710021c9d8,unknown,media?,O
 0x710021cab8,484,fn_710021cab8,unknown,media?,O
-0x710021cc9c,228,fn_710021cc9c,unknown,media?,U
+0x710021cc9c,228,fn_710021cc9c,unknown,media?,O
 0x710021cd80,408,fn_710021cd80,unknown,media?,O
 0x710021cf18,720,fn_710021cf18,unknown,media?,m
 0x710021d1e8,4,fn_710021d1e8,unknown,media?,O
@@ -2272,7 +2272,7 @@ address,size,name,name_source,subsystem,status
 0x710024be10,3216,fn_710024be10,unknown,unknown,O
 0x710024caa0,404,fn_710024caa0,unknown,engine/reflection?,O
 0x710024cc40,5800,InitActorCollectionTypeStatics,inferred,engine/reflection?,O
-0x710024e2e8,220,fn_710024e2e8,unknown,game/components?,U
+0x710024e2e8,220,fn_710024e2e8,unknown,game/components?,O
 0x710024e3c4,4,CActorComponent::refl_AddAttributes,reflection,game/components,O
 0x710024e3c8,244,CActorComponent::refl_GetClass,reflection,game/components,O
 0x710024e4bc,4,CActorComponent::refl_AddFields,reflection,game/components,O
@@ -2309,7 +2309,7 @@ address,size,name,name_source,subsystem,status
 0x710024fbc8,64,fn_710024fbc8,unknown,unknown,O
 0x710024fc08,4,fn_710024fc08,unknown,game/components?,O
 0x710024fc0c,4,fn_710024fc0c,unknown,game/components?,O
-0x710024fc10,1288,fn_710024fc10,unknown,unknown,U
+0x710024fc10,1288,fn_710024fc10,unknown,unknown,O
 0x7100250118,28,CActorComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100250134,8,fn_7100250134,unknown,unknown,O
 0x710025013c,12,fn_710025013c,unknown,unknown,O

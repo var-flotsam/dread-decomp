@@ -1080,7 +1080,7 @@ address,size,name,name_source,subsystem,status
 0x7100739bdc,136,CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset,inferred,game/components?,O
 0x7100739c64,488,fn_7100739c64,unknown,game/components?,O
 0x7100739e4c,196,fn_7100739e4c,unknown,game/components?,O
-0x7100739f10,468,fn_7100739f10,unknown,game/components?,U
+0x7100739f10,468,fn_7100739f10,unknown,game/components?,O
 0x710073a0e4,460,fn_710073a0e4,unknown,game/components?,U
 0x710073a2b0,10112,fn_710073a2b0,unknown,game/components?,U
 0x710073ca30,436,fn_710073ca30,unknown,game/components?,O
@@ -3693,7 +3693,7 @@ address,size,name,name_source,subsystem,status
 0x71007b9104,8,CSensorDoorComponent::refl_Equals,reflection,game/components,O
 0x71007b910c,8,CSensorDoorComponent::refl_Hash,reflection,game/components,O
 0x71007b9114,28,CSensorDoorComponent::refl_TypeOf,reflection,game/components,O
-0x71007b9130,212,CSensorDoorComponent::refl_Construct,reflection,game/components,U
+0x71007b9130,212,CSensorDoorComponent::refl_Construct,reflection,game/components,O
 0x71007b9204,4,CSensorDoorComponent::refl_CopyConstruct,reflection,game/components,O
 0x71007b9208,4,CSensorDoorComponent::refl_MoveConstruct,reflection,game/components,O
 0x71007b920c,12,CSensorDoorComponent::refl_Destroy,reflection,game/components,O
@@ -4850,7 +4850,7 @@ address,size,name,name_source,subsystem,status
 0x71007e47d4,336,fn_71007e47d4,unknown,game/components?,O
 0x71007e4924,220,fn_71007e4924,unknown,game/components?,O
 0x71007e4a00,664,fn_71007e4a00,unknown,game/components?,O
-0x71007e4c98,348,fn_71007e4c98,unknown,game/components?,U
+0x71007e4c98,348,fn_71007e4c98,unknown,game/components?,O
 0x71007e4df4,440,fn_71007e4df4,unknown,game/components?,m
 0x71007e4fac,28,CEventScenarioComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71007e4fc8,132,fn_71007e4fc8,unknown,unknown,O
@@ -5003,7 +5003,7 @@ address,size,name,name_source,subsystem,status
 0x71007ea250,220,fn_71007ea250,unknown,game/components?,O
 0x71007ea32c,220,fn_71007ea32c,unknown,game/components?,O
 0x71007ea408,348,fn_71007ea408,unknown,game/components?,O
-0x71007ea564,1108,fn_71007ea564,unknown,game/components?,U
+0x71007ea564,1108,fn_71007ea564,unknown,game/components?,O
 0x71007ea9b8,28,fn_71007ea9b8,unknown,game/components?,O
 0x71007ea9d4,108,fn_71007ea9d4,unknown,game/components?,O
 0x71007eaa40,3688,fn_71007eaa40,unknown,game/components?,U

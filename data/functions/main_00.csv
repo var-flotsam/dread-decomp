@@ -618,7 +618,7 @@ address,size,name,name_source,subsystem,status
 0x7100014ef0,100,fn_7100014ef0,unknown,engine/base?,O
 0x7100014f54,320,fn_7100014f54,unknown,engine/base?,U
 0x7100015094,144,fn_7100015094,unknown,engine/base?,O
-0x7100015124,300,fn_7100015124,unknown,engine/base?,U
+0x7100015124,300,fn_7100015124,unknown,engine/base?,O
 0x7100015250,104,fn_7100015250,unknown,engine/base?,O
 0x71000152b8,140,fn_71000152b8,unknown,engine/base?,O
 0x7100015344,44,fn_7100015344,unknown,engine/base?,O
@@ -2540,7 +2540,7 @@ address,size,name,name_source,subsystem,status
 0x7100096f30,152,fn_7100096f30,unknown,engine/reflection?,O
 0x7100096fc8,648,fn_7100096fc8,unknown,engine/reflection?,m
 0x7100097250,296,fn_7100097250,unknown,engine/reflection?,O
-0x7100097378,472,fn_7100097378,unknown,engine/reflection?,U
+0x7100097378,472,fn_7100097378,unknown,engine/reflection?,O
 0x7100097550,916,AddReflectedFunction,inferred,engine/reflection?,O
 0x71000978e4,108,fn_71000978e4,unknown,engine/reflection?,O
 0x7100097950,80,fn_7100097950,unknown,engine/reflection?,O
@@ -2711,7 +2711,7 @@ address,size,name,name_source,subsystem,status
 0x710009c12c,36,fn_710009c12c,unknown,engine/reflection?,O
 0x710009c150,616,fn_710009c150,unknown,engine/reflection?,U
 0x710009c3b8,156,fn_710009c3b8,unknown,engine/reflection?,O
-0x710009c460,480,fn_710009c460,unknown,engine/reflection?,U
+0x710009c460,480,fn_710009c460,unknown,engine/reflection?,O
 0x710009c640,136,fn_710009c640,unknown,engine/reflection?,O
 0x710009c6c8,28,fn_710009c6c8,unknown,engine/reflection?,O
 0x710009c6e4,12,fn_710009c6e4,unknown,engine/reflection?,O

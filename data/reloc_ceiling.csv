@@ -5688,6 +5688,7 @@ generated:0x71012040c8,unresolved,3,
 0x71000e88c0,unresolved,4,
 0x71000eeae4,unresolved,3,classes: own-static 3; by: coordinator; on: 2026-12-22; why: anyu1222h: byte matches whose only unresolved references are their own or an inline helper's function-local statics
 0x71001039f8,unresolved,6,
+0x71001087a8,unresolved,4,"classes: own-static 4; by: var-flotsam; on: 2026-12-22; why: anyu1222i: byte matches whose only unchecked references are the function's own static locals with their guards, or EnsureStringPool's s_holder and its guard"
 0x71001324f0,unresolved,7,
 0x7100133e28,unresolved,11,
 0x710013d35c,unresolved,4,
@@ -5742,6 +5743,7 @@ generated:0x71012040c8,unresolved,3,
 0x710031f550,unresolved,17,
 0x710031fad0,unresolved,5,
 0x710031fcd0,unresolved,12,
+0x7100327d20,unresolved,6,"classes: inline-static 6; by: var-flotsam; on: 2026-12-22; why: anyu1222i: byte matches whose only unchecked references are the function's own static locals with their guards, or EnsureStringPool's s_holder and its guard"
 0x710032a3b4,unresolved,8,
 0x710032b328,unresolved,14,
 0x710033462c,unresolved,10,
@@ -6036,6 +6038,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100b48ca0,unresolved,4,
 0x7100b4af98,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222d: the string pools' inline statics, the guarded mask statics and each function's own sound description"
 0x7100b5ea20,unresolved,2,
+0x7100b5f938,unresolved,4,classes: inline-static-dtor 4; by: var-flotsam; on: 2026-12-22; why: anyu1222i: byte match whose only unchecked references are EnsureStringPool's s_holder and its guard
 0x7100b626f0,unresolved,7,
 0x7100b631e8,unresolved,4,
 0x7100b6575c,unresolved,10,classes: own-static 10; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static

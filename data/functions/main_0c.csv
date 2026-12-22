@@ -4724,7 +4724,7 @@ address,size,name,name_source,subsystem,status
 0x7100c95f40,52,fn_7100c95f40,unknown,game?,O
 0x7100c95f74,552,fn_7100c95f74,unknown,game?,U
 0x7100c9619c,1028,fn_7100c9619c,unknown,game?,U
-0x7100c965a0,500,fn_7100c965a0,unknown,game?,U
+0x7100c965a0,500,fn_7100c965a0,unknown,game?,O
 0x7100c96794,52,fn_7100c96794,unknown,game?,O
 0x7100c967c8,168,fn_7100c967c8,unknown,game?,O
 0x7100c96870,1992,fn_7100c96870,unknown,game?,U
@@ -6384,7 +6384,7 @@ address,size,name,name_source,subsystem,status
 0x7100cd5680,388,CCharClassSetMaterialPropertyTransitionEvent::refl_InitClass,reflection,game/characters,O
 0x7100cd5804,124,fn_7100cd5804,unknown,game/characters?,O
 0x7100cd5880,132,fn_7100cd5880,unknown,game/characters?,O
-0x7100cd5904,764,fn_7100cd5904,unknown,game/characters?,U
+0x7100cd5904,764,fn_7100cd5904,unknown,game/characters?,O
 0x7100cd5c00,28,CCharClassSetMaterialPropertyTransitionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100cd5c1c,12,CCharClassSetMaterialPropertyTransitionEvent::refl_Equals,reflection,game/characters,O
 0x7100cd5c28,8,CCharClassSetMaterialPropertyTransitionEvent::refl_Hash,reflection,game/characters,O

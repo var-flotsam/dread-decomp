@@ -2661,7 +2661,7 @@ address,size,name,name_source,subsystem,status
 0x7100599d18,36,fn_7100599d18,unknown,game/ai?,O
 0x7100599d3c,208,fn_7100599d3c,unknown,game/ai?,O
 0x7100599e0c,184,fn_7100599e0c,unknown,game/ai?,O
-0x7100599ec4,396,fn_7100599ec4,unknown,game/ai?,U
+0x7100599ec4,396,fn_7100599ec4,unknown,game/ai?,O
 0x710059a050,88,fn_710059a050,unknown,game/ai?,O
 0x710059a0a8,320,fn_710059a0a8,unknown,game/ai?,O
 0x710059a1e8,76,fn_710059a1e8,unknown,game/ai?,O
@@ -3583,7 +3583,7 @@ address,size,name,name_source,subsystem,status
 0x71005c3084,220,fn_71005c3084,unknown,game/ai?,O
 0x71005c3160,372,fn_71005c3160,unknown,game/ai?,O
 0x71005c32d4,220,fn_71005c32d4,unknown,game/ai?,O
-0x71005c33b0,1556,fn_71005c33b0,unknown,game/ai?,U
+0x71005c33b0,1556,fn_71005c33b0,unknown,game/ai?,O
 0x71005c39c4,252,fn_71005c39c4,unknown,game/ai?,O
 0x71005c3ac0,496,fn_71005c3ac0,unknown,game/ai?,O
 0x71005c3cb0,68,fn_71005c3cb0,unknown,game/ai?,O
@@ -5285,7 +5285,7 @@ address,size,name,name_source,subsystem,status
 0x71005f68b8,4,fn_71005f68b8,unknown,game/ai?,O
 0x71005f68bc,100,fn_71005f68bc,unknown,game/ai?,O
 0x71005f6920,320,fn_71005f6920,unknown,game/ai?,O
-0x71005f6a60,1308,fn_71005f6a60,unknown,game/ai?,U
+0x71005f6a60,1308,fn_71005f6a60,unknown,game/ai?,O
 0x71005f6f7c,220,fn_71005f6f7c,unknown,game/ai?,O
 0x71005f7058,980,fn_71005f7058,unknown,game/ai?,O
 0x71005f742c,28,CKraidSpinningNailsAttack::refl_GetDynamicClass,reflection,game/ai,O
@@ -5379,7 +5379,7 @@ address,size,name,name_source,subsystem,status
 0x71005fcc40,388,fn_71005fcc40,unknown,game/ai?,O
 0x71005fcdc4,204,fn_71005fcdc4,unknown,game/ai?,O
 0x71005fce90,20,fn_71005fce90,unknown,game/ai?,O
-0x71005fcea4,248,fn_71005fcea4,unknown,game/ai?,U
+0x71005fcea4,248,fn_71005fcea4,unknown,game/ai?,O
 0x71005fcf9c,236,fn_71005fcf9c,unknown,game/ai?,O
 0x71005fd088,172,fn_71005fd088,unknown,game/ai?,O
 0x71005fd134,292,fn_71005fd134,unknown,game/ai?,O

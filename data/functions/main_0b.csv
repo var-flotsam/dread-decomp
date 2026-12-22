@@ -1657,7 +1657,7 @@ address,size,name,name_source,subsystem,status
 0x7100b49c64,36,fn_7100b49c64,unknown,unknown,O
 0x7100b49c88,4880,fn_7100b49c88,unknown,gui?,U
 0x7100b4af98,724,fn_7100b4af98,unknown,gui?,O
-0x7100b4b26c,456,fn_7100b4b26c,unknown,gui?,U
+0x7100b4b26c,456,fn_7100b4b26c,unknown,gui?,O
 0x7100b4b434,116,fn_7100b4b434,unknown,unknown,O
 0x7100b4b4a8,1372,fn_7100b4b4a8,unknown,gui?,U
 0x7100b4ba04,892,fn_7100b4ba04,unknown,gui?,U
@@ -1971,7 +1971,7 @@ address,size,name,name_source,subsystem,status
 0x7100b5efc0,60,fn_7100b5efc0,unknown,gui?,O
 0x7100b5effc,392,fn_7100b5effc,unknown,gui?,O
 0x7100b5f184,1972,fn_7100b5f184,unknown,gui?,U
-0x7100b5f938,1076,fn_7100b5f938,unknown,gui?,U
+0x7100b5f938,1076,fn_7100b5f938,unknown,gui?,O
 0x7100b5fd6c,48,fn_7100b5fd6c,unknown,gui?,O
 0x7100b5fd9c,68,fn_7100b5fd9c,unknown,gui?,O
 0x7100b5fde0,944,CPopUpComposition_ShowAcceptBackPrompt,inferred,gui?,O

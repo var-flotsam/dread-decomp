@@ -3150,7 +3150,7 @@ address,size,name,name_source,subsystem,status
 0x710108fc70,212,lua_bind::SetActorFXEnabled,string,script/bindings,O
 0x710108fd50,212,lua_bind::SetActorFXActive,string,script/bindings,O
 0x710108fe30,248,lua_bind::SetActorFXFadeIntensity,string,script/bindings,O
-0x710108ff30,868,lua_bind::SpawnUnlinkedEffect,string,script/bindings,U
+0x710108ff30,868,lua_bind::SpawnUnlinkedEffect,string,script/bindings,O
 0x71010902a0,180,lua_bind::SetActorCulling,string,script/bindings,O
 0x7101090360,88,lua_bind::EnableCulling,string,script/bindings,O
 0x71010903c0,8,lua_bind::EnableClipPlane,string,script/bindings,O
