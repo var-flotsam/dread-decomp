@@ -108,6 +108,7 @@ static inline void TakeCore_l588ba8(UnkGoliathX_l588ba8* self) {
     }
 }
 
+// CLEANUP(steering): offset-form: the game manager's message log at +0x2128
 void fn_7100588ba8(UnkGoliathX_l588ba8* self, void* arg) {
     UnkMlogMessage_l588ba8 message(0, CStrId("#MLOG_DEFEAT_BOSS_SUPER_GOLIATH", true));
     fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128,

@@ -24,6 +24,7 @@ void fn_7100dcfce8(UnkSurvivalConfiguration_b42a3* self) {
 }
 
 // The move constructor: each array takes the other's, then the last word is copied.
+// CLEANUP(steering): fixed-store: each array's count and capacity are copied as one word
 void fn_7100dcfd9c(UnkSurvivalConfiguration_b42a3* self, UnkSurvivalConfiguration_b42a3* other) {
     self->a.MoveFrom(other->a);
     self->b.MoveFrom(other->b);

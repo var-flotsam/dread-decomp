@@ -27,7 +27,8 @@ struct UnkDeviceFile_710002dedc {
     s32 use_count;  // 0x44
 };
 
-s32 fn_710002dedc(u8* self, UnkDeviceFile_710002dedc** handle) {
+// CLEANUP(steering): offset-form: the path table at +0x10 of the device
+s32 fn_710002dedc(u8* self,UnkDeviceFile_710002dedc** handle) {
     void* table = self + 0x10;
     (*handle)->use_count++;
     CRntString full = fn_710002df80(table, (*handle)->path);

@@ -37,6 +37,7 @@ static inline bool Send(void* animation, u64 hash, base::reflection::UnkReflType
     return CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default, &g_anim_time_ref_start, mask);
 }
 
+// CLEANUP(steering): goto: each send's request keeps stack slots of its own
 bool fn_710054ead0(UnkEmmyAI_b0193* self) {
     void* movement = reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x218;
     if (!movement || fn_71010cab0c(movement))
@@ -71,9 +72,12 @@ bool fn_710054ead0(UnkEmmyAI_b0193* self) {
     }
 
     if (reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x218 && fn_7100979ef0(reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x218))
+        // Jumps over the requests' declarations (see below).
         goto moving;
     if (fn_71010cc38c(reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x218) == 2)
+        // Jumps over the requests' declarations (see below).
         goto kind2;
+    // Jumps over the requests' declarations (see below).
     goto other;
     // The gotos skip these declarations, so they get no lifetime markers and keep slots of their own
     // (as fn_71005474f4 in this unit).

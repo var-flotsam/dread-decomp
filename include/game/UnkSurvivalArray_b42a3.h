@@ -26,6 +26,7 @@ struct UnkSurvivalArray_b42a3 {
     }
 
     // Takes the other's storage and settings, leaving it empty.
+    // CLEANUP(steering): fixed-store: the count and the capacity are copied as one word
     void MoveFrom(UnkSurvivalArray_b42a3& other) {
         data = other.data;
         // The count and the capacity are copied as one word.

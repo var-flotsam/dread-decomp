@@ -79,6 +79,7 @@ static_assert(__builtin_offsetof(UnkShootActivator, field_0x450) == 0x450, "layo
 static_assert(__builtin_offsetof(UnkShootActivator, field_0x4bc) == 0x4bc, "layout");
 static_assert(__builtin_offsetof(UnkShootActivator, field_0x574) == 0x574, "layout");
 
+// CLEANUP(steering): fixed-store: one memset clears the words from 0x4bc with the original's wide stores
 void fn_710088fce4(UnkShootActivator* self) {
     fn_71008e04e8(reinterpret_cast<UnkLifeComponent_A5_b71*>(self));
     self->vtable = reinterpret_cast<char*>(g_unk_7101a7c540) + 0x10;
