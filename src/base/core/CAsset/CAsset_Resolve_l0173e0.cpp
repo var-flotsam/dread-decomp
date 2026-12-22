@@ -1,6 +1,6 @@
-// base::core::CAsset's unit (unit 24 of tools/tu_map.py): the resource an asset id names. Its file path is
-// used as it is when the file registry knows it; otherwise the path is looked up by its string id, first in
-// the resolver's own table and then in its fallback. Names and layouts are placeholders.
+// base::core::CAsset's unit (unit 24): the resource an asset id names. Its file path is used as it is when
+// the file registry knows it; otherwise the path is looked up by string id in the resolver's own table and
+// then in its fallback. Names and layouts are placeholders.
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrPair.h"
@@ -14,6 +14,7 @@
 #include "game/UnkTU27.h"
 #include "types.h"
 
+using base::core::AssetID;
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
@@ -21,8 +22,8 @@ struct UnkRegistry_7100d92158;
 
 void fn_7100020468(UnkRegistry_7100d92158* registry, base::core::CAsset* resource);
 
-// A counted reference to a resource, as the registry returns it (in memory); as base/UnkAssetResRef.h,
-// with fn_710001737c inlined (same behaviour): this unit holds it.
+// A counted reference to a resource, as the registry returns it; as base/UnkAssetResRef.h, with
+// fn_710001737c inlined: this unit holds it.
 struct UnkAssetResRef {
     base::core::CAsset* ptr;
 
@@ -45,13 +46,13 @@ struct UnkAssetResRef {
     }
 };
 
-// An asset's string id and file path, as the path table builds them (laid out as base::core::AssetID).
+// An asset's string id and file path, started from the id alone (laid out as base::core::AssetID).
 struct UnkAssetKey_l0173e0 {
     CStrId id;
     CFilePathStrId path;
 
     UnkAssetKey_l0173e0(const CStrId& id_, const CFilePathStrId& path_) : id(id_), path(path_) {}
-    UnkAssetKey_l0173e0& operator=(UnkAssetKey_l0173e0&& other) {
+    UnkAssetKey_l0173e0& operator=(AssetID&& other) {
         id.ReleaseAndTake(other.id);
         path = static_cast<CFilePathStrId&&>(other.path);
         return *this;
@@ -59,20 +60,21 @@ struct UnkAssetKey_l0173e0 {
 };
 
 // The table of paths by string id (+0x18 in the resolver).
-struct UnkPathTable_l0173e0;
+struct UnkPathTable_l0173e0 {
+    u8 data[0x30];
+};
 
 // The path the table holds for the key's string id, or `fallback` when it has none.
-UnkAssetKey_l0173e0 fn_710001b870(UnkPathTable_l0173e0* table, const base::core::AssetID* key,
-                                  const CFilePathStrId* fallback);
+AssetID fn_710001b870(UnkPathTable_l0173e0* table, const AssetID* key, const CFilePathStrId* fallback);
 
 struct UnkAssetResolver_l0173e0 {
     u8 pad_0x0[0x18];
-    u8 table[0x30];                       // UnkPathTable_l0173e0
-    UnkPathTable_l0173e0* fallback_table;  // 0x48
+    UnkPathTable_l0173e0 table;             // 0x18
+    UnkPathTable_l0173e0* fallback_table;   // 0x48
 };
 static_assert(__builtin_offsetof(UnkAssetResolver_l0173e0, fallback_table) == 0x48, "layout");
 
-static inline UnkRegistry_0x70* FileRegistry() {
+static inline UnkRegistry_0x70* FileRegistry_l0173e0() {
     if (!g_unk_7101d4b5a0) {
         UnkRegistry_0x70* p = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(p);
@@ -81,9 +83,16 @@ static inline UnkRegistry_0x70* FileRegistry() {
     return g_unk_7101d4b5a0;
 }
 
-UnkAssetResRef fn_71000173e0(UnkAssetResolver_l0173e0* self, const base::core::AssetID* key) {
+// The resource a complete id names.
+inline UnkAssetResRef LoadAsset_l0173e0(const AssetID* ids) {
+    UnkAssetResRef res;
+    res = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0, ids, true, nullptr);
+    return res;
+}
+
+UnkAssetResRef fn_71000173e0(UnkAssetResolver_l0173e0* self, const AssetID* key) {
     UnkAssetKey_l0173e0 ids(key->id, g_empty_file_path_id);
-    UnkRegistry_0x70* registry = FileRegistry();
+    UnkRegistry_0x70* registry = FileRegistry_l0173e0();
     bool known;
     {
         UnkStrPair_0x10 s;
@@ -94,15 +103,13 @@ UnkAssetResRef fn_71000173e0(UnkAssetResolver_l0173e0* self, const base::core::A
     if (known) {
         ids.path = key->path;
     } else {
-        ids = fn_710001b870(reinterpret_cast<UnkPathTable_l0173e0*>(self->table), key, &g_empty_file_path_id);
-        if (ids.id.data == &g_string_pool->empty || ids.path.data == &g_file_path_pool->empty) {
+        ids = fn_710001b870(&self->table, key, &g_empty_file_path_id);
+        if (!(ids.id.data != &g_string_pool->empty && ids.path.data != &g_file_path_pool->empty)) {
             if (self->fallback_table)
                 ids = fn_710001b870(self->fallback_table, key, &g_empty_file_path_id);
         }
     }
-    UnkAssetResRef res;
     if (ids.id.data != &g_string_pool->empty && ids.path.data != &g_file_path_pool->empty)
-        res = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0, reinterpret_cast<const base::core::AssetID*>(&ids),
-                                              true, nullptr);
-    return res;
+        return LoadAsset_l0173e0(reinterpret_cast<const AssetID*>(&ids));
+    return UnkAssetResRef();
 }

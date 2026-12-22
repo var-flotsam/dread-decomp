@@ -91,6 +91,8 @@ struct UnkStageValue_ldcd78c {
     f32 field_0x8;
 };
 
+struct UnkModeFlags;
+
 struct UnkSurvivalConfig_ldcd78c {
     u8 pad_0x0[0xb8];
     bool active;
@@ -138,7 +140,8 @@ static inline void* FindObject(UnkGameManager* manager, const CStrId& name, u32 
     return fn_7100deba8c(manager, &key, &wanted);
 }
 
-void fn_7100dcd78c(UnkSurvivalConfig_ldcd78c* self) {
+void fn_7100dcd78c(UnkModeFlags* flags) {
+    UnkSurvivalConfig_ldcd78c* self = reinterpret_cast<UnkSurvivalConfig_ldcd78c*>(flags);
     if (!self->active)
         return;
     if (self->stage < 1 || self->stage > 12)
