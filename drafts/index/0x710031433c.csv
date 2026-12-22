@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710031433c,456,drafts/game/CAbilityGhostAura/fn_710031433c.cpp,operations,34.2,68,lean-ob2,states-array address hoisted and shared between the two finds (original recomputes it; the shared header pins
+0x710031433c,456,drafts/game/CAbilityGhostAura/CAbilityGhostAura_Request_l31433c.cpp,control flow,48.7,58,anyu1222d,range test placed before the busy test; found state not kept in two registers (x23/x21 plus flag w24)

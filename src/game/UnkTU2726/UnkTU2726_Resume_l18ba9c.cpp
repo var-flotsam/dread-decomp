@@ -16,8 +16,6 @@
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 
-void fn_7100219ef4(UnkRenderManager* self, const f32* rect, u32 view);
-
 struct UnkIngameMenu_l18ba9c {
     u8 pad_0x0[0x260];
     u32 field_0x260;

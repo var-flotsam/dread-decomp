@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/math/CVectorOps.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU315.h"
 #include "types.h"
 
 using base::math::UnkVector4D;
@@ -35,7 +36,6 @@ inline UnkVector4D FadeLerp4(f32 t, const UnkVector4D& from, const UnkVector4D& 
 }  // namespace
 
 // The render manager's setter that takes the blended vector.
-void fn_7100219ef4(UnkRenderManager* self, const f32* rect, u32 view);
 
 void fn_7100f9a190(f32 dt, UnkEnvironmentFade* fade) {
     UnkFadeLayout* self = reinterpret_cast<UnkFadeLayout*>(fade);

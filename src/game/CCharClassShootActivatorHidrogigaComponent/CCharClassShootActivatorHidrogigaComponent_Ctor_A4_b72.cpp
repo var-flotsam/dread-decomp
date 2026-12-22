@@ -7,9 +7,9 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "game/UnkTU341.h"
+#include "game/UnkShootActivatorCtor.h"
 #include "types.h"
 
-void fn_710088fce4(void* self);
 
 struct UnkHidrogigaCtor_A4_b72 {
     void** vtable;
@@ -58,7 +58,7 @@ static_assert(__builtin_offsetof(UnkHidrogigaCtor_A4_b72, field_0x600) == 0x600,
 
 void fn_71008986d8_A4_b72(UnkHidrogigaCtor_A4_b72* self) asm("_Z13fn_71008986d8v");
 void fn_71008986d8_A4_b72(UnkHidrogigaCtor_A4_b72* self) {
-    fn_710088fce4(self);
+    fn_710088fce4(reinterpret_cast<UnkShootActivator*>(self));
     self->vtable = &g_unk_7101a7c850[2];
     self->field_0x578 = 0;
     INIT_LIST_A4_B72(list_a);

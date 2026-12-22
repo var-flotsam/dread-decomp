@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100559c58,780,drafts/game/UnkTU811/fn_7100559c58.cpp,operations,42.1,111,lean-r2kh,original addresses the path global g_unk_71726e2038 and s_desc through one merged-globals base (unit-local sta
+0x7100559c58,780,drafts/game/UnkTU811/UnkTU811_UpdateSound_l559c58.cpp,match,100.0,0,anyu1222d-held,byte match; s_desc's guard is unchecked and its ceiling was refused

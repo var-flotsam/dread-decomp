@@ -913,7 +913,7 @@ address,size,name,name_source,subsystem,status
 0x710054cfbc,60,fn_710054cfbc,unknown,game?,O
 0x710054cff8,372,fn_710054cff8,unknown,unknown,U
 0x710054d16c,6500,fn_710054d16c,unknown,unknown,U
-0x710054ead0,1248,fn_710054ead0,unknown,unknown,U
+0x710054ead0,1248,fn_710054ead0,unknown,unknown,O
 0x710054efb0,2360,fn_710054efb0,unknown,unknown,O
 0x710054f8e8,368,fn_710054f8e8,unknown,unknown,U
 0x710054fa58,636,fn_710054fa58,unknown,unknown,O
@@ -2242,7 +2242,7 @@ address,size,name,name_source,subsystem,status
 0x7100588720,308,fn_7100588720,unknown,game/ai?,O
 0x7100588854,4,fn_7100588854,unknown,game/ai?,O
 0x7100588858,848,fn_7100588858,unknown,game/ai?,O
-0x7100588ba8,872,fn_7100588ba8,unknown,game/ai?,U
+0x7100588ba8,872,fn_7100588ba8,unknown,game/ai?,O
 0x7100588f10,348,fn_7100588f10,unknown,game/ai?,m
 0x710058906c,60,fn_710058906c,unknown,game/ai?,O
 0x71005890a8,52,fn_71005890a8,unknown,game/ai?,O
@@ -5287,7 +5287,7 @@ address,size,name,name_source,subsystem,status
 0x71005f6920,320,fn_71005f6920,unknown,game/ai?,O
 0x71005f6a60,1308,fn_71005f6a60,unknown,game/ai?,U
 0x71005f6f7c,220,fn_71005f6f7c,unknown,game/ai?,O
-0x71005f7058,980,fn_71005f7058,unknown,game/ai?,U
+0x71005f7058,980,fn_71005f7058,unknown,game/ai?,O
 0x71005f742c,28,CKraidSpinningNailsAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x71005f7448,144,fn_71005f7448,unknown,game/ai?,O
 0x71005f74d8,136,fn_71005f74d8,unknown,game/ai?,O
