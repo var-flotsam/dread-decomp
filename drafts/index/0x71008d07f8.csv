@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008d07f8,528,drafts/game/UnkTU1376/fn_71008d07f8.cpp,operations,75.8,28,lean-callee1,unit statics merged (GlobalMerge): path at +0; desc at +0x358; guard +0x100; desc ctor stores split by merged
+0x71008d07f8,528,drafts/game/UnkTU1376/UnkTU1376_Sound_l8d07f8.cpp,match,100.0,0,anyu1222c-noceiling,byte-identical; needs a reloc ceiling; class other 2; not approved

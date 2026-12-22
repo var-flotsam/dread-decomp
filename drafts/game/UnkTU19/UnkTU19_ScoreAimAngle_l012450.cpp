@@ -27,6 +27,23 @@ static inline f32 Sign(f32 x) {
     return (f32)((x > 0.0f) - (x < 0.0f));
 }
 
+static inline CVector2D DirectionTo(const CVector2D& from, const CVector2D& to) {
+    CVector2D dir = {to.x - from.x, to.y - from.y};
+    f32 length = base::math::Length(dir);
+    if (length != 0.0f) {
+        f32 inv = 1.0f / length;
+        dir.x = dir.x * inv;
+        dir.y = dir.y * inv;
+    }
+    return dir;
+}
+
+// A point reflected across the vertical line at axisX.
+static inline CVector2D MirrorX(const CVector2D& point, f32 axisX) {
+    return CVector2D{axisX + axisX - point.x, point.y};
+}
+
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100012450(UnkAimCandidate* self, f32 angle, f32* bestScore, f32* bestAngle, f32* secondScore,
                    f32* secondAngle, Matrix44* bestMatrix, bool mirror) {
     if (angle < -180.0f)
@@ -43,32 +60,17 @@ bool fn_7100012450(UnkAimCandidate* self, f32 angle, f32* bestScore, f32* bestAn
     CVector3D column = {m.m[3], m.m[7], m.m[11]};
     CVector2D projected;
     fn_710007b430(&projected, &column);
-    CVector2D dir = {target->x - projected.x, target->y - projected.y};
-    f32 dirLength = base::math::Length(dir);
-    if (dirLength != 0.0f) {
-        f32 inv = 1.0f / dirLength;
-        dir.x = dir.x * inv;
-        dir.y = dir.y * inv;
-    }
+    CVector2D dir = DirectionTo(projected, *target);
 
     column = {m.m[0], m.m[4], m.m[8]};
     fn_710007b430(&projected, &column);
 
     if (mirror && Sign(projected.x) != Sign(dir.x)) {
-        const Matrix44* frame = self->frame;
-        dir.x = frame->m[3] + frame->m[3] - self->target->x;
-        dir.y = self->target->y;
+        CVector2D mirrored = MirrorX(*self->target, self->frame->m[3]);
         column = {m.m[3], m.m[7], m.m[11]};
         CVector2D pos;
         fn_710007b430(&pos, &column);
-        dir.y -= pos.y;
-        dir.x -= pos.x;
-        f32 len = base::math::Length(dir);
-        if (len != 0.0f) {
-            f32 inv = 1.0f / len;
-            dir.x = dir.x * inv;
-            dir.y = dir.y * inv;
-        }
+        dir = DirectionTo(pos, mirrored);
     }
 
     if (base::math::Length(projected) > 0.75f || mirror) {

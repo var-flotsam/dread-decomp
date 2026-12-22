@@ -1,6 +1,6 @@
 // CEmmyGrabSamusAttack: sets up the attack's state machine. Registers its thirteen states (each once,
 // by id), binds their callbacks to the attack, then requests state 1. Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkEmmyGrabMachine_l505b60;
@@ -37,26 +37,22 @@ struct UnkEmmyGrabMachine_l505b60 {
     void* owner;
     UnkEmmyGrabState_l505b60* current;
     UnkEmmyGrabState_l505b60* previous;
-    u32 count;
-    u32 states[0x20];  // UnkEmmyGrabState_l505b60* entries, 4-byte aligned
+    base::UnkCountedArray<UnkEmmyGrabState_l505b60*, 16> states;
     s32 pending;
     u8 locked;
 
-    UnkEmmyGrabState_l505b60** States() { return reinterpret_cast<UnkEmmyGrabState_l505b60**>(states); }
-
     void Add(UnkEmmyGrabState_l505b60* state) {
-        UnkEmmyGrabState_l505b60** begin = States();
-        UnkEmmyGrabState_l505b60** end = begin + count;
-        for (UnkEmmyGrabState_l505b60** p = begin; p != end; ++p)
+        UnkEmmyGrabState_l505b60** end = states.end();
+        for (UnkEmmyGrabState_l505b60** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     UnkEmmyGrabState_l505b60* Find(s32 id) {
-        return FindStateById(States(), count, id);
+        return base::FindState(states, id);
     }
 
     void Change(s32 id) {

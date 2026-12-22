@@ -12,8 +12,6 @@
 #include "types.h"
 #include "game/UnkTU1382.h"
 
-base::math::Vector3 fn_71008e6254(const base::math::Vector3* v, s32 kind);
-
 struct UnkLightSource_8e64fc {
     u8 pad_0x0[0x4];
     s32 kind;

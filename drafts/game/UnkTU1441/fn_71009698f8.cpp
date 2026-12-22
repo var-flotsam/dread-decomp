@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/UnkMatrix44Words.h"
 #include "game/CFrozenComponent.h"
+#include "game/CMovementComponent.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -13,7 +14,6 @@ struct UnkMovement3_ovb0048;
 
 UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
 void fn_7100978aa8(UnkBody_l9e13b4* body, UnkOwner_l9e13b4* owner, f32 dt);
-void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 
 struct UnkOwner_l9698f8 {
     u8 pad_0x0[0x38];

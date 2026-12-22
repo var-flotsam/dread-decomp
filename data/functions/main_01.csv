@@ -1,13 +1,13 @@
 address,size,name,name_source,subsystem,status
 0x7100100088,232,fn_7100100088,unknown,unknown,O
-0x7100100170,336,fn_7100100170,unknown,script/bindings?,U
+0x7100100170,336,fn_7100100170,unknown,script/bindings?,O
 0x71001002c0,220,fn_71001002c0,unknown,engine/base?,O
 0x710010039c,336,fn_710010039c,unknown,unknown,O
 0x71001004ec,316,fn_71001004ec,unknown,unknown,O
 0x7100100628,268,fn_7100100628,unknown,unknown,O
 0x7100100734,208,fn_7100100734,unknown,unknown,O
-0x7100100804,792,fn_7100100804,unknown,engine/base?,U
-0x7100100b1c,676,fn_7100100b1c,unknown,engine/base?,m
+0x7100100804,792,fn_7100100804,unknown,engine/base?,O
+0x7100100b1c,676,fn_7100100b1c,unknown,engine/base?,O
 0x7100100dc0,60,fn_7100100dc0,unknown,unknown,O
 0x7100100dfc,60,fn_7100100dfc,unknown,unknown,O
 0x7100100e38,60,fn_7100100e38,unknown,unknown,O
@@ -800,7 +800,7 @@ address,size,name,name_source,subsystem,status
 0x710011f6a8,472,fn_710011f6a8,unknown,engine/reflection?,O
 0x710011f880,220,fn_710011f880,unknown,engine/reflection?,O
 0x710011f95c,324,ErasePolygonArrayElementAt,inferred,engine/reflection?,O
-0x710011faa0,300,fn_710011faa0,unknown,engine/reflection?,U
+0x710011faa0,300,fn_710011faa0,unknown,engine/reflection?,O
 0x710011fbcc,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::spatial::CPolygon2D>>::Begin,reflection,engine/reflection,O
 0x710011fbd8,24,fn_710011fbd8,unknown,engine/reflection?,O
 0x710011fbf0,284,fn_710011fbf0,unknown,engine/reflection?,O
@@ -1450,7 +1450,7 @@ address,size,name,name_source,subsystem,status
 0x710013fe50,20,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::tunable::CTunableManager*>>::End,reflection,engine/reflection,O
 0x710013fe64,168,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::tunable::CTunableManager*>>::ConstBegin,reflection,engine/reflection,O
 0x710013ff0c,176,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::tunable::CTunableManager*>>::ConstEnd,reflection,engine/reflection,O
-0x710013ffbc,744,fn_710013ffbc,unknown,game/ai?,U
+0x710013ffbc,744,fn_710013ffbc,unknown,game/ai?,O
 0x71001402a4,336,fn_71001402a4,unknown,unknown,O
 0x7100140400,1416,fn_7100140400,unknown,engine/reflection?,O
 0x7100140990,16,fn_7100140990,unknown,msapi?,O
@@ -2881,7 +2881,7 @@ address,size,name,name_source,subsystem,status
 0x710016f818,620,fn_710016f818,unknown,engine/reflection?,O
 0x710016fa84,708,fn_710016fa84,unknown,engine/reflection?,O
 0x710016fd48,764,fn_710016fd48,unknown,unknown,U
-0x7100170044,320,fn_7100170044,unknown,unknown,U
+0x7100170044,320,fn_7100170044,unknown,unknown,O
 0x7100170184,228,fn_7100170184,unknown,unknown,O
 0x7100170268,1300,fn_7100170268,unknown,unknown,O
 0x710017077c,4,fn_710017077c,unknown,unknown,O
@@ -4081,7 +4081,7 @@ address,size,name,name_source,subsystem,status
 0x71001d6e00,548,fn_71001d6e00,unknown,unknown,U
 0x71001d7024,136,fn_71001d7024,unknown,unknown,O
 0x71001d70ac,12,fn_71001d70ac,unknown,unknown,O
-0x71001d70b8,508,fn_71001d70b8,unknown,unknown,U
+0x71001d70b8,508,fn_71001d70b8,unknown,unknown,m
 0x71001d72b4,108,fn_71001d72b4,unknown,unknown,O
 0x71001d7320,8,fn_71001d7320,unknown,unknown,O
 0x71001d7328,196,fn_71001d7328,unknown,unknown,O
@@ -4192,7 +4192,7 @@ address,size,name,name_source,subsystem,status
 0x71001e53d0,108,fn_71001e53d0,unknown,unknown,O
 0x71001e543c,92,fn_71001e543c,unknown,unknown,O
 0x71001e5498,76,fn_71001e5498,unknown,unknown,O
-0x71001e54e4,688,fn_71001e54e4,unknown,unknown,U
+0x71001e54e4,688,fn_71001e54e4,unknown,unknown,O
 0x71001e5794,900,fn_71001e5794,unknown,engine/reflection?,U
 0x71001e5b18,2472,fn_71001e5b18,unknown,engine/reflection?,U
 0x71001e64c0,20,fn_71001e64c0,unknown,unknown,O
@@ -4229,7 +4229,7 @@ address,size,name,name_source,subsystem,status
 0x71001e8670,436,fn_71001e8670,unknown,unknown,U
 0x71001e8824,508,fn_71001e8824,unknown,unknown,O
 0x71001e8a20,180,fn_71001e8a20,unknown,unknown,O
-0x71001e8ad4,872,fn_71001e8ad4,unknown,unknown,U
+0x71001e8ad4,872,fn_71001e8ad4,unknown,unknown,O
 0x71001e8e3c,12,fn_71001e8e3c,unknown,unknown,O
 0x71001e8e48,12,fn_71001e8e48,unknown,unknown,O
 0x71001e8e54,12,fn_71001e8e54,unknown,unknown,O

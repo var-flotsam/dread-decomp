@@ -187,7 +187,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0868c,244,CWeightActivatedPlatformSmartObjectComponent::refl_GetClass,reflection,game/components,O
 0x7100a08780,1148,CWeightActivatedPlatformSmartObjectComponent::refl_AddFields,reflection,game/components,O
 0x7100a08bfc,352,CWeightActivatedPlatformSmartObjectComponent::refl_InitClass,reflection,game/components,O
-0x7100a08d5c,772,fn_7100a08d5c,unknown,game/components?,U
+0x7100a08d5c,772,fn_7100a08d5c,unknown,game/components?,O
 0x7100a09060,636,fn_7100a09060,unknown,game/components?,O
 0x7100a092dc,44,fn_7100a092dc,unknown,game/components?,O
 0x7100a09308,28,fn_7100a09308,unknown,game/components?,O
@@ -1525,7 +1525,7 @@ address,size,name,name_source,subsystem,status
 0x7100a3abf4,248,base::reflection::KeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_Destroy,reflection,engine/reflection,O
 0x7100a3acec,196,base::reflection::KeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100a3adb0,48,base::reflection::KeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100a3ade0,288,fn_7100a3ade0,unknown,engine/reflection?,U
+0x7100a3ade0,288,fn_7100a3ade0,unknown,engine/reflection?,O
 0x7100a3af00,80,fn_7100a3af00,unknown,engine/reflection?,O
 0x7100a3af50,56,fn_7100a3af50,unknown,engine/reflection?,O
 0x7100a3af88,12,base::reflection::ConstKeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_Equals,reflection,engine/reflection,O
@@ -1780,7 +1780,7 @@ address,size,name,name_source,subsystem,status
 0x7100a43a34,1096,CTunnelTrapMorphballComponent_LoadFromBlackboard,inferred,game/components?,O
 0x7100a43e7c,252,CTunnelTrapMorphballComponent_GetActivated,inferred,game/components?,O
 0x7100a43f78,252,CTunnelTrapMorphballComponent_GetForcedOpened,inferred,game/components?,O
-0x7100a44074,732,fn_7100a44074,unknown,game/components?,U
+0x7100a44074,732,fn_7100a44074,unknown,game/components?,O
 0x7100a44350,120,fn_7100a44350,unknown,game/components?,O
 0x7100a443c8,512,CTunnelTrapMorphballComponent_ActivateTrap,inferred,game/components?,O
 0x7100a445c8,284,CTunnelTrapMorphballComponent_SetActivated,inferred,game/components?,O
@@ -2461,7 +2461,7 @@ address,size,name,name_source,subsystem,status
 0x7100a5fdcc,824,fn_7100a5fdcc,unknown,game/components?,U
 0x7100a60104,200,CTriggerComponent_IsEntityInside,inferred,game/components?,O
 0x7100a601cc,536,CTriggerComponent_ReplaceEntityInside,inferred,game/components?,O
-0x7100a603e4,748,fn_7100a603e4,unknown,game/components?,U
+0x7100a603e4,748,fn_7100a603e4,unknown,game/components?,O
 0x7100a606d0,332,fn_7100a606d0,unknown,game/components?,O
 0x7100a6081c,3956,CTriggerComponent_LoadFromFile,inferred,game/components?,O
 0x7100a61790,312,CTriggerComponent_SaveEnabled,inferred,game/components?,O
@@ -3719,7 +3719,7 @@ address,size,name,name_source,subsystem,status
 0x7100a949cc,248,base::reflection::KeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_Destroy,reflection,engine/reflection,O
 0x7100a94ac4,196,base::reflection::KeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100a94b88,48,base::reflection::KeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100a94bb8,288,fn_7100a94bb8,unknown,engine/reflection?,U
+0x7100a94bb8,288,fn_7100a94bb8,unknown,engine/reflection?,O
 0x7100a94cd8,80,fn_7100a94cd8,unknown,engine/reflection?,O
 0x7100a94d28,56,fn_7100a94d28,unknown,engine/reflection?,O
 0x7100a94d60,12,base::reflection::ConstKeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_Equals,reflection,engine/reflection,O
@@ -5647,7 +5647,7 @@ address,size,name,name_source,subsystem,status
 0x7100aee1c4,108,fn_7100aee1c4,unknown,unknown,O
 0x7100aee230,144,fn_7100aee230,unknown,engine/reflection?,O
 0x7100aee2c0,364,fn_7100aee2c0,unknown,unknown,O
-0x7100aee42c,272,fn_7100aee42c,unknown,unknown,U
+0x7100aee42c,272,fn_7100aee42c,unknown,unknown,O
 0x7100aee53c,8,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::Hash",reflection,engine/reflection,O
 0x7100aee544,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::TypeOf",reflection,engine/reflection,O
 0x7100aee550,52,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::Construct",reflection,engine/reflection,O

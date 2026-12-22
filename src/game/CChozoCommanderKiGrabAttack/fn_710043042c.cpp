@@ -1,7 +1,7 @@
 // CChozoCommanderKiGrabAttack's unit (652): registers the attack's seven states (+0x150) on its state
 // machine (+0x88), each once by id, binds their callbacks to the attack, then requests state 1 unless
 // the machine is busy. Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkKiGrabMachine_l43042c;
@@ -36,30 +36,24 @@ struct UnkKiGrabMachine_l43042c {
     void* owner;
     UnkKiGrabState_l43042c* current;
     UnkKiGrabState_l43042c* previous;
-    u32 count;
-    u8 states_raw[16 * sizeof(UnkKiGrabState_l43042c*)];  // the states, only 4-aligned after the count
-
-    UnkKiGrabState_l43042c** States() { return reinterpret_cast<UnkKiGrabState_l43042c**>(states_raw); }
+    base::UnkCountedArray<UnkKiGrabState_l43042c*, 16> states;
     s32 pending;
     bool busy;
 
     // Registers `state` unless one with its id is registered already.
     void Add(UnkKiGrabState_l43042c* state) {
-        UnkKiGrabState_l43042c** begin = States();
-        UnkKiGrabState_l43042c** end = begin + count;
-        for (UnkKiGrabState_l43042c** p = begin; p != end; ++p)
+        UnkKiGrabState_l43042c** end = states.end();
+        for (UnkKiGrabState_l43042c** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
-
-    UnkKiGrabState_l43042c** End() { return States() + count; }
 
     // The state `id`, or null.
     UnkKiGrabState_l43042c* Find(s32 id) {
-        return FindStateById(States(), count, id);
+        return base::FindState(states, id);
     }
 
     // Switches to the state `id` now unless the machine is busy (then it stays pending).

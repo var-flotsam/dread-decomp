@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003b7704,372,drafts/game/CAutclastChargeAttack/fn_71003b7704.cpp,operations,43.0,43,lean-b6,copy ctor: field copy grouping (0x58..0x6e as 22 bytes; word copies from 0x70) and register use differ; later
+0x71003b7704,372,drafts/game/CAutclastChargeAttack/CAutclastChargeAttack_CopyConstruct_l3b7704.cpp,operations,48.4,36,anyu1222,plain u32 fields 0x70-0x8f get merged into pairs; try 2 (UnkAttackWords<4> at 0x70; u32+u16 at 0x80; UnkAttack

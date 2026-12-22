@@ -21,8 +21,7 @@ struct UnkRecord60_7100e5493c;
 UnkRecord60_7100e5493c* fn_7100e44f58(void* self, const u64* key);
 struct UnkBoundsRec_b0223;
 void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag);
-struct UnkMinimapData_le40c3c;
-UnkCentralUnitList* fn_7100a23208(UnkMinimapData_le40c3c* self);
+char* fn_7100a23208();
 
 struct UnkRoomOwner_le40c3c {
     u8 pad_0x0[0x30];
@@ -33,6 +32,8 @@ struct UnkRoomOwner_le40c3c {
     f32 y;  // 0x54
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
+
+    CVector3D Position() const { return {x, y, z}; }
 };
 
 struct UnkRoomCorners_le40c3c {
@@ -83,37 +84,45 @@ static inline UnkRoomRecord_le40c3c* FindRecord(void* records, UnkRoomComp_le40c
     return reinterpret_cast<UnkRoomRecord_le40c3c*>(fn_7100e44f58(records, &comp->owner->id));
 }
 
+static inline CVector2D Min(const CVector2D& a, const CVector2D& b) {
+    return {a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y};
+}
+
+static inline CVector2D Max(const CVector2D& a, const CVector2D& b) {
+    return {a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y};
+}
+
+static inline void Splat(CVector2D& out, const f32& value) {
+    out.x = value;
+    out.y = value;
+}
+
 static inline void Rebuild(UnkRoomRecord_le40c3c* rec, UnkRoomComp_le40c3c* comp) {
-    if (rec->count != 0) {
-        UnkRoomOwner_le40c3c* o = comp->owner;
-        f32 ox = o->x, oy = o->y, oz = o->z;
-        for (CVector3D *v = rec->points, *e = v + rec->count; v != e; ++v) {
+    CVector3D* v = rec->points;
+    CVector3D* e = v + rec->count;
+    if (v != e) {
+        CVector3D offset = comp->owner->Position();
+        for (; v != e; ++v) {
             if (fn_7100deabe4(g_unk_7101d47310)) {
-                v->x += ox;
-                v->y += oy;
-                v->z += oz;
+                v->x += offset.x;
+                v->y += offset.y;
+                v->z += offset.z;
             }
             v->z = 200.0f;
         }
     }
-    rec->min.x = rec->min.y = __FLT_MAX__;
+    Splat(rec->min, __FLT_MAX__);
     rec->max = {-__FLT_MAX__, -__FLT_MAX__};
     for (CVector3D *q = rec->points, *e = q + rec->count; q != e; ++q) {
         CVector2D v;
         fn_710007b430(&v, q);
-        f32 x = v.x;
-        f32 y = v.y;
-        CVector2D lo = rec->min;
-        rec->min.x = lo.x < x ? lo.x : x;
-        rec->min.y = lo.y < y ? lo.y : y;
-        CVector2D hi = rec->max;
-        rec->max.x = hi.x > x ? hi.x : x;
-        rec->max.y = hi.y > y ? hi.y : y;
+        rec->min = Min(rec->min, v);
+        rec->max = Max(rec->max, v);
     }
 }
 
 void fn_7100e40c3c(UnkMinimapData_le40c3c* self) {
-    UnkCentralUnitList* freezeRooms = fn_7100a23208(self);
+    UnkCentralUnitList* freezeRooms = reinterpret_cast<UnkCentralUnitList*>(fn_7100a23208());
     for (UnkCentralUnitEntry **it = freezeRooms->data, **end = it + freezeRooms->count; it != end; ++it) {
         UnkCentralUnitEntry* entry = *it;
         if (!entry)

@@ -162,7 +162,7 @@ address,size,name,name_source,subsystem,status
 0x7100405c7c,220,fn_7100405c7c,unknown,game/ai?,O
 0x7100405d58,808,fn_7100405d58,unknown,game/ai?,U
 0x7100406080,640,fn_7100406080,unknown,game/ai?,U
-0x7100406300,628,fn_7100406300,unknown,game/ai?,U
+0x7100406300,628,fn_7100406300,unknown,game/ai?,O
 0x7100406574,76,fn_7100406574,unknown,game/ai?,O
 0x71004065c0,52,fn_71004065c0,unknown,game/ai?,O
 0x71004065f4,432,fn_71004065f4,unknown,game/ai?,U
@@ -1607,7 +1607,7 @@ address,size,name,name_source,subsystem,status
 0x71004541d0,940,fn_71004541d0,unknown,game/ai?,U
 0x710045457c,312,fn_710045457c,unknown,game/ai?,U
 0x71004546b4,44,fn_71004546b4,unknown,game/ai?,O
-0x71004546e0,428,fn_71004546e0,unknown,game/ai?,U
+0x71004546e0,428,fn_71004546e0,unknown,game/ai?,O
 0x710045488c,384,CChozoCommanderAIComponent_SetDirectionAndAngleParam,inferred,game/ai?,O
 0x7100454a0c,388,fn_7100454a0c,unknown,game/ai?,O
 0x7100454b90,900,CChozoCommanderAIComponent_StartGrab,inferred,game/ai?,O
@@ -2973,7 +2973,7 @@ address,size,name,name_source,subsystem,status
 0x7100487984,556,fn_7100487984,unknown,game/ai?,O
 0x7100487bb0,2560,fn_7100487bb0,unknown,game/ai?,U
 0x71004885b0,992,fn_71004885b0,unknown,game/ai?,U
-0x7100488990,928,fn_7100488990,unknown,game/ai?,U
+0x7100488990,928,fn_7100488990,unknown,game/ai?,O
 0x7100488d30,544,fn_7100488d30,unknown,game/ai?,O
 0x7100488f50,480,fn_7100488f50,unknown,game/ai?,O
 0x7100489130,448,fn_7100489130,unknown,game/ai?,O
@@ -5052,7 +5052,7 @@ address,size,name,name_source,subsystem,status
 0x71004ced90,28,CCharClassCooldownXBossWeakPointLifeComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x71004cedac,36,fn_71004cedac,unknown,game/characters?,O
 0x71004cedd0,160,fn_71004cedd0,unknown,game/characters?,O
-0x71004cee70,868,fn_71004cee70,unknown,game/ai?,U
+0x71004cee70,868,fn_71004cee70,unknown,game/ai?,m
 0x71004cf1d4,320,fn_71004cf1d4,unknown,game/ai?,O
 0x71004cf314,4,CCooldownXBossAIComponent::refl_AddAttributes,reflection,game/ai,O
 0x71004cf318,244,CCooldownXBossAIComponent::refl_GetClass,reflection,game/ai,O
@@ -5062,7 +5062,7 @@ address,size,name,name_source,subsystem,status
 0x71004cfc28,1784,fn_71004cfc28,unknown,game/ai?,O
 0x71004d0320,36,fn_71004d0320,unknown,game/ai?,O
 0x71004d0344,328,CCooldownXBossAIComponent_InitAttacksFromCharClass,inferred,game/ai?,O
-0x71004d048c,1652,fn_71004d048c,unknown,game/ai?,U
+0x71004d048c,1652,fn_71004d048c,unknown,game/ai?,m
 0x71004d0b00,500,fn_71004d0b00,unknown,game/ai?,O
 0x71004d0cf4,1976,fn_71004d0cf4,unknown,game/ai?,U
 0x71004d14ac,156,fn_71004d14ac,unknown,game/ai?,O
@@ -5081,7 +5081,7 @@ address,size,name,name_source,subsystem,status
 0x71004d2cc4,336,fn_71004d2cc4,unknown,game/ai?,O
 0x71004d2e14,392,CCooldownXBossAIComponent_ScaleGrabDamageAndCheckSource,inferred,game/ai?,O
 0x71004d2f9c,40,fn_71004d2f9c,unknown,game/ai?,O
-0x71004d2fc4,852,fn_71004d2fc4,unknown,game/ai?,U
+0x71004d2fc4,852,fn_71004d2fc4,unknown,game/ai?,O
 0x71004d3318,664,fn_71004d3318,unknown,game/ai?,U
 0x71004d35b0,916,fn_71004d35b0,unknown,game/ai?,U
 0x71004d3944,360,fn_71004d3944,unknown,game/ai?,O
@@ -5737,7 +5737,7 @@ address,size,name,name_source,subsystem,status
 0x71004ec5f4,288,fn_71004ec5f4,unknown,game/ai?,O
 0x71004ec714,1040,fn_71004ec714,unknown,game/ai?,O
 0x71004ecb24,104,fn_71004ecb24,unknown,game/ai?,O
-0x71004ecb8c,1708,fn_71004ecb8c,unknown,game/ai?,U
+0x71004ecb8c,1708,fn_71004ecb8c,unknown,game/ai?,O
 0x71004ed238,2960,fn_71004ed238,unknown,game/ai?,U
 0x71004eddc8,1644,fn_71004eddc8,unknown,game/ai?,U
 0x71004ee434,348,fn_71004ee434,unknown,game/ai?,O
@@ -6051,7 +6051,7 @@ address,size,name,name_source,subsystem,status
 0x71004fad60,120,fn_71004fad60,unknown,game/ai?,O
 0x71004fadd8,144,fn_71004fadd8,unknown,game/ai?,O
 0x71004fae68,64,fn_71004fae68,unknown,game/ai?,O
-0x71004faea8,808,fn_71004faea8,unknown,game/ai?,U
+0x71004faea8,808,fn_71004faea8,unknown,game/ai?,O
 0x71004fb1d0,752,fn_71004fb1d0,unknown,game/ai?,U
 0x71004fb4c0,4,fn_71004fb4c0,unknown,game/ai?,O
 0x71004fb4c4,40,fn_71004fb4c4,unknown,game/ai?,O

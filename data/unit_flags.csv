@@ -1,3 +1,4 @@
 unit,start,end,flags,evidence
 395,0x71002c717c,0x71002ceb78,strict-aliasing,"fn_71002cdb84, fn_71002cddd0 and fn_71002ce01c keep the string pool pointer in a register across an int store of the reference count, which only type-based alias analysis allows"
 1449,0x710097bb7c,0x710097f134,strict-aliasing,"fn_710097bcb8 compares the third state's id as the constant it stored, across the record's stores, only with strict aliasing; no rewrite found"
+1452,0x710098008c,0x71009826c4,strict-aliasing,"fn_710098008c keeps the third state's id across the record's stores instead of loading it again, as unit 1449's fn_710097bcb8 does, which only type-based alias analysis allows; the unit's 8 functions matched before still match with it"

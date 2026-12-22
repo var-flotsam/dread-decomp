@@ -71,3 +71,7 @@ void fn_71001d0ae4(UnkRenderTargetA1* target);
 void fn_71001d1880(UnkRenderTargetA1* target, void* p, u32 n, u32 a);
 void fn_71001d1ec8(UnkRenderTargetA1* target, f32 value);
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595bf8[];
+struct UnkGfxR_b0154;
+struct UnkViewport_b0154r;
+bool fn_71001d48cc(UnkRenderTargetA1* target, void* program, f32 alpha);
+void fn_71001d4dbc(UnkGfxR_b0154* self, void* object, UnkViewport_b0154r* viewport);

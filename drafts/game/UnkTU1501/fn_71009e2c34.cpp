@@ -6,6 +6,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityLayout.h"
+#include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -22,7 +23,6 @@ struct UnkAimOutput;
 struct UnkMovement_l9e307c;
 struct UnkMove_b152;
 
-void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 void fn_7100352240(UnkAimComponent* self, UnkAimOutput* out);
 void fn_71009e307c(UnkMovement_l9e307c* self, const f32* amount);
 void ApplySamusForwardBackwardScaleOrReset(UnkMove_b152* self, f32* values);

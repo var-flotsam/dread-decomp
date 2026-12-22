@@ -8,7 +8,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU811.h"
 #include "types.h"
@@ -24,8 +24,6 @@ struct UnkSmState_l50c698 {
     s32 id;
 };
 
-typedef UnkSmState_l50c698* __attribute__((aligned(4))) UnkSmStatePtr_l50c698;
-
 // A small state machine: 14 meaning no state.
 struct UnkSmMachine_l50c698 {
     virtual void vf_0x0();
@@ -38,14 +36,13 @@ struct UnkSmMachine_l50c698 {
     u64 field_0x8;
     UnkSmState_l50c698* current;
     UnkSmState_l50c698* previous;
-    u32 count;
-    UnkSmStatePtr_l50c698 states[16];
+    base::UnkCountedArray<UnkSmState_l50c698*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 14;
 
-    UnkSmState_l50c698* FindState(s32 id) { return FindStateById(states, count, id); }
+    UnkSmState_l50c698* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;

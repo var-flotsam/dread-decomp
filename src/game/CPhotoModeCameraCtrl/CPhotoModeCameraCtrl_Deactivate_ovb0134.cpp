@@ -23,7 +23,6 @@ using base::global::CStrId;
 struct UnkFreeCameraCallback_b0058;
 struct UnkSceneObj_71010e2278;
 struct UnkArg2_71010e2278;
-void fn_7100145388(void* scene, void* value);
 struct UnkGrabCameraCtrl;
 extern CStrId g_unk_717273f970 __attribute__((visibility("hidden")));
 

@@ -10,7 +10,7 @@
 #include "game/CMagnetSlidingBlockRailComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU437.h"
@@ -37,8 +37,6 @@ struct UnkMagnetState_l91ec2c {
     u32 id;
 };
 
-typedef UnkMagnetState_l91ec2c* __attribute__((aligned(4))) UnkMagnetStatePtr_l91ec2c;
-
 struct UnkMagnetMachine_l91ec2c {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -50,8 +48,7 @@ struct UnkMagnetMachine_l91ec2c {
     u64 field_0x8;
     UnkMagnetState_l91ec2c* current;
     UnkMagnetState_l91ec2c* previous;
-    u32 count;
-    UnkMagnetStatePtr_l91ec2c states[16];
+    base::UnkCountedArray<UnkMagnetState_l91ec2c*, 16> states;
     u32 pending;
     bool busy;
 
@@ -62,7 +59,7 @@ struct UnkMagnetMachine_l91ec2c {
             return;
         UnkMagnetState_l91ec2c* from = current;
         if (!from || from->id != id) {
-            if (UnkMagnetState_l91ec2c* next = FindStateById(states, count, id)) {
+            if (UnkMagnetState_l91ec2c* next = base::FindState(states, id)) {
                 if (from) {
                     from->vf_0x18(id);
                     vf_0x28(current, next);

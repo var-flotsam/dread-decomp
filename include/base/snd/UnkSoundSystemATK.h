@@ -33,7 +33,7 @@ static_assert(__builtin_offsetof(UnkSoundSystemATK, field_0x400528) == 0x400528,
 // Queues command `command` with its payload (the size comes from a table indexed by the command) for
 // the sound thread: a record of the command, a sequence number and the payload, appended to the
 // current buffer. While the buffer cannot take it, waits a millisecond at a time with the mutex
-// released. Does nothing while the global flag g_unk_7108b6ab60 is set. Defined in
+// released. Does nothing once that file's flag g_unk_7108b6ab60 is set. Defined in
 // src/base/snd/CSoundSystemATK.cpp.
 void fn_71000faac4(base::snd::UnkSoundSystemATK* self, s32 command, const void* payload);
 
@@ -41,8 +41,8 @@ void fn_71000faac4(base::snd::UnkSoundSystemATK* self, s32 command, const void* 
 
 // Returns the file-path id for the lowercased name of `id` with every character outside a-z and 0-9
 // replaced by '_' (the name goes through the 0x7108b6b910 scratch buffer), caching the result in the
-// map at g_unk_7101d685c8 (keyed by the id's hash); an id passed in as empty comes back as it is. While
-// the global flag g_unk_7108b6ab60 is set it returns the global id g_empty_file_path_id instead. The
+// map at g_unk_7101d685c8 (keyed by the id's hash); an id passed in as empty comes back as it is. Once
+// that file's flag g_unk_7108b6ab60 is set it returns the global id g_empty_file_path_id instead. The
 // unit this belongs to (99, the sound system's) is only the address range's. Defined in
 // src/base/snd/CSoundSystemATK.cpp.
 base::global::CFilePathStrId fn_71000f63b0(const base::global::CFilePathStrId& id);

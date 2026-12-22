@@ -14,10 +14,11 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2544.h"
+#include "game/UnkTU2545.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2768.h"
@@ -90,8 +91,6 @@ struct UnkSmState_b0195 {
     u32 id;
 };
 
-typedef UnkSmState_b0195* __attribute__((aligned(4))) UnkSmStatePtr_b0195;
-
 struct UnkSmMachine_b0195 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -103,14 +102,13 @@ struct UnkSmMachine_b0195 {
     u64 field_0x8;
     UnkSmState_b0195* current;
     UnkSmState_b0195* previous;
-    u32 count;
-    UnkSmStatePtr_b0195 states[16];
+    base::UnkCountedArray<UnkSmState_b0195*, 16> states;
     u32 pending;
     bool busy;
 };
 
 static inline bool FindState_b0195(UnkSmMachine_b0195* self, u32 id, UnkSmState_b0195*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
@@ -270,10 +268,6 @@ static inline bool KeyedEqual_b0195(UnkKeyedFloats_b0195* a, UnkKeyedFloats_b019
     } while (i != n);
     return true;
 }
-
-void fn_7100dd5ec0(UnkRushSub_b0195* sub);
-void fn_7100dcb178(UnkRush_b0195* self, u32 level, bool flag);
-void fn_7100dcbd88(UnkRush_b0195* self);
 
 void fn_7100dd11c0(UnkRush_b0195* self, s32 mode) {
     fn_7100dd5ec0(reinterpret_cast<UnkRushSub_b0195*>(self->sub_0xdf8));
@@ -509,7 +503,6 @@ struct UnkRushParam_b0195 {
     u64 field_0x60;
     u64 field_0x68;
 };
-extern void* g_unk_7101aa9608[];
 
 static inline void DestroyParam_b0195(UnkRushParam_b0195* p) {
     p->field_0x68 = 0;
@@ -524,11 +517,7 @@ static inline void DestroyParam_b0195(UnkRushParam_b0195* p) {
     fn_71000a1c60(reinterpret_cast<base::reflection::UnkReflValue*>(p->value_0x18));
 }
 
-extern void* g_unk_7101aa94b8[];
-extern void* g_unk_7101aa9660[];
-void fn_7100dd27ec(UnkRushSub_b0195* sub);
 struct UnkRushRecord_b0195;
-void fn_7100db8374(UnkRushRecord_b0195* record);
 
 void fn_7100db8154(UnkRush_b0195* self) {
     char* raw = reinterpret_cast<char*>(self);
@@ -563,7 +552,7 @@ void fn_7100db8154(UnkRush_b0195* self) {
     }
     self->machine_vtable = &g_unk_7101aa9660[2];
     self->machine.current = nullptr;
-    self->machine.count = 0;
+    self->machine.states.count = 0;
     self->machine.previous = nullptr;
 }
 

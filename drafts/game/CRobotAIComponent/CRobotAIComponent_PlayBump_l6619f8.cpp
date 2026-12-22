@@ -18,6 +18,7 @@
 #include "game/sound/UnkSoundDesc.h"
 #include "types.h"
 
+struct UnkFilteredMessage_b64a2;
 using base::global::CFilePathStrId;
 
 struct UnkRobotOwner_l6619f8 {
@@ -63,7 +64,8 @@ static inline UnkModelManager* ModelManager() {
 }
 
 // CLEANUP(steering): padding: the unit's unwritten 16 bytes of statics between the sound desc's guard and the desc
-void fn_71006619f8(UnkRobotAIComponent_l6619f8* self) {
+void fn_71006619f8(void* component, void*, UnkFilteredMessage_b64a2*) {
+    UnkRobotAIComponent_l6619f8* self = static_cast<UnkRobotAIComponent_l6619f8*>(component);
     static CFilePathStrId s_bumped_1("actors/autrack/autrack_bumped_01.wav", true);
     static CFilePathStrId s_bumped_2("actors/autrack/autrack_bumped_02.wav", true);
     static UnkSoundDesc s_desc;

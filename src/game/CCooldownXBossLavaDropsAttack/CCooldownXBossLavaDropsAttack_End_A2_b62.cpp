@@ -7,7 +7,7 @@
 #include "game/CCooldownXBossAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkRenderManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/WeakHandle.h"
@@ -25,8 +25,6 @@ struct UnkSmState_b62a2 {
     u32 id;
 };
 
-typedef UnkSmState_b62a2* __attribute__((aligned(4))) UnkSmStatePtr_b62a2;
-
 struct UnkSmMachine_b62a2 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -38,14 +36,13 @@ struct UnkSmMachine_b62a2 {
     u64 field_0x8;
     UnkSmState_b62a2* current;
     UnkSmState_b62a2* previous;
-    u32 count;
-    UnkSmStatePtr_b62a2 states[16];
+    base::UnkCountedArray<UnkSmState_b62a2*, 16> states;
     u32 pending;
     bool busy;
 };
 
 static inline bool FindState_b62a2(UnkSmMachine_b62a2* self, u32 id, UnkSmState_b62a2*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

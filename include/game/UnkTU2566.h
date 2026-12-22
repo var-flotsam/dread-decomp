@@ -9,6 +9,7 @@
 #include "types.h"
 #include "base/global/CRntVector.h"
 
+struct UnkNamedDef_b0199;
 struct UnkKeyed118Array_b49;
 struct UnkMinimapSetter_b0200;
 struct UnkKeyBuckets_b0200;
@@ -42,7 +43,7 @@ void fn_7100e957a8(UnkMinimapOwner* self);
 // Grows the cell list (the 0x90-byte cells and their ids) to `capacity`.
 void fn_7100e97c60(void* self, u32 capacity);
 void fn_7100ea585c(UnkMmOwner_b0199* self);
-void fn_7100ea5d7c(char*, void*);
+void* fn_7100ea5d7c(char*, void*);
 void fn_7100ea7c6c(void*);
 extern UnkNamedDef_b43a3 g_unk_71727c9f88;
 extern bool g_unk_71727cc998 __attribute__((visibility("hidden")));
@@ -65,3 +66,4 @@ void fn_7100ea09a0(UnkMinimapOwner* self, void* record, u32 flag);
 extern UnkPropertyEx<> g_unk_71727ca190;
 extern base::reflection::CType g_unk_71727cb000;
 void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
+extern UnkNamedDef_b0199 g_unk_71727c9c78;

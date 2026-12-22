@@ -12,6 +12,7 @@
 #include "game/GUI/CMainMenu.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkTU1703.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTitleScreenB.h"
 #include "types.h"
@@ -29,7 +30,6 @@ static inline void SetLabel(UnkGuiDisplayObject* label, s32 value) {
 }
 
 
-void fn_7100b53fa0(UnkTitleScreenA* self);
 void fn_7100b541d0(UnkTitleScreenB* self);
 
 template <class T>

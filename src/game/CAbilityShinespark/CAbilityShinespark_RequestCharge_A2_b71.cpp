@@ -1,7 +1,7 @@
 // CAbilityShinespark's unit (tools/tu_map.py unit 433): asks the ability's state machine (+0x6a0) for
 // state 2, unless it is already there, in which case fn_710032dfdc runs instead. The request is the
 // template of src/game/UnkStateMachineSet_b60.cpp (copied here; "none" is 6). Names are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkSmState_A2_b71 {
@@ -12,8 +12,6 @@ struct UnkSmState_A2_b71 {
     u64 field_0x8;
     u32 id;
 };
-
-typedef UnkSmState_A2_b71* __attribute__((aligned(4))) UnkSmStatePtr_A2_b71;
 
 struct UnkSmMachine_A2_b71 {
     virtual void vf_0x0();
@@ -26,8 +24,7 @@ struct UnkSmMachine_A2_b71 {
     u64 field_0x8;
     UnkSmState_A2_b71* current;
     UnkSmState_A2_b71* previous;
-    u32 count;
-    UnkSmStatePtr_A2_b71 states[16];
+    base::UnkCountedArray<UnkSmState_A2_b71*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -39,7 +36,7 @@ struct UnkSmOwner_A2_b71 {
 };
 
 static inline bool FindState_A2_b71(UnkSmMachine_A2_b71* self, u32 id, UnkSmState_A2_b71*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

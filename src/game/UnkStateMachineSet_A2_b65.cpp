@@ -3,8 +3,7 @@
 // past the last state or while busy, and otherwise switches state. The units differ (CAbility,
 // CAbilityMultiLockon, CAbilityShinespark, CChozoCommanderKiGrabAttack, CChozoCommanderUltimateGrabAttack,
 // CChozoWarriorXUltimateGrabAttack, CCooldownXBossLavaDropsAttack, CAutoolGoToRepairPointAction); the
-// template is repeated here under this file's own names, with the states-array parameter of
-// src/game/UnkStateMachineSetA3_b61.cpp. Names are placeholders.
+// template is repeated here under this file's own names. Names are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbility.h"
@@ -13,7 +12,7 @@
 #include "game/UnkAttack.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
@@ -28,8 +27,6 @@ struct UnkSmState_A2_b65 {
     u32 id;
 };
 
-typedef UnkSmState_A2_b65* __attribute__((aligned(4))) UnkSmStatePtr_A2_b65;
-
 struct UnkSmMachine_A2_b65 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -41,8 +38,7 @@ struct UnkSmMachine_A2_b65 {
     u64 field_0x8;
     UnkSmState_A2_b65* current;
     UnkSmState_A2_b65* previous;
-    u32 count;
-    UnkSmStatePtr_A2_b65 states[16];
+    base::UnkCountedArray<UnkSmState_A2_b65*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -53,24 +49,18 @@ struct UnkSmOwner_A2_b65 {
     UnkSmMachine_A2_b65 machine;
 };
 
-template <bool Launder>
-static inline bool FindState_A2_b65(UnkSmMachine_A2_b65* self, UnkSmStatePtr_A2_b65* states,
-                                    u32 id, UnkSmState_A2_b65*& out) {
-    UnkSmStatePtr_A2_b65* p = states ? states : self->states;
-    if (Launder)
-        asm("" : "+r"(p));
-    out = FindStateById(p, self->count, id);
+static inline bool FindState_A2_b65(UnkSmMachine_A2_b65* self, u32 id, UnkSmState_A2_b65*& out) {
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
-template <u32 None, bool Launder = false>
-static inline void SwitchState_A2_b65(UnkSmMachine_A2_b65* self, UnkSmStatePtr_A2_b65* states,
-                                      u32 id, UnkSmState_A2_b65* current) {
+template <u32 None>
+static inline void SwitchState_A2_b65(UnkSmMachine_A2_b65* self, u32 id, UnkSmState_A2_b65* current) {
     if (!current || current->id != id) {
         UnkSmState_A2_b65* found;
         UnkSmState_A2_b65* next;
         u32 enter;
-        if (FindState_A2_b65<Launder>(self, states, id, found)) {
+        if (FindState_A2_b65(self, id, found)) {
             next = found;
             enter = true;
         } else {
@@ -97,20 +87,15 @@ done:
     self->pending = None;
 }
 
-template <u32 Last, u32 None, bool Launder = false>
-static inline void RequestStateAt_A2_b65(UnkSmMachine_A2_b65* self, UnkSmStatePtr_A2_b65* states, u32 id) {
+template <u32 Last, u32 None>
+static inline void RequestState_A2_b65(UnkSmMachine_A2_b65* self, u32 id) {
     u32* pending = &self->pending;
     *pending = id;
     if (id > Last)
         return;
     if (self->busy)
         return;
-    SwitchState_A2_b65<None, Launder>(self, states, id, self->current);
-}
-
-template <u32 Last, u32 None>
-static inline void RequestState_A2_b65(UnkSmMachine_A2_b65* self, u32 id) {
-    RequestStateAt_A2_b65<Last, None>(self, nullptr, id);
+    SwitchState_A2_b65<None>(self, id, self->current);
 }
 
 #define UNK_SM_SET_CONST_A2_B65(addr, offset, id, last, none)       \

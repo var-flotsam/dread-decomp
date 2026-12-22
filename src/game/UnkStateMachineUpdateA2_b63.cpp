@@ -8,7 +8,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CChozoWarriorAttack.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -31,8 +31,6 @@ struct UnkSmState_A2_b63 {
     u32 id;
 };
 
-typedef UnkSmState_A2_b63* __attribute__((aligned(4))) UnkSmStatePtr_A2_b63;
-
 struct UnkSmMachine_A2_b63 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -44,8 +42,7 @@ struct UnkSmMachine_A2_b63 {
     u64 field_0x8;
     UnkSmState_A2_b63* current;
     UnkSmState_A2_b63* previous;
-    u32 count;
-    UnkSmStatePtr_A2_b63 states[16];
+    base::UnkCountedArray<UnkSmState_A2_b63*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -64,9 +61,9 @@ struct UnkSmStatesAt_A2_b63 {
 
 static inline bool FindState_A2_b63(UnkSmMachine_A2_b63* self, UnkSmStatesAt_A2_b63 states,
                                     u32 id, UnkSmState_A2_b63*& out) {
-    UnkSmStatePtr_A2_b63* p = states.offset
-        ? reinterpret_cast<UnkSmStatePtr_A2_b63*>(states.owner + states.offset) : self->states;
-    out = FindStateById(p, self->count, id);
+    u8* storage = states.offset ? reinterpret_cast<u8*>(states.owner + states.offset) : self->states.storage;
+    UnkSmState_A2_b63** slot;
+    out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
 

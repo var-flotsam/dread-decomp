@@ -2,7 +2,7 @@
 // g_unk_710164b368 (fn_7100d7c94c), requests state 1 from the state machine at +0x188 (none is 5), then drops
 // the reference held at +0xb18 and clears +0xb88. Names and layouts are placeholders.
 #include "game/CSamusMovementState/CParams.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
 
@@ -16,7 +16,6 @@ struct UnkGrappleState_l99b000 {
     u64 field_0x8;
     u32 id;
 };
-typedef UnkGrappleState_l99b000* __attribute__((aligned(4))) UnkGrappleStatePtr_l99b000;
 
 struct UnkGrappleMachine_l99b000 {
     virtual void vf_0x0();
@@ -28,8 +27,7 @@ struct UnkGrappleMachine_l99b000 {
     u64 field_0x8;
     UnkGrappleState_l99b000* current;
     UnkGrappleState_l99b000* previous;
-    u32 count;
-    UnkGrappleStatePtr_l99b000 states[16];
+    base::UnkCountedArray<UnkGrappleState_l99b000*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -60,7 +58,7 @@ static_assert(__builtin_offsetof(UnkGrappleMovement_l99b000, field_0xb88) == 0xb
 template <u32 None>
 static inline void SwitchState_l99b000(UnkGrappleMachine_l99b000* self, u32 id, UnkGrappleState_l99b000* current) {
     if (!current || current->id != id) {
-        UnkGrappleState_l99b000* found = FindStateById(self->states, self->count, id);
+        UnkGrappleState_l99b000* found = base::FindState(self->states, id);
         if (found) {
             if (current) {
                 current->vf_0x18(id);

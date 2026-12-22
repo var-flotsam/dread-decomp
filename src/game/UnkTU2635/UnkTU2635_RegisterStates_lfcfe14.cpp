@@ -1,7 +1,7 @@
 // Unit 2635: registers the eight states of a music-state holder on its state machine (+0x30), each once
 // by id, then, unless held, switches the machine to state 1. Names and layouts are placeholders.
 #include "game/UnkMusicState.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkMachine_lfcfe14;
@@ -28,23 +28,20 @@ struct UnkMachine_lfcfe14 {
     void* owner;                 // 0x8
     UnkState_lfcfe14* current;   // 0x10
     UnkState_lfcfe14* previous;  // 0x18
-    u32 count;                   // 0x20
-    u32 states[0x20];            // 0x24, UnkState_lfcfe14* entries, 4-byte aligned
-    UnkState_lfcfe14** States() { return reinterpret_cast<UnkState_lfcfe14**>(states); }
+    base::UnkCountedArray<UnkState_lfcfe14*, 16> states;  // 0x20
 
     // Registers `state` unless one with its id is registered already.
     void Add(UnkState_lfcfe14* state) {
-        UnkState_lfcfe14** begin = States();
-        UnkState_lfcfe14** end = begin + count;
-        for (UnkState_lfcfe14** p = begin; p != end; ++p)
+        UnkState_lfcfe14** end = states.end();
+        for (UnkState_lfcfe14** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
-    UnkState_lfcfe14* Find(u32 id) { return FindStateById(States(), count, id); }
+    UnkState_lfcfe14* Find(u32 id) { return base::FindState(states, id); }
 
     // Switches to the state with `id`, if it is registered and not current already.
     void SetState(u32 id) {
@@ -83,7 +80,6 @@ struct UnkMusicState_lfcfe14 : UnkMusicState_lfd4db8 {
 static_assert(__builtin_offsetof(UnkMusicState_lfcfe14, phase) == 0xd4, "layout");
 static_assert(__builtin_offsetof(UnkMusicState_lfcfe14, field_0xb60) == 0xb60, "layout");
 
-// CLEANUP(steering): barrier: FindStateById's barrier keeps the byte-count test of the state search
 void fn_7100fcfe14(UnkMusicState_lfd4db8* base) {
     UnkMusicState_lfcfe14* self = static_cast<UnkMusicState_lfcfe14*>(base);
     self->machine.Add(&self->states[0]);

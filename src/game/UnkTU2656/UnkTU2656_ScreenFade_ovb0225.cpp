@@ -8,6 +8,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2557.h"
+#include "game/UnkTU286.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -25,8 +26,6 @@ struct UnkScreenFade {
     u32 field_0x28;
 };
 static_assert(__builtin_offsetof(UnkScreenFade, field_0x28) == 0x28, "UnkScreenFade placeholder layout");
-
-void fn_710020a094(void* node, u32 layer);
 
 
 // Takes the white texture's node, puts it on layer 2 and gives it the layer `layer`.

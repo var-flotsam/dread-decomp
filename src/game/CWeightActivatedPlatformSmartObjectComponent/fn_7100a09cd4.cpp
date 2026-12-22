@@ -9,7 +9,7 @@
 #include "game/CUsableComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
@@ -25,9 +25,6 @@ struct UnkWapState_la09cd4 {
     u32 id;
 };
 
-// The machine keeps its state pointers 4-aligned, right after the count.
-typedef UnkWapState_la09cd4* __attribute__((aligned(4))) UnkWapStatePtr_la09cd4;
-
 struct UnkWapMachine_la09cd4 {
     static const u32 kLast = 7;
     static const u32 kNone = 6;
@@ -42,17 +39,15 @@ struct UnkWapMachine_la09cd4 {
     u64 field_0x8;
     UnkWapState_la09cd4* current;
     UnkWapState_la09cd4* previous;
-    u32 count;
-    UnkWapStatePtr_la09cd4 states[16];
+    base::UnkCountedArray<UnkWapState_la09cd4*, 16> states;
     u32 pending;
     bool busy;
 
     UnkWapState_la09cd4* Find(u32 id) {
-        return FindStateById(states, count, id);
+        return base::FindState(states, id);
     }
 
-    // Inlined in the original; the barrier in Find makes it too large for the inliner without the inline hint.
-    inline void Request(u32 id) {
+    void Request(u32 id) {
         pending = id;
         if (id > kLast || busy)
             return;

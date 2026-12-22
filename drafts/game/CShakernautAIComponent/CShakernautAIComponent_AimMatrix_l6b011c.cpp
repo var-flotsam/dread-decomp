@@ -1,108 +1,116 @@
-// CShakernautAIComponent's unit: the matrix for an aim angle, taken from a cache of per-angle matrices
-// (added on a miss when the cache may grow), turned by the transform's angles and moved by its translation.
+// CShakernautAIComponent's unit: the matrix for an aim angle, taken from a cache of per-angle samples
+// (added on a miss when the cache may grow), turned by the owner's rotation and moved to its translation.
 // Names and layouts are placeholders.
-#include "types.h"
-#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
+#include "base/math/Matrix44.h"
+#include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkTU54.h"
-#include "game/UnkXformNode.h"
+#include "types.h"
 
-struct UnkAngleMatrix {
-    f32 angle;
+#include <new>
+
+struct UnkAimSamples_b8fb48;
+
+// One sample: the angle and the bone's matrix.
+struct UnkAimSample_b8fb48 {
+    f32 time;
     base::math::Matrix44 matrix;
 
-    UnkAngleMatrix() : angle(0.0f) {
-        matrix.m[0] = 1.0f;
-        matrix.m[1] = 0.0f;
-        matrix.m[2] = 0.0f;
-        matrix.m[3] = 0.0f;
-        matrix.m[4] = 0.0f;
-        matrix.m[5] = 1.0f;
-        matrix.m[6] = 0.0f;
-        matrix.m[7] = 0.0f;
-        matrix.m[8] = 0.0f;
-        matrix.m[9] = 0.0f;
-        matrix.m[10] = 1.0f;
-        matrix.m[11] = 0.0f;
-        matrix.m[12] = 0.0f;
-        matrix.m[13] = 0.0f;
-        matrix.m[14] = 0.0f;
+    explicit UnkAimSample_b8fb48(f32 t) : matrix() {
         matrix.m[15] = 1.0f;
+        matrix.m[10] = 1.0f;
+        matrix.m[5] = 1.0f;
+        matrix.m[0] = 1.0f;
+        time = t;
     }
 };
-static_assert(sizeof(UnkAngleMatrix) == 0x44, "UnkAngleMatrix size");
 
-struct UnkAngleMatrixCache {
-    UnkAngleMatrix* data;
-    u32 count;
-    u32 capacity;
-    u32 growStep;
-    bool growable;
+struct UnkAngleCache_l6b011c {
+    UnkAimSample_b8fb48* data;  // 0x0
+    u32 count;                  // 0x8
+    u32 capacity;               // 0xc
+    u32 growStep;               // 0x10
+    bool autoGrow;              // 0x14
+
+    u32 Find(f32 key) const {
+        u32 index = 0;
+        const UnkAimSample_b8fb48* it = data;
+        const UnkAimSample_b8fb48* end = data + count;
+        if (it != end) {
+            bool differs;
+            do {
+                differs = (it++)->time != key;
+                index += differs;
+            } while (differs & (it != end));
+        }
+        return index;
+    }
+
+    UnkAimSample_b8fb48& At(u32 index) {
+        if (index >= count && autoGrow) {
+            u32 newCapacity = capacity;
+            if (index >= newCapacity && growStep != 0)
+                newCapacity = (index / growStep + 1) * growStep;
+            UnkAimSamples_b8fb48* self = reinterpret_cast<UnkAimSamples_b8fb48*>(this);
+            fn_7100467cc4(self, newCapacity);
+            u32 newCount = index + 1;
+            fn_7100467cc4(self, newCount);
+            for (u32 i = count; i < newCount; i++)
+                new (&data[i]) UnkAimSample_b8fb48(0.0f);
+            count = newCount;
+        }
+        return data[index];
+    }
+};
+
+struct UnkAimMatrix {
+    f32 m[16];
+
+    UnkAimMatrix& operator=(const UnkAimMatrix& other) {
+        for (s32 i = 0; i < 16; i++)
+            m[i] = other.m[i];
+        return *this;
+    }
+};
+
+struct UnkShakernautAim {
+    void* field_0x0;
+    void* field_0x8;
+    base::math::CVector2D* field_0x10;
 };
 
 extern bool g_unk_7172706401;
-extern UnkAngleMatrixCache g_unk_7172706408;
+extern UnkAngleCache_l6b011c g_unk_7172706408;
 
-void fn_7100467cc4(char* p0, u32 p1);
-base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
-
-inline void* operator new(unsigned long, void* where) noexcept {
-    return where;
+// Turns m by the rotation angles.
+inline void Rotate(base::math::Matrix44* m, const base::math::Vector3& angles) {
+    base::math::CopyMatrix(m, fn_71000127c8(fn_7100078e54(angles.x, angles.y, angles.z), *m));
 }
 
-// Turns m by the angles, then moves it by (x, y, z).
-inline void TurnAndMove(base::math::Matrix44* m, const base::math::Vector3& angles, f32 x, f32 y, f32 z) {
-    base::math::Matrix44 turned = fn_71000127c8(fn_7100078e54(angles.x, angles.y, angles.z), *m);
-    base::math::CopyMatrix(m, turned);
-    m->m[3] = x + turned.m[3];
-    m->m[7] = y + turned.m[7];
-    m->m[11] = z + turned.m[11];
-}
-
-base::math::Matrix44 fn_71006b011c(void* self, f32 angle, const Transform* xf) {
-    base::math::Matrix44 result;
+UnkAimMatrix fn_71006b011c(UnkShakernautAim* self, void* owner, f32 angle) {
+    UnkAimMatrix out;
+    base::math::Matrix44& result = reinterpret_cast<base::math::Matrix44&>(out);
     if (!g_unk_7172706401) {
         base::math::CopyMatrix(&result, g_unk_7101a1a680);
-        return result;
+        return out;
     }
 
-    f32 x = xf->m[0][3];
-    f32 y = xf->m[1][3];
-    f32 z = xf->m[2][3];
-    base::math::Vector3 angles = fn_7100076acc(xf);
+    const Transform* frame = static_cast<const Transform*>(owner);
+    f32 x = frame->m[0][3];
+    f32 y = frame->m[1][3];
+    f32 z = frame->m[2][3];
+    base::math::Vector3 rotation = fn_7100076acc(frame);
 
-    UnkAngleMatrixCache& cache = g_unk_7172706408;
     f32 clamped = !(angle < -45.0f) ? angle : -45.0f;
     clamped = !(clamped >= 90.0f) ? clamped : 90.0f;
-    f32 key = (f32)(s32)__builtin_roundf(clamped);
+    f32 key = static_cast<f32>(static_cast<s32>(__builtin_roundf(clamped)));
 
-    u32 i = 0;
-    if (cache.count != 0) {
-        UnkAngleMatrix* it = cache.data;
-        UnkAngleMatrix* end = it + cache.count;
-        do {
-            if ((it++)->angle == key) {
-                break;
-            }
-            ++i;
-        } while (it != end);
-    }
+    u32 index = g_unk_7172706408.Find(key);
 
-    if (i >= cache.count && cache.growable) {
-        u32 capacity = cache.capacity;
-        if (i >= capacity && cache.growStep != 0) {
-            capacity = (i / cache.growStep + 1) * cache.growStep;
-        }
-        fn_7100467cc4(reinterpret_cast<char*>(&cache), capacity);
-        u32 count = i + 1;
-        fn_7100467cc4(reinterpret_cast<char*>(&cache), count);
-        for (u32 k = cache.count; k < count; ++k) {
-            new (&cache.data[k]) UnkAngleMatrix();
-        }
-        cache.count = count;
-    }
-
-    base::math::CopyMatrix(&result, cache.data[i].matrix);
-    TurnAndMove(&result, angles, x, y, z);
-    return result;
+    base::math::CopyMatrix(&result, g_unk_7172706408.At(index).matrix);
+    Rotate(&result, rotation);
+    result.m[3] = x + result.m[3];
+    result.m[7] = y + result.m[7];
+    result.m[11] = z + result.m[11];
+    return out;
 }

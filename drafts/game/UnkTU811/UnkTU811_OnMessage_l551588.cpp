@@ -19,11 +19,6 @@ using base::global::CStrId;
 using UnkPathMember_l551588 = base::UnkStrIdMemberOf<g_file_path_pool>;
 static UnkPathMember_l551588 s_path_l551588 asm("g_unk_71726e2048");
 
-inline const UnkGameManagerIdTable& IdTable_l551588() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return s_table;
-}
-
 // The near and far distances of a sound, set as one.
 struct UnkSoundRange_l551588 {
     f32 near;
@@ -116,6 +111,7 @@ alignas(8) char unk_statics_42[0x70];
 alignas(8) char unk_statics_43[0x70];
 char unk_statics_anchor;
 }  // namespace
+// CLEANUP(steering): padding: stands in for the unit's unwritten statics between the sound statics
 void refl_UnkStaticsUse_7100551588(void** out) {
     out[0] = unk_statics_0;
     out[1] = unk_statics_1;
@@ -192,14 +188,14 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l551588, field_0x2a6f0) == 0x2a6f0, "
 
 // CLEANUP(steering): padding: stands in for the unit's unwritten statics between the sound statics
 bool fn_7100551588(UnkEmmyAI_l551588* self, const CStrId* message) {
-    if (*message == IdTable_l551588().field_0x18c0) {
+    if (*message == GameManagerIdTable().field_0x18c0) {
         if (self->state != 1) {
             self->state = 1;
             self->vtable->vf_0x850(self);
         }
         if (void* animation = self->entity->animation)
             UnkSpitSend(animation, 0x76df0a29ce276deaull, 0x7c5476647f60cdaaull);
-        static UnkRangedSoundDesc_l551588 s_sound asm("g_unk_71726e2320");
+        static UnkRangedSoundDesc_l551588 s_sound;
         s_sound.kind.field_0x0 = 6;
         s_sound.path = reinterpret_cast<const CFilePathStrId&>(s_path_l551588);
         s_sound.field_0x38 = 2.0f;
@@ -211,7 +207,7 @@ bool fn_7100551588(UnkEmmyAI_l551588* self, const CStrId* message) {
                       true);
         fn_710114fe8c(self->entity->world, 0xe83eac0c8c30776cull, 0, 0);
     }
-    if (*message == IdTable_l551588().field_0x970) {
+    if (*message == GameManagerIdTable().field_0x970) {
         self->field_0x29ef5 = false;
         fn_710114fe8c(self->entity->world, 0xaf057066b81fccd4ull, 0, 0);
     }

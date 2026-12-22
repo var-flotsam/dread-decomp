@@ -18,7 +18,7 @@ struct UnkInventory;
 struct UnkAirMoveState_B71a6 {
     void* vtable;
     u8 pad_0x8[0x8];
-    s32 kind;
+    s32 id;
 };
 
 struct UnkMovement_l97e088 {

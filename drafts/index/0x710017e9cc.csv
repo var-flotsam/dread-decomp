@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710017e9cc,1420,drafts/game/UnkTU210/UnkTU210_Billboards_l17e9cc.cpp,operations,80.8,68,lean-k,preheader: hoisted size products and UV corner terms scheduled/spilled differently
+0x710017e9cc,1420,drafts/game/UnkTU210/UnkTU210_Billboards_l17e9cc.cpp,registers or order,98.0,7,anyu1222,addX/addY preheader fmul order and position csel schedule; draft is attempt 1 (later attempts scored lower)

@@ -84,6 +84,6 @@ void fn_7100a6ab44(UnkCommander_A5_b76* self) {
     SubAreaManager_A5_b76()->field_0xae0 = false;
     fn_7100eed85c(SubAreaManager_A5_b76(), g_unk_717274eab0, true, true);
     SubAreaManager_A5_b76()->field_0xae0 = true;
-    RequestState_A5_b73<15, 5>(&self->machine2, 1);
+    RequestState_A5_b73<15, 5, true>(&self->machine2, 1);
     RequestState_A5_b73<15, 8>(&self->machine, 1);
 }

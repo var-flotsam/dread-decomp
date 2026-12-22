@@ -7,7 +7,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBeamVec_ovb0138.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -51,9 +51,6 @@ struct UnkGrappleState_l81ade8 {
     s32 id;
 };
 
-// The states are only 4-aligned after the count.
-typedef UnkGrappleState_l81ade8* __attribute__((aligned(4))) UnkGrappleStatePtr_l81ade8;
-
 struct UnkGrappleStateMachine_l81ade8 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -65,14 +62,13 @@ struct UnkGrappleStateMachine_l81ade8 {
     u64 field_0x8;
     UnkGrappleState_l81ade8* current;
     UnkGrappleState_l81ade8* previous;
-    u32 count;
-    UnkGrappleStatePtr_l81ade8 states[16];
+    base::UnkCountedArray<UnkGrappleState_l81ade8*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 5;
 
-    UnkGrappleState_l81ade8* FindState(s32 id) { return FindStateById(states, count, id); }
+    UnkGrappleState_l81ade8* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;
