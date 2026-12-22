@@ -75,6 +75,10 @@ static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x144) == 0x144, "Un
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x181) == 0x181, "UnkGuiDisplayObject placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x190) == 0x190, "UnkGuiDisplayObject placeholder layout");
 
+// An object with children (GUI::CDisplayObjectContainer), such as a composition. Its own members, from
+// +0x1c0, are not spelled out here.
+struct UnkGuiDisplayObjectContainer : UnkGuiDisplayObject {};
+
 // The object's derived state, 0x38 bytes into it, as fn_71011cde14 returns it; the offsets are from
 // there, so +0x3c and +0x3e are the object's +0x74 (active) and +0x76 (shown) above.
 struct UnkGuiObjectState {
@@ -135,7 +139,7 @@ bool fn_71011d968c(UnkGuiDisplayObject* container, UnkGuiDisplayObject* child);
 
 // The child of the container whose name hash is `id`, from the list at +0x1d0 (searching the child
 // containers too), or null (src/game/GUI/CDisplayObjectContainer/fn_71011d9508.cpp).
-UnkGuiDisplayObject* fn_71011d98ec(UnkGuiDisplayObject* container, u64 id);
+UnkGuiDisplayObject* fn_71011d98ec(UnkGuiDisplayObjectContainer* container, u64 id);
 
 // GUI::CDisplayObject's constructor: the base's, the vtable, two empty ids, the display state and its
 // derived copy (unit sizes and scale, white, active and shown), the render slots at +0xb8, an empty

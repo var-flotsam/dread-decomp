@@ -47,7 +47,7 @@ struct UnkPlayerView_l18a5c4 {
 
 struct UnkPromptHolder_l18a5c4 {
     u8 pad_0x0[0x10];
-    UnkGuiDisplayObject* prompt;
+    UnkGuiDisplayObjectContainer* prompt;
 };
 struct UnkGame_l18a5c4 {
     u8 pad_0x0[0x2258];
@@ -75,7 +75,7 @@ static void RestoreFadeScreen() {
         UnkPromptHolder_l18a5c4* holder = reinterpret_cast<UnkGame_l18a5c4*>(g_unk_7101d47310)->holder;
         if (!holder)
             return;
-        UnkGuiDisplayObject* prompt = holder->prompt;
+        UnkGuiDisplayObjectContainer* prompt = holder->prompt;
         if (!prompt)
             return;
         UnkGuiDisplayObject* fade;
