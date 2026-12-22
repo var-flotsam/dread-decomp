@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71000fec3c,480,drafts/game/UnkTU99/fn_71000fec3c.cpp,conditions,95.8,5,overnight,
+0x71000fec3c,480,drafts/game/UnkTU99/fn_71000fec3c.cpp,conditions,97.5,3,staticflag1222,flag solved (static bool of CSoundSystemATK.cpp); left: the stopped/stopping and requested tests are in the other order

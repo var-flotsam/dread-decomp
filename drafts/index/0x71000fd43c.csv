@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71000fd43c,828,drafts/game/UnkTU99/fn_71000fd43c.cpp,control flow,14.6,176,lean-o2,sanitised path id data is read once in the original (37.6% with a hand-released union slot; not kept); block l
