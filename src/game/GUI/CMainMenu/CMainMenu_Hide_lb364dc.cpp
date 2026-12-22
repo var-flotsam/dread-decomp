@@ -55,7 +55,7 @@ struct UnkMenuHidden_lb364dc {
     u8 pad_0x238[0x260 - 0x238];
     bool field_0x260;
     u8 pad_0x261[0x268 - 0x261];
-    UnkGuiDisplayObject* display;  // 0x268
+    UnkGuiDisplayObjectContainer* display;  // 0x268
     u8 pad_0x270[8];
     u32 state;  // 0x278
     u8 pad_0x27c[4];

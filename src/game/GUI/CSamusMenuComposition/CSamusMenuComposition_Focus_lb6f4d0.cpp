@@ -125,8 +125,8 @@ void CSamusMenuComposition_SetPortraitFormFromFocusedName(UnkSamusMenuCompositio
     self->focused_before = true;
     self->focused_name = focused->name;
 
-    UnkGuiDisplayObject* portrait = As<fn_71011d7b84>(
-        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(self), CStrId("PORTRAITCAM_SAMUS", true)));
+    UnkGuiDisplayObjectContainer* portrait = static_cast<UnkGuiDisplayObjectContainer*>(As<fn_71011d7b84>(
+        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self), CStrId("PORTRAITCAM_SAMUS", true))));
     const UnkSamusForm_lb6f4d0 was = self->form;
     if (self->focused_name == CStrId("BombsListComposition", true)) {
         self->form = UnkSamusForm_lb6f4d0::Ball;

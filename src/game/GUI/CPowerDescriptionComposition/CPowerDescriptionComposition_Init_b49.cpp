@@ -59,8 +59,10 @@ void fn_7100b63848(UnkPowerDescCompositionInit* self) {
     self->description = As<fn_71011e8dfc>(FindByPath(self, CRntString("PopUpComposition.Content.DescriptionLabel")));
     reinterpret_cast<UnkGuiLabelWord*>(self->description)->field_0x2a4 = 1;
     self->scroll_bar = FindByPath(self, CRntString("PopUpComposition.Content.ScrollBarComposition"));
-    self->handle = fn_71011d94d4(As<fn_71011d7b84>(self->scroll_bar), CStrId("Handle", true));
-    self->bar = fn_71011d94d4(As<fn_71011d7b84>(self->scroll_bar), CStrId("Bar", true));
+    self->handle = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(As<fn_71011d7b84>(self->scroll_bar)),
+                                 CStrId("Handle", true));
+    self->bar = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(As<fn_71011d7b84>(self->scroll_bar)),
+                              CStrId("Bar", true));
     self->continue_down = As<fn_71011e8dfc>(FindByPath(self, CRntString("PopUpComposition.Content.ContinueDown")));
     if (self->continue_down)
         SetText(self->continue_down, CStrId("#GUI_ARROW_DOWN_BIG", true));

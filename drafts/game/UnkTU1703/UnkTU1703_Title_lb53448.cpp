@@ -76,7 +76,7 @@ struct UnkTitleScreenAFull_lb53448 : UnkTitleScreenA {
 };
 
 static inline UnkTitleLabel_lb53448* FindLabel(UnkGuiDisplayObject* root, const char* name) {
-    return reinterpret_cast<UnkTitleLabel_lb53448*>(fn_71011d94d4(root, CStrId(name, true)));
+    return reinterpret_cast<UnkTitleLabel_lb53448*>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(root), CStrId(name, true)));
 }
 
 void fn_7100b53448(UnkTitleScreenA* screen) {

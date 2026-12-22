@@ -137,7 +137,7 @@ bool fn_7100b30d70(UnkStateOwner* self) {
         reinterpret_cast<void (*)(UnkComposition*, const char*, bool)>(vtable[0x1e8 / 8])(menu, name, false);
         fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(self->current), true);
         UnkGuiChild* content = reinterpret_cast<UnkGuiChild*>(
-            fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(self->current), CStrId("Content", true)));
+            fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self->current), CStrId("Content", true)));
         if (content && content->field_0x30 && (*content->field_0x30)->count >= 2 && !self->field_0x260) {
             fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172762fd8);
             UnkWatched* watched = content->Watched();

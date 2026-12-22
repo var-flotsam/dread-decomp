@@ -113,7 +113,7 @@ static inline bool ReadValue(CBlackboard* blackboard, const CStrId& section, con
 
 // The child of that name when it is a map area.
 static inline UnkGuiDisplayObject* FindArea(UnkGuiDisplayObject* container, const CStrId& name) {
-    UnkGuiDisplayObject* child = fn_71011d94d4(container, name);
+    UnkGuiDisplayObject* child = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(container), name);
     if (!child)
         return nullptr;
     const CType* type = child->GetClass();
@@ -123,7 +123,7 @@ static inline UnkGuiDisplayObject* FindArea(UnkGuiDisplayObject* container, cons
 
 // The child of that name when it is a sprite.
 static inline UnkGuiDisplayObject* FindSprite(UnkGuiDisplayObject* container, const CStrId& name) {
-    UnkGuiDisplayObject* child = fn_71011d94d4(container, name);
+    UnkGuiDisplayObject* child = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(container), name);
     return child && fn_710009d50c(child->GetClass(), fn_71011f6890()) ? child : nullptr;
 }
 

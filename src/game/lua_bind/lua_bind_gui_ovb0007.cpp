@@ -239,7 +239,7 @@ namespace lua_bind {
 int HideEscapeCounter(lua_State* L) {
     UnkIngameMenu* menu = fn_7100deac84(g_unk_7101d47310);
     UnkGuiDisplayObject* object =
-        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(menu), CStrId("escapecomposition", true));
+        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(menu),CStrId("escapecomposition", true));
     if (object)
         reinterpret_cast<UnkGuiScriptObject_b0007*>(object)->vf_0x1e8("OnHide", false);
     return 0;

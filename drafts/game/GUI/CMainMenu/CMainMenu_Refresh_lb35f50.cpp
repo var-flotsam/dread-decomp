@@ -148,11 +148,11 @@ bool fn_7100b35f50(UnkMainMenu_lb35f50* self) {
         } else {
             reinterpret_cast<UnkMenuAnimated_lb35f50*>(self->display)->Play("OnShow", false);
             UnkMenuTarget_lb35f50* target =
-                reinterpret_cast<UnkMenuTarget_lb35f50*>(fn_71011d94d4(self->display, CStrId("Content", true)));
+                reinterpret_cast<UnkMenuTarget_lb35f50*>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->display), CStrId("Content", true)));
             if (target) {
                 fn_71011cdce8(self->display, true);
             } else {
-                target = reinterpret_cast<UnkMenuTarget_lb35f50*>(fn_71011d94d4(self->display, CStrId("Logo", true)));
+                target = reinterpret_cast<UnkMenuTarget_lb35f50*>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->display), CStrId("Logo", true)));
                 fn_71011cdce8(self->display, true);
             }
             if (Register(self, target))

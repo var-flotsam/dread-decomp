@@ -71,7 +71,7 @@ void fn_7100b64c38(UnkProfileButton_lb64c38* self) {
     if (menu) {
         fn_7100df9728(g_unk_7101d47310);
         UnkProfile_lb64c38* profile = menu->GetProfile(static_cast<s8>(self->slot));
-        UnkGuiDisplayObject* button = reinterpret_cast<UnkGuiDisplayObject*>(self);
+        UnkGuiDisplayObjectContainer* button = reinterpret_cast<UnkGuiDisplayObjectContainer*>(self);
         UnkGuiDisplayObject* empty =
             As<fn_71011d7b84>(fn_71011d94d4(button, CStrId("EmptyContent", true)));
         UnkSlotSummary_lb64c38 summary(profile->field_0x28.field_0x88);

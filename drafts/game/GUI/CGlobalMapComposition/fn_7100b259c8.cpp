@@ -97,11 +97,11 @@ void fn_7100b259c8(UnkGlobalMapLayout_lb259c8* self) {
     {
         static const CStrId s_glow("Glow", true);
         static const CStrId s_highlight("Highlight", true);
-        if (UnkGuiDisplayObject* magma = AsContainer(fn_71011d94d4(self->areas, s_magma))) {
+        if (UnkGuiDisplayObject* magma = AsContainer(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->areas), s_magma))) {
             CVector2D zero = {0.0f, 0.0f};
-            if (UnkGuiDisplayObject* glow = AsSprite(fn_71011d94d4(magma, s_glow)))
+            if (UnkGuiDisplayObject* glow = AsSprite(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(magma), s_glow)))
                 Place(glow, zero);
-            if (UnkGuiDisplayObject* highlight = AsSprite(fn_71011d94d4(magma, s_highlight)))
+            if (UnkGuiDisplayObject* highlight = AsSprite(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(magma), s_highlight)))
                 Place(highlight, zero);
         }
     }
@@ -109,8 +109,8 @@ void fn_7100b259c8(UnkGlobalMapLayout_lb259c8* self) {
     {
         static const CStrId s_area("C_CAV-AQUA-3", true);
         static const CStrId s_line("Line (1)", true);
-        if (UnkGuiDisplayObject* area = AsContainer(fn_71011d94d4(self->areas, s_area))) {
-            if (UnkGuiDisplayObject* line = AsSprite(fn_71011d94d4(area, s_line))) {
+        if (UnkGuiDisplayObject* area = AsContainer(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->areas), s_area))) {
+            if (UnkGuiDisplayObject* line = AsSprite(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(area), s_line))) {
                 static bool s_lineRead = false;
                 static CVector2D s_linePos;
                 if (!s_lineRead) {
@@ -127,8 +127,8 @@ void fn_7100b259c8(UnkGlobalMapLayout_lb259c8* self) {
     {
         static const CStrId s_area("C_CAV-MAG-1", true);
         static const CStrId s_line("Line (1)", true);
-        if (UnkGuiDisplayObject* area = AsContainer(fn_71011d94d4(self->areas, s_area))) {
-            if (UnkGuiDisplayObject* line = AsSprite(fn_71011d94d4(area, s_line))) {
+        if (UnkGuiDisplayObject* area = AsContainer(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->areas), s_area))) {
+            if (UnkGuiDisplayObject* line = AsSprite(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(area), s_line))) {
                 static bool s_lineRead = false;
                 static CVector2D s_linePos;
                 if (!s_lineRead) {

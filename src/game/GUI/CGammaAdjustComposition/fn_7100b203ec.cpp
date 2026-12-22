@@ -40,7 +40,7 @@ struct UnkGammaAdjustComposition_lb203ec {
     f32 field_0x234;
     s32 step;                            // 0x238
     s32 step_count;                      // 0x23c
-    UnkGuiDisplayObject* content;        // 0x240
+    UnkGuiDisplayObjectContainer* content;  // 0x240
     UnkGuiDisplayObject* slider_bar;     // 0x248
     UnkGuiDisplayObject* slider_handle;  // 0x250
 };

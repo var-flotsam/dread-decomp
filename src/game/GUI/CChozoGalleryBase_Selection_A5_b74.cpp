@@ -147,7 +147,7 @@ void fn_7100af8648(UnkGallery_A5_b74* self) {
         item->vf_0x1e8("Memory_OnReveal", false);
     }
     UnkGuiDisplayObject* background =
-        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(entry.item), CStrId("Background", true));
+        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(entry.item),CStrId("Background", true));
     if (background) {
         if (self->watch) {
             fn_71004f3ea4(self->watch, &self->watch);

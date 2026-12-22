@@ -13,7 +13,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100189c38(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
@@ -69,11 +68,12 @@ void fn_7100189c38(UnkParticleEmitter* self, const base::math::Vector3& directio
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
+        u32 particle = indices[i];
         UnkParticleQuad& q = quads[i];
 
-        const CVector3D& p = self->position.values[indices[i]];
-        const CVector3D& a = self->sizeA.Get(indices[i]);
-        const CVector3D& b = self->sizeB.Get(indices[i]);
+        const CVector3D& p = self->position.values[particle];
+        const CVector3D& a = self->sizeA.Get(particle);
+        const CVector3D& b = self->sizeB.Get(particle);
         f32 sumX = a.x + b.x;
         f32 sumPartY = addY * (a.y + b.y);
         f32 sumPartX = addX * sumX;

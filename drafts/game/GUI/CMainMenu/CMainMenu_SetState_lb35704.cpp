@@ -141,11 +141,11 @@ void fn_7100b35704(base::reflection::ReflectedObject* menu, u32 newState, bool a
             fn_71011cdce8(self->display, true);
         } else {
             reinterpret_cast<UnkMenuAnimated_lb35704*>(self->display)->Play("OnShow", false);
-            target = reinterpret_cast<UnkMenuTarget_lb35704*>(fn_71011d94d4(self->display, CStrId("Content", true)));
+            target = reinterpret_cast<UnkMenuTarget_lb35704*>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->display), CStrId("Content", true)));
             if (target) {
                 fn_71011cdce8(self->display, true);
             } else {
-                target = reinterpret_cast<UnkMenuTarget_lb35704*>(fn_71011d94d4(self->display, CStrId("Logo", true)));
+                target = reinterpret_cast<UnkMenuTarget_lb35704*>(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->display), CStrId("Logo", true)));
                 fn_71011cdce8(self->display, true);
             }
         }

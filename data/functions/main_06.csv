@@ -979,7 +979,7 @@ address,size,name,name_source,subsystem,status
 0x7100621ac0,28,fn_7100621ac0,unknown,game/ai?,O
 0x7100621adc,604,fn_7100621adc,unknown,game/ai?,M
 0x7100621d38,340,fn_7100621d38,unknown,game/ai?,O
-0x7100621e8c,560,fn_7100621e8c,unknown,game/ai?,U
+0x7100621e8c,560,fn_7100621e8c,unknown,game/ai?,O
 0x71006220bc,216,fn_71006220bc,unknown,game/ai?,O
 0x7100622194,88,fn_7100622194,unknown,game/ai?,O
 0x71006221ec,28,CNailongAIComponent::refl_GetDynamicClass,reflection,game/ai,O
@@ -1290,7 +1290,7 @@ address,size,name,name_source,subsystem,status
 0x710062c8c8,8,fn_710062c8c8,unknown,game/ai?,O
 0x710062c8d0,232,CObsydomithonAIComponent_InitAttackFromCharClassDef,inferred,game/ai?,O
 0x710062c9b8,88,fn_710062c9b8,unknown,game/ai?,O
-0x710062ca10,644,fn_710062ca10,unknown,game/ai?,U
+0x710062ca10,644,fn_710062ca10,unknown,game/ai?,O
 0x710062cc94,224,fn_710062cc94,unknown,game/ai?,O
 0x710062cd74,464,fn_710062cd74,unknown,game/ai?,O
 0x710062cf44,36,fn_710062cf44,unknown,game/ai?,O
@@ -1575,7 +1575,7 @@ address,size,name,name_source,subsystem,status
 0x7100639ec0,188,fn_7100639ec0,unknown,game/ai?,O
 0x7100639f7c,996,AddWeakRefOnceAndSetCurrentIfOnlyEntry,inferred,game/ai?,O
 0x710063a360,220,fn_710063a360,unknown,unknown,O
-0x710063a43c,780,fn_710063a43c,unknown,game/ai?,U
+0x710063a43c,780,fn_710063a43c,unknown,game/ai?,O
 0x710063a748,140,fn_710063a748,unknown,game/ai?,O
 0x710063a7d4,24,fn_710063a7d4,unknown,game/ai?,O
 0x710063a7ec,792,fn_710063a7ec,unknown,unknown,U
@@ -4861,7 +4861,7 @@ address,size,name,name_source,subsystem,status
 0x71006c8970,184,CSpitclawkAIComponent_Destroy,inferred,game/ai?,O
 0x71006c8a28,192,CSpitclawkAIComponent_DeletingDestroy,inferred,game/ai?,O
 0x71006c8ae8,120,fn_71006c8ae8,unknown,game/ai?,O
-0x71006c8b60,384,fn_71006c8b60,unknown,game/ai?,U
+0x71006c8b60,384,fn_71006c8b60,unknown,game/ai?,O
 0x71006c8ce0,260,fn_71006c8ce0,unknown,game/ai?,O
 0x71006c8de4,1568,fn_71006c8de4,unknown,game/ai?,U
 0x71006c9404,460,fn_71006c9404,unknown,game/ai?,O

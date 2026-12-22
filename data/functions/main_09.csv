@@ -1298,12 +1298,12 @@ address,size,name,name_source,subsystem,status
 0x710092fc8c,872,fn_710092fc8c,unknown,game/components?,U
 0x710092fff4,1220,fn_710092fff4,unknown,game/components?,U
 0x71009304b8,532,fn_71009304b8,unknown,game/components?,U
-0x71009306cc,640,fn_71009306cc,unknown,game/components?,U
+0x71009306cc,640,fn_71009306cc,unknown,game/components?,O
 0x710093094c,2748,fn_710093094c,unknown,game/components?,U
 0x7100931408,428,fn_7100931408,unknown,game/components?,U
 0x71009315b4,592,fn_71009315b4,unknown,game/components?,U
 0x7100931804,472,fn_7100931804,unknown,game/components?,O
-0x71009319dc,600,fn_71009319dc,unknown,game/components?,U
+0x71009319dc,600,fn_71009319dc,unknown,game/components?,O
 0x7100931c34,288,fn_7100931c34,unknown,game/components?,O
 0x7100931d54,280,fn_7100931d54,unknown,game/components?,O
 0x7100931e6c,28,CMeleeComponent::refl_GetDynamicClass,reflection,game/components,O
@@ -1633,7 +1633,7 @@ address,size,name,name_source,subsystem,status
 0x710094dcd0,32,fn_710094dcd0,unknown,game?,O
 0x710094dcf0,292,fn_710094dcf0,unknown,game?,O
 0x710094de14,8,fn_710094de14,unknown,game?,O
-0x710094de1c,1236,fn_710094de1c,unknown,game?,U
+0x710094de1c,1236,fn_710094de1c,unknown,game?,O
 0x710094e2f0,3912,fn_710094e2f0,unknown,game?,U
 0x710094f238,1504,fn_710094f238,unknown,game?,U
 0x710094f818,132,fn_710094f818,unknown,game?,O
@@ -2683,7 +2683,7 @@ address,size,name,name_source,subsystem,status
 0x710098e81c,752,fn_710098e81c,unknown,game/player?,O
 0x710098eb0c,508,fn_710098eb0c,unknown,game/player?,U
 0x710098ed08,800,fn_710098ed08,unknown,game/player?,U
-0x710098f028,708,fn_710098f028,unknown,game/player?,U
+0x710098f028,708,fn_710098f028,unknown,game/player?,O
 0x710098f2ec,20,fn_710098f2ec,unknown,game/player?,O
 0x710098f300,644,fn_710098f300,unknown,game/player?,U
 0x710098f584,184,fn_710098f584,unknown,game/player?,O
@@ -4245,7 +4245,7 @@ address,size,name,name_source,subsystem,status
 0x71009e0d48,104,fn_71009e0d48,unknown,game/player?,O
 0x71009e0db0,232,fn_71009e0db0,unknown,game/player?,O
 0x71009e0e98,48,fn_71009e0e98,unknown,game/player?,O
-0x71009e0ec8,760,fn_71009e0ec8,unknown,game/player?,U
+0x71009e0ec8,760,fn_71009e0ec8,unknown,game/player?,O
 0x71009e11c0,160,fn_71009e11c0,unknown,game/player?,O
 0x71009e1260,112,fn_71009e1260,unknown,game/player?,O
 0x71009e12d0,64,fn_71009e12d0,unknown,game/player?,O
@@ -4517,7 +4517,7 @@ address,size,name,name_source,subsystem,status
 0x71009f4bf8,288,CShockWaveComponent_AddActor,inferred,game/components?,O
 0x71009f4d18,560,CShockWaveComponent_CanHitActor,inferred,game/components?,O
 0x71009f4f48,688,CShockWaveComponent_GetDirection,inferred,game/components?,O
-0x71009f51f8,632,fn_71009f51f8,unknown,game/components?,U
+0x71009f51f8,632,fn_71009f51f8,unknown,game/components?,O
 0x71009f5470,164,fn_71009f5470,unknown,game/components?,O
 0x71009f5514,28,CShockWaveComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71009f5530,132,fn_71009f5530,unknown,game/components?,O

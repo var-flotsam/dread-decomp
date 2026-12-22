@@ -21,18 +21,22 @@ struct UnkCount_710016e75c {
     }
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710016e75c() {
+    // Two triangles per quad, three indices each: the first quad's second triangle starts at index 3.
     u16* indices = static_cast<u16*>(GetDefaultAllocator()->Allocate(0x3000, 8, 0x30));
+    u16* secondTriangle = indices + 3;
     g_unk_716e34c3c0 = static_cast<void**>(GetDefaultAllocator()->Allocate(0x10, 8, 0x30));
-    // Two triangles per quad.
     for (u32 i = 0; i < 0x400; ++i) {
-        indices[i * 6 + 0] = i * 4;
-        indices[i * 6 + 1] = i * 4 + 1;
-        indices[i * 6 + 2] = i * 4 + 2;
-        indices[i * 6 + 3] = i * 4 + 2;
-        indices[i * 6 + 4] = i * 4 + 1;
-        indices[i * 6 + 5] = i * 4 + 3;
+        u16 corner0 = i * 4;
+        u16 corner1 = i * 4 + 1;
+        u16 corner2 = i * 4 + 2;
+        u16 corner3 = i * 4 + 3;
+        indices[i * 6 + 0] = corner0;
+        indices[i * 6 + 1] = corner1;
+        indices[i * 6 + 2] = corner2;
+        secondTriangle[i * 6 + 0] = corner2;
+        secondTriangle[i * 6 + 1] = corner1;
+        secondTriangle[i * 6 + 2] = corner3;
     }
     g_unk_716e34c3c0[0] = GetDefaultAllocator()->Allocate(0x24000, 8, 0x30);
     void* second = GetDefaultAllocator()->Allocate(0x24000, 8, 0x30);

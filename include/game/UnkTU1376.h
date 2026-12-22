@@ -24,7 +24,7 @@ bool OpenDoorUnlessOpen(void*);
 // whether one was set.
 bool fn_71008d0a08(UnkDoorShieldLife6_ovb0001* self, const void* name, bool set, bool exact);
 void* fn_71008d89b0(void* owner);
-void fn_71008d498c(UnkDoorLife_b44a2* self, u32 a, u32 b, u32 c);
+bool fn_71008d498c(UnkDoorLife_b44a2* self, bool open, bool forced, bool always_send);
 UnkUnit2186Object* fn_71008d5d2c(void* owner);
 void BreakDoorVignettesAndNotifyDoorOpened(UnkDoorLock* door);
 void fn_71008d0c24(UnkDoorLifeA5_b61* self, f32 target, f32 speed);

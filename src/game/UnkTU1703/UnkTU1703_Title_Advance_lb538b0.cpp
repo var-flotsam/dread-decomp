@@ -55,7 +55,7 @@ struct UnkTitleTarget {
 
 struct UnkTitleScreenWait_lb538b0 {
     void* vtable;
-    UnkGuiDisplayObject* root;  // 0x8
+    UnkGuiDisplayObjectContainer* root;  // 0x8
     s32 state;                  // 0x10
     s32 field_0x14;
     f32 delay;  // 0x18

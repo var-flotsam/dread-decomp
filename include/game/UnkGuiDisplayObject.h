@@ -160,4 +160,4 @@ class CStrId;
 }
 // The container's direct child named `name`, from the list at +0x1d0, or null
 // (src/game/GUI/CDisplayObjectContainer/fn_71011d9508.cpp).
-UnkGuiDisplayObject* fn_71011d94d4(UnkGuiDisplayObject* container, const base::global::CStrId& name);
+UnkGuiDisplayObject* fn_71011d94d4(UnkGuiDisplayObjectContainer* container, const base::global::CStrId& name);
