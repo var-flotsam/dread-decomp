@@ -1,5 +1,5 @@
 // GUI::CDebugMenuEntryItemRenderer's unit (tools/tu_map.py): fn_7100affe40 names a display object
-// (the id at +0x130), attaches it to `parent` (fn_71011cd424) and hands it to the root
+// (the id at +0x130), applies `properties` (fn_71011cd424) and hands it to the root
 // (fn_71011b5598) under CList's condition (src/game/GUI/CList/CList_Selection_ovb0059.cpp);
 // fn_7100aff9fc lays out the row of entry `index` of the menu data: the label (vf_0x40) and the
 // entry's name (+0x30 of the element fn_7100affc6c gives) are copied, and a name starting
@@ -33,12 +33,12 @@ struct UnkDebugMenuItem_ovb0112 {
     bool field_0x188;
 };
 
-void fn_7100affe40(UnkGuiRoot* root, UnkDebugMenuItem_ovb0112* item, const CStrId* id, UnkGuiDisplayObject* parent) {
+void fn_7100affe40(UnkGuiRoot* root, UnkDebugMenuItem_ovb0112* item, const CStrId* id, PropertyBag* properties) {
     if (!item)
         return;
     item->id = *id;
-    if (parent)
-        fn_71011cd424(item->Object(), parent);
+    if (properties)
+        fn_71011cd424(item->Object(), properties);
     if (!item->field_0x187 &&
         (item->field_0x188 || item->field_0x184 ||
          (fn_71011cde14(item->Object())->field_0x3c &&

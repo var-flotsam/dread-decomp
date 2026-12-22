@@ -32,7 +32,6 @@ using base::math::CVector3D;
 void fn_71010fa6d4(char* self);
 // As src/game/CCharClassMushroomPlatformComponent/CCharClassMushroomPlatformComponent_Timer_ovb0110.cpp declares it.
 struct UnkMushroomLinkTarget_ov110;
-void fn_710088d004(void* set, void** slot);
 void fn_7101115fc4(void* self, void* arg);
 void fn_7101115fd0(void* self, void* arg);
 void fn_7101115fdc(void* self, void* arg);

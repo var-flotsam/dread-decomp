@@ -36,7 +36,7 @@ struct UnkUnit2754Item;
 struct UnkGuiRootQueue_b0210;
 struct UnkQueuedObject_b0210;
 void fn_71011bbf08(UnkGuiRootQueue_b0210* root, UnkQueuedObject_b0210* item, const CStrId* id,
-                   UnkGuiDisplayObject* parent);
+                   PropertyBag* properties);
 void fn_71011d0030(UnkGuiDisplayObject* self, bool flag);
 struct UnkGuiScreen_b0209;
 void fn_71011b33cc(UnkGuiScreen_b0209* self);

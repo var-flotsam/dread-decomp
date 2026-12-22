@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008e1cbc,488,drafts/game/CItemLifeComponent/fn_71008e1cbc.cpp,operations,16.3,102,lean-sib2,one extra add: &handle (+0x330) kept in a register across the unhook (the b54 track-link barrier case); fn_710
+0x71008e1cbc,488,drafts/game/CItemLifeComponent/CItemLifeComponent_Hit_l8e1cbc.cpp,operations,28.2,87,anyu1222b,opcodes 99.2% in order: one extra mov; self copied by the barrier (asm on self; CLEANUP form) instead of x21 k
