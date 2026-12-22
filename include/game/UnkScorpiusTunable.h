@@ -5,9 +5,11 @@
 #include "types.h"
 
 struct UnkScorpiusTunable_ovb0127 {
-    u8 pad_0x0[0x30];
-    f32 radius;      // 0x30
-    f32 field_0x34;  // the shock wave's +0x130
-    f32 field_0x38;  // the shock wave's +0x134
+    u8 pad_0x0[0x2c];
+    f32 attack_time;    // 0x2c
+    f32 radius;         // 0x30, the shock wave's length
+    f32 growing_time;   // 0x34, the shock wave's +0x130
+    f32 time_at_max;    // 0x38, the shock wave's +0x134
+    f32 charging_time;  // 0x3c
 };
 extern UnkScorpiusTunable_ovb0127 g_unk_7172702030;

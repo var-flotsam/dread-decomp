@@ -13,7 +13,6 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-extern void* const g_unk_71726eb438 __attribute__((visibility("hidden")));
 struct UnkTimelineKey_b59a3;
 extern UnkTimelineKey_b59a3 g_unk_710164a0e0;  // reached through the GOT
 

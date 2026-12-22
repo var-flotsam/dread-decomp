@@ -18,15 +18,12 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2747.h"
+#include "game/UnkTU46.h"
 #include "game/UnkTU57.h"
 #include "game/nn/time.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-extern UnkPropertyEx<> g_unk_71727593b8;  // ShowRemainingEmmis.
-
-void fn_710006d2a0(UnkSoundGroup* self_, u32 id);
 
 struct UnkMapMenuPanel;
 void fn_7100b40434(UnkMapMenuPanel* self, bool instant, f32 dt);

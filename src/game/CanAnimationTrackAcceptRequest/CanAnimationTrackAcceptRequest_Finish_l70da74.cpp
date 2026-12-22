@@ -1,6 +1,7 @@
 // Unit 1134 (CanAnimationTrackAcceptRequest), fn_710070da74: a track action's step for an instance: restarts
 // its motion or stops it by the definition's flags, takes its name and tells the listener. Names are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CActionInstance.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"
 #include "types.h"
@@ -69,7 +70,6 @@ struct UnkTrackAction_l70da74 {
     f32 field_0xa8;
 };
 
-f32 fn_7100c95f34(UnkPlayer_b42*);
 void fn_710070dc8c(UnkTrackAction_l70da74* self, const UnkFlags_71007142e8& mode, bool flag);
 
 static inline void ResetMotion(void* motion, const UnkFlags_71007142e8& all) {

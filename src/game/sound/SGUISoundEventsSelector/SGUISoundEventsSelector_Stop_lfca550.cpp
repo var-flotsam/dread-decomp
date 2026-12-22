@@ -8,12 +8,11 @@
 #include "base/snd/SoundHandle.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU50.h"
+#include "game/UnkTU83.h"
+#include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
 struct UnkRumbleEffect_l073f48;
-
-void fn_7100fca440(char* p0);
-u64* fn_71000d3b38(base::global::CRntVector<u64>* array, u32 index);
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);

@@ -7,6 +7,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassLifeComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
@@ -17,13 +18,11 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-extern void* const g_unk_71726eb438 __attribute__((visibility("hidden")));
 void fn_71005c49b8();
 
 struct UnkHydrogigaAI_b0166;
 struct UnkActorWith_b0166;
 void fn_71005c18dc(UnkHydrogigaAI_b0166* self, UnkActorWith_b0166* actor);
-f32 fn_7100a68874(char* object);
 
 struct UnkRecord_l5c14cc {
     u8 pad_0x0[0x28];

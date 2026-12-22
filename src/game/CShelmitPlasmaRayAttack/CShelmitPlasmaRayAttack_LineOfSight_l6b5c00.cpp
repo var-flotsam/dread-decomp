@@ -18,6 +18,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::reflection::ReflectedObject;
 
 // The component a hit belongs to; +0x30 is the actor that owns it.
 struct UnkPlasmaHitComponent_l6b5c00 {
@@ -88,7 +89,7 @@ struct UnkPlasmaCollider_l6b5c00 {
 
 struct UnkPlasmaRayOwner_ovb0126 {
     u8 pad_0x0[0x240];
-    base::reflection::ReflectedObject* ai;
+    ReflectedObject* ai;
 };
 
 struct UnkPlasmaRayTarget_ovb0126 {

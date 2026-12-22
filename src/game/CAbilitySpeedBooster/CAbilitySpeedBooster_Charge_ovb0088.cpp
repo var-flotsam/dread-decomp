@@ -171,7 +171,6 @@ struct UnkSpeedBoosterAbility_ovb0088 {
 };
 static_assert(__builtin_offsetof(UnkSpeedBoosterAbility_ovb0088, charge) == 0x398, "layout");
 
-void fn_710033c350(UnkSpeedBoosterAbility_ovb0088* self);
 struct UnkSmAbility2_A2_b63;
 
 void CAbilitySpeedBooster_UpdateActivationTime(UnkSpeedBoosterAbility_ovb0088* self, f32 dt) {

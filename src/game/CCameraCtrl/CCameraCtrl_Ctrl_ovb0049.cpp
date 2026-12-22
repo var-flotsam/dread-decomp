@@ -215,7 +215,6 @@ static inline void ReleaseRef(WeakHandle* ref) {
 }
 
 void fn_71010ed3b4(void* member);
-extern char g_unk_7101cb1720[];
 
 void fn_71010ed260(UnkCameraCtrl_ovb0049* self) {
     self->vtable = reinterpret_cast<void**>(g_unk_7101cb1720 + 0x10);

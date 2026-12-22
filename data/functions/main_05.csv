@@ -1962,7 +1962,7 @@ address,size,name,name_source,subsystem,status
 0x710057d6f0,360,fn_710057d6f0,unknown,game/ai?,O
 0x710057d858,644,fn_710057d858,unknown,game/ai?,O
 0x710057dadc,496,CFulmiteBellyMineAIComponent_PlayOrUpdateSoundVolumeAndPitch,inferred,game/ai?,O
-0x710057dccc,444,fn_710057dccc,unknown,game/ai?,U
+0x710057dccc,444,fn_710057dccc,unknown,game/ai?,O
 0x710057de88,124,fn_710057de88,unknown,game/ai?,O
 0x710057df04,580,fn_710057df04,unknown,game/ai?,O
 0x710057e148,88,fn_710057e148,unknown,game/ai?,O

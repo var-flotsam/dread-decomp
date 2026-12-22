@@ -35,6 +35,7 @@ struct UnkFollowRouteAction_l388344 {
     UnkRouteOwner_l388344* owner;  // 0x18
 };
 
+// CLEANUP(steering): fixed-store: the parameter block's zeroed runs written as single wide stores
 void fn_7100388344(UnkFollowRouteAction_l388344* self) {
     UnkRouteOwner_l388344* owner = self->owner;
     if (!owner)

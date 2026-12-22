@@ -471,7 +471,8 @@ struct UnkTypedPair_b0157 {
     void* type;
     void* obj;
 };
-s32 fn_7100fbde70(void* state, UnkTypedPair_b0157* value, s32 arg0, s32 arg1);
+struct UnkTypedPair_A6_b72;
+s32 fn_7100fbde70(void* state, UnkTypedPair_A6_b72* value, s32 arg0, s32 arg1);
 
 namespace lua_bind {
 s32 GetTunables(lua_State* L) {
@@ -483,6 +484,6 @@ s32 GetTunables(lua_State* L) {
     }
     base::reflection::UnkTunableRegistry* object = registry;
     UnkTypedPair_b0157 value = {fn_7100136df0(), &object};
-    return fn_7100fbde70(L, &value, 1, 2);
+    return fn_7100fbde70(L, reinterpret_cast<UnkTypedPair_A6_b72*>(&value), 1, 2);
 }
 }  // namespace lua_bind

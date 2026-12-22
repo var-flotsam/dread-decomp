@@ -9,7 +9,9 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkPolygon108.h"
+#include "game/UnkTU108.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU55.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkRefObject.h"
@@ -25,8 +27,6 @@ struct UnkEntityCollided;
 struct UnkGroundAI_ovb0146;
 struct UnkUnit1442Step;
 
-void fn_7101110030(UnkGroundAI_ovb0146* self);
-u32 fn_71001186d8(const UnkPolygon108* poly, u32 index, const base::math::CVector2D* v);
 void fn_710096eee8(UnkUnit1442Step* self);
 
 // A counted reference released through the object's virtual 0x10.

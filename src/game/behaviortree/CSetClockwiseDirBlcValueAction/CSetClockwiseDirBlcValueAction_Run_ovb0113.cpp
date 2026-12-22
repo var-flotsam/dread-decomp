@@ -4,6 +4,7 @@
 // as clockwise. When the blackboard property (+0x30) is set (fn_7100394e2c), it is given +0x38 with that sign
 // (fn_71003954fc). Running (5) then, failed (6) otherwise. Names and layouts are placeholders.
 #include "game/UnkActor.h"
+#include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -19,7 +20,6 @@ struct UnkDirVec2_ovb0113 {
 };
 // As its definition (src/game/UnkTU108/fn_71001186d8.cpp) has it.
 struct UnkPolygon108;
-u32 fn_71001186d8(const UnkPolygon108* poly, u32 index, const base::math::CVector2D* v);
 
 struct UnkCollection_ovb0113 {
     virtual void vf_0x0();

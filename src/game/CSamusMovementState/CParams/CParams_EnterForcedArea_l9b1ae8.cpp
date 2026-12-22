@@ -10,6 +10,7 @@
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU437.h"
 #include "game_s2/WeakHandle.h"
@@ -17,11 +18,6 @@
 
 using base::global::CRntVector;
 using base::reflection::ReflectedObject;
-
-struct UnkStruct_71007142e8 {
-    f32 m[12];
-    u8 pad_0x30[0x40];
-};
 
 // As src/game/CForcedMovementAreaComponent/CForcedMovementAreaComponent_Area_ovb0124.cpp declares them.
 struct UnkAreaBox_ovb0124 {

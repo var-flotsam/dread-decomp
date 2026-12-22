@@ -74,10 +74,6 @@ struct UnkArenaEntry2_b46a3;
 struct UnkArenaEntry_ovb0108;
 struct UnkArenaItemDef_ovb0108;
 
-void fn_7100e14fc8(UnkArenaEntry_ovb0108* entry, UnkGameManagerSub_0x608* owner, CBlackboard* blackboard);
-void fn_7100e15cec(UnkArenaEntry_ovb0108* entry, UnkGameManagerSub_0x608* owner, CBlackboard* blackboard,
-                   UnkArenaItemDef_ovb0108* item);
-
 // Reads the string id stored under `value` in the section; false when there is none.
 static inline bool ReadId(CBlackboard* blackboard, const CStrId& section, const UnkStrIdTableValue* value, CStrId* out) {
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))

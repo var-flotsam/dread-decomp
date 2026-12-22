@@ -4,6 +4,7 @@
 
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkPolygon108.h"
+#include "game/UnkTU108.h"
 #include "types.h"
 
 struct UnkMagnetParams_l9a79dc;
@@ -21,8 +22,6 @@ struct UnkExtents_l9a79dc {
 };
 
 __attribute__((visibility("hidden"))) extern base::math::CVector2D g_unk_710164b3c0;
-
-u32 fn_71001186d8(const UnkPolygon108* poly, u32 index, const base::math::CVector2D* v);
 
 static inline const base::math::CVector2D& Pt(const UnkPolyPoint108* p) {
     return *reinterpret_cast<const base::math::CVector2D*>(p);

@@ -18,7 +18,6 @@
 using base::reflection::ReflectedObject;
 
 struct UnkSpeedBoosterAbility_ovb0088;
-void fn_710033c350(UnkSpeedBoosterAbility_ovb0088* self);
 extern const u8 g_unk_7101649064[] __attribute__((visibility("hidden")));  // the model colour of the end
 extern const u8 g_unk_7101649074[] __attribute__((visibility("hidden")));
 
@@ -167,7 +166,5 @@ void fn_710033d340(UnkSpeedBooster_l33d340* self, s32 reason) {
         u64 key = self->TimelineKey();
         fn_7100d7c828(actor, &key, false);
     }
-    // CAbility's end also takes the reason, which the shared declaration lacks.
-    reinterpret_cast<void (*)(UnkSmLockon_A1_b64*, s32)>(fn_71002fa068)(reinterpret_cast<UnkSmLockon_A1_b64*>(self),
-                                                                        reason);
+    fn_71002fa068(reinterpret_cast<UnkSmLockon_A1_b64*>(self), reason);  // CAbility's end
 }

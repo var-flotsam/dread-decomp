@@ -5,27 +5,17 @@
 #include "game/AnimTime.h"
 #include "game/CAttack.h"
 #include "game/CScorpiusAttack.h"
+#include "game/CScorpiusPoisonousGasAttack.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
+#include "game/UnkScorpiusTunable.h"
 #include "game/UnkTU1501.h"
 #include "reflected/CCharClassScorpiusPoisonousGasAttack.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-void fn_710068685c(CAttack* self, f32 dt);
-bool fn_7100689c0c(UnkGasAttack* self);
 void fn_710080f3c4(void* wave, f32 radius, f32 length);
-
-struct UnkScorpiusTunable_ovb0127 {
-    u8 pad_0x0[0x2c];
-    f32 attack_time;    // 0x2c
-    f32 wave_length;    // 0x30
-    f32 growing_time;   // 0x34
-    u8 pad_0x38[4];
-    f32 charging_time;  // 0x3c
-};
-extern UnkScorpiusTunable_ovb0127 g_unk_7172702030;
 
 struct UnkPoisonGasEnd_l689f80;
 __attribute__((visibility("hidden"))) extern UnkPoisonGasEnd_l689f80 g_unk_71727034b8;
@@ -89,7 +79,7 @@ void fn_7100689f80(UnkPoisonGasAttack_l689f80* self, f32 dt) {
                 fn_710080f3c4(self->wave, 0.0f, -1.0f);
                 self->growing = false;
             } else {
-                fn_710080f3c4(self->wave, 0.0f, time * tunable.wave_length / tunable.growing_time);
+                fn_710080f3c4(self->wave, 0.0f, time * tunable.radius / tunable.growing_time);
             }
         }
         UnkScorpiusGasFlags_l689f80& gas = ScorpiusAI_l689f80(OwnerActor(self))->gas;

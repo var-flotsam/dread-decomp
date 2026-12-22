@@ -6,7 +6,7 @@
 
 namespace {
 
-struct UnkBlock {
+struct UnkBlock_lc71740 {
     u32 v[5];
 };
 
@@ -23,12 +23,12 @@ struct UnkByteColor {
     u8 a;
 };
 
-struct UnkRecord {
-    UnkRecord(const UnkRecord& o)
+struct UnkRecord_lc71740 {
+    UnkRecord_lc71740(const UnkRecord_lc71740& o)
         : field_0x0(o.field_0x0), field_0x4(o.field_0x4), field_0x8(o.field_0x8), field_0x1c(o.field_0x1c),
           field_0x20(o.field_0x20), field_0x24(o.field_0x24) {}
 
-    UnkRecord& operator=(const UnkRecord& o) {
+    UnkRecord_lc71740& operator=(const UnkRecord_lc71740& o) {
         field_0x0 = o.field_0x0;
         field_0x4 = o.field_0x4;
         field_0x8 = o.field_0x8;
@@ -40,19 +40,19 @@ struct UnkRecord {
 
     u32 field_0x0;
     u32 field_0x4;
-    UnkBlock field_0x8;
+    UnkBlock_lc71740 field_0x8;
     UnkByteColor field_0x1c;
     u32 field_0x20;
     u16 field_0x24;
 };
-static_assert(sizeof(UnkRecord) == 0x28, "UnkRecord placeholder layout");
+static_assert(sizeof(UnkRecord_lc71740) == 0x28, "UnkRecord_lc71740 placeholder layout");
 
 }  // namespace
 
 // The records follow the count in place; the capacity is not known here.
 struct UnkRecordArray_lc71740 {
-    UnkRecord& At(u32 index) { return reinterpret_cast<UnkRecord*>(storage)[index]; }
-    const UnkRecord* Data() const { return reinterpret_cast<const UnkRecord*>(storage); }
+    UnkRecord_lc71740& At(u32 index) { return reinterpret_cast<UnkRecord_lc71740*>(storage)[index]; }
+    const UnkRecord_lc71740* Data() const { return reinterpret_cast<const UnkRecord_lc71740*>(storage); }
 
     u32 count;
     alignas(4) u8 storage[1];
@@ -71,7 +71,7 @@ void fn_7100c71740(UnkRecordArray_lc71740* dst, const UnkRecordArray_lc71740* sr
             dst->At(i) = src->Data()[i];
     }
     for (u64 i = old; i < src->count; ++i) {
-        new (&dst->At(i)) UnkRecord(src->Data()[i]);
+        new (&dst->At(i)) UnkRecord_lc71740(src->Data()[i]);
         dst->count = i + 1;
     }
     dst->count = src->count;

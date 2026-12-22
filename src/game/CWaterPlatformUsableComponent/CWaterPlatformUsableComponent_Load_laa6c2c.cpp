@@ -8,6 +8,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CBlackboard.h"
 #include "game/CUsableComponent.h"
+#include "game/CWaterPlatformUsableComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU1730.h"
@@ -22,9 +23,6 @@ using base::math::CVector4D;
 struct UnkMapAcquisition_la8593c;
 struct UnkWaterPlatform2_b0105;
 struct UnkScriptCaller;
-
-void fn_7100a9eff4(UnkMapAcquisition_la8593c* self, CBlackboard* blackboard);  // the base method
-void fn_7100aa6a2c(UnkWaterPlatform2_b0105* self, f32 t);
 
 struct UnkWaterPlatformOwner_laa6c2c {
     u8 pad_0x0[0x1e0];

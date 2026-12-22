@@ -33,6 +33,7 @@ bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
 bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);
 #include "base/reflection/TypeObject.h"
 
+struct UnkGroundAI_ovb0146;
 struct UnkPathList_ovb0146;
 struct UnkAnimFlags_l38ce9c;
 struct UnkAnimKey_l38ce9c;
@@ -157,3 +158,4 @@ void fn_7101110330(UnkPathList_ovb0146* list, f32 step);
 struct UnkRobotSoldierAI_A2_b69;
 bool fn_710110583c(UnkRobotSoldierAI_A2_b69* self);
 char* fn_71011065a8(char* p0, char* p1);
+void fn_7101110030(UnkGroundAI_ovb0146* self);

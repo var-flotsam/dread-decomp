@@ -4125,7 +4125,7 @@ address,size,name,name_source,subsystem,status
 0x71001d9c28,1112,fn_71001d9c28,unknown,unknown,U
 0x71001da080,192,fn_71001da080,unknown,unknown,O
 0x71001da140,288,fn_71001da140,unknown,unknown,O
-0x71001da260,644,fn_71001da260,unknown,unknown,U
+0x71001da260,644,fn_71001da260,unknown,unknown,m
 0x71001da4e4,364,fn_71001da4e4,unknown,unknown,O
 0x71001da650,492,fn_71001da650,unknown,unknown,U
 0x71001da83c,2684,fn_71001da83c,unknown,unknown,U

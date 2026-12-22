@@ -5,10 +5,9 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU101.h"
+#include "game/UnkTU83.h"
+#include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
-
-void fn_7100fca440(char* p0);
-u64* fn_71000d3b38(base::global::CRntVector<u64>* self, u32 index);  // its GrowAt
 
 // The sound a handle names, as far as this unit reads it.
 struct UnkSoundView_2626 {

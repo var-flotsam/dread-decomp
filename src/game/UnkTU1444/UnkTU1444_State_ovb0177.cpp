@@ -17,6 +17,7 @@
 #include "game/UnkTU1130.h"
 #include "game/UnkTU1440.h"
 #include "game/UnkTU1444.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU376.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
@@ -31,7 +32,6 @@ struct UnkUnit1441Apply_A4_b74;
 struct UnkUnit1441Msg_A4_b74;
 void fn_7100707ef0(void* member, const UnkUnit1444Msg_ovb0177* msg, bool reset);
 bool fn_71010faac0(UnkTrackSelf_b0143* self);
-void fn_7101110030(UnkGroundAI_ovb0146* self);
 
 struct UnkUnit1444Msg_ovb0177 {
     u8 pad_0x0[0x38];

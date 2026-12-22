@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710101e7d8,836,drafts/game/UnkTU2645/fn_710101e7d8.cpp,operations,9.6,187,lean-r2kf,first loop: Clang uses a down-counter instead of the original end-pointer compare; shifting all after; static
+0x710101e7d8,836,drafts/game/UnkTU2645/UnkTU2645_Prune_l01e7d8.cpp,operations,97.6,5,anyu1222g,gather loop gets a count*16 down-counter where original keeps end pointer (x27); 209 vs 203 insns. Empty handl

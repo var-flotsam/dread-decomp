@@ -12,8 +12,6 @@
 
 using base::global::CStrId;
 
-extern char g_unk_7101cb1720[];
-
 struct UnkState_l0ed044 {
     UnkState_l0ed044() : field_0x0(0), field_0x4(0.0f), field_0x8(0.0f), field_0xc(false), field_0xd(false) {}
 

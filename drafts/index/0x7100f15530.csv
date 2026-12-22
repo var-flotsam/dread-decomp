@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100f15530,1064,drafts/game/UnkTU2596/fn_7100f15530.cpp,control flow,7.5,230,lean-w2-20261205,loop block layout (original puts position tail first) and label slot addressing; opcodes 84% in order
+0x7100f15530,1064,drafts/game/InitEndScreenStatics/InitEndScreenStatics_BuildLabels_lf15530.cpp,control flow,9.4,238,anyu1222g,opcodes 96% in order; frame and slots equal; ours loses the cmp w8;#2 of the align tail (case 2 and default me

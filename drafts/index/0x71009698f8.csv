@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009698f8,1200,drafts/game/UnkTU1441/fn_71009698f8.cpp,registers or order,92.3,23,sib-cloud-b,IsNear compare form: draft's 'b.x <= a.x + eps' flips fcmp operands; attempt 3's 'a.x + eps >= b.x' (with b.lt
+0x71009698f8,1200,drafts/game/UnkTU1441/UnkTU1441_UpdateMovement_l9698f8.cpp,registers or order,93.0,21,anyu1222g,draft is attempt 2 (92.3%; KIND order; 23 insns): register choice in the IsNear block. Attempt 3 (scalar Near

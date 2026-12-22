@@ -4,12 +4,11 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU2563.h"
+#include "game/UnkTU2564.h"
 #include "types.h"
 
 using base::reflection::CClass;
-
-extern char g_unk_71727c4670[];  // the "minimap" type
-extern char g_unk_71727c83d8[];  // the "mmapdef" type
 
 void* fn_7100e8f600(void* self, const void* const* typeId, u32 flags) {
     const CClass* desc;

@@ -10,12 +10,11 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU322.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CRntVector;
-
-extern void* g_unk_7101a20420[];  // the vtable
 
 struct UnkShared_l21c4cc;
 struct UnkSlotPool_ovb0224;
