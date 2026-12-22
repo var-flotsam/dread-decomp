@@ -44,7 +44,6 @@ extern UnkEnumType g_unk_71729f0270;
 extern UnkEnumType g_unk_71729f0280;
 extern UnkEnumType g_unk_71729f0288;
 extern UnkEnumType g_unk_71729f0290;
-extern UnkEnumType g_unk_71729f02a0;
 extern UnkEnumType g_unk_71729f02a8;
 
 void fn_7100fcbf50() {

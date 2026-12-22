@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkRushRecord_b0195;
 struct UnkPropertyName;
 struct UnkTunable_71727bd078;
 struct UnkRush_b0195;
@@ -35,6 +36,11 @@ extern f32 g_unk_7101aa94a8;
 void fn_7100dcd070(UnkRush_b0195* self);
 void fn_7100dcdc18(void* self);
 extern base::global::CStrId g_unk_71727bdb88 __attribute__((visibility("hidden")));
-void fn_7100dcf890(void* self, u32 a, u32 flags);
+void fn_7100db8374(UnkRushRecord_b0195* record);
+void fn_7100dcb178(UnkRush_b0195* self, u32 level, bool flag);
+void fn_7100dcbd88(UnkRush_b0195* self);
+extern f32 g_unk_7101aa94a4;
 extern void* g_unk_7101aa94b8[];
+extern void* g_unk_7101aa9608[];
+void fn_7100dcf890(void* self, u32 a, u32 flags);
 extern void* g_unk_7101aa9660[];

@@ -9,3 +9,6 @@
 struct UnkCounted_71011934b0;
 struct UnkKey_71011934b0;
 UnkCounted_71011934b0* fn_7100255ce8(const base::global::CStrId& name, UnkKey_71011934b0* const* key, u64 flags);
+struct UnkActorDef_A1b71;
+struct UnkActorDefEntry_A1b71;
+UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* self, const char* name);

@@ -8,6 +8,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/CMovementComponent.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
 
@@ -89,7 +90,6 @@ struct UnkMoveState_970f2c {
 static_assert(__builtin_offsetof(UnkMoveState_970f2c, block_0xb8) == 0xb8, "UnkMoveState_970f2c layout");
 
 struct UnkMovement3_ovb0048;
-void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 void fn_71010c98ec(UnkMovement_970f2c* movement, u32* state, UnkActionRequest_970f2c* request);
 
 // The key of the empty id.

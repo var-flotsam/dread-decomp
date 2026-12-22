@@ -136,3 +136,5 @@ bool fn_710110c83c(void* object);
 bool fn_7101110964(UnkInPathPatrolAI_l38ce9c* ai, const base::global::CStrId* anim, const UnkAnimKey_l38ce9c* key, const UnkAnimFlags_l38ce9c* flags, f32 a, f32 b);
 int fn_710110a6bc(UnkYamplotXAIView_l6f2de0* self, const UnkYamplotXCandidate_l6f2de0* candidates, const UnkYamplotXPosOverride_l6f2de0* over);
 void fn_7101110330(UnkPathList_ovb0146* list, f32 step);
+struct UnkRobotSoldierAI_A2_b69;
+bool fn_710110583c(UnkRobotSoldierAI_A2_b69* self);

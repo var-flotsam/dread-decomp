@@ -14,8 +14,6 @@ struct UnkSurvivalConfig_c925c {
     f32 field_0xa5c;
 };
 
-extern f32 g_unk_7101aa94a4;
-
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 f32 fn_7100dc925c(UnkSurvivalConfig_c925c* self) {
     const f32 zero = 0.0f;
