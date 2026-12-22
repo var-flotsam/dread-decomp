@@ -101,6 +101,7 @@ static inline Vector3 Negate(const Vector3& v) {
 }
 
 // CLEANUP(steering): noescape on fn_7100ece124's result: keeps `result` in a register across the calls before it
+// (goes once fn_7100ece124 matches in this file, which shows the compiler the same)
 s32 fn_7100ecee50(UnkHitAttack_ecee50* self, UnkHitActor_ecee50* actor, const u32* pos, const u32* dir,
                   UnkHitInfo_ecee50* info, UnkWeakTarget* other) {
     s32 result = 0;
