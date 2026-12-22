@@ -1,43 +1,51 @@
 // Unit 2635: resets a music-state holder: returns its state machine to state 0 and, in mode 2, fades
 // every music channel out. Names and layouts are placeholders.
 #include "game/UnkMask.h"
+#include "game/UnkStateMachineFind.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkState_lfd0998 {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual void Enter(s32 previousId);
-    virtual void Exit(s32 reason);
-    u8 pad_0x8[0x8];
-    u32 id;  // 0x10
+    virtual void Enter(s32 previous_id);
+    virtual void Exit(s32 next_id);
+    u64 field_0x8;
+    s32 id;  // 0x10
 };
 
-#pragma pack(push, 4)
+struct UnkMusicStep_lfd0998 : UnkState_lfd0998 {};
+
+// The states are only 4-aligned after the count.
 struct UnkStateMachine_lfd0998 {
+    static const s32 kNone = 0x7fffffff;
+
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void OnEnter(UnkState_lfd0998* previous, UnkState_lfd0998* next);
-    virtual void OnExit(UnkState_lfd0998* current, UnkState_lfd0998* next);
-    u8 pad_0x8[0x8];
+    virtual void OnExit(UnkState_lfd0998* current, UnkMusicStep_lfd0998* next);
+    u64 field_0x8;
     UnkState_lfd0998* current;   // 0x10
     UnkState_lfd0998* previous;  // 0x18
-    u32 count;                   // 0x20
-    u8 states[8];                // 0x24, `count` state pointers
+    base::UnkCountedArray<UnkMusicStep_lfd0998*, 1> states;  // 0x20
 
-    UnkState_lfd0998** begin() { return reinterpret_cast<UnkState_lfd0998**>(states); }
-    UnkState_lfd0998** end() { return begin() + count; }
-
-    UnkState_lfd0998* Find(u32 id) {
-        for (UnkState_lfd0998* state : *this)
-            if (state->id == id)
-                return state;
+    UnkMusicStep_lfd0998** FindSlot(s32 id) {
+        for (UnkMusicStep_lfd0998 **it = states.begin(), **end = states.end(); it != end; ++it) {
+            if ((*it)->id == id)
+                return it;
+        }
         return nullptr;
     }
 
-    void ChangeState(UnkState_lfd0998* next) {
+    UnkMusicStep_lfd0998* Find(s32 id) {
+        UnkMusicStep_lfd0998** slot = FindSlot(id);
+        return slot ? *slot : nullptr;
+    }
+
+    void ChangeState(UnkMusicStep_lfd0998* next) {
         if (current) {
             current->Exit(0);
             OnExit(current, next);
@@ -45,18 +53,17 @@ struct UnkStateMachine_lfd0998 {
         previous = current;
         current = next;
         if (next) {
-            next->Enter(previous ? previous->id : 0x7fffffff);
+            next->Enter(previous ? previous->id : kNone);
             OnEnter(previous, next);
         }
     }
 
-    void SetState(u32 id) {
+    void SetState(s32 id) {
         if (current && current->id == id)
             return;
         ChangeState(Find(id));
     }
 };
-#pragma pack(pop)
 
 struct UnkMusicOwner_lfd0998 {
     u8 pad_0x0[0x8];
@@ -68,7 +75,7 @@ struct UnkMusicState_lfd0998 {
     UnkMusicOwner_lfd0998* owner;  // 0x8
     u8 pad_0x10[0x20];
     UnkStateMachine_lfd0998 machine;  // 0x30
-    u8 pad_0x5c[0x78];
+    u8 pad_0x60[0x74];
     s32 field_0xd4;
     bool field_0xd8;
     u8 pad_0xd9[0xa87];
@@ -78,21 +85,13 @@ struct UnkMusicState_lfd0998 {
 static_assert(__builtin_offsetof(UnkMusicState_lfd0998, field_0xd4) == 0xd4, "");
 static_assert(__builtin_offsetof(UnkMusicState_lfd0998, field_0xb60) == 0xb60, "");
 
-inline const UnkMask& MaskNone4_lfd0998() {
-    static UnkMask s_mask;
-    return s_mask;
+inline const UnkMask& UnkMaskNone4() {
+    static UnkMask s asm("g_unk_71727bdf70");
+    return s;
 }
-inline const UnkMask& MaskAll4_lfd0998() {
-    static UnkMask s_mask(~MaskNone4_lfd0998().bits & 0xf);
-    return s_mask;
-}
-inline const UnkMask& MaskNone9_lfd0998() {
-    static UnkMask s_mask;
-    return s_mask;
-}
-inline const UnkMask& MaskAll9_lfd0998() {
-    static UnkMask s_mask(~MaskNone9_lfd0998().bits & 0x1ff);
-    return s_mask;
+inline const UnkMask& UnkMaskAll4() {
+    static UnkMask s asm("g_unk_71727bdf60")(~UnkMaskNone4().bits & 0xf);
+    return s;
 }
 
 void fn_7100fd0998(UnkMusicState_lfd0998* self, s32 mode) {
@@ -105,7 +104,7 @@ void fn_7100fd0998(UnkMusicState_lfd0998* self, s32 mode) {
     }
     if (mode == 2) {
         void* music = self->owner ? self->owner->music : nullptr;
-        fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(music), MaskAll4_lfd0998(), MaskAll9_lfd0998(), 0.0f);
+        fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(music), UnkMaskAll4(), UnkMaskOf<UnkMusicMaskTag>::All(), 0.0f);
         self->field_0xb60 = 0;
     }
 }

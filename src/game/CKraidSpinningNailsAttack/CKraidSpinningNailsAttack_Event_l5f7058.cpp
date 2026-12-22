@@ -93,6 +93,7 @@ static inline bool IsHighAboveTarget(UnkKraidNailsAttack_l5f7058* self) {
     return kraid->phase == 1 && fn_71005fd8c0(kraid).y > fn_7100d7c990(self->owner)->field_0x54 + 200.0f;
 }
 
+// CLEANUP(steering): a switch on the bool: the two sends' requests keep stack slots of their own, as the original
 bool fn_71005f7058(UnkKraidNailsAttack_l5f7058* self, UnkEvent_l5f7058* event) {
     if (event->kind != 1)
         return true;

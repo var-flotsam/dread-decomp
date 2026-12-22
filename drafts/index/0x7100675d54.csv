@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100675d54,420,drafts/game/behaviortree/CSabotoruIsFarFromCornerCondition/fn_7100675d54.cpp,control flow,37.1,64,lean-r2kg,final bool return folds to eor instead of the original branch; stack frame 0x10 smaller and the search-result
+0x7100675d54,420,drafts/game/behaviortree/CSabotoruIsFarFromCornerCondition/CSabotoruIsFarFromCornerCondition_Check_l675d54.cpp,operations,21.9,79,anyu1222d,attempt 2: 93.7% of opcodes in order
