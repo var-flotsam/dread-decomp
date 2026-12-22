@@ -2,7 +2,9 @@
 // owner's position, grows the pulse along its curve and places its model, gathers the objects it reaches
 // (nearest first), fades the sounds in and updates each pulse while the fade runs, and stops once the
 // active time is over. Names and layouts are placeholders.
+#include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
+#include "game/CAbilitySonar.h"
 #include "game/CSpecialEnergyComponent.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU101.h"
@@ -13,23 +15,6 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkSonarCurve_l335b58 {
-    u8 pad_0x0[0x10];
-    const char* name;  // 0x10
-    u8 pad_0x18[0x2c];
-    u32 uses;  // 0x44
-};
-
-struct UnkSonarTunable_l335b58 {
-    u8 pad_0x0[0x28];
-    f32 fade_time;   // 0x28
-    f32 max_radius;  // 0x2c
-    u8 pad_0x30[0x48];
-    f32 grow_time;                 // 0x78
-    u8 pad_0x7c[4];
-    UnkSonarCurve_l335b58* curve;  // 0x80
-};
-extern UnkSonarTunable_l335b58 g_unk_71726b0c48;
 extern const char* g_unk_7101a235b8;
 
 struct UnkSonarPos_l335b58 {
@@ -46,16 +31,10 @@ struct UnkSonarPulse_l335b58 {
 struct UnkSonarTarget_l335b58;
 
 // The objects the pulse reaches, nearest first.
-struct __attribute__((packed, aligned(4))) UnkSonarHits_l335b58 {
-    u32 count;
-    UnkSonarTarget_l335b58* items[64];
-};
+struct UnkSonarHits_l335b58 : base::UnkCountedArray<UnkSonarTarget_l335b58*, 64> {};
 
-// The pulses running (as the hit list, 4-byte aligned).
-struct __attribute__((packed, aligned(4))) UnkSonarPulses_l335b58 {
-    u32 count;
-    UnkSonarPulse_l335b58* items[32];
-};
+// The pulses running.
+struct UnkSonarPulses_l335b58 : base::UnkCountedArray<UnkSonarPulse_l335b58*, 32> {};
 
 struct UnkSonarSound_l335b58 {
     UnkInterp_7100105d34* sound;
@@ -75,11 +54,6 @@ struct UnkSonarModel_l335b58 {
 struct UnkSonarEnergyHolder_l335b58 {
     u8 pad_0x0[0x10];
     UnkTarget429* energy;  // 0x10
-};
-
-struct UnkSonarPart_l335b58 {
-    u8 pad_0x0[0xe8];
-    UnkSonarEnergyHolder_l335b58* energy_holder;  // 0xe8
 };
 
 struct UnkSonarActor_l335b58 {
@@ -104,7 +78,10 @@ struct UnkSonarNearer_l335b58 {
 };
 void fn_7100335eb8(UnkAbilitySonar_l335b58* self, UnkSonarPulses_l335b58* pulses, UnkSonarHits_l335b58* hits);
 void fn_7100336128(UnkAbilitySonar_l335b58* self, UnkSonarPulses_l335b58* pulses, UnkSonarHits_l335b58* hits);
-void fn_7100338620(UnkSonarTarget_l335b58** first, UnkSonarTarget_l335b58** last, UnkSonarNearer_l335b58* nearer);
+// std::sort of the hit list (defined as an alias in fn_7100338620.cpp).
+extern "C" void fn_7100338620();
+using SortHits_l335b58 = void (*)(UnkSonarTarget_l335b58** first, UnkSonarTarget_l335b58** last,
+                                  UnkSonarNearer_l335b58* nearer);
 
 struct UnkAbilitySonar_l335b58 {
     void** vtable;
@@ -140,6 +117,12 @@ static inline void FadeTo(const UnkSonarSoundRef_l335b58& ref, f32 volume) {
         fn_7100105d34(handle->sound, volume, false, 0.2f);
 }
 
+// Sorts the hits, nearest to the comparator's point first.
+static inline void SortHits(UnkSonarTarget_l335b58** first, UnkSonarTarget_l335b58** last,
+                            UnkSonarNearer_l335b58 nearer) {
+    reinterpret_cast<SortHits_l335b58>(fn_7100338620)(first, last, &nearer);
+}
+
 static inline bool IsEqual(f32 a, f32 b, f32 tolerance) {
     return a - tolerance <= b && a + tolerance >= b;
 }
@@ -156,7 +139,7 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
         fn_710007b444(&self->position, reinterpret_cast<const UnkVec3*>(&actor_position));
     }
 
-    UnkSonarTunable_l335b58& tunable = g_unk_71726b0c48;
+    UnkSonarTunable& tunable = g_unk_71726b0c48;
     f32 grow = self->grow + dt;
     f32 grow_time = tunable.grow_time;
     grow = grow < grow_time ? grow : grow_time;
@@ -191,10 +174,7 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
 
     self->hits.count = 0;
     fn_7100335eb8(self, &self->pulses, &self->hits);
-    {
-        UnkSonarNearer_l335b58 nearer = {&self->position};
-        fn_7100338620(self->hits.items, self->hits.items + self->hits.count, &nearer);
-    }
+    SortHits(self->hits.begin(), self->hits.end(), UnkSonarNearer_l335b58{&self->position});
     fn_7100336128(self, &self->pulses, &self->hits);
 
     if (self->fade_left > 0.0f) {
@@ -205,9 +185,8 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
             FadeTo(self->sound_0x7a0, fade);
             const UnkSonarPos_l335b58* center =
                 IsEqual(self->radius, tunable.max_radius, 0.001f) ? &self->position : &self->last_position;
-            for (UnkSonarPulse_l335b58** it = self->pulses.items; it != self->pulses.items + self->pulses.count;
-                 ++it)
-                (*it)->Update(center, self->radius, fade);
+            for (UnkSonarPulse_l335b58* pulse : self->pulses)
+                pulse->Update(center, self->radius, fade);
         }
     }
 
