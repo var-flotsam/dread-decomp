@@ -9,3 +9,4 @@ struct UnkPlatformSm_A5_b72;
 bool fn_7100a04768(UnkPlatformSm_A5_b72* self);
 void fn_7100a03118(void*);
 extern void* g_unk_7101a8ad98[];
+void fn_7100a028c4(void* p);

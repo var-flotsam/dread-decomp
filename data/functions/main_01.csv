@@ -800,7 +800,7 @@ address,size,name,name_source,subsystem,status
 0x710011f6a8,472,fn_710011f6a8,unknown,engine/reflection?,O
 0x710011f880,220,fn_710011f880,unknown,engine/reflection?,O
 0x710011f95c,324,ErasePolygonArrayElementAt,inferred,engine/reflection?,O
-0x710011faa0,300,fn_710011faa0,unknown,engine/reflection?,U
+0x710011faa0,300,fn_710011faa0,unknown,engine/reflection?,O
 0x710011fbcc,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::spatial::CPolygon2D>>::Begin,reflection,engine/reflection,O
 0x710011fbd8,24,fn_710011fbd8,unknown,engine/reflection?,O
 0x710011fbf0,284,fn_710011fbf0,unknown,engine/reflection?,O
@@ -1450,7 +1450,7 @@ address,size,name,name_source,subsystem,status
 0x710013fe50,20,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::tunable::CTunableManager*>>::End,reflection,engine/reflection,O
 0x710013fe64,168,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::tunable::CTunableManager*>>::ConstBegin,reflection,engine/reflection,O
 0x710013ff0c,176,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::tunable::CTunableManager*>>::ConstEnd,reflection,engine/reflection,O
-0x710013ffbc,744,fn_710013ffbc,unknown,game/ai?,U
+0x710013ffbc,744,fn_710013ffbc,unknown,game/ai?,O
 0x71001402a4,336,fn_71001402a4,unknown,unknown,O
 0x7100140400,1416,fn_7100140400,unknown,engine/reflection?,O
 0x7100140990,16,fn_7100140990,unknown,msapi?,O

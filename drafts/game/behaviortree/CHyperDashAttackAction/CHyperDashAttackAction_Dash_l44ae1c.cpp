@@ -1,11 +1,13 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): starts the dash proper. Sends the
-// owner's effect sink a block, plays the dash action that fits the facing, hooks the node's callback link to
-// the animation's target and moves to state 4. Names and layouts are placeholders.
-#include "../../../../src/game_s2/UnkSpitSend.h"
+// owner's effect sink a block, plays the dash action that fits the facing, listens to the owner's animation
+// and moves to state 4. Names and layouts are placeholders.
+#include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
+#include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkTU1730.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -15,12 +17,12 @@ extern u64 g_unk_71016496b8;
 u32 fn_710044b640(char* p0, char* p1);
 
 // The block sent to the effect sink (vtable g_unk_7101a24db8), with its limit at +0x10 set.
-struct UnkDashEffect_l44ae1c {
+struct UnkSinkParams_l44ae1c {
     void** vtable;
     u8 pad_0x8[4];
     u8 field_0xc;
     u8 pad_0xd[3];
-    f32 limit;
+    f32 limit;  // 0x10
     u8 field_0x14;
     u8 pad_0x15[3];
     u8 field_0x18[13];
@@ -42,73 +44,83 @@ struct UnkDashEffect_l44ae1c {
 
 struct UnkDashActor_l44ae1c {
     u8 pad_0x0[0x38];
-    base::math::Matrix44 transform;
-    u8 pad_0x78[0x218 - 0x78];
-    UnkEffectSink* sink;
-    UnkWeakTarget* track;
+    base::math::Matrix44 transform;  // 0x38
+    u8 pad_0x78[0x218 - 0x38 - sizeof(base::math::Matrix44)];
+    UnkEffectSink* sink;     // 0x218
+    UnkWeakTarget* animation;  // 0x220
 };
 
+// A listener on an animation: the callback with its context, and the weak handle of what it listens to.
 struct UnkDashLink_l44ae1c {
-    u8 pad_0x0[8];
-    void* object;
+    u8 pad_0x0[0x8];
+    void* context;
     u32 (*callback)(char*, char*);
+    UnkWeakRef ref;  // 0x18
+
+    void Detach() {
+        if (WeakHandle* h = ref.handle) {
+            if (UnkWeakTarget* target = h->target)
+                fn_710117b3f0(target, this);
+            ResetRef(&ref.handle);
+        }
+    }
+    void Attach(UnkWeakTarget* animation) {
+        Detach();
+        if (animation) {
+            fn_7100316018(animation, &ref);
+            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
+        }
+    }
 };
 
 struct UnkHyperDashAction_l44ae1c {
     u8 pad_0x0[0x18];
-    UnkDashActor_l44ae1c* actor;
+    UnkDashActor_l44ae1c* actor;  // 0x18
     u8 pad_0x20[0x6c - 0x20];
-    u32 state;
+    u32 state;  // 0x6c
     u8 pad_0x70[0x80 - 0x70];
-    s32 dir;
+    s32 side;  // 0x80
     u8 pad_0x84[4];
-    UnkDashLink_l44ae1c link;
-    UnkWeakRef handle;
+    UnkDashLink_l44ae1c link;  // 0x88
 };
 
-static inline s32 Sign_l44ae1c(f32 x) {
-    return (x > 0.0f) - (x < 0.0f);
+static inline f32 Sign_l44ae1c(f32 x) {
+    return (f32)((x > 0.0f) - (x < 0.0f));
 }
 
 void fn_710044ae1c(UnkHyperDashAction_l44ae1c* self) {
-    UnkDashEffect_l44ae1c effect;
+    UnkSinkParams_l44ae1c params;
     if (UnkEffectSink* sink = self->actor->sink) {
-        effect.field_0xc = 0;
-        __builtin_memset(effect.field_0x18, 0, 13);
-        __builtin_memset(effect.field_0x28, 0, 13);
-        effect.vtable = g_unk_7101a24db8 + 2;
-        effect.field_0x3d = 0;
-        effect.field_0x3f = 0;
-        effect.field_0x41 = 0;
-        effect.field_0x52 = 0;
-        __builtin_memset(effect.field_0x44, 0, 13);
-        effect.field_0x38 = 1;
-        effect.limit = 3.40282347e+38f;
-        effect.field_0x14 = 1;
-        fn_71010c7e6c(sink, &effect, 1);
+        params.field_0xc = 0;
+        __builtin_memset(params.field_0x18, 0, 13);
+        __builtin_memset(params.field_0x28, 0, 13);
+        params.vtable = g_unk_7101a24db8 + 2;
+        params.field_0x3d = 0;
+        params.field_0x3f = 0;
+        params.field_0x41 = 0;
+        params.field_0x52 = 0;
+        __builtin_memset(params.field_0x44, 0, 13);
+        params.field_0x38 = 1;
+        params.limit = 3.40282347e+38f;
+        params.field_0x14 = 1;
+        fn_71010c7e6c(sink, &params, 1);
     }
 
-    f32 dir = self->dir;
-    const base::math::Matrix44& transform = fn_710002614c(&self->actor->transform);
-    u64 action = (f32)Sign_l44ae1c(transform.m[2]) == dir ? g_unk_71016496b0 : g_unk_71016496b8;
-    UnkSpitSend(self->actor->track, action, 0xf4061ff25a2163d6);
+    f32 side = self->side;
+    f32 facing = Sign_l44ae1c(fn_710002614c(&self->actor->transform).m[2]);
+    u64 action = g_unk_71016496b0;
+    if (!(facing == side))
+        action = g_unk_71016496b8;
+    UnkWeakTarget* animation = self->actor->animation;
+    base::reflection::UnkReflTypeIdArg mode;
+    mode.id = 0;
+    base::reflection::UnkReflTypeIdArg mask;
+    mask.id = base::global::timeline::AllLayers().bits;
+    CAnimationComponent_SendActionToTrack(animation, action, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                                          &g_anim_time_ref_start, &mask);
 
-    self->link.object = self;
+    self->link.context = self;
     self->link.callback = fn_710044b640;
-    UnkWeakTarget* track = self->actor->track;
-    UnkDashLink_l44ae1c* link = &self->link;
-    if (WeakHandle* handle = self->handle.handle) {
-        if (UnkWeakTarget* target = handle->target)
-            fn_710117b3f0(target, link);
-        if (WeakHandle* p = self->handle.handle) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-            self->handle.handle = nullptr;
-        }
-    }
-    if (track) {
-        fn_7100316018(track, &self->handle);
-        fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
-    }
+    self->link.Attach(self->actor->animation);
     self->state = 4;
 }

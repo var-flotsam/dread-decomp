@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003c0d3c,1016,drafts/game/behaviortree/CAutoolGoToRepairPointAction/fn_71003c0d3c.cpp,operations,64.6,88,lean-sib4,state machine matches; AI cast keeps a csel result (original reads char class from the select; branches on the
+0x71003c0d3c,1016,drafts/game/behaviortree/CAutoolGoToRepairPointAction/CAutoolGoToRepairPointAction_Update_l3c0d3c.cpp,operations,66.7,84,anyu1222b,after the AI class cast the original has mov w8;w0 / mov w0;#6 before csel/tbz (ours lacks them) and ours has
