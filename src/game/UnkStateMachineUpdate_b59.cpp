@@ -6,9 +6,9 @@
 // CWaterNozzleComponent, CDoorShieldLifeComponent, CMagmaKraidPistonPlatformComponent,
 // CMagnetSlidingBlockComponent and three unnamed units. Pending id 0 with no state leaves the machine
 // with no current state. The find reports success as a bool (a null entry counts as not found), and the
-// "enter" flag and the cleared `next` are kept in registers of their own (the barriers), as the original
+// "enter" flag and the cleared `next` are kept in registers of their own, as the original
 // does. Names are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkSmState_b59 {
@@ -19,8 +19,6 @@ struct UnkSmState_b59 {
     u64 field_0x8;
     u32 id;
 };
-
-typedef UnkSmState_b59* __attribute__((aligned(4))) UnkSmStatePtr_b59;
 
 struct UnkSmMachine_b59 {
     virtual void vf_0x0();
@@ -33,13 +31,12 @@ struct UnkSmMachine_b59 {
     u64 field_0x8;
     UnkSmState_b59* current;
     UnkSmState_b59* previous;
-    u32 count;
-    UnkSmStatePtr_b59 states[16];
+    base::UnkCountedArray<UnkSmState_b59*, 16> states;
     u32 pending;
 };
 
 static inline bool FindState_b59(UnkSmMachine_b59* self, u32 id, UnkSmState_b59*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

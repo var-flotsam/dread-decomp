@@ -1,5 +1,6 @@
 #pragma once
 
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkDoorState_l8d0250 {
@@ -10,8 +11,6 @@ struct UnkDoorState_l8d0250 {
     u64 field_0x8;
     s32 id;
 };
-
-typedef UnkDoorState_l8d0250* __attribute__((aligned(4))) UnkDoorStatePtr_l8d0250;
 
 struct UnkDoorStateMachine_l8d0250 {
     virtual void vf_0x0();
@@ -24,8 +23,7 @@ struct UnkDoorStateMachine_l8d0250 {
     u64 field_0x8;
     UnkDoorState_l8d0250* current;
     UnkDoorState_l8d0250* previous;
-    u32 count;
-    UnkDoorStatePtr_l8d0250 states[16];
+    base::UnkCountedArray<UnkDoorState_l8d0250*, 16> states;
     s32 pending;
     bool busy;
 };

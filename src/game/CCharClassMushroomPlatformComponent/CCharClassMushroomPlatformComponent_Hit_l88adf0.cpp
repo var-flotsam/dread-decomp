@@ -1,7 +1,7 @@
 // CCharClassMushroomPlatformComponent's unit: a hit while the platform is in state 1 or 2 requests state 4,
 // passes the hit to the owner's target and links to that target. Names and layouts are placeholders.
+#include "base/UnkCountedArray.h"
 #include "game/CCharClassMushroomPlatformComponent.h"
-#include "game/UnkStateMachineFind.h"
 #include "types.h"
 
 struct UnkMushState_l88adf0 {
@@ -12,7 +12,6 @@ struct UnkMushState_l88adf0 {
     u64 field_0x8;
     s32 id;
 };
-typedef UnkMushState_l88adf0* __attribute__((aligned(4))) UnkMushStatePtr_l88adf0;
 
 struct UnkMushMachine_l88adf0 {
     virtual void vf_0x0();
@@ -24,8 +23,7 @@ struct UnkMushMachine_l88adf0 {
     u64 field_0x8;
     UnkMushState_l88adf0* current;
     UnkMushState_l88adf0* previous;
-    u32 count;
-    UnkMushStatePtr_l88adf0 states[16];
+    base::UnkCountedArray<UnkMushState_l88adf0*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -106,7 +104,7 @@ static_assert(__builtin_offsetof(UnkMushPlatform_l88adf0, link) == 0x508, "layou
 // Switches from `current` to state `id` and clears the pending id.
 static inline void SwitchState_l88adf0(UnkMushMachine_l88adf0* self, s32 id, UnkMushState_l88adf0* current) {
     if (!current || current->id != id) {
-        if (UnkMushState_l88adf0* next = FindStateById(self->states, self->count, id)) {
+        if (UnkMushState_l88adf0* next = base::FindState(self->states, id)) {
             if (current) {
                 current->vf_0x18(id);
                 self->vf_0x28(self->current, next);

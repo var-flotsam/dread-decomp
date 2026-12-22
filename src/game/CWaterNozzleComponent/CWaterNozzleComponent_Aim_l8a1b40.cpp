@@ -12,7 +12,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCountedWater_b51.h"
 #include "game/UnkEntityBox.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU399.h"
 #include "game/UnkTU437.h"
@@ -54,7 +54,6 @@ struct UnkNozzleState_l8a1b40 {
     u64 field_0x8;
     s32 id;
 };
-typedef UnkNozzleState_l8a1b40* __attribute__((aligned(4))) UnkNozzleStatePtr_l8a1b40;
 
 struct UnkNozzleMachine_l8a1b40 {
     virtual void vf_0x0();
@@ -67,8 +66,7 @@ struct UnkNozzleMachine_l8a1b40 {
     u64 field_0x8;
     UnkNozzleState_l8a1b40* current;
     UnkNozzleState_l8a1b40* previous;
-    u32 count;
-    UnkNozzleStatePtr_l8a1b40 states[16];
+    base::UnkCountedArray<UnkNozzleState_l8a1b40*, 16> states;
     s32 pending;
     bool busy;
 
@@ -78,7 +76,7 @@ struct UnkNozzleMachine_l8a1b40 {
             return;
         UnkNozzleState_l8a1b40* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkNozzleState_l8a1b40* next = FindStateById(states, count, id)) {
+            if (UnkNozzleState_l8a1b40* next = base::FindState(states, id)) {
                 if (cur) {
                     cur->vf_0x18(id);
                     vf_0x28(current, next);

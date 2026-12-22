@@ -11,7 +11,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
@@ -41,8 +41,6 @@ struct UnkSmState_dcc404 {
     u32 id;
 };
 
-typedef UnkSmState_dcc404* __attribute__((aligned(4))) UnkSmStatePtr_dcc404;
-
 struct UnkSmMachine_dcc404 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -54,8 +52,7 @@ struct UnkSmMachine_dcc404 {
     u64 field_0x8;
     UnkSmState_dcc404* current;
     UnkSmState_dcc404* previous;
-    u32 count;
-    UnkSmStatePtr_dcc404 states[16];
+    base::UnkCountedArray<UnkSmState_dcc404*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -64,7 +61,7 @@ static const u32 kNoState = 4;
 
 // The state with the given id, or false when the machine has none.
 static inline bool FindState(UnkSmMachine_dcc404* machine, u32 id, UnkSmState_dcc404*& out) {
-    out = FindStateById(machine->states, machine->count, id);
+    out = base::FindState(machine->states, id);
     return out != nullptr;
 }
 
@@ -204,7 +201,6 @@ static_assert(__builtin_offsetof(UnkRushStart_dcc404, level) == 0x100, "layout")
 static_assert(__builtin_offsetof(UnkRushStart_dcc404, survival_record) == 0xc60, "layout");
 static_assert(__builtin_offsetof(UnkRushStart_dcc404, field_0x13e8) == 0x13e8, "layout");
 
-// CLEANUP(steering): barrier: FindStateById's barrier keeps the byte-count state search
 void fn_7100dcc404(UnkRush_b0195* rush, bool dread_rush, bool survival, u32 level) {
     UnkRushStart_dcc404* self = reinterpret_cast<UnkRushStart_dcc404*>(rush);
     fn_7100e8f9a0(static_cast<char*>(g_unk_7101d47310->field_0x2228), false, &g_unk_71727bdb88);

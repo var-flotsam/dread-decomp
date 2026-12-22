@@ -1,7 +1,7 @@
 // CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): sets up the beam's state machine (registers its four
 // states once by id and binds their callbacks to the component), then enters state 1 unless entry is held off.
 // Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 void fn_7100821ce8();
@@ -49,27 +49,23 @@ struct UnkGrappleMachine_l818420 {
     void* owner;
     UnkGrappleState_l818420* current;
     UnkGrappleState_l818420* previous;
-    u32 count;
-    u32 states[0x20];  // UnkGrappleState_l818420* entries, 4-byte aligned
-    u32 field_0xa4;    // set by the owner around entering its first state
-
-    UnkGrappleState_l818420** States() { return reinterpret_cast<UnkGrappleState_l818420**>(states); }
+    base::UnkCountedArray<UnkGrappleState_l818420*, 16> states;
+    u32 field_0xa4;  // set by the owner around entering its first state
 
     // Registers `state` unless one with its id is registered already.
     void Add(UnkGrappleState_l818420* state) {
-        UnkGrappleState_l818420** begin = States();
-        UnkGrappleState_l818420** end = begin + count;
-        for (UnkGrappleState_l818420** p = begin; p != end; ++p)
+        UnkGrappleState_l818420** end = states.end();
+        for (UnkGrappleState_l818420** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     // The state with id `state_id`, or null.
     UnkGrappleState_l818420* Find(u32 state_id) {
-        return FindStateById(States(), count, state_id);
+        return base::FindState(states, state_id);
     }
 
     void ChangeState(u32 state_id) {

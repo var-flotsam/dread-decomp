@@ -3,7 +3,7 @@
 // applies the pending state, then updates the current state and applies what it asked for, at most ten
 // times, while marked busy. Each one's own unit. Names are placeholders.
 #include "game/CComponent.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkSmState_B63a4 {
@@ -16,8 +16,6 @@ struct UnkSmState_B63a4 {
     u32 id;
 };
 
-typedef UnkSmState_B63a4* __attribute__((aligned(4))) UnkSmStatePtr_B63a4;
-
 struct UnkSmMachine_B63a4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -29,8 +27,7 @@ struct UnkSmMachine_B63a4 {
     u64 field_0x8;
     UnkSmState_B63a4* current;
     UnkSmState_B63a4* previous;
-    u32 count;
-    UnkSmStatePtr_B63a4 states[16];
+    base::UnkCountedArray<UnkSmState_B63a4*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -42,7 +39,7 @@ struct UnkSmOwner_B63a4 {
 };
 
 static inline bool FindState_B63a4(UnkSmMachine_B63a4* self, u32 id, UnkSmState_B63a4*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

@@ -1,10 +1,9 @@
 #pragma once
 
 // UnkSmMachine_b60: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
+#include "base/UnkCountedArray.h"
 #include "game/UnkSmState_b60.h"
 #include "types.h"
-
-typedef UnkSmState_b60* __attribute__((aligned(4))) UnkSmStatePtr_b60;
 
 struct UnkSmMachine_b60 {
     virtual void vf_0x0();
@@ -17,8 +16,7 @@ struct UnkSmMachine_b60 {
     u64 field_0x8;
     UnkSmState_b60* current;
     UnkSmState_b60* previous;
-    u32 count;
-    UnkSmStatePtr_b60 states[16];
+    base::UnkCountedArray<UnkSmState_b60*, 16> states;
     u32 pending;
     bool busy;
 };

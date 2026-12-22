@@ -3,7 +3,7 @@
 // states, registers them on its state machine (+0x1a8) and asks the machine for state 1.
 // Names and layouts are placeholders.
 #include "game/CComponent.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -47,27 +47,23 @@ struct UnkRinkaMachine_l65f878 {
     void* owner;
     UnkRinkaState_l65f878* current;
     UnkRinkaState_l65f878* previous;
-    u32 count;
-    u32 states[0x20];  // UnkRinkaState_l65f878* entries, 4-byte aligned
+    base::UnkCountedArray<UnkRinkaState_l65f878*, 16> states;
     u32 pending;
     bool busy;
 
-    UnkRinkaState_l65f878** States() { return reinterpret_cast<UnkRinkaState_l65f878**>(states); }
-
     // Registers `state` unless one with its id is registered already.
     void Add(UnkRinkaState_l65f878* state) {
-        UnkRinkaState_l65f878** begin = States();
-        UnkRinkaState_l65f878** end = begin + count;
-        for (UnkRinkaState_l65f878** p = begin; p != end; ++p)
+        UnkRinkaState_l65f878** end = states.end();
+        for (UnkRinkaState_l65f878** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     UnkRinkaState_l65f878* Find(u32 id) {
-        return FindStateById(States(), count, id);
+        return base::FindState(states, id);
     }
 
     // Switches to state `id` now unless the machine is busy; `none` is the id of no state.

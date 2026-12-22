@@ -1,7 +1,7 @@
 // More instances of the state machine's "apply the pending state" step of
 // src/game/UnkStateMachineUpdate_b59.cpp (the same template), one per owner
 // unit, among them CSamusGrappleMovementState's (fn_710099c93c). Names are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkSmState_b59b {
@@ -12,8 +12,6 @@ struct UnkSmState_b59b {
     u64 field_0x8;
     u32 id;
 };
-
-typedef UnkSmState_b59b* __attribute__((aligned(4))) UnkSmStatePtr_b59b;
 
 struct UnkSmMachine_b59b {
     virtual void vf_0x0();
@@ -26,13 +24,12 @@ struct UnkSmMachine_b59b {
     u64 field_0x8;
     UnkSmState_b59b* current;
     UnkSmState_b59b* previous;
-    u32 count;
-    UnkSmStatePtr_b59b states[16];
+    base::UnkCountedArray<UnkSmState_b59b*, 16> states;
     u32 pending;
 };
 
 static inline bool FindState_b59b(UnkSmMachine_b59b* self, u32 id, UnkSmState_b59b*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
