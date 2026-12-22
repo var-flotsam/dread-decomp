@@ -11,18 +11,18 @@
 #include "game/AnimTime.h"
 #include "game/CCameraComponent.h"
 #include "game/CInventoryComponent.h"
+#include "game/CSamusGunComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU39.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 using base::DeferredCallback;
 using base::DeferredSet;
 using base::reflection::ReflectedObject;
-
-extern ActionBlendTime g_action_blend_time_default;  // reached through the GOT
 
 struct UnkSamusGunOwner_l859e2c {
     u8 pad_0x0[0x220];
@@ -47,9 +47,6 @@ struct UnkAutofocusCtrl_l859e2c : ReflectedObject {
     bool field_0x240;
 };
 
-u64 fn_710085a1e8(UnkSamusGun_l859e2c* self);
-u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkSamusGun_l859e2c* self);
-
 static inline CGameBBPropID& Qid_l859e2c(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
@@ -71,43 +68,27 @@ static inline bool AutofocusFree(UnkInventory* inventory) {
     return !static_cast<UnkAutofocusCtrl_l859e2c*>(ctrl)->field_0x240;
 }
 
+// The animation track the gun's actions play on.
+static const u64 kGunTrack = 0x5d523009b8f43e5f;
+
 void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
-    using base::reflection::UnkReflTypeIdArg;
     bool arg = true;
     fn_71000303c0(&self->field_0x198, &arg);
     ReflectedObject* animation = self->owner->animation;
     if (!animation || !fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
         return;
-    u64 hash;
-    if (!aiming)
-        goto idle;
-    self->field_0x384 = 0.0f;
-    if (!AutofocusFree(self->owner->inventory))
-        goto aim;
-    {
-        UnkReflTypeIdArg focus_value, focus_type;
-        hash = fn_710085a1e8(self);
-        focus_value.id = 0x80;
-        focus_type.id = base::global::timeline::AllLayers().bits;
-        CAnimationComponent_SendActionToTrack(animation, hash, 0x5d523009b8f43e5f, &focus_value, &g_action_blend_time_default, &g_anim_time_ref_start,
-                      &focus_type);
+    UnkEnergyGun_A4_b76* gun = reinterpret_cast<UnkEnergyGun_A4_b76*>(self);
+    if (aiming) {
+        self->field_0x384 = 0.0f;
+        if (AutofocusFree(self->owner->inventory))
+            UnkSendAction(animation, fn_710085a1e8(gun), kGunTrack, 0x80, base::global::timeline::AllLayers().bits);
+        else
+            UnkSendAction(animation,
+                          CSamusGunComponent_GetPrimaryWeaponKey(reinterpret_cast<UnkEnergyGun_ovb0070*>(self)),
+                          kGunTrack, 0x80, g_action_blend_time_default, g_anim_time_ref_end,
+                          base::global::timeline::AllLayers().bits);
+    } else {
+        self->field_0x384 = 0.25f;
+        UnkSendAction(animation, fn_710085a1e8(gun), kGunTrack, 0x80, base::global::timeline::AllLayers().bits);
     }
-    return;
-    // The gotos skip the declarations below, so they get no lifetime markers and keep slots of their own.
-    UnkReflTypeIdArg aim_value, aim_type;
-    UnkReflTypeIdArg idle_value, idle_type;
-aim:
-    hash = CSamusGunComponent_GetPrimaryWeaponKey(self);
-    aim_value.id = 0x80;
-    aim_type.id = base::global::timeline::AllLayers().bits;
-    CAnimationComponent_SendActionToTrack(animation, hash, 0x5d523009b8f43e5f, &aim_value, &g_action_blend_time_default, &g_anim_time_ref_end,
-                  &aim_type);
-    return;
-idle:
-    self->field_0x384 = 0.25f;
-    hash = fn_710085a1e8(self);
-    idle_value.id = 0x80;
-    idle_type.id = base::global::timeline::AllLayers().bits;
-    CAnimationComponent_SendActionToTrack(animation, hash, 0x5d523009b8f43e5f, &idle_value, &g_action_blend_time_default, &g_anim_time_ref_start,
-                  &idle_type);
 }

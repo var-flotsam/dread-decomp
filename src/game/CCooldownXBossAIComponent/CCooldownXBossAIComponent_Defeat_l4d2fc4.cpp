@@ -2,7 +2,6 @@
 // defeated: the "#MLOG_DEFEAT_BOSS_COOLDOWN_X" message goes to the game manager's callbacks, the base handler
 // runs and the damage at +0x15838 is updated; then the death track's id is sent to the character class, and
 // when that fails (or there is none) fn_71004d3318 runs. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -13,6 +12,7 @@
 #include "game/UnkBossAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "reflected/CCharClassCooldownXBossDeathActionTrack.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,7 +28,7 @@ struct UnkMlogMessage_l4d2fc4 {
     base::global::CStrId text;
     UnkMlogArgs_l4d2fc4 args;
 
-    UnkMlogMessage_l4d2fc4(const CStrId& t) : kind(0), text(t) {}
+    UnkMlogMessage_l4d2fc4(CStrId t) : kind(0), text(t) {}
 };
 
 struct UnkCooldownXDefeatOwner_l4d2fc4 {
@@ -61,15 +61,12 @@ void fn_71004d2fc4(UnkCooldownXDefeatAI_l4d2fc4* self, void* arg) {
         query.result = nullptr;
         query.value = -1.0f;
         fn_710117b08c(self->owner->animation, &query);
-        if (query.result && static_cast<CCharClassCooldownXBossDeathActionTrack*>(query.result)->sAction.data != &g_string_pool->empty)
+        if (query.result && static_cast<CCharClassCooldownXBossDeathActionTrack*>(query.result)->sAction.data !=
+                                &g_string_pool->empty)
             hash = static_cast<CCharClassCooldownXBossDeathActionTrack*>(query.result)->sAction.data->Key();
         // Sends the hash with mode 0 to the character class; done when it was taken.
-        base::reflection::UnkReflTypeIdArg mode;
-        mode.id = 0;
-        base::reflection::UnkReflTypeIdArg mask;
-        mask.id = base::global::timeline::AllLayers().bits;
-        if (CAnimationComponent_SendActionToTrack(self->owner->animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
-                          &g_anim_time_ref_start, &mask))
+        if (UnkSendAction(self->owner->animation, hash, 0xf4061ff25a2163d6, 0,
+                          base::global::timeline::AllLayers().bits))
             return;
     }
     fn_71004d3318(self);

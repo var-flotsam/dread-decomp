@@ -5081,7 +5081,7 @@ address,size,name,name_source,subsystem,status
 0x71004d2cc4,336,fn_71004d2cc4,unknown,game/ai?,O
 0x71004d2e14,392,CCooldownXBossAIComponent_ScaleGrabDamageAndCheckSource,inferred,game/ai?,O
 0x71004d2f9c,40,fn_71004d2f9c,unknown,game/ai?,O
-0x71004d2fc4,852,fn_71004d2fc4,unknown,game/ai?,U
+0x71004d2fc4,852,fn_71004d2fc4,unknown,game/ai?,O
 0x71004d3318,664,fn_71004d3318,unknown,game/ai?,U
 0x71004d35b0,916,fn_71004d35b0,unknown,game/ai?,U
 0x71004d3944,360,fn_71004d3944,unknown,game/ai?,O

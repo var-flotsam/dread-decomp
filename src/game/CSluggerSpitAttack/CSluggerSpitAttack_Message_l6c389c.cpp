@@ -25,7 +25,6 @@ struct UnkSluggerSpitMsg_l6c389c {
     u32 field_0xd4;
 };
 
-void fn_71006c2290(UnkSluggerSpitMsg_l6c389c* self);
 
 bool fn_71006c389c(UnkSluggerSpitMsg_l6c389c* self, UnkMessage* message) {
     const CStrId* id = &CStrId::Empty();
@@ -49,7 +48,7 @@ bool fn_71006c389c(UnkSluggerSpitMsg_l6c389c* self, UnkMessage* message) {
     case 1:
         if (data == g_unk_7172707bf0.data && self->state != 4) {
             self->state = 4;
-            fn_71006c2290(self);
+            fn_71006c2290(reinterpret_cast<UnkSluggerSpitAttack_l6c2290*>(self));
         }
         break;
     }

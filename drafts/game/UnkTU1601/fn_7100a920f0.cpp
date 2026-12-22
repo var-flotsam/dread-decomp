@@ -2,7 +2,6 @@
 // Reads the usable flag from the scenario's blackboard section (as the freeze function does), runs the usable
 // or the unusable handler, tells the owner's character class about it, and sets the render parameters of the
 // current and the previous state. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -16,6 +15,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -70,8 +70,6 @@ void fn_7100a920f0(UnkThermalRefresh_la920f0* self) {
     bool usable = false;
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;
-    base::reflection::UnkReflTypeIdArg mode;
-    base::reflection::UnkReflTypeIdArg mask;
     {
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
         u64 index = 0;
@@ -94,9 +92,7 @@ void fn_7100a920f0(UnkThermalRefresh_la920f0* self) {
         void* cls = self->owner->field_0x220;
         if (cls) {
             u64 hash = self->vf_0x218()->config->hash;
-            mode.id = 0;
-            mask.id = base::global::timeline::AllLayers().bits;
-            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
+            UnkSendAction(cls, hash, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
         }
     } else {
         fn_7100a92424(reinterpret_cast<UnkThermalDevice_b0279*>(self));

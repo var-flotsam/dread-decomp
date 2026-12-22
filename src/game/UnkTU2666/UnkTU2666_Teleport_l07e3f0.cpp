@@ -14,6 +14,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkXformNode.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -37,12 +38,6 @@ struct UnkGroundPoint : CVector3D {
 
 struct UnkGroundEntity;
 UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos);
-struct UnkLuaNode_b0160;
-base::math::Vector3 fn_71008a32f8(UnkLuaNode_b0160* node);
-base::math::Vector3 fn_71008a3314(UnkLuaNode_b0160* node);
-void fn_7100e01fc8(void*);
-
-extern ActionBlendTime g_action_blend_time_zero;  // reached through the GOT
 
 // What fn_7100774014 gives for a target: whether it stands on ground (+0x79).
 struct UnkTeleportFooting_l07e3f0 {
@@ -202,8 +197,6 @@ int fn_710107e3f0(lua_State* L) {
 
     UnkGroundPoint position(entity->xform.m[0][3], entity->xform.m[1][3], entity->xform.m[2][3]);
     UnkGroundPoint angle = AsPoint(entity->xform.GetAngle());
-    base::reflection::UnkReflTypeIdArg mode;  // what the animation is sent at the end
-    base::reflection::UnkReflTypeIdArg mask;
     if (UnkTeleportEntity_l07e3f0* target = FindByName(g_unk_7101d47310, target_name, g_unk_71727bebb8)) {
         position = UnkGroundPoint(target->xform.m[0][3], target->xform.m[1][3], target->xform.m[2][3]);
         angle = AsPoint(target->xform.GetAngle());
@@ -236,9 +229,8 @@ int fn_710107e3f0(lua_State* L) {
     }
     if (UnkTeleportAnimation_l07e3f0* animation = entity->animation) {
         u64 hash = animation->desc->hash;
-        mode.id = 1;
-        mask.id = base::global::timeline::AllLayers().bits;
-        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &g_anim_time_ref_start, &mask);
+        UnkSendAction(animation, hash, 0xf4061ff25a2163d6, 1, g_action_blend_time_zero, g_anim_time_ref_start,
+                          base::global::timeline::AllLayers().bits);
     }
     return 0;
 }

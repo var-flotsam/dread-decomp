@@ -1,7 +1,6 @@
 // CTakumakuAIComponent unit: the per-frame update that, while the animation plays a push track and
 // allows flee walking, sends the "walk" action (unless the root motion moves too far). Names and
 // layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
@@ -10,6 +9,7 @@
 #include "game/UnkTU1141.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 struct UnkTimerSelf2_r;
@@ -18,8 +18,6 @@ struct UnkBlackboardOwner_b49;
 void fn_7101110d98(f32 value, UnkBlackboardOwner_b49* owner);
 bool fn_71006d44c8(char* p0);
 f32 fn_7101110d3c(char* p0);
-base::math::Vector3 fn_7100714d78(const Transform* self, const base::math::Matrix44* m);
-const base::reflection::CClass* fn_7100bf2818();  // CCharClassAllowFleeWalkTrack::refl_GetClass
 
 struct UnkTakumakuOwner_l6d5444 {
     u8 pad_0x0[0x38];
@@ -37,7 +35,6 @@ struct UnkTakumakuAI_l6d5444 {
 };
 
 void fn_71006d5444(UnkTakumakuAI_l6d5444* self, f32 dt) {
-    base::reflection::UnkReflTypeIdArg mode;
     fn_7101110e18(reinterpret_cast<UnkTimerSelf2_r*>(self), dt);
     if (!self->owner)
         return;
@@ -69,15 +66,12 @@ void fn_71006d5444(UnkTakumakuAI_l6d5444* self, f32 dt) {
         f32 limit = 0.0f;
         if (!fn_71010fc68c(reinterpret_cast<UnkGoliathAI_b58a3*>(self), &limit))
             return;
-        if (limit < __builtin_fabsf(dx))
+        f32 distance = __builtin_fabsf(dx);
+        if (limit < distance)
             return;
     }
 
     u64 hash = base::global::CName("walk").hash;
-    mode.id = 1;
-    base::reflection::UnkReflTypeIdArg mask;
-    mask.id = base::global::timeline::AllLayers().bits;
-    if (CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
-                                              &g_anim_time_ref_start, &mask))
+    if (UnkSendAction(animation, hash, 0xf4061ff25a2163d6, 1, base::global::timeline::AllLayers().bits))
         fn_710117662c(reinterpret_cast<UnkActorTarget*>(animation), 0xc, 0, true, false, -1.0f);
 }

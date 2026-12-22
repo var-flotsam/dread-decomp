@@ -88,7 +88,7 @@ struct UnkEntityWithSound {
 
 base::snd::SoundHandle fn_710071c080(UnkEntitySoundComponent* self, void* a, void* b, void* c, void* d);
 base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* self, void* a, void* b, bool c, bool d, bool e);
-base::snd::SoundHandle fn_710071ce1c(UnkEntitySoundComponent* self, void* a, void* b, void* c);
+base::snd::SoundHandle fn_710071ce1c(UnkEntitySoundComponent* self, void* a, void* b, u32 c);
 UnkHandle fn_71009db0f4(CRumbleComponent* self, void* a, void* b, bool c, bool d, bool e);
 UnkHandle fn_71009db2e0(CRumbleComponent* self, void* a, bool b, bool c, bool d);
 UnkHandle fn_71009db4b8(CRumbleComponent* self, void* a, bool b, bool c, bool d);
@@ -103,7 +103,7 @@ base::snd::SoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b,
     if (self->sound) return fn_710071a8d0(self->sound, a, b, c, d, e);
     return g_unk_7108b6c460;
 }
-base::snd::SoundHandle fn_7100d7c45c(UnkEntityWithSound* self, void* a, void* b, void* c) {
+base::snd::SoundHandle fn_7100d7c45c(UnkEntityWithSound* self, void* a, void* b, u32 c) {
     if (self->sound) return fn_710071ce1c(self->sound, a, b, c);
     return g_unk_7108b6c460;
 }
