@@ -9,6 +9,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkTU330.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -84,7 +85,7 @@ struct UnkMoviePlayer_l2250ac {
 static_assert(__builtin_offsetof(UnkMoviePlayer_l2250ac, mutex) == 0x960, "layout");
 static_assert(__builtin_offsetof(UnkMoviePlayer_l2250ac, extractor) == 0xad8, "layout");
 
-void fn_71002250ac(UnkMoviePlayer_l2250ac* self) {
+void fn_71002250ac(UnkMoviePlayer_l2250ac* self, void*) {
     fn_710006691c(&self->mutex);
     s32 count = 0;
     self->extractor->vf_0x20(&count);

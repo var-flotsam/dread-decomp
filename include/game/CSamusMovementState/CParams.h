@@ -17,3 +17,24 @@ void fn_71009b06dc(UnkSamusParams_l9b06dc* self);
 void fn_71009b0800(void*);
 void fn_71009b0d24(void* object, void* arg);
 void fn_71009b170c(UnkStandState_ovb0103* self);
+
+// A request's words as fn_71009b0580 copies them: the 64-bit id and the seven words after it as one 4-aligned
+// block, then two more words.
+struct UnkParamHead_b42 {
+    u32 id[2];
+    u32 words[7];
+};
+
+struct UnkParamBlock_b42 {
+    UnkParamHead_b42 head;
+    u32 field_0x24;
+    u32 field_0x28;
+};
+
+struct UnkParamHolder_b42 {
+    u8 pad_0x0[0x8];
+    UnkParamBlock_b42 block;  // 0x8
+};
+
+// Takes the block unless its id is -1.
+void CSamusMovementState_CopyBlockUnlessIdUnset(UnkParamHolder_b42* self, const UnkParamBlock_b42* block);
