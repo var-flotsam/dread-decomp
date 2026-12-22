@@ -83,7 +83,7 @@ static_assert(__builtin_offsetof(UnkCrouchState_l990088, offset) == 0x1a8, "layo
 
 void fn_7100990088(UnkCrouchState_l990088* self, s32 kind) {
     fn_71009eaa88(self->movement);
-    reinterpret_cast<UnkGroundEnter_l990088>(&fn_710099d6f0)(reinterpret_cast<UnkStandState_A6_b70*>(self), kind);
+    fn_710099d6f0(reinterpret_cast<UnkStandState_A6_b70*>(self), kind);
     if (kind == 8) {
         if (UnkCrouchMoveState_l990088* state = base::FindState(self->movement->states, 8))
             self->field_0x148 = state->field_0x148;

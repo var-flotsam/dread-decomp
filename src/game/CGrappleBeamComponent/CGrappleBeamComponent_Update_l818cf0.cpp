@@ -65,6 +65,7 @@ static inline void SwitchState_l818cf0(UnkGrappleMachine_l818cf0* self, u32 id) 
             enter = true;
         } else {
             if (id != 0)
+                // An id that no state has changes nothing: leave through the common exit.
                 goto done;
             enter = false;
             next = nullptr;

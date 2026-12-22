@@ -34,8 +34,6 @@ struct UnkRef_c3 {
     }
 };
 
-struct UnkReflPath_ovb0106;
-UnkResolvedValue fn_7100ad7cc0(UnkReflPath_ovb0106* path);
 
 namespace {
 

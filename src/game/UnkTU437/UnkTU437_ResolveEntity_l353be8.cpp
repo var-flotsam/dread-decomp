@@ -19,8 +19,6 @@ using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
-struct UnkReflPath_ovb0106;
-UnkResolvedValue fn_7100ad7cc0(UnkReflPath_ovb0106* path);
 
 namespace {
 

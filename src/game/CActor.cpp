@@ -1,6 +1,7 @@
 // A function of the CActor unit (unit 341, tools/tu_map.py): the counted weak reference to the actor
 // that a reflected property value holds.
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkResolvedValue.h"
 #include "base/reflection/CPointerType.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -11,27 +12,7 @@
 
 using namespace base::reflection;
 
-// A reflected property read of `member` (the first member of a call's arguments). The result is 0x30
-// bytes, returned in memory: the value, then 0x18 bytes the read zeroes. Declaring it as the bare
-// 0x18-byte value left the caller's slot too small, and the port's callee wrote over the caller's
-// saved registers.
-struct UnkReflReadResult {
-    UnkReflValue value;
-    u8 unk_0x18[0x18];
-};
-static_assert(sizeof(UnkReflReadResult) == 0x30, "UnkReflReadResult layout");
-UnkReflReadResult fn_7100ad7cc0(void* member);
 // The class of the actor (a CClass object, initialised by CActor::refl_GetClass).
-
-namespace {
-
-// Destroys the reflected value when the function returns.
-struct ValueGuard {
-    UnkReflValue* value;
-    ~ValueGuard() { fn_71000a1c60(value); }
-};
-
-}  // namespace
 
 // The address of the value: inline when it fits in 8 bytes, else through data.
 static inline void* DataOf(UnkReflValue& value) {
@@ -64,9 +45,8 @@ inline UnkReflTypedPtr PointeeOf(const UnkTypedRef& ref) {
 // The reference to the object the reflected value `member` reads as (an actor, directly or through
 // a pointer), or null.
 UnkRefPtr fn_710023b580(void* member) {
-    UnkReflReadResult read = fn_7100ad7cc0(member);
+    UnkResolvedValue read = fn_7100ad7cc0(static_cast<UnkReflPath_ovb0106*>(member));
     UnkReflValue& value = read.value;
-    ValueGuard guard = {&value};
     if (value.type) {
         UnkWeakTarget* object;
         if (IsPointerType(value.type)) {

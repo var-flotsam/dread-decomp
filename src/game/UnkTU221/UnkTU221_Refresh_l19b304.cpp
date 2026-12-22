@@ -2,14 +2,12 @@
 // the drawable's offset when flag bit 2 is set. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "game/UnkBillboardDrawable.h"
+#include "game/UnkTU221.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkChild_710019b304;  // the name unit 222 declares the drawable by
-
-void fn_710019b304(UnkChild_710019b304* child) {
-    UnkBillboardDrawable* self = reinterpret_cast<UnkBillboardDrawable*>(child);
+void fn_710019b304(UnkBillboardDrawable* self) {
     if (self->count == 0)
         return;
     if (!(self->flags & 4)) {

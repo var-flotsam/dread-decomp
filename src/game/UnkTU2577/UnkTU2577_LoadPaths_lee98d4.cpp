@@ -37,7 +37,7 @@ struct UnkSubAreaSetup_lee98d4 {
 
 // The sound manager's load reports whether it took the path.
 static inline bool LoadOnSound(const CFilePathStrId* path) {
-    return reinterpret_cast<bool (*)(UnkSoundMgr*, const CFilePathStrId*)>(fn_7100107b74)(g_unk_7101d4d820, path);
+    return fn_7100107b74(g_unk_7101d4d820, path);
 }
 
 static inline CFilePathStrId* FindPath(CRntVector<CFilePathStrId>& paths, const CFilePathStrId& path) {
