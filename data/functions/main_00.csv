@@ -33,7 +33,7 @@ address,size,name,name_source,subsystem,status
 0x7100001a50,4,fn_7100001a50,unknown,unknown,O
 0x7100001a60,4,fn_7100001a60,unknown,unknown,O
 0x7100001a70,140,fn_7100001a70,unknown,unknown,O
-0x7100001afc,168,fn_7100001afc,unknown,unknown,U
+0x7100001afc,168,fn_7100001afc,unknown,unknown,O
 0x7100001bb0,56,fn_7100001bb0,unknown,unknown,O
 0x7100001be8,728,fn_7100001be8,unknown,unknown,U
 0x7100001ec0,16,fn_7100001ec0,unknown,unknown,O
@@ -1029,7 +1029,7 @@ address,size,name,name_source,subsystem,status
 0x7100027418,76,CopyAssignAssetLink,inferred,engine/base?,O
 0x7100027464,324,fn_7100027464,unknown,engine/base?,O
 0x71000275b0,452,InitCAssetLinkStatics,inferred,engine/base?,O
-0x7100027780,272,fn_7100027780,unknown,unknown,U
+0x7100027780,272,fn_7100027780,unknown,unknown,O
 0x7100027890,128,fn_7100027890,unknown,unknown,O
 0x7100027910,84,fn_7100027910,unknown,engine/reflection?,O
 0x7100027964,40,fn_7100027964,unknown,engine/reflection?,O

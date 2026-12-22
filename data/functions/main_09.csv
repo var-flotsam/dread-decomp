@@ -1466,7 +1466,7 @@ address,size,name,name_source,subsystem,status
 0x7100938ba0,588,fn_7100938ba0,unknown,game/components?,O
 0x7100938dec,208,fn_7100938dec,unknown,game/components?,O
 0x7100938ebc,272,CMultiModelUpdaterComponent_SelectModelByName,inferred,game/components?,O
-0x7100938fcc,772,fn_7100938fcc,unknown,game/components?,U
+0x7100938fcc,772,fn_7100938fcc,unknown,game/components?,O
 0x71009392d0,4,fn_71009392d0,unknown,game/components?,O
 0x71009392d4,28,CMultiModelUpdaterComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71009392f0,132,fn_71009392f0,unknown,game/components?,O
@@ -2606,7 +2606,7 @@ address,size,name,name_source,subsystem,status
 0x710098a660,924,fn_710098a660,unknown,game/player?,U
 0x710098a9fc,108,fn_710098a9fc,unknown,game/player?,O
 0x710098aa68,344,fn_710098aa68,unknown,game/player?,O
-0x710098abc0,580,fn_710098abc0,unknown,game/player?,U
+0x710098abc0,580,fn_710098abc0,unknown,game/player?,O
 0x710098ae04,424,fn_710098ae04,unknown,game/player?,m
 0x710098afac,4,fn_710098afac,unknown,game/player?,O
 0x710098afb0,1504,fn_710098afb0,unknown,game/player?,U

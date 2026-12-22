@@ -46,11 +46,10 @@ struct UnkSmartObjectPlayer_la04514 {
     void* field_0x210;
 };
 
-// Whether the container lists `target` among its "smartobject_fake" records.
-static inline u32 IsListedFake(UnkSmartObject_la04514* self, const UnkSmartObjectTarget_la04514* target) {
-    UnkRecordList_la04514 found(0xf);
-    static CStrId s_fake("smartobject_fake", true);
-    CCollisionComponent_CollectRecordsBySecondaryId(self->owner->collision, reinterpret_cast<void* const*>(&s_fake),
+// Whether the container lists `target` among its records of the kind; `found` receives them.
+static inline u32 IsListed(UnkSmartObject_la04514* self, const UnkSmartObjectTarget_la04514* target, const CStrId& kind,
+                           UnkRecordList_la04514& found) {
+    CCollisionComponent_CollectRecordsBySecondaryId(self->owner->collision, reinterpret_cast<void* const*>(&kind),
                                                     &found);
     for (UnkStruct_71008651c8_Entry* record : found) {
         if (reinterpret_cast<UnkSmartObjectCollider_la04514*>(record)->object == target)
@@ -72,8 +71,16 @@ bool fn_7100a04514(UnkSmartObject_la04514* self, UnkSmartObjectTarget_la04514* t
         const CStrId& table_id = GameManagerIdTable().field_0x20f0;
         if (target->id.data == table_id.data)
             return true;
-        if (PlayerObject_la04514() && IsListedFake(self, target))
-            return true;
+        if (PlayerObject_la04514()) {
+            u32 listed;
+            {
+                UnkRecordList_la04514 found(0xf);
+                static CStrId s_fake("smartobject_fake", true);
+                listed = IsListed(self, target, s_fake, found);
+            }
+            if (listed)
+                return true;
+        }
     }
     return false;
 }

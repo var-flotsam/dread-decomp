@@ -5297,7 +5297,7 @@ address,size,name,name_source,subsystem,status
 0x7100dd5ec0,4,fn_7100dd5ec0,unknown,unknown,O
 0x7100dd5ec4,568,fn_7100dd5ec4,unknown,unknown,O
 0x7100dd60fc,556,fn_7100dd60fc,unknown,audio?,O
-0x7100dd6328,1348,fn_7100dd6328,unknown,unknown,U
+0x7100dd6328,1348,fn_7100dd6328,unknown,unknown,O
 0x7100dd686c,292,fn_7100dd686c,unknown,gui?,O
 0x7100dd6990,536,fn_7100dd6990,unknown,unknown,O
 0x7100dd6ba8,2544,fn_7100dd6ba8,unknown,gui?,U
