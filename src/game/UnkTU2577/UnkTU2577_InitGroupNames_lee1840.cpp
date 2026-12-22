@@ -9,8 +9,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StrIdBase;
 
-extern StrIdBase g_unk_71729da9f0[9];
-
 static inline CStrId& Prefix(u64 i) {
     return static_cast<CStrId&>(g_unk_71729da9f0[i]);
 }

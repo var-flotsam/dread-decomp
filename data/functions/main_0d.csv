@@ -5303,7 +5303,7 @@ address,size,name,name_source,subsystem,status
 0x7100dd6ba8,2544,fn_7100dd6ba8,unknown,gui?,U
 0x7100dd7598,440,fn_7100dd7598,unknown,unknown,O
 0x7100dd7750,420,fn_7100dd7750,unknown,gui?,O
-0x7100dd78f4,948,fn_7100dd78f4,unknown,gui?,U
+0x7100dd78f4,948,fn_7100dd78f4,unknown,gui?,m
 0x7100dd7ca8,1312,fn_7100dd7ca8,unknown,game?,O
 0x7100dd81c8,224,fn_7100dd81c8,unknown,unknown,O
 0x7100dd82a8,488,fn_7100dd82a8,unknown,unknown,O

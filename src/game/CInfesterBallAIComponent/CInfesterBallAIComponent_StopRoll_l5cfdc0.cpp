@@ -139,6 +139,7 @@ struct UnkInfesterBallAI_l5cfdc0 {
 static_assert(__builtin_offsetof(UnkInfesterBallAI_l5cfdc0, field_0x146d8) == 0x146d8, "layout");
 static_assert(__builtin_offsetof(UnkInfesterBallAI_l5cfdc0, direction) == 0x14778, "layout");
 
+// CLEANUP(steering): fixed-store: the 13-byte clear of each unset vector (three floats and the flag), as one store group
 void fn_71005cfdc0(UnkInfesterBallAI_l5cfdc0* self, bool turn) {
     if (self->state != 1)
         self->state = 1;

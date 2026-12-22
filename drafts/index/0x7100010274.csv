@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100010274,1024,drafts/base/animation/CBlendSpaceResource/CBlendSpaceResource_ReadBinary_l010274.cpp,control flow,14.1,215,ready-20261215h,control flow: class-check register allocation (type in x21; class result x22) and branch layout differ; early
+0x7100010274,1024,drafts/base/animation/CBlendSpaceResource/CBlendSpaceResource_ReadByClass_l010274.cpp,operations,32.3,173,anyu1222j,one extra callee-saved register (x26; frame 0xb0 vs 0xa0); 257 vs 256 insns; type/class registers x21/x22 swap

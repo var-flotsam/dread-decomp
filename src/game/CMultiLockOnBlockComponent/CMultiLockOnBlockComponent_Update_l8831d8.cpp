@@ -1,5 +1,7 @@
 // CMultiLockOnBlockComponent's unit: times out each locked point; once every point is locked and ready, opens
 // the block, hooks the owner's timeline and tells the listeners. Names and layouts are placeholders.
+#include "game/CAbilityMultiLockon.h"
+#include "game/CMultiLockOnBlockComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
@@ -17,13 +19,10 @@ struct UnkLockOnTarget_A5_b68 {
     bool field_0x3d;
 };
 
-UnkLockOnTarget_A5_b68* fn_710031ca1c(u64 key);
 u32 fn_7100883d84(char* p0, char* p1);
 
 struct UnkTunable;
-extern UnkTunable g_unk_717272b600;
 struct UnkMultiLockOnLists;
-extern UnkMultiLockOnLists g_unk_717272b660;
 extern u64 g_unk_710164ae58;
 extern u64 g_unk_710164ae60;
 extern u64 g_unk_710164ae68;

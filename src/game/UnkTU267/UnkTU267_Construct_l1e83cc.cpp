@@ -7,7 +7,6 @@
 #include "types.h"
 
 extern void* g_unk_7101a1eda0[];
-f32 fn_7100133000();
 
 namespace {
 

@@ -11,8 +11,6 @@ struct UnkValue_le98090 {
     f32 z;
 };
 
-void fn_7100ea9dcc(void* sub);
-
 struct UnkEntry_le98090 {
     u64 field_0x0[6];
     u32 kind;                // 0x30
@@ -79,6 +77,7 @@ static inline UnkEntry_le98090* Back_le98090(UnkEntryTable_le98090* self) {
     return self->count ? self->values + self->count - 1 : self->values;
 }
 
+// CLEANUP(steering): fixed-store: the new entry is zeroed whole before its constructor call
 UnkEntry_le98090* fn_7100e98090(UnkEntryTable_le98090* self, u32 kind) {
     UnkEntry_le98090* entry = self->Find(kind);
     if (entry == self->values + self->count) {

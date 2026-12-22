@@ -9,8 +9,6 @@
 #include "game/UnkTU365_Lists.h"
 #include "types.h"
 
-extern char g_unk_7101a20ff0[];
-
 struct UnkNavGenerator_ovb0229;
 struct UnkTileOutlineList;
 

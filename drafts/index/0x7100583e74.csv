@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100583e74,1820,drafts/game/CGoliathXBurstProjectionBombsAttack/fn_7100583e74.cpp,control flow,18.2,367,sib-cloud-c,control flow 42 vs 41 branches; stack slot layout of goto params block and send args differs; ai null-check ph
+0x7100583e74,1820,drafts/game/CGoliathXBurstProjectionBombsAttack/CGoliathXBurstProjectionBombsAttack_Start_l583e74.cpp,control flow,30.3,302,anyu1222j,control flow 42 vs 41 branches: original keeps csel+cbz on the AI cast and does not thread its null path (ours

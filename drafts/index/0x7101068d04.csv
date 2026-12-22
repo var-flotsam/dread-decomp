@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101068d04,108,drafts/game/UnkTU2661/fn_7101068d04.cpp,operations,48.1,14,v6-gate,back from src/ (V6; equiv_test RULES 10): its behaves verdict fell; the first mutant (a comparison constant moved) passes too

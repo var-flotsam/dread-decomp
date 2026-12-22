@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a1fa98,844,drafts/game/CSpecialEnergyComponent/CSpecialEnergyComponent_SetEnergy_la1fa98.cpp,registers or order,99.1,2,lean-w2,the +/-1e-5 tolerance check: the original makes the low bound first but compares the high bound first. The dra

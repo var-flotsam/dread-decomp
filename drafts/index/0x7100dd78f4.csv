@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100dd78f4,948,drafts/game/UnkTU2545/UnkTU2545_Tally_ldd78f4.cpp,registers or order,73.0,64,lean-i,same instructions; scheduling of loop setup and fmin/fcsel; draft is the order version (an earlier operations-

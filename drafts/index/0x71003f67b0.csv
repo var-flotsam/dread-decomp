@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003f67b0,1220,drafts/game/CCaterzillaAIComponent/fn_71003f67b0.cpp,build fails,,,sib-cloud-1,"10 insns differ; likely register/ordering of a few stores | B3 (2026-12-01): still does not build: it reads field_0x2c of UnkStruct_71007142e8, which the shared declaration does not have"
+0x71003f67b0,1220,drafts/game/CCaterzillaAIComponent/CCaterzillaAIComponent_Start_l3f67b0.cpp,registers or order,96.7,10,anyu1222j,draft is attempt 2 (96.7%; KIND order): the zeroing stores of the UnkParams block are in another order; attemp

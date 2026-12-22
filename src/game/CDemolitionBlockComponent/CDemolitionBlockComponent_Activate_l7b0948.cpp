@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CDemolitionBlockComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkLink_71007b0e04.h"
@@ -23,9 +24,6 @@
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
-
-ReflectedObject* fn_71009c0e24(void* owner, u64 id);
-extern UnkProperty g_unk_717271a040;
 
 struct UnkDemolitionLinkRef_l7b0948 : base::RefCounted {
     void* object;  // 0x10

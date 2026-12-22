@@ -1,6 +1,7 @@
 // CAutclastChargeAttack (tools/tu_map.py): sets the attack's state. State 1 snaps the movement's point to the
 // grid along the owner's up axis and records it with its nav cell for both sides; state 2 starts the wait;
 // state 3 sends the end action and turns the movement when the target is behind. Names and layouts are placeholders.
+#include "game/CAutclastChargeAttack.h"
 #include "game/UnkActionSend.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
@@ -91,8 +92,6 @@ struct UnkAutclastChargeAttack_l3b5fb0 {
 static_assert(__builtin_offsetof(UnkAutclastChargeAttack_l3b5fb0, field_0x8c) == 0x8c, "layout");
 
 struct UnkAutclastChargeAttack_l3b6338;  // the same object as the update (fn_71003b6338) declares it
-
-void fn_71003b69b0(UnkAutclastChargeAttack_l3b6338* self);
 
 // Rounds to the hundreds toward zero, then moves half a step away from zero.
 static inline f32 SnapToGrid(f32 v) {

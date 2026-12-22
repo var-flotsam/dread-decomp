@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CInfesterAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkActor.h"
@@ -18,7 +19,6 @@ using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
 struct UnkInfesterAI_b57a3;
-void fn_71005cb6b4(UnkInfesterAI_b57a3* self, bool on);
 
 struct alignas(8) UnkPowerUpLifeType_b52 {
     u32 id;

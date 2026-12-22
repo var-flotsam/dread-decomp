@@ -5,8 +5,15 @@
 #include "base/global/CRntVector.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"
+#include "game/CAIGotoPointNavigationState/STarget.h"
 #include "game/UnkStateMachinePool.h"
+#include "game/UnkTU1117.h"
 #include "game/UnkTU1118.h"
+#include "game/UnkTU1119.h"
+#include "game/UnkTU1120.h"
+#include "game/UnkTU1122.h"
+#include "game/UnkTU1125.h"
+#include "game/UnkTU2594.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -22,15 +29,7 @@ struct UnkObject_l702e38;
 struct UnkUnit1120Object_b69a4;
 struct UnkUnit1125Object_b0187f;
 
-void fn_7100702140(UnkGotoTargetNew* self, u32 id);
-void fn_71006fbbfc(UnkObject1117_b0202* self, u32 id);
-void fn_71006ff6ec(UnkTU1119Object* self, u32 id);
 void fn_71007032cc(UnkHandler<UnkBytes3>* self, u32 id);
-void fn_7100702e38(UnkObject_l702e38* self, u32 id);
-void fn_710070104c(UnkUnit1120Object_b69a4* self, u32 id);
-void fn_7100703cf4(UnkUnit1125Object_b0187f* self, u32 id);
-
-extern char g_unk_7101caa698[];
 
 // The 0xb0-byte object each entry starts with.
 struct UnkPoolHead_lf11e48 {

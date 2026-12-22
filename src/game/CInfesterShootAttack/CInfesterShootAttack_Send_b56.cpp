@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CNailongAIComponent.h"
 #include "types.h"
 #include "base/reflection/CClass.h"
 
@@ -62,8 +63,6 @@ void fn_71005c6ffc(UnkInfesterAttack_l5c6ffc* self, s32 state) {
 
 // CNailongThornsAttack's update (here because it calls fn_710060cd30 above).
 struct UnkNailongAI_b59a4;
-
-void fn_7100621020(UnkNailongAI_b59a4* self);
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f4d50;
 

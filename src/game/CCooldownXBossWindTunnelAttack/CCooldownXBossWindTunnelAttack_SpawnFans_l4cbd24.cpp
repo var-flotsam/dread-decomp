@@ -1,6 +1,8 @@
 // CCooldownXBossWindTunnelAttack's unit: advances to the next step of the picked pattern, starts the wind and
 // the owner's action when the step asks for it, then spawns up to six fans from the last slot, each linked to
 // the one spawned before it. Names and layouts are placeholders.
+#include "game/CCooldownXBossFireBallDef.h"
+#include "game/CCooldownXBossWindTunnelAttack.h"
 #include "game/UnkActionSend.h"
 #include "base/global/CStrId.h"
 #include "game/CPlayerInfo.h"
@@ -22,9 +24,7 @@ struct UnkCooldownActorState_l4d43dc;
 struct UnkLinked_4d7980;
 struct UnkWeakTarget;
 
-UnkEntry_71004cb554* fn_71004ba10c(UnkPool_4cb554* pool, u32 index, u32 flag);
 void fn_71004cc644(UnkWindTunnel_b59* self);
-UnkCooldownActorState_l4d43dc* fn_71004cc860(UnkCooldownActor_l4d43dc* actor);
 void CCooldownXBossFireBallMovementComponent_SetLinkedObject(UnkLinked_4d7980* self, UnkWeakTarget* other);
 
 extern CStrId g_unk_71726d80f8[2] __attribute__((visibility("hidden")));

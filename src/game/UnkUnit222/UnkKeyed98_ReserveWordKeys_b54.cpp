@@ -4,6 +4,7 @@
 // (fn_7100194ba4) and the old one destroyed (fn_710019506c), the keys copied through the aliasing
 // word type. Names are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/FindFirstDescendantWithPayload.h"
 #include "game/UnkTU212.h"
 #include "types.h"
 
@@ -25,7 +26,6 @@ struct UnkKeyedArray98_b54a1 {
 
 struct UnkObject_710019506c;
 // Moves the record `other` into `self`.
-void fn_7100194ba4(UnkRecord98_b54a1* self, UnkRecord98_b54a1* other);
 
 void fn_710019b7e8(UnkKeyedArray98_b54a1* self, u32 capacity) {
     if (self->capacity < capacity) {

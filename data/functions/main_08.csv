@@ -1622,7 +1622,7 @@ address,size,name,name_source,subsystem,status
 0x710084d4e0,332,fn_710084d4e0,unknown,game?,O
 0x710084d62c,68,fn_710084d62c,unknown,game?,O
 0x710084d670,12,fn_710084d670,unknown,game?,O
-0x710084d67c,372,fn_710084d67c,unknown,game?,U
+0x710084d67c,372,fn_710084d67c,unknown,game?,m
 0x710084d7f0,220,fn_710084d7f0,unknown,game?,O
 0x710084d8cc,28,CLockOnMissileGun::refl_GetDynamicClass,reflection,game,O
 0x710084d8e8,12,fn_710084d8e8,unknown,game?,O

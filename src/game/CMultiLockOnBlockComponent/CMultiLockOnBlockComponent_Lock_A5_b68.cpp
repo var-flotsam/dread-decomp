@@ -2,6 +2,7 @@
 // the bucket count, chained through +0x38); on a hit, marks it locked the first time (counting locks at +0x44 and
 // setting +0x3d of the object fn_710031ca1c finds for the key), clears its timer, gives the owner's timeline
 // (fn_7100d7c828) the point's key and stores the flag. Names and layouts are placeholders.
+#include "game/CAbilityMultiLockon.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
@@ -21,8 +22,6 @@ struct UnkLockOnTarget_A5_b68 {
     u8 pad_0x0[0x3d];
     bool field_0x3d;
 };
-
-UnkLockOnTarget_A5_b68* fn_710031ca1c(u64 key);
 
 typedef s32 UnkAliasS32_A5_b68;
 

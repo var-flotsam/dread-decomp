@@ -3,8 +3,10 @@
 // CSpecialEnergyComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1535,
 // 0x7100a1db40-0x7100a208b4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/DeferredSet.h"
 #include "types.h"
 
+struct UnkSpecialEnergyEvent_ovb0043;
 struct UnkSpecialEnergyComponent;
 struct UnkTarget429;
 struct UnkLifeComponent;
@@ -18,3 +20,4 @@ struct UnkTunable;
 }  // namespace reflection
 }  // namespace base
 extern base::reflection::UnkTunable g_unk_7172745770;  // CTunableSpecialEnergyComponent
+void fn_7100a20438(base::DeferredSet<base::DeferredCallback<UnkSpecialEnergyEvent_ovb0043>>* s, const UnkSpecialEnergyEvent_ovb0043* event);

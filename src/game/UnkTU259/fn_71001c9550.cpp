@@ -26,7 +26,6 @@ struct UnkGfxQ2_b0154 {
     UnkCamState_b0154q cam;  // 0x317aa20
 };
 
-f32 fn_7100133000();
 void fn_710019c124(UnkQuadTarget* self, u32 index, const CVector2D& value);
 void fn_710019c2ac(UnkQuadTarget* self);
 

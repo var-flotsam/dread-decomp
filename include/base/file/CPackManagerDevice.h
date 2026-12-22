@@ -22,3 +22,4 @@ void fn_7100089eec(base::file::UnkFileDevice* self, const base::global::CFilePat
 bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::FilePathStrIdBase* path);
 void fn_710008989c(base::file::UnkFileDevice* self);
 void fn_7100089850(base::file::UnkFileDevice* self, const base::global::CFilePathStrId* path, u32 flags);
+bool fn_7100089864(base::file::UnkFileDevice* self, const base::global::CFilePathStrId* path);

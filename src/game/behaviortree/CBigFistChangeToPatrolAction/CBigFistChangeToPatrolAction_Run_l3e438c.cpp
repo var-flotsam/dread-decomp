@@ -115,6 +115,7 @@ static inline UnkFacing_l3e438c Side_l3e438c(f32 z) {
     return z > 0.0f ? g_unk_7101649320 : g_unk_710164932c;
 }
 
+// CLEANUP(steering): fixed-store: the 13-byte clear of the unset direction (three floats and the flag)
 u32 fn_71003e438c(UnkBigFistChangeToPatrol_l3e438c* self) {
     if (self->done)
         return 5;

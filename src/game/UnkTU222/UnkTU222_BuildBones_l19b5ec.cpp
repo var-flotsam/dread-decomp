@@ -3,6 +3,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/FindFirstDescendantWithPayload.h"
 #include "game/UnkTU212.h"
 #include "game/UnkTU221.h"
 #include "types.h"
@@ -27,7 +28,6 @@ struct UnkNode_b0253;
 
 u64 StringCrc64(const char* str, u64 length);
 void fn_710019b7e8(UnkKeyedArray98_b54a1* self, u32 capacity);
-void fn_7100194ba4(UnkRecord98_b54a1* self, UnkRecord98_b54a1* other);
 void fn_7100194a9c(UnkNode_b0253* self);
 void fn_7100194cfc(UnkRecord98_b54a1* self, u8* transform, UnkRecord98_b54a1* parent, const char* name, bool flag);
 

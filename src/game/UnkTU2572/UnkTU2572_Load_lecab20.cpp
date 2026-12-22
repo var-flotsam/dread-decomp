@@ -23,7 +23,6 @@ using base::global::CFilePathStrId;
 struct UnkOwner_caed8;
 struct UnkEntry_caed8;
 void fn_7100ecaed8(UnkOwner_caed8* self, UnkEntry_caed8* entry);
-bool fn_7100089864(base::file::UnkFileDevice* self, const CFilePathStrId* path);
 
 // A factory entry: skipped once loaded.
 struct UnkFactoryEntry_ecab20 {

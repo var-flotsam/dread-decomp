@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAudioComponent.h"
+#include "game/CCharClassSoundProofTriggerComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
@@ -19,11 +20,8 @@ using base::reflection::ReflectedObject;
 struct UnkLink_ovb0130;
 struct UnkTargetLink_ovb0130;
 struct UnkWeakTarget;
-bool fn_7100a30948(base::global::CRntVector<UnkLink_ovb0130>* self, UnkLink_ovb0130* link);
-void fn_7100a30a9c(UnkTargetLink_ovb0130* self, UnkWeakTarget* target);
 
 struct UnkAudioComponent_ovb0015;
-void fn_710071f634(UnkAudioComponent_ovb0015* self, const u32* groups, s32 level, f32 time);
 
 // The base of a link: its callback array and its state.
 struct UnkSoundProofLinkBase_la3037c {
@@ -99,8 +97,6 @@ static_assert(__builtin_offsetof(UnkSoundProofTrigger_la3037c, links) == 0xac0, 
 static_assert(__builtin_offsetof(UnkSoundProofTrigger_la3037c, muffle) == 0xaf6, "layout");
 
 void fn_7100a47128(UnkSoundProofTrigger_la3037c* self);
-
-extern const u32 g_unk_717274723c __attribute__((visibility("hidden")));  // the sound groups restored
 
 // A channel mask with no channels set (its constructor is not a constant expression); the same helpers and
 // statics as in CCharClassSteamJetComponent_Strength_ovb0008.cpp.

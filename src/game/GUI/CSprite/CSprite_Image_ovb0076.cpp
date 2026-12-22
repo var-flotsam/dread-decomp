@@ -266,7 +266,6 @@ void fn_71011f918c(UnkSprite_ovb0076* self) {
 struct UnkLabelViewport;
 extern "C" size_t strlen(const char*);
 u32 fn_710019675c(UnkRecordList215* self);
-void fn_71011baa38(UnkGuiRoot* root, char* source, UnkLabelViewport** out, s32 frame);
 
 typedef UnkBufferString<0x100, g_inline_string_256_allocator_vtable> UnkPathText_l1f9338;
 

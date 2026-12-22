@@ -22,7 +22,6 @@ using base::reflection::PropertyBlackboardIds;
 extern UnkProperty g_unk_717271a040;
 
 struct UnkReflObjectRef;
-UnkReflObjectRef* fn_71009c0e24(void* owner, u64 id);
 struct UnkDemolitionBlock_l7b046c;
 void fn_71007b0948(UnkDemolitionBlock_l7b046c* self);
 
@@ -111,7 +110,7 @@ void fn_71007b046c(UnkDemolitionBlock_l7b046c* self) {
                 fn_71007b0948(self);
             }
             if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner))) {
-                if (UnkReflObjectRef* source = fn_71009c0e24(target, 0xb15b31b835c17820))
+                if (UnkReflObjectRef* source = reinterpret_cast<UnkReflObjectRef*>(fn_71009c0e24(target, 0xb15b31b835c17820)))
                     fn_71009bfda8(reinterpret_cast<UnkOwner*>(target), reinterpret_cast<UnkSource*>(source));
             }
             fn_7100232864(reinterpret_cast<UnkEntityState*>(self->owner), false);
@@ -122,7 +121,7 @@ void fn_71007b046c(UnkDemolitionBlock_l7b046c* self) {
     auto send = [](UnkHolderList_l7b046c* list, u64 id, bool enabled) {
         for (u32 i = 0; i < list->count; ++i) {
             if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(fn_71007b0e04(list, i)->Target()))) {
-                if (UnkReflObjectRef* source = fn_71009c0e24(target, id))
+                if (UnkReflObjectRef* source = reinterpret_cast<UnkReflObjectRef*>(fn_71009c0e24(target, id)))
                     fn_71009bfda8(reinterpret_cast<UnkOwner*>(target), reinterpret_cast<UnkSource*>(source));
             }
             fn_7100232864(reinterpret_cast<UnkEntityState*>(fn_71007b0e04(list, i)->Target()), enabled);

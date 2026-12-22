@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a04514,472,drafts/game/CSmartObjectComponent/fn_7100a04514.cpp,operations,29.4,83,lean-r2kg,control flow now right (RAII list + bool helper); helper should take self and read owner->collision after the

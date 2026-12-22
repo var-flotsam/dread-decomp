@@ -31,9 +31,6 @@ struct UnkSpecialEnergyEvent_ovb0043 {
     bool field_0x8;
 };
 
-void fn_7100a20438(DeferredSet<DeferredCallback<UnkSpecialEnergyEvent_ovb0043>>* s,
-                   const UnkSpecialEnergyEvent_ovb0043* event);
-
 // The game manager's energy reserve at +0x1b8.
 struct UnkEnergyReserve_la1fa98 {
     virtual void vf_0x0();

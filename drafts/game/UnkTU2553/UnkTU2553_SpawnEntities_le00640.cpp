@@ -19,11 +19,6 @@ using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 
-// The creation flags fn_7101193f88 takes.
-struct alignas(8) UnkSpawnFlags_le0014c {
-    u32 bits;
-};
-
 // Creates an entity named `name` from the character class `char_class`.
 void* fn_7101193f88(UnkActorDefFactory* factory, const CRntString* name, void* char_class,
                     const UnkSpawnFlags_le0014c& flags, void* extra);
@@ -75,7 +70,7 @@ static inline void* FirstEntity_le00640(UnkHelperEntities_le00640* self) {
     UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, &g_unk_71727bedd8, &g_empty_file_path_id);
     UnkActorDefFactory* factory = g_unk_71726a0220;
     void* char_class = CastTo_le00640<fn_71011abbd4>(def.ptr);
-    UnkSpawnFlags_le0014c flags = {g_unk_7172a0ba4c};
+    UnkSpawnFlags_le0014c flags{g_unk_7172a0ba4c};
     auto* entity = static_cast<UnkHelperEntity_le00640*>(
         CastTo_le00640<fn_7100d70c20>(fn_7101193f88(factory, &g_unk_71727bef38, char_class, flags, nullptr)));
     entity->flags = 0;

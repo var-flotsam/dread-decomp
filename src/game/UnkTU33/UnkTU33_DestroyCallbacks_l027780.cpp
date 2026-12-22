@@ -2,6 +2,7 @@
 // last first). Names and layouts are placeholders.
 #include <functional>
 
+#include "game/UnkTU33.h"
 #include "types.h"
 
 // The global as the unit's static initialiser (fn_7100027890) declares it.
@@ -26,8 +27,6 @@ struct UnkMultiObj_0xe8 {
     u8 pad_0xc8[0x18];
     void* self_0xe0;
 };
-
-extern UnkMultiObj_0xe8 g_unk_7101d4ee20 __attribute__((visibility("hidden")));
 
 void fn_7100027780(void*) {
     using Callback = std::function<void()>;

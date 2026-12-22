@@ -493,7 +493,6 @@ struct UnkEntry;
 struct UnkVec3_71003e6530;
 #include "game/UnkBroadphaseObject.h"
 bool fn_7100ca2f9c(UnkTileGroup* self, bool* region, bool* visited, u32 x, u32 y, bool solid);
-void fn_7100d62e04(UnkTileOutlines* self, UnkTileOutline* outline);
 
 // Whether the cell holds a tile that is not broken.
 static inline bool IsTileAt(const UnkTileGrid* g, s32 x, s32 y) {
