@@ -8,3 +8,4 @@
 
 struct UnkSlots;
 bool fn_71001c2a2c(UnkSlots* self, u32 kind, const base::color::CColor4F* color, u32 mode);
+void fn_71001c31f0(UnkSlots* self, u32 a, f32 dt);

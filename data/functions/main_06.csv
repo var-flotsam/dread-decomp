@@ -3569,7 +3569,7 @@ address,size,name,name_source,subsystem,status
 0x71006885e8,324,CScorpiusMovingPoisonousGasAttack_SendFacingAndLinkTrackListener,inferred,game/ai?,O
 0x710068872c,228,fn_710068872c,unknown,game/ai?,O
 0x7100688810,1032,fn_7100688810,unknown,game/ai?,U
-0x7100688c18,260,fn_7100688c18,unknown,game/ai?,U
+0x7100688c18,260,fn_7100688c18,unknown,game/ai?,O
 0x7100688d1c,96,fn_7100688d1c,unknown,game/ai?,O
 0x7100688d7c,28,CScorpiusMovingPoisonousGasAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x7100688d98,196,fn_7100688d98,unknown,game/ai?,O

@@ -3039,10 +3039,10 @@ address,size,name,name_source,subsystem,status
 0x7100d668d4,376,fn_7100d668d4,unknown,game?,M
 0x7100d66a4c,376,fn_7100d66a4c,unknown,game?,U
 0x7100d66bc4,448,fn_7100d66bc4,unknown,game?,U
-0x7100d66d84,340,fn_7100d66d84,unknown,game?,U
-0x7100d66ed8,340,fn_7100d66ed8,unknown,game?,U
-0x7100d6702c,340,fn_7100d6702c,unknown,game?,U
-0x7100d67180,288,fn_7100d67180,unknown,game?,U
+0x7100d66d84,340,fn_7100d66d84,unknown,game?,O
+0x7100d66ed8,340,fn_7100d66ed8,unknown,game?,O
+0x7100d6702c,340,fn_7100d6702c,unknown,game?,O
+0x7100d67180,288,fn_7100d67180,unknown,game?,O
 0x7100d672a0,204,fn_7100d672a0,unknown,game?,O
 0x7100d6736c,4,game::logic::collision::COBoxShape2D::refl_AddAttributes,reflection,game,O
 0x7100d67370,244,game::logic::collision::COBoxShape2D::refl_GetClass,reflection,game,O
@@ -3470,7 +3470,7 @@ address,size,name,name_source,subsystem,status
 0x7100d77a04,388,"base::reflection::ConstKeyElementValue<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<CGameLink<CEntity>>>>::refl_InitClass",reflection,engine/reflection,O
 0x7100d77b88,220,fn_7100d77b88,unknown,unknown,O
 0x7100d77c64,468,"base::reflection::refl_InitType<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<CGameLink<CEntity>>>>",reflection,engine/reflection,O
-0x7100d77e38,284,fn_7100d77e38,unknown,unknown,U
+0x7100d77e38,284,fn_7100d77e38,unknown,unknown,m
 0x7100d77f54,436,fn_7100d77f54,unknown,unknown,O
 0x7100d78108,260,fn_7100d78108,unknown,game/components?,O
 0x7100d7820c,32,fn_7100d7820c,unknown,game/components?,O

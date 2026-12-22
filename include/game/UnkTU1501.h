@@ -7,6 +7,7 @@
 #include "game/ActionInsertRequest.h"
 #include "types.h"
 
+struct UnkSamusMovementB47;
 struct UnkMovement_l9b3df0;
 struct UnkGroundRequest_ovb0138;
 struct UnkGroundPlayer_b52;
@@ -45,3 +46,4 @@ bool fn_71009e9bb8(UnkSamusMovement_l9e13b4* movement);
 void fn_71009e29ec(UnkSamusMovement_l9e13b4* movement, const base::math::Vector3* normal);
 bool fn_71009ed058(UnkGroundMovement_ovb0138* movement, UnkGroundRequest_ovb0138* req);
 ActionInsertRequest fn_71009ed9bc(UnkMovement_l9b3df0* movement, bool flag);
+bool fn_71009ebe04(UnkSamusMovementB47* self);

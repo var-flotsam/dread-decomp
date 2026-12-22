@@ -25,7 +25,6 @@ using base::global::CStrId;
 
 struct UnkFileReader;
 extern "C" u64 strlen(const char*);
-void fn_710007ca94(CRntFile* file, char* buf);
 
 // What a registered class's descriptor gives: the object's size and its in-place constructor.
 struct UnkRuleTypeView {
