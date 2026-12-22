@@ -7,7 +7,9 @@
 #include "game/CAnimationComponent.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkAttack.h"
+#include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkShakernautId.h"
+#include "game/UnkSphereEntry.h"
 #include "game/UnkTU341.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -16,8 +18,6 @@
 using base::reflection::CClass;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
-
-extern void* g_unk_7101a25b38[];
 
 // The parameter block of the vtable-0x7101a25b38 kind with every option left unset; its reflected value
 // (+0x70) is destroyed afterwards.
@@ -74,11 +74,6 @@ struct UnkBombsParams_l5848f0 {
     }
 };
 
-struct UnkSphereEntry {
-    u8 pad_0x0[0x10];
-    ReflectedObject* object;  // 0x10
-};
-
 struct UnkSphereList {
     UnkSphereEntry** data;
     u32 count;
@@ -127,6 +122,16 @@ struct UnkBombsAttack_l5848f0 {
     WeakHandle* handle;  // 0x88
 };
 
+// Stops the navigation with the given parameter block.
+static inline void Stop(UnkNavigation_l5848f0* navigation, const UnkBombsParams_l5848f0& params) {
+    fn_71006f4b0c(navigation, const_cast<UnkBombsParams_l5848f0*>(&params), 0);
+}
+
+// Clears `flags` of the animation.
+static inline void ClearFlags(UnkShakernautCtrl_b53* animation, UnkFlags_7101176ea8 flags) {
+    fn_71011785a8(animation, reinterpret_cast<const UnkShakernautId_b53*>(&flags), true, false);
+}
+
 static inline UnkBombMovement_l5848f0* AsBomb(UnkSphereEntry* entry) {
     ReflectedObject* object = entry ? entry->object : nullptr;
     if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100589df4()))
@@ -134,16 +139,14 @@ static inline UnkBombMovement_l5848f0* AsBomb(UnkSphereEntry* entry) {
     return nullptr;
 }
 
+// NON_MATCHING(minor): the order of the parameter block's first stores and of the constants they take
 void fn_71005848f0(UnkBombsAttack_l5848f0* self) {
-    UnkShakernautId_b53 track;  // the animation track cleared at the end
     fn_71003609b8(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x14 = false;
     if (UnkNavigation_l5848f0* navigation = self->owner->navigation) {
         UnkMoveSlots_l5848f0* slots = navigation->slots;
-        if (slots->move && slots->move->info && slots->move->info->kind == 1 && slots->target) {
-            UnkBombsParams_l5848f0 params;
-            fn_71006f4b0c(navigation, &params, 0);
-        }
+        if (slots->move && slots->move->info && slots->move->info->kind == 1 && slots->target)
+            Stop(navigation, UnkBombsParams_l5848f0());
     }
     UnkSphereList* list = fn_7100ac73b0();
     for (UnkSphereEntry **it = list->data, **end = list->data + list->count; it != end; ++it) {
@@ -151,8 +154,7 @@ void fn_71005848f0(UnkBombsAttack_l5848f0* self) {
             fn_7100232c68(bomb->owner);
     }
     if (UnkShakernautCtrl_b53* animation = self->owner->animation) {
-        track.value = 0x40;
-        fn_71011785a8(animation, &track, true, false);
+        ClearFlags(animation, 0x40);
     }
     if (WeakHandle* handle = self->handle) {
         if (handle->target) {

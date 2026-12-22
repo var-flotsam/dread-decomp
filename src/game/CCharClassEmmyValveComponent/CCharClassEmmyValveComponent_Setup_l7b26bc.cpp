@@ -1,8 +1,8 @@
 // CCharClassEmmyValveComponent unit (tools/tu_map.py, unit 1212): fn_71007b26bc caches the owner's two valve
 // collision objects and animation component, starts the valve's animation for its current state and then
 // restores the valve from the game manager's blackboard. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActionSend.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassEmmyValveComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -11,9 +11,6 @@
 #include "types.h"
 
 extern const base::global::CStrId g_unk_717271a2b8 __attribute__((visibility("hidden")));
-
-f32 fn_7101177e24(UnkAnimationComponent* self, u64 key);
-void fn_710117ab48(UnkAnimationComponent* self, bool flag);
 
 struct UnkValveAnimEntry_l7b26bc {
     u8 pad_0x0[0x48];
@@ -47,20 +44,21 @@ void fn_71007b26bc(UnkValve_l7b26bc* self) {
     UnkCollisionContainer* collision = self->owner->collision;
     if (!collision)
         return;
-    self->field_0x248 = fn_71008640a4(collision, &g_unk_717271a2c0);
+    self->field_0x248 = fn_71008640a4(collision, &g_unk_717271a2b8 + 1);
     self->field_0x250 = fn_71008640a4(collision, &g_unk_717271a2b8);
     self->animation = self->owner->animation;
     if (!self->animation)
         return;
     if (fn_710117ae38(self->animation, 0x6a17390fc912b900, false)) {
-        UnkSpitSend(self->animation, 0xe43bbd07b9e307b9, 0xf4061ff25a2163d6);
+        UnkSendAction(self->animation, 0xe43bbd07b9e307b9, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
         fn_7101177e24(self->animation, 0xf4061ff25a2163d6);
         fn_710117ab48(self->animation, false);
     } else if (fn_710117ae38(self->animation, 0xa0e33be014f44bd7, false)) {
         UnkAnimationComponent* animation = self->animation;
         UnkValveAnimEntry_l7b26bc* entry =
             static_cast<UnkValveAnimEntry_l7b26bc*>(fn_7101177d2c(animation, 0xf4061ff25a2163d6));
-        UnkSpitSend(animation, entry->hash, 0xf4061ff25a2163d6);
+        u64 next = entry->hash;
+        UnkSendAction(animation, next, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
     }
     self->vf_0x140(&g_unk_7101d47310->field_0x968);
 }
