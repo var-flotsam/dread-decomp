@@ -12,6 +12,12 @@ bool fn_71009ae798(UnkFootstepMode* mode);
 void* fn_71009ad440(UnkHangMoveState_A6_b70* state);
 extern void* g_unk_7101a874f0[];
 u32 fn_71009a60fc();
+struct UnkAirMoveState_B71a6;
+struct UnkAirWords_B71a6;
+struct UnkAirRequest_B71a6;
+// Whether the movement state accepts the point (three words) for the request.
+bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words, s32 a, UnkAirRequest_B71a6* req,
+                   s32 b);
 extern void* g_unk_7101a87520[];
 // A tunable of this unit, read by its users in other files.
 extern UnkTunable g_unk_717273c650;

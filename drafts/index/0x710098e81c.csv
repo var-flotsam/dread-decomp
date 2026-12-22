@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710098e81c,752,drafts/game/CSamusAnalogAimMovementState/CParams/fn_710098e81c.cpp,operations,94.1,11,lean-sib3,state search loop: Clang tests the count before scaling (cbz w; neg counter) where the original scales to byte
