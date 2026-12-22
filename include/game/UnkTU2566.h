@@ -9,6 +9,7 @@
 #include "types.h"
 #include "base/global/CRntVector.h"
 
+struct UnkNamedDef_b0199;
 struct UnkKeyed118Array_b49;
 struct UnkMinimapSetter_b0200;
 struct UnkKeyBuckets_b0200;
@@ -65,3 +66,4 @@ void fn_7100ea09a0(UnkMinimapOwner* self, void* record, u32 flag);
 extern UnkPropertyEx<> g_unk_71727ca190;
 extern base::reflection::CType g_unk_71727cb000;
 void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
+extern UnkNamedDef_b0199 g_unk_71727c9c78;
