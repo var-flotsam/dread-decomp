@@ -24,12 +24,6 @@ struct UnkStateSink;  // The owner of the GUI's sound selector; its sound list i
 
 void fn_7100fc9990(UnkStateSink* sink);
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && ref->serial == serial && serial != -1)
-        return ref->object;
-    return nullptr;
-}
-
 inline void* TargetOf(const UnkHandle& h) {
     if (h.target && h.target->field_0x8 == h.serial && h.serial != ~0ull)
         return h.target->field_0x0;

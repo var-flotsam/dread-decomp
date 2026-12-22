@@ -62,7 +62,7 @@ struct UnkYamplot_l6efe18 {
     UnkOwner_l6efe18* owner;
 };
 
-inline void SetIdentity(base::math::Matrix44* m) {
+static inline void SetIdentity(base::math::Matrix44* m) {
     *m = base::math::Matrix44{};
     m->m[15] = 1.0f;
     m->m[10] = 1.0f;
