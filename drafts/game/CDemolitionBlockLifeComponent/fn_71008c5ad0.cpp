@@ -34,6 +34,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkTimelineComponent.h"
 #include "base/snd/SoundHandle.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -341,15 +342,13 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad* self, CBlackboard* blackboard) {
         if (void* animation = self->owner->animation) {
             u64 hash = 0xc567047b7a4bf0cf;
             if (fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(hash), nullptr)) {
-                mode.id = 0;
-                mask.id = base::global::timeline::AllLayers().bits;
-                CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_end,
-                              &mask);
+                UnkSendAction(animation, hash, 0xf4061ff25a2163d6, 0, g_action_blend_time_default, g_anim_time_ref_end,
+                          base::global::timeline::AllLayers().bits);
             }
         }
         fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b010, false);
         bool held = fn_71005c1008(reinterpret_cast<u64>(self->owner)) != nullptr;
-        if (has_debris | held)
+        if (held || has_debris)
             return;
         fn_7100232864(reinterpret_cast<UnkEntityState*>(self->owner), false);
         if (char* drops = fn_71004dad10(reinterpret_cast<UnkActor*>(self->owner))) {
@@ -396,7 +395,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad* self, CBlackboard* blackboard) {
             fn_7100d35a98(reinterpret_cast<UnkEntry*>(husk), false);
             fn_7100d7c548(reinterpret_cast<UnkActor*>(self->owner), &self->dissolve, 0.2f, 0.0f);
             self->sound = fn_7100d7c45c(reinterpret_cast<UnkEntityWithSound*>(self->owner), &self->dissolve_sound,
-                                        nullptr, nullptr);
+                                        nullptr, 0);
         }
         if (name.data != &g_string_pool->empty) {
             // Hide the parts whose names contain the husk's suffix (from its last '_'), upper-cased.

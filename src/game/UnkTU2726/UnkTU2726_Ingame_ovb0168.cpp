@@ -107,7 +107,7 @@ void fn_710118fd30(UnkGuiRoot* root, UnkWeakTarget* object, const CStrId& name, 
         return;
     item->id = name;
     if (bag)
-        fn_71011cd424(item->Object(), reinterpret_cast<UnkGuiDisplayObject*>(bag));
+        fn_71011cd424(item->Object(), bag);
     if (!item->field_0x187 &&
         (item->field_0x188 || item->field_0x184 ||
          (fn_71011cde14(item->Object())->field_0x3c &&

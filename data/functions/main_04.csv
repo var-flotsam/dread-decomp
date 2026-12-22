@@ -162,7 +162,7 @@ address,size,name,name_source,subsystem,status
 0x7100405c7c,220,fn_7100405c7c,unknown,game/ai?,O
 0x7100405d58,808,fn_7100405d58,unknown,game/ai?,U
 0x7100406080,640,fn_7100406080,unknown,game/ai?,U
-0x7100406300,628,fn_7100406300,unknown,game/ai?,U
+0x7100406300,628,fn_7100406300,unknown,game/ai?,O
 0x7100406574,76,fn_7100406574,unknown,game/ai?,O
 0x71004065c0,52,fn_71004065c0,unknown,game/ai?,O
 0x71004065f4,432,fn_71004065f4,unknown,game/ai?,U
@@ -800,7 +800,7 @@ address,size,name,name_source,subsystem,status
 0x710042520c,48,fn_710042520c,unknown,game/ai?,O
 0x710042523c,44,fn_710042523c,unknown,game/ai?,O
 0x7100425268,604,fn_7100425268,unknown,game/ai?,U
-0x71004254c4,892,fn_71004254c4,unknown,game/ai?,U
+0x71004254c4,892,fn_71004254c4,unknown,game/ai?,O
 0x7100425840,344,CChozoCommanderAirChargeAttack_ComputeTimelineMotionOffset,inferred,game/ai?,O
 0x7100425998,412,fn_7100425998,unknown,game/ai?,O
 0x7100425b34,100,fn_7100425b34,unknown,game/ai?,O
@@ -1607,7 +1607,7 @@ address,size,name,name_source,subsystem,status
 0x71004541d0,940,fn_71004541d0,unknown,game/ai?,U
 0x710045457c,312,fn_710045457c,unknown,game/ai?,U
 0x71004546b4,44,fn_71004546b4,unknown,game/ai?,O
-0x71004546e0,428,fn_71004546e0,unknown,game/ai?,U
+0x71004546e0,428,fn_71004546e0,unknown,game/ai?,O
 0x710045488c,384,CChozoCommanderAIComponent_SetDirectionAndAngleParam,inferred,game/ai?,O
 0x7100454a0c,388,fn_7100454a0c,unknown,game/ai?,O
 0x7100454b90,900,CChozoCommanderAIComponent_StartGrab,inferred,game/ai?,O
@@ -5081,7 +5081,7 @@ address,size,name,name_source,subsystem,status
 0x71004d2cc4,336,fn_71004d2cc4,unknown,game/ai?,O
 0x71004d2e14,392,CCooldownXBossAIComponent_ScaleGrabDamageAndCheckSource,inferred,game/ai?,O
 0x71004d2f9c,40,fn_71004d2f9c,unknown,game/ai?,O
-0x71004d2fc4,852,fn_71004d2fc4,unknown,game/ai?,U
+0x71004d2fc4,852,fn_71004d2fc4,unknown,game/ai?,O
 0x71004d3318,664,fn_71004d3318,unknown,game/ai?,U
 0x71004d35b0,916,fn_71004d35b0,unknown,game/ai?,U
 0x71004d3944,360,fn_71004d3944,unknown,game/ai?,O
@@ -5748,7 +5748,7 @@ address,size,name,name_source,subsystem,status
 0x71004eeae8,136,fn_71004eeae8,unknown,game/ai?,O
 0x71004eeb70,60,fn_71004eeb70,unknown,game/ai?,O
 0x71004eebac,36,fn_71004eebac,unknown,game/ai?,O
-0x71004eebd0,768,fn_71004eebd0,unknown,game/ai?,U
+0x71004eebd0,768,fn_71004eebd0,unknown,game/ai?,O
 0x71004eeed0,388,fn_71004eeed0,unknown,game/ai?,O
 0x71004ef054,56,fn_71004ef054,unknown,game/ai?,O
 0x71004ef08c,28,CDropterAIComponent::refl_GetDynamicClass,reflection,game/ai,O

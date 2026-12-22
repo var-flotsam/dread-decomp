@@ -1,16 +1,14 @@
 // CPlayerMovement unit: resetting the player's movement state.
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkKeyedPointList.h"
 #include "game/UnkTU2689.h"
 #include "types.h"
 
 struct UnkPlayerMovement_c4;
-struct UnkMovementTimer_c4;
 struct UnkMovementTarget_c4;
 // The base reset (not decompiled yet).
 void CCharacterMovement_Reset(UnkPlayerMovement_c4* self, bool flag);
-// Clears the timer at +0x708 (not decompiled yet).
-void fn_710006c434(UnkMovementTimer_c4* timer);
 // Sends the id to the target at +0x220 of the owner (not decompiled yet).
 void fn_710117a110(UnkMovementTarget_c4* target, const base::global::CStrId* id);
 
@@ -59,7 +57,7 @@ void CPlayerMovement_Reset(UnkPlayerMovement_c4* self, u32 flags) {
     self->field_0x6e8 = 0;
     self->field_0x6f0 = 0;
     self->field_0x7c = 0;
-    fn_710006c434(reinterpret_cast<UnkMovementTimer_c4*>(self->timer));
+    fn_710006c434(reinterpret_cast<UnkKeyedPointList*>(self->timer));
     bool pending = self->field_0x7e4;
     self->field_0x700 = 0;
     self->field_0x7b8 = 0;

@@ -3606,7 +3606,7 @@ address,size,name,name_source,subsystem,status
 0x71002943b0,2696,fn_71002943b0,unknown,ai/navmesh?,U
 0x7100294e38,100,fn_7100294e38,unknown,ai/navmesh?,O
 0x7100294e9c,1716,fn_7100294e9c,unknown,ai/navmesh?,U
-0x7100295550,300,fn_7100295550,unknown,ai/navmesh?,U
+0x7100295550,300,fn_7100295550,unknown,ai/navmesh?,O
 0x710029567c,1708,fn_710029567c,unknown,ai/navmesh?,U
 0x7100295d28,2404,fn_7100295d28,unknown,ai/navmesh?,U
 0x710029668c,2656,fn_710029668c,unknown,ai/navmesh?,U
@@ -3821,7 +3821,7 @@ address,size,name,name_source,subsystem,status
 0x71002b009c,24,fn_71002b009c,unknown,game/components?,O
 0x71002b00b4,1996,fn_71002b00b4,unknown,ai/navmesh?,U
 0x71002b0880,1528,fn_71002b0880,unknown,ai/navmesh?,m
-0x71002b0e78,312,fn_71002b0e78,unknown,unknown,U
+0x71002b0e78,312,fn_71002b0e78,unknown,unknown,O
 0x71002b0fb0,188,fn_71002b0fb0,unknown,unknown,O
 0x71002b106c,516,fn_71002b106c,unknown,unknown,O
 0x71002b1270,212,fn_71002b1270,unknown,unknown,O

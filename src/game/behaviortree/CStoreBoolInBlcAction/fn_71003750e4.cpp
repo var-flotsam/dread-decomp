@@ -3,6 +3,7 @@
 #include <new>
 
 #include "base/global/CStrId.h"
+#include "game/CSmartObjectComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 
@@ -29,7 +30,6 @@ void fn_71003750e4(UnkNode_3750e4* self) { Construct<UnkBehaviorTreeNodeBase, fn
 
 // The same constructor for another node (vtable g_unk_7101a8b150) above its own, larger base
 // (fn_7100a028c4): the id and flag sit at 0x148 and 0x150.
-void fn_7100a028c4(void* self);
 extern void* g_unk_7101a8b150[];
 
 struct UnkNode_7100a07cb4 {

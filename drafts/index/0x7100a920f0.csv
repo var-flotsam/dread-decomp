@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a920f0,820,drafts/game/UnkTU1601/fn_7100a920f0.cpp,control flow,72.2,57,sib-cloud-1,stack slot layout (original keeps the CStrId slot apart from mode/mask: mask 0; mode 8; id 0x10) and usable re
+0x7100a920f0,820,drafts/game/UnkTU1601/fn_7100a920f0.cpp,control flow,74.1,53,sendslots-20261222,slots right; the flag is read again before each state test in the original and the first arm's code is not shared

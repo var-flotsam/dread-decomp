@@ -15,3 +15,5 @@ extern UnkProperty g_unk_71727434e0;
 extern base::global::CStrId g_unk_7172743570 __attribute__((visibility("hidden")));
 extern const u64 g_unk_710164b4c0;
 extern const u64 g_unk_710164b4c8;
+extern void* g_unk_7101a8b3a8[];
+extern void* g_unk_7101a8b688[];

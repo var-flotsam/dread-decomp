@@ -14,7 +14,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkCallbackBase.h"
 
-struct UnkCallbackSet_7101a33fa0 : UnkCallbackBase {
+struct UnkCallbackSet_7101a33fa0 : UnkCallbackBase {  // vtable g_unk_7101a33fa0
     virtual void vf8();
     base::CountedRef owner;
 

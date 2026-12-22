@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006d5444,652,drafts/game/CTakumakuAIComponent/CTakumakuAIComponent_Walk_l6d5444.cpp,operations,84.0,26,lean-nt1k,stack frame 0xe0 vs 0xd0: original has 8 stack slots (separate slots for mode; angle copy and mask); ours 6; r
