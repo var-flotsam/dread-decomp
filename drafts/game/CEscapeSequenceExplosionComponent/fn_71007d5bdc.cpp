@@ -32,5 +32,5 @@ void fn_71007d5bdc(UnkEscapeExplosion_l7d5bdc* self) {
     fn_71010c4230(reinterpret_cast<UnkHandleOwner_71010c4230*>(self));
     UnkGameManager* manager = g_unk_7101d47310;
     CStrId id(KindId(self->kind));
-    fn_7100de9540(manager, reinterpret_cast<const u64*>(&id), reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(manager, id, reinterpret_cast<UnkWeakTarget*>(self));
 }

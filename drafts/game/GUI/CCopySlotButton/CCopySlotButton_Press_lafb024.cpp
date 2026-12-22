@@ -74,7 +74,7 @@ void fn_7100afb024(UnkCopySlotButton_ovb0131* self) {
             menu = nullptr;
     }
     s8 slot = self->target_slot;
-    auto* screen = static_cast<UnkSaveScreen_lafb024*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")));
+    auto* screen = reinterpret_cast<UnkSaveScreen_lafb024*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")));
     if (!screen) {
         fn_7100afb2b8(self);
         return;

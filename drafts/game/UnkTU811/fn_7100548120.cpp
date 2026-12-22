@@ -38,7 +38,7 @@ void fn_7100287904(UnkNavTarget_l548120* self, const UnkNavPoint_l548120* point)
 void fn_7100148130(UnkSceneObject* self, u32 index, u32 a, u32 b, u32 c);
 void fn_71001bfd44(UnkSceneObjectSub* self, u32 index, u32 value);
 extern char g_unk_71726e1f90[] __attribute__((visibility("hidden")));
-extern u64 g_unk_71726e1f60 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726e1f60 __attribute__((visibility("hidden")));
 
 // A navigation point (fn_7100287598 builds an empty one).
 struct UnkNavPoint_l548120 {
@@ -216,7 +216,7 @@ void fn_7100548120(UnkEmmyAI_l548120* self) {
         fn_710086c7a8(reinterpret_cast<UnkHeatableShieldMap_A5_b66*>(part),
                       reinterpret_cast<const u64*>(g_unk_71726e1f90), true);
     fn_7100dac964(g_unk_71726af0a8, self);
-    fn_7100de9540(g_unk_7101d47310, &g_unk_71726e1f60, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_71726e1f60, reinterpret_cast<UnkWeakTarget*>(self));
 
     self->field_0x14bf8 = 3.40282347e+38f;
     self->field_0x14b80 = false;

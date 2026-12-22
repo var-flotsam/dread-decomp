@@ -234,11 +234,11 @@ void* fn_7100defcec(UnkGameManager* self);
 // +0x2778 (unless bit 3 is set). The fallback, with bit 1 set, is fn_71011a3d74 on +0x608; else null
 // (src/game/CGameManager.cpp).
 void* fn_7100deba8c(UnkGameManager* self, const u64* id, const u32* flags);
-// Registers `object` under the id `*id` (an 8-byte id from a .bss global, compared with the u64 entries
-// of the array at +0x2458): appends a weak handle to it (the one its vf_0x28 slot gives, created on
-// first use) to the matching entry of the array at +0x2450. Not defined by hand; the components pass
-// themselves.
-void fn_7100de9540(UnkGameManager* manager, const u64* id, UnkWeakTarget* object);
+// Registers `object` under the string id `id` (compared with the ids of the array at +0x2458): appends
+// a weak handle to it (the one its vf_0x28 slot gives, created on first use) to the matching entry of
+// the array at +0x2450. The components pass themselves
+// (src/game/UnkTU2553/UnkTU2553_Register_lde9540.cpp).
+void fn_7100de9540(UnkGameManager* manager, const base::global::CStrId& id, UnkWeakTarget* object);
 // The list of the objects registered under `*id`, or an empty one when no object is
 // (src/game/CGameManager.cpp).
 UnkGameManagerIdList* fn_7100de94cc(UnkGameManager* self, const u64* id);

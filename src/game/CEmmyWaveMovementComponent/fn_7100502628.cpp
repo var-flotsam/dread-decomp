@@ -8,7 +8,7 @@
 #include "game/UnkGameManager.h"
 #include "game_s2/UnkChargeComponent.h"
 
-extern u64 g_unk_71726ddc48 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726ddc48 __attribute__((visibility("hidden")));
 
 struct UnkSelf;
 
@@ -22,5 +22,5 @@ void fn_7100502628(UnkChargeComponent* self) {
         fn_71008618cc(object);
     CEmmyWaveMovementComponent_SetSizeAndRescaleShapeAndFX(self, 1, g_unk_71726e0aa8.field_0x9c);
     self->field_0x5e4 = 0;
-    fn_7100de9540(g_unk_7101d47310, &g_unk_71726ddc48, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_71726ddc48, reinterpret_cast<UnkWeakTarget*>(self));
 }

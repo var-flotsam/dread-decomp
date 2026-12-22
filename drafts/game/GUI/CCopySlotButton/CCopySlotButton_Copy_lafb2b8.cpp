@@ -60,7 +60,7 @@ void fn_7100afb2b8(UnkCopySlotButton* self) {
     CRntString target = fn_7100df703c(self->target);
     if (fn_7100df7528(g_unk_7101d47310, source, target) != 0)
         return;
-    if (auto* menu = static_cast<UnkSlotMenu_lafb2b8*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")))) {
+    if (auto* menu = reinterpret_cast<UnkSlotMenu_lafb2b8*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")))) {
         menu->Group(self->source)->slots[1].marked = true;
         menu->Group(self->target)->slots[1].marked = true;
     }

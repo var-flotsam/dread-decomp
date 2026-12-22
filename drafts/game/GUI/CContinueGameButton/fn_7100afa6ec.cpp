@@ -111,7 +111,7 @@ static inline void SetString(CBlackboard::CSection* section, const CGameBBPropID
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100afa6ec(UnkContinueGameButton_lafa6ec* self) {
     UnkMainMenu_lafa6ec* menu =
-        static_cast<UnkMainMenu_lafa6ec*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")));
+        reinterpret_cast<UnkMainMenu_lafa6ec*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")));
     const CRntString& profile_name = reinterpret_cast<UnkGameManagerProfile_lafa6ec*>(g_unk_7101d47310)->profile;
     u32 slot;
     if (Equal(profile_name, fn_7100df703c(0)))

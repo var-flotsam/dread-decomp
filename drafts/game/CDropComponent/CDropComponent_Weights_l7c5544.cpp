@@ -58,7 +58,7 @@ void fn_71007c5544(UnkDropKinds_7c5544* drops, UnkActor* actor, const UnkDropReq
     UnkLifeComponent_7c5544* lifeComp = static_cast<UnkLifeComponent_7c5544*>(actor->field_0x1b8);
     if (!lifeComp)
         return;
-    const UnkDropTunable_7c5544& tunable = static_cast<UnkDropTunable_7c5544&>(g_unk_717271b668);
+    const UnkDropTunable_7c5544& tunable = reinterpret_cast<const UnkDropTunable_7c5544&>(g_unk_717271b668);
     f32 life = lifeComp->life;
     f32 maxLife = tunable.maxLife;
     if (life > maxLife)

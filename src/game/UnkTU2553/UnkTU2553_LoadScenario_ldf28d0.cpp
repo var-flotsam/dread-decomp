@@ -68,11 +68,6 @@ struct UnkGameManagerLoad_df28d0 {
 static_assert(__builtin_offsetof(UnkGameManagerLoad_df28d0, field_0x578) == 0x578, "layout");
 static_assert(__builtin_offsetof(UnkGameManagerLoad_df28d0, load_requested) == 0xa50, "layout");
 
-struct UnkDropTunable_df28d0 {
-    u8 pad_0x0[0x2a];
-    bool field_0x2a;
-};
-
 static inline const char* Text(const CRntString& s) { return s.data ? s.data : g_empty_text; }
 
 void fn_7100df28d0(UnkGameManager* manager, const CRntString& a, const CRntString& b, const CRntString& c,
@@ -98,5 +93,5 @@ void fn_7100df28d0(UnkGameManager* manager, const CRntString& a, const CRntStrin
     fn_7100000790("guicallbacks.OnLoadScenarioRequest", "sssb", Text(self->scenario), Text(self->field_0x4e8),
                   "Samus", self->field_0x578);
     self->load_requested = true;
-    reinterpret_cast<UnkDropTunable_df28d0*>(&g_unk_717271b668)->field_0x2a = false;
+    g_unk_717271b668.bForceXParasiteDrop = false;
 }

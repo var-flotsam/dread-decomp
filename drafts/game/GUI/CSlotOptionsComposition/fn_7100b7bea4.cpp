@@ -98,7 +98,7 @@ void fn_7100b7bea4(UnkSlotOptions_lb7bea4* self, UnkGuiEvent_b49* event) {
         s32 slot = (self->slot + i + 1) % 3;
         CRntString text("#GUI_FILESELECT_OPTIONS_LABEL_COPY_");
         const char* state = "EMPTY_";
-        if (auto* menu = static_cast<UnkMainMenu_lb7bea4*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")))) {
+        if (auto* menu = reinterpret_cast<UnkMainMenu_lb7bea4*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")))) {
             u64 index = (u32)slot < 3 ? (u32)slot : 0;
             if (UnkSlotSummary_lb7bea4(&menu->entries[index * 4 + 1]).in_use)
                 state = "INUSE_";

@@ -11,14 +11,14 @@
 #include "types.h"
 
 struct UnkParent;
-extern u64 g_unk_717274e4d0 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_717274e4d0 __attribute__((visibility("hidden")));
 struct UnkRefl_fn_7100a5e2f4;
 extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a5e2f4>(
     base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 void CTriggerComponent_RegisterAndBuildPropertyMap(char* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
-    fn_7100de9540(g_unk_7101d47310, &g_unk_717274e4d0, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_717274e4d0, reinterpret_cast<UnkWeakTarget*>(self));
     char* m = self + 0x280;
     base::global::StringPoolEntry* d =
         *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);

@@ -14,7 +14,7 @@
 
 struct UnkSelf;
 struct UnkWorld;
-extern u64 g_unk_71726cd560 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726cd560 __attribute__((visibility("hidden")));
 
 struct UnkRobotBeamOwner_b62a2 {
     u8 pad_0x0[0x280];
@@ -59,5 +59,5 @@ void CChozoRobotSoldierBeamMovementComponent_Launch(UnkRobotBeam_b62a2* self) {
     fn_7100ac3880(reinterpret_cast<UnkSelf*>(self));
     fn_710114fe8c(self->owner->field_0x280, base::global::CName("tail").hash, !self->charged, 0);
     fn_710114fe8c(self->owner->field_0x280, base::global::CName("tail_charged").hash, self->charged, 0);
-    fn_7100de9540(g_unk_7101d47310, &g_unk_71726cd560, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_71726cd560, reinterpret_cast<UnkWeakTarget*>(self));
 }

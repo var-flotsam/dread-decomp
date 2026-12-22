@@ -81,7 +81,7 @@ void fn_71007c2928(UnkActor* actor, const UnkDropRange_7c2928* range, UnkDropCou
     UnkLifeComponent_7c2928* lifeComp = static_cast<UnkLifeComponent_7c2928*>(owner->field_0x1b8);
     if (!lifeComp)
         return;
-    const UnkDropTunable_7c2928& tunable = static_cast<UnkDropTunable_7c2928&>(g_unk_717271b668);
+    const UnkDropTunable_7c2928& tunable = reinterpret_cast<const UnkDropTunable_7c2928&>(g_unk_717271b668);
     f32 life = lifeComp->life;
     if (!(life <= tunable.lowLife))
         return;

@@ -6,6 +6,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
+#include "game/UnkIdMap_b0213.h"
 #include "game/UnkTU2602.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
@@ -20,7 +21,9 @@ struct UnkTunableEntry_lfdcd48 {
     u8 pad_0x8[0x48];
 
     UnkTunableEntry_lfdcd48() { fn_7100f89e44(reinterpret_cast<UnkNamedSlots_lf89e44*>(this)); }
-    UnkTunableEntry_lfdcd48(UnkTunableEntry_lfdcd48&& other) { fn_7100fee558(this, &other); }
+    UnkTunableEntry_lfdcd48(UnkTunableEntry_lfdcd48&& other) {
+        fn_7100fee558(reinterpret_cast<UnkNamedMap_b0213*>(this), reinterpret_cast<UnkNamedMap_b0213*>(&other));
+    }
     ~UnkTunableEntry_lfdcd48() { fn_7100fee034(this); }
 
     base::UnkStrIdMember& Name() { return reinterpret_cast<base::UnkStrIdMember&>(name); }

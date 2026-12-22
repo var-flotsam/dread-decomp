@@ -70,7 +70,15 @@ bool fn_7100dfbe78(UnkGameManager* manager, void* record);
 void fn_7100dffc3c(UnkGameManager* self, f32 v);
 void fn_7100dffd48(UnkGameManager* manager);
 base::reflection::ReflectedObject* fn_7100e033a8(UnkGameManager* manager);
-void* fn_7100deab70(UnkGameManager*, const base::global::CRntString&);
+// The base of the game manager's named objects ("MAINMENU", "INGAME", ...).
+struct UnkNamedMode {
+    void* vtable;
+    base::global::CRntString name;  // 0x8
+    u8 pad_0x38[0x18];
+};
+static_assert(sizeof(UnkNamedMode) == 0x50, "");
+// The manager's object of the given name.
+UnkNamedMode* fn_7100deab70(UnkGameManager* manager, const base::global::CRntString& name);
 bool fn_7100dfaf88(UnkGameManager* self, void* name, const base::global::CRntString& tag, bool flag);
 const base::global::CStrId* fn_7100de9bf8(UnkGameManager* self);
 void fn_7100deac9c(UnkGameManager* manager, const base::global::CRntString& mode);

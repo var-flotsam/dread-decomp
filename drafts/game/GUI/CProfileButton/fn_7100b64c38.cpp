@@ -67,7 +67,7 @@ static inline UnkGuiDisplayObject* As(UnkGuiDisplayObject* o) {
 }
 
 void fn_7100b64c38(UnkProfileButton_lb64c38* self) {
-    auto* menu = static_cast<UnkMainMenu_lb64c38*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")));
+    auto* menu = reinterpret_cast<UnkMainMenu_lb64c38*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")));
     if (menu) {
         fn_7100df9728(g_unk_7101d47310);
         UnkProfile_lb64c38* profile = menu->GetProfile(static_cast<s8>(self->slot));

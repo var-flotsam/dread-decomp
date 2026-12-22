@@ -107,7 +107,7 @@ void CDifficultyButton_MarkMainMenuSlotAndStoreNewUuid(UnkDifficultyButton* self
         slot = 5;
     else
         slot = IsDifficulty(current, 2) ? 9 : 1;
-    if (auto* menu = static_cast<UnkMainMenu_lb033ac*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU"))))
+    if (auto* menu = reinterpret_cast<UnkMainMenu_lb033ac*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU"))))
         menu->slots[slot].marked = true;
     fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_717275dd18);
     PlayFade(g_unk_7101d47310->field_0x1040);

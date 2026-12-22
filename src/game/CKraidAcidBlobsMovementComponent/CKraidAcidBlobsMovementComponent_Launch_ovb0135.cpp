@@ -20,7 +20,7 @@
 
 struct UnkSelf;
 struct UnkWeakTarget;
-extern __attribute__((visibility("hidden"))) const u64 g_unk_71726f4060;
+extern __attribute__((visibility("hidden"))) const base::global::CStrId g_unk_71726f4060;
 
 struct UnkComponent;
 struct UnkObject;
@@ -55,7 +55,7 @@ static inline void PlaceTrail(UnkAcidBlob_ovb0135* self) {
 
 void CKraidAcidBlobsMovementComponent_OnBeginPlay(UnkAcidBlob_ovb0135* self) {
     fn_7100ac3880(reinterpret_cast<UnkSelf*>(self));
-    fn_7100de9540(g_unk_7101d47310, &g_unk_71726f4060, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_71726f4060, reinterpret_cast<UnkWeakTarget*>(self));
     UnkAcidBlobTarget_ovb0135* target = self->target;
     if (target && target->actor && self->def->follow) {
         UnkKraidCreatureVec t = fn_7100d7be08(target->actor);

@@ -53,7 +53,7 @@ __attribute__((always_inline)) static inline void UpdateColors() {
     UnkCreditsMenu_ovb0070* menu;
     {
         CRntString name("CREDITS");
-        menu = static_cast<UnkCreditsMenu_ovb0070*>(fn_7100deab70(manager, name));
+        menu = reinterpret_cast<UnkCreditsMenu_ovb0070*>(fn_7100deab70(manager, name));
     }
     if (!menu)
         return;
