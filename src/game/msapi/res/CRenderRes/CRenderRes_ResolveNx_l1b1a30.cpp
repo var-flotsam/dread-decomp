@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU25.h"
 #include "game/msapi/res/CRenderRes.h"
+#include "game/UnkPair_l01a39c.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -45,23 +46,6 @@ struct UnkBuiltPath_l01a39c : FilePathStrIdBase {
             data = &pool->empty;
         }
     }
-};
-
-struct UnkPair_l01a39c {
-    StringPoolEntry* id;    // 0x0
-    FilePathStrIdBase path;  // 0x8
-
-    UnkPair_l01a39c(const void* tag, const FilePathStrIdBase& file) {
-        fn_710008d88c(reinterpret_cast<UnkStrIdPathPair*>(this), tag, &file);
-    }
-    explicit UnkPair_l01a39c(const UnkStrIdPathPair& ids) {
-        fn_710008d830(reinterpret_cast<UnkStrIdPathPair*>(this), &ids);
-    }
-    UnkPair_l01a39c(const UnkPair_l01a39c& other) : UnkPair_l01a39c(other.Ids()) {}
-    ~UnkPair_l01a39c() { fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(this)); }
-
-    // The two ids as the pair type the out-of-line functions take.
-    const UnkStrIdPathPair& Ids() const { return reinterpret_cast<const UnkStrIdPathPair&>(*this); }
 };
 
 UnkPair_l01a39c fn_71001b1a30(const UnkKey_l01a39c* key) {

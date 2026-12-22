@@ -13,6 +13,7 @@
 #include "game/UnkTU811.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU39.h"
+#include "game/UnkEmmyAI_b0193.h"
 #include "types.h"
 
 bool fn_71005137dc(UnkActor* owner);
@@ -28,17 +29,6 @@ static inline base::math::CVector3D Pos(const UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-struct UnkEmmyAI_b0193 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
-    u8 pad_0x38[0x29418 - 0x38];
-    u8 field_0x29418[0x10];  // a timer (fn_710002fb70)
-    u8 pad_0x29428[0x29f26 - 0x29428];
-    bool field_0x29f26;
-    u8 pad_0x29f27[0x2a25c - 0x29f27];
-    base::math::CVector3D point;  // 0x2a25c
-};
-static_assert(__builtin_offsetof(UnkEmmyAI_b0193, point) == 0x2a25c, "layout");
 
 static inline bool Send(void* animation, u64 hash, base::reflection::UnkReflTypeIdArg* mode,
                         base::reflection::UnkReflTypeIdArg* mask) {
@@ -48,11 +38,11 @@ static inline bool Send(void* animation, u64 hash, base::reflection::UnkReflType
 }
 
 bool fn_710054ead0(UnkEmmyAI_b0193* self) {
-    void* movement = self->owner->field_0x218;
+    void* movement = reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x218;
     if (!movement || fn_71010cab0c(movement))
         return false;
 
-    UnkActor* owner = self->owner;
+    UnkActor* owner = reinterpret_cast<UnkActor*>(self->field_0x30);
     if (!(fabsf(self->point.y - owner->field_0x54) < 300.0f))
         return true;
     base::math::CVector3D delta = self->point - Pos(owner);
@@ -61,28 +51,28 @@ bool fn_710054ead0(UnkEmmyAI_b0193* self) {
         return true;
 
     base::math::CVector3D dir = delta / dist;
-    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x38));
     base::math::CVector3D forward = {m.m[2], m.m[6], m.m[10]};
     if (!(Dot(dir, forward) > 0.3f))
         return true;
 
-    if (UnkActor* target = fn_7100d7c990(self->owner)) {
-        base::math::CVector3D to_target = Pos(target) - Pos(self->owner);
+    if (UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->field_0x30))) {
+        base::math::CVector3D to_target = Pos(target) - Pos(reinterpret_cast<UnkActor*>(self->field_0x30));
         f32 len = Length(to_target);
         if (len < dist && Dot(forward, to_target / len) > 0.1f)
             return true;
     }
 
-    if (fn_710002fb70(self->field_0x29418) || self->field_0x29f26 || fn_71005137dc(self->owner))
+    if (fn_710002fb70(self->field_0x29418) || self->field_0x29f26 || fn_71005137dc(reinterpret_cast<UnkActor*>(self->field_0x30)))
         return true;
-    if (void* animation = self->owner->field_0x220) {
+    if (void* animation = reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x220) {
         if (fn_7101178e6c(static_cast<UnkTakumakuComponent*>(animation), 10))
             return true;
     }
 
-    if (self->owner->field_0x218 && fn_7100979ef0(self->owner->field_0x218))
+    if (reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x218 && fn_7100979ef0(reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x218))
         goto moving;
-    if (fn_71010cc38c(self->owner->field_0x218) == 2)
+    if (fn_71010cc38c(reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x218) == 2)
         goto kind2;
     goto other;
     // The gotos skip these declarations, so they get no lifetime markers and keep slots of their own
@@ -94,9 +84,9 @@ bool fn_710054ead0(UnkEmmyAI_b0193* self) {
     base::reflection::UnkReflTypeIdArg mode_other;
     base::reflection::UnkReflTypeIdArg mask_other;
 moving:
-    return Send(self->owner->field_0x220, 0x76244453272b959aull, &mode_moving, &mask_moving);
+    return Send(reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x220, 0x76244453272b959aull, &mode_moving, &mask_moving);
 kind2:
-    return Send(self->owner->field_0x220, 0x785e4fb1e8de46cbull, &mode_kind2, &mask_kind2);
+    return Send(reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x220, 0x785e4fb1e8de46cbull, &mode_kind2, &mask_kind2);
 other:
-    return Send(self->owner->field_0x220, 0x30d9709f9a2a7864ull, &mode_other, &mask_other);
+    return Send(reinterpret_cast<UnkActor*>(self->field_0x30)->field_0x220, 0x30d9709f9a2a7864ull, &mode_other, &mask_other);
 }

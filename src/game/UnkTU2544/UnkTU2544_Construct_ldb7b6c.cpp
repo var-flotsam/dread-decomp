@@ -5,6 +5,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2544.h"
+#include "game/UnkSurvivalArray_b42a3.h"
 #include "types.h"
 
 struct UnkRush_b0195;
@@ -24,28 +25,6 @@ char* fn_7100dd11bc(char* p0, f64 f0);
 void fn_7100dd11c0(UnkRush_b0195* self, s32 mode);
 
 extern void* g_unk_7101aa95b0[];  // the states' vtable
-
-struct UnkSurvivalArray_b42a3 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 field_0x10;
-    u32 field_0x14;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    void Init() {
-        data = nullptr;
-        count = 0;
-        capacity = 0;
-        field_0x10 = 0;
-        field_0x14 = 0;
-        step = 10;
-        flags = 0xe;
-        allocator = GetDefaultAllocator();
-    }
-};
 
 struct UnkSurvivalConfiguration_b42a3 {
     UnkSurvivalArray_b42a3 a;
@@ -73,7 +52,7 @@ struct UnkRushStateVtable_ldb7b6c {
 struct UnkRushState_ldb7b6c {
     const UnkRushStateVtable_ldb7b6c* vtable;
     UnkRushMachine_ldb7b6c* machine;
-    s32 kind;
+    s32 id;  // the state's kind
     u64 field_0x18;
     u64 field_0x20;
     u32 field_0x28;
@@ -85,7 +64,7 @@ struct UnkRushState_ldb7b6c {
 
     void Init(u32 state_id) {
         machine = nullptr;
-        kind = state_id;
+        id = state_id;
         field_0x18 = 0;
         field_0x20 = 0;
         field_0x28 = 2;
@@ -122,7 +101,7 @@ struct UnkRushMachine_ldb7b6c {
     // Registers `state` unless one with its id is registered already.
     void Add(UnkRushState_ldb7b6c* state) {
         for (UnkRushState_ldb7b6c **it = states.begin(), **end = states.end(); it != end; ++it)
-            if ((*it)->kind == state->kind)
+            if ((*it)->id == state->id)
                 return;
         state->machine = this;
         *states.end() = state;
@@ -130,7 +109,7 @@ struct UnkRushMachine_ldb7b6c {
     }
 
     void ChangeState(u32 state_id) {
-        if (current && current->kind == state_id)
+        if (current && current->id == state_id)
             return;
         UnkRushState_ldb7b6c* next = base::FindState(states, state_id);
         if (!next)
@@ -141,7 +120,7 @@ struct UnkRushMachine_ldb7b6c {
         }
         previous = current;
         current = next;
-        u32 previous_id = previous ? previous->kind : 4;
+        u32 previous_id = previous ? previous->id : 4;
         next->vtable->entered(next, previous_id);
         vtable->entered(this, previous, next);
     }
