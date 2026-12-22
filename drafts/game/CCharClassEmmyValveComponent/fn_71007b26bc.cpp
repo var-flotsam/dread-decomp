@@ -13,7 +13,6 @@
 extern const base::global::CStrId g_unk_717271a2b8 __attribute__((visibility("hidden")));
 
 f32 fn_7101177e24(UnkAnimationComponent* self, u64 key);
-void fn_710117ab48(UnkAnimationComponent* self, bool flag);
 
 struct UnkValveAnimEntry_l7b26bc {
     u8 pad_0x0[0x48];

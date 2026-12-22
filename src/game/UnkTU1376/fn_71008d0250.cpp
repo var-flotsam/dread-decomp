@@ -76,8 +76,6 @@ static_assert(__builtin_offsetof(UnkDoorLife_l8d0250, field_0x644) == 0x644, "la
 static_assert(__builtin_offsetof(UnkDoorLife_l8d0250, config) == 0x9f8, "layout");
 static_assert(__builtin_offsetof(UnkDoorLife_l8d0250, keys) == 0xaf8, "layout");
 
-bool fn_71008d0db4(UnkDoorLife_l8d0250* self);
-
 static inline UnkDoorState_l8d0250* FindState(UnkDoorStateMachine_l8d0250* self, s32 id) {
     return FindStateById(self->states, self->count, id);
 }

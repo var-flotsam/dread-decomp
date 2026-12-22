@@ -18,7 +18,6 @@ struct UnkBlackboardOwner_b49;
 void fn_7101110d98(f32 value, UnkBlackboardOwner_b49* owner);
 bool fn_71006d44c8(char* p0);
 f32 fn_7101110d3c(char* p0);
-base::math::Vector3 fn_7100714d78(const Transform* self, const base::math::Matrix44* m);
 const base::reflection::CClass* fn_7100bf2818();  // CCharClassAllowFleeWalkTrack::refl_GetClass
 
 struct UnkTakumakuOwner_l6d5444 {

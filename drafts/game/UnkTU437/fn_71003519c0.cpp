@@ -16,7 +16,6 @@
 struct UnkBvhTree;
 struct UnkBvhShape;
 bool fn_7100d5b720(UnkBvhTree* self, u32 layers, UnkBvhShape* shape, const base::math::CVector2D* delta, void* arg);
-base::math::Vector3 fn_7100714d78(const Transform* self, const base::math::Matrix44* m);
 
 extern void* g_unk_7101a23590[];
 

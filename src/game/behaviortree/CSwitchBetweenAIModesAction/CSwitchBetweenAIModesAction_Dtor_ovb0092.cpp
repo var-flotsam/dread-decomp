@@ -5,10 +5,9 @@
 #include "base/UnkDestructors.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/behaviortree/CBaseAction.h"
+#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-extern void* g_unk_7101a24aa8[];  // the node's vtable
 
 struct UnkSwitchAIModesDtor_ovb0092;
 template <>

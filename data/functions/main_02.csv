@@ -3623,7 +3623,7 @@ address,size,name,name_source,subsystem,status
 0x710029a3c0,4636,fn_710029a3c0,unknown,ai/navmesh?,U
 0x710029b5dc,2228,fn_710029b5dc,unknown,ai/navmesh?,U
 0x710029be90,1292,fn_710029be90,unknown,ai/navmesh?,U
-0x710029c39c,292,fn_710029c39c,unknown,ai/navmesh?,U
+0x710029c39c,292,fn_710029c39c,unknown,ai/navmesh?,O
 0x710029c4c0,1768,fn_710029c4c0,unknown,ai/navmesh?,U
 0x710029cba8,324,fn_710029cba8,unknown,ai/navmesh?,O
 0x710029ccec,6692,fn_710029ccec,unknown,ai/navmesh?,U
@@ -3769,7 +3769,7 @@ address,size,name,name_source,subsystem,status
 0x71002ae194,8,fn_71002ae194,unknown,ai/navmesh?,O
 0x71002ae19c,4,fn_71002ae19c,unknown,ai/navmesh?,O
 0x71002ae1a0,16,fn_71002ae1a0,unknown,ai/navmesh?,O
-0x71002ae1b0,268,fn_71002ae1b0,unknown,ai/navmesh?,U
+0x71002ae1b0,268,fn_71002ae1b0,unknown,ai/navmesh?,O
 0x71002ae2bc,28,navmesh::SNavMeshPath::refl_GetDynamicClass,reflection,ai/navmesh,O
 0x71002ae2d8,8,fn_71002ae2d8,unknown,ai/navmesh?,O
 0x71002ae2e0,8,fn_71002ae2e0,unknown,ai/navmesh?,O

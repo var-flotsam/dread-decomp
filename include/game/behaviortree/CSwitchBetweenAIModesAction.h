@@ -6,3 +6,4 @@
 #include "types.h"
 extern void* g_unk_7101a24b58[];  // The embedded object's vtable.
 extern void* g_unk_7101a24b80[];
+extern void* g_unk_7101a24aa8[];

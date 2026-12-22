@@ -8,6 +8,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU131.h"
+#include "game/UnkTU244.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -24,9 +25,7 @@ void fn_71010e5da4(UnkCamComp6_ovb5* self, UnkCamCtrl_ovb5* ctrl, bool flag, boo
 void fn_71010e6278(UnkCamComp8_ovb5* self, UnkCamTarget2_ovb5* target, f32 a, f32 b, f32 time);
 void fn_71010eea84(void* list, UnkCameraCtrl_ovb0049* const* ctrl);
 bool fn_7101053a1c(UnkScreenFadeState_b48a3* self, f32 t);
-void fn_7100145388(void* scene, void* value);
 void fn_71001b7d80(void* params, f32 value);
-void fn_71001bab1c(void* params, f32 value);
 
 // The scene camera's parameters.
 struct UnkCamParams_l0ed98c {

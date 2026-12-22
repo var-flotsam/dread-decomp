@@ -4686,7 +4686,7 @@ address,size,name,name_source,subsystem,status
 0x71006c1044,196,CSluggerSpitAttack_CanStart,inferred,game/ai?,O
 0x71006c1108,480,fn_71006c1108,unknown,game/ai?,O
 0x71006c12e8,1960,fn_71006c12e8,unknown,game/ai?,U
-0x71006c1a90,372,fn_71006c1a90,unknown,game/ai?,U
+0x71006c1a90,372,fn_71006c1a90,unknown,game/ai?,O
 0x71006c1c04,1224,fn_71006c1c04,unknown,game/ai?,U
 0x71006c20cc,452,fn_71006c20cc,unknown,game/ai?,m
 0x71006c2290,832,fn_71006c2290,unknown,game/ai?,U
@@ -5986,7 +5986,7 @@ address,size,name,name_source,subsystem,status
 0x71006f7ddc,76,fn_71006f7ddc,unknown,engine/reflection?,O
 0x71006f7e28,68,fn_71006f7e28,unknown,unknown,O
 0x71006f7e70,688,CCharClassAINavigationComponent_InitStatics,inferred,engine/reflection?,O
-0x71006f8120,904,fn_71006f8120,unknown,unknown,U
+0x71006f8120,904,fn_71006f8120,unknown,unknown,O
 0x71006f84a8,508,fn_71006f84a8,unknown,unknown,O
 0x71006f86a4,32,fn_71006f86a4,unknown,unknown,O
 0x71006f86c4,640,fn_71006f86c4,unknown,game/world?,U

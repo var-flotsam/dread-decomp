@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71005f3584,924,drafts/game/CKraidBouncingCreaturesAttack/CKraidBouncingCreaturesAttack_Launch_l5f3584.cpp,registers or order,95.2,11,lean-w,load order of index/slot vs set->lists at both list lookups (madd operand regs); goto-past-declarations keeps

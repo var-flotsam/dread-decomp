@@ -177,7 +177,7 @@ address,size,name,name_source,subsystem,status
 0x7100905bd0,4,fn_7100905bd0,unknown,game/components?,O
 0x7100905bd4,4,fn_7100905bd4,unknown,game/components?,O
 0x7100905bd8,4,fn_7100905bd8,unknown,game/components?,O
-0x7100905bdc,432,fn_7100905bdc,unknown,game/components?,U
+0x7100905bdc,432,fn_7100905bdc,unknown,game/components?,O
 0x7100905d8c,272,fn_7100905d8c,unknown,game/components?,U
 0x7100905e9c,628,fn_7100905e9c,unknown,game/components?,m
 0x7100906110,248,fn_7100906110,unknown,game/components?,U
@@ -913,7 +913,7 @@ address,size,name,name_source,subsystem,status
 0x710091c8b8,8,fn_710091c8b8,unknown,game/components?,O
 0x710091c8c0,188,fn_710091c8c0,unknown,game/components?,O
 0x710091c97c,24,fn_710091c97c,unknown,game/components?,O
-0x710091c994,652,fn_710091c994,unknown,game/components?,U
+0x710091c994,652,fn_710091c994,unknown,game/components?,O
 0x710091cc20,16,fn_710091cc20,unknown,game/components?,O
 0x710091cc30,28,CHydrogigaZiplineComponent::refl_GetDynamicClass,reflection,game/components,O
 0x710091cc4c,132,fn_710091cc4c,unknown,game/components?,O
@@ -3790,7 +3790,7 @@ address,size,name,name_source,subsystem,status
 0x71009c7218,12,CTriggerNavMeshItemComponent::refl_Destroy,reflection,game/components,O
 0x71009c7224,100,fn_71009c7224,unknown,game/components?,O
 0x71009c7290,188,fn_71009c7290,unknown,game/components?,O
-0x71009c734c,224,fn_71009c734c,unknown,game/components?,U
+0x71009c734c,224,fn_71009c734c,unknown,game/components?,O
 0x71009c742c,84,fn_71009c742c,unknown,game?,O
 0x71009c7480,220,fn_71009c7480,unknown,game/components?,O
 0x71009c755c,84,fn_71009c755c,unknown,game?,O

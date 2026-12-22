@@ -4229,7 +4229,7 @@ address,size,name,name_source,subsystem,status
 0x71001e8670,436,fn_71001e8670,unknown,unknown,U
 0x71001e8824,508,fn_71001e8824,unknown,unknown,O
 0x71001e8a20,180,fn_71001e8a20,unknown,unknown,O
-0x71001e8ad4,872,fn_71001e8ad4,unknown,unknown,U
+0x71001e8ad4,872,fn_71001e8ad4,unknown,unknown,O
 0x71001e8e3c,12,fn_71001e8e3c,unknown,unknown,O
 0x71001e8e48,12,fn_71001e8e48,unknown,unknown,O
 0x71001e8e54,12,fn_71001e8e54,unknown,unknown,O

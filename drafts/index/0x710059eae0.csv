@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710059eae0,720,drafts/game/CGooshockerAIComponent/fn_710059eae0.cpp,operations,26.7,131,lean-sib2,one instruction short (opcodes 99.2% in order): the original addresses the path g_unk_71726e7a20 and the stati
+0x710059eae0,720,drafts/game/CGooshockerAIComponent/CGooshockerAIComponent_Shock_l59eae0.cpp,match,100.0,0,anyu1222c-noceiling,byte-identical; needs a reloc ceiling; class other 2; not approved
