@@ -699,7 +699,7 @@ address,size,name,name_source,subsystem,status
 0x71003357b4,164,fn_71003357b4,unknown,game?,O
 0x7100335858,648,fn_7100335858,unknown,game?,U
 0x7100335ae0,120,fn_7100335ae0,unknown,game?,O
-0x7100335b58,864,fn_7100335b58,unknown,game?,U
+0x7100335b58,864,fn_7100335b58,unknown,game?,O
 0x7100335eb8,624,fn_7100335eb8,unknown,game?,U
 0x7100336128,844,fn_7100336128,unknown,game?,U
 0x7100336474,84,fn_7100336474,unknown,game?,O
