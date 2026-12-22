@@ -2922,7 +2922,7 @@ address,size,name,name_source,subsystem,status
 0x7101080e00,24,lua_bind::ToggleSilentMusic,string,script/bindings,O
 0x7101080e20,44,lua_bind::ToggleHideHudAlways,string,script/bindings,O
 0x7101080e50,160,lua_bind::GetMenuDebugFlags,string,script/bindings,O
-0x7101080ef0,3288,lua_bind::UnlockAllRewards,string,script/bindings,U
+0x7101080ef0,3288,lua_bind::UnlockAllRewards,string,script/bindings,O
 0x7101081bd0,76,lua_bind::ResetAmiibosTimestamp,string,script/bindings,O
 0x7101081c20,8,lua_bind::AddProgressStatsToCurrentGame,string,script/bindings,O
 0x7101081c30,32,lua_bind::GetCooldownFlag,string,script/bindings,O

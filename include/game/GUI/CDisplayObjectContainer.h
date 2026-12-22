@@ -6,6 +6,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 
+struct UnkDisplayObject_l1d93e4;
 struct UnkLegendEntryRenderer_ovb0135;
 struct UnkDisplayContainer_l1d9e90;
 struct UnkGuiEvent_b49;
@@ -30,3 +31,4 @@ void fn_71011d99e4(UnkGuiDisplayObject* self, UnkGuiEvent_b49* event);
 UnkGuiDisplayObject* fn_71011d9508(UnkGuiDisplayObject* self, const char* const* path);
 void fn_71011d9050(void*);
 void fn_71011d9328(UnkLegendEntryRenderer_ovb0135* self);
+bool fn_71011d93e4(UnkDisplayObject_l1d93e4* self, UnkDisplayObject_l1d93e4* child);
