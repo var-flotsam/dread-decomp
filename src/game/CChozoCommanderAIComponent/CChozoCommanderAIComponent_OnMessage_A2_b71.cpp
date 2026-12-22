@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkChozoCommanderAI.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
@@ -38,15 +39,6 @@ struct UnkCommanderMessage_A2_b71 {
     u8 pad_0x0[0x8];
     s32 id;  // 0x8
 };
-
-struct UnkCommanderAI_A2_b71 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
-    u8 pad_0x38[0x15d06 - 0x38];
-    bool field_0x15d06;
-};
-
-void fn_71004546e0(UnkCommanderAI_A2_b71* self);
 
 struct UnkTunables_71004550f0 {
     u8 pad_0x0[0xac];

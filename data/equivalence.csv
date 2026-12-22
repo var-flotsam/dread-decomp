@@ -314,6 +314,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x710059de30,a3:f406fed9d401cd60b3c9b2e963eba6d2,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x710059ee10,a3:b50c2d9c5dd857a73c7fbf706facbdc7,tested,13,tested (renaming not proved: +0xec fmul: reads v0 where ours reads v10; which does not hold its value) (symbol,,
 0x71005a1c40,a3:b0e08f1f980280188c8055bd1db4b3f4,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
+0x71005a1f48,a3:93a79024724372d0f3174faf82d56050,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71005a3b98,a3:77c1e73a01d3c60b76f46140f43c1d71,behaves,13,8 of 8 mutants rejected; similarity 28.7%; control; mutants 25 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
 0x71005a9a04,a3:f06df0838fd4b44e112c1bb4a1c918fe,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71005bfe64,a3:73bcbe281416871bbe6c82add838dc1b,behaves,13,rules D relaxed; 8 of 10 mutants rejected; similarity 6.6%; operations; mutants 49 made; 10 tried; 8 rejected;,,

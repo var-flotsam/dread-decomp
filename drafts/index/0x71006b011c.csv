@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006b011c,728,drafts/game/CShakernautAIComponent/CShakernautAIComponent_AimMatrix_l6b011c.cpp,operations,11.0,159,lean-m,search loop: original merges found/end exits (cset+ccmp; i += ne); ours branches; shifting the rest
+0x71006b011c,728,drafts/game/CShakernautAIComponent/CShakernautAIComponent_AimMatrix_l6b011c.cpp,control flow,54.9,82,anyu1222b,angle search loop: original has one exit (cset+ccmp; end counter down); ours splits exit; rest aligns

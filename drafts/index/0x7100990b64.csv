@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100990b64,536,drafts/game/CSamusCrouchMovementState/CParams/CParams_Update_l990b64.cpp,control flow,8.2,121,lean-g,armed flag (+0x198) branch: original ccmp ge/eq then cbnz; ours tests flag first or merges it into the slope c
+0x7100990b64,536,drafts/game/CSamusCrouchMovementState/CParams/CParams_Slide_l990b64.cpp,control flow,12.6,117,anyu1222b,armed-flag ccmp/cbnz branch shape; draft is attempt 2 (12.6% positional; 98.1% opcodes; reloads slope; try a s
