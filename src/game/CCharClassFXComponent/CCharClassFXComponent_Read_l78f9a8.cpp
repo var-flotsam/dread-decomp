@@ -7,6 +7,7 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CCharClassComponent.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU56.h"
 #include "types.h"
@@ -23,9 +24,6 @@ struct UnkFxEntry_l78f700 {
 // Grows the paths' array to hold `capacity` entries.
 void fn_710078fe5c(base::global::CRntVector<UnkFxEntry_l78f700>* paths, u32 capacity);
 
-struct UnkCollisionClassDef;
-bool fn_71011aced4(UnkCollisionClassDef* self, CRntFile* file);  // the base read
-
 void fn_71011aa0d4(void* unused, u32 kind, const CFilePathStrId* path, u32 count, bool flag);
 
 // A list of effect paths, each at +8 of its 16-byte entry.
@@ -37,6 +35,9 @@ struct UnkFxListEntry_l78f9a8 {
 struct UnkFxList_l78f9a8 {
     UnkFxListEntry_l78f9a8* data;
     u32 count;
+
+    UnkFxListEntry_l78f9a8* begin() { return data; }
+    UnkFxListEntry_l78f9a8* end() { return data + count; }
 };
 
 UnkFxList_l78f9a8* fn_71011a7fcc(const CFilePathStrId* path);
@@ -72,8 +73,8 @@ struct UnkFxNewEntry_l78f9a8 {
 };
 
 // Appends the path with its two words, growing as the array's PushBack does (hanging when it cannot).
-static inline void AddPath(base::global::CRntVector<UnkFxEntry_l78f700>& v, const CFilePathStrId& path, u32 a,
-                           u32 b) {
+inline void AddPath_l78f9a8(base::global::CRntVector<UnkFxEntry_l78f700>& v, const CFilePathStrId& path,
+                            const u32& a, const u32& b) {
     CFilePathStrId copy = path;
     UnkFxNewEntry_l78f9a8 entry(copy, (u64)b << 32 | a);
     u32 n = v.count;
@@ -91,6 +92,7 @@ static inline void AddPath(base::global::CRntVector<UnkFxEntry_l78f700>& v, cons
     ++v.count;
 }
 
+// CLEANUP(steering): union around a member: the new entry's path is filled and destroyed by hand
 bool fn_710078f9a8(UnkFXComponent_l78f9a8* self, CRntFile* file) {
     bool result = fn_71011aced4(reinterpret_cast<UnkCollisionClassDef*>(self), file);
     if (!result)
@@ -109,16 +111,17 @@ bool fn_710078f9a8(UnkFXComponent_l78f9a8* self, CRntFile* file) {
         bool is_list;
         CRntFile_Read(file, &is_list, 1, 1);
         CFilePathStrId path(name, true);
-        if (is_list) {
+        if (!is_list) {
+            AddPath_l78f9a8(self->paths, path, a, b);
+            fn_71011aa0d4(GetManager(), b, &path, a, false);
+        } else {
             GetManager();  // created before the list is looked up
             UnkFxList_l78f9a8* list = fn_71011a7fcc(&path);
-            for (UnkFxListEntry_l78f9a8 *it = list->data, *end = it + list->count; it != end; ++it) {
-                AddPath(self->paths, it->path, a, b);
-                fn_71011aa0d4(GetManager(), b, &it->path, a, false);
+            for (UnkFxListEntry_l78f9a8 *it = list->begin(), *end = list->end(); it != end;) {
+                UnkFxListEntry_l78f9a8& entry = *it++;
+                AddPath_l78f9a8(self->paths, entry.path, a, b);
+                fn_71011aa0d4(GetManager(), b, &entry.path, a, false);
             }
-        } else {
-            AddPath(self->paths, path, a, b);
-            fn_71011aa0d4(GetManager(), b, &path, a, false);
         }
     }
     return result;
