@@ -1525,7 +1525,7 @@ address,size,name,name_source,subsystem,status
 0x7100a3abf4,248,base::reflection::KeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_Destroy,reflection,engine/reflection,O
 0x7100a3acec,196,base::reflection::KeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100a3adb0,48,base::reflection::KeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100a3ade0,288,fn_7100a3ade0,unknown,engine/reflection?,U
+0x7100a3ade0,288,fn_7100a3ade0,unknown,engine/reflection?,O
 0x7100a3af00,80,fn_7100a3af00,unknown,engine/reflection?,O
 0x7100a3af50,56,fn_7100a3af50,unknown,engine/reflection?,O
 0x7100a3af88,12,base::reflection::ConstKeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_Equals,reflection,engine/reflection,O
@@ -3719,7 +3719,7 @@ address,size,name,name_source,subsystem,status
 0x7100a949cc,248,base::reflection::KeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_Destroy,reflection,engine/reflection,O
 0x7100a94ac4,196,base::reflection::KeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100a94b88,48,base::reflection::KeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100a94bb8,288,fn_7100a94bb8,unknown,engine/reflection?,U
+0x7100a94bb8,288,fn_7100a94bb8,unknown,engine/reflection?,O
 0x7100a94cd8,80,fn_7100a94cd8,unknown,engine/reflection?,O
 0x7100a94d28,56,fn_7100a94d28,unknown,engine/reflection?,O
 0x7100a94d60,12,base::reflection::ConstKeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_Equals,reflection,engine/reflection,O
