@@ -34,7 +34,6 @@ struct UnkXParasitePartHandle_8208 {
 
 bool fn_710010d08c(char* p0, char* p1, f32 f0);
 
-// The component's settings (+0x146c8) and the float at +0x146fc, which UnkXParasiteAI does not name yet.
 struct UnkXParasiteSettings_l6e8bd4 {
     u8 pad_0x0[0x50c];
     f32 reach;  // 0x50c
@@ -47,7 +46,6 @@ struct UnkXParasiteView_l6e8bd4 {
     f32 progress;  // 0x146fc
 };
 
-// The target's shape as far as this function reads it: its bounds, refreshed (vtable slot 0x98) when dirty.
 struct UnkXParasiteBox_l6e8bd4 {
     f32 min_x;
     f32 min_y;
@@ -76,16 +74,8 @@ void fn_71006e8bd4(UnkXParasiteAI* self) {
         return;
     if (self->field_0x14798 && self->field_0x14798->target)
         return;
-    switch (self->state) {
-    case 6:
-        break;
-    case 7:
+    if (self->state == 7 || (self->state != 6 && !(view->progress >= 0.3f)))
         return;
-    default:
-        if (!(view->progress >= 0.3f))
-            return;
-        break;
-    }
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!target)
         return;
@@ -99,7 +89,10 @@ void fn_71006e8bd4(UnkXParasiteAI* self) {
     box.max_x = shape->bounds.max_x;
     box.max_y = shape->bounds.max_y;
     base::math::CVector2D point;
-    base::math::CVector3D position = {self->owner->field_0x44, self->owner->field_0x54, self->owner->field_0x64};
+    f32 px = self->owner->field_0x44;
+    f32 py = self->owner->field_0x54;
+    f32 pz = self->owner->field_0x64;
+    base::math::CVector3D position = {px, py, pz};
     fn_710007b430(&point, &position);
     if (!fn_710010d08c(reinterpret_cast<char*>(&box), reinterpret_cast<char*>(&point), view->settings->reach))
         return;

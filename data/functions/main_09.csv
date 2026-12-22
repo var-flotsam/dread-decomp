@@ -1289,7 +1289,7 @@ address,size,name,name_source,subsystem,status
 0x710092dfd4,212,fn_710092dfd4,unknown,game/components?,O
 0x710092e0a8,1088,fn_710092e0a8,unknown,game/components?,U
 0x710092e4e8,216,fn_710092e4e8,unknown,game/components?,O
-0x710092e5c0,636,fn_710092e5c0,unknown,game/components?,U
+0x710092e5c0,636,fn_710092e5c0,unknown,game/components?,O
 0x710092e83c,1880,fn_710092e83c,unknown,game/components?,U
 0x710092ef94,288,SetWeakRefAt0ToObjectHandle,inferred,game/components?,O
 0x710092f0b4,336,fn_710092f0b4,unknown,game/components?,O
@@ -1584,7 +1584,7 @@ address,size,name,name_source,subsystem,status
 0x71009482b0,476,fn_71009482b0,unknown,game?,U
 0x710094848c,652,fn_710094848c,unknown,game?,U
 0x7100948718,448,fn_7100948718,unknown,game?,U
-0x71009488d8,656,fn_71009488d8,unknown,game?,U
+0x71009488d8,656,fn_71009488d8,unknown,game?,O
 0x7100948b68,744,fn_7100948b68,unknown,game?,U
 0x7100948e50,2848,fn_7100948e50,unknown,game?,U
 0x7100949970,220,fn_7100949970,unknown,game?,O
@@ -2248,7 +2248,7 @@ address,size,name,name_source,subsystem,status
 0x710097873c,4,fn_710097873c,unknown,game/characters?,O
 0x7100978740,436,fn_7100978740,unknown,game/characters?,M
 0x71009788f4,436,fn_71009788f4,unknown,game/characters?,O
-0x7100978aa8,380,fn_7100978aa8,unknown,game/characters?,U
+0x7100978aa8,380,fn_7100978aa8,unknown,game/characters?,O
 0x7100978c24,756,fn_7100978c24,unknown,game/characters?,U
 0x7100978f18,64,fn_7100978f18,unknown,game/characters?,O
 0x7100978f58,400,CCharacterMovement_SetOwnerPositionDroppedToGround,inferred,game/characters?,O
@@ -4124,7 +4124,7 @@ address,size,name,name_source,subsystem,status
 0x71009d81cc,416,fn_71009d81cc,unknown,game/components?,O
 0x71009d836c,36,fn_71009d836c,unknown,game/components?,O
 0x71009d8390,40,fn_71009d8390,unknown,game/components?,O
-0x71009d83b8,908,fn_71009d83b8,unknown,game/components?,U
+0x71009d83b8,908,fn_71009d83b8,unknown,game/components?,O
 0x71009d8744,456,fn_71009d8744,unknown,game/components?,O
 0x71009d890c,644,CRotationalPlatformComponent_UpdateRotation,inferred,game/components?,O
 0x71009d8b90,60,fn_71009d8b90,unknown,game/components?,O

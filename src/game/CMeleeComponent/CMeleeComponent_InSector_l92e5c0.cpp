@@ -24,28 +24,29 @@ bool fn_710092e5c0(const Vector3& origin, const Vector3& facing, const Vector3& 
     Vector3 swept = RotateVec3AboutZ(side, facing.y < 0.0f ? -2.07079649f : 2.07079649f);
     f32 cosine = Dot(Normalized(swept), Vector3(0.0f, -0.9999f, 0.0f));
     cosine = !(cosine >= 1.0f) ? cosine : 1.0f;
+    Vector3 local = dir;
     cosine = !(cosine < -1.0f) ? cosine : -1.0f;
-    f32 angle = (6.28318548f - acosf(cosine)) * scale;
+    f32 angle = scale * (6.28318548f - acosf(cosine));
     if (clamp)
         angle = angle < 3.14159274f ? angle : 3.14159274f;
     Vector3 bound = RotateVec3AboutZ(g_unk_710164b278, angle);
-    // The sector test reads the bound's x as it was rotated; only the stored one is mirrored.
-    const f32 edgeX = bound.x;
-    Vector3 local = dir;
-    if (facing.y < 0.0f) {
+    const f32 facing_y = facing.y;
+    const f32 edge_x = bound.x;
+    const Vector3 down(0.0f, -1.0f, 0.0f);
+    if (facing_y < 0.0f) {
         bound.x = -bound.x;
         local.x = -local.x;
     }
-    const Vector3 edge(edgeX, bound.y, bound.z);
-    const Vector3 down(0.0f, -1.0f, 0.0f);
-    if (CrossZ_l92e5c0(down, edge) >= 0.0f) {
-        if (CrossZ_l92e5c0(down, local) < 0.0f || CrossZ_l92e5c0(local, edge) < 0.0f)
-            return false;
-    } else {
+    const Vector3 edge(edge_x, bound.y, bound.z);
+    const bool edge_ahead = CrossZ_l92e5c0(down, edge) >= 0.0f;
+    if (!edge_ahead) {
         if (CrossZ_l92e5c0(edge, local) >= 0.0f && CrossZ_l92e5c0(local, down) >= 0.0f)
             return false;
+    } else {
+        if (!(CrossZ_l92e5c0(down, local) >= 0.0f) || !(CrossZ_l92e5c0(local, edge) >= 0.0f))
+            return false;
     }
-    if (clamp && Dot(dir, Vector3(facing.y < 0.0f ? -1.0f : 1.0f, 0.0f, 0.0f)) < 0.0f)
+    if (clamp && !(Dot(dir, Vector3(facing.y < 0.0f ? -1.0f : 1.0f, 0.0f, 0.0f)) >= 0.0f))
         return false;
     return true;
 }

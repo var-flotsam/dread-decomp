@@ -43,6 +43,7 @@ struct UnkAltActionUpdate_l711b24 {
 struct UnkAltActionAbort_ovb0115;
 void fn_7100711c88(UnkAltActionAbort_ovb0115* self);
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100711b24(UnkAltActionUpdate_l711b24* self, f32 dt) {
     fn_71010c4234(reinterpret_cast<char*>(self));
     if (!fn_710117b348(self->owner->animation, CCharClassAllowAlternativeActionsTrack::refl_GetClass()))
@@ -62,7 +63,7 @@ void fn_7100711b24(UnkAltActionUpdate_l711b24* self, f32 dt) {
         }
     }
     self->timer -= dt;
-    if (self->timer > 0.0f)
+    if (!(self->timer <= 0.0f))
         return;
     self->timer += 0.5f;
     if (!now && self->vf_0x168())

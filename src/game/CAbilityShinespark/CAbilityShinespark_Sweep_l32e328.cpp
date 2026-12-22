@@ -76,7 +76,7 @@ struct UnkSweepQuery_l32e328 {
 };
 
 static inline bool NearlyZero(f32 value) {
-    return !(!(value + 0.001f >= 0.0f) || !(value - 0.001f <= 0.0f));
+    return !(value + 0.001f < 0.0f || !(value - 0.001f <= 0.0f));
 }
 
 // The segment's direction, flat in the plane.
@@ -100,6 +100,7 @@ struct UnkSweepBody_l32e328 {
     Vector3 center;  // 0x2c
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710032e328(void* self, const Vector3* pos, const UnkSweepBody_l32e328* body, UnkTree* tree, const u32* mask,
                    UnkSweepShape_l32e328* shape, const UnkSweep2D* segment, Vector3* out, bool* hit) {
     UnkSweepQuery_l32e328 cast(segment->start.x, segment->start.y, 0.0f);
@@ -127,7 +128,7 @@ void fn_710032e328(void* self, const Vector3* pos, const UnkSweepBody_l32e328* b
     }
 
     *out = *pos;
-    if (!NearlyZero(distance)) {
+    if (!(distance + 0.001f >= 0.0f) || !(distance - 0.001f <= 0.0f)) {
         f32 x = distance * direction.x + out->x;
         f32 y = distance * direction.y + out->y;
         f32 z = distance * direction.z + out->z;

@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -21,7 +22,6 @@ struct UnkBellyMineAI_l57e5cc;
 struct UnkBellyMineHit_l57e5cc;
 void fn_710057e7c4(UnkBellyMineAI_l57e7c4*, const UnkBellyMineHit_l57e7c4*);
 void fn_710057e5cc(UnkBellyMineAI_l57e5cc*, const UnkBellyMineHit_l57e5cc*);
-char* fn_71011065a8(char*, char*);
 void fn_710057eb64(UnkMineAI_l57e278* self);
 
 struct UnkMineShape_l57e278 {

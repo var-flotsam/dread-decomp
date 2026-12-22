@@ -81,28 +81,31 @@ void fn_71004d35b0(UnkCooldownXBossAI_l4d35b0* self, void* target, u32 skip) {
     static const CStrId s_laser("COOLDOWNX_LASERRUMBLE", true);
     fn_7100e03a78(g_unk_7101d47310, const_cast<CStrId*>(&s_laser));
     static const CStrId s_wind("COOLDOWNX_WINDTUNNELWINDRUMBLE", true);
-    fn_7100e03a78(g_unk_7101d47310, const_cast<CStrId*>(&s_wind));
+    (void)s_wind;
+    fn_7100e03a78(g_unk_7101d47310, &g_unk_71726d8748 + 4);
     fn_7101199818(g_unk_7101d47330, self);
 
     UnkGameManager* manager = g_unk_7101d47310;
-    u64 key;
     alignas(8) u32 kind;
+    base::reflection::UnkReflTypeIdArg all;
+    base::reflection::UnkReflTypeIdArg mode;
+    base::reflection::UnkReflTypeIdArg mask;
     u32 kind_value = g_unk_71727bebb8;
-    key = g_unk_71726d8748.data->Key();
-    kind = kind_value;
-    UnkCooldownEntity_l4d35b0* entity = reinterpret_cast<UnkCooldownEntity_l4d35b0*>(fn_7100debbc8(manager, &key, &kind));
+    UnkCooldownEntity_l4d35b0* entity;
+    {
+        u64 key = g_unk_71726d8748.data->Key();
+        kind = kind_value;
+        entity = reinterpret_cast<UnkCooldownEntity_l4d35b0*>(fn_7100debbc8(manager, &key, &kind));
+    }
     if (!entity)
         return;
     if (void* animation = entity->animation) {
-        base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
-        base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x3d73722bcf353a54, 0xf4061ff25a2163d6, &mode,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }
     if (UnkTimelineComponent* timeline = entity->timeline) {
-        base::reflection::UnkReflTypeIdArg all;
         all.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649b60, &all.id, false, -1.0f);
     }

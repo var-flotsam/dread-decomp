@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100477e48,196,drafts/game/querysystem/CChozoRobotSoldierLineOfFireFilter/CChozoRobotSoldierLineOfFireFilter_Passes_l477e48.cpp,control flow,93.9,3,lean-g,final return folds to mvn/and instead of a branch on the call's bool returning 0 or 1

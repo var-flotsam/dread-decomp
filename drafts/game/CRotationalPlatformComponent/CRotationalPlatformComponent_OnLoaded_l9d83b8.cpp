@@ -103,10 +103,14 @@ struct UnkRotationalPlatformTarget_l9d83b8 : base::RefCounted {
     void* object;
 };
 
-// The object the link stands for, or null while the link is unresolved.
-static inline void* LinkedObject(const base::CountedRef* handle) {
+// Whether the link stands for an object yet (the handle's object is set from another thread, so it is read
+// atomically here).
+static inline void* TargetObject(const UnkRotationalPlatformTarget_l9d83b8* target) {
+    return __atomic_load_n(&target->object, __ATOMIC_RELAXED);
+}
+static inline bool IsResolved(const base::CountedRef* handle) {
     auto* target = static_cast<UnkRotationalPlatformTarget_l9d83b8*>(handle->ptr);
-    return target ? target->object : nullptr;
+    return target && TargetObject(target);
 }
 
 static const f32 kDegToRad = 0.017453292f;
@@ -173,10 +177,10 @@ void fn_71009d83b8(UnkRotationalPlatform_l9d83b8* self) {
         }
         self->link_state = 2;
     }
-    if (LinkedObject(&self->linked)) {
+    if (IsResolved(&self->linked)) {
         auto* linked = reinterpret_cast<UnkRotationalPlatformLinked_l9d83b8*>(
             base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(
-                static_cast<UnkRotationalPlatformTarget_l9d83b8*>(self->linked.ptr)->object));
+                TargetObject(static_cast<UnkRotationalPlatformTarget_l9d83b8*>(self->linked.ptr))));
         if (linked) {
             UnkLinkList** slot = &self->registration;
             if (*slot) {

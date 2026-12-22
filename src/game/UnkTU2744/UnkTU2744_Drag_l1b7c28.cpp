@@ -70,7 +70,9 @@ void fn_71011b7c28(UnkGuiRoot* root, const UnkLabelVec2* size, UnkGuiDisplayObje
     UnkGuiPos anchor = fn_71011f6240(&target->field_0x78, 0, 0);
     f32 x, y;
     GrabCorner(target, size, x, y);
-    drag->offset_y = anchor.y - y;
-    drag->offset_x = anchor.x - x;
+    f32 ax = anchor.x;
+    f32 ay = anchor.y;
+    drag->offset_x = ax - x;
+    drag->offset_y = ay - y;
     fn_7101202488(&event);
 }
