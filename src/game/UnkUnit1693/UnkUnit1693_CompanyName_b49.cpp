@@ -22,7 +22,7 @@ struct UnkUnit1693Screen {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();  // builds the root
-    UnkGuiDisplayObject* root;  // 0x8
+    UnkGuiDisplayObjectContainer* root;  // 0x8
     u32 field_0x10;
 };
 

@@ -13,7 +13,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710018a638(UnkParticleEmitter* self, const base::math::Vector3& view) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
@@ -66,13 +65,19 @@ void fn_710018a638(UnkParticleEmitter* self, const base::math::Vector3& view) {
         u32 particle = indices[i];
         UnkParticleQuad& q = quads[i];
 
+        const CVector3D& p = self->position.values[particle];
         const CVector3D& a = self->sizeA.Get(particle);
         const CVector3D& b = self->sizeB.Get(particle);
-        const CVector3D& rotation = self->rotation.Get(particle);
-        f32 width = addX * (a.x + b.x) + mulX * (a.x * b.x);
-        f32 height = addY * (a.y + b.y) + mulY * (a.y * b.y);
-        const CVector3D& p = self->position.values[particle];
-        fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &rotation, &side, &fwd);
+        f32 sumX = a.x + b.x;
+        f32 sumY = a.y + b.y;
+        f32 sumPartX = addX * sumX;
+        f32 sumPartY = addY * sumY;
+        f32 productPartX = mulX * (a.x * b.x);
+        f32 productPartY = mulY * (a.y * b.y);
+        f32 width = sumPartX + productPartX;
+        f32 height = sumPartY + productPartY;
+        fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &self->rotation.Get(particle), &side,
+                      &fwd);
         f32 rx = width * fwd.x;
         f32 ry = width * fwd.y;
         f32 rz = width * fwd.z;

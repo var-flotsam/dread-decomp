@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71000fc570,604,drafts/game/UnkTU99/fn_71000fc570.cpp,operations,60.9,57,lean-o1,pool resize: original picks the parent allocator with csel and does not keep &pool_blocks in a register; two i
+0x71000fc570,604,drafts/game/UnkTU99/UnkTU99_SplitText_l0fc570.cpp,operations,64.2,52,anyu1222e,pool resize keeps &pool.blocks in x24 (pre-indexed size load) where original recomputes x19+0x40; shifts regis

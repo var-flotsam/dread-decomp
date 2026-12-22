@@ -3,11 +3,11 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU1376.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 struct UnkDoorLife_b44a2;
-void fn_71008d0740(UnkDoorLife_b44a2* self, bool add, base::global::CStrId* key);
 
 struct UnkLifeComp_l70528c {
     virtual const base::reflection::CType* vf_0x0();

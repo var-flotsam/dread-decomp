@@ -63,7 +63,9 @@ void CScrollMenuEntryItemRenderer_BindChildrenAndValueLabels(UnkGuiDisplayObject
     fn_71011d9328(reinterpret_cast<UnkLegendEntryRenderer_ovb0135*>(self));  // the base's binding
     UnkScrollEntryRendererFields_b7544c* fields = reinterpret_cast<UnkScrollEntryRendererFields_b7544c*>(self);
 
-    fields->button = CastTo<fn_71011be400>(fn_71011d94d4(self, TableId(0x9e8)));
+    UnkGuiDisplayObjectContainer* container = static_cast<UnkGuiDisplayObjectContainer*>(self);
+
+    fields->button = CastTo<fn_71011be400>(fn_71011d94d4(container, TableId(0x9e8)));
     if (fields->button)
         fn_71011cf2a4(fields->button, false);
 
@@ -73,7 +75,7 @@ void CScrollMenuEntryItemRenderer_BindChildrenAndValueLabels(UnkGuiDisplayObject
         UnkGuiDisplayObject* label;
         {
             CStrId id(name, true);
-            label = CastTo<fn_71011e8dfc>(fn_71011d94d4(self, id));
+            label = CastTo<fn_71011e8dfc>(fn_71011d94d4(container, id));
         }
         if (!label)
             break;
@@ -91,6 +93,6 @@ void CScrollMenuEntryItemRenderer_BindChildrenAndValueLabels(UnkGuiDisplayObject
         }
     }
 
-    SetUpSprite(fields->sprite_a, fn_71011d94d4(self, TableId(0x1980)));
-    SetUpSprite(fields->sprite_b, fn_71011d94d4(self, TableId(0x2450)));
+    SetUpSprite(fields->sprite_a, fn_71011d94d4(container, TableId(0x1980)));
+    SetUpSprite(fields->sprite_b, fn_71011d94d4(container, TableId(0x2450)));
 }

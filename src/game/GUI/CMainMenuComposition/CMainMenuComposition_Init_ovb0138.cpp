@@ -20,7 +20,7 @@ struct UnkMainMenuComposition_ovb0138 {
     u8 pad_0x0[0x18];
     CStrId name;  // 0x18
     u8 pad_0x20[0x278 - 0x20];
-    UnkGuiDisplayObject* content;  // 0x278
+    UnkGuiDisplayObjectContainer* content;  // 0x278
     UnkGuiDisplayObject* list;     // 0x280
 };
 
@@ -40,8 +40,8 @@ void fn_7100b36d20(UnkMainMenuComposition_ovb0138* self) {
     fn_71011d9b3c(reinterpret_cast<UnkPanel_71011dfeb0*>(self));
     if (self->content)
         return;
-    self->content = As<fn_71011d7b84>(
-        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(self), CStrId("Content", true)));
+    self->content = static_cast<UnkGuiDisplayObjectContainer*>(As<fn_71011d7b84>(
+        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self), CStrId("Content", true))));
     if (self->list)
         return;
     self->list = As<fn_71011fe904>(fn_71011d94d4(self->content, CStrId("ListComposition", true)));

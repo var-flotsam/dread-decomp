@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fbff50,472,drafts/game/lua_lib/fn_7100fbff50.cpp,build fails,,,lean-r2kc,needs a CStrId default ctor (tested in build/lean/scratch/fbff50); block order of the release and false-return | B3 (2026-12-01): still does not build: base::global::CStrId has no constructor for the arguments it passes
+0x7100fbff50,472,drafts/base/reflection/lua_lib_ReadEnum_lfbff50.cpp,control flow,33.9,76,anyu1222e,builds now; control flow: ReleaseAndTake release block and the false-return/destructor block laid out differen

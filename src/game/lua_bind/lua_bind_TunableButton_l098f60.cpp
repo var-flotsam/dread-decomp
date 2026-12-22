@@ -30,7 +30,7 @@ int fn_7101098f60(lua_State* L) {
     const char* value = g_empty_text;
     bool flagA = false;
     bool flagB = false;
-    UnkGuiDisplayObject* list = fn_710109b870(L, 1);
+    UnkGuiDisplayObjectContainer* list = static_cast<UnkGuiDisplayObjectContainer*>(fn_710109b870(L, 1));
     if (list && fn_71010c0270(L, "_ssbb", &buttonName, &value, &flagA, &flagB) && Is<fn_71011fe904>(list)) {
         UnkGuiDisplayObject* button = As<fn_7100afffe4>(fn_71011d94d4(list, CStrId(buttonName, true)));
         if (button)

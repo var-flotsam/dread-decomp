@@ -28,7 +28,7 @@ struct UnkButtonSprite_l1bfd28 {
     f32 alpha;  // 0xac
 };
 
-struct UnkGuiButton_l1bfd28 : UnkGuiDisplayObject {
+struct UnkGuiButton_l1bfd28 : UnkGuiDisplayObjectContainer {
     u8 pad_0x198[0x250 - 0x198];
     bool tint_on_focus;  // 0x250
     bool show_background_on_focus;  // 0x251

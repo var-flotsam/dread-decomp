@@ -15,7 +15,7 @@ struct UnkMenuTarget;
 
 struct UnkFadeComposition_b49 {
     void** vtable;
-    UnkGuiDisplayObject* root;  // 0x8
+    UnkGuiDisplayObjectContainer* root;  // 0x8
 };
 
 struct UnkFadeTarget_b49 {

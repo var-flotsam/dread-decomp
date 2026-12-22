@@ -142,7 +142,8 @@ void fn_710068a200(UnkGasAttack_l68a200* self) {
     desc.field_0x204 = 1;
     desc.field_0x208 = 1.0f;
     desc.tinted = false;
-    if (UnkWeakTarget* spawned = fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(&desc), self->actor))
+    if (UnkWeakTarget* spawned = reinterpret_cast<UnkWeakTarget*>(
+            fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(&desc), self->actor)))
         AssignRef(&self->handle, fn_7100d78378(spawned));
 
     char* cloud = self->cloud;

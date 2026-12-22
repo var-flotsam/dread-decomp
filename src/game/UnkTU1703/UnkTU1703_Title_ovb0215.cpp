@@ -118,7 +118,7 @@ void fn_7100b53d58(UnkTitleScreenB* self, f32 dt);
 
 struct UnkTitleScreenSteps_ovb0215 {
     void* vtable;
-    UnkGuiDisplayObject* root;  // 0x8
+    UnkGuiDisplayObjectContainer* root;  // 0x8
     s32 state;                  // 0x10
     u8 pad_0x14[4];
     f32 delay;  // 0x18

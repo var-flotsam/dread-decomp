@@ -13,7 +13,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710018e288(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
@@ -47,31 +46,45 @@ void fn_710018e288(UnkParticleEmitter* self, const base::math::Vector3& directio
     f32 mulY = scaleY * mul;
 
     // The texture's corners, turned by the emitter's angle about the pivot: the same for every particle.
-    f32 sinHalf = s * 0.5f;
     f32 cosHalf = c * 0.5f;
+    f32 sinHalf = s * 0.5f;
     f32 sinNegHalf = s * -0.5f;
     f32 cosNegHalf = c * -0.5f;
     const CVector2D& pivot = self->uvPivot.value;
     const CVector2D& uvScale = self->uvScale.value;
-    f32 u0 = uvScale.x * (cosHalf - sinHalf - pivot.x) + 0.5f;
-    f32 v0 = (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
-    f32 u1 = uvScale.x * (cosNegHalf - sinHalf - pivot.x) + 0.5f;
-    f32 v1 = (sinHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
-    f32 u2 = uvScale.x * (cosHalf - sinNegHalf - pivot.x) + 0.5f;
-    f32 v2 = (sinNegHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
-    f32 u3 = uvScale.x * (cosNegHalf - sinNegHalf - pivot.x) + 0.5f;
-    f32 v3 = (sinHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 turnedX0 = cosHalf - sinHalf - pivot.x;
+    f32 u0 = uvScale.x * turnedX0 + 0.5f;
+    f32 turnedY0 = sinNegHalf + cosNegHalf - pivot.y;
+    f32 v0 = turnedY0 * uvScale.y + 0.5f;
+    f32 turnedX1 = cosNegHalf - sinHalf - pivot.x;
+    f32 u1 = uvScale.x * turnedX1 + 0.5f;
+    f32 turnedY1 = sinHalf + cosNegHalf - pivot.y;
+    f32 v1 = turnedY1 * uvScale.y + 0.5f;
+    f32 turnedX2 = cosHalf - sinNegHalf - pivot.x;
+    f32 u2 = uvScale.x * turnedX2 + 0.5f;
+    f32 turnedY2 = sinNegHalf + cosHalf - pivot.y;
+    f32 v2 = turnedY2 * uvScale.y + 0.5f;
+    f32 turnedX3 = cosNegHalf - sinNegHalf - pivot.x;
+    f32 u3 = uvScale.x * turnedX3 + 0.5f;
+    f32 turnedY3 = sinHalf + cosHalf - pivot.y;
+    f32 v3 = turnedY3 * uvScale.y + 0.5f;
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
         u32 particle = indices[i];
         UnkParticleQuad& q = quads[i];
 
+        const CVector3D& p = self->position.values[particle];
         const CVector3D& a = self->sizeA.Get(particle);
         const CVector3D& b = self->sizeB.Get(particle);
-        const CVector3D& p = self->position.values[particle];
-        f32 width = addX * (a.x + b.x) + mulX * (a.x * b.x);
-        f32 height = addY * (a.y + b.y) + mulY * (a.y * b.y);
+        f32 sumX = a.x + b.x;
+        f32 sumY = a.y + b.y;
+        f32 sumPartX = addX * sumX;
+        f32 sumPartY = addY * sumY;
+        f32 productPartX = mulX * (a.x * b.x);
+        f32 productPartY = mulY * (a.y * b.y);
+        f32 width = sumPartX + productPartX;
+        f32 height = sumPartY + productPartY;
         fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &self->rotation.Get(particle),
                       &side, &fwd);
         f32 rx = width * fwd.x;

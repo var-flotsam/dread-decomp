@@ -6,6 +6,7 @@
 #include "game/UnkPoint2D_d52bd0.h"
 #include "game/UnkTU107.h"
 #include "game/UnkTU108.h"
+#include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -70,8 +71,6 @@ struct UnkContactHit {
           flags(o.flags) {}
 };
 static_assert(sizeof(UnkContactHit) == 0x30, "UnkContactHit layout");
-
-extern char g_unk_7101aa8870[];  // the local query's vtable
 
 // The query the collection runs for a shape placed in its frame.
 struct UnkLocalQuery_d5283c {

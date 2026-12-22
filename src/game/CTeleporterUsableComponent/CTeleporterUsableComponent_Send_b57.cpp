@@ -8,6 +8,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CInputComponent.h"
+#include "game/CTeleporterUsableComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2553.h"
@@ -16,8 +17,6 @@
 
 struct UnkPlayer;
 struct UnkInputComponent;
-
-extern __attribute__((visibility("hidden"))) char g_unk_71727519c0[];
 
 struct UnkTeleporterPlayer_b57 {
     u8 pad_0x0[0x1d8];

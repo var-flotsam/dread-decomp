@@ -2,6 +2,7 @@
 #include "game/CAISmartObjectComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2661.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
@@ -31,8 +32,6 @@ struct UnkSlotOwner_b0181 {
     u8 pad_0x0[0x10];
     UnkSlotNode_b0181* node;  // 0x10
 };
-
-void fn_71010661a0(UnkSlotOwner_b0181* self, u8* a, u8* b);
 
 // Typed as its caller (src/game/UnkTU2661/UnkTU2661_Cutscene_ovb0181.cpp) declares it.
 struct UnkCutsceneEntry_b0181;

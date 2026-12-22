@@ -145,7 +145,7 @@ struct UnkActionSet_b0104 {
 
 u64 ReadLengthPrefixedStrIdFromFile(CRntFile* file, void* out);
 void fn_7100b8c2cc(char* map, u32 buckets, u32 nodes);
-void fn_7100b8c420(UnkActionSet_b0104* self, CRntFile* file);
+void* fn_7100b8c420(UnkActionSet_b0104* self, CRntFile* file);
 
 bool CActionSet_LoadFromFile(UnkActionSet_b0104* self) {
     CRntFile file;

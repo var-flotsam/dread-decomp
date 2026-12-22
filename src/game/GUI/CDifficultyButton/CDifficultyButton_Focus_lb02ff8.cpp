@@ -82,7 +82,8 @@ void fn_7100b02ff8(UnkDifficultyButton_lb02ff8* self) {
     UnkGuiDisplayObjectContainer* root = menu->root;
     if (!root)
         return;
-    UnkGuiDisplayObject* popup = As<fn_71011d7b84>(FindByPath(root, CRntString("Content.PopUpComposition")));
+    UnkGuiDisplayObjectContainer* popup = static_cast<UnkGuiDisplayObjectContainer*>(
+        As<fn_71011d7b84>(FindByPath(root, CRntString("Content.PopUpComposition"))));
     if (!popup)
         return;
 

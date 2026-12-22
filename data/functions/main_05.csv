@@ -2570,7 +2570,7 @@ address,size,name,name_source,subsystem,status
 0x7100595dcc,60,fn_7100595dcc,unknown,game/ai?,O
 0x7100595e08,28,CGooplotJumpAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x7100595e24,4,fn_7100595e24,unknown,game/ai?,O
-0x7100595e28,448,fn_7100595e28,unknown,game/ai?,U
+0x7100595e28,448,fn_7100595e28,unknown,game/ai?,O
 0x7100595fe8,12,CGooplotJumpAttack::refl_Equals,reflection,game/ai,O
 0x7100595ff4,8,CGooplotJumpAttack::refl_Hash,reflection,game/ai,O
 0x7100595ffc,28,CGooplotJumpAttack::refl_TypeOf,reflection,game/ai,O
@@ -2927,7 +2927,7 @@ address,size,name,name_source,subsystem,status
 0x71005a4498,120,fn_71005a4498,unknown,game/ai?,O
 0x71005a4510,252,fn_71005a4510,unknown,game/ai?,O
 0x71005a460c,4,fn_71005a460c,unknown,game/ai?,O
-0x71005a4610,564,fn_71005a4610,unknown,game/ai?,U
+0x71005a4610,564,fn_71005a4610,unknown,game/ai?,O
 0x71005a4844,4,fn_71005a4844,unknown,game/ai?,O
 0x71005a4848,104,fn_71005a4848,unknown,game/ai?,O
 0x71005a48b0,280,fn_71005a48b0,unknown,game/ai?,O

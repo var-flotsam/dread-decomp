@@ -46,8 +46,8 @@ static inline void CallVf1e8(UnkGuiDisplayObject* object, const char* event, boo
     reinterpret_cast<void (*)(UnkGuiDisplayObject*, const char*, bool)>(vtable[0x1e8 / 8])(object, event, flag);
 }
 
-static inline UnkGuiDisplayObject* Menu() {
-    return reinterpret_cast<UnkGuiDisplayObject*>(fn_7100deac84(g_unk_7101d47310));
+static inline UnkGuiDisplayObjectContainer* Menu() {
+    return reinterpret_cast<UnkGuiDisplayObjectContainer*>(fn_7100deac84(g_unk_7101d47310));
 }
 
 void fn_71007d9f58(UnkEvacuationCountDown_l7d9f58* self) {

@@ -1,0 +1,15 @@
+// Unit 2666 (lua_bind): writes a bool into a property bag under a key that has no record yet: the value
+// goes to the end of the stream and a record of kind 'b' is appended. Names and layouts are placeholders.
+#include "base/UnkHashStream.h"
+#include "game/PropertyBag.h"
+#include "game/UnkRecordLookup.h"
+#include "types.h"
+
+void fn_71010971fc(PropertyBag* bag, const u64& key, bool value) {
+    RecordIter end{bag->records.end()};
+    if (FindKeyRecord(RecordIter{bag->records.begin()}, end, key) == end) {
+        u64 position = fn_710007c1a4(&bag->stream);
+        CRntFile_WriteElements(&bag->stream, &value, sizeof(value), 1);
+        bag->records.PushBackCopy(PropertyRecord(position, key, 'b'));
+    }
+}

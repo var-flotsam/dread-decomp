@@ -13,7 +13,7 @@ using base::global::CStrId;
 struct UnkGammaAdjustComposition_lb20130 {
     u8 pad_0x0[0x23c];
     s32 field_0x23c;
-    UnkGuiDisplayObject* content;        // 0x240
+    UnkGuiDisplayObjectContainer* content;  // 0x240
     UnkGuiDisplayObject* slider_bar;     // 0x248
     UnkGuiDisplayObject* slider_handle;  // 0x250
 };
@@ -31,10 +31,10 @@ static inline UnkGuiDisplayObject* As(UnkGuiDisplayObject* obj) {
 void CGammaAdjustComposition_FindContentAndGammaSliderParts(UnkGammaAdjustComposition_lb20130* self) {
     fn_71011d9b3c(reinterpret_cast<UnkPanel_71011dfeb0*>(self));
     if (!self->content)
-        self->content = As<fn_71011d7b84>(
-            fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(self), CStrId("Content", true)));
-    UnkGuiDisplayObject* slider =
-        As<fn_71011d7b84>(fn_71011d94d4(self->content, CStrId("SliderComposition-Gamma", true)));
+        self->content = static_cast<UnkGuiDisplayObjectContainer*>(As<fn_71011d7b84>(
+            fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self), CStrId("Content", true))));
+    UnkGuiDisplayObjectContainer* slider = static_cast<UnkGuiDisplayObjectContainer*>(
+        As<fn_71011d7b84>(fn_71011d94d4(self->content, CStrId("SliderComposition-Gamma", true))));
     if (slider) {
         self->slider_bar = As<fn_71011f6890>(fn_71011d94d4(slider, CStrId("SliderBar", true)));
         self->slider_handle = As<fn_71011f6890>(fn_71011d94d4(slider, CStrId("SliderHandle", true)));

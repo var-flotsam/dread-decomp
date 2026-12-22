@@ -11,6 +11,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CSamusGunComponent.h"
 #include "game/UnkTU25.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -22,7 +23,6 @@ extern void* g_unk_7101ca9fe0[];
 
 struct UnkObj290_b43a3;
 struct UnkGunShot_ovb0070;
-void fn_710085c338(base::global::CRntVector<UnkGunShot_ovb0070>* shots, u32 n);
 
 struct UnkShotRecord18_lecbddc {
     UnkRefObject* ref;

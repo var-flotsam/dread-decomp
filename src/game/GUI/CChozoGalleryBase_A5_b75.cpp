@@ -227,9 +227,9 @@ template <void (*Send)(ReflectedObject*, const UnkText_A5_b75&, const CStrId&)>
 static inline void Show_A5_b75(UnkGallery_A5_b75* self,
                                UnkGalleryEntry_A5_b75& entry) {
     auto* label = reinterpret_cast<UnkGuiLabel_A5_b75*>(AsKind_A5_b75<fn_71011e8dfc>(
-        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(entry.item), CStrId("Label", true))));
+        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(entry.item),CStrId("Label", true))));
     auto* image = reinterpret_cast<UnkGuiImage_A5_b75*>(AsKind_A5_b75<fn_71011f6890>(
-        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(entry.item), CStrId("Image", true))));
+        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(entry.item),CStrId("Image", true))));
     UnkIdText_A5_b75 name(&static_cast<const CStrId&>(image->texture ? CStrId(*image->texture) : CStrId("", true)));
     CRntString path(name.str);
     CRntString_AppendCString(&path, "/");
@@ -348,9 +348,9 @@ void fn_7100af94e4(UnkGallery_A5_b75* self) {
     self->selected = prev;
     if (self->inspector) {
         auto* label = reinterpret_cast<UnkGuiLabel_A5_b75*>(AsKind_A5_b75<fn_71011e8dfc>(
-            fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(entry.item), CStrId("Label", true))));
+            fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(entry.item),CStrId("Label", true))));
         auto* image = reinterpret_cast<UnkGuiImage_A5_b75*>(AsKind_A5_b75<fn_71011f6890>(
-            fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(entry.item), CStrId("Image", true))));
+            fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(entry.item),CStrId("Image", true))));
         UnkNameFromId_A5_b75 name(image->texture ? CStrId(*image->texture) : CStrId("", true));
         u32 start = CRntString_Find(name.Str(), "__", 0) + 1;
         u32 length = name.Str()->length - start;

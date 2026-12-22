@@ -37,9 +37,12 @@ static inline void SetLabel(UnkGuiDisplayObject* label, s32 value) {
 }
 
 void fn_7100b52c54(UnkTitleScreenA* self) {
-    UnkGuiDisplayObject* version = fn_71011d94d4(self->root, CStrId("VersionLabel", true));
-    UnkGuiDisplayObject* press = fn_71011d94d4(self->root, CStrId("PressALabel", true));
-    UnkGuiDisplayObject* nintendo = fn_71011d94d4(self->root, CStrId("NintendoLabel", true));
+    UnkGuiDisplayObject* version = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                                 CStrId("VersionLabel", true));
+    UnkGuiDisplayObject* press = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                               CStrId("PressALabel", true));
+    UnkGuiDisplayObject* nintendo = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                                  CStrId("NintendoLabel", true));
     if (fn_7100f00778(Music())) {
         void* fx = g_unk_7101d47310->field_0x1040;
         {

@@ -13,7 +13,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100170e8c(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
@@ -39,25 +38,25 @@ void fn_7100170e8c(UnkParticleEmitter* self, const base::math::Vector3& directio
 
     // The quad's size factors: the two sizes added, multiplied, or both, as the flags say, then scaled.
     f32 add = flags & 2;
-    f32 mul = flags & 1;
     f32 addX = scaleX * add;
     f32 addY = scaleY * add;
+    f32 mul = flags & 1;
     f32 mulX = scaleX * mul;
     f32 mulY = scaleY * mul;
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
+        u32 particle = indices[i];
         UnkParticleQuad& q = quads[i];
 
-        const CVector3D& p = self->position.values[indices[i]];
-        const CVector3D& a = self->sizeA.Get(indices[i]);
-        const CVector3D& b = self->sizeB.Get(indices[i]);
+        const CVector3D& p = self->position.values[particle];
+        const CVector3D& a = self->sizeA.Get(particle);
+        const CVector3D& b = self->sizeB.Get(particle);
         f32 sumX = a.x + b.x;
-        f32 sumY = a.y + b.y;
-        f32 productX = a.x * b.x;
-        f32 productY = a.y * b.y;
+        f32 sumPartY = addY * (a.y + b.y);
         f32 sumPartX = addX * sumX;
-        f32 sumPartY = addY * sumY;
+        f32 productY = a.y * b.y;
+        f32 productX = a.x * b.x;
         f32 productPartX = mulX * productX;
         f32 productPartY = mulY * productY;
         f32 width = sumPartX + productPartX;
@@ -100,7 +99,7 @@ void fn_7100170e8c(UnkParticleEmitter* self, const base::math::Vector3& directio
         f32 sinNegHalf = s * -0.5f;
         f32 cosHalf = c * 0.5f;
         f32 cosNegHalf = c * -0.5f;
-        q.v[0].u = uvScale.x * (cosHalf - sinHalf - pivot.x) + 0.5f;
+        q.v[0].u = (cosHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
         q.v[0].v = (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
         q.v[1].u = (cosNegHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
         q.v[1].v = (sinHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;

@@ -80,7 +80,7 @@ void fn_71011ff97c(UnkStruct_71011ff97c* self, bool quiet) {
                       reinterpret_cast<UnkStateKey*>(&g_unk_71729f0220), self);
     if (!self->field_0x258)
         return;
-    UnkGuiDisplayObject* target = fn_71011d94d4(static_cast<UnkGuiDisplayObject*>(self->field_0x258),
+    UnkGuiDisplayObject* target = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->field_0x258),
                                                    *reinterpret_cast<const base::global::CStrId*>(g_unk_7172a10de8));
     if (!target)
         return;

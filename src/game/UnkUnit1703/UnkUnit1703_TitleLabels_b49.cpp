@@ -43,9 +43,12 @@ static inline bool CountDown(T* self, f32 dt) {
 }
 
 void fn_7100b53b44(UnkTitleScreenA* self, UnkTitleTarget* target, f32 dt) {
-    UnkGuiDisplayObject* press = fn_71011d94d4(self->root, CStrId("PressALabel", true));
-    UnkGuiDisplayObject* version = fn_71011d94d4(self->root, CStrId("VersionLabel", true));
-    UnkGuiDisplayObject* nintendo = fn_71011d94d4(self->root, CStrId("NintendoLabel", true));
+    UnkGuiDisplayObject* press = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                               CStrId("PressALabel", true));
+    UnkGuiDisplayObject* version = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                                 CStrId("VersionLabel", true));
+    UnkGuiDisplayObject* nintendo = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                                  CStrId("NintendoLabel", true));
     if (!CountDown(self, dt))
         return;
     if (self->notify) {
@@ -64,9 +67,12 @@ void fn_7100b53b44(UnkTitleScreenA* self, UnkTitleTarget* target, f32 dt) {
 }
 
 void fn_7100b53d58(UnkTitleScreenB* self, f32 dt) {
-    UnkGuiDisplayObject* press = fn_71011d94d4(self->root, CStrId("PressALabel", true));
-    UnkGuiDisplayObject* version = fn_71011d94d4(self->root, CStrId("VersionLabel", true));
-    UnkGuiDisplayObject* nintendo = fn_71011d94d4(self->root, CStrId("NintendoLabel", true));
+    UnkGuiDisplayObject* press = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                               CStrId("PressALabel", true));
+    UnkGuiDisplayObject* version = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                                 CStrId("VersionLabel", true));
+    UnkGuiDisplayObject* nintendo = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                                  CStrId("NintendoLabel", true));
     if (!CountDown(self, dt))
         return;
     if (press)
@@ -85,9 +91,12 @@ void fn_7100b53d58(UnkTitleScreenB* self, f32 dt) {
 void fn_7100b52f04(void* self);
 
 void fn_7100b52a80(UnkTitleScreenA* self) {
-    UnkGuiDisplayObject* press = fn_71011d94d4(self->root, CStrId("PressALabel", true));
-    UnkGuiDisplayObject* version = fn_71011d94d4(self->root, CStrId("VersionLabel", true));
-    UnkGuiDisplayObject* nintendo = fn_71011d94d4(self->root, CStrId("NintendoLabel", true));
+    UnkGuiDisplayObject* press = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                               CStrId("PressALabel", true));
+    UnkGuiDisplayObject* version = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                                 CStrId("VersionLabel", true));
+    UnkGuiDisplayObject* nintendo = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root),
+                                                  CStrId("NintendoLabel", true));
     fn_7100b52f04(self);
     if (press) {
         SetLabel(press, 0);

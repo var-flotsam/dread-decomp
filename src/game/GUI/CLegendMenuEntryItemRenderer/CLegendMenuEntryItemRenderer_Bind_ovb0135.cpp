@@ -16,7 +16,7 @@ static inline const CStrId& TableId(u32 offset) {
     return *reinterpret_cast<const CStrId*>(reinterpret_cast<u8*>(&GameManagerIdTable()) + offset);
 }
 
-struct UnkLegendEntryRenderer_ovb0135 : UnkGuiDisplayObject {};
+struct UnkLegendEntryRenderer_ovb0135 : UnkGuiDisplayObjectContainer {};
 
 struct UnkLegendEntryRendererFields_ovb0135 {
     u8 pad_0x0[0x230];

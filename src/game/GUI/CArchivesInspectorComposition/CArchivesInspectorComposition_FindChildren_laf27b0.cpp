@@ -15,7 +15,7 @@ struct UnkArchivesInspector_laf27b0 {
     u8 pad_0x0[0x2e0];
     UnkGuiDisplayObject* image;         // 0x2e0
     UnkGuiDisplayObject* label_number;  // 0x2e8
-    UnkGuiDisplayObject* content;       // 0x2f0
+    UnkGuiDisplayObjectContainer* content;  // 0x2f0
     UnkGuiDisplayObject* label_left;    // 0x2f8
     UnkGuiDisplayObject* label_right;   // 0x300
 };
@@ -33,8 +33,8 @@ void CArchivesInspectorComposition_SetUpAndFindContentChildren(UnkArchivesInspec
     fn_71011d9b3c(reinterpret_cast<UnkPanel_71011dfeb0*>(self));
     if (self->content)
         return;
-    self->content = As<fn_71011d7b84>(
-        fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self), CStrId("Content", true).data->Key()));
+    self->content = static_cast<UnkGuiDisplayObjectContainer*>(As<fn_71011d7b84>(
+        fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self), CStrId("Content", true).data->Key())));
     self->image = As<fn_71011f6890>(fn_71011d94d4(self->content, CStrId("Image", true)));
     self->label_number = As<fn_71011e8dfc>(fn_71011d94d4(self->content, CStrId("Label-Number", true)));
     self->label_left = As<fn_71011e8dfc>(fn_71011d94d4(self->content, CStrId("Label-Left", true)));
