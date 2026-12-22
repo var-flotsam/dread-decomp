@@ -314,7 +314,7 @@ address,size,name,name_source,subsystem,status
 0x71011143d8,432,fn_71011143d8,unknown,unknown,O
 0x7101114588,312,fn_7101114588,unknown,unknown,O
 0x71011146c0,360,fn_71011146c0,unknown,unknown,O
-0x7101114828,696,fn_7101114828,unknown,unknown,U
+0x7101114828,696,fn_7101114828,unknown,unknown,O
 0x7101114ae0,560,fn_7101114ae0,unknown,unknown,O
 0x7101114d10,588,fn_7101114d10,unknown,unknown,O
 0x7101114f5c,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<SFallBackPath>>::Begin,reflection,engine/reflection,O

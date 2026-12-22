@@ -5,9 +5,9 @@
 // in the blackboard section g_unk_71726b7cb8 (false), the motor switched on at its own speed, a death
 // request sent to the animation (+0x220) and the timeline (+0x2e8) id g_unk_7101649ce0 set to the
 // all-flags mask. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkActionSend.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CCollisionComponent.h"
@@ -38,6 +38,13 @@ static inline void SetSectionBool_l4eebd0(CBlackboard* blackboard, const CStrId&
             fn_7100332c80(s, name, &v);
         }
     }
+}
+
+// Stores "bIsDying" = false in the AI's blackboard section.
+static inline void SetDying_l4eebd0(CBlackboard* blackboard) {
+    CStrId name("bIsDying", true);
+    bool value = false;
+    SetSectionBool_l4eebd0(blackboard, g_unk_71726b7cb8, reinterpret_cast<UnkPropertyName*>(&name), &value);
 }
 
 struct UnkDropterMotor_l4eebd0 {
@@ -103,20 +110,10 @@ u32 fn_71004eebd0(UnkDropterAI_l4eebd0* self, UnkDropterMsg_l4eebd0* msg) {
             return result;
         if (void* collision = self->owner->collision)
             fn_71008618cc(collision);
-        {
-            CBlackboard* blackboard = &self->blackboard;
-            CStrId name("bIsDying", true);
-            bool value = false;
-            SetSectionBool_l4eebd0(blackboard, g_unk_71726b7cb8, reinterpret_cast<UnkPropertyName*>(&name), &value);
-        }
+        SetDying_l4eebd0(&self->blackboard);
         motor->vf_0x168(true, motor->speed);
         if (void* animation = self->owner->animation) {
-            base::reflection::UnkReflTypeIdArg mode;
-            mode.id = 2;
-            base::reflection::UnkReflTypeIdArg mask;
-            mask.id = base::global::timeline::AllLayers().bits;
-            CAnimationComponent_SendActionToTrack(animation, 0xe2ea001660c8ac66ull, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default,
-                          &g_anim_time_ref_start, &mask);
+            UnkSendAction(animation, 0xe2ea001660c8ac66ull, 0xf4061ff25a2163d6ull, 2, base::global::timeline::AllLayers().bits);
         }
         if (UnkTimelineComponent* timeline = self->owner->timeline) {
             base::reflection::UnkReflTypeIdArg all;

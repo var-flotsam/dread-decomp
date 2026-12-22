@@ -2168,7 +2168,7 @@ address,size,name,name_source,subsystem,status
 0x7100583e74,1820,fn_7100583e74,unknown,game/ai?,U
 0x7100584590,532,fn_7100584590,unknown,game/ai?,O
 0x71005847a4,332,CGoliathXBurstProjectionBombsAttack_UpdateWaveTimer,inferred,game/ai?,O
-0x71005848f0,452,fn_71005848f0,unknown,game/ai?,U
+0x71005848f0,452,fn_71005848f0,unknown,game/ai?,m
 0x7100584ab4,4,fn_7100584ab4,unknown,game/ai?,O
 0x7100584ab8,3376,fn_7100584ab8,unknown,game/ai?,U
 0x71005857e8,220,fn_71005857e8,unknown,game/ai?,O

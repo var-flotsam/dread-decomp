@@ -217,8 +217,8 @@ static_assert(__builtin_offsetof(UnkMapMenuController_b39950, text_a) == 0x618, 
 
 namespace {
 
-UnkGuiDisplayObject* AsObject(UnkMapMenuController_b39950* self) {
-    return reinterpret_cast<UnkGuiDisplayObject*>(self);
+UnkGuiDisplayObjectContainer* AsObject(UnkMapMenuController_b39950* self) {
+    return reinterpret_cast<UnkGuiDisplayObjectContainer*>(self);
 }
 
 // `object` if it is a display-object container, else null.
@@ -239,12 +239,12 @@ UnkGuiDisplayObject* FindLabel(UnkGuiDisplayObject* container, const char* name)
 }
 
 // Keeps the child of `container` with this name hash in `slot`, if there is one.
-void BindChild(UnkWidgetSlot* slot, UnkGuiDisplayObject* container, const CStrId& name) {
+void BindChild(UnkWidgetSlot* slot, UnkGuiDisplayObjectContainer* container, const CStrId& name) {
     if (UnkGuiDisplayObject* child = fn_71011d98ec(container, Hash(name)))
         slot->Set(child);
 }
 
-void BindChild(UnkWidgetSlot* slot, UnkGuiDisplayObject* container, const char* name) {
+void BindChild(UnkWidgetSlot* slot, UnkGuiDisplayObjectContainer* container, const char* name) {
     UnkGuiDisplayObject* child;
     {
         CStrId id(name, true);
@@ -259,7 +259,7 @@ void BindHint(UnkWidgetSlot* slot, UnkGuiDisplayObject* navigation, const char* 
     UnkGuiDisplayObject* child;
     {
         CStrId id(name, true);
-        child = fn_71011d98ec(navigation, Hash(id));
+        child = fn_71011d98ec(static_cast<UnkGuiDisplayObjectContainer*>(navigation), Hash(id));
         child = child ? IfLabel(child) : nullptr;
     }
     if (!child)
@@ -294,7 +294,7 @@ void Load(UnkWidgetSlot* slot, const char* name) {
 // NON_MATCHING(major): written for the port from the original's behaviour (12 KB); not compared
 // instruction by instruction.
 void fn_7100b39950(UnkMapMenuController_b39950* self) {
-    UnkGuiDisplayObject* const me = AsObject(self);
+    UnkGuiDisplayObjectContainer* const me = AsObject(self);
     fn_71011d9b3c(reinterpret_cast<UnkPanel_71011dfeb0*>(self));
     fn_71011cdce8(me, false);
     fn_71011cf2a4(me, true);
@@ -377,7 +377,8 @@ void fn_7100b39950(UnkMapMenuController_b39950* self) {
     if (UnkGuiDisplayObject* child = fn_71011d98ec(me, Hash(inspector))) {
         if (IfContainer(child)) {
             self->inspector.Set(child);
-            if (UnkGuiDisplayObject* label = fn_71011d98ec(child, Hash(inspector_label))) {
+            if (UnkGuiDisplayObject* label = fn_71011d98ec(static_cast<UnkGuiDisplayObjectContainer*>(child),
+                                                           Hash(inspector_label))) {
                 if (IfLabel(label))
                     self->inspector_label.Set(label);
             }
