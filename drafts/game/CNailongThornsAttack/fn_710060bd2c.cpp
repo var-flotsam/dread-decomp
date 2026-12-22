@@ -6,6 +6,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CNailongAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -20,7 +21,6 @@ struct UnkNailongColourAI_b67a4;
 
 bool fn_710110c83c(void* object);
 CStrId fn_710060b344(UnkThornsAttack_b68a4* self);
-void fn_7100621020(UnkNailongAI_b59a4* self);
 void fn_7100620ca4(UnkNailongColourAI_b67a4* self, f32 value);
 
 struct UnkNailongAI_l60bd2c : base::reflection::ReflectedObject {

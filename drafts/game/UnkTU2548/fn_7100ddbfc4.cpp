@@ -41,7 +41,6 @@ using base::global::CStrId;
 // Callees no header declares yet (types as their definitions or callers have them).
 struct Unk3_7100dddaa0;
 void fn_7100dddaa0(Unk3_7100dddaa0* self);
-void fn_71011eec50(UnkGuiDisplayObject* label, f32 scale);
 void fn_71011cfc24(UnkGuiDisplayObject* self, const f32* color, bool value);
 void fn_71011ef574(UnkGuiDisplayObject* label);
 struct UnkStruct_71011ebdb4;

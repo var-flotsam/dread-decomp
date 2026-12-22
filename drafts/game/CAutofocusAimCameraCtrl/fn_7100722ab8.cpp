@@ -10,6 +10,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CAutofocusAimCameraCtrl.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -28,7 +29,6 @@ extern const CVector3D g_unk_710164a918 __attribute__((visibility("hidden")));
 extern const CVector3D g_unk_710164a924 __attribute__((visibility("hidden")));
 extern const CVector4D g_unk_7101a6d028 __attribute__((visibility("hidden")));
 extern const CVector4D g_unk_7101a6d038 __attribute__((visibility("hidden")));
-void fn_7100723120(void* holder);
 
 struct UnkAutofocusTunable_l722ab8 {
     u8 pad_0x0[0x24];

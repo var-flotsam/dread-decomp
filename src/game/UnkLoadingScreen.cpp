@@ -210,7 +210,6 @@ void fn_7100e13928(void* set_, void* model_, UnkSceneObj_71010e2278** out, const
 // A GUI::CLabel's constructor and the setters the headers above leave out (as
 // src/game/CScenario.cpp declares them).
 struct UnkStruct_71011ebdb4;
-void fn_71011eec50(UnkGuiDisplayObject* label, f32 scale);
 
 // The label's members set here.
 struct UnkTipLabelView {

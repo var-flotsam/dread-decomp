@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005fd298,820,drafts/game/CKraidAIComponent/fn_71005fd298.cpp,operations,14.6,172,lean-r2ki,control flow matches; frame 0x60 vs 0x70 (head-point temp shares mode's slot) and the in-reach flag address ke
+0x71005fd298,820,drafts/game/CKraidAIComponent/CKraidAIComponent_Update_l5fd298.cpp,operations,18.0,165,anyu1222i,opcodes 99.3% in order; frame and slots equal; original keeps &in_reach (self+0x14a14) in x22 via per-branch m

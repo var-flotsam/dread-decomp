@@ -198,7 +198,6 @@ f32 fn_7101230ab4(const UnkAtkOptionalParamsOwner4* self) {
 // items it refers to (flags 4 and 8: up to four ids fn_7101206b4c fills in, -1 for none, each loaded
 // by fn_7101211a64). False when a step fails.
 struct UnkAtkArchive;
-bool fn_7101211a64(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg);
 bool fn_710121166c(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg) {
     if (flags & 1) {
         if (!fn_7101211d30(self, fn_71012069f8(self->archive, id), heap, arg, 0))

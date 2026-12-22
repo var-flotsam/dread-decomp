@@ -16,3 +16,4 @@ void CPolygonCollectionShape_CopyConstruct(char*, const char*);
 void fn_7100d633ec(UnkTileOutlines* self);
 extern char g_unk_7101aa8b80[];  // The shape's vtable.
 bool fn_7100d65fb0(void* area, const base::math::CVector2D* point);
+void fn_7100d62e04(UnkTileOutlines* self, UnkTileOutline* outline);

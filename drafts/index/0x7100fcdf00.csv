@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fcdf00,652,drafts/game/UnkTU2626/UnkTU2626_PlayVoice_lfcdf00.cpp,control flow,21.3,127,lean-m,block layout: original falls through to found path and puts static-init/play path last; ours places play path
+0x7100fcdf00,652,drafts/game/UnkTU2626/fn_7100fcdf00.cpp,match,100.0,0,anyu1222j-held,byte match; held: declares 0x7100d8ef0c as destructor; CAbilitySonar/fn_7100333544.cpp has a free function

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003b6da4,604,drafts/game/CAutclastChargeAttack/CAutclastChargeAttack_Charge_l3b6da4.cpp,registers or order,88.7,17,lean-m,float register choice for the facing vector and loop counter order in the entry-construct loop
+0x71003b6da4,604,drafts/game/CAutclastChargeAttack/CAutclastChargeAttack_Charge_l3b6da4.cpp,registers or order,94.7,8,anyu1222i,8 insns: order of the count/offset setup and loop counter updates in the inlined entry-construct loop

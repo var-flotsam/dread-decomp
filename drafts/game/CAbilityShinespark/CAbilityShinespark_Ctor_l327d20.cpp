@@ -7,14 +7,13 @@
 #include "base/global/CStrId.h"
 #include "game/CAbility.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CAbilityShinespark.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkGhostAuraBase_b0040;
 
-extern char g_unk_7101a232a0[];  // CAbilityShinespark's vtable
-extern char g_unk_7101a23550[];  // its state machine's vtable
 extern char g_unk_7101a234a0[];  // its states' vtable
 u32 fn_7100332224(char* p0, char* p1);
 u32 fn_71003322bc(char* p0, char* p1);

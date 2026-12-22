@@ -1,15 +1,15 @@
-// UnkTU2689 (CPlayerMovement's unit): fn_71010da978, the per-frame step of a timed recovery: while it runs,
-// the progress advances (faster once no interrupting entry was queued for a while), ending it when full, and a
-// periodic damage request is sent to the owner's life component. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+// UnkTU2689 (CPlayerMovement's unit): fn_71010da978, the per-frame step of a timed recovery: the progress advances
+// (faster once no interrupting entry was queued for a while) and a periodic damage request is sent to the
+// owner's life component. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "game/CGrabComponent.h"
+#include "game/CPlayerLifeComponent.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
 
-char* fn_710116a168(char* p0, char* p1);
 extern const u64 g_unk_710164cf18;  // reached through the GOT
 extern base::global::CStrId g_unk_7172a03e30 __attribute__((visibility("hidden")));
 
@@ -48,7 +48,7 @@ struct UnkLifeTarget_l0da978 {
 
 struct UnkRecoverOwner_l0da978 {
     u8 pad_0x0[0x30];
-    char field_0x30[0x190];
+    u8 field_0x30[0x190];
     UnkLifeTarget_l0da978* life;  // 0x1c0
     u8 pad_0x1c8[0x98];
     void* grab;  // 0x260
@@ -98,7 +98,7 @@ static_assert(__builtin_offsetof(UnkRecover_l0da978, entries) == 0x1910, "UnkRec
 static_assert(__builtin_offsetof(UnkRecover_l0da978, entry_count) == 0x2270, "UnkRecover_l0da978 layout");
 
 // Entry kinds that do not interrupt the recovery.
-inline bool IsQuietKind(s32 kind) {
+static inline bool IsQuietKind(s32 kind) {
     switch (kind) {
     case 0:
     case 0x4:
@@ -117,6 +117,7 @@ inline bool IsQuietKind(s32 kind) {
 }
 
 void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
+    alignas(8) u32 layers;
     UnkPlayerMovementD_b0204* movement = reinterpret_cast<UnkPlayerMovementD_b0204*>(self);
     if (!self->active) {
         self->elapsed += dt;
@@ -128,27 +129,23 @@ void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
 
     if (self->field_0x3a8 || self->field_0x18d0) {
         if (self->progress == 0.0f) {
-            UnkTimelineComponent* timeline = self->owner->timeline;
-            if (self->field_0x3a8 && timeline) {
+            UnkTimelineComponent* timeline;
+            if (self->field_0x3a8 && (timeline = self->owner->timeline)) {
                 u64 id = self->anim->inner->id;
-                alignas(8) u32 mask = base::global::timeline::AllLayers().bits;
-                fn_7100a2cb7c(timeline, &id, &mask, false, -1.0f);
+                layers = base::global::timeline::AllLayers().bits;
+                fn_7100a2cb7c(timeline, &id, &layers, false, -1.0f);
             }
         }
 
         self->quiet_time += dt;
-        bool interrupted = false;
-        for (s32 i = 0; i != self->entry_count; i++) {
+        for (s32 i = 0; i != self->entry_count; ++i) {
             if (!IsQuietKind(self->entries[i].kind)) {
-                interrupted = true;
+                self->quiet_time = 0.0f;
+                if (UnkTimelineComponent* timeline = self->owner->timeline) {
+                    u32 mask = base::global::timeline::AllLayers().bits;
+                    fn_7100a2cb7c(timeline, &g_unk_710164cf18, &mask, false, -1.0f);
+                }
                 break;
-            }
-        }
-        if (interrupted) {
-            self->quiet_time = 0.0f;
-            if (UnkTimelineComponent* timeline = self->owner->timeline) {
-                u32 mask = base::global::timeline::AllLayers().bits;
-                fn_7100a2cb7c(timeline, &g_unk_710164cf18, &mask, false, -1.0f);
             }
         }
         self->entry_count = 0;
@@ -173,7 +170,7 @@ void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
             request.field_0x29 = true;
             request.field_0x2c = self->damage_timer;
             self->owner->life->vf_0x188(&request);
-            fn_710116a168(reinterpret_cast<char*>(self->owner->life), self->owner->field_0x30);
+            fn_710116a168(self->owner->life, self->owner->field_0x30);
         } else {
             self->damage_timer -= dt;
             if (self->damage_timer < 0.0f)

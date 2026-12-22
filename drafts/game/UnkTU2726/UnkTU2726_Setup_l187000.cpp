@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CActorComponent.h"
+#include "game/CCameraComponent.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkGameManager.h"
@@ -31,11 +32,9 @@ void fn_7100df6c6c(UnkGameManager* self);
 void fn_7100df5e50(UnkGameManager* self, const char* name);
 void fn_71011867ec(char* self, const CRntString* name);
 void fn_71010e21f0(void* camera);
-void fn_71010e51e4(UnkCamComp7_ovb5* self);
 void fn_7101187644(char* self);
 void fn_7101187c30();
 void fn_710118f948(char* p0, char* p1, u32 p2);
-void fn_71011eec50(UnkGuiDisplayObject* label, f32 scale);
 
 struct UnkTwoWords_l187000 {
     u64 a;

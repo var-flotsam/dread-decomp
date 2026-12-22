@@ -4,6 +4,7 @@
 // handle is replaced by a fresh one and the state becomes 2. When no entry is found the result is
 // the default value.
 #include "base/CountedRef.h"
+#include "game/UnkNavMeshHit.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -21,20 +22,11 @@ struct UnkEntry_7100473a08 {
 };
 static_assert(sizeof(UnkEntry_7100473a08) == 0x40, "UnkEntry_7100473a08 layout");
 
-// The result has a constructor, so it is returned in memory.
-struct UnkValue {
-    u32 x;
-    u32 y;
-    u32 z;
-    UnkValue();  // fn_7100287598
-    UnkValue(const UnkValue& other) : x(other.x), y(other.y), z(other.z) {}
-};
-
 struct UnkTable_473a08 {
     UnkEntry_7100473a08* entries;
     u32 count;
     u8 pad_0xc[0x1c];
-    UnkValue* values;
+    UnkNavMeshHit* values;
 };
 
 struct UnkSelf_7100473a08 {
@@ -42,7 +34,7 @@ struct UnkSelf_7100473a08 {
     UnkTable_473a08 table;
 };
 
-UnkValue fn_7100473a08(UnkSelf_7100473a08* self, void* owner) {
+UnkNavMeshHit fn_7100473a08(UnkSelf_7100473a08* self, void* owner) {
     for (u64 i = 0; i < self->table.count; ++i) {
         UnkEntry_7100473a08* entry = &self->table.entries[i];
         if (entry->state == 1) {
@@ -58,5 +50,5 @@ UnkValue fn_7100473a08(UnkSelf_7100473a08* self, void* owner) {
         if (entry_owner == owner)
             return self->table.values[i];
     }
-    return UnkValue();
+    return UnkNavMeshHit();
 }

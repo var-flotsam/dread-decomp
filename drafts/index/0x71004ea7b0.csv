@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004ea7b0,356,drafts/game/CDropterDiveAttack/CDropterDiveAttack_CheckReach_l4ea7b0.cpp,registers or order,60.7,35,lean-c,block layout of the return-true/false tails and scheduling of the facing selects
+0x71004ea7b0,356,drafts/game/CDropterDiveAttack/CDropterDiveAttack_CheckReach_l4ea7b0.cpp,registers or order,66.3,30,anyu1222i,30 insns: scheduling of the facing selects; side-point loads and sums; fmov/ldr/fadd order for reach+100; earl

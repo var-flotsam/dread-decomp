@@ -1,14 +1,13 @@
 // Unit 2510: applies a target to a container's entries by two masks, or ORs its flags in.
 // Names and layouts are placeholders.
+#include "game/UnkTU2178.h"
 #include "game/UnkTU2510.h"
 #include "types.h"
 
 struct UnkWeakTarget;
 struct UnkHandleList_c782d0;
 
-void fn_7100c782d0(void* self, UnkWeakTarget* target);
 void fn_7100c787ec(void* self, UnkWeakTarget* target);
-bool fn_7100c77e78(UnkHandleList_c782d0* self, UnkWeakTarget* target);
 
 struct UnkMaskEntry {
     u8 pad_0x0[8];

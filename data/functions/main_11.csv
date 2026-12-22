@@ -1385,7 +1385,7 @@ address,size,name,name_source,subsystem,status
 0x710115c2b0,4,fn_710115c2b0,unknown,game/components?,O
 0x710115c2b4,4440,fn_710115c2b4,unknown,game/components?,U
 0x710115d40c,4,fn_710115d40c,unknown,game/components?,O
-0x710115d410,1356,fn_710115d410,unknown,game/components?,U
+0x710115d410,1356,fn_710115d410,unknown,game/components?,O
 0x710115d95c,28,fn_710115d95c,unknown,game/components?,O
 0x710115d978,28,CEnemyLifeComponent::refl_GetDynamicClass,reflection,game/components,O
 0x710115d994,132,fn_710115d994,unknown,game/components?,O
@@ -2032,7 +2032,7 @@ address,size,name,name_source,subsystem,status
 0x7101186a80,764,fn_7101186a80,unknown,game?,U
 0x7101186d7c,608,fn_7101186d7c,unknown,unknown,O
 0x7101186fdc,36,fn_7101186fdc,unknown,unknown,O
-0x7101187000,1604,fn_7101187000,unknown,gui?,U
+0x7101187000,1604,fn_7101187000,unknown,gui?,O
 0x7101187644,1516,fn_7101187644,unknown,gui?,U
 0x7101187c30,508,fn_7101187c30,unknown,unknown,O
 0x7101187e2c,280,fn_7101187e2c,unknown,unknown,O
@@ -3941,7 +3941,7 @@ address,size,name,name_source,subsystem,status
 0x71011f9254,96,fn_71011f9254,unknown,gui?,O
 0x71011f92b4,96,fn_71011f92b4,unknown,gui?,O
 0x71011f9314,36,fn_71011f9314,unknown,gui?,O
-0x71011f9338,1088,fn_71011f9338,unknown,gui?,U
+0x71011f9338,1088,fn_71011f9338,unknown,gui?,O
 0x71011f9778,220,fn_71011f9778,unknown,gui?,O
 0x71011f9854,36,fn_71011f9854,unknown,gui?,O
 0x71011f9878,2328,fn_71011f9878,unknown,gui?,U

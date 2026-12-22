@@ -467,7 +467,6 @@ UnkMmBounds_b0199* fn_7100e98228(UnkMmBoundsList_b0199* self, const u32* key) {
 
 // ---- fn_7100e97f8c ----
 // Appends an id key and a default cell to the list; returns the cell.
-void fn_7100ea9dcc(void* sub);
 
 struct UnkMmCell_b0199 {
     u64 field_0x0;

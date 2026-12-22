@@ -5,6 +5,7 @@
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
+#include "game/CSpecialEnergyComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -21,9 +22,6 @@ struct UnkSpecialEnergyEvent_ovb0043 {
     f32 max;
     bool field_0x8;
 };
-
-void fn_7100a20438(DeferredSet<DeferredCallback<UnkSpecialEnergyEvent_ovb0043>>* s,
-                   const UnkSpecialEnergyEvent_ovb0043* event);
 
 struct UnkLifeComponent;
 

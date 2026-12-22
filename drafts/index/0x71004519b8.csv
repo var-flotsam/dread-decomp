@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004519b8,1712,drafts/game/CChozoCommanderAIComponent/fn_71004519b8.cpp,operations,0.2,425,lean-fam0a,stack frame 0x110 vs 0xe0 (x28 spill): ours shares stack slots between the shield and stage-change locals; opc
+0x71004519b8,1712,drafts/game/CChozoCommanderAIComponent/CChozoCommanderAIComponent_TakeHit_l4519b8.cpp,operations,98.8,5,anyu1222j,5 insns; placement only: char_class is loaded in both factor-table arms; original loads damage there and char_

@@ -28,10 +28,6 @@ using base::reflection::CType;
 struct UnkObjectSet;
 struct UnkSetObject;
 
-struct alignas(8) UnkSpawnFlags_le0014c {
-    u32 bits;
-};
-
 struct UnkTypedObject {
     const CType* type;
     void* object;

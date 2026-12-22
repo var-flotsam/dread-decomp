@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a68480,1012,drafts/game/CWaterTriggerChangeComponent/CWaterTriggerChangeComponent_Trigger_la68480.cpp,operations,1.2,250,lean-m,one extra insn: link base (self+0xb0) hoisted into x21 via member-function this; shifts regs/frame; draft is b
+0x7100a68480,1012,drafts/game/CWaterTriggerChangeComponent/CWaterTriggerChangeComponent_Trigger_la68480.cpp,operations,37.6,157,anyu1222i,one extra callee-saved register: frame str d8;[sp;#-0x40]! + stp x22;x21 against sub sp + str x21; ours 1020 B

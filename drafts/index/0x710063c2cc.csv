@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710063c2cc,932,drafts/game/UnkTU958/UnkTU958_AcquireTarget_l63c2cc.cpp,control flow,0.8,231,nodraft1220,early stop; control flow differs (early-return order; frame 0x90 vs 0xa0; stack slots)
+0x710063c2cc,932,drafts/game/AddWeakRefOnceAndSetCurrentIfOnlyEntry/AddWeakRefOnceAndSetCurrentIfOnlyEntry_AcquireTarget_l63c2cc.cpp,control flow,9.4,208,anyu1222i,ours shrink-wraps the early returns (original sets w0=0 and x19 in entry; one epilogue); opcodes 87% in order;

@@ -1,10 +1,10 @@
-// Unit 1176 of tools/tu_map.py (CCentralUnitComponent's neighbours): once a frame, sets the scene's alarm
-// colour: while an E.M.M.I. is alarmed, starts its alarm timeline (phase 1 when it hunts, else phase 2) and
-// pulses the colour's w with a sine, else leaves it white. Names and layouts are placeholders.
+// Unit 1176 (CCentralUnitComponent's neighbours): once a frame, sets the scene's alarm colour: while an
+// E.M.M.I. is alarmed, starts its alarm timeline and pulses the colour's w with a sine, else leaves it white.
+// Names and layouts are placeholders.
 #include <math.h>
 
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -82,16 +82,18 @@ struct UnkCentralUnit_l771ea4 {
     u8 pad_0x0[0x18];
     UnkEvacPart_b61* part;  // 0x18
     u8 pad_0x20[0x20];
-    UnkStateHolder_l771ea4* field_0x40;  // 0x40
+    UnkStateHolder_l771ea4* state_holder;  // 0x40
     u8 pad_0x48[0x690];
     UnkEmmyRef_l771ea4* emmy;  // 0x6d8
     u8 pad_0x6e0[0x1c8];
     u8 timer[0x150];  // 0x8a8
     bool enabled;     // 0x9f8
+
+    s32 State() const { return state_holder ? state_holder->state : 8; }
 };
 static_assert(__builtin_offsetof(UnkCentralUnit_l771ea4, enabled) == 0x9f8, "layout");
 
-inline f32 Clamp(f32 v, f32 lo, f32 hi) {
+static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
     if (v <= lo)
         return lo;
     if (v >= hi)
@@ -99,13 +101,13 @@ inline f32 Clamp(f32 v, f32 lo, f32 hi) {
     return v;
 }
 
-// Starts the timeline `id` with every flag set.
-inline void StartTimeline(UnkEvacTimeline_b61* timeline, const u64& id) {
-    base::reflection::UnkReflTypeIdArg mask;
-    mask.id = base::global::timeline::AllLayers().bits;
-    fn_7100a2cb7c(reinterpret_cast<UnkTimelineComponent*>(timeline), &id, &mask.id, false, -1.0f);
+// Starts the timeline `id` with every layer set.
+static inline void StartTimeline(UnkEvacTimeline_b61* timeline, const u64& id) {
+    const u32 mask = base::global::timeline::AllLayers().bits;
+    fn_7100a2cb7c(reinterpret_cast<UnkTimelineComponent*>(timeline), &id, &mask, false, -1.0f);
 }
 
+// CLEANUP(steering): barrier: keeps the default state 8 from being folded into the compare
 void fn_7100771ea4(UnkCentralUnit_l771ea4* self, f32 dt) {
     if (static_cast<UnkPauseState_l771ea4*>(g_unk_7101d47330)->paused)
         return;
@@ -138,6 +140,7 @@ void fn_7100771ea4(UnkCentralUnit_l771ea4* self, f32 dt) {
     bool phase_2 = true;
     if (static_cast<UnkEmmyClass_l771ea4*>(class_object)->alarm && tunable.enabled) {
         const bool& hunting = ai->hunting;
+        const bool& flag = ai->field_0x14c35;
         if (fn_710002fb70(self->timer)) {
             alarmed = true;
             if (hunting) {
@@ -146,21 +149,21 @@ void fn_7100771ea4(UnkCentralUnit_l771ea4* self, f32 dt) {
                 speed = tunable.hunt_speed;
             }
         } else if (self->emmy->actor->field_0x1b4) {
-            const bool& flag = ai->field_0x14c35;
-            alarmed = flag ? fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(ai)) : false;
+            alarmed = flag && fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(ai));
             if (hunting) {
                 phase_2 = false;
                 interval = tunable.hunt_interval;
                 speed = tunable.hunt_speed;
             }
         } else {
-            const UnkStateHolder_l771ea4* holder = self->field_0x40;
-            s32 state = holder ? holder->state : 8;
-            alarmed = (state == 5) | (state == 6);
+            s32 state = self->State();
+            // Keeps the compare after the two states' values join.
+            asm("" : "+r"(state));
+            alarmed = state == 5 || state == 6;
         }
     }
 
-    u32 frame = g_unk_7101d58e48;
+    const u32 frame = g_unk_7101d58e48;
     if (g_unk_71727153e0 == frame)
         return;
     g_unk_71727153e0 = frame;
@@ -168,13 +171,10 @@ void fn_7100771ea4(UnkCentralUnit_l771ea4* self, f32 dt) {
     if (alarmed) {
         if (g_unk_71727153dc == 0.0f) {
             if (UnkEvacTimeline_b61* timeline = fn_71003c6c3c(self->part)) {
-                if (phase_2) {
-                    u64 id = StringCrc64("emmy_alarm_phase_2", 18);
-                    StartTimeline(timeline, id);
-                } else {
-                    u64 id = StringCrc64("emmy_alarm_phase_1", 18);
-                    StartTimeline(timeline, id);
-                }
+                if (phase_2)
+                    StartTimeline(timeline, StringCrc64("emmy_alarm_phase_2", 18));
+                else
+                    StartTimeline(timeline, StringCrc64("emmy_alarm_phase_1", 18));
             }
         }
         base::math::Assign(color, alarm_color);

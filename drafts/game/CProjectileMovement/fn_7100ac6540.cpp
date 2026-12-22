@@ -3,6 +3,7 @@
 // manager when the projectile moves, and sets every group of the owner's audio component to `level`.
 // Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
+#include "game/CAudioComponent.h"
 #include "game/UnkTU0.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -10,7 +11,6 @@
 #include "types.h"
 
 struct UnkAudioComponent_ovb0015;
-void fn_710071f634(UnkAudioComponent_ovb0015* self, const u32* groups, s32 level, f32 time);
 
 struct UnkProjectileOwner_lac6540 {
     u8 pad_0x0[0x44];

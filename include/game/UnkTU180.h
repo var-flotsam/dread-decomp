@@ -9,7 +9,8 @@ struct UnkGfxProgram;
 
 struct UnkUniformTables;  // a program state's uniform tables, one per stage
 void fn_710015e1f0(UnkUniformTables* state, u32 stage, u64 location, u32 count, const f32* values);
-void fn_710015e020(void* state, u32 stage, u64 location, bool value);
+void fn_710015e020(UnkUniformTables* state, u32 stage, u64 location, bool value);
+void fn_710015e110(UnkUniformTables* state, u32 stage, u64 location, u32 count, const s32* values);
 extern u32 g_unk_716e2a1438;  // Live records of the first table.
 extern u32 g_unk_716e2a3440;  // Live programs.
 extern UnkGfxProgram* g_unk_716e2a3448;  // The bound program.

@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/CNavMeshItemComponent.h"
 #include "game/CNavMeshItemStage.h"
 #include "types.h"
 
@@ -22,8 +23,6 @@ struct UnkStageDesc_A4_b75 {
     u8 pad_0x0[0x30];
     u64 id;
 };
-
-ReflectedObject* fn_71009c0e24(void* owner, u64 id);
 
 template <const base::reflection::CClass* (*GetClass)()>
 static inline UnkReflValue InvokeStage(char* obj, UnkReflValue* const* values) {

@@ -67,7 +67,6 @@ struct UnkSelf_71004cb554 {
 
 struct UnkTunable;
 
-UnkEntry_71004cb554* fn_71004ba10c(UnkPool_4cb554* pool, u32 index, u32 flag);
 void fn_71004d1fe8(UnkActor_71004cb554* actor);
 
 void CCooldownXBossWindTunnelAttack_ResetAndPickEntryIndex(UnkSelf_71004cb554* self) {

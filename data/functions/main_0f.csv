@@ -309,7 +309,7 @@ address,size,name,name_source,subsystem,status
 0x7100f11ce8,216,fn_7100f11ce8,unknown,game/ai?,O
 0x7100f11dc0,136,fn_7100f11dc0,unknown,game/ai?,O
 0x7100f11e48,788,fn_7100f11e48,unknown,game/ai?,O
-0x7100f1215c,936,fn_7100f1215c,unknown,game/ai?,U
+0x7100f1215c,936,fn_7100f1215c,unknown,game/ai?,O
 0x7100f12504,1280,fn_7100f12504,unknown,unknown,U
 0x7100f12a04,4,fn_7100f12a04,unknown,game/ai?,O
 0x7100f12a08,272,fn_7100f12a08,unknown,unknown,O
@@ -385,7 +385,7 @@ address,size,name,name_source,subsystem,status
 0x7100f149a0,480,fn_7100f149a0,unknown,engine/reflection?,O
 0x7100f14b80,12,fn_7100f14b80,unknown,unknown,O
 0x7100f14b90,260,fn_7100f14b90,unknown,game?,U
-0x7100f14ca0,268,fn_7100f14ca0,unknown,game?,U
+0x7100f14ca0,268,fn_7100f14ca0,unknown,game?,O
 0x7100f14db0,208,fn_7100f14db0,unknown,game?,O
 0x7100f14e80,252,fn_7100f14e80,unknown,unknown,O
 0x7100f14f80,212,fn_7100f14f80,unknown,unknown,O
@@ -5028,7 +5028,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc4b34,8408,fn_7100fc4b34,unknown,unknown,O
 0x7100fc6c0c,8,fn_7100fc6c0c,unknown,unknown,O
 0x7100fc6c14,292,fn_7100fc6c14,unknown,unknown,M
-0x7100fc6d38,212,fn_7100fc6d38,unknown,unknown,U
+0x7100fc6d38,212,fn_7100fc6d38,unknown,unknown,O
 0x7100fc6e0c,4,fn_7100fc6e0c,unknown,unknown,O
 0x7100fc6e10,4,fn_7100fc6e10,unknown,unknown,O
 0x7100fc6e14,4,fn_7100fc6e14,unknown,unknown,O
@@ -5284,7 +5284,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd8a60,1336,fn_7100fd8a60,unknown,audio?,O
 0x7100fd8f98,320,fn_7100fd8f98,unknown,audio?,O
 0x7100fd90d8,1260,fn_7100fd90d8,unknown,audio?,O
-0x7100fd95c4,1244,fn_7100fd95c4,unknown,audio?,U
+0x7100fd95c4,1244,fn_7100fd95c4,unknown,audio?,O
 0x7100fd9aa0,344,fn_7100fd9aa0,unknown,audio?,O
 0x7100fd9bf8,8,fn_7100fd9bf8,unknown,audio?,O
 0x7100fd9c00,384,fn_7100fd9c00,unknown,audio?,O
@@ -5308,8 +5308,8 @@ address,size,name,name_source,subsystem,status
 0x7100fdc3c4,164,fn_7100fdc3c4,unknown,audio?,O
 0x7100fdc468,152,fn_7100fdc468,unknown,audio?,O
 0x7100fdc500,152,fn_7100fdc500,unknown,audio?,O
-0x7100fdc598,584,fn_7100fdc598,unknown,audio?,U
-0x7100fdc7e0,584,fn_7100fdc7e0,unknown,audio?,U
+0x7100fdc598,584,fn_7100fdc598,unknown,audio?,O
+0x7100fdc7e0,584,fn_7100fdc7e0,unknown,audio?,O
 0x7100fdca28,96,fn_7100fdca28,unknown,audio?,O
 0x7100fdca88,704,fn_7100fdca88,unknown,audio?,O
 0x7100fdcd48,484,fn_7100fdcd48,unknown,audio?,O

@@ -272,8 +272,6 @@ void fn_71001a76cc(UnkMaterial* self) {
 
 // ---- fn_71001a7f50: setting a value block list's uniforms ----
 
-// The integer counterpart of fn_710015e1f0.
-void fn_710015e110(void* state, u32 stage, u64 location, u32 count, const s32* values);
 // The program's uniform state (null when it has none).
 
 // A value block as a uniform: its type ('f' or 'i'), its count, its location in each of the three
@@ -302,7 +300,7 @@ static inline void SetFloats(void* state, u32 stage, const UnkMatUniform_ovb0098
 }
 
 static inline void SetInts(void* state, u32 stage, const UnkMatUniform_ovb0098* u) {
-    fn_710015e110(state, stage, u->location[stage], u->count, static_cast<const s32*>(u->values));
+    fn_710015e110(static_cast<UnkUniformTables*>(state), stage, u->location[stage], u->count, static_cast<const s32*>(u->values));
 }
 
 // Sets every block of the list as a uniform of each stage that has it, on the material's program.

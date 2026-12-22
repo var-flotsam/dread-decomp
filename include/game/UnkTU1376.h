@@ -53,3 +53,4 @@ extern void* g_unk_7101a7ebb8[];
 bool fn_71008d0db4(UnkDoorLife_l8d0250* self);
 extern UnkProperty g_unk_71727311d8;
 void fn_71008d0740(UnkDoorLife_b44a2* self, bool add, base::global::CStrId* key);
+bool fn_71008d4e14(UnkDoorLife_b44a2* self);

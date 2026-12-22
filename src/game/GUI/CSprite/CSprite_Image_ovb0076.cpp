@@ -1,8 +1,9 @@
 // GUI::CSprite's unit (tools/tu_map.py): the sprite's mode by name (the two names of
 // g_unk_7101cb6858), its constructor and reset (both use a guarded all-bits mask), setting its image by
-// a "sheet/image" id (and the reflected setter that does it), showing an image of a sheet or none, and
-// sizing the sprite to its image. Names and layouts are placeholders.
+// a "sheet/image" id (and the reflected setter that does it), showing an image of a sheet or none,
+// refreshing the sprite for the current frame, and sizing it to its image. Names and layouts are placeholders.
 #include "../../../../src/game_aca57c/UnkBufferString.h"
+#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/math/CVector.h"
@@ -16,6 +17,7 @@
 #include "game/UnkGuiSprite.h"
 #include "game/UnkSetStatus.h"
 #include "game/UnkTU1722.h"
+#include "game/UnkTU223.h"
 #include "game/UnkTU254.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
@@ -28,26 +30,65 @@ using base::global::CStrId;
 
 struct UnkMinimapView;
 
-// A string id's data as the name compare sees it: the text's key at +0x30 and a use count at +0x44
-// (a union member: the original reloads the id after the increment).
+// A string id's data as the name compare sees it: the text's key at +0x30 and a use count at +0x44.
 struct UnkStrIdText_ovb0076 {
     u8 pad_0x0[0x30];
     s64 key;
     u8 pad_0x38[0xc];
-    union {
-        s32 field_0x44;
-    };
+    s32 field_0x44;
+};
+
+struct UnkSpriteLayer_ovb0076 {
+    u8 pad_0x0[0x181];
+    bool visible;
+};
+
+struct UnkSpriteView_ovb0076 {
+    u8 pad_0x0[0x78];
+    UnkSpriteLayer_ovb0076* layer;
+    u8 pad_0x80[0x8];
+    u32 field_0x88;
+
+    void SetMode(u32 mode) { fn_71001c3770(reinterpret_cast<UnkMinimapView*>(this), mode); }
+    void SetVisible(bool visible) {
+        UnkSpriteLayer_ovb0076* target = layer;
+        target->visible = visible;
+        fn_710019c284(reinterpret_cast<UnkBlendLayer_710019c284*>(target));
+    }
 };
 
 struct UnkSpriteRenderObj_ovb0076 {
     u32 flags;  // bits 12..15: the frame it was made in
     u8 pad_0x4[0x174];
-    UnkMinimapView* view;  // 0x178
+    UnkSpriteView_ovb0076* view;  // 0x178
+
+    void SetValue(u32 value) { view->field_0x88 = value; }
+};
+
+// Where an image comes from: its sheet's file.
+struct UnkSpriteSheetInfo_ovb0076 {
+    u8 pad_0x0[0x8];
+    CStrId path;
 };
 
 // An image the sprite shows: its name id first.
 struct UnkSpriteImage_ovb0076 {
     CStrId name;
+    u8 pad_0x8[0x10];
+    UnkSpriteSheetInfo_ovb0076* sheet;  // 0x18
+};
+static_assert(__builtin_offsetof(UnkSpriteImage_ovb0076, sheet) == 0x18, "UnkSpriteImage_ovb0076 layout");
+
+struct UnkRecordList215;
+
+struct UnkSpriteRecordInner_ovb0076 {
+    u8 pad_0x0[0x80];
+    UnkRecordList215* list;
+};
+
+struct UnkSpriteRecord_ovb0076 {
+    u8 pad_0x0[0x128];
+    UnkSpriteRecordInner_ovb0076* inner;
 };
 
 struct UnkSprite_ovb0076 {
@@ -58,7 +99,9 @@ struct UnkSprite_ovb0076 {
     bool dirty;  // 0x184
     u8 pad_0x185[0xb];
     UnkSpriteRenderObj_ovb0076* render;  // 0x190
-    u8 pad_0x198[0x20];
+    UnkSpriteRecord_ovb0076* record;     // 0x198
+    u32 record_id;                       // 0x1a0
+    u8 pad_0x1a4[0x14];
     u32 mode;         // 0x1b8
     u32 field_0x1bc;
     u8 pad_0x1c0[0x8];
@@ -66,7 +109,10 @@ struct UnkSprite_ovb0076 {
     CStrId name;   // 0x1d0
     UnkSpriteImage_ovb0076* image;  // 0x1d8
     u32 field_0x1e0;
-    u32 field_0x1e4;
+    bool field_0x1e4;
+    bool field_0x1e5;
+    bool field_0x1e6;
+    bool visible;  // 0x1e7
     bool field_0x1e8;
 };
 static_assert(__builtin_offsetof(UnkSprite_ovb0076, field_0x1e8) == 0x1e8, "UnkSprite_ovb0076 layout");
@@ -103,7 +149,7 @@ void fn_71011f8800(UnkSprite_ovb0076* self, const CStrId& id) {
     if (self->mode != mode) {
         self->mode = mode;
         if (self->render)
-            fn_71001c3770(self->render->view, mode);
+            self->render->view->SetMode(mode);
     }
 }
 
@@ -116,7 +162,10 @@ void fn_71011f8af4(UnkSprite_ovb0076* self) {
     fn_71011cd4b4(self);
     self->mode = 0;
     self->field_0x1bc = 0;
-    self->field_0x1e4 = 0;
+    self->field_0x1e4 = false;
+    self->field_0x1e5 = false;
+    self->field_0x1e6 = false;
+    self->visible = false;
     self->field_0x1e8 = true;
     fn_71011d0088(reinterpret_cast<UnkGuiDisplayObject*>(self), true);
     self->field_0x1e0 |= AllBits_ovb0076();
@@ -144,7 +193,6 @@ struct UnkSpriteText_l1f8bdc : UnkBufferString<0x100, g_inline_string_256_alloca
 };
 
 // Whether an id's text is another than `name`, counting the use.
-// CLEANUP(steering): union: the id text's use count (UnkStrIdText_ovb0076) is a union member, so the id is reloaded after the increment
 static inline bool TextDiffers_l1f8bdc(const CRntString& name, const CStrId& id) {
     return Text_ovb0076(id)->key != name.key;
 }
@@ -156,7 +204,6 @@ static inline void UseSheet_l1f8bdc(UnkGuiRoot* root, CRntString name) {
 
 // Sets the image from an id of the form "sheet/image" (no slash: both are the whole text): lets the
 // image it has go when either part changed, then looks the new one up. "WhiteSquare" is in no sheet.
-// CLEANUP(steering): union: the id text's use count (UnkStrIdText_ovb0076) is a union member, so the id is reloaded after the increment
 void fn_71011f8bdc(UnkGuiDisplayObject* self, CStrId id) {
     UnkSprite_ovb0076* sprite = reinterpret_cast<UnkSprite_ovb0076*>(self);
     if (id.data == &g_string_pool->empty)
@@ -214,6 +261,79 @@ void fn_71011f918c(UnkSprite_ovb0076* self) {
         self->render = nullptr;
     }
     fn_71011f8f80(self, nullptr, base::global::CStrId::Empty());
+}
+
+struct UnkLabelViewport;
+extern "C" size_t strlen(const char*);
+u32 fn_710019675c(UnkRecordList215* self);
+
+typedef UnkBufferString<0x100, g_inline_string_256_allocator_vtable> UnkPathText_l1f9338;
+
+// The text with its ASCII capitals made lowercase.
+static inline UnkPathText_l1f9338 LowerCased_l1f9338(const char* text) {
+    char lower[0x100];
+    lower[0] = 0;
+    u32 length = strlen(text);
+    if (length) {
+        for (u32 i = 0; i < length; ++i) {
+            char c = text[i];
+            lower[i] = static_cast<u8>(c - 'A') < 26 ? c + 0x20 : c;
+        }
+        lower[length] = 0;
+    }
+    return UnkPathText_l1f9338(lower);
+}
+
+// A file-path id built from a string, released with the temporary.
+struct UnkBuiltPathId_l1f9338 : base::global::FilePathStrIdBase {
+    explicit UnkBuiltPathId_l1f9338(const CRntString& str) { fn_710001a270(this, str, true); }
+    ~UnkBuiltPathId_l1f9338() {
+        static_cast<base::global::CFilePathStrId*>(static_cast<base::global::FilePathStrIdBase*>(this))
+            ->~CFilePathStrId();
+    }
+};
+
+// Asks the GUI root for the render object of an image file in a frame.
+inline void RequestRender_l1f9338(UnkGuiRoot* root, const UnkBuiltPathId_l1f9338& path,
+                                  UnkSpriteRenderObj_ovb0076** out, s32 frame) {
+    fn_71011baa38(root, reinterpret_cast<char*>(const_cast<UnkBuiltPathId_l1f9338*>(&path)),
+                  reinterpret_cast<UnkLabelViewport**>(out), frame);
+}
+
+// Refreshes the sprite for the current frame: hands its old render object back, gets a new one for its
+// image (looked up by name if there is none yet) and applies the sprite's settings to it.
+void fn_71011f9338(UnkSprite_ovb0076* self) {
+    if (UnkSpriteRenderObj_ovb0076* render = self->render) {
+        fn_71011bab80(g_unk_717271e8f8, render, (render->flags >> 12) & 0xf);
+        self->render = nullptr;
+    }
+    if (!self->image) {
+        if (self->name.data == &g_string_pool->empty)
+            return;
+        fn_71011f8bdc(reinterpret_cast<UnkGuiDisplayObject*>(self), self->name);
+    }
+    s32 frame = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self))->frame;
+    if (frame == 0x7fffffff)
+        return;
+    if (!self->record) {
+        const char* chars = Text_ovb0076(self->image->sheet->path)->data;
+        const char* text = chars ? chars : g_empty_text;
+        RequestRender_l1f9338(g_unk_717271e8f8, UnkBuiltPathId_l1f9338(*LowerCased_l1f9338(text).Str()),
+                              &self->render, frame);
+    } else if (self->record_id == 0xffffffff) {
+        self->record_id = fn_710019675c(self->record->inner->list);
+    }
+    if (self->render) {
+        u32 mode = self->mode;
+        self->render->view->SetMode(mode);
+        self->render->view->SetVisible(self->visible);
+        self->render->SetValue(self->field_0x1bc);
+        self->field_0x1e0 |= AllBits_ovb0076();
+        self->field_0x144 = -1;
+    } else if (self->record && self->record_id != 0xffffffff) {
+        self->field_0x1e0 |= AllBits_ovb0076();
+        self->field_0x144 = -1;
+    }
 }
 
 // The image's size in a frame, and the sprite's size setter (as src/game/GUI/CLabel.cpp and

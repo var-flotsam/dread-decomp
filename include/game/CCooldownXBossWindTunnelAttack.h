@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkCooldownActorState_l4d43dc;
+struct UnkCooldownActor_l4d43dc;
 struct UnkWindTunnelEnd_ovb0265;
 
 extern void* g_unk_7101a3eae0[];
@@ -15,3 +17,4 @@ extern const base::global::CStrId g_unk_71726d8108 __attribute__((visibility("hi
 
 struct UnkWindTunnelEnd_ovb0265;
 void fn_71004cbaa8(UnkWindTunnelEnd_ovb0265* self);
+UnkCooldownActorState_l4d43dc* fn_71004cc860(UnkCooldownActor_l4d43dc* actor);

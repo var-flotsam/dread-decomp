@@ -5,4 +5,8 @@
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
 #include "types.h"
+
+struct UnkInfesterAI_b57a3;
+
 extern base::reflection::CType g_unk_71726ec448 __attribute__((visibility("hidden")));
+void fn_71005cb6b4(UnkInfesterAI_b57a3* self, bool on);
