@@ -93,7 +93,7 @@ address,size,name,name_source,subsystem,status
 0x7100304140,128,fn_7100304140,unknown,game?,O
 0x71003041c0,2580,fn_71003041c0,unknown,game?,U
 0x7100304bd4,176,fn_7100304bd4,unknown,game?,O
-0x7100304c84,1028,fn_7100304c84,unknown,game?,U
+0x7100304c84,1028,fn_7100304c84,unknown,game?,O
 0x7100305088,536,fn_7100305088,unknown,game?,O
 0x71003052a0,292,CAbilityEnergyWave_EndAndNotifyScript,inferred,game?,O
 0x71003053c4,252,fn_71003053c4,unknown,game?,O

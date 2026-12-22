@@ -141,7 +141,7 @@ address,size,name,name_source,subsystem,status
 0x71001076cc,240,base::snd::CSoundSystem::refl_GetClass,reflection,engine/base,O
 0x71001077bc,4,base::snd::CSoundSystem::refl_AddFields,reflection,engine/base,O
 0x71001077c0,332,base::snd::CSoundSystem::refl_InitClass,reflection,engine/base,O
-0x710010790c,176,fn_710010790c,unknown,engine/base?,U
+0x710010790c,176,fn_710010790c,unknown,engine/base?,O
 0x71001079bc,20,fn_71001079bc,unknown,engine/base?,O
 0x71001079d0,52,fn_71001079d0,unknown,engine/base?,O
 0x7100107a04,368,fn_7100107a04,unknown,engine/base?,O
@@ -3951,7 +3951,7 @@ address,size,name,name_source,subsystem,status
 0x71001c9550,456,fn_71001c9550,unknown,unknown,M
 0x71001c9718,5108,fn_71001c9718,unknown,engine/reflection?,M
 0x71001cab0c,768,fn_71001cab0c,unknown,engine/reflection?,O
-0x71001cae0c,404,fn_71001cae0c,unknown,media?,U
+0x71001cae0c,404,fn_71001cae0c,unknown,media?,O
 0x71001cafa0,1136,fn_71001cafa0,unknown,unknown,M
 0x71001cb410,268,fn_71001cb410,unknown,unknown,O
 0x71001cb51c,108,fn_71001cb51c,unknown,unknown,M
