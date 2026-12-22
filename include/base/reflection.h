@@ -88,7 +88,8 @@ extern char g_unk_7172767279;
 extern char g_unk_71727673b8;
 extern char g_unk_71727673b9;
 extern char g_unk_7172767530;
-void fn_710025bda0(void* self);
+struct UnkLinkSets_l25bda0;
+void fn_710025bda0(UnkLinkSets_l25bda0* self);
 UnkReflType* fn_710025d654();  // base::reflection::refl_GetType<gameeditor::CGameModelIndex>.
 UnkReflType* fn_7100adc2b4();
 UnkReflType* fn_7100adc390();
@@ -167,6 +168,6 @@ void* fn_7100d8dff0(void* manager);
 void fn_7100204460(UnkRectEntries_ovb0061* self, const UnkRectEntry_ovb0061* value);
 void fn_710009abf8(void* attrs);
 void fn_710025b068(char* self);
-void fn_710025b7f4(char* self, char* other);
+char* fn_710025b7f4(char* self, char* other);
 void fn_7100fa64bc(void* self);
 bool fn_7100ad0294(UnkRecord_b257g* self, bool a, u32 b, UnkChild_b257g* child);

@@ -66,7 +66,7 @@ struct UnkCaterzillaLinks_ovb0054;
 void fn_7100e02498(UnkGameManager* manager, void* actor);
 
 u64 fn_71011a3574(UnkScenarioLayer_l1a3574* layers, u32 index, UnkScenarioKey_l1a3574* const* key) {
-    fn_710025bda0(layers[index].field_0x20);
+    fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(layers[index].field_0x20));
     if (layers[index].modulus == 0)
         return 1;
     UnkScenarioKey_l1a3574* k = *key;
