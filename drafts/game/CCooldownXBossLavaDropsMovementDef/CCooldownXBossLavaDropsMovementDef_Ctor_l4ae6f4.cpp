@@ -1,70 +1,48 @@
-// CCooldownXBossLavaDropsMovementDef: constructor. Runs the attack-def base constructor, sets the
-// vtable, the float tuning values and two empty arrays. Names and layouts are placeholders.
+// CCooldownXBossLavaDropsMovementDef's unit (741): the constructor. The attack-def base, the vtable, ten float
+// tuning values, a polymorphic list at +0x128 and an array at +0x168. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CCharClassCooldownXBossAttack.h"
 #include "game/CCooldownXBossLavaDropsMovementDef.h"
 #include "types.h"
 
-extern void* g_unk_7101a3e0b8[];
+#include <new>
+
+extern char g_unk_7101a3e0b8[];
 
 struct UnkLavaDropsList {
-    void** vtable;
-    u8 pad_0x8[0x18];
-    void* field_0x20;
-    void* field_0x28;
-    u32 field_0x30;
-    bool field_0x34;
-    u32 field_0x38;
+    void** vtable = g_unk_7101a3e090 + 2;
+    u8 pad_0x8[0x10];
+    base::global::CRntVector<void*> field_0x18{15};
 };
 
-struct UnkCooldownXBossLavaDropsMovementDef {
+struct UnkLavaDropsBase_l4ae6f4 {
     void** vtable;
     u8 pad_0x8[0xf8];
-    f32 field_0x100;
-    f32 field_0x104;
-    f32 field_0x108;
-    f32 field_0x10c;
-    f32 field_0x110;
-    f32 field_0x114;
-    f32 field_0x118;
-    f32 field_0x11c;
-    f32 field_0x120;
-    f32 field_0x124;
-    UnkLavaDropsList list;
-    base::IAllocator* field_0x160;
-    void* field_0x168;
-    void* field_0x170;
-    u32 field_0x178;
-    bool field_0x17c;
-    u32 field_0x180;
-    base::IAllocator* field_0x188;
+
+    UnkLavaDropsBase_l4ae6f4() { fn_71004a09b4(reinterpret_cast<UnkCooldownXBossAttackDef*>(this)); }
 };
 
-void fn_71004ae6f4(UnkCooldownXBossLavaDropsMovementDef* self) {
-    fn_71004a09b4(reinterpret_cast<UnkCooldownXBossAttackDef*>(self));
-    self->field_0x100 = 0.3f;
-    self->field_0x104 = 0.3f;
-    self->field_0x108 = 0.1f;
-    self->field_0x10c = 1.5f;
-    self->field_0x110 = 0.2f;
-    self->field_0x114 = 100.0f;
-    self->field_0x118 = 5.0f;
-    self->field_0x11c = 200.0f;
-    self->vtable = g_unk_7101a3e0b8 + 2;
-    self->field_0x120 = 500.0f;
-    self->field_0x124 = 700.0f;
-    UnkLavaDropsList* list = &self->list;
-    list->vtable = g_unk_7101a3e090 + 2;
-    list->field_0x20 = nullptr;
-    list->field_0x28 = nullptr;
-    list->field_0x30 = 10;
-    list->field_0x34 = true;
-    list->field_0x38 = 0xf;
-    self->field_0x160 = GetDefaultAllocator();
-    self->field_0x168 = nullptr;
-    self->field_0x170 = nullptr;
-    self->field_0x178 = 10;
-    self->field_0x17c = true;
-    self->field_0x180 = 0xf;
-    self->field_0x188 = GetDefaultAllocator();
-}
+namespace {
+
+struct UnkLavaDrops_l4ae6f4 : UnkLavaDropsBase_l4ae6f4 {
+    f32 field_0x100 = 0.3f;
+    f32 field_0x104 = 0.3f;
+    f32 field_0x108 = 0.1f;
+    f32 field_0x10c = 1.5f;
+    f32 field_0x110 = 0.2f;
+    f32 field_0x114 = 100.0f;
+    f32 field_0x118 = 5.0f;
+    f32 field_0x11c = 200.0f;
+    f32 field_0x120 = 500.0f;
+    f32 field_0x124 = 700.0f;
+    UnkLavaDropsList field_0x128;
+    base::global::CRntVector<void*> field_0x168{15};
+
+    UnkLavaDrops_l4ae6f4() {
+        vtable = reinterpret_cast<void**>(g_unk_7101a3e0b8 + 0x10);
+    }
+};
+
+}  // namespace
+
+void fn_71004ae6f4(void* object) { new (object) UnkLavaDrops_l4ae6f4; }

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003308b0,776,drafts/game/CAbilityShinespark/fn_71003308b0.cpp,operations,71.6,55,lean-r2kh,float local and request mode swap stack slots (0x1c/0x18); register swaps in the bag lookup; later lines unsee
+0x71003308b0,776,drafts/game/CAbilityShinespark/CAbilityShinespark_LaunchAnimation_l3308b0.cpp,registers or order,92.3,15,anyu1222e,only x10/x11 swapped in the record search (key in x10; iterator in x11 in the original); all instructions and

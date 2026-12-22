@@ -14,6 +14,7 @@
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CLifeComponent.h"
+#include "game/GetHighestCentralUnitValueAndId.h"
 #include "game/UnkActor.h"
 #include "game/UnkContactPointA5_b61.h"
 #include "game/UnkGameManager.h"
@@ -333,7 +334,6 @@ void fn_7100897f48(UnkHidrogigaActivatorA5_b61* self) {
 // created 4-byte singleton) and starts a blend; reports 7.
 struct UnkDoorRegistry_b61;
 struct UnkDoorLifeA5_b61;
-void fn_7100ddb6f8(UnkDoorRegistry_b61* self, UnkDoorLifeA5_b61* door);
 s32 fn_71008e22c8(UnkDoorLifeA5_b61* self);
 
 struct UnkDoorLifeA5_b61 {

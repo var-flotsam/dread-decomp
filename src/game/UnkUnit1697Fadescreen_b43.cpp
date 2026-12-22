@@ -14,9 +14,9 @@ struct UnkFadeComposition_b43a3 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();  // builds the root
-    UnkGuiDisplayObject* root;  // 0x8
+    UnkGuiDisplayObjectContainer* root;  // 0x8
 
-    UnkGuiDisplayObject* Root() {
+    UnkGuiDisplayObjectContainer* Root() {
         if (!root)
             vf_0x10();
         return root;

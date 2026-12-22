@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008f97c0,740,drafts/game/CSpotLightComponent/CSpotLightComponent_SetTexture_l8f97c0.cpp,operations,85.9,25,lean-i,loads of +0x58 (light) and +0x60 (texture) merge into one ldp in ours; the original keeps two ldr. Rest matche
+0x71008f97c0,740,drafts/game/CSpotLightComponent/CSpotLightComponent_SetTexture_l8f97c0.cpp,operations,85.9,25,anyu1222e,plain text; matches only with -g

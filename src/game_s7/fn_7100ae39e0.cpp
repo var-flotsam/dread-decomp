@@ -19,7 +19,6 @@ struct UnkStatics_7100ae39e0 {
 };
 extern UnkStatics_7100ae39e0 g_unk_717275b550 __attribute__((visibility("hidden")));
 extern UnkPropertyEx<> g_unk_7172758b70;
-extern UnkPropertyEx<> g_unk_7172758bf0;
 extern UnkPropertyEx<> g_unk_7172758c70;
 extern UnkPropertyEx<0x160> g_unk_7172758e30;
 extern UnkPropertyEx<> g_unk_7172758fb8;

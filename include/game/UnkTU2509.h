@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkTU2509: functions of this translation unit that other files call (tools/tu_map.py unit 2509,
+// UnkTU2509: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2509,
 // 0x7100d5134c-0x7100d5761c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
@@ -19,3 +19,4 @@ UnkShapeHit_A5_b68 fn_7100d572f8(UnkShapeTester_A5_b68* tester, void* shape, con
 // (src/game_s7/fn_7100d541c0.cpp).
 UnkColliderResult fn_7100d541c0(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5,
                                 void* x6, bool flag);
+extern char g_unk_7101aa8870[];

@@ -13,7 +13,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71001877c8(UnkParticleEmitter* self, const base::math::Vector3& view) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     base::math::Vector3 side(0.0f, 0.0f, 0.0f);
@@ -41,11 +40,17 @@ void fn_71001877c8(UnkParticleEmitter* self, const base::math::Vector3& view) {
         u32 particle = indices[i];
         UnkParticleQuad& q = quads[i];
 
+        const CVector3D& p = self->position.values[particle];
         const CVector3D& a = self->sizeA.Get(particle);
         const CVector3D& b = self->sizeB.Get(particle);
-        f32 height = addY * (a.y + b.y) + mulY * (a.y * b.y);
-        f32 width = addX * (a.x + b.x) + mulX * (a.x * b.x);
-        const CVector3D& p = self->position.values[particle];
+        f32 sumX = a.x + b.x;
+        f32 sumY = a.y + b.y;
+        f32 sumPartX = addX * sumX;
+        f32 sumPartY = addY * sumY;
+        f32 productPartX = mulX * (a.x * b.x);
+        f32 productPartY = mulY * (a.y * b.y);
+        f32 width = sumPartX + productPartX;
+        f32 height = sumPartY + productPartY;
         // The particle's own rotation gives its billboard axes.
         fn_710016fa84(reinterpret_cast<UnkOwner_710016fa84*>(self), reinterpret_cast<const CVector3D*>(&dir),
                       &self->rotation.Get(particle), reinterpret_cast<CVector3D*>(&side),
@@ -76,7 +81,7 @@ void fn_71001877c8(UnkParticleEmitter* self, const base::math::Vector3& view) {
         f32 sinNegHalf = s * -0.5f;
         f32 cosHalf = c * 0.5f;
         f32 cosNegHalf = c * -0.5f;
-        q.v[0].u = self->uvScale.value.x * (cosHalf - sinHalf - self->uvPivot.value.x) + 0.5f;
+        q.v[0].u = (cosHalf - sinHalf - self->uvPivot.value.x) * self->uvScale.value.x + 0.5f;
         q.v[0].v = (sinNegHalf + cosNegHalf - self->uvPivot.value.y) * self->uvScale.value.y + 0.5f;
         q.v[1].u = (cosNegHalf - sinHalf - self->uvPivot.value.x) * self->uvScale.value.x + 0.5f;
         q.v[1].v = (sinHalf + cosNegHalf - self->uvPivot.value.y) * self->uvScale.value.y + 0.5f;

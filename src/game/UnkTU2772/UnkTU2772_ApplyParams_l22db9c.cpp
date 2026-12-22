@@ -1,5 +1,6 @@
 // nn::atk unit: pushes a player's per-channel volumes, send settings and channel mask to its voice,
 // raising the dirty flags for whatever changed. Names and layouts are placeholders.
+#include "game/UnkTU2772.h"
 #include "types.h"
 
 // A sized array whose missing entries read as zero.
@@ -29,7 +30,6 @@ struct UnkAtkSendState_l22db9c;
 bool fn_710120f368(UnkAtkVoice_l22db9c* voice);
 f32 fn_710120f340(UnkAtkVoice_l22db9c* voice, s32 channel);
 void fn_710120f378(UnkAtkVoice_l22db9c* voice, s32 channel, f32 value);
-bool fn_710120f414(UnkAtkVoice_l22db9c* voice);
 UnkAtkSendState_l22db9c* fn_710120f39c(UnkAtkVoice_l22db9c* voice);
 bool fn_710120f478(UnkAtkVoice_l22db9c* voice);
 UnkAtkMask_l22db9c* fn_710120f424(UnkAtkVoice_l22db9c* voice);

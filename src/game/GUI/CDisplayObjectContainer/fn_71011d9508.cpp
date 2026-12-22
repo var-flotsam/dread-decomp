@@ -110,7 +110,7 @@ UnkGuiDisplayObject* fn_71011d9508(UnkGuiDisplayObject* self, const char* const*
 
 // The direct child named `name`, or null.
 // NON_MATCHING(functional): Conditions differ from the original (the loop's exit test compares the link before the result, where the original tests the result first in its conditional compare); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkGuiDisplayObject* fn_71011d94d4(UnkGuiDisplayObject* container, const CStrId& name) {
+UnkGuiDisplayObject* fn_71011d94d4(UnkGuiDisplayObjectContainer* container, const CStrId& name) {
     UnkChildLink_71011d9508* l = AsContainer(container)->children;
     if (!l)
         return nullptr;

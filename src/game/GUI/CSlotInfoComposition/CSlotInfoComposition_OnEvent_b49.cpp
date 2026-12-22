@@ -26,7 +26,7 @@ void fn_7100b79df4(UnkGuiDisplayObject* self, UnkGuiEvent_b49* event) {
     if (event->kind != 2)
         return;
     fn_71011cdc30(self, false);
-    UnkGuiDisplayObject* tanks = AsContainer(fn_71011d94d4(self, CStrId("EnergyTanksComposition", true)));
+    UnkGuiDisplayObject* tanks = AsContainer(fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self), CStrId("EnergyTanksComposition", true)));
     if (tanks) {
         fn_71011cdc30(tanks, false);
         fn_71011cd5a0(tanks);

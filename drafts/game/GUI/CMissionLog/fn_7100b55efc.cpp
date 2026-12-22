@@ -40,7 +40,7 @@ struct UnkLabel321_lb55efc : UnkTunableLabelView_b0266 {
 struct UnkMissionLog_lb55efc;
 void fn_7100b56980(UnkMissionLog_lb55efc* self);
 
-struct UnkMissionLog_lb55efc : UnkGuiDisplayObject {
+struct UnkMissionLog_lb55efc : UnkGuiDisplayObjectContainer {
     u8 pad_0x198[0x238 - 0x198];
     UnkGuiDisplayObject* objectives;  // 0x238
     UnkGuiDisplayObject* entries;  // 0x240
@@ -93,8 +93,8 @@ void fn_7100b55efc(UnkMissionLog_lb55efc* self) {
             CRntString path("Content.ScrollBarComposition");
             self->scroll_bar = AsContainer(Lookup(self, path));
         }
-        self->scroll_part_b = fn_71011d94d4(AsContainer(self->scroll_bar), g_unk_7172765010);
-        self->scroll_part_a = fn_71011d94d4(AsContainer(self->scroll_bar), g_unk_7172765018);
+        self->scroll_part_b = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(AsContainer(self->scroll_bar)), g_unk_7172765010);
+        self->scroll_part_a = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(AsContainer(self->scroll_bar)), g_unk_7172765018);
     }
     Keep(&self->handles[0], fn_71011d94d4(self, g_unk_7172765020));
     Keep(&self->handles[1], fn_71011d94d4(self, g_unk_7172765028));

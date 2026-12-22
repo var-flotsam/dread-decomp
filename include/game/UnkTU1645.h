@@ -69,3 +69,4 @@ extern UnkPropertyEx<> g_unk_717275b288;
 extern UnkPropertyEx<> g_unk_717275b2c8;
 extern UnkPropertyEx<> g_unk_717275b308;
 extern UnkPropertyEx<> g_unk_717275b348;
+extern UnkPropertyEx<> g_unk_7172758bf0;

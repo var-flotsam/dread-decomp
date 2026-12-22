@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010665e8,656,drafts/game/UnkTU2661/UnkTU2661_Start_l0665e8.cpp,control flow,20.7,127,lean-nt1k,first||second folds to orr; original keeps a branch (mov 1 / and 1 phi); stack slot order of the two flags

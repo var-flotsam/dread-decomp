@@ -136,7 +136,7 @@ void fn_71011bf744(UnkGuiButtonIds* button, u32 state) {
     }
     if (!self->container)
         return;
-    UnkGuiDisplayObject* container = self->container->object;
+    UnkGuiDisplayObjectContainer* container = static_cast<UnkGuiDisplayObjectContainer*>(self->container->object);
     if (!container || !IsKindOf<fn_71011d7b84>(container))
         return;
     ++label.data->reads;

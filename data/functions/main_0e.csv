@@ -3241,7 +3241,7 @@ address,size,name,name_source,subsystem,status
 0x7100ec0884,1180,fn_7100ec0884,unknown,ai/navmesh?,U
 0x7100ec0d20,164,fn_7100ec0d20,unknown,unknown,O
 0x7100ec0dc4,256,fn_7100ec0dc4,unknown,unknown,O
-0x7100ec0ec4,628,fn_7100ec0ec4,unknown,unknown,U
+0x7100ec0ec4,628,fn_7100ec0ec4,unknown,unknown,O
 0x7100ec1138,320,fn_7100ec1138,unknown,game/characters?,O
 0x7100ec1278,204,fn_7100ec1278,unknown,unknown,O
 0x7100ec1344,136,fn_7100ec1344,unknown,unknown,O
@@ -3854,14 +3854,14 @@ address,size,name,name_source,subsystem,status
 0x7100ee6ae4,540,fn_7100ee6ae4,unknown,unknown,O
 0x7100ee6d00,1076,CSubAreaManager_ChangeSubAreaResources,inferred,engine/reflection?,M
 0x7100ee7134,772,fn_7100ee7134,unknown,unknown,O
-0x7100ee7438,976,fn_7100ee7438,unknown,engine/reflection?,U
+0x7100ee7438,976,fn_7100ee7438,unknown,engine/reflection?,O
 0x7100ee7808,1644,fn_7100ee7808,unknown,engine/reflection?,O
 0x7100ee7e74,464,fn_7100ee7e74,unknown,unknown,O
 0x7100ee8044,1068,fn_7100ee8044,unknown,engine/reflection?,M
-0x7100ee8470,968,fn_7100ee8470,unknown,engine/reflection?,U
+0x7100ee8470,968,fn_7100ee8470,unknown,engine/reflection?,O
 0x7100ee8838,1644,fn_7100ee8838,unknown,engine/reflection?,O
 0x7100ee8ea4,1508,fn_7100ee8ea4,unknown,unknown,U
-0x7100ee9488,616,fn_7100ee9488,unknown,unknown,U
+0x7100ee9488,616,fn_7100ee9488,unknown,unknown,O
 0x7100ee96f0,484,fn_7100ee96f0,unknown,game/components?,O
 0x7100ee98d4,808,fn_7100ee98d4,unknown,engine/reflection?,U
 0x7100ee9bfc,800,fn_7100ee9bfc,unknown,script/bindings?,U

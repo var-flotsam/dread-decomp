@@ -5696,6 +5696,7 @@ generated:0x71012040c8,unresolved,3,
 0x710015e600,unresolved,5,
 0x7100161410,section,1,
 0x7100161654,unresolved,3,
+0x710016e75c,unresolved,4,"classes: inline-static 4; by: coordinator; on: 2026-12-22; why: Function-local statics of the original: the guard, the object and its exit registration, compared with the original's own"
 0x7100194a9c,unresolved,4,
 0x7100194ba4,unresolved,4,
 0x71001a080c,section,2,
@@ -6204,6 +6205,7 @@ generated:0x71012040c8,unresolved,3,
 0x71010de270,unresolved,1,
 0x71010de950,unresolved,3,
 0x71010e2278,unresolved,20,
+0x71010e81e8,unresolved,12,"classes: inline-static-dtor 12; by: coordinator; on: 2026-12-22; why: Function-local statics of the original: the guard, the object and its exit registration, compared with the original's own"
 0x71010e8ff8,unresolved,10,
 0x71010e917c,unresolved,10,
 0x7101100544,unresolved,7,classes: own-static 7; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static

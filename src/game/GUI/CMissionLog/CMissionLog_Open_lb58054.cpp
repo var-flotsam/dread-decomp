@@ -111,7 +111,7 @@ static inline void ShowButtons(UnkMissionLog_lb58054* self, bool show) {
 void fn_7100b58054(UnkMissionLog_lb58054* self, UnkMissionLogEvent_lb58054* event) {
     if (event->kind == 2) {
         if (!self->dialog) {
-            UnkGuiDisplayObject* found = fn_71011d94d4(g_unk_717271e8f8->menu, g_unk_7172765050);
+            UnkGuiDisplayObject* found = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(g_unk_717271e8f8->menu), g_unk_7172765050);
             if (AsDialog(found)) {
                 self->dialog = found;
             } else {

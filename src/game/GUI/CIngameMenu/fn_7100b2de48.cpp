@@ -174,7 +174,6 @@ struct UnkStateOwner {
 struct UnkStateSink;
 struct UnkStateKey;
 void fn_7100b2d0a4(UnkStateOwner* self);
-extern base::global::CStrId g_unk_7172762fd8 __attribute__((visibility("hidden")));
 void fn_7100e9b464(void* target, bool value);
 void fn_7100e9b1f8(void* target, bool value);
 void fn_7100b2cb44(UnkStateOwner* self);
@@ -348,7 +347,7 @@ void fn_7100b2d0a4(UnkStateOwner* self) {
     }
     fn_710002ffb4(&g_unk_717271e8f8->field_0xca8, &g_unk_7172762fd8);
     UnkGuiChild* content = reinterpret_cast<UnkGuiChild*>(
-        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(self->current), CStrId("Content", true)));
+        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self->current), CStrId("Content", true)));
     if (content && content->field_0x30 && (*content->field_0x30)->count >= 2 && !self->watch) {
         fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172762fd8);
         self->field_0x278 = true;
@@ -868,7 +867,7 @@ void fn_7100b2eaac(UnkStateOwner* self, s32 state, bool from_game, bool now) {
         reinterpret_cast<void (*)(UnkComposition*, const char*, bool)>(vtable[0x1e8 / 8])(menu, name, false);
         fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(self->current), true);
         UnkGuiChild* content = reinterpret_cast<UnkGuiChild*>(
-        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(self->current), CStrId("Content", true)));
+        fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self->current), CStrId("Content", true)));
         if (content && content->field_0x30 && (*content->field_0x30)->count >= 2 && !self->field_0x260) {
             fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172762fd8);
             UnkWatched* watched = content->Watched();

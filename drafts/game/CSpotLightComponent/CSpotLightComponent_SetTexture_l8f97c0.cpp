@@ -20,6 +20,8 @@ struct UnkSpotLightComponent_l8f97c0 {
     u8 pad_0x0[0x58];
     UnkSpotLight_l8f97c0* light;  // 0x58
     UnkResRef texture;            // 0x60
+
+    CAsset* Texture() const { return texture.ptr; }
 };
 
 void fn_71001bdde8(void* target, CAsset* texture);
@@ -55,7 +57,7 @@ void fn_71008f97c0(UnkSpotLightComponent_l8f97c0* self, const CFilePathStrId& pa
             Assign(&self->texture, fn_71000ead80(registry, &found, 0x14, nullptr));
     }
     UnkSpotLight_l8f97c0* light = self->light;
-    CAsset* texture = self->texture.ptr;
+    CAsset* texture = self->Texture();
     CAsset* render = texture && IsRenderRes(texture) ? texture : nullptr;
     fn_71001bdde8(light->field_0x138, render);
 }

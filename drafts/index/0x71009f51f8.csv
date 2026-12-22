@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009f51f8,632,drafts/game/CShockWaveComponent/fn_71009f51f8.cpp,build fails,,,lean-oc1,stack frame 0x60 vs 0x70: the rotation local shares the angle temporary slot; original keeps four slots
