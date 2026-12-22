@@ -2752,7 +2752,7 @@ address,size,name,name_source,subsystem,status
 0x71011c068c,24,fn_71011c068c,unknown,gui?,O
 0x71011c06a4,568,fn_71011c06a4,unknown,gui?,O
 0x71011c08dc,8,fn_71011c08dc,unknown,gui?,O
-0x71011c08e4,2648,fn_71011c08e4,unknown,gui?,U
+0x71011c08e4,2648,fn_71011c08e4,unknown,gui?,O
 0x71011c133c,28,GUI::CButton::refl_GetDynamicClass,reflection,gui,O
 0x71011c1358,12,fn_71011c1358,unknown,gui?,O
 0x71011c1364,12,fn_71011c1364,unknown,gui?,O

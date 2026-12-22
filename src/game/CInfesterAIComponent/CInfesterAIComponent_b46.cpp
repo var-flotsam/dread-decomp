@@ -22,12 +22,10 @@ struct UnkInfesterAI_b46a2 {
     f32 pos[3];
 };
 
-extern u8 g_unk_71726ec411 __attribute__((visibility("hidden")));
-
-// Signatures as the other AI units declare them.
+static bool g_unk_71726ec411 = false;
 
 void fn_71005cafa4(UnkInfesterAI_b46a2* self) {
-    if (g_unk_71726ec411 & 1) return;
+    if (g_unk_71726ec411) return;
     UnkAnimActionSetsOwner* anim = self->owner->anim;
     if (!anim) return;
     fn_710117662c(reinterpret_cast<UnkActorTarget*>(anim), 6, 0, false, false, -1.0f);
@@ -48,5 +46,5 @@ void fn_71005cafa4(UnkInfesterAI_b46a2* self) {
         self->pos[2] = z;
     }
     fn_7101178e08(reinterpret_cast<UnkActorTarget*>(anim), 6, 0, 0, -1.0f);
-    g_unk_71726ec411 = 1;
+    g_unk_71726ec411 = true;
 }

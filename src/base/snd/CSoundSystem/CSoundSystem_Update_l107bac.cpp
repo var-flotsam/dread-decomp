@@ -26,7 +26,7 @@ static inline void SyncGroup(UnkSoundSystemUpdate_l107bac* self, s32 index) {
         u32 mask = 1u << index;
         fn_71000fea74(member, mask, 0.0f);
         alignas(8) u32 bits = mask;
-        fn_71000fd1d4(member, &bits, 0.0f);
+        fn_71000fd1d4(member, 0.0f, &bits);
     }
     g_unk_7108b6c5f0.flags[index] = on;
 }

@@ -4,8 +4,7 @@
 // queue (fn_71000fbaf8, command 0); fn_7100101fb0 and fn_7100102310 take an id out again (the first also
 // drops its sound's use of a key, the second frees the sound from the engine heap); fn_71001030d8 sets
 // a sound's volume from a level (as fn_7100102918, src/base/snd/CSoundSystemATK/UnkSoundVolumeById_b52.cpp,
-// does for the first map); fn_71000fe418 finds the playing voice of a file path. Names and layouts are
-// placeholders.
+// does for the first map). Names and layouts are placeholders.
 #include <math.h>
 #include <string.h>
 
@@ -15,8 +14,6 @@
 
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntDictionary.h"
-#include "base/global/CRntVector.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU101.h"
@@ -24,25 +21,8 @@
 #include "game/UnkTU98.h"
 #include "game/UnkTU99.h"
 #include "game/operator_new.h"
-#include "base/snd/SoundHandle.h"
 
-using base::global::CFilePathStrId;
-using base::global::StringPoolEntry;
 using base::snd::UnkSoundSystemATK;
-
-// A sound the system plays: the path id's data (its hash is at +0x30), three flags and a level.
-struct UnkSndVoice_b0185 {
-    u8 pad_0x0[0x90];
-    StringPoolEntry* path;  // 0x90
-    u8 pad_0x98[0x6c];
-    f32 field_0x104;
-    u8 pad_0x108[0x10];
-    u8 field_0x118;
-    u8 pad_0x119;
-    u8 field_0x11a;
-    u8 field_0x11b;
-};
-static_assert(__builtin_offsetof(UnkSndVoice_b0185, field_0x11b) == 0x11b, "layout");
 
 // The sound system's maps of ids to sounds (and of keys to their records).
 template <class K>
@@ -52,45 +32,16 @@ using UnkSndNode_b0185 = typename base::global::CRntDictionary<K, void*>::TNode;
 static_assert(sizeof(UnkSndMap_b0185<u32>) == 0x48, "layout");
 
 struct UnkSndSys_b0185 {
-    u8 pad_0x0[0x418];
-    base::global::CRntVector<UnkSndVoice_b0185*> voices_b;  // 0x418
-    u8 pad_0x440[0x400568 - 0x440];
-    nn::os::MutexType mutex;  // 0x400568
-    u8 pad_0x400568[0x400788 - 0x400568 - sizeof(nn::os::MutexType)];
+    u8 pad_0x0[0x400788];
     UnkSndMap_b0185<u32> sounds_a;  // 0x400788
     UnkSndMap_b0185<u32> sounds_b;  // 0x4007d0
     u8 pad_0x400818[0x400878 - 0x400818];
     UnkSndMap_b0185<u64>* map_d;  // 0x400878
 };
 static_assert(__builtin_offsetof(UnkSndSys_b0185, sounds_b) == 0x4007d0, "layout");
-static_assert(__builtin_offsetof(UnkSndSys_b0185, mutex) == 0x400568, "layout");
 static_assert(__builtin_offsetof(UnkSndSys_b0185, map_d) == 0x400878, "layout");
 
 static inline UnkSoundSystemATK* Atk(UnkSndSys_b0185* self) { return reinterpret_cast<UnkSoundSystemATK*>(self); }
-
-// Storage for a file-path id whose release is written out by hand (as src/base/snd/CSoundSystemATK.cpp).
-union UnkPathIdSlot_b0185 {
-    CFilePathStrId id;
-    UnkPathIdSlot_b0185() {}
-    ~UnkPathIdSlot_b0185() {}
-};
-
-// The hash of a pooled path id's data.
-static inline u64 Hash_b0185(StringPoolEntry* data) {
-    return data->Key();
-}
-
-// Releases the id in `slot` (whose data pointer was read once as `data`) like its destructor.
-#define RELEASE_ID_b0185(slot, data)                            \
-    if (base::global::StringPool* pool = g_file_path_pool) { \
-        if (data && data != &pool->empty) {                     \
-            if (--data->ref_count == 0) {                       \
-                StringPool_Release(pool, data);                      \
-                pool = g_file_path_pool;                        \
-            }                                                   \
-        }                                                       \
-        slot.id.data = &pool->empty;                            \
-    }
 
 // ---- the id maps ----
 
@@ -282,65 +233,4 @@ void fn_7100101fb0(UnkSndSys_b0185* self, const u32* id) {
     UnkSndIdPayload_b0185 payload = {key, 0, 1};
     CSoundSystemATK_PushCommandToSecondQueue(Atk(self), 0, &payload);
     EraseNode_b0185(m, *id);
-}
-
-// ---- the playing sound of a path ----
-
-namespace base::snd { struct SoundSlot; }
-
-struct UnkPlayingHandle_ovb0074 {
-    void* ref;
-    u64 serial;
-};
-
-struct UnkVoicePool_b56;
-struct UnkSoundVoice2_b56;
-
-// A slot of the voice statistics: what the handle of a voice points at.
-struct UnkVoiceStat_b0185 {
-    u64 field_0x0;
-    u64 released;
-};
-
-struct UnkSndPlaying_b0185 {
-    u8 pad_0x0[0x398];
-    u8 pool[0x28];              // 0x398
-    UnkVoiceStat_b0185* stats;  // 0x3c0
-};
-
-// The handle of the first voice of the file path `*path` (sanitised by fn_71000f63b0) that is requested
-// and not stopped, with its level below zero: its slot in the voice statistics and that slot's serial;
-// the empty handle when the queue is off, and an invalid one (null, ~0) when no voice qualifies.
-UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, StringPoolEntry** path, u32 flags) {
-    UnkSndSys_b0185* self = static_cast<UnkSndSys_b0185*>(member);
-    if (g_unk_7108b6ab60 == 1)
-        return {g_unk_7108b6c460.ref, static_cast<u64>(g_unk_7108b6c460.serial)};
-    fn_7100132cd0();
-    nn::os::MutexType* mutex = &self->mutex;
-    fn_710006691c(mutex);
-    UnkPathIdSlot_b0185 slot;
-    new (&slot.id) CFilePathStrId(fn_71000f63b0(*reinterpret_cast<const CFilePathStrId*>(path)));
-    StringPoolEntry* data = slot.id.data;
-    u64 key = Hash_b0185(data);
-    RELEASE_ID_b0185(slot, data)
-    UnkPlayingHandle_ovb0074 result = {nullptr, ~0ull};
-    UnkSndVoice_b0185** it = self->voices_b.data;
-    UnkSndVoice_b0185** end = it + self->voices_b.count;
-    for (; it != end; ++it) {
-        UnkSndVoice_b0185* v = *it;
-        if (Hash_b0185(v->path) != key)
-            continue;
-        if (!(v->field_0x118 || v->field_0x11b || v->field_0x11a))
-            continue;
-        if (v->field_0x104 < 0.0f) {
-            UnkSndPlaying_b0185* playing = reinterpret_cast<UnkSndPlaying_b0185*>(self);
-            u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(playing->pool),
-                                      reinterpret_cast<UnkSoundVoice2_b56*>(v));
-            UnkVoiceStat_b0185* stat = playing->stats + index;
-            result = {stat, stat->released};
-            break;
-        }
-    }
-    fn_7100066920(mutex);
-    return result;
 }
