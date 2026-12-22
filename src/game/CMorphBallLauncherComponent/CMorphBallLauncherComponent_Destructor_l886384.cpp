@@ -7,14 +7,13 @@
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CGunComponent.h"
+#include "game/CMorphBallLauncherComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-extern void* g_unk_7101a7bdf0[];
 extern void* g_unk_7101a7c000[];
-extern void* g_unk_7101a7c058[];
 
 struct UnkMblCallbacks_l886384;
 template <>

@@ -1,7 +1,5 @@
-// CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): the component's destructor. Drops the scene
-// objects in the list at +0x740 and frees it, hands the object at +0x738 back to the render manager,
-// releases the three string ids, destroys the four states (last first), the shared value at +0x548 and the
-// state machine at +0x480, then runs the base destructor (fn_7100ac72a4). Names and layouts are placeholders.
+// CGrappleBeamComponent unit (tools/tu_map.py, unit 1277): the component's destructor. Drops the scene objects in
+// the list, releases its members, the four states and the state machine, then runs the base. Names are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkRenderManager.h"
@@ -58,38 +56,48 @@ struct UnkGrappleMachine_l81811c {
     }
 };
 
+// The lightning render objects (fn_71008186e8 drops them the same way).
+struct UnkGrappleLightnings_l81811c {
+    u64* objects;
+    u32 count;
+
+    void Destroy() {
+        for (u64 i = 0; i < count; ++i) {
+            if (u64 object = objects[i]) {
+                fn_7100219e10(g_unk_7101d47300, object);
+                objects[i] = 0;
+            }
+        }
+        if (objects) {
+            delete[] objects;
+            objects = nullptr;
+        }
+    }
+};
+
 struct UnkGrappleBeam_l81811c {
     void** vtable;
     u8 pad_0x8[0x480 - 0x8];
-    UnkGrappleMachine_l81811c machine;              // 0x480
+    UnkGrappleMachine_l81811c machine;  // 0x480
     u8 pad_0x4a8[0x548 - 0x4a8];
-    UnkGrappleRefObject_l81811c* shared;            // 0x548
-    UnkGrappleState_l81811c states[4];              // 0x550
+    UnkGrappleRefObject_l81811c* shared;  // 0x548
+    UnkGrappleState_l81811c states[4];    // 0x550
     u8 pad_0x710[0x720 - 0x710];
-    CStrId id_0x720;                                // 0x720
-    CStrId id_0x728;                                // 0x728
-    CStrId id_0x730;                                // 0x730
-    UnkGrappleSceneObject_l81811c* scene_object;    // 0x738
-    UnkGrappleSceneObject_l81811c** objects;        // 0x740
-    u32 object_count;                               // 0x748
+    CStrId id_0x720;                              // 0x720
+    CStrId id_0x728;                              // 0x728
+    CStrId id_0x730;                              // 0x730
+    UnkGrappleSceneObject_l81811c* scene_object;  // 0x738
+    UnkGrappleLightnings_l81811c lightnings;      // 0x740
 };
 static_assert(__builtin_offsetof(UnkGrappleBeam_l81811c, shared) == 0x548, "layout");
 static_assert(__builtin_offsetof(UnkGrappleBeam_l81811c, id_0x720) == 0x720, "layout");
-static_assert(__builtin_offsetof(UnkGrappleBeam_l81811c, object_count) == 0x748, "layout");
+static_assert(__builtin_offsetof(UnkGrappleBeam_l81811c, lightnings) == 0x740, "layout");
 
 void fn_710081811c(UnkGrappleBeam_l81811c* self) {
     self->vtable = g_unk_7101a75230 + 2;
-    for (u32 i = 0; i < self->object_count; i++) {
-        if (self->objects[i]) {
-            fn_7100219e10(g_unk_7101d47300, reinterpret_cast<u64>(self->objects[i]));
-            self->objects[i] = nullptr;
-        }
-    }
-    delete[] self->objects;
-    self->objects = nullptr;
+    self->lightnings.Destroy();
     if (self->scene_object) {
-        fn_71002199d8(g_unk_7101d47300,
-                      reinterpret_cast<UnkItemBase_71011a91c4*>(&self->scene_object->node), 0);
+        fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(&self->scene_object->node), 0);
         self->scene_object = nullptr;
     }
     self->id_0x730.Reset();

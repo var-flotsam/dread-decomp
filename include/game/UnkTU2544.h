@@ -35,3 +35,6 @@ extern f32 g_unk_7101aa94a8;
 void fn_7100dcd070(UnkRush_b0195* self);
 void fn_7100dcdc18(void* self);
 extern base::global::CStrId g_unk_71727bdb88 __attribute__((visibility("hidden")));
+void fn_7100dcf890(void* self, u32 a, u32 flags);
+extern void* g_unk_7101aa94b8[];
+extern void* g_unk_7101aa9660[];

@@ -4,6 +4,7 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/CFXComponent.h"
+#include "game/CHyperBeamGun.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkHyperBeam_l8435f0.h"
 #include "game/UnkTU0.h"
@@ -22,7 +23,6 @@ extern const u64 g_unk_710164aca0;  // reached through the GOT
 extern const u64 g_unk_710164aca8;  // reached through the GOT
 
 struct CHyperBeamGunState_ovb0127;
-void fn_71008458f8(CHyperBeamGunState_ovb0127* self, bool flag);
 
 static inline void StopSound(UnkHyperBeamGun_l8435f0* self, base::snd::SoundHandle* sound) {
     if (sound->Get())

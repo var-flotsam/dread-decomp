@@ -524,8 +524,6 @@ static inline void DestroyParam_b0195(UnkRushParam_b0195* p) {
     fn_71000a1c60(reinterpret_cast<base::reflection::UnkReflValue*>(p->value_0x18));
 }
 
-extern void* g_unk_7101aa94b8[];
-extern void* g_unk_7101aa9660[];
 void fn_7100dd27ec(UnkRushSub_b0195* sub);
 struct UnkRushRecord_b0195;
 void fn_7100db8374(UnkRushRecord_b0195* record);

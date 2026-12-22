@@ -1,6 +1,6 @@
-// Unit 665 (CChozoCommanderAIComponent's neighbours): sends a message to every listener of a dispatcher
-// (newest first), dropping those that report it handled, then applies the removals and additions queued
-// meanwhile. Names and layouts are placeholders.
+// Unit 665 (CChozoCommanderAIComponent's neighbours): sends a message to every listener (newest first),
+// dropping those that report it handled, then applies the queued removals and additions.
+// Names and layouts are placeholders.
 #include <new>
 
 #include "base/UnkPooledStrId.h"
@@ -10,6 +10,8 @@
 
 using base::global::CStrId;
 
+// A growable list of string ids (CRntVector's layout) whose growth moves the ids over, releasing the
+// moved-from ones in two steps.
 struct UnkIdList_l457274 {
     CStrId* data;
     u32 count;
@@ -82,55 +84,53 @@ struct UnkMsgHandler_l457274 {
 
 u32 fn_7100457274(UnkMsgHandler_l457274* handler, const UnkMsg_l457274& msg);
 
-struct UnkListener {
+struct UnkListener_l456b7c {
     void* field_0x0;
     UnkMsgHandler_l457274 handler;  // 0x8
 };
 
-struct UnkDispatcher {
-    base::global::CRntVector<UnkListener*> listeners;  // 0x0
-    base::global::CRntVector<UnkListener*> added;      // 0x28
-    base::global::CRntVector<UnkListener*> removed;    // 0x50
-    bool dispatching;  // 0x78
+struct UnkDispatcher_l456b7c {
+    base::global::CRntVector<UnkListener_l456b7c*> listeners;  // 0x0
+    base::global::CRntVector<UnkListener_l456b7c*> added;      // 0x28
+    base::global::CRntVector<UnkListener_l456b7c*> removed;    // 0x50
+    bool dispatching;                                          // 0x78
 };
 
-UnkListener** fn_7100457124(UnkDispatcher* self, u32 index);
+// The listeners' GrowAt.
+UnkListener_l456b7c** fn_7100457124(UnkDispatcher_l456b7c* self, u32 index);
 
-void fn_7100456b7c(UnkDispatcher* self, const UnkMsg_l457274& msg) {
+// Removes the element at `index` by moving the last one into its place.
+static inline void EraseUnordered(base::global::CRntVector<UnkListener_l456b7c*>& list, u32 index) {
+    u32 last = list.count - 1;
+    if (index < last)
+        list.data[index] = list.data[last];
+    list.count = last;
+}
+
+void fn_7100456b7c(UnkDispatcher_l456b7c* self, const UnkMsg_l457274& msg) {
     self->dispatching = true;
-    s32 i = self->listeners.count;
-    while (--i >= 0) {
-        UnkListener* listener = *fn_7100457124(self, i);
-        UnkMsg_l457274 copy = msg;
-        bool handled = fn_7100457274(&listener->handler, copy);
-        if (handled) {
+    for (s32 i = self->listeners.count - 1; i >= 0; --i) {
+        UnkListener_l456b7c* listener = *fn_7100457124(self, i);
+        if (fn_7100457274(&listener->handler, UnkMsg_l457274(msg))) {
             listener->field_0x0 = nullptr;
-            u32 n = self->listeners.count;
-            if (n > (u32)i) {
-                u32 last = n - 1;
-                if (last > (u32)i)
-                    self->listeners.data[i] = self->listeners.data[last];
-                self->listeners.count = last;
-            }
+            if (static_cast<u32>(i) < self->listeners.count)
+                EraseUnordered(self->listeners, i);
         }
     }
     self->dispatching = false;
 
-    for (UnkListener** r = self->removed.begin(); r != self->removed.end(); ++r) {
+    for (UnkListener_l456b7c* listener : self->removed) {
         u32 n = self->listeners.count;
         for (u32 j = 0; j < n; ++j) {
-            if (self->listeners.data[j] == *r) {
-                u32 last = n - 1;
-                if (last > j)
-                    self->listeners.data[j] = self->listeners.data[last];
-                self->listeners.count = last;
+            if (self->listeners.data[j] == listener) {
+                EraseUnordered(self->listeners, j);
                 break;
             }
         }
     }
-    self->removed.count = 0;
+    self->removed.Clear();
 
-    for (UnkListener** a = self->added.begin(); a != self->added.end(); ++a)
-        self->listeners.PushBack(*a);
-    self->added.count = 0;
+    for (UnkListener_l456b7c* listener : self->added)
+        self->listeners.PushBack(listener);
+    self->added.Clear();
 }

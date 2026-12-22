@@ -28,8 +28,6 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-void fn_7100219ef4(UnkRenderManager* self, const f32* rect, u32 view);
-
 using UnkPathMember_l18d308 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkIngameMenu_l18d308 {

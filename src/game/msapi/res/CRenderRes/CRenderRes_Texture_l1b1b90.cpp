@@ -12,8 +12,10 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU112.h"
+#include "game/UnkTU25.h"
 #include "game/UnkTU27.h"
 #include "game/UnkTU57.h"
+#include "game/msapi/res/CRenderRes.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -24,7 +26,6 @@ using base::global::StringPoolEntry;
 // What ".bctex" is replaced with.
 extern const char* g_unk_7101a1e578;
 // The tag the replaced path is paired with.
-extern char g_unk_716e554388[] __attribute__((visibility("hidden")));
 
 // The string of an id, counting the read.
 template <class Id>
@@ -159,8 +160,6 @@ inline u32 UnkQueryDefaultMask() {
     static u32 s_mask asm("g_unk_7101d4e550") = ~UnkQueryZero().value & 0x1f;
     return s_mask;
 }
-
-UnkPair_l01a39c fn_710001a39c(const UnkKey_l01a39c* key);
 
 UnkPair_l01a39c fn_71001b1b90(const UnkKey_l01a39c* key) {
     UnkPair_l01a39c resolved = fn_710001a39c(key);

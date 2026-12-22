@@ -1,6 +1,6 @@
-// CSluggerAIComponent unit (tools/tu_map.py): the base's answer (fn_7101110cb0), or else the owner's
-// movement's (+0x218, fn_71010cab0c), or else whether the owner's animation (+0x220) plays a
-// CCharClassBumpedTrack. Names and layouts are placeholders.
+// CSluggerAIComponent unit: the base's answer (fn_7101110cb0), or the owner's movement's (+0x218),
+// or whether the owner's animation (+0x220) plays a CCharClassBumpedTrack.
+// Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"
@@ -23,10 +23,10 @@ struct UnkSluggerAI_l6c6620 {
 bool fn_71006c6620(UnkSluggerAI_l6c6620* self) {
     bool result = fn_7101110cb0(reinterpret_cast<UnkMoveSelf_b0143*>(self));
     void* movement = self->owner ? self->owner->movement : nullptr;
-    if (movement && !result)
+    if ((movement != nullptr) & !result)
         result |= fn_71010cab0c(movement);
     UnkAnimationComponent* animation = self->owner ? self->owner->animation : nullptr;
-    if (animation && !result)
-        result |= fn_710117b348(animation, fn_7100cee4b8());
+    if ((animation != nullptr) & !result)
+        return result | fn_710117b348(animation, fn_7100cee4b8());
     return result;
 }

@@ -3,7 +3,8 @@
 // 1 to 3, bound to the object), then enters state 1 unless the machine is busy. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
+#include "game/UnkTU2544.h"
 #include "types.h"
 
 struct UnkRush_b0195;
@@ -11,7 +12,6 @@ struct UnkRushSub_b0195;
 struct UnkRushLevel_db8700;
 
 void fn_7100db8700(UnkRushLevel_db8700* self);
-void fn_7100dcf890(void* self, u32 a, u32 flags);
 void fn_7100dd1e34(UnkRushSub_b0195* sub);
 void fn_7100dd11a0();
 void fn_7100dd11a4();
@@ -23,8 +23,6 @@ char* fn_7100dd11b8(char* p0);
 char* fn_7100dd11bc(char* p0, f64 f0);
 void fn_7100dd11c0(UnkRush_b0195* self, s32 mode);
 
-extern void* g_unk_7101aa94b8[];
-extern void* g_unk_7101aa9660[];
 extern void* g_unk_7101aa95b0[];  // the states' vtable
 
 struct UnkSurvivalArray_b42a3 {
@@ -75,7 +73,7 @@ struct UnkRushStateVtable_ldb7b6c {
 struct UnkRushState_ldb7b6c {
     const UnkRushStateVtable_ldb7b6c* vtable;
     UnkRushMachine_ldb7b6c* machine;
-    u32 id;
+    s32 kind;
     u64 field_0x18;
     u64 field_0x20;
     u32 field_0x28;
@@ -87,7 +85,7 @@ struct UnkRushState_ldb7b6c {
 
     void Init(u32 state_id) {
         machine = nullptr;
-        id = state_id;
+        kind = state_id;
         field_0x18 = 0;
         field_0x20 = 0;
         field_0x28 = 2;
@@ -101,7 +99,6 @@ struct UnkRushState_ldb7b6c {
 };
 static_assert(sizeof(UnkRushState_ldb7b6c) == 0x70, "layout");
 
-typedef UnkRushState_ldb7b6c* __attribute__((aligned(4))) UnkRushStatePtr_ldb7b6c;
 
 struct UnkRushMachineVtable_ldb7b6c {
     void (*vf_0x0)();
@@ -117,27 +114,25 @@ struct UnkRushMachine_ldb7b6c {
     void* owner;
     UnkRushState_ldb7b6c* current;
     UnkRushState_ldb7b6c* previous;
-    u32 count;
-    UnkRushStatePtr_ldb7b6c states[16];
+    base::UnkCountedArray<UnkRushState_ldb7b6c*, 16> states;
     u32 pending;
     bool busy;
     bool field_0xa9;
 
     // Registers `state` unless one with its id is registered already.
     void Add(UnkRushState_ldb7b6c* state) {
-        UnkRushStatePtr_ldb7b6c* end = states + count;
-        for (UnkRushStatePtr_ldb7b6c* p = states; p != end; ++p)
-            if ((*p)->id == state->id)
+        for (UnkRushState_ldb7b6c **it = states.begin(), **end = states.end(); it != end; ++it)
+            if ((*it)->kind == state->kind)
                 return;
         state->machine = this;
-        *end = state;
-        ++count;
+        *states.end() = state;
+        ++states.count;
     }
 
     void ChangeState(u32 state_id) {
-        if (current && current->id == state_id)
+        if (current && current->kind == state_id)
             return;
-        UnkRushState_ldb7b6c* next = FindStateById(states, count, state_id);
+        UnkRushState_ldb7b6c* next = base::FindState(states, state_id);
         if (!next)
             return;
         if (current) {
@@ -146,7 +141,7 @@ struct UnkRushMachine_ldb7b6c {
         }
         previous = current;
         current = next;
-        u32 previous_id = previous ? previous->id : 4;
+        u32 previous_id = previous ? previous->kind : 4;
         next->vtable->entered(next, previous_id);
         vtable->entered(this, previous, next);
     }
@@ -251,6 +246,7 @@ static inline void Bind(UnkRushSurvival_ldb7b6c* self, UnkRushState_ldb7b6c* sta
     state->field_0x40 = {self, c};
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100db7b6c(UnkRushSurvival_ldb7b6c* self) {
     self->vtable = &g_unk_7101aa94b8[2];
     UnkRushMachine_ldb7b6c* machine = &self->machine;
@@ -258,7 +254,7 @@ void fn_7100db7b6c(UnkRushSurvival_ldb7b6c* self) {
     machine->owner = nullptr;
     machine->current = nullptr;
     machine->previous = nullptr;
-    machine->count = 0;
+    machine->states.count = 0;
     machine->pending = 4;
     machine->busy = false;
     machine->field_0xa9 = false;
@@ -283,10 +279,8 @@ void fn_7100db7b6c(UnkRushSurvival_ldb7b6c* self) {
     self->level = -1;
     self->ref_0x108 = nullptr;
 
-#pragma clang loop unroll(full)
     for (int i = 0; i < 13; ++i)
         fn_7100db8700(reinterpret_cast<UnkRushLevel_db8700*>(self->levels[i]));
-#pragma clang loop unroll(full)
     for (int i = 0; i < 13; ++i) {
         self->rows[i].first = -1.0f;
         self->rows[i].second = -1.0f;

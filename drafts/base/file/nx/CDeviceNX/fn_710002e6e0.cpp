@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 
+#include "base/file/nx/CDeviceNX.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -30,8 +31,6 @@ void CloseDirectory(DirectoryHandle handle);
 }  // namespace nn::fs
 
 using base::global::CRntString;
-
-CRntString fn_710002df80(void* table, CRntString path);
 
 // A list of strings: singly linked, allocated through its allocator.
 struct UnkStringNode_l02e6e0 {

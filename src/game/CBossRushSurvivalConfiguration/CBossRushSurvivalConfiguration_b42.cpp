@@ -3,9 +3,8 @@
 // of line, fn_7100dcf890, with 5) and a last word. Names and layouts are
 // placeholders.
 #include "base/global/CRntVector.h"
+#include "game/UnkTU2544.h"
 #include "types.h"
-
-void fn_7100dcf890(void* self, u32 a, u32 flags);
 
 struct UnkSurvivalArray_b42a3 {
     void* data;

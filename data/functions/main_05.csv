@@ -213,7 +213,7 @@ address,size,name,name_source,subsystem,status
 0x710050eca0,224,fn_710050eca0,unknown,game/ai?,O
 0x710050ed80,412,CEmmyGrabSamusAttack_PlayGrabHandTwoRumble,inferred,game/ai?,O
 0x710050ef1c,304,fn_710050ef1c,unknown,game/ai?,O
-0x710050f04c,544,fn_710050f04c,unknown,game/ai?,O
+0x710050f04c,544,fn_710050f04c,unknown,game/ai?,U
 0x710050f26c,548,fn_710050f26c,unknown,game/ai?,m
 0x710050f490,28,CEmmyGrabSamusAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x710050f4ac,720,fn_710050f4ac,unknown,game/ai?,O
@@ -993,7 +993,7 @@ address,size,name,name_source,subsystem,status
 0x71005593f0,296,fn_71005593f0,unknown,unknown,O
 0x7100559518,428,fn_7100559518,unknown,unknown,U
 0x71005596c4,1428,fn_71005596c4,unknown,unknown,U
-0x7100559c58,780,fn_7100559c58,unknown,unknown,O
+0x7100559c58,780,fn_7100559c58,unknown,unknown,U
 0x7100559f64,2800,fn_7100559f64,unknown,unknown,U
 0x710055aa54,76,fn_710055aa54,unknown,unknown,O
 0x710055aaa0,976,fn_710055aaa0,unknown,unknown,U

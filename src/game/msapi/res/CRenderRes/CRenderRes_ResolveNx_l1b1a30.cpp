@@ -7,6 +7,8 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU25.h"
+#include "game/msapi/res/CRenderRes.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -15,7 +17,6 @@ using base::global::StringPool;
 using base::global::StringPoolEntry;
 
 // The tag the built path is paired with.
-extern char g_unk_716e554388[] __attribute__((visibility("hidden")));
 
 // The string of an id, counting the read.
 template <class Id>
@@ -62,8 +63,6 @@ struct UnkPair_l01a39c {
     // The two ids as the pair type the out-of-line functions take.
     const UnkStrIdPathPair& Ids() const { return reinterpret_cast<const UnkStrIdPathPair&>(*this); }
 };
-
-UnkPair_l01a39c fn_710001a39c(const UnkKey_l01a39c* key);
 
 UnkPair_l01a39c fn_71001b1a30(const UnkKey_l01a39c* key) {
     UnkPair_l01a39c resolved = fn_710001a39c(key);

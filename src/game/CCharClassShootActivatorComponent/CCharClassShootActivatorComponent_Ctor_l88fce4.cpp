@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CCharClassShootActivatorComponent.h"
 #include "game/CItemLifeComponent.h"
 #include "game/UnkTU341.h"
 #include "game/UnkShootActivatorCtor.h"
@@ -18,9 +19,6 @@ using base::global::CStrId;
 
 struct UnkLifeComponent_A5_b71;
 
-extern void* g_unk_7101a7c540[];  // the component's vtable
-
-void fn_7100893a1c(char* self);
 u32 fn_7100896404();
 
 // A callback set's base: its vtable, an owned array of callbacks and a count.

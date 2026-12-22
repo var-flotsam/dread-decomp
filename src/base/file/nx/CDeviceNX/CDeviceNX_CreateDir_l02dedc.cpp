@@ -1,6 +1,7 @@
 // base::file::nx::CDeviceNX's unit: counts a use on the file object `*handle` names, builds the full
 // path of its path string, creates that directory and commits the save data. Names and layouts are
 // placeholders.
+#include "base/file/nx/CDeviceNX.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "types.h"
@@ -18,8 +19,6 @@ nn::Result CommitSaveData(const char* name);
 }  // namespace nn::fs
 
 using base::global::CRntString;
-
-base::global::CRntString fn_710002df80(void* table, base::global::CRntString path);
 
 struct UnkDeviceFile_710002dedc {
     u8 unk_0x0[0x10];

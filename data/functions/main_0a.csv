@@ -4682,7 +4682,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac72a4,232,fn_7100ac72a4,unknown,game?,O
 0x7100ac738c,36,fn_7100ac738c,unknown,game?,O
 0x7100ac73b0,24,fn_7100ac73b0,unknown,game?,O
-0x7100ac73c8,416,fn_7100ac73c8,unknown,game?,U
+0x7100ac73c8,416,fn_7100ac73c8,unknown,game?,m
 0x7100ac7568,192,fn_7100ac7568,unknown,game?,O
 0x7100ac7628,276,fn_7100ac7628,unknown,game?,O
 0x7100ac773c,132,fn_7100ac773c,unknown,game?,O

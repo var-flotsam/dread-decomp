@@ -6064,7 +6064,7 @@ address,size,name,name_source,subsystem,status
 0x71004fc7dc,8,fn_71004fc7dc,unknown,game/ai?,O
 0x71004fc7e4,8,fn_71004fc7e4,unknown,game/ai?,O
 0x71004fc7ec,472,CEmmyProtoAIComponent_SendDefeatMlogMessage,inferred,game/ai?,O
-0x71004fc9c4,716,fn_71004fc9c4,unknown,game/ai?,U
+0x71004fc9c4,716,fn_71004fc9c4,unknown,game/ai?,O
 0x71004fcc90,48,fn_71004fcc90,unknown,game/ai?,O
 0x71004fccc0,396,fn_71004fccc0,unknown,game/ai?,O
 0x71004fce4c,28,CEmmyProtoAIComponent::refl_GetDynamicClass,reflection,game/ai,O

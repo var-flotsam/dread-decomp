@@ -1,6 +1,5 @@
-// Unit 442 (tools/tu_map.py, no reliable name): where two 2D polylines meet. Starts from the projected
-// position and the first edge of `a`; then, for every edge of `a`, finds an end point lying on an
-// unflagged edge of `b` and keeps the one nearest the position (with its edge). Names and layouts are placeholders.
+// Unit 442: where two 2D polylines meet. Returns the end point of an edge of `a` that lies on an unflagged
+// edge of `b` and is nearest the position, and writes that edge. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/malloc.h"
@@ -27,13 +26,13 @@ struct UnkPolyline_l35f248 {
     UnkPolylineVertex_l35f248* vertices;
     u32 count;
     u8 unk_0xc[0x20];
-    u8 closed;  // 0x2c
+    bool closed;  // 0x2c
 
-    u32 EdgeCount() const { return count - (!closed & (count != 0)); }
+    u32 EdgeCount() const { return count - (!closed && count != 0); }
 
     UnkSegment2D Edge(u64 i) const {
-        const UnkPolylineVertex_l35f248* v = &vertices[i];
-        return UnkSegment2D(v->pos, (i == count - 1 ? vertices : v + 1)->pos);
+        const UnkPolylineVertex_l35f248& v = vertices[i];
+        return UnkSegment2D(v.pos, i == count - 1 ? vertices[0].pos : (&v)[1].pos);
     }
 };
 
@@ -47,13 +46,6 @@ static inline f32 DistSq(const CVector2D& a, const CVector2D& b) {
     return dx * dx + dy * dy;
 }
 
-// The squared distance in the plane from the projected position to `pt`.
-static inline f32 DistSqFrom(const CVector3D* pos, const CVector2D& pt) {
-    UnkPoint2D_l35f248 p;
-    fn_710007b430(&p, pos);
-    return DistSq(p, pt);
-}
-
 UnkPoint2D_l35f248 fn_710035f248(const UnkPolyline_l35f248* a, const UnkPolyline_l35f248* b, const CVector3D* pos,
                                  UnkSegment2D* edge) {
     UnkPoint2D_l35f248 result;
@@ -65,8 +57,8 @@ UnkPoint2D_l35f248 fn_710035f248(const UnkPolyline_l35f248* a, const UnkPolyline
     if (b == nullptr || b->EdgeCount() == 0)
         return result;
 
-    u32 edges = a->EdgeCount();
     f32 best = -1.0f;
+    u32 edges = a->EdgeCount();
     for (u64 i = 0; i < edges; ++i) {
         UnkSegment2D seg = a->Edge(i);
         u32 others = b->EdgeCount();
@@ -77,11 +69,15 @@ UnkPoint2D_l35f248 fn_710035f248(const UnkPolyline_l35f248* a, const UnkPolyline
             CVector2D hit;
             f32 d;
             if (fn_7100125c64(&other, &seg.start, false, 1.0f)) {
-                d = DistSqFrom(pos, seg.start);
+                UnkPoint2D_l35f248 p;
+                fn_710007b430(&p, pos);
                 hit = seg.start;
+                d = DistSq(p, hit);
             } else if (fn_7100125c64(&other, &seg.end, false, 1.0f)) {
-                d = DistSqFrom(pos, seg.end);
+                UnkPoint2D_l35f248 p;
+                fn_710007b430(&p, pos);
                 hit = seg.end;
+                d = DistSq(p, hit);
             } else {
                 continue;
             }

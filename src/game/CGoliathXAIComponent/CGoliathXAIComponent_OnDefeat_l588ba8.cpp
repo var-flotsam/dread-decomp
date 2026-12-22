@@ -12,6 +12,7 @@
 #include "game/CAISmartObjectComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/CCoreXAIComponent.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
@@ -95,7 +96,6 @@ static inline UnkCoreActor_l588ba8* PickActor(UnkObj_7101129240* object, bool pr
 
 struct UnkBigFistAI_b59;
 void fn_71003e5ef8(UnkBigFistAI_b59* self, void* arg);
-void fn_71004db440(void* component, UnkActor* owner);
 
 static inline void TakeCore_l588ba8(UnkGoliathX_l588ba8* self) {
     if (self->coreState == 1) {

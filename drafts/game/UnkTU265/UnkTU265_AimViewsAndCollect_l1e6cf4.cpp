@@ -1,4 +1,4 @@
-// Unit 265 (tools/tu_map.py, no class name): aims two views up and down at the owner's position, then
+// Unit 265 (tools/tu_map.py, no class name): aims two views up and down from the owner's position, then
 // collects the entries of two lists whose spheres touch the owner's sphere. Names and layouts are
 // placeholders.
 #include "base/UnkCloneHelpers.h"
@@ -30,24 +30,24 @@ struct UnkMatrix44_197 {
 
 UnkMatrix44_197 fn_71000797b4(const UnkVec3_197* a, const UnkVec3_197* b, const UnkVec3_197* c);
 
-// The two up vectors of the views (one per view).
+// The up vectors of the two views.
 __attribute__((visibility("hidden"))) extern UnkVec3_197 g_unk_7101a1ece0[2];
 
 struct UnkOwner_l1e6cf4 {
     u8 pad_0x0[0x24];
-    base::math::Vector3 pos;       // 0x24
+    base::math::Vector3 pos;  // 0x24
     u8 pad_0x30[0x4c];
-    f32 min_radius;     // 0x7c
-    f32 max_radius;     // 0x80
+    f32 min_radius;           // 0x7c
+    f32 max_radius;           // 0x80
 
     f32 Radius() const { return min_radius < max_radius ? max_radius : min_radius + 0.001f; }
 };
 
 struct UnkSphereNode_l1e6cf4 {
     u8 pad_0x0[0x20];
-    UnkSphere sphere;           // 0x20
+    UnkSphere sphere;         // 0x20
     u8 pad_0x70[8];
-    UnkOwner_l1e6cf4* owner;    // 0x78
+    UnkOwner_l1e6cf4* owner;  // 0x78
 };
 
 struct UnkNodeEntry_l1e6cf4 {
@@ -68,11 +68,11 @@ struct UnkSphereEntry_l1e6cf4 {
 
 struct UnkViewState_l1e6cf4 {
     u8 pad_0x0[0x20];
-    UnkMatrix44_197 matrix;  // 0x20
+    UnkMatrix44_197 matrix;   // 0x20
     u8 pad_0x60[0x40];
-    base::math::Vector3 eye;            // 0xa0
-    f32 eye_w;               // 0xac
-    bool valid;              // 0xb0
+    base::math::Vector3 eye;  // 0xa0
+    f32 eye_w;                // 0xac
+    bool valid;               // 0xb0
 };
 
 struct UnkView_l1e6cf4 {
@@ -123,46 +123,34 @@ inline void CopyPlacement(UnkSphere& dst, const UnkSphere& src) {
     dst.field_0x4d = src.field_0x4d;
 }
 
+// Places `view` at `eye` looking at `target`, and keeps the resulting matrix in `viewMatrix`.
+inline void AimView(UnkView_l1e6cf4* view, const base::math::Vector3& eye,
+                    const base::math::Vector3& target, const UnkVec3_197& up,
+                    UnkMatrix44_197& viewMatrix) {
+    fn_71001ba980(reinterpret_cast<UnkXformTarget*>(view), &eye);
+    fn_71001ba864(reinterpret_cast<UnkXformTarget*>(view), &target);
+    UnkViewState_l1e6cf4* state = view->state;
+    state->valid = false;
+    state->eye = eye;
+    state->eye_w = 1.0f;
+    UnkMatrix44_197 m = fn_71000797b4(reinterpret_cast<const UnkVec3_197*>(&eye),
+                                      reinterpret_cast<const UnkVec3_197*>(&target), &up);
+    state->matrix = m;
+    viewMatrix = m;
+    fn_7100077bbc(reinterpret_cast<UnkMat4f*>(&viewMatrix));
+}
+
 bool fn_71001e6cf4(UnkScanner_l1e6cf4* self) {
-    base::math::Vector3 pos;
-    pos = self->node->owner->pos;
+    base::math::Vector3 pos = self->node->owner->pos;
     UnkSphere bounds;
     fn_710021685c(&bounds);
     CopyPlacement(bounds, self->node->sphere);
     fn_710021693c(&bounds, self->node->owner->Radius());
 
-    {
-        base::math::Vector3 target = pos + base::math::Vector3(0.0f, 0.0f, 100.0f);
-        UnkView_l1e6cf4* view = self->upView;
-        fn_71001ba980(reinterpret_cast<UnkXformTarget*>(view), &pos);
-        fn_71001ba864(reinterpret_cast<UnkXformTarget*>(view), &target);
-        UnkViewState_l1e6cf4* state = view->state;
-        state->valid = false;
-        state->eye = pos;
-        state->eye_w = 1.0f;
-        UnkMatrix44_197 m = fn_71000797b4(reinterpret_cast<const UnkVec3_197*>(&pos),
-                                          reinterpret_cast<const UnkVec3_197*>(&target),
-                                          &g_unk_7101a1ece0[0]);
-        state->matrix = m;
-        self->viewMatrix = m;
-        fn_7100077bbc(reinterpret_cast<UnkMat4f*>(&self->viewMatrix));
-    }
-    {
-        base::math::Vector3 target = pos + base::math::Vector3(0.0f, 0.0f, -100.0f);
-        UnkView_l1e6cf4* view = self->downView;
-        fn_71001ba980(reinterpret_cast<UnkXformTarget*>(view), &pos);
-        fn_71001ba864(reinterpret_cast<UnkXformTarget*>(view), &target);
-        UnkViewState_l1e6cf4* state = view->state;
-        state->valid = false;
-        state->eye = pos;
-        state->eye_w = 1.0f;
-        UnkMatrix44_197 m = fn_71000797b4(reinterpret_cast<const UnkVec3_197*>(&pos),
-                                          reinterpret_cast<const UnkVec3_197*>(&target),
-                                          &g_unk_7101a1ece0[1]);
-        state->matrix = m;
-        self->viewMatrix = m;
-        fn_7100077bbc(reinterpret_cast<UnkMat4f*>(&self->viewMatrix));
-    }
+    AimView(self->upView, pos, pos + base::math::Vector3(0.0f, 0.0f, 100.0f), g_unk_7101a1ece0[0],
+            self->viewMatrix);
+    AimView(self->downView, pos, pos + base::math::Vector3(0.0f, 0.0f, -100.0f), g_unk_7101a1ece0[1],
+            self->viewMatrix);
 
     u32 nodeCount = self->nodeEntryCount;
     for (u32 i = 0; i < nodeCount; ++i) {

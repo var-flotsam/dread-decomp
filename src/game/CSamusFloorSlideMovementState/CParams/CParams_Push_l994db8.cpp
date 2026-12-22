@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CMovementComponent.h"
+#include "game/CSamusFloorSlideMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -100,7 +101,6 @@ struct UnkDashState_l994db8 {
 };
 
 struct UnkSlideState_ovb0004;
-void fn_710099230c(UnkSlideState_ovb0004* self);
 
 static inline s32 Sign(f32 v) {
     return (v > 0.0f) - (v < 0.0f);

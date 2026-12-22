@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710088ccd8,460,drafts/game/CCharClassMushroomPlatformComponent/CCharClassMushroomPlatformComponent_Ctor_l88ccd8.cpp,registers or order,57.4,49,lean-e,same instructions; store scheduling order differs (default 2D value copy and 0x304 store placement)
+0x710088ccd8,460,drafts/game/CCharClassMushroomPlatformComponent/CCharClassMushroomPlatformComponent_Ctor_l88ccd8.cpp,registers or order,94.8,6,anyu1222d,proved by tools/equiv_test.py; held: 2 declaration problems: src/game/CCharClassMushroomPlatformComponent/CCharClassMushroomPlatformComponent_Ctor_l88ccd8.cpp:16 fn_710088cea8: void fn_710088cea8() -> src/game/UnkStateMachineSetA5_b61...

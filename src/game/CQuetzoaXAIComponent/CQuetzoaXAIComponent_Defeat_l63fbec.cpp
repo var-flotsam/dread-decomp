@@ -13,6 +13,7 @@
 #include "game/CAISmartObjectComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/CCoreXAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkBossAIComponent.h"
 #include "game/UnkGameManager.h"
@@ -23,7 +24,6 @@
 
 using base::global::CStrId;
 
-void fn_71004db440(void* component, UnkActor* owner);
 void fn_71004db4bc(void* component);
 
 // The object the link's handle counts.
