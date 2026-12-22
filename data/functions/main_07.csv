@@ -135,7 +135,7 @@ address,size,name,name_source,subsystem,status
 0x710070528c,276,fn_710070528c,unknown,unknown,O
 0x71007053a0,1168,fn_71007053a0,unknown,unknown,U
 0x7100705830,564,fn_7100705830,unknown,unknown,U
-0x7100705a64,408,fn_7100705a64,unknown,game/components?,O
+0x7100705a64,408,fn_7100705a64,unknown,game/components?,U
 0x7100705bfc,100,fn_7100705bfc,unknown,game/components?,O
 0x7100705c60,140,fn_7100705c60,unknown,unknown,O
 0x7100705cec,1260,fn_7100705cec,unknown,game?,U
@@ -4212,7 +4212,7 @@ address,size,name,name_source,subsystem,status
 0x71007ccf84,244,CXParasiteGoTransformBehavior::refl_GetClass,reflection,game,O
 0x71007cd078,412,CXParasiteGoTransformBehavior::refl_AddFields,reflection,game,O
 0x71007cd214,388,CXParasiteGoTransformBehavior::refl_InitClass,reflection,game,O
-0x71007cd398,292,fn_71007cd398,unknown,game?,O
+0x71007cd398,292,fn_71007cd398,unknown,game?,U
 0x71007cd4bc,12,CXParasiteGoTransformBehavior::refl_Equals,reflection,game,O
 0x71007cd4c8,8,CXParasiteGoTransformBehavior::refl_Hash,reflection,game,O
 0x71007cd4d0,28,CXParasiteGoTransformBehavior::refl_TypeOf,reflection,game,O

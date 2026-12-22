@@ -2903,7 +2903,7 @@ address,size,name,name_source,subsystem,status
 0x7100482978,204,fn_7100482978,unknown,game/ai?,O
 0x7100482a44,164,fn_7100482a44,unknown,game/ai?,O
 0x7100482ae8,4,fn_7100482ae8,unknown,game/ai?,O
-0x7100482aec,1072,fn_7100482aec,unknown,game/ai?,O
+0x7100482aec,1072,fn_7100482aec,unknown,game/ai?,U
 0x7100482f1c,112,fn_7100482f1c,unknown,game/ai?,O
 0x7100482f8c,724,fn_7100482f8c,unknown,game/ai?,U
 0x7100483260,28,CChozoWarriorXLandAttack::refl_GetDynamicClass,reflection,game/ai,O

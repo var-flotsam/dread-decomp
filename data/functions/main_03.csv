@@ -4312,7 +4312,7 @@ address,size,name,name_source,subsystem,status
 0x71003c54ac,1564,fn_71003c54ac,unknown,game/ai?,U
 0x71003c5ac8,72,fn_71003c5ac8,unknown,game/ai?,O
 0x71003c5b10,612,fn_71003c5b10,unknown,game/ai?,U
-0x71003c5d74,844,fn_71003c5d74,unknown,game/ai?,O
+0x71003c5d74,844,fn_71003c5d74,unknown,game/ai?,U
 0x71003c60c0,428,fn_71003c60c0,unknown,game/ai?,O
 0x71003c626c,88,fn_71003c626c,unknown,game/ai?,O
 0x71003c62c4,1508,fn_71003c62c4,unknown,game/ai?,U

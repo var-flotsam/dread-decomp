@@ -1294,7 +1294,7 @@ address,size,name,name_source,subsystem,status
 0x7100b30454,1236,fn_7100b30454,unknown,gui?,U
 0x7100b30928,984,fn_7100b30928,unknown,gui?,M
 0x7100b30d00,112,fn_7100b30d00,unknown,gui?,U
-0x7100b30d70,560,fn_7100b30d70,unknown,gui?,O
+0x7100b30d70,560,fn_7100b30d70,unknown,gui?,U
 0x7100b30fa0,884,fn_7100b30fa0,unknown,gui?,O
 0x7100b31314,28,GUI::CIngameMenu::refl_GetDynamicClass,reflection,gui,O
 0x7100b31330,8,GUI::CIngameMenu::refl_Equals,reflection,gui,O
@@ -1403,11 +1403,11 @@ address,size,name,name_source,subsystem,status
 0x7100b34ac4,128,fn_7100b34ac4,unknown,gui?,O
 0x7100b34b44,2704,fn_7100b34b44,unknown,gui?,m
 0x7100b355d4,304,fn_7100b355d4,unknown,gui?,O
-0x7100b35704,1116,fn_7100b35704,unknown,gui?,O
+0x7100b35704,1116,fn_7100b35704,unknown,gui?,U
 0x7100b35b60,728,CMainMenu_HandleGuiEvent,inferred,gui?,O
 0x7100b35e38,140,fn_7100b35e38,unknown,gui?,O
 0x7100b35ec4,140,fn_7100b35ec4,unknown,gui?,O
-0x7100b35f50,1116,fn_7100b35f50,unknown,gui?,O
+0x7100b35f50,1116,fn_7100b35f50,unknown,gui?,U
 0x7100b363ac,304,fn_7100b363ac,unknown,gui?,O
 0x7100b364dc,660,fn_7100b364dc,unknown,gui?,O
 0x7100b36770,92,fn_7100b36770,unknown,gui?,O
@@ -1906,7 +1906,7 @@ address,size,name,name_source,subsystem,status
 0x7100b5b8b8,368,fn_7100b5b8b8,unknown,unknown,O
 0x7100b5ba28,16,fn_7100b5ba28,unknown,unknown,O
 0x7100b5ba38,16,fn_7100b5ba38,unknown,unknown,O
-0x7100b5ba48,752,fn_7100b5ba48,unknown,unknown,O
+0x7100b5ba48,752,fn_7100b5ba48,unknown,unknown,U
 0x7100b5bd38,20,fn_7100b5bd38,unknown,unknown,O
 0x7100b5bd4c,40,fn_7100b5bd4c,unknown,unknown,O
 0x7100b5bd74,320,fn_7100b5bd74,unknown,engine/reflection?,O
@@ -2116,7 +2116,7 @@ address,size,name,name_source,subsystem,status
 0x7100b6d50c,36,fn_7100b6d50c,unknown,gui?,O
 0x7100b6d530,528,fn_7100b6d530,unknown,gui?,O
 0x7100b6d740,6760,fn_7100b6d740,unknown,gui?,U
-0x7100b6f1a8,536,fn_7100b6f1a8,unknown,gui?,O
+0x7100b6f1a8,536,fn_7100b6f1a8,unknown,gui?,U
 0x7100b6f3c0,272,fn_7100b6f3c0,unknown,gui?,O
 0x7100b6f4d0,856,CSamusMenuComposition_SetPortraitFormFromFocusedName,inferred,gui?,O
 0x7100b6f828,572,fn_7100b6f828,unknown,gui?,U
