@@ -11,7 +11,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 
 struct UnkObject_lfa45a4;
-void fn_7100fa64bc(void* self);
 
 // The record at +0x38, built by fn_7100fa45a4.
 struct UnkSubRecord_lfa99bc {

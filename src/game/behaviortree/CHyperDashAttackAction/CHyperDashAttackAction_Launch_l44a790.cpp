@@ -14,12 +14,12 @@
 #include "game/UnkActor.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2523.h"
+#include "game/behaviortree/CHyperDashAttackAction.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCommanderAI_l45488c;
 void CChozoCommanderAIComponent_SetDirectionAndAngleParam(UnkCommanderAI_l45488c* self, const base::math::Vector3* dir);
-void fn_710044b640();
 
 struct UnkParamsSmall {
     void** vtable;

@@ -10,6 +10,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityShinespark.h"
@@ -32,7 +33,6 @@ using base::global::StringPoolEntry;
 
 void fn_7100fab0dc(char* p0);
 void fn_7100fa4eb8(void* dst, void* src);
-void fn_7100fa64bc(void* self);
 void fn_7100fa5c40(void* self, void* arg);
 
 struct UnkIdNine_ovb0259 {

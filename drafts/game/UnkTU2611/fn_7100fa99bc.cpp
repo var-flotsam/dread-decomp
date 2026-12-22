@@ -13,7 +13,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 
 struct UnkObject_lfa45a4;
-void fn_7100fa64bc(void* self);
 
 struct UnkSubareaStaticZero_lfa99bc {
     u32 value;

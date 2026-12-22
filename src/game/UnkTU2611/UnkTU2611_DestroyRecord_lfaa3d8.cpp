@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection.h"
 #include "game/UnkMask.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -12,7 +13,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 
 struct UnkObject_lfa597c;
-void fn_7100fa64bc(void* self);
 // As src/base/reflection/reflection_Dtor_lfa597c.cpp defines it.
 void fn_7100fa597c(UnkObject_lfa597c* self);
 

@@ -3,6 +3,7 @@
 // layouts are placeholders.
 #include "base/UnkLinkedList.h"
 #include "base/global/CStrId.h"
+#include "game/CPlayerInfo.h"
 #include "game/CTriggerComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -12,9 +13,6 @@
 #include <new>
 
 using base::global::CStrId;
-
-char* fn_7100f0e208(char* p0, u32 p1);
-char* fn_7100f0e21c(char* p0, u32 p1);
 
 struct UnkTriggerActor_la5fdcc;
 

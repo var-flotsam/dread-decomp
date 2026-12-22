@@ -34,7 +34,6 @@ struct UnkRumbleManagerFlags_l06cea8 {
 };
 
 // The button's base setup.
-void fn_71011bf3a0(UnkRumbleTunableButton_ovb0085* self);
 
 static inline UnkGuiObj* Label(UnkRumbleTunableButton_ovb0085* self) {
     return fn_71011c08dc(reinterpret_cast<UnkMissionLogButton_ovb0079*>(self));

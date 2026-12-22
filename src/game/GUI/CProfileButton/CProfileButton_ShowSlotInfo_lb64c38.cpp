@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/GUI/CButton.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkMainMenuSlots.h"
@@ -23,7 +24,6 @@ static_assert(__builtin_offsetof(UnkProfileButton_lb64c38, slot) == 0x2a8, "");
 // The base button's update, as src/game/GUI/CRumbleTunableButton/CRumbleTunableButton_Init_lb654d0.cpp
 // declares it.
 struct UnkRumbleTunableButton_ovb0085;
-void fn_71011bf3a0(UnkRumbleTunableButton_ovb0085* self);
 
 struct UnkSlotInfoComposition_lb64c38 : UnkGuiDisplayObject {
     u8 pad_0x198[0x230 - sizeof(UnkGuiDisplayObject)];

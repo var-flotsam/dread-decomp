@@ -18,11 +18,11 @@ struct UnkChargeList_l3b7704 : UnkChargeEntries_ovb0016 {
     }
 };
 
-struct UnkHalves22_l3b7704 {
+struct UnkHalves11_l3b7704 {
     u16 v[11];
 };
 
-struct UnkHalves6_l3b7704 {
+struct UnkHalves3_l3b7704 {
     u16 v[3];
 };
 
@@ -31,17 +31,14 @@ struct CAutclastChargeAttack : CAttack {
     u64 field_0x28;
     u32 field_0x30;
     UnkAttackListener_7101a2aef8 field_0x38;
-    UnkHalves22_l3b7704 field_0x58;
-    u32 field_0x70;
-    u32 field_0x74;
-    u32 field_0x78;
-    u32 field_0x7c;
-    UnkHalves6_l3b7704 field_0x80;
-    u32 field_0x88;
-    u32 field_0x8c;
+    UnkHalves11_l3b7704 field_0x58;
+    UnkAttackWords<4> field_0x70;
+    UnkHalves3_l3b7704 field_0x80;
+    UnkAttackWords<2> field_0x88;
     UnkChargeList_l3b7704 field_0x90;
 };
 
-void fn_71003b7704(CAutclastChargeAttack* self, const CAutclastChargeAttack* other) {
+// CLEANUP(steering): flatten: keeps the implicit copy constructor inline
+__attribute__((flatten)) void fn_71003b7704(CAutclastChargeAttack* self, const CAutclastChargeAttack* other) {
     new (self) CAutclastChargeAttack(*other);
 }

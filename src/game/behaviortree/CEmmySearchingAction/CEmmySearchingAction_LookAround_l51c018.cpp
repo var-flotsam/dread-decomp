@@ -19,7 +19,6 @@
 #include "types.h"
 
 struct UnkEmmySearchingAction_b63a3;
-void fn_7100519b48(UnkEmmySearchingAction_b63a3* self);
 
 // The movement's pending target: its animation id at +0x38 and whether it is to be played (+0x4c).
 struct UnkEmmyTarget_l51c018 {

@@ -16,7 +16,6 @@
 void fn_7100a55ac0(void* self, void* arg);
 
 struct UnkTutoHandle;
-void fn_7100565d38(UnkTutoHandle* handle, UnkTutoHandle** slot);
 
 struct UnkRefl_fn_71005012bc;
 template <>

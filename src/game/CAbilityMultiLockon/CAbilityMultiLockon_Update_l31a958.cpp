@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/CGunComponent.h"
 #include "game_s2/UnkRefPtr.h"
 #include "types.h"
@@ -21,9 +22,6 @@ struct UnkComponent_710035131c;
 void fn_7100352a2c(UnkAimState_ovb0198d* self, bool on);
 void fn_710031d904(base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* self,
                    const base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* other);
-void fn_710031c208(UnkSmLockon_A1_b64*);
-const base::global::CStrId& fn_7100840844(UnkSamusGunComponent_b50*);
-extern const base::global::CStrId g_unk_71726af978 __attribute__((visibility("hidden")));
 
 struct UnkLockonState_l31a958 {
     virtual void vf_0x0();

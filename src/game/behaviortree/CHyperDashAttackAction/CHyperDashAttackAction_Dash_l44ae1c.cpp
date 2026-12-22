@@ -8,13 +8,13 @@
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU1730.h"
+#include "game/behaviortree/CHyperDashAttackAction.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern u64 g_unk_71016496b0;
 extern u64 g_unk_71016496b8;
-void fn_710044b640();
 
 struct UnkHyperDashAttackAction_l449e48;
 

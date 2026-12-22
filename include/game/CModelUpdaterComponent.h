@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "types.h"
 
+struct UnkModelPart_l1f48dc;
 struct UnkModelUpdater_ovb0032;
 struct UnkEntity;
 namespace base::math { struct Matrix44; }
@@ -26,3 +27,4 @@ u32 fn_7101171fcc(UnkModelUpdater_ovb0032* self, unk_prop::UnkProp* p);
 extern void* g_unk_7101cb4508[];
 char* fn_71011729a8(char* p0);
 bool fn_7101173914(char* p0, char* p1);
+bool fn_71011735d0(UnkModelPart_l1f48dc* part, const u64* id);

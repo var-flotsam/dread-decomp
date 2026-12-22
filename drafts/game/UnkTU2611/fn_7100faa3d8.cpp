@@ -2,11 +2,11 @@
 // the nine kind ids, the id vector, two masks), then destroys its members in reverse order.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/reflection.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-void fn_7100fa64bc(void* self);
 void fn_7100ee1548(void* self);
 void fn_7100fa597c(void* self);
 

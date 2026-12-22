@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710119dc88,268,drafts/game/UnkTU2734/UnkTU2734_HasActor_l19dc88.cpp,control flow,68.7,15,anyu1222b,entry search and result: original keeps current and next entry pointers (mov x10;x8; post-index) and tests fou

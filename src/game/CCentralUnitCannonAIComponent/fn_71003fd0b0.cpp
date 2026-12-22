@@ -5,6 +5,7 @@
 #include "base/UnkAim.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCentralUnitCannonAIComponent.h"
 #include "game/CCharClassCentralUnitCannonAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU54.h"
@@ -29,7 +30,6 @@ struct UnkTunable_71003fd0b0 {
 };
 
 extern "C" f32 atan2f(f32 y, f32 x);
-void fn_71003fd194(UnkSelf_71003fd0b0* self, f32 current);
 
 void fn_71003fd0b0(UnkSelf_71003fd0b0* self, f32 scale) {
     UnkAim* aim = &self->aim;

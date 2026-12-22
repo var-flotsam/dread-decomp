@@ -10,6 +10,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/GUI/CCopySlotButton.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -24,7 +25,6 @@ struct UnkMapCallback_ovb0090;
 struct UnkGuiComposition_ovb0090;
 
 struct UnkCopySlotButton_ovb0131;
-void fn_7100afb874(UnkCopySlotButton_ovb0131* self);
 void fn_7100afb878(UnkCopySlotButton_ovb0131* self);
 
 // A callback: an object and a function to call on it.

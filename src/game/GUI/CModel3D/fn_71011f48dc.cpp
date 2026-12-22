@@ -3,6 +3,7 @@
 // its offset turned by the turn and set back by the depth. Names and layouts are placeholders.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
+#include "game/CModelUpdaterComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU127.h"
@@ -37,7 +38,6 @@ struct UnkModelPart_l1f48dc {
 };
 
 // Whether the part has the slot the id names.
-bool fn_71011735d0(UnkModelPart_l1f48dc* part, const u64* id);
 
 struct UnkModelEntity_l1f48dc {
     virtual void vf_0x0();

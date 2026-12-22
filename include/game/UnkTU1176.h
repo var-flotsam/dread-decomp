@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkEntity_b0165;
 struct UnkCentralUnit_b49;
 struct UnkPair_7100778228;
 struct UnkEntry_cu;
@@ -38,3 +39,4 @@ extern char g_unk_710164aaa0[];
 void fn_7100778228(UnkPair_7100778228* self);
 void fn_71007717c0(UnkCentralUnit_b49* self);
 void fn_71007754b8(UnkCentralUnit_b49* self);
+void* fn_710077368c(UnkEntity_b0165* entity);

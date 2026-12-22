@@ -5,6 +5,7 @@
 #include "base/UnkCountedArray.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCentralUnitCannonAIComponent.h"
 #include "game/CCharClassCentralUnitCannonAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU54.h"
@@ -13,7 +14,6 @@
 using base::reflection::CClass;
 
 struct UnkSelf_71003fd0b0;
-void fn_71003fd194(UnkSelf_71003fd0b0* self, f32 current);
 extern "C" f32 atan2f(f32 y, f32 x);
 
 struct UnkCannonObject_l3fd520 {

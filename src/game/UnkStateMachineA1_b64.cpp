@@ -5,6 +5,7 @@
 // array from the owner (UnkSmStatesAt_A1_b64), as the original does. Names are placeholders.
 #include "base/math/CVector.h"
 #include "game/CAbility.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CCharClassCentralUnitCannonAIComponent.h"
 #include "game/CCharClassChozoWarriorXUltimateGrabAttack.h"
@@ -846,9 +847,7 @@ bool fn_7100489130(UnkSmGrab_A1_b64<0x80>* self, UnkSmGrabMsg_A1_b64* msg) {
 struct UnkSamusGunComponent_b50;
 struct UnkComponent_710035131c;
 struct UnkSamusGun_b58;
-const base::global::CStrId& fn_7100840844(UnkSamusGunComponent_b50*);
 using base::global::CStrId;
-extern const base::global::CStrId g_unk_71726af978 __attribute__((visibility("hidden")));
 
 struct UnkSmGunClass_A1_b64 {
     virtual const base::reflection::CClass* vf_0x0();
@@ -917,7 +916,6 @@ void fn_7100319cb8(UnkSmLockon_A1_b64* self, s32 kind) {
 
 // The same unit: unless the gun component holds the lock-on gun, state 1; otherwise state 1 when its
 // controller (a CLockOnMissileGun) is not busy, then the next step.
-void fn_710031c208(UnkSmLockon_A1_b64*);
 
 void fn_710031c530(UnkSmLockon_A1_b64* self) {
     UnkSamusGunComponent_b50* gun = self->owner->gun;

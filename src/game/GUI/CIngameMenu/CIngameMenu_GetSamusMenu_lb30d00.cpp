@@ -2,6 +2,7 @@
 // Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/GUI/CIngameMenu.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -16,7 +17,6 @@ struct UnkIngameMenu {
 };
 
 struct UnkStateOwner;
-void fn_7100b2cc40(UnkStateOwner* self);
 
 template <const CClass* (*Class)()>
 static inline ReflectedObject* Cast(ReflectedObject* object) {

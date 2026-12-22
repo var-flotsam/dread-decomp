@@ -6,6 +6,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/CDoorCentralUnitLifeComponent.h"
 #include "game/CDroppableLifeComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkBroadphaseObject.h"
@@ -30,14 +31,12 @@ struct UnkDoorLife_b56;
 struct UnkUnit2547;
 struct UnkDoorHitKind_l8ca3f8;
 
-void fn_7100565d38(UnkTutoHandle* handle, UnkTutoHandle** slot);
 void fn_71008d0250(UnkDoorLife_l8d0250* self);
 void fn_71008ca0b8(UnkDoorLife_b56* self, bool closed);
 struct UnkAIManagerList_A5_b69;
 bool fn_7100dae840(UnkAIManagerList_A5_b69* self);
 bool fn_7100ddb8cc(UnkUnit2547* self);
 
-__attribute__((visibility("hidden"))) extern UnkDoorHitKind_l8ca3f8* g_unk_7172730f68;
 extern const u64 g_unk_710164b080 __attribute__((visibility("hidden")));
 extern const u64 g_unk_710164b088 __attribute__((visibility("hidden")));
 

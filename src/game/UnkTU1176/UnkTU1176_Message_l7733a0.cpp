@@ -5,6 +5,7 @@
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
+#include "game/UnkTU1176.h"
 #include "game/UnkTU437.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -17,7 +18,6 @@ struct UnkEntity_l7733a0 {
 };
 
 struct UnkEntity_b0165;
-void* fn_710077368c(UnkEntity_b0165* entity);
 void fn_71004065f4(void* arg);
 
 struct UnkMsgEvent_l7733a0 {

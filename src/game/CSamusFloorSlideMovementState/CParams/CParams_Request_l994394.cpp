@@ -11,8 +11,6 @@
 
 struct UnkMovement_l9b3df0;
 
-ActionInsertRequest fn_71009ed9bc(UnkMovement_l9b3df0* movement, bool flag);
-
 // TActionInsertFlagset with an assignment of its own, so that a request's assignment copies its two flag
 // sets one by one after the block of plain members.
 struct UnkInsertFlags_l994394 {

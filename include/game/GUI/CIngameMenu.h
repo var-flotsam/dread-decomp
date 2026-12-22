@@ -10,3 +10,4 @@ struct UnkStrIdHandle;
 struct UnkStateOwner;
 void fn_7100b2eaac(UnkStateOwner*, s32, bool, bool);
 void fn_7100b30454(UnkIngameMenu* menu, const UnkStrIdHandle& handle);
+void fn_7100b2cc40(UnkStateOwner* self);

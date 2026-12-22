@@ -20,10 +20,8 @@ using base::global::CStrId;
 using base::math::CVector3D;
 
 struct UnkShockWaveDesc_l4697e8;
-void fn_71009f35b0(char* self);
 
 struct UnkModelPart_l1f48dc;
-bool fn_71011735d0(UnkModelPart_l1f48dc* part, const u64* id);
 char* fn_710080f38c(char* p0, char* p1, char* p2);
 
 extern u64 g_unk_710164a528;

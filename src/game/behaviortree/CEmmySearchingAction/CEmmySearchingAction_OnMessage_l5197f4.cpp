@@ -89,7 +89,6 @@ static inline void ReleaseHandle(UnkEmmySearchingAction_l5197f4* self) {
 }
 
 struct UnkEmmySearchingAction_b63a3;
-void fn_7100519b48(UnkEmmySearchingAction_b63a3* self);
 void fn_7100519bf4(char* p0, char* p1);
 
 bool fn_71005197f4(UnkEmmySearchingAction_l5197f4* self, const UnkMsg_l5197f4* msg) {

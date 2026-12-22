@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/GUI/CCopySlotButton.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -30,7 +31,6 @@ struct UnkCopySlotButton_ovb0131 {
 
 void fn_7100afb2b8(UnkCopySlotButton_ovb0131* self);
 void fn_7100afb870(UnkCopySlotButton_ovb0131* self);
-void fn_7100afb874(UnkCopySlotButton_ovb0131* self);
 
 // A callback: an object and a function to call on it.
 struct UnkCopySlotCallback_ovb0131 {
