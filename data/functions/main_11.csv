@@ -40,7 +40,7 @@ address,size,name,name_source,subsystem,status
 0x7101105970,32,fn_7101105970,unknown,game/ai?,O
 0x7101105990,256,fn_7101105990,unknown,game/ai?,M
 0x7101105a90,4,fn_7101105a90,unknown,unknown,O
-0x7101105a94,252,fn_7101105a94,unknown,game?,U
+0x7101105a94,252,fn_7101105a94,unknown,game?,O
 0x7101105b90,256,fn_7101105b90,unknown,game/ai?,O
 0x7101105c90,4,fn_7101105c90,unknown,game/ai?,O
 0x7101105c94,236,fn_7101105c94,unknown,game/ai?,O

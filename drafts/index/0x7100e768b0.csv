@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e768b0,428,drafts/game/UnkTU2565/fn_7100e768b0.cpp,control flow,18.7,87,lean-r2ke,count must be u64 (include/game/UnkTU2565.h fn_7100e768b0 u32 count -> u64; 84% scored with that in build/lean
+0x7100e768b0,428,drafts/game/UnkTU2565/UnkTU2565_CharTable_le768b0.cpp,operations,84.1,16,anyu1222c,loop latch only: original keeps add x19;#1 and ldrb [x19] apart; ours merges them to ldrb [x19;#1]! (1 insn);

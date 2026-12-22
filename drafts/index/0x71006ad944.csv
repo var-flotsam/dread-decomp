@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006ad944,1124,drafts/game/CShakernautAIComponent/CShakernautAIComponent_StopLayersAndSend_l6ad944.cpp,control flow,16.7,223,lean-w5-20261205,progress value kept in an integer register (w25) in the original; f32 in d8 for ours; one jump short; frame 0x
+0x71006ad944,1124,drafts/game/CShakernautAIComponent/CShakernautAIComponent_SampleEye_l6ad944.cpp,registers or order,97.2,8,anyu1222c,first send only: name key load (ldr x1) comes before the target load and the mode/time stores; original has it

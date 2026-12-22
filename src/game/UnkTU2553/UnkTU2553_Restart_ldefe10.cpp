@@ -10,10 +10,12 @@
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/CLiquidSimulationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
+#include "game/UnkTU2530.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
@@ -39,11 +41,9 @@ struct UnkRefPtrArray;
 
 void CCameraComponent_RemoveAllQueuedCameras(void* self);
 void fn_7100debf3c(UnkGameManager* self);
-void fn_7100da201c(void* self);
 void fn_7100da2774(UnkRefPtrArray* self);
 
 struct UnkManager;
-extern void* g_unk_71727344a8;
 __attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_710164bdb4;
 
 // The object behind g_unk_7101d47330: a list of counted objects at +0x68 and a flag at +0xb14.

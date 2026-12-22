@@ -14,3 +14,4 @@ void fn_71001b7a60(UnkCullView* self);
 void fn_71001ba980(UnkXformTarget* target, const base::math::Vector3* pos);
 void fn_71001ba864(UnkXformTarget* target, const base::math::Vector3* pos);
 void fn_71001b7eb4(UnkLookAtView* self);  // recomputes the view from the aim
+void fn_71001bab1c(void* sub, f32 scale);

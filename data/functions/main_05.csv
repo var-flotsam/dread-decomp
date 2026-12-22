@@ -5182,7 +5182,7 @@ address,size,name,name_source,subsystem,status
 0x71005f3128,188,fn_71005f3128,unknown,game/ai?,O
 0x71005f31e4,708,CKraidBouncingCreaturesAttack_LaunchNextPatternCreature,inferred,game/ai?,O
 0x71005f34a8,220,fn_71005f34a8,unknown,game/ai?,O
-0x71005f3584,924,fn_71005f3584,unknown,game/ai?,U
+0x71005f3584,924,fn_71005f3584,unknown,game/ai?,O
 0x71005f3920,28,CKraidBouncingCreaturesAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x71005f393c,144,fn_71005f393c,unknown,game/ai?,O
 0x71005f39cc,136,fn_71005f39cc,unknown,game/ai?,O

@@ -5,7 +5,10 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkChildOwner;
+struct UnkChild_9b7ddc;
 struct UnkSource;
 struct UnkSourceArg;
 void CNavMeshItemStage_AppendIdEntry(UnkSource* src, UnkSourceArg* arg);
 void fn_71009c5d6c(UnkSource* src);
+void fn_71009c5a24(UnkChild_9b7ddc* self, u32 index, void* arg, UnkChildOwner* owner);

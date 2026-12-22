@@ -35,6 +35,7 @@
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkMapMenuController.h"
 #include "game/UnkMinimapIconKinds.h"
+#include "game/UnkMinimapVec3.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
 #include "types.h"
@@ -51,26 +52,6 @@ struct UnkMinimapVec2 {
     UnkMinimapVec2(const UnkMinimapVec2& o) {
         ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
         ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-    }
-};
-
-struct UnkMinimapVec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkMinimapVec3() {}
-    UnkMinimapVec3(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkMinimapVec3& operator=(const UnkMinimapVec3& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        return *this;
-    }
-    UnkMinimapVec3 operator*(f32 s) const { return UnkMinimapVec3(x * s, y * s, z * s); }
-    UnkMinimapVec3(const UnkMinimapVec3& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
     }
 };
 

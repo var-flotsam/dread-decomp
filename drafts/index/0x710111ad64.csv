@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710111ad64,340,drafts/game/CSpawnGroupComponent/CSpawnGroupComponent_Touches_l11ad64.cpp,registers or order,94.1,5,ready-20261215f,last fccmp chain loads bounds into s0/s1/s2 in another order (orig s1;s2 then s0)
+0x710111ad64,340,drafts/game/CSpawnGroupComponent/CSpawnGroupComponent_Touches_l11ad64.cpp,registers or order,96.5,3,anyu1222c,3 insns: registers in the bounds overlap test (a.maxX/a.maxY ldp and b.minX/b.minY swapped); source order of t

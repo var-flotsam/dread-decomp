@@ -3,9 +3,8 @@
 // machine at +0x40. Names and layouts are placeholders.
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU437.h"
 #include "types.h"
-
-void* fn_710035379c(void* owner);  // refl_FindTyped of "ENHANCEWEAKSPOT"
 
 struct UnkAimRefCounted_7100343ca8 {
     virtual void vf_0x0();

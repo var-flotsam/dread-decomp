@@ -362,7 +362,7 @@ address,size,name,name_source,subsystem,status
 0x7100e0f660,284,fn_7100e0f660,unknown,engine/reflection?,O
 0x7100e0f77c,288,fn_7100e0f77c,unknown,engine/reflection?,O
 0x7100e0f89c,232,fn_7100e0f89c,unknown,engine/reflection?,M
-0x7100e0f984,636,fn_7100e0f984,unknown,engine/reflection?,U
+0x7100e0f984,636,fn_7100e0f984,unknown,engine/reflection?,O
 0x7100e0fc00,1272,fn_7100e0fc00,unknown,engine/reflection?,M
 0x7100e100f8,88,fn_7100e100f8,unknown,engine/reflection?,O
 0x7100e10150,2396,fn_7100e10150,unknown,engine/reflection?,U

@@ -24,7 +24,6 @@
 
 using base::global::CStrId;
 
-void* fn_710035379c(void* owner);
 void fn_71007e66bc(UnkWaterTarget* target);
 extern u64 g_unk_710164af18;
 

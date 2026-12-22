@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkAimUpdate_b49;
 struct UnkAimComponent_34f8dc;
 struct UnkBeamVec_ovb0138;
 struct UnkActor;
@@ -20,7 +21,7 @@ extern UnkAimTunable g_unk_71726b1438;
 extern void* g_unk_71726b1688;  // The light manager.
 extern void* g_unk_7101a23c58[];
 extern void* g_unk_7101a23c80[];
-void fn_7100352b14(void* body_field, UnkActor* owner, u32 flag);
+void fn_7100352b14(void* body_field, UnkActor* owner, bool flag);
 struct UnkAimFilter;
 struct UnkAimTarget;
 bool fn_7100354b34(UnkAimFilter* self, const UnkAimTarget* target);  // Whether the class filter accepts it.
@@ -31,3 +32,5 @@ base::reflection::ReflectedObject* fn_710034dd54(void* object);
 u32 fn_710034f544(char* p0);
 void* fn_710034df0c(char* self, const base::global::CStrId* id);
 void fn_710034f8d8(void* obj);
+void fn_7100347540(UnkAimUpdate_b49* self);
+void* fn_710035379c(void* owner);
