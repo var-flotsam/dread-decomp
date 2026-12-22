@@ -108,7 +108,8 @@ static_assert(sizeof(UnkShockWaveData_l9f3bf8) == 0x210, "layout");
 
 // CLEANUP(steering): inlining attribute: the member-by-member assignment inlined into the unit's function
 // NON_MATCHING(minor): instruction order only: four instructions are scheduled differently
-__attribute__((flatten)) UnkShockWaveMember* fn_71009f3bf8(UnkShockWaveMember* self, const UnkShockWaveMember* other) {
+[[gnu::flatten]]
+UnkShockWaveMember* fn_71009f3bf8(UnkShockWaveMember* self, const UnkShockWaveMember* other) {
     *reinterpret_cast<UnkShockWaveData_l9f3bf8*>(self) = *reinterpret_cast<const UnkShockWaveData_l9f3bf8*>(other);
     return self;
 }
