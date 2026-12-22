@@ -19,7 +19,6 @@ void fn_71000fbe1c(UnkRampTable* self, s32 channel, f32 value, f32 duration);
 void fn_71000fc570(const char* text, const char* separator, UnkTunableTokens* out);
 void fn_71000fc7cc(UnkTunableTokens* self);
 extern UnkTunable g_unk_7101d68580;  // base::snd::CSoundSystemATK's tunable.
-extern u8 g_unk_7108b6ab60 __attribute__((visibility("hidden")));
 extern UnkIdMap* g_unk_7101d685c8;
 extern UnkAtkHeap g_unk_7108b69038;
 void* fn_71001039f8();
@@ -31,13 +30,14 @@ extern u8 g_unk_7108b6afe8[] __attribute__((visibility("hidden")));
 // The payload size of each command of the sound system's second queue, by command number.
 extern const s32 g_unk_7101647aa8[] __attribute__((visibility("hidden")));
 extern UnkAtkHeap g_unk_7108b690a8;
-void fn_71000fd1d4(void* member, const u32* mask, f32 fade);
+void fn_71000fd1d4(void* member, f32 fade, const u32* mask);
 void fn_71000fea74(void* member, u32 mask, f32 fade);
 // Defined in this unit and called from other units' files (placeholder name).
 void fn_71000fbce0(base::snd::UnkSoundSystemATK* self, bool on, const s32* mask);
 void fn_71000f4414(void* sound);
 bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b);
 bool fn_71000fdfd8(base::snd::UnkSoundSystemATK* self, const base::global::CFilePathStrId& path, f32 value);
+bool fn_7100100804(base::snd::UnkSoundSystemATK* self, const base::global::CFilePathStrId& path);
 extern u8 g_unk_7108b6b3c0[] __attribute__((visibility("hidden")));
 extern u8 g_unk_7108b6b600[] __attribute__((visibility("hidden")));
 // The sub-allocator for the engine's work buffers and the two engine heaps.

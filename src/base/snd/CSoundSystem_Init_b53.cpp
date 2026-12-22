@@ -6,13 +6,13 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/StrIdInline.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "game/UnkTU99.h"
 
 using base::global::CFilePathStrId;
 using base::global::StrIdInline;
 using base::snd::UnkSoundSystemATK;
 
 bool fn_71000f7800(UnkSoundSystemATK* self);
-void fn_7100100804(UnkSoundSystemATK* self, const CFilePathStrId& package);
 
 void fn_7100107a04(u8* self) {
     fn_71000668f8(reinterpret_cast<nn::os::MutexType*>(self + 0x400920));
