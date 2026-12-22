@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include <string.h>
 
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2514.h"
 #include "game/UnkTU2517.h"
@@ -35,7 +36,7 @@ static inline UnkCollisionShape_d462b4* NewShape(u64 size) {
 }
 
 // Reads a shape of the type named in the stream into `owner`; an unknown name reads nothing more.
-void fn_7100d462b4(void*, UnkShapeOwner* owner, void* stream) {
+void fn_7100d462b4(UnkNoArg, UnkShapeOwner* owner, void* stream) {
     const char* type;
     CRntFile_ReadCString(stream, &type);
     UnkCollisionShape_d462b4* shape;

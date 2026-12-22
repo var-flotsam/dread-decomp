@@ -160,7 +160,7 @@ address,size,name,name_source,subsystem,status
 0x71005061d4,376,fn_71005061d4,unknown,game/ai?,O
 0x710050634c,32,fn_710050634c,unknown,game/ai?,O
 0x710050636c,4,fn_710050636c,unknown,game/ai?,O
-0x7100506370,1368,fn_7100506370,unknown,game/ai?,U
+0x7100506370,1368,fn_7100506370,unknown,game/ai?,O
 0x71005068c8,2996,fn_71005068c8,unknown,game/ai?,U
 0x710050747c,892,fn_710050747c,unknown,game/ai?,U
 0x71005077f8,560,CEmmyGrabSamusAttack_BuildAnimationIdForKind,inferred,game/ai?,O
@@ -448,7 +448,7 @@ address,size,name,name_source,subsystem,status
 0x710051adac,8,fn_710051adac,unknown,ai/behaviortree?,O
 0x710051adb4,48,fn_710051adb4,unknown,ai/behaviortree?,O
 0x710051ade4,1196,fn_710051ade4,unknown,ai/behaviortree?,U
-0x710051b290,792,fn_710051b290,unknown,ai/behaviortree?,U
+0x710051b290,792,fn_710051b290,unknown,ai/behaviortree?,O
 0x710051b5a8,1372,fn_710051b5a8,unknown,ai/behaviortree?,U
 0x710051bb04,1152,fn_710051bb04,unknown,ai/behaviortree?,U
 0x710051bf84,100,fn_710051bf84,unknown,ai/behaviortree?,O
@@ -902,7 +902,7 @@ address,size,name,name_source,subsystem,status
 0x710054b4a0,8,fn_710054b4a0,unknown,game/ai?,O
 0x710054b4a8,8,fn_710054b4a8,unknown,unknown,O
 0x710054b4b0,324,fn_710054b4b0,unknown,engine/reflection?,O
-0x710054b5f4,840,fn_710054b5f4,unknown,ai/behaviortree?,U
+0x710054b5f4,840,fn_710054b5f4,unknown,ai/behaviortree?,O
 0x710054b93c,748,fn_710054b93c,unknown,unknown,O
 0x710054bc28,144,fn_710054bc28,unknown,ai/behaviortree?,O
 0x710054bcb8,612,fn_710054bcb8,unknown,game/characters?,U
@@ -2799,7 +2799,7 @@ address,size,name,name_source,subsystem,status
 0x71005a0a48,172,CGroundShockerAttack_CanStart,inferred,game/ai?,O
 0x71005a0af4,204,fn_71005a0af4,unknown,game/ai?,O
 0x71005a0bc0,184,CGroundShockerAttack_Reset,inferred,game/ai?,O
-0x71005a0c78,648,fn_71005a0c78,unknown,game/ai?,U
+0x71005a0c78,648,fn_71005a0c78,unknown,game/ai?,O
 0x71005a0f00,272,fn_71005a0f00,unknown,game/ai?,O
 0x71005a1010,268,fn_71005a1010,unknown,game/ai?,O
 0x71005a111c,28,CGroundShockerAttack::refl_GetDynamicClass,reflection,game/ai,O
@@ -3534,7 +3534,7 @@ address,size,name,name_source,subsystem,status
 0x71005bb4fc,28,fn_71005bb4fc,unknown,game/ai?,O
 0x71005bb518,44,fn_71005bb518,unknown,game/ai?,O
 0x71005bb544,36,fn_71005bb544,unknown,game/ai?,O
-0x71005bb568,728,fn_71005bb568,unknown,game/ai?,U
+0x71005bb568,728,fn_71005bb568,unknown,game/ai?,O
 0x71005bb840,9728,fn_71005bb840,unknown,game/ai?,U
 0x71005bde40,220,fn_71005bde40,unknown,game/ai?,O
 0x71005bdf1c,464,fn_71005bdf1c,unknown,game/ai?,O

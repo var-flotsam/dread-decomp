@@ -34,7 +34,7 @@ struct UnkGfx_l1d0638 {
     u8 pad_0x317a9a0[0x317acc0 - 0x317a9a0];
     UnkRenderItem_l1d0638* bound;  // 0x317acc0
     u8 pad_0x317acc8[0x317af68 - 0x317acc8];
-    void* state;    // 0x317af68
+    UnkUniformTables* state;    // 0x317af68
     void* program;  // 0x317af70
     u32 field_0x317af78;
     u8 pad_0x317af7c[0x318366b - 0x317af7c];

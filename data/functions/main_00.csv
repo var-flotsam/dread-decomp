@@ -1002,7 +1002,7 @@ address,size,name,name_source,subsystem,status
 0x7100025bd0,288,fn_7100025bd0,unknown,engine/base?,U
 0x7100025cf0,32,fn_7100025cf0,unknown,engine/base?,O
 0x7100025d10,232,fn_7100025d10,unknown,engine/base?,U
-0x7100025df8,852,fn_7100025df8,unknown,engine/base?,U
+0x7100025df8,852,fn_7100025df8,unknown,engine/base?,O
 0x710002614c,364,fn_710002614c,unknown,engine/base?,O
 0x71000262b8,584,fn_71000262b8,unknown,engine/base?,O
 0x7100026500,388,base::core::CAssetLink::refl_InitClass,reflection,engine/base,O
@@ -1669,7 +1669,7 @@ address,size,name,name_source,subsystem,status
 0x710007265c,352,base::input::CRumbleManager::CTunableRumbleManager::refl_AddFields,reflection,engine/base,O
 0x71000727bc,388,base::input::CRumbleManager::CTunableRumbleManager::refl_InitClass,reflection,engine/base,O
 0x7100072940,696,fn_7100072940,unknown,engine/base?,O
-0x7100072c00,1184,fn_7100072c00,unknown,engine/base?,U
+0x7100072c00,1184,fn_7100072c00,unknown,engine/base?,O
 0x71000730a0,564,fn_71000730a0,unknown,engine/base?,O
 0x71000732d4,272,fn_71000732d4,unknown,engine/base?,O
 0x71000733e4,500,fn_71000733e4,unknown,engine/base?,O
@@ -1806,7 +1806,7 @@ address,size,name,name_source,subsystem,status
 0x7100078314,136,fn_7100078314,unknown,engine/reflection?,O
 0x710007839c,1176,fn_710007839c,unknown,engine/reflection?,U
 0x7100078834,752,fn_7100078834,unknown,engine/reflection?,U
-0x7100078b24,376,fn_7100078b24,unknown,engine/reflection?,U
+0x7100078b24,376,fn_7100078b24,unknown,engine/reflection?,O
 0x7100078c9c,60,fn_7100078c9c,unknown,engine/reflection?,O
 0x7100078cd8,68,BuildTranslationMatrixFromVec3,inferred,engine/reflection?,O
 0x7100078d1c,112,fn_7100078d1c,unknown,engine/reflection?,O
@@ -4467,7 +4467,7 @@ address,size,name,name_source,subsystem,status
 0x71000cb784,8,fn_71000cb784,unknown,engine/reflection?,O
 0x71000cb78c,16,fn_71000cb78c,unknown,engine/reflection?,O
 0x71000cb79c,16,fn_71000cb79c,unknown,engine/reflection?,O
-0x71000cb7ac,116,fn_71000cb7ac,unknown,engine/reflection?,U
+0x71000cb7ac,116,fn_71000cb7ac,unknown,engine/reflection?,O
 0x71000cb820,20,fn_71000cb820,unknown,engine/reflection?,O
 0x71000cb834,40,fn_71000cb834,unknown,engine/reflection?,O
 0x71000cb85c,60,fn_71000cb85c,unknown,engine/reflection?,O
@@ -4597,7 +4597,7 @@ address,size,name,name_source,subsystem,status
 0x71000cef5c,8,fn_71000cef5c,unknown,engine/reflection?,O
 0x71000cef64,16,fn_71000cef64,unknown,engine/reflection?,O
 0x71000cef74,16,fn_71000cef74,unknown,engine/reflection?,O
-0x71000cef84,84,fn_71000cef84,unknown,engine/reflection?,U
+0x71000cef84,84,fn_71000cef84,unknown,engine/reflection?,O
 0x71000cefd8,12,fn_71000cefd8,unknown,engine/reflection?,O
 0x71000cefe4,36,fn_71000cefe4,unknown,engine/reflection?,O
 0x71000cf008,44,fn_71000cf008,unknown,engine/reflection?,O
@@ -5611,7 +5611,7 @@ address,size,name,name_source,subsystem,status
 0x71000ee4e8,1032,fn_71000ee4e8,unknown,engine/reflection?,U
 0x71000ee8f0,268,fn_71000ee8f0,unknown,engine/reflection?,O
 0x71000ee9fc,232,fn_71000ee9fc,unknown,engine/reflection?,O
-0x71000eeae4,588,fn_71000eeae4,unknown,engine/reflection?,m
+0x71000eeae4,588,fn_71000eeae4,unknown,engine/reflection?,O
 0x71000eed30,332,fn_71000eed30,unknown,engine/reflection?,O
 0x71000eee7c,264,fn_71000eee7c,unknown,engine/reflection?,m
 0x71000eef84,212,fn_71000eef84,unknown,engine/reflection?,O

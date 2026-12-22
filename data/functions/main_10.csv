@@ -540,7 +540,7 @@ address,size,name,name_source,subsystem,status
 0x7101022c78,220,fn_7101022c78,unknown,unknown,O
 0x7101022d54,464,fn_7101022d54,unknown,engine/reflection?,O
 0x7101022f24,120,fn_7101022f24,unknown,unknown,O
-0x7101022f9c,816,fn_7101022f9c,unknown,audio?,U
+0x7101022f9c,816,fn_7101022f9c,unknown,audio?,O
 0x71010232cc,172,fn_71010232cc,unknown,audio?,U
 0x7101023378,116,CSoundManager_Construct,inferred,unknown,O
 0x71010233ec,164,CSoundManager_Destroy,inferred,unknown,O
@@ -940,7 +940,7 @@ address,size,name,name_source,subsystem,status
 0x71010362f4,504,fn_71010362f4,unknown,audio?,O
 0x71010364ec,220,fn_71010364ec,unknown,audio?,O
 0x71010365c8,220,fn_71010365c8,unknown,audio?,O
-0x71010366a4,664,fn_71010366a4,unknown,audio?,U
+0x71010366a4,664,fn_71010366a4,unknown,audio?,O
 0x710103693c,352,fn_710103693c,unknown,audio?,O
 0x7101036a9c,920,fn_7101036a9c,unknown,audio?,O
 0x7101036e34,200,fn_7101036e34,unknown,audio?,O
@@ -1278,7 +1278,7 @@ address,size,name,name_source,subsystem,status
 0x710103ea38,464,"base::reflection::refl_InitType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>>",reflection,engine/reflection,O
 0x710103ec08,220,"base::reflection::refl_GetType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>*>",reflection,engine/reflection,O
 0x710103ece4,220,"base::reflection::refl_GetType<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset> const*>",reflection,engine/reflection,O
-0x710103edc0,896,fn_710103edc0,unknown,unknown,U
+0x710103edc0,896,fn_710103edc0,unknown,unknown,O
 0x710103f140,860,fn_710103f140,unknown,unknown,O
 0x710103f49c,872,fn_710103f49c,unknown,unknown,m
 0x710103f804,376,fn_710103f804,unknown,audio?,O
@@ -2290,7 +2290,7 @@ address,size,name,name_source,subsystem,status
 0x71010602d8,8,fn_71010602d8,unknown,unknown,O
 0x71010602e0,16,fn_71010602e0,unknown,unknown,O
 0x71010602f0,16,fn_71010602f0,unknown,unknown,O
-0x7101060300,92,fn_7101060300,unknown,unknown,U
+0x7101060300,92,fn_7101060300,unknown,unknown,O
 0x710106035c,12,fn_710106035c,unknown,unknown,O
 0x7101060368,36,fn_7101060368,unknown,unknown,O
 0x710106038c,52,fn_710106038c,unknown,unknown,O

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100072c00,1184,drafts/base/input/CRumbleManager/CTunableRumbleManager/fn_7100072c00.cpp,operations,28.2,212,lean-w4-20261205,inlined prefix-skip loop: original keeps data pointer and sxtw index; ours strength-reduces to pointer increme
+0x7100072c00,1184,drafts/base/input/CRumbleManager/CTunableRumbleManager/CTunableRumbleManager_FilePath_l072c00.cpp,match,100.0,0,anyu1222h,byte match; held: its ceiling is not in an approved class

@@ -19,7 +19,7 @@ struct UnkGfx_l1d3320 {
     u64 field_0x317adf0;
     u64 field_0x317adf8;
     u8 pad_0x317ae00[0x168];
-    void* field_0x317af68;
+    UnkUniformTables* field_0x317af68;
     void* field_0x317af70;
 };
 static_assert(__builtin_offsetof(UnkGfx_l1d3320, field_0x317add8) == 0x317add8, "");

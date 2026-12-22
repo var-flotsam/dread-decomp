@@ -1585,7 +1585,7 @@ address,size,name,name_source,subsystem,status
 0x710094848c,652,fn_710094848c,unknown,game?,U
 0x7100948718,448,fn_7100948718,unknown,game?,U
 0x71009488d8,656,fn_71009488d8,unknown,game?,O
-0x7100948b68,744,fn_7100948b68,unknown,game?,U
+0x7100948b68,744,fn_7100948b68,unknown,game?,O
 0x7100948e50,2848,fn_7100948e50,unknown,game?,U
 0x7100949970,220,fn_7100949970,unknown,game?,O
 0x7100949a4c,304,fn_7100949a4c,unknown,game?,O
@@ -2709,7 +2709,7 @@ address,size,name,name_source,subsystem,status
 0x710098ffe0,4,fn_710098ffe0,unknown,game/player?,O
 0x710098ffe4,36,fn_710098ffe4,unknown,game/player?,O
 0x7100990008,128,fn_7100990008,unknown,game/player?,O
-0x7100990088,1088,fn_7100990088,unknown,game/player?,U
+0x7100990088,1088,fn_7100990088,unknown,game/player?,O
 0x71009904c8,440,fn_71009904c8,unknown,game/player?,U
 0x7100990680,64,fn_7100990680,unknown,game/player?,O
 0x71009906c0,44,fn_71009906c0,unknown,game/player?,O
@@ -2854,7 +2854,7 @@ address,size,name,name_source,subsystem,status
 0x710099a51c,408,fn_710099a51c,unknown,game/player?,U
 0x710099a6b4,612,fn_710099a6b4,unknown,game/player?,O
 0x710099a918,504,fn_710099a918,unknown,game/player?,O
-0x710099ab10,700,fn_710099ab10,unknown,game/player?,U
+0x710099ab10,700,fn_710099ab10,unknown,game/player?,O
 0x710099adcc,468,CSamusGrappleMovementState_ResetDirectionAndFlagsForKind,inferred,game/player?,O
 0x710099afa0,96,fn_710099afa0,unknown,game/player?,O
 0x710099b000,324,fn_710099b000,unknown,game/player?,O

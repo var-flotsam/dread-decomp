@@ -24,7 +24,7 @@ struct UnkGfxContext_l1d48cc {
     u64 projection_location;  // 0x3f8
     u64 field_0x400;
     u8 pad_0x408[0x548 - 0x408];
-    void* state;    // 0x548
+    UnkUniformTables* state;    // 0x548
     void* program;  // 0x550
 };
 

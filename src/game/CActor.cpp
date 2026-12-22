@@ -1,5 +1,7 @@
 // A function of the CActor unit (unit 341, tools/tu_map.py): the counted weak reference to the actor
 // that a reflected property value holds.
+#include "base/UnkCloneHelpers.h"
+#include "base/reflection/CPointerType.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
@@ -29,63 +31,70 @@ struct ValueGuard {
     ~ValueGuard() { fn_71000a1c60(value); }
 };
 
-// A pointer type's function at +0xf0: reads the pointee out of the pointer value, giving its type
-// and the object (both zero for a null pointer); returned in memory.
-typedef UnkReflTypedPtr (*UnkPointeeFn)(void* pointer);
-
 }  // namespace
+
+// The address of the value: inline when it fits in 8 bytes, else through data.
+static inline void* DataOf(UnkReflValue& value) {
+    const CType* type = value.type;
+    if (!type)
+        return nullptr;
+    return value.by_reference == 1 || type->m_size > 8 ? value.data : &value.data;
+}
+
+static inline bool IsPointerType(const CType* type) {
+    return fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_710009bedc());
+}
+
+// The object a reflected pointer points to, with its type; empty when the type cannot be read through.
+inline UnkReflTypedPtr PointeeOf(const UnkTypedRef& ref) {
+    const CType* type = ref.type;
+    void* data = ref.ptr;
+    const CPointerType* pointer = nullptr;
+    if (type && IsPointerType(type))
+        pointer = static_cast<const CPointerType*>(type);
+    SlotFn get = pointer->m_get;
+    if (get && type == pointer)
+        return reinterpret_cast<UnkReflTypedPtr (*)(void*)>(get)(data);
+    UnkReflTypedPtr none;
+    none.ptr = nullptr;
+    none.type = nullptr;
+    return none;
+}
 
 // The reference to the object the reflected value `member` reads as (an actor, directly or through
 // a pointer), or null.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: same behaviour; the original has a 0x80-byte frame, keeps the pointee pair in
-// a stack slot addressed through x23 and lays the two branches out differently.
 UnkRefPtr fn_710023b580(void* member) {
     UnkReflReadResult read = fn_7100ad7cc0(member);
     UnkReflValue& value = read.value;
     ValueGuard guard = {&value};
-    UnkRefPtr result;
-    result.ptr = nullptr;
-    UnkWeakTarget* object = nullptr;
     if (value.type) {
-        const ReflectedObject* type = reinterpret_cast<const ReflectedObject*>(value.type);
-        bool is_pointer = fn_710009d50c(type->refl_GetDynamicClass(), fn_710009bedc());
-        if (!is_pointer) {
+        UnkWeakTarget* object;
+        if (IsPointerType(value.type)) {
+            const CType* type = value.type;
+            void* data = DataOf(value);
+            UnkTypedRef ref = {type, data};
+            UnkReflTypedPtr pointee = PointeeOf(ref);
+            char* pointee_type = pointee.type;
+            void* target = pointee.ptr;
+            const CType* target_type = reinterpret_cast<const CType*>(fn_710009dcd8(pointee_type, target));
+            // The kind test's result is unused, here and below.
             fn_7100227448();
-            fn_710009d50c(value.type, reinterpret_cast<const CType*>(g_unk_717269f450));
-            const CType* t = value.type;
-            void* addr = !t ? nullptr
-                            : (value.by_reference != 1 && t->m_size < 9) ? static_cast<void*>(&value)
-                                                                         : value.data;
-            object = static_cast<UnkWeakTarget*>(addr);
+            fn_710009d50c(target_type, reinterpret_cast<const CType*>(g_unk_717269f450));
+            object = static_cast<UnkWeakTarget*>(target);
         } else {
-            char* t = const_cast<char*>(reinterpret_cast<const char*>(value.type));
-            void* addr = !t ? nullptr
-                            : (value.by_reference != 1 && reinterpret_cast<const CType*>(t)->m_size < 9)
-                                  ? static_cast<void*>(&value)
-                                  : value.data;
-            char* pointer_type = nullptr;
-            if (fn_710009d50c(reinterpret_cast<const ReflectedObject*>(t)->refl_GetDynamicClass(), fn_710009bedc()))
-                pointer_type = t;
-            UnkPointeeFn read = *reinterpret_cast<UnkPointeeFn*>(pointer_type + 0xf0);
-            UnkReflTypedPtr pointee;
-            if (read && t == pointer_type) {
-                pointee = read(addr);
-            } else {
-                pointee.type = nullptr;
-                pointee.bits = 0;
-            }
-            char* refined = fn_710009dcd8(pointee.type, pointee.ptr);
+            const CType* type = value.type;
             fn_7100227448();
-            fn_710009d50c(reinterpret_cast<const CType*>(refined), reinterpret_cast<const CType*>(g_unk_717269f450));
-            object = static_cast<UnkWeakTarget*>(pointee.ptr);
+            fn_710009d50c(type, reinterpret_cast<const CType*>(g_unk_717269f450));
+            object = static_cast<UnkWeakTarget*>(DataOf(value));
         }
         if (WeakHandle* handle = GetWeakHandle(object)) {
-            result.ptr = handle;
-            if (++handle->ref_count == 0)
-                handle->vf_0x10();
+            UnkRefPtr held;
+            held.ptr = handle;
+            ++handle->ref_count;
+            return UnkRefPtr(held);
         }
     }
-    return result;
+    return UnkRefPtr();
 }
 
 // std::sort over a keyed array (two parallel arrays: 8-byte values and their string-id keys, as
