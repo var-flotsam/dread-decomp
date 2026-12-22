@@ -22,11 +22,6 @@ using base::global::CStrId;
 
 struct UnkActorParts_b52;
 
-// The creation flags fn_7101193f88 (game/UnkTU2729.h) takes.
-struct alignas(8) UnkSpawnFlags_le0014c {
-    u32 bits;
-};
-
 // The entity created: its flags and a byte set before it is placed.
 struct UnkMainEntity_le0014c {
     u8 pad_0x0[0x378];

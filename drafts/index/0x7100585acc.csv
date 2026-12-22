@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100585acc,460,drafts/game/CGoliathXBurstProjectionBombsAttack/CGoliathXBurstProjectionBombsAttack_Start_l585acc.cpp,operations,61.7,44,lean-h,original addresses g_unk_71726e55c0 as g_unk_71726e55b8+8 (globals merged in defining TU; extern here gives tw
+0x7100585acc,460,drafts/game/CGoliathXBurstProjectionBombsAttack/CGoliathXBurstProjectionBombsAttack_Walkback_l585acc.cpp,operations,74.8,29,anyu1222j,original csels two addresses (e55b8; +8) then loads; ours selects an offset (xzr/8) and loads register-indexed

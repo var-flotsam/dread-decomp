@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBatalloonAIComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"
+#include "game/CCharClassSoundProofTriggerComponent.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRefObj_c3.h"
@@ -23,7 +24,6 @@ using base::global::CStrId;
 // A link's target as seen here: its id at +0x48.
 struct UnkTargetLink_ovb0130;
 struct UnkWeakTarget;
-void fn_7100a30a9c(UnkTargetLink_ovb0130* self, UnkWeakTarget* target);
 
 struct UnkSpawnTarget_l119fec {
     u8 pad_0x0[0x48];

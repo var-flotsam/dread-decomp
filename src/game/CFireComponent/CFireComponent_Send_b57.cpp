@@ -45,7 +45,7 @@ struct UnkFireComponent_b57 {
 
 void fn_7100305818(void* object, UnkFireMessage_b57* message, s32* kind);
 
-bool fn_7100831aa0(UnkFireComponent_b57* self, UnkFireMessage_b57* message, void* unused, s32* kind) {
+bool fn_7100831aa0(UnkFireComponent_b57* self, UnkFireMessage_b57* message, u32 unused, s32* kind) {
     bool applies = message->vf_0x50(kind);
     if (applies) {
         message->vf_0x58(kind);

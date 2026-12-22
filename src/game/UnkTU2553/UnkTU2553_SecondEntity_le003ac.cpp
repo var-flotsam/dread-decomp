@@ -24,11 +24,6 @@ using base::global::CStrId;
 
 struct UnkActorParts_b52;
 
-// The creation flags fn_7101193f88 (game/UnkTU2729.h) takes.
-struct alignas(8) UnkSpawnFlags_le0014c {
-    u32 bits;
-};
-
 // The entity created: its flags, a byte set before it is placed, and the call that sets its rotation.
 struct UnkSecondEntity_le003ac {
     virtual void vf_0x0();
@@ -104,7 +99,7 @@ void* fn_7100e003ac(void* manager) {
     UnkActorDefFactory* factory = g_unk_71726a0220;
     const CRntString& name = IdString_le003ac(GameManagerIdTable().field_0x18a0);
     void* char_class = CastTo_le003ac<fn_71011abbd4>(def.ptr);
-    UnkSpawnFlags_le0014c flags = {g_unk_7172a0ba4c};
+    UnkSpawnFlags_le0014c flags{g_unk_7172a0ba4c};
     auto* entity = static_cast<UnkSecondEntity_le003ac*>(
         CastTo_le003ac<fn_7100d70c20>(fn_7101193f88(factory, &name, char_class, flags, nullptr)));
     entity->flags |= 8;

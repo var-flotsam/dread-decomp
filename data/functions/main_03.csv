@@ -1654,7 +1654,7 @@ address,size,name,name_source,subsystem,status
 0x710036db98,388,behaviortree::CSetAnimationForImpact::refl_InitClass,reflection,ai/behaviortree,O
 0x710036dd1c,248,fn_710036dd1c,unknown,ai/behaviortree?,O
 0x710036de14,524,CSetAnimationForImpact_SelectFrontOrBackImpactAndSend,inferred,ai/behaviortree?,O
-0x710036e020,252,fn_710036e020,unknown,ai/behaviortree?,U
+0x710036e020,252,fn_710036e020,unknown,ai/behaviortree?,O
 0x710036e11c,8,fn_710036e11c,unknown,ai/behaviortree?,O
 0x710036e124,28,behaviortree::CSetAnimationForImpact::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x710036e140,268,fn_710036e140,unknown,ai/behaviortree?,O
@@ -3924,7 +3924,7 @@ address,size,name,name_source,subsystem,status
 0x71003b5d1c,84,fn_71003b5d1c,unknown,game/ai?,O
 0x71003b5d70,128,fn_71003b5d70,unknown,game/ai?,O
 0x71003b5df0,448,fn_71003b5df0,unknown,game/ai?,m
-0x71003b5fb0,904,fn_71003b5fb0,unknown,game/ai?,U
+0x71003b5fb0,904,fn_71003b5fb0,unknown,game/ai?,O
 0x71003b6338,588,fn_71003b6338,unknown,game/ai?,O
 0x71003b6584,1068,fn_71003b6584,unknown,game/ai?,U
 0x71003b69b0,1012,fn_71003b69b0,unknown,game/ai?,U
@@ -4880,7 +4880,7 @@ address,size,name,name_source,subsystem,status
 0x71003e4164,388,behaviortree::CBigFistChangeToPatrolAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71003e42e8,64,fn_71003e42e8,unknown,ai/behaviortree?,O
 0x71003e4328,100,fn_71003e4328,unknown,ai/behaviortree?,O
-0x71003e438c,720,fn_71003e438c,unknown,ai/behaviortree?,U
+0x71003e438c,720,fn_71003e438c,unknown,ai/behaviortree?,O
 0x71003e465c,8,fn_71003e465c,unknown,ai/behaviortree?,O
 0x71003e4664,28,behaviortree::CBigFistChangeToPatrolAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x71003e4680,144,fn_71003e4680,unknown,ai/behaviortree?,O

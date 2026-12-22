@@ -24,7 +24,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkReflObjectRef_l908d30;
-UnkReflObjectRef_l908d30* fn_71009c0e24(void* owner, u64 id);
 extern UnkProperty g_unk_7172734638;
 
 struct UnkHolderRef_l908d30 : base::RefCounted {

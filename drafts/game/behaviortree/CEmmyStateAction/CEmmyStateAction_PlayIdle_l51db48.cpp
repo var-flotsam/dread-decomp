@@ -1,8 +1,7 @@
-// behaviortree::CEmmyStateAction's unit (tools/tu_map.py unit 806): picks one of three animations by a random
-// roll against the character class's thresholds (or fixed ones), in one of two sets by the movement's
-// direction, and plays it on the actor's animation component. Names and layouts are placeholders.
+// behaviortree::CEmmyStateAction's unit (tools/tu_map.py unit 806): picks an animation by a random roll against
+// the character class's thresholds (or fixed ones), in one of two sets by the movement's direction, and plays
+// it on the actor's animation component. Names and layouts are placeholders.
 #include <stdlib.h>
-#include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -10,6 +9,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CEmmyMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 struct UnkEmmyStateParams_l51db48 {
@@ -51,7 +51,7 @@ struct UnkEmmyActor_l51db48 {
     u8 pad_0x1c0[0x30];
     UnkEmmyMovement* movement;  // 0x1f0
     u8 pad_0x1f8[0x20];
-    void* tracked;  // 0x218
+    void* tracked;    // 0x218
     void* animation;  // 0x220
     u8 pad_0x228[0x18];
     UnkEmmyAI_l51db48* ai;  // 0x240
@@ -63,45 +63,38 @@ struct UnkEmmyStateAction_l51db48 {
 };
 
 // The movement's direction (vtable slot 0x280).
-inline base::math::Vector3 MovementDirection_l51db48(UnkEmmyMovement* movement) {
+static inline base::math::Vector3 MovementDirection_l51db48(UnkEmmyMovement* movement) {
     return reinterpret_cast<base::math::Vector3 (*)(UnkEmmyMovement*)>(movement->vtable[0x280 / 8])(movement);
 }
 
-inline f32 RandomRange_l51db48(f32 min, f32 max) {
+static inline f32 RandomRange_l51db48(f32 min, f32 max) {
     return (f32)((rand() & 0x7fff) * (1.0 / 32767.0)) * (max - min) + min;
-}
-
-// The direction flattened to two components, written to `out`.
-inline base::math::CVector2D* Flatten_l51db48(base::math::CVector2D* out, const base::math::Vector3& v) {
-    fn_710007b430(out, reinterpret_cast<const base::math::CVector3D*>(&v));
-    return out;
 }
 
 bool fn_710051db48(UnkEmmyStateAction_l51db48* self) {
     UnkEmmyAI_l51db48* ai = self->actor->ai;
-    UnkCharClassEmmyAI_l51db48* char_class = nullptr;
-    void* animation = nullptr;
-    if (ai) {
-        animation = self->actor->animation;
-        if (fn_710009d50c(ai->vf_0x0(), fn_710053b934())) {
-            char_class = ai->char_class;
-            if (char_class)
-                char_class = fn_710009d50c(char_class->vf_0x0(), fn_710051e010()) ? char_class : nullptr;
-        }
-    }
+    if (!ai)
+        return false;
+    void* animation = self->actor->animation;
+    if (!fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+        return false;
+    UnkCharClassEmmyAI_l51db48* char_class = ai->char_class;
+    if (char_class && !fn_710009d50c(char_class->vf_0x0(), fn_710051e010()))
+        char_class = nullptr;
     if (!animation || !char_class)
         return false;
 
-    // The request's mode and track mask, filled in once the animation is picked.
-    base::reflection::UnkReflTypeIdArg mode;
-    base::reflection::UnkReflTypeIdArg mask;
     bool first_set = true;
     UnkEmmyMovement* movement = self->actor->movement;
     if (movement && fn_710009d50c(movement->vf_0x0(), fn_710057134c())) {
         base::math::CVector2D flat;
-        void* direction = fn_71010cc3a4(movement) == 1 ? static_cast<void*>(movement->field_0x9e4)
-                                                       : Flatten_l51db48(&flat, MovementDirection_l51db48(movement));
-        first_set = fn_71005717d4(movement, direction) == 0;
+        if (fn_71010cc3a4(movement) == 1) {
+            first_set = fn_71005717d4(movement, movement->field_0x9e4) == 0;
+        } else {
+            base::math::Vector3 heading = MovementDirection_l51db48(movement);
+            fn_710007b430(&flat, reinterpret_cast<const base::math::CVector3D*>(&heading));
+            first_set = fn_71005717d4(movement, &flat) == 0;
+        }
     }
 
     u64 hash;
@@ -134,8 +127,5 @@ bool fn_710051db48(UnkEmmyStateAction_l51db48* self) {
             hash = first_set ? 0x254a95733f0ceeb0 : 0x624dc0a1495c19ac;
     }
 
-    mode.id = 0;
-    mask.id = base::global::timeline::AllLayers().bits;
-    return CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
-                                                 &g_anim_time_ref_start, &mask);
+    return UnkSendAction(animation, hash, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
 }

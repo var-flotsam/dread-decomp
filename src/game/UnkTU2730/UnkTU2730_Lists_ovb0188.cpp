@@ -220,7 +220,7 @@ void fn_710119a50c(UnkIdHolder_b0188* self) {
 void fn_71011990e8(UnkIdHolder_b0188* self) {
     ClearSection(self);
     // The callee's first argument carries nothing: it does not read x0, and the original does not set it.
-    fn_7101198e88(UnkNoArg(), true, true, false, false);
+    fn_7101198e88(UnkNoArg(), 1, 1, 0, 0);
 }
 
 using base::global::CFilePathStrId;

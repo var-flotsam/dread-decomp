@@ -72,8 +72,8 @@ struct UnkAirUpdate_l989ba4 {
 
 struct UnkAirTarget_B71a6;
 
-bool fn_710098abc0(UnkAirState_l989278* self, const UnkAirWords_B71a6* words, UnkAirRequest_B71a6* req, s32 a,
-                   s32 b);
+bool fn_710098abc0(UnkAirState_l989278* self, const UnkAirWords_B71a6* words, UnkAirRequest_B71a6* req, bool a,
+                   bool b);
 
 void fn_7100989ba4(UnkAirState_l989278* self, const f32* dt) {
     const auto* update = reinterpret_cast<const UnkAirUpdate_l989ba4*>(dt);
@@ -83,6 +83,6 @@ void fn_7100989ba4(UnkAirState_l989278* self, const f32* dt) {
     words.a = a;
     words.b = b;
     words.c = c;
-    if (fn_710098abc0(self, &words, &req, 0, 0))
+    if (fn_710098abc0(self, &words, &req, false, false))
         fn_710098ae04(reinterpret_cast<UnkAirTarget_B71a6*>(self->machine), &req);
 }

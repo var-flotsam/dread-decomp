@@ -2,13 +2,13 @@
 // word at +0x57c, plays the record at +0x580 at `at` (or the owner's position) through the sound
 // manager, then fades every group of the owner's audio component. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/CAudioComponent.h"
 #include "game/UnkTU0.h"
 #include "game/UnkXformNode.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"
 
 struct UnkAudioComponent_ovb0015;
-void fn_710071f634(UnkAudioComponent_ovb0015* self, const u32* groups, s32 level, f32 time);
 
 struct UnkProjectileOwner_lac6704 {
     u8 pad_0x0[0x44];

@@ -45,7 +45,8 @@ struct UnkCooldownXDefeatAI_l4d2fc4 {
 };
 static_assert(__builtin_offsetof(UnkCooldownXDefeatAI_l4d2fc4, skip_death_track) == 0x15837, "layout");
 
-void fn_71004d3318(UnkCooldownXDefeatAI_l4d2fc4* self);
+struct UnkCooldownBoss_l4d3318;
+void fn_71004d3318(UnkCooldownBoss_l4d3318* self);
 
 void fn_71004d2fc4(UnkCooldownXDefeatAI_l4d2fc4* self, void* arg) {
     UnkMlogMessage_l4d2fc4 message(CStrId("#MLOG_DEFEAT_BOSS_COOLDOWN_X", true));
@@ -69,5 +70,5 @@ void fn_71004d2fc4(UnkCooldownXDefeatAI_l4d2fc4* self, void* arg) {
                           base::global::timeline::AllLayers().bits))
             return;
     }
-    fn_71004d3318(self);
+    fn_71004d3318(reinterpret_cast<UnkCooldownBoss_l4d3318*>(self));
 }

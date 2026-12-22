@@ -32,7 +32,7 @@ address,size,name,name_source,subsystem,status
 0x7100a04210,208,fn_7100a04210,unknown,game/components?,O
 0x7100a042e0,440,fn_7100a042e0,unknown,game/components?,O
 0x7100a04498,124,fn_7100a04498,unknown,game/components?,O
-0x7100a04514,472,fn_7100a04514,unknown,game/components?,U
+0x7100a04514,472,fn_7100a04514,unknown,game/components?,O
 0x7100a046ec,24,fn_7100a046ec,unknown,game/components?,O
 0x7100a04704,92,fn_7100a04704,unknown,game/components?,O
 0x7100a04760,8,fn_7100a04760,unknown,game/components?,O
@@ -768,7 +768,7 @@ address,size,name,name_source,subsystem,status
 0x7100a1f8dc,184,fn_7100a1f8dc,unknown,game/components?,O
 0x7100a1f994,4,fn_7100a1f994,unknown,game/components?,O
 0x7100a1f998,256,fn_7100a1f998,unknown,game/components?,m
-0x7100a1fa98,844,fn_7100a1fa98,unknown,game/components?,U
+0x7100a1fa98,844,fn_7100a1fa98,unknown,game/components?,O
 0x7100a1fde4,180,fn_7100a1fde4,unknown,game/components?,O
 0x7100a1fe98,20,fn_7100a1fe98,unknown,game/components?,O
 0x7100a1feac,108,fn_7100a1feac,unknown,game/components?,U
@@ -1151,8 +1151,8 @@ address,size,name,name_source,subsystem,status
 0x7100a2ff9c,4,fn_7100a2ff9c,unknown,audio?,O
 0x7100a2ffa0,4,fn_7100a2ffa0,unknown,audio?,O
 0x7100a2ffa4,40,fn_7100a2ffa4,unknown,audio?,O
-0x7100a2ffcc,944,fn_7100a2ffcc,unknown,audio?,U
-0x7100a3037c,940,fn_7100a3037c,unknown,audio?,U
+0x7100a2ffcc,944,fn_7100a2ffcc,unknown,audio?,O
+0x7100a3037c,940,fn_7100a3037c,unknown,audio?,O
 0x7100a30728,64,fn_7100a30728,unknown,audio?,O
 0x7100a30768,28,fn_7100a30768,unknown,audio?,O
 0x7100a30784,28,CSoundProofTriggerComponent::refl_GetDynamicClass,reflection,audio,O

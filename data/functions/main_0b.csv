@@ -4101,7 +4101,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb2894,368,fn_7100bb2894,unknown,game/characters?,O
 0x7100bb2a04,268,fn_7100bb2a04,unknown,game/characters?,O
 0x7100bb2b10,36,fn_7100bb2b10,unknown,game/characters?,O
-0x7100bb2b34,212,fn_7100bb2b34,unknown,game/characters?,U
+0x7100bb2b34,212,fn_7100bb2b34,unknown,game/characters?,O
 0x7100bb2c08,28,CCharClassFXLinkEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb2c24,12,CCharClassFXLinkEvent::refl_Equals,reflection,game/characters,O
 0x7100bb2c30,8,CCharClassFXLinkEvent::refl_Hash,reflection,game/characters,O

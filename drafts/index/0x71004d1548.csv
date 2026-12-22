@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004d1548,1520,drafts/game/CCooldownXBossAIComponent/fn_71004d1548.cpp,operations,16.1,316,lean-fam0a,97.5% opcodes in order; original loads each entity ref's +0x10 twice (test; then argument) and pairs the track
+0x71004d1548,1520,drafts/game/CCooldownXBossAIComponent/CCooldownXBossAIComponent_Start_l4d1548.cpp,registers or order,94.7,20,anyu1222j,order only (20 insns): fn_71004d57d0 GOT load before link address/handle load in original; timer max kept in s

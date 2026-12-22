@@ -1,6 +1,7 @@
 // Static initialiser of a global with five embedded sub-objects (a vtable pointer at the start
 // of each, and a back pointer 0x20 bytes on); registers its destructor with atexit.
 #include "base/UnkAtExit.h"
+#include "game/UnkTU33.h"
 #include "types.h"
 
 #define HIDDEN __attribute__((visibility("hidden")))
@@ -27,7 +28,6 @@ struct UnkMultiObj_0xe8 {
     void* self_0xe0;
 };
 
-extern UnkMultiObj_0xe8 g_unk_7101d4ee20 HIDDEN;
 extern u8 g_unk_7101a197b0[] HIDDEN, g_unk_7101a197f8[] HIDDEN, g_unk_7101a19840[] HIDDEN,
     g_unk_7101a19888[] HIDDEN, g_unk_7101a198d0[] HIDDEN;
 

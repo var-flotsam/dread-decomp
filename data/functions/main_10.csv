@@ -333,7 +333,7 @@ address,size,name,name_source,subsystem,status
 0x710101a35c,8,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Equals,reflection,audio,O
 0x710101a364,8,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Hash,reflection,audio,O
 0x710101a36c,28,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_TypeOf,reflection,audio,O
-0x710101a388,268,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Construct,reflection,audio,U
+0x710101a388,268,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Construct,reflection,audio,O
 0x710101a494,4,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_CopyConstruct,reflection,audio,O
 0x710101a498,4,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_MoveConstruct,reflection,audio,O
 0x710101a49c,12,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Destroy,reflection,audio,O
@@ -2386,7 +2386,7 @@ address,size,name,name_source,subsystem,status
 0x7101068980,412,fn_7101068980,unknown,gui?,O
 0x7101068b1c,356,fn_7101068b1c,unknown,unknown,O
 0x7101068c80,132,fn_7101068c80,unknown,game/components?,M
-0x7101068d04,108,fn_7101068d04,unknown,unknown,U
+0x7101068d04,108,fn_7101068d04,unknown,unknown,m
 0x7101068d70,524,fn_7101068d70,unknown,game/components?,U
 0x7101068f7c,444,fn_7101068f7c,unknown,game/components?,U
 0x7101069138,360,fn_7101069138,unknown,game/components?,U
@@ -4912,7 +4912,7 @@ address,size,name,name_source,subsystem,status
 0x71010fee24,796,fn_71010fee24,unknown,unknown,U
 0x71010ff140,376,fn_71010ff140,unknown,unknown,O
 0x71010ff2b8,272,fn_71010ff2b8,unknown,game/ai?,O
-0x71010ff3c8,324,fn_71010ff3c8,unknown,game/ai?,U
+0x71010ff3c8,324,fn_71010ff3c8,unknown,game/ai?,O
 0x71010ff50c,64,fn_71010ff50c,unknown,game/ai?,O
 0x71010ff54c,68,fn_71010ff54c,unknown,game/components?,O
 0x71010ff590,68,fn_71010ff590,unknown,game/components?,O

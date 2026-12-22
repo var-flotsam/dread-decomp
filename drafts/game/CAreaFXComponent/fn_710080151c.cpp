@@ -7,13 +7,13 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTileOutline.h"
+#include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkTileOutlines;
 struct UnkVec3_71003e6530;
-void fn_7100d62e04(UnkTileOutlines* self, UnkTileOutline* outline);
 
 // The outline names: twenty string ids after 0x30 bytes of other statics.
 struct UnkOutlineIds_l80151c {

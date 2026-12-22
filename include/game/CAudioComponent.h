@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkAudioComponent_ovb0015;
 struct UnkEntitySoundComponent;
 namespace base::snd { struct SoundHandle; }
 void fn_7100719064(UnkEntitySoundComponent* self, bool a, bool b, bool c, bool d);
@@ -14,3 +15,4 @@ base::snd::SoundHandle CAudioComponent_FindSoundHandleByPath(UnkEntitySoundCompo
 void fn_710071a398(void* target, u32* mask, f32 a, f32 b);
 extern s32 g_unk_717270f61c;  // The live sound count.
 extern void* g_unk_7101a6cca0[];
+void fn_710071f634(UnkAudioComponent_ovb0015* self, const u32* groups, s32 level, f32 time);

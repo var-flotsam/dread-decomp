@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006dd640,612,drafts/game/CVulkranAIComponent/CVulkranAIComponent_PoseAngle_l6dd640.cpp,operations,42.5,76,lean-c,side-select compares: original rematerializes +-0.001 per compare (12 more insns) and schedules the dot produc
+0x71006dd640,612,drafts/game/CVulkranAIComponent/CVulkranAIComponent_PoseAngle_l6dd640.cpp,operations,43.1,75,anyu1222j,153 vs 141 insns: original materializes +-0.001 separately for each side-select compare; ours merges them; opc

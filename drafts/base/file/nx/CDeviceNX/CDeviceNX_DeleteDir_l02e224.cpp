@@ -1,5 +1,5 @@
-// base::file::nx::CDeviceNX's unit (tools/tu_map.py unit 38): deletes a directory, optionally deleting the
-// files listed in it first (and committing the save data after each). Names and layouts are placeholders.
+// CDeviceNX's unit (tools/tu_map.py unit 38): deletes a directory, optionally deleting the files listed
+// in it first (committing the save data after each if asked). Names and layouts are placeholders.
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"
@@ -15,15 +15,16 @@ s32 DeleteDirectory(const char* path);
 
 using base::global::CRntString;
 
-// A node of a directory listing: a path and the next node.
-struct UnkDirEntryNode_l02e224 {
-    CRntString path;
-    UnkDirEntryNode_l02e224* next;  // 0x30
+// A node of the list of strings the table fills.
+struct UnkStrNode_l02e468 {
+    CRntString str;
+    UnkStrNode_l02e468* next;  // 0x30
 };
+static_assert(__builtin_offsetof(UnkStrNode_l02e468, next) == 0x30, "layout");
 
-// The list of paths a directory listing fills.
-struct UnkDirEntryList_l02e224 : base::UnkVtableList<UnkDirEntryNode_l02e224> {
-    UnkDirEntryList_l02e224() {
+// The list of strings, with its own vtable.
+struct UnkStrList_l02e468 : base::UnkVtableList<UnkStrNode_l02e468> {
+    UnkStrList_l02e468() {
         vtable = g_unk_7101a1a070 + 2;
         count = 0;
         head = nullptr;
@@ -31,36 +32,42 @@ struct UnkDirEntryList_l02e224 : base::UnkVtableList<UnkDirEntryNode_l02e224> {
         allocator = GetDefaultAllocator();
         flags = 0x13;
     }
-    ~UnkDirEntryList_l02e224() {
+    // Tears the list down given its first node, read before.
+    void Destroy(UnkStrNode_l02e468* first) {
         vtable = g_unk_7101a1a070 + 2;
-        base::IAllocator* from = allocator;
-        for (UnkDirEntryNode_l02e224* node = head; node;) {
-            UnkDirEntryNode_l02e224* next = node->next;
-            node->path.~CRntString();
-            from->Free(node);
-            node = next;
+        if (!first)
+            return;
+        base::IAllocator* nodes_allocator = allocator;
+        for (UnkStrNode_l02e468* n = first; n;) {
+            UnkStrNode_l02e468* next = n->next;
+            n->~UnkStrNode_l02e468();
+            nodes_allocator->Free(n);
+            n = next;
         }
     }
 };
 
-u32 fn_710002e6e0(void* table, const CRntString* path, bool a, bool b, bool c, UnkDirEntryList_l02e224* out);
+u32 fn_710002e6e0(void* table, const CRntString* path, u32 mode, bool a, bool b, UnkStrList_l02e468* out);
 
-// Deletes one file of the device, committing the save data after it when asked.
-static inline void DeleteListedFile(void* table, const CRntString& path, bool commit) {
+// Deletes one listed file of the device, committing the save data after it when asked.
+inline void DeleteListedFile(void* table, const CRntString& path, bool commit) {
     CRntString file = fn_710002df80(table, path);
     if (nn::fs::DeleteFile(file.data) == 0 && commit)
         nn::fs::CommitSaveData("savedata");
 }
 
-s32 fn_710002e224(void* table, const CRntString* path, bool deleteFiles, bool commit) {
+s32 fn_710002e224(void* table, const CRntString* path, bool delete_files, bool commit) {
     CRntString full = fn_710002df80(table, *path);
-    if (deleteFiles) {
-        UnkDirEntryList_l02e224 files;
-        u32 listed = fn_710002e6e0(table, path, false, false, true, &files);
-        UnkDirEntryNode_l02e224* first = files.head;
-        if (listed == 0) {
-            for (UnkDirEntryNode_l02e224* node = first; node; node = node->next)
-                DeleteListedFile(table, node->path, commit);
+    if (delete_files) {
+        UnkStrList_l02e468 files;
+        u32 listed = fn_710002e6e0(table, path, 0, false, true, &files);
+        UnkStrNode_l02e468* first = files.head;
+        if (listed != 0) {
+            files.Destroy(first);
+        } else {
+            for (UnkStrNode_l02e468* n = first; n; n = n->next)
+                DeleteListedFile(table, n->str, commit);
+            files.Destroy(first);
         }
     }
     s32 result = nn::fs::DeleteDirectory(full.data ? full.data : g_empty_text);

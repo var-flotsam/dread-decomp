@@ -144,7 +144,6 @@ struct UnkGooplotKeys_ovb0123 {
     u8 pad_0x0[0x30];
     u64 jump_time;  // 0x30
 };
-extern UnkGooplotKeys_ovb0123* g_unk_71726e7000 __attribute__((visibility("hidden")));
 
 struct UnkGooplotRecords_ovb0123;
 void fn_7100595e28(UnkGooplotRecords_ovb0123* self, const u64* key, f32 value);

@@ -67,7 +67,6 @@ struct UnkAutclastChargeAttack_l3b6338 {
 };
 static_assert(__builtin_offsetof(UnkAutclastChargeAttack_l3b6338, entries) == 0x90, "layout");
 
-void fn_71003b69b0(UnkAutclastChargeAttack_l3b6338* self);
 void fn_71003b5fb0(UnkAutclastChargeAttack_l3b6338* self, u32 state);
 
 inline CVector3D UpAxis(UnkAutclastOwner_l3b6338* owner) {

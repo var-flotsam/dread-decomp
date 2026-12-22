@@ -3485,7 +3485,7 @@ address,size,name,name_source,subsystem,status
 0x71007b0240,456,fn_71007b0240,unknown,game/components?,O
 0x71007b0408,100,fn_71007b0408,unknown,game/components?,O
 0x71007b046c,1244,fn_71007b046c,unknown,game/components?,U
-0x71007b0948,1212,fn_71007b0948,unknown,game/components?,U
+0x71007b0948,1212,fn_71007b0948,unknown,game/components?,O
 0x71007b0e04,592,fn_71007b0e04,unknown,game/components?,U
 0x71007b1054,60,fn_71007b1054,unknown,game/components?,O
 0x71007b1090,4,fn_71007b1090,unknown,game/components?,O
