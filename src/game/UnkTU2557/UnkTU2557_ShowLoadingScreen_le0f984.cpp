@@ -10,6 +10,7 @@
 #include "game/UnkTU244.h"
 #include "game/UnkTU2557.h"
 #include "game/UnkTU286.h"
+#include "game/UnkMinimapVec3.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -17,10 +18,6 @@ using base::global::CFilePathStrId;
 struct UnkToggle;
 struct UnkLoadingTips;
 struct UnkMinimapCamera;
-
-struct UnkMinimapVec3 {
-    f32 x, y, z;
-};
 
 void fn_7100145400(UnkMinimapCamera* camera, const UnkMinimapVec3* target);
 void fn_7100209f60(UnkToggle* self, bool on);
