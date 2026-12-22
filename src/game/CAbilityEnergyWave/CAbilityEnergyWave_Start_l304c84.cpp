@@ -22,12 +22,8 @@
 
 struct UnkInventory;
 struct UnkPlayer;
-struct UnkSamusGunComponent;
 struct UnkScriptCaller;
 
-void fn_71003053c4(CAbilityEnergyWave* self, UnkNoArg, bool);
-void fn_710085ab38(UnkSamusGunComponent* gun);
-const base::global::CStrId& fn_7100840844(UnkSamusGunComponent*);
 UnkAbility* fn_7100df59cc(UnkPlayer* self);
 
 // The player's multi-lockon ability, as this unit reads it.
@@ -57,7 +53,7 @@ struct UnkEnergyWavePlayer_l304c84 {
     u8 pad_0x1e8[0x88];
     UnkInventory* inventory;  // 0x270
     u8 pad_0x278[0x30];
-    UnkSamusGunComponent* gun;  // 0x2a8
+    UnkSamusGunComponent_b50* gun;  // 0x2a8
 };
 
 // The wave's timer, which the layout header hides in padding.
@@ -87,7 +83,7 @@ static inline bool IsLocalGunBusy(UnkOwner* owner) {
     if (fn_7100defcd4(g_unk_7101d47310) != owner)
         return false;
     auto* player = reinterpret_cast<UnkEnergyWavePlayer_l304c84*>(owner);
-    return player->gun && fn_710083cd4c(reinterpret_cast<UnkSamusGunComponent_b50*>(player->gun));
+    return player->gun && fn_710083cd4c(player->gun);
 }
 
 // The qualified id of an item property, built on first use.
@@ -112,10 +108,9 @@ void fn_7100304c84(CAbilityEnergyWave* self, s32 reason) {
     if (reason != 2)
         fn_7100305088(reinterpret_cast<UnkEnergyWavePlayer_l304c84*>(owner)->script, "OnAbilityEWBegin", g_empty_text);
     UnkEnergyWavePlayer_l304c84* local = LocalPlayer();
-    if (UnkSamusGunComponent* gun = local->gun) {
+    if (UnkSamusGunComponent_b50* gun = local->gun) {
         auto* typed = reinterpret_cast<UnkEnergyWaveGun*>(gun);
         gun = fn_710009d50c(typed->GetClass(), fn_7100857564()) ? gun : nullptr;  // CSamusGunComponent
-        auto* beam_gun = reinterpret_cast<UnkSamusGunComponent_b50*>(gun);
         fn_710085ab38(gun);
         self->gun_id = fn_7100840844(gun);
         lockon = MultiLockon();
@@ -124,15 +119,15 @@ void fn_7100304c84(CAbilityEnergyWave* self, s32 reason) {
 
         if (fn_7101142928(local->inventory, ItemId(g_unk_717275ac18)) > 0.0f &&
             fn_7101142928(local->inventory, ItemId(g_unk_717275ac58)) <= 0.0f) {
-            fn_710083f32c(beam_gun, reinterpret_cast<const base::global::CStrId*>(GameManagerIdTable().pad_0x0 + 0x1850),
+            fn_710083f32c(gun,reinterpret_cast<const base::global::CStrId*>(GameManagerIdTable().pad_0x0 + 0x1850),
                           true, true, false);
-            fn_710083f32c(beam_gun, &g_unk_71726af0d0, false, true, false);
+            fn_710083f32c(gun,&g_unk_71726af0d0, false, true, false);
         } else if (fn_7101142928(local->inventory, ItemId(g_unk_717275ac58)) > 0.0f &&
                    reinterpret_cast<UnkGunItem_l304c84*>(
                        fn_710083e9d4(reinterpret_cast<UnkStruct_710083e9d4*>(gun),
                                      reinterpret_cast<const u64*>(&g_unk_71726af0d0), false))
                        ->vf_0x30()) {
-            fn_710083f32c(beam_gun, &g_unk_71726af0d0, false, true, false);
+            fn_710083f32c(gun,&g_unk_71726af0d0, false, true, false);
         }
     }
     reinterpret_cast<UnkEnergyWaveTimer_l304c84*>(self)->field_0x3c8 = g_unk_7172728150.field_0x28;
