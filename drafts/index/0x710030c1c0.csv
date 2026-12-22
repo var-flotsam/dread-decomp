@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710030c1c0,384,drafts/game/CAbilityGhostAura/fn_710030c1c0.cpp,control flow,20.8,75,lean-measure,branch structure of angle/side selection; x loaded via int register; best draft is attempt 1 form (draft holds; any-kind test (RULES 11; 2026-12-03): fail; it writes a byte that the original leaves unwritten by the return; not to be promoted unchanged
+0x710030c1c0,384,drafts/game/CAbilityGhostAura/CAbilityGhostAura_PickSide_l30c1c0.cpp,control flow,42.3,55,anyu1222l,both angle limits must load unconditionally before the x-near cset; then ccmp/fccmp chain; ours branches on x-

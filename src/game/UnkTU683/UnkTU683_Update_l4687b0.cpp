@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CChozoRobotSoldierAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
@@ -19,8 +20,6 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 
 struct UnkUnit1444_o0309;
 base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self);
-
-char* fn_710046eee4();
 
 struct UnkEntity_l4687b0 {
     u8 pad_0x0[0x18];

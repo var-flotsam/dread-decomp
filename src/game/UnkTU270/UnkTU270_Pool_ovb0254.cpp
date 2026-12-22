@@ -4,6 +4,7 @@
 // buffer of the entries seen from a view (fn_71001ec09c lists them), the tree's growth (fn_71001ec680), a sphere around
 // the points of a list of nodes (fn_71001eb6b4) and the sort of the seen entries (fn_71001ea860). Names and layouts
 // are placeholders.
+#include "base/UnkNoArg.h"
 #include <new>
 
 #include "base/math/Matrix44.h"
@@ -110,7 +111,7 @@ bool fn_71001ba188(UnkFrustum_ovb0254* view, UnkSphere* sphere);        // wheth
 
 // The entries of both tables whose sphere is in the view: appended to `out1`, and their objects (when they want
 // to be told, once a frame) to `out2`. The fourth and sixth parameters are not read.
-void fn_71001ec09c(UnkPool_ovb0254* self, UnkFrustum_ovb0254* view, UnkPoolEntry_ovb0254** out1, u32, void** out2, u64,
+void fn_71001ec09c(UnkPool_ovb0254* self, UnkFrustum_ovb0254* view, UnkPoolEntry_ovb0254** out1, UnkNoArg, void** out2, UnkNoArg,
                    u32* count1, u32* count2) {
     u32 frame = g_unk_7101d58e48;
     u32 n = self->countA;

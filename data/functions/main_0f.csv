@@ -79,7 +79,7 @@ address,size,name,name_source,subsystem,status
 0x7100f04520,432,fn_7100f04520,unknown,game?,O
 0x7100f046d0,140,fn_7100f046d0,unknown,game?,O
 0x7100f0475c,108,fn_7100f0475c,unknown,game?,O
-0x7100f047c8,88,fn_7100f047c8,unknown,game?,U
+0x7100f047c8,88,fn_7100f047c8,unknown,game?,m
 0x7100f04820,36,fn_7100f04820,unknown,game?,O
 0x7100f04844,8,fn_7100f04844,unknown,game?,O
 0x7100f04850,140,fn_7100f04850,unknown,game?,O
@@ -3642,7 +3642,7 @@ address,size,name,name_source,subsystem,status
 0x7100f89374,220,base::reflection::refl_GetType<CEnvironmentMusicPresets const*>,reflection,engine/reflection,O
 0x7100f89450,552,fn_7100f89450,unknown,game?,O
 0x7100f89678,416,fn_7100f89678,unknown,game?,O
-0x7100f89818,400,fn_7100f89818,unknown,game?,U
+0x7100f89818,400,fn_7100f89818,unknown,game?,O
 0x7100f899a8,700,fn_7100f899a8,unknown,game?,O
 0x7100f89c64,480,fn_7100f89c64,unknown,game?,O
 0x7100f89e44,404,fn_7100f89e44,unknown,game?,O
@@ -5090,8 +5090,8 @@ address,size,name,name_source,subsystem,status
 0x7100fca47c,212,fn_7100fca47c,unknown,audio?,M
 0x7100fca550,892,fn_7100fca550,unknown,audio?,O
 0x7100fca8cc,784,fn_7100fca8cc,unknown,audio?,O
-0x7100fcabdc,252,fn_7100fcabdc,unknown,audio?,U
-0x7100fcacd8,248,fn_7100fcacd8,unknown,audio?,U
+0x7100fcabdc,252,fn_7100fcabdc,unknown,audio?,O
+0x7100fcacd8,248,fn_7100fcacd8,unknown,audio?,O
 0x7100fcadd0,128,fn_7100fcadd0,unknown,audio?,O
 0x7100fcae50,128,fn_7100fcae50,unknown,audio?,O
 0x7100fcaed0,28,sound::SGUISoundEventsSelector::refl_GetDynamicClass,reflection,audio,O
@@ -5129,8 +5129,8 @@ address,size,name,name_source,subsystem,status
 0x7100fcdbb8,840,fn_7100fcdbb8,unknown,engine/reflection?,O
 0x7100fcdf00,652,fn_7100fcdf00,unknown,unknown,U
 0x7100fce18c,512,fn_7100fce18c,unknown,unknown,O
-0x7100fce38c,240,fn_7100fce38c,unknown,unknown,U
-0x7100fce47c,236,fn_7100fce47c,unknown,unknown,U
+0x7100fce38c,240,fn_7100fce38c,unknown,unknown,O
+0x7100fce47c,236,fn_7100fce47c,unknown,unknown,O
 0x7100fce568,128,fn_7100fce568,unknown,unknown,O
 0x7100fce5e8,128,fn_7100fce5e8,unknown,unknown,O
 0x7100fce668,108,fn_7100fce668,unknown,unknown,O

@@ -2,9 +2,8 @@
 // (+0x18) steps through the slice, objects whose flags pass the iterator's mask/filter get their
 // vf_0x18 called with a {token, context} pair, and the walk stops once the call bumped the token
 // (+0x8). Names and layouts are placeholders.
+#include "game/UnkWalkList.h"
 #include "types.h"
-
-struct UnkWalkObject_ovb0274;
 
 struct UnkWalkCallArgs_ovb0274 {
     u64 token;
@@ -21,12 +20,6 @@ struct UnkWalkObject_ovb0274 {
     u32 flags;  // 0x8
 };
 
-struct UnkWalkList_ovb0274 {
-    UnkWalkObject_ovb0274** data;  // 0x0
-    u8 pad_0x8[8];
-    u32 count;  // 0x10
-};
-
 struct UnkWalk_ovb0274 {
     UnkWalkList_ovb0274* list;  // 0x0
     u64 token;                  // 0x8
@@ -38,12 +31,10 @@ struct UnkWalk_ovb0274 {
     u8 active;                  // 0x28
 };
 
-UnkWalkObject_ovb0274** fn_71000699a0(UnkWalkList_ovb0274* list, f32 key);
-UnkWalkObject_ovb0274** fn_710006993c(UnkWalkList_ovb0274* list, f32 key);
 bool fn_71000687d8(UnkWalk_ovb0274* self, UnkWalkObject_ovb0274** begin, UnkWalkObject_ovb0274** end, bool skipFlagged);
 
 bool fn_7100068950(UnkWalk_ovb0274* self, f32 key, bool fromStart, bool toEnd, bool skipFlagged) {
-    if (!self->list || !self->list->count)
+    if (!self->list || !self->list->keys.count)
         return false;
     if (!fromStart && !toEnd) {
         self->cursor = fn_710006993c(self->list, key);
@@ -54,6 +45,6 @@ bool fn_7100068950(UnkWalk_ovb0274* self, f32 key, bool fromStart, bool toEnd, b
     if (self->cursor > lower)
         self->cursor = lower;
     if (lower > upper)
-        upper = &self->list->data[self->list->count];
+        upper = &self->list->data[self->list->keys.count];
     return fn_71000687d8(self, lower, upper, skipFlagged);
 }

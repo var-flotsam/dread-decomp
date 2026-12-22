@@ -3,14 +3,8 @@
 // clears the flag at +0x146d9 when it runs out, then fn_71003de48c and fn_71003de5f4 with the
 // frame time. Names and layouts are placeholders.
 #include "game/UnkGameManager.h"
+#include "game/UnkBatalloonAIComponent.h"
 #include "types.h"
-
-struct UnkBatalloonAIComponent {
-    u8 pad_0x0[0x146d9];
-    bool bReceivingCall;
-    u8 pad_0x146da[0x2];
-    f32 field_0x146dc;
-};
 
 void fn_71005a2558(UnkBatalloonAIComponent* self, f32 dt);
 void fn_71003ddeec(UnkBatalloonAIComponent* self);

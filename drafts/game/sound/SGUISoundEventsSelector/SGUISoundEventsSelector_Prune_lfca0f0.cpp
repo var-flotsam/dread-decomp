@@ -14,12 +14,6 @@
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && ref->serial == serial && serial != -1)
-        return ref->object;
-    return nullptr;
-}
-
 // What a map entry's handle names while its slot still has the handle's serial; null otherwise.
 static inline UnkSound* HandleObject_lfca0f0(const base::snd::SoundHandle* handle) {
     if (!handle->ref)

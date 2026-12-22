@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710021f704,340,drafts/game/UnkTU324/fn_710021f704.cpp,operations,24.7,63,lean-b5,search loop shape (original keeps a position register and elides the second null path); epilogue order
+0x710021f704,340,drafts/game/UnkTU324/UnkTU324_SelectEntry_l21f704.cpp,operations,64.7,30,anyu1222k,search loop: original keeps a second pointer one past the current entry (x28; load at [x28;-8]; name address p

@@ -7,6 +7,7 @@
 // (fn_71000fd43c, src/base/snd/CSoundSystemATK.cpp). The name is inferred: no RTTI, reflection
 // string or mercury-engine-data-structures entry names it. The sound's own type is still a placeholder.
 
+#include "base/snd/SoundHandle.h"
 #include "base/snd/UnkSound.h"
 #include "types.h"
 
@@ -16,5 +17,10 @@ struct SoundSlot {
     UnkSound* object;
     s64 serial;
 };
+
+// The sound a handle is on, null once it is gone.
+inline UnkSound* SoundHandle::Get() const {
+    return ref && (ref->serial == serial) & (serial != -1) ? ref->object : nullptr;
+}
 
 }  // namespace base::snd

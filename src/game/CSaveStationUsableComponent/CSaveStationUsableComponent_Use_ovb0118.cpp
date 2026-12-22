@@ -45,8 +45,6 @@ struct UnkSaveCallback_ovb0118 {
 struct UnkGuiComposition_ovb0090;
 struct UnkMapCallback_ovb0090;
 
-inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
-
 struct UnkShipRechargeEntity_b49a4;
 
 struct UnkWorld;

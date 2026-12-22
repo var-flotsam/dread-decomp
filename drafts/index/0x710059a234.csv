@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710059a234,436,drafts/game/CGooplotAIComponent/fn_710059a234.cpp,operations,50.5,53,lean-fam0a,one load short: the original re-reads the transform flags (+0x90) on the angles-valid path instead of reusing
+0x710059a234,436,drafts/game/CGooplotAIComponent/CGooplotAIComponent_Stop_l59a234.cpp,registers or order,92.7,8,anyu1222l,only the tunable's address load (GOT) and the timer block are ordered differently around the list-clear stores

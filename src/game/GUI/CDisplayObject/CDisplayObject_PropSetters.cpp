@@ -4,6 +4,7 @@
 // stores it in the block and tells the object of the change (vf_0xa0, the first time, or with the block's
 // own dirty flag at +8). Each returns an empty result of kind 2. Names and layouts are placeholders.
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkTU2747.h"
 #include "types.h"
 
 struct UnkValueSet_gdo {
@@ -38,7 +39,6 @@ struct UnkGuiParams_gdo {
     u32 field_0x30;  // the second block's word
 };
 
-UnkGuiParams_gdo* fn_71011ce0d8(UnkGuiDisplayObject* self);
 UnkGuiParams_gdo* fn_71011ce24c(UnkGuiDisplayObject* self);
 
 template <class T>

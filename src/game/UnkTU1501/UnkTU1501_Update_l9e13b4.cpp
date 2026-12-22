@@ -23,7 +23,7 @@ struct UnkContact_ovb0048;
 base::math::Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
 void fn_71009e1714(UnkSamusMovement_l9e13b4* self, f32 dt);
 void fn_71009e244c(UnkSamusMovement_l9e13b4* self, f32 dt);
-void fn_71010db628(UnkSamusMovement_l9e13b4* self, f32 dt);
+f32 fn_71010db628(UnkSamusMovement_l9e13b4* self, f32 dt);
 void fn_71009e2778(UnkSamusMovement_l9e13b4* self, UnkBody_l9e13b4* body);
 
 void fn_71009e13b4(UnkSamusMovement_l9e13b4* self, f32 dt) {

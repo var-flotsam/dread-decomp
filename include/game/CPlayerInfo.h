@@ -24,3 +24,4 @@ void fn_7100f0c248(UnkPlayerInfo_ovb0071* self, const base::math::CVector3D* pos
 void CPlayerInfo_TickTimedEntries(UnkPlayerInfo_ovb0071* self, f32 dt);
 char* fn_7100f0e208(char* p0, u32 p1);
 char* fn_7100f0e21c(char* p0, u32 p1);
+u8 fn_7100f0e228(char* p0);

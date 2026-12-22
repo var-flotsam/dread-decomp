@@ -539,8 +539,6 @@ struct UnkSlideParams_ovb0004 {
 static_assert(__builtin_offsetof(UnkSlideParams_ovb0004, field_0x44) == 0x44, "layout");
 static_assert(sizeof(UnkSlideParams_ovb0004) == 0x48, "layout");
 
-void fn_71009b1ae8(UnkSlideState_ovb0004* self, const u64* event);
-
 void fn_7100994c08(UnkSlideState_ovb0004* self, const u64* event) {
     fn_71009b1ae8(self, event);
     fn_710099230c(self);

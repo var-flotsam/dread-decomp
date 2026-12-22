@@ -4,6 +4,7 @@
 // position) with the threshold of the class data. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "game/CMagmaKraidScenarioControllerComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"
@@ -13,7 +14,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkMagmaKraidController_b47;
-bool fn_7100917c5c(UnkMagmaKraidController_b47* self);
 
 extern const u64 g_unk_710164a250;
 

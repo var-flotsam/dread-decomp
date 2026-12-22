@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/CCharClassLockOnMissileMovement.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -23,7 +24,6 @@ struct UnkLockOnMissileSteering : UnkTunable {
     f32 field_0x4c;  // weave speed
 };
 static_assert(__builtin_offsetof(UnkLockOnMissileSteering, field_0x4c) == 0x4c, "layout");
-extern UnkTunable g_unk_7172754868;
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_710164b870[];
 

@@ -5692,6 +5692,7 @@ generated:0x71012040c8,unresolved,3,
 0x71001324f0,unresolved,7,
 0x7100133e28,unresolved,11,
 0x710013d35c,unresolved,4,
+0x71001421e0,section,1,"classes: own-table 1; own-table compared: 0x71001421e0: the switch's 25-byte jump table is byte-equal with the original's at 0x7101647cce; by: var-flotsam; on: 2026-12-22; why: anyu1222l: byte matches whose only unchecked references are the function's own statics and guards, or its own switch table"
 0x710014c660,unresolved,4,
 0x710014cbb8,unresolved,4,classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: anyu1222h: byte matches whose only unresolved references are their own or an inline helper's function-local statics
 0x7100153a90,section,1,
@@ -5758,6 +5759,7 @@ generated:0x71012040c8,unresolved,3,
 0x710037415c,unresolved,2,
 0x7100375dac,unresolved,4,
 0x710037a4bc,unresolved,3,
+0x710037b7b4,unresolved,3,classes: inline-static 3; by: var-flotsam; on: 2026-12-22; why: anyu1222k: byte matches; 0x710037b7b4 names the same inline helper's static and guard as its caller 0x710037a4bc; 0x7100572130 names its own colour table and that table's guard
 0x710037d138,unresolved,7,
 0x710037fe18,unresolved,4,
 0x7100388e20,unresolved,7,

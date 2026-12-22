@@ -50,14 +50,12 @@ static inline bool IsActiveAndFrozen(UnkAttackObject_l134084* attack, UnkOwner_l
     return frostbite && active && fn_71007f9f20(frostbite);
 }
 
-// CLEANUP(steering): barrier: keeps the null path's test of the result, which would be folded away
 void fn_7101134084(UnkAttackAI_l134084* self, f32 dt) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
     bool frozen = false;
     if (UnkAttackObject_l134084* attack = self->attack)
         frozen = IsActiveAndFrozen(attack, self->owner);
-    // Keeps the test of frozen on the path without an attack object.
-    asm("" : "+r"(frozen));
-    if (!frozen && self->attack)
-        self->attack->vf_0x40(dt);
+    UnkAttackObject_l134084* attack = self->attack;
+    if (attack && !frozen)
+        attack->vf_0x40(dt);
 }

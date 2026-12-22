@@ -2,6 +2,7 @@
 // speed floor from the run info), stops the gun, and lets the screw attack's spin jump track reset the
 // animation. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameBlackboard.h"
@@ -10,7 +11,6 @@
 #include "game/UnkTU1501.h"
 #include "types.h"
 
-void fn_710083ec2c(void* gun);
 void fn_710034eac8(void* object);
 
 static inline const CGameBBPropID& GetQualifiedId_l9ea070(UnkPropertyEx<>& item) {
