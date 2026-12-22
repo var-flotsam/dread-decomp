@@ -2,8 +2,7 @@
 // scenario blackboard after the base step: reads its flags and state from the section the game manager
 // names, applies the pending flags, starts or stops the animation and the state machine accordingly.
 // Names and layouts are placeholders.
-#include "../../../src/game/UnkSmRequest_A5_b73.h"
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game/UnkSmRequest_A5_b73.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/TypeObject.h"
 #include "base/global/CStrId.h"
@@ -18,11 +17,11 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 #include "game/CAbilityShinespark.h"
 
 using base::global::CStrId;
-extern UnkProperty g_unk_71727311d8;
 
 struct UnkDoorFlow_b0251;
 void fn_71008d2690(UnkDoorFlow_b0251* self);
@@ -94,7 +93,7 @@ static_assert(__builtin_offsetof(UnkDoorLife_l8d1e1c, def) == 0x9f8, "layout");
 // base/UnkCloneHelpers.h, which this function inlines).
 static inline void ReadState(CBlackboard::CSection* section, const base::UnkStrIdMember* key, s32* out) {
     using namespace base::reflection;
-    auto* a = reinterpret_cast<base::UnkKeyedValueLookup<UnkStateTag_l8d1e1c>*>(reinterpret_cast<char*>(section) + 0x20);
+    auto* a = reinterpret_cast<base::UnkKeyedValueLookup<UnkStateTag_l8d1e1c>*>(&section->data.properties);
     UnkReflValue* v = a->Find(*key);
     if (v == a->End())
         return;
@@ -111,6 +110,17 @@ static inline void ReadState(CBlackboard::CSection* section, const base::UnkStrI
     fn_710009d7a8(t, &dst, &src);
 }
 
+// Stores `value` under `name` in `section` unless the blackboard is locked.
+static inline void SetSectionBool(CBlackboard* blackboard, CBlackboard::CSection* section, UnkPropertyName* name,
+                                  bool* value) {
+    if (!blackboard->field_0xe8) {
+        UnkTypedValue v;
+        v.type = base::reflection::ValueType<bool>();
+        v.value = value;
+        fn_7100332c80(section, name, &v);
+    }
+}
+
 static inline u64 IndexOf(UnkDoorLife_l8d1e1c* self, const UnkProperty& property) {
     u64 i = 0;
     u32 n = self->count;
@@ -125,6 +135,25 @@ static inline u64 IndexOf(UnkDoorLife_l8d1e1c* self, const UnkProperty& property
     return i;
 }
 
+// Closes the door again after its flags are restored, at once when one of `mask` is set. A door with no flag
+// set stays as it is unless fn_71008d89b0 says otherwise.
+static inline void CloseRestored(UnkDoorLife_l8d1e1c* self, u32 mask) {
+    u32 a = self->flags_a;
+    u32 b = self->flags_b;
+    if (!(a & mask)) {
+        if (!(((b & mask) | (a & 1)) | (b & 1))) {
+            if (!fn_71008d89b0(self->owner))
+                return;
+            a = self->flags_a;
+        }
+    }
+    f32 target = 0.3f;
+    if ((a & mask) || (self->flags_b & mask))
+        target = 0.0f;
+    fn_71008d0c24(reinterpret_cast<UnkDoorLifeA5_b61*>(self), target, 0.0f);
+}
+
+// CLEANUP(steering): barrier: RequestState_A5_b73's, which keeps its two exits apart.
 void fn_71008d1e1c(UnkDoorLife_l8d1e1c* self, CBlackboard* blackboard) {
     fn_71008e0adc(reinterpret_cast<UnkPowerUpLifeBase_ovb0126*>(self), blackboard);
     CBlackboard::CSection* section;
@@ -150,33 +179,15 @@ void fn_71008d1e1c(UnkDoorLife_l8d1e1c* self, CBlackboard* blackboard) {
             }
             if (self->field_0x418) {
                 if (void* animation = self->owner->animation) {
-                    base::reflection::UnkReflTypeIdArg mode;
-                    base::reflection::UnkReflTypeIdArg mask_arg;
                     u64 track = reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x1b20)[3].data->Key();
-                    mode.id = 0;
-                    mask_arg.id = base::global::timeline::AllLayers().bits;
-                    CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode,
-                                                          &g_action_blend_time_default, &g_anim_time_ref_start, &mask_arg);
+                    UnkSendAction(animation, track, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
                 }
                 RequestState_A5_b73<15, 0x7fffffff>(&self->machine, 1);
                 fn_71008d0c24(reinterpret_cast<UnkDoorLifeA5_b61*>(self), 0.0f, 0.0f);
             } else {
-                u32 a = self->flags_a;
-                u32 b = self->flags_b;
-                if (!(a & mask)) {
-                    if (!(((b & mask) | (a & 1)) | (b & 1))) {
-                        if (!fn_71008d89b0(self->owner))
-                            goto restored;
-                        a = self->flags_a;
-                    }
-                }
-                f32 target = 0.3f;
-                if ((a & mask) || (self->flags_b & mask))
-                    target = 0.0f;
-                fn_71008d0c24(reinterpret_cast<UnkDoorLifeA5_b61*>(self), target, 0.0f);
+                CloseRestored(self, mask);
             }
         }
-    restored:
         self->field_0x408 = false;
         index = IndexOf(self, g_unk_7172731138);
         fn_710006d11c(section, reinterpret_cast<const CStrId*>(&self->values[index].name), &self->field_0x408);
@@ -204,12 +215,7 @@ void fn_71008d1e1c(UnkDoorLife_l8d1e1c* self, CBlackboard* blackboard) {
             index = IndexOf(self, g_unk_71727311d8);
             UnkDoorName_l8d1e1c* name = &self->values[index];
             bool value = true;
-            if (!blackboard->field_0xe8) {
-                UnkTypedValue typed;
-                typed.type = base::reflection::ValueType<bool>();
-                typed.value = &value;
-                fn_7100332c80(section, &name->name, &typed);
-            }
+            SetSectionBool(blackboard, section, &name->name, &value);
         }
     }
     if (self->def->field_0x128)

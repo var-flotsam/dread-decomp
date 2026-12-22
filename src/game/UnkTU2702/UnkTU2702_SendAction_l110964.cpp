@@ -3,13 +3,14 @@
 // CCharClassSetAnimStateTrack record whose sources name a track the animation has, the id's name
 // followed by those sources is sent instead. Says whether the send went through. Names and layouts
 // are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTU2702.h"
 #include "reflected/CCharClassSetAnimStateTrack.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -37,24 +38,6 @@ struct UnkInlineString_b0086 {
     }
 };
 
-// The value descriptor of a send.
-struct UnkSendValue_l110964 {
-    u32 field_0x0;
-    u32 field_0x4;
-    f32 value;
-
-    explicit UnkSendValue_l110964(f32 v) : field_0x0(0), field_0x4(0), value(v) {}
-};
-
-// The range a send applies over.
-struct UnkSendRange_l110964 {
-    s64 field_0x0;
-    f32 value;
-    u32 field_0xc;
-
-    explicit UnkSendRange_l110964(f32 v) : field_0x0(-1), value(v), field_0xc(1) {}
-};
-
 struct UnkTrackOwner_l110964 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
@@ -65,27 +48,20 @@ struct UnkTrackAI_l110964 {
     UnkTrackOwner_l110964* owner;  // 0x30
 };
 
-bool fn_7101176e78(UnkStruct_7101176ea8* self, void* key, void** out);
-
 // The id's text, counting the read.
 static inline const CRntString* UseText(const CStrId& id) {
     ++id.data->reads;
     return &id.data->String();
 }
 
-// Sends `hash` under `kind` with the mode, the range from `a` and the value `b`.
-static inline bool Send(UnkAnimationComponent* animation, u64 hash, u64 kind, u32 mode, f32 a, f32 b) {
-    base::reflection::UnkReflTypeIdArg sendMode;
-    sendMode.id = mode;
-    UnkSendRange_l110964 range(a);
-    UnkSendValue_l110964 desc(b);
-    base::reflection::UnkReflTypeIdArg mask;
-    mask.id = base::global::timeline::AllLayers().bits;
-    return CAnimationComponent_SendActionToTrack(animation, hash, kind, &sendMode, &range, &desc, &mask);
-}
+// A blend over `time` that takes in every bone.
+static inline ActionBlendTime BlendOver(AnimTime time) { return ActionBlendTime{kNoBoneMask, time}; }
 
-bool fn_7101110964(UnkTrackAI_l110964* self, const CStrId* id, const u64* kind, const u32* mode, f32 a,
-                   f32 b) {
+bool fn_7101110964(UnkInPathPatrolAI_l38ce9c* ai, const CStrId* id, const UnkAnimKey_l38ce9c* key,
+                   const UnkAnimFlags_l38ce9c* flags, f32 a, f32 b) {
+    UnkTrackAI_l110964* self = reinterpret_cast<UnkTrackAI_l110964*>(ai);
+    const u64* kind = reinterpret_cast<const u64*>(key);
+    const u32* mode = reinterpret_cast<const u32*>(flags);
     UnkAnimationComponent* animation = self->owner->animation;
     if (!animation)
         return false;
@@ -105,8 +81,12 @@ bool fn_7101110964(UnkTrackAI_l110964* self, const CStrId* id, const u64* kind, 
         u64 hash = full.Str()->key;
         if (fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(hash),
                           nullptr)) {
-            return Send(animation, hash, *kind, *mode, a, b);
+            return UnkSendAction(animation, hash, *kind, *mode, BlendOver(AnimTime{a, kAnimTimeSeconds}),
+                                 AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, b},
+                                 base::global::timeline::AllLayers().bits);
         }
     }
-    return Send(animation, id->data->Key(), *kind, *mode, a, b);
+    return UnkSendAction(animation, id->data->Key(), *kind, *mode, BlendOver(AnimTime{a, kAnimTimeSeconds}),
+                         AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, b},
+                         base::global::timeline::AllLayers().bits);
 }

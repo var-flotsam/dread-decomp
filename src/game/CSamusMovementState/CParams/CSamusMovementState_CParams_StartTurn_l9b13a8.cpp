@@ -1,38 +1,20 @@
 // CSamusMovementState::CParams's unit (tools/tu_map.py): starts a movement state's turn. When the owner's
 // animation has a tweak-turn track, the track fills a transition that is played; otherwise the state's own
 // action is sent with mode 2 (or 0). Names and layouts are placeholders.
-#include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
-
-struct UnkTurnDesc_l9b13a8 {
-    u64 words[2];
-};
-
-struct UnkTurnBlend_l9b13a8 {
-    u64 kind;
-    u32 value;
-};
-
-// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h, flags and a mask.
-struct UnkTurnRequest_l9b13a8 {
-    s64 id;
-    u64 desc[2];      // 0x8
-    u64 blend_kind;   // 0x18
-    u32 blend_value;  // 0x20
-    u32 flags;        // 0x24
-    u32 mask;         // 0x28
-};
 
 // The tweak-turn track that fills the transition in.
 struct UnkTurnTrack_l9b13a8 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkTurnRequest_l9b13a8* request);
+    virtual void vf_0x18(ActionInsertRequest* request);
 
     u8 pad_0x8[0x2c];
     bool field_0x34;
@@ -81,41 +63,25 @@ bool fn_71009b13a8(UnkTurnState_l9b13a8* self, bool flag) {
     if (animation)
         fn_710117b08c(animation, &query);
     if (animation && query.result) {
-        const UnkTurnDesc_l9b13a8* desc = reinterpret_cast<const UnkTurnDesc_l9b13a8*>(&g_action_blend_time_default);
-        u64 desc0 = desc->words[0];
-        u64 desc1 = desc->words[1];
-        const UnkTurnBlend_l9b13a8* blend = reinterpret_cast<const UnkTurnBlend_l9b13a8*>(&g_anim_time_ref_start);
-        u64 kind = blend->kind;
-        u32 value = blend->value;
-        u32 mask = base::global::timeline::AllLayers().bits;
-        UnkTurnRequest_l9b13a8 request;
-        request.id = -1;
-        request.desc[0] = desc0;
-        request.desc[1] = desc1;
-        request.blend_kind = kind;
-        request.blend_value = value;
-        request.flags = 0;
-        request.mask = mask;
+        ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                                    base::global::timeline::AllLayers().bits);
         UnkTurnTrack_l9b13a8* track = reinterpret_cast<UnkTurnTrack_l9b13a8*>(query.result);
         track->vf_0x18(&request);
-        if (request.id == -1)
+        if (request.action == -1)
             return false;
         if (flag)
-            request.flags |= 1;
-        if (!CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),
-                           reinterpret_cast<const UnkRequest_7101176ea8*>(&request), kTurnKind))
+            request.insertFlags.bits |= 1;
+        if (!CAnimationComponent_SendActionRequestRecordToTrack(
+                reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),
+                reinterpret_cast<const UnkRequest_7101176ea8*>(&request), kTurnKind))
             return false;
-        self->vf_0x150(&request.id);
+        self->vf_0x150(&request.action);
         if (reinterpret_cast<UnkTurnTrack_l9b13a8*>(query.result)->field_0x34)
             self->movement->vf_0x208(self->movement->field_0x64);
     } else {
-        base::reflection::UnkReflTypeIdArg mode;
-        base::reflection::UnkReflTypeIdArg mask;
         s64 id = self->vf_0x148();
-        mode.id = flag ? 2 : 0;
-        UnkAnimationComponent* target = self->owner->animation;
-        mask.id = base::global::timeline::AllLayers().bits;
-        if (!CAnimationComponent_SendActionToTrack(target, id, kTurnKind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask))
+        u32 mode = flag ? 2 : 0;
+        if (!UnkSendAction(self->owner->animation, id, kTurnKind, mode, base::global::timeline::AllLayers().bits))
             return false;
         self->vf_0x150(&id);
     }

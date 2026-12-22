@@ -1780,7 +1780,7 @@ address,size,name,name_source,subsystem,status
 0x7100a43a34,1096,CTunnelTrapMorphballComponent_LoadFromBlackboard,inferred,game/components?,O
 0x7100a43e7c,252,CTunnelTrapMorphballComponent_GetActivated,inferred,game/components?,O
 0x7100a43f78,252,CTunnelTrapMorphballComponent_GetForcedOpened,inferred,game/components?,O
-0x7100a44074,732,fn_7100a44074,unknown,game/components?,U
+0x7100a44074,732,fn_7100a44074,unknown,game/components?,O
 0x7100a44350,120,fn_7100a44350,unknown,game/components?,O
 0x7100a443c8,512,CTunnelTrapMorphballComponent_ActivateTrap,inferred,game/components?,O
 0x7100a445c8,284,CTunnelTrapMorphballComponent_SetActivated,inferred,game/components?,O

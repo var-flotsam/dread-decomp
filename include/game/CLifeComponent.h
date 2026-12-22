@@ -31,3 +31,7 @@ struct UnkLifeValues;
 bool CLifeComponent_SubtractLifeAmount(UnkLifeValues* self, f32 amount);
 void fn_710115fd10(UnkLifeComponentFull_ovb0000* self);
 extern void* g_unk_7101cb3db0[];
+
+struct UnkLifeBase_A5_b63;
+struct UnkHitInfo_A5_b63;
+void fn_710116064c(UnkLifeBase_A5_b63* self, u32 kind, UnkHitInfo_A5_b63* info);
