@@ -24,7 +24,9 @@ struct UnkGuiEntryIter {
     UnkGuiListEntry* entry;
 };
 
-void fn_71011cd424(UnkGuiDisplayObject* self, const UnkGuiEntryList* list) {
+void fn_71011cd424(UnkGuiDisplayObject* self, const PropertyBag* properties) {
+    // The list is the bag's records, its first member.
+    const UnkGuiEntryList* list = reinterpret_cast<const UnkGuiEntryList*>(properties);
     UnkGuiEntryIter it{list, list->data};
     bool changed = false;
     for (UnkGuiListEntry* entry = it.entry; entry != list->data + list->count;) {

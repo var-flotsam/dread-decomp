@@ -9,6 +9,7 @@
 #include "types.h"
 
 struct UnkWeakTarget;
+struct PropertyBag;  // game/PropertyBag.h
 
 namespace unk_gui {
 struct UnkColor;
@@ -39,7 +40,8 @@ bool fn_71011ceac0(UnkGuiDisplayObject* self);
 bool fn_71011ceb34(UnkGuiDisplayObject* self);
 void fn_71011cf8d0(UnkSprite_spr* self, const base::math::CVector2D* size);  // Sets the sprite's size.
 void fn_71011cee40(UnkGuiDisplayObject* object);
-void fn_71011cd424(UnkGuiDisplayObject* self, UnkGuiDisplayObject* parent);
+// Applies each of the bag's values to the object.
+void fn_71011cd424(UnkGuiDisplayObject* self, const PropertyBag* properties);
 void fn_71011cc940(UnkGuiDisplayObject* self, f32 value);
 void fn_71011cca3c(UnkGuiDisplayObject* self, f32 value);
 void fn_71011ccd20(UnkGuiDisplayObject* self, f32 value);

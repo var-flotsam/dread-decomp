@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71007e8374,948,drafts/game/CFootstepPlatformComponent/CFootstepPlatformComponent_Cancel_l7e8374.cpp,calls,12.7,199,nodraft1220,calls 32 vs 30 (one timeline-mark guard path or call missing); handle address hoisted (x21=this+0x80) unlike o
+0x71007e8374,948,drafts/game/CFootstepPlatformComponent/CFootstepPlatformComponent_Cancel_l7e8374.cpp,operations,70.0,70,anyu1222b,script member is at 0xe8 not 0xe0 (pad and static_assert wrong); original tests other_handle target with two l

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e7c334,256,drafts/game/UnkTU2565/fn_7100e7c334.cpp,operations,12.5,56,lean-b5,tail pointer (self+0x5f58) kept in a register across memset; frame and store order differ
+0x7100e7c334,256,drafts/game/UnkTU2565/UnkTU2565_Construct_le7c334.cpp,operations,32.3,43,anyu1222b,one extra insn: 0x5f58 words not paired (stp x8;x10) with the 0x5f60 u64; store order of id/vtable pairs diffe

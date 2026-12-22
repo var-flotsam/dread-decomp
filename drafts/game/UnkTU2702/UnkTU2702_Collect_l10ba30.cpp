@@ -1,11 +1,9 @@
 // Unit 2702: an AI component rebuilds a list of the entries that accept a request. Names and layouts are
 // placeholders.
-#include "base/CDeviceQueue.h"
+#include "base/UnkSList.h"
 #include "types.h"
 
-using base::file::UnkDevice;
-using base::file::UnkDeviceList;
-
+struct UnkCollectTag_l10ba30;
 struct UnkCollectResult_l10ba30;
 
 struct UnkCollectRequest_l10ba30 {
@@ -23,30 +21,32 @@ struct UnkCollectRequest_l10ba30 {
     virtual bool vf_0x58(UnkCollectResult_l10ba30* result, u32 arg);
 };
 
-struct __attribute__((packed, aligned(4))) UnkCollectEntry_l10ba30 {
-    UnkCollectRequest_l10ba30* request;
+#pragma pack(push, 4)
+struct UnkCollectEntries_l10ba30 {
+    u32 count;                            // 0x0
+    UnkCollectRequest_l10ba30* items[1];  // 0x4
+
+    UnkCollectRequest_l10ba30** begin() { return items; }
+    UnkCollectRequest_l10ba30** end() { return items + count; }
 };
+#pragma pack(pop)
 
 struct UnkCollectAI_l10ba30 {
     u8 pad_0x0[0x1618];
-    u32 count;                          // 0x1618
-    UnkCollectEntry_l10ba30 entries[1];  // 0x161c
+    UnkCollectEntries_l10ba30 entries;  // 0x1618
 };
 
 struct UnkCollectResult_l10ba30 {
     u8 pad_0x0[0x28];
-    UnkDeviceList list;  // 0x28
+    base::UnkSList<UnkCollectTag_l10ba30> list;  // 0x28
 };
 
 bool fn_710110ba30(UnkCollectAI_l10ba30* self, UnkCollectResult_l10ba30* result, u32 arg) {
     result->list.Clear();
-    UnkCollectEntry_l10ba30* begin = self->entries;
-    for (UnkCollectEntry_l10ba30* it = begin; it != begin + self->count; ++it) {
-        UnkCollectRequest_l10ba30* request = it->request;
-        if (request->vf_0x58(result, arg)) {
-            UnkDevice* device = reinterpret_cast<UnkDevice*>(request);
-            result->list.PushBack(device);
-        }
+    for (UnkCollectRequest_l10ba30** it = self->entries.begin(); it != self->entries.end(); ++it) {
+        UnkCollectRequest_l10ba30* request = *it;
+        if (request->vf_0x58(result, arg))
+            result->list.PushBack(reinterpret_cast<u64>(request));
     }
     return result->list.count != 0;
 }

@@ -2092,7 +2092,7 @@ address,size,name,name_source,subsystem,status
 0x7100b65278,244,GUI::CRumbleTunableButton::refl_GetClass,reflection,gui,O
 0x7100b6536c,4,GUI::CRumbleTunableButton::refl_AddFields,reflection,gui,O
 0x7100b65370,352,GUI::CRumbleTunableButton::refl_InitClass,reflection,gui,O
-0x7100b654d0,652,fn_7100b654d0,unknown,gui?,U
+0x7100b654d0,652,fn_7100b654d0,unknown,gui?,O
 0x7100b6575c,1080,fn_7100b6575c,unknown,gui?,U
 0x7100b65b94,192,CRumbleTunableButton_RefreshRumbleOnOffLabel,inferred,gui?,O
 0x7100b65c54,28,GUI::CRumbleTunableButton::refl_GetDynamicClass,reflection,gui,O
