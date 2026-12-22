@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkAccessPointTarget_ovb0085;
 struct UnkSlotOwner_b0181;
 struct UnkCutsceneEntry_b0181;
 struct UnkCutsceneEntry_A5_b65;
@@ -22,3 +23,4 @@ UnkCutsceneEntry_A5_b65* fn_710106b284(void* object, u32 id);
 extern void* g_unk_7101cac9b0[];
 void fn_71010661a0(UnkSlotOwner_b0181* self, u8* a, u8* b);
 void* fn_7101066438(UnkCutsceneEntry_b0181* entry);
+bool fn_71010692a0(UnkAccessPointTarget_ovb0085* self, bool flag);

@@ -11,6 +11,7 @@
 #include "game/CAIAttackComponent.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAnimationComponent.h"
+#include "game/CBossAIComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGrabComponent.h"
@@ -27,7 +28,6 @@
 using base::global::CStrId;
 
 struct UnkBossAI_l3ae15c;
-void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
 struct UnkCommanderAI_l450950;
 void fn_7100450950(UnkCommanderAI_l450950* self);
 extern CStrId g_unk_71726c9578 __attribute__((visibility("hidden")));

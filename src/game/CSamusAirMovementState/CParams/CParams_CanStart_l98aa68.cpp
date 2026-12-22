@@ -7,7 +7,6 @@
 #include "types.h"
 
 struct UnkSamusMovementB47;
-bool fn_71009ebe04(UnkSamusMovementB47* self);
 
 struct UnkAirLink_l98aa68 {
     u8 pad_0x0[0x70];

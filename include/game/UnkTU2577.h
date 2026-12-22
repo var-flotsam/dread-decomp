@@ -58,3 +58,4 @@ void fn_7100eed85c(void* self, void* key, bool a, bool b);
 bool fn_7100eef684(char* p0);
 void fn_7100ee5dcc(CSubAreaManager* self);
 void fn_7100eeb87c(CSubAreaManager* self, const base::global::CStrId* key, base::global::CRntVector<base::global::CStrId>* out);
+extern base::global::StrIdBase g_unk_71729da9f0[9];

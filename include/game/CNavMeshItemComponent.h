@@ -3,6 +3,7 @@
 // CNavMeshItemComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1482,
 // 0x71009bd8c0-0x71009c53ec). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/reflection/CClass.h"
 #include "types.h"
 
 struct UnkMapNamedDef_ovb0203;
@@ -34,3 +35,4 @@ struct UnkEnumType;
 }
 // The reflected enum type of the enabled occluder colliders map (TEnabledOccluderCollidersMap).
 extern unk_static_init::UnkEnumType g_unk_717273e7f0;
+base::reflection::ReflectedObject* fn_71009c0e24(void* owner, u64 id);

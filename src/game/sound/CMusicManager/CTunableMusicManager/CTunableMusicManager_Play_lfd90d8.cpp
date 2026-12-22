@@ -56,8 +56,6 @@ struct UnkMusicKind_l08cdc0 {
     UnkMusicKind_l08cdc0(const UnkMusicKind_l08cdc0& other) : value(other.value) {}
 };
 
-void fn_7100fd5d7c(UnkMusicSlots_b0019* self, u32 index, const u64* id);
-
 bool fn_7100fd90d8(f32 a, f32 b, void* music, const base::global::CRntString* name, u32 channel,
                    const UnkMusicMode* mode, u32 e, u32 f, void* g) {
     auto* self = static_cast<UnkMusicManager*>(music);

@@ -18,7 +18,6 @@ struct UnkList_l289ec0;
 struct UnkObj_l289ec0;
 struct UnkNameRef_l289ec0;
 
-void fn_7100d62e04(UnkTileOutlines* self, UnkTileOutline* outline);
 // Appends the source outline's points to `dst` (at its front when `front`).
 void fn_7100289fdc(UnkTileOutline* src, UnkTileOutline* dst, bool front, bool open);
 

@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAutofocusAimCameraCtrl.h"
 #include "game/CCameraComponent.h"
 #include "game/CInputComponent.h"
 #include "game/UnkCameraCtrl.h"
@@ -24,7 +25,6 @@ using unk_flag_list::UnkFlagListKey;
 struct UnkAutofocusCtrl_b54;
 void fn_7100723408(UnkAutofocusCtrl_b54* self);
 void fn_7100723464(UnkCameraCtrl* ctrl);
-void fn_7100723120(void* holder);
 
 extern UnkFlagListKey g_unk_71727bc7d0 __attribute__((visibility("hidden")));
 

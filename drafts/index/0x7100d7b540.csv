@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d7b540,616,drafts/game/UnkTU2523/fn_7100d7b540.cpp,operations,0.0,146,proof-roles-r13,rules 13: inconclusive; the runs differ only in a register the bound holds and the estimate does not (v1 at a call)
+0x7100d7b540,616,drafts/game/UnkTU2523/UnkTU2523_GroundPoint_ld7b540.cpp,operations,66.9,51,anyu1222i,best text: same count 154/154; x22/x23 result-field addresses match; frame 0x10 too big (2D start gets own slo

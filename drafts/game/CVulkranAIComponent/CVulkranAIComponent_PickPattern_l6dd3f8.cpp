@@ -1,11 +1,13 @@
-// CVulkranAIComponent's unit: picks the attack pattern for the current distance (fn_71006dd3f8): the first
-// pattern whose either range holds the distance, else the one whose range ends lie nearest to it.
-// Names and layouts are placeholders.
+// CVulkranAIComponent's unit: picks the attack pattern for the current distance: the first pattern whose
+// either range holds it, else the one whose range ends lie nearest. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
 extern "C" float fabsf(float);
+
+struct UnkPart_2ccbe0;
+UnkPart_2ccbe0* fn_71002cbddc(UnkPart_2ccbe0* dst, UnkPart_2ccbe0* src);
 
 struct UnkVulkranEntry_l6dd3f8 {
     f32 field_0x0;
@@ -14,9 +16,13 @@ struct UnkVulkranEntry_l6dd3f8 {
     f32 field_0xc;
 };
 
-// The entries' array, assigned out of line (fn_71002cbddc).
+// The entries' array, assigned out of line.
 struct UnkVulkranEntries_l6dd3f8 : base::global::CRntVector<UnkVulkranEntry_l6dd3f8> {
-    UnkVulkranEntries_l6dd3f8& operator=(const UnkVulkranEntries_l6dd3f8& other) asm("fn_71002cbddc");
+    UnkVulkranEntries_l6dd3f8& operator=(const UnkVulkranEntries_l6dd3f8& other) {
+        fn_71002cbddc(reinterpret_cast<UnkPart_2ccbe0*>(this),
+                      reinterpret_cast<UnkPart_2ccbe0*>(const_cast<UnkVulkranEntries_l6dd3f8*>(&other)));
+        return *this;
+    }
 };
 
 struct UnkVulkranRanges_l6dd3f8 {
@@ -65,12 +71,10 @@ static inline f32 Min(f32 a, f32 b) {
 }
 
 bool fn_71006dd3f8(UnkVulkranAI_l6dd3f8* self, UnkVulkranPattern_l6dd3f8* out, bool* outFlag) {
-    UnkVulkranOwner_l6dd3f8* owner = self->owner;
+    void* target = self->owner ? self->owner->field_0x218 : nullptr;
     f32 distance = -1.0f;
     bool flag = false;
-    if (!owner)
-        return false;
-    if (!owner->field_0x218 || !fn_71006dd640(self, &distance, &flag))
+    if (!target || !fn_71006dd640(self, &distance, &flag))
         return false;
     *outFlag = !flag;
 

@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkAtkChecked;
 struct UnkAtkVoice_l22db9c;
 struct UnkAtkEntryInfo_b0148;
 struct UnkAtkRefs_b0150;
@@ -94,3 +95,8 @@ UnkAtkGroup_b0150* fn_7101215a38(UnkAtkCursor_b0150* cursor);
 bool fn_7101206ca0(UnkAtkArchive_b0148* archive, s32 key, UnkAtkEntryInfo_b0148* out);
 UnkAtkRefs_b0150* fn_7101207090(UnkAtkArchive* archive, u32 id);
 bool fn_710120f414(UnkAtkVoice_l22db9c* voice);
+u32 fn_71012068bc(UnkAtkChecked* obj);
+bool fn_7101211a64(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg);
+u32 fn_7101206a60(UnkAtkArchive* archive, u32 id);
+bool fn_710121166c(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg);
+bool fn_7101211880(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg, u32 refs_id);

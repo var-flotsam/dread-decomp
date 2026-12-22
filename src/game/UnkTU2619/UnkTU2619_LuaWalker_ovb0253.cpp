@@ -1,6 +1,7 @@
 // Unit 2619 (a Lua table walker, no reliable name): a cursor over the tables on a script stack that
 // keeps the string ids of the keys it has passed. Names and layouts are placeholders.
 #include "../../../lib/lua/lua.h"
+#include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -16,8 +17,7 @@ struct UnkLuaWalker_b0253 {
     s32 level;  // 0x20
     u8 pending;  // 0x24
     u8 pad_0x25[0x3];
-    CStrId* keys;  // 0x28
-    u32 key_count;  // 0x30
+    base::UnkStrIdVec keys;  // 0x28
 
     // The stack index the cursor is at: the top while it is inside a table, else the base.
     s32 Top() {
@@ -32,15 +32,15 @@ struct UnkLuaWalker_b0253 {
         return base_index;
     }
 };
-static_assert(__builtin_offsetof(UnkLuaWalker_b0253, key_count) == 0x30, "UnkLuaWalker_b0253 layout");
+static_assert(__builtin_offsetof(UnkLuaWalker_b0253, keys) == 0x28, "UnkLuaWalker_b0253 layout");
 
 bool fn_7100fc1cd8(UnkLuaWalker_b0253* self, s32 index);
-void fn_7100fc19cc(UnkLuaWalker_b0253* self, const CStrId& key);
+bool fn_7100fc19cc(UnkLuaWalker_b0253* self, const CStrId& key);
 
 void fn_7100fc20d4(UnkLuaWalker_b0253* self) {
-    for (u64 i = 0; i < self->key_count; ++i)
-        self->keys[i].Reset();
-    self->key_count = 0;
+    for (u64 i = 0; i < self->keys.count; ++i)
+        self->keys.data[i].Reset();
+    self->keys.count = 0;
     self->key = base::global::CStrId::Empty();
 }
 

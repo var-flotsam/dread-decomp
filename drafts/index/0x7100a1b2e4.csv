@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a1b2e4,372,drafts/game/CRockDiverSpawnPointComponent/fn_7100a1b2e4.cpp,control flow,47.3,48,lean-fam0a,block layout: original tail-duplicates the allowed test into the outer-area path and places return-false after
+0x7100a1b2e4,372,drafts/game/CRockDiverSpawnPointComponent/CRockDiverSpawnPointComponent_CanSpawn_la1b2e4.cpp,control flow,60.2,36,anyu1222k,two inlined TryFire copies not tail-merged (10 calls vs 9); original shares delay/effect tail and duplicates o

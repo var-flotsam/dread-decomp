@@ -20,12 +20,15 @@ struct UnkList_710119b1cc {
 };
 
 struct Unk0_710119b1cc {
-    u64 field_0x0;      // 0x0
+    u32 field_0x0;      // 0x0
+    u32 field_0x4;      // 0x4
     u32 field_0x8;      // 0x8
     f32 field_0xc[32];  // 0xc
     u32 field_0x8c;     // 0x8c
 
-    Unk0_710119b1cc() : field_0x0(0), field_0x8(0), field_0xc(), field_0x8c(0xfe) {}
+    Unk0_710119b1cc() : field_0x0(0), field_0x4(0), field_0x8(0), field_0x8c(0xfe) {
+        __builtin_memset(field_0xc, 0, sizeof(field_0xc));
+    }
 };
 
 struct UnkSingleton_710119b1cc {
@@ -42,7 +45,6 @@ struct UnkSingleton_710119b1cc {
           field_0x2200(false) {}
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710119b1cc() {
     if (!g_unk_7172729910)
         g_unk_7172729910 = new (AllocateObject(0x2208, 0x3f)) UnkSingleton_710119b1cc();

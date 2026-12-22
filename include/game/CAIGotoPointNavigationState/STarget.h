@@ -4,4 +4,8 @@
 // 0x71007019ec-0x7100702e38). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkGotoTargetNew;
+
 extern void* g_unk_7101a6bb48[];
+void fn_7100702140(UnkGotoTargetNew* self, u32 id);

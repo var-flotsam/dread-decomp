@@ -1,16 +1,19 @@
 // GUI::CSpriteGrid's unit: sets the grid's image from a "sheet/name" id: the sheet is counted, the
 // name looked up in the GUI root and its path and sizes taken. Names and layouts are placeholders.
+#include "../../../../src/game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU57.h"
 #include "types.h"
-#include "../../../../src/game_aca57c/UnkBufferString.h"
 
-using namespace base::global;
+using base::global::CFilePathStrId;
+using base::global::CRntString;
+using base::global::CStrId;
 
 struct UnkGridSource_l1fcd00 {
     u8 pad_0x0[8];
@@ -34,7 +37,7 @@ struct UnkSpriteGrid_l1fcd00 {
     bool field_0x189;
     u8 pad_0x18a[6];
     void* field_0x190;
-    CFilePathStrId path;  // 0x198
+    CFilePathStrId path;           // 0x198
     UnkGridEntry_l1fcd00* entry;  // 0x1a0
     u8 pad_0x1a8[0x18];
     u32 field_0x1c0;
@@ -49,7 +52,7 @@ struct UnkSpriteGrid_l1fcd00 {
         }
     }
     void SetPath(const CFilePathStrId& other) {
-        if (path.data != other.data) {
+        if (other.data != path.data) {
             path = other;
             MarkDirty();
         }
@@ -57,55 +60,50 @@ struct UnkSpriteGrid_l1fcd00 {
 };
 static_assert(__builtin_offsetof(UnkSpriteGrid_l1fcd00, field_0x1cc) == 0x1cc, "UnkSpriteGrid_l1fcd00 layout");
 
+// A counted prefix of a C string, on 0x100 bytes of inline storage.
 struct UnkGridText_l1fcd00 : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
-    UnkGridText_l1fcd00(const char* str, u32 length) {
-        CRntString_AssignPrefix(Str(), str, length);
-    }
+    UnkGridText_l1fcd00(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }
 };
 
-void fn_71011b97bc(UnkGuiRoot* root, const CRntString* name);
+struct UnkLabelSource;
+struct UnkRecordOwner_b0210;
+UnkLabelSource* CGUIManager_FindInEntryListByKey(UnkGuiRoot* root, const void* key);
+void fn_71011b97bc(UnkRecordOwner_b0210* self, const CRntString* name);
 void fn_71011b9a1c(UnkGuiRoot* root, const CRntString* sheet);
-void* CGUIManager_FindInEntryListByKey(UnkGuiRoot* root, const void* key);
 void fn_71011bab90(UnkGuiRoot* root, void* p, u32 frame);
 void fn_71011fd9c8(UnkSpriteGrid_l1fcd00* self);
 void fn_71011fd234(UnkSpriteGrid_l1fcd00* self);
 
-static inline const CRntString& Text_l1fcd00(const CStrId& id) {
-    ++id.data->reads;
-    return id.data->string;
+// Counts one more use of a sheet, by its name.
+static inline void UseSheet_l1fcd00(UnkGuiRoot* root, CRntString name) {
+    fn_71011b97bc(reinterpret_cast<UnkRecordOwner_b0210*>(root), &name);
 }
 
-static inline void CountUse_l1fcd00(UnkGuiRoot* root, const CRntString& name) {
-    fn_71011b97bc(root, &name);
-}
-
-static inline CStrId IdOf_l1fcd00(const char* str, u32 length) {
-    UnkGridText_l1fcd00 text(str, length);
-    return CStrId(*text.Str(), true);
-}
-
-void fn_71011fcd00(UnkSpriteGrid_l1fcd00* self, const CStrId& path) {
-    if (path.data == &g_string_pool->empty) {
+// CLEANUP(steering): barrier: keeps the stores of 0x1c8 and 0x1cc from being duplicated into the path where the grid is already dirty
+void fn_71011fcd00(UnkSpriteGrid_l1fcd00* self, const CStrId& id) {
+    if (id.data == &g_string_pool->empty) {
         if (self->field_0x190) {
             UnkGuiObjectState* state = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self));
-            fn_71011bab90(g_unk_717271e8f8, self->field_0x190, state->frame);
+            const u32 frame = state->frame;
+            fn_71011bab90(g_unk_717271e8f8, self->field_0x190, frame);
             self->field_0x190 = nullptr;
         }
         self->SetPath(g_empty_file_path_id);
         return;
     }
-    s32 slash = CRntString_FindChar(&Text_l1fcd00(path), '/', 0);
-    const CRntString& whole = Text_l1fcd00(path);
-    u32 head_length = slash == -1 ? whole.length : slash;
-    const char* head_data = whole.data;
-    CStrId sheet = IdOf_l1fcd00(head_data, head_length);
-    const CRntString& tail = Text_l1fcd00(path);
-    u32 tail_length = tail.length - (slash + 1);
-    const char* tail_data = tail.data + (slash + 1);
-    CStrId name = IdOf_l1fcd00(tail_data, tail_length);
-    UnkGuiRoot* root = g_unk_717271e8f8;
-    CountUse_l1fcd00(root, CRntString(Text_l1fcd00(sheet)));
-    UnkGridEntry_l1fcd00* found = static_cast<UnkGridEntry_l1fcd00*>(CGUIManager_FindInEntryListByKey(g_unk_717271e8f8, &name));
+
+    s32 slash = CRntString_FindChar(&base::reflection::refl_RntStringOf(id), '/', 0);
+    const CRntString& whole = base::reflection::refl_RntStringOf(id);
+    u32 sheet_length = slash == -1 ? whole.length : slash;
+    CStrId sheet(*UnkGridText_l1fcd00(whole.data, sheet_length).Str(), true);
+    const CRntString& rest = base::reflection::refl_RntStringOf(id);
+    u32 start = slash + 1;
+    u32 name_length = rest.length - start;
+    CStrId name(*UnkGridText_l1fcd00(rest.data + start, name_length).Str(), true);
+
+    UseSheet_l1fcd00(g_unk_717271e8f8, base::reflection::refl_RntStringOf(sheet));
+    UnkGridEntry_l1fcd00* found = reinterpret_cast<UnkGridEntry_l1fcd00*>(
+        CGUIManager_FindInEntryListByKey(g_unk_717271e8f8, &name));
     if (found) {
         self->entry = found;
         self->SetPath(found->source->path);
@@ -114,10 +112,12 @@ void fn_71011fcd00(UnkSpriteGrid_l1fcd00* self, const CStrId& path) {
         self->MarkDirty();
         self->field_0x1c8 = found->field_0x10;
         self->field_0x1cc = found->field_0x14;
+        // Keeps the two stores above in one block for both paths of the test before them.
+        asm volatile("");
         self->MarkDirty();
         self->MarkDirty();
     } else {
-        fn_71011b9a1c(g_unk_717271e8f8, &Text_l1fcd00(sheet));
+        fn_71011b9a1c(g_unk_717271e8f8, &base::reflection::refl_RntStringOf(sheet));
     }
     fn_71011fd9c8(self);
     fn_71011fd234(self);

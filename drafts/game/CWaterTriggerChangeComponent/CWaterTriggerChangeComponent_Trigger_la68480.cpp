@@ -1,6 +1,6 @@
-// CWaterTriggerChangeComponent unit (unit 1579 of tools/tu_map.py): starts a water change. The pools behind
-// the two lazily resolved links (+0xb0, +0xf0) are switched (flag) and their levels taken as the change's
-// targets; a third link (+0x160) adds what is left of another change. Names and layouts are placeholders.
+// CWaterTriggerChangeComponent's unit (unit 1579): starts a water change. The pools behind two lazily resolved
+// links are filled or drained and take new levels; a third link adds what is left of another change.
+// Names and layouts are placeholders.
 #include "base/CountedRef.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
@@ -18,70 +18,56 @@ void fn_7100909c9c(UnkWaterPool1396* self);
 f32 fn_7100909ca4(UnkWaterPool1396* self);
 
 // A reference resolved from its source the first time it is needed.
-struct UnkWaterLink {
+struct UnkWaterLink_la68480 {
     u8 source[0x28];
-    u32 state;
+    u32 state;  // 0x28
     u32 pad_0x2c;
-    base::CountedRef handle;
+    base::CountedRef handle;  // 0x30
 };
 
+struct UnkWaterTriggerChange_la68480 {
+    u8 pad_0x0[0x40];
+    f32 elapsed;  // 0x40
+    bool active;  // 0x44
+    u8 pad_0x45[0x13];
+    UnkStruct_710024fa0c* firstComponent;   // 0x58
+    UnkStruct_710024fa0c* secondComponent;  // 0x60
+    u8 pad_0x68[0x48];
+    UnkWaterLink_la68480 first;  // 0xb0
+    u8 pad_0xe8[0x8];
+    UnkWaterLink_la68480 second;  // 0xf0
+    u8 pad_0x128[0x8];
+    UnkWaterLink_la68480 chained;  // 0x130
+    f32 duration;                  // 0x168
+    u8 pad_0x16c[0x4];
+    f32 endLevel;     // 0x170
+    f32 secondLevel;  // 0x174
+    f32 startLevel;   // 0x178
+};
+static_assert(__builtin_offsetof(UnkWaterTriggerChange_la68480, duration) == 0x168, "layout");
+static_assert(__builtin_offsetof(UnkWaterTriggerChange_la68480, startLevel) == 0x178, "layout");
+
 // The link's target, resolving the link first if it is still pending.
-static inline void* Target(u8* source, u32* state, base::CountedRef* handle) {
-    if (*state == 1) {
+template <UnkWaterLink_la68480 UnkWaterTriggerChange_la68480::*Link>
+static inline void* Target(UnkWaterTriggerChange_la68480* self) {
+    if ((self->*Link).state == 1) {
         {
-            base::UnkRefPtrMember fresh = fn_7100353be8(source);
-            fn_710031d208(handle, reinterpret_cast<const base::CountedRef*>(&fresh));
+            base::UnkRefPtrMember fresh = fn_7100353be8((self->*Link).source);
+            fn_710031d208(&(self->*Link).handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
-        *state = 2;
+        (self->*Link).state = 2;
     }
-    auto* c = static_cast<UnkCountedWater_b51*>(handle->ptr);
+    auto* c = static_cast<UnkCountedWater_b51*>((self->*Link).handle.ptr);
     return c ? c->field_0x10 : nullptr;
 }
 
-struct UnkWaterTriggerChange {
-    u8 pad_0x0[0x40];
-    f32 elapsed;                       // 0x40
-    bool active;                       // 0x44
-    u8 pad_0x45[0x13];
-    UnkStruct_710024fa0c* first_comp;  // 0x58
-    UnkStruct_710024fa0c* second_comp; // 0x60
-    u8 pad_0x68[0x48];
-    UnkWaterLink first;   // 0xb0
-    u8 pad_0xe8[0x8];
-    UnkWaterLink second;  // 0xf0
-    u8 pad_0x128[0x8];
-    UnkWaterLink chained; // 0x130
-    f32 duration;         // 0x168
-    u8 pad_0x16c[0x4];
-    f32 endLevel;         // 0x170
-    f32 secondLevel;      // 0x174
-    f32 startLevel;       // 0x178
-};
-static_assert(__builtin_offsetof(UnkWaterTriggerChange, duration) == 0x168, "layout");
-static_assert(__builtin_offsetof(UnkWaterTriggerChange, startLevel) == 0x178, "layout");
-
-static inline void* FirstTarget(UnkWaterTriggerChange* self) {
-    return Target(self->first.source, &self->first.state, &self->first.handle);
-}
-
-static inline void* SecondTarget(UnkWaterTriggerChange* self) {
-    return Target(self->second.source, &self->second.state, &self->second.handle);
-}
-
-static inline void* ChainedTarget(UnkWaterTriggerChange* self) {
-    return Target(self->chained.source, &self->chained.state, &self->chained.handle);
-}
-
-static const f32 kLevelTolerance = 0.001f;
-static const f32 kEpsilon = 1.1920929e-07f;
-
 // The level at the change's current time.
-static inline f32 CurrentLevel(UnkWaterTriggerChange* self) {
+static inline f32 CurrentLevel(UnkWaterTriggerChange_la68480* self) {
     f32 t = SmoothStepCubic(self->elapsed / self->duration);
-    f32 start = self->startLevel;
     f32 end = self->endLevel;
     if (t >= 1.0f)
         return end;
+    f32 start = self->startLevel;
     if (t < 0.0f)
         return start;
     f32 level = (1.0f - t) * start;
@@ -89,56 +75,57 @@ static inline f32 CurrentLevel(UnkWaterTriggerChange* self) {
     return level;
 }
 
-// Enables the activatable component of a target and the given component.
-static inline void Activate(void* target, UnkStruct_710024fa0c* comp) {
-    fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(fn_7100899610(target)), true);
-    if (comp)
-        fn_710024fa0c(comp, true);
+static inline bool IsNear(f32 a, f32 b) {
+    return a + 0.001f >= b && a - 0.001f <= b;
 }
 
-void fn_7100a68480(UnkWaterTriggerChange* self, bool flag) {
+// Enables the target's activatable component and the given one.
+static inline void Activate(void* target, UnkStruct_710024fa0c* component) {
+    fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(fn_7100899610(target)), true);
+    if (component)
+        fn_710024fa0c(component, true);
+}
+
+void fn_7100a68480(UnkWaterTriggerChange_la68480* self, bool flag) {
     if (self->active)
         self->startLevel = CurrentLevel(self);
 
-    if (FirstTarget(self)) {
-        auto* pool = static_cast<UnkWaterPool1396*>(fn_71008a1ed0(FirstTarget(self)));
-        if (pool) {
+    if (Target<&UnkWaterTriggerChange_la68480::first>(self)) {
+        if (auto* pool = static_cast<UnkWaterPool1396*>(fn_71008a1ed0(Target<&UnkWaterTriggerChange_la68480::first>(self)))) {
             if (flag)
                 fn_7100909530(pool);
             else
                 fn_7100909c9c(pool);
             if (!self->active) {
-                f32 start = self->startLevel;
-                f32 level = fn_7100902abc(pool);
-                if (start + kLevelTolerance < level || start - kLevelTolerance > level)
+                if (!IsNear(self->startLevel, fn_7100902abc(pool)))
                     self->startLevel = fn_7100902abc(pool);
             }
-            if (void* chainedTarget = ChainedTarget(self)) {
-                auto* other = reinterpret_cast<UnkWaterTriggerChange*>(fn_71005c1008(reinterpret_cast<u64>(chainedTarget)));
+            if (Target<&UnkWaterTriggerChange_la68480::chained>(self)) {
+                auto* other = reinterpret_cast<UnkWaterTriggerChange_la68480*>(
+                    fn_71005c1008(reinterpret_cast<u64>(Target<&UnkWaterTriggerChange_la68480::chained>(self))));
                 if (other && other->active) {
                     f32 duration = other->duration;
                     f32 left = duration - other->elapsed;
-                    f32 extra = left >= duration ? duration : left;
-                    self->duration += left > 0.0f ? extra : 0.0f;
+                    f32 capped = left >= duration ? duration : left;
+                    self->duration += !(left <= 0.0f) ? capped : 0.0f;
                 }
             }
             self->endLevel = fn_7100909ca4(pool);
         }
-        if (self->endLevel > kEpsilon)
-            Activate(FirstTarget(self), self->first_comp);
+        if (self->endLevel > 1.1920929e-07f)
+            Activate(Target<&UnkWaterTriggerChange_la68480::first>(self), self->firstComponent);
     }
 
-    if (SecondTarget(self)) {
-        auto* pool = static_cast<UnkWaterPool1396*>(fn_71008a1ed0(SecondTarget(self)));
-        if (pool) {
+    if (Target<&UnkWaterTriggerChange_la68480::second>(self)) {
+        if (auto* pool = static_cast<UnkWaterPool1396*>(fn_71008a1ed0(Target<&UnkWaterTriggerChange_la68480::second>(self)))) {
             if (flag)
                 fn_7100909530(pool);
             else
                 fn_7100909c9c(pool);
             self->secondLevel = fn_7100909ca4(pool);
         }
-        if (self->secondLevel > kEpsilon)
-            Activate(SecondTarget(self), self->second_comp);
+        if (self->secondLevel > 1.1920929e-07f)
+            Activate(Target<&UnkWaterTriggerChange_la68480::second>(self), self->secondComponent);
     }
 
     self->active = true;

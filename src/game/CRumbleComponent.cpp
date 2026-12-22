@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
+#include "game/CRumbleComponent.h"
 #include "game/UnkHandle.h"
 #include "game/UnkHandleTarget.h"
 #include "game/UnkTU50.h"
@@ -97,8 +98,6 @@ struct UnkRumbleRecords : base::global::CRntVector<UnkRumbleRecord> {
         return n ? end[-1] : *end;
     }
 };
-
-void fn_71009dbdb8(UnkRumbleRecords* self, u32 count);  // resizes
 
 struct CRumbleComponent {
     u8 unk_0x0[0x40];

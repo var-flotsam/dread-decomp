@@ -4,6 +4,7 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "base/tunable/CTunable.h"
+#include "game/ResizeStrIdEntryArray.h"
 #include "game/UnkBindList_b0237.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU179.h"
@@ -53,8 +54,6 @@ struct UnkParamB_b0237 {
     UnkRect24_b0237 rect_0xc;
     u8 field_0x24;
 };
-
-void fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
 
 
 static_assert(sizeof(UnkBindList_b0237) == 0x90, "UnkBindList_b0237 layout");

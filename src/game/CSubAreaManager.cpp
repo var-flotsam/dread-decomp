@@ -28,6 +28,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CAnimatedCameraCtrl.h"
+#include "game/CAutofocusAimCameraCtrl.h"
 #include "game/CBombGun.h"
 #include "game/CCameraComponent.h"
 #include "game/CCollisionComponent.h"
@@ -323,7 +324,6 @@ static inline const CStrId& FirstId(const UnkSubArea* area) { return area ? area
 static inline const CStrId& SecondId(const UnkSubArea* area) { return area ? area->field_0x50 : base::global::CStrId::Empty(); }
 
 // The camera holder fn_7100defcec gives and its current camera controller (game/UnkCameraCtrl.h).
-void fn_7100723120(void* holder);
 
 void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& prev_b, const CStrId& cur_a,
                    const CStrId& cur_b);

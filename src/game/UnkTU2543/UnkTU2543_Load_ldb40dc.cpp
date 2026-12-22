@@ -2,6 +2,7 @@
 // children, recursively. Names and layouts are placeholders.
 #include "types.h"
 #include "base/animation/CBlendSpaceResource.h"
+#include "base/core/CBaseObject.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
@@ -58,8 +59,6 @@ struct UnkTypeEntry {
     u8 pad_0x20[0x8];
     void (*construct)(void* obj);  // 0x28
 };
-
-void fn_7100023d2c(UnkNode_ldb40dc* node, UnkNodeField* field, base::global::CRntFile* file);
 
 UnkNode_ldb40dc* fn_7100db40dc(base::global::CRntFile* file) {
     u64 typeId;

@@ -12,7 +12,6 @@
 #include "types.h"
 
 struct UnkDoorLifeA5_b61;
-bool fn_71008d4e14(UnkDoorLife_b44a2* self);
 
 struct UnkDoorState_l8d498c {
     virtual void vf_0x0();

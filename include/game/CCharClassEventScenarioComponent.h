@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkEventScenario_l7e2a88;
 struct UnkScenarioIdList_ovb0097;
 struct UnkObj_71007e44b8;
 struct UnkStruct_71007e44b8;
@@ -18,3 +19,4 @@ extern UnkProperty g_unk_717271f350;
 UnkObj_71007e44b8* fn_71007e44b8(UnkStruct_71007e44b8* self, void* owner, const base::global::CStrId* name, u32 index);
 extern void* g_unk_7101a73408[];
 void fn_71007e572c(UnkScenarioIdList_ovb0097* self, u32 n);
+void fn_71007e35fc(UnkEventScenario_l7e2a88* self, f32 time);

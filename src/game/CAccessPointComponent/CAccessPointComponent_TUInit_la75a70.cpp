@@ -30,7 +30,6 @@ static_assert(__builtin_offsetof(UnkAccessPointTU, tunable_type) == 0x270, "layo
 
 extern UnkAccessPointTU g_unk_717274f518 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_717274ec08;
-extern UnkProperty g_unk_717274ec10;
 extern void* g_unk_7101a901e8[];
 void fn_7100a7399c(void* item);  // base::reflection::refl_Register<..>, instantiated in src/reflection_statics
 void fn_7100a6b5b4(void* p);

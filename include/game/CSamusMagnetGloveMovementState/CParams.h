@@ -6,6 +6,7 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
+struct UnkGrappleMoveState_B71a6;
 struct UnkFootstepMode;
 struct UnkHangMoveState_A6_b70;
 bool fn_71009ae798(UnkFootstepMode* mode);
@@ -21,3 +22,4 @@ bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words,
 extern void* g_unk_7101a87520[];
 // A tunable of this unit, read by its users in other files.
 extern UnkTunable g_unk_717273c650;
+bool fn_71009ad430(UnkGrappleMoveState_B71a6* state);

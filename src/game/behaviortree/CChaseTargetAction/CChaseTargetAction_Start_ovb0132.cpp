@@ -110,7 +110,9 @@ struct UnkChaseAction_ovb0132 {
 static_assert(__builtin_offsetof(UnkChaseAction_ovb0132, field_0xd0) == 0xd0, "layout");
 
 void fn_710037b5c4(UnkChaseAction_ovb0132* self, void* out);
-void fn_710037b7b4(UnkChaseAction_ovb0132* self, UnkChaseRefSlot_ovb0132* out);
+struct UnkChaseAction_l37b7b4;
+struct UnkChaseHit_l37b7b4;
+bool fn_710037b7b4(UnkChaseAction_l37b7b4* self, UnkChaseHit_l37b7b4* out);
 void fn_710037bb64(UnkChaseAction_ovb0132* self, CVector3D* a, f32* b, CVector3D* c);
 
 bool fn_710037a680(UnkChaseAction_ovb0132* self, UnkChaseSizeFilter_ovb0132* filter, u32 arg) {
@@ -192,7 +194,8 @@ void fn_710037a4bc(UnkChaseAction_ovb0132* self) {
         if (UnkChaseMover_ovb0132* mover = static_cast<UnkChaseMover_ovb0132*>(actor->field_0x240)) {
             fn_710037b5c4(self, self->field_0x70);
             if (self->bFaceObstacleFreeTargetSide) {
-                fn_710037b7b4(self, &self->field_0x78);
+                fn_710037b7b4(reinterpret_cast<UnkChaseAction_l37b7b4*>(self),
+                              reinterpret_cast<UnkChaseHit_l37b7b4*>(&self->field_0x78));
                 fn_710037bb64(self, &self->field_0xc0, &self->field_0xcc, &self->field_0xd0);
             } else {
                 UnkActor* target = fn_7100d7c990(self->actor) ? fn_7100d7c990(self->actor) : self->actor;

@@ -22,12 +22,12 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU437.h"
+#include "game/UnkTU883.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkActorWith_b0166;
-void fn_71005c18dc(UnkHydrogigaAI_b0166* self, UnkActorWith_b0166* actor);
 bool fn_7101177258(UnkAnimationComponent* self, void* id, u64 variant, u64 key, const u32& flags,
                    const ActionBlendTime& time, const AnimTimeRef& start, const u32& c);
 

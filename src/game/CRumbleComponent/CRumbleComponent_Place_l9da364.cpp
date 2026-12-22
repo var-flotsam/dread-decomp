@@ -12,6 +12,7 @@
 #include "game/UnkRumbleEntry_ovb0083.h"
 #include "game/UnkRumbleStrId_ovb0083.h"
 #include "game/UnkRumbleTarget_ovb0083.h"
+#include "game/UnkTU50.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 #include "game/UnkRumbleComponent_l9da364.h"
@@ -21,8 +22,6 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 static_assert(sizeof(UnkRumbleEntry_ovb0083) == 0x68, "UnkRumbleEntry_ovb0083 layout");
-
-void fn_7100072484(char* p0, char* p1);
 
 struct UnkRumbleOwner_l9da364 {
     u8 pad_0x0[0x44];

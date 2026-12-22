@@ -23,6 +23,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU116.h"
 #include "game/UnkTU132.h"
+#include "game/UnkTU2666.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTUInit.h"
 #include "types.h"
@@ -215,7 +216,6 @@ void fn_71011aa0d4(void* unused, u32 kind, const CFilePathStrId* path, u32 count
 }
 
 struct UnkFxObject_ovb0041;
-void* fn_71010973c0(void* self, const void* path, u32 a, u32 b);
 void* fn_71011a9c98(void* self, const void* path, u32 a, u32 b);
 
 void* fn_71011a9c2c(void* self, u32 kind, const void* path, u32 a, u32 b) {

@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/CPolygonCollection2D.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkLocalQuery.h"
 #include "game/UnkQueryBox.h"
@@ -449,7 +450,6 @@ UnkColliderResult fn_7100d65b70(UnkShape10* self, const UnkQueryBox* box, UnkLoc
 struct UnkPolygonProbe;
 
 // Whether the contact at the edge `handle` is a real one (at a corner, whether it points into it).
-bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonProbe* probe);
 
 // A moving shape against every edge of every polygon: like fn_7100d644d0, but a contact `Test` finds
 // also has to pass fn_71001244ac.
@@ -478,9 +478,6 @@ static inline UnkColliderResult SweepEdges(UnkPolygonCollection2D* self, const S
     }
     return result;
 }
-
-bool fn_710012f750(const UnkShape8Geometry* shape, const UnkVec2Result& step, const UnkSegment2D* seg,
-                   UnkContactPoint* out);
 
 // NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: register allocation and layout only: the polygon loop's latch is placed
 // before its body, the edge loop counts the byte offset of the edge's end vertex instead of its

@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkAutclastChargeAttack_l3b6338;
 struct UnkFxObject_ovb0041;
 struct UnkModelManager;
 struct UnkAutclastBody_ovb0088;
@@ -15,3 +16,4 @@ extern void* g_unk_7101a2ae00[];  // The attack's vtable.
 UnkFxObject_ovb0041* fn_71003b7db0(UnkModelManager* self, const void* path, bool a, bool b);
 // Whether the actor has a clear path from `from` along `to`.
 bool fn_71003b514c(UnkAutclastBody_ovb0088* actor, const base::math::CVector2D* from, const base::math::CVector2D* to);
+void fn_71003b69b0(UnkAutclastChargeAttack_l3b6338* self);

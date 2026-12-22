@@ -21,7 +21,6 @@ struct UnkMovementVec_71010d08d4;
 struct UnkUnit1442Update;
 
 struct UnkUnit1444_Event;
-void fn_710096b720(UnkUnit1442Update* self);
 
 struct UnkAI_b5a4 {
     void** vtable;
@@ -61,7 +60,7 @@ void fn_710096b5a4(UnkUnit1442Update* self) {
         if (!fn_710117b348(animation, fn_7100d2b3a8()))
             self->field_0x13d = 1;
     }
-    fn_710096b720(self);
+    fn_710096b720(reinterpret_cast<UnkUnit1442Turn*>(self));
     fn_710096b8fc(reinterpret_cast<char*>(self));
     UnkTarget_b5a4* target = self->target;
     if (!target->field_0xf9) {

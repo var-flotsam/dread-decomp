@@ -22,7 +22,6 @@ void fn_71005c49b8();
 
 struct UnkHydrogigaAI_b0166;
 struct UnkActorWith_b0166;
-void fn_71005c18dc(UnkHydrogigaAI_b0166* self, UnkActorWith_b0166* actor);
 
 struct UnkRecord_l5c14cc {
     u8 pad_0x0[0x28];

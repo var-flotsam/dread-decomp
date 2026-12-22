@@ -1,59 +1,29 @@
+// GUI::CDialogComposition's unit: fn_7100b017fc binds input events 0x11 and 0x12 of the composition to the
+// handler that passes them to the label or closes the page. Names and layouts are placeholders.
+#include <functional>
+
 #include "types.h"
 
-struct UnkMissionLogTarget_ovb0079;
 struct UnkGuiEvent;
 
-extern char g_unk_7101a9a1b8[];
-void CDialogComposition_PassEventToLabelOrClosePage(UnkMissionLogTarget_ovb0079* target, UnkGuiEvent* gui_event);
-
-struct UnkFunctionBase_7100b017fc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
+struct UnkDialogInputs_lb017fc {
+    void CDialogComposition_PassEventToLabelOrClosePage(UnkGuiEvent* event);
 };
 
-struct UnkBoundMethod_7100b017fc {
-    char* vtable; // 0x00
-    void (*field_0x8)(UnkMissionLogTarget_ovb0079*, UnkGuiEvent*); // 0x08
-    u64 field_0x10; // 0x10
-    UnkMissionLogTarget_ovb0079* field_0x18; // 0x18
-};
+void fn_7100b026cc(UnkDialogInputs_lb017fc* composition, const s32* id,
+                   const std::function<void(UnkGuiEvent*)>& f, void* unk, u32 flags);
 
-struct UnkFunction_7100b017fc {
-    UnkBoundMethod_7100b017fc field_0x0; // 0x00
-    UnkFunctionBase_7100b017fc* field_0x20; // 0x20
+static inline void BindPassEvent(UnkDialogInputs_lb017fc* self, const s32& id) {
+    using std::placeholders::_1;
+    if (self)
+        fn_7100b026cc(self, &id,
+                      std::bind(&UnkDialogInputs_lb017fc::CDialogComposition_PassEventToLabelOrClosePage, self, _1),
+                      nullptr, 2);
+}
 
-    UnkFunction_7100b017fc(UnkMissionLogTarget_ovb0079* target,
-                           void (*method)(UnkMissionLogTarget_ovb0079*, UnkGuiEvent*)) {
-        field_0x0.vtable = g_unk_7101a9a1b8 + 0x10;
-        field_0x0.field_0x8 = method;
-        field_0x0.field_0x10 = 0;
-        field_0x0.field_0x18 = target;
-        field_0x20 = reinterpret_cast<UnkFunctionBase_7100b017fc*>(&field_0x0);
-    }
-    ~UnkFunction_7100b017fc() {
-        if (&field_0x0 == static_cast<void*>(field_0x20))
-            field_0x20->vf_0x20();
-        else if (field_0x20)
-            field_0x20->vf_0x28();
-    }
-};
-
-void fn_7100b026cc(UnkMissionLogTarget_ovb0079* self, int* kind, UnkFunction_7100b017fc* function, void* arg,
-                   int priority);
-
-void fn_7100b017fc(UnkMissionLogTarget_ovb0079* self) {
-    int kind = 0x11;
-    if (self) {
-        UnkFunction_7100b017fc function(self, &CDialogComposition_PassEventToLabelOrClosePage);
-        fn_7100b026cc(self, &kind, &function, nullptr, 2);
-    }
-    kind = 0x12;
-    if (self) {
-        UnkFunction_7100b017fc function(self, &CDialogComposition_PassEventToLabelOrClosePage);
-        fn_7100b026cc(self, &kind, &function, nullptr, 2);
-    }
+void fn_7100b017fc(UnkDialogInputs_lb017fc* self) {
+    s32 id = 0x11;
+    BindPassEvent(self, id);
+    id = 0x12;
+    BindPassEvent(self, id);
 }

@@ -7,6 +7,7 @@
 #include <functional>
 
 #include "base/UnkDestructors.h"
+#include "base/UnkSharedFn.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CStrId.h"
@@ -183,7 +184,6 @@ void fn_7100007638(UnkBlendPoseBlend13* self, UnkBlendPose13* pose) {
 }
 
 struct UnkSharedFnPointee;
-struct UnkSharedFnPointee2;
 
 using UnkSharedFnDeleter = std::function<void(UnkSharedFnPointee*)>;
 
@@ -211,12 +211,6 @@ struct UnkSharedFnCtrl : UnkSharedFnCounts<Vtable> {
         : data(std::__compressed_pair<T*, std::function<void(T*)>>(p, std::move(d)), std::move(a)) {}
 };
 
-template <class T>
-struct UnkSharedFnPtr {
-    T* ptr;
-    void* ctrl;
-};
-
 // shared_ptr<T>'s constructor from a unique_ptr<T, std::function<void(T*)>>&&.
 template <class T, char* Vtable>
 static inline void ConstructShared(UnkSharedFnPtr<T>* self,
@@ -235,6 +229,7 @@ void fn_7100008bbc(UnkSharedFnPtr<UnkSharedFnPointee>* self,
 }
 
 void fn_7100008ea4(UnkSharedFnPtr<UnkSharedFnPointee2>* self,
-                   std::unique_ptr<UnkSharedFnPointee2, std::function<void(UnkSharedFnPointee2*)>>* r) {
+                   std::unique_ptr<UnkSharedFnPointee2, std::function<void(UnkSharedFnPointee2*)>>* r,
+                   decltype(nullptr)) {
     ConstructShared<UnkSharedFnPointee2, g_unk_7101a19268>(self, r);
 }

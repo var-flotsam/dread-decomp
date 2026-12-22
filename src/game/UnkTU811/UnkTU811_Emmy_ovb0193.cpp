@@ -149,12 +149,11 @@ static inline UnkSound* GetSound_b0193(const base::snd::SoundHandle* handle) {
     return nullptr;
 }
 
-void fn_7100559518(UnkEmmyStateAI_b0193* self);
 void fn_71005596c4(UnkEmmyStateAI_b0193* self);
 struct UnkHandleAI_b0193;  // the same AI, as fn_7100541e64 (below) reads it
 
 bool fn_71005593f0(UnkEmmyStateAI_b0193* self, bool force, u32 id) {
-    fn_7100559518(self);
+    fn_7100559518(reinterpret_cast<UnkEmmyAI_l559518*>(self));
     if (!force) {
         if (self->field_0x14c54 != id) {
             fn_7100541e64(reinterpret_cast<UnkHandleAI_b0193*>(self));
@@ -176,7 +175,8 @@ bool fn_71005593f0(UnkEmmyStateAI_b0193* self, bool force, u32 id) {
 
 // ---- 71005579b0
 
-bool fn_7101110268(void* self);
+struct UnkTrackSelf2_b0143;
+bool fn_7101110268(UnkTrackSelf2_b0143* self);
 
 struct UnkTrackedVtbl_b0193 {
     void* unk_0x0[0x2d0 / 8];
@@ -211,7 +211,7 @@ struct UnkChaseArgs_b0193 {
 
 bool fn_71005579b0(UnkChaseAI_b0193* self, UnkChaseArgs_b0193* args) {
     bool ready = false;
-    if (fn_7101110268(self) && !self->field_0x2a6f0)
+    if (fn_7101110268(reinterpret_cast<UnkTrackSelf2_b0143*>(self)) && !self->field_0x2a6f0)
         ready = self->field_0x2a258 == 0;
     UnkAnimationComponent* track = self->field_0x30->field_0x220;
     if (track) {
@@ -269,7 +269,7 @@ struct UnkEmmyRelaxAI_b59;
 struct UnkFlagged;
 struct UnkShape;
 
-bool fn_7100d57f44(UnkShape* shape, UnkCollisionObject* object, void* a, u32 b);
+bool fn_7100d57f44(base::reflection::ReflectedObject* shape, base::reflection::ReflectedObject* object, void* a, u32 b);
 
 struct UnkDoorOwner_b0193 {
     u8 unk_0x0[0x1b4];
@@ -308,7 +308,8 @@ bool fn_710054782c(UnkEmmyRelaxAI_b59* self_) {
                 if (door->field_0x30 && door->field_0x30->field_0x1b4 && door->field_0x30->field_0x2a0) {
                     static CStrId s_door("door", true);
                     if (UnkCollisionObject* collision = fn_71008640a4(door->field_0x30->field_0x2a0, &s_door)) {
-                        if (fn_7100d57f44(shape, collision, nullptr, 0) & 1)
+                        if (fn_7100d57f44(reinterpret_cast<base::reflection::ReflectedObject*>(shape),
+                                          reinterpret_cast<base::reflection::ReflectedObject*>(collision), nullptr, 0) & 1)
                             found = 1;
                     }
                 }

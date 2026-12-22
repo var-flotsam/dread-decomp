@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b30454,1236,drafts/game/GUI/CIngameMenu/CIngameMenu_ShowAbilityLog_lb30454.cpp,control flow,13.9,266,nodraft1220,CRntString_Contains call came out as a call to a local function (bl to the object's own text) instead of the e
+0x7100b30454,1236,drafts/game/GUI/CIngameMenu/CIngameMenu_ShowAbilityLog_lb30454.cpp,control flow,99.7,1,anyu1222i,one extra cbz x21 after fn_710009d50c (AsSamusMenu re-tests null; try `if (samus && fn_710009d50c(...)) samus-

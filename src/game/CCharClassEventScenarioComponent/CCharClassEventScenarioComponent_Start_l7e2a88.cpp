@@ -55,7 +55,6 @@ static_assert(__builtin_offsetof(UnkEventScenario_l7e2a88, finished) == 0x1ed, "
 
 void fn_71007e1730(UnkEventScenario_l7e2a88* self);
 void fn_71007e2cf4(UnkEventScenario_ovb0097* self);
-void fn_71007e35fc(UnkEventScenario_l7e2a88* self, f32 time);
 
 using UnkScenarioLoad_l7e2a88 = void (*)(UnkEventScenario_l7e2a88*, CBlackboard*);
 using UnkScenarioStart_l7e2a88 = void (*)(UnkEventScenario_l7e2a88*, s32, bool, f32, f32, f32, f32);

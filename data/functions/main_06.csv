@@ -326,7 +326,7 @@ address,size,name,name_source,subsystem,status
 0x710060c720,1552,fn_710060c720,unknown,game/ai?,m
 0x710060cd30,276,fn_710060cd30,unknown,game/ai?,O
 0x710060ce44,1748,fn_710060ce44,unknown,game/ai?,m
-0x710060d518,508,fn_710060d518,unknown,game/ai?,U
+0x710060d518,508,fn_710060d518,unknown,game/ai?,O
 0x710060d714,100,fn_710060d714,unknown,game/ai?,O
 0x710060d778,220,fn_710060d778,unknown,game/ai?,O
 0x710060d854,28,CNailongThornsAttack::refl_GetDynamicClass,reflection,game/ai,O
@@ -1715,7 +1715,7 @@ address,size,name,name_source,subsystem,status
 0x71006414c4,112,fn_71006414c4,unknown,game/components?,O
 0x7100641534,4,fn_7100641534,unknown,game/components?,O
 0x7100641538,56,fn_7100641538,unknown,game/components?,O
-0x7100641570,1424,fn_7100641570,unknown,game/components?,U
+0x7100641570,1424,fn_7100641570,unknown,game/components?,O
 0x7100641b00,56,fn_7100641b00,unknown,game/components?,O
 0x7100641b38,8,fn_7100641b38,unknown,game/components?,O
 0x7100641b40,4,fn_7100641b40,unknown,game/components?,O
@@ -3569,7 +3569,7 @@ address,size,name,name_source,subsystem,status
 0x71006885e8,324,CScorpiusMovingPoisonousGasAttack_SendFacingAndLinkTrackListener,inferred,game/ai?,O
 0x710068872c,228,fn_710068872c,unknown,game/ai?,O
 0x7100688810,1032,fn_7100688810,unknown,game/ai?,U
-0x7100688c18,260,fn_7100688c18,unknown,game/ai?,U
+0x7100688c18,260,fn_7100688c18,unknown,game/ai?,O
 0x7100688d1c,96,fn_7100688d1c,unknown,game/ai?,O
 0x7100688d7c,28,CScorpiusMovingPoisonousGasAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x7100688d98,196,fn_7100688d98,unknown,game/ai?,O
@@ -4403,7 +4403,7 @@ address,size,name,name_source,subsystem,status
 0x71006b5c00,528,fn_71006b5c00,unknown,game/ai?,O
 0x71006b5e10,476,fn_71006b5e10,unknown,game/ai?,U
 0x71006b5fec,276,fn_71006b5fec,unknown,game/ai?,O
-0x71006b6100,628,fn_71006b6100,unknown,game/ai?,U
+0x71006b6100,628,fn_71006b6100,unknown,game/ai?,O
 0x71006b6374,24,fn_71006b6374,unknown,game/ai?,O
 0x71006b638c,144,fn_71006b638c,unknown,game/ai?,O
 0x71006b641c,116,fn_71006b641c,unknown,game/ai?,O

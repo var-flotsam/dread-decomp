@@ -149,7 +149,7 @@ s32 fn_7101093740(lua_State* L) {
 struct UnkSoundMgr;
 struct UnkMgr;
 struct UnkHandle_7100fdd2b4;
-void fn_7100fdc598(void* manager, f32 value, const CFilePathStrId* id);
+bool fn_7100fdc598(void* manager, f32 value, const CFilePathStrId* id);
 
 namespace lua_bind {
 s32 DebugSetStreamVol(lua_State* L) {

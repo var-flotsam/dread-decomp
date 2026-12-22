@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010da978,1160,drafts/game/UnkTU2689/UnkTU2689_Recover_l0da978.cpp,control flow,13.8,244,lean-d,branch order of the 0x3a8/0x18d0/progress tests and the mask stack slot; draft has the CStrId-at-0xb8 fix (no
+0x71010da978,1160,drafts/game/UnkTU2689/UnkTU2689_Recover_l0da978.cpp,control flow,16.9,240,anyu1222j,first timeline send: ours tests flag 0x3a8 before progress==0 (one branch/insn off); GOT load of mask global h

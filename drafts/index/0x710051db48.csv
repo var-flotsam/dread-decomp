@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710051db48,900,drafts/game/behaviortree/CEmmyStateAction/CEmmyStateAction_PlayIdle_l51db48.cpp,operations,27.9,162,lean-nt1k-b,frame 0x60 vs 0x70 (direction Vector3 temp shares a slot with the send args); char-class null test threaded to
+0x710051db48,900,drafts/game/behaviortree/CEmmyStateAction/CEmmyStateAction_PlayIdle_l51db48.cpp,conditions,99.6,1,anyu1222j,char-class null test folded into tbz w8 instead of csel + cbz x21 (cascades); address of flat 2D vector hoiste

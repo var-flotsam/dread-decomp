@@ -333,7 +333,7 @@ address,size,name,name_source,subsystem,status
 0x710101a35c,8,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Equals,reflection,audio,O
 0x710101a364,8,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Hash,reflection,audio,O
 0x710101a36c,28,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_TypeOf,reflection,audio,O
-0x710101a388,268,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Construct,reflection,audio,U
+0x710101a388,268,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Construct,reflection,audio,O
 0x710101a494,4,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_CopyConstruct,reflection,audio,O
 0x710101a498,4,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_MoveConstruct,reflection,audio,O
 0x710101a49c,12,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Destroy,reflection,audio,O
@@ -493,8 +493,8 @@ address,size,name,name_source,subsystem,status
 0x710101eee8,620,fn_710101eee8,unknown,script/bindings?,U
 0x710101f154,640,fn_710101f154,unknown,unknown,U
 0x710101f3d4,684,fn_710101f3d4,unknown,script/bindings?,U
-0x710101f680,240,fn_710101f680,unknown,unknown,U
-0x710101f770,236,fn_710101f770,unknown,unknown,U
+0x710101f680,240,fn_710101f680,unknown,unknown,O
+0x710101f770,236,fn_710101f770,unknown,unknown,O
 0x710101f85c,128,fn_710101f85c,unknown,unknown,O
 0x710101f8dc,128,fn_710101f8dc,unknown,unknown,O
 0x710101f95c,108,fn_710101f95c,unknown,unknown,O
@@ -2386,16 +2386,16 @@ address,size,name,name_source,subsystem,status
 0x7101068980,412,fn_7101068980,unknown,gui?,O
 0x7101068b1c,356,fn_7101068b1c,unknown,unknown,O
 0x7101068c80,132,fn_7101068c80,unknown,game/components?,M
-0x7101068d04,108,fn_7101068d04,unknown,unknown,U
+0x7101068d04,108,fn_7101068d04,unknown,unknown,m
 0x7101068d70,524,fn_7101068d70,unknown,game/components?,U
 0x7101068f7c,444,fn_7101068f7c,unknown,game/components?,U
-0x7101069138,360,fn_7101069138,unknown,game/components?,U
+0x7101069138,360,fn_7101069138,unknown,game/components?,O
 0x71010692a0,588,fn_71010692a0,unknown,game/components?,U
 0x71010694ec,8,fn_71010694ec,unknown,unknown,O
 0x71010694f4,1400,fn_71010694f4,unknown,unknown,U
 0x7101069a6c,2832,fn_7101069a6c,unknown,game/components?,U
 0x710106a57c,668,fn_710106a57c,unknown,unknown,O
-0x710106a818,120,fn_710106a818,unknown,unknown,U
+0x710106a818,120,fn_710106a818,unknown,unknown,m
 0x710106a890,316,CCutscene_ApplyTimeToActorsAndTrack,inferred,unknown,O
 0x710106a9cc,2232,fn_710106a9cc,unknown,unknown,U
 0x710106b284,56,fn_710106b284,unknown,game/components?,O
@@ -3150,7 +3150,7 @@ address,size,name,name_source,subsystem,status
 0x710108fc70,212,lua_bind::SetActorFXEnabled,string,script/bindings,O
 0x710108fd50,212,lua_bind::SetActorFXActive,string,script/bindings,O
 0x710108fe30,248,lua_bind::SetActorFXFadeIntensity,string,script/bindings,O
-0x710108ff30,868,lua_bind::SpawnUnlinkedEffect,string,script/bindings,U
+0x710108ff30,868,lua_bind::SpawnUnlinkedEffect,string,script/bindings,O
 0x71010902a0,180,lua_bind::SetActorCulling,string,script/bindings,O
 0x7101090360,88,lua_bind::EnableCulling,string,script/bindings,O
 0x71010903c0,8,lua_bind::EnableClipPlane,string,script/bindings,O
@@ -4275,7 +4275,7 @@ address,size,name,name_source,subsystem,status
 0x71010d1850,148,fn_71010d1850,unknown,game/components?,O
 0x71010d18e4,428,fn_71010d18e4,unknown,game/components?,O
 0x71010d1a90,208,fn_71010d1a90,unknown,game/components?,m
-0x71010d1b60,316,fn_71010d1b60,unknown,game/components?,U
+0x71010d1b60,316,fn_71010d1b60,unknown,game/components?,O
 0x71010d1c9c,4,fn_71010d1c9c,unknown,game/components?,O
 0x71010d1ca0,4,fn_71010d1ca0,unknown,game/components?,O
 0x71010d1ca4,188,fn_71010d1ca4,unknown,game/components?,O
@@ -4283,7 +4283,7 @@ address,size,name,name_source,subsystem,status
 0x71010d1e88,148,fn_71010d1e88,unknown,game/components?,O
 0x71010d1f1c,508,fn_71010d1f1c,unknown,game/components?,O
 0x71010d2118,684,fn_71010d2118,unknown,game/components?,U
-0x71010d23c4,360,fn_71010d23c4,unknown,game/components?,U
+0x71010d23c4,360,fn_71010d23c4,unknown,game/components?,O
 0x71010d252c,116,fn_71010d252c,unknown,game/components?,O
 0x71010d25a0,1384,fn_71010d25a0,unknown,game/components?,U
 0x71010d2b08,148,fn_71010d2b08,unknown,game/components?,O
@@ -4296,7 +4296,7 @@ address,size,name,name_source,subsystem,status
 0x71010d313c,380,fn_71010d313c,unknown,game/components?,m
 0x71010d32b8,52,fn_71010d32b8,unknown,game/components?,O
 0x71010d32ec,256,CMovementComponent_HasOppositeSignToNamedEntity,inferred,game/components?,O
-0x71010d33ec,284,fn_71010d33ec,unknown,game/components?,U
+0x71010d33ec,284,fn_71010d33ec,unknown,game/components?,O
 0x71010d3508,3620,CMovementComponent_ReadWriteProperty,inferred,game/components?,O
 0x71010d432c,204,fn_71010d432c,unknown,game/components?,O
 0x71010d43f8,388,fn_71010d43f8,unknown,game/components?,O
@@ -4380,7 +4380,7 @@ address,size,name,name_source,subsystem,status
 0x71010dae64,16,fn_71010dae64,unknown,game/player?,O
 0x71010dae74,12,fn_71010dae74,unknown,game/player?,O
 0x71010dae80,156,fn_71010dae80,unknown,game/player?,O
-0x71010daf1c,360,fn_71010daf1c,unknown,game/player?,U
+0x71010daf1c,360,fn_71010daf1c,unknown,game/player?,O
 0x71010db084,180,fn_71010db084,unknown,game/player?,O
 0x71010db138,1264,fn_71010db138,unknown,game/player?,U
 0x71010db628,316,fn_71010db628,unknown,game/player?,U
@@ -4912,7 +4912,7 @@ address,size,name,name_source,subsystem,status
 0x71010fee24,796,fn_71010fee24,unknown,unknown,U
 0x71010ff140,376,fn_71010ff140,unknown,unknown,O
 0x71010ff2b8,272,fn_71010ff2b8,unknown,game/ai?,O
-0x71010ff3c8,324,fn_71010ff3c8,unknown,game/ai?,U
+0x71010ff3c8,324,fn_71010ff3c8,unknown,game/ai?,O
 0x71010ff50c,64,fn_71010ff50c,unknown,game/ai?,O
 0x71010ff54c,68,fn_71010ff54c,unknown,game/components?,O
 0x71010ff590,68,fn_71010ff590,unknown,game/components?,O

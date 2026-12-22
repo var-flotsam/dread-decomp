@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkMusicSlots_b0019;
 struct UnkMusicManager;
 struct UnkMusicRequest;
 struct UnkMusicKind_l08cdc0;
@@ -46,3 +47,4 @@ void fn_7100fd54c4(void* manager, s32 slot, const UnkMusicRequest_l08cdc0* reque
 // Fills the two requests a music id stands for.
 void fn_7100fd73a4(UnkMusicManager* self, const base::global::CStrId* id, UnkMusicRequest* first, UnkMusicRequest* second);
 bool fn_7100fd63b0(UnkMusicManager* self, u32 index, bool flag);
+void fn_7100fd5d7c(UnkMusicSlots_b0019* self, u32 index, const u64* id);

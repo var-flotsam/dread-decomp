@@ -5,6 +5,7 @@
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "game/CCooldownXBossAIComponent.h"
+#include "game/CCooldownXBossWindTunnelAttack.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineCalls.h"
@@ -59,8 +60,6 @@ struct UnkCooldownActorState_l4d43dc {
     u8 pad_0x0[0x5e5];
     bool field_0x5e5;  // 0x5e5
 };
-
-UnkCooldownActorState_l4d43dc* fn_71004cc860(UnkCooldownActor_l4d43dc* actor);
 
 struct UnkCooldownPart_l4d43dc {
     u8 pad_0x0[0x1a0];

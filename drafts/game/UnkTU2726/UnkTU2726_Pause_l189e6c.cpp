@@ -1,5 +1,6 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's opening. Hides its widgets, sets the scene
 // state up, tints the fade screen, mutes sound groups and ducks the music. Names and layouts are placeholders.
+// It belongs in src/game/UnkTU2726/UnkTU2726_Ingame_ovb0168.cpp, beside the unit's statics.
 #include <new>
 
 #include "base/global/CRntVector.h"

@@ -1,6 +1,7 @@
 // CChozoWarriorXAIComponent unit: after the base step, when `state` is the component's first state block,
 // the block is active and it is the second-last entry of the component's state list, runs fn_7101105e14
 // with 0. Names and layouts are placeholders.
+#include "game/UnkTU2702.h"
 #include "types.h"
 
 // The state list: a ring through a sentinel node that is the list itself (tail at prev, head at next).
@@ -11,13 +12,19 @@ struct UnkChozoStateNode_l48f658 {
     UnkChozoStateNode_l48f658* prev;  // 0x18
     UnkChozoStateNode_l48f658* next;  // 0x20
 
-    // The second-last entry: from the tail in a long list, from the head in a short one.
-    UnkChozoStateNode_l48f658* SecondLast() {
-        if (count >= 4)
-            return prev->prev;
+    // The entry at `index`, walked from whichever end of the ring is nearer.
+    inline UnkChozoStateNode_l48f658* At(u32 index) {
         UnkChozoStateNode_l48f658* node = this;
-        for (u32 steps = count - 1; steps != 0; --steps)
-            node = node->next;
+        if (count - 1 - index < index) {
+            for (u32 i = count; i != index; --i)
+                node = node->prev;
+        } else {
+            UnkChozoStateNode_l48f658** link = &next;
+            for (u32 i = 0; i <= index; ++i) {
+                node = *link;
+                link = &node->next;
+            }
+        }
         return node;
     }
 };
@@ -32,10 +39,7 @@ struct UnkChozoWarriorXAI_l48f658 {
 };
 static_assert(__builtin_offsetof(UnkChozoWarriorXAI_l48f658, first_state) == 0x14b78, "layout");
 
-struct UnkQuetzoaDodgeAI_A3_b76;
-
 void fn_710049c29c(UnkChozoWarriorXAI_l48f658* self, void* state);
-void fn_7101105e14(UnkQuetzoaDodgeAI_A3_b76* self, f32 value);
 
 void fn_710048f658(UnkChozoWarriorXAI_l48f658* self, void* state) {
     fn_710049c29c(self, state);
@@ -44,6 +48,6 @@ void fn_710048f658(UnkChozoWarriorXAI_l48f658* self, void* state) {
     UnkChozoStateNode_l48f658& states = self->states;
     if (states.count < 2)
         return;
-    if (states.SecondLast()->value == state)
+    if (states.At(states.count - 2)->value == state)
         fn_7101105e14(reinterpret_cast<UnkQuetzoaDodgeAI_A3_b76*>(self), 0.0f);
 }
