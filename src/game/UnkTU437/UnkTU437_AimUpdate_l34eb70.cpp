@@ -2,13 +2,13 @@
 // target to the new one, reads the angle limits from the animation's track and runs the state machine
 // at +0x40. Names and layouts are placeholders.
 #include "base/CountedRef.h"
+#include "base/UnkCountedArray.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkStateMachineFind.h"
 #include "game/UnkTU437.h"
 #include "reflected/CCharClassOverrideAnalogAimInvalidAnglesTrack.h"
 #include "types.h"
@@ -23,7 +23,6 @@ struct UnkAimState_l34eb70 {
     u32 id;
 };
 
-typedef UnkAimState_l34eb70* __attribute__((aligned(4))) UnkAimStatePtr_l34eb70;
 
 struct UnkAimMachine_l34eb70 {
     virtual void vf_0x0();
@@ -36,18 +35,18 @@ struct UnkAimMachine_l34eb70 {
     u64 field_0x8;
     UnkAimState_l34eb70* current;
     UnkAimState_l34eb70* previous;
-    u32 count;
-    UnkAimStatePtr_l34eb70 states[16];
+    base::UnkCountedArray<UnkAimState_l34eb70*, 16> states;
     u32 pending;
     bool busy;
 };
 
 static inline bool FindState_l34eb70(UnkAimMachine_l34eb70* self, u32 id, UnkAimState_l34eb70*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Moves to the pending state (none for id 0), then clears the request.
+// CLEANUP(steering): goto: one exit for the unknown id and the transition, as the original branches
 static inline void ApplyPending_l34eb70(UnkAimMachine_l34eb70* self) {
     u32 id = self->pending;
     if (id > 4)
@@ -62,6 +61,7 @@ static inline void ApplyPending_l34eb70(UnkAimMachine_l34eb70* self) {
             enter = true;
         } else {
             if (id != 0)
+                // An id that names no state only clears the request. A return here does not give the original's blocks.
                 goto done;
             enter = false;
             next = nullptr;
@@ -85,6 +85,7 @@ done:
     self->pending = 5;
 }
 
+// CLEANUP(steering): goto: inlines ApplyPending_l34eb70
 static inline void Update_l34eb70(UnkAimMachine_l34eb70* self, f32 dt) {
     self->busy = true;
     ApplyPending_l34eb70(self);
@@ -179,7 +180,7 @@ static inline void* HeldObject_l34eb70(const base::CountedRef& handle) {
     return held ? held->object : nullptr;
 }
 
-// CLEANUP(steering): barrier: FindStateById (game/UnkStateMachineFind.h) keeps the byte-count shift
+// CLEANUP(steering): goto: ApplyPending_l34eb70's one exit, which the original's block layout needs
 void fn_710034eb70(UnkAim_l34eb70* self, f32 dt) {
     fn_71010c4234(reinterpret_cast<char*>(self));
     fn_7100344904(self, dt);
