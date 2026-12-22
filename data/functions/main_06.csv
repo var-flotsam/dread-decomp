@@ -1306,7 +1306,7 @@ address,size,name,name_source,subsystem,status
 0x710062e858,492,fn_710062e858,unknown,game/ai?,U
 0x710062ea44,52,fn_710062ea44,unknown,game/ai?,O
 0x710062ea78,168,fn_710062ea78,unknown,game/ai?,O
-0x710062eb20,452,fn_710062eb20,unknown,game/ai?,U
+0x710062eb20,452,fn_710062eb20,unknown,game/ai?,O
 0x710062ece4,1404,fn_710062ece4,unknown,game/ai?,U
 0x710062f260,560,fn_710062f260,unknown,game/ai?,U
 0x710062f490,596,fn_710062f490,unknown,game/ai?,O
@@ -1425,7 +1425,7 @@ address,size,name,name_source,subsystem,status
 0x7100634c5c,388,behaviortree::CPoisonFlyOnSamusDetectedAction::refl_InitClass,reflection,ai/behaviortree,O
 0x7100634de0,1724,fn_7100634de0,unknown,ai/behaviortree?,U
 0x710063549c,4,fn_710063549c,unknown,ai/behaviortree?,O
-0x71006354a0,756,fn_71006354a0,unknown,ai/behaviortree?,U
+0x71006354a0,756,fn_71006354a0,unknown,ai/behaviortree?,O
 0x7100635794,8,fn_7100635794,unknown,ai/behaviortree?,O
 0x710063579c,28,behaviortree::CPoisonFlyOnSamusDetectedAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x71006357b8,36,fn_71006357b8,unknown,ai/behaviortree?,O
@@ -1673,7 +1673,7 @@ address,size,name,name_source,subsystem,status
 0x710063fb50,92,fn_710063fb50,unknown,game/ai?,O
 0x710063fbac,56,fn_710063fbac,unknown,game/ai?,O
 0x710063fbe4,8,fn_710063fbe4,unknown,game/ai?,O
-0x710063fbec,756,fn_710063fbec,unknown,game/ai?,U
+0x710063fbec,756,fn_710063fbec,unknown,game/ai?,O
 0x710063fee0,1796,fn_710063fee0,unknown,game/ai?,U
 0x71006405e4,40,fn_71006405e4,unknown,game/ai?,O
 0x710064060c,84,fn_710064060c,unknown,game/ai?,O
@@ -3494,7 +3494,7 @@ address,size,name,name_source,subsystem,status
 0x71006865b0,680,fn_71006865b0,unknown,game/ai?,O
 0x7100686858,4,fn_7100686858,unknown,game/ai?,O
 0x710068685c,4,fn_710068685c,unknown,game/ai?,O
-0x7100686860,256,fn_7100686860,unknown,game/ai?,U
+0x7100686860,256,fn_7100686860,unknown,game/ai?,O
 0x7100686960,136,fn_7100686960,unknown,game/ai?,O
 0x71006869e8,64,fn_71006869e8,unknown,game/ai?,O
 0x7100686a28,28,CScorpiusAttack::refl_GetDynamicClass,reflection,game/ai,O
@@ -4939,7 +4939,7 @@ address,size,name,name_source,subsystem,status
 0x71006cbb58,2188,fn_71006cbb58,unknown,game/ai?,U
 0x71006cc3e4,28,CSunnapAIComponent::refl_GetDynamicClass,reflection,game/ai,O
 0x71006cc400,132,fn_71006cc400,unknown,game/ai?,O
-0x71006cc484,484,fn_71006cc484,unknown,game/ai?,U
+0x71006cc484,484,fn_71006cc484,unknown,game/ai?,O
 0x71006cc668,8,CSunnapAIComponent::refl_Equals,reflection,game/ai,O
 0x71006cc670,8,CSunnapAIComponent::refl_Hash,reflection,game/ai,O
 0x71006cc678,28,CSunnapAIComponent::refl_TypeOf,reflection,game/ai,O

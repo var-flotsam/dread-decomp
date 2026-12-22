@@ -4846,7 +4846,7 @@ address,size,name,name_source,subsystem,status
 0x7100daaee4,88,fn_7100daaee4,unknown,game/ai?,O
 0x7100daaf3c,260,fn_7100daaf3c,unknown,game/ai?,U
 0x7100dab040,1164,fn_7100dab040,unknown,game/ai?,U
-0x7100dab4cc,336,fn_7100dab4cc,unknown,game/ai?,U
+0x7100dab4cc,336,fn_7100dab4cc,unknown,game/ai?,O
 0x7100dab61c,928,fn_7100dab61c,unknown,game/ai?,U
 0x7100dab9bc,12,fn_7100dab9bc,unknown,game/ai?,O
 0x7100dab9c8,12,fn_7100dab9c8,unknown,game/ai?,O
