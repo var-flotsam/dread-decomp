@@ -5,36 +5,29 @@
 
 #include "base/global/CRntVector.h"
 #include "game/SCameraRailNode.h"
+#include "game/UnkMovedArray.h"
+#include "game_s2/UnkItem50.h"
 #include "types.h"
 
 using base::IAllocator;
 
-// As src/game/SCameraRailNode/fn_7100c073f0.cpp defines them.
-struct UnkMovedArray {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    IAllocator* allocator;
+// The six words, cleared as three pairs.
+struct UnkElemTail_lc0a480 {
+    u64_a4 field_0x0;
+    u64_a4 field_0x8;
+    u64_a4 field_0x10;
 
-    UnkMovedArray(UnkMovedArray&& other)
-        : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
+    UnkElemTail_lc0a480() : field_0x0(0), field_0x8(0), field_0x10(0) {}
 };
 
+// As src/game/SCameraRailNode/fn_7100c073f0.cpp defines it.
 struct UnkElem50 {
     virtual void vf_0x0();
     virtual ~UnkElem50();
 
     UnkMovedArray field_0x8;
     bool field_0x30;
-    u32 field_0x34[6];
+    UnkElemTail_lc0a480 field_0x34;
 
     UnkElem50(UnkElem50&& other)
         : field_0x8(static_cast<UnkMovedArray&&>(other.field_0x8)), field_0x30(other.field_0x30), field_0x34() {}

@@ -7,12 +7,13 @@
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkElemA0Array_b42a3.h"
 #include "game/UnkTU2200.h"
 #include "types.h"
 
 using UnkPathIdMember_lc8b9c8 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
-// The entry's second table (cleared by fn_7100c88920 when the entry is destroyed): taken over on a move.
+// The entry's second table: taken over on a move.
 struct UnkCutSceneTable_lc8b9c8 {
     void* field_0x0;
     void* field_0x8;
@@ -60,18 +61,6 @@ struct UnkCutSceneEntry_lc8b9c8 {
 };
 static_assert(__builtin_offsetof(UnkCutSceneEntry_lc8b9c8, field_0x70) == 0x70, "layout");
 static_assert(sizeof(UnkCutSceneEntry_lc8b9c8) == 0xa0, "layout");
-
-// The array as the unit's other files declare it; its elements are the entries above.
-struct UnkElemA0_b42a3;
-struct UnkElemA0Array_b42a3 {
-    UnkElemA0_b42a3* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-};
 
 void fn_7100c8f200(UnkElemA0Array_b42a3* self, UnkElemA0_b42a3* value, u32 index) {
     using Entry = UnkCutSceneEntry_lc8b9c8;

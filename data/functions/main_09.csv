@@ -344,7 +344,7 @@ address,size,name,name_source,subsystem,status
 0x710090c30c,248,base::reflection::KeyElementValue<base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>>::refl_Destroy,reflection,engine/reflection,O
 0x710090c404,196,base::reflection::KeyElementValue<base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>>::refl_CopyAssign,reflection,engine/reflection,O
 0x710090c4c8,48,base::reflection::KeyElementValue<base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>>::refl_MoveAssign,reflection,engine/reflection,O
-0x710090c4f8,288,fn_710090c4f8,unknown,engine/reflection?,U
+0x710090c4f8,288,fn_710090c4f8,unknown,engine/reflection?,O
 0x710090c618,80,fn_710090c618,unknown,engine/reflection?,O
 0x710090c668,56,fn_710090c668,unknown,engine/reflection?,O
 0x710090c6a0,12,base::reflection::ConstKeyElementValue<base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>>::refl_Equals,reflection,engine/reflection,O

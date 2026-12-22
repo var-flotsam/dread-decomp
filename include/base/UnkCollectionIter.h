@@ -21,10 +21,7 @@ struct UnkIterValue {
     };
     struct Ref {
         const K* index;
-        // A union member: the original reloads it after storing through the index.
-        union {
-            T* element;
-        };
+        T* element;
     };
     union {
         Value value;
