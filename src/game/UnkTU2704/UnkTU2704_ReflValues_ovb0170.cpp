@@ -208,7 +208,7 @@ ReflectedObject* fn_7101126814(const CStrId* id) {
 
 // ---- Registration under the owner's id
 
-extern u64 g_unk_7172a086a0 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_7172a086a0 __attribute__((visibility("hidden")));
 
 struct UnkSpawnOwner_7e78 {
     u8 pad_0x0[0x30];
@@ -220,7 +220,7 @@ void fn_7101127f2c(void* sub, const CStrId* name);
 
 void fn_7101127e78(CSpawnPointComponent* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
-    fn_7100de9540(g_unk_7101d47310, &g_unk_7172a086a0, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_7172a086a0, reinterpret_cast<UnkWeakTarget*>(self));
     void* sub = &self->field_0x280;
     CStrId name(static_cast<UnkSpawnOwner_7e78*>(self->field_0x18)->name);
     fn_7101127f2c(sub, &name);

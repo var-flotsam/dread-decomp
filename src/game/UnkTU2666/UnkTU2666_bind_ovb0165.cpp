@@ -16,6 +16,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "../../game_s7/PropertyBagS7.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU1176.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU2730.h"
@@ -46,7 +47,6 @@ struct UnkCharacterLife_b0050;
 
 struct UnkEntity_b0165;
 void* fn_7100362248(UnkEntity_b0165* entity);
-void* fn_710077368c(UnkEntity_b0165* entity);
 void* fn_710031caf8(UnkEntity_b0165* entity);
 
 struct UnkAiMgrTask_b0165 {

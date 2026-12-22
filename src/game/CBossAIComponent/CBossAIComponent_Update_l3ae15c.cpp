@@ -109,7 +109,7 @@ void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt) {
 
     fn_71003adb60(reinterpret_cast<UnkBossColorAI_ovb0102*>(self), dt, true);
     if (self->flags->field_0x50e && self->field_0x14804 >= 1) {
-        if (fn_71003ad4dc(reinterpret_cast<UnkSelf_71003ad45c*>(self), 0.15f, self->field_0x14804))
+        if (fn_71003ad4dc(reinterpret_cast<UnkSelf_71003ad45c*>(self), self->field_0x14804, 0.15f))
             self->field_0x14804 = -1;
     }
 

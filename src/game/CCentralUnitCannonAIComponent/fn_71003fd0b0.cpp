@@ -5,6 +5,7 @@
 #include "base/UnkAim.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCentralUnitCannonAIComponent.h"
 #include "game/CCharClassCentralUnitCannonAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU54.h"
@@ -29,9 +30,7 @@ struct UnkTunable_71003fd0b0 {
 };
 
 extern "C" f32 atan2f(f32 y, f32 x);
-void fn_71003fd194(UnkSelf_71003fd0b0* self, f32 current);
 
-// NON_MATCHING(minor): the final select is `fcsel ... le` in the original, `fcsel ... gt` with the operands swapped here.
 void fn_71003fd0b0(UnkSelf_71003fd0b0* self, f32 scale) {
     UnkAim* aim = &self->aim;
     if (self->object)
@@ -55,7 +54,8 @@ void fn_71003fd0b0(UnkSelf_71003fd0b0* self, f32 scale) {
         f32 hi = step + from;
         f32 up = value > lo ? value : lo;
         f32 down = value < hi ? value : hi;
-        current = value > from ? down : up;
+        bool target_is_below = !(value > from);
+        current = target_is_below ? up : down;
         aim->current = current;
     } else {
         current = aim->current;

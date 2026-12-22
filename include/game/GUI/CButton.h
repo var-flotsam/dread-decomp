@@ -27,3 +27,4 @@ extern UnkButtonClassData_l1c1530 g_unk_7172a0d340 __attribute__((visibility("hi
 void fn_71011bf558(UnkGuiButtonFocus_ovb0000* self);
 UnkGuiDisplayObject* fn_71011c068c(UnkObj_7100af65b4* self);
 bool fn_71011c06a4(UnkButtonLabels_l1c06a4* self, u32 state);
+void fn_71011bf3a0(UnkRumbleTunableButton_ovb0085* self);

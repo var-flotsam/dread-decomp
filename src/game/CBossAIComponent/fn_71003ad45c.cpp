@@ -26,7 +26,7 @@ void fn_71003ad45c(UnkSelf_71003ad45c* self, const void* event) {
         return;
     s32 value = self->field_0x1140;
     if (value >= 1 && self->field_0x14908->field_0x50e) {
-        if (fn_71003ad4dc(self, -1.0f, value))
+        if (fn_71003ad4dc(self, value, -1.0f))
             self->field_0x14804 = -1;
         else
             self->field_0x14804 = value;

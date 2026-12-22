@@ -27,12 +27,6 @@ struct UnkDrop_71007c4538 {
     f32 field_0x14734;  // 0x14734
 };
 
-// The drop component's tunable (g_unk_717271b668): the factor read here.
-struct UnkDropTunable_71007c4538 : UnkTunable {
-    u8 pad_0x8[0x34];
-    f32 field_0x3c;  // 0x3c
-};
-
 // The item's qualified id, built on first use.
 static inline const CGameBBPropID& ItemBuiltQualifiedId(UnkPropertyEx<>& item) {
     CGameBBPropID& id = ItemQualifiedId(item);
@@ -61,5 +55,5 @@ void fn_71007c4538(UnkDrop_71007c4538* self) {
         return;
     }
     if (current >= max)
-        self->field_0x14734 = self->field_0x14734 * static_cast<UnkDropTunable_71007c4538&>(g_unk_717271b668).field_0x3c;
+        self->field_0x14734 = self->field_0x14734 * g_unk_717271b668.fXParasiteOrangeReductionOnFullPowerBombAmmo;
 }

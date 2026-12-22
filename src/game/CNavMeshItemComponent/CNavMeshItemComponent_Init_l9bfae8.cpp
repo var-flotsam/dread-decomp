@@ -18,7 +18,7 @@
 
 using base::global::CStrId;
 
-extern u64 g_unk_717273ee08 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_717273ee08 __attribute__((visibility("hidden")));
 
 static inline UnkSubId_7100fc4b34 SubId(UnkNavMeshNamedDef_b49& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
@@ -59,7 +59,7 @@ static_assert(__builtin_offsetof(UnkNavMeshItem_l9bfae8, def) == 0x1b0, "layout"
 
 void fn_71009bfae8(UnkNavMeshItem_l9bfae8* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
-    fn_7100de9540(g_unk_7101d47310, &g_unk_717273ee08, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_717273ee08, reinterpret_cast<UnkWeakTarget*>(self));
     if (self->current)
         return;
     CStrId source_id = self->def->source_id;

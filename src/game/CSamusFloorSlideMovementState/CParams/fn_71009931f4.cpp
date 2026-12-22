@@ -110,7 +110,7 @@ static_assert(__builtin_offsetof(UnkFloorSlide_l9931f4, timer) == 0x2a8, "layout
 
 void fn_71009933dc(UnkFloorSlide_l9931f4* self);
 void fn_710099295c(UnkFloorSlide_l9931f4* self, f32 dt);
-void fn_7100994150(UnkFloorSlide_l9931f4* self);
+bool fn_7100994150(UnkFloorSlide_l9931f4* self);
 void fn_7100994394(UnkFloorSlide_l9931f4* self);
 void fn_710099d738(void* object, void* arg);
 

@@ -52,7 +52,7 @@ void fn_71008d109c(UnkDoorLife_l8d109c* self) {
     fn_71008e087c(reinterpret_cast<char*>(self));
     fn_71008d1294(self->registry, self->owner->name);
     RequestState_A5_b73<15, 0x7fffffff>(&self->machine, 2);
-    fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const u64*>(&g_unk_7172731758),
+    fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const base::global::CStrId&>(g_unk_7172731758),
                   reinterpret_cast<UnkWeakTarget*>(self));
     self->field_0x624 = -1.0f;
     auto* target = static_cast<UnkDoorTarget_l8d109c*>(fn_71002b3b84(self->target));

@@ -161,7 +161,7 @@ address,size,name,name_source,subsystem,status
 0x7100405ba0,220,fn_7100405ba0,unknown,game/ai?,O
 0x7100405c7c,220,fn_7100405c7c,unknown,game/ai?,O
 0x7100405d58,808,fn_7100405d58,unknown,game/ai?,U
-0x7100406080,640,fn_7100406080,unknown,game/ai?,U
+0x7100406080,640,fn_7100406080,unknown,game/ai?,O
 0x7100406300,628,fn_7100406300,unknown,game/ai?,O
 0x7100406574,76,fn_7100406574,unknown,game/ai?,O
 0x71004065c0,52,fn_71004065c0,unknown,game/ai?,O
@@ -1497,7 +1497,7 @@ address,size,name,name_source,subsystem,status
 0x710044a540,592,fn_710044a540,unknown,ai/behaviortree?,O
 0x710044a790,856,fn_710044a790,unknown,ai/behaviortree?,O
 0x710044aae8,820,fn_710044aae8,unknown,ai/behaviortree?,U
-0x710044ae1c,580,fn_710044ae1c,unknown,ai/behaviortree?,U
+0x710044ae1c,580,fn_710044ae1c,unknown,ai/behaviortree?,O
 0x710044b060,516,fn_710044b060,unknown,ai/behaviortree?,O
 0x710044b264,588,fn_710044b264,unknown,ai/behaviortree?,O
 0x710044b4b0,28,behaviortree::CHyperDashAttackAction::refl_GetDynamicClass,reflection,ai/behaviortree,O

@@ -492,7 +492,7 @@ void fn_710111f418(void* list, CStrId id);
 void fn_710111f35c(UnkSpawnGroupStart_ovb0065* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
     fn_710111f418(self->field_0x3e0, self->owner->id);
-    fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const u64*>(&g_unk_7172a067c0),
+    fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const base::global::CStrId&>(g_unk_7172a067c0),
                   reinterpret_cast<UnkWeakTarget*>(self));
 }
 

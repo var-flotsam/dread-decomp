@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71011fa9d4,204,drafts/game/GUI/CSprite/CSprite_SetImage_l1fa9d4.cpp,control flow,54.9,23,lean-e,original keeps the by-value CStrId arg's data in a register across the call to fn_71011f8bdc (no reload in the

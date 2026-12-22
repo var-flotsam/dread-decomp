@@ -182,7 +182,6 @@ void fn_7100b2c6a0(UnkStateOwner* self);
 void fn_7100b2c784(UnkStateOwner* self);
 void fn_710006d2a0(UnkSoundGroup* group, u32 id);
 void fn_710006d4d0(UnkSoundGroup* group, u32 id);
-void fn_7100b2cc40(UnkStateOwner* self);
 
 // The item seen as the display object it is (game/UnkGuiDisplayObject.h), for the GUI setters.
 static inline UnkGuiDisplayObject* AsDisplayObject(UnkComposition* item) {

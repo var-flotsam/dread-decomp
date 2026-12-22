@@ -23,10 +23,11 @@ struct UnkCentralUnitWeaponAction_b64a2 {
     s32 field_0x2c;
 };
 
-bool fn_7100406080(UnkCentralUnitAI_b64a2* component, s32 id);
+struct UnkCentralUnitAI_l406080;
+bool fn_7100406080(UnkCentralUnitAI_l406080* self, u32 index);
 bool fn_7100406300(UnkCentralUnitAI_b64a2* component, s32 id);
 
-template <bool (*Switch)(UnkCentralUnitAI_b64a2*, s32)>
+template <typename AI, typename Id, bool (*Switch)(AI*, Id)>
 static inline u32 Start(UnkCentralUnitWeaponAction_b64a2* self) {
     if (self->field_0x2c < 0)
         return 6;
@@ -34,8 +35,8 @@ static inline u32 Start(UnkCentralUnitWeaponAction_b64a2* self) {
     UnkCentralUnitAI_b64a2* found = nullptr;
     if (component && fn_710009d50c(component->vf_0x0(), fn_71004030f4()))
         found = component;
-    return Switch(found, self->field_0x2c) ? 5 : 6;
+    return Switch(reinterpret_cast<AI*>(found), self->field_0x2c) ? 5 : 6;
 }
 
-u32 CCentralUnitActivateWeaponAction_ActivateWeaponAtSpawnPoint(UnkCentralUnitWeaponAction_b64a2* self) { return Start<fn_7100406080>(self); }
-u32 fn_7100401fa4(UnkCentralUnitWeaponAction_b64a2* self) { return Start<fn_7100406300>(self); }
+u32 CCentralUnitActivateWeaponAction_ActivateWeaponAtSpawnPoint(UnkCentralUnitWeaponAction_b64a2* self) { return Start<UnkCentralUnitAI_l406080, u32, fn_7100406080>(self); }
+u32 fn_7100401fa4(UnkCentralUnitWeaponAction_b64a2* self) { return Start<UnkCentralUnitAI_b64a2, s32, fn_7100406300>(self); }

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009b0f24,968,drafts/game/CSamusMovementState/CParams/CParams_MorphTransition_l9b0f24.cpp,match,100.0,0,land1222,bytes match; an exit-registered sound static has a second low half sharing one page; which check.py counts as class other (not approved for a ceiling raise)
+0x71009b0f24,968,drafts/game/CSamusMovementState/CParams/CParams_MorphAndJump_l9b0f24.cpp,match,100.0,0,anyu1222f-held,byte-identical; ceiling refused: 2 references of class other each (the owner's decision)
