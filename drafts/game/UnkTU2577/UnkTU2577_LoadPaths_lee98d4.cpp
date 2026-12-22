@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
+#include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -22,7 +23,6 @@ struct UnkFileRequestArgs_e98d4 {
 };
 bool fn_7100089754(base::file::UnkFileDevice* self, const CFilePathStrId* path, u32 a, u32 b,
                    const UnkFileRequestArgs_e98d4* args);
-void fn_7100089850(base::file::UnkFileDevice* self, const CFilePathStrId* path, u32 flags);
 void fn_7100089894(base::file::UnkFileDevice* self);
 void fn_71000898c4(base::file::UnkFileDevice* self);
 bool fn_7100107b74(UnkSoundMgr* self, const CFilePathStrId* path);

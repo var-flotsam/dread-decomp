@@ -6,14 +6,13 @@
 #include "../../game_s7/UnkIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CBossCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2566.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-extern CStrId g_unk_7172710f50 __attribute__((visibility("hidden")));
 
 struct UnkCameraCtrl;
 

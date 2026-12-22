@@ -20,8 +20,6 @@ struct UnkMapMenuController_ovb0203;
 // The base handler takes a flag here, where src/game/GUI/CMapMenuController_3.cpp passes an argument pointer: the
 // same symbol under a flag signature.
 void fn_7100b43b30_flag(UnkMapMenuController* self, const CStrId* id, u32 flag) asm("_Z13fn_7100b43b30P20UnkMapMenuControllerPKN4base6global6CStrIdEPv");
-void fn_7100b45cf8(UnkMapMenuController_ovb0203* self, f32 a, f32 b, f32 c);
-void fn_7100e910fc(UnkMapData* map, const void* name);
 
 extern CStrId g_unk_7172763df0 __attribute__((visibility("hidden")));
 

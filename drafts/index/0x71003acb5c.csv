@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003acb5c,688,drafts/game/CBossAIComponent/fn_71003acb5c.cpp,build fails,,,lean-oc1,landmark block at +0x146f0: original keeps one base register for both ids/points; ours re-derives offsets from
+0x71003acb5c,688,drafts/game/CBossAIComponent/CBossAIComponent_Refresh_l3acb5c.cpp,operations,14.3,145,anyu1222h,landmark block at +0x146f0: original keeps x21 as base for both ids/points; ours re-derives self+offset (last

@@ -10,6 +10,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection.h"
 #include "game/UnkTU1629.h"
 #include "types.h"
 
@@ -74,8 +75,6 @@ void fn_7100acfb14(void* record, const void* source) {
     self->field_0x70 = other->field_0x70;
     self->field_0x78 = other->field_0x78;
 }
-
-bool fn_7100ad0294(UnkRecord_b257g* self, bool a, u32 b, UnkChild_b257g* child);
 
 // Appends the children the record accepts for (a, b) to `out`.
 void CollectRecordChildrenAcceptedByFilter(UnkRecord_b257g* self, bool a, u32 b, base::global::CRntVector<UnkChild_b257g*>* out) {

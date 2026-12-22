@@ -7,6 +7,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
+struct UnkBreakableTileGroupData;
 struct UnkEntryInfo;
 struct UnkTileQuery_A3_b64;
 struct UnkTileGroup;
@@ -32,3 +33,4 @@ void fn_7100ca1180(UnkTileGroup* group);
 UnkEntryInfo* fn_7100ca1ea8(void* entry, u8 sub);
 // A zero vector in .rodata (the rotation of a tile's render object).
 extern const base::math::Vector3 g_unk_710164ba64 __attribute__((visibility("hidden")));
+void fn_7100ca07a8(UnkBreakableTileGroupData* self);

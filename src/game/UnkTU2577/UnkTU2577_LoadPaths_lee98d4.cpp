@@ -20,7 +20,6 @@ struct UnkFileRequestArgs {
     u64 field_0x8;
 };
 
-void fn_7100089850(base::file::UnkFileDevice* self, const CFilePathStrId* path, u32 flags);
 CFilePathStrId* fn_71000d0dc0(CRntVector<CFilePathStrId>* self, CFilePathStrId* it);
 
 struct UnkSubAreaMgrPaths_lee98d4 {

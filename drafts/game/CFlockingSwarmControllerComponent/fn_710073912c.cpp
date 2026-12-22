@@ -19,8 +19,6 @@ struct UnkArray_fs {
     u32 count;
 };
 
-UnkEntryList_fs* fn_7100738c9c(UnkArray_fs* array, u32 index);
-
 // A group: the entries in it (a base::global::CRntVector of pointers), then more.
 struct UnkSwarmGroup_l73912c {
     base::global::CRntVector<UnkEntry*> entries;

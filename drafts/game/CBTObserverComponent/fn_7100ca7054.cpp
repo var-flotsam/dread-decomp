@@ -2,6 +2,7 @@
 // arrays at +0x90 (the last one takes its place), drops it from every group's list, then releases it.
 // Returns whether there was one. Names and layouts are placeholders.
 #include "base/UnkParallelFind.h"
+#include "game/CBreakableTileGroup.h"
 #include "types.h"
 
 struct UnkObserverToRemove {
@@ -28,7 +29,6 @@ struct UnkObserverRemoveManager {
 };
 
 struct UnkBreakableTileGroupData;
-void fn_7100ca07a8(UnkBreakableTileGroupData* self);
 
 bool fn_7100ca7054(UnkObserverRemoveManager* self, u32 id) {
     UnkObserverToRemove** slot = UnkParallelFindSlotByValue(self, id);

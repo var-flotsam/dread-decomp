@@ -1,0 +1,10 @@
+#pragma once
+
+// GetScaledBoneChainMatrixById: functions of this translation unit that other files call (tools/tu_map.py unit 253,
+// 0x71001c071c-0x71001c33cc). One declaration per symbol: include this instead of declaring one.
+// Names and layouts are placeholders.
+#include "base/color/CColor4F.h"
+#include "types.h"
+
+struct UnkSlots;
+bool fn_71001c2a2c(UnkSlots* self, u32 kind, const base::color::CColor4F* color, u32 mode);

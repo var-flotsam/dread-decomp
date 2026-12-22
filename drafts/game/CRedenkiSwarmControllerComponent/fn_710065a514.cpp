@@ -4,6 +4,7 @@
 // layouts are placeholders.
 #include <math.h>
 
+#include "game/StartColorFadeFromToOverTime.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -19,9 +20,7 @@ struct UnkVec3Result {
 
 struct UnkStruct_71007455dc;
 UnkVec3Result GetPositionFromParentAndOffset(UnkStruct_71007455dc* self);
-void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
 struct UnkTarget;
-void fn_71007456fc(UnkTarget* target, u8 value);
 struct UnkRedenkiController_b55;
 void fn_7100655280(UnkRedenkiController_b55* self, UnkTarget* target);
 

@@ -9,6 +9,7 @@
 #include "base/snd/UnkSound.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/StepTitleScreenPhasesByState.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -25,8 +26,6 @@ using base::global::CStrId;
 
 void fn_7100b52a80(void* self);
 void fn_7100b52c54(void* self);
-
-__attribute__((visibility("hidden"))) extern CStrId g_unk_7172764740;
 
 struct UnkGammaScreen_lb52674 {
     virtual void vf_0x0();

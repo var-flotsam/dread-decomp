@@ -239,7 +239,6 @@ CBlackboard::CSection** fn_7100aebc34(UnkGameBlackboard_ovb0064* self, CBlackboa
 
 // Sets `name` in the section `key` (fn_7100aeb78c) unless the section's set already holds it. The
 // value is passed on by value (copied by fn_71000a1760); the callee does not read it.
-void fn_7100aeb78c(UnkGameBlackboard_ovb0064* self, const CStrId& key, const CStrId& name);
 
 void fn_7100aebccc(UnkGameBlackboard_ovb0064* self, const CStrId& key, const CStrId& name,
                    const base::reflection::UnkTypedRef* value) {

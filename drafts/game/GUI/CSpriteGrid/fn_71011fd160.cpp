@@ -4,6 +4,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkTU2747.h"
 #include "types.h"
 
 struct UnkSpriteGridTexture_ovb0043 {
@@ -47,8 +48,6 @@ struct UnkGridSize_ovb0043 {
         return *this;
     }
 };
-
-UnkGridSize_ovb0043 fn_71011cf214(UnkSpriteGrid_ovb0043* self, const UnkGridSize_ovb0043* size);
 
 // The model's texture size (width and height), scaled by the model and then by the frame `frame`.
 static inline void GetScaledTextureSize(UnkGridSize_ovb0043* out, const UnkSpriteGridModel_ovb0043* model,

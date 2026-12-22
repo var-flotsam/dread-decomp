@@ -13,6 +13,8 @@
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 
+struct UnkChild_b257g;
+struct UnkRecord_b257g;
 struct UnkRectEntries_ovb0061;
 struct UnkRectEntry_ovb0061;
 struct UnkObject_lfa45a4;
@@ -167,3 +169,4 @@ void fn_710009abf8(void* attrs);
 void fn_710025b068(char* self);
 void fn_710025b7f4(char* self, char* other);
 void fn_7100fa64bc(void* self);
+bool fn_7100ad0294(UnkRecord_b257g* self, bool a, u32 b, UnkChild_b257g* child);

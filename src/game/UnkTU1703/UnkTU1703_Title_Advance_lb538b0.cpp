@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/GUI/CAmiiboComposition.h"
+#include "game/StepTitleScreenPhasesByState.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -20,8 +21,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-__attribute__((visibility("hidden"))) extern CStrId g_unk_7172764740;
 
 struct UnkStruct_0x128;
 struct UnkTitleScreenA;

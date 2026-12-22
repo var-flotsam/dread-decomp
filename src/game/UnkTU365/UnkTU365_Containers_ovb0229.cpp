@@ -182,10 +182,8 @@ struct UnkNavRegions_ovb0229;
 
 void fn_7100295d28(UnkNavGenerator_ovb0229* self, void* arg);
 u8* fn_71002970ec(UnkNavRegions_ovb0229* regions, u32 index);
-void fn_71002916e8(UnkNavGenerator_ovb0229* self, u8* region, u8* part, const CStrId& name, f32 value);
 void fn_7100297468(u8* region, UnkNoArg, u8* part_a, u8* part_b);
 void fn_71002978c8(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* part_b);
-void fn_710028e928(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* part_b);
 
 struct UnkNavRegions_ovb0229 {
     u8 unk_0x0[8];

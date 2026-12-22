@@ -12,6 +12,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossAIComponent.h"
+#include "game/CBossCameraCtrl.h"
 #include "game/CCameraCtrl.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -32,7 +33,6 @@ using base::global::CStrId;
 using base::reflection::CClass;
 
 extern CStrId g_unk_7172710f30;
-extern CStrId g_unk_7172710f50 __attribute__((visibility("hidden")));
 
 struct UnkMgr_0xf18;
 

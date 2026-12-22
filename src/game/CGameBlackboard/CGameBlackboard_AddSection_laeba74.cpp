@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
+#include "game/CGameBlackboard.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -17,7 +18,6 @@ class UnkBlackboardView_b0026;
 void fn_71010489c4(UnkBlackboardView_b0026* self, const CStrId& key, CBlackboard::CSection* section);
 // As src/game/CGameBlackboard/CGameBlackboard_Maps_ovb0064.cpp declares it.
 struct UnkGameBlackboard_ovb0064;
-void fn_7100aeb78c(UnkGameBlackboard_ovb0064* self, const CStrId& key, const CStrId& name);
 
 // A section's property value (a reflected value's fields), released by its destructor. The fields are its own,
 // not a base or a member of type UnkReflValue: the iterator's element then has one address expression.

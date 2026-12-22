@@ -4,6 +4,7 @@
 #include "base/CountedRef.h"
 #include "base/color/CColor4F.h"
 #include "game/CFXComponent.h"
+#include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU133.h"
 #include "game/UnkXformNode.h"
@@ -12,7 +13,6 @@
 using base::color::CColor4F;
 
 struct UnkSlots;
-bool fn_71001c2a2c(UnkSlots* self, u32 kind, const CColor4F* color, u32 mode);
 
 struct UnkActor_48f9d4 {
     u8 pad_0x0[0x38];

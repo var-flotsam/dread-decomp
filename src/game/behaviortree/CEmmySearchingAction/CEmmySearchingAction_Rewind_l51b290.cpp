@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
@@ -143,7 +144,6 @@ struct UnkEmmySearchingAction_l51b290 {
 static_assert(__builtin_offsetof(UnkEmmySearchingAction_l51b290, path.allocator) == 0x12b20, "layout");
 
 struct UnkEmmyAI_b0068;
-bool fn_71005472bc(UnkEmmyAI_b0068* ai);
 bool fn_710051bb04(UnkEmmySearchingAction_l51b290* self, UnkPathStep_l51b290* step,
                    base::global::CRntVector<UnkChild_b257g*>* children, UnkTempList_l51b290* list, void* target,
                    bool flag);

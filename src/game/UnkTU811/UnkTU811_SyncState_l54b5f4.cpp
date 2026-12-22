@@ -7,12 +7,11 @@
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
+#include "game/behaviortree/CEmmyPatrolSearchingAction.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-extern char g_unk_71726df038[];
 
 struct UnkAnimInfo_l54b5f4 {
     u8 pad_0x0[0x1c0];

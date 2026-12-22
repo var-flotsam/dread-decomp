@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAIAimAction.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
@@ -14,9 +15,6 @@
 
 struct UnkAimAction_b8fb48;
 struct UnkAimSamples_b8fb48;
-
-void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
-                   f32 start, f32 end, f32 step);
 
 struct UnkAimSamplesStorage_l6c5dfc {
     u8 data[0x28];

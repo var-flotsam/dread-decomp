@@ -3,6 +3,8 @@
 // highlight overlay and hands the two render nodes back to their layer.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/CFXComponent.h"
+#include "game/IsPositionOnScreen.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSwitchObject.h"
@@ -10,8 +12,6 @@
 #include "types.h"
 
 struct UnkFXComponent_ovb51;
-void fn_7101150180(UnkFXComponent_ovb51* self);
-bool fn_7100219a34(UnkRenderManager* self, UnkSceneNode* entry);
 
 struct UnkFXStopName {
     u8 pad_0x0[0x30];

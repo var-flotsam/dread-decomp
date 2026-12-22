@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CAIAimAction.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
@@ -11,9 +12,6 @@
 
 struct UnkAimAction_b8fb48;
 struct UnkAimSamples_b8fb48;
-
-void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
-                   f32 start, f32 end, f32 step);
 
 struct UnkActionEntry_l628720 {
     u8 pad_0x0[0x10];

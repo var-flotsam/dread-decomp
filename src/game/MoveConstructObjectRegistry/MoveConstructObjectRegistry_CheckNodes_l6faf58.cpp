@@ -1,5 +1,6 @@
 // Unit 1115: looks up the entity registered under a key in the owner's table, fetches the graph node of
 // both entities and forwards them to a callee. Names and layouts are placeholders.
+#include "base/reflection.h"
 #include "types.h"
 
 struct UnkWorldGraphHolder;
@@ -7,7 +8,6 @@ struct UnkRecord_b257g;
 struct UnkChild_b257g;
 
 void* CWorldGraph_GetNodeAt(UnkWorldGraphHolder* self, u32 index);
-bool fn_7100ad0294(UnkRecord_b257g* self, bool a, u32 b, UnkChild_b257g* child);
 
 struct UnkOwner_l6faf58;
 

@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
+#include "game/CGameBlackboard.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -18,7 +19,6 @@ class UnkBlackboardView_b0026;
 void fn_71010489c4(UnkBlackboardView_b0026* self, const CStrId& key, CBlackboard::CSection* section);
 // As src/game/CGameBlackboard/CGameBlackboard_Maps_ovb0064.cpp declares it.
 struct UnkGameBlackboard_ovb0064;
-void fn_7100aeb78c(UnkGameBlackboard_ovb0064* self, const CStrId& key, const CStrId& name);
 
 // A section's property value, released by its destructor (fn_71000a1c60).
 struct UnkPropertyValue_laeba74 : UnkReflValue {

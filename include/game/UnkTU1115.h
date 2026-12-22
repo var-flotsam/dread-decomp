@@ -6,6 +6,9 @@
 #include "types.h"
 
 struct UnkQueryEntry_b50;
+struct UnkObject_l6f86c4;
+struct UnkStrIdPairList_l6f86c4;
+void fn_71006f86c4(UnkObject_l6f86c4* self, const UnkStrIdPairList_l6f86c4* known);
 
 // Appends an object under its id and returns the object slot.
 u64* AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEntry_b50* const* entry);

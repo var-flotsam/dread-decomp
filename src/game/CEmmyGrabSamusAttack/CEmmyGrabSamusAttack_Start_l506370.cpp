@@ -13,6 +13,7 @@
 #include "game/CBlackboard.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/CEnemyMovement.h"
+#include "game/GetHighestCentralUnitValueAndId.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAttack.h"
@@ -23,6 +24,7 @@
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/CEmmyChaseAction.h"
 #include "game/lua_lib.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "reflected/CCharClassEmmyGrabOnlyImpactTrack.h"
@@ -31,10 +33,8 @@
 using base::global::CStrId;
 using base::reflection::CClass;
 
-void fn_7100ddbabc(UnkUnit2547* self, u32 state, f32 value);
 void fn_710116a150(void* self, CStrId* id);
 // The blackboard property holding the grab's kind.
-extern char g_unk_71726debe0[];
 
 // The E.M.M.I.'s character class tunables (what its vf_0xd8 returns).
 struct UnkEmmyChances_l506370 {

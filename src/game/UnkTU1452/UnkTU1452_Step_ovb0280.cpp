@@ -55,7 +55,6 @@ struct UnkStandRequest_ovb0280 : UnkStandParamsVtable_ovb0280 {
 struct UnkUnit1452_b56;
 struct UnkUnit1452Owner_b56;
 struct UnkPositionSource_b0249;
-void fn_710097f71c(UnkUnit1452_b56* self, void* arg, UnkReflValue* value);
 void fn_710097fe58(UnkUnit1452_b56* self, void* arg);
 
 struct UnkGrapplePointObj_ovb0280 {
@@ -143,7 +142,7 @@ void fn_710098202c(UnkStandStep_ovb0280* self, void* arg, UnkReflValue* value) {
             fn_71000a18d4(value, t, &req, false);
         }
     } else {
-        fn_710097f71c(base, arg, value);
+        fn_710097f71c(reinterpret_cast<UnkMoveStep_l97f71c*>(base), static_cast<UnkMoveTarget_l97f71c*>(arg), value);
     }
     fn_710097fe58(base, arg);
 }

@@ -1,13 +1,13 @@
 // Unit 2702 (hint CAIComponent): the base side check: whether the AI may cross side `side` of navmesh
 // cell `id`, by the blocked-sides map and the navmesh's own test. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkActor.h"
 #include "game/UnkChozoRobotSoldierAI.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-bool fn_71002882d0(void* map, u16 cell, u8 side);
 bool fn_71002b106c(UnkNavMesh* mesh, u16 cell_id, u8 side, u32 cell_flags, u32 neighbour_flags, u32* reason);
 
 static inline bool ChecksBlocked(UnkChozoRobotSoldierAI_b66a2* ai) {

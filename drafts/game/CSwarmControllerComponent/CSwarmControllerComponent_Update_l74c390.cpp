@@ -5,6 +5,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/StartColorFadeFromToOverTime.h"
 #include "game/UnkTU1159.h"
 #include "types.h"
 
@@ -22,7 +23,6 @@ struct UnkVec3Result {
 
 struct UnkStruct_71007455dc;
 UnkVec3Result GetPositionFromParentAndOffset(UnkStruct_71007455dc* self);
-void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
 
 struct UnkEntryList_b0202;
 UnkUnit2560Element** fn_7100745c5c(UnkEntryList_b0202* list, u32 index);

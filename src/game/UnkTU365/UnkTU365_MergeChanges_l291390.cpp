@@ -16,9 +16,6 @@ extern char g_unk_7101a20ff0[];
 struct UnkNavGenerator_ovb0229;
 struct UnkTree_c96c;
 
-void fn_71002916e8(UnkNavGenerator_ovb0229* self, u8* region, u8* part, const CStrId& name,
-                   f32 value);
-void fn_710028e928(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* part_b);
 void fn_7100d5c96c(UnkTree_c96c* self, const CStrId* id, u32 mask);
 
 struct UnkNode30_l291390 {

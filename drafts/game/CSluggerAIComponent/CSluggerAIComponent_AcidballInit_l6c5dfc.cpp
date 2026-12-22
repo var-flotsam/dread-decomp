@@ -8,6 +8,7 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAIAimAction.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkStruct_71007142e8.h"
@@ -20,8 +21,6 @@ struct UnkAimSamples_b8fb48;
 
 const base::math::Matrix44& fn_710002614c(const base::math::Matrix44* m);
 UnkTrackAction* fn_710070d500(UnkTrack* track);
-void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
-                   f32 start, f32 end, f32 step);
 
 extern u64 g_unk_710164a758;
 extern u64 g_unk_710164a760;

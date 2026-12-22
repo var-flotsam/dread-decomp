@@ -3,6 +3,7 @@
 // controller's turn rate, eases its speed (+0x160) and moves it. Names and layouts are placeholders.
 #include <math.h>
 
+#include "game/StartColorFadeFromToOverTime.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkXformNode.h"
@@ -19,8 +20,6 @@ struct UnkVec3Result {
 
 struct UnkStruct_71007455dc;
 UnkVec3Result GetPositionFromParentAndOffset(UnkStruct_71007455dc* self);
-void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
-void fn_71007456fc(UnkTarget* target, u8 value);
 base::math::Vector3 RotateVec3AboutZ(const base::math::Vector3& v, f32 angle);
 
 __attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164a3fc;

@@ -467,7 +467,6 @@ struct UnkBTObserver_ovb0055 {
 };
 
 struct UnkBreakableTileGroupData;
-void fn_7100ca07a8(UnkBreakableTileGroupData* self);
 void fn_7100ca06f0(UnkBTObserver_ovb0055* observer);
 void fn_7100ca08b0(UnkBTObserver_ovb0055* observer, u32 id);
 void fn_7100ca0aec(UnkBTObserver_ovb0055* observer);

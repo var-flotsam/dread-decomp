@@ -20,6 +20,7 @@
 #include "game/CAutofocusAimCameraCtrlTunable.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCameraCtrl.h"
+#include "game/GetHighestCentralUnitValueAndId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -38,7 +39,6 @@ char* fn_71003440dc(char* p0, u32 p1, char* p2, char* p3, char* p4, char* p5);
 
 struct UnkDoorRegistry_b61;
 struct UnkUnit2547;
-void fn_7100ddbabc(UnkUnit2547* self, u32 state, f32 value);
 struct UnkFixedCamera_fc;
 struct UnkArg_fc;
 struct UnkAimTunable;

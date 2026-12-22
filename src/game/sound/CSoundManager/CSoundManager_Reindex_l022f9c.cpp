@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU32.h"
+#include "game/sound/CSoundManager.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -64,7 +65,6 @@ struct UnkIdMap;
 struct UnkOwnedList;
 void fn_710102bb48(UnkIdMap<UnkOwnedList>* self, u32 capacity);
 struct UnkTable_0x28_01025a9c;
-void fn_71010287d4(UnkTable_0x28_01025a9c* self);
 
 // Adds an empty list under `id` and returns it.
 static inline UnkSoundOwnedList_l022f9c* Add(UnkSoundIndex_l022f9c* index, const CStrId& id) {

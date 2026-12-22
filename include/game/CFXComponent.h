@@ -41,3 +41,4 @@ void fn_710115399c(UnkFXComponent_ovb51* self, void* item, f32 value);
 void* fn_7101156c6c(char* array, void* it);
 void fn_710115649c(void* p);
 void fn_7101157dbc(UnkFXEffectList_l153c6c* self, UnkFXEffectEntry_l153c6c* entry);
+void fn_7101150180(UnkFXComponent_ovb51* self);

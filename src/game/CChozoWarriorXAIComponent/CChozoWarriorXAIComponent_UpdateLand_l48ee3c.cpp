@@ -4,8 +4,11 @@
 #include "base/color/CColor4F.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCharClassChozoWarriorXLandAttack.h"
+#include "game/CChozoWarriorXAIComponent.h"
 #include "game/CComponent.h"
 #include "game/CFXComponent.h"
+#include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU134.h"
@@ -16,12 +19,9 @@
 using base::color::CColor4F;
 
 struct UnkSlots;
-bool fn_71001c2a2c(UnkSlots* self, u32 kind, const CColor4F* color, u32 mode);
 struct UnkSelf_710048ecbc;
-void fn_710048ecbc(UnkSelf_710048ecbc* self);
 
 struct UnkTunable;
-extern UnkTunable g_unk_71726ce200;
 
 // The land attack's tunables as this function reads them.
 struct UnkLandTunables_l48ee3c {

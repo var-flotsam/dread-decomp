@@ -1,6 +1,7 @@
 // CBTObserverComponent unit: removes the observer with a numeric id from the manager's parallel arrays
 // (the last one takes its place) and from every group's list, then releases it. Names and layouts are
 // placeholders.
+#include "game/CBreakableTileGroup.h"
 #include "types.h"
 
 struct UnkObserver_lca7054 {
@@ -58,7 +59,6 @@ struct UnkObserverManager_lca7054 {
 };
 
 struct UnkBreakableTileGroupData;
-void fn_7100ca07a8(UnkBreakableTileGroupData* self);
 
 bool fn_7100ca7054(UnkObserverManager_lca7054* self, u32 id) {
     UnkObserver_lca7054** it = self->Find(id);

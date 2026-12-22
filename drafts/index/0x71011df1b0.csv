@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71011df1b0,624,drafts/game/GUI/CHUD/CHUD_AeionIds_l1df1b0.cpp,match,100.0,0,anyu1222h,byte match; held: its ceiling is not in an approved class
+0x71011df1b0,624,drafts/game/GUI/CHUD/CHUD_AeionIds_l1df1b0.cpp,match,100.0,0,anyu1222h,"matches; held: 1 declaration problem: src/game/GUI/CHUD/CHUD_AeionIds_l1df1b0.cpp:40 fn_71011df574: ~UnkAeionIdStorage_l1df1b0() asm(""fn_71011df574"") -> src/game/GUI/CHUD/fn_71011df574.cpp defines it with other t..."
