@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkOneVector3.h"
+#include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -28,7 +29,6 @@ using UnkGuiObj = UnkGuiDisplayObject;
 
 struct UnkStruct_71011ebdb4;
 struct UnkDisplayObject_l1d93e4;
-bool fn_71011d93e4(UnkDisplayObject_l1d93e4* self, UnkDisplayObject_l1d93e4* child);
 
 // The marker kinds' names, one per kind.
 
