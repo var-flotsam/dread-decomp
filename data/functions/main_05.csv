@@ -59,7 +59,7 @@ address,size,name,name_source,subsystem,status
 0x7100502994,4,fn_7100502994,unknown,game/components?,O
 0x7100502998,152,fn_7100502998,unknown,game/components?,O
 0x7100502a30,936,fn_7100502a30,unknown,game/components?,O
-0x7100502dd8,644,fn_7100502dd8,unknown,game/components?,U
+0x7100502dd8,644,fn_7100502dd8,unknown,game/components?,O
 0x710050305c,4,fn_710050305c,unknown,game/components?,O
 0x7100503060,8,fn_7100503060,unknown,game/components?,O
 0x7100503068,144,fn_7100503068,unknown,game/components?,O
@@ -316,7 +316,7 @@ address,size,name,name_source,subsystem,status
 0x7100512b94,716,fn_7100512b94,unknown,ai/behaviortree?,O
 0x7100512e60,788,fn_7100512e60,unknown,ai/behaviortree?,U
 0x7100513174,264,fn_7100513174,unknown,ai/behaviortree?,O
-0x710051327c,556,fn_710051327c,unknown,ai/behaviortree?,U
+0x710051327c,556,fn_710051327c,unknown,ai/behaviortree?,O
 0x71005134a8,540,fn_71005134a8,unknown,ai/behaviortree?,U
 0x71005136c4,8,fn_71005136c4,unknown,ai/behaviortree?,O
 0x71005136cc,272,fn_71005136cc,unknown,ai/behaviortree?,O
@@ -984,7 +984,7 @@ address,size,name,name_source,subsystem,status
 0x7100558794,164,fn_7100558794,unknown,unknown,O
 0x7100558838,272,fn_7100558838,unknown,game/components?,m
 0x7100558948,644,fn_7100558948,unknown,unknown,O
-0x7100558bcc,584,fn_7100558bcc,unknown,unknown,U
+0x7100558bcc,584,fn_7100558bcc,unknown,unknown,O
 0x7100558e14,196,fn_7100558e14,unknown,unknown,O
 0x7100558ed8,548,fn_7100558ed8,unknown,game?,O
 0x71005590fc,428,fn_71005590fc,unknown,game/ai?,O
@@ -1551,7 +1551,7 @@ address,size,name,name_source,subsystem,status
 0x710056a5d8,36,fn_710056a5d8,unknown,game/components?,O
 0x710056a5fc,80,fn_710056a5fc,unknown,game/components?,O
 0x710056a64c,92,fn_710056a64c,unknown,game/components?,O
-0x710056a6a8,552,fn_710056a6a8,unknown,game/components?,U
+0x710056a6a8,552,fn_710056a6a8,unknown,game/components?,O
 0x710056a8d0,676,fn_710056a8d0,unknown,game/components?,O
 0x710056ab74,356,fn_710056ab74,unknown,game/components?,O
 0x710056acd8,8,fn_710056acd8,unknown,game/components?,O
@@ -2959,7 +2959,7 @@ address,size,name,name_source,subsystem,status
 0x71005a591c,244,behaviortree::CHecathonFollowPathAction::refl_GetClass,reflection,ai/behaviortree,O
 0x71005a5a10,4,behaviortree::CHecathonFollowPathAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71005a5a14,388,behaviortree::CHecathonFollowPathAction::refl_InitClass,reflection,ai/behaviortree,O
-0x71005a5b98,512,fn_71005a5b98,unknown,ai/behaviortree?,U
+0x71005a5b98,512,fn_71005a5b98,unknown,ai/behaviortree?,O
 0x71005a5d98,4,fn_71005a5d98,unknown,ai/behaviortree?,O
 0x71005a5d9c,180,fn_71005a5d9c,unknown,ai/behaviortree?,O
 0x71005a5e50,8,fn_71005a5e50,unknown,ai/behaviortree?,O

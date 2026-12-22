@@ -7,6 +7,7 @@
 #include "base/UnkVtableList.h"
 #include "game/CCutsceneComponent.h"
 #include "game/UnkTU1501.h"
+#include "game/UnkTU2704.h"
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
@@ -371,7 +372,6 @@ void fn_7100da8f00(UnkSlotOwner_b0025* self, UnkSwitchObject* object) {
 
 struct UnkListedItem;
 struct UnkEmmyAIComponent_b46a1;
-bool fn_710112baa0(void* actor);
 
 struct UnkListedEntry_b0025 {
     u8 unk_0x0[0x10];

@@ -4529,7 +4529,7 @@ address,size,name,name_source,subsystem,status
 0x71010e6470,52,fn_71010e6470,unknown,game?,O
 0x71010e64a4,184,fn_71010e64a4,unknown,game/ai?,O
 0x71010e655c,292,fn_71010e655c,unknown,engine/reflection?,O
-0x71010e6680,532,fn_71010e6680,unknown,unknown,U
+0x71010e6680,532,fn_71010e6680,unknown,unknown,O
 0x71010e6894,28,CCameraComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71010e68b0,132,fn_71010e68b0,unknown,game/components?,O
 0x71010e6934,360,base::reflection::refl_InitType<CCameraCtrl*>,reflection,engine/reflection,O

@@ -92,7 +92,7 @@ address,size,name,name_source,subsystem,status
 0x7101109b54,48,fn_7101109b54,unknown,game/ai?,O
 0x7101109b84,624,fn_7101109b84,unknown,game/ai?,O
 0x7101109df4,152,fn_7101109df4,unknown,unknown,O
-0x7101109e8c,536,fn_7101109e8c,unknown,unknown,U
+0x7101109e8c,536,fn_7101109e8c,unknown,unknown,O
 0x710110a0a4,192,fn_710110a0a4,unknown,unknown,U
 0x710110a164,1368,fn_710110a164,unknown,unknown,U
 0x710110a6bc,368,fn_710110a6bc,unknown,game/ai?,O
@@ -900,7 +900,7 @@ address,size,name,name_source,subsystem,status
 0x7101134ee4,16,fn_7101134ee4,unknown,game/ai?,O
 0x7101134ef4,16,fn_7101134ef4,unknown,game/ai?,O
 0x7101134f04,1328,fn_7101134f04,unknown,game/ai?,U
-0x7101135434,616,fn_7101135434,unknown,game/ai?,U
+0x7101135434,616,fn_7101135434,unknown,game/ai?,O
 0x710113569c,220,fn_710113569c,unknown,game/ai?,O
 0x7101135778,92,fn_7101135778,unknown,game/ai?,O
 0x71011357d4,68,fn_71011357d4,unknown,game/ai?,O
@@ -1979,7 +1979,7 @@ address,size,name,name_source,subsystem,status
 0x7101183670,380,fn_7101183670,unknown,game?,O
 0x71011837ec,696,fn_71011837ec,unknown,game?,O
 0x7101183ab0,660,fn_7101183ab0,unknown,game?,U
-0x7101183d44,576,fn_7101183d44,unknown,game?,U
+0x7101183d44,576,fn_7101183d44,unknown,game?,m
 0x7101183f84,164,CCreditsMode_Construct,inferred,game?,O
 0x7101184028,396,fn_7101184028,unknown,game?,O
 0x71011841b4,540,fn_71011841b4,unknown,game?,O
@@ -3530,7 +3530,7 @@ address,size,name,name_source,subsystem,status
 0x71011e3ff0,732,fn_71011e3ff0,unknown,game/components?,U
 0x71011e42cc,880,fn_71011e42cc,unknown,unknown,O
 0x71011e463c,404,CHUD_ResetAeionGaugeOnItemChange,inferred,unknown,O
-0x71011e47d0,556,fn_71011e47d0,unknown,game/core?,U
+0x71011e47d0,556,fn_71011e47d0,unknown,game/core?,O
 0x71011e49fc,44,fn_71011e49fc,unknown,unknown,O
 0x71011e4a28,160,CHUD_SendAeionRechargeIfNotFull,inferred,unknown,O
 0x71011e4ac8,132,fn_71011e4ac8,unknown,game/components?,O

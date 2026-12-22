@@ -33,7 +33,10 @@ UnkFlags_d56604 fn_7100d56930(UnkWorld* self, const UnkQueryBox* box, UnkShape2*
 UnkFlags_d56604 fn_7100d56b08(UnkWorld* self, const UnkQueryBox* box, UnkShape4* shape, const UnkMtx34* xf, void* arg, u32 arg2);
 UnkFlags_d56604 fn_7100d56ec8(UnkWorld* self, const UnkQueryBox* box, UnkShape8* shape, const UnkMtx34* xf, void* arg, u32 arg2);
 UnkFlags_d56604 fn_7100d570cc(UnkWorld* self, const UnkQueryBox* box, UnkShape40* shape, const UnkMtx34* xf, void* arg, u32 arg2);
-UnkFlags_d56604 fn_7100d65b70(UnkShape10_d56604* shape, const UnkQueryBox* box, UnkLocalQuery* query);
+
+// fn_7100d65b70 with this file's result and shape types.
+using UnkQueryShape10_d56604 = UnkFlags_d56604 (*)(UnkShape10_d56604* shape, const UnkQueryBox* box,
+                                                   UnkLocalQuery* query);
 
 // NON_MATCHING(minor): in the inline type-0x10 case the local box translation, the query object's
 // field stores and the vtable load are scheduled in a different order; same instructions otherwise.
@@ -63,7 +66,7 @@ UnkFlags_d56604 fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape_7
         offset.y = t.y;
         offset.z = t.z;
         UnkLocalQuery q(offset, s->field_0xa8, arg);
-        result = fn_7100d65b70(s, &local, &q);
+        result = reinterpret_cast<UnkQueryShape10_d56604>(&fn_7100d65b70)(s, &local, &q);
         return UnkFlags_d56604(result);
     }
     }

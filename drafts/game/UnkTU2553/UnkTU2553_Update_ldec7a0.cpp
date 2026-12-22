@@ -10,7 +10,6 @@
 
 using base::global::CStrId;
 
-bool fn_7100df34c8(UnkGameManager* manager, void* a, void* b, void* c, void* d, bool retry, bool offset);
 void fn_7100df3984(UnkGameManager* manager, void* a, void* b, void* c, bool d, u32 e, CStrId id);
 void fn_7100df4610(UnkGameManager* manager);
 

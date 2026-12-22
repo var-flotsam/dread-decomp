@@ -4,8 +4,14 @@
 // 0x710064962c-0x710064bf78). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkQuetzoaDodgeAI_A3_b76;
+struct UnkQuetzoaPos_A3_b76;
+struct UnkQuetzoaVec_A3_b76;
+
 extern void* g_unk_7101a5a240[];
 
 struct UnkQuetzoaAI_l649b44;
 // The constructor without the final virtual call; derived components call it as their base's.
 void fn_7100649b44(UnkQuetzoaAI_l649b44* self);
+UnkQuetzoaVec_A3_b76 fn_710064b0b4(UnkQuetzoaDodgeAI_A3_b76* self, const UnkQuetzoaPos_A3_b76& pos);

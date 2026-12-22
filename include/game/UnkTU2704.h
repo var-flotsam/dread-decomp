@@ -55,3 +55,4 @@ void fn_7101127c24(CSpawnPointComponent* self, UnkWeakTarget* first, bool a, boo
                    UnkWeakTarget* second);
 // Makes the colliders again for the two shape links (wpSceneShapeId, wpCollisionSceneShapeId) when set.
 void fn_710112b7c4(CSpawnPointComponent* self);
+bool fn_710112baa0(void* actor);

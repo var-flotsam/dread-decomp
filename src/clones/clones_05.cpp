@@ -4617,7 +4617,7 @@ template <> struct UnkCloneDtorTraits<UnkClone_fn_7100f96854> {
 };
 template void base::refl_IterValueDestroy<UnkCloneDtorElem<UnkClone_fn_7100f96854, 0x78>, UnkCloneStrId<UnkClone_fn_7100f96854>>(void*);
 struct UnkClone_fn_7100f968dc;
-void fn_7100f8e688(void*, const void*);
+void* fn_7100f8e688(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100f968dc> {
     static void assign(void* dst, const void* src) { fn_7100f8e688(dst, src); }
 };

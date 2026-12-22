@@ -1,12 +1,12 @@
 // Unit 372 (no reliable name): tests a set of condition flags against a keyed owner; the answer is true when the
 // key list is not ready, a flag holds, or one of the owner's linked entries reports a lock. Names and layouts are placeholders.
+#include "game/CBTObserverComponent.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
-void* fn_7100ca719c(void* manager, u32 id);
 u32 fn_71008d0db4(char* lock);
 
 struct UnkLinkSlot_l2b361c {
