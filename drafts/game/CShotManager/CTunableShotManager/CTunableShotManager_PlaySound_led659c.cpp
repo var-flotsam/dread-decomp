@@ -23,8 +23,6 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 using base::snd::SoundHandle;
 
-inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
-
 // A reference to a preset: its id, its file and the loaded object.
 struct UnkShotPresetRef_led659c {
     CStrId id;

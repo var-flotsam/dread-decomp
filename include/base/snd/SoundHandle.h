@@ -9,8 +9,8 @@
 // The name is inferred: no RTTI, reflection string, type registration or mercury-engine-data-structures
 // entry names it (the strings of main name base::snd's system, group manager and enums only). The
 // namespace is the sound system's (base::snd::CSoundSystem): the empty handle is in unit 101's .bss,
-// between that system's units 99 and 103. Get() is defined where the slot is complete (its files
-// include base/snd/SoundSlot.h or complete the slot with their own view).
+// between that system's units 99 and 103. Get() is defined in base/snd/SoundSlot.h,
+// where the slot is complete.
 #include "types.h"
 #include "base/snd/UnkSound.h"
 

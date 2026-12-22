@@ -7,8 +7,6 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 
-inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
-
 struct UnkShipRechargeEntity_b49a4;
 
 struct UnkShipRecharge_b49a4 {
