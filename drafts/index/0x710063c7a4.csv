@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710063c7a4,400,drafts/game/UnkTU958/UnkTU958_AddMarkPair_l63c7a4.cpp,control flow,28.0,53,lean-nt400-b,mark dtor vtable store not kept; stack slots not shared like original (frame 0xa0 vs 0x80)
+0x710063c7a4,400,drafts/game/AddWeakRefOnceAndSetCurrentIfOnlyEntry/AddWeakRefOnceAndSetCurrentIfOnlyEntry_AddMarkPair_l63c7a4.cpp,operations,45.1,54,anyu1222l,102 vs 100 insns; opcodes 97% in order; frame matches; mark dtor reloads handle and vtable base differently; 2

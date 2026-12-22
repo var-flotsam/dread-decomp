@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710043399c,588,drafts/game/CChozoCommanderKiGrabAttack/fn_710043399c.cpp,operations,23.1,113,lean-r2kd,store scheduling: entry index/vtable stores vs block zeroing order and GOT load placement
+0x710043399c,588,drafts/game/CChozoCommanderKiGrabAttack/CChozoCommanderKiGrabAttack_Construct_l43399c.cpp,registers or order,69.4,45,anyu1222j,store and GOT-load scheduling only: 45 of 147 instructions reordered (prologue vtable/list stores; entry vtabl

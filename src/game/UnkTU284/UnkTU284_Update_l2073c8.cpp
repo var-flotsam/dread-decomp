@@ -3,14 +3,13 @@
 // model between two levels), then lets the model update. Names and layouts are placeholders.
 #include "base/math/CVector4D.h"
 #include "base/math/Vector3.h"
+#include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkSlots.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU167.h"
 #include "game/UnkTU253.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-void fn_71001c31f0(UnkSlots* self, u32 a, f32 dt);
 
 struct UnkFadeEffect_l2073c8 {
     virtual void vf_0x0();

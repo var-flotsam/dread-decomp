@@ -792,7 +792,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1711c,8,fn_7100b1711c,unknown,gui?,O
 0x7100b17124,28,GUI::IDisplayObjectTrack::refl_GetDynamicClass,reflection,gui,O
 0x7100b17140,88,fn_7100b17140,unknown,gui?,O
-0x7100b17198,352,fn_7100b17198,unknown,gui?,U
+0x7100b17198,352,fn_7100b17198,unknown,gui?,O
 0x7100b172f8,440,fn_7100b172f8,unknown,gui?,O
 0x7100b174b0,316,fn_7100b174b0,unknown,gui?,U
 0x7100b175ec,440,fn_7100b175ec,unknown,gui?,O
@@ -946,7 +946,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1a0c0,96,fn_7100b1a0c0,unknown,gui?,O
 0x7100b1a120,8,fn_7100b1a120,unknown,gui?,O
 0x7100b1a128,168,fn_7100b1a128,unknown,gui?,O
-0x7100b1a1d0,368,fn_7100b1a1d0,unknown,gui?,U
+0x7100b1a1d0,368,fn_7100b1a1d0,unknown,gui?,O
 0x7100b1a340,552,fn_7100b1a340,unknown,gui?,O
 0x7100b1a568,484,fn_7100b1a568,unknown,gui?,m
 0x7100b1a74c,276,fn_7100b1a74c,unknown,gui?,O
@@ -2782,8 +2782,8 @@ address,size,name,name_source,subsystem,status
 0x7100b87660,244,fn_7100b87660,unknown,gui?,O
 0x7100b87760,244,fn_7100b87760,unknown,gui?,O
 0x7100b87860,316,fn_7100b87860,unknown,gui?,O
-0x7100b879a0,132,fn_7100b879a0,unknown,gui?,U
-0x7100b87a30,132,fn_7100b87a30,unknown,gui?,U
+0x7100b879a0,132,fn_7100b879a0,unknown,gui?,O
+0x7100b87a30,132,fn_7100b87a30,unknown,gui?,O
 0x7100b87ac0,76,fn_7100b87ac0,unknown,gui?,O
 0x7100b87b10,76,fn_7100b87b10,unknown,gui?,O
 0x7100b87b5c,692,fn_7100b87b5c,unknown,gui?,O
@@ -4101,7 +4101,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb2894,368,fn_7100bb2894,unknown,game/characters?,O
 0x7100bb2a04,268,fn_7100bb2a04,unknown,game/characters?,O
 0x7100bb2b10,36,fn_7100bb2b10,unknown,game/characters?,O
-0x7100bb2b34,212,fn_7100bb2b34,unknown,game/characters?,U
+0x7100bb2b34,212,fn_7100bb2b34,unknown,game/characters?,O
 0x7100bb2c08,28,CCharClassFXLinkEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb2c24,12,CCharClassFXLinkEvent::refl_Equals,reflection,game/characters,O
 0x7100bb2c30,8,CCharClassFXLinkEvent::refl_Hash,reflection,game/characters,O
@@ -5371,7 +5371,7 @@ address,size,name,name_source,subsystem,status
 0x7100bddb58,388,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_InitClass,reflection,game/characters,O
 0x7100bddcdc,340,fn_7100bddcdc,unknown,game/characters?,O
 0x7100bdde30,36,fn_7100bdde30,unknown,game/characters?,O
-0x7100bdde54,344,fn_7100bdde54,unknown,game/characters?,U
+0x7100bdde54,344,fn_7100bdde54,unknown,game/characters?,O
 0x7100bddfac,28,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bddfc8,12,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_Equals,reflection,game/characters,O
 0x7100bddfd4,8,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_Hash,reflection,game/characters,O

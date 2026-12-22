@@ -103,13 +103,9 @@ extern CStrId g_unk_71727c8080;
 extern CStrId g_unk_71727c8088;
 extern CStrId g_unk_71727c8090;
 extern CStrId g_unk_71727c8098;
-extern CStrId g_unk_71727c80a0;
 extern CStrId g_unk_71727c80a8;
 // 0x71727c80b0 to 0x71727c80e8: game/UnkMinimapIconKinds.h.
 extern CStrId g_unk_71727c80f0;
-extern CStrId g_unk_71727c80f8;
-extern CStrId g_unk_71727c8100;
-extern CStrId g_unk_71727c81e0;
 extern CStrId g_unk_71727c8228;
 extern CStrId g_unk_71727c8230;
 extern CStrId g_unk_71727c82c0;

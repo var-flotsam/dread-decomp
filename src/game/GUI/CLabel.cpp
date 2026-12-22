@@ -96,7 +96,6 @@ struct UnkLabel_CLabel {
 static_assert(__builtin_offsetof(UnkLabel_CLabel, groups) == 0x2d0, "UnkLabel_CLabel placeholder layout");
 
 UnkLabelSource* CGUIManager_FindInEntryListByKey(UnkGuiRoot* root, const void* key);
-void fn_71011baa38(UnkGuiRoot* root, char* source, UnkLabelViewport** out, s32 frame);
 
 // The label's depth: field_0x140, or field_0x13c while it is unset.
 static inline s32 Depth(const UnkLabel_CLabel* self) {

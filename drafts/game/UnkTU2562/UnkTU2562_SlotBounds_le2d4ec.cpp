@@ -1,12 +1,16 @@
 // Dropped-item manager's unit (2562): the box around the active slots' positions, each widened by 100
-// on x and y; whether there was any. Names and layouts are placeholders.
+// on x and y; returns whether any slot was active. Names and layouts are placeholders.
 #include "types.h"
+
+#include "base/math/Vector3.h"
+
+using base::math::Vector3;
 
 struct UnkSlot_le2d4ec {
     u8 pad_0x0[0x75];
-    u8 active;  // 0x75
+    bool active;  // 0x75
     u8 pad_0x76[6];
-    f32 x, y, z;  // 0x7c
+    Vector3 position;  // 0x7c
     u8 pad_0x88[0xf0 - 0x88];
 };
 static_assert(sizeof(UnkSlot_le2d4ec) == 0xf0, "size");
@@ -15,41 +19,45 @@ struct UnkSlotManager_le2d4ec {
     u8 pad_0x0[0x8];
     UnkSlot_le2d4ec slots[128];  // 0x8
 };
-static_assert(__builtin_offsetof(UnkSlotManager_le2d4ec, slots[0].x) == 0x84, "x");
+static_assert(__builtin_offsetof(UnkSlotManager_le2d4ec, slots[0].position) == 0x84, "position");
+
+inline Vector3 Add(const Vector3& a, const Vector3& b) {
+    return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+
+inline Vector3 Subtract(const Vector3& a, const Vector3& b) {
+    return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
+}
 
 struct UnkBox_le2d4ec {
-    f32 min_x, min_y, min_z;
-    f32 max_x, max_y, max_z;
+    Vector3 min;
+    Vector3 max;
 
-    void Include(f32 x, f32 y, f32 z) {
-        min_x = min_x < x ? min_x : x;
-        min_y = min_y < y ? min_y : y;
-        min_z = min_z < z ? min_z : z;
-        max_x = max_x > x ? max_x : x;
-        max_y = max_y > y ? max_y : y;
-        max_z = max_z > z ? max_z : z;
+    void Include(const Vector3& p) {
+        min.x = min.x < p.x ? min.x : p.x;
+        min.y = min.y < p.y ? min.y : p.y;
+        min.z = min.z < p.z ? min.z : p.z;
+        max.x = max.x > p.x ? max.x : p.x;
+        max.y = max.y > p.y ? max.y : p.y;
+        max.z = max.z > p.z ? max.z : p.z;
     }
 };
 
 bool fn_7100e2d4ec(UnkSlotManager_le2d4ec* self, UnkBox_le2d4ec* box) {
+    const Vector3 extent(100.0f, 100.0f, 0.0f);
     bool any = false;
     for (u32 i = 0; i < 128; ++i) {
         UnkSlot_le2d4ec& slot = self->slots[i];
-        if (!slot.active)
+        if (!slot.active) {
             continue;
-        f32 ax = slot.x + 100.0f;
-        f32 ay = slot.y + 100.0f;
-        f32 az = slot.z + 0.0f;
+        }
+        const Vector3 high = Add(slot.position, extent);
         if (!any) {
-            box->min_x = ax;
-            box->min_y = ay;
-            box->min_z = az;
-            box->max_x = slot.x + -100.0f;
-            box->max_y = slot.y + -100.0f;
-            box->max_z = slot.z;
+            box->min = high;
+            box->max = Subtract(slot.position, extent);
         } else {
-            box->Include(ax, ay, az);
-            box->Include(slot.x + -100.0f, slot.y + -100.0f, slot.z);
+            box->Include(high);
+            box->Include(Subtract(slot.position, extent));
         }
         any = true;
     }

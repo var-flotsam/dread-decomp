@@ -8,6 +8,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/CInfesterAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -40,8 +41,6 @@ struct UnkInfesterAI_b57a3 {
     bool field_0x146de;
     bool field_0x146df;
 };
-
-void fn_71005cb6b4(UnkInfesterAI_b57a3* self, bool on);
 
 void fn_71005cb424(UnkInfesterAI_b57a3* self, void* arg) {
     fn_7101108124(reinterpret_cast<UnkQuetzoaAIComponent*>(self), arg);

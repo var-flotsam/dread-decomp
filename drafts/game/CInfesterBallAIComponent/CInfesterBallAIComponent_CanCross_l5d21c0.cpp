@@ -1,6 +1,6 @@
 // CInfesterBallAIComponent unit: fn_71005d21c0, whether the ball may pass from segment `from` to segment `to`:
-// yes when they join, otherwise only when the flag at +0x1470d agrees with `check` and the target's normal x is
-// not about -1 or 1 (a wall). Sets *handled first. Names and layouts are placeholders.
+// yes when they join, otherwise only when the flag at +0x1470d agrees with `check` and the target's normal is
+// not a wall's. Names and layouts are placeholders.
 #include "base/math/UnkSegment2D.h"
 #include "types.h"
 
@@ -11,22 +11,27 @@ struct UnkInfesterBallAI_l5d21c0 {
     bool field_0x1470d;
 };
 
-static inline bool IsNear(f32 value, f32 target) {
-    return value + 0.01f >= target && value - 0.01f <= target;
+inline bool IsNearNormal_l5d21c0(f32 a, f32 b) {
+    return a - 0.01f <= b && a + 0.01f >= b;
 }
 
-inline bool NormalXIsNear(const UnkSegment2D* seg, f32 target) {
-    return IsNear(fn_7100125e78(seg).x, target);
+inline bool IsWall_l5d21c0(const UnkSegment2D* seg, f32 first, f32 second) {
+    return IsNearNormal_l5d21c0(fn_7100125e78(seg).x, first) || IsNearNormal_l5d21c0(fn_7100125e78(seg).x, second);
 }
 
-bool fn_71005d21c0(UnkInfesterBallAI_l5d21c0* self, char* from, char* to, bool check, void* a4, void* a5, void* a6,
-                   void* a7, u8* handled) {
-    *handled = 1;
-    if (fn_71001263bc(from, to, 0.001f))
+bool fn_71005d21c0(void* self, void* from, void* to, bool check, void* a4, void* a5, void* a6, void* a7,
+                   void* handled) {
+    *static_cast<bool*>(handled) = true;
+    if (fn_71001263bc(static_cast<char*>(from), static_cast<char*>(to), 0.001f))
         return true;
-    const UnkSegment2D* seg = reinterpret_cast<const UnkSegment2D*>(to);
+    const UnkSegment2D* seg = static_cast<const UnkSegment2D*>(to);
+    const bool flag = static_cast<UnkInfesterBallAI_l5d21c0*>(self)->field_0x1470d;
     if (check) {
-        return self->field_0x1470d && !(NormalXIsNear(seg, -1.0f) || NormalXIsNear(seg, 1.0f));
+        if (flag && !IsWall_l5d21c0(seg, -1.0f, 1.0f))
+            return true;
+    } else {
+        if (!flag && !IsWall_l5d21c0(seg, 1.0f, -1.0f))
+            return true;
     }
-    return !self->field_0x1470d && !(NormalXIsNear(seg, 1.0f) || NormalXIsNear(seg, -1.0f));
+    return false;
 }

@@ -89,7 +89,7 @@ inline void ShrinkToFit(UnkTree_l1ec378* self) {
     self->capacity = self->count;
 }
 
-void fn_71001ec378(UnkTree_l1ec378* self, UnkTreeEntry_l1ec378** entries, u32 count, u32, u32 arg) {
+void fn_71001ec378(UnkTree_l1ec378* self, UnkTreeEntry_l1ec378** entries, u32 count, u64*, u32 arg) {
     fn_710021273c(reinterpret_cast<base::global::CRntVector<UnkTreeNode_l1eaca8>*>(self));
     if (count == 0)
         return;

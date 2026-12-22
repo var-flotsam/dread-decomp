@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkDrainNotify_l7738c8;
 struct UnkAimUpdate_b49;
 struct UnkAimComponent_34f8dc;
 struct UnkBeamVec_ovb0138;
@@ -34,3 +35,4 @@ void* fn_710034df0c(char* self, const base::global::CStrId* id);
 void fn_710034f8d8(void* obj);
 bool fn_7100347540(UnkAimUpdate_b49* self);
 void* fn_710035379c(void* owner);
+void fn_710034ff84(UnkDrainNotify_l7738c8* self, s32 state);

@@ -37,6 +37,6 @@ void fn_710119780c(UnkObj_710119770c* self, const base::global::CStrId& id);
 // Tells the GUI root about a file-path id.
 void fn_710119a110(void* root, const base::UnkStrIdMemberOf<g_file_path_pool>* id);
 void fn_7101196bf4(UnkOwner_b0188* self, bool release);
-void fn_7101198e88(UnkNoArg, bool a, bool b, bool c, bool d);
+void fn_7101198e88(UnkNoArg, u32 from_index, u32 replacement, u32 to_index, u32 match);
 UnkPackRef_b0163 fn_7101199f08(UnkPackManager_b0163* self, const base::global::CFilePathStrId& path);
 void fn_7101198c0c(void* gui);

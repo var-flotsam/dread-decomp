@@ -1,6 +1,6 @@
-// CCharClassBillboardComponent's unit (tools/tu_map.py unit 1154): takes a billboard item out of the pool,
-// the newest one already loaded with `path` at a usable level, else the last one reloaded with `path`, moves
-// it to the active list and switches its toggle on. Names and layouts are placeholders.
+// CCharClassBillboardComponent's unit (tools/tu_map.py unit 1154): takes a billboard item out of the pool, the
+// newest one already loaded with `path` at a usable level, else the last one reloaded with `path`, moves it to
+// the active list and switches its toggle on. Names and layouts are placeholders.
 #include "base/UnkNoArg.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -22,8 +22,7 @@ struct UnkBillboardSettings_l72fe60 {
 struct UnkBillboardItem_l72fe60 {
     u8 pad_0x0[0x8];
     base::core::CAsset* asset;  // 0x8
-    u8 pad_0x10[0x8];
-    UnkToggle toggle;                        // 0x18
+    u8 pad_0x10[0x128 - 0x10];
     UnkBillboardSettings_l72fe60* settings;  // 0x128
 };
 static_assert(__builtin_offsetof(UnkBillboardItem_l72fe60, settings) == 0x128, "layout");
@@ -48,35 +47,35 @@ void fn_71001f32b0(UnkToggle* self, bool on);
 
 UnkBillboardItem_l72fe60* fn_710072fe60(UnkBillboardComponent_l72fe60* self, u32 level, const CFilePathStrId* path) {
     UnkBillboardItem_l72fe60* item = nullptr;
-    if (self->pool.count == 0)
-        return item;
-    bool found = false;
-    for (u32 i = self->pool.count; i != 0; --i) {
-        UnkBillboardItem_l72fe60* candidate = fn_7100730194(&self->pool, i - 1);
-        base::core::CAsset* asset = candidate->asset;
-        base::res::CRes* res = fn_710009d50c(&base::reflection::ClassOf(asset), base::res::CRes::refl_GetClass())
-                                   ? static_cast<base::res::CRes*>(asset)
-                                   : nullptr;
-        if (reinterpret_cast<UnkPathedRes_l72fe60*>(res)->path.data != path->data)
-            continue;
-        u32 min_level = candidate->settings->min_level;
-        if (min_level != 0 && min_level < level)
-            continue;
-        item = candidate;
-        found = true;
-        break;
+    if (self->pool.count != 0) {
+        for (u32 i = self->pool.count - 1; i != 0xffffffff; --i) {
+            UnkBillboardItem_l72fe60* candidate = fn_7100730194(&self->pool, i);
+            base::core::CAsset* asset = candidate->asset;
+            base::res::CRes* res =
+                fn_710009d50c(&base::reflection::ClassOf(asset), base::res::CRes::refl_GetClass())
+                    ? static_cast<base::res::CRes*>(asset)
+                    : nullptr;
+            if (reinterpret_cast<UnkPathedRes_l72fe60*>(res)->path.data == path->data) {
+                u32 min_level = candidate->settings->min_level;
+                if (min_level == 0 || min_level >= level) {
+                    item = candidate;
+                    break;
+                }
+            }
+        }
+        if (item) {
+            self->pool.Remove(item);
+            self->active.PushBack(item);
+        } else {
+            item = self->pool.end()[-1];
+            self->pool.Remove(item);
+            fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(item), 0);
+            fn_710072fb50(UnkNoArg(), &item, path);
+            self->active.PushBack(item);
+        }
+        UnkToggle* toggle = reinterpret_cast<UnkToggle*>(reinterpret_cast<char*>(item) + 0x18);
+        fn_71001f32b0(toggle, true);
+        fn_71001f3224(toggle, true);
     }
-    if (found) {
-        self->pool.Remove(item);
-        self->active.PushBack(item);
-    } else {
-        item = self->pool.data[self->pool.count - 1];
-        self->pool.Remove(item);
-        fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(item), 0);
-        fn_710072fb50(UnkNoArg(), &item, path);
-        self->active.PushBack(item);
-    }
-    fn_71001f32b0(&item->toggle, true);
-    fn_71001f3224(&item->toggle, true);
     return item;
 }

@@ -314,8 +314,9 @@ static inline void* GetOrCreate(UnkNamedChildren_ovb0182* self) {
 
 // The parameter blocks the display object hands out: the one with the given id is looked up in the array at
 // +0x104 (count at +0x100) or created (0x40 bytes) and appended.
-void* fn_71011ce0d8(UnkGuiDisplayObject* self) {
-    return GetOrCreate<0x940, fn_710120280c>(reinterpret_cast<UnkNamedChildren_ovb0182*>(self));
+UnkGuiParams_gdo* fn_71011ce0d8(UnkGuiDisplayObject* self) {
+    return reinterpret_cast<UnkGuiParams_gdo*>(
+        GetOrCreate<0x940, fn_710120280c>(reinterpret_cast<UnkNamedChildren_ovb0182*>(self)));
 }
 void* fn_71011ce24c(UnkGuiDisplayObject* self) {
     return GetOrCreate<0xfc0, fn_7101202d1c>(reinterpret_cast<UnkNamedChildren_ovb0182*>(self));

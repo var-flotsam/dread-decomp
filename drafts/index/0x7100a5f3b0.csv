@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a5f3b0,420,drafts/game/CTriggerComponent/CTriggerComponent_SetActive_la5f3b0.cpp,operations,69.5,32,lean-nt1k-b,original keeps 4 separate 8-byte stack slots; like temporaries for a non-trivially-copyable word passed by val
+0x7100a5f3b0,420,drafts/game/CTriggerComponent/CTriggerComponent_SetActive_la5f3b0.cpp,match,100.0,0,anyu1222l-held,byte match; own-static ceiling refused: names a guard without its static; owner

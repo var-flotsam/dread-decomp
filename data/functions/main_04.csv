@@ -2104,7 +2104,7 @@ address,size,name,name_source,subsystem,status
 0x71004647fc,388,CChozoRobotSoldierCannonShotAttack::refl_InitClass,reflection,game/ai,O
 0x7100464980,112,CChozoRobotSoldierCannonShotAttack_Construct,inferred,game/ai?,O
 0x71004649f0,96,fn_71004649f0,unknown,game/ai?,O
-0x7100464a50,408,fn_7100464a50,unknown,game/ai?,U
+0x7100464a50,408,fn_7100464a50,unknown,game/ai?,O
 0x7100464be8,904,fn_7100464be8,unknown,game/ai?,U
 0x7100464f70,84,fn_7100464f70,unknown,game/ai?,O
 0x7100464fc4,392,fn_7100464fc4,unknown,game/ai?,M
@@ -2150,7 +2150,7 @@ address,size,name,name_source,subsystem,status
 0x71004684d0,360,fn_71004684d0,unknown,game/ai?,O
 0x7100468638,372,fn_7100468638,unknown,game/ai?,O
 0x71004687ac,4,fn_71004687ac,unknown,game/ai?,O
-0x71004687b0,1032,fn_71004687b0,unknown,game/ai?,U
+0x71004687b0,1032,fn_71004687b0,unknown,game/ai?,O
 0x7100468bb8,220,fn_7100468bb8,unknown,game/ai?,O
 0x7100468c94,332,fn_7100468c94,unknown,game/ai?,O
 0x7100468de0,400,fn_7100468de0,unknown,game/ai?,O
@@ -2493,7 +2493,7 @@ address,size,name,name_source,subsystem,status
 0x710047755c,388,querysystem::CChozoRobotSoldierIsInShootingPositionPathFilter::refl_InitClass,reflection,ai/querysystem,O
 0x71004776e0,4,fn_71004776e0,unknown,ai/querysystem?,O
 0x71004776e4,36,fn_71004776e4,unknown,ai/querysystem?,O
-0x7100477708,264,fn_7100477708,unknown,ai/querysystem?,U
+0x7100477708,264,fn_7100477708,unknown,ai/querysystem?,O
 0x7100477810,28,querysystem::CChozoRobotSoldierIsInShootingPositionPathFilter::refl_GetDynamicClass,reflection,ai/querysystem,O
 0x710047782c,12,querysystem::CChozoRobotSoldierIsInShootingPositionPathFilter::refl_Equals,reflection,ai/querysystem,O
 0x7100477838,8,querysystem::CChozoRobotSoldierIsInShootingPositionPathFilter::refl_Hash,reflection,ai/querysystem,O
@@ -2575,7 +2575,7 @@ address,size,name,name_source,subsystem,status
 0x7100479480,332,CChozoRobotSoldierBeamMovementComponent_TriggerImpact,inferred,game/components?,O
 0x71004795cc,316,fn_71004795cc,unknown,game/components?,O
 0x7100479708,688,fn_7100479708,unknown,game/components?,O
-0x71004799b8,444,fn_71004799b8,unknown,game/components?,U
+0x71004799b8,444,fn_71004799b8,unknown,game/components?,m
 0x7100479b74,28,CChozoRobotSoldierBeamMovementComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100479b90,132,fn_7100479b90,unknown,game/components?,O
 0x7100479c14,8,CChozoRobotSoldierBeamMovementComponent::refl_Equals,reflection,game/components,O
@@ -4988,7 +4988,7 @@ address,size,name,name_source,subsystem,status
 0x71004cb680,1064,fn_71004cb680,unknown,game/ai?,O
 0x71004cbaa8,384,fn_71004cbaa8,unknown,game/ai?,O
 0x71004cbc28,252,fn_71004cbc28,unknown,game/ai?,O
-0x71004cbd24,756,fn_71004cbd24,unknown,game/ai?,U
+0x71004cbd24,756,fn_71004cbd24,unknown,game/ai?,O
 0x71004cc018,1044,fn_71004cc018,unknown,game/ai?,U
 0x71004cc42c,528,fn_71004cc42c,unknown,game/ai?,O
 0x71004cc63c,4,fn_71004cc63c,unknown,game/ai?,O
@@ -5072,7 +5072,7 @@ address,size,name,name_source,subsystem,status
 0x71004d1fb0,56,fn_71004d1fb0,unknown,game/ai?,O
 0x71004d1fe8,44,fn_71004d1fe8,unknown,game/ai?,O
 0x71004d2014,148,fn_71004d2014,unknown,game/ai?,O
-0x71004d20a8,432,fn_71004d20a8,unknown,game/ai?,U
+0x71004d20a8,432,fn_71004d20a8,unknown,game/ai?,O
 0x71004d2258,632,fn_71004d2258,unknown,game/ai?,U
 0x71004d24d0,348,fn_71004d24d0,unknown,game/ai?,m
 0x71004d262c,672,fn_71004d262c,unknown,game/ai?,U
@@ -5082,7 +5082,7 @@ address,size,name,name_source,subsystem,status
 0x71004d2e14,392,CCooldownXBossAIComponent_ScaleGrabDamageAndCheckSource,inferred,game/ai?,O
 0x71004d2f9c,40,fn_71004d2f9c,unknown,game/ai?,O
 0x71004d2fc4,852,fn_71004d2fc4,unknown,game/ai?,O
-0x71004d3318,664,fn_71004d3318,unknown,game/ai?,U
+0x71004d3318,664,fn_71004d3318,unknown,game/ai?,O
 0x71004d35b0,916,fn_71004d35b0,unknown,game/ai?,U
 0x71004d3944,360,fn_71004d3944,unknown,game/ai?,O
 0x71004d3aac,1176,fn_71004d3aac,unknown,game/ai?,U
@@ -5617,7 +5617,7 @@ address,size,name,name_source,subsystem,status
 0x71004e7660,476,fn_71004e7660,unknown,game/ai?,O
 0x71004e783c,60,fn_71004e783c,unknown,game/ai?,O
 0x71004e7878,64,fn_71004e7878,unknown,game/ai?,O
-0x71004e78b8,348,fn_71004e78b8,unknown,game/ai?,U
+0x71004e78b8,348,fn_71004e78b8,unknown,game/ai?,O
 0x71004e7a14,56,fn_71004e7a14,unknown,game/ai?,O
 0x71004e7a4c,48,CDredhedAIComponent_GetTunableFloatForSubspecies,inferred,game/ai?,O
 0x71004e7a7c,172,fn_71004e7a7c,unknown,game/ai?,O

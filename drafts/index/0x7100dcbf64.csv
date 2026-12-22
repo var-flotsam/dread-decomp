@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100dcbf64,356,drafts/game/UnkTU2544/fn_7100dcbf64.cpp,operations,53.9,41,lean-b4,entry loop counts bytes down in original; stage compare is signed (s32) in original; ramp/player tail untested
+0x7100dcbf64,356,drafts/game/UnkTU2544/UnkTU2544_LifeAmounts_ldcbf64.cpp,operations,70.8,26,anyu1222k,index test (cmp #1 b.lt/b.eq vs cmp #0 b.le); copy of life to damage merged into float store; loop counter/poi

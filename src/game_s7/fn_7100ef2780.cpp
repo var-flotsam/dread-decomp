@@ -67,7 +67,6 @@ void fn_7100ee0df0(UnkEnumType* type, const CStrId& name, void*, void*, void (*)
 void fn_7100ee021c();
 extern char g_unk_71729da9e8[];
 extern char g_unk_71729da9e9[];
-extern StrIdBase g_unk_71729da9f0[9];
 
 void InitSubAreaManagerStatics() {
     InitHeaderIds(&g_unk_71729daec0.ids);

@@ -17,6 +17,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkTU2661.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
@@ -42,7 +43,6 @@ static inline f32 FrameTime() {
 }
 
 struct UnkAccessPointTarget_ovb0085;
-bool fn_71010692a0(UnkAccessPointTarget_ovb0085* self, bool flag);
 extern void* g_unk_717274eaa8 __attribute__((visibility("hidden")));  // the event kind handled
 extern CStrId g_unk_717274eab8 __attribute__((visibility("hidden")));
 

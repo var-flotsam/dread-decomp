@@ -33,7 +33,7 @@ address,size,name,name_source,subsystem,status
 0x7100001a50,4,fn_7100001a50,unknown,unknown,O
 0x7100001a60,4,fn_7100001a60,unknown,unknown,O
 0x7100001a70,140,fn_7100001a70,unknown,unknown,O
-0x7100001afc,168,fn_7100001afc,unknown,unknown,U
+0x7100001afc,168,fn_7100001afc,unknown,unknown,O
 0x7100001bb0,56,fn_7100001bb0,unknown,unknown,O
 0x7100001be8,728,fn_7100001be8,unknown,unknown,U
 0x7100001ec0,16,fn_7100001ec0,unknown,unknown,O
@@ -52,7 +52,7 @@ address,size,name,name_source,subsystem,status
 0x7100002cf4,272,fn_7100002cf4,unknown,unknown,O
 0x7100002e10,100,fn_7100002e10,unknown,unknown,O
 0x7100002e74,632,fn_7100002e74,unknown,engine/base?,O
-0x71000030ec,356,fn_71000030ec,unknown,engine/base?,U
+0x71000030ec,356,fn_71000030ec,unknown,engine/base?,O
 0x7100003250,28,fn_7100003250,unknown,engine/base?,O
 0x710000326c,64,fn_710000326c,unknown,engine/base?,O
 0x71000032ac,152,fn_71000032ac,unknown,engine/base?,O
@@ -1001,7 +1001,7 @@ address,size,name,name_source,subsystem,status
 0x7100025a98,312,ResetXformToIdentity,inferred,engine/base?,O
 0x7100025bd0,288,fn_7100025bd0,unknown,engine/base?,U
 0x7100025cf0,32,fn_7100025cf0,unknown,engine/base?,O
-0x7100025d10,232,fn_7100025d10,unknown,engine/base?,U
+0x7100025d10,232,fn_7100025d10,unknown,engine/base?,O
 0x7100025df8,852,fn_7100025df8,unknown,engine/base?,O
 0x710002614c,364,fn_710002614c,unknown,engine/base?,O
 0x71000262b8,584,fn_71000262b8,unknown,engine/base?,O
@@ -1029,7 +1029,7 @@ address,size,name,name_source,subsystem,status
 0x7100027418,76,CopyAssignAssetLink,inferred,engine/base?,O
 0x7100027464,324,fn_7100027464,unknown,engine/base?,O
 0x71000275b0,452,InitCAssetLinkStatics,inferred,engine/base?,O
-0x7100027780,272,fn_7100027780,unknown,unknown,U
+0x7100027780,272,fn_7100027780,unknown,unknown,O
 0x7100027890,128,fn_7100027890,unknown,unknown,O
 0x7100027910,84,fn_7100027910,unknown,engine/reflection?,O
 0x7100027964,40,fn_7100027964,unknown,engine/reflection?,O
@@ -1454,8 +1454,8 @@ address,size,name,name_source,subsystem,status
 0x7100068eb4,168,fn_7100068eb4,unknown,engine/reflection?,O
 0x7100068f5c,2240,fn_7100068f5c,unknown,engine/reflection?,O
 0x710006981c,288,fn_710006981c,unknown,engine/reflection?,O
-0x710006993c,100,fn_710006993c,unknown,engine/reflection?,U
-0x71000699a0,100,fn_71000699a0,unknown,engine/reflection?,U
+0x710006993c,100,fn_710006993c,unknown,engine/reflection?,O
+0x71000699a0,100,fn_71000699a0,unknown,engine/reflection?,O
 0x7100069a04,28,MakeEntryRangeFromPositionToTableEnd,inferred,engine/reflection?,O
 0x7100069a20,20,GetParallelFloatValueForKeyEntry,inferred,engine/reflection?,O
 0x7100069a34,1004,fn_7100069a34,unknown,engine/reflection?,O
@@ -1905,11 +1905,11 @@ address,size,name,name_source,subsystem,status
 0x710007c450,104,CRntFile_WriteElements,inferred,engine/base?,O
 0x710007c4b8,92,CRntFile_Fill,inferred,engine/base?,O
 0x710007c514,252,CRntFile_Reserve,inferred,engine/base?,m
-0x710007c610,252,fn_710007c610,unknown,engine/base?,U
+0x710007c610,252,fn_710007c610,unknown,engine/base?,O
 0x710007c70c,8,fn_710007c70c,unknown,engine/base?,O
 0x710007c714,724,CRntFile_Read,inferred,engine/base?,m
 0x710007c9e8,172,ReadRntFileLine,inferred,engine/base?,O
-0x710007ca94,184,fn_710007ca94,unknown,engine/base?,U
+0x710007ca94,184,fn_710007ca94,unknown,engine/base?,O
 0x710007cb4c,920,CRntFile_WriteFormat,inferred,engine/base?,U
 0x710007cee4,76,CRntFile_ReadCString,inferred,engine/base?,O
 0x710007cf30,2136,CRntFile_ReadFormat,inferred,engine/base?,m
@@ -5723,7 +5723,7 @@ address,size,name,name_source,subsystem,status
 0x71000f4a68,172,fn_71000f4a68,unknown,engine/base?,O
 0x71000f4b14,120,fn_71000f4b14,unknown,engine/base?,O
 0x71000f4b8c,132,fn_71000f4b8c,unknown,engine/base?,O
-0x71000f4c10,140,fn_71000f4c10,unknown,engine/base?,U
+0x71000f4c10,140,fn_71000f4c10,unknown,engine/base?,m
 0x71000f4c9c,40,fn_71000f4c9c,unknown,engine/base?,O
 0x71000f4cc4,40,fn_71000f4cc4,unknown,engine/base?,O
 0x71000f4cec,68,fn_71000f4cec,unknown,engine/base?,O

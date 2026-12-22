@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkPooledId.h"
 #include "game/CAnimationComponent.h"
+#include "game/CNailongAIComponent.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -12,7 +13,6 @@
 using UnkId_l620e0c = UnkPooledId<&g_string_pool>;
 
 struct UnkNailongAI_b59a4;
-void fn_7100621020(UnkNailongAI_b59a4* self);
 
 // A string id and 0x10 bytes of plain data.
 struct UnkNailongIdRecord_l620e0c {

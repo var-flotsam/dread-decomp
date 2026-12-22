@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttackComponent.h"
+#include "game/CChozoRobotSoldierAIComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
@@ -26,8 +27,6 @@ struct UnkRobotSoldierAI_b49 {
     }
 };
 bool fn_7100471278(UnkRobotSoldierAI_b49* self);
-bool fn_71004718fc(UnkRobotSoldierAI_b49* self);
-bool fn_7100472fa4(UnkRobotSoldierAI_b49* self);
 bool fn_71004744a4(UnkRobotSoldierAI_b49* self);
 bool fn_710110a0a4(UnkRobotSoldierAI_b49* self);
 

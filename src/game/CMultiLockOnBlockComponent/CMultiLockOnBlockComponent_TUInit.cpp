@@ -33,14 +33,12 @@ struct UnkMultiLockOnLists {
 
 extern UnkMultiLockOnBlockTU g_unk_717272b730 __attribute__((visibility("hidden")));
 extern char g_unk_717272b5f8;
-extern UnkTunable g_unk_717272b600;
 extern char g_unk_7101a7bb48[];
 extern char g_unk_717272b629;
 extern CStrId g_unk_717272b630;
 extern char g_unk_7101a7bb78[];
 void fn_7100883c28(UnkProperty* p);
 void fn_71008823e8(void* p);
-extern UnkMultiLockOnLists g_unk_717272b660;
 void fn_7100882460(void* p);
 
 void CMultiLockOnBlockComponent_InitStatics() {

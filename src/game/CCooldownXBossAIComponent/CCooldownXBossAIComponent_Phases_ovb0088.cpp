@@ -288,7 +288,6 @@ struct UnkCooldownXMsg_ovb0088 {
 };
 
 void fn_71004d1b38(UnkCooldownXMsgAI_ovb0088* self, bool flag);
-void fn_71004d2258(UnkCooldownXMsgAI_ovb0088* self, f32 value);
 
 bool fn_71004d4814(UnkCooldownXMsgAI_ovb0088* self, const UnkCooldownXMsg_ovb0088* msg) {
     if (msg->type != 1)

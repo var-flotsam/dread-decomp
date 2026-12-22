@@ -6,6 +6,7 @@
 #include "game/CAccessPointComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
+#include "game/UnkLink_71007b0e04.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -28,26 +29,18 @@ struct UnkAccessHandle_la6e354 {
     UnkWeakTarget* object;  // 0x10
 };
 
-struct UnkAccessLink_la6e354 {
-    u8 pad_0x0[8];
-    u8 source[0x28];          // 0x8
-    s32 state;                // 0x30
-    base::CountedRef handle;  // 0x38
-
-    // The handle the link refers to; the source is resolved on first use.
-    UnkAccessHandle_la6e354* Handle() {
-        if (state == 1) {
-            {
-                base::UnkRefPtrMember ref = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
-            }
-            state = 2;
+// The handle the link refers to; the source is resolved on first use.
+static inline UnkAccessHandle_la6e354* LinkHandle_la6e354(UnkAccessLink_la6e354* link) {
+    if (link->state == 1) {
+        {
+            base::UnkRefPtrMember ref = fn_7100353be8(link->source);
+            fn_710031d208(&link->handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
-        return reinterpret_cast<UnkAccessHandle_la6e354*>(handle.ptr);
+        link->state = 2;
     }
-};
+    return reinterpret_cast<UnkAccessHandle_la6e354*>(link->handle.ptr);
+}
 
-UnkAccessLink_la6e354* fn_71007b0e04(void* array, u32 index);
 bool fn_71008d1e10(UnkDoorLock* door);
 void CDoorLifeComponent_SetControlledByUsable(UnkDoorLife_b48* self, bool controlled);
 
@@ -196,8 +189,8 @@ void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
     }
 
     for (u32 i = 0; i < self->link_count; ++i) {
-        UnkAccessLink_la6e354* link = fn_71007b0e04(self->links, i);
-        UnkAccessHandle_la6e354* handle = link->Handle();
+        UnkAccessLink_la6e354* link = fn_71007b0e04(reinterpret_cast<UnkLinkList_71007b0e04*>(self->links), i);
+        UnkAccessHandle_la6e354* handle = LinkHandle_la6e354(link);
         UnkDoorLock* door = fn_71002af860(handle ? handle->object : nullptr);
         if (!door || !fn_71008d1e10(door))
             continue;

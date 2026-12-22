@@ -51,7 +51,7 @@ static inline bool NearlyEqual_l6dd640(f32 a, f32 b) {
     return a - 0.001f <= b && a + 0.001f >= b;
 }
 
-static inline f32 Dot_l6dd640(const CVector2D& a, const CVector2D& b) {
+inline f32 Dot_l6dd640(const CVector2D& a, const CVector2D& b) {
     return a.x * b.x + a.y * b.y;
 }
 
@@ -90,18 +90,16 @@ bool fn_71006dd640(UnkVulkranAI_l6dd640* self, f32* angle, bool* side) {
 
     // The pose's direction picks the component of up that decides; its vertical part outranks the
     // horizontal one.
-    bool positive;
+    bool positive = upY > 0.001f;
     if (poseX > 0.001f)
         positive = upY < -0.001f;
-    else
-        positive = upY > 0.001f;
     if (poseY < -0.001f)
         positive = upX < -0.001f;
     if (poseY > 0.001f)
         positive = upX > 0.001f;
 
-    f32 along = positive ? upX : Dot_l6dd640(up, left);
     *side = positive;
+    f32 along = positive ? upX : Dot_l6dd640(up, left);
     f32 result = acosf(along / sqrtf(up.x * up.x + up.y * up.y));
 
     const CVector2D& facing = *side ? g_unk_71016478d0 : g_unk_7101647920;

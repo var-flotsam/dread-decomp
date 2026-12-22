@@ -1103,7 +1103,7 @@ address,size,name,name_source,subsystem,status
 0x710074124c,2140,fn_710074124c,unknown,game/components?,U
 0x7100741aa8,544,fn_7100741aa8,unknown,game/components?,O
 0x7100741cc8,1480,fn_7100741cc8,unknown,game/components?,U
-0x7100742290,432,fn_7100742290,unknown,game/components?,U
+0x7100742290,432,fn_7100742290,unknown,game/components?,O
 0x7100742440,516,CFlockingSwarmControllerComponent_UpdateMemberRotation,inferred,game/components?,O
 0x7100742644,28,CFlockingSwarmControllerComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100742660,132,fn_7100742660,unknown,game/components?,O
@@ -1240,7 +1240,7 @@ address,size,name,name_source,subsystem,status
 0x710074d654,436,fn_710074d654,unknown,game/components?,m
 0x710074d808,340,fn_710074d808,unknown,game/components?,O
 0x710074d95c,1092,fn_710074d95c,unknown,game/components?,U
-0x710074dda0,56,fn_710074dda0,unknown,game/components?,U
+0x710074dda0,56,fn_710074dda0,unknown,game/components?,O
 0x710074ddd8,504,fn_710074ddd8,unknown,game/components?,U
 0x710074dfd0,88,fn_710074dfd0,unknown,game/components?,O
 0x710074e028,360,fn_710074e028,unknown,game/components?,m
@@ -1291,7 +1291,7 @@ address,size,name,name_source,subsystem,status
 0x710074efb4,164,CBossCameraCtrl_Destroy,inferred,game?,O
 0x710074f058,172,CBossCameraCtrl_DestroyAndDelete,inferred,game?,O
 0x710074f104,492,fn_710074f104,unknown,game?,O
-0x710074f2f0,404,fn_710074f2f0,unknown,game?,U
+0x710074f2f0,404,fn_710074f2f0,unknown,game?,O
 0x710074f484,204,fn_710074f484,unknown,game?,O
 0x710074f550,372,fn_710074f550,unknown,game?,U
 0x710074f6c4,328,fn_710074f6c4,unknown,game?,O
@@ -3132,7 +3132,7 @@ address,size,name,name_source,subsystem,status
 0x710079fbb0,40,fn_710079fbb0,unknown,game/components?,O
 0x710079fbd8,16,fn_710079fbd8,unknown,game/components?,O
 0x710079fbe8,60,fn_710079fbe8,unknown,game/components?,O
-0x710079fc24,132,fn_710079fc24,unknown,game/components?,U
+0x710079fc24,132,fn_710079fc24,unknown,game/components?,O
 0x710079fca8,680,fn_710079fca8,unknown,game/components?,U
 0x710079ff50,280,fn_710079ff50,unknown,game/components?,O
 0x71007a0068,680,fn_71007a0068,unknown,game/components?,U
@@ -3485,7 +3485,7 @@ address,size,name,name_source,subsystem,status
 0x71007b0240,456,fn_71007b0240,unknown,game/components?,O
 0x71007b0408,100,fn_71007b0408,unknown,game/components?,O
 0x71007b046c,1244,fn_71007b046c,unknown,game/components?,U
-0x71007b0948,1212,fn_71007b0948,unknown,game/components?,U
+0x71007b0948,1212,fn_71007b0948,unknown,game/components?,O
 0x71007b0e04,592,fn_71007b0e04,unknown,game/components?,U
 0x71007b1054,60,fn_71007b1054,unknown,game/components?,O
 0x71007b1090,4,fn_71007b1090,unknown,game/components?,O
@@ -4840,7 +4840,7 @@ address,size,name,name_source,subsystem,status
 0x71007e3924,360,fn_71007e3924,unknown,game/components?,O
 0x71007e3a8c,212,fn_71007e3a8c,unknown,game/components?,O
 0x71007e3b60,296,CCharClassEventScenarioComponent_DropRegistrationsAndRedrawRandoms,inferred,game/components?,O
-0x71007e3c88,304,fn_71007e3c88,unknown,game/components?,U
+0x71007e3c88,304,fn_71007e3c88,unknown,game/components?,O
 0x71007e3db8,436,fn_71007e3db8,unknown,game/components?,O
 0x71007e3f6c,588,fn_71007e3f6c,unknown,game/components?,m
 0x71007e41b8,368,fn_71007e41b8,unknown,game/components?,O

@@ -2,6 +2,7 @@
 // sound groups and switches the player's audio mode and timeline to match. Names and layouts are
 // placeholders.
 #include "base/snd/CSoundSystem.h"
+#include "game/CAudioComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSoundHandle_b46a1.h"
 #include "game/UnkTU23.h"
@@ -14,7 +15,6 @@ struct UnkAudioComponent_ovb0015;
 
 void fn_7100108b90(char* self, u32 id, const UnkSoundHandle_b46a1& handle, f32 value);
 void fn_7100108be8(UnkSoundMgr* self, const u32* mask, f32 time);
-void fn_710071f634(UnkAudioComponent_ovb0015* self, const u32* groups, s32 level, f32 time);
 
 __attribute__((visibility("hidden"))) extern u32 g_unk_71729db954;
 

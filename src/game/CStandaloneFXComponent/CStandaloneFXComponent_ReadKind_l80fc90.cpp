@@ -1,0 +1,50 @@
+// CStandaloneFXComponent's unit: fn_710080fc90 reads an effect file's kind from its path's extension
+// ("bcptl" is 0, "bcmdl" 3); false when the path has no extension or another one. Names and layouts are
+// placeholders.
+#include "base/global/CFilePathStrId.h"
+#include "base/global/CRntString.h"
+#include "base/global/CRntStringAssign.h"
+#include "base/global/CStrId.h"
+#include "game/UnkTU57.h"
+#include "../../game_aca57c/UnkBufferString.h"
+#include "types.h"
+
+using base::global::CFilePathStrId;
+using base::global::CRntString;
+using base::global::CStrId;
+
+// The character that starts an extension.
+extern char g_unk_710164784c;
+
+typedef UnkBufferString<0x100, g_inline_string_256_allocator_vtable> UnkFxPathText_l80fc90;
+
+// A copy of another string.
+struct UnkFxPathCopy_l80fc90 : UnkFxPathText_l80fc90 {
+    explicit UnkFxPathCopy_l80fc90(const CRntString& text) { CRntString_Assign(Str(), &text); }
+};
+
+// A counted part of a string.
+struct UnkFxPathPart_l80fc90 : UnkFxPathText_l80fc90 {
+    UnkFxPathPart_l80fc90(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }
+};
+
+bool fn_710080fc90(const CFilePathStrId* path, u32* out) {
+    ++path->data->reads;
+    UnkFxPathCopy_l80fc90 full(path->data->String());
+    s32 dot = CRntString_FindLastChar(full.Str(), g_unk_710164784c, -1);
+    if (dot < 0)
+        return false;
+    u32 start = dot + 1;
+    u32 length = full.Str()->length - start;
+    const char* text = full.Str()->data + start;
+    CStrId extension(*UnkFxPathPart_l80fc90(text, length).Str(), true);
+    u32 kind;
+    if (extension == CStrId("bcptl", true))
+        kind = 0;
+    else if (extension == CStrId("bcmdl", true))
+        kind = 3;
+    else
+        return false;
+    *out = kind;
+    return true;
+}

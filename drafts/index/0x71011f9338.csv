@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71011f9338,1088,drafts/game/GUI/CSprite/CSprite_Refresh_l1f9338.cpp,control flow,16.5,225,ready-20261215i,EARLY STOP at 16.5%; control flow (branch layout; stack frame 0x290 vs 0x250; tail guard/mask blocks placement

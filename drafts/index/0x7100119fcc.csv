@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100119fcc,392,drafts/game/UnkTU108/UnkTU108_ShiftPoints_l119fcc.cpp,calls,6.1,67,lean-ready-20261214,original unswitches the loop on the mapper callable (4 calls; duplicated loop); ours 3 calls; offset loaded as
+0x7100119fcc,392,drafts/game/UnkTU108/UnkTU108_ShiftPoints_l119fcc.cpp,operations,10.1,88,anyu1222l,near match (opcodes 94%): std::function vtable loaded via GOT (one extra ldr; original hidden adrp+add) and of

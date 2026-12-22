@@ -114,7 +114,6 @@ bool fn_71006cee2c(UnkTakumakuDash_ovb0135* self, f32 dt);
 bool fn_71006cfab0(UnkTakumakuDash_ovb0135* self);
 
 const CStrId* fn_71006d3e70(UnkTakumakuAI_ovb0135* ai);
-const CStrId* fn_71006d40cc(UnkTakumakuAI_ovb0135* ai);
 
 static inline f32 Sign(f32 v) {
     return (f32)((v > 0.0f) - (v < 0.0f));

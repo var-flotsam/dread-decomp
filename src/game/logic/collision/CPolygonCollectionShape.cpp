@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/CPolygonCollection2D.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkLocalQuery.h"
 #include "game/UnkQueryBox.h"
@@ -49,8 +50,6 @@ struct UnkContact2D : UnkContactPoint {};
 
 // The pair tests against one edge: a segment (fn_710012be70), and a circle, a box and a type-8 shape
 // moving by a step (fn_710012f260, fn_710012ce70, fn_710012f750).
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
 
 // The polygons and their collection: base/spatial/UnkPolygon2D.h.
 // The number of edges: an open polygon has none from its last vertex back to the first.
@@ -450,13 +449,6 @@ UnkColliderResult fn_7100d65b70(UnkShape10* self, const UnkQueryBox* box, UnkLoc
     return v.result;
 }
 
-// A probe for fn_71001244ac (as in src/base/spatial/CPolygonCollection2D.cpp): a contact's point and
-// first normal.
-struct UnkPolygonProbe;
-
-// Whether the contact at the edge `handle` is a real one (at a corner, whether it points into it).
-bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonProbe* probe);
-
 // A circle moving along `dir` against every edge of every polygon: like fn_7100d644d0, but a
 // contact also has to pass fn_71001244ac.
 UnkColliderResult fn_7100d64f70(UnkPolygonCollection2D* self, const UnkCircle2D* circle, const CVector3D* dir,
@@ -507,9 +499,6 @@ UnkColliderResult fn_7100d65410(UnkPolygonCollection2D* self, const UnkBox2D* bo
     }
     return result;
 }
-
-bool fn_710012f750(const UnkShape8Geometry* shape, const UnkVec2Result& step, const UnkSegment2D* seg,
-                   UnkContactPoint* out);
 
 // The same for a type-8 shape moving along `dir`.
 UnkColliderResult fn_7100d658e0(UnkPolygonCollection2D* self, const UnkShape8Geometry* shape, const CVector3D* dir,

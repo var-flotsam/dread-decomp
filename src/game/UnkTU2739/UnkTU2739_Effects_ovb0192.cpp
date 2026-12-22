@@ -36,7 +36,6 @@ struct UnkSwitchObject116;
 struct UnkTaggedObject116_ovb0168;
 struct UnkSwitchModel_ovb0192;
 
-void fn_7100140e4c(UnkSwitchObject116* self, bool enable);
 void fn_71011ab1d0(char* self);
 
 using UnkRumbleFileKey_b0192 = base::UnkStrIdMemberOf<g_file_path_pool>;

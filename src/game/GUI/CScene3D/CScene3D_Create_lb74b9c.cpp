@@ -1,6 +1,7 @@
 // GUI::CScene3D's unit: the render pool's creator for tagged scene objects named `id` and loaded from a file
 // path; one that fails to load is destroyed and freed, the rest are added to the pool's chained hash map and
 // returned (also through `out`). Names and layouts are placeholders.
+#include "game/UnkTU123.h"
 #include "types.h"
 #include "base/core/AssetName.h"
 #include "base/global/CRntVector.h"
@@ -14,7 +15,6 @@ struct UnkTaggedObject123;
 struct UnkTaggedObject;
 
 void fn_710014297c(UnkTaggedObject123* self, const base::global::CStrId* name);
-void fn_71001429bc(UnkTaggedObject* self);
 bool fn_7100b74ce0(UnkResHolder2* self, const base::global::CFilePathStrId& path);
 
 // The allocator the map takes its nodes from (only the slot at 0x40 is used here).

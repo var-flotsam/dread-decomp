@@ -1,5 +1,5 @@
-// CGroundShockerAIComponent: reads a target position for the owner's child object, hides it when there is
-// none, and otherwise moves it there (lifted 5 up) unless it already lies inside its area shape.
+// CGroundShockerAIComponent: reads the target position for the owner's marker object, hides the marker when
+// there is none, and otherwise moves it there (lifted 5 up) unless it already lies near its area shape.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
@@ -39,16 +39,6 @@ struct UnkShockerTarget_l5a49c8 {
     base::math::Vector3 position;
 };
 
-// A row-major 4x4 transform seen row by row: three axis components and a fourth one.
-struct UnkShockerRow_l5a49c8 {
-    base::math::CVector3D axis;
-    f32 w;
-};
-
-struct UnkShockerTransform_l5a49c8 {
-    UnkShockerRow_l5a49c8 rows[4];
-};
-
 struct UnkGroundShockerAI_l5a49c8 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
@@ -59,19 +49,28 @@ struct UnkGroundShockerAI_l5a49c8 {
 __attribute__((visibility("hidden"))) extern const char g_unk_710164a07c[];
 
 void fn_71005a4e9c(UnkGroundShockerAI_l5a49c8* self, const char* name, f32* time, base::math::Vector3* position);
-char* fn_71007d1a64(char* p0);
+void fn_71007d1a64(char* self);
 bool fn_71007d21f0(char* p0, char* p1);
-char* fn_71007d2ce0(char* p0, char* p1);
-char* fn_71007d2d64(char* p0);
+void fn_71007d2ce0(char* self, base::math::Matrix44 m);
+void fn_71007d2d64(char* self);
+
+// The transform with its translation replaced by `position` lifted 5 up.
+inline base::math::Matrix44 MovedAbove(const base::math::Matrix44& source, const base::math::Vector3& position) {
+    base::math::Matrix44 transform = source;
+    transform.m[3] = position.x + 0.0f;
+    transform.m[7] = position.y + 5.0f;
+    transform.m[11] = position.z + 0.0f;
+    return transform;
+}
 
 void fn_71005a49c8(UnkGroundShockerAI_l5a49c8* self) {
     char* marker = fn_71003be154(self->owner);
     if (marker == nullptr) {
         return;
     }
-    base::math::CVector2D point;
     UnkShockerTarget_l5a49c8& target = self->target;
     fn_71005a4e9c(self, g_unk_710164a07c, &target.time, &target.position);
+    base::math::CVector2D point;
     base::math::Vector3 position = target.position;
     if (!(target.time >= 0.0f)) {
         fn_71007d2d64(marker);
@@ -86,18 +85,8 @@ void fn_71005a49c8(UnkGroundShockerAI_l5a49c8* self) {
         }
     }
 
-    // The owner's orientation, with the translation moved to the target (lifted 5 up).
-    const UnkShockerTransform_l5a49c8& owner_transform = reinterpret_cast<const UnkShockerTransform_l5a49c8&>(
-        fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)));
-    UnkShockerTransform_l5a49c8 transform;
-    transform.rows[0].axis = owner_transform.rows[0].axis;
-    transform.rows[0].w = position.x + 0.0f;
-    transform.rows[1].axis = owner_transform.rows[1].axis;
-    transform.rows[1].w = position.y + 5.0f;
-    transform.rows[2].axis = owner_transform.rows[2].axis;
-    transform.rows[2].w = position.z + 0.0f;
-    transform.rows[3].axis = owner_transform.rows[3].axis;
-    transform.rows[3].w = owner_transform.rows[3].w;
-    fn_71007d2ce0(marker, reinterpret_cast<char*>(&transform));
+    // The owner's orientation, with the translation moved to the target.
+    fn_71007d2ce0(marker, MovedAbove(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)),
+                                     position));
     fn_71007d1a64(marker);
 }

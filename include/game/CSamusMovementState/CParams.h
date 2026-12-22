@@ -6,6 +6,7 @@
 #include "game/CSamusMovementState/Update.h"
 #include "types.h"
 
+struct UnkSlideState_ovb0004;
 struct UnkStandState_ovb0103;
 struct UnkSamusParams_l9b06dc;
 struct CSamusAirMovementState;
@@ -38,3 +39,4 @@ struct UnkParamHolder_b42 {
 
 // Takes the block unless its id is -1.
 void CSamusMovementState_CopyBlockUnlessIdUnset(UnkParamHolder_b42* self, const UnkParamBlock_b42* block);
+void fn_71009b1ae8(UnkSlideState_ovb0004* self, const u64* event);

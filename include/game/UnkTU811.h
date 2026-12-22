@@ -93,6 +93,9 @@ extern base::global::CStrId g_unk_71726e1fc0 __attribute__((visibility("hidden")
 void fn_7100541690(char* self, bool value);
 void fn_7100541e34(char* self, bool value);
 void fn_7100565d38(UnkTutoHandle* handle, UnkTutoHandle** slot);
+struct UnkEmmyAI_l559518;
+// Clears the detection state and marks the player detected when it stands within the range of the current mode.
+void fn_7100559518(UnkEmmyAI_l559518* self);
 bool fn_71005472bc(UnkEmmyAI_b0068* ai);
 struct UnkFarAI_l558bcc;      // the E.M.M.I. AI component as its reaction to a near target reads it
 struct UnkFarEntity_l558bcc;  // the event's target

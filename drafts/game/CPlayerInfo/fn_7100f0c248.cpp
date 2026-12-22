@@ -6,6 +6,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CAnimationComponent.h"
+#include "game/CAudioComponent.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CHyperBeamGun.h"
 #include "game/UnkActorPosition.h"
@@ -31,7 +32,6 @@ using base::global::StringPoolEntry;
 
 struct UnkAudioComponent_ovb0015;
 struct UnkSlots;
-void fn_710071f634(UnkAudioComponent_ovb0015* self, const u32* groups, s32 level, f32 time);
 void fn_7100108be8(UnkSoundMgr* self, const u32* mask, f32 time);
 bool fn_71001c2c70(UnkSlots* self, f32 duration, u32 id, u32 kind, const CColor4F* from, const CColor4F* to,
                    u32 mode);
