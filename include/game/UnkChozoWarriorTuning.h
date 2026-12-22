@@ -6,7 +6,8 @@
 #include "types.h"
 
 struct UnkChozoWarriorTuning {
-    u8 pad_0x0[0x28];
+    u8 pad_0x0[0x24];
+    f32 grab_time;  // 0x24: how long the warrior's grab lasts
     u32 field_0x28;
     u8 pad_0x2c[0x4];
     f32 field_0x30;

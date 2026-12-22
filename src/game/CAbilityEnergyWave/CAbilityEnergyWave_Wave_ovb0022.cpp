@@ -51,9 +51,6 @@ struct UnkEnergyWaveFxComp_b49;
 
 void fn_7100301600(void* self, u64 hash, bool on, UnkObject* world);
 
-void fn_71003053c4(CAbilityEnergyWave* self);
-void fn_710085ab38(UnkSamusGunComponent_b50* gun);
-
 struct UnkEnergyWavePlayer2_ovb22 {
     u8 pad_0x0[0x1e0];
     UnkScriptCaller* script;  // 0x1e0
@@ -84,12 +81,8 @@ static inline bool IsActive(CAbilityEnergyWave* self) {
     return state == 6;
 }
 
-// fn_71003053c4 is passed an empty tag (an undefined register) and a false flag that it ignores.
-struct UnkEnergyWaveStopTag_ovb22 {};
-using StopFn = void (*)(CAbilityEnergyWave*, UnkEnergyWaveStopTag_ovb22, bool);
-
 static inline void Stop(CAbilityEnergyWave* self) {
-    reinterpret_cast<StopFn>(&fn_71003053c4)(self, UnkEnergyWaveStopTag_ovb22(), false);
+    fn_71003053c4(self, UnkNoArg(), false);
 }
 
 // Whether the local player (fn_7100defcd4) is `owner` and its gun component is busy (fn_710083cd4c).

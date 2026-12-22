@@ -97,7 +97,7 @@ struct UnkMainMenuBase_ovb0126 {
     char* vtable;
     u8 pad_0x8[0x228];
     ~UnkMainMenuBase_ovb0126() {
-        fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(this));
+        fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(this));
     }
 };
 

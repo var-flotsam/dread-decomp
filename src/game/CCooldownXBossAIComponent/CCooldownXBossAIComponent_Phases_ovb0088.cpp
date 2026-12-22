@@ -307,7 +307,7 @@ bool fn_71004d4814(UnkCooldownXMsgAI_ovb0088* self, const UnkCooldownXMsg_ovb008
             if (it->target && it->target->state)
                 fn_7100232864(it->target->state, true);
         }
-        fn_71004d2258(self, 0.0f);
+        fn_71004d2258(reinterpret_cast<UnkCooldownXBoss_l4d2258*>(self), 0.0f);
         fn_7101134420(self->owner->player, self->entry_0x15130, 1, 0, nullptr, -1.0f);
         break;
     }

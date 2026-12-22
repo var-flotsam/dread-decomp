@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CGameObject.h"
+#include "game/UnkTunableMenuTable.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -110,18 +111,6 @@ void CTunableMenuHelperClass_SetIdPairAndFlag(UnkTunableMenuEntry_b0105* self, c
     self->field_0x20 = b;
 }
 
-// What fn_7100ade544 returns (0x28 bytes): an array header like base::global::CRntVector's with its own
-// field order. Names are placeholders.
-struct UnkTunableMenuList_b0105 {
-    void* data = nullptr;
-    u32 count = 0;
-    u32 capacity = 0;
-    u64 field_0x10 = 0;
-    u32 field_0x18 = 10;
-    u32 field_0x1c = 2;
-    base::IAllocator* allocator = GetDefaultAllocator();
-};
-
 // A path element: an id released in two steps (CStrId::Reset).
 struct UnkTunableMenuPathId_b0105 {
     union {
@@ -130,13 +119,12 @@ struct UnkTunableMenuPathId_b0105 {
     ~UnkTunableMenuPathId_b0105() { id.Reset(); }
 };
 
-struct UnkTunableMenuHelper_b0105;
-void fn_7100addec4(UnkTunableMenuHelper_b0105* self, UnkTunableMenuList_b0105* out,
+void fn_7100addec4(UnkTunableMenuHelper_b0105* self, UnkTunableMenuTable* out,
                    base::global::CRntVector<UnkTunableMenuPathId_b0105>* path);
 
-// Collects the helper's list with an empty path.
-UnkTunableMenuList_b0105 fn_7100ade544(UnkTunableMenuHelper_b0105* self) {
-    UnkTunableMenuList_b0105 out;
+// Collects the helper's table with an empty path.
+UnkTunableMenuTable fn_7100ade544(UnkTunableMenuHelper_b0105* self) {
+    UnkTunableMenuTable out;
     base::global::CRntVector<UnkTunableMenuPathId_b0105> path(0xf);
     fn_7100addec4(self, &out, &path);
     path.Free();

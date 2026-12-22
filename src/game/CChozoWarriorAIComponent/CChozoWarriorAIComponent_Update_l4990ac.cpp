@@ -5,8 +5,8 @@
 // out) and runs the base update. Names and layouts are placeholders.
 #include <math.h>
 
-#include "../../../src/game_s2/UnkSpitSend.h"
-#include "../../../src/game_s7/PropertyBagS7.h"
+#include "../../game_s2/UnkSpitSend.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -18,31 +18,21 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkChozoWarriorTuning.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
+#include "game/CBossAIComponent.h"
 
 using base::global::CStrId;
 
-struct UnkTunable;
-extern UnkTunable g_unk_71726d0e00;
 extern u64 g_unk_71016499e8;  // the timeline id
 
 struct UnkBossAI_l3ae15c;
 struct UnkWarriorTurn_b58;
 struct UnkCancelOwner_ovb0128;
-void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
 void fn_71004994f4(UnkWarriorTurn_b58* self);
-
-// The warrior's tunables (g_unk_71726d0e00).
-struct UnkChozoWarriorTunable_l4990ac {
-    u8 pad_0x0[0x24];
-    f32 grab_time;  // 0x24
-};
-
-static inline const UnkChozoWarriorTunable_l4990ac& Tunable() {
-    return reinterpret_cast<const UnkChozoWarriorTunable_l4990ac&>(g_unk_71726d0e00);
-}
 
 // The records the two track queries find.
 struct UnkTweakTrackRecord_l4990ac {
@@ -108,8 +98,9 @@ static_assert(__builtin_offsetof(UnkChozoWarriorAI_l4990ac, current) == 0x14b30,
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l4990ac, timer) == 0x14b48, "layout");
 
 void fn_7100499838(UnkChozoWarriorAI_l4990ac* self);
-void fn_7101105990(UnkChozoWarriorAI_l4990ac* self, UnkChozoWarriorAttack_l4990ac* attack, bool flag);
-void fn_7101105e14(UnkChozoWarriorAI_l4990ac* self, f32 value);
+struct UnkAIAttackAI_l13430c;
+struct UnkAIAttack_l13430c;
+void fn_7101105990(UnkAIAttackAI_l13430c* ai, UnkAIAttack_l13430c* attack, bool flag);
 
 static inline char* TeamManager() {
     char* instance = g_unk_71726b2398;
@@ -184,7 +175,7 @@ void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt) {
                                                           &layers);
                 }
                 grab.time += dt;
-                if (grab.time >= Tunable().grab_time) {
+                if (grab.time >= g_unk_71726d0e00.grab_time) {
                     CChozoWarriorAIComponent_ReleaseHandleAndClearTimer(reinterpret_cast<UnkChozoWarriorAI733*>(self));
                 } else if (UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner))) {
                     if (UnkAnimationComponent* target_animation =
@@ -212,12 +203,13 @@ void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt) {
                     UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
                     if (target && TargetBehind(self, target)) {
                         fn_71011a75f0(TeamManager(), reinterpret_cast<UnkCancelOwner_ovb0128*>(self->owner));
-                        fn_7101105990(self, state, false);
+                        fn_7101105990(reinterpret_cast<UnkAIAttackAI_l13430c*>(self),
+                                      reinterpret_cast<UnkAIAttack_l13430c*>(state), false);
                     }
                 }
             }
             if (self->current)
-                fn_7101105e14(self, 0.0f);
+                fn_7101105e14(reinterpret_cast<UnkQuetzoaDodgeAI_A3_b76*>(self), 0.0f);
         }
     }
     if (self->timer > 0.0f) {

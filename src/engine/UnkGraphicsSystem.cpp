@@ -1039,7 +1039,7 @@ void fn_71001c9550(UnkGfxQ2_b0154* self, bool full);
 // Registers a texture under a name (a render resource only, else none).
 static inline void RegisterTexture(UnkGraphicsSystem* self, const char* name, base::core::CAsset* texture) {
     base::global::CStrId id(name, true);
-    fn_71001cae0c(self, &id, AsRenderRes(texture), nullptr);
+    fn_71001cae0c(reinterpret_cast<UnkAssetOwner_l1cae0c*>(self), &id, AsRenderRes(texture), nullptr);
 }
 
 // The display settings the caller passes (all optional).

@@ -12,3 +12,6 @@ struct UnkFanBombList_ovb0122 {
     UnkFanBombEntry_ovb0122** data;
     u32 count;
 };
+
+// The projectile list (the callers cast it to their own view); the result as src/lifted/lifted_0ab.cpp defines it.
+char* fn_7100aba0a8();

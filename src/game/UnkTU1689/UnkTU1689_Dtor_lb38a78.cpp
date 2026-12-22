@@ -208,5 +208,5 @@ void fn_7100b38a78(UnkMapMenuController_lb38a78* self) {
     self->field_0x248.~UnkRefPtrMember();
     self->field_0x240.~UnkRefPtrMember();
     self->field_0x238.~UnkRefPtrMember();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

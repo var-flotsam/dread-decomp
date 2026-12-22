@@ -3274,7 +3274,7 @@ address,size,name,name_source,subsystem,status
 0x71011d8bac,376,fn_71011d8bac,unknown,gui?,O
 0x71011d8d24,84,fn_71011d8d24,unknown,gui?,O
 0x71011d8d78,280,fn_71011d8d78,unknown,gui?,O
-0x71011d8e90,280,fn_71011d8e90,unknown,gui?,U
+0x71011d8e90,280,fn_71011d8e90,unknown,gui?,O
 0x71011d8fa8,36,fn_71011d8fa8,unknown,gui?,O
 0x71011d8fcc,12,fn_71011d8fcc,unknown,gui?,O
 0x71011d8fd8,12,fn_71011d8fd8,unknown,gui?,O

@@ -1,7 +1,7 @@
 // Unit 1689 (GUI::CMapMenuController area): the map menu's per-frame update: steps its state machine, updates its
 // parts and keeps two looping sounds playing, following the map's zoom and the scroll speed. Names and layouts
 // are placeholders.
-#include "../../../src/game/UnkSmRequest_A5_b73.h"
+#include "../UnkSmRequest_A5_b73.h"
 #include "base/snd/SoundSlot.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CDisplayObjectContainer.h"
@@ -10,8 +10,6 @@
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
-extern unk_static_init::UnkEnumType g_unk_71729f0200;
-extern unk_static_init::UnkEnumType g_unk_71729f0208;
 extern f32 g_unk_7172763d10 __attribute__((visibility("hidden")));  // the scroll sound's base volume
 
 struct UnkMapMenuPanel;
