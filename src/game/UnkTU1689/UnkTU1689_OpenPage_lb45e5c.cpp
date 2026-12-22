@@ -134,6 +134,7 @@ inline void Refresh(UnkMapMenu_lb45e5c* menu, const CStrId& id) {
 
 }  // namespace
 
+// CLEANUP(steering): offset-form: the game manager's message queue at +0x2128, a member not yet typed
 void fn_7100b45e5c(UnkMapPage_lb45e5c* self) {
     self->page = static_cast<UnkWorld_lb45e5c*>(g_unk_7101d47310->field_0x2228)->page;
     if (self->closePending) {

@@ -46,6 +46,7 @@ struct UnkNavCandidate_l28055c {
     u32 id;  // +0x10, the cell index in the low 16 bits; the top bit marks a cell
 };
 
+// CLEANUP(steering): goto: leaves the corner loop for the accept code, past the all-failed return
 bool fn_710028055c(UnkNavCellQuery_l28055c* self, UnkNavCandidate_l28055c* candidate) {
     u32 id = candidate->id;
     if ((s32)id >= 0)
@@ -66,6 +67,7 @@ bool fn_710028055c(UnkNavCellQuery_l28055c* self, UnkNavCandidate_l28055c* candi
             if (!fn_7100116de0(reinterpret_cast<UnkEntry*>(self), &point, 0, 1, 7.0710678f))
                 return true;
         } else if (fn_7100116de0(reinterpret_cast<UnkEntry*>(self), &point, 0, 1, 7.0710678f)) {
+            // One corner is enough without the centroid: go on to the accept code.
             goto accepted;
         }
     }

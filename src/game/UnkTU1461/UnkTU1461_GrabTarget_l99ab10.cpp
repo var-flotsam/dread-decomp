@@ -74,6 +74,7 @@ static inline UnkGrappleBeamGun_l99ab10* GrappleGun(UnkGrappleState_l99ab10* sel
     return fn_710009d50c(gun->vf_0x0(), fn_7100832034()) ? gun : nullptr;
 }
 
+// CLEANUP(steering): barrier: RequestState_A5_b73's, which keeps its two exits apart
 void fn_710099ab10(UnkGrappleState_l99ab10* self, s32 kind) {
     fn_71009b0c74(reinterpret_cast<CSamusMovementState2*>(self));
     UnkGrappleActor_l99ab10* actor = self->movement->owner->actor;

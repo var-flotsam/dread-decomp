@@ -43,6 +43,7 @@ struct UnkFacingQuery_l49c2f4 {
     u8 pad_0x31[3];
     u32 field_0x34;
 
+    // CLEANUP(steering): fixed-store: the original zeroes the block's first members in one run
     UnkFacingQuery_l49c2f4() {
         vtable = g_unk_7101a24b58 + 2;
         __builtin_memset(&field_0x8, 0, 13);
@@ -102,6 +103,7 @@ static inline void Sample(UnkTimeline* timeline, UnkStruct_71007142e8* motion) {
     fn_7100b8b3bc(timeline, motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
 }
 
+// CLEANUP(steering): fixed-store: the turn block built inline, its members zeroed in one run
 CStrId fn_710049c2f4(base::reflection::ReflectedObject* ai_in, f32 facing) {
     UnkWarriorAI_l49c2f4* self = reinterpret_cast<UnkWarriorAI_l49c2f4*>(ai_in);
     UnkChozoWarriorAI_b66a2* ai = reinterpret_cast<UnkChozoWarriorAI_b66a2*>(self);

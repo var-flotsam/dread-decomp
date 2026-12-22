@@ -30,6 +30,7 @@ static inline void Retain(UnkRefObj_b0188* o) {
 struct UnkRefPtr_b0188 {
     UnkRefObj_b0188* ref;
 
+    // CLEANUP(steering): fixed-store: the moved-into reference cleared before it takes the object
     UnkRefPtr_b0188(UnkRefPtr_b0188&& o) {
         __builtin_memset(&ref, 0, sizeof(ref));
         if (UnkRefObj_b0188* p = o.ref) {
@@ -39,6 +40,7 @@ struct UnkRefPtr_b0188 {
             ref = p;
         }
     }
+    // CLEANUP(steering): fixed-store: through UnkRefPtr_b0188, whose move clears the reference first
     ~UnkRefPtr_b0188() {
         if (UnkRefObj_b0188* p = ref)
             Release(p);

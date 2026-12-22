@@ -7,6 +7,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
+// CLEANUP(steering): fixed-store: each 3x4 matrix copied as one 48-byte block
 void fn_710019b304(UnkBillboardDrawable* self) {
     if (self->count == 0)
         return;

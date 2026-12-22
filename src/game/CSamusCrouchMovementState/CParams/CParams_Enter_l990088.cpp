@@ -81,6 +81,7 @@ struct UnkCrouchState_l990088 {
 };
 static_assert(__builtin_offsetof(UnkCrouchState_l990088, offset) == 0x1a8, "layout");
 
+// CLEANUP(steering): empty-block: the branch for both sides close, which changes nothing
 void fn_7100990088(UnkCrouchState_l990088* self, s32 kind) {
     fn_71009eaa88(self->movement);
     fn_710099d6f0(reinterpret_cast<UnkStandState_A6_b70*>(self), kind);

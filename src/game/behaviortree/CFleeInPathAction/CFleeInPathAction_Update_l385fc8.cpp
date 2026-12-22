@@ -87,6 +87,7 @@ static inline bool InRadius(const UnkFleeInPathAction_l385fc8* self, const UnkFl
     return InRange(movement->y, p.y, radius);
 }
 
+// CLEANUP(steering): fixed-store: the request's members zeroed in one run
 static inline void Stop(UnkFleeNavigation_l385fc8* navigation) {
     UnkParams params;
     params.field_0x1c = 0;
@@ -103,6 +104,7 @@ static inline void Stop(UnkFleeNavigation_l385fc8* navigation) {
     fn_71006f4b0c(navigation, &params, 1);
 }
 
+// CLEANUP(steering): fixed-store: through Stop, the zeroed request
 u32 fn_7100385fc8(UnkFleeInPathAction_l385fc8* self) {
     if (!self->field_0x40 || !self->navigation)
         return 6;
