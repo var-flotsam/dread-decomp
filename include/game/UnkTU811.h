@@ -94,3 +94,6 @@ void fn_7100541690(char* self, bool value);
 void fn_7100541e34(char* self, bool value);
 void fn_7100565d38(UnkTutoHandle* handle, UnkTutoHandle** slot);
 bool fn_71005472bc(UnkEmmyAI_b0068* ai);
+struct UnkFarAI_l558bcc;      // the E.M.M.I. AI component as its reaction to a near target reads it
+struct UnkFarEntity_l558bcc;  // the event's target
+void fn_7100558bcc(UnkFarAI_l558bcc* self, UnkFarEntity_l558bcc* entity);
