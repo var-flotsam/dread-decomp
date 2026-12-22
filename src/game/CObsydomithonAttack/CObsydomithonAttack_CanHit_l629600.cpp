@@ -3,13 +3,13 @@
 // area (+0x68) has edges, when the point of the area nearest the target lies more than 10 units from the
 // owner and the angle is within the tunable arc (+0x34) around 90 (target above) or 270 (target below).
 // Names and layouts are placeholders.
-#include <functional>
-
 #include "base/math/CVector.h"
-#include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/spatial/UnkPolygon2D.h"
+#include "game/CObsydomithonAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -18,40 +18,12 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
-// As src/base/spatial/UnkPolygon2D.cpp defines them.
-struct UnkPolygonVertex {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
-struct UnkPolygon2D {
-    UnkPolygonVertex* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;
-    bool box_dirty;  // 0x2d: the box below is stale
-    u8 unk_0x2e[0x2];
-    CVector2D box_min;  // 0x30
-    CVector2D box_max;  // 0x38
-    u8 unk_0x40[0x8];
-};
-static_assert(sizeof(UnkPolygon2D) == 0x48, "UnkPolygon2D layout");
-
-using UnkPointFilter = std::function<bool(const CVector2D&)>;
-using UnkEdgeVisitor = std::function<void(u32, const UnkSegment2D&)>;
-
-void fn_7100117ba0(const UnkPolygon2D* polygon, const CVector2D* point, s32* edge, f32* t, CVector2D* closest,
-                   f32* distance, bool flag, UnkPointFilter filter, UnkEdgeVisitor visit);
-
 // As src/game/behaviortree/CTargetIsInHightPositionCondition/CTargetIsInHightPositionCondition.cpp
 // defines it.
 struct UnkActorPosition {
     f32 x, y, z, w;
     UnkActorPosition(const UnkActorPosition& other);
 };
-
-struct UnkObsydomithonAI_b66a4;
-bool fn_710062ea78(UnkObsydomithonAI_b66a4* self);
 
 extern UnkTunable g_unk_71726f8988;
 
@@ -92,8 +64,16 @@ static inline CVector3D Translation(const UnkActor* actor) {
     return v;
 }
 
+// A position held in four words, as fn_7100d7b7a8 returns one; only x, y and z are set here.
+struct UnkPosition_l629600 {
+    CVector3D xyz;
+    f32 w;
+};
+
 static inline bool InArc(f32 angle, f32 centre, f32 arc) {
-    return centre - arc <= angle && arc + centre >= angle;
+    bool above_start = centre - arc <= angle;
+    bool below_end = arc + centre >= angle;
+    return above_start && below_end;
 }
 
 bool fn_7100629600(UnkObsydomithonAttack_l629600* self, f32 angle) {
@@ -113,19 +93,20 @@ bool fn_7100629600(UnkObsydomithonAttack_l629600* self, f32 angle) {
         f32 t = -1.0f;
         CVector2D closest = {0.0f, 0.0f};
         f32 distance = -1.0f;
+        CVector2D point;
         {
-            CVector2D target;
-            CVector3D target_pos = Translation(fn_7100d7c990(self->owner));
-            fn_710007b430(&target, &target_pos);
-            fn_7100117ba0(area, &target, &edge, &t, &closest, &distance, false, UnkPointFilter(),
+            UnkPosition_l629600 target_pos;
+            target_pos.xyz = Translation(fn_7100d7c990(self->owner));
+            fn_710007b430(&point, &target_pos.xyz);
+            fn_7100117ba0(area, &point, &edge, &t, &closest, &distance, false, UnkPointFilter(),
                           UnkEdgeVisitor());
         }
-        CVector2D own;
+
         UnkActorPosition own_pos = fn_7100d7b7a8(self->owner);
-        fn_710007b430(&own, reinterpret_cast<const CVector3D*>(&own_pos));
-        f32 dx = closest.x - own.x;
-        f32 dy = closest.y - own.y;
-        if (!(dx * dx + dy * dy > 100.0f))
+        fn_710007b430(&point, reinterpret_cast<const CVector3D*>(&own_pos));
+        f32 dx = closest.x - point.x;
+        f32 dy = closest.y - point.y;
+        if (dx * dx + dy * dy <= 100.0f)
             return true;
     }
 

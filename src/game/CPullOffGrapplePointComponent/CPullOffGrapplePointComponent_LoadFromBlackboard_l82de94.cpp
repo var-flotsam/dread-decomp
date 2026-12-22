@@ -3,10 +3,10 @@
 // animation the activatable object played ("ActivatableObjectLastAnim"); when there is one, resolves the
 // object's link and sends that animation to the object's character class with mode 0. Names and layouts
 // are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActionSend.h"
 #include "game/CBlackboard.h"
 #include "game/CGrapplePointComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
@@ -17,10 +17,7 @@
 
 using base::global::CStrId;
 
-struct UnkGrapplePoint_b49;
-struct UnkGrappleUsed_A4_b76;
 struct UnkPullableGrapplePoint_b54;
-void CGrapplePointComponent_LoadFromBlackboard(UnkGrapplePoint_b49* self, CBlackboard* blackboard);
 
 // A string id's data as far as its hash goes.
 struct UnkStrIdHash_l82de94 {
@@ -76,16 +73,16 @@ struct UnkPullOffGrapplePoint_l82de94 {
     s32 state;              // 0xf8
     base::CountedRef link;  // 0x100
 
-    // The link's handle, resolved from the source on first use (state 1 -> 2).
-    base::CountedRef* Link() {
+    // The handle the link refers to; the source is resolved on first use.
+    UnkPullOffHandle_l82de94* Handle() {
         if (state == 1) {
             {
-                base::UnkRefPtrMember fetched = fn_7100353be8(source);
-                fn_710031d208(&link, reinterpret_cast<base::CountedRef*>(&fetched));
+                base::UnkRefPtrMember ref = fn_7100353be8(source);
+                fn_710031d208(&link, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }
-        return &link;
+        return reinterpret_cast<UnkPullOffHandle_l82de94*>(link.ptr);
     }
 };
 static_assert(__builtin_offsetof(UnkPullOffGrapplePoint_l82de94, link) == 0x100, "layout");
@@ -105,22 +102,11 @@ void fn_710082de94(UnkPullOffGrapplePoint_l82de94* self, CBlackboard* blackboard
     CStrId anim = CStrId::Empty();
     fn_710051d464(section, &self->last_anim.Find(g_unk_7172724fd8)->id, &anim);
     if (anim.data != &g_string_pool->empty) {
-        base::reflection::UnkReflTypeIdArg mode;
-        base::reflection::UnkReflTypeIdArg mask;
-        if (self->state == 1) {
-            {
-                base::UnkRefPtrMember fetched = fn_7100353be8(self->source);
-                fn_710031d208(&self->link, reinterpret_cast<base::CountedRef*>(&fetched));
-            }
-            self->state = 2;
-        }
-        auto* handle = reinterpret_cast<UnkPullOffHandle_l82de94*>(self->link.ptr);
+        UnkPullOffHandle_l82de94* handle = self->Handle();
         if (handle && handle->object) {
             if (void* target = handle->object->field_0x220) {
                 u64 hash = reinterpret_cast<UnkStrIdHash_l82de94*>(anim.data)->hash;
-                mode.id = 0;
-                mask.id = base::global::timeline::AllLayers().bits;
-                CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
+                UnkSendAction(target, hash, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
             }
         }
     }

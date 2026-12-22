@@ -80,7 +80,7 @@ void fn_7100b29530(UnkMapComposition_lb29530* self, f32 dt) {
         UnkGuiDisplayObject* areas = self->areas;
         UnkMapNameId map = CGlobalMapComposition_GetMapNameIdForId(self->room);
         fn_7100b26470(reinterpret_cast<UnkGlobalMapComposition_b2b868*>(self),
-                      AsMapArea(fn_71011d98ec(areas, map.data->Key())), false);
+                      AsMapArea(fn_71011d98ec(static_cast<UnkGuiDisplayObjectContainer*>(areas), map.data->Key())), false);
     } else if (self->timer <= 0.0f) {
         fn_7100e9867c(g_unk_7101d47310->field_0x2228, AreaName(self));
         fn_71011cdce8(&self->base, false);

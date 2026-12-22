@@ -40,9 +40,9 @@ struct UnkDifficultySelector_lb4e5b0 {
     virtual void vf_0x8();
     virtual void vf_0x10();  // builds the root
 
-    UnkGuiDisplayObject* root;  // 0x8
+    UnkGuiDisplayObjectContainer* root;  // 0x8
 
-    UnkGuiDisplayObject* Root() {
+    UnkGuiDisplayObjectContainer* Root() {
         if (!root)
             vf_0x10();
         return root;
@@ -51,7 +51,7 @@ struct UnkDifficultySelector_lb4e5b0 {
 
 struct UnkDifficultyOwner_lb4e5b0 {
     u8 pad_0x0[0x268];
-    UnkGuiDisplayObject* root;  // 0x268
+    UnkGuiDisplayObjectContainer* root;  // 0x268
 };
 
 struct UnkDifficultyButton_lb4e5b0 {

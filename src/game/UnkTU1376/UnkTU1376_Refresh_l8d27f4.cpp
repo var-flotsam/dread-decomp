@@ -14,8 +14,6 @@
 using base::global::CStrId;
 
 struct UnkTimelineUserA5_b61;
-f32 fn_7101177e24(UnkAnimationComponent* self, u64 key);
-void fn_710117ab48(UnkAnimationComponent* self, bool flag);
 
 extern const u64 g_unk_710164b090;
 extern CStrId g_unk_7172731770 __attribute__((visibility("hidden")));
