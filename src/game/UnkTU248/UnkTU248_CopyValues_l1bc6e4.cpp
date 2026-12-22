@@ -15,14 +15,14 @@ struct UnkKey248 {
     UnkKeyInfo248* info;
 };
 
-struct UnkObject248 {
+struct UnkObject248_l1bc6e4 {
     u8 pad_0x0[0x78];
     char* model;
 };
 
 static inline bool CanCopy(const s64& hash, const f32* out) { return out && hash != -1; }
 
-bool fn_71001bc6e4(UnkObject248* self, UnkKey248* key, s32 count, f32* out) {
+bool fn_71001bc6e4(UnkObject248_l1bc6e4* self, UnkKey248* key, s32 count, f32* out) {
     if (!CanCopy(key->info->field_0x30, out))
         return false;
     const void* values = reinterpret_cast<const void*>(fn_710019190c(self->model, reinterpret_cast<char*>(key)));

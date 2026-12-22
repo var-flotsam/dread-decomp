@@ -16,7 +16,8 @@ struct UnkGoTransformHandle_l7cd398 : base::RefCounted {
     void* target;  // 0x10
 };
 
-struct UnkSpawnRegistered_ovb0065 {
+// What this file reads of the registered object fn_7100360044 returns.
+struct UnkRegistered_l7cd398 {
     u8 pad_0x0[0x40];
     UnkGoTransformHandle_l7cd398* holder;  // 0x40
 };
@@ -46,7 +47,7 @@ base::global::CStrId fn_71007cd398(void* behavior) {
     auto* self = static_cast<UnkGoTransformBehavior_l7cd398*>(behavior);
     base::global::CStrId result(base::global::CStrId::Empty());
     if (GetLinked_l7cd398(self)) {
-        UnkSpawnRegistered_ovb0065* registered = fn_7100360044(GetLinked_l7cd398(self));
+        auto* registered = reinterpret_cast<UnkRegistered_l7cd398*>(fn_7100360044(GetLinked_l7cd398(self)));
         if (registered && registered->holder) {
             if (auto* entity = static_cast<UnkGoTransformEntity_l7cd398*>(registered->holder->target))
                 result = entity->name;

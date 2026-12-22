@@ -445,10 +445,11 @@ struct UnkRefRecord18_b0011 {
     u32 field_0x10;
 };
 using UnkRefRecord18Vec_b0011 = UnkCopyVec_b0011<UnkRefRecord18_b0011>;
-void fn_710085c338(UnkRefRecord18Vec_b0011* self, u32 n);
+struct UnkGunShot_ovb0070;
+void fn_710085c338(base::global::CRntVector<UnkGunShot_ovb0070>* shots, u32 n);
 template <>
 inline void UnkRefRecord18Vec_b0011::Reserve(u32 n) {
-    fn_710085c338(this, n);
+    fn_710085c338(reinterpret_cast<base::global::CRntVector<UnkGunShot_ovb0070>*>(this), n);
 }
 
 void fn_7100ede32c(UnkRefRecord10Vec_b0011* self, const UnkRefRecord10Vec_b0011* other) { self->CopyFrom(*other); }

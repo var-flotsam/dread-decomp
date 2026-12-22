@@ -85,7 +85,7 @@ struct UnkHighlightRef_lb30d70 {
     UnkHighlight_lb30d70* holder;
 };
 
-struct UnkStateOwner {
+struct UnkStateOwner_lb30d70 {
     u8 pad_0x0[0x260];
     base::DeferredSet<void>* field_0x260;
     u8 pad_0x268[0x11];
@@ -102,9 +102,9 @@ struct UnkStateOwner {
 };
 
 struct UnkStateFns_lb30d70 {
-    void (UnkStateOwner::*enter)();
-    void (UnkStateOwner::*exit)();
-    void (UnkStateOwner::*field_0x20)();
+    void (UnkStateOwner_lb30d70::*enter)();
+    void (UnkStateOwner_lb30d70::*exit)();
+    void (UnkStateOwner_lb30d70::*field_0x20)();
 };
 
 UnkStateFns_lb30d70* fn_7100b2f03c(UnkStateTable_lb30d70** table, s32 state);
@@ -120,7 +120,7 @@ struct UnkLoadCheckPointMenu_ovb0118;
 
 // The second parameter is passed by a caller and not read here.
 bool fn_7100b30d70(UnkLoadCheckPointMenu_ovb0118* menu, bool) {
-    UnkStateOwner* self = reinterpret_cast<UnkStateOwner*>(menu);
+    UnkStateOwner_lb30d70* self = reinterpret_cast<UnkStateOwner_lb30d70*>(menu);
     if (self->field_0x288) {
         fn_71011cdce8(self->field_0x288, false);
         fn_71011cd5a0(self->field_0x288);

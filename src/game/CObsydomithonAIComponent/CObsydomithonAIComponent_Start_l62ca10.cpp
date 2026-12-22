@@ -21,7 +21,8 @@ using base::reflection::ReflectedObject;
 void fn_710062fe50();
 struct UnkObsyAI_A4_b71;
 void fn_710062cc94(UnkObsyAI_A4_b71* self);
-void fn_710062cd74(ReflectedObject* ai, f32 value);
+struct UnkObsydomithonAI_b0129b;
+void fn_710062cd74(UnkObsydomithonAI_b0129b* self, f32 angle);
 
 extern CStrId g_unk_71726f9438 __attribute__((visibility("hidden")));
 
@@ -180,7 +181,7 @@ void fn_710062ca10(UnkObsydomithonAI_l62ca10* self) {
     }
 
     fn_710062cc94(reinterpret_cast<UnkObsyAI_A4_b71*>(self));
-    fn_710062cd74(reinterpret_cast<ReflectedObject*>(self), 0.0f);
+    fn_710062cd74(reinterpret_cast<UnkObsydomithonAI_b0129b*>(self), 0.0f);
 
     if (!self->field_0x15d0)
         self->owner->vf_0xd8(UnkAngles_l62ca10{0.0f, 0.0f, 0.0f}, true);

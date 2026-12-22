@@ -1,18 +1,9 @@
 // Unit 2742: writes a signed 64-bit value into a property bag under a key that has no record yet: the value
 // goes to the end of the stream and a record of kind 'I' is appended. Names and layouts are placeholders.
-#include <algorithm>
-
-#include "../../game_s7/UnkIter.h"
 #include "base/UnkHashStream.h"
 #include "game/PropertyBag.h"
+#include "game/UnkRecordLookup.h"
 #include "types.h"
-
-using RecordIter = UnkIter<PropertyRecord>;
-
-// The record of the value written under `key`, or `end`.
-static inline RecordIter FindKeyRecord(RecordIter begin, RecordIter end, const u64& key) {
-    return std::find_if(begin, end, [&key](const PropertyRecord& r) { return r.key == key; });
-}
 
 void fn_71011aecdc(PropertyBag* bag, const u64& key, s64 value) {
     RecordIter end{bag->records.end()};

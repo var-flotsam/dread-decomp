@@ -23,12 +23,10 @@ template <>
 base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 
-// The growth of an array of 0x18-byte entries that start with a counted reference.
-template <class T>
-struct UnkCopyVec_b0011;
-struct UnkRefRecord18_b0011;
-using UnkRefRecord18Vec_b0011 = UnkCopyVec_b0011<UnkRefRecord18_b0011>;
-void fn_710085c338(UnkRefRecord18Vec_b0011* self, u32 n);
+// The growth of an array of 0x18-byte entries that start with a counted reference, declared as its definition
+// (the gun component's shots) has it.
+struct UnkGunShot_ovb0070;
+void fn_710085c338(base::global::CRntVector<UnkGunShot_ovb0070>* shots, u32 n);
 
 static const s32 kNoPart = -0x7fffffff - 1;
 
@@ -68,7 +66,7 @@ struct UnkWeaponMovement_lac7bec {
         if ((s32)n >= (s32)new_capacity)
             for (;;) {
             }
-        fn_710085c338(reinterpret_cast<UnkRefRecord18Vec_b0011*>(&hits), new_capacity);
+        fn_710085c338(reinterpret_cast<base::global::CRntVector<UnkGunShot_ovb0070>*>(&hits), new_capacity);
         new (&hits.data[hits.count]) UnkHitEntry_lac7bec(actor, part, UnkHitState_lac7bec());
         ++hits.count;
     }
