@@ -83,6 +83,7 @@ using UnkShockerCreate_l5a4610 = UnkCollisionObject* (*)(UnkCollisionContainer*,
                                                         const CStrId*, const CStrId*, u32, u32, u32, u64, s32, u64,
                                                         s32, u64, s32, bool, bool, bool);
 
+// CLEANUP(steering): offset-form: the container's virtual call and the ids read from their table by offset
 void fn_71005a4610(UnkShockerSelf_l5a4610* self) {
     UnkCollisionContainer* container = self->owner->container;
     if (!container)

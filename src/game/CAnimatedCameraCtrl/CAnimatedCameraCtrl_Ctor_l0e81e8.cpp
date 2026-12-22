@@ -171,6 +171,7 @@ static_assert(__builtin_offsetof(UnkAnimatedCameraCtrl_l0e81e8, field_0x658) == 
 
 }  // namespace
 
+// CLEANUP(steering): fixed-store: the order of the constructor's stores into the members
 void fn_71010e81e8(void* self) {
     new (self) UnkAnimatedCameraCtrl_l0e81e8();
 }

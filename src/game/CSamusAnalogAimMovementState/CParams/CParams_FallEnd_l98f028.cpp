@@ -61,6 +61,7 @@ struct UnkAimState_l98f028 {
     UnkAimMovement_l98f028* movement;  // 0x38
 };
 
+// CLEANUP(steering): empty-block: the both-near case stays its own branch, in the original's test order
 void fn_710098f028(UnkAimState_l98f028* self) {
     if (self->target->state != 15)
         return;
