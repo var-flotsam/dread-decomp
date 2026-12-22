@@ -6092,6 +6092,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100d55df4,unresolved,4,
 0x7100d560bc,unresolved,4,
 0x7100d5635c,unresolved,4,
+0x7100d570cc,unresolved,6,"classes: inline-static 6; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d5761c,unresolved,14,
 0x7100d57d68,unresolved,4,
 0x7100d5823c,unresolved,14,
@@ -6103,12 +6104,20 @@ generated:0x71012040c8,unresolved,3,
 0x7100d5c96c,unresolved,4,
 0x7100d636d8,unresolved,4,
 0x7100d63870,unresolved,4,
+0x7100d63a40,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d63c74,unresolved,4,
+0x7100d63e50,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d64088,unresolved,4,
+0x7100d64270,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
+0x7100d644d0,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d64d3c,unresolved,4,
+0x7100d64f70,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d65200,unresolved,4,
+0x7100d65410,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d656a0,unresolved,4,
+0x7100d658e0,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d65b70,unresolved,4,
+0x7100d65d50,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-22; why: the empty result static of the inline NoContact helper and its guard: byte-identical, the addresses are what the matched code encodes"
 0x7100d78a30,unresolved,190,
 0x7100d84124,unresolved,1,
 0x7100d84228,unresolved,1,

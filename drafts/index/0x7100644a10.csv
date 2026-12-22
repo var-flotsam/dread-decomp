@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100644a10,636,drafts/game/CQuetzoaChargeAttack/fn_7100644a10.cpp,control flow,63.5,56,lean-sib2,block order of the target/AI null tests (original tests target first); return-block layout later on; 8 bytes s
+0x7100644a10,636,drafts/game/CQuetzoaChargeAttack/CQuetzoaChargeAttack_CanStart_l644a10.cpp,control flow,69.8,46,anyu1222m,handle-held test: original puts the release call out of line with its own copy of the held test (ours 8 B shor

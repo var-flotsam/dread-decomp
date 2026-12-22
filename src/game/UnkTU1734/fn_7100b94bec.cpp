@@ -4,6 +4,7 @@
 // layouts are placeholders.
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/global/CRntString.h"
+#include "game/AddButtonFromTemplateToList.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2567.h"
@@ -30,7 +31,6 @@ struct UnkTextStyle_lb94bec {
     u32 field_0x78;
 };
 static_assert(__builtin_offsetof(UnkTextStyle_lb94bec, field_0x78) == 0x78, "UnkTextStyle_lb94bec layout");
-extern UnkTextStyle_lb94bec g_unk_7172769c08;  // the text style
 
 // A display object as far as this file uses it: its colour at +0xa0.
 struct UnkGuiObjView_lb94bec {

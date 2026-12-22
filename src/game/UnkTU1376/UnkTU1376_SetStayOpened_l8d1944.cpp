@@ -20,7 +20,6 @@ using base::global::CStrId;
 struct UnkWeakTarget;
 
 // The ids sent to the owner when the flag is clear and set.
-__attribute__((visibility("hidden"))) extern CStrId g_unk_7172731778[2];
 
 // Stores the bool at `value` under `name` in the blackboard section `section` names (unless the
 // blackboard is locked).

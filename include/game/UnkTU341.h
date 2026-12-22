@@ -85,3 +85,5 @@ struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type objec
 unk_static_init::UnkEnumType* fn_7100231c1c();  // a reflected type's getter
 void fn_7100233a38(void* object, ComponentMessage* command);
 char* fn_7100231cf8(char* p0, char* p1);
+void fn_71002324f0(void* entity);
+void fn_71002325f8(void* entity);

@@ -24,6 +24,7 @@
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCameraComponent.h"
+#include "game/CInputComponent.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkCallback_kr.h"
@@ -180,7 +181,6 @@ extern CRntString g_unk_7172a0b978 __attribute__((visibility("hidden")));
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
-bool fn_71008723f4(void* object, const CStrId* id);
 // Returns a flag: the caller tests it as a bool (the lifted scaffolding gives it a u32 result).
 bool fn_7100dcc0c8(char* p0, u32 p1);
 void fn_7100df6c48(UnkGameManager* manager);

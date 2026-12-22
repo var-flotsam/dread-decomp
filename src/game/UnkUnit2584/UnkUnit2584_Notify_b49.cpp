@@ -1,14 +1,8 @@
 // Unit 2584 (tools/tu_map.py; no reflected class): fn_7100f04434 updates the object by the frame time (fn_7100f04520),
 // then hands every listener in its list (data +0x8, count +0x10) a pair built from +0x30 and the word at
 // +0x38 (fn_7100f035dc, in the CHearingSensor unit). Names and layouts are placeholders.
+#include "game/UnkHearingEvent_b49.h"
 #include "types.h"
-
-struct UnkHearingListener_b49;
-
-struct UnkHearingEvent_b49 {
-    u64 field_0x0;
-    u64 field_0x8;
-};
 
 struct UnkHearingSource_b49 {
     u8 pad_0x0[0x8];
@@ -20,7 +14,6 @@ struct UnkHearingSource_b49 {
 };
 
 void fn_7100f04520(UnkHearingSource_b49* self, f32 dt);
-void fn_7100f035dc(UnkHearingListener_b49* listener, UnkHearingEvent_b49* event);
 
 // The caller passes the frame time (s0), which reaches fn_7100f04520 untouched.
 void fn_7100f04434(UnkHearingSource_b49* self, f32 dt) {
@@ -31,8 +24,8 @@ void fn_7100f04434(UnkHearingSource_b49* self, f32 dt) {
         do {
             UnkHearingListener_b49* l = *it++;
             UnkHearingEvent_b49 event;
-            event.field_0x0 = self->field_0x30;
-            event.field_0x8 = self->field_0x38;
+            event.data = reinterpret_cast<UnkHearingSource**>(self->field_0x30);
+            event.count = self->field_0x38;
             fn_7100f035dc(l, &event);
         } while (it != end);
     }

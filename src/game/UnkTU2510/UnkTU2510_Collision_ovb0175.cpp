@@ -21,6 +21,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkVisitResult_b0040.h"
 #include "game/UnkWeakRefAt.h"
+#include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "game_s2/WeakHandle.h"
@@ -406,8 +407,10 @@ static inline UnkShapeTester_A5_b68* Tester() {
     return t;
 }
 
-UnkColliderResult fn_7100d56604(UnkShapeTester_A5_b68* tester, void* a, void* owner, const base::math::Matrix44& transform,
-                                UnkShapeFilter_590ac* filter, u32 flags);
+// fn_7100d56604 with the types this file passes it.
+using UnkShapeQuery_590ac = UnkColliderResult (*)(UnkShapeTester_A5_b68* tester, void* a, void* owner,
+                                                  const base::math::Matrix44& transform,
+                                                  UnkShapeFilter_590ac* filter, u32 flags);
 
 UnkColliderResult fn_7100d590ac(UnkCollider* collider, void* a, void* b, void* c, u32 d) {
     if (collider->dirty)
@@ -421,12 +424,12 @@ UnkColliderResult fn_7100d590ac(UnkCollider* collider, void* a, void* b, void* c
     if (c) {
         UnkShapeFilter_590ac filter(collider, c);
         UnkShapeTester_A5_b68* tester = Tester();
-        return fn_7100d56604(tester, a, collider->owner, fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider)),
-                             &filter, d);
+        return reinterpret_cast<UnkShapeQuery_590ac>(&fn_7100d56604)(
+            tester, a, collider->owner, fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider)), &filter, d);
     }
     UnkShapeTester_A5_b68* tester = Tester();
-    return fn_7100d56604(tester, a, collider->owner, fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider)), nullptr,
-                         d);
+    return reinterpret_cast<UnkShapeQuery_590ac>(&fn_7100d56604)(
+        tester, a, collider->owner, fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider)), nullptr, d);
 }
 
 // ---- fn_7100d57ab4
