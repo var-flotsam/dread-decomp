@@ -1,9 +1,9 @@
 // Unit 2545 (tools/tu_map.py): adds the elapsed time to the flow's timer and, unless the game manager's
 // effect player vetoes it, moves the flow's state machine to state 1 and switches the game to "MAINMENU".
 // Names and layouts are placeholders.
+#include "base/UnkCountedArray.h"
 #include "base/global/CRntString.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
 #include "types.h"
@@ -17,9 +17,6 @@ struct UnkFlowState_ldd8aec {
     s32 id;
 };
 
-// The states are only 4-aligned after the count.
-typedef UnkFlowState_ldd8aec* __attribute__((aligned(4))) UnkFlowStatePtr_ldd8aec;
-
 struct UnkFlowMachine_ldd8aec {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -31,14 +28,11 @@ struct UnkFlowMachine_ldd8aec {
     u64 field_0x8;
     UnkFlowState_ldd8aec* current;
     UnkFlowState_ldd8aec* previous;
-    u32 count;
-    UnkFlowStatePtr_ldd8aec states[16];
+    base::UnkCountedArray<UnkFlowState_ldd8aec*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 9;
-
-    UnkFlowState_ldd8aec* FindState(s32 id) { return FindStateById(states, count, id); }
 
     void RequestState(s32 id) {
         pending = id;
@@ -46,7 +40,7 @@ struct UnkFlowMachine_ldd8aec {
             return;
         UnkFlowState_ldd8aec* cur = current;
         if (!cur || cur->id != id) {
-            if (UnkFlowState_ldd8aec* next = FindState(id)) {
+            if (UnkFlowState_ldd8aec* next = base::FindState(states, id)) {
                 if (cur) {
                     cur->vf_0x18(id);
                     vf_0x28(current, next);

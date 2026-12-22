@@ -14,7 +14,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2544.h"
@@ -90,8 +90,6 @@ struct UnkSmState_b0195 {
     u32 id;
 };
 
-typedef UnkSmState_b0195* __attribute__((aligned(4))) UnkSmStatePtr_b0195;
-
 struct UnkSmMachine_b0195 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -103,14 +101,13 @@ struct UnkSmMachine_b0195 {
     u64 field_0x8;
     UnkSmState_b0195* current;
     UnkSmState_b0195* previous;
-    u32 count;
-    UnkSmStatePtr_b0195 states[16];
+    base::UnkCountedArray<UnkSmState_b0195*, 16> states;
     u32 pending;
     bool busy;
 };
 
 static inline bool FindState_b0195(UnkSmMachine_b0195* self, u32 id, UnkSmState_b0195*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
@@ -563,7 +560,7 @@ void fn_7100db8154(UnkRush_b0195* self) {
     }
     self->machine_vtable = &g_unk_7101aa9660[2];
     self->machine.current = nullptr;
-    self->machine.count = 0;
+    self->machine.states.count = 0;
     self->machine.previous = nullptr;
 }
 

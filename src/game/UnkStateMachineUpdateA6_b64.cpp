@@ -4,7 +4,7 @@
 #include "game/CSamusMovementState/CParams.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkObj_71011a50cc.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkTU2538.h"
@@ -24,8 +24,6 @@ struct UnkSmState_A6_b64 {
     u32 id;
 };
 
-typedef UnkSmState_A6_b64* __attribute__((aligned(4))) UnkSmStatePtr_A6_b64;
-
 struct UnkSmMachine_A6_b64 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -37,8 +35,7 @@ struct UnkSmMachine_A6_b64 {
     u64 field_0x8;
     UnkSmState_A6_b64* current;
     UnkSmState_A6_b64* previous;
-    u32 count;
-    UnkSmStatePtr_A6_b64 states[16];
+    base::UnkCountedArray<UnkSmState_A6_b64*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -49,31 +46,18 @@ struct UnkSmOwner_A6_b64 {
     UnkSmMachine_A6_b64 machine;
 };
 
-// Where a far machine's states are read from: the owner plus an offset (else the machine's own array;
-// lever from src/game/UnkStateMachineUpdateA2_b63.cpp).
-struct UnkSmStatesAt_A6_b64 {
-    char* owner = nullptr;
-    u32 offset = 0;
-};
-
-static inline bool FindState_A6_b64(UnkSmMachine_A6_b64* self, UnkSmStatesAt_A6_b64 states,
-                                    u32 id, UnkSmState_A6_b64*& out) {
-    UnkSmStatePtr_A6_b64* p = states.offset
-        ? reinterpret_cast<UnkSmStatePtr_A6_b64*>(states.owner + states.offset) : self->states;
-    if (states.offset)
-        asm("" : "+r"(p));
-    out = FindStateById(p, self->count, id);
+static inline bool FindState_A6_b64(UnkSmMachine_A6_b64* self, u32 id, UnkSmState_A6_b64*& out) {
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 template <u32 None>
-static inline void SwitchState_A6_b64(UnkSmMachine_A6_b64* self, UnkSmStatesAt_A6_b64 states, u32 id,
-                                      UnkSmState_A6_b64* current) {
+static inline void SwitchState_A6_b64(UnkSmMachine_A6_b64* self, u32 id, UnkSmState_A6_b64* current) {
     if (!current || current->id != id) {
         UnkSmState_A6_b64* found;
         UnkSmState_A6_b64* next;
         u32 enter;
-        if (FindState_A6_b64(self, states, id, found)) {
+        if (FindState_A6_b64(self, id, found)) {
             next = found;
             enter = true;
         } else {
@@ -101,11 +85,11 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void Apply_A6_b64(UnkSmMachine_A6_b64* self, UnkSmStatesAt_A6_b64 states = UnkSmStatesAt_A6_b64()) {
+static inline void Apply_A6_b64(UnkSmMachine_A6_b64* self) {
     u32 id = self->pending;
     if (id > Last)
         return;
-    SwitchState_A6_b64<None>(self, states, id, self->current);
+    SwitchState_A6_b64<None>(self, id, self->current);
 }
 
 template <u32 Last, u32 None>
@@ -126,18 +110,17 @@ static inline void Update_A6_b64(UnkSmMachine_A6_b64* self, f32 dt) {
 }
 
 template <u32 Last, u32 None, class Arg>
-static inline void UpdateWith_A6_b64(UnkSmMachine_A6_b64* self, Arg arg,
-                                     UnkSmStatesAt_A6_b64 states = UnkSmStatesAt_A6_b64()) {
+static inline void UpdateWith_A6_b64(UnkSmMachine_A6_b64* self, Arg arg) {
     typedef void (*UpdatedFn)(UnkSmState_A6_b64*, Arg);
     self->busy = true;
     if (self->pending != None)
-        Apply_A6_b64<Last, None>(self, states);
+        Apply_A6_b64<Last, None>(self);
     u32 i = 0;
     while (UnkSmState_A6_b64* current = self->current) {
         (*reinterpret_cast<UpdatedFn**>(current))[4](current, arg);
         if (self->pending == None)
             break;
-        Apply_A6_b64<Last, None>(self, states);
+        Apply_A6_b64<Last, None>(self);
         if (i++ > 8)
             break;
     }

@@ -1,7 +1,7 @@
 // CMagmaKraidPistonPlatformComponent's unit (tools/tu_map.py 1404): sets up the piston's state machine at +0x40,
 // registering its four states once by id and binding their callbacks to the component, then asks for state 1
 // and enters it unless the machine is locked. Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 void fn_71009198e8();
@@ -43,9 +43,7 @@ struct UnkPistonMachine_l918370 {
     void* owner;
     UnkPistonState_l918370* current;
     UnkPistonState_l918370* previous;
-    u32 count;
-    u32 states[0x20];  // UnkPistonState_l918370* entries, 4-byte aligned
-    UnkPistonState_l918370** States() { return reinterpret_cast<UnkPistonState_l918370**>(states); }
+    base::UnkCountedArray<UnkPistonState_l918370*, 16> states;
     u32 requested;  // 0xa4
     bool locked;    // 0xa8
     u8 pad_0xa9[0xb0 - 0xa9];
@@ -61,18 +59,17 @@ struct UnkPistonMachine_l918370 {
 
     // Registers `state` unless one with its id is registered already.
     void Add(UnkPistonState_l918370* state) {
-        UnkPistonState_l918370** begin = States();
-        UnkPistonState_l918370** end = begin + count;
-        for (UnkPistonState_l918370** p = begin; p != end; ++p)
+        UnkPistonState_l918370** end = states.end();
+        for (UnkPistonState_l918370** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     UnkPistonState_l918370* Find(u32 id) {
-        return FindStateById(States(), count, id);
+        return base::FindState(states, id);
     }
 
     // Leaves the current state for the one with `id`, unless it is current already.

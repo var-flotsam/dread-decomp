@@ -66,13 +66,13 @@ static inline void SendParams_la870ec(UnkMoveTarget_la870ec* movement, UnkAccess
     UnkSmMachine_A5_b73* machine = &movement->machine;
     if (id <= 14) {
         UnkSmState_A5_b73* found;
-        if (FindState_A5_b73(machine, id, found))
+        if (FindState_A5_b73<true>(machine, id, found))
             static_cast<UnkSmMoveState_la870ec*>(found)->vf_0x30(params);
     }
     u32* pending = &machine->pending;
     *pending = id;
     if (!machine->busy && *pending <= 14)
-        SwitchState_A5_b73<15>(machine, *pending, machine->current);
+        SwitchState_A5_b73<15, true>(machine, *pending, machine->current);
 }
 
 struct UnkMapOwner_la870ec {

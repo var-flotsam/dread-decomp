@@ -5,7 +5,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/CGrappleBeamComponent.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 using base::reflection::UnkTunable;
@@ -19,8 +19,6 @@ struct UnkGrappleSmState_ovb0047 {
     u32 id;
 };
 
-typedef UnkGrappleSmState_ovb0047* __attribute__((aligned(4))) UnkGrappleSmStatePtr_ovb0047;
-
 struct UnkGrappleSm_ovb0047 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -32,8 +30,7 @@ struct UnkGrappleSm_ovb0047 {
     u64 field_0x8;
     UnkGrappleSmState_ovb0047* current;
     UnkGrappleSmState_ovb0047* previous;
-    u32 count;
-    UnkGrappleSmStatePtr_ovb0047 states[16];
+    base::UnkCountedArray<UnkGrappleSmState_ovb0047*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -64,7 +61,7 @@ struct UnkGrappleSmOwner_ovb0047 {
 static_assert(__builtin_offsetof(UnkGrappleSmOwner_ovb0047, field_0x714) == 0x714, "layout");
 
 static inline bool FindState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, UnkGrappleSmState_ovb0047*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

@@ -2,7 +2,7 @@
 // in one after another (0.8 s each) and, once all have faded in (or it was skipped), moves to state 8.
 // Names and layouts are placeholders.
 #include "game/UnkGuiDisplayObject.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2545.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
@@ -25,9 +25,6 @@ struct UnkFlowState_ldd7598 {
     s32 id;
 };
 
-// The states are only 4-aligned after the count.
-typedef UnkFlowState_ldd7598* __attribute__((aligned(4))) UnkFlowStatePtr_ldd7598;
-
 struct UnkFlowMachine_ldd7598 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -39,14 +36,13 @@ struct UnkFlowMachine_ldd7598 {
     u64 field_0x8;
     UnkFlowState_ldd7598* current;
     UnkFlowState_ldd7598* previous;
-    u32 count;
-    UnkFlowStatePtr_ldd7598 states[16];
+    base::UnkCountedArray<UnkFlowState_ldd7598*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 9;
 
-    UnkFlowState_ldd7598* FindState(s32 id) { return FindStateById(states, count, id); }
+    UnkFlowState_ldd7598* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;

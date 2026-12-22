@@ -15,7 +15,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/CSamusGunComponent.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
@@ -44,8 +44,6 @@ struct UnkSmState_A1_b64 {
     u32 id;
 };
 
-typedef UnkSmState_A1_b64* __attribute__((aligned(4))) UnkSmStatePtr_A1_b64;
-
 struct UnkSmMachine_A1_b64 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -57,8 +55,7 @@ struct UnkSmMachine_A1_b64 {
     u64 field_0x8;
     UnkSmState_A1_b64* current;
     UnkSmState_A1_b64* previous;
-    u32 count;
-    UnkSmStatePtr_A1_b64 states[16];
+    base::UnkCountedArray<UnkSmState_A1_b64*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -77,9 +74,9 @@ struct UnkSmStatesAt_A1_b64 {
 
 static inline bool FindState_A1_b64(UnkSmMachine_A1_b64* self, UnkSmStatesAt_A1_b64 states,
                                     u32 id, UnkSmState_A1_b64*& out) {
-    UnkSmStatePtr_A1_b64* p = states.offset
-        ? reinterpret_cast<UnkSmStatePtr_A1_b64*>(states.owner + states.offset) : self->states;
-    out = FindStateById(p, self->count, id);
+    u8* storage = states.offset ? reinterpret_cast<u8*>(states.owner + states.offset) : self->states.storage;
+    UnkSmState_A1_b64** slot;
+    out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
 

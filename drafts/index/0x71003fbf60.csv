@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71003fbf60,328,drafts/game/CCentralUnitCannonAIComponent/CCentralUnitCannonAIComponent_Start_l3fbf60.cpp,operations,52.4,39,anyu1220,original keeps self in x20 and the machine pointer (self+0x14978) in x19; with the state table reached from se

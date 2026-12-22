@@ -11,7 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkSmMachine_b60.h"
 #include "game/UnkSmState_b60.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
@@ -95,7 +95,7 @@ static_assert(__builtin_offsetof(UnkPlatform_l88b368, machine) == 0x260, "layout
 // Switches the machine to state `id` and clears the pending id.
 static inline void SwitchState_l88b368(UnkSmMachine_b60* self, u32 id, UnkSmState_b60* current) {
     if (!current || current->id != id) {
-        UnkSmState_b60* found = FindStateById(self->states, self->count, id);
+        UnkSmState_b60* found = base::FindState(self->states, id);
         if (found) {
             if (current) {
                 current->vf_0x18(id);

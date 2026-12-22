@@ -1,6 +1,6 @@
 // CEmmyGrabSamusAttack's unit: the attack's message handler. On message 0xf4061ff25a2163d6 of kind 1 it
 // moves the grab's state machine on from the state it is in. Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkGrabState_l50aae4 {
@@ -11,9 +11,6 @@ struct UnkGrabState_l50aae4 {
     u64 field_0x8;
     s32 id;
 };
-
-// The states are only 4-aligned after the count.
-typedef UnkGrabState_l50aae4* __attribute__((aligned(4))) UnkGrabStatePtr_l50aae4;
 
 // The grab's state machine.
 struct UnkGrabStateMachine_l50aae4 {
@@ -29,15 +26,12 @@ struct UnkGrabStateMachine_l50aae4 {
     u64 field_0x8;
     UnkGrabState_l50aae4* current;
     UnkGrabState_l50aae4* previous;
-    u32 count;
-    u8 storage[16 * sizeof(UnkGrabStatePtr_l50aae4)];
+    base::UnkCountedArray<UnkGrabState_l50aae4*, 16> states;
     s32 pending;
     bool field_0xa8;
 
-    UnkGrabStatePtr_l50aae4* items() { return reinterpret_cast<UnkGrabStatePtr_l50aae4*>(storage); }
-
     UnkGrabState_l50aae4* Find(s32 id) {
-        return FindStateById(items(), count, id);
+        return base::FindState(states, id);
     }
 
     void Request(s32 id) {

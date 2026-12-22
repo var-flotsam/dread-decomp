@@ -10,7 +10,7 @@
 #include "game/UnkDoorStateMachine_l8d0250.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkStruct_7172731438.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2553.h"
@@ -110,7 +110,7 @@ void fn_71008d9f54(UnkDoorLife_l8d9b5c* self);
 bool fn_71008da2e4(UnkDoorLife_l8d9b5c* self, UnkPlayerPos_l8d9b5c* player);
 
 static inline UnkDoorState_l8d0250* FindState(UnkDoorStateMachine_l8d0250* self, s32 id) {
-    return FindStateById(self->states, self->count, id);
+    return base::FindState(self->states, id);
 }
 
 static inline void RequestState(UnkDoorStateMachine_l8d0250* self, s32 id) {
