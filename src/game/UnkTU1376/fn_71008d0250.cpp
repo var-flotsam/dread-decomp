@@ -9,7 +9,6 @@
 #include "game/UnkDoorShieldIds.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiRoot.h"
-#include "game/UnkStateMachineFind.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU1730.h"
@@ -28,8 +27,6 @@ struct UnkDoorIdHolder_l8d0250 {
     u8 pad_0x0[0x30];
     u64 hash;
 };
-
-// The states are only 4-aligned after the count.
 
 struct UnkDoorOwner_l8d0250 {
     u8 pad_0x0[0x1b4];
@@ -77,7 +74,7 @@ static_assert(__builtin_offsetof(UnkDoorLife_l8d0250, config) == 0x9f8, "layout"
 static_assert(__builtin_offsetof(UnkDoorLife_l8d0250, keys) == 0xaf8, "layout");
 
 static inline UnkDoorState_l8d0250* FindState(UnkDoorStateMachine_l8d0250* self, s32 id) {
-    return FindStateById(self->states, self->count, id);
+    return base::FindState(self->states, id);
 }
 
 static inline void RequestState(UnkDoorStateMachine_l8d0250* self, s32 id) {

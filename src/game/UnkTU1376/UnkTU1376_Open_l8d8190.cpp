@@ -13,7 +13,6 @@
 #include "game/UnkDoorShieldIds.h"
 #include "game/UnkDoorStateMachine_l8d0250.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkStateMachineFind.h"
 #include "game/UnkStruct_7172731438.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU1730.h"
@@ -30,8 +29,6 @@ extern const u64 g_unk_710164b0b8;
 extern const u64 g_unk_710164b0c0;
 extern const u64 g_unk_710164b0c8;
 extern const u64 g_unk_710164b0d0;
-
-// The states are only 4-aligned after the count.
 
 struct UnkDoorOwner_l8d8190 {
     u8 pad_0x0[0x1a8];
@@ -121,7 +118,7 @@ struct UnkPickList_ovb0094;
 void fn_71008d6d38(UnkDoorLife_l8d8190* self);
 
 static inline UnkDoorState_l8d0250* FindState(UnkDoorStateMachine_l8d0250* self, s32 id) {
-    return FindStateById(self->states, self->count, id);
+    return base::FindState(self->states, id);
 }
 
 static inline void RequestState(UnkDoorStateMachine_l8d0250* self, s32 id) {

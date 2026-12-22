@@ -3,7 +3,7 @@
 // src/game/UnkStateMachineSet_b61.cpp). Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -97,8 +97,6 @@ struct UnkSmState_ovb0130 {
     u32 id;
 };
 
-typedef UnkSmState_ovb0130* __attribute__((aligned(4))) UnkSmStatePtr_ovb0130;
-
 struct UnkSmMachine_ovb0130 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -110,8 +108,7 @@ struct UnkSmMachine_ovb0130 {
     u64 field_0x8;
     UnkSmState_ovb0130* current;
     UnkSmState_ovb0130* previous;
-    u32 count;
-    UnkSmStatePtr_ovb0130 states[16];
+    base::UnkCountedArray<UnkSmState_ovb0130*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -123,7 +120,7 @@ struct UnkSmOwner_ovb0130 {
 };
 
 static inline bool FindState_ovb0130(UnkSmMachine_ovb0130* self, u32 id, UnkSmState_ovb0130*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

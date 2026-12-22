@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include "base/CountedRef.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2553.h"
@@ -24,7 +24,6 @@ struct UnkUnitState_l774d84 {
     u64 field_0x8;
     s32 id;
 };
-typedef UnkUnitState_l774d84* __attribute__((aligned(4))) UnkUnitStatePtr_l774d84;
 
 struct UnkUnitMachine_l774d84 {
     virtual void vf_0x0();
@@ -36,8 +35,7 @@ struct UnkUnitMachine_l774d84 {
     u64 field_0x8;
     UnkUnitState_l774d84* current;
     UnkUnitState_l774d84* previous;
-    u32 count;
-    UnkUnitStatePtr_l774d84 states[16];
+    base::UnkCountedArray<UnkUnitState_l774d84*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -89,7 +87,7 @@ static inline void RequestState_l774d84(UnkUnitMachine_l774d84* self, s32 id) {
         return;
     UnkUnitState_l774d84* current = self->current;
     if (!current || current->id != id) {
-        if (UnkUnitState_l774d84* next = FindStateById(self->states, self->count, id)) {
+        if (UnkUnitState_l774d84* next = base::FindState(self->states, id)) {
             if (current) {
                 current->vf_0x18(id);
                 self->vf_0x28(self->current, next);

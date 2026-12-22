@@ -2,7 +2,7 @@
 // slot at +0x530; when that handle's target is `entity` and its door lock is in state 2, listens to the
 // lock's list and asks the state machine at +0x30 for state 4 (none is 8). Names and layouts are placeholders.
 #include "base/CountedRef.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -18,7 +18,6 @@ struct UnkUnitState_l774318 {
     u64 field_0x8;
     s32 id;
 };
-typedef UnkUnitState_l774318* __attribute__((aligned(4))) UnkUnitStatePtr_l774318;
 
 struct UnkUnitMachine_l774318 {
     virtual void vf_0x0();
@@ -30,8 +29,7 @@ struct UnkUnitMachine_l774318 {
     u64 field_0x8;
     UnkUnitState_l774318* current;
     UnkUnitState_l774318* previous;
-    u32 count;
-    UnkUnitStatePtr_l774318 states[16];
+    base::UnkCountedArray<UnkUnitState_l774318*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -79,7 +77,7 @@ static inline void RequestState_l774318(UnkUnitMachine_l774318* self, s32 id) {
         return;
     UnkUnitState_l774318* current = self->current;
     if (!current || current->id != id) {
-        if (UnkUnitState_l774318* next = FindStateById(self->states, self->count, id)) {
+        if (UnkUnitState_l774318* next = base::FindState(self->states, id)) {
             if (current) {
                 current->vf_0x18(id);
                 self->vf_0x28(self->current, next);

@@ -127,13 +127,13 @@ static inline void SendParams_la69c70(UnkMoveTarget_la69c70* movement, UnkAccess
     UnkSmMachine_A5_b73* machine = &movement->machine;
     if (id <= 14) {
         UnkSmState_A5_b73* found;
-        if (FindState_A5_b73(machine, id, found))
+        if (FindState_A5_b73<true>(machine, id, found))
             static_cast<UnkSmMoveState_la69c70*>(found)->vf_0x30(params);
     }
     u32* pending = &machine->pending;
     *pending = id;
     if (!machine->busy && *pending <= 14)
-        SwitchState_A5_b73<15>(machine, *pending, machine->current);
+        SwitchState_A5_b73<15, true>(machine, *pending, machine->current);
 }
 
 struct UnkCommanderOwner_la69c70 {
@@ -255,7 +255,7 @@ void fn_7100a69c70(UnkCommanderUsable_la69c70* self, f32 dt) {
     fn_71007a93cc(reinterpret_cast<UnkCutsceneComponent_b43a2*>(cutscene), true);
     fn_7100eed85c(SubAreaManager_la69c70(), g_unk_717274eab0, true, true);
     SubAreaManager_la69c70()->field_0xae0 = true;
-    RequestState_A5_b73<15, 5>(&self->machine2, 1);
+    RequestState_A5_b73<15, 5, true>(&self->machine2, 1);
     RequestState_A5_b73<15, 8>(&self->machine, 1);
     self->vtable->vf_0x3c0(self);
     fn_7100fb927c(reinterpret_cast<UnkDialogState_ovb0215*>(DialogManager_la69c70()));

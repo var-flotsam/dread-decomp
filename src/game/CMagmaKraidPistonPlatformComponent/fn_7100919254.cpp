@@ -5,7 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -40,9 +40,7 @@ struct UnkPistonMachine_l919254 {
     void* owner;
     UnkPistonState_l919254* current;
     UnkPistonState_l919254* previous;
-    u32 count;
-    u32 states[0x20];  // UnkPistonState_l919254* entries, 4-byte aligned
-    UnkPistonState_l919254** States() { return reinterpret_cast<UnkPistonState_l919254**>(states); }
+    base::UnkCountedArray<UnkPistonState_l919254*, 16> states;
     u32 requested;  // 0xa4
     bool locked;    // 0xa8
     u8 pad_0xa9[0xb0 - 0xa9];
@@ -57,7 +55,7 @@ struct UnkPistonMachine_l919254 {
     }
 
     UnkPistonState_l919254* Find(u32 id) {
-        return FindStateById(States(), count, id);
+        return base::FindState(states, id);
     }
 
     // Leaves the current state for the one with `id`, unless it is current already.

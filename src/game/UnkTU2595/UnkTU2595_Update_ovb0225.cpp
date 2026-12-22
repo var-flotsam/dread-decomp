@@ -11,7 +11,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkMusicMode.h"
 #include "game/UnkSingleton2595_b0225.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2595.h"
 #include "game/UnkTU2656.h"
@@ -46,8 +46,6 @@ struct UnkSmState_b0225 {
     u32 id;
 };
 
-typedef UnkSmState_b0225* __attribute__((aligned(4))) UnkSmStatePtr_b0225;
-
 struct UnkSmMachine_b0225 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -59,8 +57,7 @@ struct UnkSmMachine_b0225 {
     u64 field_0x8;
     UnkSmState_b0225* current;
     UnkSmState_b0225* previous;
-    u32 count;
-    UnkSmStatePtr_b0225 states[16];
+    base::UnkCountedArray<UnkSmState_b0225*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -74,7 +71,7 @@ struct UnkSmOwner_b0225 {
 static_assert(__builtin_offsetof(UnkSmOwner_b0225, timer) == 0x258, "owner layout");
 
 static inline bool FindState_b0225(UnkSmMachine_b0225* self, u32 id, UnkSmState_b0225*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

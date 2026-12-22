@@ -1,6 +1,6 @@
 // Unit 1176 (near CCentralUnitComponent): when the event's key is the unit's (+0x538) and the unit's state
 // machine (+0x30) is in state 3, asks it for state 2 (none is 8). Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkCentralUnit;
@@ -13,7 +13,6 @@ struct UnkUnitState_l773284 {
     u64 field_0x8;
     s32 id;
 };
-typedef UnkUnitState_l773284* __attribute__((aligned(4))) UnkUnitStatePtr_l773284;
 
 struct UnkUnitMachine_l773284 {
     virtual void vf_0x0();
@@ -25,8 +24,7 @@ struct UnkUnitMachine_l773284 {
     u64 field_0x8;
     UnkUnitState_l773284* current;
     UnkUnitState_l773284* previous;
-    u32 count;
-    UnkUnitStatePtr_l773284 states[16];
+    base::UnkCountedArray<UnkUnitState_l773284*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -43,7 +41,7 @@ static_assert(__builtin_offsetof(UnkUnit_l773284, key) == 0x538, "layout");
 // Switches from `current` to state `id` and clears the pending id.
 static inline void SwitchState_l773284(UnkUnitMachine_l773284* self, s32 id, UnkUnitState_l773284* current) {
     if (!current || current->id != id) {
-        if (UnkUnitState_l773284* next = FindStateById(self->states, self->count, id)) {
+        if (UnkUnitState_l773284* next = base::FindState(self->states, id)) {
             if (current) {
                 current->vf_0x18(id);
                 self->vf_0x28(self->current, next);

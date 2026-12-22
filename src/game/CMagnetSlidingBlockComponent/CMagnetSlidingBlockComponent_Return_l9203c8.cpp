@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSlidingBlockRailComponent.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU437.h"
@@ -19,7 +19,6 @@ struct UnkReturnState_l9203c8 {
     u64 field_0x8;
     s32 id;
 };
-typedef UnkReturnState_l9203c8* __attribute__((aligned(4))) UnkReturnStatePtr_l9203c8;
 
 struct UnkReturnMachine_l9203c8 {
     virtual void vf_0x0();
@@ -31,8 +30,7 @@ struct UnkReturnMachine_l9203c8 {
     u64 field_0x8;
     UnkReturnState_l9203c8* current;
     UnkReturnState_l9203c8* previous;
-    u32 count;
-    UnkReturnStatePtr_l9203c8 states[16];
+    base::UnkCountedArray<UnkReturnState_l9203c8*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -112,7 +110,7 @@ static inline void RequestState(UnkReturnMachine_l9203c8* self, s32 id) {
         return;
     UnkReturnState_l9203c8* current = self->current;
     if (!current || current->id != id) {
-        if (UnkReturnState_l9203c8* next = FindStateById(self->states, self->count, id)) {
+        if (UnkReturnState_l9203c8* next = base::FindState(self->states, id)) {
             if (current) {
                 current->vf_0x18(id);
                 self->vf_0x28(self->current, next);

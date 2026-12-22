@@ -1,6 +1,6 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376): unless the door's state machine is already in
 // state 1, requests state 1 from it, then starts a blend to 1.0 when enabled. Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU1376.h"
 #include "types.h"
 
@@ -13,9 +13,6 @@ struct UnkDoorState_l8d0ef4 {
     s32 id;
 };
 
-// The states are only 4-aligned after the count.
-typedef UnkDoorState_l8d0ef4* __attribute__((aligned(4))) UnkDoorStatePtr_l8d0ef4;
-
 struct UnkDoorStateMachine_l8d0ef4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -27,8 +24,7 @@ struct UnkDoorStateMachine_l8d0ef4 {
     u64 field_0x8;
     UnkDoorState_l8d0ef4* current;
     UnkDoorState_l8d0ef4* previous;
-    u32 count;
-    UnkDoorStatePtr_l8d0ef4 states[16];
+    base::UnkCountedArray<UnkDoorState_l8d0ef4*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -45,7 +41,7 @@ static_assert(__builtin_offsetof(UnkDoorStateMachine_l8d0ef4, pending) == 0xa4, 
 static_assert(__builtin_offsetof(UnkDoorLife_l8d0ef4, field_0x638) == 0x638, "layout");
 
 static inline UnkDoorState_l8d0ef4* FindState(UnkDoorStateMachine_l8d0ef4* self, s32 id) {
-    return FindStateById(self->states, self->count, id);
+    return base::FindState(self->states, id);
 }
 
 static inline void RequestState(UnkDoorStateMachine_l8d0ef4* self, s32 id) {

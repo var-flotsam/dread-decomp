@@ -2,8 +2,9 @@
 
 // The search every copy of the engine's state machine makes for a state by id: the states sit in a fixed array
 // of pointers after a u32 count, and the original walks them with a byte count it tests after the shift,
-// stepping the pointer before the count. Matched by fn_71008d0ef4, fn_7100a09cd4 and the other users of this
-// header. Names are placeholders.
+// stepping the pointer before the count. Only files under drafts/ still use this one: a source keeps its states
+// in a base::UnkCountedArray and calls base::FindState (base/UnkCountedArray.h), which needs no barrier.
+// Names are placeholders.
 #include "types.h"
 
 template <class StatePtr, class Id>

@@ -2,7 +2,7 @@
 // panel's widgets in over half a second and then (or when skipped) moves to state 8.
 // Names and layouts are placeholders.
 #include "game/UnkGuiDisplayObject.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU223.h"
 #include "game/UnkTU2545.h"
 #include "game/UnkTU2747.h"
@@ -30,9 +30,6 @@ struct UnkFlowState_ldd82a8 {
     s32 id;
 };
 
-// The states are only 4-aligned after the count.
-typedef UnkFlowState_ldd82a8* __attribute__((aligned(4))) UnkFlowStatePtr_ldd82a8;
-
 struct UnkFlowMachine_ldd82a8 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -44,14 +41,13 @@ struct UnkFlowMachine_ldd82a8 {
     u64 field_0x8;
     UnkFlowState_ldd82a8* current;
     UnkFlowState_ldd82a8* previous;
-    u32 count;
-    UnkFlowStatePtr_ldd82a8 states[16];
+    base::UnkCountedArray<UnkFlowState_ldd82a8*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 9;
 
-    UnkFlowState_ldd82a8* FindState(s32 id) { return FindStateById(states, count, id); }
+    UnkFlowState_ldd82a8* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;

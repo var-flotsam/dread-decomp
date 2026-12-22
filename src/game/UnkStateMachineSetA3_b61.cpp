@@ -17,7 +17,6 @@
 #include "game/UnkSmMachine_b61.h"
 #include "game/UnkSmOwner_b61.h"
 #include "game/UnkSmState_b61.h"
-#include "game/UnkStateMachineFind.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
@@ -29,22 +28,26 @@
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
 
-template <bool Launder>
-static inline bool FindState_b61(UnkSmMachine_b61* self, UnkSmStatePtr_b61* states, u32 id, UnkSmState_b61*& out) {
-    UnkSmStatePtr_b61* p = states ? states : self->states;
-    if (Launder)
-        asm("" : "+r"(p));
-    out = FindStateById(p, self->count, id);
+// Far: the machine sits far into its owner (+0x14ca8), and the original reaches the states from the owner.
+template <bool Far>
+static inline bool FindState_b61(UnkSmMachine_b61* self, u32 id, UnkSmState_b61*& out) {
+    u8* storage = self->states.storage;
+    if (Far) {
+        // Keeps the states' address from being derived from the machine's.
+        asm("" : "+r"(storage));
+    }
+    UnkSmState_b61** slot;
+    out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
 
-template <u32 None, bool Launder = false>
-static inline void SwitchState_b61(UnkSmMachine_b61* self, UnkSmStatePtr_b61* states, u32 id, UnkSmState_b61* current) {
+template <u32 None, bool Far>
+static inline void SwitchState_b61(UnkSmMachine_b61* self, u32 id, UnkSmState_b61* current) {
     if (!current || current->id != id) {
         UnkSmState_b61* found;
         UnkSmState_b61* next;
         u32 enter;
-        if (FindState_b61<Launder>(self, states, id, found)) {
+        if (FindState_b61<Far>(self, id, found)) {
             next = found;
             enter = true;
         } else {
@@ -71,20 +74,15 @@ done:
     self->pending = None;
 }
 
-template <u32 Last, u32 None, bool Launder = false>
-static inline void RequestStateAt_b61(UnkSmMachine_b61* self, UnkSmStatePtr_b61* states, u32 id) {
+template <u32 Last, u32 None, bool Far = false>
+static inline void RequestState_b61(UnkSmMachine_b61* self, u32 id) {
     u32* pending = &self->pending;
     *pending = id;
     if (id > Last)
         return;
     if (self->busy)
         return;
-    SwitchState_b61<None, Launder>(self, states, id, self->current);
-}
-
-template <u32 Last, u32 None>
-static inline void RequestState_b61(UnkSmMachine_b61* self, u32 id) {
-    RequestStateAt_b61<Last, None>(self, nullptr, id);
+    SwitchState_b61<None, Far>(self, id, self->current);
 }
 
 // ---- CEmmyGrabSamusAttack (tools/tu_map.py) ----
@@ -252,7 +250,7 @@ void fn_710050ce60(UnkGrabFx_b61* self, f32 dt) {
 }
 
 void fn_71005c0314(UnkSmOwner_b61<0x14ca8>* self) {
-    RequestStateAt_b61<6, 7>(&self->machine, self->machine.states, 5);
+    RequestState_b61<6, 7, true>(&self->machine, 5);
 }
 
 struct UnkHydrogigaParams_b61 {
@@ -304,7 +302,7 @@ void fn_71005c2380(UnkHydrogigaParts_b61* self) {
     else
         level = *reinterpret_cast<f32*>(a + 0x178);
     if (level <= 0.2f)
-        RequestStateAt_b61<6, 7, true>(&self->machine, self->machine.states, 4);
+        RequestState_b61<6, 7, true>(&self->machine, 4);
 }
 
 // Once the timer reaches its tunable (+0x558), or the value at +0x149d0 reaches +0x56c, clears that value
@@ -315,12 +313,12 @@ void fn_71005c29e8(UnkHydrogigaSm_b61* self, f32 dt) {
     UnkHydrogigaParams_b61* params = state->params;
     if (state->timer >= params->field_0x558 || state->field_0x30 >= params->field_0x56c) {
         state->field_0x30 = 0.0f;
-        RequestStateAt_b61<6, 7, true>(&self->machine, self->machine.states, 6);
+        RequestState_b61<6, 7, true>(&self->machine, 6);
     }
 }
 
 #define UNK_HYDROGIGA_REQUEST_B61(owner, id)                                                                  \
-    RequestStateAt_b61<6, 7, true>(&(owner)->machine, (owner)->machine.states, id)
+    RequestState_b61<6, 7, true>(&(owner)->machine, id)
 
 // ---- CHydrogigaTongueSwirlAttack (tools/tu_map.py) ----
 // After the base call, unless the owner's CHydrogigaAIComponent (+0x240) is in state 5, resets it
