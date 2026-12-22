@@ -38,7 +38,7 @@ struct UnkGuiColored_lb02ff8 {
 
 struct UnkMainMenu_lb02ff8 {
     u8 pad_0x0[0x4f0];
-    UnkGuiDisplayObject* root;  // 0x4f0
+    UnkGuiDisplayObjectContainer* root;  // 0x4f0
 };
 
 struct UnkDifficultyButton_lb02ff8 {
@@ -79,7 +79,7 @@ void fn_7100b02ff8(UnkDifficultyButton_lb02ff8* self) {
     ReflectedObject* object = fn_7100e033a8(g_unk_7101d47310);
     auto* menu = reinterpret_cast<UnkMainMenu_lb02ff8*>(
         fn_710009d50c(object->refl_GetDynamicClass(), fn_7100b34230()) ? object : nullptr);
-    UnkGuiDisplayObject* root = menu->root;
+    UnkGuiDisplayObjectContainer* root = menu->root;
     if (!root)
         return;
     UnkGuiDisplayObject* popup = As<fn_71011d7b84>(FindByPath(root, CRntString("Content.PopUpComposition")));

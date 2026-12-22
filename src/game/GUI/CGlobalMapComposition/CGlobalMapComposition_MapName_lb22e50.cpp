@@ -198,7 +198,7 @@ struct UnkGlobalMapView_b28144 {
     s32 transport_state;  // 0x594
     f32 transport_timer;  // 0x598
     u8 pad_0x59c[0x5e0 - 0x59c];
-    UnkGuiDisplayObject* root;     // 0x5e0
+    UnkGuiDisplayObjectContainer* root;  // 0x5e0
     UnkMapWidget_lb28144* current;         // 0x5e8
     u8 pad_0x5f0[0x8];
     UnkGuiDisplayObject* frame;    // 0x5f8
@@ -217,15 +217,17 @@ static_assert(__builtin_offsetof(UnkGlobalMapView_b28144, selected_area) == 0x6f
 static_assert(__builtin_offsetof(UnkGlobalMapView_b28144, listener_b) == 0x758, "layout");
 
 // `object` if it is a display-object container, else null.
-static inline UnkGuiDisplayObject* TransportContainer(UnkGuiDisplayObject* object) {
+static inline UnkGuiDisplayObjectContainer* TransportContainer(UnkGuiDisplayObject* object) {
     if (!object)
         return nullptr;
-    return fn_710009d50c(object->GetClass(), fn_71011d7b84()) ? object : nullptr;
+    return fn_710009d50c(object->GetClass(), fn_71011d7b84()) ? static_cast<UnkGuiDisplayObjectContainer*>(object)
+                                                              : nullptr;
 }
 
 void fn_7100b28144(UnkGlobalMapView_b28144* self) {
-    UnkGuiDisplayObject* area = TransportContainer(fn_71011d98ec(self->root, self->selected_area.data->Key()));
-    UnkGuiDisplayObject* map =
+    UnkGuiDisplayObjectContainer* area =
+        TransportContainer(fn_71011d98ec(self->root, self->selected_area.data->Key()));
+    UnkGuiDisplayObjectContainer* map =
         TransportContainer(fn_71011d98ec(self->root, CGlobalMapComposition_GetMapNameIdForId(self->hovered).data->Key()));
     if (!area || !map)
         return;

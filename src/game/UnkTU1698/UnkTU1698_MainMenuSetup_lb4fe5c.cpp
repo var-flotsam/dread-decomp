@@ -21,19 +21,11 @@ using base::reflection::ReflectedObject;
 
 struct UnkMainMenuScreen_lb4fe5c {
     u8 pad_0x0[8];
-    UnkGuiDisplayObject* composition;  // 0x8
+    UnkGuiDisplayObjectContainer* composition;  // 0x8
     u8 pad_0x10[0x20];
     UnkGuiDisplayObject* header_bg;     // 0x30
     UnkGuiDisplayObject* header_icon;   // 0x38
     UnkGuiDisplayObject* header_label;  // 0x40
-
-    // Hidden, unfocused, and given its two values.
-    void ResetComposition() {
-        fn_71011cdce8(composition, false);
-        fn_71011cf2a4(composition, false);
-        fn_71011cf364(composition, 1);
-        fn_71011cde44(composition, 2);
-    }
 };
 
 // The id of a child's name: the CRC64 of the literal.
@@ -44,8 +36,11 @@ static inline u64 ChildId(const char (&name)[N]) {
 
 bool fn_7100b4fe5c(UnkMainMenuScreen_lb4fe5c* self) {
     self->composition = fn_71011b69d8(g_unk_717271e8f8, CRntString("MainMenuComposition")).Get();
-    if (self->composition) {
-        self->ResetComposition();
+    if (UnkGuiDisplayObject* composition = self->composition) {
+        fn_71011cdce8(composition, false);
+        fn_71011cf2a4(self->composition, false);
+        fn_71011cf364(self->composition, 1);
+        fn_71011cde44(self->composition, 2);
         self->header_bg = fn_71011d98ec(self->composition, ChildId("Header-R-Bg"));
         self->header_icon = fn_71011d98ec(self->composition, ChildId("Header-R-Icon"));
         self->header_label = fn_71011d98ec(self->composition, ChildId("Header-R-Label"));

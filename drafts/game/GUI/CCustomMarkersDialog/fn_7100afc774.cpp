@@ -115,7 +115,7 @@ static_assert(__builtin_offsetof(UnkWidget_lafc774, name) == 0x130, "button plac
 static_assert(__builtin_offsetof(UnkWidget_lafc774, children) == 0x1d0, "button placeholder layout");
 static_assert(__builtin_offsetof(UnkWidget_lafc774, on_press_object) == 0x290, "button placeholder layout");
 
-struct UnkCustomMarkersDialog_lafc774 : UnkGuiDisplayObject {
+struct UnkCustomMarkersDialog_lafc774 : UnkGuiDisplayObjectContainer {
     u8 pad_0x198[0x230 - 0x198];
     WeakHandle* marker_count;  // 0x230 "MarkerCount"
     WeakHandle* accept;        // 0x238 "Accept"
@@ -134,7 +134,7 @@ inline WeakHandle* WeakHandleOf(T* object) {
     return GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
 }
 
-inline UnkGuiDisplayObject* FindChild(UnkGuiDisplayObject* container, const CStrId& id) {
+inline UnkGuiDisplayObject* FindChild(UnkGuiDisplayObjectContainer* container, const CStrId& id) {
     return fn_71011d98ec(container, id.data->Key());
 }
 
@@ -148,7 +148,7 @@ struct UnkMarkerTint_lafc774 {
 // Tints the button's sprite with a marker colour.
 inline void TintSprite(UnkWidget_lafc774* button, const CVector3D& rgb) {
     UnkMarkerTint_lafc774 color(rgb, 1.0f);
-    UnkGuiDisplayObject* sprite = FindChild(reinterpret_cast<UnkGuiDisplayObject*>(button), g_unk_717275d458);
+    UnkGuiDisplayObject* sprite = FindChild(reinterpret_cast<UnkGuiDisplayObjectContainer*>(button), g_unk_717275d458);
     if (sprite && fn_710009d50c(sprite->GetClass(), fn_71011f6890()))
         unk_gui::fn_71011cfc24(sprite, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
 }

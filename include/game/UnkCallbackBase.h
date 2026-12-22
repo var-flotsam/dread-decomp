@@ -17,7 +17,7 @@ struct UnkRefCounted {
     };
 };
 
-struct UnkCallbackBase {
+struct UnkCallbackBase {  // vtable g_unk_7101a20998
     virtual void vf0();
     OwnedErasedValueVector callbacks;
     u32 field_0x30;
