@@ -424,7 +424,9 @@ void fn_7100ea5f30(UnkMinimapOwner_p* self) {
 struct UnkMinimapOwner;
 void fn_7100ea39a4(UnkMinimapOwner* self, CBlackboard* blackboard, CBlackboard::CSection* section);
 void fn_7100ea3f7c(UnkMinimapOwner* self);
-void fn_7100ea40b4(UnkMinimapOwner* self, CBlackboard* blackboard, CBlackboard::CSection* section);
+struct UnkMinimapView_ea40b4;
+struct UnkProperties_ea40b4;
+void fn_7100ea40b4(UnkMinimapView_ea40b4* self, void* unused, UnkProperties_ea40b4* properties);
 void fn_7100ea4504(UnkMinimapOwner* self);
 void fn_7100ea4740(UnkMinimapOwner* self, CBlackboard* blackboard, CBlackboard::CSection* section);
 void fn_7100ea4ee0(UnkMinimapOwner* self);
@@ -464,7 +466,8 @@ void fn_7100e931b0(UnkMinimapOwner_u* self) {
     UnkMinimapOwner* owner = reinterpret_cast<UnkMinimapOwner*>(self);
     fn_7100ea39a4(owner, blackboard, section);
     fn_7100ea3f7c(owner);
-    fn_7100ea40b4(owner, blackboard, section);
+    fn_7100ea40b4(reinterpret_cast<UnkMinimapView_ea40b4*>(owner), blackboard,
+                  reinterpret_cast<UnkProperties_ea40b4*>(section));
     fn_7100ea4504(owner);
     fn_7100ea4740(owner, blackboard, section);
     fn_7100ea4ee0(owner);
