@@ -35,7 +35,7 @@ struct UnkHandleRef_lc77fec {
 using UnkHandleVector_lc77fec = base::global::CRntVector<UnkHandleRef_lc77fec>;
 
 // Grows the array to hold at least `capacity` handles.
-void fn_7100864cec(UnkHandleVector_lc77fec* self, u32 capacity);
+void fn_7100864cec(base::global::CRntVector<WeakHandle*>* self, u32 capacity);
 
 struct UnkHandlerList_lc77fec {
     u8 unk_0x0[0x10];
@@ -53,7 +53,7 @@ static inline void Append(UnkHandleVector_lc77fec* v, const UnkHandleRef_lc77fec
     if ((s32)n >= (s32)new_capacity)
         for (;;) {
         }
-    fn_7100864cec(v, new_capacity);
+    fn_7100864cec(reinterpret_cast<base::global::CRntVector<WeakHandle*>*>(v), new_capacity);
     new (&v->data[v->count]) UnkHandleRef_lc77fec(ref);
     ++v->count;
 }

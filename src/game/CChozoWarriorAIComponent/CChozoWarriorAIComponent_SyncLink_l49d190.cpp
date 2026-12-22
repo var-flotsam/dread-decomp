@@ -66,7 +66,7 @@ struct UnkWarriorLinkHandle_l49d190 : base::RefCounted {
     void* Get() const { return object.load(std::memory_order_relaxed); }
 };
 
-struct UnkWarriorAI_A2_b70 {
+struct UnkWarriorLinkOwner_l49d190 {
     u8 pad_0x0[0x30];
     UnkWarriorOwner_l49d190* owner;  // 0x30
     u8 pad_0x38[0x149cc - 0x38];
@@ -78,7 +78,7 @@ struct UnkWarriorAI_A2_b70 {
     base::CountedRef link;  // 0x14a10
 };
 
-void fn_710049d190(UnkWarriorAI_A2_b70* self) {
+void fn_710049d190(UnkWarriorLinkOwner_l49d190* self) {
     if (self->linkState == 1) {
         {
             UnkRefPtr ref = fn_710023b580(self->linkProperty);
