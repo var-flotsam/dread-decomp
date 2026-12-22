@@ -34,40 +34,41 @@ void fn_710018c4c8(UnkParticleEmitter* self, const base::math::Vector3& directio
         dir.y = inv * dir.y;
         dir.z = inv * dir.z;
     }
+
     f32 angle = self->angle.value;
     f32 s = sinf(angle);
     f32 c = cosf(angle);
+    if (self->count == 0)
+        return;
 
     // The quad's size factors: the two sizes added, multiplied, or both, as the flags say, then scaled.
     f32 add = flags & 2;
     f32 mul = flags & 1;
-    f32 addX = scaleX * add;
     f32 addY = scaleY * add;
+    f32 addX = scaleX * add;
     f32 mulX = scaleX * mul;
     f32 mulY = scaleY * mul;
-
-    // The texture's corners (+-0.5, +-0.5), turned by the angle about the pivot.
+    // The texture's corners (+-0.5, +-0.5), turned by the angle about the pivot, then scaled.
     f32 cosHalf = c * 0.5f;
+    f32 sinHalf = s * 0.5f;
     f32 sinNegHalf = s * -0.5f;
     f32 cosNegHalf = c * -0.5f;
-    f32 sinHalf = s * 0.5f;
-    f32 pivotX = self->uvPivot.value.x;
-    f32 pivotY = self->uvPivot.value.y;
-    f32 uvScaleX = self->uvScale.value.x;
-    f32 uvScaleY = self->uvScale.value.y;
-    f32 u0 = (cosHalf - sinHalf - pivotX) * uvScaleX + 0.5f;
-    f32 v0 = (sinNegHalf + cosNegHalf - pivotY) * uvScaleY + 0.5f;
-    f32 u1 = (cosNegHalf - sinHalf - pivotX) * uvScaleX + 0.5f;
-    f32 v1 = (sinHalf + cosNegHalf - pivotY) * uvScaleY + 0.5f;
-    f32 u2 = (cosHalf - sinNegHalf - pivotX) * uvScaleX + 0.5f;
-    f32 v2 = (sinNegHalf + cosHalf - pivotY) * uvScaleY + 0.5f;
-    f32 u3 = (cosNegHalf - sinNegHalf - pivotX) * uvScaleX + 0.5f;
-    f32 v3 = (sinHalf + cosHalf - pivotY) * uvScaleY + 0.5f;
+    const CVector2D& pivot = self->uvPivot.value;
+    const CVector2D& uvScale = self->uvScale.value;
+    f32 u0 = uvScale.x * (cosHalf - sinHalf - pivot.x) + 0.5f;
+    f32 v0 = (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u1 = uvScale.x * (cosNegHalf - sinHalf - pivot.x) + 0.5f;
+    f32 v1 = (sinHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u2 = uvScale.x * (cosHalf - sinNegHalf - pivot.x) + 0.5f;
+    f32 v2 = (sinNegHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u3 = uvScale.x * (cosNegHalf - sinNegHalf - pivot.x) + 0.5f;
+    f32 v3 = (sinHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
         UnkParticleQuad& q = quads[i];
 
+        const CVector3D& p = self->position.values[indices[i]];
         const CVector3D& a = self->sizeA.Get(indices[i]);
         const CVector3D& b = self->sizeB.Get(indices[i]);
         f32 sumX = a.x + b.x;
@@ -81,27 +82,17 @@ void fn_710018c4c8(UnkParticleEmitter* self, const base::math::Vector3& directio
         f32 height = sumPartY + productPartY;
         fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &self->rotation.Get(indices[i]),
                       &side, &fwd);
-        const CVector3D& p = self->position.values[indices[i]];
         f32 rx = width * fwd.x;
         f32 ry = width * fwd.y;
         f32 rz = width * fwd.z;
         f32 ux = height * side.x;
         f32 uy = height * side.y;
         f32 uz = height * side.z;
-
-        // The four corners: the particle's position moved along the two quad axes.
-        q.v[0].x = p.x + rx * self->corners[0].x + ux * self->corners[0].y;
-        q.v[0].y = p.y + ry * self->corners[0].x + uy * self->corners[0].y;
-        q.v[0].z = p.z + rz * self->corners[0].x + uz * self->corners[0].y;
-        q.v[1].x = p.x + rx * self->corners[1].x + ux * self->corners[1].y;
-        q.v[1].y = p.y + ry * self->corners[1].x + uy * self->corners[1].y;
-        q.v[1].z = p.z + rz * self->corners[1].x + uz * self->corners[1].y;
-        q.v[2].x = p.x + rx * self->corners[2].x + ux * self->corners[2].y;
-        q.v[2].y = p.y + ry * self->corners[2].x + uy * self->corners[2].y;
-        q.v[2].z = p.z + rz * self->corners[2].x + uz * self->corners[2].y;
-        q.v[3].x = p.x + rx * self->corners[3].x + ux * self->corners[3].y;
-        q.v[3].y = p.y + ry * self->corners[3].x + uy * self->corners[3].y;
-        q.v[3].z = p.z + rz * self->corners[3].x + uz * self->corners[3].y;
+        for (u32 k = 0; k < 4; ++k) {
+            q.v[k].x = p.x + rx * self->corners[k].x + ux * self->corners[k].y;
+            q.v[k].y = p.y + ry * self->corners[k].x + uy * self->corners[k].y;
+            q.v[k].z = p.z + rz * self->corners[k].x + uz * self->corners[k].y;
+        }
 
         const UnkParticleColor& color = self->color.Get(indices[i]);
         const u32& alpha = self->alpha.Get(indices[i]);

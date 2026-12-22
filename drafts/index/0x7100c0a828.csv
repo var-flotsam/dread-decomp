@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100c0a828,732,drafts/game/SCameraRailNode/fn_7100c0a828.cpp,operations,78.1,38,lean-r2kb,default-element loop: original addresses each element from +0x34 (LSR base); so stores do not pair; same in 71
+0x7100c0a828,732,drafts/game/SCameraRailNode/SCameraRailNode_ElementAt_lc0a828.cpp,operations,88.5,21,anyu1222,183/183 insns; only the default-element loop: original's induction base is element+0x34 (the words); ours +0x1

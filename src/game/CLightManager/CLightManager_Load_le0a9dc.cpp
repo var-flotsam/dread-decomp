@@ -17,6 +17,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/CLightManager.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2528.h"
@@ -106,7 +107,6 @@ struct UnkTargetScope_le0a9dc : UnkReadTarget {
 };
 
 // This unit's parser callbacks.
-extern UnkParseCallbacks g_unk_71727c0540 __attribute__((visibility("hidden")));
 
 static inline s32 ParseResult(UnkFileReader* reader, UnkReadTarget* target) {
     UnkParseContext ctx(g_unk_71727c0540, reader, target);

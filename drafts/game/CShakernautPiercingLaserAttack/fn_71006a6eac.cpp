@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
+#include "game/CShakernautPiercingLaserAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMotionRule.h"
@@ -20,7 +21,6 @@ using base::global::CStrId;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
-extern CStrId g_unk_7172705c70 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172705c78 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172705ce8 __attribute__((visibility("hidden")));
 

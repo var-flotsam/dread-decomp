@@ -868,7 +868,7 @@ address,size,name,name_source,subsystem,status
 0x710061c3a8,96,fn_710061c3a8,unknown,unknown,O
 0x710061c408,16,fn_710061c408,unknown,unknown,O
 0x710061c418,16,fn_710061c418,unknown,unknown,O
-0x710061c428,240,fn_710061c428,unknown,unknown,U
+0x710061c428,240,fn_710061c428,unknown,unknown,m
 0x710061c518,16,fn_710061c518,unknown,unknown,O
 0x710061c528,36,fn_710061c528,unknown,unknown,O
 0x710061c54c,152,fn_710061c54c,unknown,unknown,O
@@ -4193,7 +4193,7 @@ address,size,name,name_source,subsystem,status
 0x71006a6de4,104,CShakernautPiercingLaserAttack_Construct,inferred,game/ai?,O
 0x71006a6e4c,96,fn_71006a6e4c,unknown,game/ai?,O
 0x71006a6eac,836,fn_71006a6eac,unknown,game/ai?,U
-0x71006a71f0,596,fn_71006a71f0,unknown,game/ai?,U
+0x71006a71f0,596,fn_71006a71f0,unknown,game/ai?,O
 0x71006a7444,4,fn_71006a7444,unknown,game/ai?,O
 0x71006a7448,1716,fn_71006a7448,unknown,game/ai?,U
 0x71006a7afc,716,fn_71006a7afc,unknown,game/ai?,U
