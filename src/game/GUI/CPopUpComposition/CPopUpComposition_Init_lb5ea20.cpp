@@ -57,7 +57,7 @@ void fn_7100b5ea20(UnkPopUpComposition_b5ea20* self) {
     event = 0x12;
     Listen(self, &event);
 
-    UnkGuiDisplayObject* container = reinterpret_cast<UnkGuiDisplayObject*>(self);
+    UnkGuiDisplayObjectContainer* container = reinterpret_cast<UnkGuiDisplayObjectContainer*>(self);
     if (UnkGuiDisplayObject* child = fn_71011d98ec(container, g_unk_7172765398.data->Key())) {
         AssignRef(&self->field_0x318, HandleOf(child));
         static_cast<UnkPopUpFader_b5ea20*>(self->field_0x318->target)->vf_0x78(-3010, true);
