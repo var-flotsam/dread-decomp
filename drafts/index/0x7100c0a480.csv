@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100c0a480,936,drafts/game/SCameraRailNode/fn_7100c0a480.cpp,operations,94.4,12,lean-r2kb,last block: original keeps add #0x34 then str for the six-word clear; ours folds it into a pre-indexed str (on
+0x7100c0a480,936,drafts/game/SCameraRailNode/SCameraRailNode_Insert_lc0a480.cpp,operations,94.4,12,addrcalc1222,matches in every byte when compiled with -g added (debug values keep the last address computation from folding into the store); without it one instruction short

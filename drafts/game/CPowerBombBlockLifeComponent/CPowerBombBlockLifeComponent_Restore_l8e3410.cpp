@@ -21,36 +21,8 @@
 
 using base::global::CStrId;
 
-struct UnkStruct_7100233684;
 struct UnkStruct_7101176ea8;
 struct UnkWeakTarget;
-
-struct UnkPowerBombNameEntry_ovb0127 {
-    u8 pad_0x0[0x10];
-    base::global::CRntString buffer;  // 0x10
-    u8 pad_0x40[0x4];
-    union {
-        u32 uses;  // 0x44
-    };
-};
-
-struct UnkPowerBombCollider_ovb0127 {
-    u8 pad_0x0[0x20];
-    UnkPowerBombNameEntry_ovb0127* name;  // 0x20
-};
-
-struct UnkPowerBombColliders_ovb0127 {
-    u8 pad_0x0[0x50];
-    u32 count;  // 0x50
-};
-
-struct UnkPowerBombBlockLifeParts_ovb0127 {
-    void** vtable;
-    u8 pad_0x8[0x28];
-    UnkStruct_7100233684* owner;  // 0x30
-};
-
-void CPowerBombBlockLifeComponent_SwitchModelToBreakParts(UnkPowerBombBlockLifeParts_ovb0127* self);
 
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164b198;
 

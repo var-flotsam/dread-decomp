@@ -12,3 +12,6 @@ UnkThermalComponent_ovb0097* fn_71007ea250(UnkWeakTarget*);
 void* fn_71007ea32c(void* actor);
 void fn_71007ea408(UnkForcedMovementArea_A5_b68e* self);
 extern u64 g_unk_717271fdd8 __attribute__((visibility("hidden")));
+
+struct UnkDoorLifeShield_b56;
+void fn_71007e9ea0(UnkDoorLifeShield_b56* shield, bool flag);
