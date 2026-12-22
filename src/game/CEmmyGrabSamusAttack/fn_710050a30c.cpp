@@ -7,7 +7,7 @@
 #include "game/CCameraComponent.h"
 #include "game/UnkAttack.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2547.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"
@@ -26,7 +26,7 @@ struct UnkGrabState_l50a30c {
     s32 id;
 };
 
-// The grab's state machine; its states are only 4-aligned after the count.
+// The grab's state machine.
 struct UnkGrabStateMachine_l50a30c {
     static const s32 kNone = 0xe;
 
@@ -40,15 +40,12 @@ struct UnkGrabStateMachine_l50a30c {
     u64 field_0x8;
     UnkGrabState_l50a30c* current;
     UnkGrabState_l50a30c* previous;
-    u32 count;
-    u8 storage[16 * sizeof(UnkGrabState_l50a30c*)];
+    base::UnkCountedArray<UnkGrabState_l50a30c*, 16> states;
     s32 pending;
     bool field_0xa8;
 
-    UnkGrabState_l50a30c** items() { return reinterpret_cast<UnkGrabState_l50a30c**>(storage); }
-
     UnkGrabState_l50a30c* Find(s32 id) {
-        return FindStateById(items(), count, id);
+        return base::FindState(states, id);
     }
 
     void Request(s32 id) {

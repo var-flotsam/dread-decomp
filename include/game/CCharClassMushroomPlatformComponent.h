@@ -7,3 +7,4 @@
 
 struct UnkMushroomLinkTarget_ov110;
 void fn_710088c874(UnkMushroomLinkTarget_ov110* list, UnkMushroomLinkTarget_ov110** slot);
+void fn_710088d004(void* list, void** slot);

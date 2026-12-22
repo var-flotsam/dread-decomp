@@ -4,6 +4,7 @@
 // movement's state of the kind fn_71009a60fc names with the owner's three words at +0x44/+0x54/+0x64
 // (fn_71009a64cc) and, when that holds, passes the request on (fn_710098ae04). Names and layouts are
 // placeholders.
+#include "base/UnkCountedArray.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
@@ -23,16 +24,13 @@ struct UnkAbility;
 struct UnkAirMoveState_B71a6 {
     void* vtable;
     u8 pad_0x8[0x8];
-    s32 kind;
+    s32 id;
 };
 
-#pragma pack(push, 4)
 struct UnkAirMove_B71a6 {
     u8 pad_0x0[0x2d18];
-    u32 state_count;
-    UnkAirMoveState_B71a6* states[1];  // 0x2d1c, 4-byte aligned
+    base::UnkCountedArray<UnkAirMoveState_B71a6*, 1> states;  // capacity unknown
 };
-#pragma pack(pop)
 
 struct UnkAirOwner_B71a6 {
     u8 pad_0x0[0x44];
@@ -56,23 +54,6 @@ struct UnkAirState_B71a6 {
     UnkAirMove_B71a6* movement;
 };
 
-bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words, s32 a, UnkAirRequest_B71a6* req,
-                   s32 b);
-
-static inline UnkAirMoveState_B71a6* FindState(UnkAirMove_B71a6* self, s32 kind) {
-    u64 size = (u64)self->state_count * sizeof(UnkAirMoveState_B71a6*);
-    // the byte size, not the count, is tested for zero and counted down to zero
-    asm("" : "+r"(size));
-    if (size == 0)
-        return nullptr;
-    UnkAirMoveState_B71a6** it = self->states;
-    for (; size != 0; ++it, size -= sizeof(*it)) {
-        if ((*it)->kind == kind)
-            return *it;
-    }
-    return nullptr;
-}
-
 static inline const CGameBBPropID& ItemId_B71a6(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
@@ -94,7 +75,7 @@ void fn_710098b590(UnkAirState_B71a6* self, void*, const u64* value) {
     req.value = *value;
     UnkAirMove_B71a6* m = self->movement;
     u32 k = fn_71009a60fc();
-    UnkAirMoveState_B71a6* state = k <= 14 ? FindState(m, k) : nullptr;
+    UnkAirMoveState_B71a6* state = k <= 14 ? base::FindState(m->states, k) : nullptr;
     UnkAirOwner_B71a6* owner = self->owner;
     u32 a = owner->field_0x44, b = owner->field_0x54, c = owner->field_0x64;
     UnkAirWords_B71a6 words;

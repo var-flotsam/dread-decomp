@@ -65,8 +65,8 @@ address,size,name,name_source,subsystem,status
 0x7101002358,212,fn_7101002358,unknown,unknown,O
 0x710100242c,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<sound::TBossMusicTrack>>::Begin,reflection,engine/reflection,O
 0x7101002438,24,fn_7101002438,unknown,unknown,O
-0x7101002450,408,fn_7101002450,unknown,unknown,U
-0x71010025e8,420,fn_71010025e8,unknown,unknown,U
+0x7101002450,408,fn_7101002450,unknown,unknown,O
+0x71010025e8,420,fn_71010025e8,unknown,unknown,O
 0x710100278c,12,sound::TBossMusicSubStateConfig::refl_Equals,reflection,audio,O
 0x7101002798,8,sound::TBossMusicSubStateConfig::refl_Hash,reflection,audio,O
 0x71010027a0,12,sound::TBossMusicSubStateConfig::refl_TypeOf,reflection,audio,O
@@ -108,7 +108,7 @@ address,size,name,name_source,subsystem,status
 0x71010035b4,48,fn_71010035b4,unknown,unknown,O
 0x71010035e4,88,fn_71010035e4,unknown,unknown,O
 0x710100363c,288,fn_710100363c,unknown,unknown,O
-0x710100375c,288,fn_710100375c,unknown,unknown,U
+0x710100375c,288,fn_710100375c,unknown,unknown,O
 0x710100387c,12,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSubStateConfig>>::Equals",reflection,engine/reflection,O
 0x7101003888,8,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSubStateConfig>>::Hash",reflection,engine/reflection,O
 0x7101003890,12,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSubStateConfig>>::TypeOf",reflection,engine/reflection,O
@@ -556,7 +556,7 @@ address,size,name,name_source,subsystem,status
 0x7101023f04,824,fn_7101023f04,unknown,unknown,O
 0x710102423c,620,fn_710102423c,unknown,unknown,U
 0x71010244a8,828,fn_71010244a8,unknown,game/components?,U
-0x71010247e4,836,fn_71010247e4,unknown,unknown,U
+0x71010247e4,836,fn_71010247e4,unknown,unknown,O
 0x7101024b28,768,fn_7101024b28,unknown,unknown,U
 0x7101024e28,740,CSoundManager_PlayPresetFromIdPath,inferred,unknown,O
 0x710102510c,768,fn_710102510c,unknown,unknown,O
@@ -2368,7 +2368,7 @@ address,size,name,name_source,subsystem,status
 0x71010652d4,380,fn_71010652d4,unknown,game/cutscene?,O
 0x7101065450,1464,fn_7101065450,unknown,unknown,m
 0x7101065a10,572,fn_7101065a10,unknown,unknown,O
-0x7101065c4c,1236,fn_7101065c4c,unknown,unknown,U
+0x7101065c4c,1236,fn_7101065c4c,unknown,unknown,O
 0x7101066120,52,fn_7101066120,unknown,engine/reflection?,O
 0x7101066154,76,fn_7101066154,unknown,unknown,O
 0x71010661a0,336,fn_71010661a0,unknown,unknown,O
@@ -2821,7 +2821,7 @@ address,size,name,name_source,subsystem,status
 0x710107b500,1392,lua_bind::GetPlayerCurrentModeGuns,string,script/bindings,U
 0x710107ba70,412,lua_bind::GetPlayerSpecialEnergyStatus,string,script/bindings,O
 0x710107bc10,68,lua_bind::SetPlayerMaxLifeOverride,string,script/bindings,O
-0x710107bc60,400,lua_bind::SetPlayerMaxLife,string,script/bindings,U
+0x710107bc60,400,lua_bind::SetPlayerMaxLife,string,script/bindings,O
 0x710107bdf0,28,lua_bind::GetPlayerMaxLifeOverride,string,script/bindings,O
 0x710107be10,360,lua_bind::OnGunsPropertiesChanged,string,script/bindings,O
 0x710107bf80,1260,lua_bind::GetPlayerAbilityStatus,string,script/bindings,U
@@ -2855,7 +2855,7 @@ address,size,name,name_source,subsystem,status
 0x710107de40,368,lua_bind::TeleportEntityToStartPoint,string,script/bindings,O
 0x710107dfb0,676,lua_bind::TeleportEntityToLandmark,string,script/bindings,U
 0x710107e260,392,lua_bind::TeleportEntityToRawPos,string,script/bindings,O
-0x710107e3f0,1092,lua_bind::Teleport,string,script/bindings,U
+0x710107e3f0,1092,lua_bind::Teleport,string,script/bindings,O
 0x710107e840,244,lua_bind::SetLandmarkTransform,string,script/bindings,O
 0x710107e940,204,lua_bind::GetLandmarkPosition,string,script/bindings,O
 0x710107ea10,204,lua_bind::GetLandmarkOrientation,string,script/bindings,O
@@ -2922,7 +2922,7 @@ address,size,name,name_source,subsystem,status
 0x7101080e00,24,lua_bind::ToggleSilentMusic,string,script/bindings,O
 0x7101080e20,44,lua_bind::ToggleHideHudAlways,string,script/bindings,O
 0x7101080e50,160,lua_bind::GetMenuDebugFlags,string,script/bindings,O
-0x7101080ef0,3288,lua_bind::UnlockAllRewards,string,script/bindings,U
+0x7101080ef0,3288,lua_bind::UnlockAllRewards,string,script/bindings,O
 0x7101081bd0,76,lua_bind::ResetAmiibosTimestamp,string,script/bindings,O
 0x7101081c20,8,lua_bind::AddProgressStatsToCurrentGame,string,script/bindings,O
 0x7101081c30,32,lua_bind::GetCooldownFlag,string,script/bindings,O
@@ -2990,7 +2990,7 @@ address,size,name,name_source,subsystem,status
 0x7101085480,152,lua_bind::SetSendReports,string,script/bindings,O
 0x7101085520,8,lua_bind::StartProfiling,string,script/bindings,O
 0x7101085530,8,lua_bind::StopProfiling,string,script/bindings,O
-0x7101085540,892,lua_bind::SetAIBlcProp,string,script/bindings,U
+0x7101085540,892,lua_bind::SetAIBlcProp,string,script/bindings,O
 0x71010858c0,880,lua_bind::GetAIBlcProp,string,script/bindings,O
 0x7101085c30,76,lua_bind::ForceDistributeAttackers,string,script/bindings,O
 0x7101085c80,140,lua_bind::SelectCloserAI,string,script/bindings,O
@@ -3411,7 +3411,7 @@ address,size,name,name_source,subsystem,status
 0x710109af90,456,lua_bind::WriteEmmyDeathToBlackboard,string,script/bindings,O
 0x710109b160,56,lua_bind::SkipMessage,string,script/bindings,O
 0x710109b1a0,540,lua_bind::AddEmmyMissionLogEntry,string,script/bindings,O
-0x710109b3c0,968,lua_bind::AddDialogMissionLogEntry,string,script/bindings,U
+0x710109b3c0,968,lua_bind::AddDialogMissionLogEntry,string,script/bindings,O
 0x710109b790,212,lua_bind::SetSamusMenuCompositionLuaCallbackOnClosed,string,script/bindings,O
 0x710109b870,188,fn_710109b870,unknown,script/bindings?,M
 0x710109b92c,100,fn_710109b92c,unknown,script/bindings?,O
@@ -4895,8 +4895,8 @@ address,size,name,name_source,subsystem,status
 0x71010fc1f4,144,fn_71010fc1f4,unknown,game?,O
 0x71010fc284,152,fn_71010fc284,unknown,unknown,m
 0x71010fc31c,128,CAIComponent_GetPathFirstLegStartX,inferred,unknown,O
-0x71010fc39c,220,fn_71010fc39c,unknown,game/ai?,U
-0x71010fc478,220,fn_71010fc478,unknown,game/ai?,U
+0x71010fc39c,220,fn_71010fc39c,unknown,game/ai?,O
+0x71010fc478,220,fn_71010fc478,unknown,game/ai?,O
 0x71010fc554,168,fn_71010fc554,unknown,game/ai?,O
 0x71010fc5fc,144,fn_71010fc5fc,unknown,game/ai?,O
 0x71010fc68c,236,fn_71010fc68c,unknown,game/ai?,O

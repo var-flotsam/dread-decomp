@@ -26,7 +26,7 @@ struct UnkScratchCommanderAI_l427b24 : ReflectedObject {
 };
 static_assert(__builtin_offsetof(UnkScratchCommanderAI_l427b24, flag) == 0x15ed0, "layout");
 
-void fn_71010fc478(UnkScratchCommanderAI_l427b24* ai, f32* out);
+bool fn_71010fc478(UnkScratchCommanderAI_l427b24* ai, f32* out);
 
 struct UnkScratchRequest_l427b24 {
     u8 pad_0x0[0x8];

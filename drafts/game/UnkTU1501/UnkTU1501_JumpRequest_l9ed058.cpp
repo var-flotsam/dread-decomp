@@ -19,7 +19,6 @@ using base::global::StringPoolEntry;
 struct UnkSamusMovement_l9e13b4;
 bool fn_71009e9bb8(UnkSamusMovement_l9e13b4* self);
 struct UnkGroundMovement_ovb0138;
-bool fn_71010d15ac(UnkGroundMovement_ovb0138* movement);
 const base::reflection::CClass* fn_7100c5c6a8();  // CCharClassTweakJumpImpulseTrack::refl_GetClass
 
 // The movement state's request with the jump's impulse after it.

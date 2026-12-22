@@ -7,10 +7,9 @@ this directory's first state, is the skeleton: the build configures, the runtime
 source under `src/` compiles for x86-64, and the list of what does not port is known (nothing but
 the SDK headers; see [What M0 found](#what-m0-found-2026-10-24)).
 
-Port work is on hold (`CLAUDE.md`, "Purpose and completion"). The owner's decision of 2026-12-15 lifts the hold
-once the friction audit's fix packages have all landed, and then only for one port session at a time on 10 to 15%
-of the weekly allowance, with port fixes in `port/` or `build/` only; matching keeps priority
-(`docs/maintaining.md`, "The coordinator's practice").
+Port work waits until the owner starts it (`CLAUDE.md`, "Working without the owner"). It then runs as
+one port session at a time on 10 to 15% of the weekly allowance, with port fixes in `port/` or `build/` only;
+matching keeps priority (`docs/maintaining.md`, "The coordinator's practice").
 
 Rules that apply here as everywhere: no game data in git (the port reads the user's own dump at
 build time), our own code only, and nothing copied from `lib/nnsdk`. The port does not depend on

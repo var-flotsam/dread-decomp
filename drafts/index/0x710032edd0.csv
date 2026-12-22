@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710032edd0,560,drafts/game/CAbilityShinespark/CAbilityShinespark_CanSpark_l32edd0.cpp,control flow,12.9,121,lean-e,state dispatch at +0x6b0->0x10: original tests 4; then 3; then reloads state and tests 5; could not reproduce
+0x710032edd0,560,drafts/game/CAbilityShinespark/CAbilityShinespark_CanSpark_l32edd0.cpp,control flow,16.4,113,anyu1222b,state dispatch (4; then 3; then reload and 5) not reproduced: with a barrier before the 5 test Clang compares

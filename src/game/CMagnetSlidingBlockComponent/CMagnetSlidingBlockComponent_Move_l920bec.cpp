@@ -4,7 +4,7 @@
 #include "base/CountedRef.h"
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSlidingBlockRailComponent.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU437.h"
 #include "types.h"
@@ -17,7 +17,6 @@ struct UnkSlideState_l920bec {
     u64 field_0x8;
     s32 id;
 };
-typedef UnkSlideState_l920bec* __attribute__((aligned(4))) UnkSlideStatePtr_l920bec;
 
 struct UnkSlideMachine_l920bec {
     virtual void vf_0x0();
@@ -29,8 +28,7 @@ struct UnkSlideMachine_l920bec {
     u64 field_0x8;
     UnkSlideState_l920bec* current;
     UnkSlideState_l920bec* previous;
-    u32 count;
-    UnkSlideStatePtr_l920bec states[16];
+    base::UnkCountedArray<UnkSlideState_l920bec*, 16> states;
     s32 pending;
     bool busy;
 };
@@ -103,7 +101,7 @@ static inline void RequestState(UnkSlideMachine_l920bec* self, s32 id) {
         return;
     UnkSlideState_l920bec* current = self->current;
     if (!current || current->id != id) {
-        if (UnkSlideState_l920bec* next = FindStateById(self->states, self->count, id)) {
+        if (UnkSlideState_l920bec* next = base::FindState(self->states, id)) {
             if (current) {
                 current->vf_0x18(id);
                 self->vf_0x28(self->current, next);

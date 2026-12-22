@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkAnimTreeNode_ovb0097;
 struct UnkLayerNode;
 // Sets the weight of the child at `index` and, when `refresh` is set, recomputes its global weight.
 void fn_71002dfaf0(UnkLayerNode* node, u32 index, f32 weight, bool refresh);
+void fn_71002df844(UnkAnimTreeNode_ovb0097* self);

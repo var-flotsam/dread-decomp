@@ -20,12 +20,12 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
 - **Headline now:** matching and clean in form **26.76%** (23,662 functions). `reflection-declared` at the new
   release (#1215): one read failed 1 of 20 (#1217, fixed by #1218), three passed 20 of 20 (#1223 to #1225); the
   pooled figure is in `family_read.py status`. Recorded unknown pointees count as readable (#1215). The port
-  stays on hold.
+  waits for the owner.
 - **Next:** the follow-ups index; read the item before starting anything on proofs, relocations or drafts.
   Nearest first: the generated sources' opening comment ((bn), in progress), a targeted read of what #1053
   moved ((bu)), names for the members that hold `reflection-open` ((bm), (ac), (bb), (bh)), #1054's layout
-  disagreements ((bt)), the unreconciled `O` counts ((bv)); the rest of the queue heads the index. The lean
-  line is parked below `lined` 0.4871 for 1 to 4 KB functions; larger functions open one similarity slice at a time (decision 2 of 2026-12-15). The
+  disagreements ((bt)), the unreconciled `O` counts ((bv)); the rest of the queue heads the index. Any `U`
+  function may enter a lean batch by similarity, over 2,000 bytes one similarity slice at a time (decision 2 of 2026-12-15). The
   #935 minors' last mile stops at 3 attempts a function or 15 tries in a row without a match. Lean admission
   (no reference match and `lined` under 0.50 is not queued) and Sonnet-first plans are merged (#1189);
   `coord.py finish` (#1190) is merged but not yet run on a real batch.
@@ -46,7 +46,7 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
 - **What to match next** (owner, 2026-11-17 and 2026-12-03): the cheapest or most unlocking functions
   (`tools/hubs.py --ready`), the existing drafts, the minors and the generated reflection families, on
   subscription agents. Procedure: `.claude/skills/dread-match`, `tools/batch/lean/`.
-- **Port: on hold until 95% of the code matches** (#565). The compile sweep in CI stays.
+- **Port: waits until the owner starts it** (`CLAUDE.md`, "Working without the owner"; hold lifted 2026-12-15). The compile sweep in CI stays.
 - Every number here names the command that produced it; rerun the command rather than trust the page.
 
 ## Where things stand
@@ -58,7 +58,7 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
 | Hand matching | **In progress.** Declarations and type names: `tools/decl_check.py`, `tools/struct_check.py` |
 | Drafts | **2,103 drafts** (`drafts/INDEX.csv`, 2026-12-06); 2,065 of 2,104 build ((aq)); 9 graded `match` and held ((ad)); held proved and `behaves` drafts: (b), (l) |
 | Proofs | Renaming walk and symbolic proof, both by default; V3 merged (#889), kept off by the owner. Per-function limits in `equiv_test.py` (#912). #1216 re-judged the 166 proved rows with an inconclusive or incomplete cross-check (24 now pass, 128 inconclusive, 14 not completed, none lost its proof). A pull request past the verdict cap accepts a full re-judge of an earlier head when no verdict input changed since (#1228, #1227). `check.py` also verifies template-instance calls (#1213) and statics registered at exit (#1221) |
-| Port: on hold until 95% of the code matches | **On hold** (#565). `docs/PORT_PLAN.md`, `port/README.md` |
+| Port: waits until the owner starts it | **Waiting** (hold of #565 lifted 2026-12-15). `docs/PORT_PLAN.md`, `port/README.md` |
 | Lifted code still in the port (scaffolding; must shrink to zero) | **13,643 semantic lifts, 7.39 MB** linked whole-binary (`build/port/lifted_all14/manifest.json`, lifter round 10, #310). Shrinks only by matching |
 | Port, Linux executable | **Boots into gameplay** (journal, 2026-11-09; not rerun since) |
 | Windows | **Compile only.** All sources compile with llvm-mingw |
@@ -89,12 +89,12 @@ items are in the follow-ups index, by code.
 
 | Stream | Next |
 |---|---|
-| Hand matching | The 18 untried minors of the 15-to-19 band ((y)); the lean waves' near misses by `equiv_test.py --any-kind` and the permuter; the twin re-harvest ((n)). The lean line and large functions are parked |
+| Hand matching | The 18 untried minors of the 15-to-19 band ((y)); the lean waves' near misses by `equiv_test.py --any-kind` and the permuter; the twin re-harvest ((n)). Lean batches overlap, large functions by similarity slice |
 | Layouts, a class at a time | Names for the placeholder members that hold `reflection-open` ((bm), (bh), (ac), (au), (bi), (bb)); what is left of `reflection-undeclared` ((bl)); #1054's types ((bt)); leftovers ((bp), (bv), (af), (am), (ag), (as), (at), (bd), (bf), (br), (ai), (aj)); the id-table slots ((r)). Worked example: `include/game/UnkXParasiteAI.h` |
 | Proof and drafts | The seven minors differing in a value ((q)); the permuter's write-back ((t)); held drafts ((b), (l)); the void-return question ((s)); the harness's reach (B5); the drafts that do not build ((aq)) |
 | Readability | The reads' open points ((bn), (bu), (aw)); a re-read after each large layout or generator batch ((bg)); the old-style invokers ((an)); `flatten` ((v)); names through `rename.py` only |
 | Tooling | `tu_map.py --function` ((av)); `gen_classes.py` ((bc), (ap)); unchecked relocations (V1, (p), (z), (w)); the model-output screen and compile limits (T2, T6); the kit ((r), lean kit #848); the flaky Windows test ((ae); the s18 cause is fixed, #1229) |
-| Port layer, lifter | **On hold** with the port (`docs/PORT_PLAN.md`) |
+| Port layer, lifter | The port waits for the owner (`docs/PORT_PLAN.md`); readable lifter output (G3) runs beside matching |
 
 Merging `main` into a branch and the checks before a pull request: `CONTRIBUTING.md`; the fast-forward of the
 main checkout after a `.claude/` merge: `docs/maintaining.md`.
@@ -104,7 +104,7 @@ main checkout after a `.claude/` merge: `docs/maintaining.md`.
 The owner's, in force: `docs/reference.md`, "Decisions made"; the review's: the follow-ups' `decided.md`; the
 coordinator's calls for the owner to confirm: item (al). In brief: only proofs grant tier 2; merges one at a
 time on `CLEAN`, no merge queue, the admin bypass stays; the batch tools' default model is `claude-opus-5-5`;
-emulator classes B and J strict, G strict but for its narrow version; P1 and the port on hold; V3 off; standing
+emulator classes B and J strict, G strict but for its narrow version; P1 on hold and the port waiting for the owner; V3 off; standing
 ceiling classes for inline-helper statics and guards, a function's own jump tables (2026-12-04) and its own local
 statics and guards (2026-12-08), raised by the coordinator only; no API batch jobs in December; one `CStrId` and
 the documented-unknown tier (2026-12-05).

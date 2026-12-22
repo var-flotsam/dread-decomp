@@ -24,8 +24,6 @@ using base::math::CVector3D;
 
 extern const CVector2D g_unk_7101647778;
 
-extern void* g_unk_7101a7e840[];
-extern void* g_unk_7101a7ebb8[];
 extern void* g_unk_7101a7eb08[];
 
 struct UnkDoorVecSet_b0251;

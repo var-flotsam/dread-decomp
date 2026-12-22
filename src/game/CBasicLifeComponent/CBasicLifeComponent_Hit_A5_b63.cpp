@@ -7,16 +7,12 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCoreXAIComponent.h"
 #include "game/CDropComponent.h"
+#include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
-
-struct UnkLifeBase_A5_b63;
-struct UnkLifeArg_A5_b63;
-struct UnkHitInfo_A5_b63;
-void fn_710116064c(UnkLifeBase_A5_b63* self, UnkLifeArg_A5_b63* arg, UnkHitInfo_A5_b63* info);
 
 extern u64 g_unk_710164af78;
 extern u64 g_unk_710164af80;
@@ -57,8 +53,8 @@ start:
     fn_7100a2cb7c(timeline, key, &mask.id, false, -1.0f);
 }
 
-void fn_71008a3e64(UnkLife_A5_b63* self, UnkLifeArg_A5_b63* arg, UnkHitInfo_A5_b63* info) {
-    fn_710116064c(reinterpret_cast<UnkLifeBase_A5_b63*>(self), arg, info);
+void fn_71008a3e64(UnkLife_A5_b63* self, u32 kind, UnkHitInfo_A5_b63* info) {
+    fn_710116064c(reinterpret_cast<UnkLifeBase_A5_b63*>(self), kind, info);
     self->info = info;
     auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
     if (timeline && fn_7100a2c13c(timeline, &g_unk_710164af78)) {

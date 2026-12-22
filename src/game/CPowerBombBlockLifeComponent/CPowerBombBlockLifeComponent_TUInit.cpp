@@ -4,17 +4,16 @@
 // CWeightActivatedPlatformSmartObjectComponent.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMagnetSurfaceHuskComponent.h"
+#include "game/CPowerBombBlockLifeComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 
 extern UnkTUHeader g_unk_7172732620 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71727325a8;
-extern UnkProperty g_unk_71727325b0;
 extern char g_unk_7101a7f468[];
 void fn_71008e4220(UnkProperty* p);
 void fn_71008e2d60(void* p);
-extern CStrId g_unk_7172732638 __attribute__((visibility("hidden")));
 extern char g_unk_71727325d8;
 
 void CPowerBombBlockLifeComponent_InitStatics() {

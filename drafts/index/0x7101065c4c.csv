@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101065c4c,1236,drafts/game/UnkTU2661/UnkTU2661_ActorLights_l065c4c.cpp,operations,99.4,2,lean-t,only the stack slot of the 0x13c flags temporary passed to fn_7101193f88 differs (sp+0x190; shared with the li

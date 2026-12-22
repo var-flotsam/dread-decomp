@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct ComponentMessage;
 struct UnkActorParts_b52;
 class UnkActor_7100233910;
 struct UnkMatrix4_b0233;
@@ -82,3 +83,4 @@ namespace unk_static_init {
 struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type object
 }
 unk_static_init::UnkEnumType* fn_7100231c1c();  // a reflected type's getter
+void fn_7100233a38(void* object, ComponentMessage* command);

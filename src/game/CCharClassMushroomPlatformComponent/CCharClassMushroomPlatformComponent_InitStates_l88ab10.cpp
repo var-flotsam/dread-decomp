@@ -1,7 +1,7 @@
 // CCharClassMushroomPlatformComponent unit (tools/tu_map.py unit 1345): binds the four states' callbacks to
 // the object, registers each on the state machine (+0x260) once by id, then requests state 1.
 // Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 void fn_710088cfd4();
@@ -55,27 +55,23 @@ struct UnkMushMachine_l88ab10 {
     void* owner;
     UnkMushState_l88ab10* current;
     UnkMushState_l88ab10* previous;
-    u32 count;
-    u32 states[0x20];  // UnkMushState_l88ab10* entries, 4-byte aligned
+    base::UnkCountedArray<UnkMushState_l88ab10*, 16> states;
     u32 pending;
     bool busy;
 
-    UnkMushState_l88ab10** States() { return reinterpret_cast<UnkMushState_l88ab10**>(states); }
-
     // Registers `state` unless one with its id is registered already.
     void Add(UnkMushState_l88ab10* state) {
-        UnkMushState_l88ab10** begin = States();
-        UnkMushState_l88ab10** end = begin + count;
-        for (UnkMushState_l88ab10** p = begin; p != end; ++p)
+        UnkMushState_l88ab10** end = states.end();
+        for (UnkMushState_l88ab10** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     UnkMushState_l88ab10* Find(u32 state_id) {
-        return FindStateById(States(), count, state_id);
+        return base::FindState(states, state_id);
     }
 
     // Switches to the state `id` now unless the machine is busy, in which case it stays pending.

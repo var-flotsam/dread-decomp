@@ -14,7 +14,6 @@ struct UnkLayoutText {
     u8 pad_0x14[0xc];
 };
 
-void fn_7100066d4c(UnkLayoutText* self, const UnkLayoutText* other);
 void fn_7100067430(UnkLayoutText* self, u32 c);
 void fn_7100066a30(void* self, void* allocator);
 void fn_7100066eac(void* self);

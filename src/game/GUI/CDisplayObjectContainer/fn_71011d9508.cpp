@@ -143,7 +143,7 @@ UnkGuiDisplayObject* fn_71011d99ac(UnkGuiDisplayObject* container, u64 id) {
 // The child whose name's hash is `id`: first among the direct children, then, depth first, inside
 // the children that are containers themselves.
 // NON_MATCHING(functional): Control flow differ from the original (the original walks the first pass through the address of each link and reloads the list's head for the second; Clang keeps the head in a register and walks the links themselves, which lays the passes out differently); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkGuiDisplayObject* fn_71011d98ec(UnkGuiDisplayObject* container, u64 id) {
+UnkGuiDisplayObject* fn_71011d98ec(UnkGuiDisplayObjectContainer* container, u64 id) {
     UnkDisplayObject_71011d9508* self = AsContainer(container);
     for (UnkChildLink_71011d9508* l = self->children; l; l = l->next) {
         UnkDisplayObject_71011d9508* child = l->child;
@@ -157,7 +157,7 @@ UnkGuiDisplayObject* fn_71011d98ec(UnkGuiDisplayObject* container, u64 id) {
         const CClass* type = child->vf_0x0();
         fn_71011d7b84();
         if (fn_710009d50c(type, reinterpret_cast<const base::reflection::CType*>(g_unk_7172a0f120))) {
-            if (UnkGuiDisplayObject* found = fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObject*>(child), id))
+            if (UnkGuiDisplayObject* found = fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObjectContainer*>(child), id))
                 return found;
         }
     }

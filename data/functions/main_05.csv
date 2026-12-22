@@ -205,7 +205,7 @@ address,size,name,name_source,subsystem,status
 0x710050d67c,336,fn_710050d67c,unknown,game/ai?,O
 0x710050d7cc,408,fn_710050d7cc,unknown,game/ai?,m
 0x710050d964,648,fn_710050d964,unknown,game/ai?,U
-0x710050dbec,1944,fn_710050dbec,unknown,game/ai?,U
+0x710050dbec,1944,fn_710050dbec,unknown,game/ai?,O
 0x710050e384,344,fn_710050e384,unknown,game/ai?,O
 0x710050e4dc,1032,fn_710050e4dc,unknown,game/ai?,m
 0x710050e8e4,256,fn_710050e8e4,unknown,game/ai?,O
@@ -983,7 +983,7 @@ address,size,name,name_source,subsystem,status
 0x7100558394,1024,fn_7100558394,unknown,unknown,O
 0x7100558794,164,fn_7100558794,unknown,unknown,O
 0x7100558838,272,fn_7100558838,unknown,game/components?,m
-0x7100558948,644,fn_7100558948,unknown,unknown,U
+0x7100558948,644,fn_7100558948,unknown,unknown,O
 0x7100558bcc,584,fn_7100558bcc,unknown,unknown,U
 0x7100558e14,196,fn_7100558e14,unknown,unknown,O
 0x7100558ed8,548,fn_7100558ed8,unknown,game?,O
@@ -2168,7 +2168,7 @@ address,size,name,name_source,subsystem,status
 0x7100583e74,1820,fn_7100583e74,unknown,game/ai?,U
 0x7100584590,532,fn_7100584590,unknown,game/ai?,O
 0x71005847a4,332,CGoliathXBurstProjectionBombsAttack_UpdateWaveTimer,inferred,game/ai?,O
-0x71005848f0,452,fn_71005848f0,unknown,game/ai?,U
+0x71005848f0,452,fn_71005848f0,unknown,game/ai?,m
 0x7100584ab4,4,fn_7100584ab4,unknown,game/ai?,O
 0x7100584ab8,3376,fn_7100584ab8,unknown,game/ai?,U
 0x71005857e8,220,fn_71005857e8,unknown,game/ai?,O
@@ -2718,7 +2718,7 @@ address,size,name,name_source,subsystem,status
 0x710059dd08,36,fn_710059dd08,unknown,game/characters?,O
 0x710059dd2c,164,fn_710059dd2c,unknown,game/characters?,O
 0x710059ddd0,96,fn_710059ddd0,unknown,game/characters?,O
-0x710059de30,164,fn_710059de30,unknown,game/characters?,U
+0x710059de30,164,fn_710059de30,unknown,game/characters?,m
 0x710059ded4,28,CCharClassGooshockerAIComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x710059def0,8,CCharClassGooshockerAIComponent::refl_Equals,reflection,game/characters,O
 0x710059def8,8,CCharClassGooshockerAIComponent::refl_Hash,reflection,game/characters,O
@@ -2832,7 +2832,7 @@ address,size,name,name_source,subsystem,status
 0x71005a1ab8,4,behaviortree::CGroundShockerFollowPathAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71005a1abc,388,behaviortree::CGroundShockerFollowPathAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71005a1c40,776,fn_71005a1c40,unknown,ai/behaviortree?,m
-0x71005a1f48,292,fn_71005a1f48,unknown,ai/behaviortree?,U
+0x71005a1f48,292,fn_71005a1f48,unknown,ai/behaviortree?,m
 0x71005a206c,56,fn_71005a206c,unknown,ai/behaviortree?,O
 0x71005a20a4,8,fn_71005a20a4,unknown,ai/behaviortree?,O
 0x71005a20ac,28,behaviortree::CGroundShockerFollowPathAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
@@ -3706,7 +3706,7 @@ address,size,name,name_source,subsystem,status
 0x71005c6914,532,fn_71005c6914,unknown,game/ai?,O
 0x71005c6b28,632,fn_71005c6b28,unknown,game/ai?,U
 0x71005c6da0,604,fn_71005c6da0,unknown,game/ai?,U
-0x71005c6ffc,228,fn_71005c6ffc,unknown,game/ai?,U
+0x71005c6ffc,228,fn_71005c6ffc,unknown,game/ai?,O
 0x71005c70e0,276,fn_71005c70e0,unknown,game/ai?,O
 0x71005c71f4,4,fn_71005c71f4,unknown,game/ai?,O
 0x71005c71f8,24,fn_71005c71f8,unknown,game/ai?,O
@@ -5284,7 +5284,7 @@ address,size,name,name_source,subsystem,status
 0x71005f67cc,236,CKraidSpinningNailsAttack_TakeNextPatternNailsDef,inferred,game/ai?,O
 0x71005f68b8,4,fn_71005f68b8,unknown,game/ai?,O
 0x71005f68bc,100,fn_71005f68bc,unknown,game/ai?,O
-0x71005f6920,320,fn_71005f6920,unknown,game/ai?,U
+0x71005f6920,320,fn_71005f6920,unknown,game/ai?,O
 0x71005f6a60,1308,fn_71005f6a60,unknown,game/ai?,U
 0x71005f6f7c,220,fn_71005f6f7c,unknown,game/ai?,O
 0x71005f7058,980,fn_71005f7058,unknown,game/ai?,U

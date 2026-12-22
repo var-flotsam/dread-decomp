@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d8db30,1108,drafts/base/reflection/reflection_SetSound_ld8db30.cpp,operations,97.5,7,lean-v,static s_desc sits 0x98 after its guard in the original (other unit statics between); ours right after it; plu
+0x7100d8db30,1108,drafts/base/reflection/reflection_SetSound_ld8db30.cpp,registers or order,98.9,3,nearmiss1220,final g_empty_str_id load uses x9 then x20 instead of x20 twice; padding statics (3 x 0x30) fixed the s_desc o

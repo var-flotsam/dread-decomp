@@ -24,7 +24,7 @@ struct UnkVersionWriter_A1b71 {
     base::global::CRntFile* file;  // 0xc88
 };
 
-void fn_71000ed2b8(UnkVersionWriter_A1b71* self, UnkVersionEntry* entry);
+s32 fn_71000ed2b8(UnkVersionWriter_A1b71* self, UnkVersionEntry* entry);
 
 void InitRntFileWriterAndWriteHeader(UnkVersionWriter_A1b71* self, base::global::CRntFile* file, UnkVersionEntry* entry) {
     self->field_0x0 = 0;

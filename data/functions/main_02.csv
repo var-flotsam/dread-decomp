@@ -916,7 +916,7 @@ address,size,name,name_source,subsystem,status
 0x710021ec90,36,fn_710021ec90,unknown,media?,O
 0x710021ecb4,524,fn_710021ecb4,unknown,media?,O
 0x710021eec0,16,fn_710021eec0,unknown,media?,O
-0x710021eed0,664,fn_710021eed0,unknown,media?,U
+0x710021eed0,664,fn_710021eed0,unknown,media?,O
 0x710021f168,144,fn_710021f168,unknown,media?,m
 0x710021f1f8,176,fn_710021f1f8,unknown,media?,O
 0x710021f2a8,1116,fn_710021f2a8,unknown,media?,U
@@ -1998,7 +1998,7 @@ address,size,name,name_source,subsystem,status
 0x71002413a0,128,fn_71002413a0,unknown,engine/reflection?,O
 0x7100241420,16,fn_7100241420,unknown,engine/reflection?,O
 0x7100241430,16,fn_7100241430,unknown,engine/reflection?,O
-0x7100241440,284,fn_7100241440,unknown,engine/reflection?,U
+0x7100241440,284,fn_7100241440,unknown,engine/reflection?,m
 0x710024155c,12,fn_710024155c,unknown,engine/reflection?,O
 0x7100241568,36,fn_7100241568,unknown,engine/reflection?,O
 0x710024158c,260,fn_710024158c,unknown,engine/reflection?,O
@@ -3585,7 +3585,7 @@ address,size,name,name_source,subsystem,status
 0x710028ce1c,2900,fn_710028ce1c,unknown,ai/navmesh?,U
 0x710028d970,624,fn_710028d970,unknown,ai/navmesh?,O
 0x710028dbe0,2876,fn_710028dbe0,unknown,ai/navmesh?,U
-0x710028e71c,524,fn_710028e71c,unknown,ai/navmesh?,U
+0x710028e71c,524,fn_710028e71c,unknown,ai/navmesh?,m
 0x710028e928,1952,fn_710028e928,unknown,ai/navmesh?,U
 0x710028f0c8,100,fn_710028f0c8,unknown,ai/navmesh?,O
 0x710028f12c,1520,fn_710028f12c,unknown,ai/navmesh?,U
@@ -3606,7 +3606,7 @@ address,size,name,name_source,subsystem,status
 0x71002943b0,2696,fn_71002943b0,unknown,ai/navmesh?,U
 0x7100294e38,100,fn_7100294e38,unknown,ai/navmesh?,O
 0x7100294e9c,1716,fn_7100294e9c,unknown,ai/navmesh?,U
-0x7100295550,300,fn_7100295550,unknown,ai/navmesh?,U
+0x7100295550,300,fn_7100295550,unknown,ai/navmesh?,O
 0x710029567c,1708,fn_710029567c,unknown,ai/navmesh?,U
 0x7100295d28,2404,fn_7100295d28,unknown,ai/navmesh?,U
 0x710029668c,2656,fn_710029668c,unknown,ai/navmesh?,U
@@ -3637,7 +3637,7 @@ address,size,name,name_source,subsystem,status
 0x71002a18ac,784,fn_71002a18ac,unknown,ai/navmesh?,O
 0x71002a1bbc,1084,fn_71002a1bbc,unknown,ai/navmesh?,U
 0x71002a1ff8,360,fn_71002a1ff8,unknown,ai/navmesh?,O
-0x71002a2160,420,fn_71002a2160,unknown,ai/navmesh?,U
+0x71002a2160,420,fn_71002a2160,unknown,ai/navmesh?,O
 0x71002a2304,648,fn_71002a2304,unknown,ai/navmesh?,U
 0x71002a258c,100,fn_71002a258c,unknown,ai/navmesh?,O
 0x71002a25f0,772,fn_71002a25f0,unknown,ai/navmesh?,U
@@ -3821,7 +3821,7 @@ address,size,name,name_source,subsystem,status
 0x71002b009c,24,fn_71002b009c,unknown,game/components?,O
 0x71002b00b4,1996,fn_71002b00b4,unknown,ai/navmesh?,U
 0x71002b0880,1528,fn_71002b0880,unknown,ai/navmesh?,m
-0x71002b0e78,312,fn_71002b0e78,unknown,unknown,U
+0x71002b0e78,312,fn_71002b0e78,unknown,unknown,O
 0x71002b0fb0,188,fn_71002b0fb0,unknown,unknown,O
 0x71002b106c,516,fn_71002b106c,unknown,unknown,O
 0x71002b1270,212,fn_71002b1270,unknown,unknown,O
@@ -4431,7 +4431,7 @@ address,size,name,name_source,subsystem,status
 0x71002c57cc,76,fn_71002c57cc,unknown,ai/querysystem?,O
 0x71002c5818,140,fn_71002c5818,unknown,ai/querysystem?,O
 0x71002c58a4,40,fn_71002c58a4,unknown,ai/querysystem?,O
-0x71002c58cc,720,fn_71002c58cc,unknown,ai/querysystem?,U
+0x71002c58cc,720,fn_71002c58cc,unknown,ai/querysystem?,O
 0x71002c5b9c,88,fn_71002c5b9c,unknown,ai/querysystem?,O
 0x71002c5c00,1616,fn_71002c5c00,unknown,ai/querysystem?,O
 0x71002c6250,348,fn_71002c6250,unknown,ai/querysystem?,O
@@ -5457,7 +5457,7 @@ address,size,name,name_source,subsystem,status
 0x71002e5d74,8,animtree::CLookAtEntityControlDef::refl_Hash,reflection,animation,O
 0x71002e5d7c,28,animtree::CLookAtEntityControlDef::refl_TypeOf,reflection,animation,O
 0x71002e5d98,24,animtree::CLookAtEntityControlDef::refl_Construct,reflection,animation,O
-0x71002e5db0,208,animtree::CLookAtEntityControlDef::refl_CopyConstruct,reflection,animation,U
+0x71002e5db0,208,animtree::CLookAtEntityControlDef::refl_CopyConstruct,reflection,animation,O
 0x71002e5e80,176,animtree::CLookAtEntityControlDef::refl_MoveConstruct,reflection,animation,U
 0x71002e5f30,12,animtree::CLookAtEntityControlDef::refl_Destroy,reflection,animation,O
 0x71002e5f3c,48,animtree::CLookAtEntityControlDef::refl_CopyAssign,reflection,animation,O

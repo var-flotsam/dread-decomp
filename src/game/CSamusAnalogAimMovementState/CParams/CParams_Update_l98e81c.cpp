@@ -1,0 +1,142 @@
+// CSamusAnalogAimMovementState::CParams's unit (tools/tu_map.py unit 1456): the analog aim state's update.
+// After the base update, when the movement allows it and the camera's controller is a
+// CAutofocusAimCameraCtrl it asks for another movement state (the movement's track request, or a fixed
+// one); then, while the movement moves, it runs four steps on its state of kind 1 as long as the target
+// stays in state 15. Names and layouts are placeholders.
+#include "../../../game_s2/UnkSpitSend.h"
+#include "base/UnkCountedArray.h"
+#include "base/core/CBaseObject.h"
+#include "base/global/CStrId.h"
+#include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/ReflectedAttributes.h"
+#include "game/ActionInsertRequest.h"
+#include "game/AnimTime.h"
+#include "game/CAbilityGhostAura.h"
+#include "game/CCameraComponent.h"
+#include "game/CCharacterMovement.h"
+#include "game/CSamusAirMovementState/CParams.h"
+#include "game/CSamusMovementState/CParams.h"
+#include "game/UnkGameManager.h"
+#include "game/UnkGameManagerIdTable.h"
+#include "game/UnkTU1455.h"
+#include "game/UnkTU1501.h"
+#include "game/UnkTU1730.h"
+#include "types.h"
+
+struct UnkDesc16_ovb0004 {
+    u64 a, b;
+};
+
+// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask.
+struct UnkMoveTransition_ovb0004 {
+    s64 id;
+    UnkDesc16_ovb0004 desc;
+    AnimTimeRef blend;
+    u32 field_0x24;
+    u32 mask;
+
+    UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, AnimTimeRef b, u32 m)
+        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
+    UnkMoveTransition_ovb0004()
+        : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
+                                    g_anim_time_ref_start,
+                                    base::global::timeline::AllLayers().bits) {}
+};
+static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
+
+// A 64-bit word at a 4-byte aligned offset.
+typedef u64 UnkU64Align4_ovb0004 __attribute__((aligned(4)));
+
+// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), given the vtable of the state it asks for.
+struct UnkAimParams_l98e81c {
+    void* vtable;
+    UnkMoveTransition_ovb0004 transition;  // 0x8
+    u32 field_0x38;
+    UnkU64Align4_ovb0004 field_0x3c;
+    u32 field_0x44;
+
+    explicit UnkAimParams_l98e81c(void* state_vtable)
+        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
+        field_0x38 = 3;
+        field_0x3c = 0;
+        field_0x44 = 0;
+        vtable = state_vtable;
+    }
+};
+static_assert(sizeof(UnkAimParams_l98e81c) == 0x48, "layout");
+
+struct UnkAimMoveState_l98e81c {
+    void* vtable;
+    u8 pad_0x8[0x8];
+    s32 id;  // 0x10
+};
+
+struct UnkAimMovement_l98e81c {
+    u8 pad_0x0[0xf9];
+    bool moving;  // 0xf9
+    u8 pad_0xfa[0x2d18 - 0xfa];
+    base::UnkCountedArray<UnkAimMoveState_l98e81c*, 15> states;  // 0x2d18
+};
+
+struct UnkAimTarget_l98e81c {
+    u8 pad_0x0[0xa4];
+    s32 state;  // 0xa4
+};
+
+struct UnkAimOwner_l98e81c {
+    u8 pad_0x0[0x220];
+    void* field_0x220;
+};
+
+struct UnkAimState_l98e81c {
+    void* vtable;
+    UnkAimTarget_l98e81c* target;  // 0x8
+    u8 pad_0x10[0x20];
+    UnkAimOwner_l98e81c* owner;  // 0x30
+    UnkAimMovement_l98e81c* movement;  // 0x38
+};
+
+void fn_710098eb0c(UnkAimState_l98e81c* self);
+
+void fn_710098e81c(UnkAimState_l98e81c* self, void* arg) {
+    fn_71009b0d24(self, arg);
+    if (fn_71009e84e4(reinterpret_cast<char*>(self->movement)) && self->owner && self->owner->field_0x220) {
+        base::reflection::ReflectedObject* ctrl = fn_71010e37f4(fn_7100defcec(g_unk_7101d47310));
+        if (ctrl && fn_7100023d00(reinterpret_cast<const UnkCameraCtrl*>(ctrl), fn_7100720464())) {
+            UnkAimParams_l98e81c params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
+            ActionInsertRequest track =
+                fn_71009767f4(reinterpret_cast<UnkTrackMovement_ovb0021*>(self->movement), false);
+            if (track.action != -1) {
+                CSamusMovementState_CopyBlockUnlessIdUnset(reinterpret_cast<UnkParamHolder_b42*>(&params),
+                              reinterpret_cast<const UnkParamBlock_b42*>(&track));
+            } else {
+                // The id table's string id at +0xc98, which UnkGameManagerIdTable does not name yet.
+                const base::global::CStrId& id =
+                    *reinterpret_cast<const base::global::CStrId*>(GameManagerIdTable().pad_0x0 + 0xc98);
+                params.transition.id = id.data->Key();
+                params.transition.desc.a = -1;
+                params.transition.desc.b = 0x13df5c28full;
+            }
+            fn_710098ae04(reinterpret_cast<UnkAirTarget_B71a6*>(self->target),
+                          reinterpret_cast<UnkAirRequest_B71a6*>(&params));
+        }
+    }
+    UnkAimMovement_l98e81c* movement = self->movement;
+    if (!movement->moving)
+        return;
+    UnkAimMoveState_l98e81c* state = base::FindState(movement->states, 1);
+    UnkAirState_l989278* air_state = reinterpret_cast<UnkAirState_l989278*>(state);
+    const f32* dt = static_cast<const f32*>(arg);
+    if (self->target->state != 15)
+        return;
+    fn_710098996c(air_state, dt);
+    if (self->target->state != 15)
+        return;
+    fn_710098eb0c(self);
+    if (self->target->state != 15)
+        return;
+    fn_7100989ba4(air_state, dt);
+    if (self->target->state != 15)
+        return;
+    fn_710098a660(air_state, dt);
+}

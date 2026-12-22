@@ -12,6 +12,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypeDtors.h"
+#include "game/UnkTU92.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -22,7 +23,6 @@ extern template CClass::CClass(const CStrId&, const CClass*, base::reflection::C
                                base::reflection::ClassSetupFn, CVariable::refl_Description*);
 
 void fn_71000e8728(CClass*);
-extern CClass g_unk_7101d67598;
 extern u8 g_unk_7101d676d0[];
 
 void fn_71000e88c0() {

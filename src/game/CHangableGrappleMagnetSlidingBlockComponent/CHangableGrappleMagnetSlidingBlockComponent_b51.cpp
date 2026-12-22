@@ -1,4 +1,5 @@
 // CHangableGrappleMagnetSlidingBlockComponent: grapple attach test (unit 1281).
+#include "game/UnkHangableGrappleSurface.h"
 #include "types.h"
 
 namespace {
@@ -11,10 +12,9 @@ struct UnkVObj {
 }
 struct UnkGrappleQuery { char* ctx; };
 
-bool fn_7100825098(void* a, void* b, UnkGrappleQuery* q);
-
 bool fn_710082456c(void* a, void* b, UnkGrappleQuery* q) {
-    if (!fn_7100825098(a, b, q))
+    if (!fn_7100825098(static_cast<UnkHangable_b50*>(a), static_cast<UnkActor*>(b),
+                       reinterpret_cast<UnkHangMessage_b50*>(q)))
         return false;
     if (reinterpret_cast<UnkVObj*>(*(char**)(q->ctx + 0x10))->vf_11() & 0x20000)
         return true;

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100dcc404,1676,drafts/game/UnkTU2544/UnkTU2544_Start_ldcc404.cpp,operations,96.9,13,lean-w5-20261205,header declares 4th param bool (orig u32; draft does not include UnkTU2544.h); stp wzr;wzr at 0xcc/0xd0 emitte

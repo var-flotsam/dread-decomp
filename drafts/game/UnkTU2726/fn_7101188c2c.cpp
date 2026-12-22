@@ -32,6 +32,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTU56.h"
 #include "game/UnkXformNode.h"
+#include "game/animtree/CAnimTreeNode.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
@@ -48,7 +49,6 @@ void fn_7100d7b068(UnkEntityUpd_b0220* self, f32 dt, bool flag);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 // As src/game/animtree/CAnimTreeNode/CAnimTreeNode_GlobalWeight_ovb0097.cpp defines it.
 struct UnkAnimTreeNode_ovb0097;
-void fn_71002df844(UnkAnimTreeNode_ovb0097* self);
 // As src/game/UnkTU2726/UnkTU2726_Death_l18cdfc.cpp defines it.
 struct UnkIngameMenu_l18cdfc;
 void fn_710118cdfc(UnkIngameMenu_l18cdfc* self);
@@ -143,7 +143,7 @@ struct UnkGameManagerView_l188c2c {
 
 struct UnkPromptHolder_l188c2c {
     u8 pad_0x0[0x10];
-    UnkGuiDisplayObject* prompt;  // 0x10
+    UnkGuiDisplayObjectContainer* prompt;  // 0x10
 };
 
 struct UnkFadeTarget_l188c2c {
@@ -408,7 +408,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         UnkPromptHolder_l188c2c* holder = static_cast<UnkPromptHolder_l188c2c*>(g_unk_7101d47310->field_0x2258);
         if (!holder)
             break;
-        UnkGuiDisplayObject* prompt = holder->prompt;
+        UnkGuiDisplayObjectContainer* prompt = holder->prompt;
         if (!prompt)
             break;
         if (self->field_0x2b8 < 0.0f) {

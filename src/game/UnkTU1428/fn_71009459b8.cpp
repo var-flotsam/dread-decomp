@@ -60,7 +60,6 @@ struct UnkBallActor_l9459b8 {
 // Stops a sound the actor plays (fn_7100d7c558, in CEntity's unit).
 void fn_7100d7c558(UnkBallActor_l9459b8* actor, base::snd::SoundHandle* handle, f32 fade, f32 delay);
 // Moves a playing sound to a position.
-void fn_7100105ebc(UnkLoopSound_l9459b8* sound, const CVector3D& pos);
 
 // The speed from which the loop's pitch drops, in the morph ball tunables (g_unk_71727393d8).
 struct UnkBallTunable_l9459b8 {

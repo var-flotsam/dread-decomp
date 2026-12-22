@@ -7,7 +7,6 @@
 #include "game/UnkSlots.h"
 #include "game/UnkSmMachine_b61.h"
 #include "game/UnkSmState_b61.h"
-#include "game/UnkStateMachineFind.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU39.h"
 #include "game/UnkV4_b47.h"
@@ -61,7 +60,7 @@ static inline void RequestState_l6604a8(UnkSmMachine_b61* self, u32 id) {
         return;
     UnkSmState_b61* cur = self->current;
     if (!cur || cur->id != id) {
-        if (UnkSmState_b61* next = FindStateById(self->states, self->count, id)) {
+        if (UnkSmState_b61* next = base::FindState(self->states, id)) {
             if (cur) {
                 cur->vf_0x18(id);
                 self->vf_0x28(self->current, next);

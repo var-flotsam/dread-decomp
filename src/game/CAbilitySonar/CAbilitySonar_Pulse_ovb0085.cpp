@@ -7,6 +7,7 @@
 // resource does not load (fn_7100339a50, fn_7100339ea0 in CAbilitySonar.cpp) the object is deleted). Names
 // and layouts are placeholders.
 #include <new>
+#include "base/UnkCountedArray.h"
 #include "base/UnkPooledStrId.h"
 #include "base/UnkResKey.h"
 #include "base/global/CRntDictionary.h"
@@ -93,8 +94,7 @@ struct UnkAbilitySonar_ovb0085 {
     UnkSwitchObject* field_0x398;
     u8 pad_0x3a0[0x3d0 - 0x3a0];
     u32 field_0x3d0;
-    u32 count;
-    UnkSonarItem_ovb0085* items[1];
+    base::UnkCountedArray<UnkSonarItem_ovb0085*, 1> items;  // capacity unknown
     u8 pad_0x3e0[0x790 - 0x3e0];
     UnkSonarSoundRef_ovb0085 sound_0x790;
     UnkSonarSoundRef_ovb0085 sound_0x7a0;
@@ -109,14 +109,9 @@ static inline void FadeOut(const UnkSonarSoundRef_ovb0085& ref) {
 
 void fn_7100335458(UnkAbilitySonar_ovb0085* self, bool flag) {
     self->field_0x3d0 = 0;
-    u64 bytes = (u64)self->count * 8;
-    asm("" : "+r"(bytes));  // as fn_7100336474 (CAbilitySonar_Reset_b46.cpp): the byte size is tested
-    for (u64 offset = 0; offset != bytes; offset += 8) {
-        UnkSonarItem_ovb0085* item =
-            *reinterpret_cast<UnkSonarItem_ovb0085**>(reinterpret_cast<char*>(self->items) + offset);
-        item->vtable->vf_0x20(item);
-    }
-    self->count = 0;
+    for (UnkSonarItem_ovb0085 **it = self->items.begin(), **end = self->items.end(); it != end; ++it)
+        (*it)->vtable->vf_0x20(*it);
+    self->items.count = 0;
     FadeOut(self->sound_0x790);
     FadeOut(self->sound_0x7a0);
     if (UnkSwitchObject* object = self->field_0x398) {

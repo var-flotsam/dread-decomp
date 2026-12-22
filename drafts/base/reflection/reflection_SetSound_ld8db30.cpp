@@ -134,6 +134,22 @@ inline void MuteKind(UnkSoundMgr* sounds, u32 kind) {
                   0.0f);
 }
 
+// Statics of this TU that aren't reconstructed: padding that puts the descriptors at
+// their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
+namespace {
+alignas(8) char unk_statics_0[0x30];
+alignas(8) char unk_statics_1[0x30];
+alignas(8) char unk_statics_2[0x30];
+char unk_statics_anchor;
+}  // namespace
+void refl_UnkStaticsUse_7100d8db30(void** out) {
+    out[0] = unk_statics_0;
+    out[1] = unk_statics_1;
+    out[2] = unk_statics_2;
+    out[3] = &unk_statics_anchor;
+}
+
+// CLEANUP(steering): padding: the unit's unwritten statics between the guard and the descriptor
 void fn_7100d8db30(UnkUnit2525_b51* manager, void* resource, bool force) {
     UnkEnvManager_d8db30* self = reinterpret_cast<UnkEnvManager_d8db30*>(manager);
     UnkEnvSound_d8db30* sound = static_cast<UnkEnvSound_d8db30*>(resource);

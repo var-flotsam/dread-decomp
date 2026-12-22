@@ -194,8 +194,6 @@ s32 TeleportEntityToStartPoint(lua_State* L) {
 }
 }  // namespace lua_bind
 
-void fn_7100dffe04(UnkGameManager* self, s32 value);
-
 static inline const CGameBBPropID& Qid(UnkGameManagerDef& def) {
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());

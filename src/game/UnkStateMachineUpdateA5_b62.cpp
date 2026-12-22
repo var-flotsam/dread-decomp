@@ -4,7 +4,7 @@
 // times, while marked busy. Each one's own unit. Names are placeholders.
 #include "game/CActorComponent.h"
 #include "game/CComponent.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU1176.h"
 #include "types.h"
 
@@ -18,8 +18,6 @@ struct UnkSmState_A5_b62 {
     u32 id;
 };
 
-typedef UnkSmState_A5_b62* __attribute__((aligned(4))) UnkSmStatePtr_A5_b62;
-
 struct UnkSmMachine_A5_b62 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -31,8 +29,7 @@ struct UnkSmMachine_A5_b62 {
     u64 field_0x8;
     UnkSmState_A5_b62* current;
     UnkSmState_A5_b62* previous;
-    u32 count;
-    UnkSmStatePtr_A5_b62 states[16];
+    base::UnkCountedArray<UnkSmState_A5_b62*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -44,7 +41,7 @@ struct UnkSmOwner_A5_b62 {
 };
 
 static inline bool FindState_A5_b62(UnkSmMachine_A5_b62* self, u32 id, UnkSmState_A5_b62*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

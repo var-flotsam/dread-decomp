@@ -13,7 +13,9 @@ struct UnkAudioPreset_b0038;
 namespace base::snd { struct SoundHandle; }
 struct UnkDropPlayer_ovb0208;
 struct UnkDropTarget;
+struct UnkEntityWithSound;
 base::snd::SoundHandle fn_7101024b28(UnkDropTarget* self, void* record, void* source, void* a, u32 b);
+base::snd::SoundHandle fn_71010247e4(UnkDropTarget* self, void* ids, UnkEntityWithSound* entity, const f32* position, void* scales, u32 b);
 base::snd::SoundHandle fn_7101023f04(UnkDropTarget* target, void* entry, UnkDropPlayer_ovb0208* player, void* arg4, u32 arg5);
 extern void* g_unk_7101cac5d8[];
 extern void* g_unk_7101cac688[];

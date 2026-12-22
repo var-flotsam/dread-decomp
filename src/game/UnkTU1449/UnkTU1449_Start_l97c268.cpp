@@ -5,13 +5,10 @@
 #include "base/math/CVector.h"
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkGrappleParams_b65a6.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-struct UnkGrappleState_b65a6;
-void CSamusGrappleMovementState_SetParams(UnkGrappleState_b65a6* self, const UnkGrappleParams_b65a6* params);
 
 // The grapple movement tunable (g_unk_717273ba88).
 struct UnkGrappleTunable_l97c268 {
@@ -46,8 +43,6 @@ struct UnkSmState_l97c268 {
     u32 id;
 };
 
-typedef UnkSmState_l97c268* __attribute__((aligned(4))) UnkSmStatePtr_l97c268;
-
 struct UnkSmMachine_l97c268 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -59,14 +54,13 @@ struct UnkSmMachine_l97c268 {
     u64 field_0x8;
     UnkSmState_l97c268* current;
     UnkSmState_l97c268* previous;
-    u32 count;
-    UnkSmStatePtr_l97c268 states[16];
+    base::UnkCountedArray<UnkSmState_l97c268*, 16> states;
     u32 pending;
     bool busy;
 };
 
 static inline bool FindState_l97c268(UnkSmMachine_l97c268* self, u32 id, UnkSmState_l97c268*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

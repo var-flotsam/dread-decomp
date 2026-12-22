@@ -51,7 +51,6 @@ struct UnkObsydomithonAI_l62e3bc {
 static_assert(__builtin_offsetof(UnkObsydomithonAI_l62e3bc, facing) == 0x1475c, "layout");
 
 struct UnkObsydomithonAI_b66a4;
-bool fn_710062ea78(UnkObsydomithonAI_b66a4* self);
 
 static inline bool InReach_l62e3bc(UnkObsydomithonAI_l62e3bc* self) {
     return fn_710062ea78(reinterpret_cast<UnkObsydomithonAI_b66a4*>(self));

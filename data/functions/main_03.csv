@@ -377,7 +377,7 @@ address,size,name,name_source,subsystem,status
 0x710031fad0,504,fn_710031fad0,unknown,game?,O
 0x710031fcd0,996,fn_710031fcd0,unknown,game?,O
 0x71003200b4,4,operator.delete,symbol,game?,O
-0x71003200b8,436,fn_71003200b8,unknown,game?,U
+0x71003200b8,436,fn_71003200b8,unknown,game?,O
 0x710032026c,4,CAbilityOpticCamouflage::refl_AddAttributes,reflection,game,O
 0x7100320270,244,CAbilityOpticCamouflage::refl_GetClass,reflection,game,O
 0x7100320364,4,CAbilityOpticCamouflage::refl_AddFields,reflection,game,O
@@ -699,7 +699,7 @@ address,size,name,name_source,subsystem,status
 0x71003357b4,164,fn_71003357b4,unknown,game?,O
 0x7100335858,648,fn_7100335858,unknown,game?,U
 0x7100335ae0,120,fn_7100335ae0,unknown,game?,O
-0x7100335b58,864,fn_7100335b58,unknown,game?,U
+0x7100335b58,864,fn_7100335b58,unknown,game?,O
 0x7100335eb8,624,fn_7100335eb8,unknown,game?,U
 0x7100336128,844,fn_7100336128,unknown,game?,U
 0x7100336474,84,fn_7100336474,unknown,game?,O
@@ -2461,7 +2461,7 @@ address,size,name,name_source,subsystem,status
 0x710038c4c8,1016,fn_710038c4c8,unknown,ai/behaviortree?,U
 0x710038c8c0,1180,fn_710038c8c0,unknown,ai/behaviortree?,U
 0x710038cd5c,320,fn_710038cd5c,unknown,ai/behaviortree?,O
-0x710038ce9c,712,fn_710038ce9c,unknown,ai/behaviortree?,U
+0x710038ce9c,712,fn_710038ce9c,unknown,ai/behaviortree?,O
 0x710038d164,28,behaviortree::CInPathPatrolAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x710038d180,564,fn_710038d180,unknown,ai/behaviortree?,O
 0x710038d3b4,36,fn_710038d3b4,unknown,ai/behaviortree?,O
@@ -4400,7 +4400,7 @@ address,size,name,name_source,subsystem,status
 0x71003ca8a8,432,fn_71003ca8a8,unknown,game/ai?,O
 0x71003caa58,1776,fn_71003caa58,unknown,game/ai?,U
 0x71003cb148,264,fn_71003cb148,unknown,game/ai?,O
-0x71003cb250,680,fn_71003cb250,unknown,game/ai?,U
+0x71003cb250,680,fn_71003cb250,unknown,game/ai?,O
 0x71003cb4f8,552,fn_71003cb4f8,unknown,game/ai?,U
 0x71003cb720,324,fn_71003cb720,unknown,game/ai?,O
 0x71003cb864,568,fn_71003cb864,unknown,game/ai?,U
@@ -5415,7 +5415,7 @@ address,size,name,name_source,subsystem,status
 0x71003fbd90,124,fn_71003fbd90,unknown,game/ai?,O
 0x71003fbe0c,208,fn_71003fbe0c,unknown,game/ai?,M
 0x71003fbedc,132,fn_71003fbedc,unknown,game/ai?,O
-0x71003fbf60,328,fn_71003fbf60,unknown,game/ai?,U
+0x71003fbf60,328,fn_71003fbf60,unknown,game/ai?,O
 0x71003fc0a8,316,fn_71003fc0a8,unknown,game/ai?,O
 0x71003fc1e4,304,fn_71003fc1e4,unknown,game/ai?,U
 0x71003fc314,292,fn_71003fc314,unknown,game/ai?,O

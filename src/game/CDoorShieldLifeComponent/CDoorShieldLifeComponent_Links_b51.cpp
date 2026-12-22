@@ -1,10 +1,10 @@
 // CDoorShieldLifeComponent (unit 1377): dropping the navigation links the component added.
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkTU375.h"
+#include "game/navmesh/CNavMesh.h"
 
 struct UnkNode_71002b5698;
-void fn_71002b5698(UnkNode_71002b5698* self);
-void fn_710027e18c(UnkNavMesh* navmesh, UnkNode_71002b5698* link);
 
 // The links follow their count directly (4-byte aligned).
 typedef UnkNode_71002b5698* __attribute__((aligned(4))) UnkNodePtr;

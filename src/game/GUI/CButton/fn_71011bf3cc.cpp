@@ -11,6 +11,7 @@
 #include "base/reflection/TypeObject.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CButton.h"
+#include "game/GUI/CList.h"
 #include "game/UnkButtonClassData_l1c1530.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -21,8 +22,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-void fn_710120186c(UnkGuiDisplayObject* list);
 
 // What the target hands out to be watched: a set at +0x18.
 struct UnkButtonWatched_l1bf3cc {

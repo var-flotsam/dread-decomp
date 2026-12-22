@@ -61,7 +61,6 @@ struct UnkStartPointSelf {
 
 void fn_7100df249c(UnkGameManager* self, const base::global::CStrId* id, bool flag);
 struct UnkPlayer;
-void fn_7100e01fc8(UnkGameManager* self);
 struct UnkDoorRegistry_b61;
 void fn_7100ddb9a4(UnkDoorRegistry_b61* self, UnkStartPointSelf* component);
 
