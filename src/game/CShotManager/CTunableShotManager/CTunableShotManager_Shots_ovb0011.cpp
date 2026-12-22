@@ -10,6 +10,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/CLightManager.h"
+#include "game/CSamusGunComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
@@ -446,7 +447,6 @@ struct UnkRefRecord18_b0011 {
 };
 using UnkRefRecord18Vec_b0011 = UnkCopyVec_b0011<UnkRefRecord18_b0011>;
 struct UnkGunShot_ovb0070;
-void fn_710085c338(base::global::CRntVector<UnkGunShot_ovb0070>* shots, u32 n);
 template <>
 inline void UnkRefRecord18Vec_b0011::Reserve(u32 n) {
     fn_710085c338(reinterpret_cast<base::global::CRntVector<UnkGunShot_ovb0070>*>(this), n);

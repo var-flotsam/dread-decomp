@@ -2668,7 +2668,7 @@ address,size,name,name_source,subsystem,status
 0x7100d5244c,1008,fn_7100d5244c,unknown,game?,U
 0x7100d5283c,916,fn_7100d5283c,unknown,game?,U
 0x7100d52bd0,1020,fn_7100d52bd0,unknown,game?,O
-0x7100d52fcc,944,fn_7100d52fcc,unknown,game?,U
+0x7100d52fcc,944,fn_7100d52fcc,unknown,game?,O
 0x7100d5337c,340,fn_7100d5337c,unknown,engine/reflection?,O
 0x7100d534d0,340,fn_7100d534d0,unknown,engine/reflection?,O
 0x7100d53624,352,fn_7100d53624,unknown,engine/reflection?,O
@@ -2728,7 +2728,7 @@ address,size,name,name_source,subsystem,status
 0x7100d5abfc,84,fn_7100d5abfc,unknown,game/components?,m
 0x7100d5ac50,852,fn_7100d5ac50,unknown,unknown,U
 0x7100d5afa4,708,fn_7100d5afa4,unknown,unknown,m
-0x7100d5b268,540,fn_7100d5b268,unknown,game?,U
+0x7100d5b268,540,fn_7100d5b268,unknown,game?,O
 0x7100d5b484,656,QueryCollisionTreeForTransformedShapeOverlaps,inferred,unknown,O
 0x7100d5b714,12,fn_7100d5b714,unknown,game/components?,O
 0x7100d5b720,504,fn_7100d5b720,unknown,unknown,m
@@ -5668,7 +5668,7 @@ address,size,name,name_source,subsystem,status
 0x7100df93d4,748,fn_7100df93d4,unknown,unknown,O
 0x7100df96c0,104,fn_7100df96c0,unknown,gui?,O
 0x7100df9728,140,fn_7100df9728,unknown,unknown,O
-0x7100df97b4,560,fn_7100df97b4,unknown,unknown,U
+0x7100df97b4,560,fn_7100df97b4,unknown,unknown,O
 0x7100df99e4,20,fn_7100df99e4,unknown,script/bindings?,O
 0x7100df99f8,1560,fn_7100df99f8,unknown,unknown,O
 0x7100dfa010,468,fn_7100dfa010,unknown,gui?,O

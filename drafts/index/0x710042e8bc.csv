@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710042e8bc,656,drafts/game/CChozoCommanderKiCounterAttack/CChozoCommanderKiCounterAttack_Trigger_l42e8bc.cpp,calls,23.1,125,lean-nt1k,fn_7100d7c990 call block tail-duplicated into both isCommander paths; return value kept in w8 (reuses tunable
+0x710042e8bc,656,drafts/game/CChozoCommanderKiCounterAttack/CChozoCommanderKiCounterAttack_Trigger_l42e8bc.cpp,registers or order,87.8,20,anyu1222e,range test only: load/schedule order of the distance compare (orig loads player xyz; then owner). Declaring mo

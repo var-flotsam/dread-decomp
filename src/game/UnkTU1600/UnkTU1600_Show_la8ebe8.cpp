@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CInputComponent.h"
+#include "game/CTeleporterUsableComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -31,8 +32,6 @@ using UnkTeleporterListeners = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkTeleporterListeners*, const u64*);
 
 struct UnkLinkGroups;
-
-extern __attribute__((visibility("hidden"))) char g_unk_71727519c0[];
 
 void fn_7100a8f8f4();
 

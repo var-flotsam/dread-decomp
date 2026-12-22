@@ -26,7 +26,6 @@ using base::global::CStrId;
 
 struct UnkWarLotusAI;
 struct UnkCollisionContainer;
-extern CStrId g_unk_71726f9438 __attribute__((visibility("hidden")));
 extern u64 g_unk_710164a338;
 
 struct UnkObsydomithonOwner_b0129a {

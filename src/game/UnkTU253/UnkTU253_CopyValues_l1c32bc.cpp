@@ -2,10 +2,9 @@
 // nothing to copy. Names and layouts are placeholders.
 #include <cstring>
 
+#include "game/SaveListFlagsToPreviousAndOptionallyClear.h"
 #include "game/UnkTU253.h"
 #include "types.h"
-
-u64 fn_710019964c(char* p0, char* p1);
 
 // What this file reads of an UnkSource_710020c780 (src/game_71001e2acc/fn_710020c780.cpp).
 struct UnkValueTableOwner {

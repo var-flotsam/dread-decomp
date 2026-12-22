@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/CObsydomithonAIComponent.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -17,7 +18,6 @@ using base::reflection::ReflectedObject;
 struct UnkAttackBase;
 void fn_710062ae0c();
 struct UnkObsydomithonAI_b0129b;
-void fn_710062cd74(UnkObsydomithonAI_b0129b* self, f32 angle);
 
 struct UnkObsydomithonOwner_A3_b73 {
     u8 pad_0x0[0x220];

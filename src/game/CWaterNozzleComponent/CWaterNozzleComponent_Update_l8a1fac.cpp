@@ -26,7 +26,6 @@ using UnkRef = base::UnkRefPtrMember;
 struct UnkEntityBounds;
 extern u64 g_unk_710164af50;
 extern u64 g_unk_710164af68;
-extern __attribute__((visibility("hidden"))) char g_unk_717272dc00[];
 
 struct UnkNozzleTunable_l8a1fac {
     u8 pad_0x0[0x24];

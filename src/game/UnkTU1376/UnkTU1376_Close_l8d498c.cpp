@@ -2,6 +2,7 @@
 // component the open or close action, requests state 2 and registers the door. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CAutsharpAIComponent.h"
+#include "game/GetHighestCentralUnitValueAndId.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -12,7 +13,6 @@
 
 struct UnkDoorLifeA5_b61;
 bool fn_71008d4e14(UnkDoorLife_b44a2* self);
-void fn_7100ddb6f8(UnkDoorRegistry_b61* self, UnkDoorLifeA5_b61* door);
 
 struct UnkDoorState_l8d498c {
     virtual void vf_0x0();

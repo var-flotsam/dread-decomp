@@ -4,6 +4,7 @@
 #include "UnkArmMemberFn.h"
 #include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
+#include "game/GUI/CIngameMenu.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -108,8 +109,6 @@ struct UnkStateFns_lb30d70 {
 };
 
 UnkStateFns_lb30d70* fn_7100b2f03c(UnkStateTable_lb30d70** table, s32 state);
-
-extern base::global::CStrId g_unk_7172762fd8 __attribute__((visibility("hidden")));
 
 static inline UnkHighlight_lb30d70* GetHolder(void* p) {
     UnkHighlightRef_lb30d70* ref = static_cast<UnkHighlightRef_lb30d70*>(p);

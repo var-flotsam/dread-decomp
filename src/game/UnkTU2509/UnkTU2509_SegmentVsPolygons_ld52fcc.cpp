@@ -2,6 +2,7 @@
 // tried first, then the segment's centre and each polygon's first vertex. Names and layouts are
 // placeholders.
 #include "game/UnkPoint2D_d52bd0.h"
+#include "game/UnkTU2509.h"
 #include "game/UnkTU2517.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
@@ -76,7 +77,6 @@ struct UnkContactSink_d52fcc {
     virtual UnkColliderResult vf_0x10(const UnkContactHit_d52fcc& hit);
 };
 
-extern char g_unk_7101aa8870[];  // the local query's vtable
 extern char g_unk_7101aa8ce0[];  // the segment shape's vtable
 
 // The query the collection runs for a shape placed in its frame: where to report the points, the

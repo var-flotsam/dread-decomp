@@ -12,7 +12,9 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkProfileSaveArg.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2730.h"
 #include "game/UnkTU2768.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
@@ -21,8 +23,6 @@ using base::global::CRntString;
 
 struct UnkUserDataOwner;
 
-void fn_7101198c0c(void* gui);
-extern UnkPropertyEx<> g_unk_7172758bf0;  // "CreatedBuildVersionNumber"
 extern u32 g_unk_7101a20300;              // the build number (fn_7100000980's first store)
 
 static inline UnkUserDataOwner* GetOwner() {

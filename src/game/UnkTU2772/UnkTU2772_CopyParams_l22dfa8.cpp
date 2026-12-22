@@ -1,5 +1,6 @@
 // nn::atk unit 2772: reads one voice's volumes, send settings and channel mask and applies them to a player
 // (fn_710122db9c); the second send block only when the voice has sends. Names and layouts are placeholders.
+#include "game/UnkTU2772.h"
 #include "types.h"
 
 template <typename T>
@@ -10,7 +11,6 @@ struct UnkAtkSendA_l22db9c;
 struct UnkAtkSendB_l22db9c;
 struct UnkAtkPlayer_l22db9c;
 
-bool fn_710120f414(UnkAtkVoice_l22db9c* voice);
 UnkAtkArray_l22db9c<f32>* fn_710120f338(UnkAtkVoice_l22db9c* voice);
 UnkAtkSendA_l22db9c* fn_710120f3a4(UnkAtkVoice_l22db9c* voice);
 UnkAtkSendB_l22db9c* fn_710120f3c0(UnkAtkVoice_l22db9c* voice);

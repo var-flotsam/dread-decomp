@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003ffd84,232,drafts/game/CCentralUnitCannonBeamMovementComponent/fn_71003ffd84.cpp,operations,27.6,38,lean-sib2,36-byte hit point copy (+0x14 -> +0x3b4): original loads all five pieces first and stores each at its own addr; any-kind test (RULES 11; 2026-12-03): fail; the original writes a byte that it leaves unwritten before a call; not to be promoted unchanged
+0x71003ffd84,232,drafts/game/CCentralUnitCannonBeamMovementComponent/CCentralUnitCannonBeamMovementComponent_Hit_l3ffd84.cpp,registers or order,69.0,18,anyu1222e,hit record copy: original loads all five pieces before the id store and point stores; ours interleaves; same i

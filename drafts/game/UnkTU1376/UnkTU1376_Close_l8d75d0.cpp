@@ -31,7 +31,7 @@ extern const u64 g_unk_710164b0b0;
 
 struct UnkDoorGfx_l8d75d0 {
     u8 pad_0x0[0x138];
-    void* slots;  // 0x138
+    UnkSlots* slots;  // 0x138
 };
 
 struct UnkDoorHolder_l8d75d0 {
@@ -104,6 +104,15 @@ static inline void Send(UnkAnimationComponent* animation, u64 hash, base::reflec
                                           &g_anim_time_ref_start, mask);
 }
 
+// Sets the slot colour at once, or fades to it.
+static inline void SetSlot(u32 slot, UnkSlots* slots, u32 kind, base::math::CVector4D* colour) {
+    fn_71001c2764(slots, slot, kind, colour, 1, true);
+}
+
+static inline void FadeSlot(u32 slot, UnkSlots* slots, u32 kind, base::math::CVector4D* colour) {
+    fn_71001c2ec0(slots, slot, kind, colour, 1, 0.15f);
+}
+
 void fn_71008d75d0(UnkDoorLife_l8d75d0* self) {
     base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg mask;
@@ -128,19 +137,19 @@ void fn_71008d75d0(UnkDoorLife_l8d75d0* self) {
             UnkDoorGfx_l8d75d0* gfx = holder->gfx;
             if (self->field_0xa10 != 0xffffffff) {
                 if (fn_710024fb2c(reinterpret_cast<UnkActivatable_b48*>(self))) {
-                    fn_71001c2ec0(gfx->slots, self->field_0xa10, 0,
-                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4), 1, 0.15f);
-                    fn_71001c2ec0(gfx->slots, self->field_0xa10, 1,
-                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4.field_0x10), 1, 0.15f);
-                    fn_71001c2ec0(gfx->slots, self->field_0xa10, 3,
-                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4.field_0x20), 1, 0.15f);
+                    FadeSlot(self->field_0xa10, gfx->slots, 0,
+                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4));
+                    FadeSlot(self->field_0xa10, gfx->slots, 1,
+                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4.field_0x10));
+                    FadeSlot(self->field_0xa10, gfx->slots, 3,
+                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4.field_0x20));
                 } else {
-                    fn_71001c2764(reinterpret_cast<UnkSlots*>(gfx->slots), self->field_0xa10, 0,
-                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4), 1, true);
-                    fn_71001c2764(reinterpret_cast<UnkSlots*>(gfx->slots), self->field_0xa10, 1,
-                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4.field_0x10), 1, true);
-                    fn_71001c2764(reinterpret_cast<UnkSlots*>(gfx->slots), self->field_0xa10, 3,
-                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4.field_0x20), 1, true);
+                    SetSlot(self->field_0xa10, gfx->slots, 0,
+                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4));
+                    SetSlot(self->field_0xa10, gfx->slots, 1,
+                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4.field_0x10));
+                    SetSlot(self->field_0xa10, gfx->slots, 3,
+                                  reinterpret_cast<base::math::CVector4D*>(&g_unk_71727313d4.field_0x20));
                 }
             }
             if (UnkUnit2186Object* light = fn_71008d5d2c(self->owner)) {

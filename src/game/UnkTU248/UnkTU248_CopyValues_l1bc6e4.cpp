@@ -2,9 +2,8 @@
 // Names and layouts are placeholders.
 #include <cstring>
 
+#include "game/UnkTU211.h"
 #include "types.h"
-
-u64 fn_710019190c(char* p0, char* p1);
 
 struct UnkKeyInfo248 {
     u8 pad_0x0[0x30];

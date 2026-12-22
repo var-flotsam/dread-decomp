@@ -6,15 +6,14 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CMainMenu.h"
+#include "game/GUI/CMainMenuComposition.h"
+#include "game/GUI/CSlotSelectedComposition.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-const base::reflection::CClass* fn_7100b369a0();
-const base::reflection::CClass* fn_7100b7c7d4();
 
 struct UnkClone_fn_7100b34974;
 using UnkMenuStateSlot_lb35f50 = UnkCloneElem<UnkClone_fn_7100b34974, 8>;
@@ -95,10 +94,6 @@ static inline UnkGuiDisplayObject* As(UnkGuiDisplayObject* obj) {
                ? obj
                : nullptr;
 }
-
-void fn_7100b36ee8(UnkGuiDisplayObject* panel);
-UnkGuiDisplayObject* fn_7100b36fb8(UnkGuiDisplayObject* panel);
-void fn_7100b7ccd0(UnkGuiDisplayObject* panel);
 
 // Takes the panel's focus set when the panel is usable and no set is held yet; returns whether it did.
 static inline bool TakeFocus(UnkMainMenu_lb35f50* self, UnkMenuPanel_lb35f50* panel) {

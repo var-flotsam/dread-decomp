@@ -17,7 +17,6 @@
 struct UnkRangeOwner;
 
 // The definition of fn_710019190c is generated (src/lifted/); its declaration is copied from there.
-u64 fn_710019190c(char* p0, char* p1);
 void fn_7100192994(void* p);
 void fn_7100216b00(UnkRangeOwner* self, const f32* p, f32 margin);
 

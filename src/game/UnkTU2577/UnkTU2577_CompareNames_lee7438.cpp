@@ -17,8 +17,6 @@ struct UnkSubAreaKey_lee7438 {
     CStrId key;  // 0x38
 };
 
-void fn_7100eeb87c(CSubAreaManager* self, const CStrId* key, CRntVector<CStrId>* out);
-
 // Reads through the growing accessor, though the index is always in range.
 static inline bool Contains(CRntVector<CStrId>& names, const CStrId& id) {
     for (u32 i = 0; i < names.count; ++i)

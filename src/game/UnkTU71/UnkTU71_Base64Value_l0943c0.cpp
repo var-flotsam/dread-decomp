@@ -4,14 +4,13 @@
 
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkTU71.h"
 #include "types.h"
 
 using base::global::CRntVector;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
-
-void fn_7100094798(void* vector);
 
 // The function's static table and its guard, as the compiler placed them.
 struct UnkDecodeStatics_l0943c0 {

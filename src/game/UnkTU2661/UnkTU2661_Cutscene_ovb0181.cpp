@@ -51,7 +51,6 @@ struct UnkCutscene_b0181 {
 };
 
 void fn_7101066a70(UnkCutsceneEntry_b0181* entry);
-void* fn_7101066438(UnkCutsceneEntry_b0181* entry);
 
 // Whether every entry is either without an object or flagged.
 bool fn_710106cd50(UnkCutscene_b0181* self) {

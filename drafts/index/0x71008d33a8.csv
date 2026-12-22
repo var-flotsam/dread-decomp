@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008d33a8,1236,drafts/game/UnkTU1376/fn_71008d33a8.cpp,control flow,4.2,282,lean-sib3,inlined state switch: original keeps found/next/enter in 3 regs (x19-x26+x28 saved); ours saves one fewer; shi
+0x71008d33a8,1236,drafts/game/UnkTU1376/UnkTU1376_Update_l8d33a8.cpp,registers or order,89.0,34,anyu1222e,same instructions; found/next pointers in swapped registers (34 insns)

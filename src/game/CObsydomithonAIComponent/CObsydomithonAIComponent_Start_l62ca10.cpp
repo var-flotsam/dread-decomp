@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/CObsydomithonAIComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU1730.h"
@@ -22,9 +23,6 @@ void fn_710062fe50();
 struct UnkObsyAI_A4_b71;
 void fn_710062cc94(UnkObsyAI_A4_b71* self);
 struct UnkObsydomithonAI_b0129b;
-void fn_710062cd74(UnkObsydomithonAI_b0129b* self, f32 angle);
-
-extern CStrId g_unk_71726f9438 __attribute__((visibility("hidden")));
 
 // A collider's bounding box.
 struct UnkBounds_l62ca10 {

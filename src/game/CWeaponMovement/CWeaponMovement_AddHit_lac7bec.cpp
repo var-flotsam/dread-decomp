@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CSamusGunComponent.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkHitInfo.h"
@@ -26,7 +27,6 @@ base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 // The growth of an array of 0x18-byte entries that start with a counted reference, declared as its definition
 // (the gun component's shots) has it.
 struct UnkGunShot_ovb0070;
-void fn_710085c338(base::global::CRntVector<UnkGunShot_ovb0070>* shots, u32 n);
 
 static const s32 kNoPart = -0x7fffffff - 1;
 

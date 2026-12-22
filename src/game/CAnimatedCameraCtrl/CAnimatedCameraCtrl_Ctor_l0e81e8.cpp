@@ -4,6 +4,7 @@
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "game/CAnimatedCameraCtrl.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU39.h"
@@ -11,7 +12,6 @@
 #include <new>
 
 struct UnkStruct_7100763ed4;
-extern void* g_unk_7101cb1550[];
 
 namespace {
 

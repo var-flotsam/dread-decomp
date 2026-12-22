@@ -174,7 +174,6 @@ struct UnkStateOwner {
 struct UnkStateSink;
 struct UnkStateKey;
 void fn_7100b2d0a4(UnkStateOwner* self);
-extern base::global::CStrId g_unk_7172762fd8 __attribute__((visibility("hidden")));
 void fn_7100e9b464(void* target, bool value);
 void fn_7100e9b1f8(void* target, bool value);
 void fn_7100b2cb44(UnkStateOwner* self);

@@ -1,5 +1,5 @@
-// CShakernautAIComponent: tests a segment from a projected point, offset by a stored 2D vector
-// scaled by 4000, against the collision tree with mask 0x20. Names and layouts are placeholders.
+// CShakernautAIComponent: tests a segment from a point's plane projection along a stored 2D direction,
+// 4000 units long, against the collision tree with mask 0x20. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
@@ -61,7 +61,7 @@ struct UnkProbeQuery_l6b0800 {
     CVector3D origin;
     u64 field_0x68;
 
-    explicit UnkProbeQuery_l6b0800(const CVector3D& o) {
+    explicit UnkProbeQuery_l6b0800(CVector3D o) {
         vtable = g_unk_7101a20fa8 + 2;
         field_0x50 = false;
         origin = o;
@@ -70,6 +70,7 @@ struct UnkProbeQuery_l6b0800 {
     ~UnkProbeQuery_l6b0800() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
+// The segment fn_7100d5c518 tests: its two ends and the vector between them.
 struct UnkProbeSegment_l6b0800 {
     CVector2D start;
     CVector2D end;
@@ -85,20 +86,27 @@ struct UnkProbeSegment_l6b0800 {
     }
 };
 
+// A 3D point projected onto the plane.
+struct UnkProbePoint2D_l6b0800 : CVector2D {
+    explicit UnkProbePoint2D_l6b0800(const CVector3D& v) { fn_710007b430(this, &v); }
+};
+
+static inline CVector2D PointAhead_l6b0800(const CVector2D& from, const CVector2D& direction) {
+    return CVector2D{direction.x * 4000.0f + from.x, direction.y * 4000.0f + from.y};
+}
+
 struct UnkProbeOwner_l6b0800 {
     u8 pad_0x0[0x14810];
     CVector2D direction;  // 0x14810
 };
 
 bool fn_71006b0800(UnkProbeOwner_l6b0800* self, const CVector3D* pos) {
+    const CVector2D& direction = self->direction;
     UnkGameManager* gm = g_unk_7101d47310;
     UnkTree* tree = gm->field_0x608 ? static_cast<UnkTree*>(gm->field_0x608->field_0x820) : nullptr;
     CVector2D from;
     UnkProbeQuery_l6b0800 query(*pos);
     fn_710007b430(&from, pos);
-    CVector2D at;
-    fn_710007b430(&at, pos);
-    UnkProbeSegment_l6b0800 segment(
-        from, CVector2D{self->direction.x * 4000.0f + at.x, self->direction.y * 4000.0f + at.y});
+    UnkProbeSegment_l6b0800 segment(from, PointAhead_l6b0800(UnkProbePoint2D_l6b0800(*pos), direction));
     return fn_7100d5c518(tree, 0x20, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
 }

@@ -2,9 +2,8 @@
 // nothing to copy. Names and layouts are placeholders.
 #include <cstring>
 
+#include "game/SaveListFlagsToPreviousAndOptionallyClear.h"
 #include "types.h"
-
-u64 fn_710019964c(char* p0, char* p1);
 
 struct UnkSource_710020c780;  // the owner, as src/game_71001e2acc/fn_710020c780.cpp names it
 
