@@ -80,6 +80,7 @@ static inline bool Send(void* target, u64 hash, u64 kind, base::reflection::UnkR
     return CAnimationComponent_SendActionToTrack(target, hash, kind, mode, &range, desc, mask);
 }
 
+// CLEANUP(steering): goto: skips no code; keeps each send's temporaries in stack slots of their own
 bool fn_710069409c(UnkScorpiusAI_b59a4* self, const UnkScorpiusKey_b59a4* id, bool flag, f32 a, f32 b) {
     void* target = self->owner->field_0x220;
     const u64 track = 0xf4061ff25a2163d6;
