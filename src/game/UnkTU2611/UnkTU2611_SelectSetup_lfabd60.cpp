@@ -14,7 +14,7 @@ struct UnkNameSet_ovb0259;
 struct UnkSubareaSetupState;
 struct UnkSubareaSetup;
 bool fn_7100fab880(UnkNameSet_ovb0259* self, bool flag);
-void fn_7100fad0bc(UnkSubAreaRecord_0x188* self, const CStrId* id, bool flag, bool other);
+bool fn_7100fad0bc(UnkSubAreaRecord_0x188* self, const CStrId* id, bool flag, bool other);
 void fn_7100facbe8(UnkSubareaSetupState* self, u32 index, const UnkSubareaSetup* from, const UnkSubareaSetup* to,
                    bool enable);
 void fn_7100fa5c40(void* self, void* arg);
