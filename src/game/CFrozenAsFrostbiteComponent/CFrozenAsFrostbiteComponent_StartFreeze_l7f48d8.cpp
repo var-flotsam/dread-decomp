@@ -1,10 +1,6 @@
-// CFrozenAsFrostbiteComponent's unit (tools/tu_map.py): the frostbite component's start. Takes the game
-// manager's object (+0x1c28) into the slot at +0x3c8, tints the actor's slots with the tunable's colour,
-// clears the delays, hands the old objects back to the manager and fetches one per part of the definition
-// (scaled by the part's value), places them, sorts them by the actor's longer side, shows an effect on the
-// objects a third and two thirds through the list and runs the frozen component's start. Names and layouts
-// are placeholders.
-#include "base/math/Matrix44.h"
+// CFrozenAsFrostbiteComponent's unit: the frostbite freeze start. Tints the actor, replaces the ice objects
+// (one per part of the definition), sorts them and shows effects on two of them. Names and layouts are
+// placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "game/CAutclastChargeAttack.h"
@@ -28,6 +24,8 @@ struct UnkStruct_71001436f4;
 struct UnkSlotOwner_b0025;
 struct UnkRinkaControl_ovb0090;
 struct UnkRinkaEntry_ruc;
+struct UnkFrozenAsFrostbite_l7f48d8;
+struct UnkFrozenAsFrostbite_ovb0114;
 
 extern const u8 g_unk_7172720e20[] __attribute__((visibility("hidden")));
 extern const u8 g_unk_7172720e40[] __attribute__((visibility("hidden")));
@@ -40,19 +38,20 @@ UnkSwitchObject* fn_7100daaf3c(UnkManager_71726af468* self, const u64* key, bool
 void fn_7100146380(UnkSwitchObject* self);
 void fn_71001463b0(UnkSwitchObject* self);
 UnkSwitchObject*& fn_71007f4d8c(base::global::CRntVector<UnkSwitchObject*>* self, u32 index);
-void CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(struct UnkFrozenAsFrostbite_l7f48d8* self);
+void CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(UnkFrozenAsFrostbite_ovb0114* self);
 void fn_71007f6100(UnkSwitchObject** first, UnkSwitchObject** last);
 void fn_71007f6b90(UnkSwitchObject** first, UnkSwitchObject** last);
-struct UnkFrozenAsFrostbite_l7f48d8;
 void CFrozenComponent_BeginFreeze(UnkFrozenAsFrostbite_l7f48d8* self, u32 arg);
 
 // The bounds of the actor's collision, returned in memory.
-struct UnkBounds_l7f48d8 {
-    f32 min_x, min_y, max_x, max_y;
-    UnkBounds_l7f48d8() {}
-    UnkBounds_l7f48d8(const UnkBounds_l7f48d8& o) : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
+struct UnkSonarBounds_la0fbd8 {
+    f32 min_x, min_y;
+    f32 max_x, max_y;
+
+    UnkSonarBounds_la0fbd8(const UnkSonarBounds_la0fbd8& o)
+        : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
 };
-UnkBounds_l7f48d8 fn_71008653c0(UnkCollisionContainer* container, u32 a, u32 b);
+UnkSonarBounds_la0fbd8 fn_71008653c0(void* object, s32 mask, u32 flags);
 
 struct UnkFrostbitePartName_l7f48d8 {
     u8 pad_0x0[0x30];
@@ -96,6 +95,12 @@ struct UnkFrostbiteTunable_l7f48d8 {
     f32 r, g, b;   // 0x24
     f32 alphaMin;  // 0x30
     f32 alphaMax;  // 0x34
+};
+
+// An ice object as far as its transform.
+struct UnkFrostbiteIce_l7f48d8 {
+    u8 pad_0x0[0x40];
+    Transform transform;  // 0x40
 };
 
 struct UnkFrozenAsFrostbite_l7f48d8 {
@@ -155,19 +160,10 @@ static inline void ReleaseObjects(UnkFrozenAsFrostbite_l7f48d8* self) {
     self->objects.count = 0;
 }
 
-// Shows an effect from `path` on the object at `index`, taking its position.
-static inline void ShowEffect(UnkFrozenAsFrostbite_l7f48d8* self, UnkRinkaControl_ovb0090* control, u32 index,
-                              const u8* path, const u8* table) {
-    UnkFxObject_ovb0041* fx = fn_71003b7db0(ModelManager(), path, false, true);
-    if (!fx)
-        return;
-    if (!fn_71007f4d8c(&self->objects, index))
-        return;
-    CFXComponent_AddNamedEffect(control, fx, reinterpret_cast<UnkRinkaEntry_ruc**>(const_cast<u8*>(table)), nullptr, 0);
-    const f32* m = reinterpret_cast<const f32*>(fn_71007f4d8c(&self->objects, index));
-    base::math::Vector3 position(m[0x4c / 4], m[0x5c / 4], m[0x6c / 4]);
-    fx->vtable->set_position(fx, &position);
-    fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(fx), true);
+// Fetches the ice object that a part of the definition names.
+static inline UnkSwitchObject* FetchObject(UnkManager_71726af468* manager, const UnkFrostbitePart_l7f48d8* part) {
+    u64 key = part->name->key;
+    return fn_7100daaf3c(manager, &key, false);
 }
 
 void fn_71007f48d8(UnkFrozenAsFrostbite_l7f48d8* self, u32 arg) {
@@ -185,9 +181,7 @@ void fn_71007f48d8(UnkFrozenAsFrostbite_l7f48d8* self, u32 arg) {
     ReleaseObjects(self);
     UnkFrostbiteDef_l7f48d8* def = self->def;
     for (UnkFrostbitePart_l7f48d8** part = def->parts, **end = part + def->partCount; part != end; ++part) {
-        UnkManager_71726af468* manager = Manager();
-        alignas(16) u64 key = (*part)->name->key;
-        UnkSwitchObject* object = fn_7100daaf3c(manager, &key, false);
+        UnkSwitchObject* object = FetchObject(Manager(), *part);
         if (!object)
             continue;
         self->objects.PushBack(object);
@@ -197,11 +191,11 @@ void fn_71007f48d8(UnkFrozenAsFrostbite_l7f48d8* self, u32 arg) {
         fn_7100146380(object);
         fn_71001463b0(object);
     }
-    CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(self);
+    CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(reinterpret_cast<UnkFrozenAsFrostbite_ovb0114*>(self));
     UnkFrostbiteActor_l7f48d8* actor = self->actor;
     if (UnkCollisionContainer* container = actor->field_0x2a0) {
         if (UnkRinkaControl_ovb0090* control = actor->field_0x280) {
-            UnkBounds_l7f48d8 bounds = fn_71008653c0(container, 0x80, 0);
+            UnkSonarBounds_la0fbd8 bounds = fn_71008653c0(container, 0x80, 0);
             UnkSwitchObject** first = self->objects.data;
             UnkSwitchObject** last = first + self->objects.count;
             if (bounds.max_y - bounds.min_y > bounds.max_x - bounds.min_x)
@@ -209,8 +203,31 @@ void fn_71007f48d8(UnkFrozenAsFrostbite_l7f48d8* self, u32 arg) {
             else
                 fn_71007f6b90(first, last);
             u32 third = self->objects.count / 3;
-            ShowEffect(self, control, third, g_unk_7172720e20, g_unk_7172720e40);
-            ShowEffect(self, control, third * 2, g_unk_7172720e20, g_unk_7172720e48);
+            // An effect at the object a third of the way through the list, and one at two thirds.
+            if (UnkFxObject_ovb0041* fx = fn_71003b7db0(ModelManager(), g_unk_7172720e20, false, true)) {
+                if (fn_71007f4d8c(&self->objects, third)) {
+                    CFXComponent_AddNamedEffect(
+                        control, fx, reinterpret_cast<UnkRinkaEntry_ruc**>(const_cast<u8*>(g_unk_7172720e40)), nullptr,
+                        0);
+                    const base::math::Vector3 position =
+                        reinterpret_cast<const UnkFrostbiteIce_l7f48d8*>(fn_71007f4d8c(&self->objects, third))
+                            ->transform.GetTranslation();
+                    fx->vtable->set_position(fx, &position);
+                    fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(fx), true);
+                }
+            }
+            if (UnkFxObject_ovb0041* fx = fn_71003b7db0(ModelManager(), g_unk_7172720e20, false, true)) {
+                if (fn_71007f4d8c(&self->objects, third * 2)) {
+                    CFXComponent_AddNamedEffect(
+                        control, fx, reinterpret_cast<UnkRinkaEntry_ruc**>(const_cast<u8*>(g_unk_7172720e48)), nullptr,
+                        0);
+                    const base::math::Vector3 position =
+                        reinterpret_cast<const UnkFrostbiteIce_l7f48d8*>(fn_71007f4d8c(&self->objects, third * 2))
+                            ->transform.GetTranslation();
+                    fx->vtable->set_position(fx, &position);
+                    fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(fx), true);
+                }
+            }
         }
     }
     CFrozenComponent_BeginFreeze(self, arg);
