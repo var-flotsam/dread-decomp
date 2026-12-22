@@ -79,7 +79,8 @@ static_assert(__builtin_offsetof(UnkSpeedBall_l946804, field_0x2538) == 0x2538, 
 static_assert(__builtin_offsetof(UnkSpeedBall_l946804, showing) == 0x25c0, "layout");
 
 void fn_7100948e50(UnkSpeedBall_l946804* self);
-void fn_71009482b0(UnkSpeedBall_l946804* self);
+struct UnkBallSelf_l94848c;
+void fn_71009482b0(UnkBallSelf_l94848c* self);
 void fn_7100949a4c(UnkBallFx_l949a4c* self, const base::math::Vector3* position, const f32* direction, bool flip);
 
 static inline void Start(UnkSpeedBall_l946804* self, UnkSwitchObject*& fx, UnkFxName_l946804* const& name) {
@@ -155,7 +156,7 @@ static inline void HideSpeedFx(UnkSpeedBall_l946804* self) {
 
 void fn_7100946804(UnkSpeedBall_l946804* self) {
     fn_7100948e50(self);
-    fn_71009482b0(self);
+    fn_71009482b0(reinterpret_cast<UnkBallSelf_l94848c*>(self));
     if (!ShowSpeedFx(self))
         HideSpeedFx(self);
     if (!self->field_0x2538 && self->mode != 1)

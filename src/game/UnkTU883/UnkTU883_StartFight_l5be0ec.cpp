@@ -56,7 +56,7 @@ struct UnkHydrogigaParts_l5be0ec {
     u8 pad_0x0[0x530];
     s32 count;  // +0x530
 };
-UnkHydrogigaPartDef_l5be0ec* fn_71005b9ab8(UnkHydrogigaParts_l5be0ec* self, s32 index);
+u64 fn_71005b9ab8(char* parts, u32 index);
 
 // The target whose four values are copied (refreshed through vf_0x98 when its flag is set).
 struct UnkHydrogigaSource_l5be0ec {
@@ -141,7 +141,7 @@ void fn_71005be0ec(UnkHydrogigaAI_l5be0ec* self) {
     fn_71003acb5c(reinterpret_cast<UnkCoreXAI_A2_b73*>(self));
     fn_71010ff6f4(reinterpret_cast<UnkAIJ_b0144*>(self), 0);
     for (s32 i = 0; i < state->parts->count; ++i) {
-        UnkHydrogigaPartDef_l5be0ec* part = fn_71005b9ab8(state->parts, i);
+        auto* part = reinterpret_cast<UnkHydrogigaPartDef_l5be0ec*>(fn_71005b9ab8(reinterpret_cast<char*>(state->parts), i));
         if (!part)
             continue;
         UnkCollisionObject* collider =

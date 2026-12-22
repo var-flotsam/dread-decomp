@@ -291,7 +291,8 @@ void fn_71003c9eac(UnkAutsharpAI_b0117* self, bool flag) {
 
 struct UnkAutsharpAI_b61a2;
 void fn_71003ca540(UnkAutsharpAI_b61a2* self, bool on);
-void fn_7100a145a8(base::reflection::ReflectedObject* spawn_point);
+struct UnkAutsharpSend_b56;
+void fn_7100a145a8(UnkAutsharpSend_b56* spawn_point);
 
 void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
     f32 speed = self->tuning->GetSpeed(self->owner) * self->field_0x1472c;
@@ -308,7 +309,7 @@ void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
     auto* slot = static_cast<UnkAutsharpSpawnSlot_b0117*>(self->owner->field_0x398);
     if (slot && slot->field_0x10)
         spawn = CastTo_b0117<fn_7100a13bd0>(slot->field_0x10);
-    fn_7100a145a8(spawn);
+    fn_7100a145a8(reinterpret_cast<UnkAutsharpSend_b56*>(spawn));
     fn_71003ca540(reinterpret_cast<UnkAutsharpAI_b61a2*>(self), false);
 }
 

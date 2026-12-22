@@ -9,11 +9,12 @@
 
 using base::math::CVector3D;
 
-struct UnkManager {
+// The sub-area manager (g_unk_7101d47360) as this function reads it.
+struct UnkSubArea_l74fa64 {
     u8 pad_0x0[0x930];
     UnkTree* tree;
 };
-static_assert(__builtin_offsetof(UnkManager, tree) == 0x930, "UnkManager layout");
+static_assert(__builtin_offsetof(UnkSubArea_l74fa64, tree) == 0x930, "UnkSubArea_l74fa64 layout");
 
 static inline UnkManager* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
@@ -29,7 +30,7 @@ void fn_710074fa64(void* self, const CVector3D* pos, const f32* width, f32* out_
     *out_left = 250.0f;
     *out_right = 250.0f;
     const base::math::Vector3& center = reinterpret_cast<const base::math::Vector3&>(*pos);
-    UnkTree* tree = SubAreaManager()->tree;
+    UnkTree* tree = reinterpret_cast<UnkSubArea_l74fa64*>(SubAreaManager())->tree;
 
     UnkHit_ld5b268 left;
     {
