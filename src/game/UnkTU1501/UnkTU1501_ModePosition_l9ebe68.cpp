@@ -5,7 +5,7 @@
 
 struct UnkMode_l9ebe68 {
     u8 pad_0x0[0x10];
-    s32 kind;  // 0x10
+    s32 id;  // 0x10, the mode's kind
     u8 pad_0x14[0x188];
     base::math::Vector3 field_0x19c;
 };
