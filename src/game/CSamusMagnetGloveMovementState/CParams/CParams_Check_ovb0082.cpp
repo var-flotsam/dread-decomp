@@ -12,11 +12,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkAirMoveState_B71a6;
-struct UnkAirWords_B71a6;
-struct UnkAirRequest_B71a6;
-bool fn_71009a64cc(UnkAirMoveState_B71a6*, const UnkAirWords_B71a6*, s32, UnkAirRequest_B71a6*, s32);
-
 static inline f32 TunableAt(u32 offset) {
     return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_717273c650) + offset);
 }

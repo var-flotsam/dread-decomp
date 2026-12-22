@@ -69,7 +69,6 @@ static inline bool IsKind_b0220(ReflectedObject* obj) {
     return fn_710009d50c(obj->refl_GetDynamicClass(), reinterpret_cast<const base::reflection::CType*>(Getter()));
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100d7ac18(UnkEntityReset_b0220* self) {
     fn_71002327e4(self);
     self->field_0x3a8 = 0xbf80000000000000;
@@ -105,13 +104,12 @@ void fn_7100d7ac18(UnkEntityReset_b0220* self) {
             if (!object || !IsKind_b0220<CCharClassComponent::refl_GetClass>(object))
                 continue;
             CCharClassComponent* component = reinterpret_cast<CCharClassComponent*>(object);
-            ComponentFunction* function = component->functions.data;
-            ComponentFunction* last = function + component->functions.count;
-            for (; function != last; ++function) {
-                if (function->not_on_reset)
+            for (ComponentFunction *it = component->functions.data, *end = it + component->functions.count; it != end;) {
+                ComponentFunction& function = *it++;
+                if (function.not_on_reset)
                     continue;
-                CRntFile_Seek(&function->message.stream, function->stream_start, 0);
-                fn_7100233a38(self, &function->message);
+                CRntFile_Seek(&function.message.stream, function.stream_start, 0);
+                fn_7100233a38(self, &function.message);
             }
         }
     }
