@@ -40,10 +40,8 @@ struct UnkGrappleUsed_A4_b76 {
     }
 };
 
-void CGrapplePointComponent_LoadFromBlackboard(UnkGrappleUsed_A4_b76* self, CBlackboard* blackboard);
-
 void CActionSwitcherOnPullGrapplePointComponent_LoadFromBlackboard(UnkGrappleUsed_A4_b76* self, CBlackboard* blackboard) {
-    CGrapplePointComponent_LoadFromBlackboard(self, blackboard);
+    CGrapplePointComponent_LoadFromBlackboard(reinterpret_cast<UnkGrapplePoint_b49*>(self), blackboard);
     CBlackboard::CSection* s = fn_71010472e0(blackboard, fn_7100822a1c(self));
     if (!s)
         return;
