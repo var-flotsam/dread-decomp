@@ -4,6 +4,7 @@
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU1730.h"
@@ -12,7 +13,6 @@
 #include "types.h"
 
 struct UnkGrappleMoveState_B71a6;
-bool fn_71009ad430(UnkGrappleMoveState_B71a6* state);
 u32 fn_71009a60fc();
 
 // The time an action starts with (the default is g_unk_710164b958).

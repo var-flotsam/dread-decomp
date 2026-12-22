@@ -6,6 +6,7 @@
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "game/CCharClassAutclastAIComponent.h"
 #include "game/UnkChargeEntry_ovb0016.h"
 #include "game/UnkTimelineCalls.h"
@@ -65,6 +66,7 @@ static_assert(__builtin_offsetof(UnkAutclastChargeAttack_l3b6da4, entries) == 0x
 void fn_71003b7000(UnkChargeEntry_l3b6da4* entry, void* target, const CVector2D* point, bool pushed,
                    UnkAutclastOwner_l3b6da4* owner);
 
+
 void fn_71003b6da4(UnkAutclastChargeAttack_l3b6da4* self, s32 side, void* target) {
     CVector2D point = {self->points[side].x, self->points[side].y};
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->timeline)) {
@@ -76,22 +78,19 @@ void fn_71003b6da4(UnkAutclastChargeAttack_l3b6da4* self, s32 side, void* target
     s32 state = self->state;
     if (state == 1) {
         const base::math::Matrix44& m = self->owner->xform.GetMatrix();
-        f32 x = m.m[2] * 20.0f;
-        f32 y = m.m[6] * 20.0f;
-        f32 z = m.m[10] * 20.0f;
+        const CVector3D facing = CVector3D{m.m[2], m.m[6], m.m[10]} * 20.0f;
         CVector2D offset;
         if (side == 1) {
-            CVector3D facing = {x, y, z};
-            fn_710007b430(&offset, &facing);
+            CVector3D v = facing;
+            fn_710007b430(&offset, &v);
         } else {
-            CVector3D facing = {x, y, z};
             CVector2D back;
-            fn_710007b430(&back, &facing);
+            CVector3D v = facing;
+            fn_710007b430(&back, &v);
             offset.x = -back.x;
             offset.y = -back.y;
         }
-        point.x = offset.x + point.x;
-        point.y = offset.y + point.y;
+        point = offset + point;
     }
 
     u32 index = self->state + reinterpret_cast<UnkAutclastTunable_l3b6da4*>(&g_unk_71726bd2c8)->charge_count * side - 1;
@@ -100,7 +99,7 @@ void fn_71003b6da4(UnkAutclastChargeAttack_l3b6da4* self, s32 side, void* target
         u32 cap = entries.capacity;
         if (cap <= index && entries.step != 0)
             cap = (index / entries.step + 1) * entries.step;
-        auto* raw = reinterpret_cast<base::global::CRntVector<UnkChargeEntry_ovb0016>*>(&entries);
+        auto* raw = reinterpret_cast<UnkChargeEntries_ovb0016*>(&entries);
         fn_71003b78f8(raw, cap);
         u32 n = index + 1;
         fn_71003b78f8(raw, n);

@@ -17,7 +17,6 @@ using base::global::CStrId;
 extern "C" int rand();
 
 struct UnkTimelineRandom_ovb0089;
-void fn_7100a2b9a8(UnkTimelineRandom_ovb0089* self, const u32* value);
 
 // A string id whose release decrements and tests in two steps.
 struct UnkEventName_la2c798 {

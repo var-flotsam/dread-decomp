@@ -6,6 +6,8 @@
 #include "types.h"
 
 struct UnkVec2f_A5;
+struct UnkUnit1442Turn;
+void fn_710096b720(UnkUnit1442Turn* self);
 void fn_710096b8fc(char* self);
 UnkVec2f_A5 fn_710096ee98(void* source);
 void fn_710096cdec(char* self, bool flag);

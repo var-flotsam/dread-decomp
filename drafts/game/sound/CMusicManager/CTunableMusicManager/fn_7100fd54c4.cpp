@@ -18,7 +18,6 @@ struct UnkMusicSlots_b0019;
 struct UnkMusicMgr_lfd5ecc;
 
 void fn_7100fd4544(UnkMgr_0xf18*, u32, UnkRequest_7100fd16ec*, __attribute__((noescape)) const UnkMask* kind);
-void fn_7100fd5d7c(UnkMusicSlots_b0019* self, u32 index, const u64* id);
 void fn_7100fd5a90(UnkMusicSlots_b0019* self, u32 index, UnkMask mask);
 void fn_7100fd5c10(UnkMusicSlots_b0019* self, u32 index, UnkMusicRequest_b0019* request, void* unused, bool replace);
 void fn_7100fd613c(UnkMusicSlots_b0019* self, u32 index, bool immediate);

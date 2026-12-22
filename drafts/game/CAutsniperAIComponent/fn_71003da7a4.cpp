@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/CAutsniperAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkXformNode.h"
@@ -17,8 +18,6 @@
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-extern __attribute__((visibility("hidden"))) u64 g_unk_71726bfcb0;
 
 struct UnkLayerNode;
 struct UnkEffectSink;

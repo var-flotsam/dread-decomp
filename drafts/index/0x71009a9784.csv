@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009a9784,1340,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_ShotRequest_l9a9784.cpp,control flow,11.6,289,lean-w5-20261205,finder search loop shape and an extra stack slot; opcodes 95% in order; control flow jumps 12 vs 11
+0x71009a9784,1340,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_Shot_l9a9784.cpp,operations,55.2,149,anyu1222i,2 extra instructions (+8 B) in the second half; after the second AnimOf; first 174 instructions equal apart fr

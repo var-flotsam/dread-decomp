@@ -22,6 +22,7 @@
 #include "game/UnkCamMask_b0101.h"
 #include "game/UnkPackRefTarget_b0163.h"
 #include "game/UnkPackRef_b0163.h"
+#include "game/UnkRef.h"
 #include "game/UnkSlomoSettings.h"
 #include "game/UnkSubareaStaticZero_ovb0139.h"
 #include "game/UnkTU0.h"
@@ -530,33 +531,24 @@ s32 SetSubAreaEnabled(lua_State* L) {
 }
 }  // namespace lua_bind
 
-struct UnkRcTarget_b0163 {
-    void** vtable;
-    s32 ref_count;  // 0x8
-};
+// The binding's own reference: unlike UnkRef, assigning the object it already holds does nothing.
 struct UnkRc_b0163 {
-    UnkRcTarget_b0163* ptr;
+    UnkMediaObject* ptr;
     UnkRc_b0163() : ptr(nullptr) {}
-    UnkRc_b0163(UnkRc_b0163&& o) : ptr(o.ptr) { o.ptr = nullptr; }
-    UnkRc_b0163& operator=(const UnkRc_b0163& other) {
-        UnkRcTarget_b0163* p = other.ptr;
+    UnkRc_b0163& operator=(const UnkRef& other) {
+        UnkMediaObject* p = other.ptr;
         if (ptr != p) {
             if (p)
-                __atomic_fetch_add(&p->ref_count, 1, __ATOMIC_SEQ_CST);
+                p->AddRef();
             if (ptr)
-                Release(ptr);
+                ptr->Release();
             ptr = p;
         }
         return *this;
     }
     ~UnkRc_b0163() {
         if (ptr)
-            Release(ptr);
-    }
-    static void Release(UnkRcTarget_b0163* p) {
-        __atomic_fetch_sub(&p->ref_count, 1, __ATOMIC_SEQ_CST);
-        if (__atomic_load_n(&p->ref_count, __ATOMIC_SEQ_CST) == 0)
-            reinterpret_cast<void (*)(UnkRcTarget_b0163*)>(p->vtable[0x10 / 8])(p);
+            ptr->Release();
     }
 };
 struct UnkRcBinding_b0163 {
@@ -564,7 +556,6 @@ struct UnkRcBinding_b0163 {
     UnkRc_b0163* field_0x8;
 };
 
-UnkRc_b0163 fn_710021cc9c(UnkPlayer* self, const UnkStrPair_0x10* path, u32 a, bool b);
 void* fn_710021dee4();
 
 namespace lua_bind {
@@ -578,13 +569,13 @@ s32 PlayFullScreenMovie(lua_State* L) {
         union Slot {
             Slot() {}
             ~Slot() {}
-            UnkRc_b0163 made;
+            UnkRef made;
         } slot;
         UnkStrPair_0x10 pair;
         fn_710008d680(&pair, name);
-        new (&slot.made) UnkRc_b0163(fn_710021cc9c(player, &pair, first ^ 1, second));
+        new (&slot.made) UnkRef(fn_710021cc9c(player, &pair, first ^ 1, second));
         ref = slot.made;
-        slot.made.~UnkRc_b0163();
+        slot.made.~UnkRef();
         fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&pair));
     }
     UnkRcBinding_b0163 binding = {fn_710021dee4(), &ref};

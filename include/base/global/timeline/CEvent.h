@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "types.h"
 
+struct UnkWideTextCmp;
 struct UnkLayoutText;
 struct UnkTextCommand;
 void fn_71000673e8(UnkLayoutText* text, const UnkTextCommand* command);
@@ -35,3 +36,7 @@ void fn_710006669c(nn::os::LightEventType* event);  // Waits on a light event (t
 // The empty wide string in .rodata that this unit's wide-text functions fall back to and compare against.
 extern const wchar_t g_unk_7101647684[] __attribute__((visibility("hidden")));
 void fn_7100066d4c(UnkLayoutText* self, const UnkLayoutText* other);
+char* fn_7100066a30(char* p0, char* p1);
+void fn_7100066eac(char* p0);
+bool fn_7100067130(const UnkWideTextCmp* self, const UnkWideTextCmp* other);
+void fn_7100067430(UnkLayoutText* self, u32 c);

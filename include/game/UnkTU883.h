@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkActorWith_b0166;
+struct UnkHydrogigaAI_b0166;
 struct UnkCallback_ac3184;
 struct UnkZiplineRailPart_b49;
 void fn_71005c41bc(void*, UnkCallback_ac3184*);  // Registers.
@@ -18,3 +20,4 @@ extern void* g_unk_7101a50bc0[];
 extern void* g_unk_7101a51460[];
 extern void* g_unk_7101a514b8[];
 extern void* const g_unk_71726eb438 __attribute__((visibility("hidden")));
+void fn_71005c18dc(UnkHydrogigaAI_b0166* self, UnkActorWith_b0166* actor);

@@ -76,8 +76,6 @@ struct UnkNewSeg_l1106f4 {
     f32 dir[2];    // 0x18
 };
 
-void fn_71011104c0(UnkPathAI_ovb0146* self, UnkIdKindKey* key, f32* p);
-
 static inline void SetEnd(UnkPathNode_ovb0146* n, const f32* p) {
     n->end[0] = p[0];
     n->end[1] = p[1];

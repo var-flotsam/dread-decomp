@@ -42,6 +42,7 @@ UnkPlayer* fn_7100dec788(UnkGameManager*);
 UnkOwner* fn_7100defcd4(UnkGameManager*);
 UnkWeakTarget* fn_7100debbc8(UnkGameManager* manager, const u64* key, const u32* kind);
 void* fn_7100df55e4(UnkGameManager*);
+void fn_7100df5e50(UnkGameManager* manager, const char* name);
 void fn_7100e038b0(UnkGameManager* dispatcher, void* key, UnkVec* vec, u64 arg);
 void* fn_7100df5460(UnkGameManager* manager);
 void fn_7100df6c78(UnkGameManager* self, f32 a, f32 b);

@@ -1375,7 +1375,7 @@ address,size,name,name_source,subsystem,status
 0x710083dd48,1288,fn_710083dd48,unknown,game/components?,U
 0x710083e250,236,fn_710083e250,unknown,game/components?,O
 0x710083e33c,448,fn_710083e33c,unknown,game/components?,O
-0x710083e4fc,1240,fn_710083e4fc,unknown,game/components?,U
+0x710083e4fc,1240,fn_710083e4fc,unknown,game/components?,O
 0x710083e9d4,340,fn_710083e9d4,unknown,game/components?,O
 0x710083eb28,48,fn_710083eb28,unknown,game/components?,O
 0x710083eb58,212,fn_710083eb58,unknown,game/components?,O
@@ -2132,7 +2132,7 @@ address,size,name,name_source,subsystem,status
 0x7100864654,744,CCollisionComponent_CollectObjectsByMask,inferred,game/components?,O
 0x710086493c,944,fn_710086493c,unknown,game/components?,U
 0x7100864cec,328,fn_7100864cec,unknown,game/components?,O
-0x7100864e34,476,fn_7100864e34,unknown,game/components?,U
+0x7100864e34,476,fn_7100864e34,unknown,game/components?,O
 0x7100865010,440,fn_7100865010,unknown,game/components?,O
 0x71008651c8,168,CCollisionComponent_CollectRecordsBySecondaryId,inferred,game/components?,O
 0x7100865270,336,fn_7100865270,unknown,game/components?,O
@@ -4407,7 +4407,7 @@ address,size,name,name_source,subsystem,status
 0x71008d9b14,16,fn_71008d9b14,unknown,game/components?,O
 0x71008d9b24,56,fn_71008d9b24,unknown,game/components?,O
 0x71008d9b5c,1016,fn_71008d9b5c,unknown,game/components?,U
-0x71008d9f54,492,fn_71008d9f54,unknown,game/components?,U
+0x71008d9f54,492,fn_71008d9f54,unknown,game/components?,O
 0x71008da140,420,fn_71008da140,unknown,game/components?,U
 0x71008da2e4,524,fn_71008da2e4,unknown,game/components?,U
 0x71008da4f0,192,fn_71008da4f0,unknown,game/components?,O

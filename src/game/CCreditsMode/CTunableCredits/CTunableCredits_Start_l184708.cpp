@@ -12,6 +12,7 @@
 #include "game/UnkMask.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2725.h"
 #include "game/UnkTU2733.h"
@@ -21,7 +22,6 @@
 #include "types.h"
 
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_7172a0b6a0;
-void fn_7100df5e50(UnkGameManager* manager, const char* name);
 void fn_7101184c9c(void* self);
 void fn_71011849c8(void* holder);
 

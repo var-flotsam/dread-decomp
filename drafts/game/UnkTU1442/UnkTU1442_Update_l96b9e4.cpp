@@ -10,6 +10,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkNavMeshHit.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU362.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -121,7 +122,6 @@ void fn_710096b720(UnkUnit1442Turn* self);
 void fn_710096c038(UnkState_l96b9e4* self, UnkBody_l96b9e4* body);
 void fn_71010cc6bc(UnkMovement_l96b9e4* movement, UnkBody_l96b9e4* body);
 void fn_71010d1850(char* p0, f32 f0);
-void fn_71011104c0(UnkPathAI_ovb0146* self, UnkIdKindKey* key, f32* p);
 
 inline bool Near_l96b9e4(f32 a, f32 b) {
     return a - 1e-5f <= b && a + 1e-5f >= b;
