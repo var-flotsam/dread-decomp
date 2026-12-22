@@ -5052,7 +5052,7 @@ address,size,name,name_source,subsystem,status
 0x71004ced90,28,CCharClassCooldownXBossWeakPointLifeComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x71004cedac,36,fn_71004cedac,unknown,game/characters?,O
 0x71004cedd0,160,fn_71004cedd0,unknown,game/characters?,O
-0x71004cee70,868,fn_71004cee70,unknown,game/ai?,U
+0x71004cee70,868,fn_71004cee70,unknown,game/ai?,m
 0x71004cf1d4,320,fn_71004cf1d4,unknown,game/ai?,O
 0x71004cf314,4,CCooldownXBossAIComponent::refl_AddAttributes,reflection,game/ai,O
 0x71004cf318,244,CCooldownXBossAIComponent::refl_GetClass,reflection,game/ai,O
@@ -5062,7 +5062,7 @@ address,size,name,name_source,subsystem,status
 0x71004cfc28,1784,fn_71004cfc28,unknown,game/ai?,O
 0x71004d0320,36,fn_71004d0320,unknown,game/ai?,O
 0x71004d0344,328,CCooldownXBossAIComponent_InitAttacksFromCharClass,inferred,game/ai?,O
-0x71004d048c,1652,fn_71004d048c,unknown,game/ai?,U
+0x71004d048c,1652,fn_71004d048c,unknown,game/ai?,m
 0x71004d0b00,500,fn_71004d0b00,unknown,game/ai?,O
 0x71004d0cf4,1976,fn_71004d0cf4,unknown,game/ai?,U
 0x71004d14ac,156,fn_71004d14ac,unknown,game/ai?,O
@@ -5737,7 +5737,7 @@ address,size,name,name_source,subsystem,status
 0x71004ec5f4,288,fn_71004ec5f4,unknown,game/ai?,O
 0x71004ec714,1040,fn_71004ec714,unknown,game/ai?,O
 0x71004ecb24,104,fn_71004ecb24,unknown,game/ai?,O
-0x71004ecb8c,1708,fn_71004ecb8c,unknown,game/ai?,U
+0x71004ecb8c,1708,fn_71004ecb8c,unknown,game/ai?,O
 0x71004ed238,2960,fn_71004ed238,unknown,game/ai?,U
 0x71004eddc8,1644,fn_71004eddc8,unknown,game/ai?,U
 0x71004ee434,348,fn_71004ee434,unknown,game/ai?,O

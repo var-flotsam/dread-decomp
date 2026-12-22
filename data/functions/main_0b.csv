@@ -1767,7 +1767,7 @@ address,size,name,name_source,subsystem,status
 0x7100b52c54,688,fn_7100b52c54,unknown,gui?,O
 0x7100b52f04,924,fn_7100b52f04,unknown,unknown,O
 0x7100b532a0,424,StepTitleScreenPhasesByState,inferred,gui?,O
-0x7100b53448,1128,fn_7100b53448,unknown,gui?,U
+0x7100b53448,1128,fn_7100b53448,unknown,gui?,m
 0x7100b538b0,660,fn_7100b538b0,unknown,unknown,O
 0x7100b53b44,532,fn_7100b53b44,unknown,gui?,O
 0x7100b53d58,584,fn_7100b53d58,unknown,gui?,O
@@ -2093,7 +2093,7 @@ address,size,name,name_source,subsystem,status
 0x7100b6536c,4,GUI::CRumbleTunableButton::refl_AddFields,reflection,gui,O
 0x7100b65370,352,GUI::CRumbleTunableButton::refl_InitClass,reflection,gui,O
 0x7100b654d0,652,fn_7100b654d0,unknown,gui?,O
-0x7100b6575c,1080,fn_7100b6575c,unknown,gui?,U
+0x7100b6575c,1080,fn_7100b6575c,unknown,gui?,O
 0x7100b65b94,192,CRumbleTunableButton_RefreshRumbleOnOffLabel,inferred,gui?,O
 0x7100b65c54,28,GUI::CRumbleTunableButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b65c70,36,fn_7100b65c70,unknown,gui?,O
