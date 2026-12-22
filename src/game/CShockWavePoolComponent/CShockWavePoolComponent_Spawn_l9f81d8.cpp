@@ -7,6 +7,7 @@
 #include "game/CAutclastChargeAttack.h"
 #include "game/CDrop.h"
 #include "game/CLifeComponent.h"
+#include "game/CSpawnGroupComponent.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
@@ -86,7 +87,6 @@ struct UnkSpawnedFx_l9f81d8 {
 };
 
 UnkPoolUser_l9f81d8* fn_71009f8450(ReflectedObject* spawned);
-void fn_710111b96c(void* target, ReflectedObject* spawned);
 
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {
@@ -101,15 +101,37 @@ static inline char* Linked(UnkPoolHolder_l9f81d8* holder) {
     return holder->link ? holder->link->object : nullptr;
 }
 
-ReflectedObject* fn_71009f81d8(UnkShockWavePool_l9f81d8* self, UnkPoolActor_l9f81d8* actor) {
+// Spawns an actor from the definition `def` names.
+static inline ReflectedObject* SpawnActor(CStrId& def) {
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    UnkPoolDefType_l9f81d8 type;
     u32 type_id = g_unk_7172a0ba48;
-    ++reinterpret_cast<UnkPoolDefName_l9f81d8*>(self->actor_def.data)->use_count;
-    const char* path = reinterpret_cast<UnkPoolDefName_l9f81d8*>(self->actor_def.data)->text;
-    type.id = type_id;
-    auto* spawned = reinterpret_cast<ReflectedObject*>(fn_710119438c(
-        factory, path, &self->actor_def, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
+    ++reinterpret_cast<UnkPoolDefName_l9f81d8*>(def.data)->use_count;
+    const char* path = reinterpret_cast<UnkPoolDefName_l9f81d8*>(def.data)->text;
+    UnkPoolDefType_l9f81d8 type = {type_id};
+    return reinterpret_cast<ReflectedObject*>(
+        fn_710119438c(factory, path, &def, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
+}
+
+// Plays `effect` once at a place, at its normal speed.
+static inline void PlayEffect(UnkModelManager* manager, const CStrId& effect, base::math::Vector3 position,
+                              base::math::Vector3 rotation, base::math::Vector3 scale) {
+    UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &effect, false, true);
+    if (!fx)
+        return;
+    fx->vtable->set_position(fx, &position);
+    fx->vtable->set_rotation(fx, &rotation);
+    fx->vtable->set_scale(fx, &scale);
+    fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(fx), true);
+    fx->vtable->set_loop(fx, false);
+    fx->vtable->set_speed(fx, 1.0f);
+    fn_71011a9bb4(manager, fx);
+    auto* played = reinterpret_cast<UnkSpawnedFx_l9f81d8*>(fx);
+    played->field_0x15a = false;
+    played->field_0x108 = 1.0f;
+}
+
+ReflectedObject* fn_71009f81d8(UnkShockWavePool_l9f81d8* self, UnkPoolActor_l9f81d8* actor) {
+    ReflectedObject* spawned = SpawnActor(self->actor_def);
     if (!spawned)
         return nullptr;
     if (!fn_710009d50c(spawned->refl_GetDynamicClass(), fn_7100d70c20()))
@@ -127,7 +149,7 @@ ReflectedObject* fn_71009f81d8(UnkShockWavePool_l9f81d8* self, UnkPoolActor_l9f8
                     *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(object + 0x60)));
                 if (target && target->field_0x10) {
                     if (void* found = fn_71007c04f0(target->field_0x10))
-                        fn_710111b96c(found, spawned);
+                        fn_710111b96c(static_cast<UnkSpawnGroupList_ovb0065*>(found), reinterpret_cast<UnkWeakTarget*>(spawned));
                 }
             }
         }
@@ -140,21 +162,6 @@ ReflectedObject* fn_71009f81d8(UnkShockWavePool_l9f81d8* self, UnkPoolActor_l9f8
         return spawned;
     UnkModelManager* manager = ModelManager();
     Transform& xform = reinterpret_cast<UnkPoolSpawned_l9f81d8*>(spawned)->xform;
-    base::math::Vector3 position = xform.GetTranslation();
-    base::math::Vector3 rotation = xform.GetAngle();
-    base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
-    UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &self->effect, false, true);
-    if (!fx)
-        return spawned;
-    fx->vtable->set_position(fx, &position);
-    fx->vtable->set_rotation(fx, &rotation);
-    fx->vtable->set_scale(fx, &scale);
-    fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(fx), true);
-    fx->vtable->set_loop(fx, false);
-    fx->vtable->set_speed(fx, 1.0f);
-    fn_71011a9bb4(manager, fx);
-    auto* played = reinterpret_cast<UnkSpawnedFx_l9f81d8*>(fx);
-    played->field_0x15a = false;
-    played->field_0x108 = 1.0f;
+    PlayEffect(manager, self->effect, xform.GetTranslation(), xform.GetAngle(), base::math::Vector3(1.0f, 1.0f, 1.0f));
     return spawned;
 }

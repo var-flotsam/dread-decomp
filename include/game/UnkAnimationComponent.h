@@ -119,6 +119,11 @@ f32 fn_7101177f58(UnkAnimationComponent* self, u64 key);  // an identical copy
 // set are skipped. False without tracks. The definition is generated (src/lifted/).
 bool fn_710117ae38(UnkAnimationComponent* self, u64 id, bool flag);
 
+// Two more calls on the component: a float of the track whose name hash is `key` (defined in
+// src/game_hi/CAnimationComponent.cpp), and one that takes a flag.
+f32 fn_7101177e24(UnkAnimationComponent* self, u64 key);
+void fn_710117ab48(UnkAnimationComponent* self, bool flag);
+
 // Looks for a track now playing whose action fn_7100c979a8 resolves for the class in the query's
 // first word. For every track it tries it stores the track's float (fn_710070d89c) at +0x10 and the
 // resolved record (null when the class has none there) at +0x8 of the query; it returns true on the

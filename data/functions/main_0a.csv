@@ -3132,7 +3132,7 @@ address,size,name,name_source,subsystem,status
 0x7100a7eac4,60,fn_7100a7eac4,unknown,game/components?,O
 0x7100a7eb00,160,CPowerGeneratorComponent_ClearUsableTargetFlagUnlessUsed,inferred,game/components?,O
 0x7100a7eba0,220,fn_7100a7eba0,unknown,game/components?,O
-0x7100a7ec7c,800,fn_7100a7ec7c,unknown,game/components?,U
+0x7100a7ec7c,800,fn_7100a7ec7c,unknown,game/components?,O
 0x7100a7ef9c,296,fn_7100a7ef9c,unknown,game/components?,O
 0x7100a7f0c4,156,fn_7100a7f0c4,unknown,game/components?,O
 0x7100a7f160,28,CPowerGeneratorComponent::refl_GetDynamicClass,reflection,game/components,O

@@ -1191,7 +1191,7 @@ address,size,name,name_source,subsystem,status
 0x7100628720,1260,fn_7100628720,unknown,game/ai?,U
 0x7100628c0c,1884,fn_7100628c0c,unknown,game/ai?,U
 0x7100629368,664,fn_7100629368,unknown,game/ai?,U
-0x7100629600,724,fn_7100629600,unknown,game/ai?,U
+0x7100629600,724,fn_7100629600,unknown,game/ai?,O
 0x71006298d4,272,fn_71006298d4,unknown,game/ai?,O
 0x71006299e4,304,fn_71006299e4,unknown,game/ai?,M
 0x7100629b14,308,fn_7100629b14,unknown,game/ai?,O
