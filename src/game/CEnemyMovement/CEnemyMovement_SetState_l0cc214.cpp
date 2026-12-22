@@ -23,6 +23,7 @@ struct UnkEnemyMovement_l0cc214 {
 static_assert(__builtin_offsetof(UnkEnemyMovement_l0cc214, machine) == 0x700, "layout");
 
 // Records the request and switches now if the id is a known state and the machine is not busy.
+// CLEANUP(steering): barrier, goto: SwitchState_A5_b73's (UnkSmRequest_A5_b73.h), which this inlines
 static inline void RequestState_l0cc214(UnkSmMachine_A5_b73* self, u32 id) {
     self->pending = id;
     if (id > 6)

@@ -118,6 +118,7 @@ static inline f32 SetEffect(UnkShockWaveDesc_l5cfa94* desc) {
     return reinterpret_cast<const UnkAttackTunables_l5cfa94&>(g_unk_7172716160).burst_damage;
 }
 
+// CLEANUP(steering): fixed-store: the parameter block cleared piece by piece, as the original stores it
 void fn_71005cfa94(UnkInfesterBallAI_l5cfa94* self, bool flag) {
     if (self->ball.burst)
         return;

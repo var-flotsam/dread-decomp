@@ -90,6 +90,7 @@ static inline f32 Sign_l44ae1c(f32 x) {
     return (f32)((x > 0.0f) - (x < 0.0f));
 }
 
+// CLEANUP(steering): fixed-store: the parameter blocks cleared piece by piece, as the original stores them
 void fn_710044ae1c(UnkHyperDashAttackAction_l449e48* action_self) {
     UnkHyperDashAction_l44ae1c* self = reinterpret_cast<UnkHyperDashAction_l44ae1c*>(action_self);
     UnkSinkParams_l44ae1c params;

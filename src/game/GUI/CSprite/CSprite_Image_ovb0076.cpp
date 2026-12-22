@@ -144,6 +144,7 @@ struct UnkSpriteText_l1f8bdc : UnkBufferString<0x100, g_inline_string_256_alloca
 };
 
 // Whether an id's text is another than `name`, counting the use.
+// CLEANUP(steering): union: the id text's use count (UnkStrIdText_ovb0076) is a union member, so the id is reloaded after the increment
 static inline bool TextDiffers_l1f8bdc(const CRntString& name, const CStrId& id) {
     return Text_ovb0076(id)->key != name.key;
 }
@@ -155,6 +156,7 @@ static inline void UseSheet_l1f8bdc(UnkGuiRoot* root, CRntString name) {
 
 // Sets the image from an id of the form "sheet/image" (no slash: both are the whole text): lets the
 // image it has go when either part changed, then looks the new one up. "WhiteSquare" is in no sheet.
+// CLEANUP(steering): union: the id text's use count (UnkStrIdText_ovb0076) is a union member, so the id is reloaded after the increment
 void fn_71011f8bdc(UnkGuiDisplayObject* self, CStrId id) {
     UnkSprite_ovb0076* sprite = reinterpret_cast<UnkSprite_ovb0076*>(self);
     if (id.data == &g_string_pool->empty)
