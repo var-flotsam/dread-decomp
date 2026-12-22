@@ -34,10 +34,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-// A handle on a sound: the reference and the serial it was taken with; the sound is gone once the
-// reference's serial differs (or the handle's is -1).
-inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
-
 struct UnkWordPair_fb89b4 {
     u64 field_0x0;
     u64 field_0x8;

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008d0c24,400,drafts/game/UnkTU1376/fn_71008d0c24.cpp,operations,61.2,37,lean-oc1,entry check order (original tests the state pointer before the float args); late-path call setup duplicated pe
+0x71008d0c24,400,drafts/game/UnkTU1376/UnkTU1376_Tint_l8d0c24.cpp,operations,67.0,32,anyu1222l,entry test order (null test of current vs float tests); one instruction short; fmul register s0/s1; mov w4 pla

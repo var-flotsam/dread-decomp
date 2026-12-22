@@ -69,7 +69,7 @@ void fn_7100a6dec4(UnkAccessPoint_la6dec4* self) {
     f32 oldGlow = self->glow;
     f32 pull = self->target * rate;
     self->field_0x960 = active ? 0.2f : 0.0f;
-    f32 glow = (active ? 0.02f : 0.0f) + (active ? 0.9f : 0.0f) * oldGlow;
+    f32 glow = (active ? 0.2f * 0.1f : 0.0f) + (active ? 0.9f : 0.0f) * oldGlow;
     f32 trail = pull + self->trail * (1.0f - rate);
     self->glow = Saturate(glow);
     self->trail = Saturate(trail);

@@ -4,7 +4,7 @@
 #include "types.h"
 
 struct UnkUnit280Entry;
-void fn_71002027a8(UnkUnit280Entry* entry, void* arg);
+bool fn_71002027a8(UnkUnit280Entry* entry, void* arg);
 
 struct UnkUnit280List {
     UnkUnit280Entry** entries;

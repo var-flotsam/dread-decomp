@@ -19,6 +19,7 @@
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSwitchObject.h"
+#include "game/UnkTU1102.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkXParasiteAI.h"
@@ -40,7 +41,6 @@ extern UnkPropertyName g_unk_717270b8d0 __attribute__((visibility("hidden")));
 extern UnkPropertyName g_unk_717270b8d8 __attribute__((visibility("hidden")));
 
 struct UnkXParasiteKeyed_8208;
-extern UnkXParasiteKeyed_8208* g_unk_717270b910[2] __attribute__((visibility("hidden")));
 struct UnkXParasiteKeyed_8208 {
     u8 pad_0x0[0x30];
     u64 key;  // 0x30

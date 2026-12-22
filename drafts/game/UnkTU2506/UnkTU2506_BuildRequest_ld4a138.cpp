@@ -1,29 +1,30 @@
-// Unit 2506: builds a takumaku request from a source's settings with its two position triples
-// exchanged where the flags say so (each exchange sets the other triple's flag). Names and layouts
-// are placeholders.
-
+// Unit 2506: builds a takumaku request from a source's settings, taking each position triple from the
+// other one where the flags say so. Names and layouts are placeholders.
 #include "base/UnkNoArg.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
+struct UnkTakumakuRequest;
+struct UnkTakumakuSettings;
+void fn_71006d4d4c(UnkTakumakuRequest* self, UnkWeakTarget* owner, const UnkTakumakuSettings* src,
+                   UnkWeakTarget* other);
+
+struct UnkTriple_d4a138 {
+    u32 x;
+    u32 y;
+    u32 z;
+};
+
 struct UnkTakumakuSettings {
-    u32 field_0x0;
+    u32 id;
     u32 field_0x4;
     u32 field_0x8;
     u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    u32 field_0x18;
-    u32 field_0x1c;
-    u32 field_0x20;
-    u32 field_0x24;
+    UnkTriple_d4a138 first;   // 0x10
+    UnkTriple_d4a138 second;  // 0x1c
     u32 field_0x28;
     u32 flags;
 };
-
-struct UnkTakumakuRequest;
-void fn_71006d4d4c(UnkTakumakuRequest* self, UnkWeakTarget* owner, const UnkTakumakuSettings* src,
-                   UnkWeakTarget* other);
 
 struct UnkTakumakuRequest {
     WeakHandle* owner;
@@ -44,34 +45,23 @@ struct UnkTakumakuSource_d4a138 {
 
 UnkTakumakuRequest fn_7100d4a138(UnkNoArg, const UnkTakumakuSource_d4a138* src) {
     const UnkTakumakuSettings& in = src->settings;
-    bool swap_first = in.flags & 0x10;
-    UnkTakumakuSettings settings;
-    settings.field_0x0 = 0xffffffffu;
-    settings.field_0x4 = in.field_0x4;
-    settings.field_0x8 = in.field_0x8;
-    settings.field_0xc = in.field_0xc;
-    settings.field_0x10 = swap_first ? in.field_0x1c : in.field_0x10;
-    settings.field_0x14 = swap_first ? in.field_0x20 : in.field_0x14;
-    settings.field_0x18 = swap_first ? in.field_0x24 : in.field_0x18;
-    settings.field_0x1c = in.field_0x1c;
-    settings.field_0x20 = in.field_0x20;
-    settings.field_0x24 = in.field_0x24;
-    settings.field_0x28 = in.field_0x28;
-    settings.flags = swap_first ? in.flags | 0x20 : in.flags;
+    UnkTakumakuSettings settings = in;
+    settings.id = 0xffffffffu;
+    if (in.flags & 0x10) {
+        settings.first = in.second;
+        settings.flags |= 0x20;
+    }
     if (in.flags & 0x20) {
-        settings.field_0x1c = in.field_0x10;
-        settings.field_0x20 = in.field_0x14;
-        settings.field_0x24 = in.field_0x18;
+        settings.second = in.first;
         settings.flags |= 0x10;
     }
     settings.flags |= in.flags & 0x200;
     if (in.flags & 1) {
         settings.flags |= 1;
-        settings.field_0x0 = in.field_0x0;
+        settings.id = in.id;
     }
-    UnkWeakTarget* owner = src->owner ? src->owner->target : nullptr;
-    UnkWeakTarget* other = src->other ? src->other->target : nullptr;
     UnkTakumakuRequest request;
-    fn_71006d4d4c(&request, owner, &settings, other);
+    fn_71006d4d4c(&request, src->owner ? src->owner->target : nullptr, &settings,
+                  src->other ? src->other->target : nullptr);
     return request;
 }

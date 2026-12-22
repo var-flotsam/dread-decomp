@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CFlockingSwarmControllerComponent.h"
+#include "game/CSwarmControllerComponent.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkTU1161.h"
@@ -153,7 +154,6 @@ static_assert(__builtin_offsetof(UnkFlockingSwarm_l73f888, target) == 0x320, "la
 
 struct UnkSwarmController_A5_b68;
 void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
-UnkSwarmNode_l73f888* fn_7100749e44(UnkFlockingSwarm_l73f888* self, UnkSwarmNodeKey_l73f888* key);
 void fn_710073912c(UnkFlockingSwarm_l73f888* self, UnkSwarmMember_l73f888* member, s32 group);
 void fn_7100745f10(UnkSwarmMember_l73f888* member, f32 value);
 void fn_7101059318(UnkSwarmPath_l73f888* path, const UnkPathPointInit* point);

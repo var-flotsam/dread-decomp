@@ -5,10 +5,15 @@
 // Names and layouts are placeholders.
 #include "game/UnkCopiedVector.h"
 #include "game/UnkWordsValue.h"
+#include "base/global/CStrId.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "types.h"
+
+struct UnkActorDefFactory;
 struct UnkTunable;
 extern UnkTunable g_unk_71727be8d8;  // The music volume tunable.
 extern char g_unk_7101aa9ac0[];  // The list's base vtable.
 extern char g_unk_7101aa9aa0[];  // The object's vtable.
 extern void* g_unk_7101aa9ae0[];
 UnkCopiedVector<UnkWordsValue>* fn_7100e05764(UnkCopiedVector<UnkWordsValue>* self, const UnkCopiedVector<UnkWordsValue>* other);
+UnkSpawnDefRef_b52 fn_7100e051b4(UnkActorDefFactory* factory, const base::global::CStrId* name);

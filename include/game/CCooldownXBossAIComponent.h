@@ -6,8 +6,11 @@
 #include <initializer_list>
 
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkMover;
+struct UnkCooldownXAI_l4d4a98;
 struct UnkCooldownXRecord_ovb0088;
 struct UnkCooldownXBossAI_l4d43dc;
 struct UnkCooldownActor_l4d43dc;
@@ -25,3 +28,8 @@ extern UnkStatics_71004d57f0 g_unk_71726d86d8 __attribute__((visibility("hidden"
 struct UnkIdList4_l4cee70;
 // Fills `self` with up to four ids.
 void fn_71004cee70(UnkIdList4_l4cee70* self, std::initializer_list<base::global::CStrId> list);
+// Completes the list type, so a file that only takes the function's address still gives it its full type.
+static_assert(sizeof(std::initializer_list<base::global::CStrId>) == 0x10, "a pointer and a count");
+void fn_71004d2258(UnkCooldownXMsgAI_ovb0088* self, f32 value);
+void fn_71004d24d0(UnkMover* self, base::math::CVector3D* position, f32 scale);
+void fn_71004d28cc(UnkCooldownXAI_l4d4a98* self);

@@ -10,6 +10,7 @@
 #include "game/UnkTU1176.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU437.h"
+#include "game/UnkTU811.h"
 #include "game_s2/UnkTarget.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -22,8 +23,6 @@ struct UnkTracker {
     u8 pad_0x0[0x30];
     UnkTarget* field_0x30;
 };
-
-void fn_7100558bcc(base::reflection::ReflectedObject* component, void* event);
 
 struct UnkSinkHandle_l773018 : base::RefCounted {
     void* field_0x10;
@@ -153,5 +152,5 @@ void fn_7100773018(UnkCentralUnit* unit, void* arg) {
     if (!component)
         return;
     if (fn_710009d50c(component->refl_GetDynamicClass(), fn_710053b934()))
-        fn_7100558bcc(component, event);
+        fn_7100558bcc(reinterpret_cast<UnkFarAI_l558bcc*>(component), reinterpret_cast<UnkFarEntity_l558bcc*>(event));
 }

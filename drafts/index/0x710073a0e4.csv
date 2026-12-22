@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710073a0e4,460,drafts/game/CFlockingSwarmControllerComponent/fn_710073a0e4.cpp,conditions,65.2,40,lean-r2kc,loops: original keeps the At() bound check unfolded and reloads members after the *order store (store aliases
+0x710073a0e4,460,drafts/game/CFlockingSwarmControllerComponent/CFlockingSwarmControllerComponent_NextRank_l73a0e4.cpp,registers or order,68.7,36,anyu1222l,load order: member order read before *order in loop 1; *order load placed before index zeroing in loop 2. s32

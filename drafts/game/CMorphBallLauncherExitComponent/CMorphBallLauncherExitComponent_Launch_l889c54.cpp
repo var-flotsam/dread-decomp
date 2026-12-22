@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include <cmath>
 
+#include "base/math/Vector3.h"
 #include "game/CInputComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkMovementVec_71010d08d4.h"
@@ -10,6 +11,8 @@
 
 char* fn_710094b028(char* p0, f32 f0);
 __attribute__((visibility("hidden"))) extern u8 g_unk_717272c020;
+
+struct UnkLauncherActor_l8881dc;
 
 struct UnkLauncherVec3 {
     f32 x, y, z;
@@ -43,25 +46,42 @@ static_assert(__builtin_offsetof(UnkLauncherMovement, field_0x1e4) == 0x1e4, "")
 static_assert(__builtin_offsetof(UnkLauncherMovement, field_0x208) == 0x208, "");
 static_assert(__builtin_offsetof(UnkLauncherMovement, field_0x3a8) == 0x3a8, "");
 
-struct UnkLauncherActor;
-
-struct UnkLauncherActorVtbl {
-    void* pad_0x0[26];
-    void (*SetPosition)(UnkLauncherActor* self, const UnkLauncherVec3* pos, bool notify);  // 0xd0
-    void (*SetRotation)(UnkLauncherActor* self, const UnkLauncherVec3* rot, bool notify);  // 0xd8
-};
-
 struct UnkLauncherActor {
-    UnkLauncherActorVtbl* vtbl;
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual void vf_0x28();
+    virtual void vf_0x30();
+    virtual void vf_0x38();
+    virtual void vf_0x40();
+    virtual void vf_0x48();
+    virtual void vf_0x50();
+    virtual void vf_0x58();
+    virtual void vf_0x60();
+    virtual void vf_0x68();
+    virtual void vf_0x70();
+    virtual void vf_0x78();
+    virtual void vf_0x80();
+    virtual void vf_0x88();
+    virtual void vf_0x90();
+    virtual void vf_0x98();
+    virtual void vf_0xa0();
+    virtual void vf_0xa8();
+    virtual void vf_0xb0();
+    virtual void vf_0xb8();
+    virtual void vf_0xc0();
+    virtual void vf_0xc8();
+    virtual void SetPosition(const UnkLauncherVec3& pos, bool notify);  // 0xd0
+    virtual void SetRotation(const base::math::Vector3& rot, bool notify);  // 0xd8
+
     u8 pad_0x8[0x1a0];
     void* field_0x1a8;
     u8 pad_0x1b0[0x28];
     UnkInputComponent* input;  // 0x1d8
     u8 pad_0x1e0[0x30];
     UnkLauncherMovement* movement;  // 0x210
-
-    void SetPosition(const UnkLauncherVec3& pos, bool notify) { vtbl->SetPosition(this, &pos, notify); }
-    void SetRotation(const UnkLauncherVec3& rot, bool notify) { vtbl->SetRotation(this, &rot, notify); }
 };
 static_assert(__builtin_offsetof(UnkLauncherActor, input) == 0x1d8, "");
 static_assert(__builtin_offsetof(UnkLauncherActor, movement) == 0x210, "");
@@ -102,7 +122,9 @@ struct UnkLauncherExit {
 };
 static_assert(__builtin_offsetof(UnkLauncherExit, placeActor) == 0x5c, "");
 
-void fn_7100889c54(UnkLauncherExit* self, UnkLauncherActor* actor) {
+void fn_7100889c54(void* exit, UnkLauncherActor_l8881dc* launched) {
+    UnkLauncherExit* self = static_cast<UnkLauncherExit*>(exit);
+    UnkLauncherActor* actor = reinterpret_cast<UnkLauncherActor*>(launched);
     UnkLauncherMovement* movement = actor->movement;
     movement->field_0x208.x = 0.0f;
     movement->field_0x208.y = 0.0f;
@@ -154,7 +176,6 @@ void fn_7100889c54(UnkLauncherExit* self, UnkLauncherActor* actor) {
         f32 sign = (f32)((x > 0.0f) - (x < 0.0f));
         f32 zero = sign * 0.0f;
         movement->SetDirection({sign, zero, zero});
-        UnkLauncherVec3 rot = {0.0f, sign * 1.5707964f, 0.0f};
-        actor->vtbl->SetRotation(actor, &rot, true);
+        actor->SetRotation(base::math::Vector3(0.0f, sign * 1.5707964f, 0.0f), true);
     }
 }

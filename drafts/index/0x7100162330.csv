@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100162330,508,drafts/game/SetGraphicsSlotPointer/SetGraphicsSlotPointer_BindPair_l162330.cpp,operations,16.5,105,anyu1222m,first binding loop: ours hoists self+0x38 into an extra callee-saved register (frame saves x28); original adds

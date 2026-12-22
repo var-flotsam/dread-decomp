@@ -152,7 +152,7 @@ static_assert(__builtin_offsetof(UnkMorphBallMovement_293c, step) == 0x280, "lay
 static_assert(__builtin_offsetof(UnkMorphBallMovement_293c, field_0x2518) == 0x2518, "layout");
 static_assert(__builtin_offsetof(UnkMorphBallMovement_293c, field_0x265c) == 0x265c, "layout");
 
-void fn_71010daf1c(UnkMorphBallMovement_293c* self, UnkMorphBallStep_293c* step, f32 dt, bool flag);
+void fn_71010daf1c(UnkMorphBallMovement_293c* self, f32 dt, UnkMorphBallStep_293c* step, bool flag);
 void fn_71010db138(UnkMorphBallMovement_293c* self, UnkMorphBallStep_293c* step, f32 dt);
 struct UnkMovement_l0d8fcc;
 struct UnkPose_l0d8fcc;
@@ -195,7 +195,7 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
     base::math::Vector3 from = step->from.GetTranslation();
     base::math::Vector3 velocity = self->velocity;
     if (self->mode != 3)
-        fn_71010daf1c(self, step, dt, true);
+        fn_71010daf1c(self, dt, step, true);
     fn_71010db084(self, step);
     fn_71010db138(self, step, dt);
     fn_7100978c24(reinterpret_cast<UnkMoveBody_l9698f8*>(step), &self->velocity, &self->field_0x208, Character(self)->field_0x144);

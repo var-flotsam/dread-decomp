@@ -65,7 +65,6 @@ extern CStrId g_unk_71727c8110;
 extern CStrId g_unk_71727c8198;
 extern CStrId g_unk_71727c81a0;
 extern CStrId g_unk_71727c81a8;
-extern CStrId g_unk_71727c81e0;
 
 static inline const CStrId& TypeOf(UnkObject_le3d080* object) {
     return *reinterpret_cast<const CStrId*>(fn_7100232fcc(object));

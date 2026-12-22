@@ -73,8 +73,6 @@ void fn_7101192664(UnkUnit2728* self, const CStrId* key) {
     }
 }
 
-inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
-
 struct UnkVoice_b0255 {
     base::snd::SoundHandle handle;  // 0x0
     u64 field_0x10;

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100572130,268,drafts/game/UnkTU815/UnkTU815_GetColorEntry_l572130.cpp,operations,62.3,24,lean-nt400-b,static array/guard placement (original reaches them via fixed 0x71726e3 addresses; ours PC-relative locals) an
+0x7100572130,268,drafts/base/reflection/reflection_GetColor_l572130.cpp,match,100.0,0,anyu1222k-held,byte match; held: its ceiling is refused; class other

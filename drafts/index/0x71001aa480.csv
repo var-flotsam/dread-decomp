@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001aa480,416,drafts/game/UnkTU231/UnkTU231_Relocate_l1aa480.cpp,calls,0.0,104,lean-s,loop unswitched into 4-5 copies vs original 3; original keeps the list cursor in a stack slot (reloaded after

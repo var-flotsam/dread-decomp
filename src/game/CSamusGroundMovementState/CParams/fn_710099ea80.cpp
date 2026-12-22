@@ -16,9 +16,6 @@
 
 namespace base { namespace reflection { struct UnkTunable; } }
 
-f32 fn_7100d60238(void* shape);
-f32 fn_7100d60230(void* shape);
-
 // The tunable's members this reads.
 struct UnkGroundTunable_l99ea80 {
     u8 pad_0x0[0x3f];

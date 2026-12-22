@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/CYamplotXAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkObject_0x100.h"
@@ -16,8 +17,6 @@
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-__attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_717270c498;
 
 struct UnkStringEntry_l6f0cc4 {
     u8 pad_0x0[0x30];

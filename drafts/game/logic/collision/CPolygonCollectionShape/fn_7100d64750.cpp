@@ -41,9 +41,6 @@ static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
 
 struct UnkContact_710012be70 : UnkContactPoint {};
 
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
-
 template <u32 N>
 struct UnkContactBuffer {
     u32 count;

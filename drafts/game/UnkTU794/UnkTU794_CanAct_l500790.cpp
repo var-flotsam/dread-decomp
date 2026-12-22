@@ -13,6 +13,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU1501.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU794.h"
 #include "game/UnkTU811.h"
@@ -22,7 +23,6 @@
 struct UnkBossOwner_b49;
 
 // As src/game/CBossAIComponent/CBossAIComponent_CanAct_b49.cpp declares it.
-bool fn_7100d7b184(UnkBossOwner_b49* owner);
 // As src/lifted/lifted_09e.cpp defines it.
 f32 fn_71009ecf14(char* p0);
 bool fn_7100daaae0(UnkManager_71726af468* self, bool flag);

@@ -7,14 +7,13 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU108.h"
+#include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkContact_710012be70;
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
 void* fn_7100118950(void* self, u32 index);
 
 extern const f32 g_unk_7101647774;  // the tolerance two points are equal within

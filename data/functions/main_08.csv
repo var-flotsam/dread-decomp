@@ -852,7 +852,7 @@ address,size,name,name_source,subsystem,status
 0x7100829568,120,fn_7100829568,unknown,game/components?,O
 0x71008295e0,208,CDoorGrapplePointComponent_CheckGrappleColliderAndMagnitude,inferred,game/components?,O
 0x71008296b0,108,fn_71008296b0,unknown,game/components?,O
-0x710082971c,400,fn_710082971c,unknown,game/components?,U
+0x710082971c,400,fn_710082971c,unknown,game/components?,O
 0x71008298ac,8,fn_71008298ac,unknown,game/components?,O
 0x71008298b4,48,fn_71008298b4,unknown,game/components?,O
 0x71008298e4,160,fn_71008298e4,unknown,game/components?,O
@@ -1351,8 +1351,8 @@ address,size,name,name_source,subsystem,status
 0x710083a3b8,12,fn_710083a3b8,unknown,game/components?,O
 0x710083a3c4,404,fn_710083a3c4,unknown,game/components?,O
 0x710083a558,176,fn_710083a558,unknown,game/components?,O
-0x710083a608,692,fn_710083a608,unknown,game/components?,U
-0x710083a8bc,660,fn_710083a8bc,unknown,game/components?,U
+0x710083a608,692,fn_710083a608,unknown,game/components?,O
+0x710083a8bc,660,fn_710083a8bc,unknown,game/components?,O
 0x710083ab50,368,fn_710083ab50,unknown,game/components?,O
 0x710083acc0,172,fn_710083acc0,unknown,game/components?,O
 0x710083ad6c,284,fn_710083ad6c,unknown,game/components?,O
@@ -3810,7 +3810,7 @@ address,size,name,name_source,subsystem,status
 0x71008acd8c,144,fn_71008acd8c,unknown,game/components?,O
 0x71008ace1c,52,fn_71008ace1c,unknown,game/components?,O
 0x71008ace50,72,fn_71008ace50,unknown,game/components?,O
-0x71008ace98,532,fn_71008ace98,unknown,game/components?,U
+0x71008ace98,532,fn_71008ace98,unknown,game/components?,O
 0x71008ad0ac,8,fn_71008ad0ac,unknown,game/components?,O
 0x71008ad0b4,104,fn_71008ad0b4,unknown,game/components?,O
 0x71008ad11c,64,fn_71008ad11c,unknown,game/components?,O
@@ -4123,7 +4123,7 @@ address,size,name,name_source,subsystem,status
 0x71008bfef8,252,CChozoCommanderXLifeComponent::refl_Construct,reflection,game/components,O
 0x71008bfff4,12,CChozoCommanderXLifeComponent::refl_Destroy,reflection,game/components,O
 0x71008c0000,4,fn_71008c0000,unknown,game/components?,O
-0x71008c0004,612,fn_71008c0004,unknown,game/components?,U
+0x71008c0004,612,fn_71008c0004,unknown,game/components?,m
 0x71008c0268,4,fn_71008c0268,unknown,game/components?,O
 0x71008c0270,652,CChozoCommanderXLifeComponent_InitStatics,inferred,game/components?,O
 0x71008c04fc,716,fn_71008c04fc,unknown,engine/reflection?,O
@@ -4408,8 +4408,8 @@ address,size,name,name_source,subsystem,status
 0x71008d9b24,56,fn_71008d9b24,unknown,game/components?,O
 0x71008d9b5c,1016,fn_71008d9b5c,unknown,game/components?,U
 0x71008d9f54,492,fn_71008d9f54,unknown,game/components?,O
-0x71008da140,420,fn_71008da140,unknown,game/components?,U
-0x71008da2e4,524,fn_71008da2e4,unknown,game/components?,U
+0x71008da140,420,fn_71008da140,unknown,game/components?,O
+0x71008da2e4,524,fn_71008da2e4,unknown,game/components?,O
 0x71008da4f0,192,fn_71008da4f0,unknown,game/components?,O
 0x71008da5b0,4,fn_71008da5b0,unknown,game/components?,O
 0x71008da5c0,248,fn_71008da5c0,unknown,game/components?,O

@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/malloc.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -13,8 +14,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkContact_710012be70;
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
 struct UnkNavRecord_l28d970;
 UnkNavRecord_l28d970* fn_710028d970(base::global::CRntVector<UnkNavRecord_l28d970>* self, u32 index);
 

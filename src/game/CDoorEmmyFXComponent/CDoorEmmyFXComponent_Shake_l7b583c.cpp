@@ -76,7 +76,7 @@ struct UnkDoorEmmyFX_b583c {
 };
 
 bool fn_7100df5388(UnkGameManager* self, UnkPlayerPos_b583c* pos);
-void fn_71001a883c(void* target, const u64* name, const f32* value);
+bool fn_71001a883c(void* target, const u64* name, const f32* value);
 
 static inline bool IsPaused(UnkGameManager* manager) {
     return reinterpret_cast<const u8*>(manager)[0x2441];

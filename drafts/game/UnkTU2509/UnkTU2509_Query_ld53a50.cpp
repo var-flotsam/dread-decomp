@@ -1,6 +1,9 @@
-// Unit 2509: forwards a shape query to the owner's handler, with the position moved by this shape's
-// offset and half the body height, and the two contact groups swapped when the shape is flipped.
+// Unit 2509: forwards a shape query to the shape's handler, with the position moved by the shape's offset
+// and half the body height, and the two contact groups swapped when the shape is flipped.
 // Names and layouts are placeholders.
+#include <utility>
+
+#include "base/math/CVectorOps.h"
 #include "types.h"
 
 struct UnkTU2509Group {
@@ -10,10 +13,8 @@ struct UnkTU2509Group {
 };
 
 struct UnkTU2509QueryDesc {
-    u32 field_0x0;
-    f32 x;
-    f32 y;
-    f32 z;
+    u32 kind;
+    base::math::CVector3D position;
     UnkTU2509Group first;
     UnkTU2509Group second;
     u32 field_0x28;
@@ -46,9 +47,7 @@ struct UnkTU2509Handler {
 
 struct UnkTU2509Shape {
     u8 pad_0x0[0x8];
-    f32 offset_x;
-    f32 offset_y;
-    f32 offset_z;
+    base::math::CVector3D offset;
     u16 shape_flags;
     u8 pad_0x16[0xa];
     UnkTU2509Handler* handler;
@@ -63,32 +62,12 @@ UnkTU2509Result fn_7100d53a50(UnkTU2509Shape* shape, const UnkTU2509Query* query
         return result;
     }
 
-    f32 x = query->desc.x + shape->offset_x;
-    f32 y = query->desc.y + shape->offset_y;
-    f32 z = query->desc.z + shape->offset_z;
-    f32 halfHeight = query->body->height * 0.5f;
-
-    const UnkTU2509QueryDesc& in = query->desc;
-    bool flipped = (shape->shape_flags & 2) != 0;
-
-    UnkTU2509QueryDesc desc;
-    desc.field_0x0 = in.field_0x0;
-    u32 first0 = in.first.field_0x0;
-    u32 first4 = in.first.field_0x4;
-    u32 first8 = in.first.field_0x8;
-    u32 second0 = in.second.field_0x0;
-    u32 second4 = in.second.field_0x4;
-    u32 second8 = in.second.field_0x8;
-    desc.first.field_0x0 = flipped ? second0 : first0;
-    desc.first.field_0x4 = flipped ? second4 : first4;
-    desc.first.field_0x8 = flipped ? second8 : first8;
-    desc.second.field_0x0 = flipped ? first0 : second0;
-    desc.second.field_0x4 = flipped ? first4 : second4;
-    desc.second.field_0x8 = flipped ? first8 : second8;
-    desc.field_0x28 = query->desc.field_0x28;
-    desc.flags = query->desc.flags | 9;
-    desc.x = x + 0.0f;
-    desc.y = y + 0.0f;
-    desc.z = z + halfHeight;
+    UnkTU2509QueryDesc desc = query->desc;
+    desc.position = desc.position + shape->offset +
+                    base::math::CVector3D{0.0f, 0.0f, query->body->height * 0.5f};
+    if (shape->shape_flags & 2) {
+        std::swap(desc.first, desc.second);
+    }
+    desc.flags |= 9;
     return handler->vf_0x10(&desc);
 }

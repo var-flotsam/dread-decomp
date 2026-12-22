@@ -60,12 +60,6 @@ struct UnkGameManagerState_lb52674 {
     bool field_0x38;
 };
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && ref->serial == serial && serial != -1)
-        return ref->object;
-    return nullptr;
-}
-
 static inline UnkUserDataOwner* GetOwner() {
     UnkUserDataOwner* owner = g_unk_7101d47308;
     if (!owner) {

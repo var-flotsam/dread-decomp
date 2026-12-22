@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010d2cf4,548,drafts/game/CMovementComponent/fn_71010d2cf4.cpp,operations,72.3,38,lean-sib2,first Cross(forward; up): fmul operand order and load scheduling of the rotation column; fn_7100078fc8 called
+0x71010d2cf4,548,drafts/game/CMovementComponent/CMovementComponent_StandOnUp_l0d2cf4.cpp,registers or order,87.6,17,anyu1222m,fmul operand order in first cross (side = forward x up: orig m9*up.y; ours up.y*m9; same for x and side.y term

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71002a45cc,584,drafts/game/UnkTU365/fn_71002a45cc.cpp,control flow,40.4,84,lean-r2kh,one extra jump in the link search/loop exit; stack slots and edge-cursor load order differ
+0x71002a45cc,584,drafts/game/UnkTU365/UnkTU365_Trace_l2a45cc.cpp,control flow,52.7,66,anyu1222m,one jump short in the link search (ours 572 B vs 584); edge index/polygon loaded in the other order with regis

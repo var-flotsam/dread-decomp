@@ -1,58 +1,50 @@
-// CCharacterMovement unit: the push-out vector that moves a point off a box's edge along a direction,
-// picking the box corner the direction faces in X and Y. Names and layouts are placeholders.
+// CCharacterMovement unit: the push-out vector that moves a point off a box's edge, picking the box
+// corner the given direction faces in X and Y. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/math/Vector3.h"
+#include "game/UnkVec3fOps.h"
 #include "types.h"
 
 using base::math::Vector3;
 
 struct UnkBox_l977338 {
-    Vector3 a;  // 0x0
-    Vector3 b;  // 0xc
+    Vector3 field_0x0;  // 0x0
+    Vector3 field_0xc;  // 0xc
 };
 
-static inline bool IsNearZero(f32 v) {
+static inline bool IsNearZero_l977338(f32 v) {
     return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;
 }
 
 Vector3 fn_7100977338(const Vector3& point, const Vector3& dir, const UnkBox_l977338& box) {
-    f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
-    f32 nx = dir.x * inv;
-    f32 ny = dir.y * inv;
-    f32 nz = inv * dir.z;
-    f32 dotX = nx * 1.0f + ny * 0.0f + nz * 0.0f;
-    f32 dotY = nx * 0.0f + ny * 1.0f + nz * 0.0f;
+    const Vector3 normal = Normalized(dir);
+    const f32 dotY = Dot(normal, Vector3(0.0f, 1.0f, 0.0f));
+    const f32 dotX = Dot(normal, Vector3(1.0f, 0.0f, 0.0f));
 
-    f32 px = point.x;
-    f32 py = point.y;
-    f32 cornerX = (dotX > 0.0f ? box.a : box.b).x;
-    f32 cornerY = (dotY > 0.0f ? box.a : box.b).y;
+    const f32 pointX = point.x;
+    const f32 pointY = point.y;
+    const f32 cornerX = (dotX > 0.0f ? box.field_0x0 : box.field_0xc).x;
+    const f32 cornerY = (dotY > 0.0f ? box.field_0x0 : box.field_0xc).y;
 
     Vector3 result(0.0f, 0.0f, 0.0f);
-    f32 dx = fabsf(px - cornerX);
-    f32 dy = py - cornerY;
-    f32 ady = fabsf(dy);
+    const f32 distX = fabsf(pointX - cornerX);
+    const f32 offsetY = pointY - cornerY;
+    const f32 distY = fabsf(offsetY);
 
-    if (IsNearZero(fabsf(dotY)) || IsNearZero(fabsf(dotX))) {
-        if (dx > 0.001f && (dx < ady || IsNearZero(dy)))
-            result.x = px - cornerX;
-        else if (dy < 0.0f || dy > 0.0f)
-            result.y = dy;
+    if (IsNearZero_l977338(fabsf(dotY)) || IsNearZero_l977338(fabsf(dotX))) {
+        if (distX > 0.001f && (distX < distY || IsNearZero_l977338(offsetY)))
+            result.x = pointX - cornerX;
+        else if (offsetY < 0.0f || offsetY > 0.0f)
+            result.y = offsetY;
         return result;
     }
 
-    f32 dist;
-    if (dx > 0.001f && (dx < ady || IsNearZero(dy)))
-        dist = dx;
-    else if (!IsNearZero(dy))
-        dist = ady;
-    else
-        dist = 0.0f;
+    f32 dist = 0.0f;
+    if (distX > 0.001f && (distX < distY || IsNearZero_l977338(offsetY)))
+        dist = distX;
+    else if (!IsNearZero_l977338(offsetY))
+        dist = distY;
 
-    f32 scale = dist * sinf(acosf(dotX));
-    result.x = dir.x * scale;
-    result.y = scale * dir.y;
-    result.z = scale * dir.z;
+    result = dir * (dist * sinf(acosf(fabsf(dotX))));
     return result;
 }

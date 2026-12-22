@@ -5,6 +5,32 @@
 
 using base::global::CStrId;
 
+// Statics of this TU that aren't reconstructed: padding that puts the guard and the table at
+// their original offsets in the TU's merged globals.
+namespace {
+alignas(8) char unk_statics_0[0x8];
+alignas(8) char unk_statics_1[0x8];
+alignas(8) char unk_statics_2[0x8];
+alignas(8) char unk_statics_3[0x8];
+alignas(8) char unk_statics_4[0x8];
+alignas(8) char unk_statics_5[0x10];
+alignas(8) char unk_statics_6[0x60];
+alignas(8) char unk_statics_7[0x60];
+char unk_statics_anchor;
+}  // namespace
+void refl_UnkStaticsUse_7100af550c(void** out) {
+    out[0] = unk_statics_0;
+    out[1] = unk_statics_1;
+    out[2] = unk_statics_2;
+    out[3] = unk_statics_3;
+    out[4] = unk_statics_4;
+    out[5] = unk_statics_5;
+    out[6] = unk_statics_6;
+    out[7] = unk_statics_7;
+    out[8] = &unk_statics_anchor;
+}
+
+// CLEANUP(steering): padding: the unit's other statics ahead of the guard and the table
 const CStrId& fn_7100af550c(u32 boss) {
     static CStrId s_boss_ids[] = {
         CStrId("BOSSRUSH-BOSSES/CORPIUS", true),    CStrId("BOSSRUSH-BOSSES/KRAID", true),

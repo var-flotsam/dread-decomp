@@ -58,9 +58,10 @@ struct UnkFade_l3de48c {
     f32 elapsed;   // +0x24
 
     void SetTarget(f32 target) {
-        from = current;
+        const f32 start = current;
+        from = start;
         to = target;
-        duration = __builtin_fabsf(target - current) / params->speed;
+        duration = __builtin_fabsf(target - start) / params->speed;
         elapsed = 0.0f;
     }
     void Update(f32 dt) {
@@ -92,21 +93,29 @@ inline bool OverlapsTree_l3de48c(UnkTree* tree, u32 mask, const UnkPoint_l3de48c
                                                          nullptr, 0);
 }
 
-void fn_71003de48c(UnkBatalloonAI_l3de48c* self, f32 dt) {
-    UnkFade_l3de48c& fade = self->fade;
-    f32 target = 1.0f;
+inline f32 Target_l3de48c(UnkBatalloonAI_l3de48c* self) {
     UnkTakumakuComponent* animation = self->owner->animation;
     if (animation && fn_7101178e6c(animation, 11)) {
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
         UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
-        if (tree && fade.params && fade.params->radius > 0.0f) {
+        const auto* params = self->fade.params;
+        if (params) {
+        UnkPoint_l3de48c position;
+        if (tree && params->radius > 0.0f) {
             UnkBatalloonOwner_l3de48c* owner = self->owner;
             u32 mask = owner->collider->mask;
-            if (OverlapsTree_l3de48c(tree, mask, owner->Position(), fade.params->radius))
-                target = 0.0f;
+            position = owner->Position();
+            if (OverlapsTree_l3de48c(tree, mask, position, params->radius))
+                return 0.0f;
+        }
         }
     }
-    fade.SetTarget(target);
+    return 1.0f;
+}
+
+void fn_71003de48c(UnkBatalloonAI_l3de48c* self, f32 dt) {
+    UnkFade_l3de48c& fade = self->fade;
+    fade.SetTarget(Target_l3de48c(self));
     fade.Update(dt);
     UnkBatalloonAnim_l3de48c* anim = reinterpret_cast<UnkBatalloonAnim_l3de48c*>(self->owner->animation);
     if (anim)

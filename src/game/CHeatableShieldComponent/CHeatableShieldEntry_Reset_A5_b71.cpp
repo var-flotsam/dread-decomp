@@ -8,8 +8,6 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 
-inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
-
 // Signature as src/game/CShipRechargeComponent/CShipRechargeComponent_StopSound_b49a4.cpp declares it.
 struct UnkShipRechargeEntity_b49a4;
 

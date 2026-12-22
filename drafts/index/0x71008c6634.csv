@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008c6634,272,drafts/game/CDemolitionBlockLifeComponent/CDemolitionBlockLifeComponent_SetColour_l8c6634.cpp,operations,20.5,53,lean-nt400,vector copies load x;y as one 64-bit and z;w as a pair; fn_710007b518 result chained (declared void)
+0x71008c6634,272,drafts/game/CDemolitionBlockLifeComponent/CDemolitionBlockLifeComponent_SetColour_l8c6634.cpp,operations,44.9,37,anyu1222k,opcodes 94.9% in order; 1 extra insn: target+0x240 address formed after the branch (orig x0 before tbz; +0xc l

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710012c3b0,456,drafts/game/malloc/fn_710012c3b0.cpp,operations,22.8,87,lean-o1,point-count expression (closed compare not CSEd with edge count xor); loop register shifts
+0x710012c3b0,456,drafts/game/malloc/malloc_HitPaths_l12c3b0.cpp,operations,38.3,70,anyu1222l,inner loop end edges*12 is umull in original (ours add/lsl); one extra insn; w28 counter register; point-count

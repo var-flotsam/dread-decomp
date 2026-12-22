@@ -16,6 +16,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
+#include "game/CGameManager/CTunableGameManager.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/GUI/CModel3D.h"
 #include "game/UnkGameManager.h"
@@ -42,16 +43,12 @@ struct UnkStruct_710117af10;
 struct UnkCls_710117af10;
 
 // The character class with this name.
-UnkSpawnDefRef_b52 fn_7100e051b4(UnkActorDefFactory* factory, const CStrId* name);
 class CActorComponentDef;
 
 // Adds a model-updater component definition to a character class and returns it.
 CActorComponentDef* fn_71011f3f88(base::core::CAsset* char_class);
 // The entity the game manager creates under `name` from a character class.
-void* fn_7100dea8d0(UnkGameManager* manager, const char* name, void* char_class, bool flag);
 // Steps of the entity's set-up and update.
-void fn_71002324f0(void* entity);
-void fn_71002325f8(void* entity);
 void fn_7100d7b068(void* entity, f32 dt, bool flag);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 
