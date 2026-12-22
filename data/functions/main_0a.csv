@@ -187,7 +187,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0868c,244,CWeightActivatedPlatformSmartObjectComponent::refl_GetClass,reflection,game/components,O
 0x7100a08780,1148,CWeightActivatedPlatformSmartObjectComponent::refl_AddFields,reflection,game/components,O
 0x7100a08bfc,352,CWeightActivatedPlatformSmartObjectComponent::refl_InitClass,reflection,game/components,O
-0x7100a08d5c,772,fn_7100a08d5c,unknown,game/components?,U
+0x7100a08d5c,772,fn_7100a08d5c,unknown,game/components?,O
 0x7100a09060,636,fn_7100a09060,unknown,game/components?,O
 0x7100a092dc,44,fn_7100a092dc,unknown,game/components?,O
 0x7100a09308,28,fn_7100a09308,unknown,game/components?,O
@@ -5647,7 +5647,7 @@ address,size,name,name_source,subsystem,status
 0x7100aee1c4,108,fn_7100aee1c4,unknown,unknown,O
 0x7100aee230,144,fn_7100aee230,unknown,engine/reflection?,O
 0x7100aee2c0,364,fn_7100aee2c0,unknown,unknown,O
-0x7100aee42c,272,fn_7100aee42c,unknown,unknown,U
+0x7100aee42c,272,fn_7100aee42c,unknown,unknown,O
 0x7100aee53c,8,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::Hash",reflection,engine/reflection,O
 0x7100aee544,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::TypeOf",reflection,engine/reflection,O
 0x7100aee550,52,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::Construct",reflection,engine/reflection,O

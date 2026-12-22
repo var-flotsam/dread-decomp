@@ -1445,7 +1445,7 @@ address,size,name,name_source,subsystem,status
 0x7100841b0c,320,fn_7100841b0c,unknown,game/components?,O
 0x7100841c4c,452,fn_7100841c4c,unknown,game/components?,O
 0x7100841e10,336,fn_7100841e10,unknown,game/components?,O
-0x7100841f60,796,fn_7100841f60,unknown,game/components?,U
+0x7100841f60,796,fn_7100841f60,unknown,game/components?,O
 0x710084227c,336,fn_710084227c,unknown,game/components?,O
 0x71008423d0,276,fn_71008423d0,unknown,game/components?,O
 0x71008424e4,4,CHyperBeamGun::refl_AddAttributes,reflection,game,O
@@ -2460,7 +2460,7 @@ address,size,name,name_source,subsystem,status
 0x7100875d58,4,fn_7100875d58,unknown,game/components?,O
 0x7100875d5c,60,fn_7100875d5c,unknown,game/components?,O
 0x7100875d98,312,CActionSwitcherComponent_RestoreStateFromBlackboard,inferred,game/components?,O
-0x7100875ed0,668,fn_7100875ed0,unknown,game/components?,U
+0x7100875ed0,668,fn_7100875ed0,unknown,game/components?,O
 0x710087616c,364,CActionSwitcherComponent_SwitchOnWhenProgressReachesOne,inferred,game/components?,O
 0x71008762d8,360,CActionSwitcherComponent_ApplyProgressAndSwitchOffBelowOne,inferred,game/components?,O
 0x7100876440,64,fn_7100876440,unknown,game/components?,O
@@ -3053,7 +3053,7 @@ address,size,name,name_source,subsystem,status
 0x710088a92c,268,fn_710088a92c,unknown,game/components?,O
 0x710088aa38,216,fn_710088aa38,unknown,game/components?,O
 0x710088ab10,736,fn_710088ab10,unknown,game/components?,O
-0x710088adf0,376,fn_710088adf0,unknown,game/components?,U
+0x710088adf0,376,fn_710088adf0,unknown,game/components?,O
 0x710088af68,52,fn_710088af68,unknown,game/components?,O
 0x710088af9c,596,fn_710088af9c,unknown,game/components?,U
 0x710088b1f0,376,fn_710088b1f0,unknown,game/components?,O

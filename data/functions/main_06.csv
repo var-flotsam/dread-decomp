@@ -4349,7 +4349,7 @@ address,size,name,name_source,subsystem,status
 0x71006b0e98,192,fn_71006b0e98,unknown,game/ai?,O
 0x71006b0f58,484,fn_71006b0f58,unknown,game/ai?,U
 0x71006b113c,236,CShakernautAIComponent_TurnDirectionTowardTarget,inferred,game/ai?,O
-0x71006b1228,708,fn_71006b1228,unknown,game/ai?,U
+0x71006b1228,708,fn_71006b1228,unknown,game/ai?,O
 0x71006b14ec,452,fn_71006b14ec,unknown,game/ai?,O
 0x71006b16b0,288,SetWeakHandleRefAt0x18,inferred,game/ai?,O
 0x71006b17d0,888,fn_71006b17d0,unknown,game/ai?,U
