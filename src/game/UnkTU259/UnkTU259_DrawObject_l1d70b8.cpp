@@ -66,7 +66,7 @@ void fn_71001d70b8(void* gfx, void* object_slot, u32* value_slot, bool flag, f32
     entry.count = 0;
     entry.field_0x88 = token;
     if (value) {
-        __builtin_memcpy(&entry.items[0], &value, sizeof(value));
+        entry.items[0] = __builtin_bit_cast(UnkPair_b0154v, value);
         entry.count = 1;
     }
     fn_71001cdba4(reinterpret_cast<UnkRenderTargetA1*>(self), &entry);

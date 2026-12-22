@@ -1,5 +1,5 @@
 // CShockWaveComponent's unit (tools/tu_map.py unit 1505): the copy assignment of the component's 0x210-byte
-// member (fn_71009f3bf8; game/CShockWaveComponent.h declares it as a free function): member by member, the trivial runs copied as blocks, the rest through their own
+// member (fn_71009f3bf8): member by member, the trivial runs copied as blocks, the rest through their own
 // assignments. Names and layouts are placeholders.
 #include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CCentralUnitCannonBeamMovementComponent.h"
+#include "game/CShockWaveComponent.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -99,13 +100,15 @@ struct UnkShockWaveData_l9f3bf8 {
     f32 field_0x200;
     f32 field_0x204;
     f32 field_0x208;
-
-    UnkShockWaveData_l9f3bf8& operator=(const UnkShockWaveData_l9f3bf8& other) asm("fn_71009f3bf8");
 };
 static_assert(__builtin_offsetof(UnkShockWaveData_l9f3bf8, field_0x158) == 0x158, "layout");
 static_assert(__builtin_offsetof(UnkShockWaveData_l9f3bf8, field_0x1a4) == 0x1a4, "layout");
 static_assert(__builtin_offsetof(UnkShockWaveData_l9f3bf8, field_0x1fc) == 0x1fc, "layout");
 static_assert(sizeof(UnkShockWaveData_l9f3bf8) == 0x210, "layout");
 
+// CLEANUP(steering): inlining attribute: the member-by-member assignment inlined into the unit's function
 // NON_MATCHING(minor): instruction order only: four instructions are scheduled differently
-UnkShockWaveData_l9f3bf8& UnkShockWaveData_l9f3bf8::operator=(const UnkShockWaveData_l9f3bf8& other) = default;
+__attribute__((flatten)) UnkShockWaveMember* fn_71009f3bf8(UnkShockWaveMember* self, const UnkShockWaveMember* other) {
+    *reinterpret_cast<UnkShockWaveData_l9f3bf8*>(self) = *reinterpret_cast<const UnkShockWaveData_l9f3bf8*>(other);
+    return self;
+}

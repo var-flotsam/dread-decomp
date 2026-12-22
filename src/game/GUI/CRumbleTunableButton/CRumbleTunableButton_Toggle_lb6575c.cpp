@@ -69,6 +69,7 @@ struct UnkRumbleTunableParams_lb6575c {
         : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff), field_0x14(g_unk_710164779c),
           field_0x20{0.0f, 0.0f, 1.0f, 1.0f}, field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
           field_0x3c(1.0f), field_0x40(false), field_0x41(false) {}
+    ~UnkRumbleTunableParams_lb6575c() asm("fn_7100af1b94");
 };
 static_assert(sizeof(UnkRumbleTunableParams_lb6575c) == 0x48, "layout");
 
@@ -83,10 +84,12 @@ void refl_UnkStaticsUse_7100b6575c(void** out) {
     out[1] = &unk_statics_anchor;
 }
 
+// CLEANUP(steering): padding: the statics of a unit that has unwritten ones beside them
 static inline UnkGuiObj* Label(UnkRumbleTunableButton_lb6575c* self) {
     return fn_71011c08dc(reinterpret_cast<UnkMissionLogButton_ovb0079*>(self));
 }
 
+// CLEANUP(steering): padding: the statics of a unit that has unwritten ones beside them
 static inline UnkRumbleManager* RumbleManager() {
     UnkRumbleManager* manager = g_unk_7101d47348;
     if (!manager) {
@@ -97,6 +100,7 @@ static inline UnkRumbleManager* RumbleManager() {
     return manager;
 }
 
+// CLEANUP(steering): padding: the statics of a unit that has unwritten ones beside them
 static inline UnkUserDataOwner* UserDataOwner() {
     UnkUserDataOwner* owner = g_unk_7101d47308;
     if (!owner) {

@@ -66,7 +66,7 @@ s32 fn_710108da80(lua_State* L) {
     UnkWeakTarget* entity = FindEntity(g_unk_7101d47310, CStrId(entity_name, true));
     if (!entity)
         return 0;
-    static UnkSoundDesc s_params asm("g_unk_7172a01c48");
+    static UnkSoundDesc s_params;
     s_params.kind.field_0x0 = 0;
     s_params.path = CFilePathStrId(file, true);
     s_params.field_0x6d = true;

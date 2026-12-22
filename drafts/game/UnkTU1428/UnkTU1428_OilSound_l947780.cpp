@@ -42,7 +42,7 @@ void refl_UnkStaticsUse_7100947780(void** out) {
 void fn_7100947780(UnkBallSoundOwner* self) {
     static const CFilePathStrId s_in01("actors/morphball/spiderball_oil_in_01.wav", true);
     static const CFilePathStrId s_in02("actors/morphball/spiderball_oil_in_02.wav", true);
-    static UnkSoundDesc s_params asm("g_unk_71727396d8");
+    static UnkSoundDesc s_params;
     s_params.kind.field_0x0 = 0;
     s_params.field_0x6d = true;
     s_params.field_0x38 = 0.55f;

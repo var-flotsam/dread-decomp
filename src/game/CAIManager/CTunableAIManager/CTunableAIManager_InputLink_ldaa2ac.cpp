@@ -47,6 +47,7 @@ struct UnkStrIdList_daa2ac : UnkStrIdArray {
     ~UnkStrIdList_daa2ac();          // fn_71008600a8
 };
 
+// CLEANUP(steering): padding: the statics of a unit that has unwritten ones beside them
 inline const CStrId& Kind_INPUT() {
     static const CStrId s_id("INPUT", true);
     return s_id;
@@ -87,7 +88,7 @@ struct UnkAIManager_lda9f60;
 // CLEANUP(steering): padding: the unit's unwritten 72 bytes of statics between the list's guard and the list
 void fn_7100daa2ac(UnkAIManager_lda9f60* manager, bool enable) {
     UnkInputLink_daa2ac* self = reinterpret_cast<UnkInputLink_daa2ac*>(manager);
-    static const UnkStrIdList_daa2ac s_kinds asm("g_unk_71727bc610")({Kind_INPUT()}, 10, nullptr, 0xf);
+    static const UnkStrIdList_daa2ac s_kinds({Kind_INPUT()}, 10, nullptr, 0xf);
     bool active = (self->Actor() != nullptr) & enable;
     if (self->active == active)
         return;

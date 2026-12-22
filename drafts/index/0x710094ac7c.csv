@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710094ac7c,904,drafts/game/UnkTU1428/UnkTU1428_EnterBall_l94ac7c.cpp,match,100.0,0,land1222,bytes match; an exit-registered sound static has a second low half sharing one page; which check.py counts as class other (not approved for a ceiling raise)

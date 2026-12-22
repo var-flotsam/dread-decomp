@@ -58,6 +58,7 @@ struct UnkPresetSound_l100544 {
     }
 };
 
+// CLEANUP(steering): padding: the statics of a unit that has unwritten ones beside them
 static void Unload(UnkPresetSound_l100544* sound) {
     fn_7100027044(sound->Resource());
     if (sound->resource && --sound->resource->ref_count == 0)
@@ -130,7 +131,6 @@ void refl_UnkStaticsUse_7101100544(void** out) {
 using Play = base::snd::SoundHandle (*)(UnkEntityWithSound*, void*, void*, bool);
 
 // CLEANUP(steering): padding: the unit's other statics around the volume, the guards and the preset
-
 void fn_7101100544(UnkAI_l100544* self) {
     UnkAIOwner_l100544* owner = self->owner;
     UnkWorld* fx = owner->fx;
@@ -145,10 +145,10 @@ void fn_7101100544(UnkAI_l100544* self) {
         fn_710114fe8c(fx, effect, 1, 1);
     }
 
-    static f32 s_volume asm("g_unk_7172a062c4") = self->tunables->warning_volume;
+    static f32 s_volume = self->tunables->warning_volume;
     UnkPresetSound_l100544 sound;
     if (!sound.IsSet()) {
-        static CRntString s_preset asm("g_unk_7172a063d0")("audiopreset:system/snd/presets/gui/blockable");
+        static CRntString s_preset("audiopreset:system/snd/presets/gui/blockable");
         fn_71000267f8(sound.Resource(), UnkPathIdsFromText(s_preset).ids);
     }
     if (sound.IsSet()) {

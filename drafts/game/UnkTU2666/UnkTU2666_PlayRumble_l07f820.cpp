@@ -71,7 +71,7 @@ s32 fn_710107f820(lua_State* L) {
     const char* name;
     bool flag = false;
     if (fn_71010c0270(L, "sb", &name, &flag)) {
-        static UnkRumbleParams_l07f820 s_params asm("g_unk_7172a019d0");
+        static UnkRumbleParams_l07f820 s_params;
         s_params.path = CFilePathStrId(name, true);
         s_params.field_0x10 = 0;
         s_params.field_0x41 = flag;

@@ -105,10 +105,12 @@ u32 fn_710038ce9c(UnkInPathPatrol_l38ce9c* self) {
                 if (UnkNavigation* navigation = fn_71010fccf8(ai)) {
                     UnkParams params;
                     params.field_0x1c = 0;
-                    __builtin_memset(params.field_0x20, 0, 16);
+                    for (u8& byte : params.field_0x20)
+                        byte = 0;
                     params.field_0x30 = 0;
                     params.vtable = g_unk_7101a25b10 + 2;
-                    __builtin_memset(params.field_0x8, 0, 13);
+                    for (u8& byte : params.field_0x8)
+                        byte = 0;
                     params.field_0x39 = 0;
                     params.field_0x3b = 0;
                     params.field_0x3d = 0;

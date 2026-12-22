@@ -69,7 +69,7 @@ void fn_710050dbec(UnkEmmyGrab_l50dbec* self) {
     UnkTutorialComposition* composition = holder->composition;
     if (!composition)
         return;
-    static CStrId s_tutorial asm("g_unk_71726de600")("#CAVE_EMMY_PROTO_GRAB_TUTO", true);
+    static CStrId s_tutorial("#CAVE_EMMY_PROTO_GRAB_TUTO", true);
     fn_7100b88f10(composition, &s_tutorial);
     UnkMlogMessage_l50dbec message(2, CStrId("#MLOG_TUTO_EMMY_GRAB", true));
     fn_7100456b7c(reinterpret_cast<UnkManagerLog_l50dbec*>(g_unk_7101d47310)->log,

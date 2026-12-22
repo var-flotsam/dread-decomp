@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): reacts to two messages named by the game's id table. The first
 // enters state 1, sends an action to the entity's animation, plays a sound and starts an effect; the
 // second clears a flag and starts another effect. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkAtExit.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
@@ -195,7 +195,7 @@ bool fn_7100551588(UnkEmmyAI_l551588* self, const CStrId* message) {
         }
         if (void* animation = self->entity->animation)
             UnkSpitSend(animation, 0x76df0a29ce276deaull, 0x7c5476647f60cdaaull);
-        static UnkRangedSoundDesc_l551588 s_sound asm("g_unk_71726e2320");
+        static UnkRangedSoundDesc_l551588 s_sound;
         s_sound.kind.field_0x0 = 6;
         s_sound.path = reinterpret_cast<const CFilePathStrId&>(s_path_l551588);
         s_sound.field_0x38 = 2.0f;

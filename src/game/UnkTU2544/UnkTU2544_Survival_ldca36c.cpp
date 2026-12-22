@@ -32,8 +32,9 @@ struct UnkSmMachine_ldca36c {
     bool busy;
 };
 
-__attribute__((always_inline)) static inline bool FindState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
-                                                               UnkSmState_ldca36c*& out) {
+// CLEANUP(steering): empty barrier: the byte-count loop of the state search
+static inline bool FindState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
+                                     UnkSmState_ldca36c*& out) {
     u64 n = (u64)self->count * sizeof(UnkSmStatePtr_ldca36c);
     // Keeps the byte count as the loop's counter, as the original counts it down.
     asm("" : "+r"(n));
@@ -48,9 +49,10 @@ __attribute__((always_inline)) static inline bool FindState_ldca36c(UnkSmMachine
 }
 
 // Switches to state `id` and clears the pending id.
+// CLEANUP(steering): empty barrier: the byte-count loop of the state search
 template <u32 None>
-__attribute__((always_inline)) static inline void SwitchState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
-                                                                 UnkSmState_ldca36c* current) {
+static inline void SwitchState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
+                                       UnkSmState_ldca36c* current) {
     if (!current || current->id != id) {
         UnkSmState_ldca36c* found;
         UnkSmState_ldca36c* next;
@@ -59,8 +61,10 @@ __attribute__((always_inline)) static inline void SwitchState_ldca36c(UnkSmMachi
             next = found;
             enter = true;
         } else {
-            if (id != 0)
-                goto done;
+            if (id != 0) {
+                self->pending = None;
+                return;
+            }
             enter = false;
             next = nullptr;
         }
@@ -78,12 +82,12 @@ __attribute__((always_inline)) static inline void SwitchState_ldca36c(UnkSmMachi
             self->vf_0x20(self->previous, next);
         }
     }
-done:
     self->pending = None;
 }
 
+// CLEANUP(steering): empty barrier: the byte-count loop of the state search
 template <u32 Last, u32 None>
-__attribute__((always_inline)) static inline void RequestState_ldca36c(UnkSmMachine_ldca36c* self, u32 id) {
+static inline void RequestState_ldca36c(UnkSmMachine_ldca36c* self, u32 id) {
     // Stored through a plain u32 pointer: the original rereads a state id the caller tested after this.
     u32* pending = &self->pending;
     *pending = id;

@@ -160,12 +160,9 @@ void fn_71010d8fcc(UnkMovement_l0d8fcc* self, UnkPose_l0d8fcc* pose);
 struct UnkBallMovement_l942e14;
 void fn_7100942e14(UnkBallMovement_l942e14* self, const base::math::Vector3* target, const base::math::Vector3* through,
                    base::math::Vector3* angles, f32 k);
-// The same calls as made here, on this file's view of the ball (the targets go by value).
-using PushStep_l94293c = void (*)(UnkMorphBallStep_293c*, base::math::Vector3*, base::math::Vector3*, f32);
-using Blend_l94293c = void (*)(UnkMorphBallMovement_293c*, UnkMorphBallStep_293c*);
+// fn_7100942e14 as called here, on this file's view of the ball: the targets go by value.
 using Steer_l94293c = void (*)(UnkMorphBallMovement_293c*, base::math::Vector3, base::math::Vector3,
                                const base::math::Vector3*, f32);
-using SetBone_l94293c = void (*)(UnkBallBone_293c*, const base::math::Matrix44*);
 
 // The owner's component at +0x28 when it is a CCharClass, else null.
 inline UnkBallComponent_293c* Character(UnkMorphBallMovement_293c* self) {
@@ -201,14 +198,14 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
         fn_71010daf1c(self, step, dt, true);
     fn_71010db084(self, step);
     fn_71010db138(self, step, dt);
-    reinterpret_cast<PushStep_l94293c>(&fn_7100978c24)(step, &self->velocity, &self->field_0x208, Character(self)->field_0x144);
+    fn_7100978c24(reinterpret_cast<UnkMoveBody_l9698f8*>(step), &self->velocity, &self->field_0x208, Character(self)->field_0x144);
     if (!self->vf_0x178()) {
         self->field_0x2518 = false;
         self->link = UnkBallLink_293c();
         self->vf_0x2f8(step, dt);
     }
     base::math::Vector3 moved = velocity * dt;
-    reinterpret_cast<Blend_l94293c>(&fn_71010d8fcc)(self, step);
+    fn_71010d8fcc(reinterpret_cast<UnkMovement_l0d8fcc*>(self), reinterpret_cast<UnkPose_l0d8fcc*>(step));
 
     base::math::Vector3 position = step->to.GetTranslation();
     self->vf_0x190(&position);
@@ -232,7 +229,7 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
     if (!fn_7100df5a4c(g_unk_7101d47310)) {
         UnkBallBone_293c* control = FindBone(self);
         base::math::Matrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::Vector3&>(angles));
-        reinterpret_cast<SetBone_l94293c>(&fn_71002e28d0)(control, &rotation);
+        fn_71002e28d0(reinterpret_cast<char*>(control), reinterpret_cast<char*>(&rotation));
         fn_71002d60c4(reinterpret_cast<UnkLegNode*>(control), 1.0f);
     }
 }
