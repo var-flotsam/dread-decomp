@@ -6,13 +6,6 @@
 
 using base::snd::SoundHandle;
 
-// The sound a handle names while its slot still has the handle's count.
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && ref->serial == serial && serial != -1)
-        return ref->object;
-    return nullptr;
-}
-
 // A playing sound and the rumble started with it.
 struct UnkPlayingEvent_lfcacd8 {
     SoundHandle sound;

@@ -7,11 +7,6 @@
 
 using base::snd::SoundHandle;
 
-// The sound a handle is on, null once it is gone.
-inline UnkSound* SoundHandle::Get() const {
-    return ref && (ref->serial == serial) & (serial != -1) ? ref->object : nullptr;
-}
-
 struct UnkSoundSystemPlayView_ovb0074;
 struct UnkSoundSystemVoices;
 struct UnkSoundHandleList;

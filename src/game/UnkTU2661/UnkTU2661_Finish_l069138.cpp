@@ -16,10 +16,6 @@
 #include "game/UnkVec_710048a194.h"
 #include "types.h"
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    return ref && (ref->serial == serial) & (serial != -1) ? ref->object : nullptr;
-}
-
 struct UnkAccessPointTarget_ovb0085;
 struct UnkSurvivalState_b46a3;
 bool fn_7100dca1bc(UnkSurvivalState_b46a3* self);

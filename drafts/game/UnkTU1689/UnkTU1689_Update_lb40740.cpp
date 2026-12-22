@@ -10,12 +10,6 @@
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && ref->serial == serial && serial != -1)
-        return ref->object;
-    return nullptr;
-}
-
 extern unk_static_init::UnkEnumType g_unk_71729f0200;
 extern unk_static_init::UnkEnumType g_unk_71729f0208;
 extern f32 g_unk_7172763d10 __attribute__((visibility("hidden")));  // the scroll sound's base volume
