@@ -6,8 +6,11 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct CBlackboard;
+struct UnkGrapplePoint_b49;
 struct UnkGrappleUsed_A4_b76;
 struct UnkProperty;
 extern UnkProperty g_unk_71727235d0;  // "Used".
 extern UnkProperty g_unk_71727235f8;  // "Position".
 base::global::CStrId fn_7100822a1c(UnkGrappleUsed_A4_b76* self);
+void CGrapplePointComponent_LoadFromBlackboard(UnkGrapplePoint_b49* self, CBlackboard* blackboard);

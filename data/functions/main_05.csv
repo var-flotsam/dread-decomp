@@ -2168,7 +2168,7 @@ address,size,name,name_source,subsystem,status
 0x7100583e74,1820,fn_7100583e74,unknown,game/ai?,U
 0x7100584590,532,fn_7100584590,unknown,game/ai?,O
 0x71005847a4,332,CGoliathXBurstProjectionBombsAttack_UpdateWaveTimer,inferred,game/ai?,O
-0x71005848f0,452,fn_71005848f0,unknown,game/ai?,U
+0x71005848f0,452,fn_71005848f0,unknown,game/ai?,m
 0x7100584ab4,4,fn_7100584ab4,unknown,game/ai?,O
 0x7100584ab8,3376,fn_7100584ab8,unknown,game/ai?,U
 0x71005857e8,220,fn_71005857e8,unknown,game/ai?,O
@@ -2832,7 +2832,7 @@ address,size,name,name_source,subsystem,status
 0x71005a1ab8,4,behaviortree::CGroundShockerFollowPathAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71005a1abc,388,behaviortree::CGroundShockerFollowPathAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71005a1c40,776,fn_71005a1c40,unknown,ai/behaviortree?,m
-0x71005a1f48,292,fn_71005a1f48,unknown,ai/behaviortree?,U
+0x71005a1f48,292,fn_71005a1f48,unknown,ai/behaviortree?,m
 0x71005a206c,56,fn_71005a206c,unknown,ai/behaviortree?,O
 0x71005a20a4,8,fn_71005a20a4,unknown,ai/behaviortree?,O
 0x71005a20ac,28,behaviortree::CGroundShockerFollowPathAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
