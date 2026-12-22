@@ -50,3 +50,4 @@ void fn_7100219e88(UnkRenderManager* self, u32 view, f32 x, f32 y);
 void fn_7100218b68(UnkRenderManager* manager, s32 mode);
 void fn_7100219c44(UnkRenderManager* self, u32 value);
 void fn_710021a09c(UnkRenderManager* self, u32 value);
+void fn_7100219ef4(UnkRenderManager* self, const f32* rect, u32 view);

@@ -355,7 +355,6 @@ struct UnkAtkEntryInfo_b0148 {
     u16 field_0x8;
     u8 pad_0xa[6];
 };
-bool fn_7101206ca0(UnkAtkArchive_b0148* archive, s32 key, UnkAtkEntryInfo_b0148* out);
 
 struct UnkAtkBankView_b0148 {
     u8 storage[0x10];

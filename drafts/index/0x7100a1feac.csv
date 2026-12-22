@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a1feac,108,drafts/game/CSpecialEnergyComponent/fn_7100a1feac.cpp,control flow,37.0,17,lean-oc1,behaves (functional); held: 1 declaration problem: src/game/CSpecialEnergyComponent/fn_7100a1feac.cpp:16 fn_7100a1feac: defined as bool fn_7100a1feac(UnkSpecialEnergy_a1feac*; f32) -> declared elsewhere with other types; use ...
+0x7100a1feac,108,drafts/game/CSpecialEnergyComponent/CSpecialEnergyComponent_Consume_la1feac.cpp,operations,50.0,13,anyu1222d,energy load placement: original loads +0x44 once; first (ours reloads); branch chain now right (94.5% opcodes)

@@ -1,5 +1,5 @@
 address,size,name,name_source,subsystem,status
-0x71003000cc,692,fn_71003000cc,unknown,unknown,U
+0x71003000cc,692,fn_71003000cc,unknown,unknown,m
 0x7100300380,304,fn_7100300380,unknown,unknown,O
 0x71003004b0,304,fn_71003004b0,unknown,unknown,O
 0x71003005e0,304,fn_71003005e0,unknown,unknown,O
@@ -943,7 +943,7 @@ address,size,name,name_source,subsystem,status
 0x710034eaa8,32,fn_710034eaa8,unknown,game/components?,O
 0x710034eac8,36,fn_710034eac8,unknown,game/components?,O
 0x710034eaec,132,fn_710034eaec,unknown,game/components?,O
-0x710034eb70,1200,fn_710034eb70,unknown,game/components?,U
+0x710034eb70,1200,fn_710034eb70,unknown,game/components?,O
 0x710034f020,512,fn_710034f020,unknown,game/components?,O
 0x710034f220,184,fn_710034f220,unknown,game/components?,O
 0x710034f2d8,72,fn_710034f2d8,unknown,game/components?,O
@@ -1620,7 +1620,7 @@ address,size,name,name_source,subsystem,status
 0x710036c1d4,8,behaviortree::CSwitchBetweenAIModesAction::refl_Equals,reflection,ai/behaviortree,O
 0x710036c1dc,8,behaviortree::CSwitchBetweenAIModesAction::refl_Hash,reflection,ai/behaviortree,O
 0x710036c1e4,28,behaviortree::CSwitchBetweenAIModesAction::refl_TypeOf,reflection,ai/behaviortree,O
-0x710036c200,276,behaviortree::CSwitchBetweenAIModesAction::refl_Construct,reflection,ai/behaviortree,U
+0x710036c200,276,behaviortree::CSwitchBetweenAIModesAction::refl_Construct,reflection,ai/behaviortree,O
 0x710036c314,4,behaviortree::CSwitchBetweenAIModesAction::refl_CopyConstruct,reflection,ai/behaviortree,O
 0x710036c318,4,behaviortree::CSwitchBetweenAIModesAction::refl_MoveConstruct,reflection,ai/behaviortree,O
 0x710036c31c,12,behaviortree::CSwitchBetweenAIModesAction::refl_Destroy,reflection,ai/behaviortree,O
@@ -2336,7 +2336,7 @@ address,size,name,name_source,subsystem,status
 0x7100385724,116,fn_7100385724,unknown,ai/behaviortree?,O
 0x7100385798,1344,fn_7100385798,unknown,ai/behaviortree?,U
 0x7100385cd8,220,fn_7100385cd8,unknown,ai/behaviortree?,O
-0x7100385db4,388,fn_7100385db4,unknown,ai/behaviortree?,U
+0x7100385db4,388,fn_7100385db4,unknown,ai/behaviortree?,O
 0x7100385f38,144,fn_7100385f38,unknown,ai/behaviortree?,O
 0x7100385fc8,664,fn_7100385fc8,unknown,ai/behaviortree?,U
 0x7100386260,8,fn_7100386260,unknown,ai/behaviortree?,O

@@ -15,8 +15,6 @@ s32 DeleteDirectory(const char* path);
 
 using base::global::CRntString;
 
-CRntString fn_710002df80(void* table, CRntString path);
-
 // A node of a directory listing: a path and the next node.
 struct UnkDirEntryNode_l02e224 {
     CRntString path;

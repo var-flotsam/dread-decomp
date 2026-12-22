@@ -207,8 +207,6 @@ struct UnkAtkCursor_b0150 {
     u8 pad_0x0[0x18];
 };
 
-UnkAtkRefs_b0150* fn_7101207090(UnkAtkArchive* archive, u32 id);
-
 bool fn_7101211a64(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg) {
     u32 file_id = fn_71012069f8(self->archive, id);
     if (flags & 4) {

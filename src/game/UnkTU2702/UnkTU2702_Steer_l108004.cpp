@@ -2,17 +2,12 @@
 // move from the actor's position and angle, and applies it when its weight is above epsilon.
 // Names and layouts are placeholders.
 #include "game/CAnimationComponent.h"
+#include "game/UnkPlannerMove.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkPlanner_l108004;
-
-struct UnkPlannerMove_l108004 {
-    u8 pad_0x0[0x18];
-    f32 weight;  // 0x18
-    u8 pad_0x1c[0x4];
-};
 
 struct UnkActor_l108004 {
     u8 pad_0x0[0x38];

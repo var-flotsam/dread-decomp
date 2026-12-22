@@ -2295,7 +2295,7 @@ address,size,name,name_source,subsystem,status
 0x7101060368,36,fn_7101060368,unknown,unknown,O
 0x710106038c,52,fn_710106038c,unknown,unknown,O
 0x71010603c0,52,fn_71010603c0,unknown,unknown,O
-0x71010603f4,136,fn_71010603f4,unknown,unknown,U
+0x71010603f4,136,fn_71010603f4,unknown,unknown,O
 0x710106047c,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEditorPathSegment>>::Hash,reflection,engine/reflection,O
 0x7101060484,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEditorPathSegment>>::TypeOf,reflection,engine/reflection,O
 0x7101060490,64,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEditorPathSegment>>::Construct,reflection,engine/reflection,O
@@ -2759,7 +2759,7 @@ address,size,name,name_source,subsystem,status
 0x71010785b0,36,lua_bind::LoadGameFromCheckpoint,string,script/bindings,O
 0x71010785e0,144,lua_bind::LoadGameFromAssets,string,script/bindings,O
 0x7101078670,128,lua_bind::LoadGameFromAssetsWithoutLoad,string,script/bindings,O
-0x71010786f0,520,lua_bind::LoadGameFromPlaythrough,string,script/bindings,U
+0x71010786f0,520,lua_bind::LoadGameFromPlaythrough,string,script/bindings,O
 0x7101078900,76,lua_bind::LoadGameEnding,string,script/bindings,O
 0x7101078950,308,lua_bind::SaveGame,string,script/bindings,O
 0x7101078a90,144,lua_bind::SaveGameToSnapshot,string,script/bindings,O
@@ -2872,7 +2872,7 @@ address,size,name,name_source,subsystem,status
 0x710107efd0,24,lua_bind::GetSamusWalkMode,string,script/bindings,O
 0x710107eff0,68,lua_bind::SetSamusWalkMode,string,script/bindings,O
 0x710107f040,96,lua_bind::ResetAndStopUpdateSpecialEnergy,string,script/bindings,O
-0x710107f0a0,488,lua_bind::SetEntityAction,string,script/bindings,U
+0x710107f0a0,488,lua_bind::SetEntityAction,string,script/bindings,O
 0x710107f290,244,lua_bind::StopEntityFor,string,script/bindings,O
 0x710107f390,100,lua_bind::GetPadFocusedDeviceInfo,string,script/bindings,O
 0x710107f400,56,lua_bind::SetPadVibrationFor,string,script/bindings,O
@@ -4299,7 +4299,7 @@ address,size,name,name_source,subsystem,status
 0x71010d33ec,284,fn_71010d33ec,unknown,game/components?,U
 0x71010d3508,3620,CMovementComponent_ReadWriteProperty,inferred,game/components?,O
 0x71010d432c,204,fn_71010d432c,unknown,game/components?,O
-0x71010d43f8,388,fn_71010d43f8,unknown,game/components?,U
+0x71010d43f8,388,fn_71010d43f8,unknown,game/components?,O
 0x71010d457c,60,fn_71010d457c,unknown,game/components?,O
 0x71010d45b8,292,CMovementComponent_SetPositionAndAngleFromXform,inferred,game/components?,O
 0x71010d46dc,132,fn_71010d46dc,unknown,game/components?,O
@@ -4874,7 +4874,7 @@ address,size,name,name_source,subsystem,status
 0x71010f9d88,36,fn_71010f9d88,unknown,game/components?,O
 0x71010f9dac,124,fn_71010f9dac,unknown,unknown,O
 0x71010f9e28,4,fn_71010f9e28,unknown,unknown,O
-0x71010f9e2c,440,fn_71010f9e2c,unknown,game/ai?,U
+0x71010f9e2c,440,fn_71010f9e2c,unknown,game/ai?,O
 0x71010f9fe4,684,fn_71010f9fe4,unknown,engine/reflection?,O
 0x71010fa290,1092,fn_71010fa290,unknown,unknown,M
 0x71010fa6d4,188,fn_71010fa6d4,unknown,unknown,O

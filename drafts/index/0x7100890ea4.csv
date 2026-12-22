@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100890ea4,508,drafts/game/CCharClassShootActivatorComponent/fn_7100890ea4.cpp,operations,75.6,30,lean-sib2,original keeps the copied id's data in a register across fn_71008910a0 (same unit; likely IPO) and reloads han
+0x7100890ea4,508,drafts/game/CCharClassShootActivatorComponent/CCharClassShootActivatorComponent_Activate_l890ea4.cpp,operations,86.6,17,anyu1222c,only the copied id's data differs: original keeps it in x20 across fn_71008910a0; ours reloads it from the sta

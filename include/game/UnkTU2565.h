@@ -7,11 +7,15 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
+namespace base {
+struct IAllocator;
+}
 struct UnkBox_e9bf60;
 struct UnkReflType;
 struct UnkTUHeader;
 struct UnkCharMap;
-void fn_7100e768b0(UnkCharMap* self, const char* chars, u32 count, u32 a, void* b, u32 c);
+void fn_7100e768b0(UnkCharMap* self, const char* chars, u64 count, u32 step, base::IAllocator* allocator,
+                   u32 flags);
 void fn_7100e76a5c(void* self);
 void fn_7100e76c50();
 void fn_7100e77234();

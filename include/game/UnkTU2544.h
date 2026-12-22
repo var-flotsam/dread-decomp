@@ -42,4 +42,5 @@ void fn_7100dcbd88(UnkRush_b0195* self);
 extern f32 g_unk_7101aa94a4;
 extern void* g_unk_7101aa94b8[];
 extern void* g_unk_7101aa9608[];
+void fn_7100dcf890(void* self, u32 a, u32 flags);
 extern void* g_unk_7101aa9660[];

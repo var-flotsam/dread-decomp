@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100186328,1288,drafts/game/UnkTU210/UnkTU210_Billboards_l186328.cpp,operations,31.1,221,lean-band4k-20261214,pre-loop size-factor scheduling and register choice differ (opcodes 94% in order)
+0x7100186328,1288,drafts/game/UnkTU210/UnkTU210_Billboards_l186328.cpp,registers or order,97.8,7,anyu1222c,registers or order; equiv_test.py: no verdict

@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent's unit: the soldier's explosion. Clears a timeline entry of the owner, then
-// fills a shock wave description from the soldier's tunables, the owner's position and its elite flag, spawns
-// it for the owner and destroys it. Names and layouts are placeholders.
+// fills a shock wave description from the soldier's tunables, the owner's position and its elite flag and
+// spawns it for the owner. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -24,11 +24,15 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71726cca10;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726cca18;
 __attribute__((visibility("hidden"))) extern char g_unk_71726cca50[];
 
+struct UnkShockWaveSize_l473b24 {
+    f32 radius;
+    f32 field_0x4;
+    f32 field_0x8;
+};
+
 struct UnkRobotSoldierTuning_ovb0002 {
     u8 pad_0x0[0x30];
-    f32 radius;  // 0x30
-    f32 field_0x34;
-    f32 field_0x38;
+    UnkShockWaveSize_l473b24 size;  // 0x30
 };
 
 struct UnkRobotSoldierAttackTunables_l473b24 {
@@ -57,14 +61,15 @@ struct UnkPoint_l473b24 {
 // The shock wave description fn_71009f35b0 builds and fn_71003cc474 destroys.
 struct UnkShockWaveDesc_l473b24 {
     u8 pad_0x0[0x8];
-    u8 damage[0xb8];                        // 0x8
+    u8 damage[0x28];  // 0x8
+    bool field_0x30;
+    u8 pad_0x31[0xc0 - 0x31];
     base::global::StringPoolEntry* effect;  // 0xc0: a string id
     u8 pad_0xc8[0x10c - 0xc8];
     u32 kind;  // 0x10c
     u8 pad_0x110[0x4];
     UnkPoint_l473b24 position;  // 0x114
-    bool field_0x120;
-    u8 pad_0x121[0x3];
+    u8 pad_0x120[0x4];
     f32 radius;  // 0x124
     u8 pad_0x128[0x4];
     f32 angle;  // 0x12c
@@ -89,16 +94,25 @@ static_assert(__builtin_offsetof(UnkShockWaveDesc_l473b24, name) == 0x1b0, "");
 
 struct UnkShockWaveDesc_l4697e8;
 
+// Sets the explosion's effect and returns the damage that goes with it.
+static inline f32 SetEffect(UnkShockWaveDesc_l473b24* desc, bool elite) {
+    const UnkRobotSoldierAttackTunables_l473b24& attack =
+        reinterpret_cast<const UnkRobotSoldierAttackTunables_l473b24&>(g_unk_7172716160);
+    if (elite) {
+        desc->Effect() = g_unk_71726cca18;
+        return attack.damage_elite;
+    }
+    desc->Effect() = g_unk_71726cca10;
+    return attack.damage;
+}
+
 void fn_7100473b24(UnkRobotSoldierAI_l473b24* self) {
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         const u64* id = reinterpret_cast<const u64*>(&g_unk_71016497f0);
         if (fn_7100a2c13c(timeline, id))
             fn_7100a2b7b8(timeline, id);
     }
-    const UnkRobotSoldierTuning_ovb0002& tuning = reinterpret_cast<const UnkRobotSoldierTuning_ovb0002&>(g_unk_71726cc6d8);
-    f32 radius = tuning.radius;
-    f32 field_0x34 = tuning.field_0x34;
-    f32 field_0x38 = tuning.field_0x38;
+    UnkShockWaveSize_l473b24 size = reinterpret_cast<const UnkRobotSoldierTuning_ovb0002&>(g_unk_71726cc6d8).size;
 
     UnkShockWaveDesc_l473b24 desc;
     UnkActor* owner = self->owner;
@@ -106,10 +120,10 @@ void fn_7100473b24(UnkRobotSoldierAI_l473b24* self) {
     desc.Name() = g_unk_71726cca08;
     owner = self->owner;
     UnkPoint_l473b24 position = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
-    desc.radius = radius;
+    desc.radius = size.radius;
     desc.position = position;
-    desc.field_0x130 = field_0x34;
-    desc.field_0x134 = field_0x38;
+    desc.field_0x130 = size.field_0x4;
+    desc.field_0x134 = size.field_0x8;
     f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(reinterpret_cast<char*>(self->owner) + 0x38)).m[2];
     f32 angle = facing > -0.001f ? 1.5707964f : -1.5707964f;
     desc.kind = 1;
@@ -122,18 +136,8 @@ void fn_7100473b24(UnkRobotSoldierAI_l473b24* self) {
     bool isSoldier = fn_710009d50c(type, reinterpret_cast<const base::reflection::CType*>(g_unk_71726cca50));
     UnkRobotSoldierComponent_l473b24* soldier =
         isSoldier ? reinterpret_cast<UnkRobotSoldierComponent_l473b24*>(component) : nullptr;
-    const UnkRobotSoldierAttackTunables_l473b24& attack =
-        reinterpret_cast<const UnkRobotSoldierAttackTunables_l473b24&>(g_unk_7172716160);
-    const f32* damage;
-    if (soldier->elite) {
-        desc.Effect() = g_unk_71726cca18;
-        damage = &attack.damage_elite;
-    } else {
-        desc.Effect() = g_unk_71726cca10;
-        damage = &attack.damage;
-    }
-    fn_71008c1538(reinterpret_cast<UnkRequest*>(desc.damage), *damage);
-    desc.field_0x120 = true;
+    fn_71008c1538(reinterpret_cast<UnkRequest*>(desc.damage), SetEffect(&desc, soldier->elite));
+    desc.field_0x30 = true;
     desc.tinted = false;
     fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(&desc), self->owner);
 }

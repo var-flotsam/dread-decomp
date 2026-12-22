@@ -43,7 +43,7 @@ void fn_7100e957a8(UnkMinimapOwner* self);
 // Grows the cell list (the 0x90-byte cells and their ids) to `capacity`.
 void fn_7100e97c60(void* self, u32 capacity);
 void fn_7100ea585c(UnkMmOwner_b0199* self);
-void fn_7100ea5d7c(char*, void*);
+void* fn_7100ea5d7c(char*, void*);
 void fn_7100ea7c6c(void*);
 extern UnkNamedDef_b43a3 g_unk_71727c9f88;
 extern bool g_unk_71727cc998 __attribute__((visibility("hidden")));

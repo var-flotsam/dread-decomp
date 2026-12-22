@@ -10,6 +10,7 @@
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CCharClassShootActivatorComponent.h"
 #include "game/CItemLifeComponent.h"
 #include "types.h"
 
@@ -17,8 +18,6 @@ using base::global::CRntVector;
 
 struct UnkShootActivatorBase_b54;
 struct UnkClearVector_A4_b75;
-
-extern void* g_unk_7101a7c540[];  // the component's vtable
 
 void fn_71008904b0(UnkClearVector_A4_b75* self);
 

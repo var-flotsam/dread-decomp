@@ -857,7 +857,7 @@ address,size,name,name_source,subsystem,status
 0x7100427a90,52,fn_7100427a90,unknown,game/ai?,O
 0x7100427ac4,96,fn_7100427ac4,unknown,game/ai?,O
 0x7100427b24,432,fn_7100427b24,unknown,game/ai?,O
-0x7100427cd4,472,fn_7100427cd4,unknown,game/ai?,U
+0x7100427cd4,472,fn_7100427cd4,unknown,game/ai?,O
 0x7100427eac,116,fn_7100427eac,unknown,game/ai?,O
 0x7100427f20,148,fn_7100427f20,unknown,game/ai?,O
 0x7100427fb4,92,fn_7100427fb4,unknown,game/ai?,O
@@ -2973,7 +2973,7 @@ address,size,name,name_source,subsystem,status
 0x7100487984,556,fn_7100487984,unknown,game/ai?,O
 0x7100487bb0,2560,fn_7100487bb0,unknown,game/ai?,U
 0x71004885b0,992,fn_71004885b0,unknown,game/ai?,U
-0x7100488990,928,fn_7100488990,unknown,game/ai?,U
+0x7100488990,928,fn_7100488990,unknown,game/ai?,O
 0x7100488d30,544,fn_7100488d30,unknown,game/ai?,O
 0x7100488f50,480,fn_7100488f50,unknown,game/ai?,O
 0x7100489130,448,fn_7100489130,unknown,game/ai?,O
@@ -6051,7 +6051,7 @@ address,size,name,name_source,subsystem,status
 0x71004fad60,120,fn_71004fad60,unknown,game/ai?,O
 0x71004fadd8,144,fn_71004fadd8,unknown,game/ai?,O
 0x71004fae68,64,fn_71004fae68,unknown,game/ai?,O
-0x71004faea8,808,fn_71004faea8,unknown,game/ai?,U
+0x71004faea8,808,fn_71004faea8,unknown,game/ai?,O
 0x71004fb1d0,752,fn_71004fb1d0,unknown,game/ai?,U
 0x71004fb4c0,4,fn_71004fb4c0,unknown,game/ai?,O
 0x71004fb4c4,40,fn_71004fb4c4,unknown,game/ai?,O
@@ -6064,7 +6064,7 @@ address,size,name,name_source,subsystem,status
 0x71004fc7dc,8,fn_71004fc7dc,unknown,game/ai?,O
 0x71004fc7e4,8,fn_71004fc7e4,unknown,game/ai?,O
 0x71004fc7ec,472,CEmmyProtoAIComponent_SendDefeatMlogMessage,inferred,game/ai?,O
-0x71004fc9c4,716,fn_71004fc9c4,unknown,game/ai?,U
+0x71004fc9c4,716,fn_71004fc9c4,unknown,game/ai?,O
 0x71004fcc90,48,fn_71004fcc90,unknown,game/ai?,O
 0x71004fccc0,396,fn_71004fccc0,unknown,game/ai?,O
 0x71004fce4c,28,CEmmyProtoAIComponent::refl_GetDynamicClass,reflection,game/ai,O

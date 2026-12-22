@@ -4,9 +4,6 @@
 #include "base/reflection.h"
 #include "types.h"
 
-void fn_710025b068(char* self);
-void fn_710025b7f4(char* self, char* other);
-
 struct UnkFixedValue_b60 {
     char data[0xc8];
 };

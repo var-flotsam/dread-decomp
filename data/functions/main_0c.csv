@@ -389,7 +389,7 @@ address,size,name,name_source,subsystem,status
 0x7100c0b358,36,fn_7100c0b358,unknown,unknown,O
 0x7100c0b37c,52,fn_7100c0b37c,unknown,unknown,O
 0x7100c0b3b0,52,fn_7100c0b3b0,unknown,unknown,O
-0x7100c0b3e4,136,fn_7100c0b3e4,unknown,unknown,U
+0x7100c0b3e4,136,fn_7100c0b3e4,unknown,unknown,O
 0x7100c0b46c,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEditorRailSegment>>::Hash,reflection,engine/reflection,O
 0x7100c0b474,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEditorRailSegment>>::TypeOf,reflection,engine/reflection,O
 0x7100c0b480,64,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEditorRailSegment>>::Construct,reflection,engine/reflection,O
@@ -4770,7 +4770,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9897c,4,CSamusAction::refl_AddFields,reflection,game/ai,O
 0x7100c98980,388,CSamusAction::refl_InitClass,reflection,game/ai,O
 0x7100c98b04,4324,fn_7100c98b04,unknown,game/ai?,U
-0x7100c99be8,888,fn_7100c99be8,unknown,game/ai?,U
+0x7100c99be8,888,fn_7100c99be8,unknown,game/ai?,O
 0x7100c99f60,120,fn_7100c99f60,unknown,game/ai?,O
 0x7100c99fd8,28,CSamusAction::refl_GetDynamicClass,reflection,game/ai,O
 0x7100c99ff4,12,CSamusAction::refl_Equals,reflection,game/ai,O

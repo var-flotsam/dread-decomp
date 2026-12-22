@@ -9,15 +9,14 @@
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CComponent.h"
+#include "game/CMorphBallLauncherComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::global::CStrId;
 
-extern void* g_unk_7101a7bdf0[];
 extern void* g_unk_7101a7bfa8[];
-extern void* g_unk_7101a7c058[];
 
 struct UnkMblMachine_l886138;
 

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a48994,460,drafts/game/CCharClassBaseTriggerComponent/fn_7100a48994.cpp,control flow,33.0,76,proof-roles-r13,rules 13: inconclusive; the runs differ only in a register the bound holds and the estimate does not (v0 at a call)
+0x7100a48994,460,drafts/game/CCharClassBaseTriggerComponent/CCharClassBaseTriggerComponent_Touches_la48994.cpp,control flow,33.1,76,anyu1222d,box overlap branches: original branches on max_x >= min_x; then ccmp-merges the other three; const-ref b gives
