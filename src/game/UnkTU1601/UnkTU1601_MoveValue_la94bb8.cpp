@@ -1,0 +1,7 @@
+// Unit 1601: moves the (index, entry) pair an iterator value holds or refers to into another, for an array of
+// callback sets each with a word. Names are placeholders.
+#include "game/UnkMovedCallbackEntry.h"
+
+UnkMovedCallbackValue* fn_7100a94bb8(UnkMovedCallbackValue* self, UnkMovedCallbackValue* other) {
+    return MoveCallbackValue(self, other);
+}
