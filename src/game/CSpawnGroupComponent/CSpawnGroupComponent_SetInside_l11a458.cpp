@@ -112,7 +112,7 @@ struct UnkSpawnGroupInside_l11a458 {
     base::global::CRntVector<base::UnkRefPtrMember> targets;  // 0x90
     u8 pad_0xb8[0xc8];
     f32 cooldown;  // 0x180
-    u32 left_at;   // 0x184
+    f32 left_at;   // 0x184
     u8 pad_0x188[0x10];
     s32 field_0x198;
     u8 pad_0x19c[0x1c];
@@ -162,5 +162,5 @@ void fn_710111a458(UnkSpawnGroupUpdate_ovb0065* group, bool inside) {
         }
     }
     if (self->cooldown > 1.1920929e-7f)
-        self->left_at = *reinterpret_cast<const u32*>(&g_unk_7101d47310->field_0x2444);
+        self->left_at = g_unk_7101d47310->field_0x2444;
 }
