@@ -8,8 +8,6 @@
 
 using base::global::StringPoolEntry;
 
-UnkHangPoint_b50 fn_7100825258(UnkHangable_b50* self, UnkHangMessage_b50* msg);
-
 void CHangableGrappleSurfaceComponent_SetHangPointFromMessage(UnkHangable_b50* self, UnkHangMessage_b50* msg) {
     self->point = msg->point;
     StringPoolEntry* id = self->def->field_0x70;

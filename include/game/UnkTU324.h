@@ -17,6 +17,8 @@ u32 fn_710021f950(UnkMedia324* self);
 bool fn_710021f168(UnkMedia324* self, s32 state);
 void fn_710021fafc(UnkRefObj_7100f011c4* self);
 void fn_71002204d8(void* table, u32 count);
+struct UnkMedia324_l21eed0;
+bool fn_710021eed0(UnkMedia324_l21eed0* self);  // Starts the instance: its tracks, its thread, its texture.
 
 // Virtual tables of the unit (their entries start at index 2).
 extern void* g_unk_7101a20498[];

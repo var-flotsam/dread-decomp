@@ -54,6 +54,13 @@ struct UnkHangable_b50 {
     UnkHangOwner_l825258* owner;  // 0x30
     u8 pad_0x38[0x50];
     UnkHangPoint_b50 point;  // 0x88
-    u8 pad_0x94[0x4];
+    bool enabled;            // 0x94: whether the surface can be hung on
+    u8 pad_0x95[0x3];
     UnkHangDef_b50* def;  // 0x98
 };
+
+struct UnkActor;
+// Whether the actor may hang on the surface for the grapple message.
+bool fn_7100825098(UnkHangable_b50* self, UnkActor* actor, UnkHangMessage_b50* msg);
+// The point to hang from when the message comes from the definition's grapple point.
+UnkHangPoint_b50 fn_7100825258(UnkHangable_b50* self, UnkHangMessage_b50* msg);
