@@ -4507,7 +4507,7 @@ address,size,name,name_source,subsystem,status
 0x71009f3a60,128,fn_71009f3a60,unknown,game/components?,O
 0x71009f3ae0,136,CShockWaveComponent_DestroyAndDelete,inferred,game/components?,O
 0x71009f3b68,144,CShockWaveComponent_Reset,inferred,game/components?,O
-0x71009f3bf8,652,fn_71009f3bf8,unknown,game/components?,W
+0x71009f3bf8,652,fn_71009f3bf8,unknown,game/components?,m
 0x71009f3e84,152,fn_71009f3e84,unknown,game/components?,O
 0x71009f3f1c,356,fn_71009f3f1c,unknown,game/components?,O
 0x71009f4080,1036,fn_71009f4080,unknown,game/components?,U
