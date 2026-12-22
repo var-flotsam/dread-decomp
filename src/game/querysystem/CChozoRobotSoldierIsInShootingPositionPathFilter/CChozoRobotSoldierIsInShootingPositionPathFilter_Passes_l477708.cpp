@@ -8,24 +8,8 @@
 #include "game/UnkNavMeshHit.h"
 #include "types.h"
 
-// The result of fn_7100473a08, as its definition declares it: the words of a UnkNavMeshHit.
-struct UnkValue {
-    u32 x;
-    u32 y;
-    u32 z;
-    UnkValue();  // fn_7100287598
-    UnkValue(const UnkValue& other) : x(other.x), y(other.y), z(other.z) {}
-};
-
 struct UnkSelf_7100473a08;
-UnkValue fn_7100473a08(UnkSelf_7100473a08* self, void* owner);
-
-// Owns the looked-up hit and destroys it as a UnkNavMeshHit is.
-struct UnkScopedHit_l477708 {
-    UnkValue value;
-    ~UnkScopedHit_l477708() { fn_710028760c(reinterpret_cast<UnkElem_7100286624*>(&value)); }
-    const UnkNavMeshHit& Hit() const { return reinterpret_cast<const UnkNavMeshHit&>(value); }
-};
+UnkNavMeshHit fn_7100473a08(UnkSelf_7100473a08* self, void* owner);
 
 // The part of CChozoRobotSoldierAIComponent this function reads.
 struct UnkSoldierAI_l477708 : base::reflection::ReflectedObject {
@@ -59,8 +43,7 @@ bool fn_7100477708(UnkFilter_l477708* self, UnkFilterActor_l477708* owner, void*
         UnkSoldierAI_l477708* ai = owner->ai;
         if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710046ea2c())) {
             if (ai->field_0x14b8c != 0) {
-                UnkScopedHit_l477708 result{fn_7100473a08(reinterpret_cast<UnkSelf_7100473a08*>(ai), target)};
-                const UnkNavMeshHit& hit = result.Hit();
+                const UnkNavMeshHit hit = fn_7100473a08(reinterpret_cast<UnkSelf_7100473a08*>(ai), target);
                 if (hit.IsValid() && UnkHasCell_l477708(ai->cells, hit.cell))
                     return false;
             }

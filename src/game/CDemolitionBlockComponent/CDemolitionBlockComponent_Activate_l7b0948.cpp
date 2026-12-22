@@ -10,6 +10,7 @@
 #include "game/CBlackboard.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkLink_71007b0e04.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
@@ -30,20 +31,6 @@ struct UnkDemolitionLinkRef_l7b0948 : base::RefCounted {
     void* object;  // 0x10
 };
 
-// A linked object: its handle is fetched on first use.
-struct UnkDemolitionLink_l7b0948 {
-    u8 pad_0x0[0x8];
-    u8 source[0x28];  // 0x8
-    s32 state;        // 0x30
-    u8 pad_0x34[0x4];
-    base::CountedRef ref;  // 0x38
-};
-
-struct UnkDemolitionLinkList_l7b0948 {
-    u8 pad_0x0[0x8];
-    u32 count;  // 0x8
-};
-UnkDemolitionLink_l7b0948* fn_71007b0e04(UnkDemolitionLinkList_l7b0948* list, u32 index);
 
 struct UnkDemolitionBlock_l7b0948 {
     u8 pad_0x0[0x30];
@@ -53,25 +40,25 @@ struct UnkDemolitionBlock_l7b0948 {
     u8 pad_0xb8[0x1];
     bool shaking;  // 0xb9
     u8 pad_0xba[0xe0 - 0xba];
-    UnkDemolitionLinkList_l7b0948 enabled_list;  // 0xe0
+    UnkLinkList_71007b0e04 enabled_list;  // 0xe0
     u8 pad_0xec[0x108 - 0xec];
-    UnkDemolitionLinkList_l7b0948 disabled_list;  // 0x108
+    UnkLinkList_71007b0e04 disabled_list;  // 0x108
 };
 static_assert(__builtin_offsetof(UnkDemolitionBlock_l7b0948, properties) == 0x90, "layout");
 static_assert(__builtin_offsetof(UnkDemolitionBlock_l7b0948, enabled_list) == 0xe0, "layout");
 static_assert(__builtin_offsetof(UnkDemolitionBlock_l7b0948, disabled_list) == 0x108, "layout");
 
 // The object of the list's entry, its handle fetched on first use.
-static inline void* LinkObject(UnkDemolitionLinkList_l7b0948* list, u32 index) {
-    UnkDemolitionLink_l7b0948* link = fn_71007b0e04(list, index);
+static inline void* LinkObject(UnkLinkList_71007b0e04* list, u32 index) {
+    UnkAccessLink_la6e354* link = fn_71007b0e04(list, index);
     if (link->state == 1) {
         {
             base::UnkRefPtrMember fetched = fn_7100353be8(link->source);
-            fn_710031d208(&link->ref, reinterpret_cast<const base::CountedRef*>(&fetched));
+            fn_710031d208(&link->handle, reinterpret_cast<const base::CountedRef*>(&fetched));
         }
         link->state = 2;
     }
-    if (base::RefCounted* ref = link->ref.ptr)
+    if (base::RefCounted* ref = link->handle.ptr)
         return static_cast<UnkDemolitionLinkRef_l7b0948*>(ref)->object;
     return nullptr;
 }

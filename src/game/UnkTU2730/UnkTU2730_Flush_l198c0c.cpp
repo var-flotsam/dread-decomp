@@ -82,5 +82,5 @@ void fn_7101198c0c(void* gui) {
         self->seen.count = 0;
     }
     if (reinterpret_cast<UnkManager_l198c0c*>(g_unk_7101d47310)->field_0x4a0)
-        fn_7101198e88(UnkNoArg(), true, true, false, false);
+        fn_7101198e88(UnkNoArg(), 1, 1, 0, 0);
 }

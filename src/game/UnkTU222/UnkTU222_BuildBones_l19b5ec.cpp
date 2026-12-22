@@ -4,6 +4,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkTU212.h"
+#include "game/UnkTU221.h"
 #include "types.h"
 
 typedef u64 UnkAliasWord_b54a1;
@@ -23,14 +24,12 @@ struct UnkKeyedArray98_b54a1 {
 };
 
 struct UnkNode_b0253;
-struct UnkChild_710019b304;
 
 u64 StringCrc64(const char* str, u64 length);
 void fn_710019b7e8(UnkKeyedArray98_b54a1* self, u32 capacity);
 void fn_7100194ba4(UnkRecord98_b54a1* self, UnkRecord98_b54a1* other);
 void fn_7100194a9c(UnkNode_b0253* self);
 void fn_7100194cfc(UnkRecord98_b54a1* self, u8* transform, UnkRecord98_b54a1* parent, const char* name, bool flag);
-void fn_710019b304(UnkChild_710019b304* child);
 
 // A bone record built on the stack before it is moved into the dictionary.
 struct alignas(8) UnkBoneTemp_b0261 {
@@ -62,7 +61,7 @@ struct UnkChildOwner_b0261 {
     u8 pad_0x0[0x28];
     u32 child_count;  // 0x28
     u8 pad_0x2c[0x14];
-    UnkChild_710019b304** children;  // 0x40
+    UnkBillboardDrawable** children;  // 0x40
 };
 
 // The skeleton as a lookup sees it: the bone array's fields in line after the owner.

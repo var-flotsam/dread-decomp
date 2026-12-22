@@ -17,14 +17,6 @@ using base::reflection::ReflectedObject;
 
 bool fn_7100de8e18(const CStrId& name);
 
-// The creation flags fn_7101193f88 (game/UnkTU2729.h) takes.
-struct alignas(8) UnkSpawnFlags_le0014c {
-    u32 bits;
-
-    explicit UnkSpawnFlags_le0014c(u32 bits) : bits(bits) {}
-    UnkSpawnFlags_le0014c(const UnkSpawnFlags_le0014c& other) : bits(other.bits) {}
-};
-
 struct UnkUnit347Owner_A1b72;
 
 struct UnkSpawnedEntity_2548c0 {
