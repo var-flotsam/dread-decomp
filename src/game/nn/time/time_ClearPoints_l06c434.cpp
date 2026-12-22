@@ -4,6 +4,7 @@
 #include "game/UnkKeyedPointList.h"
 #include "types.h"
 
+// CLEANUP(steering): empty barrier: the last point's address computed apart from its load
 static inline const UnkVec2& LastPoint(const UnkKeyedPointList* list) {
     if (list->count) {
         const UnkVec2* point = &list->tail->point;
