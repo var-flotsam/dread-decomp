@@ -150,3 +150,49 @@ UnkProbeHit_l9488d8 fn_71009488d8(UnkProbeSelf_l9488d8* self, const UnkProbePos_
     shape->Restore();
     return query.hit;
 }
+
+// What the hit's object reference points to.
+struct UnkHitObject_l948718 : RefCounted {
+    void* target;  // 0x10
+};
+
+struct UnkBallShape_l948718 {
+    void** vtable;
+    u8 pad_0x8[0xa0];
+    f32 radius;  // 0xa8
+};
+
+inline bool Hits(const UnkProbeHit_l9488d8& hit) {
+    const UnkHitObject_l948718* object = static_cast<const UnkHitObject_l948718*>(hit.object.ptr);
+    return object && object->target;
+}
+
+inline bool HitsAt(UnkProbeSelf_l9488d8* self, const UnkProbePos_l9488d8& at) {
+    return Hits(fn_71009488d8(self, at));
+}
+
+void fn_7100948718(UnkProbeSelf_l9488d8* self, UnkProbePos_l9488d8* pos) {
+    const UnkProbeHit_l9488d8 hit = fn_71009488d8(self, *pos);
+    if (!Hits(hit))
+        return;
+
+    reinterpret_cast<void (*)(UnkProbeSelf_l9488d8*, const UnkProbeHit_l9488d8&)>(self->vtable[0x218 / 8])(self, hit);
+    UnkProbeShape_l9488d8* shape = self->Body()->shape;
+    UnkBallShape_l948718* ball = reinterpret_cast<UnkBallShape_l948718*>(shape->Kind() == 2 ? shape : nullptr);
+
+    const f32 x = ball->radius * hit.normal.x + hit.point.x;
+    const f32 y = ball->radius * hit.normal.y + hit.point.y;
+    const f32 z = ball->radius * hit.normal.z + hit.point.z;
+    pos->x = x;
+    pos->y = y;
+    pos->z = z;
+
+    if (HitsAt(self, *pos)) {
+        const f32 back_x = hit.point.x - ball->radius * hit.field_0x20.x;
+        const f32 back_y = hit.point.y - ball->radius * hit.field_0x20.y;
+        const f32 back_z = hit.point.z - ball->radius * hit.field_0x20.z;
+        pos->x = back_x;
+        pos->y = back_y;
+        pos->z = back_z;
+    }
+}
