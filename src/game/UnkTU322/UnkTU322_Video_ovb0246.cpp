@@ -6,6 +6,7 @@
 #include "game/UnkTU287.h"
 #include "types.h"
 #include "base/UnkPairArrays.h"
+#include "base/UnkStrPair.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "engine/UnkGraphicsSystem.h"
@@ -149,6 +150,37 @@ static inline void SetScale_b0246(void* node, f32 y) {
 static inline void SetOrigin_b0246(void* node) {
     UnkCd80Zero_b0246 zero;
     fn_710020a4c4(node, *reinterpret_cast<const UnkMinimapVec3*>(&zero));
+}
+
+// A counted reference that is dropped by hand.
+struct UnkMediaHandle_l21cc9c {
+    UnkMediaObject* ptr;
+};
+
+struct UnkMedia324;
+
+void fn_710021f2a8(UnkMediaObject* obj, const char* name);
+void fn_710021cd80(UnkCd80Player_b0246* self, UnkCd80Ref_b0246* ref);
+u32 fn_710021f858(UnkMedia324* self);
+
+// Creates the media object for a path, tags it "int", adds the widget that shows it and returns the reference.
+UnkRef fn_710021cc9c(UnkPlayer* self, const UnkStrPair_0x10* path, u32 a, bool b) {
+    UnkRef result = fn_710021cab8(self, *reinterpret_cast<const UnkPathKey*>(path), a, b);
+    UnkMediaObject* obj = result.ptr;
+    fn_710021f2a8(obj, "int");
+    // The widget call borrows a counted reference; it is dropped through obj once the call returns.
+    UnkMediaHandle_l21cc9c widget_ref = {nullptr};
+    if (obj) {
+        obj->AddRef();
+        if (widget_ref.ptr)
+            widget_ref.ptr->Release();
+        widget_ref.ptr = obj;
+    }
+    fn_710021cd80(reinterpret_cast<UnkCd80Player_b0246*>(self), reinterpret_cast<UnkCd80Ref_b0246*>(&widget_ref));
+    if (obj)
+        obj->Release();
+    fn_710021f858(reinterpret_cast<UnkMedia324*>(result.ptr));
+    return result;
 }
 
 void fn_710021cd80(UnkCd80Player_b0246* self, UnkCd80Ref_b0246* ref) {

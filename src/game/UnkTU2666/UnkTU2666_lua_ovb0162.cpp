@@ -233,7 +233,7 @@ s32 GoToMainMenu(lua_State*) {
 }  // namespace lua_bind
 
 struct UnkSoundMgr;
-void fn_7100fdc7e0(void* music, const CFilePathStrId* path, f32 value);
+bool fn_7100fdc7e0(void* music, const CFilePathStrId* path, f32 value);
 
 s32 fn_7101092ca0(lua_State* L) {
     const char* name;
