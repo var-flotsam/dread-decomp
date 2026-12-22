@@ -58,12 +58,26 @@ static inline u32 EdgeCount(const UnkPolygon2D& p) {
     return p.count - (!p.closed & (p.count != 0));
 }
 
+// The edge from vertex i to the next one; the last edge closes the outline.
+static inline UnkSegment2D EdgeAt(const UnkPolygon2D& p, u32 i) {
+    const UnkPolygonVertex& start = p.vertices[i];
+    return UnkSegment2D(start.pos, i == p.count - 1 ? p.vertices->pos : p.vertices[i + 1].pos);
+}
+
 // What the sink gets for a hit: the polygon, the edge's handle (the polygon's index in bits 16 to
 // 30, the edge's in the low bits) and the contact.
 struct UnkPolygonHit {
     const UnkPolygon2D* polygon;
     u32 handle;
     UnkContactPoint point;
+    UnkPolygonHit(const UnkPolygon2D* p, u32 h, UnkContactPoint c)
+        : polygon(p),
+          handle(h),
+          point{{c.point.x, c.point.y, c.point.z},
+                {c.normal_a.x, c.normal_a.y, c.normal_a.z},
+                {c.normal_b.x, c.normal_b.y, c.normal_b.z},
+                c.field_0x24,
+                c.flags} {}
 };
 static_assert(sizeof(UnkPolygonHit) == 0x38, "UnkPolygonHit layout");
 
@@ -208,22 +222,17 @@ UnkColliderResult fn_7100d636d8(UnkShape10* self, const UnkSegment2D* seg, UnkLo
 
 // A segment against every edge of every polygon; with a sink, each hit is reported with its
 // polygon and handle, without one the first hit stops the query.
-// NON_MATCHING(minor): register allocation and layout only: the polygon loop's latch is placed
-// before its body, the edge loop counts the byte offset of the edge's end vertex instead of its
-// start, and the hit's contact is copied through a base register hoisted out of the loops (more
-// spills).
 UnkColliderResult fn_7100d644d0(UnkPolygonCollection2D* self, const UnkSegment2D* seg, UnkLocalQuery* query) {
     UnkColliderResult result = NoContact();
-    u64 base = 0;
-    for (const UnkPolygon2D *p = self->polygons, *end = p + self->count; p != end && !(result.bits & 2);
+    u32 base = 0;
+    for (const UnkPolygon2D *p = self->polygons, *end = p + self->count; !(result.bits & 2) && p != end;
          ++p, base += 0x10000) {
-        for (u64 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
-            const UnkPolygonVertex* v = &p->vertices[i];
-            UnkSegment2D edge(v->pos, (i == p->count - 1 ? p->vertices : v + 1)->pos);
+        for (u32 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
+            UnkSegment2D edge = EdgeAt(*p, i);
             UnkContact_710012be70 point = {};
             if (fn_710012be70(seg, &edge, &point, false, 0.0f)) {
                 if (query)
-                    result.bits |= query->vf_0x10(UnkPolygonHit{p, (u32)(base + i), point}).bits;
+                    result.bits |= query->vf_0x10(UnkPolygonHit(p, base + i, point)).bits;
                 else
                     result.bits |= 3;
             }
@@ -283,11 +292,13 @@ static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
     return node->next < 0 ? (u32)node->next & 0x7ffffff : 0xfffffff;
 }
 
-// The points a pair test finds (as in src/game/UnkCollisionContacts.cpp).
+// The points a pair test finds, up to N, built in place.
 template <u32 N>
 struct UnkContactBuffer {
     u32 count;
-    UnkContactPoint points[N];
+    u8 storage[N * sizeof(UnkContactPoint)];
+    const UnkContactPoint* begin() const { return reinterpret_cast<const UnkContactPoint*>(storage); }
+    const UnkContactPoint* end() const { return begin() + count; }
 };
 
 // The edge of a handle (fn_710012436c, returned in memory), the type-8 shape's pair test against a segment
@@ -298,10 +309,6 @@ struct UnkStruct_0x48;
 
 // The type-8 shape against a leaf's edge: every point found is reported to the query's sink (with
 // no sink, the first stops the walk). False when the walk is to stop.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the frame is 0x10 bytes larger (the original keeps the edge and the hit in
-// one slot), the result stays in a register through the loop and the loop is rotated. The contact
-// point (0x2c bytes) is copied into the hit with a call of memmove where the original copies it in
-// line: the same bytes, and the two cannot overlap (the hit is a local, the point is in the buffer).
 bool fn_7100d668d4(UnkLeafVisitor<UnkShape8Geometry, bool>* self, const UnkTreeNode_d636d8* node) {
     // Against one segment the test finds at most two points: the buffer has room for two only
     // (fn_7100129910's declaration in src/game/UnkCollisionContacts.cpp names a four-point one).
@@ -313,19 +320,18 @@ bool fn_7100d668d4(UnkLeafVisitor<UnkShape8Geometry, bool>* self, const UnkTreeN
         UnkSegment2D edge = fn_710012436c(polygons, LeafHandle(node));
         hit = fn_7100129910(&edge, self->shape, reinterpret_cast<UnkContactBuffer<4>*>(&found), self->extra);
     }
-    if (hit && !(self->result.bits & 2)) {
-        for (const UnkContactPoint* p = found.points; p != found.points + found.count; ++p) {
+    if (hit) {
+        for (const UnkContactPoint* p = found.begin(); !(self->result.bits & 2) && p != found.end(); ++p) {
             UnkLocalQuery* query = self->query;
-            if (!query->field_0x20) {
-                self->result.bits |= 3;
-            } else {
+            u32 answer;
+            if (query->field_0x20) {
                 auto* pool = reinterpret_cast<UnkPool_0x48*>(const_cast<void*>(query->field_0x18));
                 const auto* polygon = reinterpret_cast<const UnkPolygon2D*>(ResolveHandleToPoolSlot(pool, LeafHandle(node)));
-                UnkPolygonHit h{polygon, LeafHandle(node), *p};
-                self->result.bits |= query->vf_0x10(h).bits;
+                answer = query->vf_0x10(UnkPolygonHit(polygon, LeafHandle(node), *p)).bits;
+            } else {
+                answer = 3;
             }
-            if (self->result.bits & 2)
-                break;
+            self->result.bits |= answer;
         }
     }
     return !(self->result.bits & 2);
@@ -451,25 +457,48 @@ struct UnkPolygonProbe;
 // Whether the contact at the edge `handle` is a real one (at a corner, whether it points into it).
 bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonProbe* probe);
 
-// A moving shape against every edge of every polygon: like fn_7100d644d0, but a contact `Test` finds
-// also has to pass fn_71001244ac.
-template <class Shape, class Point, class Test>
-static inline UnkColliderResult SweepEdges(UnkPolygonCollection2D* self, const Shape* shape, const CVector3D* dir,
-                                    UnkLocalQuery* query, Test test) {
+// A circle moving along `dir` against every edge of every polygon: like fn_7100d644d0, but a
+// contact also has to pass fn_71001244ac.
+UnkColliderResult fn_7100d64f70(UnkPolygonCollection2D* self, const UnkCircle2D* circle, const CVector3D* dir,
+                         UnkLocalQuery* query) {
     UnkColliderResult result = NoContact();
     UnkVec2Result step(dir->x, dir->y);
-    u64 base = 0;
-    for (const UnkPolygon2D *p = self->polygons, *end = p + self->count; p != end && !(result.bits & 2);
+    u32 base = 0;
+    for (const UnkPolygon2D *p = self->polygons, *end = p + self->count; !(result.bits & 2) && p != end;
          ++p, base += 0x10000) {
-        for (u64 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
-            const UnkPolygonVertex* v = &p->vertices[i];
-            UnkSegment2D edge(v->pos, (i == p->count - 1 ? p->vertices : v + 1)->pos);
-            Point point = {};
-            if (test(shape, step, &edge, &point)) {
-                u32 handle = (u32)(base + i);
+        for (u32 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
+            UnkSegment2D edge = EdgeAt(*p, i);
+            UnkContactPoint point = {};
+            if (fn_710012f260(circle, &step, &edge, &point)) {
+                u32 handle = base + i;
                 if (fn_71001244ac(self, handle, reinterpret_cast<const UnkPolygonProbe*>(&point))) {
                     if (query)
-                        result.bits |= query->vf_0x10(UnkPolygonHit{p, handle, point}).bits;
+                        result.bits |= query->vf_0x10(UnkPolygonHit(p, handle, point)).bits;
+                    else
+                        result.bits |= 3;
+                }
+            }
+        }
+    }
+    return result;
+}
+
+// The same for a box moving along `dir`.
+UnkColliderResult fn_7100d65410(UnkPolygonCollection2D* self, const UnkBox2D* box, const CVector3D* dir,
+                         UnkLocalQuery* query) {
+    UnkColliderResult result = NoContact();
+    UnkVec2Result step(dir->x, dir->y);
+    u32 base = 0;
+    for (const UnkPolygon2D *p = self->polygons, *end = p + self->count; !(result.bits & 2) && p != end;
+         ++p, base += 0x10000) {
+        for (u32 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
+            UnkSegment2D edge = EdgeAt(*p, i);
+            UnkContact2D point = {};
+            if (fn_710012ce70(box, step, &edge, &point)) {
+                u32 handle = base + i;
+                if (fn_71001244ac(self, handle, reinterpret_cast<const UnkPolygonProbe*>(&point))) {
+                    if (query)
+                        result.bits |= query->vf_0x10(UnkPolygonHit(p, handle, point)).bits;
                     else
                         result.bits |= 3;
                 }
@@ -482,35 +511,29 @@ static inline UnkColliderResult SweepEdges(UnkPolygonCollection2D* self, const S
 bool fn_710012f750(const UnkShape8Geometry* shape, const UnkVec2Result& step, const UnkSegment2D* seg,
                    UnkContactPoint* out);
 
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: register allocation and layout only: the polygon loop's latch is placed
-// before its body, the edge loop counts the byte offset of the edge's end vertex instead of its
-// start, and the hit's contact is copied through a base register hoisted out of the loops (more
-// spills).
-UnkColliderResult fn_7100d64f70(UnkPolygonCollection2D* self, const UnkCircle2D* circle, const CVector3D* dir,
-                         UnkLocalQuery* query) {
-    return SweepEdges<UnkCircle2D, UnkContactPoint>(
-        self, circle, dir, query,
-        [](const UnkCircle2D* c, UnkVec2Result& step, const UnkSegment2D* edge, UnkContactPoint* out) {
-            return fn_710012f260(c, &step, edge, out);
-        });
-}
-
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: register allocation and layout only: the polygon loop's latch is placed
-// before its body, the edge loop counts the byte offset of the edge's end vertex instead of its
-// start, and the hit's contact is copied through a base register hoisted out of the loops (more
-// spills).
-UnkColliderResult fn_7100d65410(UnkPolygonCollection2D* self, const UnkBox2D* box, const CVector3D* dir,
-                         UnkLocalQuery* query) {
-    return SweepEdges<UnkBox2D, UnkContact2D>(self, box, dir, query, fn_710012ce70);
-}
-
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: register allocation and layout only: the polygon loop's latch is placed
-// before its body, the edge loop counts the byte offset of the edge's end vertex instead of its
-// start, and the hit's contact is copied through a base register hoisted out of the loops (more
-// spills).
+// The same for a type-8 shape moving along `dir`.
 UnkColliderResult fn_7100d658e0(UnkPolygonCollection2D* self, const UnkShape8Geometry* shape, const CVector3D* dir,
                          UnkLocalQuery* query) {
-    return SweepEdges<UnkShape8Geometry, UnkContactPoint>(self, shape, dir, query, fn_710012f750);
+    UnkColliderResult result = NoContact();
+    UnkVec2Result step(dir->x, dir->y);
+    u32 base = 0;
+    for (const UnkPolygon2D *p = self->polygons, *end = p + self->count; !(result.bits & 2) && p != end;
+         ++p, base += 0x10000) {
+        for (u32 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
+            UnkSegment2D edge = EdgeAt(*p, i);
+            UnkContactPoint point = {};
+            if (fn_710012f750(shape, step, &edge, &point)) {
+                u32 handle = base + i;
+                if (fn_71001244ac(self, handle, reinterpret_cast<const UnkPolygonProbe*>(&point))) {
+                    if (query)
+                        result.bits |= query->vf_0x10(UnkPolygonHit(p, handle, point)).bits;
+                    else
+                        result.bits |= 3;
+                }
+            }
+        }
+    }
+    return result;
 }
 
 // ---- fn_7100d62b04: the shape's constructor ----
