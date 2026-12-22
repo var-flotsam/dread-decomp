@@ -1,142 +1,18 @@
 // Unit 99 (the sound system's, reflected as base::snd::CSoundSystemATK::CTunableSoundSystemATK): the
-// setters that apply a value to every voice of one of the sound system's two voice lists whose group
-// bit is in a mask (fn_71000fea74 and its siblings), the effect-slot setters (fn_7100100628,
-// fn_7100100734, fn_71000fb9f4), a value fading towards a target (fn_71000f5260) and the frame-time
-// accumulator (fn_71000f6770). Names and layouts are placeholders.
+// effect-slot setters (fn_7100100628, fn_7100100734, fn_71000fb9f4), a value fading towards a target
+// (fn_71000f5260) and the frame-time accumulator (fn_71000f6770). Names and layouts are placeholders.
 #include <nn/os.h>
 #include <nn/util.h>
 
 #include "base/UnkDefaultAllocator.h"
-#include "base/snd/UnkSound.h"
-#include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkEffectRef_b0184.h"
 #include "game/UnkEffect_b0184.h"
-#include "game/UnkSystem_b0184.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
-#include "game/UnkVoice_b0184.h"
-
-using base::snd::UnkSoundSystemATK;
-
-struct UnkInterp_7100105d34;
-struct UnkPlayingSound_ovb0074;
-
-// Applies a fade (value, no limit) to the second list's voices in `mask`.
-void fn_71000fea74(void* member, u32 mask, f32 fade) {
-    UnkSystem_b0184* self = reinterpret_cast<UnkSystem_b0184*>(member);
-    if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
-        return;
-    fn_7100132cd0();
-    fn_710006691c(&self->mutex);
-    for (UnkVoice_b0184 **it = self->list_0x418, **end = it + self->count_0x420; it != end; ++it) {
-        u32 shift = (*it)->shift;
-        if ((1u << shift) & mask)
-            fn_7100105a80(reinterpret_cast<UnkSound*>(*it), fade, 0.0f);
-    }
-    fn_7100066920(&self->mutex);
-}
-
-void fn_71000fe9a0(UnkSystem_b0184* self, u32 mask, f32 first, f32 second, bool flag) {
-    if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
-        return;
-    fn_7100132cd0();
-    fn_710006691c(&self->mutex);
-    for (UnkVoice_b0184 **it = self->list_0x418, **end = it + self->count_0x420; it != end; ++it) {
-        if ((1u << (*it)->shift) & mask)
-            fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(*it), second, flag, first);
-    }
-    fn_7100066920(&self->mutex);
-}
-
-UnkVoice_b0184** fn_710010039c(void* vector, u32 index);
-
-void fn_71001002c0(UnkSystem_b0184* self, const u32* mask, f32 value) {
-    if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
-        return;
-    fn_7100132cd0();
-    fn_710006691c(&self->mutex);
-    for (u32 i = 0; i < self->count_0x3f8; ++i) {
-        UnkVoice_b0184* voice = *fn_710010039c(&self->list_0x3f0, i);
-        u32 shift = voice->shift;
-        if (*mask & (1u << shift))
-            fn_7100105a80(reinterpret_cast<UnkSound*>(voice), value, 0.0f);
-    }
-    fn_7100066920(&self->mutex);
-}
-
-void fn_71000feb3c(UnkSystem_b0184* self, u32 mask, bool flag, f32 value) {
-    if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
-        return;
-    fn_7100132cd0();
-    fn_710006691c(&self->mutex);
-    for (UnkVoice_b0184 **it = self->list_0x418, **end = it + self->count_0x420; it != end; ++it) {
-        if ((1u << (*it)->shift) & mask) {
-            if (flag)
-                fn_7100105bac(reinterpret_cast<UnkPlayingSound_ovb0074*>(*it), value);
-            else
-                fn_7100105c00(reinterpret_cast<UnkPlayingSound_ovb0074*>(*it), value);
-        }
-    }
-    fn_7100066920(&self->mutex);
-}
-
-void fn_71000fbce0(UnkSoundSystemATK* sys, bool on, const s32* mask) {
-    UnkSystem_b0184* self = reinterpret_cast<UnkSystem_b0184*>(sys);
-    if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
-        return;
-    fn_7100132cd0();
-    fn_710006691c(&self->mutex);
-    for (UnkVoice_b0184 **it = self->list_0x3f0, **end = it + self->count_0x3f8; it != end; ++it) {
-        u32 shift = (*it)->shift;
-        if (*mask & (1u << shift)) {
-            if (on)
-                fn_7100105bac(reinterpret_cast<UnkPlayingSound_ovb0074*>(*it), 0.2f);
-            else
-                fn_7100105c00(reinterpret_cast<UnkPlayingSound_ovb0074*>(*it), 0.2f);
-        }
-    }
-    fn_7100066920(&self->mutex);
-}
-
-void fn_71000fd0cc(void* member, bool on, const u32* mask) {
-    UnkSystem_b0184* self = reinterpret_cast<UnkSystem_b0184*>(member);
-    if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
-        return;
-    fn_7100132cd0();
-    fn_710006691c(&self->mutex);
-    for (UnkVoice_b0184 **it = self->list_0x3f0, **end = it + self->count_0x3f8; it != end; ++it) {
-        u32 shift = (*it)->shift;
-        if (*mask & (1u << shift)) {
-            if (on)
-                fn_7100105c9c(reinterpret_cast<UnkPlayingSound_ovb0074*>(*it), 0.2f);
-            else
-                fn_7100105cf0(reinterpret_cast<UnkPlayingSound_ovb0074*>(*it), 0.2f);
-        }
-    }
-    fn_7100066920(&self->mutex);
-}
-
-// Stores `flag ? mask : 0` at +0xe8, then applies a value to the second list's voices in `mask`.
-void fn_71000fe894(UnkSystem_b0184* self, u32 mask, bool flag, f32 value) {
-    if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
-        return;
-    fn_7100132cd0();
-    fn_710006691c(&self->mutex);
-    self->field_0xe8 = flag ? mask : 0;
-    for (UnkVoice_b0184 **it = self->list_0x418, **end = it + self->count_0x420; it != end; ++it) {
-        if ((1u << (*it)->shift) & mask) {
-            if (flag)
-                fn_7100105c9c(reinterpret_cast<UnkPlayingSound_ovb0074*>(*it), value);
-            else
-                fn_7100105cf0(reinterpret_cast<UnkPlayingSound_ovb0074*>(*it), value);
-        }
-    }
-    fn_7100066920(&self->mutex);
-}
 
 // ---- the effect slots ----
 

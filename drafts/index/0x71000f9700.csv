@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71000f9700,1568,drafts/game/UnkTU99/fn_71000f9700.cpp,calls,3.1,373,lean-r2ke,early-return block placed last (original lays it out first; 14% only with __builtin_expect; 3% readable; draft
+0x71000f9700,1568,drafts/game/UnkTU99/fn_71000f9700.cpp,calls,3.1,373,staticflag1222,98.5% when pasted into CSoundSystemATK.cpp (alone the blocks are laid out otherwise); left: the static list lies 0x48 after its guard; as in UnkTU99_UpdateVoices_l0fa3d8.cpp

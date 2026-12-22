@@ -34,7 +34,7 @@ void fn_7100107eb8(UnkSoundSystemFlags_ovb0074* self, bool on, s32 index) {
         u32 mask = 1u << index;
         fn_71000fea74(member, mask, 0.0f);
         alignas(8) u32 bits = mask;
-        fn_71000fd1d4(member, &bits, 0.0f);
+        fn_71000fd1d4(member, 0.0f, &bits);
     }
     switch (index) {
     case 0:

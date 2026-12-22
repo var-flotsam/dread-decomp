@@ -1,6 +1,8 @@
 // The sound system of unit 99 (base::snd::CSoundSystemATK): the command queue its setters feed, the
-// stop command (fn_71000ffa68), the set-up (fn_71000f7800), the listener's matrix (fn_71000f88b8)
-// and a voice's start (fn_71000f4ebc).
+// sound files and the voices (finding, starting, counting, pausing and fading them), the stop command
+// (fn_71000ffa68), the set-up (fn_71000f7800), the listener's matrix (fn_71000f88b8) and a voice's
+// start (fn_71000f4ebc). Every function that tests the file's own g_unk_7108b6ab60 belongs here.
+#include <float.h>
 #include <string.h>
 
 #include <new>
@@ -13,10 +15,19 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"
+#include "base/global/CRntVector.h"
+#include "base/snd/SoundHandle.h"
+#include "base/snd/SoundSlot.h"
+#include "base/snd/UnkSound.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkMutexLock.h"
+#include "game/UnkPlayingHandle_ovb0074.h"
+#include "game/UnkSndChannelFade_l0ff4e4.h"
+#include "game/UnkSoundHandle_b46a1.h"
 #include "game/UnkTU101.h"
+#include "game/UnkTU104.h"
 #include "game/UnkTU27.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU57.h"
@@ -26,13 +37,15 @@
 
 using base::snd::UnkSoundSystemATK;
 
-// A flag that turns the queue off (its meaning is unverified); a direct (not GOT) access.
+// Set for good when the sound system cannot start (fn_71000f7800): the sound functions then do nothing.
+// It is this file's own, only ever set to true, so the compiler keeps it as a single bit.
+static bool g_unk_7108b6ab60 = false;
+
 // The payload size of each command.
 extern const s32 g_unk_7101647a0c[] __attribute__((visibility("hidden")));
 
 void fn_71000faac4(UnkSoundSystemATK* self, s32 command, const void* payload) {
-    // The hint only steers the block layout: the original keeps the return next to the test.
-    if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
+    if (g_unk_7108b6ab60)
         return;
     fn_7100132cd0();
     s32 size = g_unk_7101647a0c[command];
@@ -101,7 +114,7 @@ extern char g_unk_7108b6b910[] __attribute__((visibility("hidden")));
 // since the result holds the same id and its count is at least one after the decrement.
 CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
     fn_7100132cd0();
-    if (g_unk_7108b6ab60 == 1)
+    if (g_unk_7108b6ab60)
         return g_empty_file_path_id;
     char* name = reinterpret_cast<char*>(id.data);
     if (id.data == &g_file_path_pool->empty)
@@ -167,49 +180,165 @@ CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
     return made;
 }
 
-// ---- fn_71000ffe2c: the voice commands ----
+// ---- the voices and the sound files ----
 
-// A voice the sound system keeps (placeholder names): its id and the values the commands set.
+using base::global::CRntVector;
+using base::global::CStrId;
+using base::snd::SoundHandle;
+using base::snd::SoundSlot;
+
+// A voice the sound system keeps (placeholder names): what it plays, its group and id, and its state.
 struct UnkSoundVoice {
-    u8 pad_0x0[0xc4];
-    s32 id;
+    f32 volume[3];  // 0x0
+    u8 pad_0xc[0x88 - 0xc];
+    CStrId name;          // 0x88
+    CFilePathStrId path;  // 0x90
+    u8 pad_0x98[0xb0 - 0x98];
+    s32 group;  // 0xb0
+    u8 pad_0xb4[0xc4 - 0xb4];
+    s32 id;  // 0xc4
     s32 field_0xc8;
-    u8 pad_0xcc[0x48];
+    u32 field_0xcc;
+    u32 field_0xd0;
+    u32 field_0xd4;
+    u32 variant;  // 0xd8
+    u32 field_0xdc;
+    u8 pad_0xe0[0xec - 0xe0];
+    f32 field_0xec;
+    u8 pad_0xf0[0xfc - 0xf0];
+    f32 field_0xfc;
+    f32 field_0x100;
+    f32 field_0x104;
+    f32 priority;  // 0x108
+    u8 pad_0x10c[4];
+    f32 countdown;  // 0x110, runs while positive
     s32 field_0x114;
-    u8 pad_0x118;
+    bool field_0x118;
     bool field_0x119;
+    bool field_0x11a;
+    bool field_0x11b;
+    bool field_0x11c;
+    u8 pad_0x11d[3];
+    bool field_0x120;
+    bool field_0x121;
+    bool field_0x122;
+};
+static_assert(__builtin_offsetof(UnkSoundVoice, countdown) == 0x110, "UnkSoundVoice placeholder layout");
+static_assert(__builtin_offsetof(UnkSoundVoice, field_0x122) == 0x122, "UnkSoundVoice placeholder layout");
+
+// A loaded file: its path's key, how many users it has, and the next file of its bucket.
+struct UnkSoundFile {
+    u64 key;
+    s32 users;  // 0x8
+    u8 pad_0xc[0x14];
+    UnkSoundFile* next;  // 0x20
 };
 
-// The members of the sound system the voice commands touch (base/snd/UnkSoundSystemATK.h spells
-// out the queue's): a three-word setting per slot, two lists of voices and the mutex that guards
-// them.
-struct UnkSoundSystemVoices {
-    u8 pad_0x0[0x214];
-    s32 field_0x214[1][3];
-    u8 pad_0x220[0x1d0];
-    UnkSoundVoice** field_0x3f0;
-    u32 field_0x3f8;
-    u8 pad_0x3fc[0x1c];
-    UnkSoundVoice** field_0x418;
-    u32 field_0x420;
-    u8 pad_0x424[0x400568 - 0x424];
-    nn::os::MutexType field_0x400568;
+// The loaded files by key.
+struct UnkSoundFileMap {
+    UnkSoundFile** buckets;
+    u32 count;     // 0x8
+    u32 capacity;  // 0xc, the number of buckets
+
+    // The file with this key, or null.
+    UnkSoundFile* Find(u64 key) const {
+        if (!count)
+            return nullptr;
+        UnkSoundFile** bucket = static_cast<u32>(key) % capacity + buckets;
+        if (!bucket)
+            return nullptr;
+        UnkSoundFile* file = *bucket;
+        while (file && file->key != key)
+            file = file->next;
+        return file;
+    }
+
+    // The file with this key, known to be there.
+    UnkSoundFile* At(u64 key) const {
+        UnkSoundFile* file = *(static_cast<u32>(key) % capacity + buckets);
+        while (file->key != key)
+            file = file->next;
+        return file;
+    }
 };
-static_assert(__builtin_offsetof(UnkSoundSystemVoices, field_0x420) == 0x420, "UnkSoundSystemVoices placeholder layout");
-static_assert(__builtin_offsetof(UnkSoundSystemVoices, field_0x400568) == 0x400568, "UnkSoundSystemVoices placeholder layout");
+
+// The members of the sound system the functions below touch (base/snd/UnkSoundSystemATK.h spells
+// out the queue's): the channels' masks and levels, the lists of voices, the files and the mutex
+// that guards them.
+struct UnkSoundSystemVoices {
+    u8 pad_0x0[0xe8];
+    u32 muted_groups;  // 0xe8
+    u8 pad_0xec[4];
+    u32 fading_channels;                 // 0xf0
+    UnkSndChannelFade_l0ff4e4 fades[8];  // 0xf4
+    u8 pad_0x194[0x214 - 0x194];
+    s32 field_0x214[1][3];
+    u8 pad_0x220[0x348 - 0x220];
+    u32 paused_channels;  // 0x348
+    s32 levels[8];        // 0x34c, each channel's index into the level values
+    u8 pad_0x36c[0x398 - 0x36c];
+    u8 pool[0x28];     // 0x398
+    SoundSlot* slots;  // 0x3c0
+    u8 pad_0x3c8[0x3f0 - 0x3c8];
+    CRntVector<UnkSoundVoice*> flagged;  // 0x3f0
+    CRntVector<UnkSoundVoice*> plain;    // 0x418
+    CRntVector<UnkSoundVoice*> faded;    // 0x440
+    CRntVector<u64> file_keys;           // 0x468
+    CRntVector<u64> used_keys;           // 0x490
+    u8 pad_0x4b8[0x4c8 - 0x4b8];
+    UnkSoundFileMap files;  // 0x4c8
+    u8 pad_0x4d8[0x400568 - 0x4d8];
+    nn::os::MutexType mutex;  // 0x400568
+
+    // The handle on a voice of the pool.
+    SoundHandle HandleOf(UnkSoundVoice* voice) const {
+        u32 index = BlockFreeList_IndexOf(
+            reinterpret_cast<UnkVoicePool_b56*>(const_cast<u8*>(pool)), reinterpret_cast<UnkSoundVoice2_b56*>(voice));
+        SoundSlot* slot = slots + index;
+        return {slot, slot->serial};
+    }
+};
+static_assert(__builtin_offsetof(UnkSoundSystemVoices, slots) == 0x3c0, "UnkSoundSystemVoices placeholder layout");
+static_assert(__builtin_offsetof(UnkSoundSystemVoices, files) == 0x4c8, "UnkSoundSystemVoices placeholder layout");
+static_assert(__builtin_offsetof(UnkSoundSystemVoices, mutex) == 0x400568, "UnkSoundSystemVoices placeholder layout");
+
+// The key of the file `path` names, by its sanitised path.
+static inline u64 FileKey(const CFilePathStrId& path) {
+    CFilePathStrId clean = fn_71000f63b0(path);
+    return clean.data->Key();
+}
+
+// ---- fn_71000ffe2c: the voice commands ----
 
 // Runs `set` on the first voice of the list with the payload's id (its first word).
 template <class F>
-static inline void ForVoice(UnkSoundVoice** voices, u32 count, const s32* payload, F set) {
-    for (UnkSoundVoice **it = voices, **end = voices + count; it != end; ++it) {
-        if ((*it)->id == payload[0]) {
-            set(*it);
+static inline void ForVoice(const CRntVector<UnkSoundVoice*>& voices, const s32* payload, F set) {
+    for (UnkSoundVoice* voice : voices) {
+        if (voice->id == payload[0]) {
+            set(voice);
             break;
         }
     }
 }
 
-void fn_7100100088(UnkSoundSystemATK* self, const s32* payload);
+// Voice command 1: turns on a voice's flag (payload[1] picks the list) when the payload asks for it
+// and it is not on yet.
+void fn_7100100088(UnkSoundSystemATK* self, const s32* payload) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemVoices* voices = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&voices->mutex);
+    auto set = [payload](UnkSoundVoice* voice) {
+        bool enable = payload[2] != 0;
+        if (voice->field_0x121 != enable && enable)
+            fn_7100105034(voice);
+    };
+    if (payload[1])
+        ForVoice(voices->plain, payload, set);
+    else
+        ForVoice(voices->flagged, payload, set);
+}
 
 // Applies a voice command (a payload of words, the voice's id first) under the voice mutex: 0 sets
 // a voice's flag at +0x119 (payload[1] picks the list), 1 is fn_7100100088's, 2 sets a slot's three
@@ -221,86 +350,55 @@ void fn_71000ffe2c(UnkSoundSystemATK* self, u32 command, const s32* payload) {
     UnkSoundSystemVoices* voices = reinterpret_cast<UnkSoundSystemVoices*>(self);
     switch (command) {
     case 0: {
-        if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
+        if (g_unk_7108b6ab60)
             return;
         fn_7100132cd0();
-        nn::os::MutexType* mutex = &voices->field_0x400568;
-        fn_710006691c(mutex);
+        UnkMutexLock lock(&voices->mutex);
         auto set = [payload](UnkSoundVoice* voice) { voice->field_0x119 = payload[2] != 0; };
         if (payload[1])
-            ForVoice(voices->field_0x418, voices->field_0x420, payload, set);
+            ForVoice(voices->plain, payload, set);
         else
-            ForVoice(voices->field_0x3f0, voices->field_0x3f8, payload, set);
-        fn_7100066920(mutex);
+            ForVoice(voices->flagged, payload, set);
         return;
     }
     case 1:
         fn_7100100088(self, payload);
         return;
     case 2: {
-        if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
+        if (g_unk_7108b6ab60)
             return;
         fn_7100132cd0();
-        nn::os::MutexType* mutex = &voices->field_0x400568;
-        fn_710006691c(mutex);
+        UnkMutexLock lock(&voices->mutex);
         s32* slot = voices->field_0x214[payload[0]];
         slot[0] = payload[1];
         slot[1] = payload[2];
         slot[2] = payload[3];
-        fn_7100066920(mutex);
         return;
     }
     case 3: {
-        if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
+        if (g_unk_7108b6ab60)
             return;
         fn_7100132cd0();
-        nn::os::MutexType* mutex = &voices->field_0x400568;
-        fn_710006691c(mutex);
+        UnkMutexLock lock(&voices->mutex);
         auto set = [payload](UnkSoundVoice* voice) { voice->field_0xc8 = payload[1]; };
         if (payload[2])
-            ForVoice(voices->field_0x418, voices->field_0x420, payload, set);
+            ForVoice(voices->plain, payload, set);
         else
-            ForVoice(voices->field_0x3f0, voices->field_0x3f8, payload, set);
-        fn_7100066920(mutex);
+            ForVoice(voices->flagged, payload, set);
         return;
     }
     case 4: {
-        if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
+        if (g_unk_7108b6ab60)
             return;
         fn_7100132cd0();
-        nn::os::MutexType* mutex = &voices->field_0x400568;
-        fn_710006691c(mutex);
-        ForVoice(voices->field_0x418, voices->field_0x420, payload,
-                 [payload](UnkSoundVoice* voice) { voice->field_0x114 = payload[1]; });
-        fn_7100066920(mutex);
+        UnkMutexLock lock(&voices->mutex);
+        ForVoice(voices->plain, payload, [payload](UnkSoundVoice* voice) { voice->field_0x114 = payload[1]; });
         return;
     }
     }
 }
 
-// ---- fn_7100100b1c: releasing a sound file ----
-
-// A loaded file of the sound system's map (placeholder names): its id's hash, how many users it
-// has, and the next node of its bucket's chain.
-struct UnkSoundFileNode {
-    u64 key;
-    s32 users;
-    u8 pad_0xc[0x14];
-    UnkSoundFileNode* next;
-};
-
-// The members of the sound system the file functions touch: the keys of the loaded files and the
-// map of them by key.
-struct UnkSoundSystemFiles {
-    u8 pad_0x0[0x490];
-    u64* field_0x490;   // the keys
-    u32 field_0x498;    // their count
-    u8 pad_0x49c[0x2c];
-    UnkSoundFileNode** field_0x4c8;  // the buckets
-    u32 field_0x4d0;                 // nodes in use
-    u32 field_0x4d4;                 // the bucket count
-};
-static_assert(__builtin_offsetof(UnkSoundSystemFiles, field_0x4d4) == 0x4d4, "UnkSoundSystemFiles placeholder layout");
+// ---- the sound files' users ----
 
 // A file-path id built from a string out of line (fn_710001a270) and released like one.
 struct UnkBuiltPathId {
@@ -310,13 +408,6 @@ struct UnkBuiltPathId {
 
     explicit UnkBuiltPathId(const CRntString& str) { fn_710001a270(&id, str, true); }
     ~UnkBuiltPathId() { id.~CFilePathStrId(); }
-};
-
-// Storage for a file-path id whose release is written out by hand.
-union UnkPathIdSlot_CSoundSystemATK {
-    CFilePathStrId id;
-    UnkPathIdSlot_CSoundSystemATK() {}
-    ~UnkPathIdSlot_CSoundSystemATK() {}
 };
 
 // The text of a file-path id's pooled data (a CRntString at +0x10), with the count of its reads at
@@ -335,70 +426,306 @@ static inline const char* PathChars(const CFilePathStrId& id) {
 // fn_71000f63b0): when the map knows it, the sound thread is told (command 30 with its key), and
 // the file's last user also takes its key off the list. Whether the map knew it; true while the
 // global flag g_unk_7108b6ab60 is set.
-// NON_MATCHING(minor): block order only: the flag-set path (`mov w20, #1`) is placed just before the
-// shared epilogue (the unlock call then branches over it) where the original places it right after
-// the flag test with a branch to the epilogue; the instructions are the same.
 bool fn_7100100b1c(UnkSoundSystemATK* self, const CFilePathStrId& path) {
-    bool found = true;
-    if (!(g_unk_7108b6ab60 & 1)) {
-        fn_7100132cd0();
-        UnkSoundSystemFiles* files = reinterpret_cast<UnkSoundSystemFiles*>(self);
-        nn::os::MutexType* mutex = &reinterpret_cast<UnkSoundSystemVoices*>(self)->field_0x400568;
-        fn_710006691c(mutex);
-        found = false;
-        {
-            CRntString name(PathString(path));
-            if (path.data != &g_file_path_pool->empty && PathChars(path)[0] != '/') {
-                CRntString_AssignCString(&name, "/");
-                CRntString_AppendCString(&name, PathChars(path));
+    if (g_unk_7108b6ab60)
+        return true;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    CRntString name(PathString(path));
+    if (path.data != &g_file_path_pool->empty && PathChars(path)[0] != '/') {
+        CRntString_AssignCString(&name, "/");
+        CRntString_AppendCString(&name, PathChars(path));
+    }
+    CFilePathStrId clean = fn_71000f63b0(UnkBuiltPathId(name).id);
+    u64 key = clean.data->Key();
+    if (!system->files.Find(key))
+        return false;
+    u64 payload = key;
+    fn_71000faac4(self, 0x1e, &payload);
+    if (--system->files.At(key)->users == 0)
+        system->used_keys.Remove(key);
+    return true;
+}
+
+// Takes a use of the sound file `path` names, found as in fn_7100100b1c: the sound thread is told
+// (command 29 with its key) and the file's first user puts its key on the list. The same result.
+bool fn_7100100804(UnkSoundSystemATK* self, const CFilePathStrId& path) {
+    if (g_unk_7108b6ab60)
+        return true;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    CRntString name(PathString(path));
+    if (path.data != &g_file_path_pool->empty && PathChars(path)[0] != '/') {
+        CRntString_AssignCString(&name, "/");
+        CRntString_AppendCString(&name, PathChars(path));
+    }
+    CFilePathStrId clean = fn_71000f63b0(UnkBuiltPathId(name).id);
+    u64 key = clean.data->Key();
+    if (!system->files.Find(key))
+        return false;
+    u64 payload = key;
+    fn_71000faac4(self, 0x1d, &payload);
+    UnkSoundFile* file = system->files.At(key);
+    if (file->users == 0)
+        system->used_keys.PushBack(key);
+    ++file->users;
+    return true;
+}
+
+// Queues command 4 for the loaded file `path` names and counts one more user of it, whose key goes on
+// the list with the first one. Whether the file is loaded.
+bool fn_71000fc18c(UnkSoundSystemATK* self, const CFilePathStrId& path) {
+    if (g_unk_7108b6ab60)
+        return false;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    CFilePathStrId clean = fn_71000f63b0(path);
+    u64 key = clean.data->Key();
+    if (!system->files.Find(key))
+        return false;
+    u64 payload = key;
+    fn_71000faac4(self, 4, &payload);
+    UnkSoundFile* file = system->files.At(key);
+    if (file->users == 0)
+        system->file_keys.PushBack(key);
+    ++file->users;
+    return true;
+}
+
+// Command 5's payload: a file's key and a flag.
+struct UnkFileReleasePayload {
+    u64 key;
+    u32 flag;
+};
+
+// The reverse of fn_71000fc18c: queues command 5 and counts one user less; the last one takes the key
+// off the list.
+bool fn_71000fc3c0(UnkSoundSystemATK* self, const CFilePathStrId& path) {
+    if (g_unk_7108b6ab60)
+        return false;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    CFilePathStrId clean = fn_71000f63b0(path);
+    u64 key = clean.data->Key();
+    if (!system->files.Find(key))
+        return false;
+    UnkFileReleasePayload payload = {key, 0};
+    fn_71000faac4(self, 5, &payload);
+    if (--system->files.At(key)->users == 0)
+        system->file_keys.Remove(key);
+    return true;
+}
+
+// Whether the file `name` names is loaded.
+bool fn_7100100170(UnkSoundSystemATK* self, const char* name) {
+    if (g_unk_7108b6ab60)
+        return false;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    CFilePathStrId clean = fn_71000f63b0(CFilePathStrId(name, true));
+    return system->files.Find(clean.data->Key()) != nullptr;
+}
+
+// ---- the voices by path and by name ----
+
+// The second list's voices of the file `path` names are looked up by its key (FileKey).
+
+// Applies a value to the first voice of the path. Whether there is one.
+bool fn_71000fdfd8(UnkSoundSystemATK* self, const CFilePathStrId& path, f32 value) {
+    if (g_unk_7108b6ab60)
+        return false;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    u64 key = FileKey(path);
+    for (UnkSoundVoice* voice : system->plain) {
+        if (voice->path.data->Key() == key) {
+            fn_7100105a80(reinterpret_cast<UnkSound*>(voice), value, 0.0f);
+            return true;
+        }
+    }
+    return false;
+}
+
+void fn_7100105b90(UnkSoundVoice* voice);
+
+// As fn_71000fdfd8, or with `by_voice` through fn_7100105b90 on the voice.
+bool fn_71000fe0dc(UnkSoundSystemATK* self, const CFilePathStrId& path, bool by_voice, f32 value) {
+    if (g_unk_7108b6ab60)
+        return false;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    if (!by_voice)
+        return fn_71000fdfd8(self, path, value);
+    u64 key = FileKey(path);
+    for (UnkSoundVoice* voice : system->plain) {
+        if (voice->path.data->Key() == key) {
+            fn_7100105b90(voice);
+            return true;
+        }
+    }
+    return false;
+}
+
+// Fades the first voice of the path out (`on`) or in over `time`. Whether there is one.
+bool fn_71000fe2f8(UnkSoundSystemATK* self, const CFilePathStrId& path, bool on, f32 time) {
+    if (g_unk_7108b6ab60)
+        return false;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    u64 key = FileKey(path);
+    for (UnkSoundVoice* voice : system->plain) {
+        if (voice->path.data->Key() == key) {
+            if (on)
+                fn_7100105bac(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), time);
+            else
+                fn_7100105c00(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), time);
+            return true;
+        }
+    }
+    return false;
+}
+
+// The same with the voice's second fade.
+bool fn_71000fe774(UnkSoundSystemATK* self, const CFilePathStrId& path, bool on, f32 time) {
+    if (g_unk_7108b6ab60)
+        return false;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    u64 key = FileKey(path);
+    for (UnkSoundVoice* voice : system->plain) {
+        if (voice->path.data->Key() == key) {
+            if (on)
+                fn_7100105c9c(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), time);
+            else
+                fn_7100105cf0(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), time);
+            return true;
+        }
+    }
+    return false;
+}
+
+// Moves the first voice of the path to `value` over `time`.
+void fn_71000fe56c(UnkSoundSystemATK* self, const CFilePathStrId& path, f32 time, f32 value) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    u64 key = FileKey(path);
+    for (UnkSoundVoice* voice : system->plain) {
+        if (voice->path.data->Key() == key) {
+            fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(voice), value, false, time);
+            break;
+        }
+    }
+}
+
+// The value at +0xec of the first voice of the path, 0 without one.
+f32 fn_71000fe680(UnkSoundSystemATK* self, const CFilePathStrId& path) {
+    if (g_unk_7108b6ab60)
+        return 0.0f;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    u64 key = FileKey(path);
+    for (UnkSoundVoice* voice : system->plain) {
+        if (voice->path.data->Key() == key)
+            return voice->field_0xec;
+    }
+    return 0.0f;
+}
+
+// How many voices of the first list play the path.
+u32 fn_71000fd308(void* member, const CFilePathStrId* path) {
+    if (g_unk_7108b6ab60)
+        return 0;
+    UnkSoundSystemVoices* system = static_cast<UnkSoundSystemVoices*>(member);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    u64 key = FileKey(*path);
+    u32 count = 0;
+    for (UnkSoundVoice* voice : system->flagged) {
+        if (voice->path.data->Key() == key)
+            ++count;
+    }
+    return count;
+}
+
+// The handle of the first voice of the path: the empty handle with the sound off, no sound (null, -1)
+// without one.
+SoundHandle fn_71000fd778(UnkSoundSystemATK* self, const CFilePathStrId& path) {
+    if (g_unk_7108b6ab60)
+        return g_unk_7108b6c460;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    u64 key = FileKey(path);
+    for (UnkSoundVoice* voice : system->plain) {
+        if (voice->path.data->Key() == key)
+            return system->HandleOf(voice);
+    }
+    return {nullptr, -1};
+}
+
+// The same for the first voice of the path that is requested and not stopped, with its value at
+// +0x104 below zero.
+UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, base::global::StringPoolEntry** path, u32 flags) {
+    if (g_unk_7108b6ab60)
+        return {reinterpret_cast<UnkPlayingRef_ovb0074*>(g_unk_7108b6c460.ref),
+                static_cast<u64>(g_unk_7108b6c460.serial)};
+    UnkSoundSystemVoices* system = static_cast<UnkSoundSystemVoices*>(member);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    u64 key = FileKey(*reinterpret_cast<const CFilePathStrId*>(path));
+    for (UnkSoundVoice* voice : system->plain) {
+        if (voice->path.data->Key() != key)
+            continue;
+        if (!(voice->field_0x118 || voice->field_0x11b || voice->field_0x11a))
+            continue;
+        if (voice->field_0x104 < 0.0f) {
+            SoundHandle handle = system->HandleOf(voice);
+            return {reinterpret_cast<UnkPlayingRef_ovb0074*>(handle.ref), static_cast<u64>(handle.serial)};
+        }
+    }
+    return {nullptr, ~0ull};
+}
+
+// The handle of the first list's voice named `id`: the first one, or with `lowest` the one of the
+// lowest priority. The empty handle without one or with the sound off.
+SoundHandle fn_71000fcd10(UnkSoundSystemATK* self, const CStrId& id, bool lowest) {
+    if (g_unk_7108b6ab60)
+        return g_unk_7108b6c460;
+    UnkSoundSystemVoices* system = reinterpret_cast<UnkSoundSystemVoices*>(self);
+    fn_7100132cd0();
+    UnkMutexLock lock(&system->mutex);
+    UnkSoundVoice* found = nullptr;
+    f32 best = FLT_MAX;
+    for (u32 i = 0; i < system->flagged.count; ++i) {
+        UnkSoundVoice* voice = system->flagged[i];
+        if (voice->name.data != &g_string_pool->empty && voice->name.data == id.data) {
+            if (!lowest) {
+                found = voice;
+                break;
             }
-            // The sanitised id, released by hand on its data pointer read once: the original knows
-            // that nothing below changes the id (its fn_71000f63b0 does not keep the address).
-            UnkPathIdSlot_CSoundSystemATK slot;
-            new (&slot.id) CFilePathStrId(fn_71000f63b0(UnkBuiltPathId(name).id));
-            base::global::StringPoolEntry* data = slot.id.data;
-            if (files->field_0x4d0) {
-                u64 key = *reinterpret_cast<u64*>(reinterpret_cast<char*>(data) + 0x30);
-                u32 key32 = key;
-                UnkSoundFileNode** bucket = key32 % files->field_0x4d4 + files->field_0x4c8;
-                if (bucket) {
-                    for (UnkSoundFileNode* node = *bucket; node; node = node->next) {
-                        if (node->key == key) {
-                            u64 command = key;
-                            fn_71000faac4(self, 0x1e, &command);
-                            UnkSoundFileNode* n = *(key32 % files->field_0x4d4 + files->field_0x4c8);
-                            while (n->key != key)
-                                n = n->next;
-                            if (--n->users == 0) {
-                                u32 count = files->field_0x498;
-                                for (u32 i = 0; i < count; ++i) {
-                                    u64* keys = files->field_0x490;
-                                    if (keys[i] == key) {
-                                        memcpy(&keys[i], &keys[i + 1], (count - i - 1) * sizeof(u64));
-                                        --files->field_0x498;
-                                        break;
-                                    }
-                                }
-                            }
-                            found = true;
-                            break;
-                        }
-                    }
-                }
-            }
-            if (base::global::StringPool* pool = g_file_path_pool) {
-                if (data && data != &pool->empty) {
-                    if (--data->ref_count == 0) {
-                        StringPool_Release(pool, data);
-                        pool = g_file_path_pool;
-                    }
-                }
-                slot.id.data = &pool->empty;
+            f32 priority = voice->priority;
+            if (best > priority) {
+                best = priority;
+                found = voice;
             }
         }
-        fn_7100066920(mutex);
     }
-    return found;
+    if (!found)
+        return g_unk_7108b6c460;
+    return system->HandleOf(found);
 }
 
 // ---- fn_71000fe1f8: a playing stream's position ----
@@ -423,43 +750,19 @@ struct UnkSoundSystemStreams {
 
 // How far the first stream of the file `path` names (sanitised by fn_71000f63b0) has played,
 // under the voice mutex; 0 when no stream plays it or while the global flag g_unk_7108b6ab60 is set.
-// The sanitised id is released by hand, as in fn_7100100b1c.
-// NON_MATCHING(minor): block order only: the flag-set path (`fmov s8, wzr`) is placed just before
-// the shared epilogue (the unlock call then branches over it) where the original places it right
-// after the flag test with a branch to the epilogue; the instructions are the same.
 f32 fn_71000fe1f8(UnkSoundSystemATK* self, const CFilePathStrId& path) {
-    f32 position;
-    if (g_unk_7108b6ab60 & 1) {
-        position = 0.0f;
-    } else {
-        fn_7100132cd0();
-        nn::os::MutexType* mutex = &reinterpret_cast<UnkSoundSystemVoices*>(self)->field_0x400568;
-        fn_710006691c(mutex);
-        UnkPathIdSlot_CSoundSystemATK slot;
-        new (&slot.id) CFilePathStrId(fn_71000f63b0(path));
-        base::global::StringPoolEntry* data = slot.id.data;
-        u64 key = *reinterpret_cast<u64*>(reinterpret_cast<char*>(data) + 0x30);
-        if (base::global::StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            slot.id.data = &pool->empty;
-        }
-        position = 0.0f;
-        for (UnkSoundStreamNode* node = reinterpret_cast<UnkSoundSystemStreams*>(self)->field_0x400810;
-             node; node = node->next) {
-            UnkSoundStream* stream = node->stream;
-            if (stream && fn_71000f4e44(stream) == key) {
-                position = fn_71000f4b14(stream);
-                break;
-            }
-        }
-        fn_7100066920(mutex);
+    if (g_unk_7108b6ab60)
+        return 0.0f;
+    fn_7100132cd0();
+    UnkMutexLock lock(&reinterpret_cast<UnkSoundSystemVoices*>(self)->mutex);
+    u64 key = FileKey(path);
+    for (UnkSoundStreamNode* node = reinterpret_cast<UnkSoundSystemStreams*>(self)->field_0x400810; node;
+         node = node->next) {
+        UnkSoundStream* stream = node->stream;
+        if (stream && fn_71000f4e44(stream) == key)
+            return fn_71000f4b14(stream);
     }
-    return position;
+    return 0.0f;
 }
 
 // ---- fn_71000f68bc: the sound system's constructor ----
@@ -826,7 +1129,7 @@ static inline T& Member(UnkSoundSystemATK* self, u64 offset) {
 // a zero angle its polynomial gives exactly 0 and 1, which are written here directly.
 bool fn_71000f7800(UnkSoundSystemATK* self) {
     if (!CanOpenAudioOut()) {
-        g_unk_7108b6ab60 = 1;
+        g_unk_7108b6ab60 = true;
         return false;
     }
     fn_7100081330(&g_unk_7108b69000, g_unk_7101d69000, g_unk_7101d69000 + 0x600000, "DLM", 0);
@@ -1036,7 +1339,7 @@ bool fn_71000f7800(UnkSoundSystemATK* self) {
         return true;
     }
 fail:
-    g_unk_7108b6ab60 = 1;
+    g_unk_7108b6ab60 = true;
     fn_7100081500(&g_unk_7108b69000);
     g_unk_7101d685c8 = nullptr;
     return false;
@@ -1303,66 +1606,378 @@ bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b) {
     return ok;
 }
 
-// ---- fn_71000f9d20: resume the voice groups in a mask ----
+// ---- the voices of the groups in a mask ----
 
-// Under the voice mutex the groups leave the paused mask at +0x348, every voice of both lists whose
-// group (+0xb0) is in the mask is unpaused over `time` seconds, and once nothing is paused the global
-// resume command 0x20 is queued. Nothing happens while the global flag g_unk_7108b6ab60 is set. It is
-// here, beside fn_71000faac4, because only this unit knows that the payload is not kept, so the last
-// unlock stays a tail call.
-struct UnkSoundGroupVoice {
-    u8 pad_0x0[0xb0];
-    u32 group;  // +0xb0
+// The bit of the voice's group in a mask of groups.
+static inline u32 GroupBit(const UnkSoundVoice* voice) { return 1u << voice->group; }
+
+// The vector's element at `index` (its GrowAt, out of line).
+UnkSoundVoice** fn_710010039c(void* vector, u32 index);
+
+// Applies a value to the first list's voices.
+void fn_71001002c0(UnkSoundSystemVoices* self, const u32* mask, f32 value) {
+    if (g_unk_7108b6ab60)
+        return;
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    for (u32 i = 0; i < self->flagged.count; ++i) {
+        UnkSoundVoice* voice = *fn_710010039c(&self->flagged, i);
+        s32 group = voice->group;
+        if (*mask & (1u << group))
+            fn_7100105a80(reinterpret_cast<UnkSound*>(voice), value, 0.0f);
+    }
+}
+
+// Applies a value to the second list's voices.
+void fn_71000fea74(void* member, u32 mask, f32 fade) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(member);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    for (UnkSoundVoice* voice : self->plain) {
+        if (mask & GroupBit(voice))
+            fn_7100105a80(reinterpret_cast<UnkSound*>(voice), fade, 0.0f);
+    }
+}
+
+// Moves the first list's voices to 0 over `fade`.
+void fn_71000fd1d4(void* member, f32 fade, const u32* mask) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(member);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    for (UnkSoundVoice* voice : self->flagged) {
+        s32 group = voice->group;
+        if (*mask & (1u << group))
+            fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(voice), 0.0f, false, fade);
+    }
+}
+
+// Moves the second list's voices to `value` over `time`.
+void fn_71000fe9a0(UnkSoundSystemVoices* self, u32 mask, f32 time, f32 value, bool flag) {
+    if (g_unk_7108b6ab60)
+        return;
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    for (UnkSoundVoice* voice : self->plain) {
+        if (mask & GroupBit(voice))
+            fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(voice), value, flag, time);
+    }
+}
+
+// Fades the first list's voices out (`on`) or in.
+void fn_71000fbce0(UnkSoundSystemATK* system, bool on, const s32* mask) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemVoices* self = reinterpret_cast<UnkSoundSystemVoices*>(system);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    for (UnkSoundVoice* voice : self->flagged) {
+        s32 group = voice->group;
+        if (*mask & (1u << group)) {
+            if (on)
+                fn_7100105bac(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), 0.2f);
+            else
+                fn_7100105c00(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), 0.2f);
+        }
+    }
+}
+
+// The same with the voices' second fade.
+void fn_71000fd0cc(void* member, bool on, const u32* mask) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(member);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    for (UnkSoundVoice* voice : self->flagged) {
+        s32 group = voice->group;
+        if (*mask & (1u << group)) {
+            if (on)
+                fn_7100105c9c(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), 0.2f);
+            else
+                fn_7100105cf0(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), 0.2f);
+        }
+    }
+}
+
+// Fades the second list's voices out (`on`) or in over `time`.
+void fn_71000feb3c(UnkSoundSystemVoices* self, u32 mask, bool on, f32 time) {
+    if (g_unk_7108b6ab60)
+        return;
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    for (UnkSoundVoice* voice : self->plain) {
+        if (mask & GroupBit(voice)) {
+            if (on)
+                fn_7100105bac(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), time);
+            else
+                fn_7100105c00(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), time);
+        }
+    }
+}
+
+// The same with the voices' second fade; the groups become the muted ones, or none (new voices of a
+// muted group are only flagged).
+void fn_71000fe894(UnkSoundSystemVoices* self, u32 mask, bool on, f32 time) {
+    if (g_unk_7108b6ab60)
+        return;
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    self->muted_groups = on ? mask : 0;
+    for (UnkSoundVoice* voice : self->plain) {
+        if (mask & GroupBit(voice)) {
+            if (on)
+                fn_7100105c9c(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), time);
+            else
+                fn_7100105cf0(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), time);
+        }
+    }
+}
+
+// How many voices of the second list are in the groups.
+u32 fn_71000fef18(void* member, u32 mask) {
+    if (g_unk_7108b6ab60)
+        return 0;
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(member);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    u32 count = 0;
+    for (UnkSoundVoice* voice : self->plain) {
+        if (mask & GroupBit(voice))
+            ++count;
+    }
+    return count;
+}
+
+// How many voices the first list has.
+u32 fn_71000fd2a4(UnkSoundSystemVoices* self) {
+    if (g_unk_7108b6ab60)
+        return 0;
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    return self->flagged.count;
+}
+
+// The handles fn_71000fee1c collects: a count, then room for the handles right after it.
+struct UnkSoundHandleList {
+    u32 count;
+    u8 storage[8 * sizeof(SoundHandle)];
+
+    SoundHandle* Handles() { return reinterpret_cast<SoundHandle*>(storage); }
+    void PushBack(const SoundHandle& handle) {
+        Handles()[count] = handle;
+        ++count;
+    }
 };
 
-struct UnkSoundSystemGroups {
-    u8 pad_0x0[0x348];
-    u32 paused;  // +0x348
-    u8 pad_0x34c[0xa4];
-    UnkSoundGroupVoice** flagged;  // +0x3f0
-    u32 flagged_count;
-    u8 pad_0x3fc[0x1c];
-    UnkSoundGroupVoice** plain;  // +0x418
-    u32 plain_count;
-    u8 pad_0x424[0x400568 - 0x424];
-    nn::os::MutexType mutex;  // +0x400568
-};
-static_assert(__builtin_offsetof(UnkSoundSystemGroups, flagged) == 0x3f0, "");
-static_assert(__builtin_offsetof(UnkSoundSystemGroups, plain) == 0x418, "");
-static_assert(__builtin_offsetof(UnkSoundSystemGroups, mutex) == 0x400568, "");
+// Appends to `out` the handle of every requested voice of a group in the second list.
+void fn_71000fee1c(UnkSoundSystemVoices* self, s32 group, UnkSoundHandleList* out) {
+    if (g_unk_7108b6ab60)
+        return;
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    for (UnkSoundVoice* voice : self->plain) {
+        if (voice->group == group && voice->field_0x118)
+            out->PushBack(self->HandleOf(voice));
+    }
+}
 
+// ---- pausing and fading the channels in a mask ----
+
+// The level values, by index.
+extern const f32 g_unk_71016479f8[] __attribute__((visibility("hidden")));
+
+// The payload of commands 0x1f (pause) and 0x20 (resume).
 struct UnkGroupFadePayload {
     u32 kind;
     f32 time;
 };
 
-// A set of voice groups, one bit each. Its caller (src/base/snd/CSoundSystem_Play_b46.cpp) copies it
-// before the call, so it is a class with a copy constructor passed by value.
-struct UnkSoundGroupMask {
-    u32 bits;
-    UnkSoundGroupMask(const UnkSoundGroupMask& other) : bits(other.bits) {}
-};
-
-static inline void ResumeGroupsIn(UnkSoundGroupVoice** voices, u32 count, const u32* mask, f32 time) {
-    for (UnkSoundGroupVoice **it = voices, **end = voices + count; it != end; ++it)
-        if (u32 bit = 1 << (*it)->group; *mask & bit)
-            fn_7100105ef4(*it, 0.0f, time, false);
+static inline void ResumeGroupsIn(const CRntVector<UnkSoundVoice*>& voices, const u32* mask, f32 time) {
+    for (UnkSoundVoice* voice : voices) {
+        s32 group = voice->group;
+        if (*mask & (1u << group))
+            fn_7100105ef4(voice, 0.0f, time, false);
+    }
 }
 
-void fn_71000f9d20(UnkSoundSystemGroups* self, UnkSoundGroupMask mask, f32 time) {
-    if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
+// The groups leave the paused mask, every voice of both lists in them is unpaused over `time` seconds,
+// and once nothing is paused the global resume command 0x20 is queued.
+void fn_71000f9d20(void* player, UnkSoundHandle_b46a1 mask, f32 time) {
+    if (g_unk_7108b6ab60)
         return;
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(player);
     fn_7100132cd0();
-    nn::os::MutexType* mutex = &self->mutex;
-    fn_710006691c(mutex);
-    self->paused = self->paused & ~mask.bits;
-    ResumeGroupsIn(self->plain, self->plain_count, &mask.bits, time);
-    ResumeGroupsIn(self->flagged, self->flagged_count, &mask.bits, time);
-    if (self->paused == 0) {
+    UnkMutexLock lock(&self->mutex);
+    self->paused_channels = self->paused_channels & ~mask.value;
+    ResumeGroupsIn(self->plain, &mask.value, time);
+    ResumeGroupsIn(self->flagged, &mask.value, time);
+    if (self->paused_channels == 0) {
         UnkGroupFadePayload payload = {2, time};
         fn_71000faac4(reinterpret_cast<UnkSoundSystemATK*>(self), 0x20, &payload);
     }
-    fn_7100066920(mutex);
+}
+
+// A channel's level, addressed from raw bytes (the original forms the address again each time).
+static inline s32 LevelOf(UnkSoundSystemVoices* self, s32 channel) {
+    return *reinterpret_cast<s32*>(reinterpret_cast<u8*>(self) + static_cast<s64>(channel) * 4 + 0x34c);
+}
+
+// The groups join the paused mask with the level `id`, every voice of both lists in them moves to that
+// level's value, and the sound thread is told (command 0x1f) while any group is paused.
+void SetSoundChannelLevelsByMask(void* player, u32 id, UnkSoundHandle_b46a1 handle, f32 value) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(player);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    // read through a plain pointer: the original reads the handle bits again after each level store
+    const u32* bits = &handle.value;
+    u32 mask = self->paused_channels;
+    self->paused_channels = *bits | mask;
+    if (*bits & 0x01)
+        self->levels[0] = id;
+    if (*bits & 0x02)
+        self->levels[1] = id;
+    if (*bits & 0x04)
+        self->levels[2] = id;
+    if (*bits & 0x08)
+        self->levels[3] = id;
+    if (*bits & 0x10)
+        self->levels[4] = id;
+    if (*bits & 0x20)
+        self->levels[5] = id;
+    if (*bits & 0x40)
+        self->levels[6] = id;
+    if (*bits & 0x80)
+        self->levels[7] = id;
+    for (UnkSoundVoice* voice : self->plain) {
+        s32 channel = voice->group;
+        if (*bits & (1u << channel))
+            fn_7100105ef4(voice, g_unk_71016479f8[LevelOf(self, channel)], value, true);
+    }
+    for (UnkSoundVoice* voice : self->flagged) {
+        s32 channel = voice->group;
+        if (*bits & (1u << channel))
+            fn_7100105ef4(voice, g_unk_71016479f8[LevelOf(self, channel)], value, true);
+    }
+    if (self->paused_channels) {
+        alignas(8) u32 payload = 2;
+        fn_71000faac4(reinterpret_cast<UnkSoundSystemATK*>(self), 0x1f, &payload);
+    }
+}
+
+// Fades every voice on a channel of the mask to `level` over `time`.
+static inline void FadeChannels(const CRntVector<UnkSoundVoice*>& voices, const u32* bits, s32 level, f32 time) {
+    for (UnkSoundVoice* voice : voices) {
+        s32 channel = fn_710010aae0(voice->group);
+        if (*bits & (1u << channel))
+            fn_7100105f94(reinterpret_cast<UnkInterp_7100105f94*>(voice), level, time);
+    }
+}
+
+// The same for the channels' own fades: starts each named one towards `level` (they join the mask at
+// +0xf0) and fades the voices of both lists on them.
+void fn_71000ff25c(void* player, UnkSoundHandle_b46a1 handle, s32 level, f32 time) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(player);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    const u32* bits = &handle.value;
+    u32 mask = self->fading_channels;
+    self->fading_channels = *bits | mask;
+    if (*bits & 0x01)
+        self->fades[0].Start(level, time);
+    if (*bits & 0x02)
+        self->fades[1].Start(level, time);
+    if (*bits & 0x04)
+        self->fades[2].Start(level, time);
+    if (*bits & 0x08)
+        self->fades[3].Start(level, time);
+    if (*bits & 0x10)
+        self->fades[4].Start(level, time);
+    if (*bits & 0x20)
+        self->fades[5].Start(level, time);
+    if (*bits & 0x40)
+        self->fades[6].Start(level, time);
+    if (*bits & 0x80)
+        self->fades[7].Start(level, time);
+    FadeChannels(self->flagged, bits, level, time);
+    FadeChannels(self->plain, bits, level, time);
+}
+
+// Fades the channels back to level 0; they leave the mask.
+void fn_71000ff4e4(void* player, UnkSoundHandle_b46a1 handle, f32 time) {
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(player);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    const u32* bits = &handle.value;
+    u32 mask = self->fading_channels;
+    self->fading_channels = mask & ~*bits;
+    if (*bits & 0x01)
+        self->fades[0].Start(0, time);
+    if (*bits & 0x02)
+        self->fades[1].Start(0, time);
+    if (*bits & 0x04)
+        self->fades[2].Start(0, time);
+    if (*bits & 0x08)
+        self->fades[3].Start(0, time);
+    if (*bits & 0x10)
+        self->fades[4].Start(0, time);
+    if (*bits & 0x20)
+        self->fades[5].Start(0, time);
+    if (*bits & 0x40)
+        self->fades[6].Start(0, time);
+    if (*bits & 0x80)
+        self->fades[7].Start(0, time);
+    FadeChannels(self->flagged, bits, 0, time);
+    FadeChannels(self->plain, bits, 0, time);
+}
+
+// ---- fn_71000f9e84: running the queued commands ----
+
+// The members of the sound system the second queue uses.
+struct UnkSoundQueue {
+    u8 pad_0x0[0x510];
+    s32 current;
+    s32 other;
+    s32 used;
+    s32 pending;
+    u8 field_0x520[2 * 0x100000];
+    u8 field_0x200520[2 * 0x100000];  // this queue's two buffers
+    u8 pad_0x400520[0x28];
+    nn::os::MutexType mutex;
+};
+static_assert(__builtin_offsetof(UnkSoundQueue, mutex) == 0x400548, "UnkSoundQueue placeholder layout");
+
+// Runs the queued voice commands of the finished buffer, then swaps the buffers under the mutex.
+void fn_71000f9e84(UnkSoundSystemATK* self) {
+    fn_7100132cd0();
+    if (g_unk_7108b6ab60)
+        return;
+    UnkSoundQueue* queue = reinterpret_cast<UnkSoundQueue*>(self);
+    if (queue->used > 0) {
+        const u8* buffer = &queue->field_0x200520[queue->current * 0x100000];
+        s32 offset = 0;
+        do {
+            s32 command = *reinterpret_cast<const s32*>(buffer + offset);
+            offset += 4;
+            const s32* payload = reinterpret_cast<const s32*>(buffer + offset);
+            offset += g_unk_7101647aa8[command];
+            fn_71000ffe2c(self, command, payload);
+        } while (offset < queue->used);
+    }
+    UnkMutexLock lock(&queue->mutex);
+    queue->current = queue->current == 0;
+    queue->other = queue->other == 0;
+    queue->used = queue->pending;
+    queue->pending = 0;
 }
 
 // ---- fn_71000fce40: start a voice of the flagged list from its description ----
@@ -1376,25 +1991,27 @@ struct UnkVoicePool_b56;
 
 // What the voice is started from (placeholder names).
 struct UnkSoundVoiceDesc {
-    u32 field_0x0;
-    u32 key;      // +0x4
-    s32 group;    // +0x8
-    s32 channel;  // +0xc
-    u8 pad_0x10[0x8];
-    base::global::CStrId name;  // +0x18
-    u8 pad_0x20[0x8];
+    s32 voice_group;  // +0x0, the group whose fades and pauses it follows
+    u32 key;          // +0x4
+    s32 group;        // +0x8
+    s32 channel;      // +0xc
+    s32 fade_level;   // +0x10
+    u8 pad_0x14[0x4];
+    base::global::CStrId name;          // +0x18
+    base::global::CFilePathStrId path;  // +0x20
     u32 field_0x28;
     u32 field_0x2c;
     u32 field_0x30;
     u8 pad_0x34[0x4];
-    u32 field_0x38;
-    u32 field_0x3c;
-    u32 field_0x40;
-    u32 field_0x44;
-    u32 field_0x48;
-    u32 field_0x4c;
-    u8 pad_0x50[0x8];
-    u32 field_0x58;
+    f32 volume;  // +0x38
+    f32 field_0x3c;
+    f32 field_0x40;
+    f32 field_0x44;
+    f32 field_0x48;
+    f32 fade_time;  // +0x4c
+    u8 pad_0x50[0x4];
+    f32 priority;   // +0x54
+    f32 countdown;  // +0x58
     u8 pad_0x5c[0x10];
     u8 field_0x6c;
     u8 field_0x6d;
@@ -1402,13 +2019,13 @@ struct UnkSoundVoiceDesc {
 static_assert(__builtin_offsetof(UnkSoundVoiceDesc, field_0x6d) == 0x6d, "");
 
 struct UnkSoundStartedVoice {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
+    f32 field_0x0;
+    f32 field_0x4;
+    f32 field_0x8;
     u8 pad_0xc[0x30];
-    u32 field_0x3c;
-    u32 field_0x40;
-    u32 field_0x44;
+    f32 field_0x3c;
+    f32 field_0x40;
+    f32 field_0x44;
     u8 pad_0x48[0x40];
     base::global::CStrId name;  // +0x88
     u8 pad_0x90[0x8];
@@ -1416,16 +2033,16 @@ struct UnkSoundStartedVoice {
     u32 field_0x9c;
     u32 field_0xa0;
     u8 pad_0xa4[0xc];
-    u32 field_0xb0;
+    s32 voice_group;  // +0xb0
     u32 key;      // +0xb4
     s32 group;    // +0xb8
     s32 channel;  // +0xbc
     u8 pad_0xc0[0x4];
     u32 id;  // +0xc4
     u8 pad_0xc8[0x1c];
-    u32 field_0xe4[7];  // +0xe4
+    f32 field_0xe4[7];  // +0xe4
     u8 pad_0x100[0x10];
-    u32 field_0x110;
+    f32 countdown;  // +0x110
     u8 pad_0x114[0x8];
     u8 field_0x11c;
     u8 pad_0x11d[0x2];
@@ -1465,7 +2082,7 @@ UnkSoundStartedVoice* fn_71000fce40(UnkSoundSystemStarts* self, const UnkSoundVo
     payload[0] = id;
     fn_71000faac4(reinterpret_cast<UnkSoundSystemATK*>(self), 0, payload);
     self->flagged.PushBack(voice);
-    voice->field_0xb0 = desc->field_0x0;
+    voice->voice_group = desc->voice_group;
     voice->group = desc->group;
     voice->channel = desc->channel;
     voice->name = desc->name;
@@ -1473,19 +2090,285 @@ UnkSoundStartedVoice* fn_71000fce40(UnkSoundSystemStarts* self, const UnkSoundVo
     voice->field_0x98 = desc->field_0x28;
     voice->field_0x9c = desc->field_0x2c;
     voice->field_0xa0 = desc->field_0x30;
-    voice->field_0xe4[2] = desc->field_0x38;
-    voice->field_0xe4[3] = desc->field_0x38;
-    voice->field_0x0 = voice->field_0x4 = voice->field_0x8 = desc->field_0x38;
+    voice->field_0xe4[2] = desc->volume;
+    voice->field_0xe4[3] = desc->volume;
+    voice->field_0x0 = voice->field_0x4 = voice->field_0x8 = desc->volume;
     voice->field_0xe4[1] = desc->field_0x3c;
     voice->field_0xe4[0] = desc->field_0x40;
     voice->field_0xe4[5] = desc->field_0x48;
     voice->field_0xe4[4] = desc->field_0x44;
     voice->field_0x3c = voice->field_0x40 = voice->field_0x44 = desc->field_0x44;
-    voice->field_0xe4[6] = desc->field_0x4c;
+    voice->field_0xe4[6] = desc->fade_time;
     voice->key = desc->key;
     voice->field_0x11c = desc->field_0x6c;
-    voice->field_0x110 = desc->field_0x58;
+    voice->countdown = desc->countdown;
     self->groups[desc->group]++;
     self->channels[desc->channel]++;
     return voice;
+}
+
+// ---- starting a sound on a voice ----
+
+struct UnkSoundSystemVoices_b56;
+struct UnkVoiceStats_b56;
+struct UnkVoiceStat_b56 {
+    u64 field_0x0;
+    u64 released;
+};
+UnkVoiceStat_b56& fn_7100103da0(UnkVoiceStats_b56* self, u32 index);
+UnkSoundVoice2_b56* fn_71000fd89c(UnkSoundSystemVoices_b56* self);
+
+// The handle on a voice, its slot found out of line (HandleOf does the same inline).
+static inline SoundHandle SlotHandle(UnkSoundSystemVoices* self, UnkSoundVoice* voice) {
+    u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(self->pool),
+                                      reinterpret_cast<UnkSoundVoice2_b56*>(voice));
+    UnkVoiceStat_b56& stat = fn_7100103da0(reinterpret_cast<UnkVoiceStats_b56*>(&self->slots), index);
+    return {reinterpret_cast<SoundSlot*>(&stat), static_cast<s64>(stat.released)};
+}
+
+// The voice a handle is on, null once it is gone.
+static inline UnkSoundVoice* VoiceOf(const SoundHandle& handle) {
+    if (handle.ref && handle.serial != -1 && handle.ref->serial == handle.serial)
+        return reinterpret_cast<UnkSoundVoice*>(handle.ref->object);
+    return nullptr;
+}
+
+// The handle as base::snd::CSoundSystem's functions take it.
+static inline UnkPlayingHandle_ovb0074 Playing(const SoundHandle& handle) {
+    return {reinterpret_cast<UnkPlayingRef_ovb0074*>(handle.ref), static_cast<u64>(handle.serial)};
+}
+
+// The sanitised form of a sound's file path.
+static inline CFilePathStrId SoundPath(const CFilePathStrId& path) {
+    fn_7100132cd0();
+    return fn_71000f63b0(path);
+}
+
+struct UnkSoundDesc_ovb0074;
+
+// What a sound of the second list is started from (UnkSoundDesc_ovb0074 to its callers).
+struct UnkSoundStartDesc {
+    s32 group;
+    u8 pad_0x4[4];
+    CFilePathStrId path;  // 0x8
+    CStrId name;          // 0x10
+    u32 field_0x18;
+    u32 field_0x1c;
+    u32 field_0x20;
+    u32 variant;  // 0x24
+    u32 field_0x28;
+    f32 volume;  // 0x2c
+    f32 field_0x30;
+    f32 field_0x34;
+    f32 countdown;  // 0x38
+};
+static_assert(__builtin_offsetof(UnkSoundStartDesc, countdown) == 0x38, "UnkSoundStartDesc placeholder layout");
+
+// Starts a sound: its file must be loaded, and the voice already on its path is used again unless it is
+// going away (+0x121, +0x122), else a new one is taken. In a muted group the voice is only flagged.
+// The voice's handle, or the empty one.
+UnkPlayingHandle_ovb0074 fn_71000fd43c(void* member, UnkSoundDesc_ovb0074* description) {
+    if (g_unk_7108b6ab60)
+        return Playing(g_unk_7108b6c460);
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(member);
+    const UnkSoundStartDesc* desc = reinterpret_cast<const UnkSoundStartDesc*>(description);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    CFilePathStrId path = fn_71000f63b0(desc->path);
+    UnkSoundVoice* voice = nullptr;
+    if (self->files.Find(path.data->Key())) {
+        voice = VoiceOf(fn_71000fd778(static_cast<UnkSoundSystemATK*>(member), desc->path));
+        if (!voice || voice->field_0x122 || voice->field_0x121)
+            voice = reinterpret_cast<UnkSoundVoice*>(fn_71000fd89c(static_cast<UnkSoundSystemVoices_b56*>(member)));
+    }
+    if (!voice)
+        return Playing(g_unk_7108b6c460);
+    if (self->muted_groups & (1u << desc->group)) {
+        voice->field_0x119 = true;
+    } else {
+        voice->path = path;
+        voice->name = desc->name;
+        voice->field_0x120 = true;
+        voice->group = desc->group;
+        voice->field_0x11c = desc->field_0x18 > 1;
+        voice->field_0xd4 = desc->field_0x18;
+        voice->field_0xcc = desc->field_0x1c;
+        voice->field_0xd0 = desc->field_0x20;
+        voice->variant = desc->variant;
+        voice->field_0xdc = desc->field_0x28;
+        voice->field_0xec = desc->volume;
+        voice->volume[0] = voice->volume[1] = voice->volume[2] = desc->volume;
+        voice->field_0xfc = desc->field_0x30;
+        voice->field_0x100 = desc->field_0x34;
+        voice->countdown = desc->countdown;
+        fn_71001059f0(reinterpret_cast<UnkInterp_7100105d34*>(voice), desc->field_0x30);
+        voice->field_0x119 = false;
+        s32 group = desc->group;
+        if (self->paused_channels & (1u << group))
+            fn_7100105ef4(voice, g_unk_71016479f8[self->levels[group]], 0.0f, true);
+    }
+    return Playing(SlotHandle(self, voice));
+}
+
+// A track to start a sound with, and the list of them.
+struct UnkTrackDesc {
+    CFilePathStrId path;
+    u32 field_0x8;
+    u32 field_0xc;
+    u32 field_0x10;
+};
+struct UnkTrackList {
+    UnkTrackDesc* data;
+    u32 count;
+};
+
+// Command 0x13's payload: the voice's settings and the tracks, each by its file's key.
+struct UnkTrack {
+    u64 key;
+    u32 field_0x8;
+    u32 field_0xc;
+    u32 field_0x10;
+};
+struct UnkTracksPayload {
+    s32 id;
+    s32 group;
+    f32 field_0x8;
+    f32 volume;
+    u32 variant;
+    u32 track_count;
+    UnkTrack tracks[8];
+};
+
+// Starts a sound made of up to eight tracks, on the path's voice or a new one as fn_71000fd43c does,
+// and sends them to the sound thread. The voice's handle; the empty one when a file is not loaded.
+UnkPlayingHandle_ovb0074 fn_71000fdb1c(void* member, UnkSoundDesc_ovb0074* description, void* tracks) {
+    if (g_unk_7108b6ab60)
+        return Playing(g_unk_7108b6c460);
+    UnkSoundSystemATK* atk = static_cast<UnkSoundSystemATK*>(member);
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(member);
+    const UnkSoundStartDesc* desc = reinterpret_cast<const UnkSoundStartDesc*>(description);
+    const UnkTrackList* list = static_cast<const UnkTrackList*>(tracks);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    CFilePathStrId path = g_empty_file_path_id;
+    u32 count = list->count;
+    if (count == 0)
+        return Playing(g_unk_7108b6c460);
+    path = SoundPath(desc->path);
+    if (!self->files.Find(path.data->Key()))
+        return Playing(g_unk_7108b6c460);
+    UnkSoundVoice* voice = VoiceOf(fn_71000fd778(atk, desc->path));
+    if (!voice || voice->field_0x122)
+        voice = reinterpret_cast<UnkSoundVoice*>(fn_71000fd89c(static_cast<UnkSoundSystemVoices_b56*>(member)));
+    if (!voice)
+        return Playing(g_unk_7108b6c460);
+    if (self->muted_groups & (1 << desc->group)) {
+        voice->field_0x119 = true;
+        return Playing(SlotHandle(self, voice));
+    }
+    voice->path = path;
+    voice->field_0x120 = true;
+    voice->group = desc->group;
+    voice->field_0xec = desc->volume;
+    voice->volume[0] = voice->volume[1] = voice->volume[2] = desc->volume;
+    voice->field_0xfc = desc->field_0x30;
+    voice->field_0x100 = desc->field_0x34;
+    voice->countdown = desc->countdown;
+    voice->priority = 0.0f;
+    voice->field_0x118 = true;
+    UnkTracksPayload payload = {voice->id, desc->group, desc->field_0x30, desc->volume, desc->variant, count};
+    for (u32 i = 0; i < count; ++i) {
+        CFilePathStrId track_path = fn_71000f63b0(list->data[i].path);
+        u64 key = track_path.data->Key();
+        if (!self->files.Find(key))
+            return Playing(g_unk_7108b6c460);
+        payload.tracks[i].key = key;
+        payload.tracks[i].field_0x8 = list->data[i].field_0x8;
+        payload.tracks[i].field_0xc = list->data[i].field_0xc;
+        payload.tracks[i].field_0x10 = list->data[i].field_0x10;
+    }
+    fn_71000faac4(atk, 0x13, &payload);
+    voice->field_0x119 = false;
+    s32 group = desc->group;
+    if (self->paused_channels & (1 << group))
+        fn_7100105ef4(voice, g_unk_71016479f8[self->levels[group]], 0.0f, true);
+    return Playing(SlotHandle(self, voice));
+}
+
+struct UnkUnit100Table;
+struct UnkCounters_ovb0259;
+struct UnkInterp_7100105f1c;
+bool fn_7100104a94(UnkUnit100Table* self, const u32* key);
+bool fn_7100104940(UnkCounters_ovb0259* self, const u32* key);
+void fn_7100105f1c(UnkInterp_7100105f1c* self, s32 value, f32 time);
+
+// No group or channel.
+static const s32 kNone = 0x7fffffff;
+
+// The members of the sound system that limit how many voices play at once.
+struct UnkSoundSystemLimits {
+    u8 pad_0x0[0x278];
+    u8 key_uses[0x30];       // 0x278
+    s32 group_limits[8];     // 0x2a8
+    s32 channel_limits[11];  // 0x2c8
+    s32 groups[8];           // 0x2f4, the voices of each
+    s32 channels[11];        // 0x314
+};
+static_assert(__builtin_offsetof(UnkSoundSystemLimits, channels) == 0x314, "UnkSoundSystemLimits placeholder layout");
+
+// Starts a voice of the first list from its description (fn_71000fce40), when its group, channel and
+// key have room, it is not silent, no voice of its name has a lower priority value and its file is
+// loaded; then sets its path, its fade and the level of its group. The voice's handle, or the empty one.
+SoundHandle fn_71000fc98c(void* member, const UnkSoundVoiceDesc* desc) {
+    if (g_unk_7108b6ab60)
+        return g_unk_7108b6c460;
+    UnkSoundSystemVoices* self = static_cast<UnkSoundSystemVoices*>(member);
+    UnkSoundSystemLimits* limits = static_cast<UnkSoundSystemLimits*>(member);
+    fn_7100132cd0();
+    UnkMutexLock lock(&self->mutex);
+    if (desc->group == kNone || limits->groups[desc->group] >= limits->group_limits[desc->group])
+        return g_unk_7108b6c460;
+    if (desc->channel == kNone || limits->channels[desc->channel] >= limits->channel_limits[desc->channel])
+        return g_unk_7108b6c460;
+    if (desc->volume <= 0.0f)
+        return g_unk_7108b6c460;
+    const u32* key = &desc->key;
+    if (!fn_7100104a94(reinterpret_cast<UnkUnit100Table*>(limits->key_uses), key))
+        return g_unk_7108b6c460;
+    if (desc->priority > 0.0f) {
+        UnkSoundVoice* playing = VoiceOf(fn_71000fcd10(static_cast<UnkSoundSystemATK*>(member), desc->name, true));
+        if (playing && playing->priority < desc->priority)
+            return g_unk_7108b6c460;
+    }
+    CFilePathStrId path = fn_71000f63b0(desc->path);
+    if (!self->files.Find(path.data->Key()))
+        return g_unk_7108b6c460;
+    s32 group = desc->voice_group;
+    if (group == kNone)
+        group = desc->group;
+    UnkSoundVoice* voice =
+        reinterpret_cast<UnkSoundVoice*>(fn_71000fce40(static_cast<UnkSoundSystemStarts*>(member), desc));
+    voice->path = path;
+    fn_7100104940(reinterpret_cast<UnkCounters_ovb0259*>(limits->key_uses), key);
+    if (!voice)
+        return g_unk_7108b6c460;
+    if (desc->volume > 0.0f) {
+        fn_71001059f0(reinterpret_cast<UnkInterp_7100105d34*>(voice), desc->fade_time);
+        voice->field_0x119 = false;
+    }
+    bool paused = self->paused_channels & (1 << group);
+    s64 index = group;
+    if (paused)
+        fn_7100105ef4(voice, g_unk_71016479f8[self->levels[index]], 0.0f, true);
+    bool faded = false;
+    if (self->fading_channels & (1 << group)) {
+        s32 level = self->fades[index].to;
+        if (level != fn_710010aaa0(0) && (desc->fade_level == 0 || level > fn_710010aaa0(desc->fade_level))) {
+            fn_7100105f1c(reinterpret_cast<UnkInterp_7100105f1c*>(voice), level, 0.0f);
+            faded = true;
+        }
+    }
+    if (!faded && desc->fade_level != 0)
+        fn_7100105f94(reinterpret_cast<UnkInterp_7100105f94*>(voice), desc->fade_level, 0.0f);
+    return SlotHandle(self, voice);
 }
