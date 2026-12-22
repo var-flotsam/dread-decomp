@@ -95,6 +95,8 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
 }
 
 void fn_71008e3a28(UnkPowerBombBlockLifeDie_l8e3a28* self, u32 kind, UnkHitInfo_A5_b63* info) {
+    base::reflection::UnkReflTypeIdArg mode;
+    base::reflection::UnkReflTypeIdArg animMask;
     if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, g_unk_7172732638.data->Key());
 
@@ -145,11 +147,9 @@ void fn_71008e3a28(UnkPowerBombBlockLifeDie_l8e3a28* self, u32 kind, UnkHitInfo_
         const u64 hash = 0xc567047b7a4bf0cf;
         if (animation &&
             fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(hash), nullptr)) {
-            base::reflection::UnkReflTypeIdArg mode;
             mode.id = 1;
-            base::reflection::UnkReflTypeIdArg mask;
-            mask.id = base::global::timeline::AllLayers().bits;
-            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
+            animMask.id = base::global::timeline::AllLayers().bits;
+            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &animMask);
             played = true;
         } else if (timeline && fn_7100a2c13c(timeline, &g_unk_710164b1a0)) {
             played = true;

@@ -175,7 +175,8 @@ void fn_71009d83b8(UnkRotationalPlatform_l9d83b8* self) {
     }
     if (LinkedObject(&self->linked)) {
         auto* linked = reinterpret_cast<UnkRotationalPlatformLinked_l9d83b8*>(
-            base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(LinkedObject(&self->linked)));
+            base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(
+                static_cast<UnkRotationalPlatformTarget_l9d83b8*>(self->linked.ptr)->object));
         if (linked) {
             UnkLinkList** slot = &self->registration;
             if (*slot) {
