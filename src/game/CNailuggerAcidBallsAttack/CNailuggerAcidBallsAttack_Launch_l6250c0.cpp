@@ -93,7 +93,7 @@ static_assert(__builtin_offsetof(UnkBallMovement_l6250c0, field_0x570) == 0x570,
 static_assert(__builtin_offsetof(UnkBallMovement_l6250c0, index) == 0x5fc, "layout");
 
 // Turns the matrix about z by `degrees`.
-inline void RotateZ(Matrix44* m, f32 degrees) {
+inline void RotateZ_l6250c0(Matrix44* m, f32 degrees) {
     base::math::CopyMatrix(m, fn_71000127c8(fn_7100078e54(0.0f, 0.0f, degrees * 3.141592653589793 / 180.0), *m));
 }
 
@@ -126,7 +126,7 @@ void fn_71006250c0(UnkNailAttack_ovb0134* attack, UnkNailPatternEntry_ovb0134* e
 
     Matrix44 m;
     fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->model), &point_key, &m, 0);
-    RotateZ(&m, angle);
+    RotateZ_l6250c0(&m, angle);
     Vector3 direction(m.m[0], m.m[4], m.m[8]);
     CVector3D position;
     position.x = 0.0f;

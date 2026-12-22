@@ -81,7 +81,7 @@ static_assert(__builtin_offsetof(UnkProjectileMovement_l6c32a0, field_0x570) == 
 
 // Whether `obj` is of the class `Get` returns (the object's class is read first).
 template <const base::reflection::CClass* (*Get)()>
-inline bool IsA(ReflectedObject* obj) {
+inline bool IsA_l6c32a0(ReflectedObject* obj) {
     const base::reflection::CClass* cls = obj->refl_GetDynamicClass();
     return fn_710009d50c(cls, Get());
 }
@@ -90,9 +90,9 @@ inline bool IsA(ReflectedObject* obj) {
 static inline const CStrId& ProjectileId(UnkSpitAttack_l6c32a0* self) {
     if (UnkActor* actor = self->actor) {
         UnkComponent_l6c32a0* ai = static_cast<UnkComponent_l6c32a0*>(actor->field_0x240);
-        if (ai && IsA<fn_71006c577c>(ai)) {
+        if (ai && IsA_l6c32a0<fn_71006c577c>(ai)) {
             ReflectedObject* charclass = ai->charclass;
-            if (charclass && IsA<fn_71006c4de4>(charclass))
+            if (charclass && IsA_l6c32a0<fn_71006c4de4>(charclass))
                 return reinterpret_cast<UnkSluggerAIClass_l6c32a0*>(charclass)->ProjectileId();
         }
     }
@@ -120,15 +120,15 @@ bool fn_71006c32a0(UnkSpitAttack_l6c32a0* self, const base::math::Vector3& posit
             spawned =
                 fn_710119438c(factory, path, &id, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr);
         }
-        if (spawned && IsA<fn_7100d70c20>(reinterpret_cast<ReflectedObject*>(spawned))) {
+        if (spawned && IsA_l6c32a0<fn_7100d70c20>(reinterpret_cast<ReflectedObject*>(spawned))) {
             object = spawned;
             entity = reinterpret_cast<UnkSpitEntity_l6c32a0*>(spawned);
             is_entity = true;
             ReflectedObject* component = entity->movement;
-            if (component && IsA<fn_7100ac2434>(component)) {
+            if (component && IsA_l6c32a0<fn_7100ac2434>(component)) {
                 movement = reinterpret_cast<UnkProjectileMovement_l6c32a0*>(component);
                 ReflectedObject* charclass = static_cast<UnkComponent_l6c32a0*>(component)->charclass;
-                if (charclass && IsA<fn_7100ac0730>(charclass))
+                if (charclass && IsA_l6c32a0<fn_7100ac0730>(charclass))
                     movement_class = reinterpret_cast<UnkProjectileMovementClass_l6c32a0*>(charclass);
             }
         }

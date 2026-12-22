@@ -42,7 +42,7 @@ struct UnkSetEndAnimAction_l371808 {
     }
 };
 
-inline bool IsSet(const CStrId* id) {
+inline bool IsSet_l371808(const CStrId* id) {
     return id->data != &g_string_pool->empty;
 }
 
@@ -55,7 +55,7 @@ s32 fn_7100371808(UnkSetEndAnimAction_l371808* self) {
         const CStrId* target = anim;
         if (!self->GetTargetAnim(&target, &valid))
             return 2;
-        if (valid && target && IsSet(target)) {
+        if (valid && target && IsSet_l371808(target)) {
             u64 hash = target->data->Key();
             u32 mode = self->bForce;  // only the id word of the argument
             const void* desc = self->bSyncWithCurrent ? static_cast<const void*>(&g_anim_time_ref_from_player_fraction)
@@ -71,7 +71,7 @@ s32 fn_7100371808(UnkSetEndAnimAction_l371808* self) {
         return 6;
     if (!self->bWaitAnimEnd)
         return 5;
-    if (!IsSet(anim))
+    if (!IsSet_l371808(anim))
         return 6;
     if (self->owner) {
         UnkAnimationComponent* animation = self->owner->animation;

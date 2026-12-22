@@ -189,8 +189,8 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
-struct UnkMinimapRec_b0223;
-UnkMinimapRec_b0223* fn_7100e44f58(void* self, const u64* key);
+struct UnkRecord60_7100e5493c;
+UnkRecord60_7100e5493c* fn_7100e44f58(void* self, const u64* key);
 
 struct UnkPlaceOwner_b0223 {
     u8 unk_0x0[0x30];
