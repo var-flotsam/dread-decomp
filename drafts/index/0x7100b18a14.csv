@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b18a14,488,drafts/game/GUI/IDisplayObjectTrack/IDisplayObjectTrack_WriteBool_lb18a14.cpp,control flow,9.8,102,anyu1222c,key search loop block layout: original keeps the peeled find_if-style loop inline before the stream call; UnkI

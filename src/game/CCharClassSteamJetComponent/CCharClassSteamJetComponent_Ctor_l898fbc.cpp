@@ -8,12 +8,12 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CActivatableByProjectileComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CCharClassShootActivatorComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
-void fn_7100893a1c(char* self);
 void fn_710089b03c(void* self, void* arg);
 void fn_710089b040(void* self, void* arg);
 

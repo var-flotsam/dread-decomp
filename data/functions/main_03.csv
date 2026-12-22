@@ -1,5 +1,5 @@
 address,size,name,name_source,subsystem,status
-0x71003000cc,692,fn_71003000cc,unknown,unknown,U
+0x71003000cc,692,fn_71003000cc,unknown,unknown,m
 0x7100300380,304,fn_7100300380,unknown,unknown,O
 0x71003004b0,304,fn_71003004b0,unknown,unknown,O
 0x71003005e0,304,fn_71003005e0,unknown,unknown,O

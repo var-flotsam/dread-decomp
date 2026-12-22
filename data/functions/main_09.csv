@@ -2243,7 +2243,7 @@ address,size,name,name_source,subsystem,status
 0x7100978290,212,fn_7100978290,unknown,game/characters?,O
 0x7100978364,212,fn_7100978364,unknown,game/characters?,O
 0x7100978438,124,fn_7100978438,unknown,game/characters?,O
-0x71009784b4,500,fn_71009784b4,unknown,game/characters?,U
+0x71009784b4,500,fn_71009784b4,unknown,game/characters?,O
 0x71009786a8,148,CCharacterMovement_Reset,inferred,game/characters?,O
 0x710097873c,4,fn_710097873c,unknown,game/characters?,O
 0x7100978740,436,fn_7100978740,unknown,game/characters?,M
@@ -2687,7 +2687,7 @@ address,size,name,name_source,subsystem,status
 0x710098f2ec,20,fn_710098f2ec,unknown,game/player?,O
 0x710098f300,644,fn_710098f300,unknown,game/player?,O
 0x710098f584,184,fn_710098f584,unknown,game/player?,O
-0x710098f63c,612,fn_710098f63c,unknown,game/player?,U
+0x710098f63c,612,fn_710098f63c,unknown,game/player?,O
 0x710098f8a0,260,fn_710098f8a0,unknown,game/player?,O
 0x710098f9a4,108,fn_710098f9a4,unknown,game/player?,O
 0x710098fa10,44,fn_710098fa10,unknown,game/player?,O
@@ -2783,7 +2783,7 @@ address,size,name,name_source,subsystem,status
 0x7100994a30,300,fn_7100994a30,unknown,game/player?,O
 0x7100994b5c,172,fn_7100994b5c,unknown,game/player?,O
 0x7100994c08,432,fn_7100994c08,unknown,game/player?,O
-0x7100994db8,692,fn_7100994db8,unknown,game/player?,U
+0x7100994db8,692,fn_7100994db8,unknown,game/player?,O
 0x710099506c,1152,fn_710099506c,unknown,game/player?,U
 0x71009954ec,420,fn_71009954ec,unknown,game/player?,O
 0x7100995690,1432,fn_7100995690,unknown,game/player?,U
@@ -4341,7 +4341,7 @@ address,size,name,name_source,subsystem,status
 0x71009ebdbc,64,fn_71009ebdbc,unknown,game/player?,O
 0x71009ebdfc,8,fn_71009ebdfc,unknown,game/player?,O
 0x71009ebe04,100,fn_71009ebe04,unknown,game/player?,O
-0x71009ebe68,112,fn_71009ebe68,unknown,game/player?,U
+0x71009ebe68,112,fn_71009ebe68,unknown,game/player?,O
 0x71009ebed8,68,fn_71009ebed8,unknown,game/player?,O
 0x71009ebf1c,64,fn_71009ebf1c,unknown,game/player?,O
 0x71009ebf5c,32,fn_71009ebf5c,unknown,game/player?,O

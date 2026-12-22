@@ -7,3 +7,4 @@
 
 struct UnkActor;
 char* fn_71004dad10(UnkActor*);
+void fn_71004db440(void* component, UnkActor* owner);

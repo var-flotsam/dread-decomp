@@ -13,3 +13,4 @@ extern const UnkResType g_unk_716e453ef8;
 extern UnkPlayer* g_unk_716e554378;  // The movie texture owner.
 // The other registered render resource types (models, textures and the sonar's are in base/UnkResKey.h).
 extern const UnkResType g_unk_716e454178, g_unk_716e4542f8, g_unk_716e4541f8;
+extern char g_unk_716e554388[] __attribute__((visibility("hidden")));

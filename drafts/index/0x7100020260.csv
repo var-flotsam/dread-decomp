@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100020260,192,drafts/game/UnkTU27/UnkTU27_Remove_l020260.cpp,control flow,39.2,28,lean-nt400-b,original does iterator find then a second index find with u32 index compare; our inlining of the second search
+0x7100020260,192,drafts/game/UnkTU27/UnkTU27_Remove_l020260.cpp,control flow,45.3,24,anyu1222d,the second index search is not inlined as in the original

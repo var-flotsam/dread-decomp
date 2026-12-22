@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100819b6c,512,drafts/game/CGrappleBeamComponent/CGrappleBeamComponent_Advance_l819b6c.cpp,calls,43.0,69,nodraft1220,call count 10 vs 9 (likely a callee return/signature or tail call); float load order and branch targets
+0x7100819b6c,512,drafts/game/CGrappleBeamComponent/CGrappleBeamComponent_Advance_l819b6c.cpp,calls,47.7,63,anyu1222d,KIND calls 9 vs 10; 496 vs 512 bytes; from/to vector load and fmul order

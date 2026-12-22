@@ -1,6 +1,7 @@
 // A method of the unit of base::file::nx::CDeviceNX (the lookup fn_710002e0f8 calls): builds the
 // table's full path for `path` (fn_710002df80) and tries to open it as a directory: 0 when it opens
 // (it is closed again), 1 when the path is not found (result 0x202), 4 for any other failure.
+#include "base/file/nx/CDeviceNX.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "types.h"
@@ -13,8 +14,6 @@ struct DirectoryHandle {
 s32 OpenDirectory(DirectoryHandle* out, const char* path, s32 mode);
 void CloseDirectory(DirectoryHandle handle);
 }  // namespace nn::fs
-
-base::global::CRntString fn_710002df80(void* table, base::global::CRntString path);
 
 u32 fn_710002e168(void* table, base::global::CRntString* path) {
     base::global::CRntString full = fn_710002df80(table, *path);

@@ -2295,7 +2295,7 @@ address,size,name,name_source,subsystem,status
 0x7101060368,36,fn_7101060368,unknown,unknown,O
 0x710106038c,52,fn_710106038c,unknown,unknown,O
 0x71010603c0,52,fn_71010603c0,unknown,unknown,O
-0x71010603f4,136,fn_71010603f4,unknown,unknown,U
+0x71010603f4,136,fn_71010603f4,unknown,unknown,O
 0x710106047c,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEditorPathSegment>>::Hash,reflection,engine/reflection,O
 0x7101060484,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEditorPathSegment>>::TypeOf,reflection,engine/reflection,O
 0x7101060490,64,base::reflection::CollectionTypeMapper<base::global::CRntVector<CEditorPathSegment>>::Construct,reflection,engine/reflection,O
@@ -2759,7 +2759,7 @@ address,size,name,name_source,subsystem,status
 0x71010785b0,36,lua_bind::LoadGameFromCheckpoint,string,script/bindings,O
 0x71010785e0,144,lua_bind::LoadGameFromAssets,string,script/bindings,O
 0x7101078670,128,lua_bind::LoadGameFromAssetsWithoutLoad,string,script/bindings,O
-0x71010786f0,520,lua_bind::LoadGameFromPlaythrough,string,script/bindings,U
+0x71010786f0,520,lua_bind::LoadGameFromPlaythrough,string,script/bindings,O
 0x7101078900,76,lua_bind::LoadGameEnding,string,script/bindings,O
 0x7101078950,308,lua_bind::SaveGame,string,script/bindings,O
 0x7101078a90,144,lua_bind::SaveGameToSnapshot,string,script/bindings,O
