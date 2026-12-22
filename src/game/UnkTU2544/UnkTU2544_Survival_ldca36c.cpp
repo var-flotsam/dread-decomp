@@ -1,5 +1,6 @@
 // CBossRushSurvivalConfiguration's unit (no reliable name): records the finished level's score and ends the
 // run, or asks the run's state machine for the next level. Names and layouts are placeholders.
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2544.h"
 #include "types.h"
 
@@ -13,8 +14,6 @@ struct UnkSmState_ldca36c {
     u32 id;
 };
 
-typedef UnkSmState_ldca36c* __attribute__((aligned(4))) UnkSmStatePtr_ldca36c;
-
 struct UnkSmMachine_ldca36c {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -26,30 +25,17 @@ struct UnkSmMachine_ldca36c {
     u64 field_0x8;
     UnkSmState_ldca36c* current;
     UnkSmState_ldca36c* previous;
-    u32 count;
-    UnkSmStatePtr_ldca36c states[16];
+    base::UnkCountedArray<UnkSmState_ldca36c*, 16> states;
     u32 pending;
     bool busy;
 };
 
-// CLEANUP(steering): empty barrier: the byte-count loop of the state search
-static inline bool FindState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
-                                     UnkSmState_ldca36c*& out) {
-    u64 n = (u64)self->count * sizeof(UnkSmStatePtr_ldca36c);
-    // Keeps the byte count as the loop's counter, as the original counts it down.
-    asm("" : "+r"(n));
-    for (UnkSmStatePtr_ldca36c* p = self->states; n != 0; ++p, n -= sizeof(UnkSmStatePtr_ldca36c)) {
-        if ((*p)->id == id) {
-            out = *p;
-            return out != nullptr;
-        }
-    }
-    out = nullptr;
-    return false;
+static inline bool FindState_ldca36c(UnkSmMachine_ldca36c* self, u32 id, UnkSmState_ldca36c*& out) {
+    out = base::FindState(self->states, id);
+    return out != nullptr;
 }
 
 // Switches to state `id` and clears the pending id.
-// CLEANUP(steering): empty barrier: the byte-count loop of the state search
 template <u32 None>
 static inline void SwitchState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
                                        UnkSmState_ldca36c* current) {
@@ -85,7 +71,6 @@ static inline void SwitchState_ldca36c(UnkSmMachine_ldca36c* self, u32 id,
     self->pending = None;
 }
 
-// CLEANUP(steering): empty barrier: the byte-count loop of the state search
 template <u32 Last, u32 None>
 static inline void RequestState_ldca36c(UnkSmMachine_ldca36c* self, u32 id) {
     // Stored through a plain u32 pointer: the original rereads a state id the caller tested after this.
@@ -138,7 +123,6 @@ struct UnkSurvivalConfiguration_b46a3;
 struct UnkSurvivalObject_b46a3;
 
 // NON_MATCHING(minor): instruction order only: two instructions are swapped
-// CLEANUP(steering): empty barrier: the byte-count loop of the state search
 void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* configuration, UnkSurvivalObject_b46a3*) {
     UnkSurvivalRun_ldca36c* self = reinterpret_cast<UnkSurvivalRun_ldca36c*>(configuration);
     f32 f = (f32)self->field_0xa38;
