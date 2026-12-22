@@ -2719,10 +2719,10 @@ address,size,name,name_source,subsystem,status
 0x7100d5925c,840,fn_7100d5925c,unknown,unknown,O
 0x7100d595a4,528,fn_7100d595a4,unknown,unknown,O
 0x7100d597b4,480,fn_7100d597b4,unknown,unknown,O
-0x7100d59994,1092,fn_7100d59994,unknown,unknown,U
+0x7100d59994,1092,fn_7100d59994,unknown,unknown,O
 0x7100d59dd8,1324,fn_7100d59dd8,unknown,game/components?,O
 0x7100d5a304,1580,fn_7100d5a304,unknown,game/components?,U
-0x7100d5a930,96,fn_7100d5a930,unknown,game/components?,U
+0x7100d5a930,96,fn_7100d5a930,unknown,game/components?,O
 0x7100d5a990,84,fn_7100d5a990,unknown,unknown,M
 0x7100d5a9e4,536,fn_7100d5a9e4,unknown,unknown,U
 0x7100d5abfc,84,fn_7100d5abfc,unknown,game/components?,m
@@ -3471,7 +3471,7 @@ address,size,name,name_source,subsystem,status
 0x7100d77b88,220,fn_7100d77b88,unknown,unknown,O
 0x7100d77c64,468,"base::reflection::refl_InitType<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<CGameLink<CEntity>>>>",reflection,engine/reflection,O
 0x7100d77e38,284,fn_7100d77e38,unknown,unknown,U
-0x7100d77f54,436,fn_7100d77f54,unknown,unknown,U
+0x7100d77f54,436,fn_7100d77f54,unknown,unknown,O
 0x7100d78108,260,fn_7100d78108,unknown,game/components?,O
 0x7100d7820c,32,fn_7100d7820c,unknown,game/components?,O
 0x7100d7822c,332,fn_7100d7822c,unknown,unknown,O
@@ -4905,7 +4905,7 @@ address,size,name,name_source,subsystem,status
 0x7100dadb30,700,fn_7100dadb30,unknown,unknown,O
 0x7100daddec,308,fn_7100daddec,unknown,unknown,O
 0x7100dadf20,224,fn_7100dadf20,unknown,unknown,O
-0x7100dae000,1756,fn_7100dae000,unknown,unknown,U
+0x7100dae000,1756,fn_7100dae000,unknown,unknown,O
 0x7100dae6dc,356,fn_7100dae6dc,unknown,unknown,U
 0x7100dae840,100,fn_7100dae840,unknown,game/components?,O
 0x7100dae8a4,684,fn_7100dae8a4,unknown,unknown,O

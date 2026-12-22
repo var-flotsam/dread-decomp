@@ -9,6 +9,8 @@
 #include "types.h"
 #include "base/global/CRntVector.h"
 
+struct UnkSetFlagDef_b0200;
+struct UnkNamedId_b0200;
 struct UnkNamedDef_b0199;
 struct UnkKeyed118Array_b49;
 struct UnkMinimapSetter_b0200;
@@ -68,3 +70,5 @@ extern base::reflection::CType g_unk_71727cb000;
 void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
 extern UnkNamedDef_b0199 g_unk_71727c9c78;
 void fn_7100e910fc(UnkMapData* map, const void* name);
+extern UnkSetFlagDef_b0200 g_unk_71727c9968;
+extern UnkNamedId_b0200 g_unk_71727ca210;

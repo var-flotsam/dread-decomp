@@ -11,9 +11,6 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-extern char g_unk_7101a232a0[];  // CAbilityShinespark's vtable
-extern char g_unk_7101a23550[];  // its state machine's vtable
-
 struct UnkCameraCtrl_ovb0049;
 
 static inline void Release(UnkRefObject* object) {

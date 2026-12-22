@@ -23,6 +23,7 @@ void fn_710024fb24(void*);
 void fn_710024fc08();
 void fn_710024facc(UnkSmBase_b60*);
 void fn_710024f6d4(UnkBaseComponent* self);
+void fn_710024fb28(UnkBaseComponent* self);  // The actor component's base step.
 void fn_710024fc0c(UnkPickableItem_A4_b76* self, base::global::CRntFile* file);
 void fn_710024fad0(UnkSelf_cu41* self);
 base::reflection::ReflectedObject* fn_710024e2e8(UnkGameManagerIdList* list, void* key);

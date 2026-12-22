@@ -1045,7 +1045,7 @@ address,size,name,name_source,subsystem,status
 0x7100a2b104,4,fn_7100a2b104,unknown,game/components?,O
 0x7100a2b108,4,fn_7100a2b108,unknown,game/components?,O
 0x7100a2b10c,4,fn_7100a2b10c,unknown,game/components?,O
-0x7100a2b110,684,fn_7100a2b110,unknown,game/components?,U
+0x7100a2b110,684,fn_7100a2b110,unknown,game/components?,O
 0x7100a2b3bc,424,fn_7100a2b3bc,unknown,game/components?,U
 0x7100a2b564,596,fn_7100a2b564,unknown,game/components?,O
 0x7100a2b7b8,496,fn_7100a2b7b8,unknown,game/components?,m
@@ -2761,7 +2761,7 @@ address,size,name,name_source,subsystem,status
 0x7100a6dec4,344,fn_7100a6dec4,unknown,game/components?,U
 0x7100a6e01c,64,fn_7100a6e01c,unknown,game/ai?,O
 0x7100a6e05c,760,fn_7100a6e05c,unknown,game/components?,U
-0x7100a6e354,1076,fn_7100a6e354,unknown,unknown,U
+0x7100a6e354,1076,fn_7100a6e354,unknown,unknown,O
 0x7100a6e788,88,CAccessPointComponent_GetUsePrepareRightAction,inferred,game/components?,O
 0x7100a6e7e0,88,CAccessPointComponent_GetUsePrepareLeftAction,inferred,game/components?,O
 0x7100a6e838,28,CAccessPointComponent_GetUseInitAction,inferred,unknown,O

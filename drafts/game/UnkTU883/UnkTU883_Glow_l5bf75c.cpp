@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CFXComponent.h"
+#include "game/CMaterialFXComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2553.h"
@@ -22,8 +23,6 @@ void fn_71005c11fc(UnkHydrogigaAIReset_b63a3* self, UnkHydrogigaEntry_b63a3* ent
 
 struct UnkTable_926874;
 struct UnkKey;
-void fn_7100926874(UnkTable_926874* self, const UnkKey& key, u32 id, const base::math::CVector4D& a, const base::math::CVector4D& b,
-                   u32 kind, u32 value, f32 weight);
 
 // The key fn_7100926874 takes: a part's name.
 struct UnkMaterialKey_l5bf75c {

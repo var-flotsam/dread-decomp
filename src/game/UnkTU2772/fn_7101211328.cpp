@@ -1,9 +1,9 @@
 // nn::atk unit: checks the main object and every object in its list with fn_71012068bc; true when all pass.
 // Names and layouts are placeholders.
+#include "game/UnkTU2772.h"
 #include "types.h"
 
 struct UnkAtkChecked;
-u32 fn_71012068bc(UnkAtkChecked* obj);
 
 struct UnkAtkCheckNode {
     UnkAtkCheckNode* prev;

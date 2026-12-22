@@ -4,6 +4,7 @@
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
+#include "game/CMaterialFXComponent.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU253.h"
 #include "types.h"
@@ -19,8 +20,6 @@ struct UnkKey {
 };
 
 struct UnkTable_926874;
-void fn_7100926874(UnkTable_926874* self, const UnkKey& key, u32 id, const CVector4D& a, const CVector4D& b, u32 kind,
-                   u32 value, f32 weight);
 
 struct UnkMaterialList_lcd5904 {
     u8 pad_0x0[0x2c];

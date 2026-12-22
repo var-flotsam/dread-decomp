@@ -77,7 +77,6 @@ struct UnkMusicRequest_fd95c4 {
 };
 static_assert(sizeof(UnkMusicRequest_fd95c4) == 0x60, "UnkMusicRequest_fd95c4 layout");
 
-void fn_7100fd5d7c(UnkMusicSlots_b0019* self, u32 index, const u64* id);
 void fn_7100fd54c4(UnkMusicSlots_b0019* self, u32 index, const UnkMusicRequest_fd95c4* request, const u32* flags);
 
 // Assigns a file path id (CStrId's assignment, on the file-path pool).

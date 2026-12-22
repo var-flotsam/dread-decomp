@@ -10,7 +10,6 @@
 #include "game/CBlackboard.h"
 #include "game/UnkUserId_b0235.h"
 
-u64 fn_7100fc3510();
 using base::global::CRntFile;
 using base::global::CRntString;
 using base::reflection::ReflectedObject;

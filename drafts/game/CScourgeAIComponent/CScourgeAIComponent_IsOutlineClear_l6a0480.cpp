@@ -30,18 +30,23 @@ struct UnkPolyShape_l6a0480 {
     ~UnkPolyShape_l6a0480() { fn_7100d62bd8(data); }
 };
 
-inline UnkTree* CollisionTree_l6a0480() {
+static inline UnkTree* CollisionTree() {
+    UnkTree* tree = nullptr;
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
-    if (sub == nullptr)
-        return nullptr;
-    return static_cast<UnkTree*>(sub->field_0x820);
+    if (sub != nullptr)
+        tree = static_cast<UnkTree*>(sub->field_0x820);
+    return tree;
 }
 
+// CLEANUP(steering): barrier: keeps the tree's null test on the path without a collision system
 bool fn_71006a0480(UnkScourgeAI_l6a0480* self, UnkTileOutline* outline) {
     UnkPolyShape_l6a0480 shape;
     fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(shape.data), outline);
+    UnkTree* tree = CollisionTree();
     bool clear = false;
-    if (UnkTree* tree = CollisionTree_l6a0480()) {
+    // Barrier: keeps the null test of the tree after the two paths join, with the flag already set.
+    asm("" : "+r"(tree), "+r"(clear));
+    if (tree) {
         if (UnkScourgeCollider_l6a0480* collider = self->owner->collider) {
             bool hit = QueryCollisionTreeForTransformedShapeOverlaps(tree, collider->mask, reinterpret_cast<UnkShape*>(shape.data),
                                                                      reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), nullptr, 0);

@@ -17,7 +17,6 @@ void CCameraComponent_CreateSceneObjectAndControllers(UnkOwner_71010e2278* self,
                    f32 x, f32 y, f32 z);
 
 struct UnkCamComp7_ovb5;
-void fn_71010e51e4(UnkCamComp7_ovb5* self);
 
 struct UnkCamera_l0e4ab8 {
     virtual void vf_0x0();

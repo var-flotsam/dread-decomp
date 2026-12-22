@@ -46,3 +46,9 @@ struct UnkRef {
         return *this;
     }
 };
+
+struct UnkPlayer;
+struct UnkStrPair_0x10;
+
+// Creates the media object for a path, shows it and returns the reference.
+UnkRef fn_710021cc9c(UnkPlayer* self, const UnkStrPair_0x10* path, u32 a, bool b);

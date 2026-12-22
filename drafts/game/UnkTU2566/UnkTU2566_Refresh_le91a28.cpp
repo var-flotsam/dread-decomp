@@ -31,7 +31,6 @@ struct UnkSetFlagDef_b0200 : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };
-extern UnkSetFlagDef_b0200 g_unk_71727c9968;
 
 // "ShowRemainingEmmis".
 

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100679410,1192,drafts/game/CSabotoruAIComponent/CSabotoruAIComponent_Reset_l679410.cpp,control flow,1.0,289,lean-w5-20261205,control flow: 6 jumps vs 5; frame 0xd0 vs 0xb0 (locals overlap); entry compare order (original cmp state first
+0x7100679410,1192,drafts/game/CSabotoruAIComponent/CSabotoruAIComponent_Reset_l679410.cpp,control flow,20.5,235,anyu1222i,opcodes 93.9% in order; entry test order (value bit tested before state; try header param bool); loop's manage

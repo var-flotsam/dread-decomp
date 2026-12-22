@@ -9,6 +9,7 @@
 #include "game/UnkHyperBeamEffectHandle.h"
 #include "types.h"
 
+struct UnkRumbleRecords;
 struct UnkHyperBeamEffectDesc;
 struct UnkRumbleDesc_l9dae9c;
 struct UnkSoundDef;
@@ -17,5 +18,6 @@ struct UnkRumbleParams;
 // Starts a rumble and returns its handle (two words, in registers). Every caller passes a third flag that the
 // function does not read.
 UnkHandle fn_71009dacbc(CRumbleComponent* self, const UnkRumbleParams* params, bool a, bool b, bool unused);
-UnkHyperBeamEffectHandle fn_71009da8f4(CRumbleComponent* self, const UnkHyperBeamEffectDesc* desc, const base::global::CStrId* name, u32 a, u32 b, u32 c);
+UnkHyperBeamEffectHandle fn_71009da8f4(CRumbleComponent* self, const UnkHyperBeamEffectDesc* desc, const base::global::CStrId* name, bool a, bool b, u32 c);
 void fn_71009dae9c(void* self, UnkSoundDef* def, f32* scales, u32 index, UnkRumbleDesc_l9dae9c* out);
+void fn_71009dbdb8(UnkRumbleRecords* self, u32 count);
