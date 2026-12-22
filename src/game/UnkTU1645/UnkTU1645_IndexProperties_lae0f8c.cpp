@@ -18,8 +18,9 @@ struct UnkKeyedSlot_b0261;
 using UnkKeyedMap_b0261 = CRntSmallDictionary<UnkReleasedId_b0261, UnkKeyedSlot_b0261>;
 void fn_7100ae2ef4(UnkKeyedMap_b0261* self, u32 capacity);
 
-// The group tables' Reserve (generated in src/clones/).
+// The group tables' Reserve (generated in src/clones/, so not instantiated here).
 struct UnkClone_fn_7100ae3098;
+extern template void base::UnkCloneKeyedArray<UnkClone_fn_7100ae3098>::Reserve(u32);
 
 // A property on the global list (game/UnkTUSymbols.h's UnkPropertyHead) with the slots used here.
 struct UnkIndexedProperty_lae0f8c {
