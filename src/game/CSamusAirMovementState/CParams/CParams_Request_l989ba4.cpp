@@ -2,6 +2,7 @@
 // with the update context's three words at +0xc4/+0xd4/+0xe4 and, when that holds, passes the request on
 // (fn_710098ae04). Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
+#include "game/CSamusAirMovementState/CParams.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkAnimationComponent.h"

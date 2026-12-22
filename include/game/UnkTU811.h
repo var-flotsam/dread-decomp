@@ -42,6 +42,8 @@ struct UnkVec3;
 // A constant position the E.M.M.I. AI resets a tracked position to.
 extern const UnkVec3 g_unk_7101649ed8 __attribute__((visibility("hidden")));
 bool fn_71005436e8(UnkEmmyAIComponent_b46a1* self);
+struct UnkEmmyAI_b0193;
+bool fn_710054ead0(UnkEmmyAI_b0193*);
 void fn_7100544a34(UnkEmmyActor_b55* self, char* data, bool on);
 void fn_7100565ef0(UnkTutoHandle* handle, UnkTutoHandle** slot);
 bool fn_710054ad2c(UnkEmmyAIView* self);

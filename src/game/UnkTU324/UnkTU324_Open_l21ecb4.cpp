@@ -9,6 +9,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkPathKey.h"
+#include "game/UnkTU324.h"
 #include "game/UnkTU325.h"
 #include "types.h"
 
@@ -34,8 +35,6 @@ struct UnkRegistryVtable_l21ecb4 {
     void (*add)(UnkRegistry_0x70* self, const UnkStrPair_0x10* key, void* out, s32 count,
                 base::IAllocator* allocator, s32 align, s32 flags);
 };
-
-void fn_710021eed0(UnkMediaOpen_l21ecb4* self);
 
 // Holds a mutex for its scope.
 struct UnkScopedLock_l21ecb4 {
@@ -73,7 +72,7 @@ s32 fn_710021ecb4(void* obj, const UnkPathKey& key_in, u32 mode, bool register_p
             static_cast<UnkRegistryVtable_l21ecb4*>(reg->vtable)->add(reg, &key, self->entry, 1, allocator, 8, 0x54);
             fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&key));
         }
-        fn_710021eed0(self);
+        fn_710021eed0(reinterpret_cast<UnkMedia324_l21eed0*>(self));
         return 1;
     case 2:
         return 1;

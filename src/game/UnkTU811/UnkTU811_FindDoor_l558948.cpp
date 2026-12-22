@@ -1,6 +1,7 @@
 // UnkTU811 (CEmmyAIComponent): looks through a list of nearby entities for a door shutter and, when one is
 // found, records its position and whether the E.M.M.I. should react to it.
 // Names and layouts are placeholders.
+#include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -10,9 +11,6 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"
 #include "types.h"
-
-struct UnkEmmyAI_b0193;
-bool fn_710054ead0(UnkEmmyAI_b0193*);
 
 struct UnkDoorClass_l558948 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x90];
@@ -37,22 +35,17 @@ struct UnkDoorEntity_l558948 {
 };
 
 struct UnkDoorEntry_l558948 {
-    UnkDoorEntity_l558948* entity;
-    u8 pad_0x8[0x10];
+    u8 pad_0x0[0x8];
+    UnkDoorEntity_l558948* entity;  // 0x8
+    u8 pad_0x10[0x8];
 };
 
 struct UnkDoorList_l558948 {
     u8 pad_0x0[0x18];
     u8 timer[0x10C];                       // 0x18
-    u32 count;                             // 0x124
-    u8 pad_0x128[0x8];
-    UnkDoorEntry_l558948 entries[1];       // 0x130
-
-    UnkDoorEntry_l558948* begin() { return entries; }
-    UnkDoorEntry_l558948* end() { return &entries[count]; }
+    base::UnkCountedArray<UnkDoorEntry_l558948, 1> entries;  // 0x124
 };
-static_assert(__builtin_offsetof(UnkDoorList_l558948, count) == 0x124, "UnkDoorList_l558948 layout");
-static_assert(__builtin_offsetof(UnkDoorList_l558948, entries) == 0x130, "UnkDoorList_l558948 layout");
+static_assert(__builtin_offsetof(UnkDoorList_l558948, entries) == 0x124, "UnkDoorList_l558948 layout");
 
 struct UnkEmmyOwner_l558948 {
     u8 pad_0x0[0x218];
@@ -105,7 +98,7 @@ bool fn_7100558948(UnkEmmyAI_l558948* self, UnkDoorList_l558948* list) {
         return false;
 
     static base::global::CStrId s_doorShutter("doorshutter", true);
-    for (UnkDoorEntry_l558948& entry : *list) {
+    for (UnkDoorEntry_l558948& entry : list->entries) {
         if (!entry.entity || !entry.entity->node)
             continue;
         base::reflection::ReflectedObject* obj = entry.entity->node->charClass;
