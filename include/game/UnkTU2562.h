@@ -35,3 +35,7 @@ __attribute__((visibility("hidden"))) extern base::global::CRntString g_unk_7172
 extern void* g_unk_7101aa9cc8[];
 void fn_7100e20ba0(UnkDroppableTunable* self);
 void fn_7100e2f4bc(UnkEntry_le2fa5c* dst, UnkEntry_le2fa5c* src);
+namespace base::math { struct CVector3D; }
+struct UnkSlotManager_le2eef8;
+// Moves the dropped items farther than `step` from `target` that far towards it.
+void fn_7100e2eef8(UnkSlotManager_le2eef8* self, f32 step, const base::math::CVector3D* target);

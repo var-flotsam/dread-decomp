@@ -9,6 +9,6 @@ struct UnkActor;
 struct UnkShockWaveDesc_l4697e8;
 struct UnkShockWaveMember;
 void fn_71009f35b0(char* self);
-void fn_71009f3bf8(UnkShockWaveMember* self, const UnkShockWaveMember* other);  // Assignment.
+UnkShockWaveMember* fn_71009f3bf8(UnkShockWaveMember* self, const UnkShockWaveMember* other);  // Assignment.
 extern void* g_unk_7101a8a820[];  // The component's vtable.
 void fn_71009f51f8(UnkShockWaveDesc_l4697e8* desc, UnkActor* owner);

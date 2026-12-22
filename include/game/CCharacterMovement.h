@@ -43,3 +43,5 @@ struct ActionInsertRequest;
 // Build the idle and the walking animation requests.
 ActionInsertRequest fn_71009767f4(UnkTrackMovement_ovb0021* self, bool forced);
 ActionInsertRequest fn_7100976944(UnkTrackMovement_ovb0021* self, bool forced);
+struct UnkMoveBody_l9698f8;
+void fn_7100978c24(UnkMoveBody_l9698f8* body, void* velocity, void* v, f32 k);

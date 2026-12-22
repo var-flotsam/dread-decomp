@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CActorDef.h"
 #include "game/CBombGun.h"
 #include "game/CCharClassAutectorAIComponent.h"
 #include "game/CDrop.h"
@@ -44,7 +45,6 @@ struct UnkActor;
 bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor);
 bool fn_710119daa0(UnkObjectSet* self, UnkSetObject* const* object);
 ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
-UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* self, const char* name);
 void fn_710112ab08(CSpawnPointComponent* self, base::math::Vector3* pos, base::math::Vector3* angle);
 
 // The Autector's tunable, g_unk_71726bdb98.

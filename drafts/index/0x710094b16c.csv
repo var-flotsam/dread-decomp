@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710094b16c,856,drafts/game/UnkTU1428/UnkTU1428_BallFallSound_l94b16c.cpp,match,100.0,0,nearmiss1220,match; held: unchecked references above ceiling
+0x710094b16c,856,drafts/game/UnkTU1428/UnkTU1428_BallFallSound_l94b16c.cpp,match,100.0,0,land1222,bytes match; an exit-registered sound static has a second low half sharing one page; which check.py counts as class other (not approved for a ceiling raise)

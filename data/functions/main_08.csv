@@ -4661,7 +4661,7 @@ address,size,name,name_source,subsystem,status
 0x71008e318c,36,fn_71008e318c,unknown,game/components?,O
 0x71008e31b0,152,fn_71008e31b0,unknown,game/components?,O
 0x71008e3248,456,fn_71008e3248,unknown,game/components?,O
-0x71008e3410,704,fn_71008e3410,unknown,game/components?,U
+0x71008e3410,704,fn_71008e3410,unknown,game/components?,O
 0x71008e36d0,312,CPowerBombBlockLifeComponent_SwitchModelToBreakParts,inferred,game/components?,O
 0x71008e3808,432,CPowerBombBlockLifeComponent_HideBreakPartsAndColliders,inferred,game/components?,O
 0x71008e39b8,112,fn_71008e39b8,unknown,game/components?,O

@@ -2368,7 +2368,7 @@ address,size,name,name_source,subsystem,status
 0x71010652d4,380,fn_71010652d4,unknown,game/cutscene?,O
 0x7101065450,1464,fn_7101065450,unknown,unknown,m
 0x7101065a10,572,fn_7101065a10,unknown,unknown,O
-0x7101065c4c,1236,fn_7101065c4c,unknown,unknown,U
+0x7101065c4c,1236,fn_7101065c4c,unknown,unknown,O
 0x7101066120,52,fn_7101066120,unknown,engine/reflection?,O
 0x7101066154,76,fn_7101066154,unknown,unknown,O
 0x71010661a0,336,fn_71010661a0,unknown,unknown,O

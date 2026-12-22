@@ -15,3 +15,5 @@ void InitReflValueListWithRoot(UnkWriteStack_b0026* self, UnkWriteRoot_b0026* ro
 namespace base::serialization { enum class EDeserializeCollectionElementMode : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::serialization::EDeserializeCollectionElementMode, UnkEnumInfo>::object asm("g_unk_7101d67c10");
 bool fn_71000ee9fc(void* reader, u32 flags, UnkReadArg_b0026* arg, const base::global::CStrId* name);
+namespace base::reflection { class CClass; }
+extern base::reflection::CClass g_unk_7101d67598;  // base::reflection::CVariable's class.

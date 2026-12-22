@@ -17,7 +17,6 @@ struct UnkDropterSelf_l4ec714;
 void fn_71004eddc8(UnkDropterSelf_l4ec714* self);
 
 extern const u64 g_unk_7101649cc0;
-extern const u64 g_unk_7101649cc8;
 extern const u64 g_unk_7101649cd0;
 extern const u64 g_unk_7101649cb8;
 

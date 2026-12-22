@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkStateMachineFind.h"
+#include "game/UnkTU2544.h"
 #include "types.h"
 
 struct UnkRush_b0195;
@@ -23,8 +24,6 @@ char* fn_7100dd11b8(char* p0);
 char* fn_7100dd11bc(char* p0, f64 f0);
 void fn_7100dd11c0(UnkRush_b0195* self, s32 mode);
 
-extern void* g_unk_7101aa94b8[];
-extern void* g_unk_7101aa9660[];
 extern void* g_unk_7101aa95b0[];  // the states' vtable
 
 struct UnkSurvivalArray_b42a3 {

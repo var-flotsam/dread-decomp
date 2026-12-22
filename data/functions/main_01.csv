@@ -4081,7 +4081,7 @@ address,size,name,name_source,subsystem,status
 0x71001d6e00,548,fn_71001d6e00,unknown,unknown,U
 0x71001d7024,136,fn_71001d7024,unknown,unknown,O
 0x71001d70ac,12,fn_71001d70ac,unknown,unknown,O
-0x71001d70b8,508,fn_71001d70b8,unknown,unknown,U
+0x71001d70b8,508,fn_71001d70b8,unknown,unknown,m
 0x71001d72b4,108,fn_71001d72b4,unknown,unknown,O
 0x71001d7320,8,fn_71001d7320,unknown,unknown,O
 0x71001d7328,196,fn_71001d7328,unknown,unknown,O
