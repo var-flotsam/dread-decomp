@@ -3487,7 +3487,7 @@ address,size,name,name_source,subsystem,status
 0x7100d7a6b0,1176,fn_7100d7a6b0,unknown,unknown,O
 0x7100d7ab48,104,fn_7100d7ab48,unknown,unknown,O
 0x7100d7abb0,104,fn_7100d7abb0,unknown,unknown,O
-0x7100d7ac18,444,fn_7100d7ac18,unknown,unknown,m
+0x7100d7ac18,444,fn_7100d7ac18,unknown,unknown,O
 0x7100d7add4,24,fn_7100d7add4,unknown,unknown,O
 0x7100d7adec,148,fn_7100d7adec,unknown,unknown,O
 0x7100d7ae80,148,fn_7100d7ae80,unknown,unknown,O

@@ -536,7 +536,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100d62b04,a3:b50e063a2bb1e1af71d3a51adca49a9a,behaves,13,8 of 8 mutants rejected; similarity 40.0%; operations; mutants 9 made; 8 tried; 8 rejected; 0 unjudged; 0 same,,
 0x7100d68654,a3:e460f6c6c6d70b93b6ecc26490bd144c,tested,13,tested (renaming not proved: +0x60 fadd: reads v0 where ours reads v2; which does not hold its value) (symboli,,
 0x7100d69508,a3:3a7fea82f661b6de15a5bb6460d18cdd,tested,13,tested (symbolic proof refused: events: the block at +0x0; the stores before call or barrier 3: the stores dif,,
-0x7100d7ac18,a3:56483f77e0d2b6d5caf0b93f61d673a5,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100d7bea0,a3:1201bdc34d70f222835770ca569342c3,behaves,13,8 of 8 mutants rejected; similarity 0.9%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 same,,
 0x7100d822c0,a3:832f69509f1012e97fdfa2075cee61ae,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100d88030,a3:0211f9ec7f4dcd8e131a326454e74992,behaves,13,8 of 8 mutants rejected; similarity 14.3%; operations; mutants 32 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,

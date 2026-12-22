@@ -3,6 +3,7 @@
 // timer, then destroys the members last first and runs the life component base's destructor.
 // Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkCountedArray.h"
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
@@ -90,14 +91,8 @@ struct UnkDoorIdList_l8ceda0 {
     UnkOwnedStrIdTable table;
 };
 
-// The links follow their count directly (4-byte aligned).
-typedef UnkNode_71002b5698* __attribute__((aligned(4))) UnkDoorNodePtr_l8ceda0;
-
 // The navigation links the door added; destroying them forgets them.
-struct UnkDoorLinks_l8ceda0 {
-    u32 count;
-    UnkDoorNodePtr_l8ceda0 links[8];
-
+struct UnkDoorLinks_l8ceda0 : base::UnkCountedArray<UnkNode_71002b5698*, 8> {
     ~UnkDoorLinks_l8ceda0() { count = 0; }
 };
 
@@ -210,7 +205,6 @@ static inline UnkNavMeshManager* NavManager() {
     return g_unk_71726a4510;
 }
 
-// CLEANUP(steering): barrier: keeps the nav-link loop's test on the byte count, not the count
 void fn_71008ceda0(void* p) {
     UnkDoorLifeD_l8ceda0* self = static_cast<UnkDoorLifeD_l8ceda0*>(p);
     self->vtable = &g_unk_7101a7e840[2];
@@ -219,12 +213,7 @@ void fn_71008ceda0(void* p) {
         ReleaseEffect("actors/props/door/fx/door_open_overcharge_activ.bcptl");
     }
     if (UnkNavMesh* navmesh = NavManager()->navmesh) {
-        u64 size = u64(self->links.count) * sizeof(UnkDoorNodePtr_l8ceda0);
-        // The original tests the byte count, not the count, for zero (the barrier keeps the shift).
-        asm("" : "+r"(size));
-        UnkDoorNodePtr_l8ceda0* it = self->links.links;
-        for (; size != 0; ++it, size -= sizeof(UnkDoorNodePtr_l8ceda0)) {
-            UnkNode_71002b5698* link = *it;
+        for (UnkNode_71002b5698* link : self->links) {
             fn_710027e18c(navmesh, link);
             if (link) {
                 fn_71002b5698(link);
