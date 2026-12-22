@@ -31,7 +31,7 @@ struct UnkLinkOwner {
 };
 static_assert(__builtin_offsetof(UnkLinkOwner<nullptr>, field_0x280) == 0x280, "UnkLinkOwner layout");
 
-template <void** Vtable, u32 At, class Base = UnkGuiDisplayObject, void (*BaseDtor)(Base*) = fn_71011d8e90>
+template <void** Vtable, u32 At, class Base = UnkGuiContainer_l1d8e90, void (*BaseDtor)(Base*) = fn_71011d8e90>
 static inline void Destroy(UnkLinkOwner<Vtable, At>* self) {
     self->~UnkLinkOwner();
     BaseDtor(reinterpret_cast<Base*>(self));

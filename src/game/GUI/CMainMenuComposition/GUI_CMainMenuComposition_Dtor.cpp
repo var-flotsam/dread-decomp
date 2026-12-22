@@ -11,7 +11,7 @@ extern char g_unk_7101a9c3a8[];  // the composition's vtable
 template <>
 struct base::UnkDtorTraits<UnkTag_7100b36bf8> {
     static char* vtable() { return g_unk_7101a9c3a8; }
-    static void base(char* p) { fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(p)); }
+    static void base(char* p) { fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(p)); }
 };
 
 // A registration in a deferred set (the set pointer, then two cleared words).
