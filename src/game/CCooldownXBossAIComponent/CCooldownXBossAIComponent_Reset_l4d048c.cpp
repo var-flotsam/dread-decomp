@@ -107,6 +107,7 @@ static inline void Add(UnkCooldownXParts_l4d048c* parts, const UnkCooldownXPart_
     ++parts->count;
 }
 
+// NON_MATCHING(minor): registers only: two instructions use other registers
 void fn_71004d048c(UnkCooldownXAI_l4d048c* self) {
     fn_71003ad278(reinterpret_cast<UnkObject_71003ad278*>(self));
     self->field_0x15650 = 0;

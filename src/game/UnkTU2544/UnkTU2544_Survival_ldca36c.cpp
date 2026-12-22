@@ -95,6 +95,12 @@ __attribute__((always_inline)) static inline void RequestState_ldca36c(UnkSmMach
 }
 
 // The survival run, as far as this function touches it.
+struct UnkScoreRow_ldca36c {
+    f32 field_0x0;
+    f32 field_0x4;
+    f32 field_0x8;
+};
+
 struct UnkSurvivalRun_ldca36c {
     void** vtable;
     UnkSmMachine_ldca36c machine;  // 0x8
@@ -105,22 +111,19 @@ struct UnkSurvivalRun_ldca36c {
     s32 field_0xd0;
     u8 pad_0xd4[0x100 - 0xd4];
     u32 level;  // 0x100
-    u8 pad_0x104[0xa38 - 0x104];
+    u8 pad_0x104[0x998 - 0x104];
+    UnkScoreRow_ldca36c scores[13];  // 0x998: one row a level
+    u8 pad_0xa34[4];
     f64 field_0xa38;
 };
 static_assert(__builtin_offsetof(UnkSurvivalRun_ldca36c, level) == 0x100, "layout");
 static_assert(__builtin_offsetof(UnkSurvivalRun_ldca36c, field_0xa38) == 0xa38, "layout");
 
-// The score rows: 12 bytes each, from +0x998 of the run.
-struct UnkScoreRow_ldca36c {
-    u8 pad_0x0[0x998];  // viewed from the run's start
-    f32 field_0x998;
-    f32 field_0x99c;
-    f32 field_0x9a0;
+// The unit's tunable (g_unk_71727bd078), as read here.
+struct UnkRushTunable_ldca36c {
+    u8 pad_0x0[0x34];
+    s32 field_0x34;
 };
-static inline UnkScoreRow_ldca36c* ScoreRowAt_ldca36c(UnkSurvivalRun_ldca36c* self, s32 index) {
-    return reinterpret_cast<UnkScoreRow_ldca36c*>(reinterpret_cast<char*>(self) + 0xc * (s64)index);
-}
 
 struct UnkRush_dcca90;
 struct UnkBossRush_dccd90;
@@ -130,12 +133,13 @@ void fn_7100dccd90(UnkBossRush_dccd90* self);
 struct UnkSurvivalConfiguration_b46a3;
 struct UnkSurvivalObject_b46a3;
 
+// NON_MATCHING(minor): instruction order only: two instructions are swapped
 // CLEANUP(steering): empty barrier: the byte-count loop of the state search
 void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* configuration, UnkSurvivalObject_b46a3*) {
     UnkSurvivalRun_ldca36c* self = reinterpret_cast<UnkSurvivalRun_ldca36c*>(configuration);
     f32 f = (f32)self->field_0xa38;
     // Truncates toward zero.
-    ScoreRowAt_ldca36c(self, (s32)self->level)->field_0x998 = f > 0.0f ? __builtin_floorf(f) : __builtin_ceilf(f);
+    self->scores[(s32)self->level].field_0x0 = f > 0.0f ? __builtin_floorf(f) : __builtin_ceilf(f);
     fn_7100dcca90(reinterpret_cast<UnkRush_dcca90*>(self));
     if (self->flag_0xba) {
         fn_7100dccd90(reinterpret_cast<UnkBossRush_dccd90*>(self));
@@ -143,7 +147,7 @@ void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* configuration, UnkSurvivalObj
     }
     bool last;
     if (self->flag_0xbb)
-        last = self->level == 12 && self->field_0xd0 >= *reinterpret_cast<const s32*>(reinterpret_cast<const char*>(&g_unk_71727bd078) + 0x34) * 12 - 1;
+        last = self->level == 12 && self->field_0xd0 >= reinterpret_cast<const UnkRushTunable_ldca36c&>(g_unk_71727bd078).field_0x34 * 12 - 1;
     else
         last = self->level == 12;
     if (last) {

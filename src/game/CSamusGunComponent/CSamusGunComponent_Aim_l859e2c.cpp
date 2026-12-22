@@ -73,6 +73,7 @@ static inline bool AutofocusFree(UnkInventory* inventory) {
     return !static_cast<UnkAutofocusCtrl_l859e2c*>(ctrl)->field_0x240;
 }
 
+// CLEANUP(steering): goto: keeps the three sends' value arguments in slots of their own
 void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
     using base::reflection::UnkReflTypeIdArg;
     bool arg = true;
@@ -81,9 +82,11 @@ void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
     if (!animation || !fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
         return;
     u64 hash;
+    // Gotos keep the branches' stack slots apart (see below).
     if (!aiming)
         goto idle;
     self->field_0x384 = 0.0f;
+    // As above.
     if (!AutofocusFree(self->owner->inventory))
         goto aim;
     {

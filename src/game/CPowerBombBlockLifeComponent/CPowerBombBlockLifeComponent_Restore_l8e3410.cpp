@@ -34,9 +34,11 @@ struct UnkPowerBombNameEntry_ovb0127 {
     };
 };
 
-struct UnkPowerBombCollider_l8e3410 {
+using UnkStringEntry = UnkPowerBombNameEntry_ovb0127;
+
+struct UnkPowerBombCollider_ovb0127 {
     u8 pad_0x0[0x20];
-    UnkPowerBombNameEntry_ovb0127* name;  // 0x20
+    UnkStringEntry* name;  // 0x20
 };
 
 struct UnkPowerBombColliders_ovb0127 {
@@ -74,6 +76,7 @@ struct alignas(8) UnkPowerBombSectionFlag_l8e3410 {
     bool value;
 };
 
+// CLEANUP(steering): union: the name's use count, reread after the increment
 void fn_71008e3410(UnkPowerBombBlockLifeRestore_l8e3410* self, CBlackboard* blackboard) {
     CBlackboard::CSection* section = fn_71010472e0(blackboard, fn_71011a2fbc(g_unk_7101d47310->field_0x608));
     if (!section)
@@ -100,7 +103,7 @@ void fn_71008e3410(UnkPowerBombBlockLifeRestore_l8e3410* self, CBlackboard* blac
 
     if (UnkPowerBombColliders_ovb0127* colliders = self->owner->colliders) {
         for (u32 i = 0; i < colliders->count; ++i) {
-            UnkPowerBombCollider_l8e3410* collider = fn_710086420c(colliders, i);
+            UnkPowerBombCollider_ovb0127* collider = fn_710086420c(colliders, i);
             UnkPowerBombNameEntry_ovb0127* const& name = collider->name;
             ++name->uses;
             bool broken;

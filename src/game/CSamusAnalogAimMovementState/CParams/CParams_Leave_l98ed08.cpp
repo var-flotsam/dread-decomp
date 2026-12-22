@@ -104,9 +104,13 @@ static inline UnkAimMoving_l98ed08* Moving(UnkGroundMovement_ovb0138* movement) 
     return reinterpret_cast<UnkAimMoving_l98ed08*>(movement);
 }
 
-// The aim speed's scale in that game mode (a tunable's +0x2c).
+// The aim speed's scale in that game mode (a tunable).
+struct UnkAimTunable_l98ed08 {
+    u8 pad_0x0[0x2c];
+    f32 speed_scale;  // 0x2c
+};
 static inline f32 AimSpeedScale() {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172a03d80) + 0x2c);
+    return reinterpret_cast<const UnkAimTunable_l98ed08&>(g_unk_7172a03d80).speed_scale;
 }
 
 // A mode-0 request to the animation under the two ids (as UnkSpitSend does). The mode is a 4-byte value.

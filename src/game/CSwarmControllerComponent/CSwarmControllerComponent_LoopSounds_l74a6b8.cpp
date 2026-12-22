@@ -139,6 +139,7 @@ static_assert(__builtin_offsetof(UnkSwarmSoundController_l74a6b8, tunables) == 0
 static_assert(__builtin_offsetof(UnkSwarmSoundController_l74a6b8, sounds) == 0x230, "layout");
 static_assert(__builtin_offsetof(UnkSwarmSoundController_l74a6b8, restart) == 0x25c, "layout");
 
+// NON_MATCHING(minor): instruction order only: 12 instructions are scheduled differently
 void fn_710074a6b8(UnkSwarmSoundController_l74a6b8* self, const CRntVector<UnkSwarmListSize_l74a6b8>* sizes) {
     u32 n = self->groupLists.count;
     for (u32 i = 0; i < n; ++i) {

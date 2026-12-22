@@ -50,6 +50,7 @@ inline UnkReflTypedPtr KeyFieldOf(const UnkTypedRef* entry) {
     return fn_71000eee7c(reinterpret_cast<const UnkReflTypedPtr*>(entry), &key);
 }
 
+// NON_MATCHING(minor): registers only: two instructions use other registers
 bool fn_71000eeae4(UnkNoArg, UnkListEntry_b0236* entry, UnkTypedRef* out) {
     UnkListEntry_b0236* parent = reinterpret_cast<UnkListEntry_b0236*>(entry->field_0x60);
     if (!parent) {

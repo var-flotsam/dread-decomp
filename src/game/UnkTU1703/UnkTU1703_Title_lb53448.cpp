@@ -79,6 +79,7 @@ static inline UnkTitleLabel_lb53448* FindLabel(UnkGuiDisplayObject* root, const 
     return reinterpret_cast<UnkTitleLabel_lb53448*>(fn_71011d94d4(root, CStrId(name, true)));
 }
 
+// NON_MATCHING(minor): instruction order only: four instructions are scheduled differently
 void fn_7100b53448(UnkTitleScreenA* screen) {
     auto* self = static_cast<UnkTitleScreenAFull_lb53448*>(screen);
     if (!(fn_7100f00778(Music()) && fn_7100f0220c(Music(), 0x48)) && fn_7100f00778(Music()) &&

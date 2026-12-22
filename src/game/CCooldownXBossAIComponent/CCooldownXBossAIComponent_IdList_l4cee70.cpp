@@ -21,6 +21,7 @@ static inline void InitEmpty(CStrId* id) {
     id->data = &g_string_pool->empty;
 }
 
+// NON_MATCHING(minor): instruction order only: two instructions are swapped
 void fn_71004cee70(UnkIdList4_l4cee70* self, std::initializer_list<CStrId> list) {
     for (CStrId& id : self->ids)
         InitEmpty(&id);

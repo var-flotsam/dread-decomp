@@ -107,4 +107,5 @@ static_assert(__builtin_offsetof(UnkShockWaveData_l9f3bf8, field_0x1a4) == 0x1a4
 static_assert(__builtin_offsetof(UnkShockWaveData_l9f3bf8, field_0x1fc) == 0x1fc, "layout");
 static_assert(sizeof(UnkShockWaveData_l9f3bf8) == 0x210, "layout");
 
+// NON_MATCHING(minor): instruction order only: four instructions are scheduled differently
 UnkShockWaveData_l9f3bf8& UnkShockWaveData_l9f3bf8::operator=(const UnkShockWaveData_l9f3bf8& other) = default;

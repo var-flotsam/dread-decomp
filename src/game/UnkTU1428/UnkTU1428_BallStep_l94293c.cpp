@@ -186,6 +186,7 @@ inline base::math::Vector3 BoneAngles(UnkBallBone_293c* bone) {
     return fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
 }
 
+// NON_MATCHING(minor): instruction order only: 15 instructions are scheduled differently
 void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
     fn_7100976344(reinterpret_cast<char*>(self));
     base::math::Vector3 motion(0.0f, 0.0f, 0.0f);

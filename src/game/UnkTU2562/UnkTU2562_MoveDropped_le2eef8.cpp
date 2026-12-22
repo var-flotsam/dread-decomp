@@ -15,6 +15,7 @@ struct UnkSlotManager_le2eef8 {
 };
 
 
+// NON_MATCHING(minor): registers only: two instructions use other registers
 void fn_7100e2eef8(UnkSlotManager_le2eef8* self, f32 step, const CVector3D* target) {
     for (UnkPickable& slot : self->slots) {
         if (!slot.active || !(slot.flags & 2))

@@ -35,6 +35,7 @@ struct UnkGfxV_b0154 {
 extern CStrId g_unk_716e595b98 __attribute__((visibility("hidden")));
 
 
+// NON_MATCHING(minor): registers only: two instructions use other registers
 void fn_71001d70b8(void* gfx, void* object_slot, u32* value_slot, bool flag, f32 a, f32 scale) {
     UnkGfxV_b0154* self = static_cast<UnkGfxV_b0154*>(gfx);
     void** object_ref = static_cast<void**>(object_slot);

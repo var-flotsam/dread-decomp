@@ -126,10 +126,11 @@ void refl_UnkStaticsUse_7101100544(void** out) {
     out[23] = &unk_statics_anchor;
 }
 
-// CLEANUP(steering): padding: the unit's other statics around the volume, the guards and the preset
-
 // The sound call (src/game/CEntity_2.cpp) as called here: its last argument is a flag.
 using Play = base::snd::SoundHandle (*)(UnkEntityWithSound*, void*, void*, bool);
+
+// CLEANUP(steering): padding: the unit's other statics around the volume, the guards and the preset
+
 void fn_7101100544(UnkAI_l100544* self) {
     UnkAIOwner_l100544* owner = self->owner;
     UnkWorld* fx = owner->fx;

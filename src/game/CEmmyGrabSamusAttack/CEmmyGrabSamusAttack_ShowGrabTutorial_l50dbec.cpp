@@ -50,6 +50,16 @@ struct UnkEmmyGrab_l50dbec {
     bool tutorialEnabled;  // 0x790
 };
 
+// The game manager's mission log, and the camera controller's key list.
+struct UnkManagerLog_l50dbec {
+    u8 pad_0x0[0x2128];
+    u8 log[8];  // 0x2128
+};
+struct UnkTutorialCamera_l50dbec {
+    u8 pad_0x0[0x5a8];
+    u8 keys[8];  // 0x5a8
+};
+
 void fn_710050dbec(UnkEmmyGrab_l50dbec* self) {
     if (!self->tutorialEnabled)
         return;
@@ -62,7 +72,7 @@ void fn_710050dbec(UnkEmmyGrab_l50dbec* self) {
     static CStrId s_tutorial asm("g_unk_71726de600")("#CAVE_EMMY_PROTO_GRAB_TUTO", true);
     fn_7100b88f10(composition, &s_tutorial);
     UnkMlogMessage_l50dbec message(2, CStrId("#MLOG_TUTO_EMMY_GRAB", true));
-    fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128,
+    fn_7100456b7c(reinterpret_cast<UnkManagerLog_l50dbec*>(g_unk_7101d47310)->log,
                   reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
     fn_710117ab64(self->owner->animation, true, g_unk_71726de5a8);
     UnkAnimOwner_l50dbec* other = reinterpret_cast<UnkAnimOwner_l50dbec*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)));
@@ -85,7 +95,7 @@ void fn_710050dbec(UnkEmmyGrab_l50dbec* self) {
         }
         UnkCameraCtrl* ctrl = fn_71010e389c(receiver, &GameManagerIdTable().field_0x7c8);
         if (ctrl && ctrl->vf_0x0() == fn_71010e7f90())
-            fn_710002fd10(reinterpret_cast<UnkGuiKeyList*>(reinterpret_cast<u8*>(ctrl) + 0x5a8),
+            fn_710002fd10(reinterpret_cast<UnkGuiKeyList*>(reinterpret_cast<UnkTutorialCamera_l50dbec*>(ctrl)->keys),
                           reinterpret_cast<CStrId*>(g_unk_71726de5a8));
     }
     message.args.Free();
