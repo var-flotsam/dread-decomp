@@ -2,13 +2,13 @@
 // `delimiter`. Names and layouts are placeholders.
 #include <string.h>
 
-#include "base/BlockFreeList.h"
+#include "base/BlockPool.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
+#include "game/UnkBufferStringPool.h"
+#include "game/UnkStrIdSplit.h"
 #include "types.h"
-
-extern void* g_unk_7101a1b750[];
 
 struct UnkStringNode_l7fcdf4 {
     base::global::CRntString string;  // 0x0
@@ -20,34 +20,19 @@ struct UnkStringNode_l7fcdf4 {
 };
 static_assert(sizeof(UnkStringNode_l7fcdf4) == 0xd0, "node size");
 
-struct UnkStringPool_l7fcdf4 {
-    char* vtable;
-    base::IAllocator* parent;
-    BlockFreeList blocks;
-};
-
-struct UnkStringList_l7fcdf4 {
-    void* field_0x0;
-    u32 count;
-    UnkStringNode_l7fcdf4* head;
-    UnkStringNode_l7fcdf4* tail;
-    base::IAllocator* allocator;
-    u32 flags;
-    u32 pad_0x2c;
-    UnkStringPool_l7fcdf4 pool;  // 0x30
-};
-
-// The block list's address is computed where it is used, from the raw bytes.
-static inline BlockFreeList* BlocksOf(UnkStringList_l7fcdf4* list) {
-    return reinterpret_cast<BlockFreeList*>(reinterpret_cast<char*>(list) + 0x40);
+// The list's block pool.
+static inline base::BlockPool* PoolOf(UnkStrPieceList* list) {
+    return reinterpret_cast<base::BlockPool*>(&list->pool_vtable);
 }
 
-void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf4* list) {
-    UnkStringNode_l7fcdf4* old = list->head;
+// CLEANUP(steering): an empty barrier: the block list's address formed again after the allocation
+void fn_71007fcdf4(const char* text, const char* delimiter, UnkStrPieceList* list) {
+    UnkStrPiece* old = list->head;
     while (old) {
-        UnkStringNode_l7fcdf4* next = old->next;
-        CRntString_Clear(&old->string);
-        CRntString_Destroy(&old->string);
+        UnkStrPiece* next = old->next;
+        auto* string = reinterpret_cast<base::global::CRntString*>(old->text);
+        CRntString_Clear(string);
+        CRntString_Destroy(string);
         list->allocator->Free(old);
         old = next;
     }
@@ -65,27 +50,29 @@ void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf
         p = hit ? hit + (delimiter_length & 0xffffffff) : nullptr;
     }
 
-    if (list->pool.blocks.size / sizeof(UnkStringNode_l7fcdf4) < pieces) {
-        base::IAllocator* parent = list->pool.parent;
+    if (PoolOf(list)->blocks.size / sizeof(UnkStringNode_l7fcdf4) < pieces) {
+        base::IAllocator* parent = list->pool_parent;
         base::IAllocator* current = list->allocator;
         u32 flags = list->flags;
-        void* buffer = list->pool.blocks.buffer;
+        void* buffer = list->blocks.buffer;
         base::IAllocator* source = parent ? parent : current;
         if (buffer) {
-            BlockFreeList_Reset(BlocksOf(list));
-            list->pool.parent->Free(buffer);
-            list->pool.parent = nullptr;
+            BlockFreeList_Reset(&list->blocks);
+            list->pool_parent->Free(buffer);
+            list->pool_parent = nullptr;
         }
         if (pieces) {
             if (!source)
                 source = GetDefaultAllocator();
-            list->pool.parent = source;
+            list->pool_parent = source;
             u64 size = (u64)pieces * sizeof(UnkStringNode_l7fcdf4);
             void* mem = source->Allocate(size, 8, flags);
-            BlockFreeList_Init(BlocksOf(list), mem, size, sizeof(UnkStringNode_l7fcdf4));
+            // Forms the pool's address afresh after the allocation, as the original does, rather than keeping it in a
+            // register across the call.
+            asm("" : "+r"(list));
+            BlockFreeList_Init(&list->blocks, mem, size, sizeof(UnkStringNode_l7fcdf4));
         }
-        list->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<char*>(list) +
-                                                                __builtin_offsetof(UnkStringList_l7fcdf4, pool));
+        list->allocator = reinterpret_cast<base::IAllocator*>(&list->pool_vtable);
     }
 
     if ((u32)text_length == 0)
@@ -108,15 +95,16 @@ void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf
             node->field_0xc0 = 0;
             node->next = nullptr;
         }
+        UnkStrPiece* piece = reinterpret_cast<UnkStrPiece*>(node);
         if (list->count == 0) {
-            list->head = node;
-            list->tail = node;
+            list->head = piece;
+            list->tail = piece;
             list->count = 1;
         } else {
-            list->tail->next = node;
-            node->next = nullptr;
-            list->count = list->count + 1;
-            list->tail = node;
+            list->tail->next = piece;
+            piece->next = nullptr;
+            list->tail = piece;
+            ++list->count;
         }
         u32 length = (u32)(end - text);
         CRntString_AssignPrefix(&node->string, text, length);
