@@ -2,7 +2,7 @@
 // fades the panel's labels in over half a second, then (or when skipped) moves to state 8.
 // Names and layouts are placeholders.
 #include "game/UnkGuiDisplayObject.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2545.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
@@ -19,9 +19,6 @@ struct UnkFlowState_ldd6990 {
     s32 id;
 };
 
-// The states are only 4-aligned after the count.
-typedef UnkFlowState_ldd6990* __attribute__((aligned(4))) UnkFlowStatePtr_ldd6990;
-
 struct UnkFlowMachine_ldd6990 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -33,14 +30,13 @@ struct UnkFlowMachine_ldd6990 {
     u64 field_0x8;
     UnkFlowState_ldd6990* current;
     UnkFlowState_ldd6990* previous;
-    u32 count;
-    UnkFlowStatePtr_ldd6990 states[16];
+    base::UnkCountedArray<UnkFlowState_ldd6990*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 9;
 
-    UnkFlowState_ldd6990* FindState(s32 id) { return FindStateById(states, count, id); }
+    UnkFlowState_ldd6990* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;

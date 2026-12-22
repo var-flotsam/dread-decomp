@@ -6,7 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAbility.h"
 #include "game/CAbilityMultiLockon.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 #include <new>
 
@@ -72,28 +72,24 @@ struct UnkLockonMachine_l317808 {
     void* owner;
     UnkLockonState_l317808* current;
     UnkLockonState_l317808* previous;
-    u32 count;
-    u32 states[0x20];  // UnkLockonState_l317808* entries, 4-byte aligned
+    base::UnkCountedArray<UnkLockonState_l317808*, 16> states;
     u32 field_0xa4;
-
-    UnkLockonState_l317808** States() { return reinterpret_cast<UnkLockonState_l317808**>(states); }
 
     // Registers `state` unless one with its id is registered already.
     void Add(UnkLockonState_l317808* state) {
-        UnkLockonState_l317808** begin = States();
-        UnkLockonState_l317808** end = begin + count;
-        for (UnkLockonState_l317808** p = begin; p != end; ++p)
+        UnkLockonState_l317808** end = states.end();
+        for (UnkLockonState_l317808** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     void ChangeState(u32 state_id) {
         if (current && current->id == state_id)
             return;
-        UnkLockonState_l317808* next = FindStateById(States(), count, state_id);
+        UnkLockonState_l317808* next = base::FindState(states, state_id);
         if (!next)
             return;
         if (current) {
@@ -205,7 +201,7 @@ void fn_7100317808(UnkLockon_l317808* self) {
     machine->current = nullptr;
     machine->vtable = g_unk_7101a23040 + 2;
     machine->previous = nullptr;
-    machine->count = 0;
+    machine->states.count = 0;
     machine->field_0xa4 = 0x7fffffff;
     self->hold_state = false;
     self->field_0x499 = false;

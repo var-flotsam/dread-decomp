@@ -68,7 +68,7 @@ static_assert(sizeof(UnkAimParams_l98e81c) == 0x48, "layout");
 struct UnkAimMoveState_l98e81c {
     void* vtable;
     u8 pad_0x8[0x8];
-    s32 kind;  // 0x10
+    s32 id;  // 0x10
 };
 
 struct UnkAimMovement_l98e81c {

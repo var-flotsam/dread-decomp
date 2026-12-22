@@ -13,6 +13,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CShakernautAIComponent.h"
+#include "game/CShakernautPiercingLaserAttack.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -147,8 +148,6 @@ UnkShakernautPiercingLaserAttackAssign_ovb0037* fn_71006a977c(UnkShakernautPierc
     return self;
 }
 
-extern CStrId g_unk_7172705c70 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172705c78 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172705ce8 __attribute__((visibility("hidden")));
 
 struct UnkShakernautLaserState_ovb0037 {
@@ -171,9 +170,9 @@ void fn_71006a8fd8(UnkShakernautLaserState_ovb0037* self) {
     switch (self->state) {
     case 1:
         if (self->field_0xb0 == 1)
-            fn_71006a7afc(self, g_unk_7172705c78, true);
+            fn_71006a7afc(self, g_unk_7172705c70[1], true);
         else
-            fn_71006a7afc(self, g_unk_7172705c70, true);
+            fn_71006a7afc(self, g_unk_7172705c70[0], true);
         self->SetState(2);
         break;
     case 2:

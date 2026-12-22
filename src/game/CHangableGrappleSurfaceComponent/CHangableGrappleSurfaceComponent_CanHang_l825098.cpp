@@ -14,7 +14,7 @@
 struct UnkMoveState_l825098 {
     void* vtable;
     u8 pad_0x8[0x8];
-    s32 kind;  // 0x10
+    s32 id;  // 0x10
 };
 
 struct UnkMovement_l825098 {

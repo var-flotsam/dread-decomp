@@ -17,21 +17,24 @@ struct UnkCountedArray {
     T* end() { return begin() + count; }
 };
 
-// The slot of the first state of the given kind in an array of pointers to states, or null.
-template <class State, u32 Capacity>
-static inline State** FindStateSlot(UnkCountedArray<State*, Capacity>& states, s32 kind) {
-    for (State **it = states.begin(), **end = states.end(); it != end; ++it) {
-        if ((*it)->kind == kind)
-            return it;
+// Whether the storage of a counted array of pointers to states holds one with the given id, and its slot.
+template <class State>
+static inline bool FindStateSlot(u8* storage, u32 count, s32 id, State**& slot) {
+    for (State **it = reinterpret_cast<State**>(storage), **end = reinterpret_cast<State**>(storage) + count;
+         it != end; ++it) {
+        if (static_cast<s32>((*it)->id) == id) {
+            slot = it;
+            return true;
+        }
     }
-    return nullptr;
+    return false;
 }
 
-// The first state of the given kind, or null.
+// The first state with the given id, or null: the search every copy of the engine's state machine makes.
 template <class State, u32 Capacity>
-static inline State* FindState(UnkCountedArray<State*, Capacity>& states, s32 kind) {
-    State** slot = FindStateSlot(states, kind);
-    return slot ? *slot : nullptr;
+static inline State* FindState(UnkCountedArray<State*, Capacity>& states, s32 id) {
+    State** slot;
+    return FindStateSlot(states.storage, states.count, id, slot) ? *slot : nullptr;
 }
 
 }  // namespace base

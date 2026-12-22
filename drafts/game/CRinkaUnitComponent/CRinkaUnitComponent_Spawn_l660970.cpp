@@ -7,7 +7,7 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkSmMachine_b61.h"
 #include "game/UnkSmState_b61.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkXformNode.h"
@@ -59,7 +59,7 @@ static_assert(__builtin_offsetof(UnkRinkaUnit_l660970, timer) == 0x258, "layout"
 static_assert(__builtin_offsetof(UnkRinkaUnit_l660970, link) == 0x260, "layout");
 
 static inline bool FindState_l660970(UnkSmMachine_b61* self, u32 id, UnkSmState_b61*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

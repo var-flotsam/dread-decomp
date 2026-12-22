@@ -4,7 +4,7 @@
 // hand-written sources know it: one layout, grown by each source that reads a member it does not have yet.
 // Names and layouts are placeholders.
 #include "game/UnkActor.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkGrabState_l507d24 {
@@ -16,7 +16,7 @@ struct UnkGrabState_l507d24 {
     s32 id;
 };
 
-// The grab's state machine; its states are only 4-aligned after the count.
+// The grab's state machine.
 struct UnkGrabStateMachine_l507d24 {
     static const s32 kNone = 0xe;
 
@@ -30,15 +30,12 @@ struct UnkGrabStateMachine_l507d24 {
     u64 field_0x8;
     UnkGrabState_l507d24* current;
     UnkGrabState_l507d24* previous;
-    u32 count;
-    u8 storage[16 * sizeof(UnkGrabState_l507d24*)];
+    base::UnkCountedArray<UnkGrabState_l507d24*, 16> states;
     s32 pending;
     bool field_0xa8;
 
-    UnkGrabState_l507d24** items() { return reinterpret_cast<UnkGrabState_l507d24**>(storage); }
-
     UnkGrabState_l507d24* Find(s32 id) {
-        return FindStateById(items(), count, id);
+        return base::FindState(states, id);
     }
 
     void Request(s32 id) {

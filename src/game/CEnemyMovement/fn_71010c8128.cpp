@@ -3,7 +3,7 @@
 // placeholders.
 #include "base/UnkSList.h"
 #include "game/CComponent.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -84,15 +84,12 @@ struct UnkMoveStateMachine_l0c8128 {
     u64 field_0x8;
     UnkMoveState_l0c8128* current;   // 0x10
     UnkMoveState_l0c8128* previous;  // 0x18
-    u32 count;                        // 0x20
-    u8 storage[16 * sizeof(UnkMoveState_l0c8128*)];  // 0x24, the states (only 4-aligned after the count)
+    base::UnkCountedArray<UnkMoveState_l0c8128*, 16> states;  // 0x20
     s32 pending;                      // 0xa4
     bool field_0xa8;
 
-    UnkMoveState_l0c8128** states() { return reinterpret_cast<UnkMoveState_l0c8128**>(storage); }
-
     UnkMoveState_l0c8128* FindState(s32 state_id) {
-        return FindStateById(states(), count, state_id);
+        return base::FindState(states, state_id);
     }
 
     void RequestState(s32 state_id) {

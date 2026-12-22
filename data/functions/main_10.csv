@@ -2990,7 +2990,7 @@ address,size,name,name_source,subsystem,status
 0x7101085480,152,lua_bind::SetSendReports,string,script/bindings,O
 0x7101085520,8,lua_bind::StartProfiling,string,script/bindings,O
 0x7101085530,8,lua_bind::StopProfiling,string,script/bindings,O
-0x7101085540,892,lua_bind::SetAIBlcProp,string,script/bindings,U
+0x7101085540,892,lua_bind::SetAIBlcProp,string,script/bindings,O
 0x71010858c0,880,lua_bind::GetAIBlcProp,string,script/bindings,O
 0x7101085c30,76,lua_bind::ForceDistributeAttackers,string,script/bindings,O
 0x7101085c80,140,lua_bind::SelectCloserAI,string,script/bindings,O
@@ -4895,8 +4895,8 @@ address,size,name,name_source,subsystem,status
 0x71010fc1f4,144,fn_71010fc1f4,unknown,game?,O
 0x71010fc284,152,fn_71010fc284,unknown,unknown,m
 0x71010fc31c,128,CAIComponent_GetPathFirstLegStartX,inferred,unknown,O
-0x71010fc39c,220,fn_71010fc39c,unknown,game/ai?,U
-0x71010fc478,220,fn_71010fc478,unknown,game/ai?,U
+0x71010fc39c,220,fn_71010fc39c,unknown,game/ai?,O
+0x71010fc478,220,fn_71010fc478,unknown,game/ai?,O
 0x71010fc554,168,fn_71010fc554,unknown,game/ai?,O
 0x71010fc5fc,144,fn_71010fc5fc,unknown,game/ai?,O
 0x71010fc68c,236,fn_71010fc68c,unknown,game/ai?,O

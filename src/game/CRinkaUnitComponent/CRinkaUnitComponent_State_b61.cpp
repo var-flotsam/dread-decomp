@@ -4,11 +4,10 @@
 #include "game/UnkSmMachine_b61.h"
 #include "game/UnkSmOwner_b61.h"
 #include "game/UnkSmState_b61.h"
-#include "game/UnkStateMachineFind.h"
 #include "types.h"
 
 static inline bool FindState_b61(UnkSmMachine_b61* self, u32 id, UnkSmState_b61*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

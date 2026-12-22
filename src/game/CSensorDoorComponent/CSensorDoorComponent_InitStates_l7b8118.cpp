@@ -1,7 +1,7 @@
 // CSensorDoorComponent's unit: sets up the door's state machine at +0x58, registering its two states once by id
 // and binding their callbacks to the component, then asks for state 2 and enters it unless the machine is locked.
 // Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 void fn_71007b9524();
@@ -44,9 +44,7 @@ struct UnkDoorMachine_l7b8118 {
     void* owner;
     UnkDoorState_l7b8118* current;
     UnkDoorState_l7b8118* previous;
-    u32 count;
-    u32 states[0x20];  // UnkDoorState_l7b8118* entries, 4-byte aligned
-    UnkDoorState_l7b8118** States() { return reinterpret_cast<UnkDoorState_l7b8118**>(states); }
+    base::UnkCountedArray<UnkDoorState_l7b8118*, 16> states;
     u32 requested;  // 0xa4
     bool locked;    // 0xa8
     u8 pad_0xa9[0xb0 - 0xa9];
@@ -62,18 +60,17 @@ struct UnkDoorMachine_l7b8118 {
 
     // Registers `state` unless one with its id is registered already.
     void Add(UnkDoorState_l7b8118* state) {
-        UnkDoorState_l7b8118** begin = States();
-        UnkDoorState_l7b8118** end = begin + count;
-        for (UnkDoorState_l7b8118** p = begin; p != end; ++p)
+        UnkDoorState_l7b8118** end = states.end();
+        for (UnkDoorState_l7b8118** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     UnkDoorState_l7b8118* Find(u32 id) {
-        return FindStateById(States(), count, id);
+        return base::FindState(states, id);
     }
 
     // Leaves the current state for the one with `id`, unless it is current already.

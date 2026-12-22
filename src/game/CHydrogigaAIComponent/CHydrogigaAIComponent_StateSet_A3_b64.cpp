@@ -3,7 +3,7 @@
 // src/game/UnkStateMachineSetA3_b61.cpp under this file's names, with the states array addressed from
 // the owner). Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
 struct UnkSmState_A3_b64 {
@@ -14,8 +14,6 @@ struct UnkSmState_A3_b64 {
     u64 field_0x8;
     u32 id;
 };
-
-typedef UnkSmState_A3_b64* __attribute__((aligned(4))) UnkSmStatePtr_A3_b64;
 
 struct UnkSmMachine_A3_b64 {
     virtual void vf_0x0();
@@ -28,30 +26,27 @@ struct UnkSmMachine_A3_b64 {
     u64 field_0x8;
     UnkSmState_A3_b64* current;
     UnkSmState_A3_b64* previous;
-    u32 count;
-    UnkSmStatePtr_A3_b64 states[16];
+    base::UnkCountedArray<UnkSmState_A3_b64*, 16> states;
     u32 pending;
     bool busy;
 };
 
-template <bool Launder>
-static inline bool FindState_A3_b64(UnkSmMachine_A3_b64* self, UnkSmStatePtr_A3_b64* states,
-                                    u32 id, UnkSmState_A3_b64*& out) {
-    UnkSmStatePtr_A3_b64* p = states ? states : self->states;
-    if (Launder)
-        asm("" : "+r"(p));
-    out = FindStateById(p, self->count, id);
+static inline bool FindState_A3_b64(UnkSmMachine_A3_b64* self, u32 id, UnkSmState_A3_b64*& out) {
+    u8* storage = self->states.storage;
+    // Keeps the states' address from being derived from the machine's.
+    asm("" : "+r"(storage));
+    UnkSmState_A3_b64** slot;
+    out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
 
-template <u32 None, bool Launder = false>
-static inline void SwitchState_A3_b64(UnkSmMachine_A3_b64* self, UnkSmStatePtr_A3_b64* states,
-                                      u32 id, UnkSmState_A3_b64* current) {
+template <u32 None>
+static inline void SwitchState_A3_b64(UnkSmMachine_A3_b64* self, u32 id, UnkSmState_A3_b64* current) {
     if (!current || current->id != id) {
         UnkSmState_A3_b64* found;
         UnkSmState_A3_b64* next;
         u32 enter;
-        if (FindState_A3_b64<Launder>(self, states, id, found)) {
+        if (FindState_A3_b64(self, id, found)) {
             next = found;
             enter = true;
         } else {
@@ -78,20 +73,15 @@ done:
     self->pending = None;
 }
 
-template <u32 Last, u32 None, bool Launder = false>
-static inline void RequestStateAt_A3_b64(UnkSmMachine_A3_b64* self, UnkSmStatePtr_A3_b64* states, u32 id) {
+template <u32 Last, u32 None>
+static inline void RequestState_A3_b64(UnkSmMachine_A3_b64* self, u32 id) {
     u32* pending = &self->pending;
     *pending = id;
     if (id > Last)
         return;
     if (self->busy)
         return;
-    SwitchState_A3_b64<None, Launder>(self, states, id, self->current);
-}
-
-template <u32 Last, u32 None>
-static inline void RequestState_A3_b64(UnkSmMachine_A3_b64* self, u32 id) {
-    RequestStateAt_A3_b64<Last, None>(self, nullptr, id);
+    SwitchState_A3_b64<None>(self, id, self->current);
 }
 
 struct UnkHydrogigaKey_A3_b64;
@@ -112,7 +102,7 @@ struct UnkHydrogigaSm_A3_b64 {
 };
 
 #define UNK_HYDROGIGA_REQUEST_A3_B64(owner, id)                                                               \
-    RequestStateAt_A3_b64<6, 7, true>(&(owner)->machine, (owner)->machine.states, id)
+    RequestState_A3_b64<6, 7>(&(owner)->machine, id)
 
 // Once the timer reaches 0.5, sets g_unk_710164a0e8 to the all-flags mask on the owner's timeline (+0x2e8)
 // and asks for state 1.

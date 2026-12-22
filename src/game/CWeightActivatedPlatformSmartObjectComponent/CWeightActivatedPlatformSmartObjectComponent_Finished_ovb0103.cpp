@@ -14,7 +14,7 @@
 #include "game/UnkSlots.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTUProperty.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -32,8 +32,6 @@ struct UnkSmState_ovb0103 {
     u32 id;
 };
 
-typedef UnkSmState_ovb0103* __attribute__((aligned(4))) UnkSmStatePtr_ovb0103;
-
 struct UnkSmMachine_ovb0103 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -45,8 +43,7 @@ struct UnkSmMachine_ovb0103 {
     u64 field_0x8;
     UnkSmState_ovb0103* current;
     UnkSmState_ovb0103* previous;
-    u32 count;
-    UnkSmStatePtr_ovb0103 states[16];
+    base::UnkCountedArray<UnkSmState_ovb0103*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -58,7 +55,7 @@ struct UnkSmOwner_ovb0103 {
 };
 
 static inline bool FindState_ovb0103(UnkSmMachine_ovb0103* self, u32 id, UnkSmState_ovb0103*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
