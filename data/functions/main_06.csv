@@ -1303,7 +1303,7 @@ address,size,name,name_source,subsystem,status
 0x710062e3bc,776,fn_710062e3bc,unknown,game/ai?,O
 0x710062e6c4,328,fn_710062e6c4,unknown,game/ai?,O
 0x710062e80c,76,fn_710062e80c,unknown,game/ai?,O
-0x710062e858,492,fn_710062e858,unknown,game/ai?,U
+0x710062e858,492,fn_710062e858,unknown,game/ai?,O
 0x710062ea44,52,fn_710062ea44,unknown,game/ai?,O
 0x710062ea78,168,fn_710062ea78,unknown,game/ai?,O
 0x710062eb20,452,fn_710062eb20,unknown,game/ai?,O
@@ -1423,7 +1423,7 @@ address,size,name,name_source,subsystem,status
 0x7100634b64,244,behaviortree::CPoisonFlyOnSamusDetectedAction::refl_GetClass,reflection,ai/behaviortree,O
 0x7100634c58,4,behaviortree::CPoisonFlyOnSamusDetectedAction::refl_AddFields,reflection,ai/behaviortree,O
 0x7100634c5c,388,behaviortree::CPoisonFlyOnSamusDetectedAction::refl_InitClass,reflection,ai/behaviortree,O
-0x7100634de0,1724,fn_7100634de0,unknown,ai/behaviortree?,U
+0x7100634de0,1724,fn_7100634de0,unknown,ai/behaviortree?,O
 0x710063549c,4,fn_710063549c,unknown,ai/behaviortree?,O
 0x71006354a0,756,fn_71006354a0,unknown,ai/behaviortree?,O
 0x7100635794,8,fn_7100635794,unknown,ai/behaviortree?,O
@@ -3600,7 +3600,7 @@ address,size,name,name_source,subsystem,status
 0x7100689d84,72,fn_7100689d84,unknown,game/ai?,O
 0x7100689dcc,220,fn_7100689dcc,unknown,game/ai?,O
 0x7100689ea8,216,fn_7100689ea8,unknown,game/ai?,O
-0x7100689f80,636,fn_7100689f80,unknown,game/ai?,U
+0x7100689f80,636,fn_7100689f80,unknown,game/ai?,O
 0x710068a1fc,4,fn_710068a1fc,unknown,game/ai?,O
 0x710068a200,1144,fn_710068a200,unknown,game/ai?,U
 0x710068a678,28,CScorpiusPoisonousGasAttack::refl_GetDynamicClass,reflection,game/ai,O
@@ -4400,7 +4400,7 @@ address,size,name,name_source,subsystem,status
 0x71006b4900,648,CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects,inferred,game/ai?,O
 0x71006b4b88,2840,fn_71006b4b88,unknown,game/ai?,U
 0x71006b56a0,1376,fn_71006b56a0,unknown,game/ai?,U
-0x71006b5c00,528,fn_71006b5c00,unknown,game/ai?,U
+0x71006b5c00,528,fn_71006b5c00,unknown,game/ai?,O
 0x71006b5e10,476,fn_71006b5e10,unknown,game/ai?,U
 0x71006b5fec,276,fn_71006b5fec,unknown,game/ai?,O
 0x71006b6100,628,fn_71006b6100,unknown,game/ai?,U
@@ -5477,7 +5477,7 @@ address,size,name,name_source,subsystem,status
 0x71006e0714,36,fn_71006e0714,unknown,game/ai?,O
 0x71006e0738,120,fn_71006e0738,unknown,game/ai?,O
 0x71006e07b0,184,CWarLotusAIComponent_ResetBumpFactor,inferred,game/ai?,O
-0x71006e0868,380,fn_71006e0868,unknown,game/ai?,U
+0x71006e0868,380,fn_71006e0868,unknown,game/ai?,O
 0x71006e09e4,232,fn_71006e09e4,unknown,game/ai?,O
 0x71006e0acc,468,fn_71006e0acc,unknown,game/ai?,O
 0x71006e0ca0,204,fn_71006e0ca0,unknown,game/ai?,O
@@ -6060,7 +6060,7 @@ address,size,name,name_source,subsystem,status
 0x71006fe07c,240,fn_71006fe07c,unknown,unknown,O
 0x71006fe16c,496,fn_71006fe16c,unknown,unknown,O
 0x71006fe35c,212,SetPoint2DFromSourceAndOffsetToOwner,inferred,unknown,O
-0x71006fe430,1124,fn_71006fe430,unknown,unknown,U
+0x71006fe430,1124,fn_71006fe430,unknown,unknown,O
 0x71006fe894,320,fn_71006fe894,unknown,unknown,O
 0x71006fe9d4,684,fn_71006fe9d4,unknown,unknown,m
 0x71006fec80,988,fn_71006fec80,unknown,engine/reflection?,U

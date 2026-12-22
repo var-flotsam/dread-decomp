@@ -2720,7 +2720,7 @@ address,size,name,name_source,subsystem,status
 0x7100d595a4,528,fn_7100d595a4,unknown,unknown,O
 0x7100d597b4,480,fn_7100d597b4,unknown,unknown,O
 0x7100d59994,1092,fn_7100d59994,unknown,unknown,U
-0x7100d59dd8,1324,fn_7100d59dd8,unknown,game/components?,U
+0x7100d59dd8,1324,fn_7100d59dd8,unknown,game/components?,O
 0x7100d5a304,1580,fn_7100d5a304,unknown,game/components?,U
 0x7100d5a930,96,fn_7100d5a930,unknown,game/components?,U
 0x7100d5a990,84,fn_7100d5a990,unknown,unknown,M
@@ -5424,7 +5424,7 @@ address,size,name,name_source,subsystem,status
 0x7100ddf344,240,CExplosionGfx::refl_GetClass,reflection,game,O
 0x7100ddf434,3628,CExplosionGfx::refl_AddFields,reflection,game,O
 0x7100de0260,388,CExplosionGfx::refl_InitClass,reflection,game,O
-0x7100de03e4,992,fn_7100de03e4,unknown,game?,U
+0x7100de03e4,992,fn_7100de03e4,unknown,game?,O
 0x7100de07c4,264,fn_7100de07c4,unknown,game?,O
 0x7100de08cc,36,fn_7100de08cc,unknown,game?,O
 0x7100de08f0,960,fn_7100de08f0,unknown,game?,O
@@ -5683,7 +5683,7 @@ address,size,name,name_source,subsystem,status
 0x7100dfbda4,152,fn_7100dfbda4,unknown,unknown,O
 0x7100dfbe3c,60,fn_7100dfbe3c,unknown,unknown,O
 0x7100dfbe78,592,fn_7100dfbe78,unknown,unknown,O
-0x7100dfc0c8,636,fn_7100dfc0c8,unknown,unknown,U
+0x7100dfc0c8,636,fn_7100dfc0c8,unknown,unknown,O
 0x7100dfc344,228,fn_7100dfc344,unknown,unknown,O
 0x7100dfc428,528,fn_7100dfc428,unknown,unknown,O
 0x7100dfc638,2852,fn_7100dfc638,unknown,unknown,m

@@ -533,7 +533,7 @@ address,size,name,name_source,subsystem,status
 0x710032e678,772,fn_710032e678,unknown,engine/reflection?,U
 0x710032e97c,292,fn_710032e97c,unknown,unknown,O
 0x710032eaa0,484,fn_710032eaa0,unknown,unknown,O
-0x710032ec84,332,fn_710032ec84,unknown,unknown,U
+0x710032ec84,332,fn_710032ec84,unknown,unknown,O
 0x710032edd0,560,fn_710032edd0,unknown,unknown,U
 0x710032f000,860,fn_710032f000,unknown,unknown,U
 0x710032f35c,368,fn_710032f35c,unknown,unknown,U
@@ -785,7 +785,7 @@ address,size,name,name_source,subsystem,status
 0x710033cf44,4,fn_710033cf44,unknown,game?,O
 0x710033cf48,836,fn_710033cf48,unknown,game?,O
 0x710033d28c,180,fn_710033d28c,unknown,game?,O
-0x710033d340,936,fn_710033d340,unknown,game?,U
+0x710033d340,936,fn_710033d340,unknown,game?,O
 0x710033d6e8,1304,fn_710033d6e8,unknown,game?,U
 0x710033dc00,220,fn_710033dc00,unknown,game?,O
 0x710033dcdc,492,fn_710033dcdc,unknown,game?,O
@@ -2386,7 +2386,7 @@ address,size,name,name_source,subsystem,status
 0x7100388198,4,behaviortree::CFollowRouteAction::refl_AddFields,reflection,ai/behaviortree,O
 0x710038819c,388,behaviortree::CFollowRouteAction::refl_InitClass,reflection,ai/behaviortree,O
 0x7100388320,36,fn_7100388320,unknown,ai/behaviortree?,O
-0x7100388344,236,fn_7100388344,unknown,ai/behaviortree?,U
+0x7100388344,236,fn_7100388344,unknown,ai/behaviortree?,O
 0x7100388430,140,fn_7100388430,unknown,ai/behaviortree?,O
 0x71003884bc,104,fn_71003884bc,unknown,ai/behaviortree?,O
 0x7100388524,8,fn_7100388524,unknown,ai/behaviortree?,O
