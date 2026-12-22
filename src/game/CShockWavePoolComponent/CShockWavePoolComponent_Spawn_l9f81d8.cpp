@@ -51,9 +51,14 @@ struct UnkPoolSpawned_l9f81d8 {
     Transform xform;  // 0x38
 };
 
+struct UnkPoolObject_l9f81d8 {
+    u8 pad_0x0[0x60];
+    u8 part[0x8];  // 0x60: an UnkBreakablePart
+};
+
 struct UnkPoolLink_l9f81d8 {
     u8 pad_0x0[0x10];
-    char* object;  // 0x10
+    UnkPoolObject_l9f81d8* object;  // 0x10
 };
 
 struct UnkPoolHolder_l9f81d8 {
@@ -97,7 +102,7 @@ static inline UnkModelManager* ModelManager() {
     return g_unk_71726b0cd8;
 }
 
-static inline char* Linked(UnkPoolHolder_l9f81d8* holder) {
+static inline UnkPoolObject_l9f81d8* Linked(UnkPoolHolder_l9f81d8* holder) {
     return holder->link ? holder->link->object : nullptr;
 }
 
@@ -139,14 +144,14 @@ ReflectedObject* fn_71009f81d8(UnkShockWavePool_l9f81d8* self, UnkPoolActor_l9f8
 
     if (actor) {
         if (UnkPoolHolder_l9f81d8* holder = actor->holder) {
-            char* object = Linked(holder);
+            UnkPoolObject_l9f81d8* object = Linked(holder);
             if (!object) {
                 fn_710115fe20(reinterpret_cast<UnkLifeHolder*>(holder));
                 object = Linked(holder);
             }
             if (object) {
                 auto* target = reinterpret_cast<UnkPoolTarget_l9f81d8*>(
-                    *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(object + 0x60)));
+                    *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(object->part)));
                 if (target && target->field_0x10) {
                     if (void* found = fn_71007c04f0(target->field_0x10))
                         fn_710111b96c(static_cast<UnkSpawnGroupList_ovb0065*>(found), reinterpret_cast<UnkWeakTarget*>(spawned));
