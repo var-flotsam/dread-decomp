@@ -107,13 +107,14 @@ with a variable matches none of them and asks for approval, and an unattended ru
    `--per-worker` functions of one unit (`prepare.py`'s value unless given here). In one message,
    start one background Agent per job (subagent_type lean-worker, model = the job's model, prompt = the job's
    prompt verbatim, description "lean <addr>"). Don't inspect their work. As workers return, refill the free slots
-   with `wave <free slots>`, without `--ended` while any worker runs, until it prints QUEUE EMPTY. Start an Opus
-   retry only once the Sonnet worker on the same file has reported back. When the last worker is back, hand steps 5
-   to 12, except the merge, to a `dread-job` and start the next batch's workers at once, in a worktree of their own.
-   - `--ended` (on `wave`, `land`, `file` or `record`) says every worker you started has returned. Pass it
-     only then: the first `wave` after a restart, which no worker survives, and `land` and `file` once the last
-     worker is back. Never pass it while any worker may still be running (compaction does not
-     stop one): a live job would be closed under its worker, lose try.py's budget cap,
+   with `wave <free slots>`, without `--ended` while any worker of this batch runs; when it has no job for a slot,
+   fill the slot from the next batch, in a worktree of its own. When this batch's last worker is back, run
+   `wave 8 --ended` and start what it prints; only a `QUEUE EMPTY` from that call is final. Then hand steps 5 to 12,
+   except the merge, to a `dread-job`.
+   - `--ended` (on `wave`, `land`, `file` or `record`) says every worker of this batch has returned. Pass it
+     only then: `wave`, `land` and `file` once the last worker is back, and the first `wave` after a restart, which
+     no worker survives. Never pass it while one may still be running (neither compaction nor a
+     handover stops one; the old ones fill slots): a live job would be closed under its worker, lose try.py's budget cap,
      and have its own result dropped. Without it, a running job is left alone, as before. With it, a function
      whose worker ended without its result file (a stall, a worker that stopped early) gets one rebuilt from
      try.py's count, printed as `RECOVERED 0x<addr>` (the grade of the last graded run, best score, graded runs
@@ -149,7 +150,7 @@ or `differs`. Everything but a match is in
    `SKIP 0x<addr>: ...` line; nothing of the earlier run is moved back to `drafts/`. Merge `origin/main` first, so
    the function list shows what the earlier run landed.
 
-**One command for steps 5 to 11.** Only once every worker you started has returned (step 4, `--ended`): steps
+**One command for steps 5 to 11.** Only once every worker of this batch has returned (step 4, `--ended`): steps
 5 and 6 pass `--ended` to `land` and `file`, which closes every job still open, so `finish` refuses to run them
 unless you say so with `--all-workers-back`:
 `PY tools/batch/lean/coord.py finish --tag <run> --all-workers-back` runs the steps below in order

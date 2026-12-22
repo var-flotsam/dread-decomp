@@ -86,8 +86,8 @@ hand-written includers; objects go to `build/baseline/obj/`, so parallel agents 
 - Agents never run `check.py`, `verify.py`, a generator, or a git command that changes the tree or
   the index. They report `files_changed`, headers included by generated code
   (`src/clones`, `src/reflection*`, `src/lifted`, `src/tables`) and a commit message.
-- The orchestrator reruns the generators named (`gen_clones.py`, `gen_statics.py`, `gen_tables.py`,
-  `gen_lift.py --prune`), runs `check.py --version 2.1.0 --update` once (no `REGRESSION`, `DUPLICATE`,
+- The orchestrator reruns the generators named through `verify.py --version 2.1.0 --regen <them>`, which also prunes
+  lifted copies and runs `check.py --update` (no `REGRESSION`, `DUPLICATE`,
   `EQUIV` or `RELOC` line; an `EQUIV-DEMOTE` line means a header change altered the code of a function that
   was verified equivalent, and `--update` wrote its row `stale`: commit that, or run `equiv_test.py --write` on
   its file again to prove it anew; `REFS` is a warning, #1275), `decl_check.py --conflicts --base origin/main`

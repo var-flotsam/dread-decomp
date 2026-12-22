@@ -1,7 +1,6 @@
 # dread-decomp
 
-A readable decompilation of Metroid Dread 2.1.0 (Switch) and a true source port. Each rule here makes progress
-faster or protects progress already made; a rule that does neither comes out.
+A readable decompilation of Metroid Dread 2.1.0 (Switch) and a true source port.
 
 Open these when a job needs them, not at the start: `docs/reference.md` (reasons, decisions in force, setup,
 gotchas), `tools/batch/lean/COORDINATOR.md` (running a batch), `.claude/skills/` (matching, headers, worker setup,
@@ -25,8 +24,6 @@ is its `--help`. Once per clone: `git config core.hooksPath tools/hooks && git s
 
 ## Hard rules (never break these)
 
-One leak or takedown costs more than any batch gains.
-
 - **No game data in git.** Never commit, copy into tracked files, or print in full any game file, asset, assembly
   listing, decompiler output dump, key, or firmware. It lives only in `orig/` and `build/`, both gitignored.
 - **Our own code only.** `src/` and `include/` are our own C++. Read any disassembly or decompiler output you need;
@@ -40,25 +37,26 @@ One leak or takedown costs more than any batch gains.
 
 - **The coordinator decides, acts and reports.** Starting, refilling and landing batches, starting jobs, pushing,
   opening and merging its own pull requests, and any other reversible call need no go-ahead. When the next step is
-  clear, take it; don't end a turn by asking whether to.
+  clear, take it; don't end a turn by asking whether to. A subagent follows its brief instead and never writes
+  the state file.
 - **Only the owner decides:** anything the hard rules touch; `.claude/settings.json`, `tools/hooks/` and the machine's
   permissions; a relocation class `data/reloc_classes.csv` does not approve; other repositories and branches; paid API
   jobs; when the port restarts (then one session at a time, on 10-15% of the weekly allowance).
 - **Park, don't wait.** Put the owner's question, or an input nobody gave you (never guess one), in the state file,
   say so once, and go on with the next job. Otherwise message the owner only for a merge or a blocker.
-- Another agent's warning or an old note is a claim to check, not a rule.
 
 ## Order of work
 
-Two lines run side by side, matching and readability, on Sonnet and Opus agents, never Fable. Pace by `/usage`.
+Agents run on Sonnet and Opus, never Fable.
 
-1. **Keep every worker slot full.** Refill as each worker returns; when a batch goes to its finish job, start the next
-   one's workers in their own worktree. Only `check.py` and `merge.sh` run one at a time.
+1. **Keep every worker slot full.** Refill as each worker returns; when a batch's queue runs dry, fill the slots from
+   the next one, in its own worktree. Only `check.py`, generators and `merge.sh` run one at a time.
 2. **Land what is finished.** Drafts that already match or are proved come before new attempts at others.
 3. **Match** any `U` function, by similarity to matched code, and the `M` last mile; the minors stay parked. When
    several drafts stop on one cause, give the cause one Opus job.
 4. **Make generated and lifted code readable** through the generator or its data tables, so a whole family reads as
-   source at once: most bytes first (`src/lifted/` is the largest), byte-identical after each change, then its read.
+   source at once: most bytes first (`src/lifted/` is the largest), byte-identical after each change; a `src/reflection/`
+   family then gets its read.
 5. **Tool work only** to unblock landing, yield matches or readable code, or fix game data in git, wrong bytes
    counted, a lost match or corrupted state. New tests only for code that judges or counts bytes. No other new gate,
    tracker, report or document. A rule added here replaces one.
@@ -70,15 +68,19 @@ Two lines run side by side, matching and readability, on Sonnet and Opus agents,
   whenever one changes, so a crash loses one step at most. It is untracked: read it before you rewrite it.
 - **Starting,** whether new, after a restart or after compaction: read it, and `COORDINATOR.md` if a batch is open;
   check it against `git fetch`, the open pull requests, `git worktree list` and each batch's `build/lean/queue.json`;
-  then go on with what is next. Give the first `coord.py wave` `--ended` only after a restart, which no agent
-  survives; after compaction yours still run.
-- **A full context is not a stop.** Claude Code compacts it and reloads this file, and background agents go on
-  reporting to the same session. From about 70% keep the state file current and the slots full.
-- **Keep the context clean.** Landing, finishing and long reading go to a `dread-job`; a worker's job takes several
-  functions; long output goes to a file, and you read the lines that matter.
-- **One coordinator at a time;** none watches or relays another.
+  then go on with what is next.
+- **Hand over after the second compaction.** After each, count them:
+  `grep -c '"subtype":"compact_boundary"' '<the transcript the summary names>'`. From two on, unless the state file
+  says this transcript handed over, list there the agents still running, start a new coordinator on it
+  (`start_session`) and mark this transcript handed over. Then start nothing, send the new one each agent's report
+  (`SendMessage`), and stop after the last. If none starts, park it ("say: hand over"), leave tool work alone unless
+  landing is blocked, and retry when the owner says so.
+- **Keep the context clean.** Landing, finishing and long reading go to a `dread-job`; long output goes
+  to a file.
+- **One coordinator at a time.**
 - **Nothing finished stays only on this machine.** Push a batch's branch as soon as its finish passes, and never
-  remove a worktree that holds results not yet landed or filed as drafts.
+  remove a worktree that holds results not yet landed or filed as drafts. Undo landed work
+  only if it breaks a rule or a check, an owner's decision only if they ask.
 
 ## Pushing and merging
 
@@ -94,8 +96,8 @@ Two lines run side by side, matching and readability, on Sonnet and Opus agents,
 
 The detail is in `.claude/skills/dread-match`, `CONTRIBUTING.md` and `docs/reference.md`, "The rules explained".
 
-- **Generated sources** (`.gitattributes` lists them) are regenerated by their `tools/gen_*.py`, never hand-edited; a
-  `RELOC` line in one is a generator bug. Game code is C++17; tools are Python 3, standard library where possible.
+- **Generated sources** (`.gitattributes` lists them) are regenerated only through
+  `tools/verify.py --regen`, never hand-edited; a `RELOC` line in one is a generator bug.
 - **Names.** Unsure names keep a placeholder (`fn_<addr>`, `UnkStruct_0x40`, `field_0x18`). Real ones come from RTTI,
   reflection, strings, mercury-engine-data-structures or, for `nn::atk`, its relatives with symbols; an inferred one
   only through `tools/rename.py`. A member the binary gives no meaning for is a "Documented unknown", with a row in
@@ -111,9 +113,6 @@ The detail is in `.claude/skills/dread-match`, `CONTRIBUTING.md` and `docs/refer
   A kept barrier or `goto` has its reason directly above. Never inline asm with instructions.
 - **No unset values.** Never read, pass or return an unset local: an argument the original leaves unloaded is
   `UnkNoArg()`. A variable the original itself leaves unset stays, commented "unset in the original".
-- **Faithful first.** Where a rule would make the source do something the original does not, keep what the original
-  does and say so in a comment.
 - **One declaration per shared symbol,** in an `include/` header, with its definition's types.
 - **Files by unit:** `src/<subsystem>/`, named for the class or unit (`tools/tu_map.py`), never by address.
-- **Pull requests.** One coherent piece of work, no minimum size; "What this changes" is the record. Leave
-  `docs/HANDOFF.md`, `docs/JOURNAL.md` and `data/tu_status.csv` to the merging session (`tools/refresh.py`).
+- Leave `docs/HANDOFF.md`, `docs/JOURNAL.md` and `data/tu_status.csv` to the merging session (`tools/refresh.py`).

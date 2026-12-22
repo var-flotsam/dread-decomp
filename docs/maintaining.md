@@ -264,7 +264,7 @@ The owner's decisions of 2026-12-15 on the friction audit, as they bear on how t
 re-judge, 7 the freeze, 8 the keyed family reads), and decision 9 accepts 2.9 to 2.14; the numbers below are the
 audit's.
 
-- **Matching first** (2.3). Batches overlap: the next one's workers start when the last one goes to its finish job,
+- **Matching first** (2.3). Batches overlap: the next one's workers start when the last one's queue runs dry,
   and each is pushed as soon as its `finish` passes, waiting on no other pull request. Making generated and lifted
   code readable runs beside them (owner, 2026-12-21). Other tool work is frozen, except fixes for a failure of the
   kinds the audit calls L (game data or excerpts getting in), C (wrong bytes counting, or a match lost) or D (shared
