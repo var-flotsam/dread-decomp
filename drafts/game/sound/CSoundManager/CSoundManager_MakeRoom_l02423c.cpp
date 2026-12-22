@@ -14,12 +14,6 @@
 using base::global::CRntVector;
 using base::snd::SoundHandle;
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && serial != -1 && ref->serial == serial)
-        return ref->object;
-    return nullptr;
-}
-
 struct UnkAudioPreset_b0038 {
     u8 pad_0x0[0x58];
     u64 key;  // 0x58

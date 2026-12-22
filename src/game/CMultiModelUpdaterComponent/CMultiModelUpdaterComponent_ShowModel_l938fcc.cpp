@@ -130,7 +130,7 @@ inline void SetFlag(UnkModelInstance_l938fcc* model, bool flag) {
     base::refl_SetBool<UnkClone_fn_71001c3314, 0x360>(reinterpret_cast<char*>(model->skeleton), flag);
 }
 
-inline void SetIdentity(base::math::Matrix44* m) {
+static inline void SetIdentity(base::math::Matrix44* m) {
     for (int i = 0; i < 16; ++i)
         m->m[i] = 0.0f;
     for (int i = 3; i >= 0; --i)

@@ -17,13 +17,6 @@ using base::snd::SoundHandle;
 struct UnkTunableRumble_l074c60;
 UnkHandle fn_7100074c60(UnkRumbleManager* self, const UnkTunableRumble_l074c60* rumble);
 
-// The sound a handle names while its slot still has the handle's count.
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && ref->serial == serial && serial != -1)
-        return ref->object;
-    return nullptr;
-}
-
 // The event's description, as far as this function reads it.
 struct UnkSoundEventDesc_lfca8cc {
     u8 pad_0x0[0x30];
