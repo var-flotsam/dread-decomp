@@ -4337,7 +4337,7 @@ address,size,name,name_source,subsystem,status
 0x71001ef364,148,fn_71001ef364,unknown,engine/reflection?,O
 0x71001ef3f8,156,fn_71001ef3f8,unknown,engine/reflection?,O
 0x71001ef494,460,fn_71001ef494,unknown,engine/reflection?,U
-0x71001ef660,540,fn_71001ef660,unknown,engine/reflection?,U
+0x71001ef660,540,fn_71001ef660,unknown,engine/reflection?,O
 0x71001ef87c,28,fn_71001ef87c,unknown,engine/reflection?,O
 0x71001ef898,268,fn_71001ef898,unknown,engine/reflection?,O
 0x71001ef9a4,152,fn_71001ef9a4,unknown,engine/reflection?,O
