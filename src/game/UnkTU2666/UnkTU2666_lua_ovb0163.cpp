@@ -268,8 +268,7 @@ s32 LoadPackSync(lua_State* L) {
         }
         UnkSoundMgr* sound = g_unk_7101d4d820;
         CFilePathStrId id(name, true);
-        auto request = reinterpret_cast<bool (*)(UnkSoundMgr*, const CFilePathStrId*)>(fn_7100107b74);
-        result = loaded & request(sound, &id);
+        result = loaded & fn_7100107b74(sound, &id);
     }
     return fn_71010c0b40(L, "b", result);
 }

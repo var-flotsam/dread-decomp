@@ -6,6 +6,8 @@
 #include "base/math/Matrix44.h"
 #include "types.h"
 
+struct UnkAimAction_b8fb48;
+struct UnkAimSamples_b8fb48;
 struct UnkTrackAction;
 struct UnkPosition;
 
@@ -15,3 +17,4 @@ using UnkAimAction = UnkTrackAction;
 // (src/game/CAIAimAction/CAIAimAction_Pose_lb8fa7c.cpp).
 bool fn_7100b8fa7c(UnkAimAction* action, f32* angle, const base::math::Matrix44* matrix, u64* hash, UnkPosition* position,
                    bool flag, bool flag2);
+void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out, f32 start, f32 end, f32 step);

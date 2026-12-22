@@ -134,7 +134,8 @@ struct UnkLifeState_ovb0000 {
     }
 };
 
-void fn_7101160278(UnkLifeState_ovb0000* self, f32 value) {
+// The flag its callers pass is not read.
+void fn_7101160278(UnkLifeState_ovb0000* self, f32 value, bool) {
     f32 old = self->life;
     f32 life;
     if (value <= 0.0f)

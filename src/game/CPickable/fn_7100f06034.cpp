@@ -1,10 +1,10 @@
 // CPickable unit: stores a position and moves each attached sub-object to a spread-out offset of it.
 // Names and layouts are placeholders.
 #include "game/CPickable.h"
+#include "game/StartColorFadeFromToOverTime.h"
 #include "types.h"
 
 struct UnkStruct_71007455dc;
-void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
 
 void fn_7100f06034(UnkPickable* self, const f32* pos) {
     self->pos.x = pos[0];

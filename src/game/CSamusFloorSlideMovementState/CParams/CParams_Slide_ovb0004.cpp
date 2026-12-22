@@ -356,7 +356,7 @@ void fn_710099230c(UnkSlideState_ovb0004* self) {
 // ---- fn_7100992044: enter ----
 
 void fn_7100992044(UnkSlideState_ovb0004* self, s32 mode) {
-    fn_710099d6f0(reinterpret_cast<UnkStandState_A6_b70*>(self));
+    fn_710099d6f0(reinterpret_cast<UnkStandState_A6_b70*>(self), mode);
     self->state = 1;
     UnkSlideCollisionObject_ovb0004* object;
     if (UnkSlideBody_ovb0004* body = FindBody_ovb0004(self, &object)) {

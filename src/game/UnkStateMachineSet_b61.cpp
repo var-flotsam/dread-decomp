@@ -89,21 +89,6 @@ void fn_7100dd905c(UnkSmOwner_b61<0>* self) {
     RequestState_b61<8, 9>(&self->machine, 7);
 }
 
-struct UnkSmFlagged_b61 {
-    UnkSmMachine_b61 machine;
-    u8 pad_0xb0[0x269 - 0xb0];
-    bool field_0x269;
-};
-void fn_7100dd3624(UnkSmFlagged_b61*);
-extern bool g_unk_71727bdf80 __attribute__((visibility("hidden")));
-
-void fn_7100dd3520(UnkSmFlagged_b61* self) {
-    self->field_0x269 = false;
-    fn_7100dd3624(self);
-    g_unk_71727bdf80 = false;
-    RequestState_b61<8, 9>(&self->machine, 2);
-}
-
 // A machine at +0x30 whose requests can wait for a delay (fn_7100fd0d40).
 struct UnkSmDelayed_b61 {
     u8 pad_0x0[0x30];

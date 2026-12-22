@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CMapAcquisitionComponent.h"
+#include "game/CUsableComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTUProperty.h"
@@ -24,8 +25,6 @@ struct UnkMapAcquisition_la8593c {
     CStrId vf_0x2d8() { return reinterpret_cast<CStrId (*)(UnkMapAcquisition_la8593c*)>(vtable[0x2d8 / 8])(this); }
 };
 static_assert(__builtin_offsetof(UnkMapAcquisition_la8593c, table) == 0x7d0, "layout");
-
-void fn_7100a9eff4(UnkMapAcquisition_la8593c* self, CBlackboard* blackboard);  // the base method
 
 static inline const CGameBBPropID& AcquiredId() {
     CGameBBPropID& qid = ItemQualifiedId(g_unk_7172750dd0);

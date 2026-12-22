@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710020e56c,704,drafts/game/UnkTU293/UnkTU293_Draw_l20e56c.cpp,operations,5.6,166,nodraft1220,early stop; frame 0xc0 vs 0xb0 and register/spill layout differ; opcodes 85% in same order; call count 15 vs 1
+0x710020e56c,704,drafts/game/UnkTU293/UnkTU293_Draw_l20e56c.cpp,operations,47.7,92,anyu1222g,same 176 insns; frame 0xc0 and 15 stack slots; opcodes 96.6% in order; source data/count null path and spill a

@@ -1333,12 +1333,6 @@ void fn_7100dd8f50() {
     return;
 }
 
-namespace h { extern HIDDEN char g_unk_71727bdf80[]; }
-void fn_7100dd9150() {
-    *(u8*)(char*)h::g_unk_71727bdf80 = (u8)(u64)(0);
-    return;
-}
-
 namespace callee { char* fn_7100000250(char*, char*, char*); }
 namespace callee { char* fn_71000003d4(char*, char*, u32); }
 namespace fp { void fn_710000051c(); }

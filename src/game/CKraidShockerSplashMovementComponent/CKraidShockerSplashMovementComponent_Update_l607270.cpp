@@ -5,6 +5,7 @@
 
 #include "base/color/CColor4F.h"
 #include "game/CFXComponent.h"
+#include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkMovementComponent.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU133.h"
@@ -17,7 +18,6 @@
 using base::color::CColor4F;
 
 struct UnkSlots;
-bool fn_71001c2a2c(UnkSlots* self, u32 kind, const CColor4F* color, u32 mode);
 
 struct UnkSplashOwner_l607270 {
     void** vtable;

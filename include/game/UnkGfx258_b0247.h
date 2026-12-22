@@ -89,7 +89,7 @@ struct UnkGfx258_b0247 {
     u8 pad_0x317add4[0x317ae18 - 0x317add4];
     u64 field_0x317ae18;
     u8 pad_0x317ae20[0x317af68 - 0x317ae20];
-    void* field_0x317af68;
+    struct UnkUniformTables* field_0x317af68;
     void* field_0x317af70;
     u8 pad_0x317af78[0x3183650 - 0x317af78];
     s32 field_0x3183650;

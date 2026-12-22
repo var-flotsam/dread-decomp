@@ -13,7 +13,7 @@ struct UnkTargetUniforms_l1d476c {
     u8 pad_0x0[0x317ae18];
     u64 field_0x317ae18;  // the matrix uniform's location
     u8 pad_0x317ae20[0x317af68 - 0x317ae20];
-    void* field_0x317af68;  // the program state
+    UnkUniformTables* field_0x317af68;  // the program state
 };
 static_assert(__builtin_offsetof(UnkTargetUniforms_l1d476c, field_0x317af68) == 0x317af68, "layout");
 

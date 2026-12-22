@@ -300,7 +300,7 @@ struct UnkOwner_b0154e {
     u8 pad_0x317aXXX[0x317ae20 - 0x317a9e0 - sizeof(base::global::CRntVector<UnkEntry_b0154e>)];
     u64 field_0x317ae20;
     u8 pad_0x317ae28[0x317af68 - 0x317ae28];
-    void* field_0x317af68;
+    UnkUniformTables* field_0x317af68;
 };
 
 
@@ -340,7 +340,7 @@ struct UnkUniformSet_b0154f {
     u64 mode_b;          // 0x38
     u64 mode_c;          // 0x40
     u8 pad_0x48[0x88];
-    void* state;         // 0xd0
+    UnkUniformTables* state;         // 0xd0
 };
 
 struct UnkGfxF_b0154 {
@@ -554,17 +554,17 @@ void fn_71001d4be4(UnkGfxS_b0154* self, UnkViewport_b0154s* viewport, f32 r, f32
     values[1] = 1.0f / self->field_0x5c;
     values[2] = values[3] = 0.0f;
     if (location)
-        fn_710015e1f0(slots[0], 1, location, 4, values);
+        fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, values);
     if (fn_71001aa0b4(slots[1], 1, 0xd2, &location)) {
         color = g_unk_7101647c5c;
-        fn_710015e1f0(slots[0], 1, location, 4, color.v);
+        fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, color.v);
     }
     if (fn_71001aa0b4(slots[1], 1, 0x5a, &location)) {
         color.v[0] = powf(r, 2.2f);
         color.v[1] = powf(g, 2.2f);
         color.v[2] = powf(b, 2.2f);
         color.v[3] = 1.0f;
-        fn_710015e1f0(slots[0], 1, location, 4, color.v);
+        fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, color.v);
     }
     fn_7100159490(viewport->x, viewport->y, viewport->width, viewport->height, viewport->min_depth,
                   viewport->max_depth);
@@ -578,7 +578,7 @@ void fn_71001d4be4(UnkGfxS_b0154* self, UnkViewport_b0154s* viewport, f32 r, f32
     fn_7100159530();
     if (location) {
         values[0] = 1.0f;
-        fn_710015e1f0(slots[0], 1, location, 4, values);
+        fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, values);
     }
 }
 
@@ -605,22 +605,22 @@ void fn_71001d4dbc(UnkGfxR_b0154* self, void* object, UnkViewport_b0154r* viewpo
     UnkVec4_b0154r color;
     if (fn_71001aa0b4(slots[1], 1, 0x5a, &location)) {
         values[0] = values[1] = values[2] = values[3] = 0.0f;
-        fn_710015e1f0(slots[0], 1, location, 4, values);
+        fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, values);
     }
     fn_71001aa0b4(slots[1], 1, 0x5b, &location);
     values[0] = 0.0f;
     values[1] = 1.0f / self->field_0x5c;
     values[2] = values[3] = 0.0f;
     if (location)
-        fn_710015e1f0(slots[0], 1, location, 4, values);
+        fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, values);
     if (fn_71001aa0b4(slots[1], 1, 0xd2, &location)) {
         color = g_unk_7101647c5c;
-        fn_710015e1f0(slots[0], 1, location, 4, color.v);
+        fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, color.v);
     }
     if (object == nullptr) {
         if (fn_71001aa0b4(slots[1], 1, 0x5a, &location)) {
             color = g_unk_7101647c2c;
-            fn_710015e1f0(slots[0], 1, location, 4, color.v);
+            fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, color.v);
         }
     }
     fn_7100159490(viewport->x, viewport->y, viewport->width, viewport->height, viewport->min_depth,
@@ -635,7 +635,7 @@ void fn_71001d4dbc(UnkGfxR_b0154* self, void* object, UnkViewport_b0154r* viewpo
     fn_7100159530();
     if (location) {
         values[0] = 1.0f;
-        fn_710015e1f0(slots[0], 1, location, 4, values);
+        fn_710015e1f0(static_cast<UnkUniformTables*>(slots[0]), 1, location, 4, values);
     }
 }
 

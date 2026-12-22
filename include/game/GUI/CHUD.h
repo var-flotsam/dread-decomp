@@ -17,5 +17,5 @@ bool fn_71011e7c18(UnkHud_2950* self, const UnkItemChange_2950* change);
 bool fn_71011e7cbc(UnkHud_42cc* self, const UnkItemChange_42cc* change);
 void fn_71011e7700(base::global::CRntVector<UnkHudOwnedPtr>* self, UnkHudOwnedPtr* value);
 extern void* g_unk_7101cb6040[];
-void fn_71011df1b0();
+UnkAeionIdList_ovb0017& fn_71011df1b0();
 extern __attribute__((visibility("hidden"))) UnkAeionIdList_ovb0017 g_unk_7172a10040;

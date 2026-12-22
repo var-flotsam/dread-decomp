@@ -118,7 +118,7 @@ struct UnkPlayerInfoMsg_ovb0071 {
 
 UnkTimedEntry_ovb0071* fn_7100f0ca9c(UnkTimedMap_ovb0071* self, UnkTimedEntry_ovb0071* it);
 void fn_7100841270(void* target, void** slot);
-void fn_7100f0d88c(UnkPlayerInfo_ovb0071* self);
+void fn_7100f0d88c(UnkPlayerInfo_ovb0071* self, void* source);
 void fn_7100f0be58(UnkPlayerInfo_ovb0071* self, bool flag);
 
 static inline void* Manager_ovb0071() {
@@ -153,7 +153,7 @@ bool CPlayerInfo_RefreshHasItemFlagOnMessage(UnkPlayerInfo_ovb0071* self, UnkPla
 }
 
 u32 fn_7100f0d7b0(UnkPlayerInfo_ovb0071* self, void* source, const CVector3D* pos) {
-    fn_7100f0d88c(self);
+    fn_7100f0d88c(self, source);
     if (self->count == 0) {
         if (fn_7100eef674(Manager_ovb0071())) {
             self->pending = 2;

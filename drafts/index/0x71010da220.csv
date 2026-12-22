@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010da220,584,drafts/game/UnkTU2689/UnkTU2689_Hold_l0da220.cpp,operations,6.8,133,lean-e,0x18d0 byte store not addressed off the 0x18b0 base (extra mov); 3 extra instructions; params copy at 0x284->0
+0x71010da220,584,drafts/game/UnkTU2689/UnkTU2689_Hold_l0da220.cpp,operations,27.4,105,anyu1222g,one instruction short (146 vs 145); self+0x29c address hoisted into x20 before the timeline test; 0x18d0/0x18b

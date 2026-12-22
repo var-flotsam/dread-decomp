@@ -1,5 +1,6 @@
 // Unit 222 (0x710019b5ec-0x710019bd2c): a one-shot shutdown over two arrays (0x98-byte entries,
 // then the owner's child pointers). Names and layouts are placeholders.
+#include "game/UnkTU221.h"
 #include "game/UnkTU222.h"
 #include "types.h"
 
@@ -7,13 +8,11 @@ struct UnkEntry_0x98_UnkUnit222 {
     u8 unk_0x0[0x98];
 };
 
-struct UnkChild_710019b304;
-
 struct UnkOwner_710019b9c8 {
     u8 unk_0x0[0x28];
     u32 child_count;  // 0x28
     u8 unk_0x2c[0x14];
-    UnkChild_710019b304** children;  // 0x40
+    UnkBillboardDrawable** children;  // 0x40
 };
 
 struct Unk_710019b9c8 {
@@ -26,7 +25,6 @@ struct Unk_710019b9c8 {
 };
 
 void fn_7100195114(UnkEntry_0x98_UnkUnit222* entry);
-void fn_710019b304(UnkChild_710019b304* child);
 
 void fn_710019b9c8(Unk_710019b9c8* self) {
     if (self->done)

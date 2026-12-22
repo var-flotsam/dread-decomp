@@ -1,6 +1,6 @@
-// Unit 1442 of tools/tu_map.py: whether the actor may go on toward a point. Never under a push or crazy
-// track; otherwise, while a reach limit is set, runs the AI path follower's side search (fn_710035e8d8) from
-// `from` toward the target and tells whether the distance found is within the limit. Names and layouts are placeholders.
+// Unit 1442: whether the actor may go on toward a point. Never under a push or crazy track; else, while a
+// reach limit is set, runs the path follower's side search and checks the distance it finds against the
+// limit. Names and layouts are placeholders.
 #include <functional>
 
 #include "base/math/CVector.h"
@@ -51,6 +51,15 @@ struct UnkSelf_l96f05c {
     bool has_limit;  // 0xc84
 };
 
+// The side search's result as this function holds it: 0x14 bytes.
+struct UnkSearchOut_l96f05c {
+    CVector2D a;
+    CVector2D b;
+    f32 distance;
+
+    UnkSearchOut_l96f05c() : a{0.0f, 0.0f}, b{0.0f, 0.0f}, distance(-1.0f) {}
+};
+
 // The third column of a transform: the direction it faces.
 static inline CVector3D UnkAxisZ(const base::math::Matrix44& m) {
     CVector3D v;
@@ -58,6 +67,33 @@ static inline CVector3D UnkAxisZ(const base::math::Matrix44& m) {
     v.y = m.m[6];
     v.z = m.m[10];
     return v;
+}
+
+// Runs the side search from `from` to `to`; `distance` receives the length it finds.
+static inline bool UnkSearchSide(UnkSelf_l96f05c* self, const CVector2D* from, const UnkTarget_l96f05c* target,
+                                 f32* distance) {
+    UnkPathAI_l96f05c* ai = self->owner->ai;
+    UnkAIPathFollower* follower = reinterpret_cast<UnkAIPathFollower*>(ai->follower);
+    u32 forward;
+    CVector2D point = {0.0f, 0.0f};
+    bool blocked;
+    s32 edge_from = -1;
+    s32 edge_to = -1;
+    f32 step = ai->vf_0x6f0();
+    const CVector2D* to = &target->pos;
+    UnkSearchOut_l96f05c out;
+
+    CVector2D dir;
+    fn_710007b430(&dir, &self->movement->dir);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
+    CVector2D facing;
+    CVector3D axis = UnkAxisZ(m);
+    fn_710007b430(&facing, &axis);
+
+    return fn_710035e8d8(follower, from, to, &dir, &facing, self->flag, &point, &forward, step, &blocked,
+                         reinterpret_cast<f32*>(&edge_from), reinterpret_cast<f32*>(&edge_to),
+                         reinterpret_cast<u32*>(distance), reinterpret_cast<UnkAIPathSearchOut*>(&out),
+                         std::function<void()>());
 }
 
 bool fn_710096f05c(UnkSelf_l96f05c* self, UnkTarget_l96f05c* target, const CVector2D* from, bool near_only,
@@ -75,28 +111,7 @@ bool fn_710096f05c(UnkSelf_l96f05c* self, UnkTarget_l96f05c* target, const CVect
     if (!(limit < 10.0f) && near_only)
         return true;
 
-    UnkPathAI_l96f05c* ai = self->owner->ai;
-    u32 forward;
-    CVector2D point = {0.0f, 0.0f};
-    bool blocked;
-    s32 edge_from = -1;
-    s32 edge_to = -1;
-    f32 step = ai->vf_0x6f0();
-    UnkAIPathFollower* follower = reinterpret_cast<UnkAIPathFollower*>(ai->follower);
-    const CVector2D* to = &target->pos;
-    UnkAIPathSearchOut out;
-
-    CVector2D dir;
-    fn_710007b430(&dir, &self->movement->dir);
-    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
-    CVector2D facing;
-    CVector3D axis = UnkAxisZ(m);
-    fn_710007b430(&facing, &axis);
-
-    bool found = fn_710035e8d8(follower, from, &target->pos,&dir, &facing, self->flag, &point, &forward, step, &blocked,
-                               reinterpret_cast<f32*>(&edge_from), reinterpret_cast<f32*>(&edge_to),
-                               reinterpret_cast<u32*>(&distance), reinterpret_cast<UnkAIPathSearchOut*>(&out),std::function<void()>());
-    if (!found)
+    if (!UnkSearchSide(self, from, target, &distance))
         return true;
     bool within = distance <= limit + 1.0f;
     if (out_distance)

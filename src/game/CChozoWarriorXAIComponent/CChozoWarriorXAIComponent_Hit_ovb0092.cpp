@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIAttackComponent.h"
 #include "game/CAIManager/CTunableAIManager.h"
+#include "game/CChozoWarriorXAIComponent.h"
 #include "game/UnkManager_71726af468.h"
 #include "types.h"
 
@@ -19,7 +20,6 @@ using base::reflection::ReflectedObject;
 struct UnkWarriorXAI_ovb0092;
 void fn_71004990ac(UnkWarriorXAI_ovb0092* self);
 struct UnkSelf_710048ecbc;
-void fn_710048ecbc(UnkSelf_710048ecbc* self);
 struct UnkCommanderPlayer_b67a2;
 
 static inline UnkManager_71726af468* Manager_ovb0092() {

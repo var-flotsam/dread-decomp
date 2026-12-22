@@ -130,8 +130,8 @@ void fn_710068a200(UnkGasAttack_l68a200* self) {
     desc.position.z = self->aim.z;
     desc.field_0x120 = true;
     desc.radius = g_unk_7172702030.radius + 84.0f;
-    desc.field_0x130 = g_unk_7172702030.field_0x34;
-    desc.field_0x134 = g_unk_7172702030.field_0x38;
+    desc.field_0x130 = g_unk_7172702030.growing_time;
+    desc.field_0x134 = g_unk_7172702030.time_at_max;
     const base::math::Matrix44& facing =
         fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
     desc.field_0x12c = facing.m[2] > -0.001f ? 1.5707964f : -1.5707964f;

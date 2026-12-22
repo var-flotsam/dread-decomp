@@ -39,7 +39,8 @@ struct UnkWarriorAI_A2_b70 {
 };
 
 extern UnkWarriorEventId_A2_b70* g_unk_71726d1288 __attribute__((visibility("hidden")));
-void fn_710049d190(UnkWarriorAI_A2_b70* self);
+struct UnkWarriorLinkOwner_l49d190;  // the component as fn_710049d190 reads it
+void fn_710049d190(UnkWarriorLinkOwner_l49d190* self);
 
 bool fn_710049cff0(UnkWarriorAI_A2_b70* self, UnkWarriorEvent_A2_b70* event) {
     if (event->kind == 1) {
@@ -50,7 +51,7 @@ bool fn_710049cff0(UnkWarriorAI_A2_b70* self, UnkWarriorEvent_A2_b70* event) {
             record->hit = true;
         } else if (id == g_unk_71726d1288) {
             record->state = 3;
-            fn_710049d190(self);
+            fn_710049d190(reinterpret_cast<UnkWarriorLinkOwner_l49d190*>(self));
         }
     }
     return true;

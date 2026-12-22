@@ -14,6 +14,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
+#include "game/behaviortree/CEmmyPatrolSearchingAction.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
@@ -24,9 +25,6 @@ struct UnkNavComponent_b66a4;
 struct UnkNavPath_b66a4;
 bool fn_710054c504(UnkEmmyAI_b57a3* self, bool flag);
 UnkNavPath_b66a4* fn_71006f4e78(UnkNavComponent_b66a4* self);
-
-extern char g_unk_71726df038[];
-extern char g_unk_71726debe0[];
 
 // The E.M.M.I.'s speed tunables.
 struct UnkEmmySpeeds_l54bf1c {

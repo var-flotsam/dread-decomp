@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100dae6dc,356,drafts/game/CAIManager/CTunableAIManager/CTunableAIManager_EmmyDetect_ldae6dc.cpp,control flow,25.8,63,lean-ready-20261214,loop over unaligned list at +0xc: original has no empty-count precheck and no x26; opcodes 93% in order
+0x7100dae6dc,356,drafts/game/CAIManager/CTunableAIManager/CTunableAIManager_UpdateDetection_ldae6dc.cpp,operations,29.2,62,anyu1222h,opcodes 99.4% in order: original keeps add x21;#0xc separate from the loop-head ldr (ours pre-index; possibly

@@ -40,3 +40,4 @@ namespace unk_static_init {
 struct UnkEnumType;
 }
 extern unk_static_init::UnkEnumType g_unk_71729f02a0;
+void fn_7100fca440(char* p0);

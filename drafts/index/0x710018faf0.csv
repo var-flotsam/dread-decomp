@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710018faf0,1200,drafts/game/UnkTU210/fn_710018faf0.cpp,operations,21.8,234,large-plan,plain stores with the unit's no-strict-aliasing flag; body lines up; but the loop counter becomes a byte offset with a 64-bit exit compare (original: 64-bit index; 32-bit compare) and setup spills differ
+0x710018faf0,1200,drafts/game/UnkTU210/UnkTU210_Billboards_l18faf0.cpp,operations,37.2,188,anyu1222g,301 vs 300 insns; frame matches; opcodes 91.5%; ours scales the count early (lsl) and keeps it in another regi

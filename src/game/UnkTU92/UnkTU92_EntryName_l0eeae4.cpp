@@ -50,7 +50,6 @@ inline UnkReflTypedPtr KeyFieldOf(const UnkTypedRef* entry) {
     return fn_71000eee7c(reinterpret_cast<const UnkReflTypedPtr*>(entry), &key);
 }
 
-// NON_MATCHING(minor): registers only: two instructions use other registers
 bool fn_71000eeae4(UnkNoArg, UnkListEntry_b0236* entry, UnkTypedRef* out) {
     UnkListEntry_b0236* parent = reinterpret_cast<UnkListEntry_b0236*>(entry->field_0x60);
     if (!parent) {
@@ -77,9 +76,10 @@ bool fn_71000eeae4(UnkNoArg, UnkListEntry_b0236* entry, UnkTypedRef* out) {
         return true;
     }
     UnkReflTypedPtr ref = PointeeOf(type, data);
+    char* ref_type = ref.type;
     void* p = ref.ptr;
     UnkTypedRef obj;
-    obj.type = reinterpret_cast<const CType*>(fn_710009dcd8(fn_710009dcd8(ref.type, p), p));
+    obj.type = reinterpret_cast<const CType*>(fn_710009dcd8(fn_710009dcd8(ref_type, p), p));
     obj.ptr = p;
     UnkReflTypedPtr found = KeyFieldOf(&obj);
     UnkTypedRef src;

@@ -29,7 +29,6 @@ struct UnkOwnedPtr_01025a9c {
 };
 
 struct UnkTable_0x28_01025a9c;
-void fn_71010287d4(UnkTable_0x28_01025a9c* self);
 
 struct UnkTable_0x28_01025a9c {
     void* field_0x0;

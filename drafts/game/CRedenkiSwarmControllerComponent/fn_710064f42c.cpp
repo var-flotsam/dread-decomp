@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/StartColorFadeFromToOverTime.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -23,7 +24,6 @@ struct UnkFadeGroup_b0012;
 
 // As src/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_Start_b55.cpp declares it.
 struct UnkTarget;
-void fn_71007456fc(UnkTarget* target, u8 value);
 
 // A node of the path: its area and index on it.
 struct UnkPathKey_l64f42c {

@@ -4,19 +4,10 @@
 // arguments), true unless `id` is in the u16 list at +0x27768 (count +0x27770). Names and layouts are
 // placeholders.
 #include "game/UnkActor.h"
+#include "game/UnkChozoRobotSoldierAI.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
-
-// As src/game/CBatalloonAIComponent/fn_71003de7b4.cpp declares it.
-
-struct UnkChozoRobotSoldierAI_b66a2 {
-    u8 pad_0x0[0x30];
-    UnkActor* actor;
-    u8 pad_0x38[0x27768 - 0x38];
-    u16* ids;
-    u32 id_count;
-};
 
 bool fn_71011074b8(UnkChozoRobotSoldierAI_b66a2* self);
 

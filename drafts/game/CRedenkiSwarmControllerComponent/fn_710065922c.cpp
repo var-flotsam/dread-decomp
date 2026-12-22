@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
+#include "game/StartColorFadeFromToOverTime.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU2560.h"
 #include "game/UnkTU54.h"
@@ -74,8 +75,6 @@ struct UnkRedenkiCell_ovb0084;
 struct UnkRedenkiCellArray_ovb0084;
 
 u8 fn_71007452a4(UnkTarget* target);
-void fn_71007456fc(UnkTarget* target, u8 value);
-void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
 void fn_710065b1b0(UnkRedenkiSubLists_ovb0084* self, u32 n);
 void fn_710065a37c(UnkRedenkiFxCtrl_ovb0084* self, UnkRedenkiDart_ovb0084* member);
 UnkRedenkiCell_ovb0084* fn_710065a7dc(UnkRedenkiCellArray_ovb0084* self, u32 index);

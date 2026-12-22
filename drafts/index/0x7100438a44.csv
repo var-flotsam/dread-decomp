@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100438a44,208,drafts/game/CChozoCommanderPowerPulseAttack/fn_7100438a44.cpp,conditions,23.1,40,lean,
+0x7100438a44,208,drafts/game/CChozoCommanderPowerPulseAttack/CChozoCommanderPowerPulseAttack_CanStart_l438a44.cpp,operations,50.9,25,anyu1222g,original keeps cset w20 and ORs it after the call; every return goes through and w0;w8;#1; barrier form (attem

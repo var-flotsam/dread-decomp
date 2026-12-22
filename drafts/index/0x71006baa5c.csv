@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006baa5c,920,drafts/game/CShelmitAIComponent/CShelmitAIComponent_Release_l6baa5c.cpp,control flow,3.5,220,nodraft1220,control flow: original hoists block address (this+0x14780 in x21) and tests the enter flag before the skip fla
+0x71006baa5c,920,drafts/game/CShelmitAIComponent/CShelmitAIComponent_Switch_l6baa5c.cpp,control flow,4.3,213,anyu1222h,control flow: enter branch is laid out after the leave branch (tbnz vs tbz); self+0x14780 not kept in x21 from

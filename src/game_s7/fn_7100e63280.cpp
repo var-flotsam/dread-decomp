@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
+#include "game/UnkTU2563.h"
 #include "game/UnkTUInit.h"
 
 using namespace unk_static_init;
@@ -278,7 +279,6 @@ void fn_7100e3c4a0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c4658[];
 extern StrIdBase g_unk_71727c4660;
 extern StrIdBase g_unk_71727c4668;
-extern char g_unk_71727c4670[];
 
 void InitMinimapDataStatics() {
     InitHeaderIds(&g_unk_71727c7170.ids);

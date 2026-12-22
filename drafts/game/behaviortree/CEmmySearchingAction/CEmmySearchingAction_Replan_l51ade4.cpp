@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
@@ -12,7 +13,6 @@ extern "C" float sqrtf(float);
 extern void* g_unk_7101a47fd0[];
 
 struct UnkEmmyAI_b0068;
-bool fn_71005472bc(UnkEmmyAI_b0068* ai);
 void CollectRecordChildrenAcceptedByFilter(void* source, bool flag, u32 mode, base::global::CRntVector<void*>* out);
 
 struct UnkSearchingAction_l51bb04;

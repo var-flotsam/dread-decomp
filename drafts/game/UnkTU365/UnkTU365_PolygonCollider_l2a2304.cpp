@@ -16,7 +16,6 @@ struct UnkObj_l289ec0;
 struct UnkNameRef_l289ec0;
 struct UnkTileOutlines;
 
-UnkObj_l289ec0* fn_7100289ec0(UnkList_l289ec0* self, void* owner, const UnkNameRef_l289ec0* ref);
 void fn_7100d62e04(UnkTileOutlines* self, UnkTileOutline* outline);
 
 // The collider the manager creates.

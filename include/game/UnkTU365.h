@@ -10,6 +10,10 @@
 #include "game/UnkSortedList_ovb0229.h"
 #include "types.h"
 
+struct UnkList_l289ec0;
+struct UnkNameRef_l289ec0;
+struct UnkObj_l289ec0;
+struct UnkNavGenerator_ovb0229;
 struct UnkManager_7100863a8c;
 struct UnkShapeTester_A5_b68;
 struct UnkVisitResult_b0040;
@@ -40,3 +44,6 @@ void fn_71002a6124(UnkKeys_ovb0229* list, const u32* value, UnkKeys_ovb0229::Nod
 using UnkCountedRefArrays_l2a6d38 =
     base::global::CRntSmallDictionary<base::global::CStrId, UnkCountedRef_l2a6d38>;
 void fn_71002a6d38(UnkCountedRefArrays_l2a6d38* self, u32 new_capacity);
+UnkObj_l289ec0* fn_7100289ec0(UnkList_l289ec0* self, void* owner, const UnkNameRef_l289ec0* ref);
+void fn_710028e928(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* part_b);
+void fn_71002916e8(UnkNavGenerator_ovb0229* self, u8* region, u8* part, const base::global::CStrId& name, f32 value);

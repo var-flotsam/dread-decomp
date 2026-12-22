@@ -7,6 +7,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CScorpiusAttack.h"
+#include "game/CScorpiusPoisonousGasAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game_s2/UnkParams.h"
@@ -53,7 +54,6 @@ struct UnkGasAttack {
 };
 
 void fn_7100689d84(UnkGasAttack* self);
-bool fn_7100689c0c(UnkGasAttack* self);
 void fn_7100689ea8(UnkGasAttack* self);
 bool CScorpiusMovingPoisonousGasAttack_OnEventSendFacingToTarget(void*, void*);
 

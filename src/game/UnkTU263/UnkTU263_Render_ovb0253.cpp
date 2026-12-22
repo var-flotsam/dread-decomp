@@ -20,7 +20,6 @@ extern f32 g_unk_716e596650[3] __attribute__((visibility("hidden")));
 extern u32 g_unk_7101a1e9bc;
 extern u32 g_unk_7101a1e9c0;
 
-void fn_71001d1ed0(UnkRenderTargetA1* target, u32 value);
 void fn_71001cf5e4(UnkRenderTargetA1* target, s32 mode);
 struct UnkBoundTarget;
 struct UnkTexelTarget;

@@ -20,7 +20,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkLinked_l0dcab0;
 UnkFrostbiteComponent* fn_710032bc90(UnkLinked_l0dcab0* linked);
-void fn_710033c350(struct UnkSpeedBoosterAbility_ovb0088* self);
 bool fn_71009ecd58(struct UnkMoverGround_l33d6e8* mover);
 struct UnkTrackMovement_ovb0021;
 struct UnkTrackParams_l33d6e8 {

@@ -10,7 +10,7 @@ s32 fn_7100167ce0(u32 value);
 
 struct UnkGfxUniformTarget {
     u8 pad_0x0[0x317af68];
-    void* field_0x317af68;  // the program state
+    UnkUniformTables* field_0x317af68;  // the program state
     void* field_0x317af70;  // the program
 };
 
