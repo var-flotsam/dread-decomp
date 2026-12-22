@@ -6,13 +6,12 @@
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-extern void* g_unk_7101a8b3a8[];  // the class's vtable
 extern void* g_unk_7101a8b630[];  // the states' base vtable
-extern void* g_unk_7101a8b688[];  // the state machine's vtable
 
 struct UnkObj_7100a02c54;
 void fn_7100a02c54(UnkObj_7100a02c54* self);

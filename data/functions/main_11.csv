@@ -2551,7 +2551,7 @@ address,size,name,name_source,subsystem,status
 0x71011b5598,220,fn_71011b5598,unknown,unknown,O
 0x71011b5674,336,base::global::CRntVector<GUI::CDisplayObject*>::GrowAt,reflection,engine/base,O
 0x71011b57c4,736,fn_71011b57c4,unknown,unknown,U
-0x71011b5aa4,664,fn_71011b5aa4,unknown,unknown,U
+0x71011b5aa4,664,fn_71011b5aa4,unknown,unknown,O
 0x71011b5d3c,88,CGUIManager_FindDisplayObjectByPath,inferred,unknown,O
 0x71011b5d94,456,fn_71011b5d94,unknown,unknown,O
 0x71011b5f5c,212,fn_71011b5f5c,unknown,unknown,O

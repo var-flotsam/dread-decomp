@@ -4,5 +4,5 @@
 
 struct UnkMenuScreen {
     void* vtable;
-    UnkGuiDisplayObject* composition;
+    UnkGuiDisplayObjectContainer* composition;
 };
