@@ -4,8 +4,10 @@
 #include <new>
 
 #include "base/core/CAsset.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU239.h"
+#include "game/UnkTU259.h"
 #include "types.h"
 
 using base::core::CAsset;
@@ -32,14 +34,23 @@ struct UnkAssetMap_l1cae0c {
     }
 };
 
-void fn_71001d7e18(UnkAssetMap_l1cae0c* self, u32 capacity);
+// The graphics system, as this function reads it.
+struct UnkAssetOwner_l1cae0c {
+    u8 pad_0x0[0x3183628];
+    UnkAssetMap_l1cae0c assets;
+};
 
-void fn_71001cae0c(char* self, const CStrId* key, CAsset* asset, void* converted) {
-    UnkAssetMap_l1cae0c* map = reinterpret_cast<UnkAssetMap_l1cae0c*>(self + 0x3183628);
+// The map's reserve, which names the map by its own record type.
+struct UnkResRecord_l1d7e18;
+using UnkResRecordArrays_l1d7e18 = base::global::CRntSmallDictionary<CStrId, UnkResRecord_l1d7e18>;
+void fn_71001d7e18(UnkResRecordArrays_l1d7e18* self, u32 capacity);
+
+void fn_71001cae0c(UnkAssetOwner_l1cae0c* self, const CStrId* key, CAsset* asset, void* converted) {
+    UnkAssetMap_l1cae0c* map = &self->assets;
     UnkAssetEntry_l1cae0c* entry = map->Find(*key);
     if (entry == map->End()) {
         if (map->count == map->capacity)
-            fn_71001d7e18(map, map->count + map->step);
+            fn_71001d7e18(reinterpret_cast<UnkResRecordArrays_l1d7e18*>(map), map->count + map->step);
         new (&map->keys[map->count]) CStrId(*key);
         UnkAssetEntry_l1cae0c* slot = &map->values[map->count];
         slot->asset = nullptr;
