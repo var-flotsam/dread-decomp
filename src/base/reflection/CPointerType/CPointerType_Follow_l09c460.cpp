@@ -59,6 +59,7 @@ static inline void Assign(UnkReflTypedPtr& to, const UnkReflTypedPtr& from) {
     }
 }
 
+// CLEANUP(steering): offset-cast: the pointer type's dereference read at its offset
 UnkReflTypedPtr fn_710009c460(const UnkReflTypedPtr& pointer) {
     UnkReflTypedPtr result;
     result.type = pointer.type;

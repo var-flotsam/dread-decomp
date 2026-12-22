@@ -34,6 +34,7 @@ struct UnkFoundSounds_l1087a8 {
     SoundHandle* end() { return begin() + count; }
 };
 
+// CLEANUP(steering): offset-cast: the view's voices, passed at their offset
 bool fn_71001087a8(UnkSoundSystemPlayView_ovb0074* self, u32 group) {
     static UnkFoundSounds_l1087a8 s_found;
     s_found.count = 0;

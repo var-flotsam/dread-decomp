@@ -138,6 +138,7 @@ static_assert(__builtin_offsetof(UnkAbilityShinespark_l327d20, name) == 0x448, "
 static_assert(__builtin_offsetof(UnkAbilityShinespark_l327d20, states) == 0x470, "layout");
 static_assert(__builtin_offsetof(UnkAbilityShinespark_l327d20, machine) == 0x6a0, "layout");
 
+// CLEANUP(steering): offset-form: the order and addressing of the stores into the object and its states
 void fn_7100327d20(UnkAbilityShinespark_l327d20* self) {
     fn_71002f8414(reinterpret_cast<UnkGhostAuraBase_b0040*>(self));
     self->vtable = reinterpret_cast<void**>(g_unk_7101a232a0) + 2;

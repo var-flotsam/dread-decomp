@@ -20,6 +20,7 @@ struct UnkAtkStream {
 
 UnkAtkStream* fn_7101207098(UnkAtkArchive* archive, u32 file_id, void* work, u64 work_size, void* external, u64 external_size);
 
+// CLEANUP(steering): offset-cast: the loader's work area, passed at its offset
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 u64 fn_710121212c(UnkAtkLoader* self, u32 file_id, void* dst, u64 size, u32 flag, void* arg) {
     UnkAtkStream* stream =

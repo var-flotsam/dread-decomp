@@ -66,6 +66,7 @@ struct UnkActorComponent_l24fc10 : ReflectedObject {
     bool IsOn() const { return enabled && entity && entity->IsOn(); }
 };
 
+// CLEANUP(steering): union: the lifetime of the property test's temporary
 u32 fn_710024fc10(UnkBaseComponent* component, UnkComponentProp* prop) {
     UnkActorComponent_l24fc10* self = reinterpret_cast<UnkActorComponent_l24fc10*>(component);
     UnkProp* p = reinterpret_cast<UnkProp*>(prop);

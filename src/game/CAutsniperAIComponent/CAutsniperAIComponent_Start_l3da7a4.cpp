@@ -243,6 +243,7 @@ static inline void ForwardToLayer(UnkAnimation_l3da7a4* animation, const f32& va
     fn_71002e465c(reinterpret_cast<UnkLayerNode*>(node), value);
 }
 
+// CLEANUP(steering): fixed-store, untyped-store: the width and order of two groups of stores
 void fn_71003da7a4(UnkAutsniperAI_l3da7a4* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     fn_71003daa70(reinterpret_cast<UnkAutsniperAI_l3daa70*>(self), true);
