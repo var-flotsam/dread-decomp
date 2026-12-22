@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710034f54c,908,drafts/game/UnkTU437/fn_710034f54c.cpp,control flow,58.1,94,lean-callee1,straight-ahead store before the vf_0x3b8 branch (original duplicates it per path); cached-angle copy pairs y;z
+0x710034f54c,908,drafts/game/UnkTU437/UnkTU437_ShotDirection_l34f54c.cpp,registers or order,99.6,1,anyu1222f,one fadd with operands swapped in the flat vector's length (orig x*x + y*y order s0;s1; ours s1;s0)

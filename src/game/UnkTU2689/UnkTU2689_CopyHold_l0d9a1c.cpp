@@ -21,7 +21,8 @@ struct UnkTimelineOwner;
 f32 fn_7100a2d4d8(UnkTimelineOwner* self, const u64* key);
 
 struct UnkMoveCopyFrom_l0d9a1c;
-void fn_7100976140(UnkMoveCopyFrom_l0d9a1c* self);
+struct UnkSamusMovementOwner_e9390;
+void fn_7100976140(UnkMoveCopyFrom_l0d9a1c* self, UnkSamusMovementOwner_e9390* owner);
 
 struct UnkHoldMovement_l0d9a1c;
 struct UnkPlayerMovementD_b0204;
@@ -76,7 +77,7 @@ static UnkHoldMovement_l0d9a1c* MovementOf(UnkHoldActor_l0d9a1c* actor) {
 void fn_71010d9a1c(UnkSamusMovement_e9390* movement, UnkSamusMovementOwner_e9390* owner) {
     auto* self = reinterpret_cast<UnkMoveCopyFrom_l0d9a1c*>(movement);
     auto* other = reinterpret_cast<UnkHoldActor_l0d9a1c*>(owner);
-    fn_7100976140(self);
+    fn_7100976140(self, owner);
     if (!other)
         return;
     UnkHoldMovement_l0d9a1c* from = MovementOf(other);

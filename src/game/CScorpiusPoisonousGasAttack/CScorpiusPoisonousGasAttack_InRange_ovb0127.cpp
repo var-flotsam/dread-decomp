@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkScorpiusTunable.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -21,11 +22,6 @@ struct UnkScorpiusAI_ovb0127 {
     u8 looped;  // 0x94
 };
 
-struct UnkScorpiusTunable_ovb0127 {
-    u8 pad_0x0[0x30];
-    f32 radius;  // 0x30
-};
-extern UnkScorpiusTunable_ovb0127 g_unk_7172702030;
 
 static inline UnkScorpiusAI_ovb0127* ScorpiusAI(UnkActor* actor) {
     ReflectedObject* ai = static_cast<ReflectedObject*>(actor->field_0x240);

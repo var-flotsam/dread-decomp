@@ -5680,6 +5680,7 @@ generated:0x71012040c8,unresolved,3,
 0x710008d4c0,unresolved,4,
 0x710008d680,unresolved,4,
 0x71000979a0,unresolved,4,
+0x710009deb0,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x71000ce740,unresolved,3,
 0x71000d6f6c,unresolved,2,
 0x71000d7024,unresolved,2,
@@ -5696,6 +5697,7 @@ generated:0x71012040c8,unresolved,3,
 0x710015e600,unresolved,5,
 0x7100161410,section,1,
 0x7100161654,unresolved,3,
+0x710016e75c,unresolved,4,"classes: inline-static 4; by: coordinator; on: 2026-12-22; why: Function-local statics of the original: the guard, the object and its exit registration, compared with the original's own"
 0x7100194a9c,unresolved,4,
 0x7100194ba4,unresolved,4,
 0x71001a080c,section,2,
@@ -6160,7 +6162,10 @@ generated:0x71012040c8,unresolved,3,
 0x7100f97270,unresolved,2,
 0x7100f97328,unresolved,2,
 0x7100fa45a4,unresolved,28,
+0x7100fa99bc,unresolved,34,"classes: inline-static-dtor 34; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
+0x7100faa3d8,unresolved,6,"classes: inline-static 6; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7100faa9ec,unresolved,32,
+0x7100fadb10,unresolved,33,"classes: inline-static-dtor 33; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7100fb1334,unresolved,30,
 0x7100fb1888,unresolved,2,
 0x7100fb19c8,unresolved,4,
@@ -6170,6 +6175,8 @@ generated:0x71012040c8,unresolved,3,
 0x7100fed7b0,unresolved,4,
 0x7100fed9dc,unresolved,4,
 0x7100fedc08,unresolved,4,"classes: inline-static-dtor 4; by: var-flotsam; on: 2026-12-22; why: statics of inlined helpers and the function's own local statics, byte-identical"
+0x7100fee244,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
+0x7100fee558,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7100feee0c,unresolved,4,
 0x71010027ac,unresolved,4,
 0x7101005c20,unresolved,2,
@@ -6206,9 +6213,11 @@ generated:0x71012040c8,unresolved,3,
 0x71010de270,unresolved,1,
 0x71010de950,unresolved,3,
 0x71010e2278,unresolved,20,
+0x71010e81e8,unresolved,12,"classes: inline-static-dtor 12; by: coordinator; on: 2026-12-22; why: Function-local statics of the original: the guard, the object and its exit registration, compared with the original's own"
 0x71010e8ff8,unresolved,10,
 0x71010e917c,unresolved,10,
 0x71010ed044,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: the shared string pool's inline static and its guard, compared in the approved classes"
+0x71010f41a0,unresolved,37,"classes: inline-static-dtor 37; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7101100544,unresolved,7,classes: own-static 7; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static
 0x7101104d58,unresolved,20,
 0x71011065bc,unresolved,3,

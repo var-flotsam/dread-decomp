@@ -44,5 +44,5 @@ void fn_71007e94c0(UnkForcedMovementArea_b50* self) {
         }
     }
     self->ref_count = 0;
-    fn_7100de9540(g_unk_7101d47310, &g_unk_717271fdd8, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const base::global::CStrId&>(g_unk_717271fdd8), reinterpret_cast<UnkWeakTarget*>(self));
 }

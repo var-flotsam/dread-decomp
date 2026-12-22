@@ -1193,7 +1193,7 @@ address,size,name,name_source,subsystem,status
 0x7100232160,444,fn_7100232160,unknown,unknown,O
 0x710023231c,4,fn_710023231c,unknown,unknown,O
 0x7100232320,192,fn_7100232320,unknown,unknown,O
-0x71002323e0,272,fn_71002323e0,unknown,unknown,U
+0x71002323e0,272,fn_71002323e0,unknown,unknown,O
 0x71002324f0,172,fn_71002324f0,unknown,gui?,O
 0x710023259c,92,fn_710023259c,unknown,unknown,O
 0x71002325f8,92,fn_71002325f8,unknown,gui?,O
@@ -5794,7 +5794,7 @@ address,size,name,name_source,subsystem,status
 0x71002f239c,220,fn_71002f239c,unknown,game/core?,O
 0x71002f2478,372,fn_71002f2478,unknown,unknown,O
 0x71002f25ec,304,fn_71002f25ec,unknown,unknown,O
-0x71002f271c,600,fn_71002f271c,unknown,unknown,U
+0x71002f271c,600,fn_71002f271c,unknown,unknown,O
 0x71002f2974,288,fn_71002f2974,unknown,unknown,O
 0x71002f2a94,464,CPlaythroughDef_ReadFromFile,inferred,engine/reflection?,O
 0x71002f2c64,204,fn_71002f2c64,unknown,unknown,O

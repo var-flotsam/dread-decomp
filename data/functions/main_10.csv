@@ -562,7 +562,7 @@ address,size,name,name_source,subsystem,status
 0x710102510c,768,fn_710102510c,unknown,unknown,O
 0x710102540c,340,fn_710102540c,unknown,unknown,O
 0x7101025560,200,fn_7101025560,unknown,unknown,O
-0x7101025628,324,fn_7101025628,unknown,unknown,U
+0x7101025628,324,fn_7101025628,unknown,unknown,O
 0x710102576c,448,fn_710102576c,unknown,game/components?,U
 0x710102592c,16,fn_710102592c,unknown,unknown,O
 0x710102593c,16,fn_710102593c,unknown,unknown,O
@@ -1242,7 +1242,7 @@ address,size,name,name_source,subsystem,status
 0x710103c1f4,168,fn_710103c1f4,unknown,audio?,O
 0x710103c29c,20,fn_710103c29c,unknown,audio?,O
 0x710103c2b0,136,fn_710103c2b0,unknown,unknown,O
-0x710103c338,168,fn_710103c338,unknown,audio?,U
+0x710103c338,168,fn_710103c338,unknown,audio?,O
 0x710103c3e0,16,fn_710103c3e0,unknown,unknown,O
 0x710103c3f0,24,fn_710103c3f0,unknown,unknown,O
 0x710103c408,60,fn_710103c408,unknown,engine/reflection?,O
@@ -2374,7 +2374,7 @@ address,size,name,name_source,subsystem,status
 0x71010661a0,336,fn_71010661a0,unknown,unknown,O
 0x71010662f0,328,fn_71010662f0,unknown,unknown,O
 0x7101066438,432,fn_7101066438,unknown,game/ai?,O
-0x71010665e8,656,fn_71010665e8,unknown,game/components?,U
+0x71010665e8,656,fn_71010665e8,unknown,game/components?,O
 0x7101066878,276,fn_7101066878,unknown,unknown,O
 0x710106698c,228,fn_710106698c,unknown,game/components?,O
 0x7101066a70,2444,fn_7101066a70,unknown,unknown,U
@@ -3342,8 +3342,8 @@ address,size,name,name_source,subsystem,status
 0x7101096ecc,356,fn_7101096ecc,unknown,script/bindings?,O
 0x7101097030,4,fn_7101097030,unknown,script/bindings?,O
 0x7101097034,8,fn_7101097034,unknown,script/bindings?,O
-0x710109703c,448,fn_710109703c,unknown,script/bindings?,U
-0x71010971fc,452,fn_71010971fc,unknown,script/bindings?,U
+0x710109703c,448,fn_710109703c,unknown,script/bindings?,O
+0x71010971fc,452,fn_71010971fc,unknown,script/bindings?,O
 0x71010973c0,440,fn_71010973c0,unknown,script/bindings?,O
 0x7101097578,328,fn_7101097578,unknown,script/bindings?,O
 0x71010976c0,292,fn_71010976c0,unknown,script/bindings?,O
@@ -3487,7 +3487,7 @@ address,size,name,name_source,subsystem,status
 0x710109f610,768,lua_bind::GetProp_caf720,string,script/bindings,O
 0x710109f910,796,lua_bind::SetProp_caf720,string,script/bindings,O
 0x710109fc30,48,lua_bind::Reset_caf720,string,script/bindings,O
-0x710109fc60,576,lua_bind::ResetWithExceptionList_caf720,string,script/bindings,U
+0x710109fc60,576,lua_bind::ResetWithExceptionList_caf720,string,script/bindings,O
 0x710109fea0,8,lua_bind::Log_caf720,string,script/bindings,O
 0x710109feb0,140,fn_710109feb0,unknown,script/bindings?,O
 0x710109ff40,24,fn_710109ff40,unknown,script/bindings?,O
@@ -4156,7 +4156,7 @@ address,size,name,name_source,subsystem,status
 0x71010cb838,392,fn_71010cb838,unknown,game?,O
 0x71010cb9c0,1876,fn_71010cb9c0,unknown,game?,U
 0x71010cc114,256,fn_71010cc114,unknown,game?,O
-0x71010cc214,376,fn_71010cc214,unknown,game?,U
+0x71010cc214,376,fn_71010cc214,unknown,game?,O
 0x71010cc38c,24,fn_71010cc38c,unknown,game?,O
 0x71010cc3a4,24,fn_71010cc3a4,unknown,game?,O
 0x71010cc3bc,8,fn_71010cc3bc,unknown,game?,O
@@ -4177,7 +4177,7 @@ address,size,name,name_source,subsystem,status
 0x71010cd610,228,fn_71010cd610,unknown,game?,M
 0x71010cd6f4,236,fn_71010cd6f4,unknown,game?,O
 0x71010cd7e0,12,fn_71010cd7e0,unknown,game?,O
-0x71010cd7ec,1116,fn_71010cd7ec,unknown,game?,U
+0x71010cd7ec,1116,fn_71010cd7ec,unknown,game?,m
 0x71010cdc48,12,fn_71010cdc48,unknown,game?,O
 0x71010cdc54,212,fn_71010cdc54,unknown,game?,O
 0x71010cdd28,4,fn_71010cdd28,unknown,game?,O
@@ -4603,7 +4603,7 @@ address,size,name,name_source,subsystem,status
 0x71010e7f90,244,CAnimatedCameraCtrl::refl_GetClass,reflection,game,O
 0x71010e8084,4,CAnimatedCameraCtrl::refl_AddFields,reflection,game,O
 0x71010e8088,352,CAnimatedCameraCtrl::refl_InitClass,reflection,game,O
-0x71010e81e8,980,fn_71010e81e8,unknown,game?,U
+0x71010e81e8,980,fn_71010e81e8,unknown,game?,O
 0x71010e85bc,472,fn_71010e85bc,unknown,game?,O
 0x71010e8794,36,fn_71010e8794,unknown,game?,O
 0x71010e87b8,480,CAnimatedCameraCtrl_InitFromArgNodeAndDef,inferred,game?,O
@@ -4832,8 +4832,8 @@ address,size,name,name_source,subsystem,status
 0x71010f40e4,8,CCameraFX_Shake::refl_CopyAssign,reflection,game,O
 0x71010f40ec,8,CCameraFX_Shake::refl_MoveAssign,reflection,game,O
 0x71010f4100,160,fn_71010f4100,unknown,game?,O
-0x71010f41a0,1808,fn_71010f41a0,unknown,unknown,U
-0x71010f48b0,852,fn_71010f48b0,unknown,unknown,U
+0x71010f41a0,1808,fn_71010f41a0,unknown,unknown,O
+0x71010f48b0,852,fn_71010f48b0,unknown,unknown,O
 0x71010f4c04,524,fn_71010f4c04,unknown,unknown,O
 0x71010f4e10,384,base::reflection::refl_InitType<ELOSMode>,reflection,engine/reflection,O
 0x71010f4f90,908,fn_71010f4f90,unknown,unknown,O

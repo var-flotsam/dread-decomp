@@ -281,7 +281,7 @@ address,size,name,name_source,subsystem,status
 0x7100c086e8,12,base::reflection::ConstKeyElementValue<base::global::CRntVector<SCameraRailNode>>::refl_TypeOf,reflection,engine/reflection,O
 0x7100c086f4,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<SCameraRailNode>>::refl_Construct,reflection,engine/reflection,O
 0x7100c086fc,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<SCameraRailNode>>::refl_CopyConstruct,reflection,engine/reflection,O
-0x7100c08704,500,base::reflection::ConstKeyElementValue<base::global::CRntVector<SCameraRailNode>>::refl_MoveConstruct,reflection,engine/reflection,U
+0x7100c08704,500,base::reflection::ConstKeyElementValue<base::global::CRntVector<SCameraRailNode>>::refl_MoveConstruct,reflection,engine/reflection,O
 0x7100c088f8,264,base::reflection::ConstKeyElementValue<base::global::CRntVector<SCameraRailNode>>::refl_Destroy,reflection,engine/reflection,O
 0x7100c08a00,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<SCameraRailNode>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100c08a08,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<SCameraRailNode>>::refl_MoveAssign,reflection,engine/reflection,O
@@ -353,7 +353,7 @@ address,size,name,name_source,subsystem,status
 0x7100c0a338,156,fn_7100c0a338,unknown,engine/reflection?,O
 0x7100c0a3d4,172,fn_7100c0a3d4,unknown,engine/reflection?,O
 0x7100c0a480,936,fn_7100c0a480,unknown,engine/reflection?,U
-0x7100c0a828,732,fn_7100c0a828,unknown,engine/reflection?,U
+0x7100c0a828,732,fn_7100c0a828,unknown,engine/reflection?,O
 0x7100c0ab04,12,fn_7100c0ab04,unknown,engine/reflection?,O
 0x7100c0ab10,24,fn_7100c0ab10,unknown,engine/reflection?,O
 0x7100c0ab28,256,fn_7100c0ab28,unknown,engine/reflection?,O
@@ -4707,7 +4707,7 @@ address,size,name,name_source,subsystem,status
 0x7100c95134,80,fn_7100c95134,unknown,game/ai?,O
 0x7100c95190,160,fn_7100c95190,unknown,game/ai?,O
 0x7100c95230,1632,fn_7100c95230,unknown,unknown,U
-0x7100c95890,300,fn_7100c95890,unknown,unknown,U
+0x7100c95890,300,fn_7100c95890,unknown,unknown,O
 0x7100c959bc,172,fn_7100c959bc,unknown,unknown,U
 0x7100c95a68,32,fn_7100c95a68,unknown,game/ai?,O
 0x7100c95a90,12,fn_7100c95a90,unknown,unknown,O

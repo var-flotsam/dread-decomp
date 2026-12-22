@@ -42,7 +42,6 @@ struct UnkStatics_7101116680 {
     u8 pad_0x148[0x98];
     u8 field_0x1e0[8];
 };
-void fn_71010f41a0(void* self, const UnkIdValue* items, u32 count);
 void fn_71010f48b0(void* self);  // its destructor, as registered
 extern TypeConverter g_unk_7172a05640;
 extern TypeConverter g_unk_7172a05660;
@@ -127,7 +126,8 @@ void fn_7101116680() {
             {UnkStrIdTmp("deathparticles_04", true), 0},
             {UnkStrIdTmp("deathparticles_05", true), 0},
         };
-        fn_71010f41a0(&g_unk_7172a062c0.field_0x140, items, 10);
+        fn_71010f41a0(reinterpret_cast<UnkIdValueTable_l0f41a0*>(&g_unk_7172a062c0.field_0x140),
+                      {reinterpret_cast<const UnkIdValue_l0f41a0*>(items), 10});
     }();
     __cxa_atexit(fn_71010f48b0, &g_unk_7172a062c0.field_0x140, g_unk_7101a19000);
     InitPathId(&g_unk_7172a062c0.field_0x90, "actors/characters/samus/fx/enemyimpact.bcptl");

@@ -1991,7 +1991,7 @@ address,size,name,name_source,subsystem,status
 0x7100a4bb64,244,fn_7100a4bb64,unknown,game/components?,O
 0x7100a4bc58,252,fn_7100a4bc58,unknown,game/components?,O
 0x7100a4bd54,1052,fn_7100a4bd54,unknown,game/components?,U
-0x7100a4c170,504,fn_7100a4c170,unknown,game/components?,U
+0x7100a4c170,504,fn_7100a4c170,unknown,game/components?,O
 0x7100a4c368,36,fn_7100a4c368,unknown,game/components?,O
 0x7100a4c38c,184,fn_7100a4c38c,unknown,game/components?,O
 0x7100a4c444,352,CColliderTriggerComponent_RebuildColliderFromShape,inferred,game/components?,O
@@ -2458,7 +2458,7 @@ address,size,name,name_source,subsystem,status
 0x7100a5f884,220,CTriggerComponent_SendOnAllExitEvent,inferred,game/components?,O
 0x7100a5f960,876,fn_7100a5f960,unknown,game/components?,U
 0x7100a5fccc,256,fn_7100a5fccc,unknown,game/components?,U
-0x7100a5fdcc,824,fn_7100a5fdcc,unknown,game/components?,U
+0x7100a5fdcc,824,fn_7100a5fdcc,unknown,game/components?,O
 0x7100a60104,200,CTriggerComponent_IsEntityInside,inferred,game/components?,O
 0x7100a601cc,536,CTriggerComponent_ReplaceEntityInside,inferred,game/components?,O
 0x7100a603e4,748,fn_7100a603e4,unknown,game/components?,O
@@ -3561,7 +3561,7 @@ address,size,name,name_source,subsystem,status
 0x7100a8eb3c,96,fn_7100a8eb3c,unknown,game/components?,O
 0x7100a8eb9c,4,fn_7100a8eb9c,unknown,game/components?,O
 0x7100a8eba0,72,fn_7100a8eba0,unknown,game/components?,O
-0x7100a8ebe8,944,fn_7100a8ebe8,unknown,game/components?,U
+0x7100a8ebe8,944,fn_7100a8ebe8,unknown,game/components?,O
 0x7100a8ef98,96,fn_7100a8ef98,unknown,game/components?,O
 0x7100a8eff8,472,fn_7100a8eff8,unknown,game/components?,O
 0x7100a8f1d0,180,fn_7100a8f1d0,unknown,game/components?,O
@@ -4219,7 +4219,7 @@ address,size,name,name_source,subsystem,status
 0x7100aac378,8,CBombMovement::CTunableBombMovement::refl_CopyAssign,reflection,game,O
 0x7100aac380,8,CBombMovement::CTunableBombMovement::refl_MoveAssign,reflection,game,O
 0x7100aac388,192,fn_7100aac388,unknown,game?,O
-0x7100aac448,728,fn_7100aac448,unknown,game?,U
+0x7100aac448,728,fn_7100aac448,unknown,game?,O
 0x7100aac720,424,CBombMovement_InitStatics,inferred,game?,O
 0x7100aac8c8,4,CLineBombMovement::refl_AddAttributes,reflection,game,O
 0x7100aac8cc,244,CLineBombMovement::refl_GetClass,reflection,game,O
@@ -4691,7 +4691,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac7978,28,fn_7100ac7978,unknown,game?,O
 0x7100ac7994,68,fn_7100ac7994,unknown,game?,O
 0x7100ac79d8,532,fn_7100ac79d8,unknown,game?,O
-0x7100ac7bec,456,fn_7100ac7bec,unknown,game?,U
+0x7100ac7bec,456,fn_7100ac7bec,unknown,game?,O
 0x7100ac7db4,4,fn_7100ac7db4,unknown,game?,O
 0x7100ac7db8,336,fn_7100ac7db8,unknown,game?,U
 0x7100ac7f08,948,fn_7100ac7f08,unknown,game?,U
@@ -5887,7 +5887,7 @@ address,size,name,name_source,subsystem,status
 0x7100afa114,376,fn_7100afa114,unknown,gui?,O
 0x7100afa28c,564,fn_7100afa28c,unknown,gui?,U
 0x7100afa4c0,556,fn_7100afa4c0,unknown,gui?,O
-0x7100afa6ec,1220,fn_7100afa6ec,unknown,gui?,U
+0x7100afa6ec,1220,fn_7100afa6ec,unknown,gui?,O
 0x7100afabb0,108,fn_7100afabb0,unknown,gui?,O
 0x7100afac1c,28,GUI::CContinueGameButton::refl_GetDynamicClass,reflection,gui,O
 0x7100afac38,36,fn_7100afac38,unknown,gui?,O
@@ -5904,8 +5904,8 @@ address,size,name,name_source,subsystem,status
 0x7100afaebc,4,GUI::CCopySlotButton::refl_AddFields,reflection,gui,O
 0x7100afaec0,352,GUI::CCopySlotButton::refl_InitClass,reflection,gui,O
 0x7100afb020,4,fn_7100afb020,unknown,gui?,O
-0x7100afb024,660,fn_7100afb024,unknown,gui?,U
-0x7100afb2b8,344,fn_7100afb2b8,unknown,gui?,U
+0x7100afb024,660,fn_7100afb024,unknown,gui?,O
+0x7100afb2b8,344,fn_7100afb2b8,unknown,gui?,O
 0x7100afb410,488,fn_7100afb410,unknown,gui?,O
 0x7100afb5f8,200,fn_7100afb5f8,unknown,gui?,O
 0x7100afb6c0,28,GUI::CCopySlotButton::refl_GetDynamicClass,reflection,gui,O

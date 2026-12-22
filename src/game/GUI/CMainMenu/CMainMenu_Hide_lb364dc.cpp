@@ -6,14 +6,13 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CMainMenu.h"
+#include "game/GUI/CMainMenuComposition.h"
+#include "game/GUI/CSlotSelectedComposition.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-const base::reflection::CClass* fn_7100b369a0();
-const base::reflection::CClass* fn_7100b7c7d4();
 
 struct UnkMenuPanelInfo_lb364dc {
     s32 count;
@@ -55,7 +54,7 @@ struct UnkMenuHidden_lb364dc {
     u8 pad_0x238[0x260 - 0x238];
     bool field_0x260;
     u8 pad_0x261[0x268 - 0x261];
-    UnkGuiDisplayObject* display;  // 0x268
+    UnkGuiDisplayObjectContainer* display;  // 0x268
     u8 pad_0x270[8];
     u32 state;  // 0x278
     u8 pad_0x27c[4];

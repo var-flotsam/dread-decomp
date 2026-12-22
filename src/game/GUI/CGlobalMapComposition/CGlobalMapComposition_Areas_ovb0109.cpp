@@ -215,7 +215,7 @@ struct UnkMapComposition_ovb0109 {
     f32 reveal_timer;               // 0x5ac
     UnkMapRegions_ovb0109 regions;  // 0x5b0
     u8 pad_0x5d8[0x8];
-    UnkGuiDisplayObject* areas;  // 0x5e0: the "AreasComposition" container
+    UnkGuiDisplayObjectContainer* areas;  // 0x5e0: the "AreasComposition" container
     UnkMapArea_ovb0109* area;    // 0x5e8
     u8 pad_0x5f0[0x108];
     CStrId selected_area;  // 0x6f8
@@ -339,9 +339,10 @@ static inline UnkGuiDisplayObject* AsContainer(UnkGuiDisplayObject* o) {
                : nullptr;
 }
 
-static inline UnkGuiDisplayObject* Areas(UnkMapComposition_ovb0109* self) {
+static inline UnkGuiDisplayObjectContainer* Areas(UnkMapComposition_ovb0109* self) {
     if (!self->areas)
-        self->areas = AsContainer(fn_71011d94d4(&self->base, CStrId("AreasComposition", true)));
+        self->areas = static_cast<UnkGuiDisplayObjectContainer*>(AsContainer(fn_71011d94d4(
+            static_cast<UnkGuiDisplayObjectContainer*>(&self->base), CStrId("AreasComposition", true))));
     return self->areas;
 }
 

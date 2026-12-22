@@ -4,6 +4,7 @@
 // src/game/CRinkaAIComponent/CRinkaAIComponent_Update_b59.cpp); otherwise hands over to
 // fn_71005cfa94. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/CInfesterBallAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTimelineCalls.h"
@@ -29,8 +30,6 @@ struct UnkInfesterBallArg_b60 {
     UnkInfesterBallObj_b60* obj;
 };
 
-void fn_71005cfa94(UnkInfesterBallAI_b60* self, bool flag);
-
 void fn_71005d0884(UnkInfesterBallAI_b60* self, UnkInfesterBallArg_b60* arg) {
     fn_710110cca4(self, arg);  // the base gets `arg` too (x1 untouched in the original)
     if (arg->obj && arg->obj->field_0x10) {
@@ -42,5 +41,5 @@ void fn_71005d0884(UnkInfesterBallAI_b60* self, UnkInfesterBallArg_b60* arg) {
         }
         return;
     }
-    fn_71005cfa94(self, false);
+    fn_71005cfa94(reinterpret_cast<UnkInfesterBallAI_l5cfa94*>(self), false);
 }

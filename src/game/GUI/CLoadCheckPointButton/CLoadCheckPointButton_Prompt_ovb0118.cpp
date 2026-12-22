@@ -63,7 +63,7 @@ struct UnkLoadCheckPointMenu_ovb0118 {
 };
 
 struct UnkStateOwner;
-void fn_7100b30d70(UnkLoadCheckPointMenu_ovb0118* menu, bool flag);
+bool fn_7100b30d70(UnkLoadCheckPointMenu_ovb0118* menu, bool flag);
 
 // A lazily created singleton (0x28 bytes).
 struct UnkLoadCheckPointSingleton_ovb0118;

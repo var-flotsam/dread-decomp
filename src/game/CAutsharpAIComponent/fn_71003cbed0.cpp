@@ -9,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
@@ -19,8 +20,6 @@ using base::math::CVector3D;
 
 struct UnkPolygonCollection2D;
 struct UnkAutsharpAI_b0117;
-
-char* fn_71011065a8(char* p0, char* p1);
 
 struct UnkContact_l3cbed0;
 

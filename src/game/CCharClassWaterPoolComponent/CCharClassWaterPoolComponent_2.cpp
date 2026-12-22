@@ -9,7 +9,7 @@
 
 using base::UnkStrIdMember;
 
-extern u64 g_unk_7172735088 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_7172735088 __attribute__((visibility("hidden")));
 void fn_7100878310(char*);
 void fn_710090869c(char* member, UnkStrIdMember* id);
 
@@ -29,6 +29,6 @@ void fn_71009085dc(char* self) {
             ++d->ref_count;
         fn_710090869c(m, &u.id);
     }
-    fn_7100de9540(g_unk_7101d47310, &g_unk_7172735088, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_7172735088, reinterpret_cast<UnkWeakTarget*>(self));
     self[0xd48] = 0;
 }

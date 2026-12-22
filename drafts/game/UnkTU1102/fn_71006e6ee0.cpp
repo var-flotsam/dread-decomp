@@ -34,7 +34,7 @@ using base::reflection::ValueType;
 u32 XParasiteAI_PickWeightedChoice(UnkXParasiteAI* self);
 void fn_71006e75e8(UnkXParasiteAI* self, bool on);
 
-extern const u64 g_unk_717270b8b0 __attribute__((visibility("hidden")));
+extern const base::global::CStrId g_unk_717270b8b0 __attribute__((visibility("hidden")));
 extern UnkPropertyName g_unk_717270b8c8 __attribute__((visibility("hidden")));
 extern UnkPropertyName g_unk_717270b8d0 __attribute__((visibility("hidden")));
 extern UnkPropertyName g_unk_717270b8d8 __attribute__((visibility("hidden")));
@@ -175,7 +175,7 @@ static inline void HideEffect(UnkXParasiteAI* self) {
 }
 
 void fn_71006e6ee0(UnkXParasiteAI* self) {
-    fn_7100de9540(g_unk_7101d47310, &g_unk_717270b8b0, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_717270b8b0, reinterpret_cast<UnkWeakTarget*>(self));
     fn_7100369650(reinterpret_cast<char*>(self));
 
     Owner(self)->xform.m[2][3] = 0.0f;

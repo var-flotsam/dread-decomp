@@ -1,8 +1,8 @@
-// CFrozenComponent's unit: when the state machine is in one of the frozen states (2 to 4) and the owner is not
-// in an ignoring track, asks the machine for state 1. Names and layouts are placeholders.
+// CFrozenComponent's unit: when the component counts as frozen (machine state 2 to 4, not 4 while the owner is in
+// an ignore-recovery track), asks its state machine for state 1. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkFrozenState_l7faec0 {
@@ -13,9 +13,6 @@ struct UnkFrozenState_l7faec0 {
     u64 field_0x8;
     s32 id;
 };
-
-typedef UnkFrozenState_l7faec0* __attribute__((aligned(4))) UnkFrozenStatePtr_l7faec0;
-
 struct UnkFrozenMachine_l7faec0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -26,32 +23,9 @@ struct UnkFrozenMachine_l7faec0 {
     u64 field_0x8;
     UnkFrozenState_l7faec0* current;
     UnkFrozenState_l7faec0* previous;
-    u32 count;
-    UnkFrozenStatePtr_l7faec0 states[16];
+    base::UnkCountedArray<UnkFrozenState_l7faec0*, 16> states;
     s32 pending;
     bool busy;
-
-    static const s32 kNoState = 5;
-
-    void RequestState(s32 id) {
-        pending = id;
-        if (busy)
-            return;
-        UnkFrozenState_l7faec0* cur = current;
-        if (!cur || cur->id != id) {
-            if (UnkFrozenState_l7faec0* next = FindStateById(states, count, id)) {
-                if (cur) {
-                    cur->vf_0x18(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = next;
-                next->vf_0x10(previous ? previous->id : kNoState);
-                vf_0x20(previous, next);
-            }
-        }
-        pending = kNoState;
-    }
 };
 
 struct UnkFrozenOwner_l7faec0 {
@@ -68,17 +42,48 @@ struct UnkFrozenComponent_l7faec0 {
 static_assert(__builtin_offsetof(UnkFrozenComponent_l7faec0, machine) == 0x228, "layout");
 static_assert(__builtin_offsetof(UnkFrozenMachine_l7faec0, pending) == 0xa4, "layout");
 
+// Switches from `current` to state `id` and clears the pending id.
+static inline void SwitchState_l7faec0(UnkFrozenMachine_l7faec0* self, s32 id, UnkFrozenState_l7faec0* current) {
+    if (!current || current->id != id) {
+        if (UnkFrozenState_l7faec0* next = base::FindState(self->states, id)) {
+            if (current) {
+                current->vf_0x18(id);
+                self->vf_0x28(self->current, next);
+            }
+            self->previous = self->current;
+            self->current = next;
+            next->vf_0x10(self->previous ? self->previous->id : 5);
+            self->vf_0x20(self->previous, next);
+        }
+    }
+    self->pending = 5;
+}
+
+// Asks for state `id` ; switches now unless the machine is busy.
+static inline void RequestState_l7faec0(UnkFrozenMachine_l7faec0* self, s32 id) {
+    self->pending = id;
+    if (self->busy)
+        return;
+    SwitchState_l7faec0(self, id, self->current);
+}
+
+// The current state's id, or 5 when there is none.
+static inline s32 CurrentStateId_l7faec0(const UnkFrozenMachine_l7faec0* self) {
+    return self->current ? self->current->id : 5;
+}
+
+// States 2 and 3 count as frozen, and state 4 does unless the owner's animation is ignoring the recovery.
+static inline bool IsFrozen_l7faec0(const UnkFrozenComponent_l7faec0* self) {
+    s32 state = CurrentStateId_l7faec0(&self->machine);
+    if (self->owner && state == 4 && self->owner->animation) {
+        if (fn_710117b348(self->owner->animation, fn_7100c33128()))
+            return false;
+    }
+    return (state & ~1) == 2 || state == 4;
+}
+
 bool fn_71007faec0(UnkFrozenComponent_l7faec0* self) {
-    UnkFrozenMachine_l7faec0* machine = &self->machine;
-    s32 id = UnkFrozenMachine_l7faec0::kNoState;
-    if (machine->current)
-        id = machine->current->id;
-    UnkFrozenOwner_l7faec0* owner = self->owner;
-    bool frozen = id == 4;
-    bool ignored = false;
-    if (owner && frozen && owner->animation)
-        ignored = fn_710117b348(owner->animation, fn_7100c33128());
-    if (!ignored && ((id & ~1) == 2 || frozen))
-        machine->RequestState(1);
+    if (IsFrozen_l7faec0(self))
+        RequestState_l7faec0(&self->machine, 1);
     return false;
 }

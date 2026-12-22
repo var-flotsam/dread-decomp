@@ -170,7 +170,7 @@ bool fn_7100a6a4bc(UnkAccessPointCommander_ovb0085* self, UnkAccessPointEvent_ov
         asm("" ::: "memory");
         auto* component = static_cast<UnkAccessPointComponent_ovb0085*>(fn_71004067a4(c->field_0x10));
         if (component && component->target && fn_71010692a0(component->target, true)) {
-            u8* gui = static_cast<u8*>(fn_7100deab70(g_unk_7101d47310, CRntString("INGAME")));
+            u8* gui = reinterpret_cast<u8*>(fn_7100deab70(g_unk_7101d47310, CRntString("INGAME")));
             if (gui) {
                 void** slot = &self->second.registration;
                 void* registration = gui + 0x1d0;

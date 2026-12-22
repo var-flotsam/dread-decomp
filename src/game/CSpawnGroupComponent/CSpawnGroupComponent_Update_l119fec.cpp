@@ -168,7 +168,7 @@ void fn_7101119fec(UnkSpawnGroup_l119fec* self) {
             continue;
         fn_7101127834(link.Get(), LinkTo(self->owner_target));
         if (fn_710119447c(link.Get()->id) && !self->registered) {
-            fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const u64*>(&g_unk_7172a067b8), reinterpret_cast<UnkWeakTarget*>(self));
+            fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const base::global::CStrId&>(g_unk_7172a067b8), reinterpret_cast<UnkWeakTarget*>(self));
             self->registered = true;
         }
     }

@@ -818,7 +818,6 @@ using base::global::CRntString;
 struct UnkUserDataOwner;
 struct UnkLoadCheckPointSingleton_ovb0118;
 struct UnkMgr_0xf18;
-void fn_7101198c0c(void* gui);
 void fn_7100dfe560(UnkGameManager* self, bool flag);
 void fn_7100ec7364(u8* self);
 
@@ -1027,7 +1026,6 @@ static inline T* Singleton_df916c(T*& instance) {
 }
 
 void fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
-void fn_7101198c0c(void* gui);
 
 // The game manager's members this step uses (game/UnkGameManager.h leaves them as padding).
 struct UnkGameManagerLoad_df916c {

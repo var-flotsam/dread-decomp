@@ -1,7 +1,10 @@
 // GUI::CSprite's unit (tools/tu_map.py): the sprite's mode by name (the two names of
-// g_unk_7101cb6858), its constructor and reset (both use a guarded all-bits mask), showing an image
-// of a sheet or none, and sizing the sprite to its image. Names and layouts are placeholders.
+// g_unk_7101cb6858), its constructor and reset (both use a guarded all-bits mask), setting its image by
+// a "sheet/image" id (and the reflected setter that does it), showing an image of a sheet or none, and
+// sizing the sprite to its image. Names and layouts are placeholders.
+#include "../../../../src/game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
+#include "base/global/CRntStringAssign.h"
 #include "base/math/CVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -11,10 +14,13 @@
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGuiSprite.h"
+#include "game/UnkSetStatus.h"
 #include "game/UnkTU1722.h"
 #include "game/UnkTU254.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
+#include "game/UnkTU57.h"
+#include "game/UnkValueArg.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -125,6 +131,61 @@ void fn_71011fa468(UnkSprite_ovb0076* self) {
     self->field_0x1e0 = AllBits_ovb0076();
 }
 
+struct UnkLabelSource;
+struct UnkRecordOwner_b0210;
+UnkLabelSource* CGUIManager_FindInEntryListByKey(UnkGuiRoot* root, const void* key);
+void fn_71011b97bc(UnkRecordOwner_b0210* self, const CRntString* name);
+void* fn_71011ba000(UnkGuiRoot* root, const CStrId* sheet, const CStrId* image);
+void fn_71011f8f80(UnkSprite_ovb0076* self, UnkSpriteImage_ovb0076* image, CStrId sheet);
+
+// A counted prefix of a C string, on 0x100 bytes of inline storage.
+struct UnkSpriteText_l1f8bdc : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
+    UnkSpriteText_l1f8bdc(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }
+};
+
+// Whether an id's text is another than `name`, counting the use.
+// CLEANUP(steering): union: the id text's use count (UnkStrIdText_ovb0076) is a union member, so the id is reloaded after the increment
+static inline bool TextDiffers_l1f8bdc(const CRntString& name, const CStrId& id) {
+    return Text_ovb0076(id)->key != name.key;
+}
+
+// Counts one more use of a sheet, by its name.
+static inline void UseSheet_l1f8bdc(UnkGuiRoot* root, CRntString name) {
+    fn_71011b97bc(reinterpret_cast<UnkRecordOwner_b0210*>(root), &name);
+}
+
+// Sets the image from an id of the form "sheet/image" (no slash: both are the whole text): lets the
+// image it has go when either part changed, then looks the new one up. "WhiteSquare" is in no sheet.
+// CLEANUP(steering): union: the id text's use count (UnkStrIdText_ovb0076) is a union member, so the id is reloaded after the increment
+void fn_71011f8bdc(UnkGuiDisplayObject* self, CStrId id) {
+    UnkSprite_ovb0076* sprite = reinterpret_cast<UnkSprite_ovb0076*>(self);
+    if (id.data == &g_string_pool->empty)
+        return;
+
+    s32 slash = CRntString_FindChar(&base::reflection::refl_RntStringOf(id), '/', 0);
+    const CRntString& path = base::reflection::refl_RntStringOf(id);
+    u32 sheet_length = slash == -1 ? path.length : slash;
+    CStrId sheet(*UnkSpriteText_l1f8bdc(path.data, sheet_length).Str(), true);
+    const CRntString& rest = base::reflection::refl_RntStringOf(id);
+    u32 start = slash + 1;
+    u32 image_length = rest.length - start;
+    CStrId image(*UnkSpriteText_l1f8bdc(rest.data + start, image_length).Str(), true);
+
+    if (sprite->sheet.data != sheet.data || sprite->name.data != image.data)
+        fn_71011f8f80(sprite, nullptr, CStrId::Empty());
+
+    if (sprite->image)
+        return;
+    UseSheet_l1f8bdc(g_unk_717271e8f8, *Text_ovb0076(sheet));
+    void* found;
+    if (slash != -1 && TextDiffers_l1f8bdc(CRntString("WhiteSquare"), image))
+        found = fn_71011ba000(g_unk_717271e8f8, &sheet, &image);
+    else
+        found = CGUIManager_FindInEntryListByKey(g_unk_717271e8f8, &image);
+    fn_71011f8f80(sprite, static_cast<UnkSpriteImage_ovb0076*>(found), sheet);
+    self->vf_0x60();
+}
+
 void fn_71011b9a1c(UnkGuiRoot* root, const CRntString* sheet);
 
 // Shows an image of a sheet, or none: then the sheet is let go (fn_71011b9a1c) and the render
@@ -222,4 +283,21 @@ void fn_71011fa190(UnkSprite2_ovb0076* self, s32 frame) {
     if (fn_7100132f90() > 900)
         size.y *= (f32)fn_7100132f90() / 900.0f;
     fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(self), &size);
+}
+
+struct UnkSpriteHolder_l1fa9d4 {
+    u8 pad_0x0[0x8];
+    UnkGuiDisplayObject* sprite;
+};
+
+// The reflected setter: hands the string id argument to the sprite as its image.
+UnkSetStatus fn_71011fa9d4(void* self, UnkSpriteHolder_l1fa9d4* holder, UnkValueArg* const* arg) {
+    UnkGuiDisplayObject* sprite = holder->sprite;
+    fn_71011f8bdc(sprite, (*arg)->Get<CStrId>());
+    UnkSetStatus status;
+    status.field_0x0 = 0;
+    status.field_0x8 = 0;
+    status.field_0x10 = 2;
+    status.field_0x14 = 1;
+    return status;
 }

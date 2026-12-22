@@ -129,7 +129,7 @@ void fn_7100b52674(UnkGammaScreen_lb52674* self, UnkGammaOwner_lb52674* owner) {
     }
     owner->field_0x27c = -1;
 
-    UnkGuiDisplayObject* version = fn_71011d94d4(self->root, CStrId("VersionLabel", true));
+    UnkGuiDisplayObject* version = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(self->root), CStrId("VersionLabel", true));
     if (version && !fn_710009d50c(version->GetClass(), fn_71011e8dfc()))
         version = nullptr;
     if (version)

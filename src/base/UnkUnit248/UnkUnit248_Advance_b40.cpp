@@ -7,7 +7,6 @@
 
 // The definitions of these two are generated (src/lifted/); their declarations are copied from there.
 char* fn_7100193350(char* p0);
-u64 fn_710019190c(char* p0, char* p1);
 
 extern char g_unk_716e5547c0[] __attribute__((visibility("hidden")));
 

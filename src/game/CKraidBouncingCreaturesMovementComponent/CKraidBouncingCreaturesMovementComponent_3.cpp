@@ -10,7 +10,7 @@
 #include "types.h"
 
 struct UnkSelf;
-extern u64 g_unk_71726f41d0 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726f41d0 __attribute__((visibility("hidden")));
 
 struct UnkKraidCreatureHeld {
     u8 pad_0x0[0x10];
@@ -37,7 +37,7 @@ struct UnkKraidCreatureMovement {
 
 void CKraidBouncingCreaturesMovementComponent_BeginPlay(UnkKraidCreatureMovement* self) {
     fn_7100ac3880(reinterpret_cast<UnkSelf*>(self));
-    fn_7100de9540(g_unk_7101d47310, &g_unk_71726f41d0, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_71726f41d0, reinterpret_cast<UnkWeakTarget*>(self));
     UnkKraidCreatureHeld* held = self->held;
     if (held && held->actor && self->def->follow) {
         UnkKraidCreatureVec v = fn_7100d7be08(held->actor);

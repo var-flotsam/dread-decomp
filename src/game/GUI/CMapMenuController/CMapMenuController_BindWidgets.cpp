@@ -234,7 +234,7 @@ UnkGuiDisplayObject* IfLabel(UnkGuiDisplayObject* object) {
 // The child of `container` with this name, if it is a label.
 UnkGuiDisplayObject* FindLabel(UnkGuiDisplayObject* container, const char* name) {
     CStrId id(name, true);
-    UnkGuiDisplayObject* child = fn_71011d94d4(container, id);
+    UnkGuiDisplayObject* child = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(container), id);
     return child ? IfLabel(child) : nullptr;
 }
 
@@ -275,7 +275,7 @@ void SetChildSetting(UnkGuiDisplayObject* container, const char* name, s32 value
     UnkGuiDisplayObject* child;
     {
         CStrId id(name, true);
-        child = fn_71011d94d4(container, id);
+        child = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(container), id);
     }
     if (child)
         AsWidget(child)->vf_0x78(value, true);

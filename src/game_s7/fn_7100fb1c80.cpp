@@ -15,7 +15,7 @@ struct UnkStatics_7100fb1c80 {
 };
 extern UnkStatics_7100fb1c80 g_unk_71729eee48 __attribute__((visibility("hidden")));
 extern char g_unk_71729ee1b8[];
-void fn_7100fadb10(void* self, const StrIdBase* ids, u32 count);
+void fn_7100fadb10(void* self, const StrIdBase* ids, u64 count);
 extern char g_unk_71729ee200[];
 extern TypeConverter g_unk_71729ee368;
 extern TypeConverter g_unk_71729ee388;

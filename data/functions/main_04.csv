@@ -161,7 +161,7 @@ address,size,name,name_source,subsystem,status
 0x7100405ba0,220,fn_7100405ba0,unknown,game/ai?,O
 0x7100405c7c,220,fn_7100405c7c,unknown,game/ai?,O
 0x7100405d58,808,fn_7100405d58,unknown,game/ai?,U
-0x7100406080,640,fn_7100406080,unknown,game/ai?,U
+0x7100406080,640,fn_7100406080,unknown,game/ai?,O
 0x7100406300,628,fn_7100406300,unknown,game/ai?,O
 0x7100406574,76,fn_7100406574,unknown,game/ai?,O
 0x71004065c0,52,fn_71004065c0,unknown,game/ai?,O
@@ -1497,7 +1497,7 @@ address,size,name,name_source,subsystem,status
 0x710044a540,592,fn_710044a540,unknown,ai/behaviortree?,O
 0x710044a790,856,fn_710044a790,unknown,ai/behaviortree?,O
 0x710044aae8,820,fn_710044aae8,unknown,ai/behaviortree?,U
-0x710044ae1c,580,fn_710044ae1c,unknown,ai/behaviortree?,U
+0x710044ae1c,580,fn_710044ae1c,unknown,ai/behaviortree?,O
 0x710044b060,516,fn_710044b060,unknown,ai/behaviortree?,O
 0x710044b264,588,fn_710044b264,unknown,ai/behaviortree?,O
 0x710044b4b0,28,behaviortree::CHyperDashAttackAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
@@ -2511,7 +2511,7 @@ address,size,name,name_source,subsystem,status
 0x7100477c9c,388,querysystem::CChozoRobotSoldierLineOfFireFilter::refl_InitClass,reflection,ai/querysystem,O
 0x7100477e20,4,fn_7100477e20,unknown,ai/querysystem?,O
 0x7100477e24,36,fn_7100477e24,unknown,ai/querysystem?,O
-0x7100477e48,196,fn_7100477e48,unknown,ai/querysystem?,U
+0x7100477e48,196,fn_7100477e48,unknown,ai/querysystem?,O
 0x7100477f0c,28,querysystem::CChozoRobotSoldierLineOfFireFilter::refl_GetDynamicClass,reflection,ai/querysystem,O
 0x7100477f28,12,querysystem::CChozoRobotSoldierLineOfFireFilter::refl_Equals,reflection,ai/querysystem,O
 0x7100477f34,8,querysystem::CChozoRobotSoldierLineOfFireFilter::refl_Hash,reflection,ai/querysystem,O
@@ -2903,7 +2903,7 @@ address,size,name,name_source,subsystem,status
 0x7100482978,204,fn_7100482978,unknown,game/ai?,O
 0x7100482a44,164,fn_7100482a44,unknown,game/ai?,O
 0x7100482ae8,4,fn_7100482ae8,unknown,game/ai?,O
-0x7100482aec,1072,fn_7100482aec,unknown,game/ai?,U
+0x7100482aec,1072,fn_7100482aec,unknown,game/ai?,O
 0x7100482f1c,112,fn_7100482f1c,unknown,game/ai?,O
 0x7100482f8c,724,fn_7100482f8c,unknown,game/ai?,U
 0x7100483260,28,CChozoWarriorXLandAttack::refl_GetDynamicClass,reflection,game/ai,O

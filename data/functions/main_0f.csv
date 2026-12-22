@@ -4502,8 +4502,8 @@ address,size,name,name_source,subsystem,status
 0x7100fa93c0,260,fn_7100fa93c0,unknown,engine/reflection?,O
 0x7100fa94c4,268,fn_7100fa94c4,unknown,engine/reflection?,O
 0x7100fa95d0,1004,fn_7100fa95d0,unknown,engine/reflection?,O
-0x7100fa99bc,2588,fn_7100fa99bc,unknown,unknown,U
-0x7100faa3d8,1556,fn_7100faa3d8,unknown,unknown,U
+0x7100fa99bc,2588,fn_7100fa99bc,unknown,unknown,O
+0x7100faa3d8,1556,fn_7100faa3d8,unknown,unknown,O
 0x7100faa9ec,1776,fn_7100faa9ec,unknown,engine/reflection?,O
 0x7100fab0dc,176,fn_7100fab0dc,unknown,unknown,O
 0x7100fab18c,420,fn_7100fab18c,unknown,game/components?,O
@@ -4529,7 +4529,7 @@ address,size,name,name_source,subsystem,status
 0x7100fad6b0,740,fn_7100fad6b0,unknown,unknown,O
 0x7100fad994,56,fn_7100fad994,unknown,unknown,O
 0x7100fad9d0,320,fn_7100fad9d0,unknown,unknown,O
-0x7100fadb10,1576,fn_7100fadb10,unknown,engine/reflection?,U
+0x7100fadb10,1576,fn_7100fadb10,unknown,engine/reflection?,O
 0x7100fae138,1004,fn_7100fae138,unknown,engine/reflection?,O
 0x7100fae524,384,base::reflection::refl_InitType<ESubAreaItem>,reflection,engine/reflection,O
 0x7100fae6a4,220,fn_7100fae6a4,unknown,engine/reflection?,O
@@ -4913,7 +4913,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbcf00,856,lua_lib::__index,string,script/bindings,O
 0x7100fbd260,184,fn_7100fbd260,unknown,engine/reflection?,O
 0x7100fbd320,276,fn_7100fbd320,unknown,unknown,O
-0x7100fbd434,572,fn_7100fbd434,unknown,unknown,U
+0x7100fbd434,572,fn_7100fbd434,unknown,unknown,O
 0x7100fbd670,1964,fn_7100fbd670,unknown,unknown,U
 0x7100fbde20,76,fn_7100fbde20,unknown,script/bindings?,O
 0x7100fbde70,96,fn_7100fbde70,unknown,script/bindings?,O
@@ -4924,7 +4924,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbe7b0,1080,fn_7100fbe7b0,unknown,engine/reflection?,U
 0x7100fbebf0,1664,fn_7100fbebf0,unknown,engine/reflection?,U
 0x7100fbf270,80,fn_7100fbf270,unknown,unknown,O
-0x7100fbf2c0,480,fn_7100fbf2c0,unknown,engine/reflection?,U
+0x7100fbf2c0,480,fn_7100fbf2c0,unknown,engine/reflection?,O
 0x7100fbf4a0,4,operator.delete,symbol,unknown,O
 0x7100fbf4a4,56,fn_7100fbf4a4,unknown,unknown,O
 0x7100fbf4dc,56,fn_7100fbf4dc,unknown,unknown,O
@@ -5089,7 +5089,7 @@ address,size,name,name_source,subsystem,status
 0x7100fca440,60,fn_7100fca440,unknown,audio?,O
 0x7100fca47c,212,fn_7100fca47c,unknown,audio?,M
 0x7100fca550,892,fn_7100fca550,unknown,audio?,O
-0x7100fca8cc,784,fn_7100fca8cc,unknown,audio?,U
+0x7100fca8cc,784,fn_7100fca8cc,unknown,audio?,O
 0x7100fcabdc,252,fn_7100fcabdc,unknown,audio?,U
 0x7100fcacd8,248,fn_7100fcacd8,unknown,audio?,U
 0x7100fcadd0,128,fn_7100fcadd0,unknown,audio?,O
@@ -5582,8 +5582,8 @@ address,size,name,name_source,subsystem,status
 0x7100fedf08,300,fn_7100fedf08,unknown,unknown,O
 0x7100fee034,292,fn_7100fee034,unknown,unknown,O
 0x7100fee158,236,fn_7100fee158,unknown,unknown,O
-0x7100fee244,788,fn_7100fee244,unknown,engine/reflection?,U
-0x7100fee558,772,fn_7100fee558,unknown,unknown,U
+0x7100fee244,788,fn_7100fee244,unknown,engine/reflection?,O
+0x7100fee558,772,fn_7100fee558,unknown,unknown,O
 0x7100fee85c,404,fn_7100fee85c,unknown,unknown,O
 0x7100fee9f0,404,fn_7100fee9f0,unknown,unknown,O
 0x7100feeb84,648,fn_7100feeb84,unknown,unknown,O

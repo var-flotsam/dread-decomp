@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710071a398,396,drafts/game/CAudioComponent/fn_710071a398.cpp,calls,0.0,99,lean-ob2,ours unswitches the inner loop on the near-zero scale test (two calls); original selects with fcsel
+0x710071a398,396,drafts/game/CAudioComponent/CAudioComponent_SetCategoryVolumes_l71a398.cpp,operations,18.2,80,anyu1222e,one instruction short (99 vs 98); 92% opcodes in order; unswitch fixed by separate calls in both arms; origina

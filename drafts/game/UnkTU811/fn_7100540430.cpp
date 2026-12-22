@@ -21,7 +21,6 @@ struct UnkHeatableShieldMap_A5_b66;
 void fn_7100540810(UnkEmmyActor_afc* self, bool flag);
 f32 fn_71005414c8(UnkEmmyAI_b0194* self);
 bool fn_71005416bc(UnkStepper* self, bool flag);
-void fn_7100565d38(UnkTutoHandle* handle, UnkTutoHandle** slot);
 void fn_710086c7a8(UnkHeatableShieldMap_A5_b66* self, const u64* key, bool value);
 extern char g_unk_71726e1f90[] __attribute__((visibility("hidden")));
 extern char g_unk_71726e2008[] __attribute__((visibility("hidden")));  // the bag key

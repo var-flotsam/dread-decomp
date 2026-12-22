@@ -37,8 +37,6 @@ struct UnkParams_l9b3df0 {
     UnkMovement_l9b3df0* movement;  // 0x38
 };
 
-ActionInsertRequest fn_71009ed9bc(UnkMovement_l9b3df0* movement, bool flag);
-
 // The movement in the views its units' functions take.
 static inline UnkTrackMovement_ovb0021* Track(UnkMovement_l9b3df0* movement) {
     return reinterpret_cast<UnkTrackMovement_ovb0021*>(movement);

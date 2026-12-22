@@ -141,7 +141,7 @@ void CPickableItemComponent_RemoveEntriesWithFlaggedTargets(UnkPickItem_ovb0094*
 struct UnkEntityState;
 struct UnkStruct_71002334fc;
 struct UnkSpawnGroupKey;
-extern u64 g_unk_717273ffc8 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_717273ffc8 __attribute__((visibility("hidden")));
 
 struct UnkPickTimed_ovb0094;
 void fn_71009cd8e0(UnkPickTimed_ovb0094* self, f32 dt);
@@ -331,7 +331,7 @@ struct UnkPickPlaced_ovb0094 {
 
     void Register() {
         if (tile && !registered) {
-            fn_7100de9540(g_unk_7101d47310, &g_unk_717273ffc8, reinterpret_cast<UnkWeakTarget*>(this));
+            fn_7100de9540(g_unk_7101d47310, g_unk_717273ffc8, reinterpret_cast<UnkWeakTarget*>(this));
             registered = true;
         }
     }

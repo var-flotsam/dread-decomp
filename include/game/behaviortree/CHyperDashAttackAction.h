@@ -17,3 +17,4 @@ extern u8 g_unk_71726c8f08[];
 base::reflection::ReflectedObject* CHyperDashAttackAction_GetNamedOrCurrentAttack(UnkHyperDashNode_ovb0095* self);  // The dash's target.
 // Starts the dash at `target`; whether it started.
 bool fn_7100449bdc(UnkHyperDashAttackAction_l4496a8* self, void* target, bool flag);
+void fn_710044b640();

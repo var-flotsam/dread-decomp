@@ -11,6 +11,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CAnimatedCameraCtrl.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
@@ -145,7 +146,6 @@ extern __attribute__((visibility("hidden"))) char g_unk_7172a04768[];
 struct UnkGrabCameraCtrl;
 
 struct UnkBossCameraCtrl_b49a3;
-extern void* g_unk_7101cb1550[];
 
 // A reference-counted object released through its vtable (slot 2).
 struct UnkCamRef_b0101 {

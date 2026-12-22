@@ -2,6 +2,7 @@
 // the owner's part answers first, then an impact of the right kind runs vf_0x1e0 and sends
 // "CENTRAL_UNIT_DOOR_IMPACT"; anything else goes to the base handler. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CDoorCentralUnitLifeComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
@@ -51,8 +52,6 @@ struct UnkImpactArgs_l8ca3f8 {
 
     UnkImpactArgs_l8ca3f8() : field_0x0(0), field_0x8(0) {}
 };
-
-__attribute__((visibility("hidden"))) extern UnkDoorHitKind_l8ca3f8* g_unk_7172730f68;
 
 u32 fn_710086bf60(UnkDoorLifePart_b56* part, UnkDoorHit_l8ca3f8* hit);
 u32 fn_71008d3e44(UnkDoorLife_l8ca3f8* self, UnkDoorHit_l8ca3f8* hit);

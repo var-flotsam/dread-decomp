@@ -133,7 +133,8 @@ void fn_7100b4e5b0(UnkDifficultySelector_lb4e5b0* self, UnkDifficultyOwner_lb4e5
     UnkGuiDisplayObject* content = As<fn_71011d7b84>(fn_71011d98ec(self->root, CStrId("Content", true).data->Key()));
     UnkGuiDisplayObject* modal = As<fn_71011d7b84>(fn_71011d98ec(self->root, CStrId("ModalPanel", true).data->Key()));
     UnkGuiDisplayObject* window = fn_71011d98ec(self->root, CStrId("Window", true).data->Key());
-    UnkGuiDisplayObject* list = As<fn_71011fe904>(fn_71011d98ec(self->root, g_unk_71727645a8.data->Key()));
+    UnkGuiDisplayObjectContainer* list = static_cast<UnkGuiDisplayObjectContainer*>(
+        As<fn_71011fe904>(fn_71011d98ec(self->root, g_unk_71727645a8.data->Key())));
     if (content && modal && window && list) {
         fn_71011cf960(modal, 0.92f);
         fn_71011cf960(window, 0.92f);

@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/CObsydomithonAIComponent.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -16,7 +17,7 @@ using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_710062ae0c();
-void fn_710062cd74(ReflectedObject* ai, f32 value);
+struct UnkObsydomithonAI_b0129b;
 
 struct UnkObsydomithonOwner_A3_b73 {
     u8 pad_0x0[0x220];
@@ -79,5 +80,5 @@ void fn_7100629b14(UnkObsydomithonAttack_A3_b73* self) {
     self->field_0x60 = false;
     self->field_0x61 = false;
     if (ai)
-        fn_710062cd74(ai, 15.0f);
+        fn_710062cd74(reinterpret_cast<UnkObsydomithonAI_b0129b*>(ai), 15.0f);
 }

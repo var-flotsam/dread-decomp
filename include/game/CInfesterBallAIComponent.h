@@ -6,4 +6,7 @@
 #include "types.h"
 
 struct UnkInfesterBallAI_ovb0128;
+struct UnkInfesterBallAI_l5cfa94;
+// Sets off the ball's burst.
+void fn_71005cfa94(UnkInfesterBallAI_l5cfa94* self, bool flag);
 void fn_71005d1be4(UnkInfesterBallAI_ovb0128* self, u64 hash);  // Sends the event with the given hash.

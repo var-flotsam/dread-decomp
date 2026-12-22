@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710018d3d0,1324,drafts/game/UnkTU210/UnkTU210_Billboards_l18d3d0.cpp,operations,41.0,195,anyu1222,one extra instruction (332 vs 331); opcodes 98.3% in order; FP register choice differs from the uv constants o

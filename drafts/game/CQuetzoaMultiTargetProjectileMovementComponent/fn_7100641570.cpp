@@ -18,7 +18,7 @@ using base::math::CVector3D;
 struct UnkSelf;
 struct UnkWeakTarget;
 // The class id of the unit's statics (fn_71006422e0).
-extern __attribute__((visibility("hidden"))) const u64 g_unk_71726fae18;
+extern __attribute__((visibility("hidden"))) const base::global::CStrId g_unk_71726fae18;
 
 // A point of the path.
 struct UnkPathPoint_l641570 {
@@ -114,5 +114,5 @@ void fn_7100641570(UnkQuetzoaProjectile_l641570* self) {
     AddPoint(&self->points, self->target_pos);
 
     self->following = 1;
-    fn_7100de9540(g_unk_7101d47310, &g_unk_71726fae18, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_71726fae18, reinterpret_cast<UnkWeakTarget*>(self));
 }
