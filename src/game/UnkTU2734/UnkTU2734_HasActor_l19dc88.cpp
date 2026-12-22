@@ -29,7 +29,7 @@ struct UnkActorEntry_b43a3 {
     u64 payload;  // 0x10
 };
 
-struct UnkActorNode_b43a3 {
+struct UnkActorNode_l19dc88 {
     UnkActorDefKey_b43a3* key;
     u8 pad_0x8[0x8];
     UnkActorEntry_b43a3* entries;  // 0x10
@@ -37,7 +37,7 @@ struct UnkActorNode_b43a3 {
     u8 pad_0x1c[0x1c];
     u32 active_count;  // 0x38
     u8 pad_0x3c[0x14];
-    UnkActorNode_b43a3* next;  // 0x50
+    UnkActorNode_l19dc88* next;  // 0x50
 
     UnkActorEntry_b43a3* Find(const void* actor) {
         if (entry_count == 0)
@@ -53,20 +53,20 @@ struct UnkActorNode_b43a3 {
     }
 };
 
-struct UnkActorTable_b43a3 {
+struct UnkActorTable_l19dc88 {
     u8 pad_0x0[0x10];
-    UnkActorNode_b43a3** buckets;  // 0x10
+    UnkActorNode_l19dc88** buckets;  // 0x10
     u32 count;  // 0x18
     u32 bucket_count;  // 0x1c
 
-    UnkActorNode_b43a3* FindNode(const UnkActorDefKey_b43a3* key) {
+    UnkActorNode_l19dc88* FindNode(const UnkActorDefKey_b43a3* key) {
         if (count == 0)
             return nullptr;
         u32 hash = key->hash_lo ^ key->hash_hi;
-        UnkActorNode_b43a3** bucket = buckets + hash % bucket_count;
+        UnkActorNode_l19dc88** bucket = buckets + hash % bucket_count;
         if (!bucket)
             return nullptr;
-        for (UnkActorNode_b43a3* node = *bucket; node; node = node->next) {
+        for (UnkActorNode_l19dc88* node = *bucket; node; node = node->next) {
             if (node->key == key)
                 return node;
         }
@@ -77,7 +77,7 @@ struct UnkActorTable_b43a3 {
 struct UnkSubAreaGuiCache;
 
 bool fn_710119dc88(UnkSubAreaGuiCache* cache, void* subject, bool active_only) {
-    UnkActorTable_b43a3* self = reinterpret_cast<UnkActorTable_b43a3*>(cache);
+    UnkActorTable_l19dc88* self = reinterpret_cast<UnkActorTable_l19dc88*>(cache);
     UnkActorWithDef_b43a3* actor = static_cast<UnkActorWithDef_b43a3*>(subject);
     UnkActorDef_b43a3* def = actor->def;
     if (!def)
@@ -89,10 +89,10 @@ bool fn_710119dc88(UnkSubAreaGuiCache* cache, void* subject, bool active_only) {
     UnkActorDefKey_b43a3* key = def->key;
     u32 hash = key->hash_lo ^ key->hash_hi;
     u32 index = hash % self->bucket_count;
-    UnkActorNode_b43a3** bucket = self->buckets + index;
+    UnkActorNode_l19dc88** bucket = self->buckets + index;
     if (!bucket)
         return false;
-    UnkActorNode_b43a3* node = *bucket;
+    UnkActorNode_l19dc88* node = *bucket;
     for (;; node = node->next) {
         if (!node)
             return false;

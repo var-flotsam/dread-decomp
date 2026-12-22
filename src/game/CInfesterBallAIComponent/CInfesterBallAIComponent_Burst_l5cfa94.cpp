@@ -104,13 +104,13 @@ struct UnkInfesterState_l5cfa94 {
     bool field_0x3e;
 };
 
-struct UnkInfesterBallAI_b60 {
+struct UnkInfesterBallAI_l5cfa94 {
     u8 pad_0x0[0x30];
     UnkActor* actor;  // 0x30
     u8 pad_0x38[0x146d0 - 0x38];
     UnkInfesterState_l5cfa94 ball;  // 0x146d0
 };
-static_assert(__builtin_offsetof(UnkInfesterBallAI_b60, ball) == 0x146d0, "");
+static_assert(__builtin_offsetof(UnkInfesterBallAI_l5cfa94, ball) == 0x146d0, "");
 
 // Sets the burst's effect and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_l5cfa94* desc) {
@@ -118,7 +118,7 @@ static inline f32 SetEffect(UnkShockWaveDesc_l5cfa94* desc) {
     return reinterpret_cast<const UnkAttackTunables_l5cfa94&>(g_unk_7172716160).burst_damage;
 }
 
-void fn_71005cfa94(UnkInfesterBallAI_b60* self, bool flag) {
+void fn_71005cfa94(UnkInfesterBallAI_l5cfa94* self, bool flag) {
     if (self->ball.burst)
         return;
     UnkInfesterState_l5cfa94& ball = self->ball;

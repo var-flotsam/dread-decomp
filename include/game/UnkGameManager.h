@@ -205,8 +205,11 @@ struct UnkIngameMenuHud {
     u8 pad_0x0[0x236];
     bool field_0x236;
 };
+struct UnkGuiDisplayObjectContainer;
 struct UnkIngameMenu {
-    u8 pad_0x0[0x2d0];
+    u8 pad_0x0[0x2c0];
+    UnkGuiDisplayObjectContainer* composition;  // the Samus menu's, built on first use
+    u8 pad_0x2c8[0x8];
     UnkIngameMenuHud* field_0x2d0;
 };
 // The target of the reference at +0x2240 (its +0x10), or null when there is none. Not defined by

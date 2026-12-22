@@ -3,6 +3,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CIngameMenu.h"
+#include "game/UnkGameManager.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -10,11 +11,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkGuiDisplayObjectContainer;
 struct UnkIngameSub_b0007;
-
-struct UnkIngameMenu {
-    u8 pad_0x0[0x2c0];
-    UnkGuiDisplayObjectContainer* composition;
-};
 
 struct UnkStateOwner;
 
