@@ -29,11 +29,9 @@ struct UnkRollSoundHandle_l94646c {
     UnkRollSoundRef_l94646c* ref;
     s64 serial;
 
-    UnkRollSound_l94646c* Get() const {
-        if (ref && ref->serial == serial && serial != -1)
-            return ref->sound;
-        return nullptr;
-    }
+    UnkRollSound_l94646c* Get() const { return (ref && ref->serial == serial && serial != -1) ? ref->sound : nullptr; }
+    // The slot's sound without the count check.
+    UnkRollSound_l94646c* Slot() const { return ref ? ref->sound : nullptr; }
 };
 
 struct UnkRollOwner_l94646c {
@@ -81,8 +79,8 @@ void fn_710094646c(UnkRollMovement_l94646c* self) {
         if (source) {
             u32 material = MaterialOf(source);
             if (material != self->material) {
-                f32 volume = self->sound.Get()->volume;
-                f32 pitch = self->sound.Get()->pitch;
+                f32 volume = self->sound.Slot()->volume;
+                f32 pitch = self->sound.Slot()->pitch;
                 fn_7100105a80(reinterpret_cast<UnkSound*>(self->sound.Get()), 0.01f, 0.0f);
                 self->material = material;
                 self->sound = Play(self->owner, self->preset, nullptr, material);
@@ -109,10 +107,11 @@ void fn_710094646c(UnkRollMovement_l94646c* self) {
                   self->field_0xfa || !muffled ? 0.2f : 0.0f, false, self->field_0xfa ? 0.01f : 0.1f);
 
     f32 pitch = self->sound.ref->sound->pitch;
-    if (pitch + 0.001f < 0.3f || pitch - 0.001f > 0.3f)
+    if (!(pitch + 0.001f >= 0.3f) || !(pitch - 0.001f <= 0.3f))
         fn_7100105da8(reinterpret_cast<UnkInterp_7100105d34*>(self->sound.Get()), 0.3f, 0.3f);
 
+    UnkRollSound_l94646c* last = self->sound.Get();
     UnkRollOwner_l94646c* owner = self->owner;
     UnkRollPosition_l94646c position = {owner->x, owner->y, owner->z};
-    fn_7100105ebc(reinterpret_cast<char*>(self->sound.Get()), reinterpret_cast<char*>(&position));
+    fn_7100105ebc(reinterpret_cast<char*>(last), reinterpret_cast<char*>(&position));
 }

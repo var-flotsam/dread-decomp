@@ -18,22 +18,17 @@ struct UnkProbeRef_l9488d8 {
     RefCounted* ptr;
 
     UnkProbeRef_l9488d8() : ptr(nullptr) {}
-    UnkProbeRef_l9488d8(const UnkProbeRef_l9488d8& other) : ptr(nullptr) { Set(other.ptr); }
+    UnkProbeRef_l9488d8(const UnkProbeRef_l9488d8& other) : ptr(nullptr) {
+        RefCounted* p = other.ptr;
+        if (p) {
+            ++p->ref_count;
+            ptr = p;
+        }
+    }
     ~UnkProbeRef_l9488d8() {
         if (RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
-        }
-    }
-    void Set(RefCounted* p) {
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            if (RefCounted* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            ptr = p;
         }
     }
 };
@@ -68,6 +63,10 @@ struct UnkProbeHit_l9488d8 {
 };
 static_assert(sizeof(UnkProbeHit_l9488d8) == 0x48, "layout");
 
+struct UnkProbeXY_l9488d8 {
+    f32 x, y;
+};
+
 struct UnkProbePos_l9488d8 {
     f32 x, y, z;
 };
@@ -78,10 +77,14 @@ struct UnkProbeQuery_l9488d8 {
     void** vtable;
     UnkProbeHit_l9488d8 hit;
     bool field_0x50;
-    UnkProbePos_l9488d8 origin;
+    UnkProbeXY_l9488d8 origin_xy;
+    f32 origin_z;
 
-    explicit UnkProbeQuery_l9488d8(UnkProbePos_l9488d8 o) : field_0x50(false), origin(o) {
+    explicit UnkProbeQuery_l9488d8(UnkProbeXY_l9488d8 xy, f32 z) {
         vtable = g_unk_7101a84618 + 2;
+        field_0x50 = false;
+        origin_xy = xy;
+        origin_z = z;
     }
     ~UnkProbeQuery_l9488d8() { vtable = g_unk_7101a20ed8 + 2; }
 };
@@ -116,7 +119,8 @@ struct UnkProbeSelf_l9488d8 {
     u8 pad_0x8[0x28];
     UnkProbeActor_l9488d8* actor;  // 0x30
     u8 pad_0x38[0x18c - 0x38];
-    UnkProbePos_l9488d8 pos;  // 0x18c
+    UnkProbeXY_l9488d8 pos_xy;  // 0x18c
+    f32 pos_z;                  // 0x194
     u8 pad_0x198[0x3c8 - 0x198];
     u32 collision_mask;  // 0x3c8
 
@@ -140,7 +144,7 @@ UnkProbeHit_l9488d8 fn_71009488d8(UnkProbeSelf_l9488d8* self, const UnkProbePos_
     xf.m[3] = x;
     xf.m[7] = y;
     xf.m[11] = z;
-    UnkProbeQuery_l9488d8 query(self->pos);
+    UnkProbeQuery_l9488d8 query(self->pos_xy, self->pos_z);
     QueryCollisionTreeForTransformedShapeOverlaps(tree, self->collision_mask, reinterpret_cast<UnkShape*>(shape),
                   reinterpret_cast<const UnkMtx44*>(&xf), &query, 0);
     shape->Restore();

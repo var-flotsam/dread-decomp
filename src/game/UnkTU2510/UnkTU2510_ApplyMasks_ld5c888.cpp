@@ -1,5 +1,6 @@
 // Unit 2510: applies a target to a container's entries by two masks, or ORs its flags in.
 // Names and layouts are placeholders.
+#include "game/UnkTU2510.h"
 #include "types.h"
 
 struct UnkWeakTarget;
@@ -39,17 +40,19 @@ struct UnkMaskContainer {
     UnkMaskEntry entries[1];
 };
 
-void fn_7100d5c888(UnkMaskContainer* self, UnkMaskTarget* target, u32 maskA, u32 maskB) {
+static void ApplyMasks(UnkMaskContainer* self, UnkMaskTarget* target, u32 maskA, u32 maskB) {
     if (target->useFlags) {
         u32 old = self->flags;
         self->flags = target->vf_0x58() | old;
         return;
     }
-    UnkMaskEntry* end = self->entries + self->count;
-    for (UnkMaskEntry* e = self->entries; e != end; ++e) {
+    UnkWeakTarget* t = reinterpret_cast<UnkWeakTarget*>(target);
+    UnkMaskEntry* begin = self->entries;
+    UnkMaskEntry* end = reinterpret_cast<UnkMaskEntry*>(reinterpret_cast<u8*>(begin) +
+                                                        (u64)self->count * sizeof(UnkMaskEntry));
+    for (UnkMaskEntry* e = begin; e != end; ++e) {
         u32 a = e->mask & maskA;
         u32 b = e->mask & maskB;
-        UnkWeakTarget* t = reinterpret_cast<UnkWeakTarget*>(target);
         if (a != 0 || b == 0 || fn_7100c77e78(reinterpret_cast<UnkHandleList_c782d0*>(e), t)) {
             if (b == 0 && a != 0)
                 fn_7100c787ec(e, t);
@@ -57,4 +60,8 @@ void fn_7100d5c888(UnkMaskContainer* self, UnkMaskTarget* target, u32 maskA, u32
             fn_7100c782d0(e, t);
         }
     }
+}
+
+void fn_7100d5c888(void* owner, UnkColliderNode_A6_b70* collider, u32 maskA, u32 maskB) {
+    ApplyMasks(static_cast<UnkMaskContainer*>(owner), reinterpret_cast<UnkMaskTarget*>(collider), maskA, maskB);
 }

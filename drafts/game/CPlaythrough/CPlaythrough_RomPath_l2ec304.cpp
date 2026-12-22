@@ -80,14 +80,8 @@ inline void CopyLower_l2ec304(char* dst, const char* src) {
     }
 }
 
-// A file-path id built from a string.
-struct UnkPathId_l2ec304 {
-    FilePathStrIdBase id;
-    explicit UnkPathId_l2ec304(const CRntString& str) { fn_710001a270(&id, str, true); }
-};
-
 // Releases `dst`'s id and takes `src`'s; `src` gets the empty id of the pool loaded first.
-inline void TakePathId(CFilePathStrId& dst, FilePathStrIdBase&& src) {
+inline void TakePathId(CFilePathStrId& dst, FilePathStrIdBase& src) {
     StringPool* pool = g_file_path_pool;
     if (pool) {
         StringPoolEntry* data = dst.data;
@@ -108,6 +102,7 @@ CFilePathStrId fn_71002ec304(UnkPathOwner_l2ec304* self, const u64* key) {
         UnkDefObject_l2ec304* def = object && fn_710009d50c(object->vf_0x0(), fn_71002effc4()) ? object : nullptr;
         if (UnkPathRecord_l2ec304* record = CPlaythroughDef_FindCheckpointDef(def, &(*entry)->name)) {
             char lower[0x80];
+            FilePathStrIdBase newId;
             UnkBufferString<0x80, g_unk_7101a1b750> path("rom:");
             CRntString_Append(path.Str(), &g_unk_71726ad748);
             CRntString_Append(path.Str(), CountedString(self->name));
@@ -120,7 +115,8 @@ CFilePathStrId fn_71002ec304(UnkPathOwner_l2ec304* self, const u64* key) {
                 UnkBufferString<0x80, g_unk_7101a1b750> lowered(lower);
                 CRntString_AppendCString(path.Str(), CStr(lowered.Str()));
             }
-            TakePathId(result, UnkPathId_l2ec304(*path.Str()).id);
+            fn_710001a270(&newId, *path.Str(), true);
+            TakePathId(result, newId);
         }
     }
     return result;

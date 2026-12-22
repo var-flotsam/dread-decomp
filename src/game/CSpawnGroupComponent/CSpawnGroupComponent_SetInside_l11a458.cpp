@@ -1,8 +1,9 @@
-// CSpawnGroupComponent unit (tools/tu_map.py unit 2703): fn_710111a458 sets whether the player is
-// inside the group (+0x1b8). Entering runs the trigger (fn_710111b31c) with a temporary list; leaving
-// detaches the group's targets and objects, releases both lists, calls the script's leave function
-// and restarts the cooldown. Names and layouts are placeholders.
+// CSpawnGroupComponent unit: fn_710111a458 sets whether the player is inside the group (+0x1b8).
+// Entering runs the trigger with a temporary list; leaving detaches the group's targets and objects,
+// releases both lists, calls the script's leave function and restarts the cooldown.
+// Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
+#include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CPickableComponent.h"
@@ -11,17 +12,13 @@
 #include "game/UnkTU604.h"
 #include "types.h"
 
-struct UnkCollectList_ovb0065 {
-    struct Node {
-        u64 value;
-        Node* next;
-    };
-    char* vtable;
-    u32 count;
-    Node* head;
-    Node* tail;
-    base::IAllocator* allocator;
-    u32 flags;
+struct UnkCollectList_ovb0065Node {
+    u64 value;
+    UnkCollectList_ovb0065Node* next;
+};
+
+struct UnkCollectList_ovb0065 : base::UnkVtableList<UnkCollectList_ovb0065Node> {
+    using Node = UnkCollectList_ovb0065Node;
 
     UnkCollectList_ovb0065() {
         vtable = reinterpret_cast<char*>(g_unk_7101a32680) + 0x10;
@@ -45,11 +42,11 @@ struct UnkCollectList_ovb0065 {
     }
 };
 
+
 struct UnkSpawnGroupTrigger_ovb0065;
 struct UnkSpawnGroupUpdate_ovb0065;
 void fn_710111b31c(UnkSpawnGroupTrigger_ovb0065* self, UnkCollectList_ovb0065* list);
 
-// The object a group's target refers to: its controller (+0x1b8).
 struct UnkSpawnController_l11a458;
 struct UnkSpawnControllerVtbl_l11a458 {
     void* slots[0x30];
@@ -65,17 +62,11 @@ struct UnkSpawnObject_l11a458 {
     UnkSpawnController_l11a458* controller;  // 0x1b8
 };
 
-// The actor's name (+0x10) and how often it was asked for (+0x44).
 struct UnkSpawnActorName_l11a458 {
     u8 pad_0x0[0x10];
     const char* name;  // 0x10
     u8 pad_0x18[0x2c];
     u32 uses;  // 0x44
-
-    const char* Get() {
-        ++uses;
-        return name ? name : g_empty_text;
-    }
 };
 struct UnkSpawnActor_l11a458 {
     u8 pad_0x0[0x30];
@@ -90,7 +81,6 @@ struct UnkSpawnGroupInsideVtbl_l11a458 {
     void (*vf_0x188)(UnkSpawnGroupInside_l11a458* self, void* target);
 };
 
-// A counted reference to an object whose +0x10 is the target.
 struct UnkSpawnRef_l11a458 : base::RefCounted {
     void* target;
 };
@@ -99,7 +89,6 @@ static inline void* Target(const base::UnkRefPtrMember& ref) {
     return ref.ptr ? static_cast<UnkSpawnRef_l11a458*>(ref.ptr)->target : nullptr;
 }
 
-// Drops every reference in the list.
 static inline void ReleaseAll(base::global::CRntVector<base::UnkRefPtrMember>& refs) {
     for (u64 i = 0; i < refs.count; ++i) {
         if (base::RefCounted* p = refs.data[i].ptr) {
@@ -121,7 +110,7 @@ struct UnkSpawnGroupInside_l11a458 {
     base::global::CRntVector<base::UnkRefPtrMember> targets;  // 0x90
     u8 pad_0xb8[0xc8];
     f32 cooldown;  // 0x180
-    u32 left_at;   // 0x184
+    f32 left_at;   // 0x184
     u8 pad_0x188[0x10];
     s32 field_0x198;
     u8 pad_0x19c[0x1c];
@@ -164,8 +153,11 @@ void fn_710111a458(UnkSpawnGroupUpdate_ovb0065* group, bool inside) {
     UnkSpawnActor_l11a458* actor = self->actor;
     if (void* script = actor->script) {
         const char* on_leave = self->on_leave;
-        if (on_leave && on_leave[0] && self->call_on_leave)
-            fn_71009cde54(script, on_leave, "s", actor->name->Get());
+        if (on_leave && on_leave[0] && self->call_on_leave) {
+            ++actor->name->uses;
+            const char* text = actor->name->name;
+            fn_71009cde54(script, on_leave, "s", text ? text : g_empty_text);
+        }
     }
     if (self->cooldown > 1.1920929e-7f)
         self->left_at = g_unk_7101d47310->field_0x2444;

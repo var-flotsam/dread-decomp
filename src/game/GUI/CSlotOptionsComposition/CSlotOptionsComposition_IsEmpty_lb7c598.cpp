@@ -25,16 +25,17 @@ struct UnkMainMenu_lb7c598 {
     u8 pad_0x0[0xb0];
     UnkSlotRecord_lb7c598 records[3 * 4];  // 0xb0
 
-    const UnkEntryData_b0235* Entry(u32 index) {
-        u32 slot = index < 3 ? index : 0;
-        return reinterpret_cast<const UnkEntryData_b0235*>(&records[slot * 4 + 1]);
+    const UnkEntryData_b0235* Entry(u32 slot) {
+        return reinterpret_cast<const UnkEntryData_b0235*>(&records[slot < 3 ? static_cast<u64>(slot) * 4 + 1 : 1]);
     }
 };
 
-bool fn_7100b7c598(void* self, s8 slot) {
+struct UnkSlotOptions_A5_b69;
+
+bool fn_7100b7c598(UnkSlotOptions_A5_b69* self, u32 slot) {
     auto* menu = static_cast<UnkMainMenu_lb7c598*>(fn_7100deab70(g_unk_7101d47310, base::global::CRntString("MAINMENU")));
     if (!menu)
         return true;
-    UnkSlotEntryCopy_lb7c598 entry(menu->Entry(slot));
+    UnkSlotEntryCopy_lb7c598 entry(menu->Entry(static_cast<s8>(slot)));
     return !entry.IsUsed();
 }

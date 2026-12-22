@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710054bcb8,612,drafts/game/UnkTU811/fn_710054bcb8.cpp,conditions,87.6,19,lean-r2kh,distance compare b.ls vs b.le; mul order; global load order; needs a 3rd null arg to fn_71001bab30 that its de
+0x710054bcb8,612,drafts/game/UnkTU811/UnkTU811_IsOutOfView_l54bcb8.cpp,registers or order,92.2,12,nearmiss85,register assignment of target position loads and fadd/fmul order in distance
