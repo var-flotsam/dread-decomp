@@ -12,6 +12,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU39.h"
+#include "game/animtree/CAnimTreeNode.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -30,7 +31,6 @@ struct UnkFlags_7101176ea8 {
 
 // Defined in src/game/animtree/CAnimTreeNode/CAnimTreeNode_GlobalWeight_ovb0097.cpp.
 struct UnkAnimTreeNode_ovb0097;
-void fn_71002df844(UnkAnimTreeNode_ovb0097* self);
 // Defined in src/game/UnkTU1135/UnkTU1135_Insert_l70f098.cpp.
 struct UnkOwner_710070f098;
 

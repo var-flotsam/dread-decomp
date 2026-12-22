@@ -32,6 +32,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTU56.h"
 #include "game/UnkXformNode.h"
+#include "game/animtree/CAnimTreeNode.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
@@ -48,7 +49,6 @@ void fn_7100d7b068(UnkEntityUpd_b0220* self, f32 dt, bool flag);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 // As src/game/animtree/CAnimTreeNode/CAnimTreeNode_GlobalWeight_ovb0097.cpp defines it.
 struct UnkAnimTreeNode_ovb0097;
-void fn_71002df844(UnkAnimTreeNode_ovb0097* self);
 // As src/game/UnkTU2726/UnkTU2726_Death_l18cdfc.cpp defines it.
 struct UnkIngameMenu_l18cdfc;
 void fn_710118cdfc(UnkIngameMenu_l18cdfc* self);

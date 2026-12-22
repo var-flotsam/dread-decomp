@@ -11,6 +11,7 @@
 #include "game/AnimTime.h"
 #include "game/CCameraComponent.h"
 #include "game/CInventoryComponent.h"
+#include "game/CSamusGunComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -50,7 +51,6 @@ struct UnkAutofocusCtrl_l859e2c : ReflectedObject {
 struct UnkEnergyGun_A4_b76;
 struct UnkSamusGun_b58;
 u64 fn_710085a1e8(UnkEnergyGun_A4_b76* self);
-u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkSamusGun_b58* self);
 
 static inline CGameBBPropID& Qid_l859e2c(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);

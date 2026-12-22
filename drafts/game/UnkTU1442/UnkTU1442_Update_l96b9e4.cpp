@@ -121,7 +121,6 @@ void fn_710096b720(UnkUnit1442Turn* self);
 void fn_710096c038(UnkState_l96b9e4* self, UnkBody_l96b9e4* body);
 void fn_71010cc6bc(UnkMovement_l96b9e4* movement, UnkBody_l96b9e4* body);
 void fn_71010d1850(char* p0, f32 f0);
-void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 void fn_71011104c0(UnkPathAI_ovb0146* self, UnkIdKindKey* key, f32* p);
 
 inline bool Near_l96b9e4(f32 a, f32 b) {

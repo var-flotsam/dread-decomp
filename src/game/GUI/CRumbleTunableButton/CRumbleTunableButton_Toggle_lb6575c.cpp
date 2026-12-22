@@ -49,8 +49,6 @@ static_assert(__builtin_offsetof(UnkRumbleTunableButton_lb6575c, enabled) == 0x2
 // Updates a GUI::CList.
 
 // The press sound's event.
-struct UnkEnumType;
-extern UnkEnumType g_unk_71729f02a0;
 
 // What a rumble is played from (the UnkRumbleParams of src/game/CRumbleComponent.cpp).
 struct UnkRumbleParams;

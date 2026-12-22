@@ -18,7 +18,6 @@ struct UnkEnergyGun_b52;
 u64 CSamusGunComponent_GetSecondaryWeaponSelectKey(UnkEnergyGun_b52* self);
 
 struct UnkSamusGun_b58;
-u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkSamusGun_b58* self);
 
 struct UnkSamusGunOwner_b58 {
     u8 pad_0x0[0x220];

@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkMovement3_ovb0048;
 struct UnkGroundMovement_ovb0138;
 struct UnkMovement_l6fe9d4;
 struct UnkSteeringMovement_ovb0023;
@@ -28,3 +29,4 @@ void fn_71010d1b60(UnkSteeringMovement_ovb0023* self, f32 dt);
 f32 fn_71010d0c64(UnkMovement_l6fe9d4* movement);
 bool fn_71010d15b4(UnkGroundPlayer_b52*);
 bool fn_71010d15ac(UnkGroundMovement_ovb0138* movement);
+void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);

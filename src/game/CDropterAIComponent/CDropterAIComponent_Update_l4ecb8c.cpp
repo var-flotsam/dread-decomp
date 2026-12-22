@@ -24,7 +24,6 @@ struct UnkItemBase_71011a91c4;
 struct UnkSceneObjectSub;
 struct UnkDropterHitAI_ovb0131;
 
-extern const u64 g_unk_7101649cc8;  // reached through the GOT
 
 void fn_7101160768(void* component);
 

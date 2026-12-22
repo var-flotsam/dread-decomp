@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -16,7 +17,6 @@
 struct UnkMovement3_ovb0048;
 
 void fn_71010d1ca0();
-void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 const base::reflection::CClass* fn_7100bf5e3c();  // CCharClassBorderUpTrack::refl_GetClass
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_7172739df0[];

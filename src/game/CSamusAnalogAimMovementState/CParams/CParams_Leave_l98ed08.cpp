@@ -99,7 +99,6 @@ struct UnkAimMoving_l98ed08 {
 };
 
 struct UnkGroundRequest_ovb0138;
-bool fn_71009ed058(UnkGroundMovement_ovb0138* movement, UnkGroundRequest_ovb0138* req);
 
 static inline UnkAimMoving_l98ed08* Moving(UnkGroundMovement_ovb0138* movement) {
     return reinterpret_cast<UnkAimMoving_l98ed08*>(movement);

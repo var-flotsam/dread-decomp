@@ -14,3 +14,4 @@ extern u64 g_unk_710164ad50;
 extern u64 g_unk_710164ad58;
 extern u64 g_unk_710164ad60;
 extern u64 g_unk_710164ad68;
+u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkSamusGun_b58* self);

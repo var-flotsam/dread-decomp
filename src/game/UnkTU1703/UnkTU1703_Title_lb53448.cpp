@@ -7,6 +7,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU1703.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTU2656.h"
@@ -17,8 +18,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-bool fn_7100f0220c(UnkStruct_0x128*, u32);
-void fn_7100b53fa0(UnkTitleScreenA* self);
 struct UnkMainMenu_ovb0186;
 void fn_7101190700(UnkMainMenu_ovb0186* menu);
 

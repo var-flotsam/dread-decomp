@@ -13,12 +13,14 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CActorDef.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTU63.h"
+#include "game/animtree/CAnimTreeNode.h"
 #include "types.h"
 
 #include <stdio.h>
@@ -76,10 +78,10 @@ struct UnkRegistryEntry_l065c4c {
 
 // A counted reference to an actor definition (returned in memory: it has a destructor).
 struct UnkRef_caed8 {
-    base::core::CAsset* def;
+    base::core::CAsset* ptr;
     ~UnkRef_caed8() {
-        if (def && --def->ref_count == 0)
-            fn_710001737c(def);
+        if (ptr && --ptr->ref_count == 0)
+            fn_710001737c(ptr);
     }
 };
 
@@ -89,7 +91,6 @@ struct UnkAnimTreeNode_ovb0097;
 struct UnkAnimComponent_617c;
 struct UnkAnimFactory_l065c4c;
 
-UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* self, const char* name);
 // The creation flags, passed by value (the caller's copy goes by address: the class is not trivially copyable).
 struct UnkCreateFlags_l065c4c {
     u32 bits;
@@ -98,7 +99,6 @@ struct UnkCreateFlags_l065c4c {
 };
 bool fn_710117617c(UnkAnimComponent_617c* self, void* factory);
 void fn_71002d589c(UnkAnimTreeNode_ovb0097* self, void* entity);
-void fn_71002df844(UnkAnimTreeNode_ovb0097* self);
 extern UnkAnimFactory_l065c4c g_unk_7172a0ae48;
 // The actor factory's create call as made here: the flags go by value (a temporary).
 using CreateActor_l065c4c = ReflectedObject* (*)(UnkActorDefFactory*, const CRntString*, base::core::CAsset*,
@@ -184,7 +184,7 @@ void fn_7101065c4c(UnkHolder_b0181* slot, void* a, void* b) {
         reinterpret_cast<UnkKey_caed8* const*>(&static_cast<const CFilePathStrId&>(CFilePathStrId(actor->char_class_path))));
 
     UnkLightingComponent_l065c4c* lighting = reinterpret_cast<UnkLightingComponent_l065c4c*>(
-        CActorDef_FindComponentByType(reinterpret_cast<const UnkActorDef_A1b71*>(def.def), "CLightingComponent"));
+        CActorDef_FindComponentByType(reinterpret_cast<const UnkActorDef_A1b71*>(def.ptr), "CLightingComponent"));
     if (lighting && IsKindOf<fn_71008e6bd0>(lighting)) {
         // The actor's name without the cutscene's prefix.
         const CStrId& actor_name = self->actor->name;
@@ -216,7 +216,7 @@ void fn_7101065c4c(UnkHolder_b0181* slot, void* a, void* b) {
 
     UnkActorDefFactory* factory = g_unk_71726a0220;
     const CRntString* actor_string = CountedString(self->actor->name);
-    base::core::CAsset* char_class = AsCharClass(def.def);
+    base::core::CAsset* char_class = AsCharClass(def.ptr);
     ReflectedObject* created = reinterpret_cast<CreateActor_l065c4c>(&fn_7101193f88)(
         factory, actor_string, char_class, UnkCreateFlags_l065c4c(0x13c), nullptr);
     if (created && IsKindOf<fn_7100d70c20>(created)) {

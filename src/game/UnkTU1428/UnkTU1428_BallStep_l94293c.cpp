@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
+#include "game/CMovementComponent.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -27,7 +28,6 @@ struct UnkLegNode;
 struct UnkWaterEntry_b57;
 
 void fn_7100976344(char* p0);
-void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 void fn_71010db084(void* unused, void* arg);
 bool fn_710033e288(UnkAbility* ability);
 extern __attribute__((visibility("hidden"))) char g_unk_71727394b0[];

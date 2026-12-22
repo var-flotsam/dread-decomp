@@ -6,6 +6,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
+struct UnkGroundRequest_ovb0138;
 struct UnkGroundPlayer_b52;
 struct UnkMove_b152;
 struct UnkSamusSettings;
@@ -40,3 +41,4 @@ bool fn_71009e8524(void*);
 bool fn_71009e9bb8(UnkSamusMovement_l9e13b4* movement);
 // Applies gravity to the movement's velocity while airborne.
 void fn_71009e29ec(UnkSamusMovement_l9e13b4* movement, const base::math::Vector3* normal);
+bool fn_71009ed058(UnkGroundMovement_ovb0138* movement, UnkGroundRequest_ovb0138* req);

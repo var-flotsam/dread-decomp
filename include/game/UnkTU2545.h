@@ -5,5 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkRushSub_b0195;
 struct UnkPanel_b0277;
 void fn_7100dd60fc(UnkPanel_b0277* self);
+void fn_7100dd27ec(UnkRushSub_b0195* sub);
+void fn_7100dd5ec0(UnkRushSub_b0195* sub);

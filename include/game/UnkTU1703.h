@@ -8,3 +8,4 @@
 struct UnkTitleScreenA;
 struct UnkTitleTarget;
 void fn_7100b538b0(UnkTitleScreenA* screen, UnkTitleTarget* target);
+void fn_7100b53fa0(UnkTitleScreenA* self);
