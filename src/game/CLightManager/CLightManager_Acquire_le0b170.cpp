@@ -3,6 +3,7 @@
 // empty or not in the map. Names and layouts are placeholders.
 #include "base/UnkStrIdPathPair.h"
 #include "base/file/CThreadSafeDevice.h"
+#include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -17,17 +18,6 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 struct UnkDevicePath_ovb0109;
-
-// A file-path id, either copied or built from a string out of line (fn_710001a270).
-struct UnkPathId_ovb0109 {
-    union {
-        CFilePathStrId id;
-    };
-
-    UnkPathId_ovb0109(const CFilePathStrId& other) : id(other) {}
-    explicit UnkPathId_ovb0109(const CRntString& str) { fn_710001a270(&id, str, true); }
-    ~UnkPathId_ovb0109() { id.~CFilePathStrId(); }
-};
 
 struct UnkHashedStr_le0b170 {
     u8 pad_0x0[0x30];
@@ -100,6 +90,7 @@ inline const UnkDevicePath_ovb0109* AsDevicePath(const UnkPathPairTemp_b45a1& pa
     return reinterpret_cast<const UnkDevicePath_ovb0109*>(&pair);
 }
 
+// CLEANUP(steering): union: UnkPathId_ovb0109 holds its id in one, so the id is built and released as here.
 UnkLightHandle_le0b170 fn_7100e0b170(UnkLightManager_le0b170* self, UnkLightPath_le0b170* path) {
     if (path->device.data == &g_string_pool->empty || path->path.data == &g_file_path_pool->empty)
         return UnkLightHandle_le0b170();

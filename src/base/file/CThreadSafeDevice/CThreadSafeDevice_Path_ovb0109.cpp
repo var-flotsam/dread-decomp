@@ -3,6 +3,7 @@
 // device); fn_710008e374 splits a path into its directory (with the slash), name and extension.
 // Names and layouts are placeholders.
 #include "../../../game_aca57c/UnkBufferString.h"
+#include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -21,17 +22,6 @@ struct UnkDevicePath_ovb0109 {
     CFilePathStrId path;  // 0x8
 };
 
-// A file-path id, either copied or built from a string out of line (fn_710001a270).
-struct UnkPathId_ovb0109 {
-    union {
-        CFilePathStrId id;
-    };
-
-    UnkPathId_ovb0109(const CFilePathStrId& other) : id(other) {}
-    explicit UnkPathId_ovb0109(const CRntString& str) { fn_710001a270(&id, str, true); }
-    ~UnkPathId_ovb0109() { id.~CFilePathStrId(); }
-};
-
 // The text of an id's pooled data (a CRntString at +0x10), the way the string data is shared: its use
 // count (+0x44) is raised. The count is written untyped: the original reads the id again afterwards.
 template <class Id>
@@ -46,6 +36,7 @@ static inline const char* IdChars(const Id& id) {
 }
 
 // The full path, "device:path", or the path alone without a device.
+// CLEANUP(steering): union: UnkPathId_ovb0109 holds its id in one, so the id is built and released as here.
 UnkPathId_ovb0109 fn_710008dd5c(const UnkDevicePath_ovb0109* self) {
     if (self->device.data == &g_string_pool->empty)
         return UnkPathId_ovb0109(self->path);

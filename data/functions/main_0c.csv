@@ -36,7 +36,7 @@ address,size,name,name_source,subsystem,status
 0x7100c03868,40,fn_7100c03868,unknown,unknown,O
 0x7100c03890,40,fn_7100c03890,unknown,unknown,O
 0x7100c038b8,372,fn_7100c038b8,unknown,game?,O
-0x7100c03a2c,692,fn_7100c03a2c,unknown,engine/reflection?,U
+0x7100c03a2c,692,fn_7100c03a2c,unknown,engine/reflection?,O
 0x7100c03ce0,240,fn_7100c03ce0,unknown,unknown,O
 0x7100c03dd0,540,fn_7100c03dd0,unknown,game?,O
 0x7100c03fec,100,fn_7100c03fec,unknown,unknown,O
@@ -6100,7 +6100,7 @@ address,size,name,name_source,subsystem,status
 0x7100ccb048,388,CCharClassPlayMusicEvent::refl_InitClass,reflection,game/characters,O
 0x7100ccb1cc,124,fn_7100ccb1cc,unknown,game/characters?,O
 0x7100ccb248,132,fn_7100ccb248,unknown,game/characters?,O
-0x7100ccb2cc,984,fn_7100ccb2cc,unknown,game/characters?,U
+0x7100ccb2cc,984,fn_7100ccb2cc,unknown,game/characters?,O
 0x7100ccb6a4,28,CCharClassPlayMusicEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ccb6c0,12,CCharClassPlayMusicEvent::refl_Equals,reflection,game/characters,O
 0x7100ccb6cc,8,CCharClassPlayMusicEvent::refl_Hash,reflection,game/characters,O

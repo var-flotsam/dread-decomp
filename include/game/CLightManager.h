@@ -4,6 +4,7 @@
 // 0x7100e07b60-0x7100e0f028). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/reflection/UnkReflObjectRead.h"
 #include "types.h"
 
 struct UnkReflType;
@@ -42,3 +43,4 @@ void fn_7100e090d0(UnkReflType* self, const base::global::CStrId& name, UnkReflT
 void fn_7100e0da38(void*);
 // Signature as src/clones/ declares it.
 void fn_7100e0ccf8(char*);
+extern UnkParseCallbacks g_unk_71727c0540 __attribute__((visibility("hidden")));

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006d4680,704,drafts/game/CTakumakuAIComponent/CTakumakuAIComponent_Reach_l6d4680.cpp,operations,18.2,136,anyu1220,stack frame 0x130 vs 0x120 (up vector and motion should share a slot); g_unk_710164a7f0 reloc; the guarded sta

@@ -258,7 +258,6 @@ struct UnkNamedDef_b0199 : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };
-extern UnkNamedDef_b0199 g_unk_71727c9c78;
 
 static inline UnkSubId_7100fc4b34 SubId(UnkNamedDef_b0199& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
