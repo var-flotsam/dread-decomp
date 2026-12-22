@@ -138,3 +138,4 @@ int fn_710110a6bc(UnkYamplotXAIView_l6f2de0* self, const UnkYamplotXCandidate_l6
 void fn_7101110330(UnkPathList_ovb0146* list, f32 step);
 struct UnkRobotSoldierAI_A2_b69;
 bool fn_710110583c(UnkRobotSoldierAI_A2_b69* self);
+char* fn_71011065a8(char* p0, char* p1);
