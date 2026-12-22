@@ -45,6 +45,14 @@ struct UnkCreditsText : UnkGuiText {
     ~UnkCreditsText() { fn_7100066e44(this); }
 };
 
+// A positive delay, or -1 for none.
+static inline f32 LineDelay(f32 delay) {
+    if (delay > 0.0f || delay == -1.0f)
+        return delay;
+    return -1.0f;
+}
+
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7101183d44(UnkCreditsLine* self, const UnkLayoutText* text, u32 index, const UnkCreditsLine* prev,
                    const UnkCreditsStyle* style, f32 y) {
     bool is_default = style == &g_unk_7101cb4e60;
@@ -52,10 +60,7 @@ void fn_7101183d44(UnkCreditsLine* self, const UnkLayoutText* text, u32 index, c
         base::math::CVector2D pos;
         pos.x = style->x;
         pos.y = y;
-        {
-            base::global::CStrId font(style->font, true);
-            CLabel_SetFont(label, font);
-        }
+        CLabel_SetFont(label, base::global::CStrId(style->font, true));
         fn_71011ed018(self->label, 0);
         fn_71011cde64(self->label, &pos, 2, 0);
         bool has_text = style != &g_unk_7101cb4e60;
@@ -74,15 +79,12 @@ void fn_7101183d44(UnkCreditsLine* self, const UnkLayoutText* text, u32 index, c
         }
     }
     self->is_default = is_default;
-    f32 delay = style->delay;
-    delay = delay == -1.0f || delay > 0.0f ? delay : -1.0f;  // a positive delay, or -1 for none
+    f32 delay = LineDelay(style->delay);
     self->delay = delay;
     f32 offset = delay;
     if (prev && delay != -1.0f && delay == prev->delay) {
-        f32 prev_offset = prev->offset;
-        f32 prev_y = fn_71011f6240(&prev->label->field_0x78, 0, 0).y;
-        UnkGuiPos own = fn_71011f6240(&self->label->field_0x78, 0, 0);
-        offset = prev_offset - (prev_y - own.y);
+        offset = prev->offset - (fn_71011f6240(&prev->label->field_0x78, 0, 0).y -
+                                 fn_71011f6240(&self->label->field_0x78, 0, 0).y);
     }
     self->offset = offset;
     self->index = index;

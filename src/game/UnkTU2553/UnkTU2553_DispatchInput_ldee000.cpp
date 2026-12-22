@@ -72,10 +72,10 @@ static inline UnkSoundHolder* Sounds() {
 
 void fn_7100dee000(UnkOwner_ldee000* self) {
     UnkSoundHolder* sounds = Sounds();
+    bool button_0x8 = false;
+    bool button_0x4 = false;
     bool current = false;
     bool button_0x80 = false;
-    bool button_0x4 = false;
-    bool button_0x8 = false;
     f32 x = 0.0f;
     f32 y = 0.0f;
     for (u32 i = 0; i != self->event_count; ++i) {
