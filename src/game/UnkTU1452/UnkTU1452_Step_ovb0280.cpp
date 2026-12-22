@@ -19,7 +19,6 @@
 #include "game/UnkSmOther_b60.h"
 #include "game/UnkSmOwner_b60.h"
 #include "game/UnkSmState_b60.h"
-#include "game/UnkStateMachineFind.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
@@ -150,7 +149,7 @@ void fn_710098202c(UnkStandStep_ovb0280* self, void* arg, UnkReflValue* value) {
 }
 
 static inline bool FindState_b60(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

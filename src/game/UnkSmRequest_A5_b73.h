@@ -1,6 +1,6 @@
 #pragma once
 // State-machine request template (as src/game/UnkStateMachineSetA6_b62.cpp), shared by the _A5_b73 files.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 struct UnkSmState_A5_b73 {
     virtual void vf_0x0();
@@ -11,8 +11,6 @@ struct UnkSmState_A5_b73 {
     u64 field_0x8;
     u32 id;
 };
-
-typedef UnkSmState_A5_b73* __attribute__((aligned(4))) UnkSmStatePtr_A5_b73;
 
 struct UnkSmMachine_A5_b73 {
     virtual void vf_0x0();
@@ -25,8 +23,7 @@ struct UnkSmMachine_A5_b73 {
     u64 field_0x8;
     UnkSmState_A5_b73* current;
     UnkSmState_A5_b73* previous;
-    u32 count;
-    UnkSmStatePtr_A5_b73 states[16];
+    base::UnkCountedArray<UnkSmState_A5_b73*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -37,22 +34,27 @@ struct UnkSmOwner_A5_b73 {
     UnkSmMachine_A5_b73 machine;
 };
 
+// OwnAddress: the original computes the states' address anew for each search, not once for the caller.
+template <bool OwnAddress = false>
 static inline bool FindState_A5_b73(UnkSmMachine_A5_b73* self, u32 id, UnkSmState_A5_b73*& out) {
-    UnkSmStatePtr_A5_b73* states = self->states;
-    // Keeps the states array's address from being derived from one the caller computed.
-    asm("" : "+r"(states));
-    out = FindStateById(states, self->count, id);
+    u8* storage = self->states.storage;
+    if (OwnAddress) {
+        // Keeps the states array's address from being derived from one the caller computed.
+        asm("" : "+r"(storage));
+    }
+    UnkSmState_A5_b73** slot;
+    out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
-template <u32 None>
+template <u32 None, bool OwnAddress = false>
 static inline void SwitchState_A5_b73(UnkSmMachine_A5_b73* self, u32 id, UnkSmState_A5_b73* current) {
     if (!current || current->id != id) {
         UnkSmState_A5_b73* found;
         UnkSmState_A5_b73* next;
         u32 enter;
-        if (FindState_A5_b73(self, id, found)) {
+        if (FindState_A5_b73<OwnAddress>(self, id, found)) {
             next = found;
             enter = true;
         } else {
@@ -80,7 +82,7 @@ done:
     self->pending = None;
 }
 
-template <u32 Last, u32 None>
+template <u32 Last, u32 None, bool OwnAddress = false>
 static inline void RequestState_A5_b73(UnkSmMachine_A5_b73* self, u32 id) {
     // Stored through a plain u32 pointer, as in the template's original.
     u32* pending = &self->pending;
@@ -89,6 +91,6 @@ static inline void RequestState_A5_b73(UnkSmMachine_A5_b73* self, u32 id) {
         return;
     if (self->busy)
         return;
-    SwitchState_A5_b73<None>(self, id, self->current);
+    SwitchState_A5_b73<None, OwnAddress>(self, id, self->current);
 }
 

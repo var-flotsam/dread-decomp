@@ -3,7 +3,7 @@
 // the ability) and the slot at +0x5a8, then enters state 1 unless the machine is busy. Names and layouts are placeholders.
 #include "game/CAbility.h"
 #include "game/CAbilitySpeedBooster.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
@@ -84,30 +84,26 @@ struct UnkBoostMachine_l33b2e8 {
     void* owner;
     UnkBoostState_l33b2e8* current;
     UnkBoostState_l33b2e8* previous;
-    u32 count;
-    u32 states[0x20];  // UnkBoostState_l33b2e8* entries, 4-byte aligned
+    base::UnkCountedArray<UnkBoostState_l33b2e8*, 16> states;
     u32 pending;
     bool busy;
     bool field_0xa9;
 
-    UnkBoostState_l33b2e8** States() { return reinterpret_cast<UnkBoostState_l33b2e8**>(states); }
-
     // Registers `state` unless one with its id is registered already.
     void Add(UnkBoostState_l33b2e8* state) {
-        UnkBoostState_l33b2e8** begin = States();
-        UnkBoostState_l33b2e8** end = begin + count;
-        for (UnkBoostState_l33b2e8** p = begin; p != end; ++p)
+        UnkBoostState_l33b2e8** end = states.end();
+        for (UnkBoostState_l33b2e8** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     void ChangeState(u32 state_id) {
         if (current && current->id == state_id)
             return;
-        UnkBoostState_l33b2e8* next = FindStateById(States(), count, state_id);
+        UnkBoostState_l33b2e8* next = base::FindState(states, state_id);
         if (!next)
             return;
         if (current) {
@@ -171,7 +167,7 @@ void fn_710033b2e8(UnkSpeedBooster_l33b2e8* self) {
     machine->owner = nullptr;
     machine->current = nullptr;
     machine->previous = nullptr;
-    machine->count = 0;
+    machine->states.count = 0;
     machine->pending = 4;
     machine->busy = false;
     machine->field_0xa9 = false;

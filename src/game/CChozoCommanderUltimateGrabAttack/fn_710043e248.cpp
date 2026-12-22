@@ -2,7 +2,7 @@
 // twelve states (each once, by id), binds their callbacks to the attack, then requests state 1 and
 // enters it unless the machine is locked. Names and layouts are placeholders.
 #include "game/CChozoCommanderUltimateGrabAttack.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkUltimateGrabMachine_43e248;
@@ -39,26 +39,22 @@ struct UnkUltimateGrabMachine_43e248 {
     void* owner;
     UnkUltimateGrabState_43e248* current;
     UnkUltimateGrabState_43e248* previous;
-    u32 count;
-    u32 states[0x20];  // UnkUltimateGrabState_43e248* entries, 4-byte aligned
+    base::UnkCountedArray<UnkUltimateGrabState_43e248*, 16> states;
     s32 pending;
     u8 locked;
 
-    UnkUltimateGrabState_43e248** States() { return reinterpret_cast<UnkUltimateGrabState_43e248**>(states); }
-
     void Add(UnkUltimateGrabState_43e248* state) {
-        UnkUltimateGrabState_43e248** begin = States();
-        UnkUltimateGrabState_43e248** end = begin + count;
-        for (UnkUltimateGrabState_43e248** p = begin; p != end; ++p)
+        UnkUltimateGrabState_43e248** end = states.end();
+        for (UnkUltimateGrabState_43e248** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     UnkUltimateGrabState_43e248* Find(s32 id) {
-        return FindStateById(States(), count, id);
+        return base::FindState(states, id);
     }
 
     void Change(s32 id) {

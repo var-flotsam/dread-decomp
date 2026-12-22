@@ -7,7 +7,7 @@
 
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CName.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkDoorState_b58 {
@@ -18,9 +18,6 @@ struct UnkDoorState_b58 {
     u64 field_0x8;
     s32 id;
 };
-
-// The states are only 4-aligned after the count.
-typedef UnkDoorState_b58* __attribute__((aligned(4))) UnkDoorStatePtr_b58;
 
 struct UnkDoorStateMachine_b58 {
     virtual void vf_0x0();
@@ -33,14 +30,13 @@ struct UnkDoorStateMachine_b58 {
     u64 field_0x8;
     UnkDoorState_b58* current;
     UnkDoorState_b58* previous;
-    u32 count;
-    UnkDoorStatePtr_b58 states[16];
+    base::UnkCountedArray<UnkDoorState_b58*, 16> states;
     s32 pending;
     bool field_0xa8;
 };
 
 static inline UnkDoorState_b58* FindState_b58(UnkDoorStateMachine_b58* self, s32 id) {
-    return FindStateById(self->states, self->count, id);
+    return base::FindState(self->states, id);
 }
 
 static inline void RequestState_b58(UnkDoorStateMachine_b58* self, s32 id) {

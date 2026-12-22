@@ -1,7 +1,7 @@
 // CChozoWarriorXUltimateGrabAttack's unit (tools/tu_map.py): sets up the attack's state machine
 // (+0x80): registers its twelve states (each once, by id), binds each state's callbacks to the
 // attack, then switches to state 1 unless the machine is locked. Names and layouts are placeholders.
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkEffect;
@@ -77,26 +77,22 @@ struct UnkUltGrabMachine_486de8 {
     void* owner;
     UnkUltGrabState_486de8* current;
     UnkUltGrabState_486de8* previous;
-    u32 count;
-    u32 states[0x20];  // UnkUltGrabState_486de8* entries, 4-byte aligned
-    u32 next_id;       // 0xa4
-    bool locked;       // 0xa8
-
-    UnkUltGrabState_486de8** States() { return reinterpret_cast<UnkUltGrabState_486de8**>(states); }
+    base::UnkCountedArray<UnkUltGrabState_486de8*, 16> states;
+    u32 next_id;  // 0xa4
+    bool locked;  // 0xa8
 
     void Add(UnkUltGrabState_486de8* state) {
-        UnkUltGrabState_486de8** begin = States();
-        UnkUltGrabState_486de8** end = begin + count;
-        for (UnkUltGrabState_486de8** p = begin; p != end; ++p)
+        UnkUltGrabState_486de8** end = states.end();
+        for (UnkUltGrabState_486de8** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
     UnkUltGrabState_486de8* Find(u32 id) {
-        return FindStateById(States(), count, id);
+        return base::FindState(states, id);
     }
 
     void ChangeState(u32 id) {

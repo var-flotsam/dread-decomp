@@ -17,7 +17,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkContactPointA5_b61.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2547.h"
@@ -39,8 +39,6 @@ struct UnkSmStateA5_b61 {
     u32 id;
 };
 
-typedef UnkSmStateA5_b61* __attribute__((aligned(4))) UnkSmStatePtrA5_b61;
-
 struct UnkSmMachineA5_b61 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -52,8 +50,7 @@ struct UnkSmMachineA5_b61 {
     u64 field_0x8;
     UnkSmStateA5_b61* current;
     UnkSmStateA5_b61* previous;
-    u32 count;
-    UnkSmStatePtrA5_b61 states[16];
+    base::UnkCountedArray<UnkSmStateA5_b61*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -65,7 +62,7 @@ struct UnkSmOwnerA5_b61 {
 };
 
 static inline bool FindStateA5_b61(UnkSmMachineA5_b61* self, u32 id, UnkSmStateA5_b61*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

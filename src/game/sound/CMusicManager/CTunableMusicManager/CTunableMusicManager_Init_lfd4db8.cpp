@@ -2,7 +2,7 @@
 // its two state machines, then asks both machines for state 1 and stores the flag it is given.
 // Names and layouts are placeholders.
 #include "game/UnkMusicState.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 void fn_7100fd51a0();
@@ -15,14 +15,11 @@ struct UnkMusicMachine_lfd4db8 {
     void* owner;
     UnkMusicState_lfd4db8* current;
     UnkMusicState_lfd4db8* previous;
-    u32 count;
-    u32 states[0x20];  // UnkMusicState_lfd4db8* entries, 4-byte aligned
-    u32 requested;     // 0xa4
-    bool locked;       // 0xa8
+    base::UnkCountedArray<UnkMusicState_lfd4db8*, 16> states;
+    u32 requested;  // 0xa4
+    bool locked;    // 0xa8
 
     UnkMusicMachine_lfd4db8();
-
-    UnkMusicState_lfd4db8** States() { return reinterpret_cast<UnkMusicState_lfd4db8**>(states); }
 
     void OnEntered(UnkMusicState_lfd4db8* from, UnkMusicState_lfd4db8* to) {
         reinterpret_cast<void (*)(UnkMusicMachine_lfd4db8*, UnkMusicState_lfd4db8*, UnkMusicState_lfd4db8*)>(
@@ -35,17 +32,16 @@ struct UnkMusicMachine_lfd4db8 {
 
     // Registers `state` unless one with its id is registered already.
     void Add(UnkMusicState_lfd4db8* state) {
-        UnkMusicState_lfd4db8** begin = States();
-        UnkMusicState_lfd4db8** end = begin + count;
-        for (UnkMusicState_lfd4db8** p = begin; p != end; ++p)
+        UnkMusicState_lfd4db8** end = states.end();
+        for (UnkMusicState_lfd4db8** p = states.begin(); p != end; ++p)
             if ((*p)->id == state->id)
                 return;
         state->machine = this;
         *end = state;
-        ++count;
+        ++states.count;
     }
 
-    UnkMusicState_lfd4db8* Find(u32 id) { return FindStateById(States(), count, id); }
+    UnkMusicState_lfd4db8* Find(u32 id) { return base::FindState(states, id); }
 
     // Leaves the current state for the one with `id`, unless it is current already.
     void ChangeTo(u32 id) {

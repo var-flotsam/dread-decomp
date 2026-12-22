@@ -4,7 +4,7 @@
 // own update (fn_7100aca57c). Names are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 struct UnkSmState_P5_b72 {
     virtual void vf_0x0();
@@ -15,8 +15,6 @@ struct UnkSmState_P5_b72 {
     u64 field_0x8;
     u32 id;
 };
-
-typedef UnkSmState_P5_b72* __attribute__((aligned(4))) UnkSmStatePtr_P5_b72;
 
 struct UnkSmMachine_P5_b72 {
     virtual void vf_0x0();
@@ -29,8 +27,7 @@ struct UnkSmMachine_P5_b72 {
     u64 field_0x8;
     UnkSmState_P5_b72* current;
     UnkSmState_P5_b72* previous;
-    u32 count;
-    UnkSmStatePtr_P5_b72 states[16];
+    base::UnkCountedArray<UnkSmState_P5_b72*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -42,7 +39,7 @@ struct UnkSmOwner_P5_b72 {
 };
 
 static inline bool FindState_P5_b72(UnkSmMachine_P5_b72* self, u32 id, UnkSmState_P5_b72*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

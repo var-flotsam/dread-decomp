@@ -8,7 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
 #include "game_s2/WeakHandle.h"
@@ -23,8 +23,6 @@ struct UnkSmState_A5m_b64 {
     u32 id;
 };
 
-typedef UnkSmState_A5m_b64* __attribute__((aligned(4))) UnkSmStatePtr_A5m_b64;
-
 struct UnkSmMachine_A5m_b64 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -36,8 +34,7 @@ struct UnkSmMachine_A5m_b64 {
     u64 field_0x8;
     UnkSmState_A5m_b64* current;
     UnkSmState_A5m_b64* previous;
-    u32 count;
-    UnkSmStatePtr_A5m_b64 states[16];
+    base::UnkCountedArray<UnkSmState_A5m_b64*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -49,7 +46,7 @@ struct UnkSmOwner_A5m_b64 {
 };
 
 static inline bool FindState_A5m_b64(UnkSmMachine_A5m_b64* self, u32 id, UnkSmState_A5m_b64*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

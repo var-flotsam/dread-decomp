@@ -10,7 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 struct UnkSmState_A5_b72 {
     virtual void vf_0x0();
@@ -21,8 +21,6 @@ struct UnkSmState_A5_b72 {
     u64 field_0x8;
     u32 id;
 };
-
-typedef UnkSmState_A5_b72* __attribute__((aligned(4))) UnkSmStatePtr_A5_b72;
 
 struct UnkSmMachine_A5_b72 {
     virtual void vf_0x0();
@@ -35,8 +33,7 @@ struct UnkSmMachine_A5_b72 {
     u64 field_0x8;
     UnkSmState_A5_b72* current;
     UnkSmState_A5_b72* previous;
-    u32 count;
-    UnkSmStatePtr_A5_b72 states[16];
+    base::UnkCountedArray<UnkSmState_A5_b72*, 16> states;
     u32 pending;
     bool busy;
 };
@@ -48,7 +45,7 @@ struct UnkSmOwner_A5_b72 {
 };
 
 static inline bool FindState_A5_b72(UnkSmMachine_A5_b72* self, u32 id, UnkSmState_A5_b72*& out) {
-    out = FindStateById(self->states, self->count, id);
+    out = base::FindState(self->states, id);
     return out != nullptr;
 }
 

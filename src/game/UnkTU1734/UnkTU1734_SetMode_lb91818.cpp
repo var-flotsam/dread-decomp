@@ -4,7 +4,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU2656.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
@@ -22,9 +22,6 @@ struct UnkMenuState_lb91818 {
 };
 static_assert(__builtin_offsetof(UnkMenuState_lb91818, sound_owner) == 0x30, "layout");
 
-// The states are only 4-aligned after the count.
-typedef UnkMenuState_lb91818* __attribute__((aligned(4))) UnkMenuStatePtr_lb91818;
-
 struct UnkMenuMachine_lb91818 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -36,14 +33,13 @@ struct UnkMenuMachine_lb91818 {
     u64 field_0x8;
     UnkMenuState_lb91818* current;
     UnkMenuState_lb91818* previous;
-    u32 count;
-    UnkMenuStatePtr_lb91818 states[16];
+    base::UnkCountedArray<UnkMenuState_lb91818*, 16> states;
     s32 pending;
     bool busy;
 
     static const s32 kNoState = 4;
 
-    UnkMenuState_lb91818* FindState(s32 id) { return FindStateById(states, count, id); }
+    UnkMenuState_lb91818* FindState(s32 id) { return base::FindState(states, id); }
 
     void RequestState(s32 id) {
         pending = id;
