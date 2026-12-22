@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710101f154,640,drafts/game/UnkTU2645/UnkTU2645_Play_l01f154.cpp,operations,16.9,132,lean-l,second key lookup: original widens the index to u64 (mov x10;xzr / mov x10;x8 phi) then one add+ldp; ours keep
+0x710101f154,640,drafts/game/UnkTU2645/UnkTU2645_Play_l01f154.cpp,control flow,17.8,130,anyu1222c,89% opcodes in order; second key lookup's return block is placed at the end with a shared zero path in ours (o

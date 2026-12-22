@@ -2,13 +2,14 @@
 // (+0x68), files them by id in parallel arrays (+0x40: the objects and their u32 ids), and keeps a keyed
 // table of records (+0x18), each an array of arrays. This file holds the id index append
 // (fn_71006fb514), an object refresh from the registry graph (fn_71006facbc), the registry move
-// constructor (fn_71006f8ca0), an object constructor (fn_71006f84a8) and the count of entries over
-// copies of the records (fn_71006fa894). Names and layouts are placeholders.
+// constructor (fn_71006f8ca0), an object constructor (fn_71006f84a8), the same over copies of the
+// arrays it is given (fn_71006f8120), and the count of entries over copies of the records (fn_71006fa894). Names and layouts are placeholders.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CWorldGraph.h"
+#include "game/UnkIngameMenuMsg.h"
 #include "game/UnkTU1115.h"
 #include "types.h"
 
@@ -200,6 +201,21 @@ void fn_71006f84a8(UnkRegObj_b0255* self, UnkRegistry_b0255* registry, const bas
     self->ids.count = ids->count;
     new (&self->names()) base::UnkStrIdVec(*names);
     self->registry = registry;
+}
+
+// A copy of an array handed to the constructor, freed when it goes out of scope.
+struct UnkIdsCopy_l6f8120 : base::global::CRntVector<u32> {
+    explicit UnkIdsCopy_l6f8120(const base::global::CRntVector<u32>& other) : base::global::CRntVector<u32>(other) {}
+    ~UnkIdsCopy_l6f8120() { Free(); }
+};
+
+// Constructs an object through the constructor above, over copies of the given names and ids and with the default word.
+void fn_71006f8120(UnkRegObj_b0255* self, UnkRegistry_b0255* registry, const base::global::CStrId* name, u32 id,
+                   const UnkIdList_lb30fa0& names, const base::global::CRntVector<u32>& ids) {
+    UnkIdList_lb30fa0 names_copy(names);
+    UnkIdsCopy_l6f8120 ids_copy(ids);
+    fn_71006f84a8(self, registry, name, id, reinterpret_cast<const base::UnkStrIdVec*>(&names_copy), &ids_copy,
+                  g_unk_7101a6b7f0);
 }
 
 // The number of entries in all the records, counted over copies of them (the records are arrays of arrays).

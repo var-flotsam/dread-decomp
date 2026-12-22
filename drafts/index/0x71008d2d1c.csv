@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71008d2d1c,968,drafts/game/UnkTU1376/fn_71008d2d1c.cpp,control flow,19.8,194,lean-r2k,player position temp stored field by field (orig stp) and stack slot order; uses (&field_0xb10)[-1] since UnkG

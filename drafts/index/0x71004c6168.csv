@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004c6168,1020,drafts/game/CCooldownXBossLavaDropsAttack/fn_71004c6168.cpp,control flow,0.0,255,lean-r2ke,machine count=0 is forwarded so the four Add loops unroll; original reloads count (likely memdep scan limit)
+0x71004c6168,1020,drafts/game/CCooldownXBossLavaDropsAttack/CCooldownXBossLavaDropsAttack_Construct_l4c6168.cpp,operations,8.9,232,anyu1222c,draft = attempt 2 (97.3% opcodes; 257 vs 255 insns): memory barrier before listener init keeps count reload; e

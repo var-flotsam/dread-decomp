@@ -19,3 +19,4 @@ extern void* g_unk_7101caa208[];
 extern void* g_unk_7101caa228[];
 void fn_7100f011c4(UnkStruct_0x128* self, u32 mode);
 bool fn_7100f00778(UnkStruct_0x128* self);
+bool fn_7100f0220c(UnkStruct_0x128*, u32);

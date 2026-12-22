@@ -96,7 +96,8 @@ void CXParasiteAIComponent_SetBeingAttractedToPowerBombPos(UnkXParasiteAI* self,
 void fn_71006eb6fc(UnkXParasiteAI* self);  // lets the parasite go
 
 void fn_7100e2f030(void* manager, void* actor);
-void fn_7100e2eef8(void* manager, base::math::Vector3 center, f32 radius);
+// fn_7100e2eef8 as called here: the centre by value (game/UnkTU2562.h declares what it takes).
+using HitInRadius = void (*)(void*, base::math::Vector3, f32);
 
 struct UnkPbMovement_lab13c8;
 void fn_7100ab13c8(UnkPbMovement_lab13c8* self, const base::math::Vector3& position, f32 size);
@@ -255,7 +256,7 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
                                                                   reinterpret_cast<UnkVector3_b55*>(&target));
         }
     }
-    fn_7100e2eef8(HitManager(), base::math::Vector3(self->owner->x, self->owner->y, 0.0f), fabsf(self->radius));
+    reinterpret_cast<HitInRadius>(&fn_7100e2eef8)(HitManager(), base::math::Vector3(self->owner->x, self->owner->y, 0.0f), fabsf(self->radius));
     self->radius -= tunables.field_0x30 * dt;
     if (self->radius <= 0.0f)
         self->radius = 0.0f;

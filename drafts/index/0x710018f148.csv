@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710018f148,1292,drafts/game/UnkTU210/UnkTU210_Billboards_l18f148.cpp,operations,25.4,241,lean-k,same 323 insns but pre-loop UV/size scheduling and spill choice differ (callee-saved regs shifted: vtx x20 vs
+0x710018f148,1292,drafts/game/UnkTU210/UnkTU210_Billboards_l18f148.cpp,operations,85.1,45,anyu1222c,still 3 instructions short (323 vs 320). The draft kept is the earlier 85.1% text; this run's two attempts gav

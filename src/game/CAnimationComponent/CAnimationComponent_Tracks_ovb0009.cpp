@@ -622,7 +622,7 @@ struct UnkAnimComponent_617c {
 };
 
 // Creates the tracks from the factory g_unk_7172758b18 when there are none yet.
-bool fn_710117617c(UnkAnimComponent_617c* self) {
+bool fn_710117617c(UnkAnimComponent_617c* self, void*) {
     if (!self->tracks.ptr)
         self->tracks = fn_7100db27a8(g_unk_7172758b18);
     return true;

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710054ead0,1248,drafts/game/UnkTU811/fn_710054ead0.cpp,registers or order,98.7,4,lean-r2kh,dx*dx/dy*dy multiply order and one load register in the distance; uses the unit's goto-skipped declarations fo

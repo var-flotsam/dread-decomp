@@ -9,3 +9,5 @@ struct UnkArg2_71010e2278;
 struct UnkSceneObj_71010e2278;
 void fn_71001453c4(UnkSceneObj_71010e2278* obj, UnkArg2_71010e2278* a2);
 extern char g_unk_7101a1c5e8[];
+void fn_7100145388(void* scene, void* value);
+void fn_710014543c(void* scene, bool enabled);

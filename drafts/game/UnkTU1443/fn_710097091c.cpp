@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CFrozenComponent.h"
+#include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1440.h"
 #include "game/UnkXformNode.h"
@@ -124,7 +125,6 @@ struct UnkState_l97091c {
 };
 
 void fn_7100978c24(UnkMoveBody_l9698f8*, void*, void*, f32);
-void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 void fn_71010d1850(UnkMovement_l97091c* self, f32 dt);
 void fn_71010cc6bc(UnkMovement_l97091c* self, UnkBody_l97091c* body);
 void fn_71010cc940(char* p0);

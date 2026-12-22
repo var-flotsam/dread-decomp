@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006c6620,128,drafts/game/CSluggerAIComponent/fn_71006c6620.cpp,calls,15.6,24,lean-fam0a,original keeps the result|call orr after each !result test; ours folds the null and !result tests into one bra; any-kind test (RULES 11; 2026-12-03): fail; its integer or pointer result (x0) differs from the original's; not to be promoted unchanged
+0x71006c6620,128,drafts/game/CSluggerAIComponent/CSluggerAIComponent_CheckBumped_l6c6620.cpp,control flow,65.6,7,anyu1222d,original keeps a separate return path with 'result | call' (orr w8; and) for the animation test; ours merges t

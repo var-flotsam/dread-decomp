@@ -14,6 +14,10 @@
 
 struct UnkSpawnBounds_11ad64 {
     f32 minX, minY, maxX, maxY;
+
+    bool Overlaps(const UnkSpawnBounds_11ad64& other) const {
+        return other.maxX >= minX && ((other.minX <= maxX) & (other.maxY >= minY) & (other.minY <= maxY));
+    }
 };
 
 // A collider as this test reads it: its cached bounds, whether they need refreshing and the owner the shape
@@ -95,7 +99,7 @@ bool fn_710111ad64(UnkSpawnGroupUpdate_ovb0065* group) {
             if (other) {
                 UnkSpawnBounds_11ad64 a = self->collider->GetBounds();
                 const UnkSpawnBounds_11ad64& b = other->GetBounds();
-                if (b.maxX >= a.minX && ((b.minY <= a.maxY) & (b.maxY >= a.minY) & (b.minX <= a.maxX))) {
+                if (a.Overlaps(b)) {
                     UnkShapeTester_A5_b68* tester = Tester();
                     UnkColliderResult result = TestShapes(tester, self->collider->owner, Transform(self->collider),
                                                           other->owner, Transform(other));

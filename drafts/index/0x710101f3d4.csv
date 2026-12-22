@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710101f3d4,684,drafts/game/UnkTU2645/UnkTU2645_PlayAt_l01f3d4.cpp,control flow,14.0,145,lean-l,key search miss path (original keeps index 0 for count 0 and an unfolded end compare); 5th param is u32 by its
+0x710101f3d4,684,drafts/game/UnkTU2645/UnkTU2645_PlayAt_l01f3d4.cpp,registers or order,95.9,7,anyu1222c,proved by tools/equiv_test.py; held: 1 declaration problem: src/game/UnkTU2645/UnkTU2645_PlayAt_l01f3d4.cpp:48 fn_710101f3d4: defined as void fn_710101f3d4(void*; const CFilePathStrId*; const f32*; bool; u32; f32; f32; f32; f32; f32) ...

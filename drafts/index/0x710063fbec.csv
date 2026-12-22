@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710063fbec,756,drafts/game/CQuetzoaXAIComponent/fn_710063fbec.cpp,operations,43.9,105,lean-fam0a,CStrId temp shares the sp+8 slot (original: own top slot x29-0x28); spawn_point at +0x10 loaded once (original

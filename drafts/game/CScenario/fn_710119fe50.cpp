@@ -10,6 +10,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection.h"
 #include "game/CGameObject.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -34,7 +35,6 @@ template <base::global::StringPool*& Pool>
 struct UnkMovedId_b62a1;
 using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_string_pool>;
 
-void fn_710025b068(char* self);
 void fn_7100de5f98(UnkPoolList_deb914* self, u32 n, u32 a, u32 flags, base::IAllocator* allocator);
 void fn_71002747f8(UnkNavMesh47f8* self);
 void fn_71007ed25c(UnkSlotArray<UnkTag_71007ed25c>* self, u32 capacity);

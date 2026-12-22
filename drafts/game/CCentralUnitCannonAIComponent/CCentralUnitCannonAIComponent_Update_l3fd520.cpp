@@ -1,12 +1,11 @@
-// CCentralUnitCannonAIComponent's unit: turns the cannon's aim towards the target, then counts its timer up
-// to the tunable at 0x2c; once it is there and the aim is within the tunable at 0x28 of the target angle,
-// asks the state machine for state 5. Names and layouts are placeholders.
+// CCentralUnitCannonAIComponent's unit: turns the cannon's aim towards the target, then counts the timer up
+// and, once it is full and the aim is close enough, requests state 5. Names and layouts are placeholders.
 #include "base/UnkAim.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassCentralUnitCannonAIComponent.h"
 #include "game/UnkActor.h"
-#include "game/UnkStateMachineFind.h"
+#include "base/UnkCountedArray.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -20,11 +19,11 @@ struct UnkCannonObject_l3fd520 {
     virtual const CClass* vf_0x0();
 };
 
-struct UnkCannonTunables_l3fd520 {
-    u8 pad_0x0[0x24];
-    f32 turn_rate;     // 0x24
-    f32 aim_tolerance;  // 0x28
-    f32 wait_time;      // 0x2c
+struct UnkTunable_71003fd0b0 {
+    u8 unk_0x0[0x24];
+    f32 field_0x24;  // turn rate
+    f32 field_0x28;  // aim tolerance
+    f32 field_0x2c;  // wait time
 };
 
 struct UnkCannonState_l3fd520 {
@@ -35,43 +34,51 @@ struct UnkCannonState_l3fd520 {
     u64 field_0x8;
     s32 id;
 };
-typedef UnkCannonState_l3fd520* __attribute__((aligned(4))) UnkCannonStatePtr_l3fd520;
-
 struct UnkCannonMachine_l3fd520 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void vf_0x20(UnkCannonState_l3fd520* previous, UnkCannonState_l3fd520* next);
-    virtual void vf_0x28(UnkCannonState_l3fd520* current, UnkCannonState_l3fd520* next);
+    virtual void vf_0x20(UnkCannonState_l3fd520* previous, UnkCannonState_l3fd520* next);  // after entering
+    virtual void vf_0x28(UnkCannonState_l3fd520* current, UnkCannonState_l3fd520* next);   // after leaving
     u64 field_0x8;
     UnkCannonState_l3fd520* current;
     UnkCannonState_l3fd520* previous;
-    u32 count;
-    UnkCannonStatePtr_l3fd520 states[16];
+    base::UnkCountedArray<UnkCannonState_l3fd520*, 16> states;
     s32 pending;
     bool busy;
-};
 
-static inline void RequestState(UnkCannonMachine_l3fd520* self, s32 id) {
-    self->pending = id;
-    if (self->busy)
-        return;
-    UnkCannonState_l3fd520* current = self->current;
-    if (!current || current->id != id) {
-        if (UnkCannonState_l3fd520* next = FindStateById(self->states, self->count, id)) {
-            if (current) {
-                current->vf_0x18(id);
-                self->vf_0x28(self->current, next);
-            }
-            self->previous = self->current;
-            self->current = next;
-            next->vf_0x10(self->previous ? self->previous->id : 0x7fffffff);
-            self->vf_0x20(self->previous, next);
-        }
+    static const s32 kNoState = 0x7fffffff;
+
+    // The state with the id, or null.
+    UnkCannonState_l3fd520* FindState(s32 id) {
+        u8* storage = states.storage;
+        // Keeps the states' address from being derived from the machine's.
+        asm("" : "+r"(storage));
+        UnkCannonState_l3fd520** slot;
+        return base::FindStateSlot(storage, states.count, id, slot) ? *slot : nullptr;
     }
-    self->pending = 0x7fffffff;
-}
+
+    void RequestState(s32 id) {
+        pending = id;
+        if (busy)
+            return;
+        UnkCannonState_l3fd520* cur = current;
+        if (!cur || cur->id != id) {
+            if (UnkCannonState_l3fd520* next = FindState(id)) {
+                if (cur) {
+                    cur->vf_0x18(id);
+                    vf_0x28(current, next);
+                }
+                previous = current;
+                current = next;
+                next->vf_0x10(previous ? previous->id : kNoState);
+                vf_0x20(previous, next);
+            }
+        }
+        pending = kNoState;
+    }
+};
 static_assert(__builtin_offsetof(UnkCannonMachine_l3fd520, pending) == 0xa4, "layout");
 
 struct UnkCannon_l3fd520 {
@@ -80,8 +87,8 @@ struct UnkCannon_l3fd520 {
     u8 pad_0x18[0x18];
     UnkActor* actor;  // 0x30
     u8 pad_0x38[0x14684];
-    UnkAim aim;   // 0x146bc
-    f32 timer;    // 0x146c4
+    UnkAim aim;  // 0x146bc
+    f32 timer;   // 0x146c4
     u8 pad_0x146c8[0x2b0];
     UnkCannonMachine_l3fd520 machine;  // 0x14978
 };
@@ -94,11 +101,9 @@ static inline void CheckClass(UnkCannon_l3fd520* self) {
 }
 
 void fn_71003fd520(UnkCannon_l3fd520* self, f32 dt) {
-    const UnkCannonTunables_l3fd520& tunables =
-        reinterpret_cast<const UnkCannonTunables_l3fd520&>(g_unk_71726c32a0);
     UnkAim* aim = &self->aim;
     CheckClass(self);
-    f32 rate = tunables.turn_rate;
+    f32 rate = g_unk_71726c32a0.field_0x24;
     f32 current;
     if (UnkActor* target = fn_7100d7c990(self->actor)) {
         UnkActor* me = self->actor;
@@ -117,7 +122,7 @@ void fn_71003fd520(UnkCannon_l3fd520* self, f32 dt) {
         f32 hi = step + from;
         f32 up = value > lo ? value : lo;
         f32 down = value < hi ? value : hi;
-        current = value <= from ? up : down;
+        current = value > from ? down : up;
         aim->current = current;
     } else {
         current = aim->current;
@@ -126,12 +131,12 @@ void fn_71003fd520(UnkCannon_l3fd520* self, f32 dt) {
 
     f32 timer = self->timer;
     CheckClass(self);
-    if (timer < tunables.wait_time) {
+    if (timer < g_unk_71726c32a0.field_0x2c) {
         self->timer += dt;
         return;
     }
     f32 error = __builtin_fabsf(aim->current - aim->angle);
     CheckClass(self);
-    if (error < tunables.aim_tolerance)
-        RequestState(&self->machine, 5);
+    if (error < g_unk_71726c32a0.field_0x28)
+        self->machine.RequestState(5);
 }

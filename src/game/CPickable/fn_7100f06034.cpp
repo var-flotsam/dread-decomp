@@ -1,24 +1,15 @@
 // CPickable unit: stores a position and moves each attached sub-object to a spread-out offset of it.
 // Names and layouts are placeholders.
+#include "game/CPickable.h"
 #include "types.h"
 
 struct UnkStruct_71007455dc;
 void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
 
-struct UnkPickable {
-    u8 pad_0x00[0x20];
-    UnkStruct_71007455dc* parts[2];
-    u32 partCount;
-    u8 pad_0x34[0x7c - 0x34];
-    f32 pos[3];
-};
-static_assert(__builtin_offsetof(UnkPickable, partCount) == 0x30);
-static_assert(__builtin_offsetof(UnkPickable, pos) == 0x7c);
-
 void fn_7100f06034(UnkPickable* self, const f32* pos) {
-    self->pos[0] = pos[0];
-    self->pos[1] = pos[1];
-    self->pos[2] = pos[2];
+    self->pos.x = pos[0];
+    self->pos.y = pos[1];
+    self->pos.z = pos[2];
     if (self->partCount == 0) {
         return;
     }

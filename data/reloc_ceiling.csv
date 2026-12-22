@@ -5926,6 +5926,7 @@ generated:0x71012040c8,unresolved,3,
 0x710085e6d4,unresolved,3,
 0x710086e7c8,unresolved,8,
 0x7100886138,unresolved,4,
+0x710088fce4,unresolved,7,"classes: inline-static-dtor 7; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222d: the string pools' inline statics, the guarded mask statics and each function's own sound description"
 0x7100892528,unresolved,5,
 0x7100893dc8,unresolved,4,
 0x710089eed0,unresolved,8,
@@ -6027,10 +6028,13 @@ generated:0x71012040c8,unresolved,3,
 0x7100b23090,unresolved,4,
 0x7100b38610,unresolved,4,
 0x7100b3874c,unresolved,4,
+0x7100b3d508,unresolved,4,"classes: inline-static-dtor 4; by: var-flotsam; on: 2026-12-22; why: statics of inlined helpers and the function's own local statics, byte-identical"
 0x7100b48ca0,unresolved,4,
+0x7100b4af98,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222d: the string pools' inline statics, the guarded mask statics and each function's own sound description"
 0x7100b5ea20,unresolved,2,
 0x7100b626f0,unresolved,7,
 0x7100b631e8,unresolved,4,
+0x7100b6575c,unresolved,10,classes: own-static 10; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static
 0x7100b7544c,string,1,
 0x7100b86798,string,1,
 0x7100b8719c,unresolved,4,
@@ -6105,6 +6109,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100d95cc8,unresolved,2,
 0x7100d9bffc,unresolved,7,
 0x7100da2fb0,unresolved,4,
+0x7100daa2ac,unresolved,10,"classes: inline-static-dtor 5, own-static 5; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static"
 0x7100dab040,unresolved,3,classes: own-static 3; by: var-flotsam; on: 2026-12-22; why: the function's own s_name static and its guard
 0x7100dadb30,unresolved,7,
 0x7100db2c28,unresolved,2,
@@ -6167,6 +6172,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100fd8404,unresolved,7,
 0x7100fed7b0,unresolved,4,
 0x7100fed9dc,unresolved,4,
+0x7100fedc08,unresolved,4,"classes: inline-static-dtor 4; by: var-flotsam; on: 2026-12-22; why: statics of inlined helpers and the function's own local statics, byte-identical"
 0x7100fee244,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7100fee558,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7100feee0c,unresolved,4,
@@ -6180,9 +6186,11 @@ generated:0x71012040c8,unresolved,3,
 0x71010515c8,unresolved,7,
 0x7101059bfc,unresolved,1,
 0x7101059e5c,unresolved,1,
+0x7101065c4c,unresolved,6,classes: inline-static 6; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static
 0x7101074560,unresolved,4,
 0x71010774b0,unresolved,8,
 0x7101077d50,unresolved,10,
+0x71010786f0,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222d: the string pools' inline statics, the guarded mask statics and each function's own sound description"
 0x710107f440,unresolved,6,
 0x710107f540,unresolved,6,
 0x710107f640,unresolved,6,
@@ -6205,6 +6213,7 @@ generated:0x71012040c8,unresolved,3,
 0x71010e8ff8,unresolved,10,
 0x71010e917c,unresolved,10,
 0x71010f41a0,unresolved,37,"classes: inline-static-dtor 37; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
+0x7101100544,unresolved,7,classes: own-static 7; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static
 0x7101104d58,unresolved,20,
 0x71011065bc,unresolved,3,
 0x7101120730,unresolved,5,
@@ -6232,6 +6241,7 @@ generated:0x71012040c8,unresolved,3,
 0x710118a5c4,unresolved,8,"classes: inline-static 8; by: var-flotsam; on: 2026-12-20; why: PR #1287 (batch nodraft1220): byte matches whose only unchecked references are their own local static and guard (0x71004db05c) or header inline-helper statics and guards (EnsureStringPool with a destructor registration, UnkMaskOf<UnkMusicMaskTag>::All/None); standing classes own-static, inline-static-dtor, inline-static"
 0x710118ba9c,unresolved,20,
 0x710118cdfc,unresolved,16,
+0x710118d308,unresolved,16,"classes: inline-static 16; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222d: the string pools' inline statics, the guarded mask statics and each function's own sound description"
 0x7101193774,unresolved,2,
 0x7101197290,unresolved,16,
 0x710119ca8c,unresolved,1,

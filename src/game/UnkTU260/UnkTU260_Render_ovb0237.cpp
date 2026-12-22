@@ -35,9 +35,7 @@ void fn_71001d0c84(UnkRenderTargetA1* target, void* p, u32 n, s32 a, s32 b);
 void fn_71001d1c50(UnkRenderTargetA1* target, void* p, u32 n);
 void fn_71001d09fc(UnkRenderTargetA1* target, u8 value);
 void fn_71001d54e0(UnkRenderTargetA1* target, void* a, void* b, void** c, u32 n);
-bool fn_71001d48cc(UnkRenderTargetA1* target, void* a, f32 b);
 void fn_71001d476c(UnkRenderTargetA1* target, f32 a, f32 b, f32 c, f32 d);
-void fn_71001d4dbc(UnkRenderTargetA1* target, void* a, void* b);
 void fn_71001d09a8(UnkRenderTargetA1* target);
 void fn_71001d09b8(UnkRenderTargetA1* target, f32 a, f32 b);
 void fn_71001d09d0(UnkRenderTargetA1* target, f32 a);
@@ -308,8 +306,9 @@ void fn_71001de3a8(UnkRenderOwner_b0237* self) {
         fn_7100160ab0(0, 0, 1);
         fn_7100160990(0, 0, true);
         UnkRenderTargetA1* target = self->target;
-        fn_71001d4dbc(target, fn_710015c450(reinterpret_cast<UnkBoundTarget*>(self->field_0x418)),
-                      &self->rect_0x100);
+        fn_71001d4dbc(reinterpret_cast<UnkGfxR_b0154*>(target),
+                      fn_710015c450(reinterpret_cast<UnkBoundTarget*>(self->field_0x418)),
+                      reinterpret_cast<UnkViewport_b0154r*>(&self->rect_0x100));
         fn_71001cdd18(self->target);
     }
     PopStateStackAndApplyNewTop(true);

@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CFrozenComponent.h"
+#include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU376.h"
@@ -109,8 +110,6 @@ struct UnkState_l974044 {
 };
 static_assert(__builtin_offsetof(UnkState_l974044, field_0x1fd) == 0x1fd, "UnkState_l974044 layout");
 
-void fn_7100978c24(UnkMoveBody_l9698f8*, void*, void*, f32);
-void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e);
 void fn_71010cc940(char* p0);
 
 inline bool Near_l974044(f32 a, f32 b) {

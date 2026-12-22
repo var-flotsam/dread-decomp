@@ -14,17 +14,31 @@ struct UnkRegistryArray_l020260 {
     u64* keys;
     u32 count;
 
-    u32 IndexOf(const u64* key) {
+    UnkRegistryEntry_l020260* End() { return values + count; }
+    UnkRegistryEntry_l020260* Find(const u64& key) {
         for (u64 i = 0; i < count; ++i)
-            if (keys[i] == *key)
+            if (keys[i] == key)
+                return values + i;
+        return End();
+    }
+    u32 IndexOf(const u64& key) {
+        for (u64 i = 0; i < count; ++i)
+            if (keys[i] == key)
                 return i;
         return count;
     }
-    UnkRegistryEntry_l020260* Find(const u64* key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == *key)
-                return values + i;
-        return values + count;
+    void Erase(UnkRegistryEntry_l020260* it) {
+        fn_7100023028(reinterpret_cast<char*>(this), it);
+    }
+    void Remove(const u64& key) {
+        for (u64 i = 0; i < count; ++i) {
+            if (keys[i] == key) {
+                u64 index = (u32)i;
+                if (index != count)
+                    Erase(values + index);
+                return;
+            }
+        }
     }
 };
 
@@ -33,12 +47,7 @@ struct UnkRegistry_l020260 {
     UnkRegistryArray_l020260 array;  // 0x8
 };
 
-void fn_7100020260(UnkRegistry_l020260* self, const u64* key) {
-    UnkRegistryArray_l020260& array = self->array;
-    UnkRegistryEntry_l020260* it = array.Find(key);
-    if (it == array.values + array.count)
-        return;
-    u32 index = array.IndexOf(key);
-    if (index != array.count)
-        fn_7100023028(reinterpret_cast<char*>(&array), array.values + index);
+void fn_7100020260(UnkRegistry_l020260* self, const u64& key) {
+    if (self->array.Find(key) != self->array.End())
+        self->array.Remove(key);
 }

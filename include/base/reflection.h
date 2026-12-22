@@ -164,3 +164,5 @@ void fn_7100202d44(UnkItem* item, bool value);
 void* fn_7100d8dff0(void* manager);
 void fn_7100204460(UnkRectEntries_ovb0061* self, const UnkRectEntry_ovb0061* value);
 void fn_710009abf8(void* attrs);
+void fn_710025b068(char* self);
+void fn_710025b7f4(char* self, char* other);

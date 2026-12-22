@@ -6,6 +6,7 @@
 #include "game/CDroppableComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CHydrogigaAIComponent.h"
+#include "game/CHyperBeamGun.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
@@ -122,8 +123,6 @@ struct CHyperBeamGunState_ovb0127 {
     u8 pad_0x1903[0x1];
     u32 field_0x1904;
 };
-
-void fn_71008458f8(CHyperBeamGunState_ovb0127* self, bool flag);
 
 static inline void DisablePart(CHyperBeamGunState_ovb0127* self, u64 hash) {
     if (auto* part = reinterpret_cast<UnkHyperBeamPart_ovb0127*>(fn_7101152b90(self->owner->parts, hash)))
