@@ -31,7 +31,9 @@ void fn_710015c020(UnkTransform2D_710015c020* out, f32 angle,
     const f32 s = sinf(angle);
     f32 minusS = -s;
     // Keeps the negation a separate instruction.
+#if defined(__aarch64__)
     asm("" : "+w"(minusS));
+#endif
     out->r0x = sx * c;
     out->r0y = sx * s;
     out->r0t = tx;
