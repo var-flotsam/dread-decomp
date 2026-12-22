@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710016d2b4,348,drafts/game/UnkTU208/fn_710016d2b4.cpp,operations,33.3,55,lean-b4,value copied as raw 32-bit word (u32) not float; tail loads and block layout differ
+0x710016d2b4,348,drafts/game/UnkTU208/UnkTU208_SampleCurve_l16d2b4.cpp,registers or order,48.3,45,anyu1222k,one-instruction shift in block layout; end/start time load order at the interpolation tail; mid/key registers

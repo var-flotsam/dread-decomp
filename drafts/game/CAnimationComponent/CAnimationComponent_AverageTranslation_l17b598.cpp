@@ -25,7 +25,7 @@ struct UnkAnimAction_l17b598 {
     s32 lastFrame;
 };
 
-void fn_710117b598(UnkAnimComponent_l17b598* self, void* id, u64 key, f32* out) {
+void fn_710117b598(UnkAnimComponent_l17b598* self, void* id, u64 key, base::math::Vector3* out) {
     UnkAnimActionSetsOwner* anim = self->owner->anim;
     if (!anim)
         return;
@@ -37,23 +37,22 @@ void fn_710117b598(UnkAnimComponent_l17b598* self, void* id, u64 key, f32* out) 
     f32 sumX = 0.0f;
     f32 sumY = 0.0f;
     f32 sumZ = 0.0f;
-    s32 samples = 0;
-    for (s32 frame = 0; frame <= action->lastFrame; frame++) {
+    s32 frame = 0;
+    for (; frame <= action->lastFrame; ++frame) {
         UnkMtx44_b46a2 mtx = {};
         mtx.m[15] = 1;
         mtx.m[10] = 1;
         mtx.m[5] = 1;
         mtx.m[0] = 1;
         fn_7101179878(anim, entry, 0, key, &mtx, 2, static_cast<f32>(frame));
-        samples = frame + 1;
-        base::math::Vector3 pos(mtx.m[3], mtx.m[7], mtx.m[11]);
-        base::math::Vector3 turned = fn_710007a320(&pos, 1.5707964f);
-        sumY += turned.y;
+        const base::math::Vector3 position(mtx.m[3], mtx.m[7], mtx.m[11]);
+        const base::math::Vector3 turned = fn_710007a320(&position, 1.5707964f);
         sumX += turned.x;
+        sumY += turned.y;
         sumZ += turned.z;
     }
-    f32 count = static_cast<f32>(samples);
-    out[0] = sumX / count;
-    out[1] = sumY / count;
-    out[2] = sumZ / count;
+    const f32 count = static_cast<f32>(frame);
+    out->x = sumX / count;
+    out->y = sumY / count;
+    out->z = sumZ / count;
 }

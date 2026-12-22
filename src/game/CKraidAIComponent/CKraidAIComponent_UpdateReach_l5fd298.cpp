@@ -2,6 +2,8 @@
 // whether the target is in reach, steps the morph-ball launcher track and sends the owner's +0x220 sub-object a
 // request when the target newly comes within reach. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CBossAIComponent.h"
+#include "game/CMagmaKraidScenarioControllerComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -16,11 +18,9 @@ struct UnkKraidAI_l5f7058;
 struct UnkMagmaKraidController_b47;
 struct UnkHelper;
 
-void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
 void fn_71005fd5cc(UnkKraidMouthAI_b63a4* self, f32 dt);
 void fn_71005fd9cc(UnkKraidAI3_b57a4* self);
 base::math::Vector3 fn_71005fd8c0(UnkKraidAI_l5f7058* kraid);  // a point of Kraid's head
-bool fn_7100917c5c(UnkMagmaKraidController_b47* self);
 
 // The object at the target's +0x1f0 whose flag at +0xf9 this reads.
 struct UnkKraidTargetState_l5fd298 {

@@ -1,10 +1,11 @@
-// CGobblerAIComponent (unit 832): an attack request's set-up after the base step. An attack track against
-// a target not in a melee track marks the request; during the custom-impulse track the request gets an
-// impulse blended by the vertical distance between the two actors. Names and layouts are placeholders.
-#include "base/reflection/UnkClassGetters.h"
+// CGobblerAIComponent (unit 832): sets up an attack request after the base step, marking it for attack tracks and,
+// in the custom-impulse track, giving it an impulse blended by vertical distance. Names and layouts are placeholders.
+#include "base/math/CVector.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CCharClassAttackTrack.h"
 #include "reflected/CCharClassGobblerApplyCustomImpulseTrack.h"
+#include "reflected/CCharClassMeleeTrack.h"
 #include "types.h"
 
 struct UnkGobblerActor_l582cd8 {
@@ -14,17 +15,12 @@ struct UnkGobblerActor_l582cd8 {
     UnkAnimationComponent* animation;  // 0x220
 };
 
-struct UnkGobblerImpulse_l582cd8 {
-    f32 x;
-    f32 y;
-};
-
 struct UnkGobblerParams_l582cd8 {
     u8 pad_0x0[0x600];
-    UnkGobblerImpulse_l582cd8 impulse_near;  // 0x600
-    UnkGobblerImpulse_l582cd8 impulse_far;  // 0x608
-    f32 distance_min;  // 0x610
-    f32 distance_max;  // 0x614
+    base::math::CVector2D impulse_near;  // 0x600
+    base::math::CVector2D impulse_far;   // 0x608
+    f32 distance_min;                    // 0x610
+    f32 distance_max;                    // 0x614
 };
 
 struct UnkGobblerAI_l582cd8 {
@@ -38,21 +34,17 @@ struct UnkGobblerRequest_l582cd8 {
     u8 pad_0x0[0x18];
     bool field_0x18;
     u8 pad_0x19[0x54 - 0x19];
-    UnkGobblerImpulse_l582cd8 impulse;  // 0x54
+    base::math::CVector2D impulse;  // 0x54
     u8 pad_0x5c[0xc8 - 0x5c];
     u32 field_0xc8;  // 0xc8
 };
 
-static inline UnkGobblerImpulse_l582cd8 Lerp(const UnkGobblerImpulse_l582cd8& a, const UnkGobblerImpulse_l582cd8& b,
-                                             f32 t) {
+inline base::math::CVector2D Blend_l582cd8(base::math::CVector2D a, base::math::CVector2D b, f32 t) {
     if (t >= 1.0f)
         return a;
     if (t < 0.0f)
         return b;
-    UnkGobblerImpulse_l582cd8 r;
-    r.x = a.x * t + b.x * (1.0f - t);
-    r.y = a.y * t + b.y * (1.0f - t);
-    return r;
+    return {a.x * t + b.x * (1.0f - t), a.y * t + b.y * (1.0f - t)};
 }
 
 void fn_7100582cd8(UnkGobblerAI_l582cd8* self, UnkGobblerActor_l582cd8* target, UnkGobblerRequest_l582cd8* request) {
@@ -61,7 +53,8 @@ void fn_7100582cd8(UnkGobblerAI_l582cd8* self, UnkGobblerActor_l582cd8* target, 
     UnkAnimationComponent* target_animation = target ? target->animation : nullptr;
     if (!animation)
         return;
-    if (fn_710117b348(animation, fn_7100ceda9c()) && !fn_710117b348(target_animation, fn_7100d1ab58()))
+    if (fn_710117b348(animation, CCharClassAttackTrack::refl_GetClass()) &&
+        !fn_710117b348(target_animation, CCharClassMeleeTrack::refl_GetClass()))
         request->field_0x18 = true;
     if (!self->params)
         return;
@@ -71,9 +64,5 @@ void fn_7100582cd8(UnkGobblerAI_l582cd8* self, UnkGobblerActor_l582cd8* target, 
     f32 distance = __builtin_fabsf(target->y - self->owner->y);
     const UnkGobblerParams_l582cd8* params = self->params;
     f32 t = (distance - params->distance_min) / (params->distance_max - params->distance_min);
-    if (t <= 0.0f)
-        t = 0.0f;
-    else if (t > 1.0f)
-        t = 1.0f;
-    request->impulse = Lerp(params->impulse_near, params->impulse_far, t);
+    request->impulse = Blend_l582cd8(params->impulse_near, params->impulse_far, t <= 0.0f ? 0.0f : t);
 }

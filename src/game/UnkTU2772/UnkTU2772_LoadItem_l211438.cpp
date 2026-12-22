@@ -23,12 +23,9 @@ struct UnkAtkSoundDetail {
 };
 
 bool fn_7101206d88(UnkAtkArchive* archive, UnkAtkSoundDetail* out);
-u32 fn_7101206a60(UnkAtkArchive* archive, u32 id);
 u32 fn_7101206a00(UnkAtkArchive* archive, u32 id);
-bool fn_710121166c(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg);
 bool fn_7101211c20(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg);
 bool fn_71012117ac(UnkAtkLoaderVt_b0149* self, u32 id, void* heap, u32 flags, void* arg);
-bool fn_7101211880(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg, u32 refs_id);
 bool fn_710121224c(UnkAtkLoader* self, void* data, void* heap, void* arg);
 
 bool fn_7101211438(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg) {

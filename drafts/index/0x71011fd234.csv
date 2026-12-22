@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71011fd234,360,drafts/game/GUI/CSpriteGrid/CSpriteGrid_Refresh_l1fd234.cpp,operations,28.9,63,lean-o,original passes a third arg (w2=0) to fn_71011b7ec0; which is declared with two params; stack slot layout and
+0x71011fd234,360,drafts/game/GUI/CSpriteGrid/CSpriteGrid_Refresh_l1fd234.cpp,operations,68.9,28,anyu1222k,same size/frame; 91% opcodes in order: node+0x18 address made before the visibility tests (original after); te

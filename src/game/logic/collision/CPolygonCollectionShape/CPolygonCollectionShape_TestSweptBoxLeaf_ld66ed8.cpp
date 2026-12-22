@@ -1,6 +1,7 @@
 // game::logic::collision::CPolygonCollectionShape: the moving box's tree walk leaf visitor. Tests
 // the leaf's edge and reports a real contact to the query's sink. Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "base/spatial/CPolygonCollection2D.h"
 #include "game/UnkContact2D.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/UnkColliderResult.h"
@@ -61,7 +62,6 @@ struct UnkLeafView_ld66ed8 {
 };
 
 // Whether the contact at the edge `handle` is a real one (at a corner, whether it points into it).
-bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonProbe* probe);
 
 static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
     return node->next < 0 ? (u32)node->next & 0x7ffffff : 0xfffffff;

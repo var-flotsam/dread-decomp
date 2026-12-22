@@ -2395,7 +2395,7 @@ address,size,name,name_source,subsystem,status
 0x71010694f4,1400,fn_71010694f4,unknown,unknown,U
 0x7101069a6c,2832,fn_7101069a6c,unknown,game/components?,U
 0x710106a57c,668,fn_710106a57c,unknown,unknown,O
-0x710106a818,120,fn_710106a818,unknown,unknown,U
+0x710106a818,120,fn_710106a818,unknown,unknown,m
 0x710106a890,316,CCutscene_ApplyTimeToActorsAndTrack,inferred,unknown,O
 0x710106a9cc,2232,fn_710106a9cc,unknown,unknown,U
 0x710106b284,56,fn_710106b284,unknown,game/components?,O

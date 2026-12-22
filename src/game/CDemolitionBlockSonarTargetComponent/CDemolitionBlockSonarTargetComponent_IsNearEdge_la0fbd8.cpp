@@ -1,7 +1,5 @@
-// CDemolitionBlockSonarTargetComponent's unit: whether a point lies within `tolerance` of the block's edge on
-// both axes, the edge being the side of the block's bounds (fn_71008653c0 on its +0x2a0 object) nearer the
-// point. False while the component is inactive (fn_710024fbc8) or its part does not hold (fn_71008c5898).
-// Names and layouts are placeholders.
+// CDemolitionBlockSonarTargetComponent's unit: whether a point is within `tolerance` of the nearer side of the
+// block's bounds on both axes. Names and layouts are placeholders.
 #include <math.h>
 
 #include "game/CActorComponent.h"
@@ -45,14 +43,13 @@ struct UnkSonarTarget_la0fbd8 {
     UnkSonarHolder_la0fbd8* holder;  // 0x40
 };
 
-// Whether `v` is within `tolerance` of the end of [lo, hi] it is nearer to.
-static inline bool NearEnd(f32 v, f32 lo, f32 hi, f32 tolerance) {
+// The end of [lo, hi] that is nearer to `v`.
+inline f32 NearerEnd_la0fbd8(const f32& v, const f32& lo, const f32& hi) {
     f32 center = (lo + hi) * 0.5f;
     f32 half = (hi - lo) * 0.5f;
-    return !(fabsf(v - (center + (v <= center ? -half : half))) > tolerance);
+    return center + (v > center ? half : -half);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100a0fbd8(UnkSonarTarget_la0fbd8* self, const UnkSonarPoint_la0fbd8* point, f32 tolerance) {
     if (!fn_710024fbc8(self) || !self->holder)
         return false;
@@ -60,6 +57,9 @@ bool fn_7100a0fbd8(UnkSonarTarget_la0fbd8* self, const UnkSonarPoint_la0fbd8* po
     if (!part || !fn_71008c5898(part))
         return false;
     UnkSonarBounds_la0fbd8 bounds = fn_71008653c0(self->holder->part->actor->field_0x2a0, 0x7fffffff, 0);
-    return NearEnd(point->x, bounds.min_x, bounds.max_x, tolerance) &
-           NearEnd(point->y, bounds.min_y, bounds.max_y, tolerance);
+    f32 edge_x = NearerEnd_la0fbd8(point->x, bounds.min_x, bounds.max_x);
+    auto y = point->y;
+    f32 edge_y = NearerEnd_la0fbd8(point->y, bounds.min_y, bounds.max_y);
+    auto tmp1 = fabsf(y - edge_y);
+    return 0 == (fabsf(point->x - edge_x) > tolerance) & ((tmp1 > tolerance) == 0);
 }

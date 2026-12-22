@@ -12,6 +12,7 @@
 #include "game/UnkModeFlags.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkTU2661.h"
 #include "game/UnkVec_710048a194.h"
 #include "types.h"
 
@@ -20,7 +21,6 @@ inline UnkSound* base::snd::SoundHandle::Get() const {
 }
 
 struct UnkAccessPointTarget_ovb0085;
-bool fn_71010692a0(UnkAccessPointTarget_ovb0085* self, bool flag);
 struct UnkSurvivalState_b46a3;
 bool fn_7100dca1bc(UnkSurvivalState_b46a3* self);
 

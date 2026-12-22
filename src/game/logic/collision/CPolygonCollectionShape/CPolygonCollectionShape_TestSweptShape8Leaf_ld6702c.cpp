@@ -3,8 +3,10 @@
 // placeholders.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/spatial/CPolygonCollection2D.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -71,10 +73,7 @@ struct UnkLeafView_ld6702c {
     UnkColliderResult result;
 };
 
-bool fn_710012f750(const UnkShape8Geometry* shape, const UnkVec2Result& step, const UnkSegment2D* seg,
-                   UnkContactPoint* out);
 // Whether the contact at the edge `handle` is a real one (at a corner, whether it points into it).
-bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonProbe* probe);
 
 static inline u32 LeafHandle(const UnkTreeNode_d636d8* node) {
     return node->next < 0 ? (u32)node->next & 0x7ffffff : 0xfffffff;

@@ -1,5 +1,6 @@
 // GUI::IDisplayObjectTrack unit: samples a float track at a time, finding the key by binary search and
 // interpolating towards the next key (wrapping when looping). Names and layouts are placeholders.
+#include "game/GUI/IDisplayObjectTrack.h"
 #include "types.h"
 
 struct UnkTrackKey_lb17198 {
@@ -26,7 +27,6 @@ struct UnkFloatTrackView_lb17198 {
     u32 count;                  // 0x48
 };
 
-u64* fn_7100b172f8(void* self, u32 key);
 f32 fn_7100b174b0(u32 mode, UnkTrackKeys_lb17198* keys, u32 index, bool wrap, f32 t);
 
 inline UnkTrackKey_lb17198* KeyAt(UnkTrackKeys_lb17198* keys, s32 index) {

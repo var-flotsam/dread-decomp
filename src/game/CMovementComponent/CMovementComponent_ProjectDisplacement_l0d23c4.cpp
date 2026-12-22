@@ -2,13 +2,12 @@
 // move's x along the floor direction and its y along the floor's normal. Names and layouts are placeholders.
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "reflected/CCharClassProjectDisplacementOnFloorTrack.h"
 #include "types.h"
 
 using base::math::Vector3;
-
-bool fn_7101179808(UnkAnimationComponent* self);
 
 inline Vector3 operator+(const Vector3& a, const Vector3& b) {
     return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);

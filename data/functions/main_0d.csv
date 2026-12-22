@@ -3470,7 +3470,7 @@ address,size,name,name_source,subsystem,status
 0x7100d77a04,388,"base::reflection::ConstKeyElementValue<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<CGameLink<CEntity>>>>::refl_InitClass",reflection,engine/reflection,O
 0x7100d77b88,220,fn_7100d77b88,unknown,unknown,O
 0x7100d77c64,468,"base::reflection::refl_InitType<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<CGameLink<CEntity>>>>",reflection,engine/reflection,O
-0x7100d77e38,284,fn_7100d77e38,unknown,unknown,U
+0x7100d77e38,284,fn_7100d77e38,unknown,unknown,m
 0x7100d77f54,436,fn_7100d77f54,unknown,unknown,O
 0x7100d78108,260,fn_7100d78108,unknown,game/components?,O
 0x7100d7820c,32,fn_7100d7820c,unknown,game/components?,O

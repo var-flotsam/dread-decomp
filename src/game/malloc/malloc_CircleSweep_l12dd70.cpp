@@ -14,6 +14,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_710012dd70(const UnkCircle2D* a, void* x5, const UnkCircle2D& b, UnkContactPoint* out) {
     const CVector2D* step = static_cast<const CVector2D*>(x5);
     UnkContact2D* contact = reinterpret_cast<UnkContact2D*>(out);

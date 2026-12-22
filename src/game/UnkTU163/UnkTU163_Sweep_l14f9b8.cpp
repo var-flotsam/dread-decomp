@@ -3,12 +3,11 @@
 #include <algorithm>
 #include <cmath>
 
+#include "game/ResizeStrIdEntryArray.h"
 #include "game/UnkTU151.h"
 #include "types.h"
 
 extern char g_unk_710b372fa8[];
-
-bool fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
 
 namespace {
 

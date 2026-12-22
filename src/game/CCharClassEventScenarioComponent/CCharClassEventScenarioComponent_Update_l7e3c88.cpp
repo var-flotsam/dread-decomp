@@ -1,6 +1,7 @@
 // CCharClassEventScenarioComponent's unit: the per-frame update. Opens or closes the event when its conditions
 // start or stop holding, runs the open and close timers, then the base update. Names and layouts are placeholders.
 #include "game/CActorComponent.h"
+#include "game/CCharClassEventScenarioComponent.h"
 #include "types.h"
 
 struct UnkEventScenario_ovb0097;
@@ -12,7 +13,6 @@ void fn_71007e3a8c(UnkEventScenario_ovb0097* self);
 void fn_71007e41b8(UnkEventScenario_b49a2* self);
 bool fn_71007e3db8(UnkScenarioComponent_l7e3db8* self);
 bool fn_71007e3f6c(UnkScenarioComponent_l7e3f6c* self);
-void fn_71007e35fc(UnkEventScenario_l7e2a88* self, f32 time);
 
 struct UnkEventScenario_l7e3c88 {
     u8 pad_0x0[0x1d0];

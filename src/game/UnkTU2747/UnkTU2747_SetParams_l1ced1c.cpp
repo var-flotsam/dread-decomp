@@ -1,6 +1,7 @@
 // GUI::CDisplayObject unit: writes a set of floats into the parameter block the display object hands out,
 // marks it dirty when the second float turns positive, and tells the object. Names and layouts are placeholders.
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkTU2747.h"
 #include "types.h"
 
 struct UnkGuiParamBlock_sp {
@@ -18,7 +19,6 @@ struct UnkGuiParamBlock_sp {
 };
 
 struct UnkGuiParams_gdo;
-UnkGuiParams_gdo* fn_71011ce0d8(UnkGuiDisplayObject* self);
 
 void fn_71011ced1c(UnkGuiDisplayObject* self, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, bool flag) {
     UnkGuiParamBlock_sp* first = reinterpret_cast<UnkGuiParamBlock_sp*>(fn_71011ce0d8(self));

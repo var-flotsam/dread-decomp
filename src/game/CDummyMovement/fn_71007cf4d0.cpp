@@ -12,8 +12,6 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-bool fn_7101179808(UnkAnimationComponent* self);
-
 struct UnkDummyOwner_l7cf4d0 {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38

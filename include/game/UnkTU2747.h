@@ -8,6 +8,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "types.h"
 
+struct UnkGuiParams_gdo;
 struct UnkGridSize_ovb0043;
 struct UnkSpriteGrid_ovb0043;
 struct UnkWeakTarget;
@@ -58,3 +59,4 @@ void fn_71011cfba8(UnkGuiObj* object, f32 alpha);  // Sets the display object's 
 UnkVec2Result fn_71011cf0a8(UnkGuiDisplayObject* self, const UnkVec2Result& point);
 UnkWeakTarget* fn_71011cef5c(UnkGuiDisplayObject* self);
 UnkGridSize_ovb0043 fn_71011cf214(UnkSpriteGrid_ovb0043* self, const UnkGridSize_ovb0043* size);
+UnkGuiParams_gdo* fn_71011ce0d8(UnkGuiDisplayObject* self);

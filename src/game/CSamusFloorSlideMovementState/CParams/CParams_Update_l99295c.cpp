@@ -4,6 +4,7 @@
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMovementComponent.h"
+#include "game/CPlayerInfo.h"
 #include "game/CSamusFloorSlideMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -11,8 +12,6 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
-
-u8 fn_7100f0e228(char* p0);
 
 struct UnkSlidePos_l99295c {
     f32 x;

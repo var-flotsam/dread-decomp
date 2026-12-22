@@ -1,6 +1,7 @@
 // nn::atk unit 2772: loads every item of the id range a set id names, by the archive's kind.
 // Names and layouts are placeholders.
 #include "game/UnkAtkLoader.h"
+#include "game/UnkTU2772.h"
 #include "types.h"
 
 struct UnkAtkIdRange {
@@ -12,9 +13,6 @@ struct UnkAtkIdRange {
 };
 
 bool fn_7101206f40(UnkAtkArchive* archive, u32 id, UnkAtkIdRange* out);
-u32 fn_7101206a60(UnkAtkArchive* archive, u32 id);
-bool fn_710121166c(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg);
-bool fn_7101211880(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg, u32 set_id);
 
 bool fn_7101211c20(UnkAtkLoader* self, u32 set_id, void* heap, u32 flags, void* arg) {
     UnkAtkIdRange range;

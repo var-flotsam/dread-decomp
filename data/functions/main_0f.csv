@@ -79,7 +79,7 @@ address,size,name,name_source,subsystem,status
 0x7100f04520,432,fn_7100f04520,unknown,game?,O
 0x7100f046d0,140,fn_7100f046d0,unknown,game?,O
 0x7100f0475c,108,fn_7100f0475c,unknown,game?,O
-0x7100f047c8,88,fn_7100f047c8,unknown,game?,U
+0x7100f047c8,88,fn_7100f047c8,unknown,game?,m
 0x7100f04820,36,fn_7100f04820,unknown,game?,O
 0x7100f04844,8,fn_7100f04844,unknown,game?,O
 0x7100f04850,140,fn_7100f04850,unknown,game?,O

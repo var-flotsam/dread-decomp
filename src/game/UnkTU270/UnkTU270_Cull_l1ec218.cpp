@@ -2,6 +2,7 @@
 // tells the seen objects (scaled by the frame time) and sorts the seen entries. Names and layouts are placeholders.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
+#include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU302.h"
@@ -18,7 +19,6 @@ struct UnkTreeEntry_l1ec378;
 void fn_71001ec09c(UnkPool_ovb0254* self, UnkFrustum_ovb0254* view, UnkPoolEntry_ovb0254** out1, UnkNoArg, void** out2, UnkNoArg,
                    u32* count1, u32* count2);
 void fn_71001ea860(s32 left, s32 right, UnkKeyed_ovb0254** items);
-void fn_71001c31f0(UnkSlots* self, u32 a, f32 dt);
 void fn_71001ec378(UnkTree_l1ec378* self, UnkTreeEntry_l1ec378** entries, u32 count, u64* scratch, u32 depth);
 
 constexpr u32 kPoolSize_l1ec218 = 25000;

@@ -13,13 +13,13 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkSamusMovementB47;
-bool fn_71009ebe04(UnkSamusMovementB47* self);
 
 struct UnkSamusMovement_l9eaf78;
 bool fn_71009eaf78(UnkSamusMovement_l9eaf78* self, const u64* key, void* arg, u32 value, const base::math::Vector3* from,

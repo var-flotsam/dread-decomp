@@ -1,12 +1,12 @@
 // Unit 2689: while the input's axis is outside +-0.001, adds the axis, weighted up to fn_7100f0e230 = 0.1 and times dt,
 // to the step's x values at +0x6c and +0x60, clearing what points the other way. Names are placeholders.
+#include "game/CPlayerInfo.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
 struct UnkMorphBallMovement_293c;
 struct UnkMorphBallStep_293c;
 
-u8 fn_7100f0e228(char* p0);
 f32 fn_7100f0e4cc(char* p0);
 u32 fn_7100f0e4d4(char* p0);
 f32 fn_7100f0e230(char* p0);
