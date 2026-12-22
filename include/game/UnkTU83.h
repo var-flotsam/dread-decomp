@@ -42,3 +42,4 @@ struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type objec
 extern unk_static_init::UnkEnumType g_unk_7101d60e78;  // The reward and archive flags' type.
 extern char g_unk_7101d5faa0[];
 extern char g_unk_7101d60290[];
+u64* fn_71000d3b38(base::global::CRntVector<u64>* self, u32 index);

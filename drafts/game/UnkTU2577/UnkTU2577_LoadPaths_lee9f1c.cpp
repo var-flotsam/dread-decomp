@@ -2,6 +2,7 @@
 // the file device, skipping the cutscene ones: each is requested (or, when the manager already waits for it,
 // taken off its pending list and handed over), told to the sound manager and, when both took it, moved to the
 // manager's loaded list. Names and layouts are placeholders.
+#include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -19,7 +20,6 @@ struct UnkSoundMgr;
 
 void fn_7100089894(base::file::UnkFileDevice* self);
 void fn_71000898c4(base::file::UnkFileDevice* self);
-void fn_7100089850(base::file::UnkFileDevice* self, const CFilePathStrId* path, u32 flags);
 bool fn_7100089754(base::file::UnkFileDevice* self, const CFilePathStrId* path, u32 a, u32 b,
                    const base::file::UnkPathRequestArgs* args);
 bool fn_7100107b74(UnkSoundMgr* self, const CFilePathStrId* path);

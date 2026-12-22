@@ -103,45 +103,44 @@ void* fn_710015d720(const UnkGfxTriple* self, s32 which) {
 // ---- fn_710015e1f0: setting a uniform's values ----
 
 #include <string.h>
-#include "engine/UnkGfxStageProgram.h"
 
-static_assert(sizeof(UnkGfxUniformBlock) == 0xd8, "UnkGfxUniformBlock layout");
+#include "game/UnkUniformTables.h"
 
-// Copies `count` vectors (up to the uniform's size) into the current frame's buffer of the uniform
-// at `location` of the stage's program (0 to 2 select it in the state), and marks it dirty.
-// NON_MATCHING(minor): the original tests the location before the state, selects the stage's slot by
-// address (stages 2, 1, then 0) and computes the index before the selection; Clang orders and
-// schedules these differently. The behaviour is the same.
-void fn_710015e1f0(void* state, u32 stage, u64 location, u32 count, const f32* values) {
-    if (!location || !state)
-        return;
-    u64 index = (location - 15) & 0xffffffff;
-    UnkGfxStageProgram* const* slot = static_cast<UnkGfxStageProgram* const*>(state);
-    UnkGfxStageProgram* program;
+// The table of stage 0, 1 or 2; none for any other stage.
+static inline UnkUniformTable* TableOf(UnkUniformTables* state, u32 stage) {
     switch (stage) {
-    case 2:
-        program = slot[2];
-        break;
-    case 1:
-        program = slot[1];
-        break;
     case 0:
-        program = slot[0];
-        break;
-    default:
-        program = nullptr;
-        break;
+        return state->tables[0];
+    case 1:
+        return state->tables[1];
+    case 2:
+        return state->tables[2];
     }
-    UnkGfxUniformBlock* blocks = program->blocks;
-    UnkGfxUniform* uniform = &program->uniforms[index];
-    u32 b = uniform->block;
-    if (blocks[b].field_0x38) {
-        u32 frame = fn_7100153da0();
-        UnkGfxUniformBlock* block = &blocks[b];
-        u32 bytes = count << 2;
-        memcpy(block->buffers[frame] + uniform->offset, values, bytes < uniform->size ? bytes : uniform->size);
-        block->dirty = true;
-        program->dirty = true;
+    return nullptr;
+}
+
+// Sets range `index` of the stage's table, up to the range's size.
+static inline void SetFloats(UnkUniformTables* state, u32 stage, u32 index, u32 count, const f32* values) {
+    if (!state)
+        return;
+    UnkUniformTable* table = TableOf(state, stage);
+    UnkUniformRange* range = &table->ranges[index];
+    UnkUniformBlock* blocks = table->blocks;
+    u32 blockIndex = range->block;
+    if (blocks[blockIndex].field_0x38) {
+        UnkUniformBlock* block = &blocks[blockIndex];
+        u8* target = static_cast<u8*>(block->buffers[fn_7100153da0()]) + range->offset;
+        u32 bytes = count * 4;
+        memcpy(target, values, bytes < range->size ? bytes : range->size);
+        block->field_0xd0 = 1;
+        table->field_0xb8 = 1;
         g_unk_716e2a3450 = 1;
     }
+}
+
+// Copies `count` floats (up to the range's size) into the current frame's buffer of the uniform at
+// `location` of one stage's table, and marks it changed.
+void fn_710015e1f0(UnkUniformTables* state, u32 stage, u64 location, u32 count, const f32* values) {
+    if (location)
+        SetFloats(state, stage, location - 15, count, values);
 }

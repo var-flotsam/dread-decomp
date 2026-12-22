@@ -119,7 +119,6 @@ extern CStrId g_unk_71727c8350;
 extern CStrId g_unk_71727c8388;
 extern CStrId g_unk_71727c83b8;
 extern CStrId g_unk_71727c83d0;
-extern char g_unk_71727c83d8[];
 
 void InitMinimapDefStatics() {
     InitHeaderIds(&g_unk_71727c8d08.ids);

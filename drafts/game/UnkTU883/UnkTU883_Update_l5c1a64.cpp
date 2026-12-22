@@ -7,12 +7,12 @@
 #include "game/CAnimationComponent.h"
 #include "game/CAttackComponent.h"
 #include "game/CTentacle.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU883.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
 
-f32 fn_7100a68874(char* object);
 struct UnkHydrogigaKey_b62a3;
 struct UnkHydrogigaOwner_b62a3;
 struct UnkHydrogigaTarget_b62a3;

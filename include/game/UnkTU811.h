@@ -96,3 +96,4 @@ void fn_7100565d38(UnkTutoHandle* handle, UnkTutoHandle** slot);
 struct UnkEmmyAI_l559518;
 // Clears the detection state and marks the player detected when it stands within the range of the current mode.
 void fn_7100559518(UnkEmmyAI_l559518* self);
+bool fn_71005472bc(UnkEmmyAI_b0068* ai);

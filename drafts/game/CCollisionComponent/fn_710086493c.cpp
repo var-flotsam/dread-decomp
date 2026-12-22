@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCollisionComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -45,7 +46,6 @@ struct UnkCollisionTargets_l86493c {
 };
 
 // Grows the handle list to hold `capacity` entries.
-void fn_7100864cec(base::global::CRntVector<WeakHandle*>* self, u32 capacity);
 
 // A counted reference to a weak handle, held while it is appended.
 struct UnkHandleRef_l86493c {

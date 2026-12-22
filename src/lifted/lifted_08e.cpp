@@ -45,6 +45,7 @@ typedef f64 __attribute__((may_alias)) a_f64;
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
+namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace callee { char* fn_7100083c00(char*); }
 namespace callee { char* fn_71008e05e8(char*); }
 char* fn_71008e07e0(char* p0) {

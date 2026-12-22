@@ -1,40 +1,47 @@
 // UnkTU180: copies `count` words of each of `stride` elements into a uniform range of the current
 // frame's buffer (clamped to the range's size times `stride`) and marks the block, its table and
 // the global flag changed. Names and layouts are placeholders.
+#include <string.h>
+
 #include "game/UnkTU172.h"
 #include "game/UnkTU180.h"
 #include "game/UnkUniformTables.h"
 #include "types.h"
 
-extern "C" void* memcpy(void* dst, const void* src, u64 n);
-
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-void fn_710015e2d0(UnkUniformTables* self, u32 kind, u64 handle, u32 count, u32 stride, const void* data) {
-    u64 index = handle + 0xfffffff1u;
-    if (!self || !handle)
-        return;
-    UnkUniformTable* table;
-    switch (kind) {
+// The table of stage 0, 1 or 2; none for any other stage.
+static inline UnkUniformTable* TableOf(UnkUniformTables* state, u32 stage) {
+    switch (stage) {
     case 0:
-        table = self->tables[0];
-        break;
+        return state->tables[0];
     case 1:
-        table = self->tables[1];
-        break;
+        return state->tables[1];
     case 2:
-        table = self->tables[2];
-        break;
-    default:
-        table = nullptr;
-        break;
+        return state->tables[2];
     }
-    UnkUniformRange* range = &table->ranges[index & 0xffffffff];
-    UnkUniformBlock* block = &table->blocks[range->block];
-    if (!block->field_0x38)
+    return nullptr;
+}
+
+// Sets range `index` of the stage's table, up to the range's size.
+static inline void SetWords(UnkUniformTables* state, u32 stage, u32 index, u32 count, u32 stride, const void* data) {
+    if (!state)
         return;
-    memcpy((u8*)block->buffers[fn_7100153da0()] + range->offset, data,
-           count * stride * 4 < range->size * stride ? count * stride * 4 : range->size * stride);
-    block->field_0xd0 = 1;
-    table->field_0xb8 = 1;
-    g_unk_716e2a3450 = 1;
+    UnkUniformTable* table = TableOf(state, stage);
+    UnkUniformRange* range = &table->ranges[index];
+    UnkUniformBlock* blocks = table->blocks;
+    u32 blockIndex = range->block;
+    if (blocks[blockIndex].field_0x38) {
+        UnkUniformBlock* block = &blocks[blockIndex];
+        u8* target = static_cast<u8*>(block->buffers[fn_7100153da0()]) + range->offset;
+        u32 bytes = count * stride * 4;
+        u32 limit = range->size * stride;
+        memcpy(target, data, bytes < limit ? bytes : limit);
+        block->field_0xd0 = 1;
+        table->field_0xb8 = 1;
+        g_unk_716e2a3450 = 1;
+    }
+}
+
+void fn_710015e2d0(UnkUniformTables* self, u32 kind, u64 handle, u32 count, u32 stride, const void* data) {
+    if (handle)
+        SetWords(self, kind, handle - 15, count, stride, data);
 }

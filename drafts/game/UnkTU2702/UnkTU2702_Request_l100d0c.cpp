@@ -15,10 +15,6 @@ struct UnkSettings_l100d0c {
     UnkSettingsBlock_l100d0c block;  // 0x4
     u32 field_0x28;
     u32 flags;  // 0x2c
-
-    UnkSettings_l100d0c() = default;
-    explicit UnkSettings_l100d0c(UnkSettingsBlock_l100d0c block_)
-        : kind(-1), block(block_), field_0x28(0), flags(0x38) {}
 };
 
 // A counted reference; dropping the last count calls the object's vf_0x10.
@@ -59,7 +55,11 @@ void fn_7101100e04(UnkRequester_l100d0c* self, UnkWeakTarget* target, UnkRequest
                    UnkRequestArg_l100d0c* arg);
 
 void fn_7101100d0c(UnkRequester_l100d0c* self, UnkSpec_l100d0c* spec, UnkRequestArg_l100d0c* arg) {
-    UnkSettings_l100d0c settings(spec->block);
+    UnkSettings_l100d0c settings;
+    settings.block = spec->block;
+    settings.kind = -1;
+    settings.field_0x28 = 0;
+    settings.flags = 0x38;
     UnkRequest_l100d0c request;
     fn_71006d4d4c(reinterpret_cast<UnkTakumakuRequest*>(&request), spec->owner,
                   reinterpret_cast<const UnkTakumakuSettings*>(&settings), spec->other);

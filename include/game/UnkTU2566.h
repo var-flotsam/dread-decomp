@@ -67,3 +67,4 @@ extern UnkPropertyEx<> g_unk_71727ca190;
 extern base::reflection::CType g_unk_71727cb000;
 void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
 extern UnkNamedDef_b0199 g_unk_71727c9c78;
+void fn_7100e910fc(UnkMapData* map, const void* name);

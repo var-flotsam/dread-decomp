@@ -11,8 +11,6 @@
 
 using base::global::CStrId;
 
-extern char g_unk_7101cb1720[];
-
 // A camera pose: position, target, orientation (w: the field of view) and two scalars.
 struct UnkCameraPose_l0ed044 {
     f32 position[3];

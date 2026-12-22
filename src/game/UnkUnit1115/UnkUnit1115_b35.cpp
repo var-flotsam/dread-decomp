@@ -1,10 +1,10 @@
 // A function in an unnamed unit (tu_map unit 1115, 0x71006f8120-0x71006fbadc): calls fn_71006f86c4 on
 // every entry of the pointer array at +0x68 (count at +0x70) with the same argument. Names and layouts
 // are placeholders.
+#include "game/UnkTU1115.h"
 #include "types.h"
 
 struct UnkUnit1115Entry;
-void fn_71006f86c4(UnkUnit1115Entry* entry, void* arg);
 
 struct UnkUnit1115List {
     u8 unk_0x0[0x68];
@@ -14,7 +14,7 @@ struct UnkUnit1115List {
 
 void fn_71006fa84c(UnkUnit1115List* self, void* arg) {
     for (UnkUnit1115Entry **it = self->entries, **end = it + self->count; it != end; ++it)
-        fn_71006f86c4(*it, arg);
+        fn_71006f86c4(reinterpret_cast<UnkObject_l6f86c4*>(*it), static_cast<const UnkStrIdPairList_l6f86c4*>(arg));
 }
 
 // The value for a key: the index of the key in the u32 array at +0x48 (count at +0x50; the count when

@@ -16,8 +16,6 @@ struct UnkList_l289ec0;
 struct UnkObj_l289ec0;
 struct UnkNameRef_l289ec0;
 
-UnkObj_l289ec0* fn_7100289ec0(UnkList_l289ec0* self, void* owner, const UnkNameRef_l289ec0* ref);
-
 // The POLYCOLLECTION2D shape (0x120 bytes), as far as this function uses it.
 struct Unk2_7100ca08b8 {
     virtual void vf_0x0();

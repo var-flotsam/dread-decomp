@@ -60,7 +60,7 @@ struct UnkGfx_l1cea20 {
     u8 pad_0x317a99c[0x317acc0 - 0x317a99c];
     u64 field_0x317acc0;
     u8 pad_0x317acc8[0x317af68 - 0x317acc8];
-    void* state;    // 0x317af68
+    UnkUniformTables* state;    // 0x317af68
     void* program;  // 0x317af70
     u8 pad_0x317af78[0x317af7c - 0x317af78];
     u8 field_0x317af7c;

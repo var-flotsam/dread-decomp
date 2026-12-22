@@ -305,7 +305,7 @@ struct UnkGraphicsSystem {
     u64 field_0x317af58;
     u32 field_0x317af60;
     f32 field_0x317af64;
-    void* field_0x317af68;  // the overlay's program state
+    UnkUniformTables* field_0x317af68;  // the overlay's program state
     void* field_0x317af70;  // the overlay's program
     s32 field_0x317af78;
     bool field_0x317af7c;

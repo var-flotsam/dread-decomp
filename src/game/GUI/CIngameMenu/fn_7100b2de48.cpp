@@ -42,6 +42,7 @@
 #include "game/UnkTU32.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU426.h"
+#include "game/UnkTU46.h"
 #include "game/nn/time.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
@@ -180,7 +181,6 @@ void fn_7100b2cb44(UnkStateOwner* self);
 void fn_7100af1bfc(UnkComposition* composition);
 void fn_7100b2c6a0(UnkStateOwner* self);
 void fn_7100b2c784(UnkStateOwner* self);
-void fn_710006d2a0(UnkSoundGroup* group, u32 id);
 void fn_710006d4d0(UnkSoundGroup* group, u32 id);
 
 // The item seen as the display object it is (game/UnkGuiDisplayObject.h), for the GUI setters.

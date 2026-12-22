@@ -178,7 +178,7 @@ using UnkRumbleFileNode = UnkRumbleFileMap::TNode;
 
 // Builds the rumble file's path for `name` (defined in this unit, which lets the compiler see that
 // it keeps no pointer to `out`).
-void fn_7100072c00(const void* name, CFilePathStrId* out __attribute__((noescape)));
+bool fn_7100072c00(const void* name, CFilePathStrId* out __attribute__((noescape)));
 
 // The cached rumble file for `name`, loaded and cached on first use (a reference to its resource is
 // taken for a cached one); null when it can't be loaded.

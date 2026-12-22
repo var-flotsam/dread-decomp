@@ -5,6 +5,7 @@
 #include "types.h"
 
 struct UnkAssignedRecord_a1ba4;
+struct UnkReflPath_ovb0106;
 
 // A resolved value (0x30 bytes): the reflected value and what came with it.
 struct UnkResolvedValue {
@@ -35,3 +36,6 @@ struct UnkResolvedValue {
         field_0x20.b = 0;
     }
 };
+
+// Resolves a path of arguments (src/base/reflection/reflection_Resolve_ovb0106.cpp).
+UnkResolvedValue fn_7100ad7cc0(UnkReflPath_ovb0106* path);

@@ -1,6 +1,7 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): hands every file-path id of the array at +0x3b8
 // (count at +0x3c0) to the file device singleton (created on first use, as src/game/CSubAreaManager.cpp
 // does) with fn_7100089850 and flag 1, then clears the flag at +0x3b0. Names and layouts are placeholders.
+#include "base/file/CPackManagerDevice.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -10,7 +11,6 @@
 using base::global::CFilePathStrId;
 
 // As src/game/CSubAreaManager.cpp declares it.
-void fn_7100089850(base::file::UnkFileDevice* self, const CFilePathStrId* path, u32 flags);
 
 struct UnkSubAreaPaths_b49a6 {
     u8 pad_0x0[0x3b0];

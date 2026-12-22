@@ -17,3 +17,4 @@ char* fn_71005c1008(u64 id);
 extern void* g_unk_7101a50bc0[];
 extern void* g_unk_7101a51460[];
 extern void* g_unk_7101a514b8[];
+extern void* const g_unk_71726eb438 __attribute__((visibility("hidden")));

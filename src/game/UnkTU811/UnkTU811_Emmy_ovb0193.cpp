@@ -36,6 +36,7 @@
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
 #include "base/snd/SoundHandle.h"
+#include "game/behaviortree/CEmmyChaseAction.h"
 #include "types.h"
 #include "base/snd/SoundSlot.h"
 
@@ -174,7 +175,6 @@ bool fn_71005593f0(UnkEmmyStateAI_b0193* self, bool force, u32 id) {
 
 // ---- 71005579b0
 
-extern char g_unk_71726debe0[];
 bool fn_7101110268(void* self);
 
 struct UnkTrackedVtbl_b0193 {

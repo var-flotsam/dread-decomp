@@ -70,7 +70,7 @@ struct UnkGfx_l1d010c {
     u64 depth_location;   // 0x317aea8
     u64 depth_location2;  // 0x317aeb0
     u8 pad_0x317aeb8[0x317af68 - 0x317aeb8];
-    void* state;    // 0x317af68
+    UnkUniformTables* state;    // 0x317af68
     void* program;  // 0x317af70
     u8 pad_0x317af78[0x3183672 - 0x317af78];
     u8 field_0x3183672;

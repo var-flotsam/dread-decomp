@@ -128,7 +128,7 @@ void fn_7100305a24(CAbilityEnergyWave* self, UnkEnergyWaveGun* gun) {
 // Ends the wave: the script event (unless `reason` is 2), the local gun reset to the id at +0x3a8, the
 // stop, and both effects (+0x390, +0x398) turned on in the world behind the manager's +0x29a0.
 void CAbilityEnergyWave_EndAndNotifyScript(CAbilityEnergyWave* self, s32 reason) {
-    fn_71002fa068(reinterpret_cast<UnkSmLockon_A1_b64*>(self));
+    fn_71002fa068(reinterpret_cast<UnkSmLockon_A1_b64*>(self), reason);
     if (reason != 2) {
         UnkEnergyWavePlayer2_ovb22* player = self->component->Owner<UnkEnergyWavePlayer2_ovb22>();
         fn_7100305088(player->script, "OnAbilityEWEnd", g_empty_text);

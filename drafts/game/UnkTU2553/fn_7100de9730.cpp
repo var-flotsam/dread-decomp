@@ -1,6 +1,6 @@
-// CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): unregisters an object from an id,
-// removing the first entry of the id's list that leads to the same object as its weak handle (created on
-// first use). Names and layouts are placeholders.
+// Unit 2553 (CGameManager::CTunableGameManager's): unregisters an object from an id, removing the first
+// entry of the id's list that leads to the same object as its weak handle (created on first use).
+// Names and layouts are placeholders.
 #include <new>
 
 #include "base/global/CRntVector.h"
@@ -9,32 +9,27 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// Signature as src/game/CActor/UnkRefPtrSlotReserve_b42.cpp defines it.
-template <class Tag>
-struct UnkSlotArray;
-struct UnkTag_7100336b54;
-void fn_7100336b54(UnkSlotArray<UnkTag_7100336b54>* self, u32 capacity);
-
-// A counted reference to a weak handle, held while it is appended.
-struct UnkHandleRef_de9540 {
+// A counted reference to a weak handle, held during the search.
+struct UnkHandleRef_lde9730 {
     WeakHandle* handle;
 
-    explicit UnkHandleRef_de9540(WeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_lde9730(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
-    ~UnkHandleRef_de9540() {
+    ~UnkHandleRef_lde9730() {
         if (handle && --handle->ref_count == 0)
             handle->vf_0x10();
     }
 };
 
 // A slot of the list: a counted reference to a weak handle.
-struct UnkHandleSlot_de9540 {
+struct UnkHandleSlot_lde9730 {
     WeakHandle* handle;
 
-    void Assign(WeakHandle* p) {
-        if (p) {
+    UnkHandleSlot_lde9730(const UnkHandleSlot_lde9730& other) {
+        handle = nullptr;
+        if (WeakHandle* p = other.handle) {
             ++p->ref_count;
             if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
@@ -43,75 +38,44 @@ struct UnkHandleSlot_de9540 {
             handle = p;
         }
     }
-};
-
-// One id's list of weak handles (base::global::CRntVector's layout, its reserve out of line).
-struct UnkHandleList_de9540 {
-    UnkHandleSlot_de9540* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool growable;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    void PushBack(const UnkHandleRef_de9540& value) {
-        u32 n = count;
-        u32 new_capacity = capacity;
-        if (new_capacity <= n && step != 0)
-            new_capacity = (n / step + 1) * step;
-        // A capacity that doesn't grow past the count (no step) hangs, as in the original.
-        if ((s32)n >= (s32)new_capacity)
-            for (;;) {
-            }
-        fn_7100336b54(reinterpret_cast<UnkSlotArray<UnkTag_7100336b54>*>(this), new_capacity);
-        UnkHandleSlot_de9540* slot = new (&data[count]) UnkHandleSlot_de9540();
-        slot->Assign(value.handle);
-        ++count;
+    ~UnkHandleSlot_lde9730() {
+        if (WeakHandle* p = handle) {
+            if (--p->ref_count == 0)
+                p->vf_0x10();
+        }
     }
 };
+
+using UnkHandleList_lde9730 = base::global::CRntVector<UnkHandleSlot_lde9730>;
 
 // What a weak handle leads to (nothing for no handle).
-static inline UnkWeakTarget* TargetOf_de9730(WeakHandle* handle) {
-    return handle ? handle->target : nullptr;
-}
+static inline UnkWeakTarget* TargetOf(WeakHandle* handle) { return handle ? handle->target : nullptr; }
 
-// Drops a slot's reference without clearing it.
-static inline void Release_de9730(UnkHandleSlot_de9540& slot) {
-    if (WeakHandle* handle = slot.handle) {
-        if (--handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-}
-
-// The index of the first slot that leads to what `handle` leads to, or the count when there is none.
-static inline u32 IndexOf_de9730(UnkHandleList_de9540* list, WeakHandle* handle) {
-    u32 n = list->count;
-    for (u32 i = 0; i < n; ++i) {
-        if (TargetOf_de9730(list->data[i].handle) == TargetOf_de9730(handle))
-            return i;
-    }
-    return n;
+// Moves the slot after `index` down into its place.
+static inline void MoveNextDown(UnkHandleList_lde9730* list, u64 index) {
+    UnkHandleSlot_lde9730* at = &list->data[index];
+    new (at) UnkHandleSlot_lde9730(at[1]);
+    (&list->data[index])[1].~UnkHandleSlot_lde9730();
 }
 
 // Removes the slot at `index`, moving the later ones down.
-static inline void EraseAt_de9730(UnkHandleList_de9540* list, u32 index) {
-    if (index < list->count) {
-        Release_de9730(list->data[index]);
-        for (u32 i = index; i < list->count - 1; ++i) {
-            UnkHandleSlot_de9540* data = list->data;
-            WeakHandle* next = data[i + 1].handle;
-            new (&data[i]) UnkHandleSlot_de9540();
-            data[i].Assign(next);
-            Release_de9730(list->data[i + 1]);
-        }
-        list->count = list->count - 1;
-    }
+static inline void EraseAt(UnkHandleList_lde9730* list, u32 index) {
+    if (index >= list->count)
+        return;
+    list->data[index].~UnkHandleSlot_lde9730();
+    for (u64 i = index; i < list->count - 1; ++i)
+        MoveNextDown(list, i);
+    list->count = list->count - 1;
 }
 
 void fn_7100de9730(UnkGameManager* manager, UnkSpawnGroupKey* key, void* object) {
     UnkGameManagerIdList* ids = manager->field_0x2450.Find(*reinterpret_cast<const u64*>(key));
-    UnkHandleRef_de9540 handle(GetWeakHandle(static_cast<UnkWeakTarget*>(object)));
-    auto* list = reinterpret_cast<UnkHandleList_de9540*>(ids);
-    EraseAt_de9730(list, IndexOf_de9730(list, handle.handle));
+    UnkHandleRef_lde9730 handle(GetWeakHandle(static_cast<UnkWeakTarget*>(object)));
+    auto* list = reinterpret_cast<UnkHandleList_lde9730*>(ids);
+    for (u64 i = 0, n = list->count; i < n; ++i) {
+        if (TargetOf(list->data[i].handle) == TargetOf(handle.handle)) {
+            EraseAt(list, i);
+            break;
+        }
+    }
 }

@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
+#include "game/StartColorFadeFromToOverTime.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU2560.h"
@@ -27,9 +28,7 @@ struct UnkVec3Result {
 
 struct UnkStruct_71007455dc;
 UnkVec3Result GetPositionFromParentAndOffset(UnkStruct_71007455dc* self);
-void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
 u8 fn_71007452a4(UnkTarget* target);
-void fn_71007456fc(UnkTarget* target, u8 value);
 void fn_7100745f10(UnkParent_71007455dc* parent, f32 radius);
 
 extern u8 g_unk_7101649c60[];

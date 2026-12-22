@@ -863,7 +863,7 @@ address,size,name,name_source,subsystem,status
 0x710021c2fc,20,base::reflection::ValueOps<media::EMovieStatus>::CopyAssign,reflection,engine/reflection,O
 0x710021c310,20,base::reflection::ValueOps<media::EMovieStatus>::MoveAssign,reflection,engine/reflection,O
 0x710021c330,412,InitEMovieStatusStatics,inferred,media?,O
-0x710021c4cc,828,fn_710021c4cc,unknown,media?,U
+0x710021c4cc,828,fn_710021c4cc,unknown,media?,O
 0x710021c808,212,fn_710021c808,unknown,media?,O
 0x710021c8dc,252,fn_710021c8dc,unknown,media?,O
 0x710021c9d8,224,fn_710021c9d8,unknown,media?,O
@@ -1688,7 +1688,7 @@ address,size,name,name_source,subsystem,status
 0x710023b270,44,fn_710023b270,unknown,unknown,O
 0x710023b29c,392,fn_710023b29c,unknown,unknown,O
 0x710023b424,348,fn_710023b424,unknown,unknown,m
-0x710023b580,564,fn_710023b580,unknown,unknown,M
+0x710023b580,564,fn_710023b580,unknown,unknown,O
 0x710023b7b4,364,fn_710023b7b4,unknown,engine/reflection?,O
 0x710023b920,60,fn_710023b920,unknown,engine/reflection?,O
 0x710023b95c,4,fn_710023b95c,unknown,unknown,O
@@ -3451,7 +3451,7 @@ address,size,name,name_source,subsystem,status
 0x710027dab8,1212,fn_710027dab8,unknown,ai/navmesh?,m
 0x710027df74,184,fn_710027df74,unknown,ai/navmesh?,O
 0x710027e02c,352,fn_710027e02c,unknown,ai/navmesh?,O
-0x710027e18c,176,fn_710027e18c,unknown,ai/navmesh?,U
+0x710027e18c,176,fn_710027e18c,unknown,ai/navmesh?,O
 0x710027e23c,28,navmesh::CNavMesh::refl_GetDynamicClass,reflection,ai/navmesh,O
 0x710027e258,472,fn_710027e258,unknown,ai/navmesh?,O
 0x710027e430,8,navmesh::CNavMesh::refl_Equals,reflection,ai/navmesh,O
@@ -3480,7 +3480,7 @@ address,size,name,name_source,subsystem,status
 0x710028003c,536,fn_710028003c,unknown,ai/navmesh?,O
 0x7100280254,336,fn_7100280254,unknown,ai/navmesh?,O
 0x71002803a4,440,fn_71002803a4,unknown,ai/navmesh?,O
-0x710028055c,580,fn_710028055c,unknown,ai/navmesh?,U
+0x710028055c,580,fn_710028055c,unknown,ai/navmesh?,O
 0x71002807a0,404,fn_71002807a0,unknown,ai/navmesh?,O
 0x7100280934,536,InvokeDeferredCallbacksU16,inferred,ai/navmesh?,O
 0x7100280b4c,336,fn_7100280b4c,unknown,ai/navmesh?,O
@@ -3594,7 +3594,7 @@ address,size,name,name_source,subsystem,status
 0x710028f954,4556,fn_710028f954,unknown,ai/navmesh?,U
 0x7100290b20,2060,fn_7100290b20,unknown,ai/navmesh?,U
 0x710029132c,100,fn_710029132c,unknown,ai/navmesh?,O
-0x7100291390,856,fn_7100291390,unknown,ai/navmesh?,U
+0x7100291390,856,fn_7100291390,unknown,ai/navmesh?,O
 0x71002916e8,748,fn_71002916e8,unknown,ai/navmesh?,U
 0x71002919d4,5196,fn_71002919d4,unknown,ai/navmesh?,U
 0x7100292e20,708,fn_7100292e20,unknown,ai/navmesh?,O
@@ -4619,7 +4619,7 @@ address,size,name,name_source,subsystem,status
 0x71002cb9b8,8,fn_71002cb9b8,unknown,unknown,O
 0x71002cb9c0,16,fn_71002cb9c0,unknown,unknown,O
 0x71002cb9d0,16,fn_71002cb9d0,unknown,unknown,O
-0x71002cb9e0,92,fn_71002cb9e0,unknown,unknown,U
+0x71002cb9e0,92,fn_71002cb9e0,unknown,unknown,O
 0x71002cba3c,12,fn_71002cba3c,unknown,unknown,O
 0x71002cba48,36,fn_71002cba48,unknown,unknown,O
 0x71002cba6c,44,fn_71002cba6c,unknown,unknown,O

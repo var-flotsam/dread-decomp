@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009a400c,1156,drafts/game/CSamusInteractMovementState/CParams/fn_71009a400c.cpp,control flow,32.5,194,lean-r2kg,inlined state-machine switch (fn_710098ae04 shape) keeps a found flag and next copy in separate regs; self spi
+0x71009a400c,1156,drafts/game/CSamusInteractMovementState/CParams/CParams_Request_l9a400c.cpp,control flow,32.7,193,anyu1222g,control flow: opcodes 91.3% in order; frame matches; one extra branch and 2 extra jumps; anim-time/blend-defau
