@@ -43,7 +43,7 @@ struct UnkEmmyRender_l4faea8 {
 
 struct UnkGrabEntry_l4faea8 {
     u8 pad_0x0[0x10];
-    u32 kind;  // 0x10
+    u32 id;  // 0x10
     u8 pad_0x14[0x48 - 0x14];
     base::DeferredSet<void> set;  // 0x48
 };
