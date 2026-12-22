@@ -275,8 +275,8 @@ audit's.
   dollars-per-KB stop line or a cap on Opus sessions; a per-pool stop (tokens per matched KB) stops only the worst
   pool, and larger functions open one similarity slice at a time, each with its own stop. The model choices stand:
   an Opus coordinator, no Fable. Landing and `finish` jobs run on Sonnet.
-- **The port** (2.1). The hold lifts once every fix package of the audit has landed: then at most one port session
-  at a time, on 10-15% of the weekly allowance, with port fixes only in `port/` or `build/`. Matching keeps priority.
+- **The port** (2.1). It waits until the owner starts it: then at most one port session at a time, on 10-15% of the
+  weekly allowance, with port fixes only in `port/` or `build/`. Matching keeps priority.
 - **Reviews.** One independent review round (`.claude/agents/adversarial-reviewer.md`), only for a change to
   `tools/check.py` and its comparers, the relocation and statics verification, the provers, the counting code
   (`tools/progress.py` and what its figures read), `tools/table_merge.py`, `tools/policy_check.py` or the git hooks
