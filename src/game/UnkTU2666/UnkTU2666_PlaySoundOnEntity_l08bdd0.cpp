@@ -70,7 +70,7 @@ s32 fn_710108bdd0(lua_State* L) {
     }
     if (!entity)
         return 0;
-    static UnkSoundDesc s_params;
+    static UnkSoundDesc s_params asm("g_unk_7172a01b68");
     s_params.kind.field_0x0 = 4;
     s_params.path = CFilePathStrId(path_name, true);
     s_params.field_0x38 = a;
