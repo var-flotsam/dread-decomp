@@ -3,8 +3,8 @@
 // the "already used" one when the "Used" flag (+0x138) is set, else the first-use one, after which it sets
 // the flag and stores it in the blackboard section of the current scenario. Names and layouts are
 // placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActionSend.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CPowerGeneratorComponent.h"
@@ -71,28 +71,10 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-void fn_7100a7ec7c(UnkPowerGenerator_la7ec7c* self, f32 value) {
-    self->field_0x7c = value;
-    if (!self->field_0x78)
-        self->vf_17();
-    void* target = self->owner->field_0x220;
-    if (!target)
-        return;
-    if (self->used) {
-        base::reflection::UnkReflTypeIdArg mode;
-        mode.id = 0;
-        base::reflection::UnkReflTypeIdArg mask;
-        mask.id = base::global::timeline::AllLayers().bits;
-        CAnimationComponent_SendActionToTrack(target, 0xa2eb97914549d415, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
-                      &mask);
-        return;
-    }
+// The first use: plays its animation, marks the generator used and stores that in the blackboard.
+static inline void UseFirst(UnkPowerGenerator_la7ec7c* self, void* target) {
     self->used = true;
-    base::reflection::UnkReflTypeIdArg mode;
-    mode.id = 0;
-    base::reflection::UnkReflTypeIdArg mask;
-    mask.id = base::global::timeline::AllLayers().bits;
-    CAnimationComponent_SendActionToTrack(target, 0x290249f84e3a58fd, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
+    UnkSendAction(target, 0x290249f84e3a58fd, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId section_id = fn_71011a2fbc(manager->field_0x608);
@@ -108,4 +90,18 @@ void fn_7100a7ec7c(UnkPowerGenerator_la7ec7c* self, f32 value) {
     }
     UnkPowerGeneratorValue_la7ec7c* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, true);
+}
+
+void fn_7100a7ec7c(UnkPowerGenerator_la7ec7c* self, f32 value) {
+    self->field_0x7c = value;
+    if (!self->field_0x78)
+        self->vf_17();
+    void* target = self->owner->field_0x220;
+    if (!target)
+        return;
+    if (self->used) {
+        UnkSendAction(target, 0xa2eb97914549d415, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
+        return;
+    }
+    UseFirst(self, target);
 }

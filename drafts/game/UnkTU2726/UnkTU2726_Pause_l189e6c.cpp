@@ -124,7 +124,7 @@ void fn_7101189e6c(UnkIngameMenu_l189e6c* self) {
                 UnkGuiDisplayObject* fade;
                 {
                     CStrId name("FadeScreen", true);
-                    fade = fn_71011d98ec(container, name.data->Key());
+                    fade = fn_71011d98ec(static_cast<UnkGuiDisplayObjectContainer*>(container), name.data->Key());
                 }
                 if (fade && fn_710009d50c(fade->GetClass(), fn_71011f6890())) {
                     unk_gui::fn_71011cfc24(fade, reinterpret_cast<const unk_gui::UnkColor&>(color), true);

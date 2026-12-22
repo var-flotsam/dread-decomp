@@ -1,10 +1,10 @@
 // CChozoCommanderAirChargeAttack's unit (643): when the air charge's action (0x407fa97ab1c276fb) ends, plays the
 // follow-up action, turning the owner toward the side the target will be on when it faces away, then unhooks the
 // callback link (+0x68, handle +0x80). Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkMatrix44Words.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2523.h"
@@ -75,16 +75,13 @@ inline const base::math::Matrix44* Transform(UnkActor* actor) {
     return reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38);
 }
 
-inline f32 Sign(f32 v) {
-    return static_cast<f32>((v > 0.0f) - (v < 0.0f));
+// Transforms `v` by the matrix `m`.
+inline base::math::Vector3 Apply(const UnkMatrix44Words& m, const base::math::Vector3* v) {
+    return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), v);
 }
 
-// Asks the animation for the action `hash` on the main track, from the start, with the default blend.
-static inline void Send(void* animation, u64 hash, base::reflection::UnkReflTypeIdArg* mode,
-                        base::reflection::UnkReflTypeIdArg* mask) {
-    mode->id = 0;
-    mask->id = base::global::timeline::AllLayers().bits;
-    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default, &g_anim_time_ref_start, mask);
+inline f32 Sign(f32 v) {
+    return static_cast<f32>((v > 0.0f) - (v < 0.0f));
 }
 
 bool fn_71004254c4(UnkAirChargeAttack_l4254c4* self, const UnkAirChargeEvent_l4254c4* event) {
@@ -99,25 +96,16 @@ bool fn_71004254c4(UnkAirChargeAttack_l4254c4* self, const UnkAirChargeEvent_l42
             UnkKraidCreatureVec velocity = fn_7100d7be08(target);
             aimX += velocity.x * 0.2f;
         }
-        f32 dir;
-        {
-            UnkMatrix44Words rotation = CopyMatrixWithoutTranslation(
-                reinterpret_cast<const UnkMatrix44Words*>(&fn_710002614c(Transform(self->owner))));
-            base::math::Vector3 offset = TransformPointByMatrixWithPerspectiveDivide(
-                reinterpret_cast<const UnkMat4f*>(&rotation), &self->offset);
-            dir = aimX >= self->owner->field_0x44 + offset.x ? 1.0f : -1.0f;
-        }
-        bool facing = Sign(dir) == Sign(fn_710002614c(Transform(self->owner)).m[2]);
-        switch (static_cast<int>(facing)) {
-        case 1:
-            base::reflection::UnkReflTypeIdArg mode_a;
-            base::reflection::UnkReflTypeIdArg mask_a;
-            Send(anim, 0xe3779ee8dacd6c46ull, &mode_a, &mask_a);
-            break;
-        default:
-            base::reflection::UnkReflTypeIdArg mode_b;
-            base::reflection::UnkReflTypeIdArg mask_b;
-            Send(anim, 0xe750d60faa7f5712ull, &mode_b, &mask_b);
+        base::math::Vector3 offset = Apply(
+            CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&fn_710002614c(Transform(self->owner)))),
+            &self->offset);
+        const base::math::Matrix44* place = Transform(self->owner);
+        f32 dir = aimX >= self->owner->field_0x44 + offset.x ? 1.0f : -1.0f;
+        bool facing = Sign(dir) == Sign(fn_710002614c(place).m[2]);
+        if (facing) {
+            UnkSendAction(anim, 0xe3779ee8dacd6c46ull, 0xf4061ff25a2163d6ull, 0, base::global::timeline::AllLayers().bits);
+        } else {
+            UnkSendAction(anim, 0xe750d60faa7f5712ull, 0xf4061ff25a2163d6ull, 0, base::global::timeline::AllLayers().bits);
             UnkTurnQuery_l4254c4 query;
             CVector3D way;
             way.x = dir;
@@ -125,7 +113,6 @@ bool fn_71004254c4(UnkAirChargeAttack_l4254c4* self, const UnkAirChargeEvent_l42
             way.z = 0.0f;
             query.Set(way);
             fn_71006f4b0c(ai, &query, 0);
-            break;
         }
     }
     if (WeakHandle* handle = self->handle) {

@@ -148,7 +148,7 @@ void fn_7100afd4c0(UnkMarkersDialog_ovb0124* self) {
     UnkGuiDisplayObject* panel;
     {
         CStrId name("Panel", true);
-        panel = fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObject*>(self),
+        panel = fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self),
                               reinterpret_cast<UnkMarkersHashed_ovb0124*>(name.data)->hash);
     }
     if (panel) {

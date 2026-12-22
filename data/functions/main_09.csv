@@ -380,7 +380,7 @@ address,size,name,name_source,subsystem,status
 0x710090d00c,432,fn_710090d00c,unknown,game/components?,O
 0x710090d1bc,312,fn_710090d1bc,unknown,unknown,O
 0x710090d2f4,360,fn_710090d2f4,unknown,unknown,O
-0x710090d45c,696,fn_710090d45c,unknown,game/components?,U
+0x710090d45c,696,fn_710090d45c,unknown,game/components?,O
 0x710090d714,560,fn_710090d714,unknown,game/components?,O
 0x710090d944,588,fn_710090d944,unknown,game/components?,O
 0x710090db90,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>>::Begin,reflection,engine/reflection,O
@@ -4551,7 +4551,7 @@ address,size,name,name_source,subsystem,status
 0x71009f7da4,288,CShockWavePoolComponent_AddActor,inferred,game/components?,O
 0x71009f7ec4,432,CShockWavePoolComponent_CanHitActor,inferred,game/components?,O
 0x71009f8074,356,CShockWavePoolComponent_GetDirection,inferred,game/components?,O
-0x71009f81d8,632,fn_71009f81d8,unknown,game/components?,U
+0x71009f81d8,632,fn_71009f81d8,unknown,game/components?,O
 0x71009f8450,224,fn_71009f8450,unknown,game/components?,O
 0x71009f8530,28,CShockWavePoolComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71009f854c,132,fn_71009f854c,unknown,game/components?,O

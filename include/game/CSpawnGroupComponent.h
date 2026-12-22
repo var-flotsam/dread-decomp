@@ -7,10 +7,13 @@
 #include "types.h"
 
 struct UnkSpawnGroupKey;
+struct UnkSpawnGroupList_ovb0065;
 struct UnkSubAreaEntityList;
+struct UnkWeakTarget;
 UnkSubAreaEntityList* fn_7101119514();
 void fn_7101119a50(void* p);
 extern UnkSpawnGroupKey g_unk_7172a067c0 __attribute__((visibility("hidden")));
+void fn_710111b96c(UnkSpawnGroupList_ovb0065* self, UnkWeakTarget* target);  // takes a spawned entity in
 void fn_710111fd80(void*, void*);
 extern UnkProperty g_unk_7172a065e0;
 extern UnkProperty g_unk_7172a06608;

@@ -67,7 +67,7 @@ struct UnkPanel_71011dfeb0;
 // The panel is a display-object container and its children are display objects; this file keeps
 // its own views of both, so the call goes through the casts.
 static inline UnkGuiObj_71011dfeb0* FindChildById(UnkPanel_71011dfeb0* self, u64 id) {
-    return reinterpret_cast<UnkGuiObj_71011dfeb0*>(fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObject*>(self), id));
+    return reinterpret_cast<UnkGuiObj_71011dfeb0*>(fn_71011d98ec(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self), id));
 }
 void fn_71011e1404(UnkPanel_71011dfeb0* self);
 void fn_71011ec3fc(UnkLabel_71011dfeb0* label, bool value);
