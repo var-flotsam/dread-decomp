@@ -9,8 +9,7 @@ throughout. Your own context is a cost too: don't read files you don't need, don
 The kit runs in place from `tools/batch/lean/`; everything it writes is under `build/lean/` of the run's
 worktree. `PY` below stands for `.venv/Scripts/python`; type that path in each command, never a `PY=` variable:
 the allow rules in `.claude/settings.json` spell the interpreter by that literal path, so a command that starts
-with a variable matches none of them and asks for approval, and an unattended run stops there. (The command guard
-that also asked about it, `tools/hooks/bash_guard.py`, was removed on 2026-12-15, #1270.)
+with a variable matches none of them and asks for approval, and an unattended run stops there.
 
 ## Setup (once; stop and report if a step fails)
 
@@ -75,7 +74,7 @@ that also asked about it, `tools/hooks/bash_guard.py`, was removed on 2026-12-15
      context (at most `--prior-draft-chars`, 6000 by default, cut at a line), with its recorded difference
      and similarity, marked as a non-matching attempt to improve on, not a reference; the job prompt says so
      too. `--no-prior-drafts` leaves them out. The last line prepare.py prints says how many got one.
-   - **The tools are the commit's.** Nothing records the tools' hashes any more: a run may merge `origin/main` and
+   - **The tools are the commit's.** A run may merge `origin/main` and
      grade with the tools it brings. `coord.py land` and `finish` refuse while anything under `tools/` differs
      from the commit checked out, or a commit of the branch changed it since its merge base with `origin/main`
      (`TOOLS CHANGED`; main's own changes are inside the merge base once merged), so a worker's edit of what grades
@@ -84,9 +83,9 @@ that also asked about it, `tools/hooks/bash_guard.py`, was removed on 2026-12-15
    - **The last mile** (`--from-src`, with `--addrs`): functions already in `src/` with status `M`, each defined
      in one file outside the generated directories (prepare.py refuses the rest, with a line for each); choose
      files whose other functions all match, since try.py and `land` grade the whole file, and no two in one file.
-     The worker edits the file in place (`worker.md`, "A target already in src/"). The M line is no longer parked
-     (the 2026-12-15 audit, section 2.11, which the owner took): it is an ordinary batch in the shape of
-     `tools/batch/README.md`, "Batches", paced by `/usage` like any other, and the pilot's jobs that were queued
+     The worker edits the file in place (`worker.md`, "A target already in src/"). The M line is an
+     ordinary batch in the shape of `tools/batch/README.md`, "Batches", paced by `/usage` like any other, and the
+     pilot's jobs that were queued
      and never ran (#913: 16 of its 40) go first. The minors stay parked: `--minors` adds status-`m` functions
      without a `proved` verdict (a proved one is the permuter's, never a model's), and a run with it is the
      owner's call, under the minors' own recipe and stop rule (`docs/reference.md`). After the workers: step 5 as
@@ -110,7 +109,7 @@ that also asked about it, `tools/hooks/bash_guard.py`, was removed on 2026-12-15
    prompt verbatim, description "lean <addr>"). Don't inspect their work. As workers return, refill the free slots
    with `wave <free slots>`, without `--ended` while any worker runs, until it prints QUEUE EMPTY. Start an Opus
    retry only once the Sonnet worker on the same file has reported back. When the last worker is back, hand steps 5
-   to 12 to a `dread-job` and start the next batch's workers at once, in a worktree of their own.
+   to 12, except the merge, to a `dread-job` and start the next batch's workers at once, in a worktree of their own.
    - `--ended` (on `wave`, `land`, `file` or `record`) says every worker you started has returned. Pass it
      only then: the first `wave` after a restart, which no worker survives, and `land` and `file` once the last
      worker is back. Never pass it while any worker may still be running (compaction does not
@@ -164,8 +163,7 @@ log path and the lines to look at: do what that step says, then run it again; it
 (`build/lean/finish.json`, which records the steps that passed). There is no fingerprint of the tree: after an edit
 of your own, `--from N` runs step N and the ones after it again (under `src/` or `include/`: `--from 9`; anything
 else: `--from 11`); it is refused when a step before N has not passed. No stop can be accepted: what
-`hub_migrate.py` leaves at step 10 is a report the body lists (the owner's decision 5, 2026-12-15), and `--accept`
-is gone (any spelling of it exits saying why).
+`hub_migrate.py` leaves at step 10 is a report the body lists (the owner's decision 5, 2026-12-15).
 When step 11 passes, `finish` writes the pull request's description, `build/lean/pr_body.md`, final as written:
 what matched, what was proved, sent back and held, the attempts, the forms the run added, the progress line. Run
 again once every step has passed, it runs nothing and writes the body again, as `coord.py body --tag <run>` does.

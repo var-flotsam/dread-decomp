@@ -11,8 +11,7 @@ request" and "Bypass"). The ruleset's admin bypass merges a pull request that is
 have not passed, without saying so, so the merge is made only when GitHub itself says `CLEAN`, and only at the
 head commit that was checked.
 
-Arguments: `$ARGUMENTS` (the pull request's number; a trailing `allowskip` from an older habit is accepted and
-changes nothing).
+Arguments: `$ARGUMENTS` (the pull request's number).
 
 Several ready pull requests can land together with one run of the checks: /dread-train builds the train, and this
 procedure then merges the train's own pull request like any other.
