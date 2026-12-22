@@ -4,4 +4,8 @@
 // 0x710006d2a0-0x710006f390). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkSoundGroup;
+
 extern void* g_unk_7101a1a2b0[];
+void fn_710006d2a0(UnkSoundGroup* group, u32 id);

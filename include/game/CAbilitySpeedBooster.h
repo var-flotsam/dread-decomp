@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkSpeedBoosterAbility_ovb0088;
 struct UnkV4_b47;
 struct UnkAbility;
 struct UnkSmAbility2_A2_b63;
@@ -28,3 +29,4 @@ extern const u64 g_unk_7101649028;
 extern const u64 g_unk_7101649030;
 extern char g_unk_7101a23798[];  // the ability's vtable
 extern char g_unk_7101a23a20[];  // the vtable of the state machine at +0x3a8
+void fn_710033c350(UnkSpeedBoosterAbility_ovb0088* self);

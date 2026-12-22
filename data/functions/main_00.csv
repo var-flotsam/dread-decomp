@@ -1566,7 +1566,7 @@ address,size,name,name_source,subsystem,status
 0x710006d220,128,fn_710006d220,unknown,unknown,O
 0x710006d2a0,560,fn_710006d2a0,unknown,gui?,O
 0x710006d4d0,140,fn_710006d4d0,unknown,gui?,O
-0x710006d55c,300,fn_710006d55c,unknown,unknown,U
+0x710006d55c,300,fn_710006d55c,unknown,unknown,O
 0x710006d688,336,fn_710006d688,unknown,unknown,O
 0x710006d7d8,180,fn_710006d7d8,unknown,unknown,O
 0x710006d88c,304,fn_710006d88c,unknown,unknown,O

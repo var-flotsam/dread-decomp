@@ -3,6 +3,7 @@
 // member at +0x40. Its destructor (fn_710021c808) and deleting destructor (fn_710021c9d8). Names and
 // layouts are placeholders.
 #include "base/core/CAsset.h"
+#include "game/UnkTU322.h"
 #include "types.h"
 
 // An object shared through an atomic count at +8; slot 0x10 destroys it.
@@ -40,7 +41,6 @@ struct UnkMovieUnit322_b50 {
     u8 field_0x40[0x8];
 };
 
-extern void* g_unk_7101a20420[];  // the vtable
 void fn_710021c8dc(void* member);
 
 static inline void Destroy_b50(UnkMovieUnit322_b50* self) {

@@ -75,3 +75,5 @@ struct UnkGfxR_b0154;
 struct UnkViewport_b0154r;
 bool fn_71001d48cc(UnkRenderTargetA1* target, void* program, f32 alpha);
 void fn_71001d4dbc(UnkGfxR_b0154* self, void* object, UnkViewport_b0154r* viewport);
+f32 fn_71001d0ac0(UnkRenderTargetA1* target);
+void fn_71001d1ed0(UnkRenderTargetA1* target, u32 value);

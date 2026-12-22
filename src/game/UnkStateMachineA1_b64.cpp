@@ -949,8 +949,8 @@ struct UnkSmLockonActor_A1_b64 {
 void fn_710031a13c(UnkSmLockon_A1_b64*, u64, bool);
 void CBillboardCollisionComponent_RemoveEntry(UnkSmLockonAI_A1_b64*, UnkWeakTarget*);
 
-void fn_7100319e98(UnkSmLockon_A1_b64* self) {
-    fn_71002fa068(self);
+void fn_7100319e98(UnkSmLockon_A1_b64* self, s32 reason) {
+    fn_71002fa068(self, reason);
     RequestState_A1_b64<7, 0x7fffffff>(&self->machine, 1);
     UnkSamusGunComponent_b50* gun = self->owner->gun;
     fn_710083f32c(gun, &self->previous, false, true, false);

@@ -6,24 +6,23 @@
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-using UnkSensorList_lf03180 = base::global::CRntVector<ReflectedObject*>;
 
 struct UnkSensorOwner_lf03180 {
     void* vtable;
-    UnkSensorList_lf03180 sensors;  // 0x8
+    base::global::CRntVector<ReflectedObject*> sensors;  // 0x8
 };
 
-static inline void Erase(UnkSensorList_lf03180& list, ReflectedObject** it) {
-    if (it != list.data + list.count)
-        list.EraseAt(it - list.data);
+// The iterator is checked again here, though the search below only passes one it found.
+static inline void Erase(base::global::CRntVector<ReflectedObject*>& v, ReflectedObject** it) {
+    if (it != v.data + v.count)
+        v.EraseAt(it - v.data);
 }
 
 void fn_7100f03180(UnkSensorOwner_lf03180* self, ReflectedObject* obj) {
     ReflectedObject* sensor = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100f03390()) ? obj : nullptr;
-    UnkSensorList_lf03180& sensors = self->sensors;
-    for (u64 i = 0; i != sensors.count; ++i) {
-        if (sensors.data[i] == sensor) {
-            Erase(sensors, sensors.data + i);
+    for (u64 i = 0; i != self->sensors.count; ++i) {
+        if (self->sensors.data[i] == sensor) {
+            Erase(self->sensors, self->sensors.data + i);
             break;
         }
     }

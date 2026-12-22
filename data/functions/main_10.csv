@@ -489,7 +489,7 @@ address,size,name,name_source,subsystem,status
 0x710101e754,132,fn_710101e754,unknown,unknown,O
 0x710101e7d8,836,fn_710101e7d8,unknown,unknown,U
 0x710101eb1c,132,fn_710101eb1c,unknown,unknown,O
-0x710101eba0,840,fn_710101eba0,unknown,engine/reflection?,U
+0x710101eba0,840,fn_710101eba0,unknown,engine/reflection?,O
 0x710101eee8,620,fn_710101eee8,unknown,script/bindings?,U
 0x710101f154,640,fn_710101f154,unknown,unknown,U
 0x710101f3d4,684,fn_710101f3d4,unknown,script/bindings?,U
@@ -541,7 +541,7 @@ address,size,name,name_source,subsystem,status
 0x7101022d54,464,fn_7101022d54,unknown,engine/reflection?,O
 0x7101022f24,120,fn_7101022f24,unknown,unknown,O
 0x7101022f9c,816,fn_7101022f9c,unknown,audio?,O
-0x71010232cc,172,fn_71010232cc,unknown,audio?,U
+0x71010232cc,172,fn_71010232cc,unknown,audio?,O
 0x7101023378,116,CSoundManager_Construct,inferred,unknown,O
 0x71010233ec,164,CSoundManager_Destroy,inferred,unknown,O
 0x7101023490,180,fn_7101023490,unknown,unknown,O
@@ -2372,7 +2372,7 @@ address,size,name,name_source,subsystem,status
 0x7101066120,52,fn_7101066120,unknown,engine/reflection?,O
 0x7101066154,76,fn_7101066154,unknown,unknown,O
 0x71010661a0,336,fn_71010661a0,unknown,unknown,O
-0x71010662f0,328,fn_71010662f0,unknown,unknown,U
+0x71010662f0,328,fn_71010662f0,unknown,unknown,O
 0x7101066438,432,fn_7101066438,unknown,game/ai?,O
 0x71010665e8,656,fn_71010665e8,unknown,game/components?,O
 0x7101066878,276,fn_7101066878,unknown,unknown,O
@@ -3319,7 +3319,7 @@ address,size,name,name_source,subsystem,status
 0x7101095c40,164,lua_bind::IsPlayingGameMovie,string,script/bindings,O
 0x7101095cf0,496,lua_bind::CreateTypeInstance,string,script/bindings,O
 0x7101095ee0,208,lua_bind::Deserialize,string,script/bindings,O
-0x7101095fb0,552,lua_bind::FindInGameNodeValue,string,script/bindings,U
+0x7101095fb0,552,lua_bind::FindInGameNodeValue,string,script/bindings,O
 0x71010961e0,256,lua_bind::ImpactPlayerLeft,string,script/bindings,O
 0x71010962e0,252,lua_bind::ImpactPlayerRight,string,script/bindings,O
 0x71010963e0,348,lua_bind::ImpactPlayerLeftEmmyWave,string,script/bindings,O
@@ -3344,7 +3344,7 @@ address,size,name,name_source,subsystem,status
 0x7101097034,8,fn_7101097034,unknown,script/bindings?,O
 0x710109703c,448,fn_710109703c,unknown,script/bindings?,O
 0x71010971fc,452,fn_71010971fc,unknown,script/bindings?,O
-0x71010973c0,440,fn_71010973c0,unknown,script/bindings?,U
+0x71010973c0,440,fn_71010973c0,unknown,script/bindings?,O
 0x7101097578,328,fn_7101097578,unknown,script/bindings?,O
 0x71010976c0,292,fn_71010976c0,unknown,script/bindings?,O
 0x71010977e4,724,fn_71010977e4,unknown,script/bindings?,O
@@ -4636,7 +4636,7 @@ address,size,name,name_source,subsystem,status
 0x71010ecae4,244,CCameraCtrl::refl_GetClass,reflection,game,O
 0x71010ecbd8,780,CCameraCtrl::refl_AddFields,reflection,game,O
 0x71010ecee4,352,CCameraCtrl::refl_InitClass,reflection,game,O
-0x71010ed044,540,fn_71010ed044,unknown,game?,U
+0x71010ed044,540,fn_71010ed044,unknown,game?,O
 0x71010ed260,340,fn_71010ed260,unknown,game?,O
 0x71010ed3b4,508,fn_71010ed3b4,unknown,game?,O
 0x71010ed5b0,36,fn_71010ed5b0,unknown,game?,O

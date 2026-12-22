@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710033e498,472,drafts/game/CAbilitySpeedBooster/CAbilitySpeedBooster_Flags_l33e498.cpp,operations,48.7,60,lean-nt1k,flags result store: tail block layout (one store duplicated; 119 vs 118 insns) and float register order in the
+0x710033e498,472,drafts/game/CAbilitySpeedBooster/CAbilitySpeedBooster_WaveFlags_l33e498.cpp,registers or order,77.1,27,anyu1222g,flags stored early into the result (original keeps the value in w9; one store at the end) and float register n

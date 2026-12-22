@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTrackOwner_ovb0082.h"
 #include "game/UnkTrackRecord_ovb0082.h"
@@ -17,7 +18,6 @@
 
 // As its definition (src/game/UnkTU108/fn_71001186d8.cpp) has it.
 struct UnkPolygon108;
-u32 fn_71001186d8(const UnkPolygon108* poly, u32 index, const base::math::CVector2D* v);
 // As its definition (src/game/UnkTU108/UnkTU108_Polygon_ovb0178.cpp) has it.
 struct UnkPolygon2D;
 u32 fn_710011884c(UnkPolygon2D* polygon, u32 vertex, const UnkVec2Result* dir);

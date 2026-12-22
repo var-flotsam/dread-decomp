@@ -2456,7 +2456,7 @@ address,size,name,name_source,subsystem,status
 0x710015db80,16,fn_710015db80,unknown,unknown,O
 0x710015db90,116,fn_710015db90,unknown,unknown,O
 0x710015dc04,244,FindBlockHandleByName,inferred,unknown,O
-0x710015dd00,180,fn_710015dd00,unknown,unknown,U
+0x710015dd00,180,fn_710015dd00,unknown,unknown,O
 0x710015ddc0,380,FindUniformLocationByName,inferred,msapi?,O
 0x710015df40,224,fn_710015df40,unknown,msapi?,O
 0x710015e020,228,fn_710015e020,unknown,unknown,U
@@ -3141,7 +3141,7 @@ address,size,name,name_source,subsystem,status
 0x7100193f68,100,fn_7100193f68,unknown,unknown,O
 0x7100193fcc,128,fn_7100193fcc,unknown,unknown,O
 0x710019404c,4,operator.delete,symbol,unknown,O
-0x7100194050,236,fn_7100194050,unknown,unknown,U
+0x7100194050,236,fn_7100194050,unknown,unknown,O
 0x710019413c,324,fn_710019413c,unknown,unknown,O
 0x7100194280,4,operator.delete,symbol,unknown,O
 0x7100194284,44,fn_7100194284,unknown,unknown,O
@@ -4125,7 +4125,7 @@ address,size,name,name_source,subsystem,status
 0x71001d9c28,1112,fn_71001d9c28,unknown,unknown,U
 0x71001da080,192,fn_71001da080,unknown,unknown,O
 0x71001da140,288,fn_71001da140,unknown,unknown,O
-0x71001da260,644,fn_71001da260,unknown,unknown,U
+0x71001da260,644,fn_71001da260,unknown,unknown,m
 0x71001da4e4,364,fn_71001da4e4,unknown,unknown,O
 0x71001da650,492,fn_71001da650,unknown,unknown,U
 0x71001da83c,2684,fn_71001da83c,unknown,unknown,U

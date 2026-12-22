@@ -9,6 +9,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
@@ -16,7 +17,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkGroundAI_ovb0146;
-void fn_7101110030(UnkGroundAI_ovb0146* self);
 
 __attribute__((visibility("hidden"))) extern const base::global::CStrId g_unk_717270c490;
 

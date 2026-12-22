@@ -43,7 +43,6 @@ void fn_71001d0c84(UnkRenderTargetA1* target, void* p, u32 n, s32 a, s32 b);
 void fn_71001d1c50(UnkRenderTargetA1* target, void* p, u32 n);
 bool fn_71001d48cc(UnkRenderTargetA1* target, void* a, f32 b);
 void fn_71001d4dbc(UnkRenderTargetA1* target, void* a, void* b);
-f32 fn_71001d0ac0(UnkRenderTargetA1* target);
 void fn_71001d0ad8(void* object, f32 value);
 void fn_71001d0acc(void* object, f32 value);
 void fn_71001d4be4(UnkGfxS_b0154* self, UnkViewport_b0154s* viewport, f32 r, f32 g, f32 b);

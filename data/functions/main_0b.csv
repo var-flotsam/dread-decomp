@@ -1163,7 +1163,7 @@ address,size,name,name_source,subsystem,status
 0x7100b2a7ec,40,fn_7100b2a7ec,unknown,gui?,O
 0x7100b2a814,132,fn_7100b2a814,unknown,gui?,O
 0x7100b2a898,436,fn_7100b2a898,unknown,gui?,O
-0x7100b2aa4c,704,fn_7100b2aa4c,unknown,gui?,U
+0x7100b2aa4c,704,fn_7100b2aa4c,unknown,gui?,O
 0x7100b2ad0c,240,fn_7100b2ad0c,unknown,gui?,O
 0x7100b2adfc,252,fn_7100b2adfc,unknown,gui?,O
 0x7100b2aef8,72,fn_7100b2aef8,unknown,gui?,O
@@ -1484,7 +1484,7 @@ address,size,name,name_source,subsystem,status
 0x7100b3e45c,336,fn_7100b3e45c,unknown,unknown,O
 0x7100b3e5ac,6412,fn_7100b3e5ac,unknown,unknown,U
 0x7100b3feb8,532,fn_7100b3feb8,unknown,unknown,U
-0x7100b400cc,872,fn_7100b400cc,unknown,unknown,U
+0x7100b400cc,872,fn_7100b400cc,unknown,unknown,O
 0x7100b40434,320,fn_7100b40434,unknown,unknown,O
 0x7100b40574,276,fn_7100b40574,unknown,engine/reflection?,O
 0x7100b40688,180,fn_7100b40688,unknown,gui?,O
