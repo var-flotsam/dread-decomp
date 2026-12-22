@@ -29,7 +29,7 @@ void fn_7100b00d5c(UnkDeleteSlotButton* self) {
     fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f01e8), self);
     CRntString name = fn_7100df703c(self->slot);
     if (fn_7100df71d4(g_unk_7101d47310, name) == 0) {
-        if (auto* menu = static_cast<UnkMainMenu_lb00d5c*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU"))))
+        if (auto* menu = reinterpret_cast<UnkMainMenu_lb00d5c*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU"))))
             menu->Mark(static_cast<s8>(self->slot)).marked = false;
     }
 }

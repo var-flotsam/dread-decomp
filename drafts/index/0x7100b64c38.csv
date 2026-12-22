@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b64c38,732,drafts/game/GUI/CProfileButton/fn_7100b64c38.cpp,operations,3.8,176,lean-r2kg,profile pick from main menu (+0x50 + 0x140*slot; slot clamped to 0..2; original computes (4*i+1)*0x50) not rep

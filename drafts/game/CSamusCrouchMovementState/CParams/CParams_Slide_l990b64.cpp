@@ -56,9 +56,12 @@ void fn_7100990b64(UnkCrouchParams_l990b64* self) {
     fn_71009b0f24(self);
     if (fn_71009e7f20(reinterpret_cast<UnkMove_b152*>(self->move))) {
         UnkCrouchMove_l990b64* move = self->move;
-        if (move->slope >= 0.0f && !self->armed)
+        f32 slope = move->slope;
+        if (slope >= 0.0f && !self->armed)
             self->armed = true;
-        if (self->armed && move->slope < -0.9238795f && move->verticalSpeed <= 0.0f && InState_l990b64(self->owner, 1)) {
+        else if (!self->armed)
+            return;
+        if (slope < -0.9238795f && move->verticalSpeed <= 0.0f && InState_l990b64(self->owner, 1)) {
             u64 id = GameManagerIdTable().field_0xcb0.data->Key();
             ActionBlendTime time = ActionInsertRequest::DefaultTime();
             AnimTimeRef start = ActionInsertRequest::DefaultStart();

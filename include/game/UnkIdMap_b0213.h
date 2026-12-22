@@ -81,6 +81,8 @@ using UnkNamedMap_b0213 = UnkIdMapOf_b0213<UnkNamedMapNode_b0213>;
 
 // Constructs an empty id map of id-array records (src/game/UnkTU2640/UnkTU2640_Paths_ovb0213.cpp).
 void fn_7100feee0c(UnkIdMapValue_b0213* self);
+// Move construction of a map of named maps (src/game/UnkTU2640/UnkTU2640_TakeNamedMaps_lfee558.cpp).
+void fn_7100fee558(UnkNamedMap_b0213* self, UnkNamedMap_b0213* other);
 
 static_assert(sizeof(UnkIdMapValue_b0213) == 0x50, "UnkIdMapValue_b0213 layout");
 static_assert(sizeof(UnkIdMapNode_b0213) == 0x70, "UnkIdMapNode_b0213 layout");

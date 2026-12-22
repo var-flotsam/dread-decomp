@@ -69,8 +69,8 @@ struct UnkHandleList_de9540 {
     }
 };
 
-void fn_7100de9540(UnkGameManager* manager, const u64* id, UnkWeakTarget* object) {
-    UnkGameManagerIdList* list = manager->field_0x2450.Find(*id);
+void fn_7100de9540(UnkGameManager* manager, const base::global::CStrId& id, UnkWeakTarget* object) {
+    UnkGameManagerIdList* list = manager->field_0x2450.Find(reinterpret_cast<const u64&>(id));
     UnkHandleRef_de9540 handle(GetWeakHandle(object));
     reinterpret_cast<UnkHandleList_de9540*>(list)->PushBack(handle);
 }

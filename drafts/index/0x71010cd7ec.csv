@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010cd7ec,1116,drafts/game/CEnemyMovement/CEnemyMovement_Rotation_l0cd7ec.cpp,registers or order,94.6,15,anyu1222b,fmul operand order in side cross product; prologue arg-copy order; scheduling of the facing/dir dot and length

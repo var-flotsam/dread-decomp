@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100aaf8c4,148,drafts/game/CPowerBombMovement/CPowerBombMovement_Construct_laaf8c4.cpp,operations,8.1,33,lean-nt400,tail member layout at 0x4e0..0x530 (unaligned sub-objects at 0x4e4/0x4f4) gives wrong store grouping and extra
+0x7100aaf8c4,148,drafts/game/CPowerBombMovement/CPowerBombMovement_Construct_laaf8c4.cpp,registers or order,62.2,14,anyu1222f,draft = attempt 1 (KIND order; 148 B): separate flag arrays zeroed by range-for loops; 0x4ee/0x4e4/0x4f4 addre

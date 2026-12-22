@@ -10,6 +10,24 @@
 namespace base::reflection {
 struct ReflectedObject;
 }
+struct UnkIdValue_l0f41a0 {
+    base::global::CStrId id;
+    u32 value;
+};
+struct UnkIdValueTable_l0f41a0 {
+    UnkIdValue_l0f41a0 entries[10];
+};
+// A list of pairs, passed by value as a std::initializer_list is (first element, count); <initializer_list>'s own
+// cannot be built from a pointer, which the caller has.
+struct UnkIdValueList_l0f41a0 {
+    const UnkIdValue_l0f41a0* first;
+    u64 count;
+    u64 size() const { return count; }
+    const UnkIdValue_l0f41a0* begin() const { return first; }
+    const UnkIdValue_l0f41a0* end() const { return first + count; }
+};
+// Fills the table of ten pairs from the list; a longer list is ignored.
+void fn_71010f41a0(UnkIdValueTable_l0f41a0* self, UnkIdValueList_l0f41a0 items);
 // The component's path ends: the higher (fn_71010fc5fc) and the lower (fn_71010fc554) height.
 bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
 bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);

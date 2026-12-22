@@ -8,34 +8,17 @@
 #include "game/GUI/CChangeMenuStateButton.h"
 #include "game/GUI/CMainMenu.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMainMenuSlots.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::reflection::ReflectedObject;
 
-// As src/game/UnkTU1696/UnkTU1696_Refresh_lb4f408.cpp declares it: the profile's name for a slot.
 // As src/game/UnkTU2666/UnkTU2666_lua_ovb0157.cpp declares it.
 void fn_7100df96c0(UnkGameManager* self, const CRntString& name);
 // As src/game/GUI/CAmiiboButton/CAmiiboButton_Press_laf05d0.cpp declares them.
 struct UnkObj_7100af65b4;
-
-// A profile slot is four 0x50-byte records; the first byte of the second says whether the slot is used.
-struct UnkProfileRecord_lb64f14 {
-    bool used;
-    u8 pad_0x1[0x4f];
-};
-
-struct UnkMainMenu_lb64f14 {
-    u8 pad_0x0[0xb0];
-    UnkProfileRecord_lb64f14 records[3 * 4];  // 0xb0
-
-    // Slots past the third fall back to the first.
-    const UnkProfileRecord_lb64f14& Entry(s8 slot) {
-        u32 index = slot;
-        return records[index < 3 ? index * 4ull + 1 : 1];
-    }
-};
 
 struct UnkProfileButton_lb64f14 {
     u8 pad_0x0[0x2a4];
@@ -43,15 +26,13 @@ struct UnkProfileButton_lb64f14 {
     s32 slot;    // 0x2a8
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100b64f14(UnkProfileButton_lb64f14* self) {
-    auto* menu = static_cast<UnkMainMenu_lb64f14*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")));
+    auto* menu = static_cast<UnkMainMenuMode*>(fn_7100deab70(g_unk_7101d47310, CRntString("MAINMENU")));
     if (!menu)
         return;
-    s32 slot = self->slot;
-    const UnkProfileRecord_lb64f14& entry = menu->Entry(slot);
-    CRntString name = fn_7100df703c(slot);
-    if (entry.used) {
+    const UnkMenuSaveSlot& slot = menu->GetSlot(self->slot);
+    CRntString name = fn_7100df703c(self->slot);
+    if (slot.entry.bytes[0]) {
         if (self->target >= 0) {
             fn_7100df78cc(g_unk_7101d47310, name, false, false);
             CChangeMenuStateButton_SendNewStateIdxMessage(reinterpret_cast<UnkObj_7100af65b4*>(self));

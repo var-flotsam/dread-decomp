@@ -10,6 +10,9 @@
 struct UnkDropKind_7c5544 {
     u8 pad_0x0[0x484];
     f32 weight;  // 0x484
+
+    f32 GetWeight() const { return weight; }
+    void SetWeight(f32 value) { weight = value; }
 };
 
 // The six drop kinds: life, big life, then the others.
@@ -37,18 +40,14 @@ struct UnkLifeComponent_7c5544 {
     f32 life;  // 0x54
 };
 
-// The drop component's tunable (g_unk_717271b668).
-struct UnkDropTunable_7c5544 : UnkTunable {
-    u8 pad_0x8[0x28];
-    f32 maxLife;            // 0x30
-    f32 lowLife;            // 0x34
-    bool capByPending;      // 0x38
-    bool onlyLifeWhenLow;   // 0x39
-};
-
 // The life the pending life drops give.
-static inline f32 PendingLife(const UnkPendingDrops_7c5544* pending) {
-    return g_unk_71727c10c8.fLifeAmount * pending->life + g_unk_71727c10c8.fLifeBigAmount * pending->lifeBig;
+static inline f32 PendingLife(f32 life, f32 lifeBig) {
+    return g_unk_71727c10c8.fLifeAmount * life + g_unk_71727c10c8.fLifeBigAmount * lifeBig;
+}
+
+// The most life that counts as critical.
+static inline f32 CriticalLife() {
+    return g_unk_717271b668.fCriticalHealthRuleMaxLife;
 }
 
 void fn_71007c5544(UnkDropKinds_7c5544* drops, UnkActor* actor, const UnkDropRequest_7c5544* request,
@@ -58,55 +57,59 @@ void fn_71007c5544(UnkDropKinds_7c5544* drops, UnkActor* actor, const UnkDropReq
     UnkLifeComponent_7c5544* lifeComp = static_cast<UnkLifeComponent_7c5544*>(actor->field_0x1b8);
     if (!lifeComp)
         return;
-    const UnkDropTunable_7c5544& tunable = static_cast<UnkDropTunable_7c5544&>(g_unk_717271b668);
+    const CDropComponent::CTunableDropComponent& tunable = g_unk_717271b668;
     f32 life = lifeComp->life;
-    f32 maxLife = tunable.maxLife;
+    f32 maxLife = tunable.fLowHealthRuleMaxLife;
     if (life > maxLife)
         return;
-    if (tunable.capByPending) {
-        if ((maxLife - life) + PendingLife(pending) > maxLife)
+    if (tunable.bSkipCriticalHealthRuleTakingCurrentDropsIntoAccount) {
+        if ((maxLife - life) + PendingLife(pending->life, pending->lifeBig) > maxLife)
             return;
     }
 
     UnkDropKind_7c5544** kinds = drops->kinds;
-    f32 lowLife = tunable.lowLife;
-    bool lowCovered = tunable.onlyLifeWhenLow && life <= lowLife &&
-                      !((maxLife - life) - PendingLife(pending) > 0.0f);
-    if (!lowCovered && !(life > lowLife)) {
-        kinds[2]->weight = 0.0f;
-        kinds[3]->weight = 0.0f;
-        kinds[4]->weight = 0.0f;
-        kinds[5]->weight = 0.0f;
+    // The pending life drops already fill the life up.
+    bool covered = tunable.bApplyLowHealthRuleCountingPreviousDrops && life <= CriticalLife() &&
+                   (maxLife - life) - PendingLife(pending->life, pending->lifeBig) <= 0.0f;
+    bool critical = !covered && !(life > CriticalLife());
+    if (critical) {
+        kinds[2]->SetWeight(0.0f);
+        kinds[3]->SetWeight(0.0f);
+        kinds[4]->SetWeight(0.0f);
+        kinds[5]->SetWeight(0.0f);
     } else {
-        f32 w0 = kinds[0]->weight;
-        f32 lifeWeight = w0 + kinds[1]->weight;
-        f32 otherWeight = kinds[2]->weight + kinds[3]->weight + kinds[4]->weight + kinds[5]->weight;
+        f32 lifeWeight = kinds[0]->GetWeight() + kinds[1]->GetWeight();
+        f32 otherWeight =
+            kinds[2]->GetWeight() + kinds[3]->GetWeight() + kinds[4]->GetWeight() + kinds[5]->GetWeight();
         f32 total = lifeWeight + otherWeight;
         if (total > 0.0f) {
             f32 lifeShare = lifeWeight / total;
             if (lifeShare > 0.0f) {
                 f32 scale = 0.75f / lifeShare;
-                kinds[0]->weight = w0 * scale;
-                kinds[1]->weight = scale * kinds[1]->weight;
+                kinds[0]->SetWeight(kinds[0]->GetWeight() * scale);
+                kinds[1]->SetWeight(kinds[1]->GetWeight() * scale);
             }
             f32 otherShare = otherWeight / total;
             if (otherShare > 0.0f) {
-                f32 scale = 0.25f / otherShare;
-                kinds[2]->weight = scale * kinds[2]->weight;
-                kinds[3]->weight = scale * kinds[3]->weight;
-                kinds[4]->weight = scale * kinds[4]->weight;
-                kinds[5]->weight = scale * kinds[5]->weight;
+                f32 scale = (1.0f - 0.75f) / otherShare;
+                kinds[2]->SetWeight(kinds[2]->GetWeight() * scale);
+                kinds[3]->SetWeight(kinds[3]->GetWeight() * scale);
+                kinds[4]->SetWeight(kinds[4]->GetWeight() * scale);
+                kinds[5]->SetWeight(kinds[5]->GetWeight() * scale);
             }
         }
     }
 
-    f32 lifeW = kinds[0]->weight;
-    f32 bigW = kinds[1]->weight;
-    f32 sum = lifeW + bigW;
-    f32 lifeShare = lifeW / sum;
-    f32 bigShare = bigW / sum;
-    if (lifeShare > 0.0f)
-        kinds[0]->weight = lifeW * (0.34f / lifeShare);
-    if (bigShare > 0.0f)
-        kinds[1]->weight = (0.66f / bigShare) * kinds[1]->weight;
+    // Of the life drops, about a third are small ones.
+    f32 sum = kinds[0]->GetWeight() + kinds[1]->GetWeight();
+    f32 lifeShare = kinds[0]->GetWeight() / sum;
+    f32 bigShare = kinds[1]->GetWeight() / sum;
+    if (lifeShare > 0.0f) {
+        f32 scale = (1.0f - 0.66f) / lifeShare;
+        kinds[0]->SetWeight(kinds[0]->GetWeight() * scale);
+    }
+    if (bigShare > 0.0f) {
+        f32 scale = 0.66f / bigShare;
+        kinds[1]->SetWeight(kinds[1]->GetWeight() * scale);
+    }
 }

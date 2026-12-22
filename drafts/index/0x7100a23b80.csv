@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a23b80,772,drafts/game/CFreezeRoomComponent/fn_7100a23b80.cpp,operations,95.9,8,lean-r2kd,code identical; only bss layout differs (original guard 0x18 before the static desc; ours 8; another unit stat
+0x7100a23b80,772,drafts/game/CFreezeRoomComponent/CFreezeRoomComponent_Enter_la23b80.cpp,match,100.0,0,anyu1222f-held,byte-identical; ceiling not raised: class other expected (the owner's decision)

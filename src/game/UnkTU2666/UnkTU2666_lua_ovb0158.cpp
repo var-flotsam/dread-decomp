@@ -236,7 +236,7 @@ s32 SetIngameMenuNextGUIPath(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
         UnkGameManager* manager = g_unk_7101d47310;
-        UnkIngameGui_b0158* gui = static_cast<UnkIngameGui_b0158*>(fn_7100deab70(manager, CRntString("INGAME")));
+        UnkIngameGui_b0158* gui = reinterpret_cast<UnkIngameGui_b0158*>(fn_7100deab70(manager, CRntString("INGAME")));
         if (gui) {
             CRntString value(name);
             CRntString_Assign(&gui->field_0xb8, &value);

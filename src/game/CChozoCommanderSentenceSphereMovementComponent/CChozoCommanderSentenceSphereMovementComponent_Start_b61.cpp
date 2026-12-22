@@ -15,7 +15,7 @@ struct UnkSelf;
 struct UnkStruct_71008618cc;
 struct UnkSentenceSphere_b61a2;
 void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSphere_b61a2* self);
-extern u64 g_unk_71726ca0e8 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726ca0e8 __attribute__((visibility("hidden")));
 struct UnkSentenceSphereKey_b61a2;
 extern UnkSentenceSphereKey_b61a2 g_unk_7101649730;  // reached through the GOT
 
@@ -66,5 +66,5 @@ void fn_710045b780(UnkSentenceSphere_b61a2* self) {
         mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649730), &mask.id, false, -1.0f);
     }
-    fn_7100de9540(g_unk_7101d47310, &g_unk_71726ca0e8, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_71726ca0e8, reinterpret_cast<UnkWeakTarget*>(self));
 }

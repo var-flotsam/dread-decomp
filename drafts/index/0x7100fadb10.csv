@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fadb10,1576,drafts/game/UnkTU2612/UnkTU2612_FromList_lfadb10.cpp,control flow,18.8,310,anyu1222b,control flow (13 vs 14 jumps); 40 B short; pool/self registers differ; early stop. Caller fn_7100fb1c80.cpp de

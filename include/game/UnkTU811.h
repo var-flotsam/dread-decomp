@@ -92,3 +92,4 @@ bool fn_71005528fc(UnkStepper* self, const base::math::CVector2D* point);
 extern base::global::CStrId g_unk_71726e1fc0 __attribute__((visibility("hidden")));
 void fn_7100541690(char* self, bool value);
 void fn_7100541e34(char* self, bool value);
+void fn_7100565d38(UnkTutoHandle* handle, UnkTutoHandle** slot);

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710110ba30,284,drafts/game/UnkTU2702/UnkTU2702_Collect_l10ba30.cpp,operations,40.3,42,anyu1222b,end should be computed from a kept begin pointer (items) plus count*8; ours recomputes end from self+0x1618 pl

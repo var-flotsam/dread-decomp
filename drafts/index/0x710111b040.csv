@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710111b040,248,drafts/game/CSpawnGroupComponent/CSpawnGroupComponent_LoadDefs_l11b040.cpp,control flow,95.2,3,lean-e,call path: original checks the handle and reloads handle->target; ours keeps the compared target and adds a cb

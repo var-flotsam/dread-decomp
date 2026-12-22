@@ -1,0 +1,13 @@
+#pragma once
+
+// The Scorpius poisonous gas attack's tunable (g_unk_7172702030), as its unit's functions read it.
+// Names and layouts are placeholders.
+#include "types.h"
+
+struct UnkScorpiusTunable_ovb0127 {
+    u8 pad_0x0[0x30];
+    f32 radius;      // 0x30
+    f32 field_0x34;  // the shock wave's +0x130
+    f32 field_0x38;  // the shock wave's +0x134
+};
+extern UnkScorpiusTunable_ovb0127 g_unk_7172702030;

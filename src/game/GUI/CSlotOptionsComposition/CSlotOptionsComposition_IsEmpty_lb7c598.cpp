@@ -33,7 +33,7 @@ struct UnkMainMenu_lb7c598 {
 struct UnkSlotOptions_A5_b69;
 
 bool fn_7100b7c598(UnkSlotOptions_A5_b69* self, u32 slot) {
-    auto* menu = static_cast<UnkMainMenu_lb7c598*>(fn_7100deab70(g_unk_7101d47310, base::global::CRntString("MAINMENU")));
+    auto* menu = reinterpret_cast<UnkMainMenu_lb7c598*>(fn_7100deab70(g_unk_7101d47310, base::global::CRntString("MAINMENU")));
     if (!menu)
         return true;
     UnkSlotEntryCopy_lb7c598 entry(menu->Entry(static_cast<s8>(slot)));

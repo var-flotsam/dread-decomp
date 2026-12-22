@@ -14,7 +14,7 @@
 #include "game/UnkTU56.h"
 #include "types.h"
 
-extern u64 g_unk_717273ffc0 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_717273ffc0 __attribute__((visibility("hidden")));
 void fn_71009cd5c4(char*);
 struct UnkRefl_fn_71009d023c;
 extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d023c>(
@@ -23,7 +23,7 @@ extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn
 void fn_71009d0184(char* self) {
     fn_71009cd5c4(self);
     *reinterpret_cast<u32*>(self + 0x1b4) = 0;
-    fn_7100de9540(g_unk_7101d47310, &g_unk_717273ffc0, reinterpret_cast<UnkWeakTarget*>(self));
+    fn_7100de9540(g_unk_7101d47310, g_unk_717273ffc0, reinterpret_cast<UnkWeakTarget*>(self));
     char* m = self + 0x168;
     base::global::StringPoolEntry* d =
         *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);

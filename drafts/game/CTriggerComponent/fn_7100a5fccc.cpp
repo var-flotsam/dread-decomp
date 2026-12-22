@@ -1,11 +1,9 @@
 // CTriggerComponent's unit: for the player, walks its list of entries (+0x328) and passes two summary flags
 // of their state objects to the game manager's sub-object. Names and layouts are placeholders.
+#include "game/CPlayerInfo.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
-
-char* fn_7100f0e208(char* p0, u32 p1);
-char* fn_7100f0e21c(char* p0, u32 p1);
 
 struct UnkEntryState_la5fccc {
     u8 pad_0x0[0x238];

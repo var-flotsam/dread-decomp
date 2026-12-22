@@ -2458,7 +2458,7 @@ address,size,name,name_source,subsystem,status
 0x7100a5f884,220,CTriggerComponent_SendOnAllExitEvent,inferred,game/components?,O
 0x7100a5f960,876,fn_7100a5f960,unknown,game/components?,U
 0x7100a5fccc,256,fn_7100a5fccc,unknown,game/components?,U
-0x7100a5fdcc,824,fn_7100a5fdcc,unknown,game/components?,U
+0x7100a5fdcc,824,fn_7100a5fdcc,unknown,game/components?,O
 0x7100a60104,200,CTriggerComponent_IsEntityInside,inferred,game/components?,O
 0x7100a601cc,536,CTriggerComponent_ReplaceEntityInside,inferred,game/components?,O
 0x7100a603e4,748,fn_7100a603e4,unknown,game/components?,O
@@ -5887,7 +5887,7 @@ address,size,name,name_source,subsystem,status
 0x7100afa114,376,fn_7100afa114,unknown,gui?,O
 0x7100afa28c,564,fn_7100afa28c,unknown,gui?,U
 0x7100afa4c0,556,fn_7100afa4c0,unknown,gui?,O
-0x7100afa6ec,1220,fn_7100afa6ec,unknown,gui?,U
+0x7100afa6ec,1220,fn_7100afa6ec,unknown,gui?,O
 0x7100afabb0,108,fn_7100afabb0,unknown,gui?,O
 0x7100afac1c,28,GUI::CContinueGameButton::refl_GetDynamicClass,reflection,gui,O
 0x7100afac38,36,fn_7100afac38,unknown,gui?,O
@@ -5904,8 +5904,8 @@ address,size,name,name_source,subsystem,status
 0x7100afaebc,4,GUI::CCopySlotButton::refl_AddFields,reflection,gui,O
 0x7100afaec0,352,GUI::CCopySlotButton::refl_InitClass,reflection,gui,O
 0x7100afb020,4,fn_7100afb020,unknown,gui?,O
-0x7100afb024,660,fn_7100afb024,unknown,gui?,U
-0x7100afb2b8,344,fn_7100afb2b8,unknown,gui?,U
+0x7100afb024,660,fn_7100afb024,unknown,gui?,O
+0x7100afb2b8,344,fn_7100afb2b8,unknown,gui?,O
 0x7100afb410,488,fn_7100afb410,unknown,gui?,O
 0x7100afb5f8,200,fn_7100afb5f8,unknown,gui?,O
 0x7100afb6c0,28,GUI::CCopySlotButton::refl_GetDynamicClass,reflection,gui,O

@@ -47,7 +47,7 @@ UnkReflValue fn_71011fde48(void*, char* obj, UnkReflValue* const* args) {
     return base::reflection::refl_EmptyValue();
 }
 
-s32 fn_71011f8750(const void* arg);
+s32 fn_71011f8750(const base::global::CStrId& id);
 void fn_71001c39c8(void* self, s32 frame);
 
 static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
@@ -61,7 +61,7 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
 UnkReflValue fn_71011fe48c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     auto* target = *reinterpret_cast<UnkSpriteGrid_b40a3**>(obj + 8);
-    s32 frame = fn_71011f8750(ArgPtr_b40a3(a));
+    s32 frame = fn_71011f8750(*static_cast<const base::global::CStrId*>(ArgPtr_b40a3(a)));
     if (frame != 0x7fffffff) {
         char* model = target->model;
         target->frame = frame;
