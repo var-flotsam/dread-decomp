@@ -36,8 +36,10 @@ void fn_7100737450(UnkSwarmPaths_l737450* self, const CRntString* first, const C
         SetPath(&self->field_0x0, first);
     else
         fn_7100027118(&self->field_0x0, &self->field_0x18);
-    if (IsEmpty(third))
-        fn_7100027118(&self->field_0x30, &self->field_0x18);
-    else
+    if (IsEmpty(third)) {
+        base::core::CAssetLink* fallback = &self->field_0x18;
+        fn_7100027118(&self->field_0x30, fallback);
+    } else {
         SetPath(&self->field_0x30, third);
+    }
 }

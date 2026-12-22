@@ -34,9 +34,8 @@ static_assert(__builtin_offsetof(UnkFilterActor_l477e48, ai) == 0x240, "");
 
 struct UnkLineOfFireFilter_l477e48;
 
-u32 fn_7100477e48(UnkLineOfFireFilter_l477e48* self, UnkFilterActor_l477e48* owner,
+bool fn_7100477e48(UnkLineOfFireFilter_l477e48* self, UnkFilterActor_l477e48* owner,
                    UnkFilterActor_l477e48* candidate) {
-    bool passes = true;
     if (owner) {
         UnkSoldierAI_l477e48* ai = owner->ai;
         if (ai && fn_710009d50c(ai->vf_0x0(), fn_710046ea2c())) {
@@ -44,8 +43,8 @@ u32 fn_7100477e48(UnkLineOfFireFilter_l477e48* self, UnkFilterActor_l477e48* own
             if (owner->movement)
                 pos.y = fn_7100977bec(owner->movement) + pos.y;
             if (fn_7100464be8(reinterpret_cast<UnkLineOfFire_l477e48*>(ai->line_of_fire), &pos, nullptr, 0))
-                passes = false;
+                return false;
         }
     }
-    return passes;
+    return true;
 }

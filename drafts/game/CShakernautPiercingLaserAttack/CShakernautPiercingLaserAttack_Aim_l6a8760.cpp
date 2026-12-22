@@ -83,13 +83,15 @@ struct UnkLaserSegment {
     CVector2D end;
     CVector2D delta;
 
-    UnkLaserSegment(f32 sx, f32 sy, f32 ex, f32 ey) {
-        start.x = sx;
-        start.y = sy;
-        end.x = ex;
-        end.y = ey;
-        delta.x = ex - sx;
-        delta.y = ey - sy;
+    UnkLaserSegment(const CVector3D& from, const CVector3D& dir, f32 length) {
+        f32 x = from.x;
+        f32 y = from.y;
+        end.x = dir.x * length + x;
+        end.y = dir.y * length + y;
+        start.x = from.x;
+        start.y = from.y;
+        delta.x = end.x - x;
+        delta.y = end.y - y;
     }
 };
 
@@ -144,9 +146,7 @@ void fn_71006a8760(UnkLaserAttack* self) {
         self->direction = XAxis(node);
     }
 
-    f32 x = self->origin.x;
-    f32 y = self->origin.y;
-    UnkLaserSegment segment(x, y, self->direction.x * 4000.0f + x, self->direction.y * 4000.0f + y);
+    UnkLaserSegment segment(self->origin, self->direction, 4000.0f);
     UnkLaserQuery query(self->origin);
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
         self->hit.x = query.hit.point.x;

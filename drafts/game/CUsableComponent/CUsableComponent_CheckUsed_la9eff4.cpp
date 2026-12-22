@@ -1,7 +1,7 @@
 // CUsableComponent's unit (tools/tu_map.py): unless the usable is already marked used (+0xf8), reads
 // the flag stored under the unit's property g_unk_7172753198 in the blackboard section its vf_0x2d8
 // names; when found, copies it to +0xf8 and +0x538, and while it is clear sends the owner's (+0x30)
-// sub-object at +0x220 the hash at +0x30 of the record +0x150 of +0x500 (UnkSpitSend). Names and
+// sub-object at +0x220 the hash at +0x30 of the record +0x150 of +0x500. Names and
 // layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
@@ -66,35 +66,38 @@ struct UnkUsable_la9eff4 {
     // The blackboard section the usable's flags are stored in.
     CStrId SectionId() { return reinterpret_cast<CStrId (*)(UnkUsable_la9eff4*)>(vtable[0x2d8 / 8])(this); }
 };
-// Reads the bool stored under `name` in the blackboard section `section` names into `out`; false when
-// there is no such section or value.
-static inline bool GetSectionBool(CBlackboard* blackboard, const CStrId& section, const CStrId* name, bool* out) {
-    if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
-        return fn_710006d11c(s, name, out);
-    return false;
-}
-
-// Reads the flag stored under `property` in the usable's section `section_id` into `out`; false when
-// it has none.
-static inline bool ReadFlag(UnkUsable_la9eff4* self, CBlackboard* blackboard, const CStrId& section_id, u8* property,
-                            bool* out) {
-    u64 index = self->IndexOf(property);
-    UnkUsableValue_la9eff4* values = self->values;
-    return GetSectionBool(blackboard, section_id, &values[index].name, out);
-}
 
 static_assert(__builtin_offsetof(UnkUsable_la9eff4, values) == 0x4d0, "UnkUsable_la9eff4 layout");
 static_assert(__builtin_offsetof(UnkUsable_la9eff4, field_0x500) == 0x500, "UnkUsable_la9eff4 layout");
 static_assert(__builtin_offsetof(UnkUsable_la9eff4, field_0x538) == 0x538, "UnkUsable_la9eff4 layout");
 
+// Reads the flag stored under `property` in the section `section_id` names into `out`; false when
+// there is none.
+static inline bool ReadFlag(UnkUsable_la9eff4* self, CBlackboard* blackboard, const CStrId& section_id, u8* property,
+                            bool* out) {
+    u64 index = self->IndexOf(property);
+    UnkUsableValue_la9eff4* values = self->values;
+    if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
+        return fn_710006d11c(s, &values[index].name, out);
+    return false;
+}
+
 void fn_7100a9eff4(UnkUsable_la9eff4* self, CBlackboard* blackboard) {
     if (self->field_0xf8)
         return;
     bool flag = false;
+    base::reflection::UnkReflTypeIdArg mode;
+    base::reflection::UnkReflTypeIdArg mask;
     if (ReadFlag(self, blackboard, self->SectionId(), g_unk_7172753198, &flag)) {
         self->field_0xf8 = flag;
         self->field_0x538 = flag;
     }
-    if (!flag)
-        UnkSpitSend(self->owner->field_0x220, self->field_0x500->record->hash, 0xf4061ff25a2163d6);
+    if (!flag) {
+        void* target = self->owner->field_0x220;
+        u64 hash = self->field_0x500->record->hash;
+        mode.id = 0;
+        mask.id = base::global::timeline::AllLayers().bits;
+        CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                                              &g_anim_time_ref_start, &mask);
+    }
 }

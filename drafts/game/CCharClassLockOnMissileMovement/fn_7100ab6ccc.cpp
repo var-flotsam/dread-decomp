@@ -1,54 +1,30 @@
-// CCharClassLockOnMissileMovement's unit: the movement's update. It releases the lock-on item once the
-// target is marked, runs its state machine (at +0x760) and works out the velocity since the last update.
-// Names and layouts are placeholders.
+// CCharClassLockOnMissileMovement's unit: the movement's update. It releases the lock-on item, runs the
+// state machine at +0x760 and works out the velocity since the last update. Names and layouts are placeholders.
 #include <math.h>
 
 #include "game/UnkRenderManager.h"
-#include "game/UnkStateMachineFind.h"
+#include "game/UnkSmMachine_b61.h"
+#include "game/UnkSmState_b61.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
-struct UnkSmState_B63a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;
-};
-
-typedef UnkSmState_B63a4* __attribute__((aligned(4))) UnkSmStatePtr_B63a4;
-
-struct UnkSmMachine_B63a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_B63a4* previous, UnkSmState_B63a4* next);
-    virtual void vf_0x28(UnkSmState_B63a4* current, UnkSmState_B63a4* next);
-
-    u64 field_0x8;
-    UnkSmState_B63a4* current;
-    UnkSmState_B63a4* previous;
-    u32 count;
-    UnkSmStatePtr_B63a4 states[16];
-    u32 pending;
-    bool busy;
-};
-
-static inline bool FindState_lab6ccc(UnkSmMachine_B63a4* self, u32 id, UnkSmState_B63a4*& out) {
-    out = FindStateById(self->states, self->count, id);
+static inline bool FindState_b61(UnkSmMachine_b61* self, u32 id, UnkSmState_b61*& out) {
+    u8* storage = self->states.storage;
+    // Keeps the states' address from being derived from the machine's.
+    asm("" : "+r"(storage));
+    UnkSmState_b61** slot;
+    out = base::FindStateSlot(storage, self->states.count, id, slot) ? *slot : nullptr;
     return out != nullptr;
 }
 
-// Switches to state `id` and clears the pending id.
+// Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchState_lab6ccc(UnkSmMachine_B63a4* self, u32 id, UnkSmState_B63a4* current) {
+static inline void SwitchState_b61(UnkSmMachine_b61* self, u32 id, UnkSmState_b61* current) {
     if (!current || current->id != id) {
-        UnkSmState_B63a4* found;
-        UnkSmState_B63a4* next;
+        UnkSmState_b61* found;
+        UnkSmState_b61* next;
         u32 enter;
-        if (FindState_lab6ccc(self, id, found)) {
+        if (FindState_b61(self, id, found)) {
             next = found;
             enter = true;
         } else {
@@ -64,7 +40,7 @@ static inline void SwitchState_lab6ccc(UnkSmMachine_B63a4* self, u32 id, UnkSmSt
         self->previous = self->current;
         self->current = found;
         if (enter) {
-            typedef void (*EnteredFn)(UnkSmState_B63a4*, s32);
+            typedef void (*EnteredFn)(UnkSmState_b61*, s32);
             s32 previous_id = self->previous ? self->previous->id : None;
             EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
             entered(next, previous_id);
@@ -76,24 +52,24 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void Apply_lab6ccc(UnkSmMachine_B63a4* self) {
+static inline void Apply_b61(UnkSmMachine_b61* self) {
     u32 id = self->pending;
     if (id > Last)
         return;
-    SwitchState_lab6ccc<None>(self, id, self->current);
+    SwitchState_b61<None>(self, id, self->current);
 }
 
 template <u32 Last, u32 None>
-static inline void Update_lab6ccc(UnkSmMachine_B63a4* self, f32 dt) {
+static inline void Update_b61(UnkSmMachine_b61* self, f32 dt) {
     self->busy = true;
     if (self->pending != None)
-        Apply_lab6ccc<Last, None>(self);
+        Apply_b61<Last, None>(self);
     u32 i = 0;
-    while (UnkSmState_B63a4* current = self->current) {
+    while (UnkSmState_b61* current = self->current) {
         current->vf_0x20(dt);
         if (self->pending == None)
             break;
-        Apply_lab6ccc<Last, None>(self);
+        Apply_b61<Last, None>(self);
         if (i++ > 8)
             break;
     }
@@ -136,9 +112,11 @@ struct UnkLockOnOwner_lab6ccc {
     UnkMtx34_lab6ccc transform;  // 0x38
 };
 
-// The movement's state, as far as its update reads it.
-struct UnkLockOnMovement_lab6ccc {
-    u8 pad_0x0[0x30];
+// The movement's first base, as far as the update reads it.
+struct UnkMovementBase_lab6ccc {
+    virtual void vf_0x0();
+
+    u8 pad_0x8[0x30 - 0x8];
     UnkLockOnOwner_lab6ccc* owner;  // 0x30
     u8 pad_0x38[0x9c - 0x38];
     UnkMtx34_lab6ccc last_transform;  // 0x9c
@@ -148,22 +126,19 @@ struct UnkLockOnMovement_lab6ccc {
     u8 pad_0x11c[0x608 - 0x11c];
     bool field_0x608;
     u8 pad_0x609[0x760 - 0x609];
-    UnkSmMachine_B63a4 machine;  // 0x760
+};
+
+// The lock-on missile's movement: its state machine is its second base, at 0x760.
+struct UnkLockOnMovement_lab6ccc : UnkMovementBase_lab6ccc, UnkSmMachine_b61 {
     u8 pad_0x810[0x858 - 0x810];
     UnkLockOnItem_b61* field_0x858;
-};
-static_assert(__builtin_offsetof(UnkLockOnMovement_lab6ccc, machine) == 0x760, "layout");
-
-// The lock-on missile's own movement, which extends it.
-struct UnkLockOnMissile_lab6ccc : UnkLockOnMovement_lab6ccc {
     u8 pad_0x860[0x132f8 - 0x860];
     bool field_0x132f8;
 };
-static_assert(__builtin_offsetof(UnkLockOnMissile_lab6ccc, field_0x132f8) == 0x132f8, "layout");
 
 // Gives the lock-on item back (to the MultiLockon ability once the target is marked) and drops it.
-inline void ReleaseItem_lab6ccc(UnkLockOnMovement_lab6ccc* self) {
-    if (static_cast<UnkLockOnMissile_lab6ccc*>(self)->field_0x132f8)
+static inline void ReleaseItem_lab6ccc(UnkLockOnMovement_lab6ccc* self) {
+    if (self->field_0x132f8)
         fn_7100ab6bb8(reinterpret_cast<UnkLockOnMovement_ovb0121*>(self));
     if (UnkLockOnItem_b61* item = self->field_0x858) {
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(item->item), 0);
@@ -174,7 +149,7 @@ inline void ReleaseItem_lab6ccc(UnkLockOnMovement_lab6ccc* self) {
 void fn_7100ab6ccc(UnkLockOnMovement_lab6ccc* self, f32 dt) {
     if (self->field_0x858 && self->field_0x608)
         ReleaseItem_lab6ccc(self);
-    Update_lab6ccc<2, 0x7fffffff>(&self->machine, dt);
+    Update_b61<2, 0x7fffffff>(static_cast<UnkSmMachine_b61*>(self), dt);
     if (dt > 0.0f) {
         UnkVec3f_lab6ccc moved = self->owner->transform.Position() - self->last_transform.Position();
         self->velocity = moved * (1.0f / dt);

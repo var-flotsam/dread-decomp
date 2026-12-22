@@ -170,16 +170,23 @@ static inline bool IsOutOfView(UnkEmmyAI_l54bcb8* self) {
     f32 dx = ox - tx;
     f32 dy = oy - ty;
     f32 dz = oz - tz;
-    if (!(sqrtf(dz * dz + (dy * dy + dx * dx)) > farDistance))
+    f32 xx = dx * dx;
+    f32 dist = sqrtf(dz * dz + (dy * dy + xx));
+    if (dist <= farDistance)
         return false;
-    return !self->context->vf_0xd8()->checkAxes || (fabsf(dx) > 2700.0f && fabsf(dy) > 1500.0f);
+    if (self->context->vf_0xd8()->checkAxes) {
+        if (!(fabsf(dx) > 2700.0f))
+            return false;
+        return fabsf(dy) > 1500.0f;
+    }
+    return true;
 }
 
 bool fn_710054bcb8(UnkEmmyAI_l54bcb8* self) {
     bool outOfView = IsOutOfView(self);
+    UnkManagerView_l54bcb8* manager = reinterpret_cast<UnkManagerView_l54bcb8*>(g_unk_7101d47310);
     bool visible = !outOfView;
-    fn_71000303c0(reinterpret_cast<base::DeferredSet<base::DeferredCallback<bool>>*>(
-                      reinterpret_cast<UnkManagerView_l54bcb8*>(g_unk_7101d47310)->field_0x1da8),
+    fn_71000303c0(reinterpret_cast<base::DeferredSet<base::DeferredCallback<bool>>*>(manager->field_0x1da8),
                   &visible);
     return outOfView;
 }

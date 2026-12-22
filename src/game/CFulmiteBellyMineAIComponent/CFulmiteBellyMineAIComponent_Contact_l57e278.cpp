@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -15,9 +16,12 @@ UnkSegment2D fn_710012436c(const UnkPolygonCollection2D* self, u32 handle);
 
 struct UnkMineContact_l57e278;
 struct UnkMineAI_l57e278;
-void fn_710057e7c4(UnkMineAI_l57e278* self, UnkMineContact_l57e278* contact);
-void fn_710057e5cc(UnkMineAI_l57e278* self, UnkMineContact_l57e278* contact);
-void fn_71011065a8(UnkMineAI_l57e278* self, UnkMineContact_l57e278* contact);
+struct UnkBellyMineAI_l57e7c4;
+struct UnkBellyMineHit_l57e7c4;
+struct UnkBellyMineAI_l57e5cc;
+struct UnkBellyMineHit_l57e5cc;
+void fn_710057e7c4(UnkBellyMineAI_l57e7c4*, const UnkBellyMineHit_l57e7c4*);
+void fn_710057e5cc(UnkBellyMineAI_l57e5cc*, const UnkBellyMineHit_l57e5cc*);
 void fn_710057eb64(UnkMineAI_l57e278* self);
 
 struct UnkMineShape_l57e278 {
@@ -86,6 +90,11 @@ static inline bool IsEqual(f32 a, f32 b, f32 tolerance) {
     return a - tolerance <= b && a + tolerance >= b;
 }
 
+// The same test, the upper bound first.
+static inline bool IsNear(f32 a, f32 b, f32 tolerance) {
+    return a + tolerance >= b && a - tolerance <= b;
+}
+
 static inline bool IsAt(const UnkMineSpot_l57e278& spot, const CVector2D& p) {
     return IsEqual(spot.x, p.x, 5.0f) && IsEqual(spot.y, p.y, 5.0f) && spot.set;
 }
@@ -125,7 +134,7 @@ static inline bool TryClimb(UnkMineAI_l57e278* self, UnkMineContact_l57e278* con
         return false;
     UnkSegment2D edge =
         fn_710012436c(reinterpret_cast<const UnkPolygonCollection2D*>(shape->polygons), contact->edge);
-    if (!(fn_7100125e78(&edge).y > 0.0f || IsEqual(fn_7100125e78(&edge).y, 0.0f, eps)))
+    if (!(fn_7100125e78(&edge).y > 0.0f || IsNear(fn_7100125e78(&edge).y, 0.0f, eps)))
         return false;
     f32 up;
     {
@@ -133,7 +142,11 @@ static inline bool TryClimb(UnkMineAI_l57e278* self, UnkMineContact_l57e278* con
         CVector3D normal3 = {n.x, n.y, 0.0f};
         up = UpDot(normal3, fn_710002614c(&self->owner->transform));
     }
-    UnkVec2Result normal = fn_7100125e78(&edge);
+    f32 facing;
+    {
+        UnkVec2Result normal = fn_7100125e78(&edge);
+        facing = normal.x * state.direction.x + normal.y * state.direction.y;
+    }
     if (IsEqual(up, 1.0f, eps) || (up < 1.0f && up > 0.7f)) {
         if (state.floor.set) {
             CVector2D p;
@@ -148,10 +161,10 @@ static inline bool TryClimb(UnkMineAI_l57e278* self, UnkMineContact_l57e278* con
             state.lost = true;
             return false;
         }
-        fn_710057e5cc(self, contact);
+        fn_710057e5cc(reinterpret_cast<UnkBellyMineAI_l57e5cc*>(self),
+                      reinterpret_cast<const UnkBellyMineHit_l57e5cc*>(contact));
         return true;
     }
-    f32 facing = normal.x * state.direction.x + normal.y * state.direction.y;
     if (!IsEqual(facing, -1.0f, eps))
         return false;
     if (state.wall.set) {
@@ -161,16 +174,19 @@ static inline bool TryClimb(UnkMineAI_l57e278* self, UnkMineContact_l57e278* con
             return false;
     }
     state.retries = 0;
-    fn_710057e7c4(self, contact);
+    fn_710057e7c4(reinterpret_cast<UnkBellyMineAI_l57e7c4*>(self),
+                  reinterpret_cast<const UnkBellyMineHit_l57e7c4*>(contact));
     return true;
 }
 
 void fn_710057e278(UnkMineAI_l57e278* self, UnkMineContact_l57e278* contact) {
     bool climbed = TryClimb(self, contact);
-    fn_71011065a8(self, contact);
+    fn_71011065a8(reinterpret_cast<char*>(self), reinterpret_cast<char*>(contact));
     UnkMineState_l57e278& state = self->state;
-    if (state.floor.set || state.lost)
-        state.component->climbing = state.lost;
+    if (state.floor.set && !state.lost)
+        state.component->climbing = false;
+    else if (state.lost)
+        state.component->climbing = true;
     if (climbed)
         fn_710057eb64(self);
 }

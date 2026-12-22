@@ -48,6 +48,7 @@ static_assert(__builtin_offsetof(UnkShinespark_l32f35c, angle) == 0x434, "");
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7101648f68[];
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09c8;
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710032f35c(UnkSmShinespark_A1_b64* ability, const base::math::CVector3D& dir, f32 dt) {
     UnkShinespark_l32f35c* self = reinterpret_cast<UnkShinespark_l32f35c*>(ability);
     f32 target = 1.5707964f;
@@ -58,8 +59,8 @@ void fn_710032f35c(UnkSmShinespark_A1_b64* ability, const base::math::CVector3D&
             target = g_unk_7101648f68[(s32)index];
     }
 
-    f32 high = self->targetAngle + 0.001f;
     f32 low = self->targetAngle - 0.001f;
+    f32 high = self->targetAngle + 0.001f;
     if (!(high >= target && low <= target)) {
         self->targetAngle = target;
         self->startAngle = self->angle;
@@ -78,7 +79,8 @@ void fn_710032f35c(UnkSmShinespark_A1_b64* ability, const base::math::CVector3D&
         self->elapsed = elapsed;
         f32 t = elapsed / duration;
         f32 clamped = 0.0f + (!(t >= 1.0f) ? t : 1.0f);
-        f32 k = !(t <= 0.0f) ? clamped : 0.0f;
+        bool started = !(t <= 0.0f);
+        f32 k = started ? clamped : 0.0f;
         f32 delta = fmodf(current - self->startAngle, 6.2831855f);
         f32 shortest = fmodf(delta + delta, 6.2831855f) - delta;
         self->angle = self->startAngle + k * shortest;
