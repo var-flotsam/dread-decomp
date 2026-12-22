@@ -159,7 +159,7 @@ struct UnkMediaHandle_l21cc9c {
 
 struct UnkMedia324;
 
-void fn_710021f2a8(UnkMediaObject* obj, const char* name);
+u32 fn_710021f2a8(UnkMediaObject* obj, const char* name);
 void fn_710021cd80(UnkCd80Player_b0246* self, UnkCd80Ref_b0246* ref);
 u32 fn_710021f858(UnkMedia324* self);
 
