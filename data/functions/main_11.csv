@@ -1979,7 +1979,7 @@ address,size,name,name_source,subsystem,status
 0x7101183670,380,fn_7101183670,unknown,game?,O
 0x71011837ec,696,fn_71011837ec,unknown,game?,O
 0x7101183ab0,660,fn_7101183ab0,unknown,game?,U
-0x7101183d44,576,fn_7101183d44,unknown,game?,U
+0x7101183d44,576,fn_7101183d44,unknown,game?,m
 0x7101183f84,164,CCreditsMode_Construct,inferred,game?,O
 0x7101184028,396,fn_7101184028,unknown,game?,O
 0x71011841b4,540,fn_71011841b4,unknown,game?,O

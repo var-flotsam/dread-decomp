@@ -136,6 +136,7 @@ static_assert(__builtin_offsetof(UnkMainMenu_lb34488, field_0x3e0) == 0x3e0, "la
 static_assert(__builtin_offsetof(UnkMainMenu_lb34488, field_0x548) == 0x548, "layout");
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// CLEANUP(steering): offset-form: a listener's vtable stored past its two-word header (UnkMainMenuListener_lb34488)
 void fn_7100b34488(UnkMainMenu_lb34488* self) {
     new (self) UnkMainMenu_lb34488;
 }

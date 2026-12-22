@@ -127,6 +127,7 @@ struct UnkGotoParams_l51327c {
     }
 };
 
+// CLEANUP(steering): fixed-store: the order of the request's vtable and member stores (UnkGotoParams_l51327c)
 bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self) {
     UnkEmmyAI_l51327c* component = reinterpret_cast<UnkGotoAction_l51327c*>(self)->owner->ai;
     UnkEmmyAI_l51327c* ai =

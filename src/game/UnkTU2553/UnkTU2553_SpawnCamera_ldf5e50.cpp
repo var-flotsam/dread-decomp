@@ -85,6 +85,7 @@ static inline void* FindByName(UnkGameManager* manager, const CStrId& name, u32 
     return fn_7100deba8c(manager, &id, &kind);
 }
 
+// CLEANUP(steering): offset-form: the mode string read at +8 of the mode object (IsEditor)
 void fn_7100df5e50(UnkGameManager* manager, const char* name) {
     UnkManager_df5e50* self = reinterpret_cast<UnkManager_df5e50*>(manager);
     void* existing;

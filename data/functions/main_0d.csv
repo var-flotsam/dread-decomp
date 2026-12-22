@@ -5580,7 +5580,7 @@ address,size,name,name_source,subsystem,status
 0x7100decdfc,2868,fn_7100decdfc,unknown,unknown,U
 0x7100ded930,12,fn_7100ded930,unknown,unknown,O
 0x7100ded93c,1732,fn_7100ded93c,unknown,unknown,U
-0x7100dee000,624,fn_7100dee000,unknown,unknown,U
+0x7100dee000,624,fn_7100dee000,unknown,unknown,O
 0x7100dee270,268,fn_7100dee270,unknown,unknown,O
 0x7100dee37c,240,fn_7100dee37c,unknown,unknown,O
 0x7100dee46c,2608,fn_7100dee46c,unknown,unknown,O
