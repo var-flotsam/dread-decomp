@@ -3,6 +3,7 @@
 // UnkTU1141: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1141,
 // 0x71007142e8-0x71007153d4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkFlags_71007142e8;
@@ -27,3 +28,4 @@ extern UnkMotionRule g_unk_717270ec2c;
 extern UnkMotionRule g_unk_717270ec40;
 extern UnkMotionRule g_unk_717270ec54;
 extern UnkMotionRule g_unk_717270ec68;
+base::math::Vector3 fn_7100714d78(const Transform* self, const base::math::Matrix44* m);

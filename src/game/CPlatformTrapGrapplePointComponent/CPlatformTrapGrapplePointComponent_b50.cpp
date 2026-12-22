@@ -4,6 +4,7 @@
 // a pull counts when it comes from the grapple point the definition (+0x90) names (+0x78) and is
 // at least 0.9 strong (+0x20 of the message, by size). Names and layouts are placeholders.
 #include "game/CPullableGrapplePointComponent.h"
+#include "game/CPlatformTrapGrapplePointComponent.h"
 #include "types.h"
 
 struct UnkTrapPullSource_b50 {
@@ -35,7 +36,6 @@ struct UnkTrapPull_b50 {
 };
 
 // The base test (both pull components share it).
-void* fn_710082bd74(void* owner);
 bool fn_7100aca464(void* state);
 
 bool CPlatformTrapGrapplePointComponent_CheckPullFromGrappleCollider(UnkTrapPull_b50* self, void* arg, UnkTrapPullMessage_b50* msg) {

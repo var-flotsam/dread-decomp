@@ -3,7 +3,6 @@
 // a turn track plays, hands the owner's +0x298 a kind-5 parameter block), copies two values from the
 // description (+0x28), and hooks the callback fn_710060dd9c (link at +0x30, handle at +0x48) up to the
 // character class. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
@@ -13,6 +12,7 @@
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
+#include "game/UnkActionSend.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -29,7 +29,8 @@ struct UnkThornsParams_l60b9b8 {
     f32 delay;        // 0x18
     bool has_delay;   // 0x1c
     u8 pad_0x1d[3];
-    u8 field_0x20[16];
+    u64 field_0x20;
+    u64 field_0x28;
     u8 field_0x30;
     u8 pad_0x31[3];
     u32 kind;         // 0x34
@@ -60,7 +61,7 @@ struct UnkNailongThornsAttack_l60b9b8 {
     u8 pad_0x10[0x28 - 0x10];
     UnkThornsDesc_l60b9b8* desc;  // 0x28
     UnkThornsLink_l60b9b8 link;   // 0x30
-    WeakHandle* handle;        // 0x48
+    UnkWeakRef handle;            // 0x48
     u32 field_0x50;
     u32 pad_0x54;
     void* field_0x58;
@@ -76,41 +77,46 @@ struct UnkNailongThornsAttack_l60b9b8 {
 };
 static_assert(__builtin_offsetof(UnkNailongThornsAttack_l60b9b8, field_0x90) == 0x90, "layout");
 
+// Takes `link` off the class the attack's handle still refers to, and drops the handle.
+static inline void Unhook(UnkNailongThornsAttack_l60b9b8* self, UnkThornsLink_l60b9b8* link) {
+    WeakHandle* handle = self->handle.handle;
+    if (!handle)
+        return;
+    if (UnkWeakTarget* target = handle->target)
+        fn_710117b3f0(target, link);
+    if (WeakHandle* p = self->handle.handle) {
+        if (--p->ref_count == 0)
+            p->vf_0x10();
+        self->handle.handle = nullptr;
+    }
+}
+
 void fn_710060b9b8(UnkNailongThornsAttack_l60b9b8* self) {
-    base::reflection::UnkReflTypeIdArg turn_mode;
-    base::reflection::UnkReflTypeIdArg turn_mask;
-    UnkThornsParams_l60b9b8 params;
-    base::reflection::UnkReflTypeIdArg mode;
-    base::reflection::UnkReflTypeIdArg mask;
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x50 = 0;
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     self->ai = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710061f464()) ? ai : nullptr;
     void* cls = self->owner->field_0x220;
     if (fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d2b3a8())) {
-        turn_mode.id = 10;
-        turn_mask.id = base::global::timeline::AllLayers().bits;
-        CAnimationComponent_SendActionToTrack(cls, 0xb3feb6d516806342, 0xf4061ff25a2163d6, &turn_mode, &g_action_blend_time_default,
-                      &g_anim_time_ref_start, &turn_mask);
+        UnkSendAction(cls, 0xb3feb6d516806342, 0xf4061ff25a2163d6, 10, base::global::timeline::AllLayers().bits);
         void* target = self->owner->field_0x298;
-        params.field_0x8 = 0;
-        __builtin_memset(params.field_0x20, 0, 16);
+        UnkThornsParams_l60b9b8 params;
         params.field_0x30 = 0;
+        params.field_0x20 = 0;
+        params.field_0x28 = 0;
         params.vtable = g_unk_7101a25b10 + 2;
+        params.field_0x8 = 0;
         params.field_0x39 = 0;
         params.field_0x3b = 0;
         params.field_0x3d = 0;
-        params.kind = 5;
         params.delay = 0.0f;
-        params.speed = 1.0f;
+        params.kind = 5;
         params.has_delay = true;
+        params.speed = 1.0f;
         params.has_speed = true;
         fn_71006f4b0c(target, &params, 1);
     } else {
-        mode.id = 2;
-        mask.id = base::global::timeline::AllLayers().bits;
-        CAnimationComponent_SendActionToTrack(cls, 0xcb24643fce5b5852, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
-                      &mask);
+        UnkSendAction(cls, 0xcb24643fce5b5852, 0xf4061ff25a2163d6, 2, base::global::timeline::AllLayers().bits);
     }
     UnkThornsDesc_l60b9b8* desc = self->desc;
     self->field_0x70 = desc->field_0xec;
@@ -127,18 +133,10 @@ void fn_710060b9b8(UnkNailongThornsAttack_l60b9b8* self) {
         link->context = self;
         link->callback = fn_710060dd9c;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(owner->field_0x220);
-        if (WeakHandle* handle = self->handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, link);
-            if (WeakHandle* p = self->handle) {
-                if (--p->ref_count == 0)
-                    p->vf_0x10();
-                self->handle = nullptr;
-            }
-        }
+        Unhook(self, link);
         if (track) {
-            fn_7100316018(track, reinterpret_cast<UnkWeakRef*>(&self->handle));
-            fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
+            fn_7100316018(track, &self->handle);
+            fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
         }
     }
 }

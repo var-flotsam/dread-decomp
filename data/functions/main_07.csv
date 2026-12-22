@@ -2463,7 +2463,7 @@ address,size,name,name_source,subsystem,status
 0x710077dce0,244,fn_710077dce0,unknown,game/components?,O
 0x710077ddd4,252,fn_710077ddd4,unknown,game/components?,O
 0x710077ded0,520,fn_710077ded0,unknown,game/components?,U
-0x710077e0d8,644,fn_710077e0d8,unknown,game/components?,U
+0x710077e0d8,644,fn_710077e0d8,unknown,game/components?,O
 0x710077e35c,28,CProtoCentralUnitComponent::refl_GetDynamicClass,reflection,game/components,O
 0x710077e378,132,fn_710077e378,unknown,game/components?,O
 0x710077e3fc,8,CProtoCentralUnitComponent::refl_Equals,reflection,game/components,O

@@ -944,7 +944,7 @@ address,size,name,name_source,subsystem,status
 0x710082bd74,220,fn_710082bd74,unknown,game/components?,O
 0x710082be50,116,fn_710082be50,unknown,game/components?,O
 0x710082bec4,268,fn_710082bec4,unknown,game/components?,O
-0x710082bfd0,700,fn_710082bfd0,unknown,game/components?,U
+0x710082bfd0,700,fn_710082bfd0,unknown,game/components?,O
 0x710082c28c,552,fn_710082c28c,unknown,game/components?,U
 0x710082c4b4,28,CPlatformTrapGrapplePointComponent::refl_GetDynamicClass,reflection,game/components,O
 0x710082c4d0,132,fn_710082c4d0,unknown,game/components?,O
@@ -1919,7 +1919,7 @@ address,size,name,name_source,subsystem,status
 0x7100859c30,220,fn_7100859c30,unknown,game/player?,U
 0x7100859d0c,284,fn_7100859d0c,unknown,game/player?,O
 0x7100859e28,4,fn_7100859e28,unknown,game/player?,O
-0x7100859e2c,956,fn_7100859e2c,unknown,game/player?,U
+0x7100859e2c,956,fn_7100859e2c,unknown,game/player?,O
 0x710085a1e8,268,fn_710085a1e8,unknown,game/player?,O
 0x710085a2f4,408,fn_710085a2f4,unknown,game/player?,O
 0x710085a48c,12,fn_710085a48c,unknown,game/player?,O
@@ -4359,7 +4359,7 @@ address,size,name,name_source,subsystem,status
 0x71008d1b4c,260,fn_71008d1b4c,unknown,game/components?,O
 0x71008d1c50,448,fn_71008d1c50,unknown,game/components?,O
 0x71008d1e10,12,fn_71008d1e10,unknown,game/components?,O
-0x71008d1e1c,2132,fn_71008d1e1c,unknown,game/components?,U
+0x71008d1e1c,2132,fn_71008d1e1c,unknown,game/components?,O
 0x71008d2670,20,fn_71008d2670,unknown,game/components?,O
 0x71008d2684,12,fn_71008d2684,unknown,game/components?,O
 0x71008d2690,348,fn_71008d2690,unknown,game/components?,O
@@ -4665,7 +4665,7 @@ address,size,name,name_source,subsystem,status
 0x71008e36d0,312,CPowerBombBlockLifeComponent_SwitchModelToBreakParts,inferred,game/components?,O
 0x71008e3808,432,CPowerBombBlockLifeComponent_HideBreakPartsAndColliders,inferred,game/components?,O
 0x71008e39b8,112,fn_71008e39b8,unknown,game/components?,O
-0x71008e3a28,960,fn_71008e3a28,unknown,game/components?,U
+0x71008e3a28,960,fn_71008e3a28,unknown,game/components?,O
 0x71008e3de8,20,fn_71008e3de8,unknown,game/components?,O
 0x71008e3dfc,28,CPowerBombBlockLifeComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71008e3e18,132,fn_71008e3e18,unknown,game/components?,O
