@@ -56,7 +56,7 @@ void fn_7100b52c54(UnkTitleScreenA* self) {
             color.x = 0.0f;
             color.y = 0.0f;
             color.z = 0.0f;
-            fn_7101053c14(fx, &color, 0.5f, 0.3f, 1.0f);
+            fn_7101053c14(fx, 0.5f, 0.3f, &color, 1.0f);
         }
         reinterpret_cast<UnkMusicState_lb52c54*>(Music())->volume = 1.0f;
     }

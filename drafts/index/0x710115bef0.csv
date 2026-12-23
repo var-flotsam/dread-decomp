@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710115bef0,960,drafts/game/CEnemyLifeComponent/CEnemyLifeComponent_SendHitAnimation_l15bef0.cpp,registers or order,98.8,3,anyu1222c,3 cmp instructions with swapped operands (the three empty-id tests)

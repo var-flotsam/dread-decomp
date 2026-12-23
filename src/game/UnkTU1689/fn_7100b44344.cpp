@@ -39,7 +39,7 @@ static inline s32 FindSelected(const UnkMapMenuTeleport_lb44344* self) {
 // The label's text setter is given the label's string id.
 static inline void SetLabel(UnkGuiDisplayObject* object, const char* text) {
     CStrId label(text, true);
-    fn_71011ecfbc(object, reinterpret_cast<const char32_t*>(&label));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(object), reinterpret_cast<const char32_t*>(&label));
 }
 
 void UpdateMapMenuTeleportButtonLabels(UnkMapMenuTeleport_lb44344* self) {

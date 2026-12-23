@@ -97,5 +97,5 @@ void fn_7100b33578(UnkLegendEntryItemRenderer_lb33578* self, UnkLegendEntryData_
     CRntString text(data->At(index)->text);
     UnkLegendImageId_lb33578 image(CRntString(data->At(index)->image));
     fn_71011ec424(reinterpret_cast<UnkGuiDisplayObject*>(self->label), text);
-    fn_71011f8bdc(self->sprite, image.Id());
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->sprite), image.Id());
 }
