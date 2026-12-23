@@ -107,10 +107,10 @@ static inline s32 Sign(f32 v) {
 }
 
 static inline f32 Saturate(f32 v) {
-    f32 result = 0.0f;
-    if (!(v <= 0.0f))
-        result = !(v >= 1.0f) ? v : 1.0f;
-    return result;
+    f32 r = v >= 1.0f ? 1.0f : v;
+    if (v <= 0.0f)
+        return 0.0f;
+    return r;
 }
 
 static inline f32 Evaluate(UnkPushConfig_l944ca0* config, f32 t) {
@@ -119,21 +119,44 @@ static inline f32 Evaluate(UnkPushConfig_l944ca0* config, f32 t) {
     return fn_7100076020(t, text ? text : g_empty_text);
 }
 
-static inline bool IsNear(const CVector2D& a, const CVector2D& b) {
+static inline bool IsNear(f32 a, f32 b) {
     const f32 eps = 0.001f;
-    return a.x + eps >= b.x && a.x - eps <= b.x && a.y + eps >= b.y && a.y - eps <= b.y;
+    return a - eps <= b && a + eps >= b;
+}
+
+inline bool IsNear(const CVector2D& a, const CVector2D& b) {
+    return IsNear(a.x, b.x) && IsNear(a.y, b.y);
+}
+
+static inline CVector3D Translation(const base::math::Matrix44& m) {
+    return CVector3D{m.m[3], m.m[7], m.m[11]};
+}
+
+static inline void To2D(CVector2D* out, const CVector3D& v) {
+    fn_710007b430(out, &v);
+}
+
+static inline UnkSegment2D Moved(const UnkSegment2D& segment, const CVector2D& offset) {
+    UnkSegment2D result;
+    result.start.x = offset.x + segment.start.x;
+    result.start.y = offset.y + segment.start.y;
+    result.end.x = offset.x + segment.end.x;
+    result.end.y = offset.y + segment.end.y;
+    return result;
+}
+
+static inline CVector3D Scaled(const CVector3D& v, f32 s) {
+    return CVector3D{v.x * s, v.y * s, v.z * s};
 }
 
 void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) {
-    f32 eased = Saturate(Evaluate(self->config, self->time / self->config->duration));
+    f32 progress = Evaluate(self->config, self->time / self->config->duration);
     f32 min = self->config->min;
     f32 max = self->config->max;
+    f32 eased = Saturate(progress);
     s32 side = Sign(self->contact.side);
     f32 speed = min + eased * (max - min);
-
-    f32 x = dir->x * side;
-    f32 y = dir->y * side;
-    f32 z = dir->z * side;
+    CVector3D push = Scaled(*dir, side);
 
     if (UnkCollider_l944ca0* collider = self->contact.Collider()) {
         UnkCollisionComponent_l944ca0* component = collider->component;
@@ -145,32 +168,24 @@ void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) 
                     UnkContactShape_l944ca0* shape = self->contact.object->collider->shape;
                     if (shape && shape->Kind() == 0x10) {
                         CVector2D point;
-                        fn_710007b430(&point, &self->contact.point);
+                        To2D(&point, self->contact.point);
                         UnkSegment2D edge = fn_710012436c(
                             reinterpret_cast<const UnkPolygonCollection2D*>(shape->polygons), self->contact.edge);
                         CVector2D offset;
-                        base::math::Matrix44 m =
-                            fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->contact.Collider()));
-                        CVector3D translation = {m.m[3], m.m[7], m.m[11]};
-                        fn_710007b430(&offset, &translation);
-                        edge.start.x = offset.x + edge.start.x;
-                        edge.start.y = offset.y + edge.start.y;
-                        edge.end.x = offset.x + edge.end.x;
-                        edge.end.y = offset.y + edge.end.y;
+                        To2D(&offset,
+                             Translation(fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->contact.Collider()))));
+                        edge = Moved(edge, offset);
                         // Only on the top end of the edge.
-                        if (edge.start.y > edge.end.y) {
-                            if (IsNear(edge.start, point))
-                                x = fabsf(x) * Sign(fn_710002614c(&actor->transform).m[2]);
-                        } else if (IsNear(edge.end, point)) {
-                            x = fabsf(x) * Sign(fn_710002614c(&actor->transform).m[2]);
-                        }
+                        if (edge.start.y > edge.end.y ? IsNear(edge.start, point) : IsNear(edge.end, point))
+                            push.x = fabsf(push.x) * Sign(fn_710002614c(&actor->transform).m[2]);
                     }
                 }
             }
         }
     }
 
-    self->velocity.x += speed * (x * dt);
-    self->velocity.y += speed * (y * dt);
-    self->velocity.z += speed * (z * dt);
+    CVector3D step = Scaled(push, dt);
+    self->velocity.x += speed * step.x;
+    self->velocity.y += speed * step.y;
+    self->velocity.z += speed * step.z;
 }

@@ -43,6 +43,12 @@ struct UnkTargetAI_l38eae4 {
 struct UnkLastKnownCallback_l38eae4 {
     void* context;
     char* (*function)(char*);
+
+    template <class T>
+    void Bind(T* object, char* (*handler)(char*)) {
+        function = handler;
+        context = object;
+    }
 };
 
 struct UnkLastKnownPath_l38eae4 {
@@ -104,25 +110,30 @@ struct UnkGotoParams_l38eae4 {
 
     UnkGotoParams_l38eae4() : dir(0.0f, 0.0f, 0.0f), has_dir(false) {
         has_speed = false;
+        has_callback = false;
         callback.context = nullptr;
         callback.function = nullptr;
-        has_callback = false;
         vtable = g_unk_7101a25b38 + 2;
         has_field_0x38 = false;
-        value = base::reflection::refl_EmptyValue();
+        has_field_0x3d = false;
+        has_field_0x3f = false;
         field_0x48[0] = 0;
         field_0x48[1] = 0;
+        value = base::reflection::refl_EmptyValue();
         has_path = false;
         has_field_0x69 = false;
         field_0x58 = false;
         has_value = false;
         field_0x34 = 1;
-        has_field_0x3d = false;
-        has_field_0x3f = false;
     }
     ~UnkGotoParams_l38eae4() {
         vtable = g_unk_7101a25b38 + 2;
         fn_71000a1c60(&value);
+    }
+
+    void SetCallback(UnkLastKnownCallback_l38eae4& to, const UnkLastKnownCallback_l38eae4& from) {
+        to = from;
+        has_callback = true;
     }
 
     // Stores the object as the value: in place when the value already holds a compatible type.
@@ -169,7 +180,7 @@ void fn_710038eae4(UnkTimer* timer) {
     }
     {
         CVector2D goal;
-        const base::math::Vector3 target(self->ai->last_known.x, self->ai->last_known.y, self->ai->last_known.z);
+        const base::math::Vector3 target = reinterpret_cast<const base::math::Vector3&>(self->ai->last_known);
         fn_710007b430(&goal, reinterpret_cast<const CVector3D*>(&target));
         fn_7100286964(query, &goal, 0xffff, nullptr);
     }
@@ -200,11 +211,8 @@ void fn_710038eae4(UnkTimer* timer) {
 
         params.field_0x69 = true;
         params.has_field_0x69 = true;
-        arrived.context = self;
-        arrived.function = fn_710038efdc;
-        callback.context = self;
-        callback.function = fn_710038efdc;
-        params.has_callback = true;
+        arrived.Bind(self, fn_710038efdc);
+        params.SetCallback(callback, arrived);
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);
     }
     fn_7100286624(reinterpret_cast<UnkStruct_7100286624*>(&query_storage));

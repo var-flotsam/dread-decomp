@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
+#include "game/CBeamBoxComponent.h"
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTUSymbols.h"
@@ -25,7 +26,6 @@ struct UnkBeamBoxTU_l8ac5f0 {
 
 extern UnkBeamBoxTU_l8ac5f0 g_unk_717272eb48 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_717272e160;
-extern UnkProperty g_unk_717272e168;
 extern void* g_unk_7101a7d6e0[];  // the property's vtable
 void fn_71008a9ab0(UnkProperty* p);
 void fn_71008a47e0(void* p);

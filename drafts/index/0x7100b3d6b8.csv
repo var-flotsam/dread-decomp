@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b3d6b8,1320,drafts/game/UnkTU1689/UnkTU1689_PanZoom_lb3d6b8.cpp,calls,15.8,267,nodraft1220b,calls 33 vs 32; frame 0xa0 vs 0x90; one call short; early stop
+0x7100b3d6b8,1320,drafts/game/UnkTU1689/UnkTU1689_PanZoom_lb3d6b8.cpp,operations,52.7,155,cloud6,330 vs 332 instructions: the pan offset is stored as two words instead of a pair; x and y of the direction in

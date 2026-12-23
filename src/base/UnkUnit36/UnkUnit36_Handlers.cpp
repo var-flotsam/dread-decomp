@@ -11,7 +11,7 @@
 void fn_710002b7c0() {
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (nn::os::TryWaitEvent(UnkUnit36RequestEvent(request))) {
-        u32 result = fn_710002d320(fn_710002cc34());
+        u32 result = fn_710002d320(fn_710002cc34()).GetInnerValueForDebug();
         UnkUnit36Machine& machine = UnkUnit36GetMachine();
         request.field_0x38 = result;
         request.field_0x28 = machine.state;

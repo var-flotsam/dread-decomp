@@ -11,9 +11,7 @@
 using base::global::CStrId;
 using base::reflection::UnkTunable;
 
-extern void* g_unk_7101a75230[];  // the class's vtable
 extern void* g_unk_7101a75570[];  // the states' vtable
-extern void* g_unk_7101a75620[];  // the state machine's vtable
 
 struct UnkGrappleBeamLightning_ovb0047;
 void CGrappleBeamComponent_LoadLightningModel(UnkGrappleBeamLightning_ovb0047* self);

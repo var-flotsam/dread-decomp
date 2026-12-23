@@ -3,6 +3,7 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -95,12 +96,21 @@ __attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_7
 
 UnkBox3_l74f2f0 fn_710074fd08(UnkBossCameraCtrl_ovb0008* self);  // the box around the targets
 // The margins to keep on the left and right of the player.
-void fn_710074fa64(UnkPlayer* player, const base::math::Vector3* position, const base::math::Vector3* size,
-                   f32* left, f32* right);
+void fn_710074fa64(void* self, const base::math::CVector3D* pos, const f32* width, f32* out_left, f32* out_right);
 void fn_71007654b0(const base::math::CVector3D* eye, const base::math::CVector3D* up,
                    const base::math::CVector3D* target, base::math::CVector3D* corner0,
                    base::math::CVector3D* corner1, base::math::CVector3D* corner2,
                    base::math::CVector3D* corner3, f32 value, bool a, bool b);
+
+// The same three floats as the type that is copied a component at a time.
+inline base::math::Vector3& AsVector3(base::math::CVector3D& v) {
+    return reinterpret_cast<base::math::Vector3&>(v);
+}
+
+// Whether both hold.
+inline bool Both(bool a, bool b) {
+    return a && b;
+}
 
 void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
     UnkBossCameraView_l75012c* self = reinterpret_cast<UnkBossCameraView_l75012c*>(ctrl);
@@ -129,12 +139,14 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
     UnkPlayer* sized = fn_7100dec788(g_unk_7101d47310);
     if (sized) {
         UnkPlayerView_l75012c* view = reinterpret_cast<UnkPlayerView_l75012c*>(sized);
-        player_size = view->size;
+        player_size.x = view->size.x;
+        player_size.z = view->size.z;
         player_size.y = view->size.y + view->extra_height;
     }
     f32 left_margin;
     f32 right_margin;
-    fn_710074fa64(sized, &player_position, &player_size, &left_margin, &right_margin);
+    fn_710074fa64(sized, reinterpret_cast<const base::math::CVector3D*>(&player_position), &player_size.x, &left_margin,
+                  &right_margin);
 
     UnkBox2_l74f2f0 box(fn_710074fd08(ctrl));
     self->box_max = {box.max.x, box.max.y, 0.0f};
@@ -154,8 +166,7 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
 
     const f32 zoom = self->target_distance >= self->distance ? self->target_distance : self->distance;
     if (zoom < fit + 0.001f) {
-        const base::math::CVector3D eye = {zoom * 0.0f + self->position.x, zoom * 0.0f + self->position.y,
-                                           zoom + self->position.z};
+        const base::math::CVector3D eye = base::math::CVector3D{0.0f, 0.0f, 1.0f} * zoom + self->position;
         bool check_right = true;
         fn_71007654b0(&eye, &g_unk_710164aa20, &self->position, &self->view_max, &self->field_0x2d4,
                       &self->field_0x2e0, &self->view_min, self->field_0x8c, true, true);
@@ -167,7 +178,7 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
             check_right = false;
         }
         const f32 right = player_position.x + half_size + right_margin;
-        if (check_right && right > self->view_max.x) {
+        if (Both(check_right, right > self->view_max.x)) {
             self->position.x = right - self->view_max.x + self->position.x;
         }
 
@@ -182,19 +193,18 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
         }
     }
 
-    self->prev_box_max = self->box_max;
-    self->prev_box_min = self->box_min;
+    AsVector3(self->prev_box_max) = AsVector3(self->box_max);
+    AsVector3(self->prev_box_min) = AsVector3(self->box_min);
 
-    const f32 target = self->target_distance;
-    if (target >= old_target && old_target >= self->distance) {
+    if (self->target_distance >= old_target && old_target >= self->distance) {
         const f32 speed = (extent / 10000.0f + 1.025f) * self->distance_speed;
-        self->distance_speed = !(speed <= 1.0f) ? (speed < 1000.0f ? speed : 1000.0f) : 1.0f;
-    } else if (target <= old_target && old_target < self->distance) {
+        self->distance_speed = !(speed <= 1.0f) ? (!(speed >= 1000.0f) ? speed : 1000.0f) : 1.0f;
+    } else if (self->target_distance <= old_target && old_target < self->distance) {
         const f32 speed = self->distance_speed * 1.025f;
-        self->distance_speed = !(speed <= 1.0f) ? (speed < 1000.0f ? speed : 1000.0f) : 1.0f;
-    } else if (target > self->distance) {
+        self->distance_speed = !(speed <= 1.0f) ? (!(speed >= 1000.0f) ? speed : 1000.0f) : 1.0f;
+    } else if (self->target_distance > self->distance) {
         self->distance_speed = 10.0f;
-    } else if (target < self->distance) {
+    } else if (self->target_distance < self->distance) {
         self->distance_speed = 5.0f;
     }
 }

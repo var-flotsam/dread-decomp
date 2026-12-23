@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710039e3c4,720,drafts/game/behaviortree/CIsTargetInPathCondition/CIsTargetInPathCondition_Evaluate_l39e3c4.cpp,operations,40.6,106,anyu1222n,segment x/y load and store order (orig loads target y before x; stores start before end math); extra cbz on ta
+0x710039e3c4,720,drafts/game/behaviortree/CIsTargetInPathCondition/CIsTargetInPathCondition_Evaluate_l39e3c4.cpp,registers or order,95.0,9,lanea1,nine instructions around the raised hit point: the original adds x and z before it stores x; and copies the AI

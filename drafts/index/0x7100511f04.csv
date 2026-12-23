@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100511f04,2056,drafts/game/behaviortree/CEmmyChaseAction/fn_7100511f04.cpp,build fails,,,pilot14s,control flow/frame: original has 4 unshared send slots; frame 0x100 vs 0xd0; one call too many
+0x7100511f04,2056,drafts/game/behaviortree/CEmmyChaseAction/CEmmyChaseAction_SetState_l511f04.cpp,operations,48.6,262,lanea1,2 instructions short (512 of 514; the shift is what makes the score low; 94% of opcodes in the same order). Fr

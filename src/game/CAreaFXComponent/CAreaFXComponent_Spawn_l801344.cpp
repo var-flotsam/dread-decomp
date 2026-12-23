@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAreaFXComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/CFrozenAsPlatformComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
@@ -13,8 +14,6 @@ struct UnkAreaFXNames {
     u64 pad_0x0[6];
     u64 names[20];  // 0x30
 };
-
-__attribute__((visibility("hidden"))) extern UnkAreaFXNames g_unk_7172721508;
 
 struct UnkFXObject;
 struct UnkFXManager;

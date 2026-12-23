@@ -91,7 +91,7 @@ bool fn_71010ca5d8(UnkTurnMovement_l0ca5d8* self) {
                 base::math::CopyMatrix(
                     &pose, fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&motion.xform)));
                 const base::math::Vector3 angles = fn_7100079b18(reinterpret_cast<Transform*>(&pose), 0.0f);
-                const base::math::Vector3& position = self->owner->field_0x240->field_0x14628;
+                const base::math::Vector3 position = self->owner->field_0x240->field_0x14628;
                 base::math::Matrix44 translation = {};
                 translation.m[15] = 1.0f;
                 translation.m[10] = 1.0f;
@@ -104,25 +104,24 @@ bool fn_71010ca5d8(UnkTurnMovement_l0ca5d8* self) {
             }
         }
     }
+    // A turn is needed when the two point clearly opposite ways.
     switch (self->field_0x1c18->field_0x74) {
     case 0:
-        if (facing.y > 0.8f && direction.y < -0.8f)
-            return true;
-        if (facing.y < -0.8f && direction.y > 0.8f)
-            return true;
+        if (!((facing.y > 0.8f && direction.y < -0.8f) || (facing.y < -0.8f && direction.y > 0.8f)))
+            return false;
         break;
     case 1:
-        if (facing.x > 0.8f && direction.x < -0.8f)
-            return true;
-        if (facing.x < -0.8f && direction.x > 0.8f)
-            return true;
+        if (!((facing.x > 0.8f && direction.x < -0.8f) || (facing.x < -0.8f && direction.x > 0.8f)))
+            return false;
         break;
     case 2:
-        if (Dot(direction, facing) < -0.9f &&
-            Dot(RotateVec3ByAngles(g_unk_710164cea0, direction), RotateVec3ByAngles(g_unk_710164cea0, facing)) >
-                -0.9f)
-            return true;
+        if (!(Dot(direction, facing) < -0.9f &&
+              Dot(RotateVec3ByAngles(g_unk_710164cea0, direction), RotateVec3ByAngles(g_unk_710164cea0, facing)) >
+                  -0.9f))
+            return false;
         break;
+    default:
+        return false;
     }
-    return false;
+    return true;
 }

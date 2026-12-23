@@ -51,7 +51,7 @@ void fn_71009453a0(UnkDriveBall_l9453a0* self) {
     }
 
     if (self->braking != braking)
-        fn_710093fab8(reinterpret_cast<UnkMorphBall_l93f98c*>(self), false, 0.0f);
+        fn_710093fab8(reinterpret_cast<UnkMorphBall_l93f98c*>(self), 0.0f, false);
     self->braking = braking;
 
     const base::math::Vector3 dir(0.0f, -1.0f, 0.0f);

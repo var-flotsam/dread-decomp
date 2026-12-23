@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003c0d3c,1016,drafts/game/behaviortree/CAutoolGoToRepairPointAction/CAutoolGoToRepairPointAction_Update_l3c0d3c.cpp,operations,66.7,84,anyu1222b,after the AI class cast the original has mov w8;w0 / mov w0;#6 before csel/tbz (ours lacks them) and ours has
+0x71003c0d3c,1016,drafts/game/behaviortree/CAutoolGoToRepairPointAction/CAutoolGoToRepairPointAction_Update_l3c0d3c.cpp,registers or order,99.2,2,lanea1-proof,equiv_test.py --prove-only: proved (symbolic); not recorded: its cross-check needs P-code from Ghidra; absent here

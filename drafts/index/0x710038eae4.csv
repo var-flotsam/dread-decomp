@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710038eae4,720,drafts/game/behaviortree/CMoveToTargetLastKnownPositionAction/CMoveToTargetLastKnownPositionAction_Request_l38eae4.cpp,operations,7.2,166,anyu1222n,original keeps &self->arrived and &params.callback in x23/x24; draft holds only one (179 vs 180 insns; about 8
+0x710038eae4,720,drafts/game/behaviortree/CMoveToTargetLastKnownPositionAction/CMoveToTargetLastKnownPositionAction_Request_l38eae4.cpp,operations,67.4,56,lanea1,only the end of the request: the original stores the callback pair {self; handler} to self->arrived and to par

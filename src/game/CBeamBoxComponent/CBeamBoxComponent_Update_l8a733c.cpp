@@ -8,6 +8,7 @@
 #include "base/math/Vector3.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/CBeamBoxComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
@@ -22,7 +23,6 @@ extern const u64 g_unk_710164afd0;
 
 struct UnkBeamBox_l8a733c;
 u32 fn_71008ac55c(char* p0, char* p1);
-void fn_71008a6d40(UnkBeamBox_l8a733c* self, bool flag);
 
 struct UnkBeamBoxOwner_l8a733c : UnkActor {
     u8 pad_0x380[0x30];

@@ -10,6 +10,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGun.h"
 #include "game/UnkStrIdHandle.h"
 #include "game/UnkTU83.h"
 #include "types.h"
@@ -119,8 +120,6 @@ struct UnkSecondaryGun_l83b83c {
 };
 static_assert(__builtin_offsetof(UnkSecondaryGun_l83b83c, field_0x70) == 0x70, "layout");
 static_assert(__builtin_offsetof(UnkSecondaryGun_l83b83c, field_0x1890) == 0x1890, "layout");
-
-void fn_71008359f4(UnkSecondaryGun_l83b83c* gun, f32 value);
 
 using UnkGunList_l83b83c = CRntVector<UnkSecondaryGun_l83b83c*>;
 using UnkGunSlots_l83b83c = CRntVector<UnkGunList_l83b83c>;

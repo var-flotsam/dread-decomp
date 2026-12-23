@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710087eba4,428,drafts/game/CCharClassFanComponent/CCharClassFanComponent_PushBombs_l87eba4.cpp,registers or order,80.4,21,lean-nt1k-b,push vector arithmetic: fan dir*1000 computed for all three components first; fadd operand order
+0x710087eba4,428,drafts/game/CCharClassFanComponent/CCharClassFanComponent_PushBombs_l87eba4.cpp,registers or order,96.3,4,lanea1,saved draft is attempt 5 (KIND registers): direction.y * 1000 is computed before direction.x * 1000 in the ori

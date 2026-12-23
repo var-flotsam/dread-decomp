@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010ca5d8,1164,drafts/game/CEnemyMovement/CEnemyMovement_NeedsTurn_l0ca5d8.cpp,control flow,39.7,173,anyu1222p,one extra branch and 6 insns (30 vs 29); translation matrix store order; frame and 40 stack slots equal; opcod
+0x71010ca5d8,1164,drafts/game/CEnemyMovement/CEnemyMovement_NeedsTurn_l0ca5d8.cpp,control flow,57.4,121,cloud6,one spot; 5 instructions: the original shares the last compare (direction > 0.8f) of cases 0 and 1; with its l
