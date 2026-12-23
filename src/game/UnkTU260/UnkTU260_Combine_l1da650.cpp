@@ -10,6 +10,7 @@
 #include "game/UnkRenderTargetA1.h"
 
 using base::global::CStrId;
+using base::math::CVector4D;
 
 extern CStrId g_unk_716e596158 __attribute__((visibility("hidden")));
 
