@@ -12,14 +12,12 @@
 #include "game/UnkTU54.h"
 #include "game/UnkWaterEntry_b57.h"
 #include "game/UnkWaterLevel_b57.h"
+#include "game/animtree/CAnimTreeControl.h"
 #include "game/animtree/CBoneControl.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
-struct UnkLookAtPosControl_b69;
-bool fn_71002d603c(UnkLookAtPosControl_b69* self);
-char* fn_71002e28d0(char* p0, char* p1);
 __attribute__((visibility("hidden"))) extern char g_unk_71726e4758[];
 
 // The owner's animation tree (+0x220): its bone controls are registered at +0x40.

@@ -58,7 +58,7 @@ struct UnkFleeParams_l3849ec {
 bool fn_7100383b64(UnkFleeFromTarget_l3849ec* self);
 bool fn_7100383c80(UnkFleeFromTarget_l3849ec* self, CVector3D* pos, bool* out, bool* in);
 bool fn_71003845a8(UnkFleeFromTarget_l3849ec* self);
-bool fn_710035e53c(char* p0);
+u8 fn_710035e53c(char* p0);
 
 inline bool UnkIsNear_l3849ec(f32 a, f32 b) {
     const f32 low = a - 0.001f;
@@ -100,7 +100,7 @@ u32 fn_71003849ec(UnkFleeFromTarget_l3849ec* self) {
     CVector3D* current = &self->pos;
     const CVector3D old = *current;
     bool ok;
-    if (self->field_0x45 || (self->part && fn_710035e53c(self->part + 0x68))) {
+    if (self->field_0x45 || (self->part && (fn_710035e53c(self->part + 0x68) & 1))) {
         ok = fn_7100383b64(self);
     } else {
         bool out = false;
