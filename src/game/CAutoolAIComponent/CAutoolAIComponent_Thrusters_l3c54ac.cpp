@@ -3,6 +3,7 @@
 // own. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU134.h"
@@ -12,7 +13,6 @@ using base::global::CStrId;
 
 struct UnkCollisionContainer;
 struct UnkAutoolAI_ovb0137;
-void fn_7100863730(void* collision, const CStrId* name, const u32* flags);
 void fn_71008635a4(void* collision, const CStrId* name, const u32* flags);
 void fn_71003c4fb0(UnkAutoolAI_ovb0137* self, u32 which, u32 mode);
 
