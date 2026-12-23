@@ -7,6 +7,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CSpawnGroupComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU341.h"
@@ -15,8 +16,6 @@
 
 using base::UnkStrIdMember;
 using base::global::CRntString;
-
-extern void* g_unk_7101cb2680[];  // The component's vtable.
 
 struct UnkManager_7100863a8c;
 

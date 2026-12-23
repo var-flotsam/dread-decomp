@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008c7e54,2112,drafts/game/CDemolitionBlockLifeComponent/fn_71008c7e54.cpp,calls,21.6,376,sib-cloud-a,calls 54 vs 58 (static type-id guard copies; listener/weak-link helpers); frame 0x100 vs 0x110; block layout o
+0x71008c7e54,2112,drafts/game/CDemolitionBlockLifeComponent/CDemolitionBlockLifeComponent_Die_l8c7e54.cpp,registers or order,99.6,2,lanea2,one swapped pair before the action send: the original loads the action id (ldr x24; [x20]) before it stores th

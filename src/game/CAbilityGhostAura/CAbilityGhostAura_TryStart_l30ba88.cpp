@@ -8,6 +8,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CInventoryComponent.h"
+#include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -25,7 +26,6 @@ struct UnkTunable;
 
 // As src/game/UnkStateMachineUpdateA2_b63.cpp declares it.
 // As src/game/CMovementComponent/CMovementComponent_Motion_ovb0048.cpp defines it.
-base::math::Vector3 fn_71010d2b08(UnkMovement2_ovb0048* self);
 
 // CAbilityGhostAura::CTunableAbilityGhostAura (src/reflection/CAbilityGhostAura.cpp).
 

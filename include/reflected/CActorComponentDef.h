@@ -33,7 +33,7 @@ public:
     base::global::CStrId name;  // 0x8: the component's name in its actor definition (the name is inferred)
     base::global::CStrId type;  // 0x10: the name of the component's class (the name is mercury-engine-data-structures')
     s32 priority;  // 0x18: the order of the component among its actor's, largest first (the name is inferred)
-    s32 updates_per_second;  // 0x1c: how many times a second the component updates; zero for every frame (the name is inferred)
+    s32 updates_per_second;  // 0x1c: how many times a second the component updates; zero for every frame, negative for never (the name is inferred)
     bool bStartEnabled;  // 0x20: whether the component starts enabled (the name is the reflected property's)
     // Documented unknown: set to true by the constructor and read nowhere a whole-binary search found (data/documented_unknowns.csv)
     bool field_0x21;  // 0x21

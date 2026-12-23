@@ -36,6 +36,7 @@
 #include "game/UnkTU56.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTimelineId.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/animtree/AnimTreeInstance.h"
 #include "game/animtree/CAnimTreeElement.h"
@@ -479,8 +480,6 @@ s32 fn_710117a018(UnkAnimComponent_a018* self, void* stream) {
 }
 
 // ---- Action sets ----------------------------------------------------------------------------
-
-base::math::Vector3 fn_710007a320(const base::math::Vector3* v, f32 angle);
 
 // fn_7101179878 for the action `id` names, at `seconds` turned into frames on its clock.
 bool fn_7101179de0(UnkAnimActionSetsOwner* self, void* id, u64 key, f32 seconds, UnkMtx44_b46a2* out, u32 b) {

@@ -21,7 +21,6 @@ using base::global::CStrId;
 
 struct UnkLegNode;
 struct UnkWaterPlatform2_b0105;
-UnkMatrix44_7100078c9c fn_7100078c9c(f32 x, f32 y, f32 z);
 
 struct UnkWaterShape_laa6a2c {
     virtual void vf_0x0();

@@ -10,3 +10,4 @@ struct UnkAIComponent_7100489ea0;
 void fn_710048fc80(UnkAIComponent_7100489ea0* component);
 extern char g_unk_71726cfa68[] __attribute__((visibility("hidden")));
 void fn_710048ecbc(UnkSelf_710048ecbc* self);
+void* fn_710048fba4(void* owner);

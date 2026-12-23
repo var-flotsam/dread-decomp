@@ -85,12 +85,12 @@ public:
     base::global::CRntString sMoveSoundSmallGroup;  // 0x210
     base::global::CRntString sMoveSoundMediumGroup;  // 0x240
     base::global::CRntString sMoveSoundLargeGroup;  // 0x270
-    base::core::CAssetLink impact_sound_small;  // 0x2a0: the asset sImpactSoundSmallGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink impact_sound_small;  // 0x2a0: the asset sImpactSoundSmallGroup names, or sImpactSoundMediumGroup's when it is empty, resolved when the definition is loaded (the name is inferred)
     base::core::CAssetLink impact_sound_medium;  // 0x2b8: the asset sImpactSoundMediumGroup names, resolved when the definition is loaded (the name is inferred)
-    base::core::CAssetLink impact_sound_large;  // 0x2d0: the asset sImpactSoundLargeGroup names, resolved when the definition is loaded (the name is inferred)
-    base::core::CAssetLink move_sound_small;  // 0x2e8: the asset sMoveSoundSmallGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink impact_sound_large;  // 0x2d0: the asset sImpactSoundLargeGroup names, or sImpactSoundMediumGroup's when it is empty, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink move_sound_small;  // 0x2e8: the asset sMoveSoundSmallGroup names, or sMoveSoundMediumGroup's when it is empty, resolved when the definition is loaded (the name is inferred)
     base::core::CAssetLink move_sound_medium;  // 0x300: the asset sMoveSoundMediumGroup names, resolved when the definition is loaded (the name is inferred)
-    base::core::CAssetLink move_sound_large;  // 0x318: the asset sMoveSoundLargeGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink move_sound_large;  // 0x318: the asset sMoveSoundLargeGroup names, or sMoveSoundMediumGroup's when it is empty, resolved when the definition is loaded (the name is inferred)
     s32 iTotalDrops;  // 0x330
     // Documented unknown: a list of string ids read from the actor definition and never read again in the binary as far as the search reached (data/documented_unknowns.csv)
     base::FixedVector<base::global::CStrId, 10> field_0x334;  // 0x334

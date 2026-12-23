@@ -29,16 +29,16 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMissileMovement() override;
     bool at_full_speed = false;  // 0x5d0: whether the missile has stopped speeding up (the name is inferred)
-    f32 flight_time = 0.0f;  // 0x5d4: how long the missile has flown (the name is inferred)
+    f32 flight_time = 0.0f;  // 0x5d4: how long the missile has flown; CMissileMovement's own update stops counting once at_full_speed is set, and never counts for a special rocket that does not speed up (the name is inferred)
     base::global::CStrId sTrailFX;  // 0x5d8
     base::global::CStrId sBurstFX;  // 0x5e0
     base::global::CStrId sIgnitionFX;  // 0x5e8
     CCharClassMissileMovement* missile_movement_def;  // 0x5f0: the component's definition as a CCharClassMissileMovement, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     bool special_rocket = false;  // 0x5f8: whether the missile is a special rocket (the name is inferred, after the tunable fSpecialRocketSpeed)
-    bool keep_update_angles = true;  // 0x5f9: the flag at +0x571 from before the missile was aimed (the name is inferred)
+    bool keep_update_angles = true;  // 0x5f9: update_angles as it was when the update last aimed the missile, put back once the missile is not aimed (the name is inferred)
     base::global::CFilePathStrId sSPRNoDamageFX;  // 0x600
     bool caught_by_fan = false;  // 0x608: whether a fan's wind has caught the missile (the name is inferred)
-    SceneEffect* effect = nullptr;  // 0x610: an effect that follows the missile (the name is inferred)
+    SceneEffect* effect = nullptr;  // 0x610: an effect of the missile, taken off the render manager's layer by slot 0x68; nothing was found that sets it (the name is inferred)
     // Pointee's class not known yet: the area whose shape the missile may not leave (no RTTI, reflection or declaration ties a class to it; the member's name is inferred from that use)
     void* bounds = nullptr;  // 0x618
 };

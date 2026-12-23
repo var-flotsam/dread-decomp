@@ -1804,7 +1804,7 @@ address,size,name,name_source,subsystem,status
 0x710045bd10,300,CChozoCommanderSentenceSphereMovementComponent_GetClampedTargetPosition,inferred,game/components?,O
 0x710045be3c,828,fn_710045be3c,unknown,game/components?,U
 0x710045c178,4,fn_710045c178,unknown,game/components?,O
-0x710045c17c,1024,fn_710045c17c,unknown,game/components?,U
+0x710045c17c,1024,fn_710045c17c,unknown,game/components?,O
 0x710045c57c,4,fn_710045c57c,unknown,game/components?,O
 0x710045c580,104,fn_710045c580,unknown,game/components?,O
 0x710045c5e8,756,fn_710045c5e8,unknown,game/components?,O
@@ -5296,7 +5296,7 @@ address,size,name,name_source,subsystem,status
 0x71004dd1d8,4,behaviortree::CDaivoBackToPositionAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71004dd1dc,388,behaviortree::CDaivoBackToPositionAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71004dd360,120,fn_71004dd360,unknown,ai/behaviortree?,O
-0x71004dd3d8,596,fn_71004dd3d8,unknown,ai/behaviortree?,U
+0x71004dd3d8,596,fn_71004dd3d8,unknown,ai/behaviortree?,m
 0x71004dd62c,36,fn_71004dd62c,unknown,ai/behaviortree?,O
 0x71004dd650,8,fn_71004dd650,unknown,ai/behaviortree?,O
 0x71004dd658,8,fn_71004dd658,unknown,ai/behaviortree?,O

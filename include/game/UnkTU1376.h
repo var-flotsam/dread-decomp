@@ -6,6 +6,9 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkStruct_7172731404;
+struct UnkDoorActor_l8da2e4;
+struct UnkDoorLife_l8da2e4;
 struct UnkDoorLife_l8d0250;
 struct UnkDoor_b0251;
 struct UnkTimelineUserA5_b61;
@@ -57,3 +60,7 @@ bool fn_71008d4e14(UnkDoorLife_b44a2* self);
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_7172731778[2];
 bool fn_71008d1e10(UnkDoorLock* door);
 bool fn_71008d5e28(UnkDoorLock* door);
+extern UnkStruct_7172731404 g_unk_7172731404;
+bool fn_71008da2e4(UnkDoorLife_l8da2e4* self, UnkDoorActor_l8da2e4* actor);
+extern void* g_unk_7101a7eae0[];
+__attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_7172731720;

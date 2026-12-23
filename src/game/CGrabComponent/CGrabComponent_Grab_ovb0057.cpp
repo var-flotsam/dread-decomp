@@ -38,9 +38,10 @@ using base::reflection::ReflectedObject;
 struct UnkStateObject;
 struct UnkKraidGrab_b57a4;
 
-void fn_71010ff850(void* target, bool flag, void* arg);
+struct UnkIgnoreAI_l0ff850;
+void fn_71010ff850(UnkIgnoreAI_l0ff850* self, bool ignore, const CStrId& reason);
 
-extern u8 g_unk_7172a09100[] __attribute__((visibility("hidden")));
+extern CStrId g_unk_7172a09100 __attribute__((visibility("hidden")));
 
 // A zero whose constructor isn't constexpr, so the static is guarded (as
 // src/game/CUsableComponent/fn_7100a9e244.cpp's).
@@ -466,7 +467,7 @@ void fn_710113bf5c(UnkGrabComponent_ovb0057* self, bool flag) {
             continue;
         if (!e->field_0x240)
             continue;
-        fn_71010ff850(e->field_0x240, flag, g_unk_7172a09100);
+        fn_71010ff850(reinterpret_cast<UnkIgnoreAI_l0ff850*>(e->field_0x240), flag, g_unk_7172a09100);
     }
     char* instance = g_unk_71726b2398;
     if (!instance) {
