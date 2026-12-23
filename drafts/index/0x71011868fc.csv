@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71011868fc,376,drafts/game/UnkTU2726/UnkTU2726_Ctor_l1868fc.cpp,calls,21.4,73,nodraft1220,CRntString default ctor inlined instead of calling fn_710007e6c4; the constructor order/inlining of the base a

@@ -17,6 +17,12 @@ struct UnkEntryObject_ldcbf64 {
 struct UnkEntry_ldcbf64 {
     UnkEntryObject_ldcbf64* object;  // 0x0
     f32 value;                       // 0x8
+
+    // Writes the entry's value to `out` when it is for `property`.
+    void Read(const UnkPropertyEx<>& property, f32* out) const {
+        if (object->vf_0x28().data == property.name.data)
+            *out = value;
+    }
 };
 
 struct UnkEntryList_ldcbf64 {
@@ -62,34 +68,42 @@ struct UnkSurvivalConfiguration_ldcbf64 {
     u8 pad_0x104[0x34];
     UnkStage_ldcbf64 stages[12];  // 0x138
     u8 pad_0x918[0x84];
-    UnkRamp_ldcbf64 ramps[13];  // 0x99c
+    UnkRamp_ldcbf64 ramps[13];  // 0x99c, by stage
+
+    // The ramp of the stage before `index`; the last one's for the first.
+    const UnkRamp_ldcbf64& RampBefore(u32 index) const {
+        s32 previous = index - 1;
+        return ramps[previous < 1 ? 12 : previous];
+    }
 };
 
-static inline f32 PlayerValueOr(f32 fallback) {
-    UnkPlayerView_ldcbf64* player =
-        reinterpret_cast<UnkPlayerView_ldcbf64*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->state)
-        return player->state->value;
-    return fallback;
-}
-
-void fn_7100dcbf64(UnkSurvivalConfiguration_ldcbf64* self, u32 index, f32* damage, f32* life) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7100dcbf64(UnkSurvivalConfiguration_ldcbf64* self, u32 stage, f32* damage, f32* life) {
     *damage = -1.0f;
     *life = -1.0f;
-    const UnkEntryList_ldcbf64& list = self->shared ? self->shared_list : self->stages[index].list;
-    for (const UnkEntry_ldcbf64& entry : list) {
-        if (entry.object->vf_0x28().data == g_unk_717275a058.name.data)
-            *life = entry.value;
-    }
-    if (self->field_0xba ||
-        (self->shared ? self->field_0xd0 == 0
-                      : (static_cast<s32>(index) < 1 ? self->stage <= 1 : index == 1))) {
+    const UnkEntryList_ldcbf64& list = self->shared ? self->shared_list : self->stages[stage].list;
+    for (const UnkEntry_ldcbf64& entry : list)
+        entry.Read(g_unk_717275a058, life);
+    if (self->field_0xba) {
         *damage = *life;
-    } else {
-        s32 previous = static_cast<s32>(index) - 1;
-        const UnkRamp_ldcbf64& ramp = self->ramps[previous < 1 ? 12 : previous];
-        f32 current = PlayerValueOr(ramp.start);
-        f32 value = *life - (ramp.start - current);
-        *damage = value > 1.0f ? value : 1.0f;
+        return;
     }
+    const s32 index = stage;
+    if (self->shared) {
+        if (self->field_0xd0 == 0) {
+            *damage = *life;
+            return;
+        }
+    } else if (index > 0 ? index <= 1 : self->stage <= 1) {
+        *damage = *life;
+        return;
+    }
+    const UnkRamp_ldcbf64& ramp = self->RampBefore(stage);
+    f32 current = ramp.start;
+    UnkPlayerView_ldcbf64* player = reinterpret_cast<UnkPlayerView_ldcbf64*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->state)
+        current = player->state->value;
+    f32 lost = ramp.start - current;
+    f32 left = *life - lost;
+    *damage = left > 1.0f ? left : 1.0f;
 }

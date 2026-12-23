@@ -1126,7 +1126,7 @@ address,size,name,name_source,subsystem,status
 0x7100b23480,352,GUI::CGlobalMapComposition::refl_InitClass,reflection,gui,O
 0x7100b235e0,812,fn_7100b235e0,unknown,gui?,O
 0x7100b2390c,384,base::reflection::refl_InitType<GUI::CGlobalMapComposition::SState>,reflection,engine/reflection,O
-0x7100b23a8c,1892,fn_7100b23a8c,unknown,gui?,U
+0x7100b23a8c,1892,fn_7100b23a8c,unknown,gui?,m
 0x7100b241f0,976,fn_7100b241f0,unknown,gui?,O
 0x7100b245c0,1272,fn_7100b245c0,unknown,gui?,O
 0x7100b24ab8,44,fn_7100b24ab8,unknown,gui?,O
@@ -1141,12 +1141,12 @@ address,size,name,name_source,subsystem,status
 0x7100b27160,1836,fn_7100b27160,unknown,gui?,U
 0x7100b2788c,1120,fn_7100b2788c,unknown,gui?,O
 0x7100b27cec,292,fn_7100b27cec,unknown,gui?,O
-0x7100b27e10,820,fn_7100b27e10,unknown,gui?,U
+0x7100b27e10,820,fn_7100b27e10,unknown,gui?,O
 0x7100b28144,1320,fn_7100b28144,unknown,gui?,O
 0x7100b2866c,904,fn_7100b2866c,unknown,gui?,U
 0x7100b289f4,336,fn_7100b289f4,unknown,gui?,O
 0x7100b28b44,2540,fn_7100b28b44,unknown,gui?,U
-0x7100b29530,596,fn_7100b29530,unknown,gui?,U
+0x7100b29530,596,fn_7100b29530,unknown,gui?,O
 0x7100b29784,1560,fn_7100b29784,unknown,gui?,U
 0x7100b29d9c,308,fn_7100b29d9c,unknown,gui?,O
 0x7100b29ed0,236,fn_7100b29ed0,unknown,gui?,O
@@ -1806,7 +1806,7 @@ address,size,name,name_source,subsystem,status
 0x7100b58428,640,CMissionLog_UpdatePageArrowsAndCloseLabel,inferred,gui?,O
 0x7100b586a8,2116,fn_7100b586a8,unknown,unknown,U
 0x7100b58eec,56,fn_7100b58eec,unknown,gui?,O
-0x7100b58f24,1196,fn_7100b58f24,unknown,gui?,U
+0x7100b58f24,1196,fn_7100b58f24,unknown,gui?,m
 0x7100b593d0,420,fn_7100b593d0,unknown,unknown,O
 0x7100b59574,284,fn_7100b59574,unknown,game/ai?,O
 0x7100b59690,864,CMissionLog_StoreEntryListsInBlackboards,inferred,game/core?,O

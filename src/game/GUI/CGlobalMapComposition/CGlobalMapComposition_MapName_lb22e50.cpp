@@ -1,7 +1,8 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): shows the transport between the selected
 // area and the hovered scenario's map: plays their animations and sounds, watches both animations, labels
-// the root with "<area>_<current>-<map>" and, for the sky base, centres the root. Names and layouts are
-// placeholders.
+// the root with "<area>_<current>-<map>" and, for the sky base, centres the root. Then the open step once the
+// timer runs out (the map shown, or the state machine's next state) and the room's area timer. The three share
+// the file with the map name's lookup, which their matches need to see. Names and layouts are placeholders.
 #include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -10,16 +11,21 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/UnkCountedArray.h"
 #include "game/GUI/CAmiiboComposition.h"
+#include "game/GUI/CGlobalMapComposition.h"
+#include "game/sound/SGUISoundEventsSelector.h"
+#include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiPos.h"
+#include "game/UnkMapNameId.h"
+#include "game/UnkRenderManager.h"
+#include "game/UnkTU2564.h"
+#include "game/UnkTU2567.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU2755.h"
 #include "game/UnkTU57.h"
-#include "game/sound/SGUISoundEventsSelector.h"
-#include "game/UnkTU2564.h"
 #include "types.h"
-#include "game/UnkMapNameId.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
@@ -27,7 +33,12 @@ using base::global::StringPoolEntry;
 
 struct UnkStateKey;
 struct UnkEnumType;
+extern UnkEnumType g_unk_71729f0238;
 extern UnkEnumType g_unk_71729f0240;
+__attribute__((visibility("hidden"))) extern const f32 g_unk_7172762e5c[2];
+
+struct UnkGlobalMapComposition_b2b868;
+void fn_7100e9867c(void* world, const CStrId& area);
 
 UnkMapNameId CGlobalMapComposition_GetMapNameIdForId(const CStrId& scenario) {
     UnkMapNameId result;
@@ -274,4 +285,175 @@ void fn_7100b28144(UnkGlobalMapView_b28144* self) {
     }
     self->transport_state = 1;
     self->transport_timer = 2.0f;
+}
+
+struct UnkMapState_b27e10 {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void Enter(s32 previous);
+    virtual void Leave(s32 next);
+    u64 field_0x8;
+    s32 id;  // 0x10
+};
+
+struct UnkMapStateMachine_b27e10 {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void OnEntered(UnkMapState_b27e10* previous, UnkMapState_b27e10* next);
+    virtual void OnLeft(UnkMapState_b27e10* current, UnkMapState_b27e10* next);
+
+    u64 field_0x8;
+    UnkMapState_b27e10* current;                            // 0x10
+    UnkMapState_b27e10* previous;                           // 0x18
+    base::UnkCountedArray<UnkMapState_b27e10*, 16> states;  // 0x20
+    s32 pending;                                            // 0xa4
+    bool busy;                                              // 0xa8
+
+    // Moves to state `id` unless a switch is under way.
+    void Request(s32 id) {
+        pending = id;
+        if (busy)
+            return;
+        if (!current || current->id != id) {
+            UnkMapState_b27e10* next = base::FindState(states, id);
+            if (next) {
+                if (current) {
+                    current->Leave(id);
+                    OnLeft(current, next);
+                }
+                previous = current;
+                current = next;
+                next->Enter(previous ? previous->id : 0x7fffffff);
+                OnEntered(previous, next);
+            }
+        }
+        pending = 0x7fffffff;
+    }
+};
+
+struct UnkGlobalMapView_b27e10 {
+    u8 pad_0x0[0x238];
+    UnkMapStateMachine_b27e10 machine;  // 0x238
+    u8 pad_0x2e8[0x58c - 0x2e8];
+    s32 state;  // 0x58c
+    f32 timer;  // 0x590
+    u8 pad_0x594[0x5e0 - 0x594];
+    UnkGuiDisplayObjectContainer* root;  // 0x5e0
+    u8 pad_0x5e8[0x6f8 - 0x5e8];
+    CStrId area_name;  // 0x6f8
+    CStrId scenario;   // 0x700
+    u8 pad_0x708[0x790 - 0x708];
+    CStrId next_scenario;  // 0x790
+};
+static_assert(__builtin_offsetof(UnkGlobalMapView_b27e10, state) == 0x58c, "layout");
+static_assert(__builtin_offsetof(UnkGlobalMapView_b27e10, root) == 0x5e0, "layout");
+static_assert(__builtin_offsetof(UnkGlobalMapView_b27e10, next_scenario) == 0x790, "layout");
+
+void fn_7100b27e10(UnkGlobalMapView_b27e10* self, f32 dt) {
+    bool elapsed = false;
+    if (self->timer > 0.0f) {
+        self->timer -= dt;
+        elapsed = self->timer <= 0.0f;
+    }
+    switch (self->state) {
+    case 1: {
+        if (!elapsed)
+            break;
+        fn_7100219294(g_unk_7101d47300, 0xe936254db735c615ull, g_unk_7172762e5c, 2);
+        fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0238), self);
+        UnkGuiDisplayObjectContainer* area = TransportContainer(fn_71011d98ec(self->root, self->area_name.data->Key()));
+        UnkGuiDisplayObjectContainer* map =
+            self->scenario.data != &g_string_pool->empty
+                ? TransportContainer(fn_71011d98ec(
+                      self->root, CGlobalMapComposition_GetMapNameIdForId(self->scenario).data->Key()))
+                : TransportContainer(fn_71011d98ec(
+                      self->root, CGlobalMapComposition_GetMapNameIdForId(self->next_scenario).data->Key()));
+        if (area)
+            fn_71011cdc30(area, true);
+        if (map)
+            fn_71011cdc30(map, true);
+        self->state = 2;
+        self->timer = 1.5f;
+        break;
+    }
+    case 2:
+        if (elapsed)
+            self->machine.Request(self->next_scenario.data != &g_string_pool->empty ? 3 : 2);
+        break;
+    }
+}
+
+// What the attached object is told: a value and a zero word (as CGlobalMapComposition_TravelLine_lb2788c.cpp has it).
+struct UnkTravelPair_lb2788c {
+    u32 first;
+    u32 second;
+};
+void fn_71011f9254(UnkGuiDisplayObject* self, const UnkTravelPair_lb2788c& value);
+
+struct UnkMapArea_lb29530 {
+    u8 pad_0x0[0x290];
+    CStrId name;  // 0x290
+};
+
+struct UnkMapTransition_lb29530 {
+    u8 pad_0x0[0xd0];
+};
+
+struct UnkMapComposition_lb29530 {
+    UnkGuiDisplayObject base;
+    u8 pad_0x198[0x5e0 - sizeof(UnkGuiDisplayObject)];
+    UnkGuiDisplayObject* areas;  // 0x5e0
+    UnkMapArea_lb29530* area;    // 0x5e8
+    u8 pad_0x5f0[0x20];
+    UnkGuiDisplayObject* object;          // 0x610
+    u8 pad_0x618[0x8];
+    UnkMapTransition_lb29530 transition;  // 0x620
+    u32 object_value;                     // 0x6f0
+    u8 pad_0x6f4[0x9c];
+    CStrId room;  // 0x790
+    u8 pad_0x798[0x8];
+    f32 timer;  // 0x7a0
+};
+static_assert(__builtin_offsetof(UnkMapComposition_lb29530, object) == 0x610, "layout");
+static_assert(__builtin_offsetof(UnkMapComposition_lb29530, object_value) == 0x6f0, "layout");
+static_assert(__builtin_offsetof(UnkMapComposition_lb29530, timer) == 0x7a0, "layout");
+
+// `object` if its class derives from the one `GetClass` returns, else null.
+template <const base::reflection::CClass* (*GetClass)()>
+static inline UnkGuiDisplayObject* CastTo(UnkGuiDisplayObject* object) {
+    if (!object)
+        return nullptr;
+    const base::reflection::CClass* type = object->GetClass();
+    return fn_710009d50c(type, GetClass()) ? object : nullptr;
+}
+
+// `object` if it is a map area, else null.
+static inline UnkGuiDisplayObject* AsMapArea(UnkGuiDisplayObject* object) {
+    return CastTo<fn_7100b21170>(object);
+}
+
+static inline CStrId AreaName(UnkMapComposition_lb29530* self) {
+    if (self->area)
+        return self->area->name;
+    return CStrId::Empty();
+}
+
+void fn_7100b29530(UnkMapComposition_lb29530* self, f32 dt) {
+    self->timer -= dt;
+    if (self->timer <= 3.0f && !(self->room == CStrId(self->area->name))) {
+        UnkGuiDisplayObject* areas = self->areas;
+        UnkMapNameId map = CGlobalMapComposition_GetMapNameIdForId(self->room);
+        fn_7100b26470(reinterpret_cast<UnkGlobalMapComposition_b2b868*>(self),
+                      AsMapArea(fn_71011d98ec(static_cast<UnkGuiDisplayObjectContainer*>(areas), map.data->Key())), false);
+    } else if (self->timer <= 0.0f) {
+        fn_7100e9867c(g_unk_7101d47310->field_0x2228, AreaName(self));
+        fn_71011cdce8(&self->base, false);
+    }
+    if (self->object) {
+        fn_7100eb7470(&self->transition, dt);
+        fn_71011f9254(self->object, UnkTravelPair_lb2788c{self->object_value, 0});
+        fn_71011cd5a0(self->object);
+    }
 }

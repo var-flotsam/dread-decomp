@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100465598,1628,drafts/game/CChozoRobotSoldierCannonShotAttack/fn_7100465598.cpp,control flow,3.4,389,sib-cloud-c,shot sends not sunk into one call (kind constant hoisted to x21; extra x23); frame 0xc0 vs 0xd0; stack slots f
+0x7100465598,1628,drafts/game/CChozoRobotSoldierCannonShotAttack/CChozoRobotSoldierCannonShotAttack_Update_l465598.cpp,registers or order,96.6,14,laneb2,draft is attempt 4: schedule only; in two places. (1) the dot product's loads: attempt 6 matched them with tar

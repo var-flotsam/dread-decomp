@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006b0980,964,drafts/game/CShakernautAIComponent/CShakernautAIComponent_Hit_l6b0980.cpp,operations,5.8,227,lean-m,opcodes 98% in order; box description stores/loads scheduled differently at the top (loads interleaved with st

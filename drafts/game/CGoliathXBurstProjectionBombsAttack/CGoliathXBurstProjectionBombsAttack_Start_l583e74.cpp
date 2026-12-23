@@ -17,6 +17,7 @@
 
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
+using base::reflection::UnkReflTypeIdArg;
 using base::reflection::UnkReflValue;
 
 extern u64 g_unk_7101649fc0;
@@ -31,6 +32,8 @@ struct UnkGoliathXRange_l583e74 {
     f32 left;
     f32 floor;
     f32 right;
+
+    f32 Middle() const { return left + (right - left) * 0.5f; }
 };
 
 struct UnkGoliathXAI_l583e74 : ReflectedObject {
@@ -41,8 +44,11 @@ static_assert(__builtin_offsetof(UnkGoliathXAI_l583e74, range) == 0x14c70, "layo
 
 struct UnkGoliathXActor_l583e74 {
     u8 pad_0x0[0x38];
-    base::math::Matrix44 xform;  // 0x38
-    u8 pad_0x78[0x1a8];
+    u8 xform[0xc];  // 0x38: a Matrix44; the position is its last column
+    f32 x;          // 0x44
+    u8 pad_0x48[0xc];
+    f32 y;  // 0x54
+    u8 pad_0x58[0x1c8];
     void* animation;  // 0x220
     u8 pad_0x228[0x18];
     ReflectedObject* ai;  // 0x240
@@ -50,6 +56,8 @@ struct UnkGoliathXActor_l583e74 {
     void* navigation;  // 0x298
     u8 pad_0x2a0[0x48];
     UnkTimelineComponent* timeline;  // 0x2e8
+
+    const base::math::Matrix44* Transform() const { return reinterpret_cast<const base::math::Matrix44*>(xform); }
 };
 static_assert(__builtin_offsetof(UnkGoliathXActor_l583e74, timeline) == 0x2e8, "layout");
 
@@ -94,23 +102,23 @@ struct UnkGoliathXGotoParams_l583e74 {
     bool field_0x88;
 
     UnkGoliathXGotoParams_l583e74() {
-        field_0x1c = false;
         context = nullptr;
         callback = nullptr;
-        has_callback = false;
+        field_0x1c = false;
+        field_0x40 = false;
         vtable = g_unk_7101a25b38 + 2;
+        __builtin_memset(dir, 0, sizeof(dir));
+        has_callback = false;
         field_0x3c = false;
         field_0x3e = false;
-        field_0x40 = false;
         field_0x68 = false;
         field_0x6a = false;
-        __builtin_memset(dir, 0, sizeof(dir));
         value = base::reflection::refl_EmptyValue();
         field_0x58 = false;
+        field_0x34 = 1;
         field_0x48[0] = 0;
         field_0x48[1] = 0;
         field_0x88 = false;
-        field_0x34 = 1;
     }
     ~UnkGoliathXGotoParams_l583e74() {
         vtable = g_unk_7101a25b38 + 2;
@@ -184,14 +192,39 @@ struct UnkGoliathXAnimName_l583e74 {
 
 static const u64 kTrack = 0xf4061ff25a2163d6;
 
-static inline s32 Sign(f32 v) {
+static inline f32 Sign(f32 v) {
     return (v > 0.0f) - (v < 0.0f);
 }
 
 // The object as the Goliath X's AI component, or null when it is not one.
 static inline UnkGoliathXAI_l583e74* AsGoliathX(ReflectedObject* object) {
+    if (!object)
+        return nullptr;
     return fn_710009d50c(object->refl_GetDynamicClass(), fn_7100587ee4()) ? static_cast<UnkGoliathXAI_l583e74*>(object)
                                                                           : nullptr;
+}
+
+// A send's argument that travels as the address of the caller's copy.
+struct UnkGoliathXSendArg_l583e74 {
+    UnkReflTypeIdArg arg;
+
+    UnkGoliathXSendArg_l583e74() {}
+    UnkGoliathXSendArg_l583e74(u32 bits) { arg.id = bits; }
+    UnkGoliathXSendArg_l583e74(const UnkGoliathXSendArg_l583e74& other) { arg.id = other.arg.id; }
+};
+
+// Sends the action on every layer: `layers` is filled in here, once the mode is in place.
+static inline void SendOnAllLayers(void* animation, u64 id, UnkGoliathXSendArg_l583e74 mode,
+                                   UnkGoliathXSendArg_l583e74 layers) {
+    UnkReflTypeIdArg* modeArg = &mode.arg;
+    layers.arg.id = base::global::timeline::AllLayers().bits;
+    CAnimationComponent_SendActionToTrack(animation, id, kTrack, modeArg, &g_action_blend_time_default,
+                                          &g_anim_time_ref_start, &layers.arg);
+}
+
+static inline void SetMode(void* animation, UnkFlags_7101176ea8 id) {
+    fn_7101178564(static_cast<UnkShakernautCtrl_b53*>(animation), reinterpret_cast<const UnkShakernautId_b53*>(&id),
+                  true, true);
 }
 
 void fn_7100583e74(UnkGoliathXBombsAttack_l583e74* self) {
@@ -206,33 +239,33 @@ void fn_7100583e74(UnkGoliathXBombsAttack_l583e74* self) {
     self->field_0x60 = 0;
     self->started = false;
 
-    ReflectedObject* object = self->owner->ai;
-    UnkGoliathXAI_l583e74* ai = object ? AsGoliathX(object) : nullptr;
+    UnkGoliathXAI_l583e74* ai = AsGoliathX(self->owner->ai);
     void* animation = self->owner->animation;
-    if ((ai != nullptr) & (animation != nullptr) && self->owner->timeline) {
-        UnkTimelineComponent* timeline = self->owner->timeline;
+    UnkTimelineComponent* timeline = self->owner->timeline;
+    if (ai && animation && timeline) {
         const UnkGoliathXRange_l583e74& range = ai->range;
         {
             u32 all = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_7101649fc0, &all, false, -1.0f);
         }
-        f32 middle = range.left + (range.right - range.left) * 0.5f;
+        f32 middle = range.Middle();
         UnkGoliathXActor_l583e74* owner = self->owner;
-        f32 delta = middle - owner->xform.m[3];
-        if (__builtin_fabsf(middle - owner->xform.m[3]) > 250.0f) {
+        f32 delta = middle - owner->x;
+        f32 distance = __builtin_fabsf(delta);
+        if (distance > 250.0f) {
+            f32 y = owner->y;
             f32 side = Sign(delta);
-            f32 y = owner->xform.m[7];
-            f32 facing = Sign(fn_710002614c(&owner->xform).m[2]);
+            f32 facing = Sign(fn_710002614c(owner->Transform()).m[2]);
             f32 offset = side == facing ? self->offset_same : self->offset_other;
             UnkGoliathXActor_l583e74* mover = self->owner;
-            f32 x = mover->xform.m[3];
+            f32 x = mover->x;
             self->started = true;
             if (void* navigation = mover->navigation) {
                 f32 goal = middle - offset * facing;
                 if (side != Sign(goal - x))
-                    goal = x + side * 20.0f;
+                    goal = side * 20.0f + x;
                 UnkGoliathXGotoParams_l583e74 params;
-                const base::math::Matrix44& m = fn_710002614c(&mover->xform);
+                const base::math::Matrix44& m = fn_710002614c(mover->Transform());
                 params.SetDirection(m.m[2], m.m[6], m.m[10]);
                 params.field_0x3f = false;
                 params.field_0x40 = true;
@@ -251,27 +284,23 @@ void fn_7100583e74(UnkGoliathXBombsAttack_l583e74* self) {
                 fn_71006f4b0c(navigation, &params, 1);
             }
         } else {
-            if (!(__builtin_fabsf(delta) <= 150.0f)) {
-                f32 side = Sign(delta);
-                f32 facing = Sign(fn_710002614c(&owner->xform).m[2]);
-                if (side == facing)
-                    UnkSendAction(animation,
-                                  reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55b8)->id, kTrack, 1,
-                                  base::global::timeline::AllLayers().bits);
-                else
-                    UnkSendAction(animation,
-                                  reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55c0)->id, kTrack, 1,
-                                  base::global::timeline::AllLayers().bits);
+            if (distance <= 150.0f) {
+                SendOnAllLayers(animation, 0x800830e9bd22c437, 1, UnkGoliathXSendArg_l583e74());
             } else {
-                UnkSendAction(animation, 0x800830e9bd22c437, kTrack, 1, base::global::timeline::AllLayers().bits);
+                f32 side = Sign(delta);
+                f32 facing = Sign(fn_710002614c(owner->Transform()).m[2]);
+                if (side == facing)
+                    SendOnAllLayers(animation, reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55b8)->id, 1,
+                                    UnkGoliathXSendArg_l583e74());
+                else
+                    SendOnAllLayers(animation, reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55c0)->id, 1,
+                                    UnkGoliathXSendArg_l583e74());
             }
             fn_7100584590(reinterpret_cast<UnkBombsAttack_l584590*>(self));
         }
     }
 
-    UnkShakernautId_b53 id;
-    id.value = 0x40;
-    fn_7101178564(static_cast<UnkShakernautCtrl_b53*>(animation), &id, true, true);
+    SetMode(animation, 0x40);
 
     self->link.context = self;
     self->link.callback = fn_71005865c4;

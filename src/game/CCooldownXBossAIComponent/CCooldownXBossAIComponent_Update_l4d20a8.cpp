@@ -61,7 +61,8 @@ static_assert(__builtin_offsetof(UnkCooldownXAI_l4d20a8, position) == 0x15820, "
 static_assert(__builtin_offsetof(UnkCooldownXAI_l4d20a8, leave_grab) == 0x15836, "layout");
 
 void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
-void fn_71004d262c(UnkCooldownXAI_l4d20a8* self, CVector3D* position, f32 dt);
+struct UnkCooldownXBoss_l4d262c;  // the same component, as the step that aims it lays it out
+void fn_71004d262c(UnkCooldownXBoss_l4d262c* self, f32 dt, CVector3D* position);
 struct UnkCooldownAI_l4d29dc;
 void fn_71004d29dc(UnkCooldownAI_l4d29dc* self);
 void fn_71004d2cc4(UnkCooldownXBoundsAI_ovb0088* self);
@@ -101,7 +102,7 @@ void fn_71004d20a8(UnkCooldownXAI_l4d20a8* self, f32 dt) {
             }
         } else {
             fn_71004d24d0(reinterpret_cast<UnkMover*>(self), &self->position, dt);
-            fn_71004d262c(self, &self->position, dt);
+            fn_71004d262c(reinterpret_cast<UnkCooldownXBoss_l4d262c*>(self), dt, &self->position);
         }
     }
     if (phase_state.timer > 0.0f) {

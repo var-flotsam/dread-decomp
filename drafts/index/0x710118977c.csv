@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710118977c,72,drafts/game/UnkTU2726/UnkTU2726_Toggle_l18977c.cpp,operations,52.6,8,lean-h,bool arg to fn_7100e03570 gives tst/cset instead of plain and #0xff; a u8 param drops the and

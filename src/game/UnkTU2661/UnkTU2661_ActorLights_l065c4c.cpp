@@ -89,7 +89,6 @@ struct UnkActorDefEntry_A1b71;
 struct UnkActorDef_A1b71;
 struct UnkAnimTreeNode_ovb0097;
 struct UnkAnimComponent_617c;
-struct UnkAnimFactory_l065c4c;
 
 // The creation flags, passed by value (the caller's copy goes by address: the class is not trivially copyable).
 struct UnkCreateFlags_l065c4c {
@@ -97,9 +96,9 @@ struct UnkCreateFlags_l065c4c {
     explicit UnkCreateFlags_l065c4c(u32 value) : bits(value) {}
     UnkCreateFlags_l065c4c(const UnkCreateFlags_l065c4c& other) : bits(other.bits) {}
 };
-bool fn_710117617c(UnkAnimComponent_617c* self, void* factory);
+bool fn_710117617c(UnkAnimComponent_617c* self, const CFilePathStrId& path);
 void fn_71002d589c(UnkAnimTreeNode_ovb0097* self, void* entity);
-extern UnkAnimFactory_l065c4c g_unk_7172a0ae48;
+extern CFilePathStrId g_unk_7172a0ae48;  // the path of the animation tree
 // The actor factory's create call as made here: the flags go by value (a temporary).
 using CreateActor_l065c4c = ReflectedObject* (*)(UnkActorDefFactory*, const CRntString*, base::core::CAsset*,
                                                  UnkCreateFlags_l065c4c, void*);
@@ -222,7 +221,7 @@ void fn_7101065c4c(UnkHolder_b0181* slot, void* a, void* b) {
     if (created && IsKindOf<fn_7100d70c20>(created)) {
         self->entity = static_cast<UnkEntity_l065c4c*>(created);
         if (UnkAnimation_l065c4c* animation = self->entity->animation) {
-            fn_710117617c(reinterpret_cast<UnkAnimComponent_617c*>(animation), &g_unk_7172a0ae48);
+            fn_710117617c(reinterpret_cast<UnkAnimComponent_617c*>(animation), g_unk_7172a0ae48);
             fn_71002d589c(animation->tree, self->entity);
             fn_71002df844(animation->tree);
         }

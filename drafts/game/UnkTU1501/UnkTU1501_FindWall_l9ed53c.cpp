@@ -114,7 +114,7 @@ struct UnkWallQuery_l9ed53c {
     CVector3D origin;
     u64 field_0x68;
 
-    explicit UnkWallQuery_l9ed53c(const CVector3D& o) {
+    explicit UnkWallQuery_l9ed53c(CVector3D o) {
         vtable = g_unk_7101a20fa8 + 2;
         field_0x50 = false;
         origin = o;
@@ -139,7 +139,7 @@ struct UnkSamusMovement_l9ed53c {
     UnkWallHit_l9ed53c wall;
 };
 
-static inline f32 Dot(const CVector3D& a, const UnkWallVec_l9ed53c& b) {
+inline f32 Dot(const CVector3D& a, const UnkWallVec_l9ed53c& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
@@ -168,8 +168,7 @@ bool fn_71009ed53c(UnkSamusMovement_l9ed53c* self, const CVector3D* pos, const C
         }
     }
 
-    const CVector3D start = *pos;
-    UnkWallQuery_l9ed53c query(start);
+    UnkWallQuery_l9ed53c query(*pos);
     u32 mask = self->mask;
     UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(*reinterpret_cast<const base::math::Vector3*>(pos));
     CVector2D delta;
@@ -180,17 +179,17 @@ bool fn_71009ed53c(UnkSamusMovement_l9ed53c* self, const CVector3D* pos, const C
         return false;
 
     const UnkWallHit_l9ed53c& hit = query.hit;
-    if ((hit.flags & 0x200) && hit.field_0x38 != 0.0f) {
-        f32 facing = Dot(*dir, hit.normal);
-        if (facing >= 0.0f)
-            return false;
-        if (hit.normal.y >= -0.001f && facing > -0.7f)
-            return false;
-    } else {
+    if (!(hit.flags & 0x200) || hit.field_0x38 == 0.0f) {
         f32 facing = Dot(*dir, hit.field_0x20);
         if (facing < 0.0f)
             return false;
-        if (hit.field_0x20.y < 0.0f && facing < 0.7f)
+        if (facing < 0.7f && hit.field_0x20.y < 0.0f)
+            return false;
+    } else {
+        f32 facing = Dot(*dir, hit.normal);
+        if (facing >= 0.0f)
+            return false;
+        if (facing > -0.7f && hit.normal.y >= -0.001f)
             return false;
     }
     *out = query.hit;
