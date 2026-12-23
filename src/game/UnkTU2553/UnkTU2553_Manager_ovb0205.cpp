@@ -180,7 +180,7 @@ void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag) {
         f.buf.a = 0xa0;
         f.buf.b = 1;
         f.target = reinterpret_cast<UnkCallableBase_b205*>(&f);
-        fn_7100dec38c(self, &f, value, flag, 1, 1);
+        fn_7100dec38c(self, &f, value, flag, true, true);
     }
     fn_7100d8be38(self->field_0x2848, value);
 }

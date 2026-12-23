@@ -5,6 +5,7 @@
 
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CBlackboard.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU55.h"
 #include "game/UnkTU811.h"
@@ -63,17 +64,15 @@ struct UnkTrackRecord_l546a30 {
         place.field_0x1b = 0;
         place.kind = 0;
     }
+
+    // Takes over everything but what `other` refers to.
+    void CopyValues(const UnkTrackRecord_l546a30& other) {
+        stamp = other.stamp;
+        pos = other.pos;
+        place = other.place;
+    }
 };
 static_assert(sizeof(UnkTrackRecord_l546a30) == 0x20, "UnkTrackRecord_l546a30 size");
-
-// Takes over `from`: the weak handle of what it refers to, and its values.
-static inline void Assign(UnkTrackRecord_l546a30& to, const UnkTrackRecord_l546a30& from) {
-    if (&to.handle != &from.handle)
-        CopyWeakRef(&to.handle, from.handle);
-    to.stamp = from.stamp;
-    to.pos = from.pos;
-    to.place = from.place;
-}
 
 struct UnkTrackSlot_l546a30 {
     UnkTrackRecord_l546a30 current;  // 0x0
@@ -81,41 +80,78 @@ struct UnkTrackSlot_l546a30 {
     base::math::CVector2D lastPosition;  // 0x30
 };
 
-struct UnkEmmyOwner_l546a30 {
+struct UnkActorTarget;
+
+struct UnkEmmyRelaxOwner_b59 {
     u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
+    UnkActorTarget* field_0x220;
 };
 
-struct UnkEmmyAI_l546a30 {
+struct UnkEmmyRelaxRecord_b59 {
+    char* field_0x0;
+    u8 pad_0x8[0x4];
+    u32 field_0xc;
+    u32 field_0x10;
+    u32 field_0x14;
+    u8 pad_0x18[0x2];
+    bool field_0x1a;
+    u8 pad_0x1b[0x40 - 0x1b];
+    u8 field_0x40;
+    u8 pad_0x41[0x3];
+    u32 field_0x44;
+    u32 field_0x48;
+    u32 field_0x4c;
+    u32 field_0x50;
+    u32 field_0x54;
+    u32 field_0x58;
+};
+
+struct UnkEmmyRelaxAI_b59 {
+    u8 pad_0x0[0x30];
+    UnkEmmyRelaxOwner_b59* owner;
+    u8 pad_0x38[0x1260 - 0x38];
+    CBlackboard blackboard;
+    u8 pad_after[0x14b40 - 0x1260 - sizeof(CBlackboard)];
+    UnkEmmyRelaxRecord_b59 field_0x14b40;
+};
+
+// The virtuals the function runs on the component.
+struct UnkEmmyVirtuals_l546a30 {
     void** vtable;
-    u8 pad_0x8[0x28];
-    UnkEmmyOwner_l546a30* owner;  // 0x30
-    u8 pad_0x38[0x14b40 - 0x38];
-    UnkTrackSlot_l546a30 target;  // 0x14b40
 
-    void vf_0x7c0() { reinterpret_cast<void (*)(UnkEmmyAI_l546a30*)>(vtable[0x7c0 / 8])(this); }
-    void vf_0x7c8(bool flag) { reinterpret_cast<void (*)(UnkEmmyAI_l546a30*, bool)>(vtable[0x7c8 / 8])(this, flag); }
-    void vf_0x7d0() { reinterpret_cast<void (*)(UnkEmmyAI_l546a30*)>(vtable[0x7d0 / 8])(this); }
+    void vf_0x7c0() { reinterpret_cast<void (*)(UnkEmmyVirtuals_l546a30*)>(vtable[0x7c0 / 8])(this); }
+    void vf_0x7c8(bool flag) {
+        reinterpret_cast<void (*)(UnkEmmyVirtuals_l546a30*, bool)>(vtable[0x7c8 / 8])(this, flag);
+    }
+    void vf_0x7d0() { reinterpret_cast<void (*)(UnkEmmyVirtuals_l546a30*)>(vtable[0x7d0 / 8])(this); }
 };
 
-// Whether `p` lies within 0.001 of `c` on both axes.
-static inline bool IsNear(const base::math::CVector2D& c, const UnkTrackPos_l546a30& p) {
-    return c.x + 0.001f >= p.x && c.x - 0.001f <= p.x && c.y - 0.001f <= p.y && c.y + 0.001f >= p.y;
+// Whether `value` lies within 0.001 of `center`.
+static inline bool IsNear(f32 center, f32 value) {
+    return center - 0.001f <= value && center + 0.001f >= value;
 }
 
-void fn_7100546a30(UnkEmmyRelaxAI_b59* ai, u32 state, UnkActor* other, void* arg) {
-    UnkEmmyAI_l546a30* self = reinterpret_cast<UnkEmmyAI_l546a30*>(ai);
-    UnkTrackSlot_l546a30& slot = self->target;
+static inline bool IsNear(const base::math::CVector2D& center, const UnkTrackPos_l546a30& pos) {
+    return IsNear(center.x, pos.x) && center.y - 0.001f <= pos.y && center.y + 0.001f >= pos.y;
+}
+
+void fn_7100546a30(UnkEmmyRelaxAI_b59* self, u32 state, UnkActor* other, void* arg) {
+    UnkTrackSlot_l546a30& slot = reinterpret_cast<UnkTrackSlot_l546a30&>(self->field_0x14b40);
     UnkTrackRecord_l546a30 record;
-    fn_7100546d18(reinterpret_cast<UnkEmmyAI_l546d18*>(ai), reinterpret_cast<UnkTrackInfo_l546d18*>(&record), state,
+    fn_7100546d18(reinterpret_cast<UnkEmmyAI_l546d18*>(self), reinterpret_cast<UnkTrackInfo_l546d18*>(&record), state,
                   other, static_cast<const UnkVec3*>(arg));
-    bool searching = fn_710117b348(self->owner->animation, fn_7100c18138());
-    if (record.stamp.id == 2 || !searching || !IsNear(slot.lastPosition, record.pos))
-        Assign(slot.current, record);
-    if (slot.current.stamp.id == 1)
-        self->vf_0x7c8(false);
-    else if (slot.current.stamp.id == 2)
-        self->vf_0x7c0();
+    bool searching =
+        fn_710117b348(reinterpret_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100c18138());
+    if (record.stamp.id == 2 || !searching || !IsNear(slot.lastPosition, record.pos)) {
+        if (static_cast<void*>(&slot.current) != &record)
+            CopyWeakRef(&slot.current.handle, record.handle);
+        slot.current.CopyValues(record);
+    }
+    UnkEmmyVirtuals_l546a30* virtuals = reinterpret_cast<UnkEmmyVirtuals_l546a30*>(self);
+    if (slot.current.stamp.id == 2)
+        virtuals->vf_0x7c0();
+    else if (slot.current.stamp.id == 1)
+        virtuals->vf_0x7c8(false);
     else
-        self->vf_0x7d0();
+        virtuals->vf_0x7d0();
 }

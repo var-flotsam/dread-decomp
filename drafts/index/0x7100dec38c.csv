@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100dec38c,784,drafts/game/UnkTU2553/UnkTU2553_Visit_ldec38c.cpp,control flow,69.8,55,lean-n,map loop: the two callback calls are not tail-merged as in the original (6 extra instructions); file holds the
