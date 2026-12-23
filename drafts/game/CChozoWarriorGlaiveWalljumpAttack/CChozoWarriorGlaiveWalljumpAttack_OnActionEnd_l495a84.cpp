@@ -18,25 +18,6 @@
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
-// Returned in memory (it has a copy constructor).
-struct UnkStrIdOut_b0266 {
-    UnkAttackStrIdRaw raw;
-    UnkStrIdOut_b0266(const UnkStrIdOut_b0266&);
-
-    void Release() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (raw.data && raw.data != &pool->empty) {
-                --raw.data->ref_count;
-                if (raw.data->ref_count == 0) {
-                    StringPool_Release(pool, raw.data);
-                    pool = g_string_pool;
-                }
-            }
-            raw.data = &pool->empty;
-        }
-    }
-};
-
 __attribute__((visibility("hidden"))) extern const Vector3 g_unk_71016499a0;  // the way to the right
 __attribute__((visibility("hidden"))) extern const Vector3 g_unk_71016499ac;  // the way to the left
 extern const u64 g_unk_71016499b8;                                            // reached through the GOT
@@ -121,9 +102,7 @@ bool fn_7100495a84(UnkGlaiveAttack_l495a84* self, const UnkGlaiveEvent_l495a84* 
         void* animation = self->owner->field_0x220;
         if (!animation)
             break;
-        UnkStrIdOut_b0266 id = fn_710049c59c(ai);
-        u64 action = id.raw.data->Key();
-        id.Release();
+        u64 action = fn_710049c59c(reinterpret_cast<UnkWarriorAI_l49c59c*>(ai)).data->Key();
         UnkSendAction(animation, action, kBodyTrack, 2, base::global::timeline::AllLayers().bits);
         break;
     }

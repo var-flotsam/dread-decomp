@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100df492c,2524,drafts/game/UnkTU2553/fn_7100df492c.cpp,operations,99.8,1,lean-r6k,only the static object offset from its guard differs (+0x90 in the original: other unit statics lie between th
+0x7100df492c,2524,drafts/game/UnkTU2553/UnkTU2553_ChangePlayer_ldf492c.cpp,match,100.0,0,laneb3,byte match; held: needs a ceiling; inline-static-dtor 40 and own-static 2; refused: its static carries an address label; so check.py refuses the raise (a guard without its static); first record Kind_SPECIALENERGY's static with check.py --update

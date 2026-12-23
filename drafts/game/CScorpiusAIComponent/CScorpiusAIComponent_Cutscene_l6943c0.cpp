@@ -7,6 +7,7 @@
 #include "game/CCharClassScorpiusAIComponent.h"
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/CScorpiusAIComponent.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
@@ -18,7 +19,6 @@
 
 using base::global::CStrId;
 using base::math::Vector3;
-using base::reflection::UnkReflTypeIdArg;
 
 struct UnkScorpiusActor_l6943c0 {
     void** vtable;
@@ -43,7 +43,7 @@ struct UnkScorpiusAI_l6943c0 {
     Vector3* points;  // 0x68
     u32 point_count;  // 0x70
     u8 pad_0x74[0x20];
-    bool closed;  // 0x94
+    u8 closed;  // 0x94
     u8 pad_0x95[0x10ab];
     s32 phase;  // 0x1140
     u8 pad_0x1144[0x13b8c];
@@ -51,12 +51,13 @@ struct UnkScorpiusAI_l6943c0 {
     u8 pad_0x14cd1[3];
     u32 field_0x14cd4;
     u8 pad_0x14cd8[0x18];
-    f32 field_0x14cf0;
-    f32 field_0x14cf4;
+    f32 range[2];  // 0x14cf0
+
+    u32 SegmentCount() const { return point_count - ((closed == 0) & (point_count != 0)); }
 };
 static_assert(__builtin_offsetof(UnkScorpiusAI_l6943c0, phase) == 0x1140, "phase");
 static_assert(__builtin_offsetof(UnkScorpiusAI_l6943c0, field_0x14cd0) == 0x14cd0, "field_0x14cd0");
-static_assert(__builtin_offsetof(UnkScorpiusAI_l6943c0, field_0x14cf0) == 0x14cf0, "field_0x14cf0");
+static_assert(__builtin_offsetof(UnkScorpiusAI_l6943c0, range) == 0x14cf0, "range");
 
 struct UnkScorpiusTunables_l6943c0 {
     u8 pad_0x0[0x4c];
@@ -64,60 +65,76 @@ struct UnkScorpiusTunables_l6943c0 {
     f32 field_0x50;
 };
 
-struct UnkMagnetSurfaceHusk_b48;
-struct UnkScorpiusKey_b59a4;
-
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704208[2];  // the two husks' names
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704200;
 
+static inline const UnkScorpiusTunables_l6943c0* Tunables() {
+    return reinterpret_cast<const UnkScorpiusTunables_l6943c0*>(&g_unk_7172703e88);
+}
+
+// The manager's object of this name.
 static inline UnkScorpiusActor_l6943c0* FindLandmark(const char* name) {
     UnkGameManager* manager = g_unk_7101d47310;
     u32 value = g_unk_71727bebb8;
     u64 id = StringCrc64(name, __builtin_strlen(name));
-    u32 kind = value;
+    alignas(8) u32 kind = value;
     return static_cast<UnkScorpiusActor_l6943c0*>(fn_7100deba8c(manager, &id, &kind));
 }
 
-static inline void MoveTo(UnkScorpiusActor_l6943c0* const& actor, UnkScorpiusActor_l6943c0* landmark) {
-    actor->vf_0xd0(landmark->transform.GetTranslation(), true);
-    actor->vf_0xd8(landmark->transform.GetAngle(), true);
-}
-
-static inline void Send(UnkAnimationComponent* animation, u64 hash, u64 kind, UnkReflTypeIdArg* mode,
-                        UnkReflTypeIdArg* mask) {
-    mode->id = 2;
-    mask->id = base::global::timeline::AllLayers().bits;
-    CAnimationComponent_SendActionToTrack(animation, hash, kind, mode, &g_action_blend_time_zero,
-                                          &g_anim_time_ref_start, mask);
+// The id of the action that follows a cutscene.
+static inline u64 AfterCutsceneAction() {
+    return GameManagerIdTable().field_0x1d78.data->Key();
 }
 
 static inline void MakeBreakable(const CStrId& name) {
-    u64 key = name.data->Key();
     UnkGameManager* manager = g_unk_7101d47310;
-    u32 kind = g_unk_71727bebb8;
+    u64 hash = name.data->Key();
+    u32 value = g_unk_71727bebb8;
+    u64 key = hash;
+    alignas(8) u32 kind = value;
     UnkWeakTarget* target = fn_7100debbc8(manager, &key, &kind);
     fn_7100925348(reinterpret_cast<UnkMagnetSurfaceHusk_b48*>(fn_7100692bb0(target)), true);
 }
 
+// The patrol's range, from the path's first and last points and the side the owner faces.
+static inline void UpdateRange(UnkScorpiusAI_l6943c0* self) {
+    u32 last = self->SegmentCount();
+    if (last != 0) {
+        f32* out = self->range;
+        Vector3 end = self->points[last];
+        Vector3 start = self->points[0];
+        if (self->owner->transform.GetMatrix().m[2] > 0.0f) {
+            out[0] = start.x + Tunables()->field_0x50;
+            out[1] = end.x - Tunables()->field_0x4c;
+        } else {
+            out[0] = end.x - Tunables()->field_0x50;
+            out[1] = start.x + Tunables()->field_0x4c;
+        }
+    }
+}
+
 void fn_71006943c0(UnkScorpiusAI_l6943c0* self) {
-    switch (0) {
-    // One request argument pair per send, each in a slot of its own.
-    UnkReflTypeIdArg mode1, mask1, mode2, mask2, mode3, mask3, mode4, mask4;
-    default:
-    if (UnkScorpiusActor_l6943c0* landmark = FindLandmark("LM_ScorpiusAfterCutscene"))
-        MoveTo(self->owner, landmark);
+    if (UnkScorpiusActor_l6943c0* landmark = FindLandmark("LM_ScorpiusAfterCutscene")) {
+        self->owner->vf_0xd0(landmark->transform.GetTranslation(), true);
+        self->owner->vf_0xd8(landmark->transform.GetAngle(), true);
+    }
     if (self->owner->animation) {
-        Send(self->owner->animation, GameManagerIdTable().field_0x1d78.data->Key(), 0xf4061ff25a2163d6, &mode1, &mask1);
-        Send(self->owner->animation, GameManagerIdTable().field_0x1d78.data->Key(), 0x722b01c64fe0ffe0, &mode2, &mask2);
+        UnkSendAction(self->owner->animation, AfterCutsceneAction(), 0xf4061ff25a2163d6, 2,
+                      g_action_blend_time_zero, g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
+        UnkSendAction(self->owner->animation, AfterCutsceneAction(), 0x722b01c64fe0ffe0, 2,
+                      g_action_blend_time_zero, g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
     }
     self->field_0x14cd4 = 0;
 
     UnkScorpiusActor_l6943c0* samus = reinterpret_cast<UnkScorpiusActor_l6943c0*>(fn_7100dec788(g_unk_7101d47310));
     UnkScorpiusActor_l6943c0* samus_landmark = FindLandmark("LM_ScorpiusAfterCutsceneSamus");
-    if (samus && samus_landmark)
-        MoveTo(samus, samus_landmark);
+    if (samus && samus_landmark) {
+        samus->vf_0xd0(samus_landmark->transform.GetTranslation(), true);
+        samus->vf_0xd8(samus_landmark->transform.GetAngle(), true);
+    }
     if (samus && samus->animation)
-        Send(samus->animation, GameManagerIdTable().field_0x1d78.data->Key(), 0xf4061ff25a2163d6, &mode3, &mask3);
+        UnkSendAction(samus->animation, AfterCutsceneAction(), 0xf4061ff25a2163d6, 2, g_action_blend_time_zero,
+                      g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
 
     if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
         UnkCameraCtrl* camera = fn_71010e2080(holder);
@@ -125,35 +142,24 @@ void fn_71006943c0(UnkScorpiusAI_l6943c0* self) {
     }
 
     if (self->phase == 2) {
-        if (UnkScorpiusActor_l6943c0* landmark = FindLandmark("LM_ScorpiusAfterDeactivateOCCutscene"))
-            MoveTo(self->owner, landmark);
+        if (UnkScorpiusActor_l6943c0* landmark = FindLandmark("LM_ScorpiusAfterDeactivateOCCutscene")) {
+            self->owner->vf_0xd0(landmark->transform.GetTranslation(), true);
+            self->owner->vf_0xd8(landmark->transform.GetAngle(), true);
+        }
         if (self->owner->animation)
             fn_710069409c(reinterpret_cast<UnkScorpiusAI_b59a4*>(self),
                           reinterpret_cast<const UnkScorpiusKey_b59a4*>(&g_unk_7172704200), true, 0.0f, -1.0f);
         UnkScorpiusActor_l6943c0* landmark = FindLandmark("LM_ScorpiusAfterDeactivateOCCutsceneSamus");
-        if (samus && landmark)
-            MoveTo(samus, landmark);
-        if (samus && samus->animation)
-            Send(samus->animation, GameManagerIdTable().field_0x1d78.data->Key(), 0xf4061ff25a2163d6, &mode4, &mask4);
-        MakeBreakable(g_unk_7172704208[0]);
-        MakeBreakable(g_unk_7172704208[1]);
-        u32 segments = self->point_count - (!self->closed && self->point_count != 0);
-        if (segments != 0) {
-            Vector3 last = self->points[segments];
-            Vector3 first = self->points[0];
-            const base::math::Matrix44& matrix =
-                fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->transform));
-            const UnkScorpiusTunables_l6943c0& tunables =
-                reinterpret_cast<const UnkScorpiusTunables_l6943c0&>(g_unk_7172703e88);
-            if (matrix.m[2] > 0.0f) {
-                self->field_0x14cf0 = tunables.field_0x50 + first.x;
-                self->field_0x14cf4 = last.x - tunables.field_0x4c;
-            } else {
-                self->field_0x14cf0 = last.x - tunables.field_0x50;
-                self->field_0x14cf4 = tunables.field_0x4c + first.x;
-            }
+        if (samus && landmark) {
+            samus->vf_0xd0(landmark->transform.GetTranslation(), true);
+            samus->vf_0xd8(landmark->transform.GetAngle(), true);
         }
+        if (samus && samus->animation)
+            UnkSendAction(samus->animation, AfterCutsceneAction(), 0xf4061ff25a2163d6, 2, g_action_blend_time_zero,
+                          g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
+        for (const CStrId& name : g_unk_7172704208)
+            MakeBreakable(name);
+        UpdateRange(self);
     }
     self->field_0x14cd0 = true;
-    }
 }

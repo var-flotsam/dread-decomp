@@ -111,9 +111,11 @@ struct UnkMagnetState_l9aca44 {
     CVector2D dir;              // 0x260
 };
 
-bool fn_71009ad000(UnkMagnetState_l9aca44* self, const CVector2D* dir, const UnkSegment2D* seg, const CVector2D* push,
-                   bool allowBack, bool allowForward, const void* frame, ActionInsertRequest* request, bool* fell,
-                   bool* turned);
+struct UnkMagnetState_l9ad000;
+struct UnkMagnetUpdate_l9ad000;
+bool fn_71009ad000(UnkMagnetState_l9ad000* self, const CVector2D* dir, const UnkSegment2D* seg, const CVector2D* push,
+                   bool allowBack, bool allowForward, const UnkMagnetUpdate_l9ad000* frame,
+                   ActionInsertRequest* request, bool* fell, bool* turned);
 void fn_71009acd24(UnkMagnetState_l9aca44* self, f32 angle, const UnkSegment2D* seg, const CVector2D* push,
                    bool allowBack, bool allowForward, const void* frame, ActionInsertRequest* request, bool* fell,
                    bool* turned);
@@ -167,8 +169,10 @@ bool fn_71009aca44(UnkMagnetState_l9aca44* self, bool turn) {
                           reinterpret_cast<ActionInsertRequest*>(&request), &unused, &unused);
             break;
         case 2: {
-            const bool moved = fn_71009ad000(self, &self->dir, seg, &push, false, false, self->mover->frame,
-                                             reinterpret_cast<ActionInsertRequest*>(&request), &unused, &unused);
+            const bool moved = fn_71009ad000(
+                reinterpret_cast<UnkMagnetState_l9ad000*>(self), &self->dir, seg, &push, false, false,
+                reinterpret_cast<const UnkMagnetUpdate_l9ad000*>(self->mover->frame),
+                reinterpret_cast<ActionInsertRequest*>(&request), &unused, &unused);
             if (request.action == -1 && moved) {
                 request = AsInsertRequest(fn_71009ac5f8(track));
                 const CVector3D side = {-1.0f, 0.0f, 0.0f};

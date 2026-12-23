@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006b4b88,2840,drafts/game/CShelmitPlasmaRayAttack/CShelmitPlasmaRayAttack_Update_l6b4b88.cpp,registers or order,93.9,43,laneb3,order only; 43 instructions: state 2 stores the send's mode before it loads the action id; state 8 schedules i

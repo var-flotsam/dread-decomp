@@ -1509,7 +1509,7 @@ address,size,name,name_source,subsystem,status
 0x7101165e44,48,fn_7101165e44,unknown,game/player?,O
 0x7101165e74,188,fn_7101165e74,unknown,game/player?,O
 0x7101165f30,3388,fn_7101165f30,unknown,game/player?,U
-0x7101166c6c,1748,fn_7101166c6c,unknown,game/player?,U
+0x7101166c6c,1748,fn_7101166c6c,unknown,game/player?,O
 0x7101167340,8,fn_7101167340,unknown,game/player?,O
 0x7101167348,1956,fn_7101167348,unknown,game/player?,O
 0x7101167aec,692,fn_7101167aec,unknown,game/player?,O

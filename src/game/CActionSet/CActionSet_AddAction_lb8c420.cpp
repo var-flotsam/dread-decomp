@@ -16,7 +16,8 @@ struct UnkUnit1728Big_b49;
 
 u64 ReadLengthPrefixedStrIdFromFile(CRntFile* file, void* out);
 void fn_7100b8970c(UnkUnit1728Big_b49* self);
-void fn_7100b89854(UnkUnit1728Big_b49* value, CStrId* name, u64* id, CRntFile* file, void* set);
+struct UnkActionDef_lb89854;
+void fn_7100b89854(UnkActionDef_lb89854* value, const CStrId* name, const u64* id, CRntFile* file, void* set);
 
 namespace {
 
@@ -92,6 +93,6 @@ void* fn_7100b8c420(UnkActionSet_b0104* set, CRntFile* file) {
     ReadLengthPrefixedStrIdFromFile(file, &name);
     u64 id = key;
     UnkUnit1728Big_b49* value = self->Add(id, name.data->string.key);
-    fn_7100b89854(value, &name, &id, file, self);
+    fn_7100b89854(reinterpret_cast<UnkActionDef_lb89854*>(value), &name, &id, file, self);
     return value;
 }

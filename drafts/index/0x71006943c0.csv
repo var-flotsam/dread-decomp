@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006943c0,2560,drafts/game/CScorpiusAIComponent/CScorpiusAIComponent_Cutscene_l6943c0.cpp,calls,7.6,590,large1222,calls 68 vs ours 70; frame 0xc0 vs 0xb0 (early stop). Stack slot layout of the send argument pairs and id/flag
+0x71006943c0,2560,drafts/game/CScorpiusAIComponent/CScorpiusAIComponent_Cutscene_l6943c0.cpp,registers or order,99.7,2,laneb3,two loads swapped in the second husk lookup (the key at +0x30 and the manager)

@@ -23,25 +23,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 
-// Returned in memory (it has a copy constructor).
-struct UnkStrIdOut_b0266 {
-    UnkAttackStrIdRaw raw;
-    UnkStrIdOut_b0266(const UnkStrIdOut_b0266&);
-
-    void Release() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (raw.data && raw.data != &pool->empty) {
-                --raw.data->ref_count;
-                if (raw.data->ref_count == 0) {
-                    StringPool_Release(pool, raw.data);
-                    pool = g_string_pool;
-                }
-            }
-            raw.data = &pool->empty;
-        }
-    }
-};
-
 struct UnkWarriorXAI_l482624 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x149a4];
     f32 land_scale;  // 0x149ac
@@ -103,8 +84,7 @@ void fn_7100482624(UnkLandAttack_l482624* self) {
     if (!animation)
         return;
 
-    UnkStrIdOut_b0266 id = fn_710049c59c(reinterpret_cast<ReflectedObject*>(ai));
-    id.Release();
+    fn_710049c59c(reinterpret_cast<UnkWarriorAI_l49c59c*>(ai));  // the id it returns is not used
     const u64 track = 0x6dda625e7c0919e0;
     const u64 kind = 0xf4061ff25a2163d6;
     base::reflection::UnkReflTypeIdArg mode;

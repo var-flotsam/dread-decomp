@@ -70,13 +70,13 @@ void refl_UnkStaticsUse_710050f04c(void** out) {
     out[24] = &unk_statics_anchor;
 }
 
-struct UnkEmmyGrabAttack_l50f04c {
+struct UnkGrabFx4_b61 {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
 };
 
 // CLEANUP(steering): padding: the unit's statics between the grab sound's path and its description
-void fn_710050f04c(UnkEmmyGrabAttack_l50f04c* self) {
+void fn_710050f04c(UnkGrabFx4_b61* self) {
     static UnkSoundDesc s_desc asm("g_unk_71726de870");
     s_desc.kind.field_0x0 = 0;
     s_desc.path = s_grab_sound;

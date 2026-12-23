@@ -2193,7 +2193,7 @@ address,size,name,name_source,subsystem,status
 0x7100a53508,588,fn_7100a53508,unknown,game/ai?,O
 0x7100a53754,36,fn_7100a53754,unknown,game/ai?,O
 0x7100a53778,4,fn_7100a53778,unknown,game/ai?,O
-0x7100a5377c,2028,fn_7100a5377c,unknown,game/ai?,U
+0x7100a5377c,2028,fn_7100a5377c,unknown,game/ai?,O
 0x7100a53f68,200,fn_7100a53f68,unknown,game/ai?,O
 0x7100a54030,28,CSPRTutoLogicAction::refl_GetDynamicClass,reflection,game/ai,O
 0x7100a5404c,12,CSPRTutoLogicAction::refl_Equals,reflection,game/ai,O
@@ -5828,7 +5828,7 @@ address,size,name,name_source,subsystem,status
 0x7100af693c,352,GUI::CChozoArchivesComposition::refl_InitClass,reflection,gui,O
 0x7100af6a9c,80,fn_7100af6a9c,unknown,gui?,O
 0x7100af6aec,88,fn_7100af6aec,unknown,gui?,O
-0x7100af6b44,3224,fn_7100af6b44,unknown,gui?,U
+0x7100af6b44,3224,fn_7100af6b44,unknown,gui?,O
 0x7100af77dc,292,fn_7100af77dc,unknown,gui?,O
 0x7100af7900,160,fn_7100af7900,unknown,gui?,O
 0x7100af79a0,520,CChozoArchivesComposition_RevealSecretMemoryOnce,inferred,gui?,O
@@ -5991,7 +5991,7 @@ address,size,name,name_source,subsystem,status
 0x7100afece0,36,fn_7100afece0,unknown,gui?,O
 0x7100afed04,52,fn_7100afed04,unknown,gui?,O
 0x7100afed38,96,fn_7100afed38,unknown,gui?,O
-0x7100afed98,3132,fn_7100afed98,unknown,gui?,U
+0x7100afed98,3132,fn_7100afed98,unknown,gui?,m
 0x7100aff9d4,40,fn_7100aff9d4,unknown,gui?,O
 0x7100aff9fc,408,fn_7100aff9fc,unknown,gui?,O
 0x7100affb94,28,fn_7100affb94,unknown,gui?,O

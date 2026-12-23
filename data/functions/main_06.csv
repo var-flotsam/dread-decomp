@@ -322,7 +322,7 @@ address,size,name,name_source,subsystem,status
 0x710060b344,1652,fn_710060b344,unknown,game/ai?,U
 0x710060b9b8,884,fn_710060b9b8,unknown,game/ai?,O
 0x710060bd2c,1168,fn_710060bd2c,unknown,game/ai?,U
-0x710060c1bc,1380,fn_710060c1bc,unknown,game/ai?,U
+0x710060c1bc,1380,fn_710060c1bc,unknown,game/ai?,O
 0x710060c720,1552,fn_710060c720,unknown,game/ai?,m
 0x710060cd30,276,fn_710060cd30,unknown,game/ai?,O
 0x710060ce44,1748,fn_710060ce44,unknown,game/ai?,m
@@ -1369,7 +1369,7 @@ address,size,name,name_source,subsystem,status
 0x71006314a8,12,fn_71006314a8,unknown,game/ai?,O
 0x71006314b4,412,fn_71006314b4,unknown,game/ai?,m
 0x7100631650,1600,fn_7100631650,unknown,game/ai?,U
-0x7100631c90,1020,fn_7100631c90,unknown,game/ai?,U
+0x7100631c90,1020,fn_7100631c90,unknown,game/ai?,m
 0x710063208c,376,CPoisonFlyDiveAttack_InitStateAndXDirectionToTarget,inferred,game/ai?,O
 0x7100632204,688,CPoisonFlyDiveAttack_SetState,inferred,game/ai?,O
 0x71006324b4,284,fn_71006324b4,unknown,game/ai?,O
@@ -2653,7 +2653,7 @@ address,size,name,name_source,subsystem,status
 0x710066a9e0,392,CRodotukSuckAttack_Update,inferred,game/ai?,O
 0x710066ab68,896,CRodotukSuckAttack_SetState,inferred,game/ai?,O
 0x710066aee8,236,fn_710066aee8,unknown,game/ai?,O
-0x710066afd4,1420,fn_710066afd4,unknown,game/ai?,U
+0x710066afd4,1420,fn_710066afd4,unknown,game/ai?,m
 0x710066b560,216,fn_710066b560,unknown,game/ai?,O
 0x710066b638,4096,fn_710066b638,unknown,game/ai?,U
 0x710066c638,308,fn_710066c638,unknown,game/ai?,O
@@ -3929,7 +3929,7 @@ address,size,name,name_source,subsystem,status
 0x710069b178,436,fn_710069b178,unknown,game/ai?,O
 0x710069b32c,12,fn_710069b32c,unknown,game/ai?,O
 0x710069b338,216,CScourgeTongueSlashAttack_UpdateStateMachine,inferred,game/ai?,O
-0x710069b410,1168,fn_710069b410,unknown,game/ai?,U
+0x710069b410,1168,fn_710069b410,unknown,game/ai?,O
 0x710069b8a0,380,CScourgeTongueSlashAttack_SetTongueBreakableTileBlockerOutline,inferred,game/ai?,O
 0x710069ba1c,24,fn_710069ba1c,unknown,game/ai?,O
 0x710069ba34,536,fn_710069ba34,unknown,game/ai?,O
@@ -4335,13 +4335,13 @@ address,size,name,name_source,subsystem,status
 0x71006ae820,296,fn_71006ae820,unknown,game/ai?,O
 0x71006ae948,1704,fn_71006ae948,unknown,game/ai?,U
 0x71006aeff0,1096,fn_71006aeff0,unknown,game/ai?,U
-0x71006af438,1040,fn_71006af438,unknown,game/ai?,U
+0x71006af438,1040,fn_71006af438,unknown,game/ai?,O
 0x71006af848,164,fn_71006af848,unknown,game/ai?,O
 0x71006af8ec,828,fn_71006af8ec,unknown,game/ai?,m
 0x71006afc28,664,fn_71006afc28,unknown,game/ai?,O
 0x71006afec0,604,fn_71006afec0,unknown,game/ai?,O
 0x71006b011c,728,fn_71006b011c,unknown,game/ai?,O
-0x71006b03f4,1036,fn_71006b03f4,unknown,game/ai?,U
+0x71006b03f4,1036,fn_71006b03f4,unknown,game/ai?,O
 0x71006b0800,384,fn_71006b0800,unknown,game/ai?,U
 0x71006b0980,964,fn_71006b0980,unknown,game/ai?,O
 0x71006b0d44,204,CShakernautAIComponent_FlipDirectionAndSide,inferred,game/ai?,O
@@ -4391,7 +4391,7 @@ address,size,name,name_source,subsystem,status
 0x71006b36bc,384,base::reflection::refl_InitType<CShelmitPlasmaRayAttack::EAttackState>,reflection,engine/reflection,O
 0x71006b383c,104,fn_71006b383c,unknown,game/ai?,O
 0x71006b38a4,96,fn_71006b38a4,unknown,game/ai?,O
-0x71006b3904,2224,fn_71006b3904,unknown,game/ai?,U
+0x71006b3904,2224,fn_71006b3904,unknown,game/ai?,O
 0x71006b41b4,344,CShelmitPlasmaRayAttack_SendNavigationParamsByTargetXDistance,inferred,game/ai?,O
 0x71006b430c,628,fn_71006b430c,unknown,game/ai?,O
 0x71006b4580,20,fn_71006b4580,unknown,game/ai?,O
@@ -4399,7 +4399,7 @@ address,size,name,name_source,subsystem,status
 0x71006b46c8,568,fn_71006b46c8,unknown,game/ai?,O
 0x71006b4900,648,CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects,inferred,game/ai?,O
 0x71006b4b88,2840,fn_71006b4b88,unknown,game/ai?,U
-0x71006b56a0,1376,fn_71006b56a0,unknown,game/ai?,U
+0x71006b56a0,1376,fn_71006b56a0,unknown,game/ai?,O
 0x71006b5c00,528,fn_71006b5c00,unknown,game/ai?,O
 0x71006b5e10,476,fn_71006b5e10,unknown,game/ai?,U
 0x71006b5fec,276,fn_71006b5fec,unknown,game/ai?,O
@@ -5027,7 +5027,7 @@ address,size,name,name_source,subsystem,status
 0x71006cec98,404,CTakumakuDashAttack_UpdateTargetSideAndState,inferred,game/ai?,O
 0x71006cee2c,492,fn_71006cee2c,unknown,game/ai?,U
 0x71006cf018,1348,fn_71006cf018,unknown,game/ai?,U
-0x71006cf55c,1364,fn_71006cf55c,unknown,game/ai?,U
+0x71006cf55c,1364,fn_71006cf55c,unknown,game/ai?,O
 0x71006cfab0,508,fn_71006cfab0,unknown,game/ai?,O
 0x71006cfcac,500,fn_71006cfcac,unknown,game/ai?,O
 0x71006cfea0,472,fn_71006cfea0,unknown,game/ai?,U

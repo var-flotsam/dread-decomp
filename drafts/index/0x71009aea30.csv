@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009aea30,1416,drafts/game/CSamusMagnetGloveMovementState/CParams/fn_71009aea30.cpp,control flow,21.1,279,lean-r2kh,stack layout (transition at sp+0x50 vs sp+8) shifts everything; direction (0x26c) load hoisted above the use_d
+0x71009aea30,1416,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_AnimEvent_l9aea30.cpp,conditions,99.4,2,laneb3,one branch pair; 2 instructions: in the first surface switch; case 0's second compare (angle <= low limit) bra

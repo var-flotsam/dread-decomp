@@ -5708,6 +5708,7 @@ generated:0x71012040c8,unresolved,3,
 0x71001a5aa4,unresolved,10,
 0x71001a5d20,unresolved,11,
 0x71001b1b90,unresolved,6,
+0x71001b3fb8,unresolved,5,"classes: inline-static-dtor 5; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x71001c7d80,unresolved,1,
 0x71001d1fd0,unresolved,1,
 0x71001d6e00,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: cloud4: byte matches whose only unchecked references are header inline helpers' statics and their guards (the string pool's holder with its destructor registration; the channel masks AllChannels and NoChannels)
@@ -5798,6 +5799,7 @@ generated:0x71012040c8,unresolved,3,
 0x71004495a8,unresolved,4,
 0x710048acac,unresolved,7,
 0x710048b740,unresolved,12,
+0x710048e708,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x71004936f8,unresolved,4,
 0x710049d418,unresolved,1,
 0x71004a9990,unresolved,1,
@@ -5805,8 +5807,11 @@ generated:0x71012040c8,unresolved,3,
 0x71004b9cc4,unresolved,10,
 0x71004bf9a8,unresolved,1,
 0x71004bfaa8,unresolved,1,
+0x71004c19d0,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
+0x71004c6b44,section,1,"classes: own-table 1; own-table compared: 0x71004c6b44: all four one-byte entries of the switch's jump table equal the original's at 0x7101649ac8, from the same base, and each leads inside the function; by: Claude; on: 2026-12-23; why: laneb3: a byte match whose only unchecked reference is its own switch jump table"
 0x71004c8ad4,unresolved,7,
 0x71004c8f58,unresolved,4,
+0x71004d35b0,unresolved,3,"classes: own-static 3; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x71004d9014,unresolved,7,
 0x71004db05c,unresolved,3,"classes: own-static 3; by: var-flotsam; on: 2026-12-20; why: PR #1287 (batch nodraft1220): byte matches whose only unchecked references are their own local static and guard (0x71004db05c) or header inline-helper statics and guards (EnsureStringPool with a destructor registration, UnkMaskOf<UnkMusicMaskTag>::All/None); standing classes own-static, inline-static-dtor, inline-static"
 0x71004f7570,unresolved,8,classes: inline-static 8; by: Claude; on: 2026-12-23; why: cloud4: byte matches whose only unchecked references are header inline helpers' statics and their guards (the string pool's holder with its destructor registration; the channel masks AllChannels and NoChannels)
@@ -5845,6 +5850,7 @@ generated:0x71012040c8,unresolved,3,
 0x71005b42d4,unresolved,2,
 0x71005b675c,unresolved,1,
 0x71005b68c0,unresolved,1,
+0x71005bf13c,unresolved,3,"classes: own-static 3; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x71005c743c,unresolved,2,
 0x71005c7508,unresolved,2,
 0x71005ce70c,unresolved,1,
@@ -6051,6 +6057,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100b22910,unresolved,4,
 0x7100b22e50,unresolved,4,
 0x7100b23090,unresolved,4,
+0x7100b37c90,unresolved,23,"classes: inline-static-dtor 23; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x7100b38610,unresolved,4,
 0x7100b3874c,unresolved,4,
 0x7100b3d508,unresolved,4,"classes: inline-static-dtor 4; by: var-flotsam; on: 2026-12-22; why: statics of inlined helpers and the function's own local statics, byte-identical"
@@ -6066,6 +6073,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100b8719c,unresolved,4,
 0x7100b874cc,string,1,
 0x7100b8970c,unresolved,4,
+0x7100b89854,unresolved,2,"classes: inline-static-dtor 2; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x7100b8a428,unresolved,4,
 0x7100b8b964,unresolved,4,
 0x7100b8be4c,unresolved,4,
@@ -6074,6 +6082,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100bb2894,unresolved,7,
 0x7100bc7fe8,unresolved,25,
 0x7100bca2a0,unresolved,13,
+0x7100bd41bc,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x7100be1054,unresolved,4,
 0x7100c04134,unresolved,1,
 0x7100c073f0,unresolved,1,
@@ -6277,6 +6286,7 @@ generated:0x71012040c8,unresolved,3,
 0x71011415f4,unresolved,32,
 0x71011496a0,unresolved,5,
 0x710114c618,unresolved,7,
+0x7101166c6c,unresolved,12,"classes: own-static 12; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x7101170b2c,unresolved,4,
 0x7101170da0,unresolved,10,
 0x71011757f4,unresolved,7,

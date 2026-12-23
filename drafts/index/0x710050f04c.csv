@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710050f04c,544,drafts/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_PlayGrabSound_l50f04c.cpp,match,100.0,0,anyu1222d-held,byte match; held: needs a ceiling; own-static; 0 to 2; refused so far: a guard named without its static
+0x710050f04c,544,drafts/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_PlayGrabSound_l50f04c.cpp,match,100.0,0,laneb3,byte match; held: needs a ceiling; own-static; 0 to 2; refused: its static carries an address label; so check.py refuses the raise (a guard without its static); a plain static is accepted at 0 to 8

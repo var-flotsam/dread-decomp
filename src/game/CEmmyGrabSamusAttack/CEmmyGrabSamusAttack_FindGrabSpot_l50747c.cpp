@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/CEmmyGrabSamusAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkCollisionRecord.h"
@@ -22,26 +23,6 @@ struct UnkNameHolder_50816c;
 u32 fn_710050816c(UnkNameHolder_50816c* self);
 f32 fn_7100977c88(void*, char* owner);
 extern base::global::CStrId g_unk_71726de5b0 __attribute__((visibility("hidden")));
-
-struct UnkGrabSide_l50747c {
-    f32 values[6];
-};
-
-struct UnkGrabSpotHead_l50747c {
-    bool found;         // 0x0
-    UnkVec3Bits point;  // 0x4
-    f32 field_0x10[9];
-    UnkGrabSide_l50747c side_a;  // 0x34
-    UnkGrabSide_l50747c side_b;  // 0x4c
-    u32 field_0x64;
-};
-
-struct UnkGrabSpot_l50747c {
-    UnkGrabSpotHead_l50747c head = UnkGrabSpotHead_l50747c();
-    f32 field_0x68 = 1.0f;
-    f32 field_0x6c[7] = {};
-};
-static_assert(sizeof(UnkGrabSpot_l50747c) == 0x88, "layout");
 
 void fn_71005084dc(UnkActor* owner, UnkGrabSpot_l50747c* spot, UnkGrabSide_l50747c* first,
                    UnkGrabSide_l50747c* second, f32 speed, f32 other_speed, f32 a, f32 b, f32 c,

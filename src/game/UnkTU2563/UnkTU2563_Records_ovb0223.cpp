@@ -330,7 +330,7 @@ static inline void ForEachPlace(UnkRoom_b0223* self, UnkHandleList_b0223* list, 
 }
 
 void fn_7100e41028(UnkRoom_b0223* self) {
-    ForEachPlace<0xc00, 0x60f0, 0x437a0000, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_71009088a0(reinterpret_cast<UnkFreezeRoom_ovb0106*>(self))), fn_71008fe62c);
+    ForEachPlace<0xc00, 0x60f0, 0x437a0000, false>(self, reinterpret_cast<UnkHandleList_b0223*>(fn_71009088a0()), fn_71008fe62c);
 }
 
 void fn_7100e41268(UnkRoom_b0223* self) {
