@@ -136,8 +136,8 @@ inline void DestroyDestructorFirst(void* obj) {
     }                                                                                                   \
     DREAD_REFL_GETTER_BODY_(T, base::global::CStrId(base::global::StrIdInline{}, #T, true), nullptr)
 
-// Only the descriptor constructor (CClass's constructor for T::refl_Description), for a class whose getter isn't generated. T may
-// be a template instance with commas in its arguments.
+// The descriptor constructor (CClass's constructor for T::refl_Description), as the getter macros instantiate it; on its own
+// for a class whose getter isn't generated. T may be a template instance with commas in its arguments.
 #define DREAD_REFLECTED_DESCRIPTOR(...)                                                                 \
     template base::reflection::CClass::CClass(const base::global::CStrId&,                             \
                                               const base::reflection::CClass*,                         \

@@ -56,8 +56,7 @@ public:
     bool field_0xd0 = false;  // 0xd0
     // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
     f32 field_0xd4 = 0.16f;  // 0xd4
-    // Documented unknown: switches a comparison in the attack component's fn_7101136f2c that has no name (data/documented_unknowns.csv)
-    bool field_0xd8 = false;  // 0xd8
+    bool bumps_by_world_side = false;  // 0xd8: whether the owner's animation for bumping into its target goes by the side the target is on, left or right, not by whether it is in front of the owner or behind it (the name is inferred)
     base::global::CStrId sDefeatedEnemyClass;  // 0xe0
     // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
     bool field_0xe8 = true;  // 0xe8
@@ -88,8 +87,7 @@ public:
     f32 fMeleeCounterCameraMinExtraZDist = 1300.0f;  // 0x14c: the reflected property fMeleeCounterCameraMinExtraZDist's storage (the name is the property's)
     base::global::CStrId sAutoLockOnColliderID;  // 0x150
     bool bAutoLockOnColliderMissilesPredictEndPos = false;  // 0x158
-    // Documented unknown: a value one subclass's slot 0x70 returns to the melee component; the slot's values have no name (data/documented_unknowns.csv)
-    u32 field_0x15c = 3;  // 0x15c
+    u32 frozen_melee_result = 3;  // 0x15c: the result of a melee attack on a Takumaku while it is frozen: 3, the attack only does its damage (the name is inferred)
     // Documented unknown: bits a navigation query takes at its +0x60, which has no name (data/documented_unknowns.csv)
     u32 field_0x160 = 0;  // 0x160
     // Documented unknown: bits a navigation query takes at its +0x64, which has no name (data/documented_unknowns.csv)
@@ -102,10 +100,8 @@ public:
     base::math::CVector3D vCrazyFXPositionOffset = {};  // 0x180
     base::math::CVector3D vCrazyFXRotationOffset = {};  // 0x18c
     bool bWantsRotateOnMeleeCrazy = true;  // 0x198
-    // Documented unknown: makes the melee component's fn_710092e4e8 true outright; what that result means is not known (data/documented_unknowns.csv)
-    bool field_0x199 = false;  // 0x199
-    // Documented unknown: makes the melee component's fn_710092e4e8 true while the attacker hangs (CCharClassHangTrack) and a state of its movement is not 13; what the result is for is not known (data/documented_unknowns.csv)
-    bool field_0x19a = false;  // 0x19a
+    bool melee_only_from_front = false;  // 0x199: whether a melee attack reaches the AI only when it is in front of the attacker; nothing was found that sets it (the name is inferred)
+    bool hanging_melee_only_from_front = false;  // 0x19a: the same for an attacker that hangs (CCharClassHangTrack), even when the AI flies, for which it is not so otherwise; nothing was found that sets it (the name is inferred)
     bool bMeleeBigAIReaction = false;  // 0x19b: the reflected property bMeleeBigAIReaction's storage (the name is the property's)
     bool bAllowMultipleMeleeHits;  // 0x19c: the reflected property bAllowMultipleMeleeHits's storage (the name is the property's)
     f32 hanging_target_extra_path_distance = 0.0f;  // 0x1a0: extra distance from its path at which a hanging target still counts as reachable (the name is inferred)
@@ -248,6 +244,7 @@ static_assert(offsetof(CCharClassAIComponent, joins_team) == 0xc4, "CCharClassAI
 static_assert(offsetof(CCharClassAIComponent, bUseNavmeshPath) == 0xc5, "CCharClassAIComponent::bUseNavmeshPath");
 static_assert(offsetof(CCharClassAIComponent, bSuspendIfNotInFrustum) == 0xc6, "CCharClassAIComponent::bSuspendIfNotInFrustum");
 static_assert(offsetof(CCharClassAIComponent, eInFrustumMode) == 0xc8, "CCharClassAIComponent::eInFrustumMode");
+static_assert(offsetof(CCharClassAIComponent, bumps_by_world_side) == 0xd8, "CCharClassAIComponent::bumps_by_world_side");
 static_assert(offsetof(CCharClassAIComponent, sDefeatedEnemyClass) == 0xe0, "CCharClassAIComponent::sDefeatedEnemyClass");
 static_assert(offsetof(CCharClassAIComponent, eNavigablePathType) == 0xec, "CCharClassAIComponent::eNavigablePathType");
 static_assert(offsetof(CCharClassAIComponent, fMinYNormalInPath) == 0xf0, "CCharClassAIComponent::fMinYNormalInPath");
@@ -276,12 +273,15 @@ static_assert(offsetof(CCharClassAIComponent, fMeleeCameraTime) == 0x148, "CChar
 static_assert(offsetof(CCharClassAIComponent, fMeleeCounterCameraMinExtraZDist) == 0x14c, "CCharClassAIComponent::fMeleeCounterCameraMinExtraZDist");
 static_assert(offsetof(CCharClassAIComponent, sAutoLockOnColliderID) == 0x150, "CCharClassAIComponent::sAutoLockOnColliderID");
 static_assert(offsetof(CCharClassAIComponent, bAutoLockOnColliderMissilesPredictEndPos) == 0x158, "CCharClassAIComponent::bAutoLockOnColliderMissilesPredictEndPos");
+static_assert(offsetof(CCharClassAIComponent, frozen_melee_result) == 0x15c, "CCharClassAIComponent::frozen_melee_result");
 static_assert(offsetof(CCharClassAIComponent, sCrazyEndAnim) == 0x168, "CCharClassAIComponent::sCrazyEndAnim");
 static_assert(offsetof(CCharClassAIComponent, bWantsCoordinateAttacks) == 0x171, "CCharClassAIComponent::bWantsCoordinateAttacks");
 static_assert(offsetof(CCharClassAIComponent, sCrazyFXNode) == 0x178, "CCharClassAIComponent::sCrazyFXNode");
 static_assert(offsetof(CCharClassAIComponent, vCrazyFXPositionOffset) == 0x180, "CCharClassAIComponent::vCrazyFXPositionOffset");
 static_assert(offsetof(CCharClassAIComponent, vCrazyFXRotationOffset) == 0x18c, "CCharClassAIComponent::vCrazyFXRotationOffset");
 static_assert(offsetof(CCharClassAIComponent, bWantsRotateOnMeleeCrazy) == 0x198, "CCharClassAIComponent::bWantsRotateOnMeleeCrazy");
+static_assert(offsetof(CCharClassAIComponent, melee_only_from_front) == 0x199, "CCharClassAIComponent::melee_only_from_front");
+static_assert(offsetof(CCharClassAIComponent, hanging_melee_only_from_front) == 0x19a, "CCharClassAIComponent::hanging_melee_only_from_front");
 static_assert(offsetof(CCharClassAIComponent, bMeleeBigAIReaction) == 0x19b, "CCharClassAIComponent::bMeleeBigAIReaction");
 static_assert(offsetof(CCharClassAIComponent, bAllowMultipleMeleeHits) == 0x19c, "CCharClassAIComponent::bAllowMultipleMeleeHits");
 static_assert(offsetof(CCharClassAIComponent, hanging_target_extra_path_distance) == 0x1a0, "CCharClassAIComponent::hanging_target_extra_path_distance");
