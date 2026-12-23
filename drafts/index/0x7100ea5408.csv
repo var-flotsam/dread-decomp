@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ea5408,380,drafts/game/UnkTU2566/UnkTU2566_PlaceAtCenter_lea5408.cpp,operations,65.3,32,lean-j,original keeps the centre in registers (x as an integer in w23; y in s9) and stores the point only before the

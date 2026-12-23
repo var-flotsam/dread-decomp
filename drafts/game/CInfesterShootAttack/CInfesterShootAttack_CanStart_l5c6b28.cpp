@@ -85,6 +85,7 @@ static inline f32 Facing(CAttack* self) {
     return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(Owner(self)->transform)).m[5];
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {
     bool ok = fn_7100360b84(self, arg, mode);
     UnkActor* target = fn_7100d7c990(OwnerActor(self));
@@ -102,36 +103,38 @@ bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {
     UnkInfesterMovement_l5c6b28* movement = reinterpret_cast<UnkInfesterMovement_l5c6b28*>(movementObject);
 
     UnkInfesterShot_l5c6b28& shot = ai->shot;
-    bool inReach = shot.state->mode != 0 || !(Facing(self) > 0.0f) ||
-                   fn_71005cbcb4(reinterpret_cast<UnkInfesterAI_ovb0130*>(ai)) ||
-                   (Below(Owner(self)->y, fn_7100d7c990(OwnerActor(self))->field_0x37c,
-                          fn_7100d7c990(OwnerActor(self))->field_0x54) &
-                    (ai->field_0x3f == 0));
+    // Only an idle AI that faces up looks at where the target is.
+    bool inReach = true;
+    if (shot.state->mode == 0 && Facing(self) > 0.0f &&
+        !fn_71005cbcb4(reinterpret_cast<UnkInfesterAI_ovb0130*>(ai))) {
+        bool below = Below(Owner(self)->y, fn_7100d7c990(OwnerActor(self))->field_0x37c,
+                           fn_7100d7c990(OwnerActor(self))->field_0x54);
+        inReach = ai->field_0x3f == 0 && below;
+    }
     UnkShotLimits_l5c6b28 limits = movement->limits;
     f32 reach = Owner(self)->radius + 100.0f;
     u32 side;
     fn_71005cc96c(reinterpret_cast<UnkInfesterSelf_l5cc96c*>(ai), &side);
     bool found = fn_71005cc54c(ai, static_cast<u8>(side), limits, reach);
-    if (!inReach)
-        return false;
-    if (!found || !shot.ready)
-        return false;
-
-    if (shot.state->mode == 0) {
-        f32 facing = Facing(self);
-        if ((facing + 0.01f >= 0.0f && facing - 0.01f <= 0.0f) || Facing(self) < 0.0f) {
-            UnkActor* other = fn_7100d7c990(OwnerActor(self));
-            if (other->field_0x54 >= Owner(self)->y + Owner(self)->radius)
-                return false;
+    bool canShoot = found && inReach;
+    if (canShoot && shot.ready) {
+        if (shot.state->mode == 0) {
+            f32 facing = Facing(self);
+            if ((facing + 0.01f >= 0.0f && facing - 0.01f <= 0.0f) || Facing(self) < 0.0f) {
+                UnkActor* other = fn_7100d7c990(OwnerActor(self));
+                if (other->field_0x54 >= Owner(self)->y + Owner(self)->radius)
+                    return false;
+            }
         }
-    }
-    if (shot.state->mode != 0) {
-        if (!fn_71005cbc14(ai))
+        if (shot.state->mode != 0) {
+            if (!fn_71005cbc14(ai))
+                return false;
+            if (shot.state->mode != 0)
+                return !fn_71005c6da0(self);
+        }
+        if (!fn_71005cbc64(ai))
             return false;
-        if (shot.state->mode != 0)
-            return !fn_71005c6da0(self);
+        return !fn_71005c6da0(self);
     }
-    if (!fn_71005cbc64(ai))
-        return false;
-    return !fn_71005c6da0(self);
+    return false;
 }

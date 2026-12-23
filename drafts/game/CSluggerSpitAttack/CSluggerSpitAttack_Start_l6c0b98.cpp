@@ -24,8 +24,8 @@ struct UnkSluggerOwner_l6c0b98 {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
-    UnkEffectSink* sink;                // 0x218
-    UnkWeakTarget* animation;           // 0x220
+    UnkEffectSink* sink;       // 0x218
+    UnkWeakTarget* animation;  // 0x220
     u8 pad_0x228[0x298 - 0x228];
     void* facing;  // 0x298
 };
@@ -49,10 +49,8 @@ struct UnkSluggerLink_l6c0b98 {
     // Listens to `animation` instead.
     void Attach(UnkWeakTarget* animation) {
         Detach();
-        if (animation) {
-            fn_7100316018(animation, &ref);
-            fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
-        }
+        fn_7100316018(animation, &ref);
+        fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
     }
 };
 
@@ -115,12 +113,6 @@ struct UnkStringKey_l6c0b98 {
     void* key;
 };
 
-// The start of the attack as the common part of an attack sees it.
-struct UnkSluggerAttackView_l6c0b98 {
-    void** vtable;
-    UnkSluggerOwner_l6c0b98* owner;  // 0x8
-};
-
 struct UnkSluggerSpitAttackReset;
 u32 fn_71006c4214(char* p0, char* p1);
 void fn_71006c0930(UnkSluggerSpitAttackReset* self);
@@ -137,21 +129,18 @@ void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
     }
     base::math::Vector3 angles = self->owner->xform.GetAngle();
 
-    const base::math::Matrix44& m = reinterpret_cast<UnkSluggerAttackView_l6c0b98*>(self)->owner->xform.GetMatrix();
-    base::math::Vector3 dir = m.m[2] >= 0.0f ? g_unk_710164a740 : g_unk_710164a74c;
+    base::math::Vector3 dir = self->owner->xform.GetMatrix().m[2] >= 0.0f ? g_unk_710164a740 : g_unk_710164a74c;
     const CStrId* name = self->AnimationName();
     void* entry = fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                                 reinterpret_cast<const UnkStringKey_l6c0b98*>(name->data)->key);
-    bool turning = false;
     if (entry) {
         const base::reflection::CClass* turn_track = fn_7100d2b3a8();
-        turning = fn_710006ba58(static_cast<u8*>(entry) + 0x170, turn_track);
-    }
-    if (turning) {
-        angles.y = -angles.y;
-        dir.x = -dir.x;
-        dir.y = -dir.y;
-        dir.z = -dir.z;
+        if (fn_710006ba58(static_cast<u8*>(entry) + 0x170, turn_track)) {
+            dir.x = -dir.x;
+            dir.y = -dir.y;
+            dir.z = -dir.z;
+            angles.y = -angles.y;
+        }
     }
 
     if (void* facing = self->owner ? self->owner->facing : nullptr) {
@@ -161,11 +150,11 @@ void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
         params.field_0x20[1] = 0;
         params.field_0x30 = 0;
         params.vtable = g_unk_7101a25b10 + 2;
-        params.field_0x34 = 5;
-        params.dir.has = true;
         params.field_0x3b = 0;
         params.field_0x3d = 0;
+        params.field_0x34 = 5;
         params.dir.value = dir;
+        params.dir.has = true;
         params.field_0x38 = 1;
         params.field_0x39 = 1;
         fn_71006f4b0c(facing, &params, 1);

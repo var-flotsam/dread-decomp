@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710098a660,924,drafts/game/CSamusAirMovementState/CParams/fn_710098a660.cpp,operations,88.7,26,lean-r2kh,2 instructions short in the pose reset stores (0x60-0xb8 layout guessed) plus register swaps on the position c
+0x710098a660,924,drafts/game/CSamusAirMovementState/CParams/CParams_Enter_l98a660.cpp,registers or order,98.7,3,laneb1,3 instructions: the load of offset.x against the move of position.x from its general register

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710063d920,1096,drafts/game/CQuetzoaXMultiTargetAttack/CQuetzoaXMultiTargetAttack_Launch_l63d920.cpp,registers or order,96.0,11,anyu1222p,11 insns; registers only: one s3/s4 pair in origin + aim * 50; and y/z of the right-axis cross take swapped re
+0x710063d920,1096,drafts/game/CQuetzoaXMultiTargetAttack/CQuetzoaXMultiTargetAttack_Launch_l63d920.cpp,registers or order,98.5,4,laneb1,registers only; 4 instructions: s3 and s4 swapped in aim.y * 50 and in aim.x * 0 of the first cross product

@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
+#include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU365.h"
@@ -52,7 +53,7 @@ struct UnkCannonRef_l464be8 {
 
 struct UnkCannonVec_l464be8 {
     f32 x, y, z;
-    UnkCannonVec_l464be8() : x(0.0f), y(0.0f), z(0.0f) {}
+    UnkCannonVec_l464be8(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
 };
 
 struct UnkCannonHit_l464be8 {
@@ -62,15 +63,17 @@ struct UnkCannonHit_l464be8 {
     UnkCannonVec_l464be8 point;
     UnkCannonVec_l464be8 field_0x20;
     UnkCannonVec_l464be8 normal;
-    f32 fraction;
+    u32 field_0x38;
     u32 flags;
     u32 field_0x40;
 
-    UnkCannonHit_l464be8() : id(-1), fraction(0), flags(0), field_0x40(0) {}
+    UnkCannonHit_l464be8()
+        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
+          flags(0), field_0x40(0) {}
 };
 static_assert(sizeof(UnkCannonHit_l464be8) == 0x48, "UnkCannonHit_l464be8 layout");
 
-// The sweep's callback object: the first hit.
+// The hit query the sweep fills.
 struct UnkCannonQuery_l464be8 {
     void** vtable;
     UnkCannonHit_l464be8 hit;
@@ -83,11 +86,14 @@ struct UnkCannonQuery_l464be8 {
     ~UnkCannonQuery_l464be8() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkLavaDropsShape_A2_b71 {
-    u8 pad_0x0[0xb0];
+// A circle shape on the stack.
+struct UnkCannonShape_l464be8 {
+    u64 storage[0x16];
 
-    UnkLavaDropsShape_A2_b71(const void* source, f32 size) { fn_7100d6169c(this, source, size); }
-    ~UnkLavaDropsShape_A2_b71() { fn_7100d61750(this); }
+    UnkCannonShape_l464be8(const void* source, f32 size) {
+        fn_7100d6169c(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this), source, size);
+    }
+    ~UnkCannonShape_l464be8() { fn_7100d61750(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this)); }
 };
 
 struct UnkSelf_710046514c;
@@ -137,7 +143,9 @@ inline UnkActor* HitActor_l464be8(const UnkCannonHit_l464be8& hit) {
     return nullptr;
 }
 
-bool fn_7100464be8(UnkCannonShotAttack_l464be8* self, const CVector3D* target, CVector3D* out) {
+bool fn_7100464be8(UnkLineOfFire_l477e48* line, const base::math::Vector3* target, void* result, u32) {
+    UnkCannonShotAttack_l464be8* self = reinterpret_cast<UnkCannonShotAttack_l464be8*>(line);
+    CVector3D* out = static_cast<CVector3D*>(result);
     CVector3D aim;
     aim.x = 0.0f;
     aim.y = 0.0f;
@@ -165,9 +173,11 @@ bool fn_7100464be8(UnkCannonShotAttack_l464be8* self, const CVector3D* target, C
         Matrix44 muzzle = Identity_l464be8();
         fn_7100466d54(self, &frame, &aim, &angle, &muzzle, false);
 
-        UnkLavaDropsShape_A2_b71 shape(g_unk_7101649758, 20.0f);
-        CVector3D from = CVector3D{muzzle.m[3], muzzle.m[7], muzzle.m[11]} -
-                         CVector3D{muzzle.m[0], muzzle.m[4], muzzle.m[8]} * 50.0f;
+        UnkCannonShape_l464be8 shape(g_unk_7101649758, 20.0f);
+        // 50 units behind the muzzle, along its x axis.
+        CVector3D along = {muzzle.m[0], muzzle.m[4], muzzle.m[8]};
+        CVector3D position = {muzzle.m[3], muzzle.m[7], muzzle.m[11]};
+        CVector3D from = {position.x - along.x * 50.0f, position.y - along.y * 50.0f, position.z - along.z * 50.0f};
         CVector2D delta;
         {
             CVector3D move = aim - from;
@@ -177,12 +187,13 @@ bool fn_7100464be8(UnkCannonShotAttack_l464be8* self, const CVector3D* target, C
         start.m[3] = from.x;
         start.m[7] = from.y;
         start.m[11] = from.z;
-        UnkCannonQuery_l464be8 query;
-        if (SweepShapeAgainstCollisionTree(tree, self->owner->data->collision_mask,
-                                           reinterpret_cast<UnkShape*>(&shape),
-                                           reinterpret_cast<const UnkMtx44*>(&start),
-                                           reinterpret_cast<const Vec2*>(&delta), &query, false)) {
-            if (HitActor_l464be8(query.hit) != actor)
+        const u32 mask = self->owner->data->collision_mask;
+        {
+            UnkCannonQuery_l464be8 query;
+            if (SweepShapeAgainstCollisionTree(tree, mask, reinterpret_cast<UnkShape*>(&shape),
+                                               reinterpret_cast<const UnkMtx44*>(&start),
+                                               reinterpret_cast<const Vec2*>(&delta), &query, false) &&
+                HitActor_l464be8(query.hit) != actor)
                 return false;
         }
     }
