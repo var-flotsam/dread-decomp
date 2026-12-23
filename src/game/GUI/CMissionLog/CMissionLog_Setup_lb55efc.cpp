@@ -33,7 +33,8 @@ extern HIDDEN CStrId g_unk_7172765048;
 struct UnkStruct_71011ebdb4;
 void fn_71011ff474(UnkGuiDisplayObject* list);
 struct UnkMissionLog_lb55efc;
-void fn_7100b56980(UnkMissionLog_lb55efc* self);
+struct UnkMissionLog_lb56980;
+void fn_7100b56980(UnkMissionLog_lb56980* self);
 
 struct UnkEntriesLabel_lb55efc {
     u8 pad_0x0[0x321];
@@ -150,5 +151,5 @@ void fn_7100b55efc(UnkMissionLog_lb55efc* self) {
         fn_71011ec424(self->CloseButton(), CRntString("#GUI_MAPMENU_LABEL_CLOSE"));
     else if (fn_7100deac24(g_unk_7101d47310))
         fn_71011ec424(self->CloseButton(), CRntString("#GUI_MAPMENU_LABEL_BACK"));
-    fn_7100b56980(self);
+    fn_7100b56980(reinterpret_cast<UnkMissionLog_lb56980*>(self));
 }
