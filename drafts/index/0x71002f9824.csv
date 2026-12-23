@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71002f9824,620,drafts/game/CAbility/CAbility_UpdateHeldState_l2f9824.cpp,registers or order,74.8,39,anyu1222b,block order: the two found-state tails (request 4 and request 3) are swapped

@@ -1,0 +1,67 @@
+// Unit 253: starts or restarts the timed colour blend of the slot registered under `key` (kind, mode),
+// from one given colour to another over a duration. Names and layouts are placeholders.
+#include "base/color/CColor4F.h"
+#include "game/UnkSlots.h"
+#include "game/UnkTU218.h"
+#include "types.h"
+
+using base::color::CColor4F;
+
+// A blend of a slot's colour: the entries of UnkSlots seen whole.
+struct UnkSlotBlend {
+    CColor4F from;
+    CColor4F to;
+    f32 time;  // left, counting down to 0
+    f32 duration;
+    u32 id;
+    u32 kind;
+    u32 mode;
+};
+static_assert(__builtin_offsetof(UnkSlotBlend, id) == 0x28, "UnkSlotBlend placeholder layout");
+
+static inline UnkSlotBlend* UnkBlendAt(UnkSlots* self, u64 i) {
+    return reinterpret_cast<UnkSlotBlend*>(self->entries[i]);
+}
+
+// Starts the blend of the slot `id` (kind, mode): a running blend of the same slot is restarted; otherwise a
+// free one is taken, if fewer than nine run. False when no blend is free.
+static inline bool StartBlend(UnkSlots* self, u32 id, u32 kind, const CColor4F* from, const CColor4F* to,
+                              f32 duration, u32 mode) {
+    u32 count = self->count;
+    const bool room = count < 9;
+    u64 i = 0;
+    bool running = false;
+    s32 index = count;
+    for (; i < count; ++i) {
+        UnkSlotBlend* blend = UnkBlendAt(self, i);
+        if (blend->id == id && blend->kind == kind) {
+            bool same = blend->mode == mode;
+            if (same)
+                index = i;
+            running |= same;
+        }
+    }
+    bool ok = room || running;
+    if (ok) {
+        if (!running)
+            self->count = count + 1;
+        UnkSlotBlend* blend = UnkBlendAt(self, index);
+        blend->from = *from;
+        blend->to = *to;
+        blend->time = duration;
+        blend->duration = duration;
+        blend->id = id;
+        blend->kind = kind;
+        blend->mode = mode;
+    }
+    return ok;
+}
+
+// False when the slot is unknown or no blend is free.
+bool fn_71001c2d7c(UnkSlots* self, u64 key, u32 kind, const CColor4F* from, const CColor4F* to, f32 duration,
+                   u32 mode) {
+    u32 id = 0;
+    if (!fn_7100199d88(self->info, &key, &id))
+        return false;
+    return StartBlend(self, id, kind, from, to, duration, mode);
+}

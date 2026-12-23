@@ -18,7 +18,7 @@ using base::color::CColor4F;
 using base::global::CStrId;
 
 // Blends the slot registered under `key` from one colour to another over `duration`.
-bool fn_71001c2d7c(UnkSlots* self, f32 duration, u64 key, u32 kind, const CColor4F* from, const CColor4F* to,
+bool fn_71001c2d7c(UnkSlots* self, u64 key, u32 kind, const CColor4F* from, const CColor4F* to, f32 duration,
                    u32 mode);
 
 // The part of the object fn_7100233684 returns that holds the slots.
@@ -105,6 +105,6 @@ s32 fn_71010907f0(lua_State* L) {
     Override(to.g, to_g);
     Override(to.b, to_b);
     Override(to.a, to_a);
-    fn_71001c2d7c(owner->slots, duration, key, kind, &from, &to, 1);
+    fn_71001c2d7c(owner->slots, key, kind, &from, &to, duration, 1);
     return 0;
 }

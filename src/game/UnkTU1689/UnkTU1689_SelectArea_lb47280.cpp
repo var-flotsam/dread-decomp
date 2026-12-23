@@ -106,7 +106,7 @@ void fn_7100b47280(UnkAreaSelect_lb47280* self) {
         UnkIdMenu* id_menu = menu->field_0x238 ? menu->field_0x238[2] : nullptr;
         fn_7100b2ad0c(id_menu, *fn_7100de9bf8(g_unk_7101d47310), area);
         menu->field_0x8b0 = 0.5f;
-        fn_7100b3feb8(reinterpret_cast<UnkMapTimersController_b43a3*>(menu), 2, 1);
+        fn_7100b3feb8(reinterpret_cast<UnkMapTimersController_b43a3*>(menu), 2, true);
         bool listed = false;
         s32* it = map->ids;
         for (u64 left = map->id_count; left; --left, ++it) {
