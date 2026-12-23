@@ -34,9 +34,7 @@ static inline UnkUserDataOwner* GetOwner() {
 
 // The unit's properties ("BossRushRecord", "DreadRushRecord", "SurvivalRushRecord",
 // "SurvivalRushTime"), the records' type (CBossRushManager::SRushRecord) and the id of the user
-// data's section that holds them (one of the unit's static ids).
-extern UnkPropertyEx<> g_unk_71727bca40;
-extern UnkPropertyEx<> g_unk_71727bca80;
+// data's section that holds them (one of the unit's static ids) are declared in game/UnkTU2544.h.
 
 // A record read from the section is converted to the record type.
 struct UnkRushRecordTag;

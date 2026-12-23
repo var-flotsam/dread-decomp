@@ -15,14 +15,12 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
 using base::global::CRntFile;
 using base::global::CStrId;
-
-// Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 
 struct UnkIdHash_ldfb930 {
     u8 pad_0x0[0x30];

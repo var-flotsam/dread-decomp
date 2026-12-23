@@ -28,11 +28,9 @@ extern UnkStatics_7100dd14a0 g_unk_71727bdb68 __attribute__((visibility("hidden"
 extern f32 g_unk_71727bca30;
 extern f32 g_unk_7101aa94ac;
 extern StrIdBase g_unk_71727bca38;
-extern UnkPropertyEx<> g_unk_71727bca40;
 extern void* g_unk_7101aa94d8[];
 void fn_7100dcfb6c(void* p);
 void fn_7100db464c(void* p);
-extern UnkPropertyEx<> g_unk_71727bca80;
 void fn_7100db49e4(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100db4718();
 extern char g_unk_71727bcc78[];

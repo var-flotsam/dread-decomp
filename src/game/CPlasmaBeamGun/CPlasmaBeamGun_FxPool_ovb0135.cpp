@@ -121,8 +121,6 @@ void fn_7100851d6c(UnkFxCache* cache, const CFilePathStrId* path, u32 kind, bool
     Preload<fn_7100852698>(cache, path, kind, flag);
 }
 
-void CPowerBeamGun_PreloadEffects(UnkPlasmaBeamGun_ovb0135* self);
-
 static inline UnkFxCache* FxCache() {
     if (!g_unk_71726b0cd8) {
         UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));

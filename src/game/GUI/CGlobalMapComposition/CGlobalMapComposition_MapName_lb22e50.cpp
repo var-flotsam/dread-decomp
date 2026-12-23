@@ -34,7 +34,6 @@ using base::global::StringPoolEntry;
 struct UnkStateKey;
 struct UnkEnumType;
 extern UnkEnumType g_unk_71729f0238;
-extern UnkEnumType g_unk_71729f0240;
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7172762e5c[2];
 
 struct UnkGlobalMapComposition_b2b868;

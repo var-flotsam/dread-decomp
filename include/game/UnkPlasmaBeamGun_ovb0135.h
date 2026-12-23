@@ -9,4 +9,6 @@ struct UnkPlasmaBeamGun_ovb0135 {
     bool fx_registered;  // 0x1870
 };
 
+// Registers the effects with the cache (src/game/CPowerBeamGun/CPowerBeamGun_RegisterFx_l8548bc.cpp).
+void CPowerBeamGun_PreloadEffects(UnkPlasmaBeamGun_ovb0135* self);
 void CPowerBeamGun_ReleaseEffects(UnkPlasmaBeamGun_ovb0135* self);
