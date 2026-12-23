@@ -6620,7 +6620,7 @@ address,size,name,name_source,subsystem,status
 0x7100cdc2e8,4,fn_7100cdc2e8,unknown,game/characters?,O
 0x7100cdc2ec,4,fn_7100cdc2ec,unknown,linker,L
 0x7100cdc2f0,1568,fn_7100cdc2f0,unknown,game/characters?,U
-0x7100cdc910,908,fn_7100cdc910,unknown,game/characters?,U
+0x7100cdc910,908,fn_7100cdc910,unknown,game/characters?,O
 0x7100cdcc9c,28,CCharClassSoundBaseEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100cdccb8,12,CCharClassSoundBaseEvent::refl_Equals,reflection,game/characters,O
 0x7100cdccc4,8,CCharClassSoundBaseEvent::refl_Hash,reflection,game/characters,O

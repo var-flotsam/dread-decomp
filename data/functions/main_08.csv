@@ -1291,7 +1291,7 @@ address,size,name,name_source,subsystem,status
 0x710083660c,240,fn_710083660c,unknown,game?,O
 0x71008366fc,336,fn_71008366fc,unknown,game?,O
 0x710083684c,188,fn_710083684c,unknown,game?,O
-0x7100836908,680,fn_7100836908,unknown,game?,U
+0x7100836908,680,fn_7100836908,unknown,game?,O
 0x7100836bb0,28,CGun::refl_GetDynamicClass,reflection,game,O
 0x7100836bcc,28,CGun::CTunableGun::refl_GetDynamicClass,reflection,game,O
 0x7100836be8,36,fn_7100836be8,unknown,game?,O
@@ -4344,7 +4344,7 @@ address,size,name,name_source,subsystem,status
 0x71008cff64,748,fn_71008cff64,unknown,game/components?,O
 0x71008d0250,1264,fn_71008d0250,unknown,game/components?,O
 0x71008d0740,184,fn_71008d0740,unknown,game/components?,O
-0x71008d07f8,528,fn_71008d07f8,unknown,game/components?,U
+0x71008d07f8,528,fn_71008d07f8,unknown,game/components?,O
 0x71008d0a08,540,fn_71008d0a08,unknown,game/components?,M
 0x71008d0c24,400,fn_71008d0c24,unknown,game/components?,U
 0x71008d0db4,320,fn_71008d0db4,unknown,game/components?,O
@@ -4393,7 +4393,7 @@ address,size,name,name_source,subsystem,status
 0x71008d6a34,400,fn_71008d6a34,unknown,game/components?,U
 0x71008d6bc4,368,fn_71008d6bc4,unknown,game/components?,O
 0x71008d6d34,4,fn_71008d6d34,unknown,game/components?,O
-0x71008d6d38,528,fn_71008d6d38,unknown,game/components?,U
+0x71008d6d38,528,fn_71008d6d38,unknown,game/components?,O
 0x71008d6f48,1672,fn_71008d6f48,unknown,game/components?,O
 0x71008d75d0,1208,fn_71008d75d0,unknown,game/components?,U
 0x71008d7a88,588,fn_71008d7a88,unknown,game/components?,m
