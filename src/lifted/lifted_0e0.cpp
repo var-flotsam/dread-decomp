@@ -48,7 +48,6 @@ namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
-namespace lift_guard { using base::global::EnsureFilePathPool; }
 extern char g_unk_71726a0220[];
 extern char g_unk_71726af0b0[];
 extern char g_unk_71727254f8[];

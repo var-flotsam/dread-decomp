@@ -48,7 +48,6 @@ namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
-namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace callee { char* fn_7100928c0c(char*); }
 char* fn_7100931fac(char* p0) {
     char* r0_19 = p0;
