@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100cdc910,908,drafts/game/CCharClassSoundBaseEvent/CCharClassSoundBaseEvent_PlaySound_lcdc910.cpp,match,100.0,0,land1222,bytes match; an exit-registered sound static has a second low half sharing one page; which check.py counts as class other (not approved for a ceiling raise)

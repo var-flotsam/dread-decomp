@@ -9,7 +9,7 @@
 #include "game/UnkTU2677.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
-#include "../../../src/game_aca57c/UnkBufferString.h"
+#include "../../game_aca57c/UnkBufferString.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"

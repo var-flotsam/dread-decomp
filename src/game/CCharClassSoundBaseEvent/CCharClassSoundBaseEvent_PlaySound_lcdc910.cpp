@@ -26,6 +26,7 @@ namespace {
 alignas(8) char unk_statics_0[0x70];
 char unk_statics_anchor;
 }  // namespace
+// CLEANUP(steering): padding: stands in for an unreconstructed 0x70-byte static between the guard and the desc
 void refl_UnkStaticsUse_7100cdc910(void** out) {
     out[0] = unk_statics_0;
     out[1] = &unk_statics_anchor;
