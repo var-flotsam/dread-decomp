@@ -35,7 +35,8 @@ struct UnkDoorEmmyFX_b50 {
     UnkGuiKeyList* keys() { return reinterpret_cast<UnkGuiKeyList*>(field_0x70); }
 };
 
-void fn_71007b5f58(UnkDoorEmmyFX_b50* self, u32 a, u32 b);
+struct UnkDoorEmmyFX_l7b5f58;
+void fn_71007b5f58(UnkDoorEmmyFX_l7b5f58* self, bool start, bool alternate);
 
 void CDoorEmmyFXComponent_SetEmmyChaseKey(UnkDoorEmmyFX_b50* self, bool add) {
     UnkEmmyPlayer_b50* player = reinterpret_cast<UnkEmmyPlayer_b50*>(fn_7100dec788(g_unk_7101d47310));
@@ -56,5 +57,5 @@ void CDoorEmmyFXComponent_SetEmmyChaseKey(UnkDoorEmmyFX_b50* self, bool add) {
         after = fn_710002fb70(list);
     }
     if (before != after)
-        fn_71007b5f58(self, 0, 1);
+        fn_71007b5f58(reinterpret_cast<UnkDoorEmmyFX_l7b5f58*>(self), false, true);
 }

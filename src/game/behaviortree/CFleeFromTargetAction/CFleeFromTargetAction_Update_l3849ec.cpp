@@ -7,6 +7,7 @@
 #include "game/GetPathSegmentEntryOrFallback.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
+#include "game/behaviortree/CFleeFromTargetAction.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -57,8 +58,6 @@ struct UnkFleeParams_l3849ec {
 };
 
 bool fn_7100383b64(UnkFleeFromTarget_l3849ec* self);
-bool fn_7100383c80(UnkFleeFromTarget_l3849ec* self, CVector3D* pos, bool* out, bool* in);
-bool fn_71003845a8(UnkFleeFromTarget_l3849ec* self);
 
 inline bool UnkIsNear_l3849ec(f32 a, f32 b) {
     const f32 low = a - 0.001f;

@@ -6,6 +6,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU883.h"
@@ -16,7 +17,6 @@
 struct UnkItemLife_l8e1ea4;
 void fn_71008e1ea4(UnkItemLife_l8e1ea4* self);
 struct UnkWaterTriggerChange_la68480;
-void fn_7100a68480(UnkWaterTriggerChange_la68480* self, bool flag);
 u32 fn_71008e2a74(char* p0, char* p1);
 
 // What the owner's object is given (+0x30).

@@ -48,23 +48,20 @@ static inline UnkNavMeshManager* NavMeshManager() {
     return g_unk_71726a4510;
 }
 
-// Why a route cannot be steered to the wanted side from its start: bits, 0 when it can.
-enum {
-    UnkSwarmRoute_SameSide = 1,
-    UnkSwarmRoute_Crossing = 2,
-};
+// The cell flag that says which side it lies on.
+enum { UnkSwarmCell_Side = 2 };
 
-static inline u32 ClassifyRoute(UnkSwarmComponent_l73cbe4* self, UnkNavMesh* mesh, u16 from_cell, u16 to_cell) {
-    bool from_side = (fn_71002b009c(fn_710027a328(mesh, from_cell)) & 2) != 0;
-    if ((self->params->field_0x58 != 0) == from_side)
-        return 0;
-    bool to_side = (fn_71002b009c(fn_710027a328(mesh, to_cell)) & 2) != 0;
-    u32 route = 0;
-    if (from_side == to_side)
-        route |= UnkSwarmRoute_SameSide;
-    if (from_side != to_side)
-        route |= UnkSwarmRoute_Crossing;
-    return route;
+// Whether the route can be steered to the side the swarm wants: it starts there. `same_side` is set when both
+// ends lie on the other side.
+static inline bool IsSteerable(UnkSwarmComponent_l73cbe4* self, UnkNavMesh* mesh, u16 from_cell, u16 to_cell, u32& same_side) {
+    same_side = 0;
+    u32 from_side = fn_71002b009c(fn_710027a328(mesh, from_cell)) & UnkSwarmCell_Side;
+    if ((self->params->field_0x58 != 0) != (from_side != 0)) {
+        u32 crossing = (fn_71002b009c(fn_710027a328(mesh, to_cell)) ^ from_side) & UnkSwarmCell_Side;
+        same_side = crossing == 0;
+        return (same_side | crossing) == 0;
+    }
+    return true;
 }
 
 bool fn_710073cbe4(UnkSwarmComponent_l73cbe4* self, const CVector2D* from, const CVector2D* to, void* path,
@@ -89,10 +86,10 @@ bool fn_710073cbe4(UnkSwarmComponent_l73cbe4* self, const CVector2D* from, const
     bool result = false;
     bool plan = true;
     if (!any_side) {
-        u32 route = ClassifyRoute(self, mesh, from_cell, to_cell);
-        if (route == 0)
+        u32 same_side;
+        if (IsSteerable(self, mesh, from_cell, to_cell, same_side))
             query.field_0x154 = 2;
-        else if (route & UnkSwarmRoute_SameSide)
+        else if (same_side)
             plan = false;
     }
     if (plan)

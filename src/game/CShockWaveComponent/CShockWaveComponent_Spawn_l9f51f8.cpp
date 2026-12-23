@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAutclastChargeAttack.h"
+#include "game/CChozoWarriorXAIComponent.h"
 #include "game/CDrop.h"
 #include "game/CLifeComponent.h"
 #include "game/CShockWaveComponent.h"
@@ -91,8 +92,6 @@ struct UnkSpawnedFx_l9f51f8 {
     u8 pad_0x10c[0x4e];
     bool field_0x15a;
 };
-
-void* fn_710048fba4(void* owner);
 
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {

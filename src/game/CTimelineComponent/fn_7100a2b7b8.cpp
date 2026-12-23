@@ -36,7 +36,7 @@ static inline void AppendBitwise(base::global::CRntVector<T>& a, const T& value)
     ++a.count;
 }
 
-void fn_7100a2d054(UnkKeyedTable* table, UnkTableEntry* entry);  // erase
+UnkTableEntry* fn_7100a2d054(UnkKeyedTable* table, UnkTableEntry* entry);  // erase
 
 // NON_MATCHING(minor): register allocation in the two lookups (the original keeps the found
 // index and the count in different registers and materialises one more zero).

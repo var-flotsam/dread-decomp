@@ -1775,7 +1775,7 @@ address,size,name,name_source,subsystem,status
 0x7100076450,76,fn_7100076450,unknown,engine/reflection?,O
 0x71000764a0,44,fn_71000764a0,unknown,game?,O
 0x71000764d0,368,fn_71000764d0,unknown,game/components?,O
-0x7100076640,440,fn_7100076640,unknown,ai/navmesh?,U
+0x7100076640,440,fn_7100076640,unknown,ai/navmesh?,O
 0x7100076800,56,fn_7100076800,unknown,game?,O
 0x7100076840,8,fn_7100076840,unknown,game?,O
 0x7100076850,36,SmoothStepCubic,inferred,game/components?,O

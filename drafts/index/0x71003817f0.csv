@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003817f0,552,drafts/game/behaviortree/CGoToTargetAction/CGoToTargetAction_Start_l3817f0.cpp,calls,23.1,105,anyu1222m,one extra call (14 vs 13; not identified) and one extra stack slot; ours 20 bytes longer; self/ai registers di
+0x71003817f0,552,drafts/game/behaviortree/CGoToTargetAction/CGoToTargetAction_Start_l3817f0.cpp,registers or order,83.3,23,lanea2,only the order of the request constructor's stores (value.kind/by_reference is stored later in the original);

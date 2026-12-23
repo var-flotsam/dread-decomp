@@ -17,6 +17,7 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU127.h"
+#include "game/UnkTU133.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU284.h"
 #include "game/UnkXformNode.h"
@@ -30,13 +31,9 @@ struct UnkFrozenAsFrostbite_l7f48d8;
 struct UnkFrozenAsFrostbite_ovb0114;
 
 extern const u8 g_unk_7172720e20[] __attribute__((visibility("hidden")));
-extern const u8 g_unk_7172720e40[] __attribute__((visibility("hidden")));
-extern const u8 g_unk_7172720e48[] __attribute__((visibility("hidden")));
 
 void fn_71007f5db4(void* object, void* slot);
 void fn_71007f5f44(void* object, void* slot);
-UnkSwitchObject* fn_7100daaf3c(UnkManager_71726af468* self, const u64* key, bool flag);
-void fn_7100146380(UnkSwitchObject* self);
 void fn_71001463b0(UnkSwitchObject* self);
 void CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(UnkFrozenAsFrostbite_ovb0114* self);
 void fn_71007f6100(UnkSwitchObject** first, UnkSwitchObject** last);
@@ -206,7 +203,7 @@ void fn_71007f48d8(UnkFrozenAsFrostbite_l7f48d8* self, u32 arg) {
             if (UnkFxObject_ovb0041* fx = fn_71003b7db0(ModelManager(), g_unk_7172720e20, false, true)) {
                 if (fn_71007f4d8c(&self->objects, third)) {
                     CFXComponent_AddNamedEffect(
-                        control, fx, reinterpret_cast<UnkRinkaEntry_ruc**>(const_cast<u8*>(g_unk_7172720e40)), nullptr,
+                        control, fx, reinterpret_cast<UnkRinkaEntry_ruc**>(&g_unk_7172720e40), nullptr,
                         0);
                     const base::math::Vector3 position =
                         reinterpret_cast<const UnkFrostbiteIce_l7f48d8*>(fn_71007f4d8c(&self->objects, third))
@@ -218,7 +215,7 @@ void fn_71007f48d8(UnkFrozenAsFrostbite_l7f48d8* self, u32 arg) {
             if (UnkFxObject_ovb0041* fx = fn_71003b7db0(ModelManager(), g_unk_7172720e20, false, true)) {
                 if (fn_71007f4d8c(&self->objects, third * 2)) {
                     CFXComponent_AddNamedEffect(
-                        control, fx, reinterpret_cast<UnkRinkaEntry_ruc**>(const_cast<u8*>(g_unk_7172720e48)), nullptr,
+                        control, fx, reinterpret_cast<UnkRinkaEntry_ruc**>(&g_unk_7172720e48), nullptr,
                         0);
                     const base::math::Vector3 position =
                         reinterpret_cast<const UnkFrostbiteIce_l7f48d8*>(fn_71007f4d8c(&self->objects, third * 2))

@@ -42,8 +42,6 @@ struct UnkCutsceneOwner_A5_b69 {
     base::global::CRntVector<UnkElem_0x88> entries;
 };
 
-void fn_71007a95f8(UnkCutsceneOwner_A5_b69* self, u32 index, bool a, bool b, bool c);
-
 static inline void* ArgPtrOrNull_A5_b69(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;

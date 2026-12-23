@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008659c4,884,drafts/game/CCollisionComponent/fn_71008659c4.cpp,operations,5.4,203,lean-oc1,set erase: original reloads count after moving the last item (untyped element store); so its Resize memset pat
+0x71008659c4,884,drafts/game/CCollisionComponent/CCollisionComponent_RemoveItem_l8659c4.cpp,registers or order,93.2,15,lanea2,same instructions in the same order; after the first find the original keeps the index in the count's register

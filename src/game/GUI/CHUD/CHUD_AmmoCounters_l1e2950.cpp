@@ -9,6 +9,8 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/DeferredSet.h"
+#include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/GUI/CHUD.h"
 #include "game/GUI/CLabel.h"
@@ -210,5 +212,174 @@ bool fn_71011e7c18(UnkHud_2950* self, const UnkItemChange_2950* change) {
 bool fn_71011e7cbc(UnkHud_2950* self, const UnkItemChange_2950* change) {
     UnkItemChange_2950 copy = *change;
     fn_71011e42cc(self, &copy);
+    return false;
+}
+
+// ---- The reset ----
+
+struct UnkClone_fn_7100712798;
+struct UnkClone_fn_710071294c;
+extern template void base::DeferredSet<UnkClone_fn_7100712798>::Add(UnkClone_fn_7100712798*);
+extern template void base::DeferredSet<UnkClone_fn_710071294c>::Remove(UnkClone_fn_710071294c*);
+
+struct UnkHud_l1e2cac;
+
+void fn_71011e2824(UnkHud_2950* self);
+void fn_71011e2cac(UnkHud_l1e2cac* self);
+void fn_71011e3b24(UnkHud_2950* self, u32 life);
+
+struct UnkColor_l1e3ff0 {
+    f32 r, g, b, a;
+    UnkColor_l1e3ff0(f32 r, f32 g, f32 b, f32 a) : r(r), g(g), b(b), a(a) {}
+};
+
+// A display object as far as its name id.
+struct UnkNamedObject_l1e3ff0 {
+    u8 pad_0x0[0x130];
+    base::global::StringPoolEntry* name;  // 0x130
+};
+
+struct UnkChildLink_l1e3ff0 {
+    UnkGuiDisplayObject* child;
+    UnkChildLink_l1e3ff0* next;
+};
+
+// The player's life component.
+struct UnkLife_l1e3ff0 {
+    u8 pad_0x0[0x54];
+    f32 current;  // 0x54
+    u8 pad_0x58[0xc0];
+    u8 listeners[0x1f4];  // 0x118
+    f32 tank_size;        // 0x30c
+    u8 pad_0x310[4];
+    s32 tanks;  // 0x314
+};
+static_assert(__builtin_offsetof(UnkLife_l1e3ff0, tanks) == 0x314, "layout");
+
+struct UnkHudPlayer_l1e3ff0 {
+    u8 pad_0x0[0x1c0];
+    UnkLife_l1e3ff0* life;  // 0x1c0
+};
+
+struct UnkHudGame_l1e3ff0 {
+    u8 pad_0x0[0x1ba8];
+    u8 item_listeners[8];  // 0x1ba8
+};
+
+// A callback bound to the HUD, registered in a set of the player's life while `set` is not null.
+struct UnkLifeListener_l1e3ff0 {
+    void* set;
+    void* object;
+    void (*function)();
+
+    void Listen(UnkLife_l1e3ff0* life) {
+        if (set) {
+            static_cast<base::DeferredSet<UnkClone_fn_710071294c>*>(set)->Remove(
+                reinterpret_cast<UnkClone_fn_710071294c*>(this));
+            set = nullptr;
+        }
+        set = life->listeners;
+        static_cast<base::DeferredSet<UnkClone_fn_7100712798>*>(set)->Add(
+            reinterpret_cast<UnkClone_fn_7100712798*>(this));
+    }
+};
+
+// The same, in the game manager's set of item listeners.
+struct UnkItemListener_l1e3ff0 {
+    void* set;
+    void* object;
+    void (*function)();
+
+    void Listen(UnkHudGame_l1e3ff0* game) {
+        if (set) {
+            fn_7100840f50(set, &set);
+            set = nullptr;
+        }
+        set = game->item_listeners;
+        fn_7100841270(set, &set);
+    }
+};
+
+struct UnkHud_l1e3ff0;
+
+struct UnkHudVtable_l1e3ff0 {
+    void* slots[0x3d];
+    void (*SendEvent)(UnkHud_l1e3ff0* self, const char* name, bool flag);  // 0x1e8
+};
+
+struct UnkHud_l1e3ff0 {
+    UnkHudVtable_l1e3ff0* vtable;
+    u8 pad_0x8[0x1c8];
+    UnkChildLink_l1e3ff0* children;  // 0x1d0
+    u8 pad_0x1d8[0x59];
+    bool field_0x231;
+    bool field_0x232;
+    bool field_0x233;
+    bool field_0x234;
+    u8 pad_0x235;
+    bool hidden;  // 0x236
+    u8 pad_0x237[0x105];
+    s32 tanks;  // 0x33c
+    u8 pad_0x340[0x28];
+    UnkLifeListener_l1e3ff0 life_listener;  // 0x368
+    u8 pad_0x380[0x60];
+    UnkItemListener_l1e3ff0 missile_listener;  // 0x3e0
+    UnkItemListener_l1e3ff0 bomb_listener;     // 0x3f8
+    UnkItemListener_l1e3ff0 aeion_listener;    // 0x410
+};
+static_assert(__builtin_offsetof(UnkHud_l1e3ff0, tanks) == 0x33c, "layout");
+static_assert(__builtin_offsetof(UnkHud_l1e3ff0, aeion_listener) == 0x410, "layout");
+
+static inline void SetColor(UnkGuiDisplayObject* object, const UnkColor_l1e3ff0& color) {
+    fn_71011ce488(object, reinterpret_cast<const unk_gui::UnkColor*>(&color));
+}
+
+static inline UnkHudGame_l1e3ff0* Game() {
+    return reinterpret_cast<UnkHudGame_l1e3ff0*>(g_unk_7101d47310);
+}
+
+// Resets the HUD: every child turns white over a quarter second, and with a player the life and ammo listeners
+// are registered again, the counters refreshed and "OnAllDefault" sent.
+bool fn_71011e3ff0(UnkHud_l1e3ff0* self) {
+    UnkHud_2950* hud = reinterpret_cast<UnkHud_2950*>(self);
+    fn_71011cdc30(reinterpret_cast<UnkGuiDisplayObject*>(self), true);
+    for (UnkChildLink_l1e3ff0* link = self->children; link; link = link->next) {
+        UnkGuiDisplayObject* child = link->child;
+        if (reinterpret_cast<UnkNamedObject_l1e3ff0*>(child)->name->Key() == 0x6b2c8fa02cae947e)
+            SetColor(child, UnkColor_l1e3ff0(1.0f, 1.0f, 1.0f, 1.0f));
+        else
+            SetColor(child, UnkColor_l1e3ff0(1.0f, 1.0f, 1.0f, 1.0f));
+        fn_71011ce208(link->child, 0.25f);
+    }
+    self->field_0x232 = true;
+    self->field_0x233 = true;
+    self->field_0x234 = false;
+    self->hidden = false;
+
+    if (auto* player = reinterpret_cast<UnkHudPlayer_l1e3ff0*>(fn_7100dec788(g_unk_7101d47310))) {
+        if (UnkLife_l1e3ff0* life = player->life) {
+            s32 tanks = static_cast<s32>(life->current / life->tank_size);
+            if (tanks < 0)
+                tanks = 0;
+            life->tanks = tanks;
+            self->tanks = tanks;
+            self->life_listener.Listen(life);
+            // The change message is the amount of life, taken as a word.
+            fn_71011e3b24(hud, *reinterpret_cast<const u32*>(&life->current));
+        }
+        self->missile_listener.Listen(Game());
+        fn_7100df55e4(g_unk_7101d47310);
+        fn_71011e2824(hud);
+        self->bomb_listener.Listen(Game());
+        {
+            base::global::CStrId id = Qid_2950(g_unk_717275a298).id;
+            SendBombChange(hud, UnkItemChange_2950{id});
+        }
+        fn_71011e2cac(reinterpret_cast<UnkHud_l1e2cac*>(self));
+        self->aeion_listener.Listen(Game());
+        self->vtable->SendEvent(self, "OnAllDefault", false);
+    }
+    self->field_0x233 = false;
+    self->field_0x231 = false;
     return false;
 }

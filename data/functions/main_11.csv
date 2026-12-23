@@ -167,7 +167,7 @@ address,size,name,name_source,subsystem,status
 0x7101110d98,128,fn_7101110d98,unknown,game/ai?,O
 0x7101110e18,436,fn_7101110e18,unknown,unknown,m
 0x7101110fcc,148,fn_7101110fcc,unknown,unknown,O
-0x7101111060,888,fn_7101111060,unknown,game/components?,U
+0x7101111060,888,fn_7101111060,unknown,game/components?,O
 0x71011113d8,876,fn_71011113d8,unknown,game/components?,U
 0x7101111744,356,fn_7101111744,unknown,unknown,O
 0x71011118a8,892,fn_71011118a8,unknown,game?,U
@@ -367,7 +367,7 @@ address,size,name,name_source,subsystem,status
 0x7101117478,244,CSpawnGroupComponent::refl_GetClass,reflection,game/components,O
 0x710111756c,5740,CSpawnGroupComponent::refl_AddFields,reflection,game/components,O
 0x7101118bd8,388,CSpawnGroupComponent::refl_InitClass,reflection,game/components,O
-0x7101118d5c,732,fn_7101118d5c,unknown,game/components?,U
+0x7101118d5c,732,fn_7101118d5c,unknown,game/components?,m
 0x7101119038,1208,fn_7101119038,unknown,game/components?,O
 0x71011194f0,36,fn_71011194f0,unknown,game/components?,O
 0x7101119514,24,fn_7101119514,unknown,game/components?,O
@@ -519,7 +519,7 @@ address,size,name,name_source,subsystem,status
 0x7101126c34,244,fn_7101126c34,unknown,game/components?,O
 0x7101126d28,352,fn_7101126d28,unknown,game/components?,O
 0x7101126e88,700,fn_7101126e88,unknown,game/components?,O
-0x7101127144,1172,fn_7101127144,unknown,game/components?,U
+0x7101127144,1172,fn_7101127144,unknown,game/components?,O
 0x71011275d8,460,CSpawnPointComponent_OnEntityGenerated,inferred,game/components?,O
 0x71011277a4,144,fn_71011277a4,unknown,game/components?,O
 0x7101127834,304,fn_7101127834,unknown,game/components?,U
@@ -1063,7 +1063,7 @@ address,size,name,name_source,subsystem,status
 0x710113e82c,816,fn_710113e82c,unknown,game/components?,O
 0x710113eb5c,700,CGrabComponent_GetGrabbedCharClassNameProp,inferred,game/components?,O
 0x710113ee18,516,CGrabComponent_RequestAnimAndClearTarget,inferred,game/components?,O
-0x710113f01c,484,fn_710113f01c,unknown,game/components?,U
+0x710113f01c,484,fn_710113f01c,unknown,game/components?,O
 0x710113f200,112,fn_710113f200,unknown,game/components?,O
 0x710113f270,132,fn_710113f270,unknown,game/components?,O
 0x710113f2f4,132,fn_710113f2f4,unknown,game/components?,O
@@ -1117,7 +1117,7 @@ address,size,name,name_source,subsystem,status
 0x71011415f4,3404,fn_71011415f4,unknown,game/components?,O
 0x7101142340,132,fn_7101142340,unknown,game/components?,O
 0x71011423c4,208,CInventoryComponent_UnregisterAndClearFlags,inferred,game/components?,O
-0x7101142494,1064,fn_7101142494,unknown,game/components?,U
+0x7101142494,1064,fn_7101142494,unknown,game/components?,O
 0x71011428bc,108,fn_71011428bc,unknown,game/components?,O
 0x7101142928,96,fn_7101142928,unknown,game/components?,O
 0x7101142988,160,fn_7101142988,unknown,game/components?,O
@@ -1129,7 +1129,7 @@ address,size,name,name_source,subsystem,status
 0x7101144104,116,fn_7101144104,unknown,game/components?,O
 0x7101144178,296,fn_7101144178,unknown,game/components?,O
 0x71011442a0,156,fn_71011442a0,unknown,game/components?,O
-0x710114433c,1088,fn_710114433c,unknown,game/components?,U
+0x710114433c,1088,fn_710114433c,unknown,game/components?,O
 0x710114477c,736,fn_710114477c,unknown,game/components?,O
 0x7101144a5c,11788,fn_7101144a5c,unknown,game/components?,U
 0x7101147868,4868,CInventoryComponent_AppendSamusInventoryRecord,inferred,game/components?,O
@@ -1659,7 +1659,7 @@ address,size,name,name_source,subsystem,status
 0x710116ea4c,20,base::reflection::ValueOps<CInterpolationComponent::EInterpolationType>::CopyAssign,reflection,engine/reflection,O
 0x710116ea60,20,base::reflection::ValueOps<CInterpolationComponent::EInterpolationType>::MoveAssign,reflection,engine/reflection,O
 0x710116ea80,684,CInterpolationComponent_InitStatics,inferred,game/components?,O
-0x710116ed2c,2280,fn_710116ed2c,unknown,game/components?,U
+0x710116ed2c,2280,fn_710116ed2c,unknown,game/components?,O
 0x710116f614,644,fn_710116f614,unknown,game/components?,O
 0x710116f898,4,CModelUpdaterComponent::refl_AddAttributes,reflection,game/components,O
 0x710116f89c,244,CModelUpdaterComponent::refl_GetClass,reflection,game/components,O
@@ -1682,7 +1682,7 @@ address,size,name,name_source,subsystem,status
 0x71011714f0,60,fn_71011714f0,unknown,game/components?,O
 0x710117152c,164,fn_710117152c,unknown,game/components?,O
 0x71011715d0,1080,fn_71011715d0,unknown,game/components?,U
-0x7101171a08,1476,fn_7101171a08,unknown,game/components?,U
+0x7101171a08,1476,fn_7101171a08,unknown,game/components?,O
 0x7101171fcc,1944,fn_7101171fcc,unknown,game/components?,m
 0x7101172764,28,fn_7101172764,unknown,game/components?,O
 0x7101172780,28,fn_7101172780,unknown,game/components?,O
@@ -1763,7 +1763,7 @@ address,size,name,name_source,subsystem,status
 0x7101175a94,688,fn_7101175a94,unknown,game/components?,O
 0x7101175d44,140,fn_7101175d44,unknown,game/components?,O
 0x7101175dd0,36,fn_7101175dd0,unknown,game/components?,O
-0x7101175df4,904,fn_7101175df4,unknown,game/components?,U
+0x7101175df4,904,fn_7101175df4,unknown,game/components?,O
 0x710117617c,152,fn_710117617c,unknown,game/components?,O
 0x7101176214,1048,fn_7101176214,unknown,game/components?,O
 0x710117662c,100,fn_710117662c,unknown,game/components?,O
@@ -1809,7 +1809,7 @@ address,size,name,name_source,subsystem,status
 0x7101178564,68,fn_7101178564,unknown,game/components?,m
 0x71011785a8,68,fn_71011785a8,unknown,game/components?,m
 0x71011785ec,496,fn_71011785ec,unknown,game/components?,O
-0x71011787dc,784,fn_71011787dc,unknown,game/components?,U
+0x71011787dc,784,fn_71011787dc,unknown,game/components?,O
 0x7101178aec,20,fn_7101178aec,unknown,game/components?,O
 0x7101178b00,392,fn_7101178b00,unknown,game/components?,O
 0x7101178c88,384,CAnimationComponent_ResendActionsToAllTracks,inferred,game/components?,O
@@ -1855,7 +1855,7 @@ address,size,name,name_source,subsystem,status
 0x710117b3e8,8,fn_710117b3e8,unknown,game/components?,O
 0x710117b3f0,8,fn_710117b3f0,unknown,game/components?,O
 0x710117b3f8,416,CAnimationComponent_ScriptSendNamedActionToMainTrack,inferred,game/components?,O
-0x710117b598,344,fn_710117b598,unknown,game/components?,U
+0x710117b598,344,fn_710117b598,unknown,game/components?,m
 0x710117b6f0,28,CAnimationComponent::refl_GetDynamicClass,reflection,game/components,O
 0x710117b70c,132,fn_710117b70c,unknown,game/components?,O
 0x710117b790,4,fn_710117b790,unknown,game/components?,O
@@ -3527,7 +3527,7 @@ address,size,name,name_source,subsystem,status
 0x71011e33a8,188,fn_71011e33a8,unknown,game/components?,m
 0x71011e3464,1728,fn_71011e3464,unknown,game/player?,U
 0x71011e3b24,1228,fn_71011e3b24,unknown,gui?,U
-0x71011e3ff0,732,fn_71011e3ff0,unknown,game/components?,U
+0x71011e3ff0,732,fn_71011e3ff0,unknown,game/components?,O
 0x71011e42cc,880,fn_71011e42cc,unknown,unknown,O
 0x71011e463c,404,CHUD_ResetAeionGaugeOnItemChange,inferred,unknown,O
 0x71011e47d0,556,fn_71011e47d0,unknown,game/core?,O

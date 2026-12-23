@@ -23,8 +23,8 @@ void fn_710093fd88(UnkMorphBall_fd88* self, const u32* a, const u32* b, f32 spee
 
 struct UnkInputComponent_l872690;
 struct UnkInputValueList_l872690;
-void fn_7100872690(UnkInputComponent_l872690* self, void* arg, const UnkInputValueList_l872690* values, bool a,
-                   bool b, bool reset, bool clear, f32 dt);
+void fn_7100872690(UnkInputComponent_l872690* self, f32 dt, void* arg, const UnkInputValueList_l872690* values,
+                   bool a, bool b, bool reset, bool clear);
 
 __attribute__((visibility("hidden"))) extern char g_unk_71727394b8[];
 
@@ -232,9 +232,8 @@ static inline void Advance(UnkMorphBall_l94c19c* self, void* a, void* b) {
     self->field_0x2634[1] = 0.0f;
     self->field_0x2634[2] = 0.0f;
     self->field_0x2634[3] = 0.0f;
-    fn_7100872690(self->owner->input, g_unk_71727394b8,
-                  reinterpret_cast<const UnkInputValueList_l872690*>(self->input_values), true, true, false, false,
-                  self->field_0x22b4);
+    fn_7100872690(self->owner->input, self->field_0x22b4, g_unk_71727394b8,
+                  reinterpret_cast<const UnkInputValueList_l872690*>(self->input_values), true, true, false, false);
     self->field_0x23d0 = self->field_0x22b4;
     self->field_0x23c4 = self->field_0x22b8;
 }
