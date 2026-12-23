@@ -113,9 +113,19 @@ struct UnkScenario_le3ec2c {
     u32 entry_count;                     // 0x7d8
 };
 
+struct UnkNavCellSet_l2b3ccc;
+struct UnkNavMesh;
+bool fn_71002b3ccc(UnkNavCellSet_l2b3ccc* self, UnkNavMesh* mesh, u32 max_vertices, CVector2D* min,
+                   CVector2D* max, base::global::CRntVector<base::math::Vector3>* vertices,
+                   base::global::CRntVector<u16>* indices);
+
 // Appends the entry's geometry to the two vectors and gives its bounds; false when it would pass `limit` vertices.
-bool fn_71002b3ccc(UnkCollisionEntry_le3ec2c* entry, void* collision, u32 limit, CVector2D* min, CVector2D* max,
-                   UnkVertices_le3ec2c* vertices, UnkIndices_le3ec2c* indices);
+static inline bool AppendEntry(UnkCollisionEntry_le3ec2c* entry, void* collision, u32 limit, CVector2D* min,
+                               CVector2D* max, UnkVertices_le3ec2c* vertices, UnkIndices_le3ec2c* indices) {
+    return fn_71002b3ccc(reinterpret_cast<UnkNavCellSet_l2b3ccc*>(entry), static_cast<UnkNavMesh*>(collision), limit,
+                         min, max, reinterpret_cast<base::global::CRntVector<base::math::Vector3>*>(vertices),
+                         reinterpret_cast<base::global::CRntVector<u16>*>(indices));
+}
 
 // The map's cells, named after the scenario they cover.
 struct UnkCells_le3ec2c {
@@ -206,8 +216,8 @@ void fn_7100e3ec2c(UnkMinimapData_le3ec2c* self) {
     for (u32 i = 0; i < entry_count; ++i) {
         CVector2D entry_min = {0.0f, 0.0f};
         CVector2D entry_max = {0.0f, 0.0f};
-        if (!fn_71002b3ccc(&scenario->entries[i], collision, kMaxVertices, &entry_min, &entry_max, &vertices,
-                           &indices)) {
+        if (!AppendEntry(&scenario->entries[i], collision, kMaxVertices, &entry_min, &entry_max, &vertices,
+                         &indices)) {
             self->geometries.Resize(self->geometries.count + 1);
             UnkGeometry_le3ec2c& geometry = self->geometries.Last();
             geometry.vertices = vertices;
@@ -216,8 +226,8 @@ void fn_7100e3ec2c(UnkMinimapData_le3ec2c* self) {
             geometry.UpdateBounds();
             vertices.Clear();
             indices.Clear();
-            fn_71002b3ccc(&scenario->entries[i], collision, kMaxVertices, &entry_min, &entry_max, &vertices,
-                          &indices);
+            AppendEntry(&scenario->entries[i], collision, kMaxVertices, &entry_min, &entry_max, &vertices,
+                        &indices);
         }
         if (entry_min.x < min.x)
             min.x = entry_min.x;
