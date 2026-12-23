@@ -18,14 +18,18 @@ extern const UnkAnimKey_l38ce9c g_unk_7101649fc8;
 struct UnkBombsAttack_l584590;
 void fn_7100584590(UnkBombsAttack_l584590* self);
 
+struct UnkAttackNames_l585acc {
+    CStrId standing;
+    CStrId walking_back;  // 0x8
+};
+
 struct UnkStartParams_l585acc {
     void** vtable;
     u8 field_0x8[13];
     u8 pad_0x15[0x7];
     bool field_0x1c;
     u8 pad_0x1d[0x3];
-    void* context;    // 0x20
-    void* callback;   // 0x28
+    u64 field_0x20[2];
     bool field_0x30;
     u8 pad_0x31[0x3];
     u32 field_0x34;
@@ -49,33 +53,25 @@ struct UnkStartParams_l585acc {
     UnkStartParams_l585acc() {
         field_0x1c = false;
         vtable = g_unk_7101a25b38 + 2;
-        __builtin_memset(field_0x8, 0, sizeof(field_0x8));
         field_0x3c = false;
         value = base::reflection::refl_EmptyValue();
         field_0x3e = false;
         field_0x40 = false;
+        __builtin_memset(field_0x8, 0, sizeof(field_0x8));
         field_0x68 = false;
         field_0x6a = false;
         field_0x58 = false;
         field_0x88 = false;
         field_0x34 = 1;
         field_0x30 = true;
-        field_0x48[0] = 0;
-        field_0x48[1] = 0;
-        context = nullptr;
-        callback = nullptr;
+        __builtin_memset(field_0x48, 0, sizeof(field_0x48));
+        __builtin_memset(field_0x20, 0, sizeof(field_0x20));
     }
     ~UnkStartParams_l585acc() {
         vtable = g_unk_7101a25b38 + 2;
         fn_71000a1c60(&value);
     }
 };
-
-static inline bool IsPlaying_l585acc(void* animation, const CStrId& name) {
-    return CAnimationComponent_IsPlayingActionNameContaining(
-        static_cast<UnkStruct_710117af10*>(animation),
-        reinterpret_cast<UnkCls_710117af10**>(const_cast<CStrId*>(&name)), false);
-}
 
 struct UnkBombsAttack_l585acc {
     u8 pad_0x0[0x8];
@@ -91,25 +87,26 @@ struct alignas(8) UnkPlayFlags_l585acc {
     UnkPlayFlags_l585acc(const UnkPlayFlags_l585acc& other) : bits(other.bits) {}
 };
 
+static inline bool IsPlaying_l585acc(void* animation, const CStrId& name) {
+    return CAnimationComponent_IsPlayingActionNameContaining(
+        static_cast<UnkStruct_710117af10*>(animation),
+        reinterpret_cast<UnkCls_710117af10**>(const_cast<CStrId*>(&name)), false);
+}
+
 static inline void Play_l585acc(void* ai, const CStrId& anim, UnkPlayFlags_l585acc flags) {
     fn_7101110964(static_cast<UnkInPathPatrolAI_l38ce9c*>(ai), &anim, &g_unk_7101649fc8,
                   reinterpret_cast<const UnkAnimFlags_l38ce9c*>(&flags), -1.0f, 0.0f);
 }
 
-static inline const CStrId& AttackName_l585acc(const CStrId* names, bool walking_back) {
-    if (walking_back)
-        return names[1];
-    return names[0];
-}
-
+// CLEANUP(steering): fixed-store: the parameter block's zeroed run written as single wide stores
 void fn_7100585acc(UnkBombsAttack_l585acc* self) {
     self->field_0x14 = false;
     void* animation = self->owner->field_0x220;
     void* target = self->owner->field_0x298;
     if (animation && target) {
         // The two attack animations' ids, side by side.
-        const CStrId* names = reinterpret_cast<const CStrId*>(&g_unk_71726e55b8);
-        CStrId anim = AttackName_l585acc(names, IsPlaying_l585acc(animation, CStrId("walkback", true)));
+        const auto& names = reinterpret_cast<const UnkAttackNames_l585acc&>(g_unk_71726e55b8);
+        CStrId anim = IsPlaying_l585acc(animation, CStrId("walkback", true)) ? names.walking_back : names.standing;
         Play_l585acc(self->owner->field_0x240, anim, UnkPlayFlags_l585acc(1));
     }
     UnkStartParams_l585acc params;

@@ -62,8 +62,7 @@ public:
 };
 static_assert(__builtin_offsetof(UnkCommanderAttack_l426de4, angle) == 0x28, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_7100426de4(UnkBurstStart_ovb0135* attack, bool flag, f32 speed, f32 min_rate, f32 max_rate) {
+void fn_7100426de4(UnkBurstStart_ovb0135* attack, f32 speed, f32 min_rate, f32 max_rate, bool flag) {
     // This unit's view of the attack.
     UnkCommanderAttack_l426de4* self = reinterpret_cast<UnkCommanderAttack_l426de4*>(attack);
     if (!self->owner->animation)

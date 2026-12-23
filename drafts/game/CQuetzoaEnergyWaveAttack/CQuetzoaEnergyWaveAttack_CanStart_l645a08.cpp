@@ -26,9 +26,11 @@ static inline bool Aim(UnkEnergyWaveAttack_ovb0102* self, const UnkVec3_ovb0102*
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!target)
         return false;
+    f32 x = pos->x;
+    f32 y = pos->y;
     f32 sign = Sign(*facing);
-    f32 x = pos->x + sign * 115.0f;
-    f32 y = pos->y + 20.0f;
+    x += sign * 115.0f;
+    y += 20.0f;
     f32 tx = target->field_0x44;
     f32 ty = target->field_0x54;
     f32 dx = tx - x;
@@ -44,12 +46,18 @@ static inline bool Aim(UnkEnergyWaveAttack_ovb0102* self, const UnkVec3_ovb0102*
     return true;
 }
 
-static inline void Offset(UnkVec3_ovb0102* pos, const f32* facing) {
-    f32 sign = Sign(*facing);
-    UnkVec3_ovb0102 offset = {sign * -211.0f, 78.0f, 0.0f};
-    pos->x += offset.x;
-    pos->y += offset.y;
-    pos->z += offset.z;
+static inline UnkVec3_ovb0102 Add(const UnkVec3_ovb0102& a, const UnkVec3_ovb0102& b) {
+    UnkVec3_ovb0102 r;
+    r.x = a.x + b.x;
+    r.y = a.y + b.y;
+    r.z = a.z + b.z;
+    return r;
+}
+
+// The wave's start behind and above `origin`.
+static inline UnkVec3_ovb0102 Offset(const UnkVec3_ovb0102& origin, const f32* facing) {
+    UnkVec3_ovb0102 offset = {Sign(*facing) * -211.0f, 78.0f, 0.0f};
+    return Add(origin, offset);
 }
 
 static inline UnkVec3_ovb0102 Position(UnkActor* actor) {
@@ -121,25 +129,24 @@ bool fn_7100645a08(UnkEnergyWaveAttack_ovb0102* self, void* arg, u32 mode) {
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100649630()))
         ai = nullptr;
     UnkActor* target = fn_7100d7c990(self->owner);
-    if (!ai || !target)
+    if (!ai || !target || !self->owner->field_0x220)
         return false;
-    if (!self->owner->field_0x220 || !fn_7100360b84(reinterpret_cast<CAttack*>(self), arg, mode))
+    if (!fn_7100360b84(reinterpret_cast<CAttack*>(self), arg, mode))
         return false;
 
     UnkActor* owner = self->owner;
-    UnkVec3_ovb0102 pos;
     const UnkVec3_ovb0102 origin = Position(owner);
-    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
-    UnkVec3_ovb0102 dir = Column2(m);
+    UnkVec3_ovb0102 pos;
+    UnkVec3_ovb0102 dir =
+        Column2(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)));
     const f32 facing = dir.x;
-    pos = origin;
-    Offset(&pos, &facing);
-    if (!Aim(self, &pos, &facing, &dir) || !fn_71006457c4(self, &pos, &dir))
+    pos = Offset(origin, &facing);
+    if (!Aim(self, &pos, &dir.x, &dir) || !fn_71006457c4(self, &pos, &dir))
         return false;
 
     if (reinterpret_cast<UnkQuetzoaAI_l645a08*>(ai)->Wave().Get())
         return false;
-    UnkQuetzoaNavigation_l645a08* navigation = static_cast<UnkQuetzoaNavigation_l645a08*>(self->owner->field_0x298);
+    auto* navigation = static_cast<UnkQuetzoaNavigation_l645a08*>(self->owner->field_0x298);
     if (!navigation)
         return true;
     UnkQuetzoaNavList_l645a08* records = navigation->records;

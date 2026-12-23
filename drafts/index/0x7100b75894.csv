@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b75894,596,drafts/game/GUI/CScrollMenuEntryItemRenderer/fn_7100b75894.cpp,registers or order,87.2,19,lean-sib2,split loop: block order/registers around the label text ternary

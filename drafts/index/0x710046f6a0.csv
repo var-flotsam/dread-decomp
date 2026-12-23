@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710046f6a0,1256,drafts/game/CChozoRobotSoldierAIComponent/fn_710046f6a0.cpp,conditions,80.3,62,lean-fam0a,a condition differs (bool-to-float select or a guard); register allocation of self/flag pointers differs; vf_0
+0x710046f6a0,1256,drafts/game/CChozoRobotSoldierAIComponent/CChozoRobotSoldierAIComponent_Start_l46f6a0.cpp,registers or order,81.5,58,laneb1,walk proofs agree (equiv_test.py --prove-only); not recorded: the cross-check needs P-code of instruction words the cloud cache lacks

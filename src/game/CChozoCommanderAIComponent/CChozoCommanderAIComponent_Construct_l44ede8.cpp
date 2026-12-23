@@ -14,6 +14,7 @@
 struct UnkHypersparkAttack_b46a1;
 struct UnkZeroLaserGroundedAttack_b67a2;
 struct UnkKiGrab_l430124;
+struct UnkUltimateGrab_43de14;
 
 char* fn_710043b5e0(char* p0);
 void fn_7100435114(char* p0);
@@ -29,7 +30,7 @@ void fn_710042c930(UnkHypersparkAttack_b46a1* self);
 void fn_710042ab48(char* p0);
 void fn_71004466d0(UnkZeroLaserGroundedAttack_b67a2* self);
 char* fn_710042c160(char* p0);
-char* fn_710043de14(char* p0);
+void fn_710043de14(UnkUltimateGrab_43de14* self);
 void fn_7100430124(UnkKiGrab_l430124* self);
 u32 fn_7100456760(char* p0, char* p1);
 u32 fn_7100456778(char* p0);
@@ -188,7 +189,7 @@ void fn_710044ede8(UnkChozoCommanderAIComponent_l44ede8* self) {
     fn_710042ab48(reinterpret_cast<char*>(self->part_l));
     fn_71004466d0(reinterpret_cast<UnkZeroLaserGroundedAttack_b67a2*>(self->part_m));
     fn_710042c160(reinterpret_cast<char*>(self->part_n));
-    fn_710043de14(reinterpret_cast<char*>(self->part_o));
+    fn_710043de14(reinterpret_cast<UnkUltimateGrab_43de14*>(self->part_o));
     fn_7100430124(reinterpret_cast<UnkKiGrab_l430124*>(self->part_p));
     new (&self->nav_a) UnkChozoNavLink_l44ede8(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_7100456760)});
     self->field_0x18 = 0;
