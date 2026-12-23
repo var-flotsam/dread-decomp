@@ -100,3 +100,6 @@ bool fn_71005472bc(UnkEmmyAI_b0068* ai);
 struct UnkFarAI_l558bcc;      // the E.M.M.I. AI component as its reaction to a near target reads it
 struct UnkFarEntity_l558bcc;  // the event's target
 void fn_7100558bcc(UnkFarAI_l558bcc* self, UnkFarEntity_l558bcc* entity);
+struct UnkEmmyLabAI_A2_b70;
+// Writes the distance to the target, where one can be measured.
+bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool flag);

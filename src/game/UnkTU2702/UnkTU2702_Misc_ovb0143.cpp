@@ -26,6 +26,7 @@
 #include "game/UnkTU108.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2702.h"
+#include "game/UnkXParasiteAI.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -436,8 +437,6 @@ void fn_710110cc04(UnkEffectSelf_b0143* self, bool both) {
 
 using base::reflection::ReflectedObject;
 
-void XParasiteAI_SetPrey(ReflectedObject* component, UnkActor* owner);
-
 struct UnkTargetRef_b0143 {
     u8 pad_0x0[0x10];
     UnkActor* field_0x10;
@@ -458,7 +457,8 @@ void fn_710110e278(UnkSwarmSelf_b0143* self, void* a, void* b, void* c, bool fla
         if (!component)
             return;
         if (fn_710009d50c(component->refl_GetDynamicClass(), fn_71006e5f28()))
-            XParasiteAI_SetPrey(component, self->owner);
+            XParasiteAI_SetPrey(reinterpret_cast<UnkXParasiteAI*>(component),
+                                reinterpret_cast<UnkWeakTarget*>(self->owner));
         return;
     }
     if (char* actor = fn_71004dad10(self->owner))

@@ -78,3 +78,8 @@ extern UnkSetFlagDef_b0200 g_unk_71727c9968;
 extern UnkNamedId_b0200 g_unk_71727ca210;
 void fn_7100ea9dcc(void* sub);
 void fn_7100e90e6c(UnkMinimapOwner* self);
+struct UnkEntryTable_le98090;
+struct UnkShape_le91414;
+// The record of an icon kind (a name and its tiles, UnkTU2566_LoadTiles_le91414.cpp), added with the kind's
+// default when missing (UnkTU2566_SetKind_le98090.cpp).
+UnkShape_le91414* fn_7100e98090(UnkEntryTable_le98090* self, u32 kind);

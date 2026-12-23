@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100104f08,300,drafts/game/UnkTU101/UnkTU101_Construct_l104f08.cpp,operations,53.3,31,anyu1222k,constant stores ordered/grouped otherwise; 4 insns short; ramp values likely set differently (ours merges 0x10
+0x7100104f08,300,drafts/game/UnkTU101/UnkTU101_Construct_l104f08.cpp,operations,70.7,22,lanec2,how the constant stores at +0xe0 to +0xf4 are grouped: the original keeps 0xe0 single; pairs 0xe4 with 0xe8 an

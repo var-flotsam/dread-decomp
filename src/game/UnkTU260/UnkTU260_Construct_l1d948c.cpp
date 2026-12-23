@@ -6,18 +6,16 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "base/tunable/CTunable.h"
+#include "game/UnkTU152.h"
+#include "game/UnkTU153.h"
+#include "game/UnkTU158.h"
+#include "game/UnkTU260.h"
 #include "types.h"
 
 using base::math::UnkVector4D;
 
 extern char g_unk_7101a1e8b0[];
-extern u32 g_unk_716e595ff4;
-extern u32 g_unk_716e595ff8;
-extern u32 g_unk_716e596050[16] __attribute__((visibility("hidden")));
 
-void fn_710014e6cc(void* self);
-void fn_710014dc2c(void* self);
-void fn_710014dd8c(void* self);
 void fn_710014deec(void* self);
 void fn_710014f71c(void* self);
 void fn_7100150398(void* self);

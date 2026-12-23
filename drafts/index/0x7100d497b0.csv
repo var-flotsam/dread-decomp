@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d497b0,332,drafts/game/UnkTU2506/UnkTU2506_VisitGroups_ld497b0.cpp,operations,3.4,80,nodraft1220b,group stride 0x90 should be lsl form not madd; capture struct and locals stack layout (original frame 0xa0; u3

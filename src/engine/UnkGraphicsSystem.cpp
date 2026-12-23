@@ -1309,7 +1309,6 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
 // The location of the uniform named `name` of a program's stage, 0 when it has none.
 // Sets `count` matrices of a uniform at `location` of a program state.
 struct UnkGfx_l1ccdd8;  // the graphics system's layout in game/UnkTU259/fn_71001ccdd8.cpp
-void fn_71001ccdd8(UnkGfx_l1ccdd8* self);
 void fn_71001cd3a0(UnkGraphicsSystem* self);
 // The draw modes' program keys.
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595ba0[];

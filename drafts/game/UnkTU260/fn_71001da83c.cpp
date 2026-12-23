@@ -4,11 +4,13 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "base/tunable/CTunable.h"
+#include "game/SetGraphicsSlotPointer.h"
 #include "game/UnkBindList_b0237.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
+#include "game/UnkTU260.h"
 #include "game/UnkU64P_b0237.h"
 #include "types.h"
 #include "game/UnkTU151.h"
@@ -32,7 +34,6 @@ extern void* g_unk_716e596000 __attribute__((visibility("hidden")));
 extern void* g_unk_716e596018 __attribute__((visibility("hidden")));
 extern u8 g_unk_716e596020 __attribute__((visibility("hidden")));
 extern u8 g_unk_716e596024 __attribute__((visibility("hidden")));
-extern u8 g_unk_716e596028 __attribute__((visibility("hidden")));
 extern u8 g_unk_716e59602c __attribute__((visibility("hidden")));
 extern f32 g_unk_716e596040 __attribute__((visibility("hidden")));
 extern u32 g_unk_716e596540[6] __attribute__((visibility("hidden")));
@@ -44,17 +45,14 @@ void fn_71001d1c50(UnkRenderTargetA1* target, void* p, u32 n);
 bool fn_71001d48cc(UnkRenderTargetA1* target, void* a, f32 b);
 void fn_71001d4dbc(UnkRenderTargetA1* target, void* a, void* b);
 void fn_71001d0ad8(void* object, f32 value);
-void fn_71001d0acc(void* object, f32 value);
 void fn_71001d4be4(UnkGfxS_b0154* self, UnkViewport_b0154s* viewport, f32 r, f32 g, f32 b);
 void fn_71001d69e4(UnkRenderTargetA1* target, u32 index, void* bound);
 void fn_71001d69fc(UnkRenderTargetA1* target);
 void fn_71001d72b4(void* a, f32 x, f32 y, void* b, bool flag);
-void fn_71001cb588(UnkGlobal_710b372a98* self);
 void fn_710015c3f0(UnkBoundTarget* target);
 void fn_71001595d0();
 bool fn_7100132a10();
 void fn_7100160ef0(void* object, u32 a, u32 b, u64 c);
-void fn_7100160cf0(u32 index, u32 value, u32 slot);
 
 void fn_71001db968(UnkRenderOwnerA1* self);
 void fn_71001dbfb0(UnkRenderOwnerA1* self);
@@ -72,7 +70,6 @@ void fn_71001dc608(UnkRenderOwner_b0237* self);
 void fn_71001dd3a8(UnkRenderOwner_b0237* self);
 void fn_71001ddc00(UnkRenderOwner_b0237* self);
 void fn_71001de3a8(UnkRenderOwner_b0237* self);
-void fn_71001da83c(UnkRenderOwner_b0237* self, bool a, bool b, u32* values, f32 scale);
 
 struct __attribute__((packed)) UnkRect24_b0237 {
     u64 a, b, c;

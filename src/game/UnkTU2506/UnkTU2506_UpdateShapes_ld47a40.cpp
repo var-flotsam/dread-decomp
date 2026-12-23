@@ -2,6 +2,8 @@
 // test for each layer the shape's mask selects. Names and layouts are placeholders.
 #include "game/UnkGameManager.h"
 #include "game/UnkScenarioSub.h"
+#include "game/UnkTU2178.h"
+#include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "types.h"
 
@@ -115,9 +117,6 @@ struct UnkWorld_ld47a40 {
 static_assert(__builtin_offsetof(UnkWorld_ld47a40, updating) == 0x140, "layout");
 
 void fn_7100d4a418(UnkRefContainer* self);
-void fn_7100c78914(UnkShapeGroup_ld47a40* group);
-void fn_7100d497b0(UnkWorld_ld47a40* self, UnkTracker_ld47a40* tracker, UnkShape_ld47a40* shape, u32 flags,
-                   u32 layers, u32 value, const UnkBounds_ld47a40* bounds, f32 time);
 void fn_7100d49508(UnkWorld_ld47a40* self, f32 time);
 
 static inline void UpdateShape(UnkWorld_ld47a40* self, UnkTracker_ld47a40* tracker, UnkShape_ld47a40* shape,
@@ -132,7 +131,7 @@ static inline void UpdateShape(UnkWorld_ld47a40* self, UnkTracker_ld47a40* track
         const u32 mask = *layer;
         const u32 pair = *value;
         if (shape->vf_0x58() & mask)
-            fn_7100d497b0(self, tracker, shape, 0, mask, pair, &bounds, time);
+            fn_7100d497b0(self, tracker, time, shape, 0, mask, pair, &bounds);
     }
 }
 

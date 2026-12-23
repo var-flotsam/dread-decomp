@@ -14,10 +14,6 @@ using base::math::CVector4D;
 
 extern CStrId g_unk_716e596158 __attribute__((visibility("hidden")));
 
-void fn_71001d09a8(UnkRenderTargetA1* target, const CVector4D& v);
-void fn_71001d09b8(UnkRenderTargetA1* target, f32 a, f32 b);
-void fn_71001d09d0(UnkRenderTargetA1* target, f32 a);
-
 // An 8-byte entry aligned to 4 (the list holds them from +0x4).
 struct UnkBindEntry_l1da650 {
     u32 field_0x0;  // 0x0
@@ -90,7 +86,7 @@ void fn_71001da650(UnkRenderOwner_l1da650* self, void*, void*, const f32* values
         colour.z = self->field_0x130[2];
     }
 
-    fn_71001d09a8(reinterpret_cast<UnkRenderTargetA1*>(self->target), *reinterpret_cast<const CVector4D*>(self->field_0x130));
+    fn_71001d09a8(self->target, reinterpret_cast<const base::math::CVector4D&>(self->field_0x130));
     fn_71001d09b8(self->target, self->field_0x150, self->field_0x154);
     fn_71001ced08(self->target, self->field_0xae51);
     fn_71001d09d0(self->target, self->field_0x158);

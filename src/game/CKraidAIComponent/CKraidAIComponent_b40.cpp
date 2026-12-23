@@ -16,6 +16,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CKraidAcidBlobsMovementComponent.h"
 #include "game/CKraidNailMovementComponent.h"
+#include "game/CMovablePlatformComponent.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
@@ -147,8 +148,6 @@ bool fn_71005ff9c0(UnkSelf2_kr* self) {
 }
 
 // fn_71005ff92c
-
-UnkList_kr* fn_71009526a4();
 
 bool fn_71005ff92c() {
     UnkList_kr* list = fn_71009526a4();

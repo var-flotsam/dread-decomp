@@ -5,7 +5,10 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkShapeGroup_ld47a40;
 struct UnkHandleList_c782d0;
 struct UnkWeakTarget;
 bool fn_7100c77e78(UnkHandleList_c782d0* self, UnkWeakTarget* target);
 void fn_7100c782d0(void* self, UnkWeakTarget* target);
+void fn_7100c787ec(void* self, UnkWeakTarget* target);
+void fn_7100c78914(UnkShapeGroup_ld47a40* group);

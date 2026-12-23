@@ -14,6 +14,7 @@
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
+#include "game/CProgressStatsManager/CTunableProgressStatManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -38,7 +39,6 @@ struct UnkItem_710083e9d4;
 struct UnkCounters_b0166;
 struct UnkAimKeyListOwner;
 
-void fn_7100ec78e8(UnkCounters_b0166* self, const CStrId* name);
 void fn_71003448d4(UnkAimKeyListOwner* self, bool on, base::global::CStrId* key);
 void fn_71003448ec(UnkAimKeyListOwner* self, bool on, base::global::CStrId* key);
 void fn_7100846e7c(UnkItem_710083e9d4* gun, bool flag);

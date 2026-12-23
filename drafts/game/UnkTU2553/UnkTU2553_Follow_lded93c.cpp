@@ -1,229 +1,245 @@
-// Unit 2553 (CGameManager::CTunableGameManager): attaches the game manager to the entity its id at +0x550 names:
-// finds it, keeps a weak handle to its component, and either moves the first handle's object to it (with an
-// optional drop to the floor) and sends it an animation action, or runs the attach callbacks. Names and layouts
-// are placeholders.
+// CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): starts the cutscene that was asked for
+// once the sub-area manager is idle: finds its actor by id, keeps a weak handle to its component and either puts
+// the player where the cutscene is (dropping them on the floor below when asked) or runs the component. Without
+// one it goes back to the main menu when asked. Names and layouts are placeholders.
+#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "base/reflection/UnkReflStatics.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CCharClassEventScenarioComponent.h"
+#include "game/CCutsceneComponent.h"
+#include "game/CMovementComponent.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU0.h"
-#include "game/UnkTU1730.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU341.h"
+#include "game/UnkVec_710048a194.h"
 #include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
+using base::global::CRntString;
 using base::global::CStrId;
+using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::Vector3;
 using base::reflection::ReflectedObject;
-using base::reflection::UnkReflTypeIdArg;
 
 struct UnkMovement_71010d08d4;
 struct UnkMovementVec_71010d08d4;
-void fn_71010d08d4(UnkMovement_71010d08d4*, const UnkMovementVec_71010d08d4*, bool);
-void fn_71007aa604(void* component);
+
 void fn_71007aa7e4(void* target);
 void fn_71007aa7d0(void* target);
 void* fn_7100d78508(void* target);
 void fn_7100e0620c();
-UnkWeakTarget* fn_71007e4924(void* owner);
 
-struct UnkSubAreaMgr_lded93c {
+struct UnkSubAreaState_lded93c {
     u8 pad_0x0[0x10c];
-    s32 field_0x10c;
+    s32 busy;
 };
 
-// The object a handle holds: it moves with two virtual calls.
-struct UnkHandleTarget_lded93c {
-    virtual void vf_0x0(); virtual void vf_0x8(); virtual void vf_0x10(); virtual void vf_0x18(); virtual void vf_0x20(); virtual void vf_0x28(); virtual void vf_0x30(); virtual void vf_0x38(); virtual void vf_0x40(); virtual void vf_0x48(); virtual void vf_0x50(); virtual void vf_0x58(); virtual void vf_0x60(); virtual void vf_0x68(); virtual void vf_0x70(); virtual void vf_0x78(); virtual void vf_0x80(); virtual void vf_0x88(); virtual void vf_0x90(); virtual void vf_0x98(); virtual void vf_0xa0(); virtual void vf_0xa8(); virtual void vf_0xb0(); virtual void vf_0xb8(); virtual void vf_0xc0(); virtual void vf_0xc8();
-    virtual void vf_0xd0(const CVector3D* position, bool flag);
-    virtual void vf_0xd8(const CVector3D* rotation, bool flag);
-    u8 pad_0x8[0x64 - 0x8];
-    f32 field_0x64;
+struct UnkFollowPlayer_lded93c;
+struct UnkFollowPlayerVtbl_lded93c {
+    void* pad_0x0[0x1a];
+    void (*vf_0xd0)(UnkFollowPlayer_lded93c* self, const Vector3* position, bool flag);
+    void (*vf_0xd8)(UnkFollowPlayer_lded93c* self, const Vector3* rotation, bool flag);
 };
+struct UnkFollowPlayer_lded93c {
+    const UnkFollowPlayerVtbl_lded93c* vtbl;
+    u8 pad_0x8[0x5c];
+    f32 z;  // 0x64
 
-struct UnkHandle_lded93c {
+    void SetPosition(const Vector3& position, bool flag) { vtbl->vf_0xd0(this, &position, flag); }
+    void SetRotation(const Vector3& rotation, bool flag) { vtbl->vf_0xd8(this, &rotation, flag); }
+};
+static_assert(__builtin_offsetof(UnkFollowPlayer_lded93c, z) == 0x64, "layout");
+
+struct UnkFollowHandle_lded93c {
     u8 pad_0x0[0x10];
-    UnkHandleTarget_lded93c* target;
+    UnkFollowPlayer_lded93c* target;
 };
 
-struct UnkFollowed_lded93c {
+struct UnkFollowActor_lded93c {
     u8 pad_0x0[0x44];
-    f32 field_0x44;
-    u8 pad_0x48[0x54 - 0x48];
-    f32 field_0x54;
+    f32 x;
+    u8 pad_0x48[0xc];
+    f32 y;  // 0x54
+
+    CVector2D Position() const { return CVector2D{x, y}; }
 };
 
-struct UnkAttachComponent_lded93c {
+struct UnkFollowComponent_lded93c {
     u8 pad_0x0[0x216];
-    u8 field_0x216;
+    bool field_0x216;
 };
 
-// A collision hit (0x48 bytes): two references, an id and the point at +0x14.
-struct UnkHit_lded93c {
-    UnkRefPtr slot_a;
-    UnkRefPtr slot_b;
-    u32 field_0x10[13];
-    UnkHit_lded93c() {
-        field_0x10[0] = 0xffffffff;
-        for (u32 i = 1; i < 13; i++)
-            field_0x10[i] = 0;
-    }
-    const CVector3D& Point() const { return *reinterpret_cast<const CVector3D*>(&field_0x10[1]); }
+// What the floor query fills in.
+struct UnkFollowHit_lded93c {
+    UnkRefPtr object;
+    UnkRefPtr field_0x8;
+    s32 id;
+    Vector3 point;
+    Vector3 field_0x20;
+    Vector3 normal;
+    u32 field_0x38;
+    u32 flags;
+    u32 field_0x40;
+
+    UnkFollowHit_lded93c()
+        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
+          flags(0), field_0x40(0) {}
 };
+static_assert(sizeof(UnkFollowHit_lded93c) == 0x48, "layout");
 
 struct UnkFollowManager_lded93c {
     u8 pad_0x0[0x4a1];
-    bool field_0x4a1;
+    bool start;            // 0x4a1
     bool field_0x4a2;
-    bool field_0x4a3;
-    bool field_0x4a4;
-    bool field_0x4a5;
+    bool move_player;      // 0x4a3
+    bool drop_to_floor;    // 0x4a4
+    bool leave;            // 0x4a5
     bool field_0x4a6;
     bool field_0x4a7;
-    WeakHandle* field_0x4a8;
-    u8 pad_0x4b0[0x550 - 0x4b0];
-    CStrId field_0x550;
-    CStrId field_0x558;
-    u8 pad_0x560[0x568 - 0x560];
-    f32 field_0x568;
-    f32 field_0x56c;
-    u8 pad_0x570[0x5c8 - 0x570];
-    bool field_0x5c8;
-    u8 pad_0x5c9[7];
-    base::global::CRntString field_0x5d0;
+    WeakHandle* component;  // 0x4a8
+    u8 pad_0x4b0[0xa0];
+    CStrId actor;     // 0x550
+    CStrId callback;  // 0x558
+    u8 pad_0x560[0x8];
+    f32 offset_x;  // 0x568
+    f32 offset_y;
+    u8 pad_0x570[0x58];
+    bool mode_change;  // 0x5c8
+    u8 pad_0x5c9[0x7];
+    CRntString mode;  // 0x5d0
     u64 field_0x600;
-    u8 pad_0x608[0x1040 - 0x608];
-    u8 field_0x1040[1];
-    u8 pad_0x1041[0x29b8 - 0x1041];
-    UnkHandle_lded93c* field_0x29b8;
-};
-static_assert(__builtin_offsetof(UnkFollowManager_lded93c, field_0x600) == 0x600, "layout");
-static_assert(__builtin_offsetof(UnkFollowManager_lded93c, field_0x29b8) == 0x29b8, "layout");
+    u8 pad_0x608[0xa38];
+    u8 effects[0x1978];  // 0x1040
+    UnkFollowHandle_lded93c* player;  // 0x29b8
 
-static inline UnkHandleTarget_lded93c* TargetOf(UnkHandle_lded93c* handle) {
-    return handle ? handle->target : nullptr;
+    UnkFollowPlayer_lded93c* Player() { return player ? player->target : nullptr; }
+};
+static_assert(__builtin_offsetof(UnkFollowManager_lded93c, actor) == 0x550, "layout");
+static_assert(__builtin_offsetof(UnkFollowManager_lded93c, mode_change) == 0x5c8, "layout");
+static_assert(__builtin_offsetof(UnkFollowManager_lded93c, effects) == 0x1040, "layout");
+static_assert(__builtin_offsetof(UnkFollowManager_lded93c, player) == 0x29b8, "layout");
+
+static inline UnkSubAreaState_lded93c* SubAreaManager() {
+    UnkManager* manager = g_unk_7101d47360;
+    if (!manager) {
+        manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
+        fn_7100ee1f34(manager);
+        g_unk_7101d47360 = manager;
+    }
+    return reinterpret_cast<UnkSubAreaState_lded93c*>(manager);
+}
+
+// The actor named `id`, looked up with the kind `value`.
+static inline void* FindActor(UnkGameManager* manager, const CStrId& id, u32 value) {
+    u64 key = id.data->Key();
+    alignas(8) u32 kind = value;
+    return fn_7100deba8c(manager, &key, &kind);
+}
+
+static inline Vector3 operator+(const Vector3& a, const Vector3& b) {
+    return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
 void fn_7100ded93c(UnkGameManager* manager) {
     auto* self = reinterpret_cast<UnkFollowManager_lded93c*>(manager);
-    if (self->field_0x550.data == &g_string_pool->empty)
+    if (self->actor.data == &g_string_pool->empty)
         return;
-    if (self->field_0x4a1) {
-        auto* sub = reinterpret_cast<UnkSubAreaMgr_lded93c*>(g_unk_7101d47360);
-        if (!sub) {
-            sub = static_cast<UnkSubAreaMgr_lded93c*>(AllocateObject(0xae8, 0x3f));
-            fn_7100ee1f34(sub);
-            g_unk_7101d47360 = reinterpret_cast<UnkManager*>(sub);
+
+    if (!self->start) {
+        if (self->leave) {
+            self->actor.Reset();
+            CRntString mode("MAINMENU");
+            CRntString_Assign(&self->mode, &mode);
+            self->mode_change = true;
+            self->field_0x600 = 0x200000000;
         }
-        if (sub->field_0x10c != 0)
-            return;
-    } else {
-        if (!self->field_0x4a5)
-            return;
-        self->field_0x550.Reset();
-        base::global::CRntString mode("MAINMENU");
-        CRntString_Assign(&self->field_0x5d0, &mode);
-        self->field_0x5c8 = true;
-        self->field_0x600 = 0x200000000ull;
         return;
     }
 
-    void* found;
-    {
-        u64 key = self->field_0x550.data->Key();
-        u32 kind = g_unk_71727bebb8;
-        found = fn_7100deba8c(manager, &key, &kind);
-    }
-    if (!found)
+    if (SubAreaManager()->busy)
         return;
-    if (!fn_710009d50c(static_cast<ReflectedObject*>(found)->refl_GetDynamicClass(), fn_7100d70c20()))
+    void* found = FindActor(manager, self->actor, g_unk_71727bebb8);
+    if (!found || !fn_710009d50c(static_cast<ReflectedObject*>(found)->refl_GetDynamicClass(), fn_7100d70c20()))
         return;
-    UnkWeakTarget* component = static_cast<UnkWeakTarget*>(fn_71004067a4(found));
-    if (component) {
-        AssignRef(&self->field_0x4a8, GetWeakHandle(component));
-        if (self->field_0x29b8 && self->field_0x29b8->target) {
-            if (self->field_0x4a3) {
-                auto* entity = static_cast<UnkFollowed_lded93c*>(found);
-                f32 zero = 0.0f;
+
+    if (auto* component = static_cast<UnkWeakTarget*>(fn_71004067a4(found))) {
+        AssignRef(&self->component, GetWeakHandle(component));
+        if (self->Player()) {
+            if (self->move_player) {
                 {
-                    base::math::CVector3D origin;
-                    origin.x = 0.0f;
-                    origin.y = 0.0f;
-                    origin.z = 0.0f;
-                    fn_7101053850(&self->field_0x1040, reinterpret_cast<UnkVec_710048a194*>(&origin), 0, zero, 1.0f);
+                    UnkVec_710048a194 black;
+                    black.xy = 0;
+                    black.z = 0;
+                    fn_7101053850(self->effects, &black, false, 0.0f, 1.0f);
                 }
-                CVector3D position;
-                f32 px = entity->field_0x44 + self->field_0x568;
-                f32 py = entity->field_0x54 + self->field_0x56c;
-                void* tree = static_cast<UnkGameManagerSub_0x608*>(g_unk_7101d47310->field_0x608)->field_0x820;
-                position.x = px;
-                position.y = py;
-                position.z = self->field_0x29b8->target->field_0x64;
-                if (self->field_0x4a4) {
-                    UnkHit_lded93c hit;
-                    CVector3D to = {position.x, position.y + -9.9e12f, position.z};
-                    if (fn_7100d5b714(tree, 1, reinterpret_cast<const base::math::Vector3*>(&position),
-                                      reinterpret_cast<const base::math::Vector3*>(&to),
-                                      reinterpret_cast<UnkFloorRef_ovb0048*>(&hit), true, false, 0.1f)) {
-                        position.x = hit.Point().x + zero;
-                        position.y = hit.Point().y + 200.0f;
-                        position.z = hit.Point().z + zero;
-                    }
+                auto* actor = static_cast<UnkFollowActor_lded93c*>(found);
+                void* tree = g_unk_7101d47310->field_0x608->field_0x820;
+                Vector3 position;
+                CVector2D at = actor->Position();
+                position.x = at.x + self->offset_x;
+                position.y = at.y + self->offset_y;
+                position.z = self->player->target->z;
+                if (self->drop_to_floor) {
+                    // Stand 200 above the floor below, when there is one.
+                    UnkFollowHit_lded93c hit;
+                    Vector3 below(position.x, position.y - 1e13f, position.z);
+                    if (fn_7100d5b714(tree, 1, &position, &below, reinterpret_cast<UnkFloorRef_ovb0048*>(&hit), true,
+                                      false, 0.1f))
+                        position = hit.point + Vector3(0.0f, 200.0f, 0.0f);
                 }
-                UnkHandleTarget_lded93c* moved = TargetOf(self->field_0x29b8);
-                void* entity2 = fn_7100d78508(moved);
-                if (entity2) {
-                    TargetOf(self->field_0x29b8)->vf_0xd0(&position, true);
-                    base::math::CVector3D none = {0.0f, 0.0f, 0.0f};
-                    fn_71010d08d4(static_cast<UnkMovement_71010d08d4*>(entity2),
-                                  reinterpret_cast<const UnkMovementVec_71010d08d4*>(&none), true);
-                    UnkWeakTarget* owner = fn_71007e4924(TargetOf(self->field_0x29b8));
-                    if (owner) {
-                        UnkReflTypeIdArg mode;
-                        mode.id = 1;
-                        UnkReflTypeIdArg layers;
-                        layers.id = base::global::timeline::AllLayers().bits;
-                        CAnimationComponent_SendActionToTrack(owner, GameManagerIdTable().field_0x1d78.data->Key(),
-                                                              0xf4061ff25a2163d6, &mode,
-                                                              &g_action_blend_time_default, &g_anim_time_ref_start,
-                                                              &layers);
+
+                void* movement = fn_7100d78508(self->Player());
+                UnkFollowPlayer_lded93c* player = self->Player();
+                if (movement) {
+                    player->SetPosition(position, true);
+                    {
+                        Vector3 still(0.0f, 0.0f, 0.0f);
+                        fn_71010d08d4(static_cast<UnkMovement_71010d08d4*>(movement),
+                                      reinterpret_cast<const UnkMovementVec_71010d08d4*>(&still), true);
                     }
+                    if (void* animation = fn_71007e4924(self->Player()))
+                        UnkSendAction(animation, GameManagerIdTable().field_0x1d78.data->Key(), 0xf4061ff25a2163d6, 1,
+                                      base::global::timeline::AllLayers().bits);
                 } else {
-                    fn_7100232864(reinterpret_cast<UnkEntityState*>(moved), false);
-                    self->field_0x29b8->target->vf_0xd0(&position, true);
-                    base::math::CVector3D rotation = {0.0f, 1.5707964f, 0.0f};
-                    TargetOf(self->field_0x29b8)->vf_0xd8(&rotation, true);
-                    fn_7100232864(reinterpret_cast<UnkEntityState*>(TargetOf(self->field_0x29b8)), true);
+                    fn_7100232864(reinterpret_cast<UnkEntityState*>(player), false);
+                    self->player->target->SetPosition(position, true);
+                    self->Player()->SetRotation(Vector3(0.0f, 1.5707964f, 0.0f), true);
+                    fn_7100232864(reinterpret_cast<UnkEntityState*>(self->Player()), true);
                 }
-                self->field_0x4a3 = false;
+                self->move_player = false;
                 return;
             }
+
             if (self->field_0x4a2)
                 fn_71007aa604(component);
-            if (self->field_0x558.data != &g_string_pool->empty)
-                fn_7100000790(self->field_0x558.Text(), g_empty_text, false);
+            if (self->callback.data != &g_string_pool->empty)
+                fn_7100000790(self->callback.Text(), g_empty_text, false);
             if (self->field_0x4a6)
                 fn_71007aa7e4(component);
             if (self->field_0x4a7)
-                reinterpret_cast<UnkAttachComponent_lded93c*>(component)->field_0x216 = 1;
+                reinterpret_cast<UnkFollowComponent_lded93c*>(component)->field_0x216 = true;
             fn_71007aa7d0(component);
-            base::math::CVector3D color = {0.0f, 0.0f, 0.0f};
-            fn_7101053c14(&self->field_0x1040, 0.032869f, 1.0f, &color, 1.0f);
-            UnkCallback_kr callback = {manager, fn_7100e0620c};
-            fn_71011995c0(g_unk_7101d47330, callback);
+            {
+                Vector3 black(0.0f, 0.0f, 0.0f);
+                fn_7101053c14(self->effects, 0.033f, 1.0f, reinterpret_cast<const CVector3D*>(&black), 1.0f);
+            }
+            fn_71011995c0(g_unk_7101d47330, UnkCallback_kr{manager, fn_7100e0620c});
         }
     }
-    self->field_0x4a1 = false;
+    self->start = false;
 }

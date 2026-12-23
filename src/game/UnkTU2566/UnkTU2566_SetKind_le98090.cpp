@@ -78,7 +78,7 @@ static inline UnkEntry_le98090* Back_le98090(UnkEntryTable_le98090* self) {
 }
 
 // CLEANUP(steering): fixed-store: the new entry is zeroed whole before its constructor call
-UnkEntry_le98090* fn_7100e98090(UnkEntryTable_le98090* self, u32 kind) {
+UnkShape_le91414* fn_7100e98090(UnkEntryTable_le98090* self, u32 kind) {
     UnkEntry_le98090* entry = self->Find(kind);
     if (entry == self->values + self->count) {
         if (self->count == self->capacity)
@@ -93,5 +93,5 @@ UnkEntry_le98090* fn_7100e98090(UnkEntryTable_le98090* self, u32 kind) {
         entry->value.z = value.z;
     }
     entry->kind = kind;
-    return entry;
+    return reinterpret_cast<UnkShape_le91414*>(entry);
 }

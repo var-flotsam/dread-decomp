@@ -7,8 +7,6 @@
 struct UnkWeakTarget;
 struct UnkHandleList_c782d0;
 
-void fn_7100c787ec(void* self, UnkWeakTarget* target);
-
 struct UnkMaskEntry {
     u8 pad_0x0[8];
     u32 mask;

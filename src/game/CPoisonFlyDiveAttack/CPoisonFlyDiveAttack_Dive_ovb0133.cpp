@@ -25,6 +25,7 @@
 #include "game/UnkAttack.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2702.h"
+#include "game/UnkTU958.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -89,7 +90,6 @@ struct UnkPosWords_ovb0133 {
     u32 x, y, z;
 };
 
-bool fn_710063a7ec(void* registry, UnkActor* actor, const UnkPosWords_ovb0133* pos);
 bool fn_710063c2cc(void* registry, UnkActor* actor);
 
 struct UnkPoisonFlyAICounter_ovb0133 {
@@ -124,7 +124,8 @@ bool fn_71006312bc(UnkPoisonFlyDive6_ovb0133* self, void* arg, u32 mode) {
         u32 y = *reinterpret_cast<const u32*>(&owner->field_0x54);
         u32 z = *reinterpret_cast<const u32*>(&owner->field_0x64);
         UnkPosWords_ovb0133 pos = {x, y, z};
-        ok = fn_710063a7ec(registry, owner, &pos);
+        ok = fn_710063a7ec(static_cast<UnkSelf_l63a7ec*>(registry), reinterpret_cast<UnkNearEntity_l63ab04*>(owner),
+                           reinterpret_cast<const base::math::Vector3*>(&pos));
     }
     if (ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240)) {
         auto* cast = fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100638be0()) ? reinterpret_cast<UnkPoisonFlyAICounter_ovb0133*>(ai)

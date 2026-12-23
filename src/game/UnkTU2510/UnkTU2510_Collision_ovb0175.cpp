@@ -15,6 +15,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CMeleeComponent.h"
+#include "game/QueryCollisionTreeForTransformedShapeOverlaps.h"
 #include "game/UnkCollider.h"
 #include "game/UnkShapeFilter_590ac.h"
 #include "game/UnkTU2509.h"
@@ -139,8 +140,6 @@ struct UnkSweepCtx_b0175 {
     u8 delta[8];   // 0x68
     void* field_0x70;
 };
-UnkColliderResult fn_7100d58ab4(void* a, void* b, ReflectedObject* obj, void* c, void* d, u32 layers, void* e,
-                                bool flag);
 
 bool fn_7100d5cd9c(UnkQueryCtx* c, const UnkBvhNode* node) {
     UnkSweepCtx_b0175* ctx = reinterpret_cast<UnkSweepCtx_b0175*>(c);

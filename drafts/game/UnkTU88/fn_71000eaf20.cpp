@@ -9,6 +9,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU88.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -67,7 +68,6 @@ static_assert(__builtin_offsetof(UnkResLoadRegistry, field_0x118) == 0x118, "reg
 
 struct UnkResPathNode;
 struct UnkResPathMapView;
-UnkResPathNode** fn_71000ec350(UnkResPathMapView* map, u32 bucket);
 struct UnkSetNode_b257j;
 struct UnkNamedSet_b257j;
 UnkSetNode_b257j** fn_71000ec52c(UnkNamedSet_b257j* set, u32 index);

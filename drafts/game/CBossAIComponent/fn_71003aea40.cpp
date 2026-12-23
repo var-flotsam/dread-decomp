@@ -10,6 +10,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
+#include "game/CProgressStatsManager/CTunableProgressStatManager.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkBossAIComponent.h"
 #include "game/UnkBufferStringPool.h"
@@ -39,7 +40,6 @@ struct UnkWeakTarget;
 
 s64 fn_71003af37c(UnkBossAIComponent* self, CStrId id, bool flag);
 void fn_71003af880(CRntVector<UnkRecord_7101147868>* self, UnkRecord_7101147868&& value);
-void fn_7100ec78e8(UnkCounters_b0166* self, const CStrId* name);
 void fn_7101148b6c(UnkInventory_7101147868* self, CRntVector<UnkRecord_7101147868>* records);
 void CInventoryComponent_AppendSamusInventoryRecord(UnkInventory_7101147868* self,
                                                     CRntVector<UnkRecord_7101147868>* records);

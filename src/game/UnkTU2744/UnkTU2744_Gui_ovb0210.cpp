@@ -70,8 +70,6 @@ struct UnkFocusTarget_b0210 {
     virtual void vf_0xc8(); virtual void vf_0xd0(); virtual void vf_0xd8(UnkGuiEvent* event);
 };
 
-void fn_71011b77e8(void* list, UnkFocusLink_b0210* link);
-
 void fn_71011b5d94(UnkGuiRoot* root, UnkGuiDisplayObject* object) {
     if (WeakHandle* h = root->field_0x230) {
         if (h->target && h->target == reinterpret_cast<UnkWeakTarget*>(object)) {
@@ -87,10 +85,10 @@ void fn_71011b5d94(UnkGuiRoot* root, UnkGuiDisplayObject* object) {
         if (h->target && h->target == reinterpret_cast<UnkWeakTarget*>(object))
             ResetRef(&root->field_0x238);
     }
-    void* list = root->field_0x1b8;
+    UnkRefList_l1b77e8* list = reinterpret_cast<UnkRefList_l1b77e8*>(root->field_0x1b8);
     WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
     UnkFocusLink_b0210 link(handle);
-    fn_71011b77e8(list, &link);
+    fn_71011b77e8(list, reinterpret_cast<const UnkRefPtr&>(link));
 }
 
 // ---- fn_71011bbf08 ----

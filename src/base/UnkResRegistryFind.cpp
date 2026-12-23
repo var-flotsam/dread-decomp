@@ -5,6 +5,7 @@
 // the path isn't, the path map at +0x10 is searched too, and its answer isn't used, as in the
 // original. Names and layouts are placeholders.
 #include "base/UnkResKey.h"
+#include "game/UnkTU88.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -32,9 +33,6 @@ struct UnkResPathMapView {
     u32 count;
     u32 modulus;
 };
-
-// The bucket head of a path map.
-UnkResPathNode** fn_71000ec350(UnkResPathMapView* map, u32 bucket);
 
 struct UnkResTypeNode {
     StringPoolEntry* type;
