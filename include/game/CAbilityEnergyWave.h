@@ -3,6 +3,7 @@
 // CAbilityEnergyWave: functions and globals of this translation unit that other files use (tools/tu_map.py unit 429,
 // 0x71002fd4b0-0x7100306910). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -46,3 +47,6 @@ extern char g_unk_7101648d28[];
 extern const u64 g_unk_7101648d18;
 extern void* g_unk_7101a22898[];  // CAbilityEnergyWave's vtable
 void fn_7100301860(void* service, const UnkStrIdHandle& handle);
+struct CAbilityEnergyWave;  // game/CAbilityLayout.h
+// Stops the wave: resets its effects and clears its handle. The tag and the flag are not read.
+void fn_71003053c4(CAbilityEnergyWave* self, UnkNoArg, bool);

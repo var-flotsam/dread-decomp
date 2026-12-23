@@ -116,7 +116,7 @@ bool fn_710021eed0(UnkMedia324_l21eed0* self) {
     fn_7100066744(self->thread, "MoviePlayer Thread", reinterpret_cast<void (*)(void*)>(&fn_710021f1f8), 0,
                   0x10, self);
     if (self->texture_name.data != &g_string_pool->empty)
-        fn_71001cae0c(reinterpret_cast<UnkGraphicsSystem*>(g_unk_710b372a98), &self->texture_name,
+        fn_71001cae0c(reinterpret_cast<UnkAssetOwner_l1cae0c*>(g_unk_710b372a98), &self->texture_name,
                       reinterpret_cast<UnkMovieTextureOwner_l21eed0*>(g_unk_716e554378)->texture, nullptr);
     SetState(self, 3);
     fn_7100066920(&self->lock);

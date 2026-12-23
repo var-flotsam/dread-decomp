@@ -10,7 +10,6 @@
 using base::math::CVector3D;
 
 struct UnkBossAI_l3ae15c;
-struct UnkCooldownXMsgAI_ovb0088;
 struct UnkCooldownXBoundsAI_ovb0088;
 struct UnkMover;
 struct UnkCooldownXAI_l4d4a98;
@@ -89,7 +88,7 @@ void fn_71004d20a8(UnkCooldownXAI_l4d20a8* self, f32 dt) {
         self->vtable->set_state(self, 1, true);
     if (self->state == 1) {
         if (fn_7101136308(self->owner->attack)) {
-            fn_71004d2258(reinterpret_cast<UnkCooldownXMsgAI_ovb0088*>(self), dt);
+            fn_71004d2258(reinterpret_cast<UnkCooldownXBoss_l4d2258*>(self), dt);
             if (UnkCooldownXValueObject_l4d20a8* object = self->owner->value_object) {
                 const f32 current = object->value;
                 const UnkCooldownXTunable_l4d20a8& tunable = g_unk_71726d8260;

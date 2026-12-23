@@ -28,5 +28,5 @@ struct UnkScrollEntryRenderer {
 void CScrollMenuEntryItemRenderer_Destroy(UnkScrollEntryRenderer* self) {
     self->vtable = &g_unk_7101a9ebd8[2];
     self->list.~UnkScrollEntryNodeList();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));  // the base part's destructor
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));  // the base part's destructor
 }

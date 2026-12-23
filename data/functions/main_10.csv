@@ -3285,7 +3285,7 @@ address,size,name,name_source,subsystem,status
 0x71010948a0,120,lua_bind::GetTunables,string,script/bindings,O
 0x7101094920,80,lua_bind::GenerateMissingTunables,string,script/bindings,O
 0x7101094970,76,lua_bind::UpdateConfigFile,string,script/bindings,O
-0x71010949c0,736,lua_bind::GenerateIniFromConfigMenu,string,script/bindings,U
+0x71010949c0,736,lua_bind::GenerateIniFromConfigMenu,string,script/bindings,O
 0x7101094ca0,28,lua_bind::GetFixedStepTime,string,script/bindings,O
 0x7101094cc0,32,lua_bind::ToggleFixedStepTime,string,script/bindings,O
 0x7101094ce0,88,lua_bind::ResetTileGroup,string,script/bindings,O

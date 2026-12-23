@@ -615,7 +615,7 @@ struct UnkMenuStatesBase {
     u8 unk_0x189[0xa7];
 
     UnkMenuStatesBase() { fn_71011d8d24(this); }
-    ~UnkMenuStatesBase() { fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(this)); }
+    ~UnkMenuStatesBase() { fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(this)); }
 };
 
 struct UnkMenuStatesVtable : UnkMenuStatesBase {

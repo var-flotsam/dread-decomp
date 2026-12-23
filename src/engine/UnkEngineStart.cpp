@@ -97,7 +97,8 @@ struct UnkSoundMgr {
     virtual void vf_0x10();
     virtual void vf_0x18();
 };
-void fn_710010790c(UnkSoundMgr* self);  // constructor
+struct UnkSoundSystem_l10790c;  // the same object, as its constructor lays it out
+void fn_710010790c(UnkSoundSystem_l10790c* self);  // constructor
 
 void fn_710007388c(UnkRumbleManager* self);
 
@@ -136,7 +137,8 @@ void fn_7100015c70(const UnkStartupSettings* settings, CFilePathStrId root) {
     fn_710007baa0();
     Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340);
     fn_710006cdb8(Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340));
-    Singleton<UnkSoundMgr, 0x400940, fn_710010790c, 0xb>(g_unk_7101d4d820)->vf_0x18();
+    reinterpret_cast<UnkSoundMgr*>(Singleton<UnkSoundSystem_l10790c, 0x400940, fn_710010790c, 0xb>(
+        reinterpret_cast<UnkSoundSystem_l10790c*&>(g_unk_7101d4d820)))->vf_0x18();
     Singleton<UnkRumbleManager, 0x2210, fn_71000733e4>(g_unk_7101d47348);
     fn_710007388c(Singleton<UnkRumbleManager, 0x2210, fn_71000733e4>(g_unk_7101d47348));
     Singleton<UnkEngineObject_0xf0, 0xf0, fn_7100075db8>(g_unk_7101d47338);

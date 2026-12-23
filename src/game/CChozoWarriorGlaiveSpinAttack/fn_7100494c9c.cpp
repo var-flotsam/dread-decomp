@@ -4,8 +4,7 @@
 // layouts are placeholders.
 // fn_710049cbd8 asks whether the target is high above the floor (fTargetMinDistanceToFloorToForceGlaiveSpinAttack,
 // CCharClassChozoWarriorAIComponent +0x7fc), so the attack may start only while the target is near the floor.
-// Held: this matches with a u32 result, but the Chozo Warrior X's check fn_7100481914 tests the result as a bool,
-// so the one shared declaration must say bool; as bool the result's 0/1 mask moves into the shared exit (73.9%).
+// The result is 0 or 1 in a u32: returned as a bool, the compiler moves the mask of the last test into the shared exit.
 #include <math.h>
 
 #include "base/math/Matrix44.h"
@@ -15,6 +14,7 @@
 #include "game/CChozoWarriorAttack.h"
 #include "game/UnkActor.h"
 #include "types.h"
+#include "game/CChozoWarriorAIComponent.h"
 
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
@@ -28,7 +28,6 @@ struct UnkWarriorAI {
     u8 pad_0x0[8];
 };
 
-bool CChozoWarriorAIComponent_IsTargetHighEnoughToForceGlaiveSpinAttack(UnkWarriorAI* ai);
 
 static inline CVector3D Pos(const UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};

@@ -129,9 +129,10 @@ void fn_71011cdce8(UnkGuiDisplayObject* self, bool value);
 // in the unit's generated code.
 void fn_71011cde44(UnkGuiDisplayObject* self, s32 value);
 
-// The destructor of the display-object container (the unit named after GUI::CDisplayObjectContainer).
-// Not decompiled yet.
-void fn_71011d8e90(UnkGuiDisplayObject* self);
+// The destructor of the display-object container (the unit named after GUI::CDisplayObjectContainer), on the
+// container as its definition lays it out.
+struct UnkGuiContainer_l1d8e90;
+void fn_71011d8e90(UnkGuiContainer_l1d8e90* self);
 
 // Adds `child` to the container's list at +0x1c8; the first time, vf_0xa0 runs and +0x184 is set,
 // as for the flags above. Returns whether it was added. Not decompiled yet.

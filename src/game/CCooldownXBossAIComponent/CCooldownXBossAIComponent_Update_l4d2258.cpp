@@ -6,39 +6,33 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCooldownXBossAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCooldownXTunable.h"
+#include "game/UnkFanBombList_ovb0122.h"
 #include "types.h"
 
 using base::math::Matrix44;
 using base::math::Vector3;
 using base::reflection::CType;
 
-namespace base { namespace reflection { struct UnkTunable; } }
-extern base::reflection::UnkTunable g_unk_71726d8260;
-
 struct UnkCooldownXBossTimeline_b60a2;
 void fn_71004d3f44(UnkCooldownXBossTimeline_b60a2* self);
 
-struct UnkReflObject {
+struct UnkReflObject_l4d2258 {
     void** vtable;
-    const CType* vf_0x0() { return reinterpret_cast<const CType* (*)(UnkReflObject*)>(vtable[0])(this); }
+    const CType* vf_0x0() { return reinterpret_cast<const CType* (*)(UnkReflObject_l4d2258*)>(vtable[0])(this); }
 };
 
 // A counted reference to a projectile.
 struct UnkProjectileRef : base::RefCounted {
-    UnkReflObject* field_0x10;
+    UnkReflObject_l4d2258* field_0x10;
 };
 
 struct UnkProjectileList {
     UnkProjectileRef** data;
     u32 count;
-};
-UnkProjectileList* fn_7100aba0a8();
-
-struct UnkAttackTunable {
-    u8 pad_0x0[0x50];
-    f32 field_0x50;  // time with attached actors before the next state
 };
 
 struct UnkBossTunables {
@@ -57,7 +51,7 @@ struct UnkActorHandle {
 };
 
 // An actor attached to a node of the boss (0x40 bytes).
-struct UnkAttached {
+struct UnkAttached_l4d2258 {
     u8 pad_0x0[0x8];
     UnkNodeKey* field_0x8;
     u8 pad_0x10[0x20];
@@ -67,7 +61,7 @@ struct UnkAttached {
     UnkActor* Actor() const { return field_0x30 ? field_0x30->field_0x10 : nullptr; }
 };
 
-struct UnkCooldownXBoss {
+struct UnkCooldownXBoss_l4d2258 {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkActor* field_0x30;
@@ -80,7 +74,7 @@ struct UnkCooldownXBoss {
     u8 field_0x153a0[0x2b0];
     f32 field_0x15650;
     u8 pad_0x15654[0x4];
-    UnkAttached* field_0x15658;
+    UnkAttached_l4d2258* field_0x15658;
     u8 pad_0x15660[0x8];
     u32 field_0x15668;
     u8 pad_0x1566c[0x14];
@@ -89,28 +83,28 @@ struct UnkCooldownXBoss {
     f32 field_0x1581c;  // timer
 
     void vf_0x208(s32 state, bool flag) {
-        reinterpret_cast<void (*)(UnkCooldownXBoss*, s32, bool)>(vtable[0x208 / 8])(this, state, flag);
+        reinterpret_cast<void (*)(UnkCooldownXBoss_l4d2258*, s32, bool)>(vtable[0x208 / 8])(this, state, flag);
     }
 };
-static_assert(__builtin_offsetof(UnkCooldownXBoss, field_0x151a8) == 0x151a8, "layout");
-static_assert(__builtin_offsetof(UnkCooldownXBoss, field_0x15650) == 0x15650, "layout");
-static_assert(__builtin_offsetof(UnkCooldownXBoss, field_0x15680) == 0x15680, "layout");
-static_assert(__builtin_offsetof(UnkCooldownXBoss, field_0x1581c) == 0x1581c, "layout");
+static_assert(__builtin_offsetof(UnkCooldownXBoss_l4d2258, field_0x151a8) == 0x151a8, "layout");
+static_assert(__builtin_offsetof(UnkCooldownXBoss_l4d2258, field_0x15650) == 0x15650, "layout");
+static_assert(__builtin_offsetof(UnkCooldownXBoss_l4d2258, field_0x15680) == 0x15680, "layout");
+static_assert(__builtin_offsetof(UnkCooldownXBoss_l4d2258, field_0x1581c) == 0x1581c, "layout");
 
 static inline bool FindNode(UnkEntity* entity, u64 key, Matrix44* out) {
     return fn_71011735e8(entity, &key, out, 0);
 }
 
 static inline bool AnyLockOnMissile() {
-    UnkProjectileList* list = fn_7100aba0a8();
+    UnkProjectileList* list = reinterpret_cast<UnkProjectileList*>(fn_7100aba0a8());
     UnkProjectileRef** end = list->data + list->count;
     for (UnkProjectileRef** it = list->data; it != end; ++it) {
         UnkProjectileRef* ref = *it;
         if (!ref)
             continue;
         ++ref->ref_count;
-        UnkReflObject* object = ref->field_0x10;
-        UnkReflObject* missile =
+        UnkReflObject_l4d2258* object = ref->field_0x10;
+        UnkReflObject_l4d2258* missile =
             object && fn_710009d50c(object->vf_0x0(), fn_7100ab5d80()) ? object : nullptr;
         if (--ref->ref_count == 0)
             ref->Delete();
@@ -120,10 +114,10 @@ static inline bool AnyLockOnMissile() {
     return false;
 }
 
-void fn_71004d2258(UnkCooldownXBoss* self, f32 dt) {
+void fn_71004d2258(UnkCooldownXBoss_l4d2258* self, f32 dt) {
     u32 attached = 0;
-    UnkAttached* end = self->field_0x15658 + self->field_0x15668;
-    for (UnkAttached* e = self->field_0x15658; e != end; ++e) {
+    UnkAttached_l4d2258* end = self->field_0x15658 + self->field_0x15668;
+    for (UnkAttached_l4d2258* e = self->field_0x15658; e != end; ++e) {
         if (!e->Actor())
             continue;
         ++attached;
@@ -149,8 +143,7 @@ void fn_71004d2258(UnkCooldownXBoss* self, f32 dt) {
 
     f32 timer = self->field_0x1581c;
     f32 limit = self->field_0x149a0->field_0xc70;
-    if (attached != 0 &&
-        (self->field_0x15650 += dt) >= reinterpret_cast<UnkAttackTunable*>(&g_unk_71726d8260)->field_0x50) {
+    if (attached != 0 && (self->field_0x15650 += dt) >= g_unk_71726d8260.duration) {
         if (self->field_0x151a8 == self->field_0x153a0 || self->field_0x151a8 == self->field_0x15330)
             return;
         if (AnyLockOnMissile())

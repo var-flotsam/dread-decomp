@@ -55,7 +55,8 @@ void fn_71002268dc(UnkMovieVideoStreamNx_b50* self, movie::MediaData* format) {
         void* tex = fn_7100224b00(g_unk_716e554378, self->field_0xc30, self->field_0xc34);
         self->field_0xc28 = tex;
         if (tex)
-            fn_71001cae0c(reinterpret_cast<UnkGraphicsSystem*>(g_unk_710b372a98), &self->field_0x30->field_0x20, nullptr, tex);
+            fn_71001cae0c(reinterpret_cast<UnkAssetOwner_l1cae0c*>(g_unk_710b372a98), &self->field_0x30->field_0x20,
+                          nullptr, tex);
     }
 }
 void fn_7100225fb8(UnkMovieVideoStreamNx_b50* self, s32 a, bool b);

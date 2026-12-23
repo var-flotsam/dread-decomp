@@ -3364,7 +3364,7 @@ address,size,name,name_source,subsystem,status
 0x7100494c90,4,fn_7100494c90,unknown,game/ai?,O
 0x7100494c94,4,fn_7100494c94,unknown,game/ai?,O
 0x7100494c98,4,fn_7100494c98,unknown,game/ai?,O
-0x7100494c9c,368,fn_7100494c9c,unknown,game/ai?,U
+0x7100494c9c,368,fn_7100494c9c,unknown,game/ai?,O
 0x7100494e0c,4,fn_7100494e0c,unknown,game/ai?,O
 0x7100494e10,4,fn_7100494e10,unknown,game/ai?,O
 0x7100494e14,236,fn_7100494e14,unknown,game/ai?,O
@@ -3462,7 +3462,7 @@ address,size,name,name_source,subsystem,status
 0x7100498e44,184,fn_7100498e44,unknown,game/ai?,O
 0x7100498efc,244,fn_7100498efc,unknown,game/ai?,O
 0x7100498ff0,188,fn_7100498ff0,unknown,game/ai?,O
-0x71004990ac,1096,fn_71004990ac,unknown,game/ai?,U
+0x71004990ac,1096,fn_71004990ac,unknown,game/ai?,O
 0x71004994f4,444,fn_71004994f4,unknown,game/ai?,O
 0x71004996b0,392,CChozoWarriorAIComponent_ReleaseHandleAndClearTimer,inferred,game/ai?,O
 0x7100499838,552,fn_7100499838,unknown,game/ai?,U
@@ -5073,7 +5073,7 @@ address,size,name,name_source,subsystem,status
 0x71004d1fe8,44,fn_71004d1fe8,unknown,game/ai?,O
 0x71004d2014,148,fn_71004d2014,unknown,game/ai?,O
 0x71004d20a8,432,fn_71004d20a8,unknown,game/ai?,O
-0x71004d2258,632,fn_71004d2258,unknown,game/ai?,U
+0x71004d2258,632,fn_71004d2258,unknown,game/ai?,O
 0x71004d24d0,348,fn_71004d24d0,unknown,game/ai?,m
 0x71004d262c,672,fn_71004d262c,unknown,game/ai?,U
 0x71004d28cc,272,fn_71004d28cc,unknown,game/ai?,O
