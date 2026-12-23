@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710122d3bc,744,drafts/game/UnkTU2772/UnkTU2772_UpdateEmitter_l22d3bc.cpp,operations,67.7,59,lanec3,one instruction short: in the mix loop the original keeps the offset 0x10 + i * 0xe0 and adds self on each pas

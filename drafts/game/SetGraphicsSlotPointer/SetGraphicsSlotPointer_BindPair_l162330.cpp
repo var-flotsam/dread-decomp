@@ -17,19 +17,31 @@ extern u32 g_unk_716e34ae0c;                        // the next binding index
 // Rebuilds the states of `self` for use together with `other`.
 void fn_7100162530(UnkVertexLayout_l161fd0* self, UnkVertexLayout_l161fd0* other);
 
+// The device's calls, through the pointers loaded for them.
+static inline u64 BufferAddress(void* buffer) {
+    return g_unk_716e29b088(buffer);
+}
+static inline void BindVertexBuffer(void* context, u32 binding, u64 address, u64 size) {
+    g_unk_716e29b818(context, binding, address, size);
+}
+static inline void BindAttribState(void* context, u32 count, void* attribs) {
+    g_unk_716e29b800(context, count, attribs);
+}
+static inline void BindStreamState(void* context, u32 count, void* streams) {
+    g_unk_716e29b808(context, count, streams);
+}
+
 // Binds each buffer in use of `layout` at the next binding index.
 static inline void BindBuffers(UnkVertexLayout_l161fd0* layout) {
-    u64 base = g_unk_716e29b088(layout->memory);
-    for (u64 i = 0; i < 16; ++i) {
+    u64 base = BufferAddress(layout->memory);
+    for (u32 i = 0; i < 16; ++i) {
         UnkVertexElement_l161fd0* buffer = layout->elements[i];
         if (buffer && fn_710015e950(i) >= 0) {
-            if (layout->flags & 4) {
-                u32 size = layout->total_size - buffer->offset;
-                void* context = fn_7100153d50();
-                g_unk_716e29b818(context, g_unk_716e34ae0c, base + buffer->offset, size);
+            if (!(layout->flags & 4)) {
+                BindVertexBuffer(fn_7100153d50(), g_unk_716e34ae0c, base + buffer->offset, buffer->size);
             } else {
-                void* context = fn_7100153d50();
-                g_unk_716e29b818(context, g_unk_716e34ae0c, base + buffer->offset, buffer->size);
+                u32 size = layout->total_size - buffer->offset;
+                BindVertexBuffer(fn_7100153d50(), g_unk_716e34ae0c, base + buffer->offset, size);
             }
             ++g_unk_716e34ae0c;
         }
@@ -44,10 +56,8 @@ void fn_7100162330(UnkVertexLayout_l161fd0* self, UnkVertexLayout_l161fd0* other
         g_unk_716e34ae0c = 0;
         BindBuffers(self);
         BindBuffers(other);
-        void* context = fn_7100153d50();
-        g_unk_716e29b800(context, self->max_location + 1, self->attribs);
-        context = fn_7100153d50();
-        g_unk_716e29b808(context, g_unk_716e34ae0c, self->streams);
+        BindAttribState(fn_7100153d50(), self->max_location + 1, self->attribs);
+        BindStreamState(fn_7100153d50(), g_unk_716e34ae0c, self->streams);
     }
     g_unk_716e34ae10 = self;
 }

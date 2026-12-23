@@ -15,10 +15,14 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::StringPoolEntry;
+using base::math::CVector2D;
+using base::math::CVector3D;
+using base::math::CVector4D;
 using base::reflection::CClass;
 using base::reflection::CType;
+using base::reflection::CVariable;
 using base::reflection::UnkReflValue;
+using base::reflection::ValueType;
 
 struct UnkClassField_b49a1 {
     u8 data[0xb0];
@@ -30,127 +34,122 @@ struct UnkBaseObject_b49a1 {
 
 namespace {
 
-// A reflected field (0xb0 bytes) as read here: its name and its type.
-struct UnkCopyField {
-    const StringPoolEntry* name;
-    u8 pad_0x8[0x8];
-    const CType* type;  // 0x10
-    u8 pad_0x18[0x98];
-};
-static_assert(sizeof(UnkCopyField) == 0xb0, "UnkCopyField layout");
-
-// A class descriptor's fields, with their name keys alongside.
-struct UnkCopyClass {
-    u8 pad_0x0[0xe8];
-    UnkCopyField* fields;  // 0xe8
-    u64* keys;             // 0xf0
-    u32 count;             // 0xf8
-
-    UnkCopyField* End() { return fields + count; }
-    UnkCopyField* Find(u64 key) {
-        for (u64 i = 0; i < count; ++i)
-            if (key == keys[i])
-                return &fields[i];
-        return End();
-    }
-};
+// Where a reflected value's data is: inline when it fits in 8 bytes, else through data.
+inline const void* ValueData(const UnkReflValue& v) {
+    if (!v.type)
+        return nullptr;
+    if (v.by_reference == 1 || v.type->m_size > 8)
+        return v.data;
+    return &v;
+}
 
 // An object or a value with its type, as the field accessors take them.
 struct UnkCopyRef {
     const void* type;
     const void* ptr;
+
+    UnkCopyRef() {}
+    UnkCopyRef(const void* type_, const void* ptr_) : type(type_), ptr(ptr_) {}
+    // The value's own storage, to be written to.
+    explicit UnkCopyRef(const UnkReflValue& storage) : type(storage.type), ptr(ValueData(storage)) {}
 };
 
-inline bool GetField(UnkCopyField* field, const UnkCopyRef* obj, UnkCopyRef* value) {
+// A reflected value as an argument.
+struct UnkCopyArg : UnkCopyRef {
+    explicit UnkCopyArg(const UnkReflValue& value) {
+        fn_71000a1710(reinterpret_cast<UnkReflValueArg*>(this), &value);
+    }
+};
+
+inline bool GetField(CVariable* field, const UnkCopyRef& obj, const UnkCopyRef& value) {
     return ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field),
-                                          reinterpret_cast<const UnkReflFieldObject*>(obj),
-                                          reinterpret_cast<UnkReflValueArg*>(value));
+                                          reinterpret_cast<const UnkReflFieldObject*>(&obj),
+                                          reinterpret_cast<UnkReflValueArg*>(const_cast<UnkCopyRef*>(&value)));
 }
-inline bool SetField(UnkCopyField* field, const UnkCopyRef* obj, UnkCopyRef* value) {
+inline bool SetField(CVariable* field, const UnkCopyRef& obj, const UnkCopyRef& value) {
     return SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field),
-                                  reinterpret_cast<const UnkReflFieldObject*>(obj),
-                                  reinterpret_cast<UnkReflValueArg*>(value));
+                                  reinterpret_cast<const UnkReflFieldObject*>(&obj),
+                                  reinterpret_cast<UnkReflValueArg*>(const_cast<UnkCopyRef*>(&value)));
 }
 
-// Where a reflected value's data is: inline when it fits in 8 bytes, else through data.
-inline void* ValueData(UnkReflValue* v) {
-    if (!v->type)
-        return nullptr;
-    if (v->by_reference == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
-        return v->data;
-    return v;
-}
-
-// Reads the field of `source` as a T and writes it to the field of `target`.
-template <class T>
-inline bool CopyAs(UnkCopyField* from, const UnkCopyRef& source, UnkCopyField* to, const UnkCopyRef& target) {
-    T value = T();
-    UnkCopyRef arg = {base::reflection::ValueType<T>(), &value};
-    if (!GetField(from, &source, &arg))
-        return false;
-    arg = {base::reflection::ValueType<T>(), &value};
-    return SetField(to, &target, &arg);
-}
-
-}  // namespace
-
-namespace {
-
-// A reflected value that is released at the end of its scope.
-struct UnkScopedValue {
-    UnkReflValue value;
-    ~UnkScopedValue() { fn_71000a1c60(&value); }
+// A value made for a type, released at the end of its scope.
+struct UnkScopedValue : UnkReflValue {
+    explicit UnkScopedValue(const CType* value_type) {
+        data = nullptr;
+        type = nullptr;
+        kind = 2;
+        by_reference = 1;
+        fn_71000a2014(this, value_type);
+    }
+    ~UnkScopedValue() { fn_71000a1c60(this); }
 };
 
 }  // namespace
 
 bool fn_71000239a8(void* dst, UnkBaseObject_b49a1* src, UnkClassField_b49a1* field, u32 flag) {
     UnkBaseObject_b49a1* self = static_cast<UnkBaseObject_b49a1*>(dst);
-    UnkCopyField* from = reinterpret_cast<UnkCopyField*>(field);
-    UnkCopyRef source = {src->vf_0x0(), src};
-    UnkCopyRef target = {fn_710009dcd8(reinterpret_cast<char*>(const_cast<CClass*>(self->vf_0x0())), self), self};
-    UnkCopyClass* cls = reinterpret_cast<UnkCopyClass*>(const_cast<CClass*>(self->vf_0x0()));
-    UnkCopyField* to = cls->Find(from->name->Key());
-    if (!to || to == cls->End())
+    CVariable* from = reinterpret_cast<CVariable*>(field);
+    UnkCopyRef source(src->vf_0x0(), src);
+    UnkCopyRef target(fn_710009dcd8(reinterpret_cast<char*>(const_cast<CClass*>(self->vf_0x0())), self), self);
+    CClass* cls = const_cast<CClass*>(self->vf_0x0());
+    CVariable* to = cls->m_fields.FindIf([from](const u64& key) { return from->name.data->Key() == key; });
+    const CVariable* end = cls->m_fields.End();
+    if (!to || to == end)
         return false;
 
+    // Each case reads the field of `source` and writes the value to the field of `target`.
     switch (fn_7100024140(from->type)) {
-    case 'b':
-        return CopyAs<bool>(from, source, to, target);
-    case 'e': {
-        UnkScopedValue scoped;
-        UnkReflValue& value = scoped.value;
-        value.data = nullptr;
-        value.type = nullptr;
-        value.kind = 2;
-        value.by_reference = 1;
-        fn_71000a2014(&value, from->type);
-        UnkCopyRef arg = {value.type, ValueData(&value)};
-        if (GetField(from, &source, &arg)) {
-            fn_71000a1710(reinterpret_cast<UnkReflValueArg*>(&arg), &value);
-            return SetField(to, &target, &arg);
-        }
+    case 'b': {
+        bool value = false;
+        if (GetField(from, source, UnkCopyRef(ValueType<bool>(), &value)))
+            return SetField(to, target, UnkCopyRef(ValueType<bool>(), &value));
         break;
     }
-    case 'f':
-        return CopyAs<f32>(from, source, to, target);
-    case 'i':
-        return CopyAs<s32>(from, source, to, target);
+    case 'f': {
+        f32 value = 0.0f;
+        if (GetField(from, source, UnkCopyRef(ValueType<f32>(), &value)))
+            return SetField(to, target, UnkCopyRef(ValueType<f32>(), &value));
+        break;
+    }
+    case 'i': {
+        s32 value = 0;
+        if (GetField(from, source, UnkCopyRef(ValueType<s32>(), &value)))
+            return SetField(to, target, UnkCopyRef(ValueType<s32>(), &value));
+        break;
+    }
     case 's': {
         CRntString value(g_empty_text);
-        UnkCopyRef arg = {base::reflection::ValueType<CRntString>(), &value};
-        if (GetField(from, &source, &arg)) {
-            arg = {base::reflection::ValueType<CRntString>(), &value};
-            return SetField(to, &target, &arg);
-        }
+        if (GetField(from, source, UnkCopyRef(ValueType<CRntString>(), &value)))
+            return SetField(to, target, UnkCopyRef(ValueType<CRntString>(), &value));
         break;
     }
-    case 'v':
-        return CopyAs<base::math::CVector3D>(from, source, to, target);
-    case 'w':
-        return CopyAs<base::math::CVector4D>(from, source, to, target);
-    case 'y':
-        return CopyAs<base::math::CVector2D>(from, source, to, target);
+    case 'v': {
+        CVector3D value;
+        value.x = 0.0f;
+        value.y = 0.0f;
+        value.z = 0.0f;
+        if (GetField(from, source, UnkCopyRef(ValueType<CVector3D>(), &value)))
+            return SetField(to, target, UnkCopyRef(ValueType<CVector3D>(), &value));
+        break;
+    }
+    case 'w': {
+        CVector4D value = {0.0f, 0.0f, 0.0f, 0.0f};
+        if (GetField(from, source, UnkCopyRef(ValueType<CVector4D>(), &value)))
+            return SetField(to, target, UnkCopyRef(ValueType<CVector4D>(), &value));
+        break;
+    }
+    case 'y': {
+        CVector2D value = {0.0f, 0.0f};
+        if (GetField(from, source, UnkCopyRef(ValueType<CVector2D>(), &value)))
+            return SetField(to, target, UnkCopyRef(ValueType<CVector2D>(), &value));
+        break;
+    }
+    case 'e': {
+        UnkScopedValue value(from->type);
+        if (GetField(from, source, UnkCopyRef(value)))
+            return SetField(to, target, UnkCopyArg(value));
+        break;
+    }
     }
     return false;
 }

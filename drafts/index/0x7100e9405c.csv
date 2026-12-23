@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e9405c,440,drafts/game/UnkTU2566/UnkTU2566_Focus_le9405c.cpp,operations,34.2,72,anyu1222n,shared x21 base now right (typed accessor of first field); one extra instruction; order of pos copy fmovs and
+0x7100e9405c,440,drafts/game/UnkTU2566/UnkTU2566_Focus_le9405c.cpp,operations,44.1,61,lanec3,one instruction long (final x/y stores not paired); x and y swap s0/s1 across the last block; load order of th

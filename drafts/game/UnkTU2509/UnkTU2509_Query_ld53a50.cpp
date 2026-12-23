@@ -1,73 +1,84 @@
 // Unit 2509: forwards a shape query to the shape's handler, with the position moved by the shape's offset
-// and half the body height, and the two contact groups swapped when the shape is flipped.
+// and half the body's height, and the two contact groups exchanged when the shape is flipped.
 // Names and layouts are placeholders.
 #include <utility>
 
 #include "base/math/CVectorOps.h"
 #include "types.h"
 
-struct UnkTU2509Group {
+using base::math::CVector3D;
+
+struct UnkContactGroup_ld53a50 {
     u32 field_0x0;
     u32 field_0x4;
     u32 field_0x8;
+
+    UnkContactGroup_ld53a50(const UnkContactGroup_ld53a50& other)
+        : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8) {}
+    UnkContactGroup_ld53a50& operator=(const UnkContactGroup_ld53a50& other) {
+        field_0x0 = other.field_0x0;
+        field_0x4 = other.field_0x4;
+        field_0x8 = other.field_0x8;
+        return *this;
+    }
 };
 
-struct UnkTU2509QueryDesc {
+struct UnkQueryDesc_ld53a50 {
     u32 kind;
-    base::math::CVector3D position;
-    UnkTU2509Group first;
-    UnkTU2509Group second;
+    CVector3D position;             // 0x4
+    UnkContactGroup_ld53a50 own;    // 0x10
+    UnkContactGroup_ld53a50 other;  // 0x1c
     u32 field_0x28;
-    u32 flags;
-};
-static_assert(sizeof(UnkTU2509QueryDesc) == 0x30, "");
+    u32 flags;  // 0x2c
 
-struct UnkTU2509Body {
+    UnkQueryDesc_ld53a50(const UnkQueryDesc_ld53a50& o)
+        : kind(o.kind), position(o.position), own(o.own), other(o.other), field_0x28(o.field_0x28), flags(o.flags) {}
+};
+static_assert(sizeof(UnkQueryDesc_ld53a50) == 0x30, "UnkQueryDesc_ld53a50 layout");
+
+struct UnkQueryBody_ld53a50 {
     u8 pad_0x0[0x28];
-    f32 height;
+    f32 height;  // 0x28
 };
 
-struct UnkTU2509Query {
-    UnkTU2509Body* body;
-    UnkTU2509QueryDesc desc;
+struct UnkQuery_ld53a50 {
+    UnkQueryBody_ld53a50* body;
+    UnkQueryDesc_ld53a50 desc;  // 0x8
 };
 
-struct UnkTU2509Result {
-    u32 status;
+struct UnkQueryResult_ld53a50 {
+    u32 status;  // 1: nothing answered
     u32 field_0x4;
     u64 field_0x8;
     u64 field_0x10;
 };
 
-struct UnkTU2509Handler {
+struct UnkQueryHandler_ld53a50 {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual UnkTU2509Result vf_0x10(const UnkTU2509QueryDesc* desc);
+    virtual UnkQueryResult_ld53a50 Query(UnkQueryDesc_ld53a50 desc);  // 0x10
 };
 
-struct UnkTU2509Shape {
-    u8 pad_0x0[0x8];
-    base::math::CVector3D offset;
-    u16 shape_flags;
+struct UnkQueryShape_ld53a50 {
+    u8 pad_0x0[8];
+    CVector3D offset;  // 0x8
+    u16 flags;         // 0x14: bit 1 is set on a flipped shape
     u8 pad_0x16[0xa];
-    UnkTU2509Handler* handler;
+    UnkQueryHandler_ld53a50* handler;  // 0x20
 };
-static_assert(__builtin_offsetof(UnkTU2509Shape, handler) == 0x20, "");
+static_assert(__builtin_offsetof(UnkQueryShape_ld53a50, handler) == 0x20, "UnkQueryShape_ld53a50 layout");
 
-UnkTU2509Result fn_7100d53a50(UnkTU2509Shape* shape, const UnkTU2509Query* query) {
-    UnkTU2509Handler* handler = shape->handler;
-    if (handler == nullptr) {
-        UnkTU2509Result result;
-        result.status = 1;
-        return result;
+UnkQueryResult_ld53a50 fn_7100d53a50(UnkQueryShape_ld53a50* shape, const UnkQuery_ld53a50* query) {
+    if (UnkQueryHandler_ld53a50* handler = shape->handler) {
+        UnkQueryDesc_ld53a50 desc = query->desc;
+        desc.position = desc.position + shape->offset;
+        desc.position = desc.position + CVector3D{0.0f, 0.0f, query->body->height * 0.5f};
+        if (shape->flags & 2)
+            std::swap(desc.own, desc.other);
+        desc.flags |= 9;
+        return handler->Query(desc);
     }
-
-    UnkTU2509QueryDesc desc = query->desc;
-    desc.position = desc.position + shape->offset +
-                    base::math::CVector3D{0.0f, 0.0f, query->body->height * 0.5f};
-    if (shape->shape_flags & 2) {
-        std::swap(desc.first, desc.second);
-    }
-    desc.flags |= 9;
-    return handler->vf_0x10(&desc);
+    UnkQueryResult_ld53a50 result;
+    result.status = 1;
+    return result;
 }

@@ -31,7 +31,8 @@ static inline UnkViewport_b0154r ScreenViewport(s32 width, s32 height) {
 void fn_71001d8000(f32 dt);
 void fn_71001d8880(UnkEffect_l1d85b8* self, const UnkViewport_b0154r* viewport, bool a, bool b, Vector3 color,
                    f32 strength);
-void* fn_71001d8944(UnkEffect_l1d85b8* self);
+struct UnkFilterLastPass_l1d8944;
+u64 fn_71001d8944(UnkFilterLastPass_l1d8944* self);
 void fn_710015c3f0(UnkBoundTarget* target);
 
 struct UnkEffect_l1d85b8 {
@@ -68,7 +69,7 @@ void fn_71001d85b8(UnkEffect_l1d85b8* self, void* block, u32, u32, bool a, bool 
         fn_71001d8880(self, &self->viewport, a, b, *color, strength);
         fn_71001cdd18(self->target);
         fn_710015c3f0(reinterpret_cast<UnkBoundTarget*>(g_unk_716e595ee8));
-        void* image = fn_71001d8944(self);
+        void* image = reinterpret_cast<void*>(fn_71001d8944(reinterpret_cast<UnkFilterLastPass_l1d8944*>(self)));
         fn_710015a3e0(false);
         if (fn_71001d48cc(self->target, nullptr, 1.0f)) {
             fn_710015a3e0(true);

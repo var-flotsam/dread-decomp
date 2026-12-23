@@ -14,7 +14,7 @@ struct UnkMapMenu_lb3d2c8 {
     CStrId field_0x4a0;
 };
 
-void fn_7100b40f2c(UnkMapMenu_lb3d2c8* self, u32 mode, f32 delay);
+void fn_7100b40f2c(UnkMapMenu_lb3d2c8* self, bool instant, f32 delay);
 
 static inline bool IsEmptyId(const CStrId& id) {
     return id.data == &g_string_pool->empty;
@@ -24,7 +24,7 @@ static inline bool IsEmptyId(const CStrId& id) {
 void fn_7100b3d2c8(UnkMapMenu_lb3d2c8* self, const CStrId* id, bool refresh) {
     if (refresh) {
         self->field_0x4a0 = *id;
-        fn_7100b40f2c(self, 1, 0.0f);
+        fn_7100b40f2c(self, true, 0.0f);
         return;
     }
     if (self->field_0x498 == *id) {

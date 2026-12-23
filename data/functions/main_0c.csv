@@ -4100,11 +4100,11 @@ address,size,name,name_source,subsystem,status
 0x7100c70980,2644,fn_7100c70980,unknown,unknown,U
 0x7100c713d4,876,fn_7100c713d4,unknown,unknown,U
 0x7100c71740,340,fn_7100c71740,unknown,unknown,O
-0x7100c71894,880,fn_7100c71894,unknown,unknown,U
+0x7100c71894,880,fn_7100c71894,unknown,unknown,m
 0x7100c71c04,728,fn_7100c71c04,unknown,unknown,U
 0x7100c71edc,612,fn_7100c71edc,unknown,unknown,U
 0x7100c72140,220,fn_7100c72140,unknown,game?,O
-0x7100c7221c,1260,fn_7100c7221c,unknown,unknown,U
+0x7100c7221c,1260,fn_7100c7221c,unknown,unknown,m
 0x7100c72708,10052,fn_7100c72708,unknown,unknown,U
 0x7100c74e4c,2104,fn_7100c74e4c,unknown,game?,U
 0x7100c75684,1752,fn_7100c75684,unknown,unknown,U

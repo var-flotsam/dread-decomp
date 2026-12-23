@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fbd670,1964,drafts/game/lua_lib/fn_7100fbd670.cpp,calls,5.7,460,lean-r2kc,60 calls vs 57: original shares one push-method tail (lua_pushstring/pushcclosure) and one visitor push betwee | B2 (2026-12-01): builds again: CTypedValue's flag at +0x14 is by_reference now
+0x7100fbd670,1964,drafts/base/reflection/reflection_PushMember_lfbd670.cpp,calls,25.4,366,lanec3,block layout: the field value's destructor call is duplicated for the empty case in the original; ours keeps a

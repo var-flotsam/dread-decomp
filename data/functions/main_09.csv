@@ -229,7 +229,7 @@ address,size,name,name_source,subsystem,status
 0x71009094ac,124,fn_71009094ac,unknown,game/components?,O
 0x7100909528,8,fn_7100909528,unknown,unknown,O
 0x7100909530,8,fn_7100909530,unknown,game/components?,O
-0x7100909538,1892,fn_7100909538,unknown,unknown,U
+0x7100909538,1892,fn_7100909538,unknown,unknown,O
 0x7100909c9c,8,fn_7100909c9c,unknown,game/components?,O
 0x7100909ca4,56,fn_7100909ca4,unknown,game/components?,O
 0x7100909cdc,300,fn_7100909cdc,unknown,unknown,O

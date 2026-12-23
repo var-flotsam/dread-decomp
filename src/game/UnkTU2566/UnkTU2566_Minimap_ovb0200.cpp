@@ -548,7 +548,7 @@ void fn_7100e8f9c0(UnkMinimapSetter_b0200* self, bool flag) {
             visible = !fn_710002fb70(self->timer_0xd63d90) & flag;
         }
         fn_710020ac34(reinterpret_cast<UnkToggle*>(owner + 0x18), visible);
-        fn_7100e8fb5c(self, false, true);
+        fn_7100e8fb5c(reinterpret_cast<UnkMinimapSetter_le8fb5c*>(self), false, true);
         fn_7100e8f6bc(reinterpret_cast<UnkMinimapOwner*>(self));
     } else {
         self->mode = 0;

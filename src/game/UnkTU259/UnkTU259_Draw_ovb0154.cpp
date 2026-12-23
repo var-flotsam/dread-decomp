@@ -49,7 +49,8 @@ extern UnkHandle* g_unk_716e595ee8;
 extern UnkHandle* g_unk_716e595ef0;
 extern "C" float powf(float, float);
 
-void fn_71001ce86c(UnkGfxJ_b0154* self, s32 a);
+struct UnkCollector_l1ce86c;
+void fn_71001ce86c(UnkCollector_l1ce86c* self, bool repack);
 void fn_71001cf790(UnkGfxO_b0154* self, s32 a);
 void fn_710014e6fc(void* p);
 void fn_710014dc5c(void* p);
@@ -390,7 +391,7 @@ void fn_71001ce704(UnkGfxJ_b0154* self, u32 value) {
     self->bound_item = nullptr;
     g_unk_716e554938 = 0;
     fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 0, 0, 0);
-    fn_71001ce86c(self, 1);
+    fn_71001ce86c(reinterpret_cast<UnkCollector_l1ce86c*>(self), true);
     self->field_0x317acb8 = 0;
     self->bound_item = nullptr;
     u32 mode = self->mode;

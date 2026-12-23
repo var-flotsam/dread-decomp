@@ -9,7 +9,6 @@
 #include "types.h"
 
 struct UnkMatrix44_7100078c9c;
-struct UnkProbePoint_l9e6684;
 struct UnkStruct_0x48;
 struct UnkPolygon108;
 struct UnkPointSet_b61;
@@ -41,4 +40,11 @@ void fn_710011ddc0(base::reflection::CFunction* fn);
 void* fn_7100118950(UnkPointSet_b61* self, u32 index);
 extern base::reflection::CType g_unk_7108b6da30;
 u32 fn_71001186d8(const UnkPolygon108* poly, u32 index, const base::math::CVector2D* v);
+// A probe's result point; copied through a user copy constructor, so it comes back in memory.
+struct UnkProbePoint_l9e6684 {
+    f32 x;
+    f32 y;
+    UnkProbePoint_l9e6684() {}
+    UnkProbePoint_l9e6684(const UnkProbePoint_l9e6684& o) : x(o.x), y(o.y) {}
+};
 UnkProbePoint_l9e6684 fn_71001182bc(UnkStruct_0x48* polygon, f32 step, const base::math::CVector2D& origin, const base::math::CVector2D& dir, const UnkMatrix44_7100078c9c& xf);

@@ -61,6 +61,7 @@ static inline bool GetFlag() {
     return value;
 }
 
-bool fn_7100dc8b88() { return GetFlag<&g_unk_71727bd270>(); }
-bool fn_7100dc8c5c() { return GetFlag<&g_unk_71727bd288>(); }
-bool fn_7100dc8d30() { return GetFlag<&g_unk_71727bd2a0>(); }
+// Asked of the rush manager, which they do not read.
+bool fn_7100dc8b88(UnkRush_b0195*) { return GetFlag<&g_unk_71727bd270>(); }
+bool fn_7100dc8c5c(UnkRush_b0195*) { return GetFlag<&g_unk_71727bd288>(); }
+bool fn_7100dc8d30(UnkRush_b0195*) { return GetFlag<&g_unk_71727bd2a0>(); }

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001176e8,960,drafts/game/UnkTU108/fn_71001176e8.cpp,calls,13.3,184,lean-oc1,loop unswitching: original splits the loop on the index pointer only and checks found/best at loop top; ours s
+0x71001176e8,960,drafts/game/UnkTU108/UnkTU108_InReach_l1176e8.cpp,operations,97.1,7,lanec3,loop strength reduction in the index loop only: the original keeps &v[i] as the base (add x1; add x10;x1;#0xc)

@@ -20,7 +20,6 @@ using base::global::CStrId;
 
 struct UnkMinimapOwner_le99a64;
 void fn_7100e99a64(UnkMinimapOwner_le99a64* self);
-void fn_7100e94a6c(UnkMinimapOwner* self);
 struct UnkMinimapTunable_b43a3;
 void CMinimapManager_ReadFlagFromBlackboard(UnkMinimapTunable_b43a3* self);
 void fn_7100e906bc(UnkMmOwner_b0199* self);
@@ -109,7 +108,7 @@ void fn_7100e993a0(UnkMinimap_le993a0* self) {
                 fn_7100ae9a10(&g_unk_71727ca210.qid, &g_unk_71727ca210, base::global::CStrId::Empty());
             fn_7100395d3c(section, &g_unk_71727ca210.qid.id, &position);
         }
-        fn_7100e94a6c(reinterpret_cast<UnkMinimapOwner*>(self));
+        fn_7100e94a6c(reinterpret_cast<UnkMinimapOwner_le94a6c*>(self));
 
         base::math::CVector2D screen;
         fn_710007b430(&screen, &position);

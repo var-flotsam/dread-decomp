@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100006e98,400,drafts/base/animation/CBlendSpace1D/fn_7100006e98.cpp,control flow,28.0,65,lean-callee1,shape of the search for the two samples around the position (original walks pointers with a byte countdown; ke; any-kind test (RULES 11; 2026-12-03): fail; it does not finish within the step limit where the original ends after 50 steps; not to be promoted unchanged
+0x7100006e98,400,drafts/base/animation/CBlendSpace1D/CBlendSpace1D_Update_l006e98.cpp,operations,84.0,16,lanec3,one address: original forms the second sample with mov + pre-indexed load (ldr s3;[x10;#0x18]!); ours add + lo

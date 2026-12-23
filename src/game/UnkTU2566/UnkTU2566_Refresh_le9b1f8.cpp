@@ -22,7 +22,6 @@ struct UnkMinimapManager_e9336c;
 struct UnkMinimapSelf_le96824;
 void fn_7100e96824(UnkMinimapSelf_le96824* self, bool add, CStrId* key);
 void fn_7100e9405c(UnkMinimapOwner* self, const void* v);
-void fn_7100e9748c(UnkMinimapOwner* self);
 void fn_7100e9336c(UnkMinimapManager_e9336c* self);
 void fn_7100e9867c(void* world, const CStrId& area);
 void fn_7100b44e88(UnkMapMenuController_ovb0203* self, bool keep);
@@ -83,7 +82,7 @@ void fn_7100e9b1f8(void* target, bool value) {
     UnkMinimapOwner* owner = static_cast<UnkMinimapOwner*>(target);
     fn_7100e96824(static_cast<UnkMinimapSelf_le96824*>(target), true, reinterpret_cast<CStrId*>(g_unk_71729cdb08));
     if (value) {
-        fn_7100e9748c(owner);
+        fn_7100e9748c(reinterpret_cast<UnkMinimapOwner_le9748c*>(owner));
         fn_7100e9336c(static_cast<UnkMinimapManager_e9336c*>(target));
     }
     if (self->area.data != &g_string_pool->empty) {

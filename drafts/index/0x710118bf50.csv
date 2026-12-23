@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710118bf50,2128,drafts/game/UnkTU2726/UnkTU2726_DeathScene_l18bf50.cpp,match,100.0,0,lanec3,matches byte for byte; the ceiling can't be raised: check.py refuses guards the function names without their statics (own-static; s_ducked and four more)
