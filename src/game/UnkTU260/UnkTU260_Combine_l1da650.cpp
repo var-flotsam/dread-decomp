@@ -3,12 +3,14 @@
 #include "types.h"
 #include "base/core/AssetName.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector4D.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTU259.h"
 #include "base/UnkPooledStrId.h"
 #include "game/UnkRenderTargetA1.h"
 
 using base::global::CStrId;
+using base::math::CVector4D;
 
 extern CStrId g_unk_716e596158 __attribute__((visibility("hidden")));
 
