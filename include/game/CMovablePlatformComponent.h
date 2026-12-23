@@ -1,0 +1,7 @@
+#pragma once
+
+// CMovablePlatformComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1431,
+// 0x7100951420-0x7100952bc0). One declaration per symbol: include this instead of declaring one.
+// Names and layouts are placeholders.
+#include "types.h"
+

@@ -7,6 +7,7 @@
 #include "../../../game_s7/UnkIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
+#include "game/UnkTimelineRun.h"
 #include "types.h"
 
 struct UnkTimelineEntry_ovb0044 {
@@ -40,15 +41,6 @@ UnkTimelineEntry_ovb0044* fn_710006bb80(f32 time, UnkTimelineEntries_ovb0044* se
         self->begin(), self->end(), [&](const UnkTimelineEntry_ovb0044* e) { return Covers(e, id, time, frame); });
     return it != self->end() ? *it : nullptr;
 }
-
-// A run of entries: the first and how many (returned in memory: its copy is user-written).
-struct UnkTimelineRun_ovb0044 {
-    UnkTimelineEntry_ovb0044** first;
-    s64 count;
-
-    UnkTimelineRun_ovb0044(UnkTimelineEntry_ovb0044** f, s64 n) : first(f), count(n) {}
-    UnkTimelineRun_ovb0044(const UnkTimelineRun_ovb0044& o) : first(o.first), count(o.count) {}
-};
 
 // The first run of consecutive entries with the id (empty when there is none).
 UnkTimelineRun_ovb0044 fn_710006b990(UnkTimelineEntries_ovb0044* self, u64 id) {

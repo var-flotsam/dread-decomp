@@ -10,11 +10,10 @@
 #include "game/UnkTU437.h"
 #include "types.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkTU1176.h"
 #include "game/UnkTU2730.h"
 
 using UnkRef = base::UnkRefPtrMember;
-struct UnkProtoCentralUnitBase_ovb0265;
-void fn_71007744d0(UnkProtoCentralUnitBase_ovb0265* self);
 
 struct UnkProtoUiManager {
     u8 pad_0x0[0xb14];
@@ -46,7 +45,7 @@ static inline void TakeTarget(UnkProtoCentralUnit_ovb0265* self) {
 
 // CLEANUP(steering): barrier: keeps the second load of the target's object
 void fn_710077ded0(UnkProtoCentralUnit_ovb0265* self, s32 message) {
-    fn_71007744d0(reinterpret_cast<UnkProtoCentralUnitBase_ovb0265*>(self));
+    fn_71007744d0(reinterpret_cast<UnkProtoCentralUnitBase_ovb0265*>(self), message);
     switch (message) {
     default:
         base::reflection::UnkReflTypeIdArg mode;

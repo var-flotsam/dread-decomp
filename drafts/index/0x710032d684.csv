@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710032d684,2172,drafts/game/CAbilityShinespark/CAbilityShinespark_Damage_l32d684.cpp,operations,96.9,17,lanec2,17 instructions; all in the copy of the 0x30-byte ActionInsertRequest into the state request (0x710032dc90): o

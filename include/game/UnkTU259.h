@@ -79,3 +79,9 @@ bool fn_71001d48cc(UnkRenderTargetA1* target, void* program, f32 alpha);
 void fn_71001d4dbc(UnkGfxR_b0154* self, void* object, UnkViewport_b0154r* viewport);
 f32 fn_71001d0ac0(UnkRenderTargetA1* target);
 void fn_71001d1ed0(UnkRenderTargetA1* target, u32 value);
+namespace base::math {
+struct CVector4D;
+}  // namespace base::math
+void fn_71001d09a8(UnkRenderTargetA1* target, const base::math::CVector4D& v);
+void fn_71001d09b8(UnkRenderTargetA1* target, f32 a, f32 b);
+void fn_71001d09d0(UnkRenderTargetA1* target, f32 a);

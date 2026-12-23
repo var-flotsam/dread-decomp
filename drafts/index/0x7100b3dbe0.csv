@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b3dbe0,1088,drafts/game/UnkTU1689/UnkTU1689_ScrollArrows_lb3dbe0.cpp,operations,11.4,230,ready-20261215i,extra callee-saved x23 and different stack slots for projected point; EARLY STOP at 11.4%
+0x7100b3dbe0,1088,drafts/game/UnkTU1689/UnkTU1689_ScrollArrows_lb3dbe0.cpp,match,100.0,0,lanec2,matches; held: 7 unresolved over a ceiling of 0 (own-static: s_rest and its guard); sibling row 0x7100fc8dec

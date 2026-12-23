@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101110330,400,drafts/game/UnkTU2702/UnkTU2702_TrimQueue_l110330.cpp,control flow,30.4,69,anyu1222l,control flow: second-loop head duplicated after the first loop too (original branches to it); so 408 vs 400 B;
+0x7101110330,400,drafts/game/UnkTU2702/UnkTU2702_TrimPath_l110330.cpp,operations,58.4,41,lanec2,one extra mov in the inlined Erase search loop (next kept in x11); outer loop now right with a done flag. Untr

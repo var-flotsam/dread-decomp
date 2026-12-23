@@ -40,3 +40,5 @@ void fn_7100778228(UnkPair_7100778228* self);
 void fn_71007717c0(UnkCentralUnit_b49* self);
 void fn_71007754b8(UnkCentralUnit_b49* self);
 void* fn_710077368c(UnkEntity_b0165* entity);
+struct UnkProtoCentralUnitBase_ovb0265;
+void fn_71007744d0(UnkProtoCentralUnitBase_ovb0265* unit, s32 mode);

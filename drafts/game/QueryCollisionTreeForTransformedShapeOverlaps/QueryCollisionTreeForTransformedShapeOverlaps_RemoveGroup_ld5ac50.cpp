@@ -1,8 +1,5 @@
 // Unit 2510: removes a collider group from its owner: drops the owner's records of the group's items and its
 // weak handle in the owner's handle list, then tells each matching listener. Names and layouts are placeholders.
-#include <algorithm>
-#include <new>
-
 #include "../../../src/game_s7/UnkIter.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkTU2510.h"
@@ -17,6 +14,13 @@ struct UnkSet {
     u32 count;
     UnkIter<UnkTrackedEntry*> begin() { return UnkIter<UnkTrackedEntry*>{slots}; }
     UnkIter<UnkTrackedEntry*> end() { return UnkIter<UnkTrackedEntry*>{slots + count}; }
+    // The record of `key`, or the end.
+    UnkIter<UnkTrackedEntry*> Find(void* const& key) {
+        for (UnkIter<UnkTrackedEntry*> it = begin(); it != end(); ++it)
+            if (*it && (*it)->key == key)
+                return it;
+        return end();
+    }
 };
 void fn_7100d5a9e4(UnkSet* self, UnkTrackedEntry** it);
 void fn_7100c787ec(void* self, UnkWeakTarget* target);
@@ -44,43 +48,10 @@ struct UnkListener_ld5ac50 {
     u8 pad_0xc[0x84];
 };
 
-// A slot of the handle list: a counted reference to a weak handle.
-struct UnkHandleSlot_ld5ac50 {
-    WeakHandle* handle;
-
-    void Assign(WeakHandle* p) {
-        if (p) {
-            ++p->ref_count;
-            if (WeakHandle* old = handle) {
-                if (--old->ref_count == 0)
-                    old->vf_0x10();
-            }
-            handle = p;
-        }
-    }
-};
-
 static inline void Release(WeakHandle* p) {
     if (p && --p->ref_count == 0)
         p->vf_0x10();
 }
-
-struct UnkHandleList_ld5ac50 {
-    WeakHandle** data;
-    u32 count;  // 0x8
-
-    void EraseAt(u32 index) {
-        Release(data[index]);
-        for (u64 i = index; i < count - 1; ++i) {
-            WeakHandle** at = &data[i];
-            WeakHandle* next = at[1];
-            UnkHandleSlot_ld5ac50* slot = new (at) UnkHandleSlot_ld5ac50();
-            slot->Assign(next);
-            Release((&data[i])[1]);
-        }
-        count = count - 1;
-    }
-};
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_ld5ac50 {
@@ -94,7 +65,49 @@ struct UnkHandleRef_ld5ac50 {
         if (handle && --handle->ref_count == 0)
             handle->vf_0x10();
     }
+    UnkWeakTarget* Get() const { return handle ? handle->target : nullptr; }
 };
+
+namespace {
+struct UnkHandleList_ld5ac50 {
+    WeakHandle** data;
+    u32 count;  // 0x8
+
+    // Moves the handle after `index` down into it.
+    void MoveNextDown(u64 index) {
+        WeakHandle** at = &data[index];
+        WeakHandle* next = at[1];
+        *at = nullptr;
+        if (next) {
+            ++next->ref_count;
+            Release(*at);
+            *at = next;
+        }
+        Release((&data[index])[1]);
+    }
+    void EraseAt(u32 index) {
+        if (index < count) {
+            Release(data[index]);
+            for (u64 i = index; i < count - 1; ++i)
+                MoveNextDown(i);
+            count = count - 1;
+        }
+    }
+    // The index of the first handle that points where `wanted` does, or -1.
+    u32 IndexOf(const UnkHandleRef_ld5ac50& wanted) const {
+        for (u32 i = 0; i < count; ++i) {
+            if ((data[i] ? data[i]->target : nullptr) == wanted.Get())
+                return i;
+        }
+        return 0xffffffff;
+    }
+    // Removes the handle of `target`.
+    void Remove(UnkWeakTarget* target) {
+        UnkHandleRef_ld5ac50 wanted(GetWeakHandle(target));
+        EraseAt(IndexOf(wanted));
+    }
+};
+}  // namespace
 
 struct UnkOwner_ld5ac50 {
     u8 pad_0x0[0x30];
@@ -104,37 +117,24 @@ struct UnkOwner_ld5ac50 {
 };
 static_assert(__builtin_offsetof(UnkOwner_ld5ac50, listeners) == 0xb8, "layout");
 
-static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
-    return handle ? handle->target : nullptr;
-}
-
 void fn_7100d5ac50(void* owner, UnkStruct_7100861148_Collider* collider) {
     UnkOwner_ld5ac50* self = static_cast<UnkOwner_ld5ac50*>(owner);
     UnkGroup_ld5ac50* group = reinterpret_cast<UnkGroup_ld5ac50*>(collider);
     UnkSet* set = static_cast<UnkSet*>(owner);
 
     for (void** item = group->items.begin(); item != group->items.end(); ++item) {
-        void* key = *item;
-        auto it = std::find_if(set->begin(), set->end(), [key](UnkTrackedEntry* e) { return e && e->key == key; });
-        if (it != set->end())
-            fn_7100d5a9e4(set, it.p);
+        UnkIter<UnkTrackedEntry*> record = set->Find(*item);
+        if (set->end() != record)
+            fn_7100d5a9e4(set, record.p);
     }
 
-    {
-        UnkHandleRef_ld5ac50 handle(GetWeakHandle(group));
-        u32 i;
-        for (i = 0; i < self->handles.count; ++i) {
-            if (TargetOf(self->handles.data[i]) == TargetOf(handle.handle))
-                break;
-        }
-        if (i < self->handles.count)
-            self->handles.EraseAt(i);
-    }
+    self->handles.Remove(group);
 
     group->field_0x30 = 0;
     group->field_0x38 = 0xffffffff;
-    for (UnkListener_ld5ac50* l = self->listeners.begin(); l != self->listeners.end(); ++l) {
-        if (l->layers & group->vf_0x58())
-            fn_7100c787ec(l, group);
+    for (UnkListener_ld5ac50 *listener = self->listeners.begin(), *last = self->listeners.end(); listener != last;
+         ++listener) {
+        if (group->vf_0x58() & listener->layers)
+            fn_7100c787ec(listener, group);
     }
 }

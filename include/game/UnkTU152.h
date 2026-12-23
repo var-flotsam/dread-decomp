@@ -1,0 +1,7 @@
+#pragma once
+
+// UnkTU152: functions of this translation unit that other files call (tools/tu_map.py unit 152,
+// 0x710014dc2c-0x710014dd8c). One declaration per symbol: include this instead of declaring one.
+// Names and layouts are placeholders.
+#include "types.h"
+

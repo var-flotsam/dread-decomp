@@ -9,6 +9,11 @@ struct UnkCurveKey {
     f32 value;
 };
 
+// A curve's keys, in the order of their times (as many as the curve's key_count).
+struct UnkCurveKeys {
+    UnkCurveKey items[1];
+};
+
 struct UnkCurveSource {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -33,7 +38,7 @@ struct UnkCurveNode {
     u32 key_count;  // 0x28
     u8 pad_0x2c[8];
     f32 default_value;  // 0x34
-    UnkCurveKey* keys;  // 0x38
+    UnkCurveKeys* keys;  // 0x38
 };
 
 void fn_710016d410(UnkCurveNode* self, const u32* indices, u32 count) {
@@ -43,34 +48,39 @@ void fn_710016d410(UnkCurveNode* self, const u32* indices, u32 count) {
         if (self->key_count == 0 || !self->keys) {
             self->value = self->default_value;
         } else {
-            UnkCurveKey* keys = self->keys;
-            t *= self->scale;
-            const u32 last = self->key_count - 1;
-            if (keys[0].time >= t) {
-                self->value = keys[0].value;
-            } else if (keys[last].time <= t) {
-                self->value = keys[last].value;
+            const UnkCurveKeys* keys = self->keys;
+            t = t * self->scale;
+            if (keys->items[0].time >= t) {
+                self->value = keys->items[0].value;
             } else {
-                const UnkCurveKey* lo = keys;
-                const UnkCurveKey* hi = &keys[last];
-                u32 low = 0;
-                u32 high = last;
-                while (low != high) {
-                    const u32 mid = (high + low) >> 1;
-                    const UnkCurveKey* key = &keys[mid];
-                    if (!(key->time > t)) {
-                        low = mid + 1;
-                        lo = key;
-                    } else {
-                        hi = key;
-                        high = mid;
+                const u32 last = self->key_count - 1;
+                const UnkCurveKey* to = &keys->items[last];
+                if (to->time <= t) {
+                    self->value = keys->items[last].value;
+                } else {
+                    const UnkCurveKey* from = &keys->items[0];
+                    u32 low = 0;
+                    u32 high = last;
+                    while (low != high) {
+                        const u32 middle = (high + low) / 2;
+                        if (!(keys->items[middle].time > t)) {
+                            from = &keys->items[middle];
+                            low = middle + 1;
+                        } else {
+                            to = &keys->items[middle];
+                            high = middle;
+                        }
                     }
+                    const f32 end = to->time;
+                    const f32 start = from->time;
+                    const f32 elapsed = t - start;
+                    const f32 u = elapsed / (end - start);
+                    const f32 v = u - 1.0f;
+                    const f32 blend = (from->value - to->value) * (u + u - 3.0f);
+                    const f32 smooth = from->value + u * (u * blend);
+                    const f32 rise = elapsed * v;
+                    self->value = rise * (v * from->out_slope + u * to->in_slope) + smooth;
                 }
-                const f32 dt = t - lo->time;
-                const f32 u = dt / (hi->time - lo->time);
-                const f32 um1 = u + -1.0f;
-                const f32 smooth = lo->value + u * (u * ((lo->value - hi->value) * (u + u + -3.0f)));
-                self->value = smooth + dt * um1 * (um1 * lo->out_slope + u * hi->in_slope);
             }
         }
         self->owner->outputs[index] = self->value;

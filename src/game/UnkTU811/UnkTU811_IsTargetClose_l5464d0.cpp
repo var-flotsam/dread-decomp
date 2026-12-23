@@ -4,6 +4,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkActorPosition.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkTU811.h"
 #include "types.h"
 
 struct UnkEmmyTargetFlags {
@@ -23,8 +24,6 @@ struct UnkEmmyAI_l5464d0 {
     u8 pad_0x38[0x14ba8 - 0x38];
     UnkEmmyPoint field_0x14ba8;
 };
-
-bool fn_7100546738(UnkEmmyAI_l5464d0* self, f32* dist, bool flag);
 
 // Whether two actors face opposite ways.
 inline bool IsFacing(UnkActor* target, UnkActor* const& actor) {
@@ -62,7 +61,7 @@ static bool IsCloseByFacing(UnkEmmyAI_l5464d0* self) {
 
 bool fn_71005464d0(UnkEmmyAI_l5464d0* self) {
     f32 dist = -1.0f;
-    fn_7100546738(self, &dist, false);
+    fn_7100546738(reinterpret_cast<UnkEmmyLabAI_A2_b70*>(self), &dist, false);
     bool close = dist < 100.0f;
     if (dist == -1.0f)
         close = IsCloseByFacing(self);

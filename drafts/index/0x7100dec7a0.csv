@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100dec7a0,784,drafts/game/UnkTU2553/UnkTU2553_Update_ldec7a0.cpp,control flow,5.6,183,nodraft1220b,control flow: block layout of the early-return and state switch; early stop
+0x7100dec7a0,784,drafts/game/UnkTU2553/UnkTU2553_Update_ldec7a0.cpp,operations,63.3,72,lanec2,100% was with a stand-in body for fn_7100df3984 (UNCHECKED); the draft only declares it and scores about 21%:
