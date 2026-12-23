@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100eebbd4,3072,drafts/game/UnkTU2577/fn_7100eebbd4.cpp,calls,1.3,627,fable1,
+0x7100eebbd4,3072,drafts/game/UnkTU2577/UnkTU2577_GatherOrphans_leebbd4.cpp,registers or order,99.5,4,lanec4,four instructions in the map constructor: the bucket count is loaded and compared before the three stores that

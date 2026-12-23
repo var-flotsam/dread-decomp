@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100df0544,5244,drafts/game/UnkTU2553/UnkTU2553_LoadScenario_ldf0544.cpp,operations,99.7,4,lanec4,4 instructions in AreaOfStart's inner loop: the original tests the hit first (b.eq); then the end; ours tests

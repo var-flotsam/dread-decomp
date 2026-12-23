@@ -58,7 +58,7 @@ struct UnkRenderOwner_l1da650 {
     u8 field_0xae51;  // 0xae51
 };
 
-void fn_71001da650(UnkRenderOwner_l1da650* self, void*, void*, const f32* values) {
+void fn_71001da650(UnkRenderOwner_l1da650* self, bool, bool, const f32* values) {
     fn_71001cdd6c(self->target, g_unk_716e596158);
 
     UnkBindList_l1da650 list;

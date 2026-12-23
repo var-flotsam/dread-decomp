@@ -2043,7 +2043,7 @@ address,size,name,name_source,subsystem,status
 0x7101188a08,240,fn_7101188a08,unknown,unknown,U
 0x7101188af8,32,fn_7101188af8,unknown,unknown,O
 0x7101188b18,276,fn_7101188b18,unknown,unknown,m
-0x7101188c2c,2796,fn_7101188c2c,unknown,unknown,U
+0x7101188c2c,2796,fn_7101188c2c,unknown,unknown,O
 0x7101189718,4,fn_7101189718,unknown,unknown,O
 0x710118971c,96,fn_710118971c,unknown,unknown,O
 0x710118977c,72,fn_710118977c,unknown,unknown,O
