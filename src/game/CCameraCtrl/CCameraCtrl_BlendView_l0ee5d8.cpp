@@ -49,10 +49,10 @@ void fn_71010ee5d8(UnkCameraBlend_l0ee5d8* self, f32 t) {
     if (t < 0.0f) {
         self->view.position = self->dest_view.position;
         self->view.direction = self->dest_view.direction;
-        self->view.field_0x18 = self->dest_view.field_0x18;
+        self->view.up = self->dest_view.up;
         self->view.fov = self->dest_view.fov;
-        self->view.field_0x28 = self->dest_view.field_0x28;
-        self->view.field_0x2c = self->dest_view.field_0x2c;
+        self->view.roll = self->dest_view.roll;
+        self->view.target_distance = self->dest_view.target_distance;
         return;
     }
     CVector3D& position = self->view.position;
@@ -68,9 +68,9 @@ void fn_71010ee5d8(UnkCameraBlend_l0ee5d8* self, f32 t) {
     }
     Vector3* direction = AsVector3(&self->view.direction);
     *direction = Normalized(Lerp(direction, AsVector3(&self->dest_view.direction), t));
-    Vector3* up = AsVector3(&self->view.field_0x18);
-    *up = Normalized(Lerp(up, AsVector3(&self->dest_view.field_0x18), t));
+    Vector3* up = AsVector3(&self->view.up);
+    *up = Normalized(Lerp(up, AsVector3(&self->dest_view.up), t));
     self->view.fov = Lerp(self->view.fov, self->dest_view.fov, t);
-    self->view.field_0x28 = Lerp(self->view.field_0x28, self->dest_view.field_0x28, t);
-    self->view.field_0x2c = Lerp(self->view.field_0x2c, self->dest_view.field_0x2c, t);
+    self->view.roll = Lerp(self->view.roll, self->dest_view.roll, t);
+    self->view.target_distance = Lerp(self->view.target_distance, self->dest_view.target_distance, t);
 }
