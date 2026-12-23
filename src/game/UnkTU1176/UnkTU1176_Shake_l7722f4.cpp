@@ -69,7 +69,7 @@ struct UnkEffectTunable_l7722f4 {
     bool enabled;
 };
 
-void fn_71007724c4(UnkCentralUnit*, f32*, u32*);
+void fn_71007724c4(UnkCentralUnit* unit, f32* level, f32* scale);
 
 void fn_71007722f4(UnkCentralUnit_b46a2* unit, f32 dt) {
     auto* self = reinterpret_cast<UnkCentralUnit_l7722f4*>(unit);
@@ -79,7 +79,7 @@ void fn_71007722f4(UnkCentralUnit_b46a2* unit, f32 dt) {
         return;
     f32 strength = 0.0f;
     f32 scale = 1.0f;
-    fn_71007724c4(reinterpret_cast<UnkCentralUnit*>(self), &strength, reinterpret_cast<u32*>(&scale));
+    fn_71007724c4(reinterpret_cast<UnkCentralUnit*>(self), &strength, &scale);
     self->strength.SetTarget(strength);
     self->strength.Update(dt);
     const f32 shown =

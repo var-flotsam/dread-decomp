@@ -39,7 +39,8 @@ base::reflection::refl_FindTyped<UnkRefl_fn_710032df00>(void*);
 extern const u64 g_unk_7101648e98;  // reached through the GOT
 
 struct UnkSwarm_l33003c;
-f32 fn_71007376d8(UnkSwarm_l33003c* swarm);
+struct UnkSwarmTunables_l748424;  // as CSwarmControllerComponent_Start_l748424.cpp spells it
+f32 fn_71007376d8(UnkSwarmTunables_l748424* tunables);
 
 struct UnkShinesparkTunable_l33003c {
     u8 pad_0x0[0x38];
@@ -338,7 +339,7 @@ void fn_710033003c(UnkShinesparkUpdate_l332338* update) {
                 ReflectedObject* controller = reinterpret_cast<UnkHitTarget_l33003c*>(swarm)->component;
                 if (controller && fn_710009d50c(controller->refl_GetDynamicClass(), fn_7100733464()))
                     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                                  fn_71007376d8(reinterpret_cast<UnkSwarm_l33003c*>(controller)));
+                                  fn_71007376d8(reinterpret_cast<UnkSwarmTunables_l748424*>(controller)));
             }
             receiver->vtbl->vf_0x188(receiver, &request);
         }
