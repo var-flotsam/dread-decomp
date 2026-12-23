@@ -444,7 +444,7 @@ address,size,name,name_source,subsystem,status
 0x710000f598,220,base::animation::CBlendSpaceResource::SBlendTarget::refl_CopyAssign,reflection,engine/base,O
 0x710000f674,216,base::animation::CBlendSpaceResource::SBlendTarget::refl_MoveAssign,reflection,engine/base,O
 0x710000f750,252,fn_710000f750,unknown,unknown,O
-0x710000f850,864,fn_710000f850,unknown,engine/reflection?,U
+0x710000f850,864,fn_710000f850,unknown,engine/reflection?,O
 0x710000fbb0,460,fn_710000fbb0,unknown,engine/reflection?,O
 0x710000fd7c,480,base::reflection::refl_GetType<base::global::CName>,reflection,engine/reflection,O
 0x710000ff5c,20,fn_710000ff5c,unknown,unknown,O
@@ -1154,7 +1154,7 @@ address,size,name,name_source,subsystem,status
 0x710002b0b0,116,fn_710002b0b0,unknown,engine/reflection?,O
 0x710002b130,148,fn_710002b130,unknown,engine/reflection?,O
 0x710002b1d0,444,fn_710002b1d0,unknown,engine/reflection?,O
-0x710002b390,144,fn_710002b390,unknown,engine/reflection?,U
+0x710002b390,144,fn_710002b390,unknown,engine/reflection?,O
 0x710002b420,744,fn_710002b420,unknown,engine/reflection?,U
 0x710002b710,176,fn_710002b710,unknown,engine/reflection?,O
 0x710002b7c0,100,fn_710002b7c0,unknown,engine/reflection?,O
@@ -1816,11 +1816,11 @@ address,size,name,name_source,subsystem,status
 0x7100078fc8,368,fn_7100078fc8,unknown,engine/reflection?,m
 0x7100079138,52,fn_7100079138,unknown,engine/reflection?,O
 0x710007916c,60,fn_710007916c,unknown,engine/reflection?,O
-0x71000791a8,536,fn_71000791a8,unknown,engine/reflection?,U
+0x71000791a8,536,fn_71000791a8,unknown,engine/reflection?,m
 0x71000793c0,452,fn_71000793c0,unknown,engine/reflection?,m
 0x7100079584,232,fn_7100079584,unknown,engine/reflection?,M
 0x710007966c,328,fn_710007966c,unknown,engine/reflection?,M
-0x71000797b4,592,fn_71000797b4,unknown,engine/reflection?,U
+0x71000797b4,592,fn_71000797b4,unknown,engine/reflection?,O
 0x7100079a04,152,MakePerspectiveFovMatrix,inferred,engine/reflection?,O
 0x7100079a9c,124,MakeOrthoProjectionMatrixZeroToOne,inferred,engine/reflection?,O
 0x7100079b18,328,fn_7100079b18,unknown,engine/reflection?,m
@@ -2412,7 +2412,7 @@ address,size,name,name_source,subsystem,status
 0x710008ef18,12,base::file::CThreadSafeDevice::refl_Destroy,reflection,engine/base,O
 0x710008ef30,36,fn_710008ef30,unknown,engine/base?,O
 0x710008ef54,28,fn_710008ef54,unknown,unknown,O
-0x710008ef70,1040,fn_710008ef70,unknown,engine/reflection?,U
+0x710008ef70,1040,fn_710008ef70,unknown,engine/reflection?,O
 0x710008f380,4,fn_710008f380,unknown,unknown,O
 0x710008f390,20,fn_710008f390,unknown,engine/reflection?,O
 0x710008f3b0,1392,fn_710008f3b0,unknown,engine/reflection?,O
@@ -2474,7 +2474,7 @@ address,size,name,name_source,subsystem,status
 0x7100093390,260,base::reflection::attr::DeprecatedVar,inferred,unknown,O
 0x71000934a0,24,fn_71000934a0,unknown,unknown,O
 0x71000934b8,752,SetAttribute,inferred,engine/reflection?,M
-0x71000937a8,680,fn_71000937a8,unknown,engine/reflection?,U
+0x71000937a8,680,fn_71000937a8,unknown,engine/reflection?,O
 0x7100093a50,360,fn_7100093a50,unknown,engine/reflection?,O
 0x7100093bb8,536,HashFlaggedAttributeKeysAndValues,inferred,engine/reflection?,O
 0x7100093dd0,400,fn_7100093dd0,unknown,engine/reflection?,O
@@ -2933,7 +2933,7 @@ address,size,name,name_source,subsystem,status
 0x71000a26c0,264,fn_71000a26c0,unknown,engine/reflection?,O
 0x71000a27c8,12,fn_71000a27c8,unknown,engine/reflection?,O
 0x71000a27d4,12,fn_71000a27d4,unknown,engine/reflection?,O
-0x71000a27e0,992,fn_71000a27e0,unknown,engine/reflection?,U
+0x71000a27e0,992,fn_71000a27e0,unknown,engine/reflection?,O
 0x71000a2bc0,12,fn_71000a2bc0,unknown,engine/reflection?,O
 0x71000a2bcc,12,fn_71000a2bcc,unknown,engine/reflection?,O
 0x71000a2bd8,4,fn_71000a2bd8,unknown,engine/reflection?,O

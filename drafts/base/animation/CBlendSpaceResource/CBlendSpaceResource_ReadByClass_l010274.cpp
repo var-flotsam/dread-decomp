@@ -52,7 +52,13 @@ struct UnkReflArg_l010274 {
 
 struct UnkReflArgList_l010274 : CRntVector<UnkReflArg_l010274> {
     UnkReflArgList_l010274() : CRntVector<UnkReflArg_l010274>(0xf) {}
-    ~UnkReflArgList_l010274() { Free(); }
+    ~UnkReflArgList_l010274() {
+        if (data) {
+            for (UnkReflArg_l010274& arg : *this)
+                arg.~UnkReflArg_l010274();
+            allocator->Free(data);
+        }
+    }
 };
 
 struct UnkReflArgs_l010274 {
@@ -73,40 +79,16 @@ inline bool Holds(const UnkReflValue& v) {
     return v.type && fn_710009d50c(v.type, Get());
 }
 
-// The type as a class, or null when it is missing or not one.
-inline const CClass* AsClass(const CType* type) {
-    if (type && fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_7100096100()))
-        return static_cast<const CClass*>(type);
-    return nullptr;
-}
-
-// Calls the function on the file's unread bytes and moves the file past what it read.
-inline bool ReadWith(UnkReflFunction_l010274* func, UnkTypedRef* value, CRntFile* file) {
-    u64 size = fn_710007c1a4(file) - file->position;
-    u8* data = file->data + file->position;
-    UnkReflArgList_l010274 args;
-    args.EmplaceBack(UnkReflArg_l010274(fn_7100010d7c(), &data));
-    args.EmplaceBack(UnkReflArg_l010274(fn_7100010e58(), &size));
-    UnkReflArgs_l010274 span = {args.data, args.count};
-    UnkScopedValue_l010274 result{func->vf_0x10(value, &span, 0)};
-    if (result.value.type) {
-        u64 read;  // unset in the original when the result is not an 8-byte integer
-        if (Holds<fn_7100010e58>(result.value))
-            read = *base::reflection::refl_ArgValue<u64>(&result.value);
-        if (read != 0) {
-            CRntFile_Seek(file, read, 1);
-            return true;
-        }
-    }
-    return false;
-}
-
 }  // namespace
 
 bool fn_7100010274(CRntFile* file, UnkTypedRef* value) {
     if (file->position >= file->size)
         return false;
-    const CClass* cls = AsClass(value->type);
+    const CClass* cls = nullptr;
+    if (const CType* type = value->type) {
+        if (fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_7100096100()))
+            cls = static_cast<const CClass*>(type);
+    }
     UnkScopedValue_l010274 attr{CType_GetAttributeValue(
         reinterpret_cast<UnkVersionEntry*>(const_cast<CType*>(value->type)),
         base::reflection::attr::sBinaryDeserialize())};
@@ -116,8 +98,25 @@ bool fn_7100010274(CRntFile* file, UnkTypedRef* value) {
             name = *base::reflection::refl_ArgValue<CStrId>(&attr.value);
             auto* func = static_cast<UnkReflFunction_l010274*>(
                 fn_71000978e4(reinterpret_cast<char*>(const_cast<CClass*>(cls)), &name));
-            if (func && ReadWith(func, value, file))
-                return true;
+            if (func) {
+                // The function gets the file's unread bytes; the file then moves past what it read.
+                u64 size = fn_710007c1a4(file) - file->position;
+                u8* data = file->data + file->position;
+                UnkReflArgList_l010274 args;
+                args.EmplaceBack(UnkReflArg_l010274(fn_7100010d7c(), &data));
+                args.EmplaceBack(UnkReflArg_l010274(fn_7100010e58(), &size));
+                UnkReflArgs_l010274 span = {args.data, args.count};
+                UnkScopedValue_l010274 result{func->vf_0x10(value, &span, 0)};
+                if (result.value.type) {
+                    u64 read;  // unset in the original when the result is not an 8-byte integer
+                    if (Holds<fn_7100010e58>(result.value))
+                        read = *base::reflection::refl_ArgValue<u64>(&result.value);
+                    if (read != 0) {
+                        CRntFile_Seek(file, read, 1);
+                        return true;
+                    }
+                }
+            }
         }
     }
     return false;

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710018ddb8,1232,drafts/game/UnkTU210/UnkTU210_Billboards_l18ddb8.cpp,operations,39.6,183,anyu1222g,305 vs 308 insns; frame and count register match; opcodes 90%; two spill slots and two corner registers swappe
+0x710018ddb8,1232,drafts/game/UnkTU210/UnkTU210_Billboards_l18ddb8.cpp,operations,94.5,17,cloud5,KIND says operations; but same 308 instructions: three spill slots (sizeA.x; sizeA.y; side.y) rotated; s14/s15

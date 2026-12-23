@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ab0fdc,1004,drafts/game/CPowerBombMovement/fn_7100ab0fdc.cpp,control flow,14.3,203,lean-r2kc,ours 52 bytes shorter: insert/handle paths shaped differently (original keeps &head in a register; spills the
+0x7100ab0fdc,1004,drafts/game/CPowerBombMovement/CPowerBombMovement_CollectTiles_lab0fdc.cpp,registers or order,93.6,16,cloud5,same 251 instructions; three small groups in another order: self's save before the shape call; buckets.data lo

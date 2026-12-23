@@ -46,7 +46,7 @@ struct UnkSwarmUnit_l74b680 {
     u8 pad_0x158[0x30];
     bool field_0x188;
 
-    bool Accepts() { return fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(this)); }
+    bool Accepts() { return fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(this)); }
 };
 static_assert(__builtin_offsetof(UnkSwarmUnit_l74b680, field_0x154) == 0x154, "layout");
 static_assert(__builtin_offsetof(UnkSwarmUnit_l74b680, field_0x188) == 0x188, "layout");
@@ -232,7 +232,7 @@ void fn_710074b680(UnkSwarmController_l74b680* self, UnkSwarmUnit_l74b680* membe
     void* effect = fn_7100e1cb50(manager, &key, g_unk_710164a9e8);
     if (effect && member->field_0x25) {
         member->field_0x64 = 1.0f;
-        fn_7100745440(reinterpret_cast<UnkTarget*>(member), effect, 0);
+        fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(member), effect, 0);
         member->active = false;
         if (alert)
             member->field_0x188 = !alert->Silent();

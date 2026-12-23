@@ -91,7 +91,7 @@ void fn_710065a514(UnkSwarmController_l65a514* self, UnkSwarmMember_l65a514* mem
         if (target > 256.0f)
             target -= 256.0f;
     }
-    fn_71007456fc(reinterpret_cast<UnkTarget*>(member), target);
+    fn_71007456fc(reinterpret_cast<UnkUnit2560Element*>(member), target);
     f32 acceleration = member->acceleration + member->jerk * dt;
     member->heading = target;
     member->acceleration = acceleration;
@@ -107,7 +107,7 @@ void fn_710065a514(UnkSwarmController_l65a514* self, UnkSwarmMember_l65a514* mem
 
     f32 step = speed * dt;
     UnkVec3Result pos = Advanced_l65a514(GetPositionFromParentAndOffset(reinterpret_cast<UnkStruct_71007455dc*>(member)), forward, step);
-    fn_710074566c(reinterpret_cast<UnkStruct_71007455dc*>(member), &pos.x);
+    fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(member), &pos.x);
 
     if (time <= 0.0f)
         fn_7100655280(reinterpret_cast<UnkRedenkiController_b55*>(self), reinterpret_cast<UnkTarget*>(member));

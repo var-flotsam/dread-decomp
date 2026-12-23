@@ -85,7 +85,7 @@ void fn_71004e3884(UnkDizzeanSwarm_l4e3884* self, f32 dt) {
         UnkVec3Result centre = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(group));
         UnkDizzeanSum_l4e3884 sum;
         for (UnkDizzeanMember_l4e3884* member : *group) {
-            if (!fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)) || !member->field_0x25)
+            if (!fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)) || !member->field_0x25)
                 continue;
             sum += GetPositionFromParentAndOffset(reinterpret_cast<UnkStruct_71007455dc*>(member)) - centre;
         }

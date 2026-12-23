@@ -33,7 +33,7 @@ using base::math::CVector3D;
 
 extern "C" int rand();
 
-struct UnkSwarmMember_ovb6;
+struct UnkUnit2560Element;
 
 struct UnkSwarmGroup_ovb6 {
     u8 pad_0x0[0x24];
@@ -44,7 +44,7 @@ struct UnkSwarmGroup_ovb6 {
     bool field_0x68;
     u8 pad_0x69[0x47];
     UnkEntry* entry;  // 0xb0
-    UnkSwarmMember_ovb6** members;  // 0xb8
+    UnkUnit2560Element** members;  // 0xb8
     u32 count;  // 0xc0
     u8 pad_0xc4[0x1c];
     u32 field_0xe0;
@@ -122,7 +122,7 @@ struct UnkSwarmController_ovb6 {
     // Virtual slots of the controller, called through its vtable.
     typedef void (*StepFn)(UnkSwarmController_ovb6*, f32);
     typedef void (*GroupStepFn)(UnkSwarmController_ovb6*, f32, s32);
-    typedef bool (*AcceptsFn)(UnkSwarmController_ovb6*, UnkSwarmMember_ovb6*, void*);
+    typedef bool (*AcceptsFn)(UnkSwarmController_ovb6*, UnkUnit2560Element*, void*);
     typedef void (*TargetsFn)(UnkSwarmController_ovb6*, f32, base::global::CRntVector<UnkSwarmRecord_l74b1ec>*);
     template <class Fn>
     Fn Slot(u32 offset) {
@@ -136,11 +136,6 @@ static_assert(__builtin_offsetof(UnkSwarmController_ovb6, merging) == 0x1d0, "Un
 static_assert(__builtin_offsetof(UnkSwarmController_ovb6, field_0x1fc) == 0x1fc, "UnkSwarmController_ovb6 layout");
 static_assert(__builtin_offsetof(UnkSwarmController_ovb6, field_0x258) == 0x258, "UnkSwarmController_ovb6 layout");
 static_assert(__builtin_offsetof(UnkSwarmController_ovb6, slots) == 0x278, "UnkSwarmController_ovb6 layout");
-
-struct UnkSwarmMember_ovb6 {
-    u8 pad_0x0[0x64];
-    f32 field_0x64;
-};
 
 struct UnkGroup_fs;
 struct UnkArray_fs;
@@ -297,10 +292,10 @@ void fn_710074e190(void* controller, void* arg, f32 value) {
     for (s32 i = 0; i < self->def->groups->count; ++i) {
         UnkSwarmGroup_ovb6* group = self->def->groups->Get(i);
         for (u32 j = 0; j < group->count; ++j) {
-            UnkSwarmMember_ovb6* member = group->members[j];
+            UnkUnit2560Element* member = group->members[j];
             if (member && fn_7100744e1c(member) &&
                 self->Slot<UnkSwarmController_ovb6::AcceptsFn>(0x228)(self, member, arg)) {
-                fn_7100745440(reinterpret_cast<UnkTarget*>(member), arg, 0);
+                fn_7100745440(member, arg, 0);
                 member->field_0x64 = value;
             }
         }

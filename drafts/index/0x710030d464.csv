@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710030d464,1004,drafts/game/CAbilityGhostAura/fn_710030d464.cpp,calls,39.0,149,lean-r2kh,ours merges the two hit-flag bit tests into one tst; so the cosf/flags tail is not duplicated (19 vs 18 calls)
+0x710030d464,1004,drafts/game/CAbilityGhostAura/CAbilityGhostAura_ShortenAhead_l30d464.cpp,operations,54.6,113,cloud5,only the 'return false' paths differ (draft: 250 of 251 instructions; 54.6%; a variant with the allowance in a

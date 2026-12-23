@@ -2855,7 +2855,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8c17c,36,fn_7100b8c17c,unknown,game?,O
 0x7100b8c1a0,300,CActionSet_LoadFromFile,inferred,game?,O
 0x7100b8c2cc,340,fn_7100b8c2cc,unknown,game?,O
-0x7100b8c420,508,fn_7100b8c420,unknown,game?,U
+0x7100b8c420,508,fn_7100b8c420,unknown,game?,O
 0x7100b8c61c,132,fn_7100b8c61c,unknown,game?,O
 0x7100b8c6a0,28,CActionSet::refl_GetDynamicClass,reflection,game,O
 0x7100b8c6bc,8,CActionSet::refl_Equals,reflection,game,O

@@ -15,6 +15,8 @@
 #include "game/UnkTU2560.h"
 #include "types.h"
 
+struct UnkTarget;
+
 using base::reflection::CClass;
 
 // As src/game_lo/fn_71007455dc.cpp defines it.
@@ -166,7 +168,7 @@ inline UnkParent_71007455dc* AsParent(UnkDizzeanGroup_l4e3130* group) {
 }
 
 inline bool IsActive(UnkDizzeanMember_l4e3130* member) {
-    return fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member));
+    return fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member));
 }
 
 void fn_71004e3130(UnkDizzeanController_l4e3130* self, s32 index, f32 dt) {
@@ -233,7 +235,7 @@ void fn_71004e3130(UnkDizzeanController_l4e3130* self, s32 index, f32 dt) {
             UnkHopEffect_l4e3130* effect = static_cast<UnkHopEffect_l4e3130*>(
                 fn_7100e1cb50(manager, &key, direction.y > -0.75f ? g_unk_7101649c60 : g_unk_7101649c68));
             f32 rate = (f32)effect->frames / (duration * effect->rate * 30.0f);
-            fn_7100745440(AsTarget(member), effect, direction.y > -0.75f ? 9 : 0);
+            fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(AsTarget(member)), effect, direction.y > -0.75f ? 9 : 0);
             member->field_0x64 = rate;
         }
 
@@ -261,8 +263,8 @@ void fn_71004e3130(UnkDizzeanController_l4e3130* self, s32 index, f32 dt) {
             pos = member->start + direction * member->speed * t * 0.5f;
             tilt = Lerp((f32)from, direction.x * -22.0f, progress);
         }
-        fn_710074566c(AsNode(member), &pos.x);
-        fn_71007456fc(AsTarget(member), (s32)tilt);
+        fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(AsNode(member)), &pos.x);
+        fn_71007456fc(reinterpret_cast<UnkUnit2560Element*>(AsTarget(member)), (s32)tilt);
         sumX += position.x;
         sumY += position.y;
         sumZ += position.z;

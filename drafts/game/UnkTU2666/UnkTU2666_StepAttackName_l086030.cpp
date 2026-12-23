@@ -85,11 +85,7 @@ s32 fn_7101086030(lua_State* L) {
     if (count == 0)
         return 0;
     CStrId& current = component->current;
-    if (current.data == &g_string_pool->empty) {
-        SetName(current, forward ? attacks.begin()[0] : attacks.begin()[count - 1]);
-        return 0;
-    }
-    {
+    if (current.data != &g_string_pool->empty) {
         if (forward) {
             for (CAttack** it = attacks.begin(); it != attacks.end(); ++it) {
                 if (IsNamed(*it, current)) {
@@ -103,14 +99,18 @@ s32 fn_7101086030(lua_State* L) {
         } else {
             for (s32 i = count - 1; i >= 0; --i) {
                 if (IsNamed(attacks.begin()[static_cast<u32>(i)], current)) {
-                    if (i - 1 >= 0)
-                        SetName(current, attacks.begin()[static_cast<u32>(i - 1)]);
-                    else
+                    if (i <= 0)
                         current = g_empty_str_id;
+                    else
+                        SetName(current, attacks.begin()[static_cast<u32>(i - 1)]);
                     return 0;
                 }
             }
         }
+    } else if (forward) {
+        SetName(current, *attacks.begin());
+    } else {
+        SetName(current, attacks.end()[-1]);
     }
     return 0;
 }
