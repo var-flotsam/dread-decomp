@@ -367,7 +367,7 @@ address,size,name,name_source,subsystem,status
 0x710081481c,88,fn_710081481c,unknown,game/components?,O
 0x7100814874,4,fn_7100814874,unknown,unknown,O
 0x7100814878,16,fn_7100814878,unknown,unknown,O
-0x7100814888,220,fn_7100814888,unknown,game/components?,U
+0x7100814888,220,fn_7100814888,unknown,game/components?,O
 0x7100814964,16,fn_7100814964,unknown,unknown,O
 0x7100814974,36,fn_7100814974,unknown,unknown,O
 0x7100814998,4,fn_7100814998,unknown,unknown,O
@@ -945,7 +945,7 @@ address,size,name,name_source,subsystem,status
 0x710082be50,116,fn_710082be50,unknown,game/components?,O
 0x710082bec4,268,fn_710082bec4,unknown,game/components?,O
 0x710082bfd0,700,fn_710082bfd0,unknown,game/components?,O
-0x710082c28c,552,fn_710082c28c,unknown,game/components?,U
+0x710082c28c,552,fn_710082c28c,unknown,game/components?,O
 0x710082c4b4,28,CPlatformTrapGrapplePointComponent::refl_GetDynamicClass,reflection,game/components,O
 0x710082c4d0,132,fn_710082c4d0,unknown,game/components?,O
 0x710082c554,8,CPlatformTrapGrapplePointComponent::refl_Equals,reflection,game/components,O

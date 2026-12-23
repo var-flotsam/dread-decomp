@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100020260,192,drafts/game/UnkTU27/UnkTU27_Remove_l020260.cpp,control flow,45.3,24,anyu1222d,the second index search is not inlined as in the original
+0x7100020260,192,drafts/game/MakeResourceFromRegistryFactory/MakeResourceFromRegistryFactory_RemoveKey_l020260.cpp,operations,45.8,25,cloud3,one instruction short (47 against 48; opcodes 94.7% in order): the original masks the found index to 32 bits (

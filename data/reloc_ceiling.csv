@@ -5749,6 +5749,7 @@ generated:0x71012040c8,unresolved,3,
 0x710032a3b4,unresolved,8,
 0x710032b328,unresolved,14,
 0x710033462c,unresolved,10,
+0x710033e498,unresolved,14,"classes: inline-static 14; by: Claude; on: 2026-12-23; why: claude/cloud3-20261223: every instruction matches; own static s_desc and guard (0x7100fc8dec), UnkMaskOf<UnkMusicMaskTag> statics and guards (0x7100fd0998, as 0x7100ba8f08), EnsureStringPool's s_holder (0x7100fbff50), the shared NoFlags()::s_none (0x710033e498, as 0x710032b328)"
 0x7100353a40,unresolved,1,
 0x7100353b74,unresolved,1,
 0x71003580d0,unresolved,5,
@@ -6206,7 +6207,10 @@ generated:0x71012040c8,unresolved,3,
 0x7100fb1334,unresolved,30,
 0x7100fb1888,unresolved,2,
 0x7100fb19c8,unresolved,4,
+0x7100fbff50,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: claude/cloud3-20261223: every instruction matches; own static s_desc and guard (0x7100fc8dec), UnkMaskOf<UnkMusicMaskTag> statics and guards (0x7100fd0998, as 0x7100ba8f08), EnsureStringPool's s_holder (0x7100fbff50), the shared NoFlags()::s_none (0x710033e498, as 0x710032b328)"
+0x7100fc8dec,unresolved,7,"classes: own-static 7; by: Claude; on: 2026-12-23; why: claude/cloud3-20261223: every instruction matches; own static s_desc and guard (0x7100fc8dec), UnkMaskOf<UnkMusicMaskTag> statics and guards (0x7100fd0998, as 0x7100ba8f08), EnsureStringPool's s_holder (0x7100fbff50), the shared NoFlags()::s_none (0x710033e498, as 0x710032b328)"
 0x7100fc9084,unresolved,4,
+0x7100fd0998,unresolved,8,"classes: inline-static 8; by: Claude; on: 2026-12-23; why: claude/cloud3-20261223: every instruction matches; own static s_desc and guard (0x7100fc8dec), UnkMaskOf<UnkMusicMaskTag> statics and guards (0x7100fd0998, as 0x7100ba8f08), EnsureStringPool's s_holder (0x7100fbff50), the shared NoFlags()::s_none (0x710033e498, as 0x710032b328)"
 0x7100fd16ec,unresolved,15,
 0x7100fd8404,unresolved,7,
 0x7100fed7b0,unresolved,4,

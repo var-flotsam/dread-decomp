@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71000fb040,1344,drafts/game/UnkTU99/UnkTU99_ReleaseFinished_l0fb040.cpp,operations,41.4,197,lean-u,same size and 96% opcodes in order; KIND operations: original hoists the 0x100000000 payload constant into x25
+0x71000fb040,1344,drafts/game/UnkTU99/UnkTU99_ReleaseFinished_l0fb040.cpp,operations,99.4,2,cloud3,only one pair swapped: mov x10;x9 before instead of after cbz x9 (bucket walk of the use lookup); real guarded

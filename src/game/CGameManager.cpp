@@ -727,7 +727,7 @@ struct UnkUserDataOwner;
 struct UnkLoadResult {
     u8 pad_0x0[0xa8];
     UnkLoadResult(u32 code) asm("fn_7100dfb050");
-    ~UnkLoadResult() asm("fn_7100de8ac4");
+    ~UnkLoadResult() { fn_7100de8ac4(this); }
 };
 struct UnkLoadCallback {
     void* context;

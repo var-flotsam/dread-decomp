@@ -48,4 +48,4 @@ extern base::reflection::TypeConverter g_unk_717275b6e0;
 void fn_7100ae96e8(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100aea7a8(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100aead8c(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
-void fn_7100aeb78c(UnkGameBlackboard_ovb0064* self, const base::global::CStrId& key, const base::global::CStrId& name);
+void** fn_7100aeb78c(UnkGameBlackboard_ovb0064* self, const base::global::CStrId& key, const base::global::CStrId& name);

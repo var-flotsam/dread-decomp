@@ -668,7 +668,6 @@ void* fn_7101025f4c(void* self, void* source, u32 flags) {
 }
 
 struct UnkDropTarget;
-struct UnkAudioPreset_b0038;
 void fn_7101025628(UnkDropTarget* self, UnkAudioPreset_b0038* preset, f32 blend, f32 start);
 
 // Stops the sounds of the preset an id/path resource resolves to, when both ids are set.
@@ -683,13 +682,6 @@ void fn_7101025560(UnkDropTarget* self, const UnkStrIdPathPair* ids, f32 blend, 
 struct UnkSoundMgr;
 
 struct UnkSoundRequest_b50;  // src/game/CAudioComponent/CAudioComponent_b50.cpp
-
-struct UnkAudioPreset_b0038 {
-    u8 unk_0x0[0x58];
-    u64 key;
-    u8 unk_0x60[0x548];
-    f32 field_0x5a8;
-};
 
 struct UnkSoundRequest_b0038 {
     u8 unk_0x0[0x18];

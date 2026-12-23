@@ -25,7 +25,7 @@ struct UnkEmmyLabOwner_l4f7570 {
     u8 pad_0x0[0x218];
     void* movement;  // 0x218
     u8 pad_0x220[0x98];
-    void* audio;  // 0x2b8
+    UnkAudioVolumes_l71a398* audio;  // 0x2b8
     u8 pad_0x2c0[0x28];
     UnkTimelineComponent* timeline;  // 0x2e8
 };
@@ -104,7 +104,7 @@ void fn_71004f7570(UnkEmmyLabAI_A2_b70* self, bool on) {
     if (self->mark.active != on) {
         self->mark.active = on;
         self->field_0x2a710 = 0;
-        if (void* audio = owner->audio) {
+        if (UnkAudioVolumes_l71a398* audio = owner->audio) {
             mask.id = AllChannels_ovb0008();
             fn_710071a398(audio, &mask.id, on ? g_unk_71726dbfa0.volume : 1.0f, 1.0f);
         }

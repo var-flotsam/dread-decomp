@@ -789,7 +789,7 @@ address,size,name,name_source,subsystem,status
 0x710033d6e8,1304,fn_710033d6e8,unknown,game?,U
 0x710033dc00,220,fn_710033dc00,unknown,game?,O
 0x710033dcdc,492,fn_710033dcdc,unknown,game?,O
-0x710033dec8,960,fn_710033dec8,unknown,game?,U
+0x710033dec8,960,fn_710033dec8,unknown,game?,O
 0x710033e288,64,fn_710033e288,unknown,game?,O
 0x710033e2c8,128,fn_710033e2c8,unknown,game?,O
 0x710033e348,180,fn_710033e348,unknown,game?,O
@@ -798,7 +798,7 @@ address,size,name,name_source,subsystem,status
 0x710033e468,16,fn_710033e468,unknown,game?,O
 0x710033e478,28,fn_710033e478,unknown,game?,O
 0x710033e494,4,fn_710033e494,unknown,game?,O
-0x710033e498,472,fn_710033e498,unknown,game?,U
+0x710033e498,472,fn_710033e498,unknown,game?,O
 0x710033e670,24,fn_710033e670,unknown,game?,O
 0x710033e688,2472,fn_710033e688,unknown,game?,O
 0x710033f030,8,fn_710033f030,unknown,game?,O
@@ -1252,7 +1252,7 @@ address,size,name,name_source,subsystem,status
 0x71003627d0,40,fn_71003627d0,unknown,game/ai?,O
 0x71003627f8,304,CAttack_MakeIdWithAnimState,inferred,game/ai?,O
 0x7100362928,16,fn_7100362928,unknown,game/ai?,O
-0x7100362938,280,fn_7100362938,unknown,game/ai?,U
+0x7100362938,280,fn_7100362938,unknown,game/ai?,O
 0x7100362a50,472,fn_7100362a50,unknown,game/ai?,O
 0x7100362c28,28,CAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x7100362c44,4,fn_7100362c44,unknown,game/ai?,O

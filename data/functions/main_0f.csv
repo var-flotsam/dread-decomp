@@ -4958,7 +4958,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbfdf8,36,fn_7100fbfdf8,unknown,unknown,O
 0x7100fbfe1c,296,fn_7100fbfe1c,unknown,unknown,O
 0x7100fbff44,12,fn_7100fbff44,unknown,unknown,O
-0x7100fbff50,472,fn_7100fbff50,unknown,engine/reflection?,U
+0x7100fbff50,472,fn_7100fbff50,unknown,engine/reflection?,O
 0x7100fc0128,160,fn_7100fc0128,unknown,engine/reflection?,O
 0x7100fc01d0,412,fn_7100fc01d0,unknown,unknown,O
 0x7100fc036c,220,base::reflection::refl_GetType<GUI::CDisplayObject*>,reflection,engine/reflection,O
@@ -5076,7 +5076,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc88e4,520,sound::SGUISoundEventsSelector::refl_AddFields,reflection,audio,O
 0x7100fc8aec,388,sound::SGUISoundEventsSelector::refl_InitClass,reflection,audio,O
 0x7100fc8c70,380,fn_7100fc8c70,unknown,audio?,O
-0x7100fc8dec,664,fn_7100fc8dec,unknown,audio?,U
+0x7100fc8dec,664,fn_7100fc8dec,unknown,audio?,O
 0x7100fc9084,292,fn_7100fc9084,unknown,audio?,O
 0x7100fc91a8,104,fn_7100fc91a8,unknown,audio?,O
 0x7100fc9210,340,fn_7100fc9210,unknown,audio?,U
@@ -5217,7 +5217,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd0960,8,fn_7100fd0960,unknown,unknown,O
 0x7100fd0968,24,fn_7100fd0968,unknown,unknown,O
 0x7100fd0980,24,fn_7100fd0980,unknown,unknown,O
-0x7100fd0998,636,fn_7100fd0998,unknown,audio?,U
+0x7100fd0998,636,fn_7100fd0998,unknown,audio?,O
 0x7100fd0c14,300,fn_7100fd0c14,unknown,unknown,O
 0x7100fd0d40,308,fn_7100fd0d40,unknown,audio?,O
 0x7100fd0e74,136,fn_7100fd0e74,unknown,unknown,O

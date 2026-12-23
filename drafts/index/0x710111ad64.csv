@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710111ad64,340,drafts/game/CSpawnGroupComponent/CSpawnGroupComponent_Touches_l11ad64.cpp,registers or order,96.5,3,anyu1222c,3 insns: registers in the bounds overlap test (a.maxX/a.maxY ldp and b.minX/b.minY swapped); source order of t

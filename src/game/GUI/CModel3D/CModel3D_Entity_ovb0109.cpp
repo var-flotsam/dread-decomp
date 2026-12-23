@@ -24,6 +24,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU2747.h"
@@ -49,7 +50,6 @@ class CActorComponentDef;
 CActorComponentDef* fn_71011f3f88(base::core::CAsset* char_class);
 // The entity the game manager creates under `name` from a character class.
 // Steps of the entity's set-up and update.
-void fn_7100d7b068(void* entity, f32 dt, bool flag);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 
 // The scene's model manager: vf_0x38 is told before a model creates its entity.
@@ -180,7 +180,7 @@ void fn_71011f4350(UnkGuiModel3D_ovb0109* self, f32 dt) {
     UnkGuiObjectState* state = fn_71011cde14(Display(self));
     if (!state->field_0x3c || state->frame == 0x7fffffff || !self->entity)
         return;
-    fn_7100d7b068(self->entity, dt, false);
+    fn_7100d7b068(dt, reinterpret_cast<UnkEntityUpd_b0220*>(self->entity), false);
     fn_7100d7b1c0(self->entity, 0, dt);
     f32 speed = self->spin_speed;
     if (__builtin_fabsf(speed) > 1.1920929e-07f)

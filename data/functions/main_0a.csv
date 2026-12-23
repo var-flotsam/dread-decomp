@@ -771,7 +771,7 @@ address,size,name,name_source,subsystem,status
 0x7100a1fa98,844,fn_7100a1fa98,unknown,game/components?,O
 0x7100a1fde4,180,fn_7100a1fde4,unknown,game/components?,O
 0x7100a1fe98,20,fn_7100a1fe98,unknown,game/components?,O
-0x7100a1feac,108,fn_7100a1feac,unknown,game/components?,U
+0x7100a1feac,108,fn_7100a1feac,unknown,game/components?,O
 0x7100a1ff18,100,fn_7100a1ff18,unknown,game/components?,O
 0x7100a1ff7c,28,CSpecialEnergyComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100a1ff98,132,fn_7100a1ff98,unknown,game/components?,O
@@ -1440,7 +1440,7 @@ address,size,name,name_source,subsystem,status
 0x7100a390f8,352,CChangeStateDoorsLogicAction::refl_InitClass,reflection,game/ai,O
 0x7100a39258,88,fn_7100a39258,unknown,game/ai?,O
 0x7100a392b0,96,fn_7100a392b0,unknown,game/ai?,O
-0x7100a39310,1072,fn_7100a39310,unknown,game/ai?,U
+0x7100a39310,1072,fn_7100a39310,unknown,game/ai?,O
 0x7100a39740,28,CChangeStateDoorsLogicAction::refl_GetDynamicClass,reflection,game/ai,O
 0x7100a3975c,12,fn_7100a3975c,unknown,unknown,O
 0x7100a39768,12,fn_7100a39768,unknown,unknown,O
@@ -5012,7 +5012,7 @@ address,size,name,name_source,subsystem,status
 0x7100ad3614,248,JoinValueListIntoSeparatedString,inferred,game?,O
 0x7100ad370c,180,fn_7100ad370c,unknown,engine/reflection?,O
 0x7100ad37c0,172,fn_7100ad37c0,unknown,unknown,O
-0x7100ad386c,364,fn_7100ad386c,unknown,unknown,U
+0x7100ad386c,364,fn_7100ad386c,unknown,unknown,O
 0x7100ad39e0,772,fn_7100ad39e0,unknown,engine/reflection?,O
 0x7100ad3ce4,220,base::reflection::refl_GetType<gameeditor::CGameModelQueryBoard*>,reflection,engine/reflection,O
 0x7100ad3dc0,2392,fn_7100ad3dc0,unknown,engine/reflection?,O
@@ -5536,7 +5536,7 @@ address,size,name,name_source,subsystem,status
 0x7100aeaf10,220,fn_7100aeaf10,unknown,game/core?,O
 0x7100aeafec,504,"base::reflection::refl_InitType<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>",reflection,engine/reflection,O
 0x7100aeb1e4,1448,fn_7100aeb1e4,unknown,engine/reflection?,U
-0x7100aeb78c,744,fn_7100aeb78c,unknown,unknown,U
+0x7100aeb78c,744,fn_7100aeb78c,unknown,unknown,O
 0x7100aeba74,448,fn_7100aeba74,unknown,engine/reflection?,O
 0x7100aebc34,152,fn_7100aebc34,unknown,unknown,O
 0x7100aebccc,256,fn_7100aebccc,unknown,engine/reflection?,O

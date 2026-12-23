@@ -9,6 +9,7 @@
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CChozoWarriorAttack.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -145,14 +146,12 @@ void fn_71002f8de4(UnkSmAbility_A2_b63* self, f32 dt) {
 }
 
 // A base update, then the time scaled by the owner's rate (when positive), then the machine's update.
-struct UnkSmRate_A2_b63;
-f32 fn_7100d7ce40(UnkSmRate_A2_b63*);
 void fn_7100426c70(void*, f32 dt);  // the base update, with the step (s0)
 
 template <u32 Offset>
 struct UnkSmRateOwner_A2_b63 {
     u8 pad_0x0[0x8];
-    UnkSmRate_A2_b63* rate;
+    UnkFactorEntity* rate;
     u8 pad_0x10[Offset - 0x10];
     UnkSmMachine_A2_b63 machine;
 };
@@ -161,7 +160,7 @@ struct UnkSmRateOwner_A2_b63 {
     void fn_##addr(UnkSmRateOwner_A2_b63<offset>* self, f32 dt) {         \
         base;                                                             \
         UnkSmMachine_A2_b63* machine = &self->machine;                    \
-        UnkSmRate_A2_b63* rate = self->rate;                              \
+        UnkFactorEntity* rate = self->rate;                              \
         asm("" : : "r"(machine));                                         \
         if (fn_7100d7ce40(rate) > 0.0f)                                   \
             dt /= fn_7100d7ce40(self->rate);                              \

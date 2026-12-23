@@ -136,7 +136,7 @@ void fn_7101199ac4(UnkVolumeOwner_l199ac4* self, const u64* id, const u32* mask,
             continue;
         if (UnkAudio_l199ac4* audio = actor->audio) {
             u32 bits = *mask;
-            fn_710071a398(audio, &bits, volume, time);
+            fn_710071a398(reinterpret_cast<UnkAudioVolumes_l71a398*>(audio), &bits, volume, time);
             Setting(entry).time = time;
             return;
         }
@@ -173,7 +173,7 @@ void fn_7101199ac4(UnkVolumeOwner_l199ac4* self, const u64* id, const u32* mask,
         for (u32 i = 0; i < 11; ++i)
             Setting(entry).volumes.values[i] = audio->volumes.values[i];
         u32 bits = *mask;
-        fn_710071a398(audio, &bits, volume, time);
+        fn_710071a398(reinterpret_cast<UnkAudioVolumes_l71a398*>(audio), &bits, volume, time);
         Setting(entry).time = time;
     } else if (UnkPositionalSound_l14bfac* positional = actor->positional) {
         Setting(entry).volumes.values[0] = positional->volume;

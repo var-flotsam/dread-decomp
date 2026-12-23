@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU1501.h"
+#include "game/UnkTU2702.h"
 #include "types.h"
 #include "game/CAttack.h"
 
@@ -28,7 +29,6 @@ struct UnkRobotSoldierAI_b49 {
 };
 bool fn_7100471278(UnkRobotSoldierAI_b49* self);
 bool fn_71004744a4(UnkRobotSoldierAI_b49* self);
-bool fn_710110a0a4(UnkRobotSoldierAI_b49* self);
 
 struct UnkRobotSoldierActor_b49 {
     u8 pad_0x0[0x240];

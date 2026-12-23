@@ -67,14 +67,27 @@ static inline void InitCopy(UnkReflValue* out, const CType* type, const void* ob
     }
 }
 
-UnkReflValue* fn_71000a1d34(UnkReflValue* self, const UnkTypedRef& ref) {
-    const CType* current = self->type;
-    if (current && ref.ptr && self->by_reference == 0 &&
-        (current == ref.type ? ref.type->m_copyAssign != nullptr : fn_710009d52c(ref.type, current))) {
-        AssignInPlace(self, ref.type, ref.ptr);
+// Whether an object of `type` can be assigned to the value, which holds one already.
+static inline bool CanAssign(const UnkReflValue* value, const CType* type, const void* object) {
+    if (!object || value->by_reference != 0)
+        return false;
+    if (value->type == type)
+        return type->m_copyAssign != nullptr;
+    return fn_710009d52c(type, value->type);
+}
+
+// Takes a copy of the object, in place or over a reset value.
+static inline void Set(UnkReflValue* value, const CType* type, void* object, bool in_place) {
+    if (in_place) {
+        AssignInPlace(value, type, object);
     } else {
-        Reset(self);
-        InitCopy(self, ref.type, ref.ptr);
+        Reset(value);
+        InitCopy(value, type, object);
     }
+}
+
+UnkReflValue* fn_71000a1d34(UnkReflValue* self, const UnkTypedRef& ref) {
+    const bool in_place = self->type && CanAssign(self, ref.type, ref.ptr);
+    Set(self, ref.type, ref.ptr, in_place);
     return self;
 }
