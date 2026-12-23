@@ -19,12 +19,11 @@
 #include "game/CBossAIComponent.h"
 #include "game/CScenario.h"
 #include "game/GUI/CPopUpComposition.h"
-#include "game/UnkCamMask_b0101.h"
+#include "game/UnkMask.h"
 #include "game/UnkPackRefTarget_b0163.h"
 #include "game/UnkPackRef_b0163.h"
 #include "game/UnkRef.h"
 #include "game/UnkSlomoSettings.h"
-#include "game/UnkSubareaStaticZero_ovb0139.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU1643.h"
@@ -142,7 +141,6 @@ s32 ImpactPlayerLeftIce(lua_State* L) {
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTypedValue.h"
 #include "base/UnkStrPair.h"
-#include "game/UnkMask.h"
 
 using base::global::CFilePathStrId;
 
@@ -492,7 +490,7 @@ s32 OnMeleeTutorial(lua_State* L) {
 }  // namespace lua_bind
 
 struct UnkManager;
-void fn_7100eed4b0(void* manager, const CStrId* id, UnkCamMask_b0101 mask, bool enable, bool instant);
+void fn_7100eed4b0(void* manager, const CStrId* id, UnkMask mask, bool enable, bool instant);
 
 
 static inline void* SubareaManager_b0163() {
@@ -512,7 +510,7 @@ s32 SetSubAreaLocked(lua_State* L) {
     if (fn_71010c0270(L, "sb", &name, &enable)) {
         void* manager = SubareaManager_b0163();
         CStrId id(name, true);
-        fn_7100eed3a4(manager, &id, UnkCamMask_b0101(UnkSubareaAllMask()), enable);
+        fn_7100eed3a4(manager, &id, UnkMaskOf<UnkSubAreaMaskTag>::All(), enable);
     }
     return 0;
 }
@@ -524,7 +522,7 @@ s32 SetSubAreaEnabled(lua_State* L) {
     if (fn_71010c0270(L, "sbb", &name, &enable, &instant)) {
         void* manager = SubareaManager_b0163();
         CStrId id(name, true);
-        fn_7100eed4b0(manager, &id, UnkCamMask_b0101(UnkSubareaAllMask()), enable, instant);
+        fn_7100eed4b0(manager, &id, UnkMaskOf<UnkSubAreaMaskTag>::All(), enable, instant);
     }
     return 0;
 }

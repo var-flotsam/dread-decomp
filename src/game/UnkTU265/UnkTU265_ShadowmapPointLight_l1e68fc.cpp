@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU259.h"
+#include "game/UnkTU265.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -58,7 +59,6 @@ static_assert(__builtin_offsetof(UnkLightOwner_l1e68fc, target) == 0x180, "layou
 static_assert(__builtin_offsetof(UnkLightOwner_l1e68fc, field_0x160) == 0x160, "layout");
 
 void fn_7100159530();
-void fn_71001e6cf4(UnkLightOwner_l1e68fc* self);
 
 // The far distance of a light's range, kept past its near distance.
 inline f32 FarDistance(const UnkLightRange_l1e68fc* range) {
@@ -76,7 +76,7 @@ void fn_71001e68fc(UnkLightOwner_l1e68fc* self, void* unused, void* unused2, con
     self->field_0xe8 = 0;
     self->field_0x160 = 0;
     self->field_0x110 = 0;
-    fn_71001e6cf4(self);
+    fn_71001e6cf4(reinterpret_cast<UnkScanner_l1e6cf4*>(self));
     self->field_0x8 = true;
     if (self->field_0xe8 != 0 || self->field_0x138 != 0)
         self->field_0x8 = false;

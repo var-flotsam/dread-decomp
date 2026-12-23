@@ -168,8 +168,8 @@ void fn_71006589cc(UnkRedenkiController_l6589cc* self, UnkRedenkiMember_l6589cc*
         f32 capped = ratio >= high ? high : ratio;
         member->field_0x64 = ratio > low ? capped : low;
     }
-    fn_710074566c(reinterpret_cast<UnkStruct_71007455dc*>(member), &pos.x);
+    fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(member), &pos.x);
     member->heading = heading;
     member->speed = wanted;
-    fn_71007456fc(reinterpret_cast<UnkTarget*>(member), heading);
+    fn_71007456fc(reinterpret_cast<UnkUnit2560Element*>(member), heading);
 }

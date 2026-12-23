@@ -7,23 +7,12 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflParam.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::reflection::UnkReflValue;
-
-// The parameter list, returned in memory (src/base/reflection/UnkEnumValueNames.cpp's layout):
-// each parameter's name and type.
-struct UnkEnumType;
-struct UnkReflParam {
-    CStrId name;
-    const base::reflection::CType* type;
-};
-struct UnkEnumNames : base::global::CRntVector<UnkReflParam> {
-    UnkEnumNames(const UnkEnumNames& other);
-};
-UnkEnumNames fn_710009b050(const UnkEnumType* type);
 
 // Appends a bound argument to the call.
 void fn_71000f3030(void* call, UnkReflValue* value);

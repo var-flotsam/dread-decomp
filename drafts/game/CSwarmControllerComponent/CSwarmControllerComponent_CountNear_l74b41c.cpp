@@ -9,7 +9,7 @@ struct UnkGroup_l74b41c {
     u8 pad_0x0[0x24];
     bool active;  // 0x24
     u8 pad_0x25[0x93];
-    UnkSwarmMember_ovb6** members;  // 0xb8
+    UnkUnit2560Element** members;  // 0xb8
     u32 count;                      // 0xc0
     u8 pad_0xc4[0x84];
 };
@@ -46,7 +46,7 @@ s32 fn_710074b41c(UnkSwarmCount_l74b41c* self, const base::math::CVector3D* poin
         if (!group || !group->active)
             continue;
         for (u64 j = 0; j < group->count; ++j) {
-            UnkSwarmMember_ovb6* member = group->members[j];
+            UnkUnit2560Element* member = group->members[j];
             if (!member || !fn_7100744e1c(member))
                 continue;
             UnkVec3Result position = GetPositionFromParentAndOffset(reinterpret_cast<UnkStruct_71007455dc*>(member));

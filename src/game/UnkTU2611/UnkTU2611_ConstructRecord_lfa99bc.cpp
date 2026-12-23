@@ -44,7 +44,7 @@ static_assert(__builtin_offsetof(UnkSubAreaData_lfa99bc, field_0x178) == 0x178, 
 
 UnkSubAreaData_lfa99bc::UnkSubAreaData_lfa99bc() {
     field_0x10.count = 0;
-    fn_7100fa64bc(&field_0x38);
+    fn_7100fa64bc(reinterpret_cast<UnkObject_lfa64bc*>(&field_0x38));
     // Written out: as a loop here, the later ids would reload the empty id after each store.
     field_0x108.ids[0] = CStrId::Empty();
     field_0x108.ids[1] = CStrId::Empty();

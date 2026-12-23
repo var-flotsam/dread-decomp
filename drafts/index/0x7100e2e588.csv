@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e2e588,516,drafts/game/UnkTU2562/UnkTU2562_Spawn_le2e588.cpp,registers or order,96.1,5,lean-f,the found billboard and the loop's element pointer are kept in two registers (x21/x20) in the original; ours m

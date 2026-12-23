@@ -78,8 +78,8 @@ void fn_7100659014(UnkSwarmController_l659014* self, UnkSwarmMember_l659014* mem
         heading = angle * 255.0f / 6.2831855f;
     }
 
-    fn_710074566c(reinterpret_cast<UnkStruct_71007455dc*>(member), &pos.x);
+    fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(member), &pos.x);
     member->heading = heading;
     member->speed = self->vtable->GetSpeed(self);
-    fn_71007456fc(reinterpret_cast<UnkTarget*>(member), heading);
+    fn_71007456fc(reinterpret_cast<UnkUnit2560Element*>(member), heading);
 }

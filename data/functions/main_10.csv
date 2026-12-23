@@ -1662,7 +1662,7 @@ address,size,name,name_source,subsystem,status
 0x710104b400,152,fn_710104b400,unknown,unknown,O
 0x710104b498,168,fn_710104b498,unknown,unknown,O
 0x710104b540,252,fn_710104b540,unknown,engine/reflection?,O
-0x710104b640,540,fn_710104b640,unknown,engine/reflection?,U
+0x710104b640,540,fn_710104b640,unknown,engine/reflection?,O
 0x710104b860,624,fn_710104b860,unknown,engine/reflection?,O
 0x710104bad0,880,fn_710104bad0,unknown,engine/reflection?,O
 0x710104be40,1016,CBlackboard_InitStatics,inferred,engine/reflection?,O
@@ -2824,7 +2824,7 @@ address,size,name,name_source,subsystem,status
 0x710107bc60,400,lua_bind::SetPlayerMaxLife,string,script/bindings,O
 0x710107bdf0,28,lua_bind::GetPlayerMaxLifeOverride,string,script/bindings,O
 0x710107be10,360,lua_bind::OnGunsPropertiesChanged,string,script/bindings,O
-0x710107bf80,1260,lua_bind::GetPlayerAbilityStatus,string,script/bindings,U
+0x710107bf80,1260,lua_bind::GetPlayerAbilityStatus,string,script/bindings,O
 0x710107c470,660,lua_bind::SetPlayerInteractMovementState,string,script/bindings,O
 0x710107c710,152,lua_bind::GetVariaSuitOn,string,script/bindings,O
 0x710107c7b0,152,lua_bind::GetGravitySuitOn,string,script/bindings,O
@@ -2932,7 +2932,7 @@ address,size,name,name_source,subsystem,status
 0x7101081f90,360,lua_bind::WriteToGameBlackboard,string,script/bindings,O
 0x7101082100,368,lua_bind::WriteToGameBlackboardSection,string,script/bindings,O
 0x7101082270,380,lua_bind::GetFromGameBlackboard,string,script/bindings,O
-0x71010823f0,668,lua_bind::GetFromGameBlackboardSection,string,script/bindings,U
+0x71010823f0,668,lua_bind::GetFromGameBlackboardSection,string,script/bindings,O
 0x7101082690,408,lua_bind::LoadScenario,string,script/bindings,O
 0x7101082830,44,lua_bind::DebugLoadScenario,string,script/bindings,O
 0x7101082860,344,lua_bind::StartPrologue,string,script/bindings,O
@@ -2997,7 +2997,7 @@ address,size,name,name_source,subsystem,status
 0x7101085d10,124,lua_bind::GetSelectedAI,string,script/bindings,O
 0x7101085d90,112,lua_bind::SetControlledAI,string,script/bindings,O
 0x7101085e00,92,lua_bind::GetControlledAI,string,script/bindings,O
-0x7101085e60,456,lua_bind::GetSelectedAIAttacks,string,script/bindings,U
+0x7101085e60,456,lua_bind::GetSelectedAIAttacks,string,script/bindings,O
 0x7101086030,820,lua_bind::SwitchSelectedAIAttack,string,script/bindings,U
 0x7101086370,360,lua_bind::SwitchSelectedAIAttackPreset,string,script/bindings,O
 0x71010864e0,268,lua_bind::RefreshSelectedAIAttackPreset,string,script/bindings,O
@@ -3032,7 +3032,7 @@ address,size,name,name_source,subsystem,status
 0x7101087a90,88,lua_bind::SetSlomoFor,string,script/bindings,O
 0x7101087af0,136,lua_bind::SetSlomoCustom,string,script/bindings,O
 0x7101087b80,80,lua_bind::CallbackOnEndSlomo,string,script/bindings,O
-0x7101087bd0,1020,lua_bind::CallbackOnEndSlomoWithParams,string,script/bindings,U
+0x7101087bd0,1020,lua_bind::CallbackOnEndSlomoWithParams,string,script/bindings,O
 0x7101087fd0,224,lua_bind::AddEntityToUpdateInCutscene,string,script/bindings,O
 0x71010880b0,188,lua_bind::AddSpawnPointEntityToUpdateInCutscene,string,script/bindings,O
 0x7101088170,224,lua_bind::RemoveEntityToUpdateInCutscene,string,script/bindings,O
@@ -3355,7 +3355,7 @@ address,size,name,name_source,subsystem,status
 0x7101097ea0,52,lua_bind::DestroyDisplayObject,string,script/bindings,O
 0x7101097ee0,400,lua_bind::CreateDisplayObject,string,script/bindings,O
 0x7101098070,348,lua_bind::CreateDisplayObjectEx,string,script/bindings,O
-0x71010981d0,1156,lua_bind::CreateMenuComposition,string,script/bindings,U
+0x71010981d0,1156,lua_bind::CreateMenuComposition,string,script/bindings,O
 0x7101098660,344,lua_bind::CreateCompInstanceEx,string,script/bindings,O
 0x71010987c0,224,lua_bind::CreateMSCPInstanceEx,string,script/bindings,O
 0x71010988a0,1720,lua_bind::SetMenuListValues,string,script/bindings,U
@@ -3404,7 +3404,7 @@ address,size,name,name_source,subsystem,status
 0x710109a820,144,lua_bind::LaunchMessageAbilityAdquired,string,script/bindings,O
 0x710109a8b0,92,lua_bind::MainMenuGoToState,string,script/bindings,O
 0x710109a910,8,lua_bind::MainMenuShowPopUp,string,script/bindings,O
-0x710109a920,1204,lua_bind::ShowMessage,string,script/bindings,U
+0x710109a920,1204,lua_bind::ShowMessage,string,script/bindings,O
 0x710109ade0,192,lua_bind::HideEscapeCounter,string,script/bindings,O
 0x710109aea0,60,lua_bind::HideHUD,string,script/bindings,O
 0x710109aee0,176,lua_bind::ShowPowerUpInSamusMenu,string,script/bindings,O
@@ -4111,7 +4111,7 @@ address,size,name,name_source,subsystem,status
 0x71010c7da4,28,fn_71010c7da4,unknown,game?,O
 0x71010c7dc0,36,fn_71010c7dc0,unknown,game?,O
 0x71010c7de4,136,fn_71010c7de4,unknown,game?,O
-0x71010c7e6c,516,fn_71010c7e6c,unknown,game?,U
+0x71010c7e6c,516,fn_71010c7e6c,unknown,game?,O
 0x71010c8070,112,fn_71010c8070,unknown,game?,O
 0x71010c80e0,72,fn_71010c80e0,unknown,game?,O
 0x71010c8128,492,fn_71010c8128,unknown,game?,O
@@ -4152,7 +4152,7 @@ address,size,name,name_source,subsystem,status
 0x71010cb304,388,fn_71010cb304,unknown,game?,O
 0x71010cb488,144,fn_71010cb488,unknown,game?,O
 0x71010cb518,40,fn_71010cb518,unknown,game?,O
-0x71010cb540,760,fn_71010cb540,unknown,game?,U
+0x71010cb540,760,fn_71010cb540,unknown,game?,O
 0x71010cb838,392,fn_71010cb838,unknown,game?,O
 0x71010cb9c0,1876,fn_71010cb9c0,unknown,game?,U
 0x71010cc114,256,fn_71010cc114,unknown,game?,O
@@ -4497,7 +4497,7 @@ address,size,name,name_source,subsystem,status
 0x71010e3af0,1656,fn_71010e3af0,unknown,game?,U
 0x71010e4168,120,fn_71010e4168,unknown,unknown,O
 0x71010e41e0,1260,fn_71010e41e0,unknown,game?,U
-0x71010e46cc,204,fn_71010e46cc,unknown,script/bindings?,U
+0x71010e46cc,204,fn_71010e46cc,unknown,script/bindings?,O
 0x71010e4798,108,fn_71010e4798,unknown,unknown,O
 0x71010e4804,204,fn_71010e4804,unknown,unknown,O
 0x71010e48d0,200,fn_71010e48d0,unknown,unknown,O
@@ -4607,7 +4607,7 @@ address,size,name,name_source,subsystem,status
 0x71010e85bc,472,fn_71010e85bc,unknown,game?,O
 0x71010e8794,36,fn_71010e8794,unknown,game?,O
 0x71010e87b8,480,CAnimatedCameraCtrl_InitFromArgNodeAndDef,inferred,game?,O
-0x71010e8998,716,fn_71010e8998,unknown,game?,U
+0x71010e8998,716,fn_71010e8998,unknown,game?,O
 0x71010e8c64,916,fn_71010e8c64,unknown,game?,U
 0x71010e8ff8,388,fn_71010e8ff8,unknown,game?,O
 0x71010e917c,424,fn_71010e917c,unknown,game?,O
@@ -4617,7 +4617,7 @@ address,size,name,name_source,subsystem,status
 0x71010ea4ec,16,fn_71010ea4ec,unknown,game?,O
 0x71010ea4fc,28,fn_71010ea4fc,unknown,game?,O
 0x71010ea518,36,fn_71010ea518,unknown,game?,O
-0x71010ea53c,656,fn_71010ea53c,unknown,game?,U
+0x71010ea53c,656,fn_71010ea53c,unknown,game?,O
 0x71010ea7cc,8348,fn_71010ea7cc,unknown,game?,U
 0x71010ec868,216,fn_71010ec868,unknown,game?,O
 0x71010ec940,8,fn_71010ec940,unknown,game?,O
@@ -4654,7 +4654,7 @@ address,size,name,name_source,subsystem,status
 0x71010ee17c,4,fn_71010ee17c,unknown,game?,O
 0x71010ee180,992,CCameraCtrl_ReadWritePosDirProperty,inferred,game?,O
 0x71010ee560,120,fn_71010ee560,unknown,game?,O
-0x71010ee5d8,740,fn_71010ee5d8,unknown,game?,U
+0x71010ee5d8,740,fn_71010ee5d8,unknown,game?,O
 0x71010ee8bc,328,fn_71010ee8bc,unknown,game?,U
 0x71010eea04,28,CCameraCtrl::refl_GetDynamicClass,reflection,game,O
 0x71010eea20,8,CCameraCtrl::refl_Equals,reflection,game,O
@@ -4675,7 +4675,7 @@ address,size,name,name_source,subsystem,status
 0x71010ef320,252,fn_71010ef320,unknown,game?,O
 0x71010ef41c,392,fn_71010ef41c,unknown,game?,O
 0x71010ef5a4,532,fn_71010ef5a4,unknown,game?,O
-0x71010ef7b8,672,fn_71010ef7b8,unknown,game?,U
+0x71010ef7b8,672,fn_71010ef7b8,unknown,game?,O
 0x71010efa58,1688,fn_71010efa58,unknown,game?,U
 0x71010f00f0,52,fn_71010f00f0,unknown,game?,O
 0x71010f0124,40,fn_71010f0124,unknown,game?,O
@@ -4738,7 +4738,7 @@ address,size,name,name_source,subsystem,status
 0x71010f1398,388,CCameraFX_CrossShake::refl_InitClass,reflection,game,O
 0x71010f151c,4,fn_71010f151c,unknown,game?,O
 0x71010f1520,36,fn_71010f1520,unknown,game?,O
-0x71010f1544,568,fn_71010f1544,unknown,game?,U
+0x71010f1544,568,fn_71010f1544,unknown,game?,O
 0x71010f177c,8,fn_71010f177c,unknown,game?,O
 0x71010f1784,28,CCameraFX_CrossShake::refl_GetDynamicClass,reflection,game,O
 0x71010f17a0,8,CCameraFX_CrossShake::refl_Equals,reflection,game,O
@@ -4757,7 +4757,7 @@ address,size,name,name_source,subsystem,status
 0x71010f1ba0,388,CCameraFX_MotionShake::refl_InitClass,reflection,game,O
 0x71010f1d24,124,fn_71010f1d24,unknown,game?,O
 0x71010f1da0,132,fn_71010f1da0,unknown,game?,O
-0x71010f1e24,520,fn_71010f1e24,unknown,game?,m
+0x71010f1e24,520,fn_71010f1e24,unknown,game?,O
 0x71010f202c,8,fn_71010f202c,unknown,game?,O
 0x71010f2034,28,CCameraFX_MotionShake::refl_GetDynamicClass,reflection,game,O
 0x71010f2050,8,CCameraFX_MotionShake::refl_Equals,reflection,game,O
@@ -4777,7 +4777,7 @@ address,size,name,name_source,subsystem,status
 0x71010f26c0,124,fn_71010f26c0,unknown,game?,O
 0x71010f273c,132,fn_71010f273c,unknown,game?,O
 0x71010f27c0,344,fn_71010f27c0,unknown,game?,O
-0x71010f2918,512,fn_71010f2918,unknown,game?,m
+0x71010f2918,512,fn_71010f2918,unknown,game?,O
 0x71010f2b18,8,fn_71010f2b18,unknown,game?,O
 0x71010f2b20,28,CCameraFX_RandShake::refl_GetDynamicClass,reflection,game,O
 0x71010f2b3c,8,CCameraFX_RandShake::refl_Equals,reflection,game,O
@@ -4796,7 +4796,7 @@ address,size,name,name_source,subsystem,status
 0x71010f3048,388,CCameraFX_RotationShake::refl_InitClass,reflection,game,O
 0x71010f31cc,52,fn_71010f31cc,unknown,game?,O
 0x71010f3200,60,fn_71010f3200,unknown,game?,O
-0x71010f323c,608,fn_71010f323c,unknown,game?,U
+0x71010f323c,608,fn_71010f323c,unknown,game?,O
 0x71010f349c,8,fn_71010f349c,unknown,game?,O
 0x71010f34a4,28,CCameraFX_RotationShake::refl_GetDynamicClass,reflection,game,O
 0x71010f34c0,8,CCameraFX_RotationShake::refl_Equals,reflection,game,O

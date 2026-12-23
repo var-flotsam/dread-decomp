@@ -35,9 +35,15 @@ static inline f32 Saturate(f32 t) {
     return !(t <= 0.0f) ? (!(t >= 1.0f) ? t : 1.0f) : 0.0f;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-void fn_71010f1e24(UnkMotionShake_l0f1e24* self, void* camera, CVector3D* pos, const CVector3D* dir, void* arg4,
-                   void* arg5, f32 dt) {
+// Moves `to` by `v`.
+static inline void Add(CVector3D& to, const CVector3D& v) {
+    to.x += v.x;
+    to.y += v.y;
+    to.z += v.z;
+}
+
+void fn_71010f1e24(UnkMotionShake_l0f1e24* self, f32 dt, void* camera, CVector3D* pos, const CVector3D* dir, void* arg4,
+                   void* arg5) {
     if (!self->paused) {
         f32 strength = 1.0f;
         if (self->curve.data != &g_string_pool->empty)
@@ -47,10 +53,10 @@ void fn_71010f1e24(UnkMotionShake_l0f1e24* self, void* camera, CVector3D* pos, c
         if (self->amplitude > 0.0f) {
             CVector3D side = Cross(*dir, CVector3D{0.0f, 1.0f, 0.0f});
             CVector3D up = Cross(side, *dir);
-            *pos = *pos + side * self->side * self->amplitude * scale;
-            *pos = *pos + up * self->up * self->amplitude * scale;
-            *pos = *pos + *dir * self->forward * self->amplitude * scale;
+            Add(*pos, side * self->side * self->amplitude * scale);
+            Add(*pos, up * self->up * self->amplitude * scale);
+            Add(*pos, *dir * self->forward * self->amplitude * scale);
         }
     }
-    fn_71010f3eb0(self, camera, pos, pos, arg4, arg5, dt);
+    fn_71010f3eb0(self, dt, camera, pos, pos, arg4, arg5);
 }

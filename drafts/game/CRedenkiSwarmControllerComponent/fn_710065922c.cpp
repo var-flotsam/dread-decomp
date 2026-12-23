@@ -218,7 +218,7 @@ void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, UnkRedenkiMember_l65922c* 
         pos.x += dx * t;
         pos.y += dy * t;
         pos.z += dz * t;
-        fn_710074566c(reinterpret_cast<UnkStruct_71007455dc*>(member), &pos.x);
+        fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(member), &pos.x);
         angle = Heading(dx, dy, dz);
         if (ratio >= 1.0f) {
             f32 turn = fn_710007a1d0(ToRadians(fn_71007452a4(AsTarget(member))) - ToRadians(cell->heading));
@@ -238,7 +238,7 @@ void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, UnkRedenkiMember_l65922c* 
         pos.x += dx * t;
         pos.y += dy * t;
         pos.z += dz * t;
-        fn_710074566c(reinterpret_cast<UnkStruct_71007455dc*>(member), &pos.x);
+        fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(member), &pos.x);
         if (ratio >= 1.0f)
             cell->state = 3;
         angle = cell->heading;
@@ -260,7 +260,7 @@ void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, UnkRedenkiMember_l65922c* 
         pos.x += dx * t;
         pos.y += dy * t;
         pos.z += dz * t;
-        fn_710074566c(reinterpret_cast<UnkStruct_71007455dc*>(member), &pos.x);
+        fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(member), &pos.x);
         f32 away = Heading(dx, dy, dz);
         if (!member->field_0x180 || arrived)
             cell->state = 0;
@@ -287,7 +287,7 @@ void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, UnkRedenkiMember_l65922c* 
                 }
                 u64 key = billboard->field_0xd0->field_0x30;
                 void* effect = fn_7100e1cb50(manager, &key, g_unk_710164a410);
-                fn_7100745440(AsTarget(member), effect, 0);
+                fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(AsTarget(member)), effect, 0);
             }
             cell->state = 5;
         }
@@ -318,5 +318,5 @@ void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, UnkRedenkiMember_l65922c* 
         if (angle > 256.0f)
             angle -= 256.0f;
     }
-    fn_71007456fc(AsTarget(member), angle);
+    fn_71007456fc(reinterpret_cast<UnkUnit2560Element*>(AsTarget(member)), angle);
 }

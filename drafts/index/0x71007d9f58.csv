@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71007d9f58,1052,drafts/game/UnkTU1246/fn_71007d9f58.cpp,operations,33.5,173,pilot14o,frame 0x80 vs 0x70: original keeps &self->escape in x24 and an extra 8-byte stack slot (CStrId/CRntString at s

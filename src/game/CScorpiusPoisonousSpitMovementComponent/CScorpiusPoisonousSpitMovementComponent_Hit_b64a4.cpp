@@ -2,6 +2,7 @@
 // hits once done (+0x5d8) and on the object held at +0x230 (+0x10); otherwise forwards to
 // fn_7100ac4ec0 and then notes the hit (fn_71006993e0). Names and layouts are placeholders.
 #include "game/CProjectileMovement.h"
+#include "game/CScorpiusPoisonousSpitMovementComponent.h"
 #include "types.h"
 
 struct UnkObj;
@@ -18,8 +19,6 @@ struct UnkSpitMovement_b64a4 {
     bool done;  // 0x5d8
 };
 
-void fn_71006993e0(UnkSpitMovement_b64a4* self, void* other, void* a4);
-
 bool fn_71006997e0(UnkSpitMovement_b64a4* self, void* other, void* a2, void* a3, void* a4, void* a5) {
     if (self->done)
         return false;
@@ -27,6 +26,7 @@ bool fn_71006997e0(UnkSpitMovement_b64a4* self, void* other, void* a2, void* a3,
     if ((held ? held->other : nullptr) == other)
         return false;
     bool result = fn_7100ac4ec0(reinterpret_cast<UnkObj*>(self), other, a2, a3, a4, a5);
-    fn_71006993e0(self, other, a4);
+    fn_71006993e0(reinterpret_cast<UnkSpit_l6993e0*>(self), static_cast<UnkSplash_b59a4*>(other),
+                  static_cast<UnkHit_l6993e0*>(a4));
     return result;
 }

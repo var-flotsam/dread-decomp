@@ -225,7 +225,7 @@ void fn_7100655e80(UnkRedenkiApproach_l655e80* self) {
         UnkRedenkiApproachGroup_l655e80* group = self->field_0xe8->field_0x10->Group(i);
         for (u32 j = 0; j < group->count; ++j) {
             UnkRedenkiApproachMember_l655e80* member = group->members[j];
-            if (member && fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member))) {
+            if (member && fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member))) {
                 member->field_0x15c = 0;
                 member->field_0x160 = 0;
             }

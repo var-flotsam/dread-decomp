@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010e8998,716,drafts/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Begin_l0e8998.cpp,registers or order,96.6,6,nearmiss1220,str wzr to 0xa4 scheduled after the cinc instead of right after the fmovs near the flag at 0x498
