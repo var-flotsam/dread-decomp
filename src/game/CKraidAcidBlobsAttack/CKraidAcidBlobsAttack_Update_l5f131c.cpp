@@ -203,7 +203,9 @@ void fn_71005f131c(UnkAcidBlobsAttack_l5f131c* self, f32 dt) {
                     if (entry->big) {
                         gravity += gravity * (1.0f - steps / 13.0f) * 0.7f;
                         // Keeps the branch: without it the compiler turns the sum into a conditional select.
+#if defined(__aarch64__)
                         asm volatile("" : "+w"(gravity));
+#endif
                     }
 
                     // The speed of a parabola that leaves at `angle` under `gravity` and passes through the
