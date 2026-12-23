@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710012bcd0,412,drafts/game/malloc/malloc_SweepSegment_l12bcd0.cpp,operations,63.1,38,anyu1222l,103/103 insns; normal.y is fneg of ex in original (ours fsub); negDenom*negDenom product order; fmul operand o
+0x710012bcd0,412,drafts/game/malloc/malloc_SweepSegment_l12bcd0.cpp,registers or order,96.1,4,lanec1-held,proved by equiv_test.py --prove-only (walk); held: the recorded verdict's cross-check needs Ghidra for its instruction words

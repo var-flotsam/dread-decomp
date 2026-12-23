@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ae8bfc,692,drafts/game/UnkTU1646/fn_7100ae8bfc.cpp,control flow,28.9,123,lean-r2kf,one callee-saved register fewer (x27): register pressure/loop shape around the step map lookups differs
+0x7100ae8bfc,692,drafts/game/UnkTU1646/UnkTU1646_Upgrade_lae8bfc.cpp,control flow,34.9,112,lanec1,only the second step lookup: its loop bound is the count itself (x8) in the original; ours reuses the merged e

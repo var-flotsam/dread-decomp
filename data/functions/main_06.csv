@@ -1585,7 +1585,7 @@ address,size,name,name_source,subsystem,status
 0x710063afd4,476,fn_710063afd4,unknown,ai/navmesh?,U
 0x710063b1b0,1472,fn_710063b1b0,unknown,unknown,U
 0x710063b770,60,fn_710063b770,unknown,game/ai?,O
-0x710063b7ac,1136,fn_710063b7ac,unknown,unknown,U
+0x710063b7ac,1136,fn_710063b7ac,unknown,unknown,O
 0x710063bc1c,880,fn_710063bc1c,unknown,unknown,U
 0x710063bf8c,304,fn_710063bf8c,unknown,unknown,O
 0x710063c0bc,80,fn_710063c0bc,unknown,ai/behaviortree?,O
@@ -6001,7 +6001,7 @@ address,size,name,name_source,subsystem,status
 0x71006f9320,72,fn_71006f9320,unknown,unknown,O
 0x71006f9368,424,CreateAndRegisterObjectByNameAndId,inferred,unknown,O
 0x71006f9510,20,fn_71006f9510,unknown,script/bindings?,O
-0x71006f9524,1116,fn_71006f9524,unknown,unknown,U
+0x71006f9524,1116,fn_71006f9524,unknown,unknown,O
 0x71006f9980,456,fn_71006f9980,unknown,unknown,O
 0x71006f9b48,336,fn_71006f9b48,unknown,unknown,O
 0x71006f9c98,1124,fn_71006f9c98,unknown,script/bindings?,O
@@ -6014,7 +6014,7 @@ address,size,name,name_source,subsystem,status
 0x71006fadf0,128,fn_71006fadf0,unknown,game/world?,O
 0x71006fae70,232,fn_71006fae70,unknown,game/world?,O
 0x71006faf58,324,fn_71006faf58,unknown,unknown,O
-0x71006fb09c,500,fn_71006fb09c,unknown,unknown,U
+0x71006fb09c,500,fn_71006fb09c,unknown,unknown,O
 0x71006fb290,312,fn_71006fb290,unknown,unknown,O
 0x71006fb3c8,36,fn_71006fb3c8,unknown,unknown,O
 0x71006fb3ec,8,fn_71006fb3ec,unknown,unknown,O
@@ -6054,9 +6054,9 @@ address,size,name,name_source,subsystem,status
 0x71006fce60,84,fn_71006fce60,unknown,ai/navmesh?,O
 0x71006fceb4,2136,fn_71006fceb4,unknown,unknown,U
 0x71006fd70c,828,fn_71006fd70c,unknown,engine/reflection?,U
-0x71006fda48,348,fn_71006fda48,unknown,unknown,U
+0x71006fda48,348,fn_71006fda48,unknown,unknown,O
 0x71006fdba4,504,fn_71006fdba4,unknown,engine/reflection?,U
-0x71006fdd9c,736,fn_71006fdd9c,unknown,unknown,U
+0x71006fdd9c,736,fn_71006fdd9c,unknown,unknown,O
 0x71006fe07c,240,fn_71006fe07c,unknown,unknown,O
 0x71006fe16c,496,fn_71006fe16c,unknown,unknown,O
 0x71006fe35c,212,SetPoint2DFromSourceAndOffsetToOwner,inferred,unknown,O

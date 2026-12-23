@@ -30,12 +30,14 @@
 #include "game/UnkTU1643.h"
 #include "game/UnkTU1728.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTU2542.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTimelineId.h"
 #include "game/UnkXformNode.h"
+#include "game/animtree/AnimTreeInstance.h"
 #include "game/animtree/CAnimTreeElement.h"
 #include "game/animtree/CAnimatedNode.h"
 #include "types.h"
@@ -586,45 +588,15 @@ void fn_7101176a88(UnkAnimComponent_f84* self, bool restart) {
         fn_7100143618(effects->effect, true, 0.0f);
 }
 
-struct UnkAnimTracks_617c {
-    virtual void vf_0x0();
-    virtual ~UnkAnimTracks_617c();
-};
-
-template <class T>
-struct UnkOwnedPtr {
-    T* ptr;
-
-    UnkOwnedPtr() : ptr(nullptr) {}
-    ~UnkOwnedPtr() { Reset(nullptr); }
-    void Reset(T* p) {
-        T* old = ptr;
-        ptr = p;
-        if (old)
-            delete old;
-    }
-    T* Release() {
-        T* p = ptr;
-        ptr = nullptr;
-        return p;
-    }
-    UnkOwnedPtr& operator=(UnkOwnedPtr&& o) {
-        Reset(o.Release());
-        return *this;
-    }
-};
-
-UnkOwnedPtr<UnkAnimTracks_617c> fn_7100db27a8(void* factory);
-
 struct UnkAnimComponent_617c {
     u8 pad_0x0[0x40];
-    UnkOwnedPtr<UnkAnimTracks_617c> tracks;
+    std::unique_ptr<animtree::AnimTreeInstance> tree;
 };
 
-// Creates the tracks from the factory g_unk_7172758b18 when there are none yet.
-bool fn_710117617c(UnkAnimComponent_617c* self, void*) {
-    if (!self->tracks.ptr)
-        self->tracks = fn_7100db27a8(g_unk_7172758b18);
+// Creates the animation tree from the resource `path` names when there is none yet.
+bool fn_710117617c(UnkAnimComponent_617c* self, const base::global::CFilePathStrId& path) {
+    if (!self->tree)
+        self->tree = fn_7100db27a8(g_unk_7172758b18, path);
     return true;
 }
 

@@ -646,8 +646,6 @@ void fn_7100df19c0(UnkGameManager* self) {
 // The screen-mode setters (fn_7100df31b8 and two others).
 #include "game/CCentralUnitCannonBeamMovementComponent.h"
 
-void fn_7100dec7a0(void* self);
-
 struct UnkTgmScreenFlags_b205 {
     bool field_0x0;
     bool field_0x1;

@@ -105,7 +105,7 @@ void fn_7100dec1d8(UnkGameManager* self, f32 value, bool flag) {
         f.buf.a = 0x98;
         f.buf.b = 1;
         f.target = reinterpret_cast<UnkCallableBase_b205*>(&f);
-        fn_7100dec38c(self, &f, value, flag, 0, 0);
+        fn_7100dec38c(self, &f, value, flag, false, false);
     }
     {
         UnkSmallFunction_b205 f;

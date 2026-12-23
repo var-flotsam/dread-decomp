@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d56ec8,516,drafts/game/UnkTU2509/UnkTU2509_Capsule_ld56ec8.cpp,operations,60.5,51,lean-j,stack slots off by 8 (hit copy at sp+8 not sp+0); radius kept in d8 across ctor; operand order of segment math
+0x7100d56ec8,516,drafts/game/UnkTU2509/UnkTU2509_Capsule_ld56ec8.cpp,match,100.0,0,lanec1-held,matches; held: 6 unresolved over the ceiling of 0; class inline-static (NoFlags_d56604's static and guard); as the row of its sibling fn_7100d570cc
