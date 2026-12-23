@@ -1,6 +1,7 @@
 // CCameraCtrl (unit 2693): applies a blend time to each object fn_71010e383c hands out for the
 // controller's current source, stopping at the first that does not accept more. A negative time
 // starts it with no blend. Names and layouts are placeholders.
+#include "game/CCameraCtrl.h"
 #include "types.h"
 
 struct UnkCamObject_l0ee8bc {

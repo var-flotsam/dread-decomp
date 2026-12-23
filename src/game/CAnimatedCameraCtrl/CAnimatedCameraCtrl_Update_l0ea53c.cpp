@@ -12,6 +12,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2730.h"
+#include "game/CCameraCtrl.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -37,7 +38,6 @@ struct CSynchronizedBlockCameraCtrl;
 void fn_71007642d4(CSynchronizedBlockCameraCtrl* self, f32 t, bool flag);
 
 struct UnkAnimatedCameraUpdate_l0ea53c;
-void fn_71010ee8bc(UnkAnimatedCameraUpdate_l0ea53c* self, f32 t);
 
 struct UnkPlayer_l0ea53c {
     u8 pad_0x0[0x1d8];
@@ -91,7 +91,7 @@ void fn_71010ea53c(UnkAnimatedCameraUpdate_l0ea53c* self, bool flag, f32 dt) {
                 self->field_0x5a0 = g_empty_str_id;
             }
             if (self->field_0x658)
-                fn_71010ee8bc(self, flag ? -1.0f : dt);
+                fn_71010ee8bc(reinterpret_cast<UnkCamCtrl_l0ee8bc*>(self), flag ? -1.0f : dt);
         }
     }
     fn_71007642d4(reinterpret_cast<CSynchronizedBlockCameraCtrl*>(self), dt, flag);
