@@ -306,7 +306,7 @@ address,size,name,name_source,subsystem,status
 0x7100c08eb0,48,fn_7100c08eb0,unknown,engine/reflection?,O
 0x7100c08ee0,172,fn_7100c08ee0,unknown,engine/reflection?,O
 0x7100c08f8c,320,fn_7100c08f8c,unknown,engine/reflection?,O
-0x7100c090cc,544,fn_7100c090cc,unknown,engine/reflection?,U
+0x7100c090cc,544,fn_7100c090cc,unknown,engine/reflection?,O
 0x7100c092ec,372,fn_7100c092ec,unknown,engine/reflection?,O
 0x7100c09460,752,fn_7100c09460,unknown,engine/reflection?,O
 0x7100c09750,12,fn_7100c09750,unknown,engine/reflection?,O
@@ -407,7 +407,7 @@ address,size,name,name_source,subsystem,status
 0x7100c0bfa0,20,fn_7100c0bfa0,unknown,unknown,O
 0x7100c0bfb4,168,fn_7100c0bfb4,unknown,unknown,O
 0x7100c0c05c,176,fn_7100c0c05c,unknown,unknown,O
-0x7100c0c10c,668,fn_7100c0c10c,unknown,unknown,U
+0x7100c0c10c,668,fn_7100c0c10c,unknown,unknown,O
 0x7100c0c3b0,2096,fn_7100c0c3b0,unknown,engine/reflection?,O
 0x7100c0cbe0,232,CCharClassAttackCanBeAbortedTrack::refl_AddAttributes,reflection,game/characters,O
 0x7100c0ccc8,244,CCharClassAttackCanBeAbortedTrack::refl_GetClass,reflection,game/characters,O
@@ -4480,7 +4480,7 @@ address,size,name,name_source,subsystem,status
 0x7100c8d58c,1076,fn_7100c8d58c,unknown,game/cutscene?,O
 0x7100c8d9c0,740,fn_7100c8d9c0,unknown,unknown,O
 0x7100c8dca4,320,fn_7100c8dca4,unknown,game/cutscene?,m
-0x7100c8dde4,592,fn_7100c8dde4,unknown,unknown,U
+0x7100c8dde4,592,fn_7100c8dde4,unknown,unknown,O
 0x7100c8e034,944,fn_7100c8e034,unknown,unknown,O
 0x7100c8e3e4,12,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CActorDef>>::refl_Equals,reflection,engine/reflection,O
 0x7100c8e3f0,8,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CActorDef>>::refl_Hash,reflection,engine/reflection,O

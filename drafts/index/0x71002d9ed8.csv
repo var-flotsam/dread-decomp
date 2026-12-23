@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71002d9ed8,472,drafts/game/animtree/CAnimTreeDef/fn_71002d9ed8.cpp,control flow,7.6,107,lean-r2ke,original masks the index (lsl/lsr #4; 60-bit) before the destroy and loop; shifting the whole body; ccmp vs cb

@@ -1099,7 +1099,7 @@ address,size,name,name_source,subsystem,status
 0x710073fea8,2040,fn_710073fea8,unknown,game/components?,U
 0x71007406a0,2408,fn_71007406a0,unknown,game/components?,U
 0x7100741008,156,fn_7100741008,unknown,game/components?,O
-0x71007410a4,424,fn_71007410a4,unknown,game/components?,U
+0x71007410a4,424,fn_71007410a4,unknown,game/components?,O
 0x710074124c,2140,fn_710074124c,unknown,game/components?,U
 0x7100741aa8,544,fn_7100741aa8,unknown,game/components?,O
 0x7100741cc8,1480,fn_7100741cc8,unknown,game/components?,U
@@ -1293,7 +1293,7 @@ address,size,name,name_source,subsystem,status
 0x710074f104,492,fn_710074f104,unknown,game?,O
 0x710074f2f0,404,fn_710074f2f0,unknown,game?,O
 0x710074f484,204,fn_710074f484,unknown,game?,O
-0x710074f550,372,fn_710074f550,unknown,game?,U
+0x710074f550,372,fn_710074f550,unknown,game?,O
 0x710074f6c4,328,fn_710074f6c4,unknown,game?,O
 0x710074f80c,272,fn_710074f80c,unknown,game?,O
 0x710074f91c,328,CBossCameraCtrl_IsFinished,inferred,game?,O
@@ -5333,7 +5333,7 @@ address,size,name,name_source,subsystem,status
 0x71007fabe4,272,fn_71007fabe4,unknown,game/components?,O
 0x71007facf4,380,fn_71007facf4,unknown,game/components?,O
 0x71007fae70,80,fn_71007fae70,unknown,game/components?,O
-0x71007faec0,352,fn_71007faec0,unknown,game/components?,U
+0x71007faec0,352,fn_71007faec0,unknown,game/components?,O
 0x71007fb020,364,fn_71007fb020,unknown,game/components?,O
 0x71007fb18c,244,fn_71007fb18c,unknown,game/components?,O
 0x71007fb280,12,fn_71007fb280,unknown,game/components?,O

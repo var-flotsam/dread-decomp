@@ -4711,7 +4711,7 @@ address,size,name,name_source,subsystem,status
 0x71006c3c70,48,CSluggerSpitAttack::refl_CopyAssign,reflection,game/ai,O
 0x71006c3ca0,48,CSluggerSpitAttack::refl_MoveAssign,reflection,game/ai,O
 0x71006c3cd0,368,fn_71006c3cd0,unknown,game?,O
-0x71006c3e40,864,fn_71006c3e40,unknown,game/ai?,U
+0x71006c3e40,864,fn_71006c3e40,unknown,game/ai?,O
 0x71006c41a0,20,base::reflection::ValueOps<CSluggerSpitAttack::EState>::Equals,reflection,engine/reflection,O
 0x71006c41b4,8,base::reflection::ValueOps<CSluggerSpitAttack::EState>::Hash,reflection,engine/reflection,O
 0x71006c41bc,12,base::reflection::ValueOps<CSluggerSpitAttack::EState>::TypeOf,reflection,engine/reflection,O

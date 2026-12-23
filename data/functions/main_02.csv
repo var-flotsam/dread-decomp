@@ -928,7 +928,7 @@ address,size,name,name_source,subsystem,status
 0x710021fbb4,348,fn_710021fbb4,unknown,media?,O
 0x710021fd10,252,fn_710021fd10,unknown,media?,O
 0x710021fe0c,384,fn_710021fe0c,unknown,media?,O
-0x710021ff8c,436,fn_710021ff8c,unknown,media?,U
+0x710021ff8c,436,fn_710021ff8c,unknown,media?,O
 0x7100220140,112,fn_7100220140,unknown,media?,O
 0x71002201b0,120,fn_71002201b0,unknown,media?,O
 0x7100220228,176,fn_7100220228,unknown,media?,O
@@ -2210,7 +2210,7 @@ address,size,name,name_source,subsystem,status
 0x7100246890,172,fn_7100246890,unknown,engine/reflection?,O
 0x710024693c,344,fn_710024693c,unknown,engine/reflection?,O
 0x7100246a94,276,fn_7100246a94,unknown,engine/reflection?,O
-0x7100246ba8,456,fn_7100246ba8,unknown,engine/reflection?,U
+0x7100246ba8,456,fn_7100246ba8,unknown,engine/reflection?,O
 0x7100246d70,328,fn_7100246d70,unknown,engine/reflection?,O
 0x7100246eb8,564,fn_7100246eb8,unknown,engine/reflection?,O
 0x71002470ec,596,fn_71002470ec,unknown,engine/reflection?,O
@@ -3348,7 +3348,7 @@ address,size,name,name_source,subsystem,status
 0x7100272bbc,216,base::reflection::KeyElementValue<base::global::CRntVector<navmesh::CFixedDynamicSmartLinkRule::SMask>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100272c94,48,base::reflection::KeyElementValue<base::global::CRntVector<navmesh::CFixedDynamicSmartLinkRule::SMask>>::refl_MoveAssign,reflection,engine/reflection,O
 0x7100272cc4,280,fn_7100272cc4,unknown,engine/reflection?,O
-0x7100272ddc,452,fn_7100272ddc,unknown,engine/reflection?,U
+0x7100272ddc,452,fn_7100272ddc,unknown,engine/reflection?,O
 0x7100272fa0,80,fn_7100272fa0,unknown,engine/reflection?,O
 0x7100272ff0,56,fn_7100272ff0,unknown,engine/reflection?,O
 0x7100273028,12,base::reflection::ConstKeyElementValue<base::global::CRntVector<navmesh::CFixedDynamicSmartLinkRule::SMask>>::refl_Equals,reflection,engine/reflection,O
@@ -3560,7 +3560,7 @@ address,size,name,name_source,subsystem,status
 0x7100288634,720,fn_7100288634,unknown,game?,O
 0x7100288904,76,fn_7100288904,unknown,game/ai?,O
 0x7100288950,188,fn_7100288950,unknown,unknown,O
-0x7100288a0c,572,fn_7100288a0c,unknown,unknown,U
+0x7100288a0c,572,fn_7100288a0c,unknown,unknown,O
 0x7100288c48,336,fn_7100288c48,unknown,unknown,O
 0x7100288da0,140,fn_7100288da0,unknown,unknown,O
 0x7100288e2c,4,navmesh::CNavMeshGenerator::refl_AddAttributes,reflection,ai/navmesh,O
@@ -4637,7 +4637,7 @@ address,size,name,name_source,subsystem,status
 0x71002cbddc,444,fn_71002cbddc,unknown,unknown,O
 0x71002cbf98,496,fn_71002cbf98,unknown,unknown,O
 0x71002cc188,496,fn_71002cc188,unknown,unknown,O
-0x71002cc378,412,fn_71002cc378,unknown,unknown,U
+0x71002cc378,412,fn_71002cc378,unknown,unknown,O
 0x71002cc514,12,fn_71002cc514,unknown,unknown,O
 0x71002cc520,20,fn_71002cc520,unknown,unknown,O
 0x71002cc534,168,fn_71002cc534,unknown,unknown,O
@@ -4699,7 +4699,7 @@ address,size,name,name_source,subsystem,status
 0x71002cdb84,588,fn_71002cdb84,unknown,unknown,O
 0x71002cddd0,588,fn_71002cddd0,unknown,unknown,O
 0x71002ce01c,436,EraseEntry48AtIndex,inferred,unknown,O
-0x71002ce1d0,344,fn_71002ce1d0,unknown,unknown,U
+0x71002ce1d0,344,fn_71002ce1d0,unknown,unknown,O
 0x71002ce328,12,fn_71002ce328,unknown,unknown,O
 0x71002ce334,24,fn_71002ce334,unknown,unknown,O
 0x71002ce34c,228,fn_71002ce34c,unknown,unknown,O
@@ -5020,7 +5020,7 @@ address,size,name,name_source,subsystem,status
 0x71002d9eb0,8,fn_71002d9eb0,unknown,animation?,O
 0x71002d9eb8,16,fn_71002d9eb8,unknown,unknown,O
 0x71002d9ec8,16,fn_71002d9ec8,unknown,unknown,O
-0x71002d9ed8,472,fn_71002d9ed8,unknown,unknown,U
+0x71002d9ed8,472,fn_71002d9ed8,unknown,unknown,O
 0x71002da0b0,12,fn_71002da0b0,unknown,unknown,O
 0x71002da0bc,36,fn_71002da0bc,unknown,unknown,O
 0x71002da0e0,376,fn_71002da0e0,unknown,unknown,O
@@ -5458,7 +5458,7 @@ address,size,name,name_source,subsystem,status
 0x71002e5d7c,28,animtree::CLookAtEntityControlDef::refl_TypeOf,reflection,animation,O
 0x71002e5d98,24,animtree::CLookAtEntityControlDef::refl_Construct,reflection,animation,O
 0x71002e5db0,208,animtree::CLookAtEntityControlDef::refl_CopyConstruct,reflection,animation,O
-0x71002e5e80,176,animtree::CLookAtEntityControlDef::refl_MoveConstruct,reflection,animation,U
+0x71002e5e80,176,animtree::CLookAtEntityControlDef::refl_MoveConstruct,reflection,animation,O
 0x71002e5f30,12,animtree::CLookAtEntityControlDef::refl_Destroy,reflection,animation,O
 0x71002e5f3c,48,animtree::CLookAtEntityControlDef::refl_CopyAssign,reflection,animation,O
 0x71002e5f6c,48,animtree::CLookAtEntityControlDef::refl_MoveAssign,reflection,animation,O
@@ -6023,7 +6023,7 @@ address,size,name,name_source,subsystem,status
 0x71002f93a8,184,fn_71002f93a8,unknown,game?,O
 0x71002f9460,564,fn_71002f9460,unknown,game?,O
 0x71002f9694,400,fn_71002f9694,unknown,game?,O
-0x71002f9824,620,fn_71002f9824,unknown,game?,U
+0x71002f9824,620,fn_71002f9824,unknown,game?,O
 0x71002f9a90,12,fn_71002f9a90,unknown,game?,O
 0x71002f9a9c,4,fn_71002f9a9c,unknown,game?,O
 0x71002f9aa0,276,fn_71002f9aa0,unknown,game?,O

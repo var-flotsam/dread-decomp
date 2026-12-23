@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710114ccd0,132,drafts/game/CPositionalSoundComponent/fn_710114ccd0.cpp,control flow,0.0,32,test40,compiler fuses redundant null check and compares; branch count 10 vs 11
+0x710114ccd0,132,drafts/game/CPositionalSoundComponent/CPositionalSoundComponent_ListenerForget_l14ccd0.cpp,registers or order,51.5,16,cloud2,x8/x9 swapped only (the component pointer and the handle found); it is the this-adjusting thunk (-0x40) of fn_

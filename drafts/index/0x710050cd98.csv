@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710050cd98,200,drafts/game/CEmmyGrabSamusAttack/fn_710050cd98.cpp,calls,90.2,4,lean-r2kh,final call to fn_710050ed80 is a tail call in the original; ours is not because &id escapes into fn_71005077f8
+0x710050cd98,200,drafts/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_Restart_l50cd98.cpp,match,100.0,0,cloud2,matches; held: src/ defines 3 other functions of this file already: fn_710050a500 (0x710050a500); CEmmyGrabSamusAttack_GetAnimIdOfGrabKind (0x710050a8f8); CEmmyGrabSamusAttack_BuildAnimationIdForKind (0x71005077f8)

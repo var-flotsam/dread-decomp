@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710031526c,1004,drafts/game/CAbilityGhostAura/CAbilityGhostAura_WalkSide_l31526c.cpp,operations,21.4,197,anyu1222j,original keeps 1.0f in d11 (hoisted before the near-zero test; both normalisations); ours does not: one instru

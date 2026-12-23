@@ -10,7 +10,7 @@ struct UnkCentralUnitDoor_b46a2;
 struct UnkAIComponent;
 
 extern void* g_unk_7101a33fa0[];  // A vtable.
-void fn_7100405d58(UnkAIComponent*, s32, u32);
+bool fn_7100405d58(UnkAIComponent* component, s32 link, u32 rinka_kind);  // whether a Rinka was shot
 void* fn_71004067a4(void*);
 extern void* g_unk_7101a337d8[];
 UnkCentralUnitDoor_b46a2* fn_71004056fc(void* object);

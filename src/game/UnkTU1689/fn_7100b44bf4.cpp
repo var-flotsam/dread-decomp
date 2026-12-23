@@ -74,8 +74,8 @@ static_assert(__builtin_offsetof(UnkMapMenu_lb44bf4, sound_0x11c0) == 0x11c0, "l
 struct UnkMapTimersController_b43a3;
 
 // Moves on to the next step (fn_7100b3feb8).
-static inline void Step(UnkMapMenu_lb44bf4* self, s32 a, u32 b) {
-    fn_7100b3feb8(reinterpret_cast<UnkMapTimersController_b43a3*>(self), a, b);
+static inline void Step(UnkMapMenu_lb44bf4* self, s32 mode, bool come_back) {
+    fn_7100b3feb8(reinterpret_cast<UnkMapTimersController_b43a3*>(self), mode, come_back);
 }
 
 static inline s32 KindOf(const UnkMapEntry_lb44bf4* entry) {

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71005f44f0,268,drafts/game/CKraidFierceSwipeAttack/CKraidFierceSwipeAttack_CanStart_l5f44f0.cpp,control flow,45.6,31,anyu1222d,attack-list search loop exit shape: 12 vs 11 branches; ours 48 B longer; counter/flag registers swapped
