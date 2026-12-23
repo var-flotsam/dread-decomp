@@ -616,7 +616,7 @@ address,size,name,name_source,subsystem,status
 0x7100014e5c,44,fn_7100014e5c,unknown,engine/base?,O
 0x7100014e88,104,fn_7100014e88,unknown,engine/base?,O
 0x7100014ef0,100,fn_7100014ef0,unknown,engine/base?,O
-0x7100014f54,320,fn_7100014f54,unknown,engine/base?,U
+0x7100014f54,320,fn_7100014f54,unknown,engine/base?,O
 0x7100015094,144,fn_7100015094,unknown,engine/base?,O
 0x7100015124,300,fn_7100015124,unknown,engine/base?,O
 0x7100015250,104,fn_7100015250,unknown,engine/base?,O
@@ -628,8 +628,8 @@ address,size,name,name_source,subsystem,status
 0x7100015508,104,fn_7100015508,unknown,engine/base?,O
 0x7100015570,92,GetNextKeyedTableKeyAndEntry,inferred,engine/base?,O
 0x71000155cc,180,fn_71000155cc,unknown,engine/base?,O
-0x7100015680,372,fn_7100015680,unknown,engine/base?,U
-0x71000157f4,496,fn_71000157f4,unknown,engine/base?,U
+0x7100015680,372,fn_7100015680,unknown,engine/base?,O
+0x71000157f4,496,fn_71000157f4,unknown,engine/base?,O
 0x71000159e4,392,fn_71000159e4,unknown,engine/base?,O
 0x7100015b6c,260,fn_7100015b6c,unknown,engine/base?,m
 0x7100015c70,840,fn_7100015c70,unknown,engine/base?,O
@@ -818,7 +818,7 @@ address,size,name,name_source,subsystem,status
 0x710001ee0c,280,fn_710001ee0c,unknown,unknown,O
 0x710001ef24,336,AssignAssetIdFromString,inferred,unknown,O
 0x710001f074,340,fn_710001f074,unknown,unknown,O
-0x710001f1c8,312,fn_710001f1c8,unknown,unknown,U
+0x710001f1c8,312,fn_710001f1c8,unknown,unknown,O
 0x710001f300,4,fn_710001f300,unknown,unknown,O
 0x710001f304,4,operator.delete,symbol,unknown,O
 0x710001f308,4,fn_710001f308,unknown,unknown,O
@@ -2507,7 +2507,7 @@ address,size,name,name_source,subsystem,status
 0x7100094fc0,1732,fn_7100094fc0,unknown,engine/reflection?,U
 0x7100095684,240,fn_7100095684,unknown,engine/reflection?,O
 0x7100095774,340,fn_7100095774,unknown,engine/reflection?,m
-0x71000958c8,516,fn_71000958c8,unknown,engine/reflection?,U
+0x71000958c8,516,fn_71000958c8,unknown,engine/reflection?,O
 0x7100095acc,272,fn_7100095acc,unknown,engine/reflection?,O
 0x7100095bdc,200,fn_7100095bdc,unknown,engine/reflection?,O
 0x7100095ca4,36,fn_7100095ca4,unknown,engine/reflection?,O
@@ -5593,7 +5593,7 @@ address,size,name,name_source,subsystem,status
 0x71000ed680,160,fn_71000ed680,unknown,engine/reflection?,O
 0x71000ed720,48,fn_71000ed720,unknown,unknown,O
 0x71000ed750,8,fn_71000ed750,unknown,unknown,O
-0x71000ed758,740,fn_71000ed758,unknown,engine/reflection?,U
+0x71000ed758,740,fn_71000ed758,unknown,engine/reflection?,O
 0x71000eda3c,216,fn_71000eda3c,unknown,unknown,O
 0x71000edb14,48,fn_71000edb14,unknown,unknown,O
 0x71000edb44,8,fn_71000edb44,unknown,unknown,O

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101059794,332,drafts/game/SLogicPathNode/fn_7101059794.cpp,operations,62.7,30,lean-measure,loop test order/rotation: original checks count before walked<target on both paths
+0x7101059794,332,drafts/game/SLogicPathNode/SLogicPathNode_Locate_l059794.cpp,registers or order,96.4,3,cloud3,only fmov s10 (walked = 0) placed two moves later in the loop preheader

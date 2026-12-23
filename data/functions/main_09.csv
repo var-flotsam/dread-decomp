@@ -2504,7 +2504,7 @@ address,size,name,name_source,subsystem,status
 0x710098349c,1236,fn_710098349c,unknown,game/player?,U
 0x7100983970,488,fn_7100983970,unknown,engine/reflection?,O
 0x7100983b58,680,fn_7100983b58,unknown,game/player?,U
-0x7100983e00,1252,fn_7100983e00,unknown,game/player?,U
+0x7100983e00,1252,fn_7100983e00,unknown,game/player?,O
 0x71009842e4,640,fn_71009842e4,unknown,game/player?,U
 0x7100984564,504,fn_7100984564,unknown,unknown,O
 0x710098475c,460,fn_710098475c,unknown,unknown,O
@@ -2599,7 +2599,7 @@ address,size,name,name_source,subsystem,status
 0x710098923c,60,fn_710098923c,unknown,game/player?,O
 0x7100989278,1244,fn_7100989278,unknown,game/player?,O
 0x7100989754,536,fn_7100989754,unknown,game/player?,O
-0x710098996c,568,fn_710098996c,unknown,game/player?,U
+0x710098996c,568,fn_710098996c,unknown,game/player?,O
 0x7100989ba4,220,fn_7100989ba4,unknown,game/player?,O
 0x7100989c80,624,fn_7100989c80,unknown,game/player?,U
 0x7100989ef0,1904,fn_7100989ef0,unknown,game/player?,U
@@ -2929,7 +2929,7 @@ address,size,name,name_source,subsystem,status
 0x710099df18,2044,fn_710099df18,unknown,game/player?,U
 0x710099e714,876,fn_710099e714,unknown,game/player?,U
 0x710099ea80,928,fn_710099ea80,unknown,game/player?,m
-0x710099ee20,696,fn_710099ee20,unknown,game/player?,U
+0x710099ee20,696,fn_710099ee20,unknown,game/player?,O
 0x710099f0d8,28,CSamusGroundMovementState::CParams::refl_GetDynamicClass,reflection,game/player,O
 0x710099f0f4,4,operator.delete,symbol,game/player?,O
 0x710099f0f8,8,fn_710099f0f8,unknown,game/player?,O
@@ -3031,7 +3031,7 @@ address,size,name,name_source,subsystem,status
 0x71009a3fd8,4,fn_71009a3fd8,unknown,game/player?,O
 0x71009a3fdc,36,fn_71009a3fdc,unknown,game/player?,O
 0x71009a4000,12,fn_71009a4000,unknown,game/player?,O
-0x71009a400c,1156,fn_71009a400c,unknown,game/player?,U
+0x71009a400c,1156,fn_71009a400c,unknown,game/player?,O
 0x71009a4490,4,fn_71009a4490,unknown,game/player?,O
 0x71009a4494,12,CSamusInteractMovementState::CParams::refl_Equals,reflection,game/player,O
 0x71009a44a0,8,CSamusInteractMovementState::CParams::refl_Hash,reflection,game/player,O
@@ -3267,7 +3267,7 @@ address,size,name,name_source,subsystem,status
 0x71009b3f40,1360,fn_71009b3f40,unknown,game/player?,U
 0x71009b4490,280,fn_71009b4490,unknown,game/player?,O
 0x71009b45a8,224,fn_71009b45a8,unknown,game/player?,O
-0x71009b4688,800,fn_71009b4688,unknown,game/player?,U
+0x71009b4688,800,fn_71009b4688,unknown,game/player?,O
 0x71009b49a8,52,fn_71009b49a8,unknown,game/player?,O
 0x71009b49dc,372,fn_71009b49dc,unknown,game/player?,O
 0x71009b4b50,656,fn_71009b4b50,unknown,game/player?,U
@@ -4241,7 +4241,7 @@ address,size,name,name_source,subsystem,status
 0x71009e0628,48,fn_71009e0628,unknown,game/player?,O
 0x71009e0658,180,fn_71009e0658,unknown,game/player?,O
 0x71009e070c,72,fn_71009e070c,unknown,game/player?,O
-0x71009e0754,1524,fn_71009e0754,unknown,game/player?,U
+0x71009e0754,1524,fn_71009e0754,unknown,game/player?,O
 0x71009e0d48,104,fn_71009e0d48,unknown,game/player?,O
 0x71009e0db0,232,fn_71009e0db0,unknown,game/player?,O
 0x71009e0e98,48,fn_71009e0e98,unknown,game/player?,O
@@ -4290,7 +4290,7 @@ address,size,name,name_source,subsystem,status
 0x71009e7628,204,fn_71009e7628,unknown,game/player?,O
 0x71009e76f4,300,fn_71009e76f4,unknown,game/player?,O
 0x71009e7820,80,fn_71009e7820,unknown,game/player?,O
-0x71009e7870,492,fn_71009e7870,unknown,game/player?,U
+0x71009e7870,492,fn_71009e7870,unknown,game/player?,O
 0x71009e7a5c,284,fn_71009e7a5c,unknown,game/player?,O
 0x71009e7b78,220,fn_71009e7b78,unknown,game/player?,O
 0x71009e7c54,128,fn_71009e7c54,unknown,game/player?,O
@@ -4381,7 +4381,7 @@ address,size,name,name_source,subsystem,status
 0x71009eff9c,344,fn_71009eff9c,unknown,game/player?,O
 0x71009f00f4,1764,fn_71009f00f4,unknown,game/player?,U
 0x71009f07d8,16,fn_71009f07d8,unknown,game/player?,O
-0x71009f07e8,768,fn_71009f07e8,unknown,game/player?,U
+0x71009f07e8,768,fn_71009f07e8,unknown,game/player?,O
 0x71009f0ae8,28,CSamusMovement::refl_GetDynamicClass,reflection,game/player,O
 0x71009f0b04,132,fn_71009f0b04,unknown,game/player?,O
 0x71009f0b88,4,fn_71009f0b88,unknown,game/player?,O

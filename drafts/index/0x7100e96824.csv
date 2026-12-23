@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e96824,1084,drafts/game/UnkTU2566/UnkTU2566_ToggleKey_le96824.cpp,operations,11.4,240,anyu1222f,96.9% opcodes in order; view save: zero of +0xc/+0x10 and 1280/720 store pairing differ (1 extra insn); 0x19-b

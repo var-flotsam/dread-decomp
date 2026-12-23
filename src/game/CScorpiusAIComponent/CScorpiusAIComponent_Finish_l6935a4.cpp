@@ -102,9 +102,9 @@ void fn_71006935a4(CScorpiusAIComponent* self, bool start, bool alternate) {
     }
     if (void* audio = Owner(self)->audio) {
         maskA = 1;
-        fn_710071a398(audio, &maskA, 0.0f, 0.0f);
+        fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(audio), &maskA, 0.0f, 0.0f);
         maskB = 0x40;
-        fn_710071a398(audio, &maskB, 1.0f, 0.0f);
+        fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(audio), &maskB, 1.0f, 0.0f);
     }
     if (self->field_0x14d80) {
         fn_7100fdcf2c(MusicManager(), 0, true, 0.2f);

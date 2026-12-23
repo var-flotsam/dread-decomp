@@ -167,7 +167,8 @@ void fn_7100ea6234(UnkMmIds_b0199* self, const CStrId* id) {
 // ---- fn_7100e9b4b0 ----
 // Clears the world kind ids (+0xd642f0) and the minimap state, then runs the object reference target.
 void fn_7100b44f08(void* target);
-void fn_7100e96824(UnkMinimapOwner* self, u32 a, void* b);
+struct UnkMinimapSelf_le96824;
+void fn_7100e96824(UnkMinimapSelf_le96824* self, bool add, CStrId* key);
 void fn_7100e9405c(UnkMinimapOwner* self, const void* v);
 extern u8 g_unk_71729cdb08[] HIDDEN;
 extern u8 g_unk_710164be60[] HIDDEN;
@@ -193,7 +194,7 @@ void fn_7100e9b4b0(void* self_) {
     for (u64 i = 0; i < self->ids.count; ++i)
         self->ids.data[i].Reset();
     self->ids.count = 0;
-    fn_7100e96824((UnkMinimapOwner*)self, 0, g_unk_71729cdb08);
+    fn_7100e96824((UnkMinimapSelf_le96824*)self, false, (CStrId*)g_unk_71729cdb08);
     fn_7100e9405c((UnkMinimapOwner*)self, g_unk_710164be60);
     if (self->ref && self->ref->target)
         fn_7100b44f08(self->ref->target);

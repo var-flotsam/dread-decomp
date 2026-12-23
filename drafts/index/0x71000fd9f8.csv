@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71000fd9f8,292,drafts/game/UnkTU99/UnkTU99_Update_l0fd9f8.cpp,calls,32.9,42,lean-g,ours proves ref non-null from the +0x11b load and drops the null checks of the 2nd/3rd validity tests (and the
+0x71000fd9f8,292,drafts/game/UnkTU99/UnkTU99_Update_l0fd9f8.cpp,conditions,98.6,1,cloud3,one equivalent instruction: csel x0;xzr;x8;eq for csel x0;x8;xzr;ne (polarity of the second validity test's se

@@ -15,7 +15,7 @@ u8 CChozoRobotSoldierUppercutAttack_CanStart(UnkDashSlashAttack_b49* self, void*
         return false;
     if (UnkRobotSoldierAI_b49* ai = self->actor->ai) {
         if (fn_710009d50c(ai->vf_0x0(), fn_710046ea2c())) {
-            if (fn_7100472fa4(ai) || fn_71004718fc(ai) || fn_71004744a4(ai) || fn_710110a0a4(ai))
+            if (fn_7100472fa4(ai) || fn_71004718fc(ai) || fn_71004744a4(ai) || fn_710110a0a4(reinterpret_cast<UnkSlotSelf_l10a0a4*>(ai)))
                 return false;
         }
     }

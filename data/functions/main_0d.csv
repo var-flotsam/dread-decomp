@@ -2521,7 +2521,7 @@ address,size,name,name_source,subsystem,status
 0x7100d4372c,144,fn_7100d4372c,unknown,unknown,O
 0x7100d437bc,16,fn_7100d437bc,unknown,unknown,O
 0x7100d437cc,16,fn_7100d437cc,unknown,unknown,O
-0x7100d437dc,280,fn_7100d437dc,unknown,unknown,U
+0x7100d437dc,280,fn_7100d437dc,unknown,unknown,O
 0x7100d438f4,20,fn_7100d438f4,unknown,unknown,O
 0x7100d43908,40,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::Find,reflection,engine/reflection,O
 0x7100d43930,196,fn_7100d43930,unknown,game/components?,O
@@ -5523,7 +5523,7 @@ address,size,name,name_source,subsystem,status
 0x7100de7c70,280,fn_7100de7c70,unknown,unknown,O
 0x7100de7d88,3148,fn_7100de7d88,unknown,unknown,O
 0x7100de89d4,240,fn_7100de89d4,unknown,unknown,O
-0x7100de8ac4,508,fn_7100de8ac4,unknown,unknown,U
+0x7100de8ac4,508,fn_7100de8ac4,unknown,unknown,O
 0x7100de8cc0,100,fn_7100de8cc0,unknown,unknown,O
 0x7100de8d24,208,fn_7100de8d24,unknown,unknown,O
 0x7100de8df4,36,fn_7100de8df4,unknown,unknown,O
@@ -5565,9 +5565,9 @@ address,size,name,name_source,subsystem,status
 0x7100deba8c,316,fn_7100deba8c,unknown,unknown,m
 0x7100debbc8,96,fn_7100debbc8,unknown,unknown,O
 0x7100debc28,788,fn_7100debc28,unknown,unknown,O
-0x7100debf3c,332,fn_7100debf3c,unknown,unknown,U
+0x7100debf3c,332,fn_7100debf3c,unknown,unknown,O
 0x7100dec088,336,fn_7100dec088,unknown,unknown,m
-0x7100dec1d8,436,fn_7100dec1d8,unknown,unknown,U
+0x7100dec1d8,436,fn_7100dec1d8,unknown,unknown,O
 0x7100dec38c,784,fn_7100dec38c,unknown,unknown,U
 0x7100dec69c,160,fn_7100dec69c,unknown,unknown,O
 0x7100dec73c,76,fn_7100dec73c,unknown,unknown,O

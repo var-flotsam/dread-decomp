@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100438a44,208,drafts/game/CChozoCommanderPowerPulseAttack/CChozoCommanderPowerPulseAttack_CanStart_l438a44.cpp,operations,50.9,25,anyu1222g,original keeps cset w20 and ORs it after the call; every return goes through and w0;w8;#1; barrier form (attem
+0x7100438a44,208,drafts/game/CChozoCommanderPowerPulseAttack/CChozoCommanderPowerPulseAttack_CanStart_l438a44.cpp,control flow,86.5,6,cloud3,only the end: the original ORs the kept 'ahead' into fn_71010cab0c's result (orr w8;w0;w20) and returns 1 on t

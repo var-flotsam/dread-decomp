@@ -128,7 +128,7 @@ static inline void SendToTargets(f32 value) {
         if (*it && (*it)->object && (*it)->object->field_0x18) {
             if (void* target = fn_7100d78954((*it)->object->field_0x18)) {
                 alignas(8) u32 mask = 1u << fn_710010aad0(10);
-                fn_710071a398(target, &mask, value, 0.0f);
+                fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(target), &mask, value, 0.0f);
             }
         }
     }

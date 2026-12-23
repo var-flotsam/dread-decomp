@@ -100,7 +100,7 @@ void fn_7101196ccc(void* self) {
         if (UnkAudio_l199ac4* audio = actor->audio) {
             for (u32 i = 0; i < 11; ++i) {
                 alignas(8) u32 bits = 1u << i;
-                fn_710071a398(audio, &bits, setting.volumes.values[i], setting.time);
+                fn_710071a398(reinterpret_cast<UnkAudioVolumes_l71a398*>(audio), &bits, setting.volumes.values[i], setting.time);
             }
         } else if (UnkPositionalSound_l14bfac* positional = actor->positional) {
             fn_710114bfac(positional, setting.volumes.values[0], setting.time);

@@ -145,7 +145,7 @@ void fn_7100232c90(UnkEntityUpd_b0220* self, f32 dt, bool flag);
 bool fn_71007298d0(void* object);
 struct UnkActor;
 
-void fn_7100d7b068(UnkEntityUpd_b0220* self, f32 dt, bool flag) {
+void fn_7100d7b068(f32 dt, UnkEntityUpd_b0220* self, bool flag) {
     if (self->field_0x3ac > 0.0f) {
         self->field_0x3ac -= dt;
         if (self->field_0x3ac <= 0.0f) {
