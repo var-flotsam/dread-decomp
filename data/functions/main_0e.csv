@@ -3898,7 +3898,7 @@ address,size,name,name_source,subsystem,status
 0x7100eed068,828,fn_7100eed068,unknown,game/components?,U
 0x7100eed3a4,268,fn_7100eed3a4,unknown,game?,O
 0x7100eed4b0,160,fn_7100eed4b0,unknown,script/bindings?,O
-0x7100eed550,608,fn_7100eed550,unknown,unknown,U
+0x7100eed550,608,fn_7100eed550,unknown,unknown,m
 0x7100eed7b0,172,fn_7100eed7b0,unknown,game/components?,O
 0x7100eed85c,168,fn_7100eed85c,unknown,unknown,M
 0x7100eed904,232,fn_7100eed904,unknown,unknown,O

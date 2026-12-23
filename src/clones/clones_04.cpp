@@ -1973,7 +1973,7 @@ template <> struct base::reflection::UnkTypedPtrTraits<UnkClone_fn_7100c8ab8c> {
 };
 template base::reflection::UnkReflTypedPtr base::reflection::refl_PointeeTyped<UnkClone_fn_7100c8ab8c>(void* const*);
 struct UnkClone_fn_7100c8e6c0;
-void fn_7100c8d9c0(void*, const void*);
+void* fn_7100c8d9c0(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100c8e6c0> {
     static void assign(void* dst, const void* src) { fn_7100c8d9c0(dst, src); }
 };
