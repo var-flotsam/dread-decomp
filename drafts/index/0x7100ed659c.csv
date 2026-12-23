@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ed659c,884,drafts/game/CShotManager/CTunableShotManager/CTunableShotManager_PlaySound_led659c.cpp,operations,83.7,36,lean-n,near-match: handle ref/serial in x21/x22 swapped and add/subs order in the fade loop; KIND says operations onl
+0x7100ed659c,884,drafts/game/CShotManager/CTunableShotManager/CTunableShotManager_PlaySound_led659c.cpp,match,100.0,0,anyu1222o,bytes match; its own static's guard is not an allowed reference (the guard is named without its static)
