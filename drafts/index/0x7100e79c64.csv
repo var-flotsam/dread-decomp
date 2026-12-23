@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e79c64,440,drafts/base/reflection/reflection_IsRevealed_le79c64.cpp,registers or order,80.0,22,lanec1-held,proved by equiv_test.py --prove-only (symbolic); held: the recorded verdict's cross-check needs Ghidra for its instruction words

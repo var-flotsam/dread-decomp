@@ -1,32 +1,19 @@
 // The CActionInstance unit (tools/tu_map.py unit 2206, by its reflected class): a lookup of the
 // entries filed under a key, first in an override set and then in the defaults (fn_7100c97868).
 // Which objects these are is inferred from the code only; names and layouts are placeholders.
+#include "game/UnkTimelineRun.h"
 #include "types.h"
-
-// An entry filed under a key (+0x8).
-struct UnkActionEntry {
-    u8 pad_0x0[0x8];
-    u64 key;
-};
 
 // A vector of entries (pointer and count).
 struct UnkActionEntries {
-    UnkActionEntry** data;
+    UnkTimelineEntry_ovb0044** data;
     u32 count;
+
+    // The run of consecutive entries filed under `key`; empty when there is none.
+    UnkTimelineRun_ovb0044 Find(u64 key) {
+        return fn_710006b990(reinterpret_cast<UnkTimelineEntries_ovb0044*>(this), key);
+    }
 };
-
-// The run of consecutive entries with a key (its first entry and length); empty when there is none.
-// It is returned in memory, so its copy is not trivial.
-struct UnkActionRange {
-    UnkActionEntry** first;
-    s64 count;
-
-    UnkActionRange() : first(nullptr), count(0) {}
-    UnkActionRange(const UnkActionRange& other) : first(other.first), count(other.count) {}
-};
-
-// The entries filed under `key` in `entries` (fn_710006b990).
-UnkActionRange fn_710006b990(UnkActionEntries* entries, u64 key);
 
 struct UnkActionDefaults {
     u8 pad_0x0[0x170];
@@ -44,9 +31,9 @@ struct UnkActionSet {
 };
 
 // The default entries under `key`, or none when the overrides (if any) have entries under it.
-UnkActionRange fn_7100c97868(UnkActionSet* self, u64 key) {
-    UnkActionRange range = self->overrides ? fn_710006b990(&self->overrides->entries, key) : UnkActionRange();
+UnkTimelineRun_ovb0044 fn_7100c97868(UnkActionSet* self, u64 key) {
+    UnkTimelineRun_ovb0044 range = self->overrides ? self->overrides->entries.Find(key) : UnkTimelineRun_ovb0044();
     if (range.count)
-        return UnkActionRange();
-    return fn_710006b990(&self->defaults->entries, key);
+        return UnkTimelineRun_ovb0044();
+    return self->defaults->entries.Find(key);
 }

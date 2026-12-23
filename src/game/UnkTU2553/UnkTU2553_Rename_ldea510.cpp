@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CActorDef.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
@@ -18,7 +19,6 @@ struct UnkActorDefFlags345;
 struct UnkActor341;
 struct UnkEntity_ldec088;
 
-bool fn_7100255268(const UnkActorDefFlags345* self);
 void fn_7100232654(UnkActor341* actor, void* payload);
 void fn_7100dea304(UnkGameManager* self, void* entity);
 void fn_7100de9c74(UnkGameManager* self, const char* name, base::global::CRntString* out);

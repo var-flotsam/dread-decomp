@@ -1,11 +1,11 @@
 // Unit 259: sets a screen effect parameter by its id: five switches, or the start of the timed
 // effect with a given description or the default one. Names and layouts are placeholders.
+#include "game/UnkTU259.h"
 #include "game/UnkTU259Effects.h"
 #include "types.h"
 
 #define HIDDEN __attribute__((visibility("hidden")))
 
-extern HIDDEN bool g_unk_7101a1e838;
 extern HIDDEN bool g_unk_7101a1e83c;
 extern HIDDEN bool g_unk_7101a1e840;
 extern HIDDEN bool g_unk_7101a1e844;

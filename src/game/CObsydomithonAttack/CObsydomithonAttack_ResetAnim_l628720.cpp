@@ -10,24 +10,11 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTimelineRun.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::math::Matrix44;
-
-struct UnkActionEntries;
-struct UnkActionEntry;
-
-struct UnkActionRange {
-    UnkActionEntry** first;
-    s64 count;
-
-    UnkActionRange() : first(nullptr), count(0) {}
-    UnkActionRange(const UnkActionRange& other) : first(other.first), count(other.count) {}
-};
-
-// The entries filed under `key` in `entries` (fn_710006b990).
-UnkActionRange fn_710006b990(UnkActionEntries* entries, u64 key);
 
 struct UnkIdList_l628720 {
     CStrId* ids;
@@ -74,8 +61,8 @@ struct UnkColliderTrack_l628720 {
     u8 pad_0x2c[0x144];
     u8 entries[1];  // 0x170
 
-    UnkActionRange EntriesOfClass(const base::reflection::CClass* cls) {
-        return fn_710006b990(reinterpret_cast<UnkActionEntries*>(entries), reinterpret_cast<u64>(cls));
+    UnkTimelineRun_ovb0044 EntriesOfClass(const base::reflection::CClass* cls) {
+        return fn_710006b990(reinterpret_cast<UnkTimelineEntries_ovb0044*>(entries), reinterpret_cast<u64>(cls));
     }
 };
 
@@ -176,7 +163,7 @@ void fn_7100628720(UnkAttack_l628720* self) {
         fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                       reinterpret_cast<void*>(g_unk_71726f8e08.data->Key())));
     if (collider) {
-        UnkActionRange range = collider->EntriesOfClass(fn_7100d212c8());
+        UnkTimelineRun_ovb0044 range =collider->EntriesOfClass(fn_7100d212c8());
         if (range.count) {
             UnkColliderEntry_l628720** first = reinterpret_cast<UnkColliderEntry_l628720**>(range.first);
             const void* name = g_unk_71726f8e30.data;

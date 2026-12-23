@@ -2397,7 +2397,7 @@ address,size,name,name_source,subsystem,status
 0x710106a57c,668,fn_710106a57c,unknown,unknown,O
 0x710106a818,120,fn_710106a818,unknown,unknown,m
 0x710106a890,316,CCutscene_ApplyTimeToActorsAndTrack,inferred,unknown,O
-0x710106a9cc,2232,fn_710106a9cc,unknown,unknown,U
+0x710106a9cc,2232,fn_710106a9cc,unknown,unknown,m
 0x710106b284,56,fn_710106b284,unknown,game/components?,O
 0x710106b2bc,468,fn_710106b2bc,unknown,game?,m
 0x710106b490,1828,fn_710106b490,unknown,game/components?,U
@@ -4909,7 +4909,7 @@ address,size,name,name_source,subsystem,status
 0x71010fe6d4,84,fn_71010fe6d4,unknown,unknown,O
 0x71010fe728,24,fn_71010fe728,unknown,game/ai?,O
 0x71010fe740,1764,fn_71010fe740,unknown,game/ai?,U
-0x71010fee24,796,fn_71010fee24,unknown,unknown,U
+0x71010fee24,796,fn_71010fee24,unknown,unknown,O
 0x71010ff140,376,fn_71010ff140,unknown,unknown,O
 0x71010ff2b8,272,fn_71010ff2b8,unknown,game/ai?,O
 0x71010ff3c8,324,fn_71010ff3c8,unknown,game/ai?,O

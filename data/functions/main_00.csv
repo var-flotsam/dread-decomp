@@ -690,7 +690,7 @@ address,size,name,name_source,subsystem,status
 0x710001ae44,236,fn_710001ae44,unknown,unknown,O
 0x710001af30,508,fn_710001af30,unknown,unknown,O
 0x710001b12c,1860,fn_710001b12c,unknown,unknown,U
-0x710001b870,384,fn_710001b870,unknown,engine/base?,U
+0x710001b870,384,fn_710001b870,unknown,engine/base?,O
 0x710001b9f0,260,base::reflection::attr::XmlAttribute,inferred,unknown,O
 0x710001baf4,364,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<base::core::AssetName>>::TElementIterator>,reflection,engine/reflection,O
 0x710001bc60,96,fn_710001bc60,unknown,engine/reflection?,O
@@ -999,7 +999,7 @@ address,size,name,name_source,subsystem,status
 0x710002589c,492,fn_710002589c,unknown,engine/base?,m
 0x7100025a88,16,fn_7100025a88,unknown,engine/base?,O
 0x7100025a98,312,ResetXformToIdentity,inferred,engine/base?,O
-0x7100025bd0,288,fn_7100025bd0,unknown,engine/base?,U
+0x7100025bd0,288,fn_7100025bd0,unknown,engine/base?,O
 0x7100025cf0,32,fn_7100025cf0,unknown,engine/base?,O
 0x7100025d10,232,fn_7100025d10,unknown,engine/base?,O
 0x7100025df8,852,fn_7100025df8,unknown,engine/base?,O
@@ -1407,7 +1407,7 @@ address,size,name,name_source,subsystem,status
 0x71000676d8,4,base::global::timeline::CEvent::refl_AddFields,reflection,engine/base,O
 0x71000676dc,364,base::global::timeline::CEvent::refl_InitClass,reflection,engine/base,O
 0x7100067848,196,CEvent_ReadNewFromFile,inferred,engine/base?,O
-0x710006790c,1432,fn_710006790c,unknown,engine/base?,U
+0x710006790c,1432,fn_710006790c,unknown,engine/base?,m
 0x7100067ea4,24,fn_7100067ea4,unknown,engine/base?,O
 0x7100067ebc,24,fn_7100067ebc,unknown,engine/base?,O
 0x7100067ed4,4,fn_7100067ed4,unknown,engine/base?,O
@@ -1515,7 +1515,7 @@ address,size,name,name_source,subsystem,status
 0x710006ae4c,4,base::global::timeline::CTrack::refl_AddFields,reflection,engine/base,O
 0x710006ae50,360,base::global::timeline::CTrack::refl_InitClass,reflection,engine/base,O
 0x710006afb8,28,fn_710006afb8,unknown,engine/base?,O
-0x710006afd4,1544,fn_710006afd4,unknown,engine/base?,U
+0x710006afd4,1544,fn_710006afd4,unknown,engine/base?,m
 0x710006b5dc,4,fn_710006b5dc,unknown,engine/base?,O
 0x710006b5e0,4,operator.delete,symbol,engine/base?,O
 0x710006b5e4,28,base::global::timeline::CTrack::refl_GetDynamicClass,reflection,engine/base,O
@@ -2329,7 +2329,7 @@ address,size,name,name_source,subsystem,status
 0x710008acc0,140,fn_710008acc0,unknown,engine/base?,O
 0x710008ad4c,384,fn_710008ad4c,unknown,engine/base?,O
 0x710008aecc,336,fn_710008aecc,unknown,engine/base?,O
-0x710008b01c,556,fn_710008b01c,unknown,engine/base?,U
+0x710008b01c,556,fn_710008b01c,unknown,engine/base?,O
 0x710008b248,204,fn_710008b248,unknown,engine/base?,O
 0x710008b314,4,fn_710008b314,unknown,engine/base?,O
 0x710008b318,28,base::file::CPackManagerDevice::refl_GetDynamicClass,reflection,engine/base,O
@@ -2381,7 +2381,7 @@ address,size,name,name_source,subsystem,status
 0x710008d8e8,180,fn_710008d8e8,unknown,engine/base?,O
 0x710008d99c,960,fn_710008d99c,unknown,engine/base?,O
 0x710008dd5c,244,fn_710008dd5c,unknown,engine/base?,O
-0x710008de50,1316,fn_710008de50,unknown,engine/base?,U
+0x710008de50,1316,fn_710008de50,unknown,engine/base?,O
 0x710008e374,552,fn_710008e374,unknown,engine/base?,O
 0x710008e59c,4,base::file::CThreadSafeDevice::refl_AddAttributes,reflection,engine/base,O
 0x710008e5a0,448,base::file::CThreadSafeDevice::refl_GetClass,reflection,engine/base,O
@@ -5548,7 +5548,7 @@ address,size,name,name_source,subsystem,status
 0x71000eaf20,984,fn_71000eaf20,unknown,engine/reflection?,U
 0x71000eb2f8,8,fn_71000eb2f8,unknown,unknown,O
 0x71000eb300,288,fn_71000eb300,unknown,unknown,O
-0x71000eb420,512,fn_71000eb420,unknown,unknown,U
+0x71000eb420,512,fn_71000eb420,unknown,unknown,O
 0x71000eb620,8,fn_71000eb620,unknown,unknown,O
 0x71000eb628,412,fn_71000eb628,unknown,engine/reflection?,O
 0x71000eb7c4,424,fn_71000eb7c4,unknown,unknown,O

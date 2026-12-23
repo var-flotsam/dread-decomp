@@ -4,6 +4,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkTU2178.h"
 #include "game/UnkTU2510.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "game_s2/WeakHandle.h"
@@ -12,8 +13,6 @@
 // As fn_7100d5abfc (src/game/UnkTU2510/fn_7100d5abfc.cpp) declares this function; cast to this file's views.
 struct UnkSet;
 struct UnkTrackedEntry;
-
-void fn_7100c787ec(void* self, UnkWeakTarget* target);
 
 struct UnkItem_ld5a9e4 : UnkWeakTarget {
     virtual void vf_0x30();
