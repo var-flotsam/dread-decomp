@@ -66,7 +66,7 @@ void fn_7100e670f0();
 extern char g_unk_71727c7a70[];
 extern char g_unk_71727c7a71[];
 UnkEnumType* fn_7100e675f8();
-extern UnkEnumType g_unk_71727c7a78;
+extern UnkEnumType g_type_CMinimapDef_TMapIconDefs;
 void fn_7100e676d4(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c7be8[];
 extern char g_unk_71727c7be9[];
@@ -85,7 +85,7 @@ void fn_7100e68068();
 extern char g_unk_71727c7e68[];
 extern char g_unk_71727c7e69[];
 UnkEnumType* fn_7100e68570();
-extern UnkEnumType g_unk_71727c7e70;
+extern UnkEnumType g_type_CMinimapDef_TMapLabelDefs;
 void fn_7100e6864c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c7fe0[];
 // The minimap's icon kinds, 0x71727c8030 to 0x71727c83d0 (game/UnkMinimapIconKinds.h declares the
@@ -174,10 +174,10 @@ void InitMinimapDefStatics() {
     fn_710009ec00(g_unk_71727c7a71, fn_7100e675f8());
     {
         CStrId n("CMinimapDef::TMapIconDefs", true);
-        fn_7100e676d4(&g_unk_71727c7a78, n, nullptr, nullptr);
+        fn_7100e676d4(&g_type_CMinimapDef_TMapIconDefs, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c7a78, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c7be8, &g_unk_71727c7a78);
+    __cxa_atexit(fn_710009891c, &g_type_CMinimapDef_TMapIconDefs, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c7be8, &g_type_CMinimapDef_TMapIconDefs);
     fn_710009ec00(g_unk_71727c7be9, fn_7100e678cc());
     fn_710009ec00(g_unk_71727c7bea, fn_7100e679a8());
     {
@@ -196,10 +196,10 @@ void InitMinimapDefStatics() {
     fn_710009ec00(g_unk_71727c7e69, fn_7100e68570());
     {
         CStrId n("CMinimapDef::TMapLabelDefs", true);
-        fn_7100e6864c(&g_unk_71727c7e70, n, nullptr, nullptr);
+        fn_7100e6864c(&g_type_CMinimapDef_TMapLabelDefs, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c7e70, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c7fe0, &g_unk_71727c7e70);
+    __cxa_atexit(fn_710009891c, &g_type_CMinimapDef_TMapLabelDefs, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c7fe0, &g_type_CMinimapDef_TMapLabelDefs);
     InitId(&g_unk_71727c7fe8, "s010_cave");
     InitId(&g_unk_71727c7ff0, "s020_magma");
     InitId(&g_unk_71727c7ff8, "s030_baselab");

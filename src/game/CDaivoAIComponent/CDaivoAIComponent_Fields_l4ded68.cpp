@@ -13,7 +13,7 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 
 struct UnkEnumType;
-extern UnkEnumType g_unk_717269bb48;
+extern UnkEnumType g_type_CGameLink_CActor;
 
 static inline const base::reflection::CType* TypeOf(UnkReflType& t) {
     return reinterpret_cast<const base::reflection::CType*>(&t);
@@ -24,11 +24,11 @@ static inline const base::reflection::CType* TypeOf(UnkEnumType& t) {
 
 void fn_71004ded68(CClass* cls) {
     namespace attr = base::reflection::attr;
-    CVariable* actor = AddReflectedField(cls, CStrId("wpSwarmActor", true), TypeOf(g_unk_717269bb48), 0x14840, -1, -1);
+    CVariable* actor = AddReflectedField(cls, CStrId("wpSwarmActor", true), TypeOf(g_type_CGameLink_CActor), 0x14840, -1, -1);
     actor->attrs.Add<s32>(attr::eLinkTarget(), TypeOf(base::reflection::TypeObject<SLinkType::ELinkType, UnkReflType>::object), 0);
-    CVariable* begin = AddReflectedField(cls, CStrId("wpSwarmAOIBegin", true), TypeOf(g_unk_717269bb48), 0x147c0, -1, -1);
+    CVariable* begin = AddReflectedField(cls, CStrId("wpSwarmAOIBegin", true), TypeOf(g_type_CGameLink_CActor), 0x147c0, -1, -1);
     begin->attrs.Add<s32>(attr::eLinkTarget(), TypeOf(base::reflection::TypeObject<SLinkType::ELinkType, UnkReflType>::object), 0);
-    CVariable* end = AddReflectedField(cls, CStrId("wpSwarmAOIEnd", true), TypeOf(g_unk_717269bb48), 0x14800, -1, -1);
+    CVariable* end = AddReflectedField(cls, CStrId("wpSwarmAOIEnd", true), TypeOf(g_type_CGameLink_CActor), 0x14800, -1, -1);
     end->attrs.Add<s32>(attr::eLinkTarget(), TypeOf(base::reflection::TypeObject<SLinkType::ELinkType, UnkReflType>::object), 0);
 
     CVariable* path = base::reflection::refl_FindField(cls, base::global::CName("wpPathToFollow"));

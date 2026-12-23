@@ -72,7 +72,7 @@ void fn_71002eb5d8(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726acd70[];
 extern char g_unk_71726acd71[];
 UnkEnumType* fn_71002eb75c();
-extern UnkEnumType g_unk_71726acd78;
+extern UnkEnumType g_type_CPlaythrough_TDictCheckpointDatas;
 void fn_71002eb838(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726acee8[];
 
@@ -115,10 +115,10 @@ void CPlaythrough_InitStatics() {
     fn_710009ec00(g_unk_71726acd71, fn_71002eb75c());
     {
         CStrId n("CPlaythrough::TDictCheckpointDatas", true);
-        fn_71002eb838(&g_unk_71726acd78, n, nullptr, nullptr);
+        fn_71002eb838(&g_type_CPlaythrough_TDictCheckpointDatas, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726acd78, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726acee8, &g_unk_71726acd78);
+    __cxa_atexit(fn_710009891c, &g_type_CPlaythrough_TDictCheckpointDatas, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726acee8, &g_type_CPlaythrough_TDictCheckpointDatas);
     InitBufferStr(&g_unk_71726ad668.field_0xe0, "presaveddata/");
     InitBufferStr(&g_unk_71726ad668.field_0x1a8, "playthroughs/");
 }

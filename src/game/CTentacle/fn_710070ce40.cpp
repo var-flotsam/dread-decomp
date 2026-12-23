@@ -30,7 +30,7 @@ void fn_710070984c(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_717270d660[];
 extern char g_unk_717270d661[];
 UnkEnumType* fn_71007099d0();
-extern UnkEnumType g_unk_717270d668;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CTentacle;
 void fn_7100709aac(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717270d7d8[];
 extern TypeConverter g_unk_717270d7e0;
@@ -60,9 +60,9 @@ void CTentacle_InitStatics() {
     fn_710009ec00(g_unk_717270d661, fn_71007099d0());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CTentacle>>", true);
-        fn_7100709aac(&g_unk_717270d668, n, nullptr, nullptr);
+        fn_7100709aac(&g_type_CRntVector_std_unique_ptr_CTentacle, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_717270d668, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717270d7d8, &g_unk_717270d668);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CTentacle, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717270d7d8, &g_type_CRntVector_std_unique_ptr_CTentacle);
     InitConversion(&g_unk_717270d7e0, fn_7100708c50, fn_7100708b74, fn_710070ba20);
 }

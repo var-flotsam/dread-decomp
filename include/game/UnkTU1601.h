@@ -18,7 +18,7 @@ void fn_7100a956b8(UnkCallbackSetVector_7101a33fa0* v, u32 n);
 void fn_7100a95868(UnkCallbackSetVector_7101a33fa0* v, const UnkCallbackSetElem_7101a33fa0* value);
 void fn_7100a959a0(UnkCallbackSetVector_7101a33fa0* v, u32 size);
 namespace CThermalDeviceComponent { enum class EPipeGroup : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object asm("g_unk_7172752160");
+template <> base::reflection::CType base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object asm("g_type_CThermalDeviceComponent_EPipeGroup");
 extern base::math::CVector4D g_unk_7101a92ec0;
 extern base::math::CVector4D g_unk_7172751c18;
 extern const u64 g_unk_710164b5f0 __attribute__((visibility("hidden")));

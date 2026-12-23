@@ -17,7 +17,7 @@ void fn_7100bce50c(void* dst, const void* src) __attribute__((visibility("hidden
 extern char g_unk_7172772cc8;
 extern char g_unk_7172772d10;
 enum class EShieldAction : s32;
-template <> UnkReflType base::reflection::TypeObject<EShieldAction, UnkReflType>::object asm("g_unk_7172772bb0");
+template <> UnkReflType base::reflection::TypeObject<EShieldAction, UnkReflType>::object asm("g_type_EShieldAction");
 extern UnkTUHeader g_unk_7172772d18 __attribute__((visibility("hidden")));
 extern UnkReflType g_unk_7172772d38 __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_7172772cd0;

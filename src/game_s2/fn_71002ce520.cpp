@@ -33,7 +33,7 @@ UnkEnumType* fn_71002c8308();
 extern UnkEnumType g_unk_71726a79d0;
 void fn_71002c83e4(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726a7b40[];
-extern UnkEnumType g_unk_71726a7b48;
+extern UnkEnumType g_type_SLaunchConfig;
 void fn_71002c85d8();
 void fn_71002c8b4c(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71726a7c80[];
@@ -53,7 +53,7 @@ void fn_71002c97f0(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726a7f00[];
 extern char g_unk_71726a7f01[];
 UnkEnumType* fn_71002c9974();
-extern UnkEnumType g_unk_71726a7f08;
+extern UnkEnumType g_type_TLaunchConfigs;
 void fn_71002c9a50(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726a8078[];
 
@@ -89,10 +89,10 @@ void InitLaunchPatternAndConfigStatics() {
     fn_710009ec00(g_unk_71726a7b40, &g_unk_71726a79d0);
     {
         CStrId n("SLaunchConfig", true);
-        fn_71002c8b4c(&g_unk_71726a7b48, n, nullptr, nullptr, fn_71002c85d8, nullptr);
+        fn_71002c8b4c(&g_type_SLaunchConfig, n, nullptr, nullptr, fn_71002c85d8, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71726a7b48, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726a7c80, &g_unk_71726a7b48);
+    __cxa_atexit(fn_7100096604, &g_type_SLaunchConfig, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726a7c80, &g_type_SLaunchConfig);
     fn_710009ec00(g_unk_71726a7c81, fn_71002c8cd0());
     fn_710009ec00(g_unk_71726a7c82, fn_71002c8dac());
     {
@@ -111,8 +111,8 @@ void InitLaunchPatternAndConfigStatics() {
     fn_710009ec00(g_unk_71726a7f01, fn_71002c9974());
     {
         CStrId n("TLaunchConfigs", true);
-        fn_71002c9a50(&g_unk_71726a7f08, n, nullptr, nullptr);
+        fn_71002c9a50(&g_type_TLaunchConfigs, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726a7f08, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726a8078, &g_unk_71726a7f08);
+    __cxa_atexit(fn_710009891c, &g_type_TLaunchConfigs, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726a8078, &g_type_TLaunchConfigs);
 }

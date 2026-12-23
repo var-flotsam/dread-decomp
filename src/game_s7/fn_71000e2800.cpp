@@ -207,7 +207,7 @@ void fn_71000ab54c(void* obj, const CStrId& name, void* base, void* a, void (*fa
 extern char g_unk_7101d5d180[];
 extern char g_unk_7101d5d181[];
 UnkEnumType* fn_71000ab6d0();
-extern char g_unk_7101d5d188[];
+extern char g_type_CRntVector_CFilePathStrId[];
 void fn_71000ab7ac(void* obj, const CStrId& name, void* a, void* b);
 extern char g_unk_7101d5d2f8[];
 extern char g_unk_7101d5d2f9[];
@@ -283,7 +283,7 @@ void fn_71000af30c(void* obj, const CStrId& name, void* base, void* a, void (*fa
 extern char g_unk_7101d5e160[];
 extern char g_unk_7101d5e161[];
 UnkEnumType* fn_71000af490();
-extern char g_unk_7101d5e168[];
+extern char g_type_CRntVector_float32[];
 void fn_71000af56c(void* obj, const CStrId& name, void* a, void* b);
 extern char g_unk_7101d5e2d8[];
 void fn_71000af75c();
@@ -368,7 +368,7 @@ void fn_71000b3310(void* obj, const CStrId& name, void* base, void* a, void (*fa
 extern char g_unk_7101d5f2a8[];
 extern char g_unk_7101d5f2a9[];
 UnkEnumType* fn_71000b3494();
-extern char g_unk_7101d5f2b0[];
+extern char g_type_CRntSmallDictionary_CStrId_CStrId[];
 void fn_71000b3570(void* obj, const CStrId& name, void* a, void* b);
 extern char g_unk_7101d5f420[];
 extern char g_unk_7101d5f421[];
@@ -387,7 +387,7 @@ void fn_71000b4284(void* obj, const CStrId& name, void* base, void* a, void (*fa
 extern char g_unk_7101d5f6a0[];
 extern char g_unk_7101d5f6a1[];
 UnkEnumType* fn_71000b4408();
-extern char g_unk_7101d5f6a8[];
+extern char g_type_CRntSmallDictionary_CStrId_CFilePathStrId[];
 void fn_71000b44e4(void* obj, const CStrId& name, void* a, void* b);
 extern char g_unk_7101d5f818[];
 extern char g_unk_7101d5f819[];
@@ -469,7 +469,7 @@ void fn_71000b83cc(void* obj, const CStrId& name, void* base, void* a, void (*fa
 extern char g_unk_7101d60680[];
 extern char g_unk_7101d60681[];
 UnkEnumType* fn_71000b8550();
-extern char g_unk_7101d60688[];
+extern char g_type_CRntSmallDictionary_CStrId_float[];
 void fn_71000b862c(void* obj, const CStrId& name, void* a, void* b);
 extern char g_unk_7101d607f8[];
 extern char g_unk_7101d607f9[];
@@ -673,10 +673,10 @@ void fn_71000e2800() {
     fn_710009ec00(g_unk_7101d5d181, fn_71000ab6d0());
     {
         CStrId n("base::global::CRntVector<base::global::CFilePathStrId>", true);
-        fn_71000ab7ac(g_unk_7101d5d188, n, nullptr, nullptr);
+        fn_71000ab7ac(g_type_CRntVector_CFilePathStrId, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, g_unk_7101d5d188, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7101d5d2f8, g_unk_7101d5d188);
+    __cxa_atexit(fn_710009891c, g_type_CRntVector_CFilePathStrId, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7101d5d2f8, g_type_CRntVector_CFilePathStrId);
     fn_710009ec00(g_unk_7101d5d2f9, fn_71000ab99c());
     fn_710009ec00(g_unk_7101d5d2fa, fn_71000aba78());
     {
@@ -761,10 +761,10 @@ void fn_71000e2800() {
     fn_710009ec00(g_unk_7101d5e161, fn_71000af490());
     {
         CStrId n("base::global::CRntVector<float32>", true);
-        fn_71000af56c(g_unk_7101d5e168, n, nullptr, nullptr);
+        fn_71000af56c(g_type_CRntVector_float32, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, g_unk_7101d5e168, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7101d5e2d8, g_unk_7101d5e168);
+    __cxa_atexit(fn_710009891c, g_type_CRntVector_float32, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7101d5e2d8, g_type_CRntVector_float32);
     {
         CStrId n("base::global::CCollectionKeyElementRefBase", true);
         fn_71000af760(&g_unk_7101d5e2e0, n, nullptr, nullptr, fn_71000af75c, nullptr);
@@ -858,10 +858,10 @@ void fn_71000e2800() {
     fn_710009ec00(g_unk_7101d5f2a9, fn_71000b3494());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>", true);
-        fn_71000b3570(g_unk_7101d5f2b0, n, nullptr, nullptr);
+        fn_71000b3570(g_type_CRntSmallDictionary_CStrId_CStrId, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, g_unk_7101d5f2b0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7101d5f420, g_unk_7101d5f2b0);
+    __cxa_atexit(fn_710009891c, g_type_CRntSmallDictionary_CStrId_CStrId, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7101d5f420, g_type_CRntSmallDictionary_CStrId_CStrId);
     fn_710009ec00(g_unk_7101d5f421, fn_71000b3764());
     fn_710009ec00(g_unk_7101d5f422, fn_71000b3840());
     {
@@ -880,10 +880,10 @@ void fn_71000e2800() {
     fn_710009ec00(g_unk_7101d5f6a1, fn_71000b4408());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, base::global::CFilePathStrId>", true);
-        fn_71000b44e4(g_unk_7101d5f6a8, n, nullptr, nullptr);
+        fn_71000b44e4(g_type_CRntSmallDictionary_CStrId_CFilePathStrId, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, g_unk_7101d5f6a8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7101d5f818, g_unk_7101d5f6a8);
+    __cxa_atexit(fn_710009891c, g_type_CRntSmallDictionary_CStrId_CFilePathStrId, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7101d5f818, g_type_CRntSmallDictionary_CStrId_CFilePathStrId);
     fn_710009ec00(g_unk_7101d5f819, fn_71000b46d8());
     fn_710009ec00(g_unk_7101d5f81a, fn_71000b47b4());
     fn_710009ec00(g_unk_7101d5f81b, fn_71000b4890());
@@ -972,10 +972,10 @@ void fn_71000e2800() {
     fn_710009ec00(g_unk_7101d60681, fn_71000b8550());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, float>", true);
-        fn_71000b862c(g_unk_7101d60688, n, nullptr, nullptr);
+        fn_71000b862c(g_type_CRntSmallDictionary_CStrId_float, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, g_unk_7101d60688, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7101d607f8, g_unk_7101d60688);
+    __cxa_atexit(fn_710009891c, g_type_CRntSmallDictionary_CStrId_float, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7101d607f8, g_type_CRntSmallDictionary_CStrId_float);
     fn_710009ec00(g_unk_7101d607f9, fn_71000b8820());
     fn_710009ec00(g_unk_7101d607fa, fn_71000b88fc());
     {

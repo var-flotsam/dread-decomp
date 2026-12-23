@@ -23,7 +23,7 @@ struct UnkStatics_71007ed4f0 {
 };
 extern UnkStatics_71007ed4f0 g_unk_717271fd98 __attribute__((visibility("hidden")));
 namespace CForcedMovementAreaComponent { enum class EForcedDirection : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CForcedMovementAreaComponent::EForcedDirection, UnkEnumType>::object asm("g_unk_717271fc20");
+template <> UnkEnumType base::reflection::TypeObject<CForcedMovementAreaComponent::EForcedDirection, UnkEnumType>::object asm("g_type_CForcedMovementAreaComponent_EForcedDirection");
 void fn_71007e8e2c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007e8c80();
 extern char g_unk_717271fd38[];

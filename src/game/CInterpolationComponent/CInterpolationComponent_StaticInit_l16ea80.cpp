@@ -14,11 +14,11 @@ struct UnkInterpolationTUData_l16ea80 {
 extern UnkInterpolationTUData_l16ea80 g_unk_7172a0ab88 __attribute__((visibility("hidden")));
 
 extern char g_unk_7172a0a8c0;
-extern base::reflection::CType g_unk_7172a0a8c8;
+extern base::reflection::CType g_type_CInterpolationComponent_EInterpDirection;
 extern char g_unk_7172a0a9e0;
 extern base::reflection::TypeConverter g_unk_7172a0a9e8;
 extern base::reflection::TypeConverter g_unk_7172a0aa08;
-extern base::reflection::CType g_unk_7172a0aa28;
+extern base::reflection::CType g_type_CInterpolationComponent_EInterpolationType;
 extern char g_unk_7172a0ab40;
 extern base::reflection::TypeConverter g_unk_7172a0ab48;
 extern base::reflection::TypeConverter g_unk_7172a0ab68;
@@ -37,13 +37,13 @@ void CInterpolationComponent_InitStatics() {
     fn_710116d338();
     fn_710009ec00(&g_unk_7172a0a8c0, &g_unk_7172a0ab88.field_0x20);
 
-    UnkReflType* direction = reinterpret_cast<UnkReflType*>(&g_unk_7172a0a8c8);
+    UnkReflType* direction = reinterpret_cast<UnkReflType*>(&g_type_CInterpolationComponent_EInterpDirection);
     InitEnum(direction, "CInterpolationComponent::EInterpDirection", fn_710116d760,
              reinterpret_cast<void (*)()>(fn_710116d5b4));
     fn_710009ec00(&g_unk_7172a0a9e0, direction);
     InitEnumConverters(direction, g_unk_7172a0a9e8, fn_710116e89c, g_unk_7172a0aa08, fn_710116e8a8);
 
-    UnkReflType* type = reinterpret_cast<UnkReflType*>(&g_unk_7172a0aa28);
+    UnkReflType* type = reinterpret_cast<UnkReflType*>(&g_type_CInterpolationComponent_EInterpolationType);
     InitEnum(type, "CInterpolationComponent::EInterpolationType", fn_710116daec,
              reinterpret_cast<void (*)()>(fn_710116d8e0));
     fn_710009ec00(&g_unk_7172a0ab40, type);

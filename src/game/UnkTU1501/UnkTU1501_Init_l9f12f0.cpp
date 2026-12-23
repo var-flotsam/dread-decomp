@@ -46,7 +46,7 @@ extern UnkStatics_71009f12f0 g_unk_7172740fc8 __attribute__((visibility("hidden"
 extern char g_unk_7172740dd8[];
 extern char g_unk_7172740e61[];
 namespace CSamusMovement { enum class EUpdateCollisionsPhaseOrder : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CSamusMovement::EUpdateCollisionsPhaseOrder, UnkEnumType>::object asm("g_unk_7172740e68");
+template <> UnkEnumType base::reflection::TypeObject<CSamusMovement::EUpdateCollisionsPhaseOrder, UnkEnumType>::object asm("g_type_CSamusMovement_EUpdateCollisionsPhaseOrder");
 void fn_71009df32c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71009df1e0();
 extern char g_unk_7172740f80[];

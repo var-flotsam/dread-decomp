@@ -26,7 +26,7 @@ extern char g_unk_71726d37b0[];
 extern UnkTunable g_tunable_char_class_cooldown_x_boss_lava_drops_attack;
 extern void* g_unk_7101a3e130[];
 enum class ELavaDropArm : s32;
-template <> UnkEnumType base::reflection::TypeObject<ELavaDropArm, UnkEnumType>::object asm("g_unk_71726d37e8");
+template <> UnkEnumType base::reflection::TypeObject<ELavaDropArm, UnkEnumType>::object asm("g_type_ELavaDropArm");
 void fn_71004aacc0(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71004aaab4();
 extern char g_unk_71726d3900[];
@@ -35,7 +35,7 @@ extern TypeConverter g_unk_71726d3928;
 void fn_71004ae9cc(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71004ae9d8(void* dst, const void* src) __attribute__((visibility("hidden")));
 enum class ELavaDropArmPos : s32;
-template <> UnkEnumType base::reflection::TypeObject<ELavaDropArmPos, UnkEnumType>::object asm("g_unk_71726d3948");
+template <> UnkEnumType base::reflection::TypeObject<ELavaDropArmPos, UnkEnumType>::object asm("g_type_ELavaDropArmPos");
 void fn_71004aaf8c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71004aae40();
 extern char g_unk_71726d3a60[];
@@ -86,7 +86,7 @@ void fn_71004ad8c4(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726d4148[];
 extern char g_unk_71726d4149[];
 UnkEnumType* fn_71004ada48();
-extern UnkEnumType g_unk_71726d4150;
+extern UnkEnumType g_type_CRntVector_CCooldownXBossLavaDropsMovementDef;
 void fn_71004adb24(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726d42c0[];
 extern char g_unk_71726d42c1[];
@@ -145,10 +145,10 @@ void fn_71004b3200() {
     fn_710009ec00(g_unk_71726d4149, fn_71004ada48());
     {
         CStrId n("base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>", true);
-        fn_71004adb24(&g_unk_71726d4150, n, nullptr, nullptr);
+        fn_71004adb24(&g_type_CRntVector_CCooldownXBossLavaDropsMovementDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726d4150, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726d42c0, &g_unk_71726d4150);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CCooldownXBossLavaDropsMovementDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726d42c0, &g_type_CRntVector_CCooldownXBossLavaDropsMovementDef);
     fn_71004add20();
     fn_710009ec00(g_unk_71726d42c1, g_unk_71726d4d68.field_0x3e0);
 }

@@ -48,7 +48,7 @@ void fn_7101121638();
 extern char g_unk_7172a06ce8[];
 extern char g_unk_7172a06ce9[];
 UnkEnumType* fn_7101121b40();
-extern UnkEnumType g_unk_7172a06cf0;
+extern UnkEnumType g_type_CRntVector_CSpawnerActorBlueprint;
 void fn_7101121c1c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172a06e60[];
 extern char g_unk_7172a06e61[];
@@ -77,14 +77,14 @@ void fn_7101122af4();
 extern char g_unk_7172a07248[];
 extern char g_unk_7172a07249[];
 UnkEnumType* fn_7101122ffc();
-extern UnkEnumType g_unk_7172a07250;
+extern UnkEnumType g_type_CRntVector_CGameLink_CSpawnPointComponent;
 void fn_71011230d8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172a073c0[];
 extern TypeConverter g_unk_7172a074e8;
 extern TypeConverter g_unk_7172a07508;
 void fn_710112ef68(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710112ef74(void* dst, const void* src) __attribute__((visibility("hidden")));
-template <> UnkEnumType base::reflection::TypeObject<CSpawnPointComponent::EDynamicSpawnPositionMode, UnkEnumType>::object asm("g_unk_7172a073c8");
+template <> UnkEnumType base::reflection::TypeObject<CSpawnPointComponent::EDynamicSpawnPositionMode, UnkEnumType>::object asm("g_type_CSpawnPointComponent_EDynamicSpawnPositionMode");
 extern char g_unk_7172a074e0[];
 void fn_7101123478(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71011232cc();
@@ -92,7 +92,7 @@ extern TypeConverter g_unk_7172a07648;
 extern TypeConverter g_unk_7172a07668;
 void fn_710112ef80(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710112ef8c(void* dst, const void* src) __attribute__((visibility("hidden")));
-template <> UnkEnumType base::reflection::TypeObject<CSpawnPointComponent::EXCellSpawnPositionMode, UnkEnumType>::object asm("g_unk_7172a07528");
+template <> UnkEnumType base::reflection::TypeObject<CSpawnPointComponent::EXCellSpawnPositionMode, UnkEnumType>::object asm("g_type_CSpawnPointComponent_EXCellSpawnPositionMode");
 extern char g_unk_7172a07640[];
 void fn_7101123744(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71011235f8();
@@ -137,10 +137,10 @@ void InitSpawnPointComponentStatics() {
     fn_710009ec00(g_unk_7172a06ce9, fn_7101121b40());
     {
         CStrId n("base::global::CRntVector<CSpawnerActorBlueprint>", true);
-        fn_7101121c1c(&g_unk_7172a06cf0, n, nullptr, nullptr);
+        fn_7101121c1c(&g_type_CRntVector_CSpawnerActorBlueprint, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172a06cf0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172a06e60, &g_unk_7172a06cf0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CSpawnerActorBlueprint, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172a06e60, &g_type_CRntVector_CSpawnerActorBlueprint);
     fn_710009ec00(g_unk_7172a06e61, fn_7101121e00());
     fn_710009ec00(g_unk_7172a06e62, fn_7101121edc());
     {
@@ -168,10 +168,10 @@ void InitSpawnPointComponentStatics() {
     fn_710009ec00(g_unk_7172a07249, fn_7101122ffc());
     {
         CStrId n("base::global::CRntVector<CGameLink<CSpawnPointComponent>>", true);
-        fn_71011230d8(&g_unk_7172a07250, n, nullptr, nullptr);
+        fn_71011230d8(&g_type_CRntVector_CGameLink_CSpawnPointComponent, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172a07250, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172a073c0, &g_unk_7172a07250);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CGameLink_CSpawnPointComponent, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172a073c0, &g_type_CRntVector_CGameLink_CSpawnPointComponent);
     InitEnum(&base::reflection::TypeObject<CSpawnPointComponent::EDynamicSpawnPositionMode, UnkEnumType>::object, "CSpawnPointComponent::EDynamicSpawnPositionMode", fn_7101123478, fn_71011232cc, g_unk_7172a074e0, &g_unk_7172a074e8, fn_710112ef68, &g_unk_7172a07508, fn_710112ef74);
     InitEnum(&base::reflection::TypeObject<CSpawnPointComponent::EXCellSpawnPositionMode, UnkEnumType>::object, "CSpawnPointComponent::EXCellSpawnPositionMode", fn_7101123744, fn_71011235f8, g_unk_7172a07640, &g_unk_7172a07648, fn_710112ef80, &g_unk_7172a07668, fn_710112ef8c);
     fn_7101123918();

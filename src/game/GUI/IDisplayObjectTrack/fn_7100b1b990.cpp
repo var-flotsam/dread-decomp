@@ -66,7 +66,7 @@ void fn_7100b0fb24();
 extern char g_unk_7172760098[];
 extern char g_unk_7172760099[];
 UnkEnumType* fn_7100b1002c();
-extern UnkEnumType g_unk_71727600a0;
+extern UnkEnumType g_type_CRntVector_GUI_CDisplayObjectTrack_float_SKey;
 void fn_7100b10108(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172760210[];
 extern char g_unk_7172760211[];
@@ -90,7 +90,7 @@ void fn_7100b11120();
 extern char g_unk_71727605d0[];
 extern char g_unk_71727605d1[];
 UnkEnumType* fn_7100b11628();
-extern UnkEnumType g_unk_71727605d8;
+extern UnkEnumType g_type_CRntVector_GUI_CDisplayObjectTrack_bool_SKey;
 void fn_7100b11704(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172760748[];
 extern char g_unk_7172760749[];
@@ -114,7 +114,7 @@ void fn_7100b1271c();
 extern char g_unk_7172760b08[];
 extern char g_unk_7172760b09[];
 UnkEnumType* fn_7100b12c24();
-extern UnkEnumType g_unk_7172760b10;
+extern UnkEnumType g_type_CRntVector_GUI_CDisplayObjectTrack_CRntString_SKey;
 void fn_7100b12d00(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172760c80[];
 
@@ -171,10 +171,10 @@ void fn_7100b1b990() {
     fn_710009ec00(g_unk_7172760099, fn_7100b1002c());
     {
         CStrId n("base::global::CRntVector<GUI::CDisplayObjectTrack<float>::SKey>", true);
-        fn_7100b10108(&g_unk_71727600a0, n, nullptr, nullptr);
+        fn_7100b10108(&g_type_CRntVector_GUI_CDisplayObjectTrack_float_SKey, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727600a0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172760210, &g_unk_71727600a0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_GUI_CDisplayObjectTrack_float_SKey, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172760210, &g_type_CRntVector_GUI_CDisplayObjectTrack_float_SKey);
     fn_7100b10300();
     fn_710009ec00(g_unk_7172760211, g_unk_7172761e98.field_0x2a8);
     {
@@ -201,10 +201,10 @@ void fn_7100b1b990() {
     fn_710009ec00(g_unk_71727605d1, fn_7100b11628());
     {
         CStrId n("base::global::CRntVector<GUI::CDisplayObjectTrack<bool>::SKey>", true);
-        fn_7100b11704(&g_unk_71727605d8, n, nullptr, nullptr);
+        fn_7100b11704(&g_type_CRntVector_GUI_CDisplayObjectTrack_bool_SKey, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727605d8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172760748, &g_unk_71727605d8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_GUI_CDisplayObjectTrack_bool_SKey, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172760748, &g_type_CRntVector_GUI_CDisplayObjectTrack_bool_SKey);
     fn_7100b118fc();
     fn_710009ec00(g_unk_7172760749, g_unk_7172761e98.field_0x3e0);
     {
@@ -231,8 +231,8 @@ void fn_7100b1b990() {
     fn_710009ec00(g_unk_7172760b09, fn_7100b12c24());
     {
         CStrId n("base::global::CRntVector<GUI::CDisplayObjectTrack<base::global::CRntString>::SKey>", true);
-        fn_7100b12d00(&g_unk_7172760b10, n, nullptr, nullptr);
+        fn_7100b12d00(&g_type_CRntVector_GUI_CDisplayObjectTrack_CRntString_SKey, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172760b10, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172760c80, &g_unk_7172760b10);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_GUI_CDisplayObjectTrack_CRntString_SKey, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172760c80, &g_type_CRntVector_GUI_CDisplayObjectTrack_CRntString_SKey);
 }

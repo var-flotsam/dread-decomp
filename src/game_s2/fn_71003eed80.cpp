@@ -33,7 +33,7 @@ UnkEnumType* fn_71003ec68c();
 extern UnkEnumType g_unk_71726c1d20;
 void fn_71003ec768(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726c1e90[];
-extern UnkEnumType g_unk_71726c1e98;
+extern UnkEnumType g_type_SBigkranXSpitLaunchConfig;
 void fn_71003ec95c();
 void fn_71003ecb04(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71726c1fd0[];
@@ -70,8 +70,8 @@ void InitBigkranXSpitLaunchPatternStatics() {
     fn_710009ec00(g_unk_71726c1e90, &g_unk_71726c1d20);
     {
         CStrId n("SBigkranXSpitLaunchConfig", true);
-        fn_71003ecb04(&g_unk_71726c1e98, n, nullptr, nullptr, fn_71003ec95c, nullptr);
+        fn_71003ecb04(&g_type_SBigkranXSpitLaunchConfig, n, nullptr, nullptr, fn_71003ec95c, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71726c1e98, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726c1fd0, &g_unk_71726c1e98);
+    __cxa_atexit(fn_7100096604, &g_type_SBigkranXSpitLaunchConfig, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726c1fd0, &g_type_SBigkranXSpitLaunchConfig);
 }

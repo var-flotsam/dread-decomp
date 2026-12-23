@@ -46,7 +46,7 @@ void fn_7100755e98(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_7172711ac8[];
 extern char g_unk_7172711ac9[];
 UnkEnumType* fn_710075601c();
-extern UnkEnumType g_unk_7172711ad0;
+extern UnkEnumType g_type_CRntVector_CBreakableTileGroupComponent_STileInfo;
 void fn_71007560f8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172711c40[];
 extern char g_unk_7172711c41[];
@@ -130,10 +130,10 @@ void CBreakableTileGroupComponent_InitStatics() {
     fn_710009ec00(g_unk_7172711ac9, fn_710075601c());
     {
         CStrId n("base::global::CRntVector<CBreakableTileGroupComponent::STileInfo>", true);
-        fn_71007560f8(&g_unk_7172711ad0, n, nullptr, nullptr);
+        fn_71007560f8(&g_type_CRntVector_CBreakableTileGroupComponent_STileInfo, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172711ad0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172711c40, &g_unk_7172711ad0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CBreakableTileGroupComponent_STileInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172711c40, &g_type_CRntVector_CBreakableTileGroupComponent_STileInfo);
     fn_710009ec00(g_unk_7172711c41, fn_71007562dc());
     fn_710009ec00(g_unk_7172711c42, fn_71007563b8());
     fn_710009ec00(g_unk_7172711c43, fn_7100756494());

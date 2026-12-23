@@ -44,7 +44,7 @@ void fn_710076b124();
 extern char g_unk_7172714050[];
 extern char g_unk_7172714051[];
 UnkEnumType* fn_710076b62c();
-extern UnkEnumType g_unk_7172714058;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CCentralUnitWeightedEdges;
 void fn_710076b708(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727141c8[];
 extern TypeConverter g_unk_71727141d0;
@@ -58,7 +58,7 @@ extern TypeConverter g_unk_7172714388;
 void fn_7100777950(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710077795c(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CCentralUnitComponent { enum class ECentralUnitMode : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CCentralUnitComponent::ECentralUnitMode, UnkEnumType>::object asm("g_unk_7172714248");
+template <> UnkEnumType base::reflection::TypeObject<CCentralUnitComponent::ECentralUnitMode, UnkEnumType>::object asm("g_type_CCentralUnitComponent_ECentralUnitMode");
 extern char g_unk_7172714360[];
 void fn_710076bb6c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710076b960();
@@ -78,7 +78,7 @@ void fn_710076c488();
 extern char g_unk_7172714628[];
 extern char g_unk_7172714629[];
 UnkEnumType* fn_710076c990();
-extern UnkEnumType g_unk_7172714630;
+extern UnkEnumType g_type_CRntVector_CCentralUnitComponent_SStartPointInfo;
 void fn_710076ca6c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727147a0[];
 extern UnkEnumType g_unk_71727147a8;
@@ -111,10 +111,10 @@ void InitCentralUnitComponentStatics() {
     fn_710009ec00(g_unk_7172714051, fn_710076b62c());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CCentralUnitWeightedEdges>>", true);
-        fn_710076b708(&g_unk_7172714058, n, nullptr, nullptr);
+        fn_710076b708(&g_type_CRntVector_std_unique_ptr_CCentralUnitWeightedEdges, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172714058, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727141c8, &g_unk_7172714058);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CCentralUnitWeightedEdges, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727141c8, &g_type_CRntVector_std_unique_ptr_CCentralUnitWeightedEdges);
     InitConversion(&g_unk_71727141d0, fn_710076a8ac, fn_710076a7d0, fn_710077768c);
     InitId(&g_unk_71727141f0, "CENTRAL_UNIT");
     InitProperty(&g_unk_71727141f8, g_unk_7101a6edd0, g_unk_71726db788, "State", TypeOf<base::reflection::ValueType<s32>>(), fn_71007798d0, fn_710076b8e8);
@@ -138,10 +138,10 @@ void InitCentralUnitComponentStatics() {
     fn_710009ec00(g_unk_7172714629, fn_710076c990());
     {
         CStrId n("base::global::CRntVector<CCentralUnitComponent::SStartPointInfo>", true);
-        fn_710076ca6c(&g_unk_7172714630, n, nullptr, nullptr);
+        fn_710076ca6c(&g_type_CRntVector_CCentralUnitComponent_SStartPointInfo, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_7172714630, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727147a0, &g_unk_7172714630);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CCentralUnitComponent_SStartPointInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727147a0, &g_type_CRntVector_CCentralUnitComponent_SStartPointInfo);
     InitClassId(&g_unk_71727153d8.field_0x28, "CentralUnit");
     {
         CStrId n("CCentralUnitComponent::SStartPointInfo", true);

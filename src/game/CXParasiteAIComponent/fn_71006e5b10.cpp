@@ -25,7 +25,7 @@ struct UnkStatics_71006e5b10 {
 };
 extern UnkStatics_71006e5b10 g_unk_717270b898 __attribute__((visibility("hidden")));
 namespace CXParasiteAIComponent { enum class EXParasiteBehaviorType : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CXParasiteAIComponent::EXParasiteBehaviorType, UnkEnumType>::object asm("g_unk_717270b710");
+template <> UnkEnumType base::reflection::TypeObject<CXParasiteAIComponent::EXParasiteBehaviorType, UnkEnumType>::object asm("g_type_CXParasiteAIComponent_EXParasiteBehaviorType");
 void fn_71006e590c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006e5520();
 extern char g_unk_717270b828[];

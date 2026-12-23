@@ -10,689 +10,689 @@
 
 #include <string_view>
 
-extern base::reflection::CType g_unk_7101d4bfc0;
-extern base::reflection::CType g_unk_7101d580f0;
-extern base::reflection::CType g_unk_7101d58410;
-extern base::reflection::CType g_unk_7101d58900;
-extern base::reflection::CType g_unk_7101d58a60;
-extern base::reflection::CType g_unk_7101d5d188;
-extern base::reflection::CType g_unk_7101d5e168;
-extern base::reflection::CType g_unk_7101d5f2b0;
-extern base::reflection::CType g_unk_7101d5f6a8;
-extern base::reflection::CType g_unk_7101d60688;
-extern base::reflection::CType g_unk_7108b6c9c8;
-extern base::reflection::CType g_unk_7108b6cb28;
-extern base::reflection::CType g_unk_7108b6cc88;
-extern base::reflection::CType g_unk_7108b6cde8;
-extern base::reflection::CType g_unk_7108b6cf48;
-extern base::reflection::CType g_unk_7108b6d110;
-extern base::reflection::CType g_unk_7108b6d270;
-extern base::reflection::CType g_unk_7108b6fd78;
-extern base::reflection::CType g_unk_716e34af70;
-extern base::reflection::CType g_unk_716e34b8b0;
-extern base::reflection::CType g_unk_716e34b9d0;
-extern base::reflection::CType g_unk_716e34baf0;
-extern base::reflection::CType g_unk_716e34bc10;
-extern base::reflection::CType g_unk_716e34bd30;
-extern base::reflection::CType g_unk_716e34be50;
-extern base::reflection::CType g_unk_716e34bf70;
-extern base::reflection::CType g_unk_716e34c090;
-extern base::reflection::CType g_unk_716e352788;
-extern base::reflection::CType g_unk_716e599140;
-extern base::reflection::CType g_unk_716e5992a0;
-extern base::reflection::CType g_unk_717269bb48;
-extern base::reflection::CType g_unk_717269bf08;
-extern base::reflection::CType g_unk_71726a07a0;
-extern base::reflection::CType g_unk_71726a2450;
-extern base::reflection::CType g_unk_71726a4ec8;
-extern base::reflection::CType g_unk_71726a6138;
-extern base::reflection::CType g_unk_71726a7b48;
-extern base::reflection::CType g_unk_71726a7f08;
-extern base::reflection::CType g_unk_71726a8fa0;
-extern base::reflection::CType g_unk_71726a9658;
-extern base::reflection::CType g_unk_71726aa3a0;
-extern base::reflection::CType g_unk_71726acd78;
-extern base::reflection::CType g_unk_71726adc98;
-extern base::reflection::CType g_unk_71726b0570;
-extern base::reflection::CType g_unk_71726b0808;
-extern base::reflection::CType g_unk_71726b1ad8;
-extern base::reflection::CType g_unk_71726b28e0;
-extern base::reflection::CType g_unk_71726bbbb0;
-extern base::reflection::CType g_unk_71726bc130;
-extern base::reflection::CType g_unk_71726bc290;
-extern base::reflection::CType g_unk_71726bd748;
-extern base::reflection::CType g_unk_71726be830;
-extern base::reflection::CType g_unk_71726c1e98;
-extern base::reflection::CType g_unk_71726ca4e8;
-extern base::reflection::CType g_unk_71726d10e8;
-extern base::reflection::CType g_unk_71726d1f78;
-extern base::reflection::CType g_unk_71726d2758;
-extern base::reflection::CType g_unk_71726d37e8;
-extern base::reflection::CType g_unk_71726d3948;
-extern base::reflection::CType g_unk_71726d4150;
-extern base::reflection::CType g_unk_71726d5ea0;
-extern base::reflection::CType g_unk_71726d62c0;
-extern base::reflection::CType g_unk_71726da478;
-extern base::reflection::CType g_unk_71726dae18;
-extern base::reflection::CType g_unk_71726df9e0;
-extern base::reflection::CType g_unk_71726dfb40;
-extern base::reflection::CType g_unk_71726e00c8;
-extern base::reflection::CType g_unk_71726e04e8;
-extern base::reflection::CType g_unk_71726e0908;
-extern base::reflection::CType g_unk_71726e7318;
-extern base::reflection::CType g_unk_71726e8b98;
-extern base::reflection::CType g_unk_71726e9b38;
-extern base::reflection::CType g_unk_71726ec150;
-extern base::reflection::CType g_unk_71726ed758;
-extern base::reflection::CType g_unk_71726ef250;
-extern base::reflection::CType g_unk_71726f0b40;
-extern base::reflection::CType g_unk_71726f0ca0;
-extern base::reflection::CType g_unk_71726f1480;
-extern base::reflection::CType g_unk_71726f48e0;
-extern base::reflection::CType g_unk_71726f5280;
-extern base::reflection::CType g_unk_71726f5ac0;
-extern base::reflection::CType g_unk_71726f5eb8;
-extern base::reflection::CType g_unk_71726fa160;
-extern base::reflection::CType g_unk_71726fbc20;
-extern base::reflection::CType g_unk_71726fce30;
-extern base::reflection::CType g_unk_71726fcf90;
-extern base::reflection::CType g_unk_71726fdc20;
-extern base::reflection::CType g_unk_71726fe140;
-extern base::reflection::CType g_unk_71726fee48;
-extern base::reflection::CType g_unk_71726ff368;
-extern base::reflection::CType g_unk_71727006c0;
-extern base::reflection::CType g_unk_7172703d20;
-extern base::reflection::CType g_unk_7172707020;
-extern base::reflection::CType g_unk_7172709868;
-extern base::reflection::CType g_unk_717270a2f8;
-extern base::reflection::CType g_unk_717270b710;
-extern base::reflection::CType g_unk_717270c198;
-extern base::reflection::CType g_unk_717270c900;
-extern base::reflection::CType g_unk_717270d668;
-extern base::reflection::CType g_unk_717270dfd0;
-extern base::reflection::CType g_unk_717270e1e8;
-extern base::reflection::CType g_unk_717270e348;
-extern base::reflection::CType g_unk_7172710398;
-extern base::reflection::CType g_unk_7172711ad0;
-extern base::reflection::CType g_unk_7172714058;
-extern base::reflection::CType g_unk_7172714248;
-extern base::reflection::CType g_unk_7172714630;
-extern base::reflection::CType g_unk_7172718518;
-extern base::reflection::CType g_unk_717271b970;
-extern base::reflection::CType g_unk_717271bad0;
-extern base::reflection::CType g_unk_717271c1a0;
-extern base::reflection::CType g_unk_717271e138;
-extern base::reflection::CType g_unk_717271fc20;
-extern base::reflection::CType g_unk_7172720320;
-extern base::reflection::CType g_unk_71727227b0;
-extern base::reflection::CType g_unk_7172729bc0;
-extern base::reflection::CType g_unk_717272c848;
-extern base::reflection::CType g_unk_717272e550;
-extern base::reflection::CType g_unk_7172730420;
-extern base::reflection::CType g_unk_7172730580;
-extern base::reflection::CType g_unk_7172730858;
-extern base::reflection::CType g_unk_7172730b30;
-extern base::reflection::CType g_unk_7172731d68;
-extern base::reflection::CType g_unk_7172731ec8;
-extern base::reflection::CType g_unk_71727333a8;
-extern base::reflection::CType g_unk_7172733be8;
-extern base::reflection::CType g_unk_7172734a68;
-extern base::reflection::CType g_unk_7172738458;
-extern base::reflection::CType g_unk_717273a108;
-extern base::reflection::CType g_unk_717273a2e0;
-extern base::reflection::CType g_unk_717273ae48;
-extern base::reflection::CType g_unk_717273c4e8;
-extern base::reflection::CType g_unk_717273d020;
-extern base::reflection::CType g_unk_717273d9d0;
-extern base::reflection::CType g_unk_7172740788;
-extern base::reflection::CType g_unk_7172740e68;
-extern base::reflection::CType g_unk_7172741f48;
-extern base::reflection::CType g_unk_7172743e90;
-extern base::reflection::CType g_unk_7172743ff0;
-extern base::reflection::CType g_unk_71727442b0;
-extern base::reflection::CType g_unk_7172744578;
-extern base::reflection::CType g_unk_7172744838;
-extern base::reflection::CType g_unk_7172744998;
-extern base::reflection::CType g_unk_7172745348;
-extern base::reflection::CType g_unk_7172745d60;
-extern base::reflection::CType g_unk_7172745ea0;
-extern base::reflection::CType g_unk_71727464f0;
-extern base::reflection::CType g_unk_7172746630;
-extern base::reflection::CType g_unk_7172746d98;
-extern base::reflection::CType g_unk_7172747758;
-extern base::reflection::CType g_unk_7172747b50;
-extern base::reflection::CType g_unk_7172748d20;
-extern base::reflection::CType g_unk_717274a090;
-extern base::reflection::CType g_unk_717274aef8;
-extern base::reflection::CType g_unk_717274b478;
-extern base::reflection::CType g_unk_717274b898;
-extern base::reflection::CType g_unk_717274b9f8;
-extern base::reflection::CType g_unk_717274bf98;
-extern base::reflection::CType g_unk_717274dad8;
-extern base::reflection::CType g_unk_717274ef10;
-extern base::reflection::CType g_unk_7172750038;
-extern base::reflection::CType g_unk_7172750790;
-extern base::reflection::CType g_unk_7172751840;
-extern base::reflection::CType g_unk_7172751fe8;
-extern base::reflection::CType g_unk_7172752160;
-extern base::reflection::CType g_unk_7172752bb0;
-extern base::reflection::CType g_unk_7172755268;
-extern base::reflection::CType g_unk_71727600a0;
-extern base::reflection::CType g_unk_71727605d8;
-extern base::reflection::CType g_unk_7172760b10;
-extern base::reflection::CType g_unk_71727695f8;
-extern base::reflection::CType g_unk_7172772bb0;
-extern base::reflection::CType g_unk_717277b510;
-extern base::reflection::CType g_unk_717277b908;
-extern base::reflection::CType g_unk_717277df90;
-extern base::reflection::CType g_unk_7172791c90;
-extern base::reflection::CType g_unk_7172795110;
-extern base::reflection::CType g_unk_71727952a8;
-extern base::reflection::CType g_unk_717279cb00;
-extern base::reflection::CType g_unk_71727a0738;
-extern base::reflection::CType g_unk_71727adf10;
-extern base::reflection::CType g_unk_71727b06e8;
-extern base::reflection::CType g_unk_71727b6270;
-extern base::reflection::CType g_unk_71727b6630;
-extern base::reflection::CType g_unk_71727b8dd8;
-extern base::reflection::CType g_unk_71727b8ef8;
-extern base::reflection::CType g_unk_71727bb8e8;
-extern base::reflection::CType g_unk_71727bc290;
-extern base::reflection::CType g_unk_71727bc3f0;
-extern base::reflection::CType g_unk_71727c0710;
-extern base::reflection::CType g_unk_71727c15f0;
-extern base::reflection::CType g_unk_71727c2130;
-extern base::reflection::CType g_unk_71727c2920;
-extern base::reflection::CType g_unk_71727c2d18;
-extern base::reflection::CType g_unk_71727c3110;
-extern base::reflection::CType g_unk_71727c3508;
-extern base::reflection::CType g_unk_71727c3900;
-extern base::reflection::CType g_unk_71727c3cf8;
-extern base::reflection::CType g_unk_71727c40f0;
-extern base::reflection::CType g_unk_71727c44e8;
-extern base::reflection::CType g_unk_71727c7a78;
-extern base::reflection::CType g_unk_71727c7e70;
-extern base::reflection::CType g_unk_71729da710;
-extern base::reflection::CType g_unk_71729f0d58;
-extern base::reflection::CType g_unk_71729f1018;
-extern base::reflection::CType g_unk_71729f1178;
-extern base::reflection::CType g_unk_71729f8d30;
-extern base::reflection::CType g_unk_71729fa4e8;
-extern base::reflection::CType g_unk_71729fc870;
-extern base::reflection::CType g_unk_71729fd4b8;
-extern base::reflection::CType g_unk_71729fe538;
-extern base::reflection::CType g_unk_71729fe930;
-extern base::reflection::CType g_unk_7172a05520;
-extern base::reflection::CType g_unk_7172a05680;
-extern base::reflection::CType g_unk_7172a057e0;
-extern base::reflection::CType g_unk_7172a05bc8;
-extern base::reflection::CType g_unk_7172a06cf0;
-extern base::reflection::CType g_unk_7172a07250;
-extern base::reflection::CType g_unk_7172a073c8;
-extern base::reflection::CType g_unk_7172a07528;
-extern base::reflection::CType g_unk_7172a08f58;
-extern base::reflection::CType g_unk_7172a0a8c8;
-extern base::reflection::CType g_unk_7172a0aa28;
-extern base::reflection::CType g_unk_7172a0d1b8;
-extern base::reflection::CType g_unk_7172a0db28;
-extern base::reflection::CType g_unk_7172a0f690;
+extern base::reflection::CType g_type_CRntVector_base_animation_CBlendSpaceResource_SBlendTarget;
+extern base::reflection::CType g_type_timeline_TLayers;
+extern base::reflection::CType g_type_base_input_ERumbleType;
+extern base::reflection::CType g_type_base_math_ETransformSpace;
+extern base::reflection::CType g_type_base_math_EMaxAxis;
+extern base::reflection::CType g_type_CRntVector_CFilePathStrId;
+extern base::reflection::CType g_type_CRntVector_float32;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CStrId;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CFilePathStrId;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_float;
+extern base::reflection::CType g_type_base_snd_ESndType;
+extern base::reflection::CType g_type_base_snd_EAttenuationCurve;
+extern base::reflection::CType g_type_base_snd_EReverbIntensity;
+extern base::reflection::CType g_type_base_snd_ELowPassFilter;
+extern base::reflection::CType g_type_base_snd_EPositionalType;
+extern base::reflection::CType g_type_base_snd_ESndPlayerId;
+extern base::reflection::CType g_type_base_snd_ESndLogicId;
+extern base::reflection::CType g_type_base_spatial_CPolygonCollection2D;
+extern base::reflection::CType g_type_msapi_api_shdr_EShaderType;
+extern base::reflection::CType g_type_msapi_api_types_blendOp_EBlendOp;
+extern base::reflection::CType g_type_msapi_api_types_blendFactor_EBlendFactor;
+extern base::reflection::CType g_type_msapi_api_types_cullMode_ECullMode;
+extern base::reflection::CType g_type_msapi_api_types_cmpMode_ECmpMode;
+extern base::reflection::CType g_type_msapi_api_types_stencilOp_EStencilOp;
+extern base::reflection::CType g_type_msapi_api_types_textureAddress_ETextureAddress;
+extern base::reflection::CType g_type_msapi_api_types_textureFilter_ETextureFilter;
+extern base::reflection::CType g_type_msapi_api_types_fillMode_EFillMode;
+extern base::reflection::CType g_type_msapi_material_ETranslucencyType;
+extern base::reflection::CType g_type_engine_utils_EMaterialConstantColor;
+extern base::reflection::CType g_type_engine_utils_ELightPreset;
+extern base::reflection::CType g_type_CGameLink_CActor;
+extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
+extern base::reflection::CType g_type_CActorLayer;
+extern base::reflection::CType g_type_CRntVector_navmesh_CDynamicSmartLinkGroup_SDynamicSmartLinkRulesSet;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_querysystem_CEvaluator;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_querysystem_CFilter;
+extern base::reflection::CType g_type_SLaunchConfig;
+extern base::reflection::CType g_type_TLaunchConfigs;
+extern base::reflection::CType g_type_animtree_CAnimatedNodeDef_EAnimNodeType;
+extern base::reflection::CType g_type_CRntVector_animtree_CAnimTreeDef_TAnimTreeLinkDef;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef;
+extern base::reflection::CType g_type_CPlaythrough_TDictCheckpointDatas;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CPlaythroughDef_SCheckpointDef;
+extern base::reflection::CType g_type_TShinesparkTravellingDirectionFlagSet;
+extern base::reflection::CType g_type_TCoolShinesparkSituation;
+extern base::reflection::CType g_type_EAimDirection;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CAttackPreset;
+extern base::reflection::CType g_type_behaviortree_CParallel_EPolicy;
+extern base::reflection::CType g_type_behaviortree_SStatus_Enum;
+extern base::reflection::CType g_type_behaviortree_SCompareOperator_Enum;
+extern base::reflection::CType g_type_EJumpType;
+extern base::reflection::CType g_type_CAutoolAIComponent_EThrusterMode;
+extern base::reflection::CType g_type_SBigkranXSpitLaunchConfig;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CChozoRobotSoldierCannonShotPattern;
+extern base::reflection::CType g_type_CChozoWarriorAIComponent_ETransformationType;
+extern base::reflection::CType g_type_ELavaCarpetState;
+extern base::reflection::CType g_type_CRntVector_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef;
+extern base::reflection::CType g_type_ELavaDropArm;
+extern base::reflection::CType g_type_ELavaDropArmPos;
+extern base::reflection::CType g_type_CRntVector_CCooldownXBossLavaDropsMovementDef;
+extern base::reflection::CType g_type_CRntVector_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef;
+extern base::reflection::CType g_type_CRntVector_CCooldownXBossFireBallDef;
+extern base::reflection::CType g_type_CCharClassDredhedAIComponent_ESubspecies;
+extern base::reflection::CType g_type_CCharClassDropterAIComponent_ESubspecies;
+extern base::reflection::CType g_type_EIceMode;
+extern base::reflection::CType g_type_EMinimapMode;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CEmmyOverrideDeathPositionDef;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CEmmyAutoForbiddenEdgesDef;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CEmmyAutoGlobalSmartLinkDef;
+extern base::reflection::CType g_type_CCharClassGooplotAIComponent_ESubspecies;
+extern base::reflection::CType g_type_CCharClassHecathonAIComponent_ESubspecies;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CPolypFallPattern;
+extern base::reflection::CType g_type_CCharClassInfesterAIComponent_ESubspecies;
+extern base::reflection::CType g_type_CRntVector_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern;
+extern base::reflection::CType g_type_CRntVector_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern;
+extern base::reflection::CType g_type_ESpinningNailsState;
+extern base::reflection::CType g_type_ESpinningNailsSpeed;
+extern base::reflection::CType g_type_CRntVector_CRntVector_std_unique_ptr_CKraidSpinningNailsDef;
+extern base::reflection::CType g_type_CCharClassNailongThornsAttack_EDepthornAttackType;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CShootDCBones;
+extern base::reflection::CType g_type_TPatterns;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CPattern;
+extern base::reflection::CType g_type_CCharClassPoisonFlyAIComponent_ESubspecies;
+extern base::reflection::CType g_type_CCharClassQuetzoaAIComponent_ESubspecies;
+extern base::reflection::CType g_type_CRinkaUnitComponent_ERinkaType;
+extern base::reflection::CType g_type_CRinkaUnitComponent_ECentralUnitType;
+extern base::reflection::CType g_type_CCharClassRodomithonXAIComponent_SFirePillarConfig_EType;
+extern base::reflection::CType g_type_CCharClassRodomithonXAIComponent_TVFirePillarConfigs;
+extern base::reflection::CType g_type_CCharClassRodotukAIComponent_SAbsorbConfig_EType;
+extern base::reflection::CType g_type_CCharClassRodotukAIComponent_TVAbsorbConfigs;
+extern base::reflection::CType g_type_CCharClassSabotoruAIComponent_ESubspecies;
+extern base::reflection::CType g_type_EForceOpticCamouflageMode;
+extern base::reflection::CType g_type_EShellState;
+extern base::reflection::CType g_type_CCharClassTakumakuAIComponent_ESubspecies;
+extern base::reflection::CType g_type_CCharClassVulkranAIComponent_ESubspecies;
+extern base::reflection::CType g_type_CXParasiteAIComponent_EXParasiteBehaviorType;
+extern base::reflection::CType g_type_CCharClassYamplotXAIComponent_ESubspecies;
+extern base::reflection::CType g_type_EFollowPathRotationMode;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTentacle;
+extern base::reflection::CType g_type_CAnimationPrefix_SPrefix_Enum;
+extern base::reflection::CType g_type_EAnimationTag;
+extern base::reflection::CType g_type_TAnimationTagFlagSet;
+extern base::reflection::CType g_type_CCharClassFlockingSwarmControllerComponent_SRotationMode;
+extern base::reflection::CType g_type_CRntVector_CBreakableTileGroupComponent_STileInfo;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CCentralUnitWeightedEdges;
+extern base::reflection::CType g_type_CCentralUnitComponent_ECentralUnitMode;
+extern base::reflection::CType g_type_CRntVector_CCentralUnitComponent_SStartPointInfo;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_game_logic_collision_EColMat;
+extern base::reflection::CType g_type_SDropProbabilities_SDir;
+extern base::reflection::CType g_type_SDropProbabilities_SType;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CXParasiteBehavior;
+extern base::reflection::CType g_type_CEscapeSequenceExplosionComponent_EExplosionType;
+extern base::reflection::CType g_type_CForcedMovementAreaComponent_EForcedDirection;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CBarelyFrozenIceInfo;
+extern base::reflection::CType g_type_CRntVector_SFXInstanceData_false;
+extern base::reflection::CType g_type_EInputAction;
+extern base::reflection::CType g_type_CRntVector_SActivatabledOnEventInfo;
+extern base::reflection::CType g_type_CRntVector_SBeamBoxActivatable;
+extern base::reflection::CType g_type_EDamageType;
+extern base::reflection::CType g_type_EForcedDamageMode;
+extern base::reflection::CType g_type_EDamageStrength;
+extern base::reflection::CType g_type_EDemolitionPhase;
+extern base::reflection::CType g_type_CDoorShieldLifeComponent_EColor;
+extern base::reflection::CType g_type_CDoorShieldLifeComponent_EDoorsShieldType;
+extern base::reflection::CType g_type_CLavaPoolConfig;
+extern base::reflection::CType g_type_CLiquidPoolBaseComponent_ELiquidType;
+extern base::reflection::CType g_type_CRntVector_CWaterPoolComponent_FloatingEntitiesInfo;
+extern base::reflection::CType g_type_CMeleeComponent_EMeleeTrailFXType;
+extern base::reflection::CType g_type_EAIAnimationStates;
+extern base::reflection::CType g_type_CCharClassEnemyMovement_ETurn180Mode;
+extern base::reflection::CType g_type_ESamusUsingGrapplePullPointStatePullStage;
+extern base::reflection::CType g_type_CSamusMagnetGloveMovementState_ESurfaceType;
+extern base::reflection::CType g_type_CSideEnemyMovement_EDir;
+extern base::reflection::CType g_type_ENavMeshItemType;
+extern base::reflection::CType g_type_ERotationDirection;
+extern base::reflection::CType g_type_CSamusMovement_EUpdateCollisionsPhaseOrder;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CShotLaunchConfig;
+extern base::reflection::CType g_type_ESwifterSpawnGroupDirection;
+extern base::reflection::CType g_type_ESwifterSpawnGroupSpawnMode;
+extern base::reflection::CType g_type_EAutsharpSpawnPointDir;
+extern base::reflection::CType g_type_EAutsniperSpawnPointDir;
+extern base::reflection::CType g_type_ECaterzillaSpawnPointDir;
+extern base::reflection::CType g_type_ECaterzillaSpawnPointOrder;
+extern base::reflection::CType g_type_ESlidleOutSpawnPointDir;
+extern base::reflection::CType g_type_CFreezeRoomConfig;
+extern base::reflection::CType g_type_CFreezeRoomCoolConfig;
+extern base::reflection::CType g_type_CHeatRoomConfig;
+extern base::reflection::CType g_type_CHeatRoomCoolConfig;
+extern base::reflection::CType g_type_CTimelineComponent_ENextPolicy;
+extern base::reflection::CType g_type_CRntVector_EShinesparkTravellingDirection;
+extern base::reflection::CType g_type_CRntVector_ECoolShinesparkSituation;
+extern base::reflection::CType g_type_CRntVector_DoorStateInfo;
+extern base::reflection::CType g_type_CSaveGameLogicAction_EDestination;
+extern base::reflection::CType g_type_CDamageTriggerConfig;
+extern base::reflection::CType g_type_CEmmyStateOverrideLogicAction_EMode;
+extern base::reflection::CType g_type_navmesh_ENavMeshGroup;
+extern base::reflection::CType g_type_CForbiddenEdgesLogicAction_EState;
+extern base::reflection::CType g_type_CPerceptionModifierLogicAction_EMode;
+extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition;
+extern base::reflection::CType g_type_CRntDictionary_CStrId_CRntVector_CStrId;
+extern base::reflection::CType g_type_CElectricGeneratorComponent_EBlackOutZone;
+extern base::reflection::CType g_type_EElevatorDirection;
+extern base::reflection::CType g_type_ETeleporterColorSphere;
+extern base::reflection::CType g_type_CRntVector_SDoorInfo;
+extern base::reflection::CType g_type_CThermalDeviceComponent_EPipeGroup;
+extern base::reflection::CType g_type_ETrainDirection;
+extern base::reflection::CType g_type_CCharClassProjectileMovement_EProjectileMeleeHitReaction;
+extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectTrack_float_SKey;
+extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectTrack_bool_SKey;
+extern base::reflection::CType g_type_CRntVector_GUI_CDisplayObjectTrack_CRntString_SKey;
+extern base::reflection::CType g_type_TActionInsertFlagset;
+extern base::reflection::CType g_type_EShieldAction;
+extern base::reflection::CType g_type_CRntVector_SCameraRailNode;
+extern base::reflection::CType g_type_CRntVector_SCameraSubRail;
+extern base::reflection::CType g_type_EWings;
+extern base::reflection::CType g_type_game_logic_collision_EColMat;
+extern base::reflection::CType g_type_cutscene_EDevelopmentState;
+extern base::reflection::CType g_type_EInFrustumMode;
+extern base::reflection::CType g_type_CCharClassSetCameraNearEvent_EDir;
+extern base::reflection::CType g_type_CCharClassAnalogAimTrack_EAbortAnalogAimInput;
+extern base::reflection::CType g_type_CCharClassToStateTrack_EMaintainFrameMode;
+extern base::reflection::CType g_type_CRntVector_CWeakPtr_game_logic_collision_CCollider;
+extern base::reflection::CType g_type_CGameLink_CEntity;
+extern base::reflection::CType g_type_CRntVector_CGameLink_CEntity;
+extern base::reflection::CType g_type_EFXType;
+extern base::reflection::CType g_type_ELinkType;
+extern base::reflection::CType g_type_IPath_EType;
+extern base::reflection::CType g_type_CAIManager_EAIGroup;
+extern base::reflection::CType g_type_CAIManager_EBumpMode;
+extern base::reflection::CType g_type_ELoadingScreen;
+extern base::reflection::CType g_type_SGeoData;
+extern base::reflection::CType g_type_CRntVector_SGeoData;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_SGeoData;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CMinimapData_TColliderGeoDatasMap;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CMinimapData_SDoorData;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CMinimapData_SEntityData;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CMinimapData_TOccludedIcons;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CMinimapData_SMagnetSurfaceData;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_CMinimapData_STransportSignData;
+extern base::reflection::CType g_type_CRntVector_CMinimapData_SMovingMagnetSurfaceData;
+extern base::reflection::CType g_type_CMinimapDef_TMapIconDefs;
+extern base::reflection::CType g_type_CMinimapDef_TMapLabelDefs;
+extern base::reflection::CType g_type_CSubAreaManager_ETransitionType;
+extern base::reflection::CType g_type_SMusicPriority;
+extern base::reflection::CType g_type_EMusicFadeType;
+extern base::reflection::CType g_type_EMusicManagerInGameState;
+extern base::reflection::CType g_type_sound_CSoundEventsDef_TSoundEventRules;
+extern base::reflection::CType g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial;
+extern base::reflection::CType g_type_CBlackboard_TSectionContainer;
+extern base::reflection::CType g_type_CRntVector_CFXPool_CDefinition;
+extern base::reflection::CType g_type_CRntVector_SLogicPathNode;
+extern base::reflection::CType g_type_CRntVector_SLogicSubPath;
+extern base::reflection::CType g_type_ELOSMode;
+extern base::reflection::CType g_type_ELOSCheckLevel;
+extern base::reflection::CType g_type_CAIComponent_PathLimitSelectionMode;
+extern base::reflection::CType g_type_CRntVector_SFallBackPath;
+extern base::reflection::CType g_type_CRntVector_CSpawnerActorBlueprint;
+extern base::reflection::CType g_type_CRntVector_CGameLink_CSpawnPointComponent;
+extern base::reflection::CType g_type_CSpawnPointComponent_EDynamicSpawnPositionMode;
+extern base::reflection::CType g_type_CSpawnPointComponent_EXCellSpawnPositionMode;
+extern base::reflection::CType g_type_CGrabComponent_ELinkMode;
+extern base::reflection::CType g_type_CInterpolationComponent_EInterpDirection;
+extern base::reflection::CType g_type_CInterpolationComponent_EInterpolationType;
+extern base::reflection::CType g_type_GUI_CButton_TextAlign;
+extern base::reflection::CType g_type_CPooledList_GUI_CDisplayObject;
+extern base::reflection::CType g_type_GUI_CHUD_EForceVisibilityState;
 
 namespace base::reflection {
 
 // The type object of that name; null for a name not listed (a compile error where it is used).
 constexpr const CType* TypeNamed(std::string_view name) {
     if (name == "CAIComponent::PathLimitSelectionMode")
-        return &g_unk_7172a057e0;
+        return &g_type_CAIComponent_PathLimitSelectionMode;
     if (name == "CAIManager::EAIGroup")
-        return &g_unk_71727bc290;
+        return &g_type_CAIManager_EAIGroup;
     if (name == "CAIManager::EBumpMode")
-        return &g_unk_71727bc3f0;
+        return &g_type_CAIManager_EBumpMode;
     if (name == "CActorLayer")
-        return &g_unk_71726a07a0;
+        return &g_type_CActorLayer;
     if (name == "CAnimationPrefix::SPrefix::Enum")
-        return &g_unk_717270dfd0;
+        return &g_type_CAnimationPrefix_SPrefix_Enum;
     if (name == "CAutoolAIComponent::EThrusterMode")
-        return &g_unk_71726be830;
+        return &g_type_CAutoolAIComponent_EThrusterMode;
     if (name == "CBlackboard::TSectionContainer")
-        return &g_unk_71729fc870;
+        return &g_type_CBlackboard_TSectionContainer;
     if (name == "CCentralUnitComponent::ECentralUnitMode")
-        return &g_unk_7172714248;
+        return &g_type_CCentralUnitComponent_ECentralUnitMode;
     if (name == "CCharClassAnalogAimTrack::EAbortAnalogAimInput")
-        return &g_unk_71727a0738;
+        return &g_type_CCharClassAnalogAimTrack_EAbortAnalogAimInput;
     if (name == "CCharClassDredhedAIComponent::ESubspecies")
-        return &g_unk_71726da478;
+        return &g_type_CCharClassDredhedAIComponent_ESubspecies;
     if (name == "CCharClassDropterAIComponent::ESubspecies")
-        return &g_unk_71726dae18;
+        return &g_type_CCharClassDropterAIComponent_ESubspecies;
     if (name == "CCharClassEnemyMovement::ETurn180Mode")
-        return &g_unk_717273a2e0;
+        return &g_type_CCharClassEnemyMovement_ETurn180Mode;
     if (name == "CCharClassFlockingSwarmControllerComponent::SRotationMode")
-        return &g_unk_7172710398;
+        return &g_type_CCharClassFlockingSwarmControllerComponent_SRotationMode;
     if (name == "CCharClassGooplotAIComponent::ESubspecies")
-        return &g_unk_71726e7318;
+        return &g_type_CCharClassGooplotAIComponent_ESubspecies;
     if (name == "CCharClassHecathonAIComponent::ESubspecies")
-        return &g_unk_71726e8b98;
+        return &g_type_CCharClassHecathonAIComponent_ESubspecies;
     if (name == "CCharClassInfesterAIComponent::ESubspecies")
-        return &g_unk_71726ec150;
+        return &g_type_CCharClassInfesterAIComponent_ESubspecies;
     if (name == "CCharClassNailongThornsAttack::EDepthornAttackType")
-        return &g_unk_71726f48e0;
+        return &g_type_CCharClassNailongThornsAttack_EDepthornAttackType;
     if (name == "CCharClassPoisonFlyAIComponent::ESubspecies")
-        return &g_unk_71726fa160;
+        return &g_type_CCharClassPoisonFlyAIComponent_ESubspecies;
     if (name == "CCharClassProjectileMovement::EProjectileMeleeHitReaction")
-        return &g_unk_7172755268;
+        return &g_type_CCharClassProjectileMovement_EProjectileMeleeHitReaction;
     if (name == "CCharClassQuetzoaAIComponent::ESubspecies")
-        return &g_unk_71726fbc20;
+        return &g_type_CCharClassQuetzoaAIComponent_ESubspecies;
     if (name == "CCharClassRodomithonXAIComponent::SFirePillarConfig::EType")
-        return &g_unk_71726fdc20;
+        return &g_type_CCharClassRodomithonXAIComponent_SFirePillarConfig_EType;
     if (name == "CCharClassRodomithonXAIComponent::TVFirePillarConfigs")
-        return &g_unk_71726fe140;
+        return &g_type_CCharClassRodomithonXAIComponent_TVFirePillarConfigs;
     if (name == "CCharClassRodotukAIComponent::SAbsorbConfig::EType")
-        return &g_unk_71726fee48;
+        return &g_type_CCharClassRodotukAIComponent_SAbsorbConfig_EType;
     if (name == "CCharClassRodotukAIComponent::TVAbsorbConfigs")
-        return &g_unk_71726ff368;
+        return &g_type_CCharClassRodotukAIComponent_TVAbsorbConfigs;
     if (name == "CCharClassSabotoruAIComponent::ESubspecies")
-        return &g_unk_71727006c0;
+        return &g_type_CCharClassSabotoruAIComponent_ESubspecies;
     if (name == "CCharClassSetCameraNearEvent::EDir")
-        return &g_unk_717279cb00;
+        return &g_type_CCharClassSetCameraNearEvent_EDir;
     if (name == "CCharClassTakumakuAIComponent::ESubspecies")
-        return &g_unk_7172709868;
+        return &g_type_CCharClassTakumakuAIComponent_ESubspecies;
     if (name == "CCharClassToStateTrack::EMaintainFrameMode")
-        return &g_unk_71727adf10;
+        return &g_type_CCharClassToStateTrack_EMaintainFrameMode;
     if (name == "CCharClassVulkranAIComponent::ESubspecies")
-        return &g_unk_717270a2f8;
+        return &g_type_CCharClassVulkranAIComponent_ESubspecies;
     if (name == "CCharClassYamplotXAIComponent::ESubspecies")
-        return &g_unk_717270c198;
+        return &g_type_CCharClassYamplotXAIComponent_ESubspecies;
     if (name == "CChozoWarriorAIComponent::ETransformationType")
-        return &g_unk_71726d10e8;
+        return &g_type_CChozoWarriorAIComponent_ETransformationType;
     if (name == "CDamageTriggerConfig")
-        return &g_unk_717274aef8;
+        return &g_type_CDamageTriggerConfig;
     if (name == "CDoorShieldLifeComponent::EColor")
-        return &g_unk_7172731d68;
+        return &g_type_CDoorShieldLifeComponent_EColor;
     if (name == "CDoorShieldLifeComponent::EDoorsShieldType")
-        return &g_unk_7172731ec8;
+        return &g_type_CDoorShieldLifeComponent_EDoorsShieldType;
     if (name == "CElectricGeneratorComponent::EBlackOutZone")
-        return &g_unk_7172750038;
+        return &g_type_CElectricGeneratorComponent_EBlackOutZone;
     if (name == "CEmmyStateOverrideLogicAction::EMode")
-        return &g_unk_717274b478;
+        return &g_type_CEmmyStateOverrideLogicAction_EMode;
     if (name == "CEscapeSequenceExplosionComponent::EExplosionType")
-        return &g_unk_717271e138;
+        return &g_type_CEscapeSequenceExplosionComponent_EExplosionType;
     if (name == "CForbiddenEdgesLogicAction::EState")
-        return &g_unk_717274b9f8;
+        return &g_type_CForbiddenEdgesLogicAction_EState;
     if (name == "CForcedMovementAreaComponent::EForcedDirection")
-        return &g_unk_717271fc20;
+        return &g_type_CForcedMovementAreaComponent_EForcedDirection;
     if (name == "CFreezeRoomConfig")
-        return &g_unk_7172745d60;
+        return &g_type_CFreezeRoomConfig;
     if (name == "CFreezeRoomCoolConfig")
-        return &g_unk_7172745ea0;
+        return &g_type_CFreezeRoomCoolConfig;
     if (name == "CGameLink<CActor>")
-        return &g_unk_717269bb48;
+        return &g_type_CGameLink_CActor;
     if (name == "CGameLink<CEntity>")
-        return &g_unk_71727b6270;
+        return &g_type_CGameLink_CEntity;
     if (name == "CGrabComponent::ELinkMode")
-        return &g_unk_7172a08f58;
+        return &g_type_CGrabComponent_ELinkMode;
     if (name == "CHeatRoomConfig")
-        return &g_unk_71727464f0;
+        return &g_type_CHeatRoomConfig;
     if (name == "CHeatRoomCoolConfig")
-        return &g_unk_7172746630;
+        return &g_type_CHeatRoomCoolConfig;
     if (name == "CInterpolationComponent::EInterpDirection")
-        return &g_unk_7172a0a8c8;
+        return &g_type_CInterpolationComponent_EInterpDirection;
     if (name == "CInterpolationComponent::EInterpolationType")
-        return &g_unk_7172a0aa28;
+        return &g_type_CInterpolationComponent_EInterpolationType;
     if (name == "CLavaPoolConfig")
-        return &g_unk_71727333a8;
+        return &g_type_CLavaPoolConfig;
     if (name == "CLiquidPoolBaseComponent::ELiquidType")
-        return &g_unk_7172733be8;
+        return &g_type_CLiquidPoolBaseComponent_ELiquidType;
     if (name == "CMeleeComponent::EMeleeTrailFXType")
-        return &g_unk_7172738458;
+        return &g_type_CMeleeComponent_EMeleeTrailFXType;
     if (name == "CMinimapDef::TMapIconDefs")
-        return &g_unk_71727c7a78;
+        return &g_type_CMinimapDef_TMapIconDefs;
     if (name == "CMinimapDef::TMapLabelDefs")
-        return &g_unk_71727c7e70;
+        return &g_type_CMinimapDef_TMapLabelDefs;
     if (name == "CPerceptionModifierLogicAction::EMode")
-        return &g_unk_717274bf98;
+        return &g_type_CPerceptionModifierLogicAction_EMode;
     if (name == "CPlaythrough::TDictCheckpointDatas")
-        return &g_unk_71726acd78;
+        return &g_type_CPlaythrough_TDictCheckpointDatas;
     if (name == "CRinkaUnitComponent::ECentralUnitType")
-        return &g_unk_71726fcf90;
+        return &g_type_CRinkaUnitComponent_ECentralUnitType;
     if (name == "CRinkaUnitComponent::ERinkaType")
-        return &g_unk_71726fce30;
+        return &g_type_CRinkaUnitComponent_ERinkaType;
     if (name == "CSamusMagnetGloveMovementState::ESurfaceType")
-        return &g_unk_717273c4e8;
+        return &g_type_CSamusMagnetGloveMovementState_ESurfaceType;
     if (name == "CSamusMovement::EUpdateCollisionsPhaseOrder")
-        return &g_unk_7172740e68;
+        return &g_type_CSamusMovement_EUpdateCollisionsPhaseOrder;
     if (name == "CSaveGameLogicAction::EDestination")
-        return &g_unk_717274a090;
+        return &g_type_CSaveGameLogicAction_EDestination;
     if (name == "CSideEnemyMovement::EDir")
-        return &g_unk_717273d020;
+        return &g_type_CSideEnemyMovement_EDir;
     if (name == "CSpawnPointComponent::EDynamicSpawnPositionMode")
-        return &g_unk_7172a073c8;
+        return &g_type_CSpawnPointComponent_EDynamicSpawnPositionMode;
     if (name == "CSpawnPointComponent::EXCellSpawnPositionMode")
-        return &g_unk_7172a07528;
+        return &g_type_CSpawnPointComponent_EXCellSpawnPositionMode;
     if (name == "CSubAreaManager::ETransitionType")
-        return &g_unk_71729da710;
+        return &g_type_CSubAreaManager_ETransitionType;
     if (name == "CThermalDeviceComponent::EPipeGroup")
-        return &g_unk_7172752160;
+        return &g_type_CThermalDeviceComponent_EPipeGroup;
     if (name == "CTimelineComponent::ENextPolicy")
-        return &g_unk_7172746d98;
+        return &g_type_CTimelineComponent_ENextPolicy;
     if (name == "CXParasiteAIComponent::EXParasiteBehaviorType")
-        return &g_unk_717270b710;
+        return &g_type_CXParasiteAIComponent_EXParasiteBehaviorType;
     if (name == "EAIAnimationStates")
-        return &g_unk_717273a108;
+        return &g_type_EAIAnimationStates;
     if (name == "EAimDirection")
-        return &g_unk_71726b1ad8;
+        return &g_type_EAimDirection;
     if (name == "EAnimationTag")
-        return &g_unk_717270e1e8;
+        return &g_type_EAnimationTag;
     if (name == "EAutsharpSpawnPointDir")
-        return &g_unk_71727442b0;
+        return &g_type_EAutsharpSpawnPointDir;
     if (name == "EAutsniperSpawnPointDir")
-        return &g_unk_7172744578;
+        return &g_type_EAutsniperSpawnPointDir;
     if (name == "ECaterzillaSpawnPointDir")
-        return &g_unk_7172744838;
+        return &g_type_ECaterzillaSpawnPointDir;
     if (name == "ECaterzillaSpawnPointOrder")
-        return &g_unk_7172744998;
+        return &g_type_ECaterzillaSpawnPointOrder;
     if (name == "EDamageStrength")
-        return &g_unk_7172730858;
+        return &g_type_EDamageStrength;
     if (name == "EDamageType")
-        return &g_unk_7172730420;
+        return &g_type_EDamageType;
     if (name == "EDemolitionPhase")
-        return &g_unk_7172730b30;
+        return &g_type_EDemolitionPhase;
     if (name == "EElevatorDirection")
-        return &g_unk_7172750790;
+        return &g_type_EElevatorDirection;
     if (name == "EFXType")
-        return &g_unk_71727b8dd8;
+        return &g_type_EFXType;
     if (name == "EFollowPathRotationMode")
-        return &g_unk_717270c900;
+        return &g_type_EFollowPathRotationMode;
     if (name == "EForceOpticCamouflageMode")
-        return &g_unk_7172703d20;
+        return &g_type_EForceOpticCamouflageMode;
     if (name == "EForcedDamageMode")
-        return &g_unk_7172730580;
+        return &g_type_EForcedDamageMode;
     if (name == "EIceMode")
-        return &g_unk_71726df9e0;
+        return &g_type_EIceMode;
     if (name == "EInFrustumMode")
-        return &g_unk_71727952a8;
+        return &g_type_EInFrustumMode;
     if (name == "EInputAction")
-        return &g_unk_7172729bc0;
+        return &g_type_EInputAction;
     if (name == "EJumpType")
-        return &g_unk_71726bd748;
+        return &g_type_EJumpType;
     if (name == "ELOSCheckLevel")
-        return &g_unk_7172a05680;
+        return &g_type_ELOSCheckLevel;
     if (name == "ELOSMode")
-        return &g_unk_7172a05520;
+        return &g_type_ELOSMode;
     if (name == "ELavaCarpetState")
-        return &g_unk_71726d1f78;
+        return &g_type_ELavaCarpetState;
     if (name == "ELavaDropArm")
-        return &g_unk_71726d37e8;
+        return &g_type_ELavaDropArm;
     if (name == "ELavaDropArmPos")
-        return &g_unk_71726d3948;
+        return &g_type_ELavaDropArmPos;
     if (name == "ELinkType")
-        return &g_unk_71727b8ef8;
+        return &g_type_ELinkType;
     if (name == "ELoadingScreen")
-        return &g_unk_71727c0710;
+        return &g_type_ELoadingScreen;
     if (name == "EMinimapMode")
-        return &g_unk_71726dfb40;
+        return &g_type_EMinimapMode;
     if (name == "EMusicFadeType")
-        return &g_unk_71729f1018;
+        return &g_type_EMusicFadeType;
     if (name == "EMusicManagerInGameState")
-        return &g_unk_71729f1178;
+        return &g_type_EMusicManagerInGameState;
     if (name == "ENavMeshItemType")
-        return &g_unk_717273d9d0;
+        return &g_type_ENavMeshItemType;
     if (name == "ERotationDirection")
-        return &g_unk_7172740788;
+        return &g_type_ERotationDirection;
     if (name == "ESamusUsingGrapplePullPointStatePullStage")
-        return &g_unk_717273ae48;
+        return &g_type_ESamusUsingGrapplePullPointStatePullStage;
     if (name == "EShellState")
-        return &g_unk_7172707020;
+        return &g_type_EShellState;
     if (name == "EShieldAction")
-        return &g_unk_7172772bb0;
+        return &g_type_EShieldAction;
     if (name == "ESlidleOutSpawnPointDir")
-        return &g_unk_7172745348;
+        return &g_type_ESlidleOutSpawnPointDir;
     if (name == "ESpinningNailsSpeed")
-        return &g_unk_71726f0ca0;
+        return &g_type_ESpinningNailsSpeed;
     if (name == "ESpinningNailsState")
-        return &g_unk_71726f0b40;
+        return &g_type_ESpinningNailsState;
     if (name == "ESwifterSpawnGroupDirection")
-        return &g_unk_7172743e90;
+        return &g_type_ESwifterSpawnGroupDirection;
     if (name == "ESwifterSpawnGroupSpawnMode")
-        return &g_unk_7172743ff0;
+        return &g_type_ESwifterSpawnGroupSpawnMode;
     if (name == "ETeleporterColorSphere")
-        return &g_unk_7172751840;
+        return &g_type_ETeleporterColorSphere;
     if (name == "ETrainDirection")
-        return &g_unk_7172752bb0;
+        return &g_type_ETrainDirection;
     if (name == "EWings")
-        return &g_unk_717277df90;
+        return &g_type_EWings;
     if (name == "GUI::CButton::TextAlign")
-        return &g_unk_7172a0d1b8;
+        return &g_type_GUI_CButton_TextAlign;
     if (name == "GUI::CHUD::EForceVisibilityState")
-        return &g_unk_7172a0f690;
+        return &g_type_GUI_CHUD_EForceVisibilityState;
     if (name == "IPath::EType")
-        return &g_unk_71727bb8e8;
+        return &g_type_IPath_EType;
     if (name == "SBigkranXSpitLaunchConfig")
-        return &g_unk_71726c1e98;
+        return &g_type_SBigkranXSpitLaunchConfig;
     if (name == "SDropProbabilities::SDir")
-        return &g_unk_717271b970;
+        return &g_type_SDropProbabilities_SDir;
     if (name == "SDropProbabilities::SType")
-        return &g_unk_717271bad0;
+        return &g_type_SDropProbabilities_SType;
     if (name == "SGeoData")
-        return &g_unk_71727c15f0;
+        return &g_type_SGeoData;
     if (name == "SLaunchConfig")
-        return &g_unk_71726a7b48;
+        return &g_type_SLaunchConfig;
     if (name == "SMusicPriority")
-        return &g_unk_71729f0d58;
+        return &g_type_SMusicPriority;
     if (name == "TActionInsertFlagset")
-        return &g_unk_71727695f8;
+        return &g_type_TActionInsertFlagset;
     if (name == "TAnimationTagFlagSet")
-        return &g_unk_717270e348;
+        return &g_type_TAnimationTagFlagSet;
     if (name == "TCoolShinesparkSituation")
-        return &g_unk_71726b0808;
+        return &g_type_TCoolShinesparkSituation;
     if (name == "TLaunchConfigs")
-        return &g_unk_71726a7f08;
+        return &g_type_TLaunchConfigs;
     if (name == "TPatterns")
-        return &g_unk_71726f5ac0;
+        return &g_type_TPatterns;
     if (name == "TShinesparkTravellingDirectionFlagSet")
-        return &g_unk_71726b0570;
+        return &g_type_TShinesparkTravellingDirectionFlagSet;
     if (name == "animtree::CAnimatedNodeDef::EAnimNodeType")
-        return &g_unk_71726a8fa0;
+        return &g_type_animtree_CAnimatedNodeDef_EAnimNodeType;
     if (name == "base::global::CArray<sound::CAudioMaterial, EnumClass<base::snd::EMaterial>::Count, base::snd::EMaterial>")
-        return &g_unk_71729fa4e8;
+        return &g_type_CArray_sound_CAudioMaterial_EnumClass_base_snd_EMaterial_Count_base_snd_EMaterial;
     if (name == "base::global::CPooledList<GUI::CDisplayObject*>")
-        return &g_unk_7172a0db28;
+        return &g_type_CPooledList_GUI_CDisplayObject;
     if (name == "base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>")
-        return &g_unk_717274ef10;
+        return &g_type_CRntDictionary_CStrId_CRntVector_CStrId;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SDoorData>")
-        return &g_unk_71727c3110;
+        return &g_type_CRntSmallDictionary_CStrId_CMinimapData_SDoorData;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SEntityData>")
-        return &g_unk_71727c3508;
+        return &g_type_CRntSmallDictionary_CStrId_CMinimapData_SEntityData;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SMagnetSurfaceData>")
-        return &g_unk_71727c3cf8;
+        return &g_type_CRntSmallDictionary_CStrId_CMinimapData_SMagnetSurfaceData;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::STransportSignData>")
-        return &g_unk_71727c40f0;
+        return &g_type_CRntSmallDictionary_CStrId_CMinimapData_STransportSignData;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>")
-        return &g_unk_71727c2d18;
+        return &g_type_CRntSmallDictionary_CStrId_CMinimapData_TColliderGeoDatasMap;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TOccludedIcons>")
-        return &g_unk_71727c3900;
+        return &g_type_CRntSmallDictionary_CStrId_CMinimapData_TOccludedIcons;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, SGeoData>")
-        return &g_unk_71727c2920;
+        return &g_type_CRntSmallDictionary_CStrId_SGeoData;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, base::global::CFilePathStrId>")
-        return &g_unk_7101d5f6a8;
+        return &g_type_CRntSmallDictionary_CStrId_CFilePathStrId;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>")
-        return &g_unk_7101d5f2b0;
+        return &g_type_CRntSmallDictionary_CStrId_CStrId;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, float>")
-        return &g_unk_7101d60688;
+        return &g_type_CRntSmallDictionary_CStrId_float;
     if (name == "base::global::CRntSmallDictionary<base::global::CStrId, game::logic::collision::EColMat>")
-        return &g_unk_7172718518;
+        return &g_type_CRntSmallDictionary_CStrId_game_logic_collision_EColMat;
     if (name == "base::global::CRntVector< std::unique_ptr<CPlaythroughDef::SCheckpointDef> >")
-        return &g_unk_71726adc98;
+        return &g_type_CRntVector_std_unique_ptr_CPlaythroughDef_SCheckpointDef;
     if (name == "base::global::CRntVector<CBreakableTileGroupComponent::STileInfo>")
-        return &g_unk_7172711ad0;
+        return &g_type_CRntVector_CBreakableTileGroupComponent_STileInfo;
     if (name == "base::global::CRntVector<CCentralUnitComponent::SStartPointInfo>")
-        return &g_unk_7172714630;
+        return &g_type_CRntVector_CCentralUnitComponent_SStartPointInfo;
     if (name == "base::global::CRntVector<CCooldownXBossFireBallDef>")
-        return &g_unk_71726d62c0;
+        return &g_type_CRntVector_CCooldownXBossFireBallDef;
     if (name == "base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>")
-        return &g_unk_71726d4150;
+        return &g_type_CRntVector_CCooldownXBossLavaDropsMovementDef;
     if (name == "base::global::CRntVector<CFXPool::CDefinition>")
-        return &g_unk_71729fd4b8;
+        return &g_type_CRntVector_CFXPool_CDefinition;
     if (name == "base::global::CRntVector<CGameLink<CActor>>")
-        return &g_unk_717269bf08;
+        return &g_type_CRntVector_CGameLink_CActor;
     if (name == "base::global::CRntVector<CGameLink<CEntity>>")
-        return &g_unk_71727b6630;
+        return &g_type_CRntVector_CGameLink_CEntity;
     if (name == "base::global::CRntVector<CGameLink<CSpawnPointComponent>>")
-        return &g_unk_7172a07250;
+        return &g_type_CRntVector_CGameLink_CSpawnPointComponent;
     if (name == "base::global::CRntVector<CMinimapData::SMovingMagnetSurfaceData>")
-        return &g_unk_71727c44e8;
+        return &g_type_CRntVector_CMinimapData_SMovingMagnetSurfaceData;
     if (name == "base::global::CRntVector<CSpawnerActorBlueprint>")
-        return &g_unk_7172a06cf0;
+        return &g_type_CRntVector_CSpawnerActorBlueprint;
     if (name == "base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>")
-        return &g_unk_7172734a68;
+        return &g_type_CRntVector_CWaterPoolComponent_FloatingEntitiesInfo;
     if (name == "base::global::CRntVector<DoorStateInfo>")
-        return &g_unk_7172748d20;
+        return &g_type_CRntVector_DoorStateInfo;
     if (name == "base::global::CRntVector<ECoolShinesparkSituation>")
-        return &g_unk_7172747b50;
+        return &g_type_CRntVector_ECoolShinesparkSituation;
     if (name == "base::global::CRntVector<EShinesparkTravellingDirection>")
-        return &g_unk_7172747758;
+        return &g_type_CRntVector_EShinesparkTravellingDirection;
     if (name == "base::global::CRntVector<GUI::CDisplayObjectTrack<base::global::CRntString>::SKey>")
-        return &g_unk_7172760b10;
+        return &g_type_CRntVector_GUI_CDisplayObjectTrack_CRntString_SKey;
     if (name == "base::global::CRntVector<GUI::CDisplayObjectTrack<bool>::SKey>")
-        return &g_unk_71727605d8;
+        return &g_type_CRntVector_GUI_CDisplayObjectTrack_bool_SKey;
     if (name == "base::global::CRntVector<GUI::CDisplayObjectTrack<float>::SKey>")
-        return &g_unk_71727600a0;
+        return &g_type_CRntVector_GUI_CDisplayObjectTrack_float_SKey;
     if (name == "base::global::CRntVector<SActivatabledOnEventInfo>")
-        return &g_unk_717272c848;
+        return &g_type_CRntVector_SActivatabledOnEventInfo;
     if (name == "base::global::CRntVector<SBeamBoxActivatable>")
-        return &g_unk_717272e550;
+        return &g_type_CRntVector_SBeamBoxActivatable;
     if (name == "base::global::CRntVector<SCameraRailNode>")
-        return &g_unk_717277b510;
+        return &g_type_CRntVector_SCameraRailNode;
     if (name == "base::global::CRntVector<SCameraSubRail>")
-        return &g_unk_717277b908;
+        return &g_type_CRntVector_SCameraSubRail;
     if (name == "base::global::CRntVector<SDoorInfo>")
-        return &g_unk_7172751fe8;
+        return &g_type_CRntVector_SDoorInfo;
     if (name == "base::global::CRntVector<SFXInstanceData, false>")
-        return &g_unk_71727227b0;
+        return &g_type_CRntVector_SFXInstanceData_false;
     if (name == "base::global::CRntVector<SFallBackPath>")
-        return &g_unk_7172a05bc8;
+        return &g_type_CRntVector_SFallBackPath;
     if (name == "base::global::CRntVector<SGeoData>")
-        return &g_unk_71727c2130;
+        return &g_type_CRntVector_SGeoData;
     if (name == "base::global::CRntVector<SLogicPathNode>")
-        return &g_unk_71729fe538;
+        return &g_type_CRntVector_SLogicPathNode;
     if (name == "base::global::CRntVector<SLogicSubPath>")
-        return &g_unk_71729fe930;
+        return &g_type_CRntVector_SLogicSubPath;
     if (name == "base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>")
-        return &g_unk_71726a9658;
+        return &g_type_CRntVector_animtree_CAnimTreeDef_TAnimTreeLinkDef;
     if (name == "base::global::CRntVector<base::animation::CBlendSpaceResource::SBlendTarget>")
-        return &g_unk_7101d4bfc0;
+        return &g_type_CRntVector_base_animation_CBlendSpaceResource_SBlendTarget;
     if (name == "base::global::CRntVector<base::global::CFilePathStrId>")
-        return &g_unk_7101d5d188;
+        return &g_type_CRntVector_CFilePathStrId;
     if (name == "base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>>")
-        return &g_unk_71726ed758;
+        return &g_type_CRntVector_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern;
     if (name == "base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>")
-        return &g_unk_71726ef250;
+        return &g_type_CRntVector_CRntVector_std_unique_ptr_CBouncingCreaturesLaunchPattern;
     if (name == "base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>>")
-        return &g_unk_71726d5ea0;
+        return &g_type_CRntVector_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef;
     if (name == "base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaCarpetDef>>>")
-        return &g_unk_71726d2758;
+        return &g_type_CRntVector_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef;
     if (name == "base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>")
-        return &g_unk_71726f1480;
+        return &g_type_CRntVector_CRntVector_std_unique_ptr_CKraidSpinningNailsDef;
     if (name == "base::global::CRntVector<base::global::CWeakPtr<game::logic::collision::CCollider>>")
-        return &g_unk_71727b06e8;
+        return &g_type_CRntVector_CWeakPtr_game_logic_collision_CCollider;
     if (name == "base::global::CRntVector<float32>")
-        return &g_unk_7101d5e168;
+        return &g_type_CRntVector_float32;
     if (name == "base::global::CRntVector<navmesh::CDynamicSmartLinkGroup::SDynamicSmartLinkRulesSet>")
-        return &g_unk_71726a2450;
+        return &g_type_CRntVector_navmesh_CDynamicSmartLinkGroup_SDynamicSmartLinkRulesSet;
     if (name == "base::global::CRntVector<std::unique_ptr<CAttackPreset>>")
-        return &g_unk_71726b28e0;
+        return &g_type_CRntVector_std_unique_ptr_CAttackPreset;
     if (name == "base::global::CRntVector<std::unique_ptr<CBarelyFrozenIceInfo>>")
-        return &g_unk_7172720320;
+        return &g_type_CRntVector_std_unique_ptr_CBarelyFrozenIceInfo;
     if (name == "base::global::CRntVector<std::unique_ptr<CCentralUnitWeightedEdges>>")
-        return &g_unk_7172714058;
+        return &g_type_CRntVector_std_unique_ptr_CCentralUnitWeightedEdges;
     if (name == "base::global::CRntVector<std::unique_ptr<CChozoRobotSoldierCannonShotPattern>>")
-        return &g_unk_71726ca4e8;
+        return &g_type_CRntVector_std_unique_ptr_CChozoRobotSoldierCannonShotPattern;
     if (name == "base::global::CRntVector<std::unique_ptr<CEmmyAutoForbiddenEdgesDef>>")
-        return &g_unk_71726e04e8;
+        return &g_type_CRntVector_std_unique_ptr_CEmmyAutoForbiddenEdgesDef;
     if (name == "base::global::CRntVector<std::unique_ptr<CEmmyAutoGlobalSmartLinkDef>>")
-        return &g_unk_71726e0908;
+        return &g_type_CRntVector_std_unique_ptr_CEmmyAutoGlobalSmartLinkDef;
     if (name == "base::global::CRntVector<std::unique_ptr<CEmmyOverrideDeathPositionDef>>")
-        return &g_unk_71726e00c8;
+        return &g_type_CRntVector_std_unique_ptr_CEmmyOverrideDeathPositionDef;
     if (name == "base::global::CRntVector<std::unique_ptr<CPattern>>")
-        return &g_unk_71726f5eb8;
+        return &g_type_CRntVector_std_unique_ptr_CPattern;
     if (name == "base::global::CRntVector<std::unique_ptr<CPolypFallPattern>>")
-        return &g_unk_71726e9b38;
+        return &g_type_CRntVector_std_unique_ptr_CPolypFallPattern;
     if (name == "base::global::CRntVector<std::unique_ptr<CShootDCBones>>")
-        return &g_unk_71726f5280;
+        return &g_type_CRntVector_std_unique_ptr_CShootDCBones;
     if (name == "base::global::CRntVector<std::unique_ptr<CShotLaunchConfig>>")
-        return &g_unk_7172741f48;
+        return &g_type_CRntVector_std_unique_ptr_CShotLaunchConfig;
     if (name == "base::global::CRntVector<std::unique_ptr<CTentacle>>")
-        return &g_unk_717270d668;
+        return &g_type_CRntVector_std_unique_ptr_CTentacle;
     if (name == "base::global::CRntVector<std::unique_ptr<CTriggerComponent::SActivationCondition>>")
-        return &g_unk_717274dad8;
+        return &g_type_CRntVector_std_unique_ptr_CTriggerComponent_SActivationCondition;
     if (name == "base::global::CRntVector<std::unique_ptr<CXParasiteBehavior>>")
-        return &g_unk_717271c1a0;
+        return &g_type_CRntVector_std_unique_ptr_CXParasiteBehavior;
     if (name == "base::global::CRntVector<std::unique_ptr<animtree::CAnimTreeElementDef>>")
-        return &g_unk_71726aa3a0;
+        return &g_type_CRntVector_std_unique_ptr_animtree_CAnimTreeElementDef;
     if (name == "base::global::CRntVector<std::unique_ptr<querysystem::CEvaluator>>")
-        return &g_unk_71726a4ec8;
+        return &g_type_CRntVector_std_unique_ptr_querysystem_CEvaluator;
     if (name == "base::global::CRntVector<std::unique_ptr<querysystem::CFilter>>")
-        return &g_unk_71726a6138;
+        return &g_type_CRntVector_std_unique_ptr_querysystem_CFilter;
     if (name == "base::global::timeline::TLayers")
-        return &g_unk_7101d580f0;
+        return &g_type_timeline_TLayers;
     if (name == "base::input::ERumbleType")
-        return &g_unk_7101d58410;
+        return &g_type_base_input_ERumbleType;
     if (name == "base::math::EMaxAxis")
-        return &g_unk_7101d58a60;
+        return &g_type_base_math_EMaxAxis;
     if (name == "base::math::ETransformSpace")
-        return &g_unk_7101d58900;
+        return &g_type_base_math_ETransformSpace;
     if (name == "base::snd::EAttenuationCurve")
-        return &g_unk_7108b6cb28;
+        return &g_type_base_snd_EAttenuationCurve;
     if (name == "base::snd::ELowPassFilter")
-        return &g_unk_7108b6cde8;
+        return &g_type_base_snd_ELowPassFilter;
     if (name == "base::snd::EPositionalType")
-        return &g_unk_7108b6cf48;
+        return &g_type_base_snd_EPositionalType;
     if (name == "base::snd::EReverbIntensity")
-        return &g_unk_7108b6cc88;
+        return &g_type_base_snd_EReverbIntensity;
     if (name == "base::snd::ESndLogicId")
-        return &g_unk_7108b6d270;
+        return &g_type_base_snd_ESndLogicId;
     if (name == "base::snd::ESndPlayerId")
-        return &g_unk_7108b6d110;
+        return &g_type_base_snd_ESndPlayerId;
     if (name == "base::snd::ESndType")
-        return &g_unk_7108b6c9c8;
+        return &g_type_base_snd_ESndType;
     if (name == "base::spatial::CPolygonCollection2D")
-        return &g_unk_7108b6fd78;
+        return &g_type_base_spatial_CPolygonCollection2D;
     if (name == "behaviortree::CParallel::EPolicy")
-        return &g_unk_71726bbbb0;
+        return &g_type_behaviortree_CParallel_EPolicy;
     if (name == "behaviortree::SCompareOperator::Enum")
-        return &g_unk_71726bc290;
+        return &g_type_behaviortree_SCompareOperator_Enum;
     if (name == "behaviortree::SStatus::Enum")
-        return &g_unk_71726bc130;
+        return &g_type_behaviortree_SStatus_Enum;
     if (name == "cutscene::EDevelopmentState")
-        return &g_unk_7172795110;
+        return &g_type_cutscene_EDevelopmentState;
     if (name == "engine::utils::ELightPreset")
-        return &g_unk_716e5992a0;
+        return &g_type_engine_utils_ELightPreset;
     if (name == "engine::utils::EMaterialConstantColor")
-        return &g_unk_716e599140;
+        return &g_type_engine_utils_EMaterialConstantColor;
     if (name == "game::logic::collision::EColMat")
-        return &g_unk_7172791c90;
+        return &g_type_game_logic_collision_EColMat;
     if (name == "msapi::api::shdr::EShaderType")
-        return &g_unk_716e34af70;
+        return &g_type_msapi_api_shdr_EShaderType;
     if (name == "msapi::api::types::blendFactor::EBlendFactor")
-        return &g_unk_716e34b9d0;
+        return &g_type_msapi_api_types_blendFactor_EBlendFactor;
     if (name == "msapi::api::types::blendOp::EBlendOp")
-        return &g_unk_716e34b8b0;
+        return &g_type_msapi_api_types_blendOp_EBlendOp;
     if (name == "msapi::api::types::cmpMode::ECmpMode")
-        return &g_unk_716e34bc10;
+        return &g_type_msapi_api_types_cmpMode_ECmpMode;
     if (name == "msapi::api::types::cullMode::ECullMode")
-        return &g_unk_716e34baf0;
+        return &g_type_msapi_api_types_cullMode_ECullMode;
     if (name == "msapi::api::types::fillMode::EFillMode")
-        return &g_unk_716e34c090;
+        return &g_type_msapi_api_types_fillMode_EFillMode;
     if (name == "msapi::api::types::stencilOp::EStencilOp")
-        return &g_unk_716e34bd30;
+        return &g_type_msapi_api_types_stencilOp_EStencilOp;
     if (name == "msapi::api::types::textureAddress::ETextureAddress")
-        return &g_unk_716e34be50;
+        return &g_type_msapi_api_types_textureAddress_ETextureAddress;
     if (name == "msapi::api::types::textureFilter::ETextureFilter")
-        return &g_unk_716e34bf70;
+        return &g_type_msapi_api_types_textureFilter_ETextureFilter;
     if (name == "msapi::material::ETranslucencyType")
-        return &g_unk_716e352788;
+        return &g_type_msapi_material_ETranslucencyType;
     if (name == "navmesh::ENavMeshGroup")
-        return &g_unk_717274b898;
+        return &g_type_navmesh_ENavMeshGroup;
     if (name == "sound::CSoundEventsDef::TSoundEventRules")
-        return &g_unk_71729f8d30;
+        return &g_type_sound_CSoundEventsDef_TSoundEventRules;
     return nullptr;
 }
 

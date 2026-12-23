@@ -17,7 +17,7 @@ void fn_7100cd1c9c(void* dst, const void* src) __attribute__((visibility("hidden
 extern char g_unk_717279caf8;
 extern char g_unk_717279cc18;
 namespace CCharClassSetCameraNearEvent { enum class EDir : s32; }
-template <> UnkReflType base::reflection::TypeObject<CCharClassSetCameraNearEvent::EDir, UnkReflType>::object asm("g_unk_717279cb00");
+template <> UnkReflType base::reflection::TypeObject<CCharClassSetCameraNearEvent::EDir, UnkReflType>::object asm("g_type_CCharClassSetCameraNearEvent_EDir");
 extern UnkTUHeaderAndClass g_unk_717279cc60 __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_717279cc20;
 extern base::reflection::TypeConverter g_unk_717279cc40;

@@ -94,7 +94,7 @@ extern TypeConverter g_unk_71726dfb20;
 void fn_710055c3d8(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710055c3e4(void* dst, const void* src) __attribute__((visibility("hidden")));
 enum class EIceMode : s32;
-template <> UnkEnumType base::reflection::TypeObject<EIceMode, UnkEnumType>::object asm("g_unk_71726df9e0");
+template <> UnkEnumType base::reflection::TypeObject<EIceMode, UnkEnumType>::object asm("g_type_EIceMode");
 extern char g_unk_71726dfaf8[];
 void fn_7100531314(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005311c8();
@@ -103,7 +103,7 @@ extern TypeConverter g_unk_71726dfc80;
 void fn_710055c3f0(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710055c3fc(void* dst, const void* src) __attribute__((visibility("hidden")));
 enum class EMinimapMode : s32;
-template <> UnkEnumType base::reflection::TypeObject<EMinimapMode, UnkEnumType>::object asm("g_unk_71726dfb40");
+template <> UnkEnumType base::reflection::TypeObject<EMinimapMode, UnkEnumType>::object asm("g_type_EMinimapMode");
 extern char g_unk_71726dfc58[];
 void fn_7100531760(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100531494();
@@ -138,7 +138,7 @@ void fn_7100532b2c();
 extern char g_unk_71726e00c0[];
 extern char g_unk_71726e00c1[];
 UnkEnumType* fn_7100533034();
-extern UnkEnumType g_unk_71726e00c8;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CEmmyOverrideDeathPositionDef;
 void fn_7100533110(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726e0238[];
 extern TypeConverter g_unk_71726e0240;
@@ -164,7 +164,7 @@ void fn_710053442c();
 extern char g_unk_71726e04e0[];
 extern char g_unk_71726e04e1[];
 UnkEnumType* fn_7100534934();
-extern UnkEnumType g_unk_71726e04e8;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CEmmyAutoForbiddenEdgesDef;
 void fn_7100534a10(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726e0658[];
 extern TypeConverter g_unk_71726e0660;
@@ -190,7 +190,7 @@ void fn_7100535c88();
 extern char g_unk_71726e0900[];
 extern char g_unk_71726e0901[];
 UnkEnumType* fn_7100536190();
-extern UnkEnumType g_unk_71726e0908;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CEmmyAutoGlobalSmartLinkDef;
 void fn_710053626c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726e0a78[];
 extern TypeConverter g_unk_71726e0a80;
@@ -229,10 +229,10 @@ void fn_7100536550() {
     fn_710009ec00(g_unk_71726e00c1, fn_7100533034());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CEmmyOverrideDeathPositionDef>>", true);
-        fn_7100533110(&g_unk_71726e00c8, n, nullptr, nullptr);
+        fn_7100533110(&g_type_CRntVector_std_unique_ptr_CEmmyOverrideDeathPositionDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726e00c8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726e0238, &g_unk_71726e00c8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CEmmyOverrideDeathPositionDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726e0238, &g_type_CRntVector_std_unique_ptr_CEmmyOverrideDeathPositionDef);
     InitConversion(&g_unk_71726e0240, fn_71005322b4, fn_71005321d8, fn_710055d690);
     fn_71005332f4();
     fn_710009ec00(g_unk_71726e0260, g_unk_71726e1f30.field_0x678);
@@ -256,10 +256,10 @@ void fn_7100536550() {
     fn_710009ec00(g_unk_71726e04e1, fn_7100534934());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CEmmyAutoForbiddenEdgesDef>>", true);
-        fn_7100534a10(&g_unk_71726e04e8, n, nullptr, nullptr);
+        fn_7100534a10(&g_type_CRntVector_std_unique_ptr_CEmmyAutoForbiddenEdgesDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726e04e8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726e0658, &g_unk_71726e04e8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CEmmyAutoForbiddenEdgesDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726e0658, &g_type_CRntVector_std_unique_ptr_CEmmyAutoForbiddenEdgesDef);
     InitConversion(&g_unk_71726e0660, fn_7100533bb4, fn_7100533ad8, fn_710055e90c);
     fn_7100534bf4();
     fn_710009ec00(g_unk_71726e0680, g_unk_71726e1f30.field_0x7b0);
@@ -283,10 +283,10 @@ void fn_7100536550() {
     fn_710009ec00(g_unk_71726e0901, fn_7100536190());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CEmmyAutoGlobalSmartLinkDef>>", true);
-        fn_710053626c(&g_unk_71726e0908, n, nullptr, nullptr);
+        fn_710053626c(&g_type_CRntVector_std_unique_ptr_CEmmyAutoGlobalSmartLinkDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726e0908, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726e0a78, &g_unk_71726e0908);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CEmmyAutoGlobalSmartLinkDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726e0a78, &g_type_CRntVector_std_unique_ptr_CEmmyAutoGlobalSmartLinkDef);
     InitConversion(&g_unk_71726e0a80, fn_7100535410, fn_7100535334, fn_710055fb88);
     InitClassId(&g_unk_71726e1f30.field_0x30, "EmmyAI");
     InitId(&g_unk_71726e1f30.field_0x38, "Character_Tunnel");

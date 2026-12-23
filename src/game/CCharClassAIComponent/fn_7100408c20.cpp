@@ -27,9 +27,9 @@ template <> base::reflection::CType base::reflection::TypeObject<EXpawnAngPolicy
 enum class ENavigablePathType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ENavigablePathType>::object asm("g_unk_717270c618");
 enum class EInFrustumMode : s32;
-template <> base::reflection::CType base::reflection::TypeObject<EInFrustumMode>::object asm("g_unk_71727952a8");
+template <> base::reflection::CType base::reflection::TypeObject<EInFrustumMode>::object asm("g_type_EInFrustumMode");
 enum class ELOSMode : s32;
-template <> base::reflection::CType base::reflection::TypeObject<ELOSMode>::object asm("g_unk_7172a05520");
+template <> base::reflection::CType base::reflection::TypeObject<ELOSMode>::object asm("g_type_ELOSMode");
 using base::reflection::CTypedValue;
 using base::reflection::FunctionArguments;
 // The functions' invokers (base::reflection::FunctionInvoker) and their out-of-line initialisers.

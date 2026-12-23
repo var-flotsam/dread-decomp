@@ -16,7 +16,7 @@ struct UnkCharClassDamageTriggerTU {
 
 extern UnkCharClassDamageTriggerTU g_unk_717274b038 __attribute__((visibility("hidden")));
 extern char g_unk_717274aef0;
-extern UnkReflType g_unk_717274aef8;
+extern UnkReflType g_type_CDamageTriggerConfig;
 void fn_7100a4a924(UnkReflType* self, const CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100a4a5c4(base::reflection::CClass* cls);  // src/reflection/registration_01.cpp
 extern char g_unk_717274b030;
@@ -31,9 +31,9 @@ void CCharClassDamageTriggerComponent_InitStatics() {
     tu.flag = true;
     fn_7100a49840();
     fn_710009ec00(&g_unk_717274aef0, &tu.type);
-    InitClass(&g_unk_717274aef8, "CDamageTriggerConfig", fn_7100a4a924,
+    InitClass(&g_type_CDamageTriggerConfig, "CDamageTriggerConfig", fn_7100a4a924,
               reinterpret_cast<void (*)()>(fn_7100a4a5c4));
-    fn_710009ec00(&g_unk_717274b030, &g_unk_717274aef8);
+    fn_710009ec00(&g_unk_717274b030, &g_type_CDamageTriggerConfig);
     fn_7100a4aaac();
     fn_710009ec00(&g_unk_717274b031, &g_unk_717274b1a8);
 }

@@ -15,11 +15,11 @@ extern char g_unk_7172750030[];
 extern char g_unk_717273ef50[];
 extern char g_unk_717273d018[];
 namespace CElectricGeneratorComponent { enum class EBlackOutZone : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CElectricGeneratorComponent::EBlackOutZone, UnkEnumType>::object asm("g_unk_7172750038");
+template <> UnkEnumType base::reflection::TypeObject<CElectricGeneratorComponent::EBlackOutZone, UnkEnumType>::object asm("g_type_CElectricGeneratorComponent_EBlackOutZone");
 namespace CNavMeshItemStage { enum class ESide : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CNavMeshItemStage::ESide, UnkEnumType>::object asm("g_unk_717273ef58");
 namespace CSideEnemyMovement { enum class EDir : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CSideEnemyMovement::EDir, UnkEnumType>::object asm("g_unk_717273d020");
+template <> UnkEnumType base::reflection::TypeObject<CSideEnemyMovement::EDir, UnkEnumType>::object asm("g_type_CSideEnemyMovement_EDir");
 void fn_7100a7c484();
 void fn_71009c5668();
 void fn_71009b5aec();

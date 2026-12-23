@@ -76,7 +76,7 @@ void fn_7100c11580() {
 
 extern UnkTUHeader g_unk_71727ae078 __attribute__((visibility("hidden")));
 namespace CCharClassToStateTrack { enum class EMaintainFrameMode : s32; }
-template <> UnkReflType base::reflection::TypeObject<CCharClassToStateTrack::EMaintainFrameMode, UnkReflType>::object asm("g_unk_71727adf10");
+template <> UnkReflType base::reflection::TypeObject<CCharClassToStateTrack::EMaintainFrameMode, UnkReflType>::object asm("g_type_CCharClassToStateTrack_EMaintainFrameMode");
 void fn_7100d29ec0();
 extern char g_unk_71727ae028;
 void fn_7100d2aa68(void* dst, const void* src) __attribute__((visibility("hidden")));

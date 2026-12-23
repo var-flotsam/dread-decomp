@@ -58,7 +58,7 @@ struct UnkStatics_7100e63280 {
     u8 field_0x190[8];
 };
 extern UnkStatics_7100e63280 g_unk_71727c7170 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_71727c15f0;
+extern UnkEnumType g_type_SGeoData;
 void fn_7100e2ffd8(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e2fd9c();
 extern char g_unk_71727c1728[];
@@ -103,7 +103,7 @@ void fn_7100e33388();
 extern char g_unk_71727c2128[];
 extern char g_unk_71727c2129[];
 UnkEnumType* fn_7100e33890();
-extern UnkEnumType g_unk_71727c2130;
+extern UnkEnumType g_type_CRntVector_SGeoData;
 void fn_7100e3396c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c22a0[];
 extern char g_unk_71727c22a1[];
@@ -141,7 +141,7 @@ void fn_7100e35274();
 extern char g_unk_71727c2918[];
 extern char g_unk_71727c2919[];
 UnkEnumType* fn_7100e3577c();
-extern UnkEnumType g_unk_71727c2920;
+extern UnkEnumType g_type_CRntSmallDictionary_CStrId_SGeoData;
 void fn_7100e35858(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c2a90[];
 extern char g_unk_71727c2a91[];
@@ -160,7 +160,7 @@ void fn_7100e361ec();
 extern char g_unk_71727c2d10[];
 extern char g_unk_71727c2d11[];
 UnkEnumType* fn_7100e366f4();
-extern UnkEnumType g_unk_71727c2d18;
+extern UnkEnumType g_type_CRntSmallDictionary_CStrId_CMinimapData_TColliderGeoDatasMap;
 void fn_7100e367d0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c2e88[];
 extern char g_unk_71727c2e89[];
@@ -179,7 +179,7 @@ void fn_7100e37164();
 extern char g_unk_71727c3108[];
 extern char g_unk_71727c3109[];
 UnkEnumType* fn_7100e3766c();
-extern UnkEnumType g_unk_71727c3110;
+extern UnkEnumType g_type_CRntSmallDictionary_CStrId_CMinimapData_SDoorData;
 void fn_7100e37748(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c3280[];
 extern char g_unk_71727c3281[];
@@ -198,7 +198,7 @@ void fn_7100e380dc();
 extern char g_unk_71727c3500[];
 extern char g_unk_71727c3501[];
 UnkEnumType* fn_7100e385e4();
-extern UnkEnumType g_unk_71727c3508;
+extern UnkEnumType g_type_CRntSmallDictionary_CStrId_CMinimapData_SEntityData;
 void fn_7100e386c0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c3678[];
 extern char g_unk_71727c3679[];
@@ -217,7 +217,7 @@ void fn_7100e39054();
 extern char g_unk_71727c38f8[];
 extern char g_unk_71727c38f9[];
 UnkEnumType* fn_7100e3955c();
-extern UnkEnumType g_unk_71727c3900;
+extern UnkEnumType g_type_CRntSmallDictionary_CStrId_CMinimapData_TOccludedIcons;
 void fn_7100e39638(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c3a70[];
 extern char g_unk_71727c3a71[];
@@ -236,7 +236,7 @@ void fn_7100e39fcc();
 extern char g_unk_71727c3cf0[];
 extern char g_unk_71727c3cf1[];
 UnkEnumType* fn_7100e3a4d4();
-extern UnkEnumType g_unk_71727c3cf8;
+extern UnkEnumType g_type_CRntSmallDictionary_CStrId_CMinimapData_SMagnetSurfaceData;
 void fn_7100e3a5b0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c3e68[];
 extern char g_unk_71727c3e69[];
@@ -255,7 +255,7 @@ void fn_7100e3af44();
 extern char g_unk_71727c40e8[];
 extern char g_unk_71727c40e9[];
 UnkEnumType* fn_7100e3b44c();
-extern UnkEnumType g_unk_71727c40f0;
+extern UnkEnumType g_type_CRntSmallDictionary_CStrId_CMinimapData_STransportSignData;
 void fn_7100e3b528(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c4260[];
 extern char g_unk_71727c4261[];
@@ -274,7 +274,7 @@ void fn_7100e3bebc();
 extern char g_unk_71727c44e0[];
 extern char g_unk_71727c44e1[];
 UnkEnumType* fn_7100e3c3c4();
-extern UnkEnumType g_unk_71727c44e8;
+extern UnkEnumType g_type_CRntVector_CMinimapData_SMovingMagnetSurfaceData;
 void fn_7100e3c4a0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c4658[];
 extern StrIdBase g_unk_71727c4660;
@@ -305,10 +305,10 @@ void InitMinimapDataStatics() {
     g_unk_71727c7170.field_0x188 = 0;
     {
         CStrId n("SGeoData", true);
-        fn_7100e2ffd8(&g_unk_71727c15f0, n, nullptr, nullptr, fn_7100e2fd9c, nullptr);
+        fn_7100e2ffd8(&g_type_SGeoData, n, nullptr, nullptr, fn_7100e2fd9c, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727c15f0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c1728, &g_unk_71727c15f0);
+    __cxa_atexit(fn_7100096604, &g_type_SGeoData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c1728, &g_type_SGeoData);
     {
         CStrId n("CMinimapData::SEntityData", true);
         fn_7100e303b8(&g_unk_71727c1730, n, nullptr, nullptr, fn_7100e3015c, nullptr);
@@ -365,10 +365,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c2129, fn_7100e33890());
     {
         CStrId n("base::global::CRntVector<SGeoData>", true);
-        fn_7100e3396c(&g_unk_71727c2130, n, nullptr, nullptr);
+        fn_7100e3396c(&g_type_CRntVector_SGeoData, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c2130, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c22a0, &g_unk_71727c2130);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_SGeoData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c22a0, &g_type_CRntVector_SGeoData);
     fn_710009ec00(g_unk_71727c22a1, fn_7100e33b60());
     fn_710009ec00(g_unk_71727c22a2, fn_7100e33c3c());
     {
@@ -409,10 +409,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c2919, fn_7100e3577c());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, SGeoData>", true);
-        fn_7100e35858(&g_unk_71727c2920, n, nullptr, nullptr);
+        fn_7100e35858(&g_type_CRntSmallDictionary_CStrId_SGeoData, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c2920, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c2a90, &g_unk_71727c2920);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_CStrId_SGeoData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c2a90, &g_type_CRntSmallDictionary_CStrId_SGeoData);
     fn_710009ec00(g_unk_71727c2a91, fn_7100e35a50());
     fn_710009ec00(g_unk_71727c2a92, fn_7100e35b2c());
     {
@@ -431,10 +431,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c2d11, fn_7100e366f4());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>", true);
-        fn_7100e367d0(&g_unk_71727c2d18, n, nullptr, nullptr);
+        fn_7100e367d0(&g_type_CRntSmallDictionary_CStrId_CMinimapData_TColliderGeoDatasMap, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c2d18, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c2e88, &g_unk_71727c2d18);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_CStrId_CMinimapData_TColliderGeoDatasMap, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c2e88, &g_type_CRntSmallDictionary_CStrId_CMinimapData_TColliderGeoDatasMap);
     fn_710009ec00(g_unk_71727c2e89, fn_7100e369c8());
     fn_710009ec00(g_unk_71727c2e8a, fn_7100e36aa4());
     {
@@ -453,10 +453,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c3109, fn_7100e3766c());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SDoorData>", true);
-        fn_7100e37748(&g_unk_71727c3110, n, nullptr, nullptr);
+        fn_7100e37748(&g_type_CRntSmallDictionary_CStrId_CMinimapData_SDoorData, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c3110, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c3280, &g_unk_71727c3110);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_CStrId_CMinimapData_SDoorData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c3280, &g_type_CRntSmallDictionary_CStrId_CMinimapData_SDoorData);
     fn_710009ec00(g_unk_71727c3281, fn_7100e37940());
     fn_710009ec00(g_unk_71727c3282, fn_7100e37a1c());
     {
@@ -475,10 +475,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c3501, fn_7100e385e4());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SEntityData>", true);
-        fn_7100e386c0(&g_unk_71727c3508, n, nullptr, nullptr);
+        fn_7100e386c0(&g_type_CRntSmallDictionary_CStrId_CMinimapData_SEntityData, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c3508, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c3678, &g_unk_71727c3508);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_CStrId_CMinimapData_SEntityData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c3678, &g_type_CRntSmallDictionary_CStrId_CMinimapData_SEntityData);
     fn_710009ec00(g_unk_71727c3679, fn_7100e388b8());
     fn_710009ec00(g_unk_71727c367a, fn_7100e38994());
     {
@@ -497,10 +497,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c38f9, fn_7100e3955c());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TOccludedIcons>", true);
-        fn_7100e39638(&g_unk_71727c3900, n, nullptr, nullptr);
+        fn_7100e39638(&g_type_CRntSmallDictionary_CStrId_CMinimapData_TOccludedIcons, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c3900, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c3a70, &g_unk_71727c3900);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_CStrId_CMinimapData_TOccludedIcons, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c3a70, &g_type_CRntSmallDictionary_CStrId_CMinimapData_TOccludedIcons);
     fn_710009ec00(g_unk_71727c3a71, fn_7100e39830());
     fn_710009ec00(g_unk_71727c3a72, fn_7100e3990c());
     {
@@ -519,10 +519,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c3cf1, fn_7100e3a4d4());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SMagnetSurfaceData>", true);
-        fn_7100e3a5b0(&g_unk_71727c3cf8, n, nullptr, nullptr);
+        fn_7100e3a5b0(&g_type_CRntSmallDictionary_CStrId_CMinimapData_SMagnetSurfaceData, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c3cf8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c3e68, &g_unk_71727c3cf8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_CStrId_CMinimapData_SMagnetSurfaceData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c3e68, &g_type_CRntSmallDictionary_CStrId_CMinimapData_SMagnetSurfaceData);
     fn_710009ec00(g_unk_71727c3e69, fn_7100e3a7a8());
     fn_710009ec00(g_unk_71727c3e6a, fn_7100e3a884());
     {
@@ -541,10 +541,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c40e9, fn_7100e3b44c());
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::STransportSignData>", true);
-        fn_7100e3b528(&g_unk_71727c40f0, n, nullptr, nullptr);
+        fn_7100e3b528(&g_type_CRntSmallDictionary_CStrId_CMinimapData_STransportSignData, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c40f0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c4260, &g_unk_71727c40f0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_CStrId_CMinimapData_STransportSignData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c4260, &g_type_CRntSmallDictionary_CStrId_CMinimapData_STransportSignData);
     fn_710009ec00(g_unk_71727c4261, fn_7100e3b720());
     fn_710009ec00(g_unk_71727c4262, fn_7100e3b7fc());
     {
@@ -563,10 +563,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c44e1, fn_7100e3c3c4());
     {
         CStrId n("base::global::CRntVector<CMinimapData::SMovingMagnetSurfaceData>", true);
-        fn_7100e3c4a0(&g_unk_71727c44e8, n, nullptr, nullptr);
+        fn_7100e3c4a0(&g_type_CRntVector_CMinimapData_SMovingMagnetSurfaceData, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c44e8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c4658, &g_unk_71727c44e8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CMinimapData_SMovingMagnetSurfaceData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c4658, &g_type_CRntVector_CMinimapData_SMovingMagnetSurfaceData);
     InitId(&g_unk_71727c7170.field_0x28, "doorcentralunit");
     InitId(&g_unk_71727c7170.field_0x30, "doorchargecharge");
     InitId(&g_unk_71727c7170.field_0x38, "doorchargeclosed");

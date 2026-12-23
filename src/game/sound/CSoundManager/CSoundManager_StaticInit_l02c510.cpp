@@ -85,7 +85,7 @@ extern char g_unk_71729f8be9[];
 extern base::reflection::CType g_unk_71729f8bf0;
 extern char g_unk_71729f8d28[];
 extern char g_unk_71729f8d29[];
-extern base::reflection::CType g_unk_71729f8d30;
+extern base::reflection::CType g_type_sound_CSoundEventsDef_TSoundEventRules;
 extern char g_unk_71729f8ea0[];
 extern char g_unk_71729f8ea1[];
 extern char g_unk_71729f8ea2[];
@@ -166,10 +166,10 @@ void CSoundManager_InitStatics() {
     fn_710009ec00(g_unk_71729f8d29, AsList(fn_71010229bc()));
     {
         CStrId n("sound::CSoundEventsDef::TSoundEventRules", true);
-        fn_7101022a98(&g_unk_71729f8d30, n, nullptr, nullptr);
+        fn_7101022a98(&g_type_sound_CSoundEventsDef_TSoundEventRules, n, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_71729f8d30, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f8ea0, &g_unk_71729f8d30);
+    fn_7100000250(fn_710009891c, &g_type_sound_CSoundEventsDef_TSoundEventRules, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f8ea0, &g_type_sound_CSoundEventsDef_TSoundEventRules);
     fn_710009ec00(g_unk_71729f8ea1, AsList(fn_71010205e0()));
     fn_710009ec00(g_unk_71729f8ea2, AsList(fn_7100ad63b0()));
     fn_710009ec00(g_unk_71729f8ea3, AsList(fn_7101022c78()));

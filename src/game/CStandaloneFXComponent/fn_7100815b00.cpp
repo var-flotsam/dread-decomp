@@ -29,7 +29,7 @@ void fn_71008109fc(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71727227a8[];
 extern char g_unk_71727227a9[];
 void* fn_7100810b80();  // fn_7100810b80
-extern UnkEnumType g_unk_71727227b0;
+extern UnkEnumType g_type_CRntVector_SFXInstanceData_false;
 void fn_7100810c5c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172722920[];
 void fn_7100810e40();
@@ -58,10 +58,10 @@ void CStandaloneFXComponent_InitStatics() {
     fn_710009ec00(g_unk_71727227a9, fn_7100810b80());
     {
         CStrId n("base::global::CRntVector<SFXInstanceData, false>", true);
-        fn_7100810c5c(&g_unk_71727227b0, n, nullptr, nullptr);
+        fn_7100810c5c(&g_type_CRntVector_SFXInstanceData_false, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727227b0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172722920, &g_unk_71727227b0);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_SFXInstanceData_false, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172722920, &g_type_CRntVector_SFXInstanceData_false);
     {
         CStrId n("SFXInstanceData", true);
         fn_71008116b4(&g_unk_7172722928, n, nullptr, nullptr, fn_7100810e40, nullptr);

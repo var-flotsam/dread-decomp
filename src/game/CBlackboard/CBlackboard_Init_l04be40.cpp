@@ -24,7 +24,7 @@ extern char g_unk_71729fc729;
 extern UnkReflType g_unk_71729fc730;
 extern char g_unk_71729fc868;
 extern char g_unk_71729fc869;
-extern UnkReflType g_unk_71729fc870;
+extern UnkReflType g_type_CBlackboard_TSectionContainer;
 extern char g_unk_71729fc9e0;
 extern char g_unk_71729fc9e1;
 extern char g_unk_71729fc9e2;
@@ -60,8 +60,8 @@ void CBlackboard_InitStatics() {
               fn_71010462b8, fn_7101045f34, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71729fc868, &g_unk_71729fc730);
     fn_710009ec00(&g_unk_71729fc869, refl_TypeOf<fn_710104643c>());
-    InitVector(&g_unk_71729fc870, "CBlackboard::TSectionContainer", fn_7101046518);
-    fn_710009ec00(&g_unk_71729fc9e0, &g_unk_71729fc870);
+    InitVector(&g_type_CBlackboard_TSectionContainer, "CBlackboard::TSectionContainer", fn_7101046518);
+    fn_710009ec00(&g_unk_71729fc9e0, &g_type_CBlackboard_TSectionContainer);
     fn_710009ec00(&g_unk_71729fc9e1, refl_TypeOf<fn_7101045d7c>());
     fn_710009ec00(&g_unk_71729fc9e2, refl_TypeOf<fn_710104670c>());
 }

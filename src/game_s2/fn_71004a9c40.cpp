@@ -34,7 +34,7 @@ extern UnkStatics_71004a9c40 g_unk_71726d3398 __attribute__((visibility("hidden"
 extern char g_unk_71726d1f40[];
 extern void* g_unk_7101a3e038[];
 enum class ELavaCarpetState : s32;
-template <> UnkEnumType base::reflection::TypeObject<ELavaCarpetState, UnkEnumType>::object asm("g_unk_71726d1f78");
+template <> UnkEnumType base::reflection::TypeObject<ELavaCarpetState, UnkEnumType>::object asm("g_type_ELavaCarpetState");
 void fn_71004a2404(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71004a2138();
 extern char g_unk_71726d2090[];
@@ -82,7 +82,7 @@ void fn_71004a476c(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726d2750[];
 extern char g_unk_71726d2751[];
 UnkEnumType* fn_71004a48f0();
-extern UnkEnumType g_unk_71726d2758;
+extern UnkEnumType g_type_CRntVector_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef;
 void fn_71004a49cc(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726d28c8[];
 extern TypeConverter g_unk_71726d28d0;
@@ -143,10 +143,10 @@ void fn_71004a9c40() {
     fn_710009ec00(g_unk_71726d2751, fn_71004a48f0());
     {
         CStrId n("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaCarpetDef>>>", true);
-        fn_71004a49cc(&g_unk_71726d2758, n, nullptr, nullptr);
+        fn_71004a49cc(&g_type_CRntVector_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726d2758, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726d28c8, &g_unk_71726d2758);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726d28c8, &g_type_CRntVector_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef);
     InitConversion(&g_unk_71726d28d0, fn_71004a2c10, fn_71004a2b34, fn_71004a7394);
     fn_71004a4bb4();
     fn_710009ec00(g_unk_71726d28f0, g_unk_71726d3398.field_0x2e0);

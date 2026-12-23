@@ -39,21 +39,21 @@ extern UnkTUHeader g_unk_71727446e0 __attribute__((visibility("hidden")));
 extern UnkTUHeader g_unk_717273db38 __attribute__((visibility("hidden")));
 extern UnkTUHeader g_unk_717273a448 __attribute__((visibility("hidden")));
 namespace CCharClassProjectileMovement { enum class EProjectileMeleeHitReaction : s32; }
-template <> UnkReflType base::reflection::TypeObject<CCharClassProjectileMovement::EProjectileMeleeHitReaction, UnkReflType>::object asm("g_unk_7172755268");
+template <> UnkReflType base::reflection::TypeObject<CCharClassProjectileMovement::EProjectileMeleeHitReaction, UnkReflType>::object asm("g_type_CCharClassProjectileMovement_EProjectileMeleeHitReaction");
 namespace CPerceptionModifierLogicAction { enum class EMode : s32; }
-template <> UnkReflType base::reflection::TypeObject<CPerceptionModifierLogicAction::EMode, UnkReflType>::object asm("g_unk_717274bf98");
+template <> UnkReflType base::reflection::TypeObject<CPerceptionModifierLogicAction::EMode, UnkReflType>::object asm("g_type_CPerceptionModifierLogicAction_EMode");
 namespace CEmmyStateOverrideLogicAction { enum class EMode : s32; }
-template <> UnkReflType base::reflection::TypeObject<CEmmyStateOverrideLogicAction::EMode, UnkReflType>::object asm("g_unk_717274b478");
+template <> UnkReflType base::reflection::TypeObject<CEmmyStateOverrideLogicAction::EMode, UnkReflType>::object asm("g_type_CEmmyStateOverrideLogicAction_EMode");
 namespace CSaveGameLogicAction { enum class EDestination : s32; }
-template <> UnkReflType base::reflection::TypeObject<CSaveGameLogicAction::EDestination, UnkReflType>::object asm("g_unk_717274a090");
+template <> UnkReflType base::reflection::TypeObject<CSaveGameLogicAction::EDestination, UnkReflType>::object asm("g_type_CSaveGameLogicAction_EDestination");
 enum class ESlidleOutSpawnPointDir : s32;
-template <> UnkReflType base::reflection::TypeObject<ESlidleOutSpawnPointDir, UnkReflType>::object asm("g_unk_7172745348");
+template <> UnkReflType base::reflection::TypeObject<ESlidleOutSpawnPointDir, UnkReflType>::object asm("g_type_ESlidleOutSpawnPointDir");
 enum class EAutsniperSpawnPointDir : s32;
-template <> UnkReflType base::reflection::TypeObject<EAutsniperSpawnPointDir, UnkReflType>::object asm("g_unk_7172744578");
+template <> UnkReflType base::reflection::TypeObject<EAutsniperSpawnPointDir, UnkReflType>::object asm("g_type_EAutsniperSpawnPointDir");
 enum class ENavMeshItemType : s32;
-template <> UnkReflType base::reflection::TypeObject<ENavMeshItemType, UnkReflType>::object asm("g_unk_717273d9d0");
+template <> UnkReflType base::reflection::TypeObject<ENavMeshItemType, UnkReflType>::object asm("g_type_ENavMeshItemType");
 namespace CCharClassEnemyMovement { enum class ETurn180Mode : s32; }
-template <> UnkReflType base::reflection::TypeObject<CCharClassEnemyMovement::ETurn180Mode, UnkReflType>::object asm("g_unk_717273a2e0");
+template <> UnkReflType base::reflection::TypeObject<CCharClassEnemyMovement::ETurn180Mode, UnkReflType>::object asm("g_type_CCharClassEnemyMovement_ETurn180Mode");
 void fn_7100ac0400();
 void fn_7100a508e0();
 void fn_7100a4cec8();
