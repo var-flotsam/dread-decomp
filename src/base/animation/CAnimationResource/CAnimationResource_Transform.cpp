@@ -15,7 +15,7 @@ struct UnkAnimHeader_7100004f50 {
 
 struct UnkTrackSet_7100004f50;
 
-void fn_7100012d6c(UnkTrackSet_7100004f50* tracks, bool a, bool b, UnkMatrix44_7100004f50* out, f32 t0, f32 t1,
+bool fn_7100012d6c(UnkTrackSet_7100004f50* tracks, bool a, bool b, UnkMatrix44_7100004f50* out, f32 t0, f32 t1,
                    f32 rate);
 
 struct UnkAnimResource_7100004f50 {

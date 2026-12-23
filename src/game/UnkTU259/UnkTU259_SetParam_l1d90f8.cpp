@@ -4,13 +4,6 @@
 #include "game/UnkTU259Effects.h"
 #include "types.h"
 
-#define HIDDEN __attribute__((visibility("hidden")))
-
-extern HIDDEN bool g_unk_7101a1e83c;
-extern HIDDEN bool g_unk_7101a1e840;
-extern HIDDEN bool g_unk_7101a1e844;
-extern HIDDEN bool g_unk_7101a1e848;
-
 static inline void StartEffect(const UnkEffectDesc_l1d90f8& desc) {
     UnkEffectTimers& s = g_unk_716e595f88;
     UnkEffectState& e = g_unk_7101a1e84c;
@@ -33,16 +26,16 @@ void fn_71001d90f8(void* self, s64 id, const void* value) {
         break;
     }
     case static_cast<s64>(0x9425d28bc42d531c):
-        g_unk_7101a1e83c = IsOn(value);
+        g_unk_7101a1e83c.field_0x0 = IsOn(value);
         break;
     case static_cast<s64>(0x951be7e886df8ccb):
-        g_unk_7101a1e840 = IsOn(value);
+        g_unk_7101a1e83c.field_0x4 = IsOn(value);
         break;
     case static_cast<s64>(0x9c4f904016c7fa77):
-        g_unk_7101a1e844 = IsOn(value);
+        g_unk_7101a1e83c.field_0x8 = IsOn(value);
         break;
     case 0x098464e77967a19e:
-        g_unk_7101a1e848 = IsOn(value);
+        g_unk_7101a1e83c.field_0xc = IsOn(value);
         break;
     case 0x1bfe5fabd24ae2a0:
         g_unk_7101a1e838 = IsOn(value);

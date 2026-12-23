@@ -18,6 +18,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2562.h"
+#include "game/UnkTU2566.h"
 #include "game/UnkTU2669.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU315.h"
@@ -41,7 +42,6 @@ void fn_7100de70a8(UnkGameManager* self);
 void fn_7100e2c28c(void* self);
 char* fn_7100ed779c(char* p0);
 void fn_7100ed6bc4(void* self);
-void fn_7100e8efac(void* world);
 void fn_710119d584(UnkSweepList_b49* self, bool flag);
 void fn_710119336c(UnkActorDefFactory* factory);
 void fn_7100d46c5c(UnkManager_7100863a8c* self);
@@ -182,7 +182,7 @@ void fn_7100def930(UnkGameManager* self, u32 flags) {
         fn_710119336c(g_unk_71726a0220);
     }
     fn_7100ed6bc4(g_unk_71726af0b0);
-    fn_7100e8efac(self->field_0x2228);
+    fn_7100e8efac(static_cast<UnkMinimapOwner_le8efac*>(self->field_0x2228));
     fn_7100d46c5c(Instance(g_unk_71726a4788, 0x6b0, fn_7100d46804));
     fn_7100defd08(self);
 }

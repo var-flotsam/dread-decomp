@@ -32,7 +32,7 @@ void fn_7100e95130(UnkMapData* map, u64 id) {
     if (self->field_0x110.data != current->data)
         return;
     u32 count = fn_7100e791a4(self->field_0x118, (void*)id, 0, true, g_unk_71727cc99c);
-    fn_7100e951d4((UnkMinimapOwner*)self, count, g_unk_71727cc99c, 1);
+    fn_7100e951d4((UnkMinimapOwner*)self, count, g_unk_71727cc99c, true);
 }
 
 // A string id (released in two steps) and five words; 0x20 bytes.

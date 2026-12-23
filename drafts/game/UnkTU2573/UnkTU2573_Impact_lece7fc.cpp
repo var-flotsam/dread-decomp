@@ -1,7 +1,6 @@
 // Unit 2573 of tools/tu_map.py: a shot's impact on a surface. Records where and along which normal it hit,
 // scatters one shard, starts the explosion effect and tells the owner. Names and layouts are placeholders.
 #include <math.h>
-#include <stdint.h>
 #include <stdlib.h>
 
 #include "base/color/CColor4F.h"
@@ -22,6 +21,9 @@ using base::math::Vector3;
 
 struct UnkShotManager_ed64dc;
 void CShotManager_StartExplosionEffect(UnkShotManager_ed64dc* self, const void* a, const void* b, u32, u32 type, u32, u32 variant);
+
+typedef void (*StartExplosionEffectFn_lece7fc)(UnkShotManager_ed64dc* self, const Vector3* pos, const Vector3* rotation,
+                                               const Vector3* scale, u32 type, u32, u32 variant);
 
 struct UnkImpactHit_lece7fc {
     u8 pad_0x0[0x14];
@@ -109,6 +111,21 @@ static inline UnkGameObject_0x150* Shards_lece7fc() {
     return g_unk_7101d47370;
 }
 
+// Where the effect starts, in a 16-byte vector.
+struct UnkEffectPoint_lece7fc {
+    Vector3 pos;
+    f32 w;  // not set
+};
+
+static inline f32 Clamp01_lece7fc(f32 v) {
+    return v <= 0.0f ? 0.0f : (v >= 1.0f ? 1.0f : v);
+}
+
+static inline f32 Dot_lece7fc(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
+    const f32 xy = ax * bx + ay * by;
+    return az * bz + xy;
+}
+
 void fn_7100ece7fc(UnkImpactShot_lece7fc* self, const UnkImpactHit_lece7fc* hit, u32 arg) {
     if (self->done)
         return;
@@ -117,23 +134,31 @@ void fn_7100ece7fc(UnkImpactShot_lece7fc* self, const UnkImpactHit_lece7fc* hit,
         return;
 
     Vector3 pos = hit->pos;
-    CVector3D normal = hit->normal;
+    const f32 nx = hit->normal.x;
+    const f32 ny = hit->normal.y;
+    f32 up = nx * 0.0f + ny;
+    const f32 nz = hit->normal.z;
+    up += nz * 0.0f;
     // On a floor-like surface, push the point along the source body's horizontal motion, scaled down with
     // its distance, keeping only the part across the normal.
-    if (fabsf(normal.x * 0.0f + normal.y + normal.z * 0.0f) > 0.7f && self->source && self->source->inner &&
+    if (fabsf(up) > 0.7f && self->source && self->source->inner &&
         self->source->inner->body) {
-        UnkImpactBody_lece7fc* body = self->source->inner->body;
-        f32 dx = body->pos.x - pos.x;
-        f32 dy = body->pos.y - pos.y;
-        f32 dz = body->pos.z - pos.z;
-        f32 t = (dx * dx + dy * dy + dz * dz) / -10000.0f + 1.0f;
-        f32 k = t > 0.0f ? (!(t >= 1.0f) ? t : 1.0f) : 0.0f;
-        f32 px = body->vel_x * 0.1f * k;
+        const UnkImpactBody_lece7fc* body = self->source->inner->body;
+        const f32 vel_x = body->vel_x;
+        const f32 vel_z = body->vel_z;
+        const f32 dx = body->pos.x - pos.x;
+        const f32 dy = body->pos.y - pos.y;
+        const f32 dz = body->pos.z - pos.z;
+        const f32 dist_sq = dx * dx + dy * dy + dz * dz;
+        const f32 k = Clamp01_lece7fc(dist_sq / -10000.0f + 1.0f);
+        f32 px = vel_x * 0.1f;
+        f32 pz = vel_z * 0.1f;
+        px *= k;
         f32 py = k * 0.0f;
-        f32 pz = body->vel_z * 0.1f * k;
-        f32 lenSq = px * px + py * py + pz * pz;
-        if (lenSq > 1.0f) {
-            f32 d = (normal.x * px + normal.y * py + normal.z * pz) / lenSq;
+        pz *= k;
+        const f32 len_sq = Dot_lece7fc(px, py, pz, px, py, pz);
+        if (len_sq > 1.0f) {
+            const f32 d = Dot_lece7fc(nx, ny, nz, px, py, pz) / len_sq;
             px -= px * d;
             py -= py * d;
             pz -= pz * d;
@@ -145,25 +170,31 @@ void fn_7100ece7fc(UnkImpactShot_lece7fc* self, const UnkImpactHit_lece7fc* hit,
 
     self->field_0x38 = -1;
     self->pos = pos;
-    self->normal = normal;
+    self->normal.x = nx;
+    self->normal.y = ny;
+    self->normal.z = nz;
     self->field_0x54 = 0.0f;
     self->field_0x58 = 0.0f;
     self->field_0x5c = 0.0f;
     self->field_0x60 = 0.0f;
     self->field_0x64 = 40;
     if (!(flags & 0x1000)) {
-        Vector3 old = self->cur;
+        self->prev = self->cur;
         self->cur = pos;
-        self->prev = old;
     }
 
     f32 size = RandomRange_lece7fc(50.0f, 80.0f);
     if (self->flags == 0x400)
         size *= 1.3f;
+    Vector3 rotation;
+    Vector3 scale;
     UnkIceShard_ovb0122 shard = {};
     shard.angle = Random01_lece7fc() * 6.28f;
     // The shard keeps its direction as the vector's raw words.
-    shard.dir = reinterpret_cast<const UnkIceVec3_ovb0122&>(hit->normal);
+    const auto& dir = reinterpret_cast<const UnkIceVec3_ovb0122&>(hit->normal);
+    shard.dir.x = dir.x;
+    shard.dir.y = dir.y;
+    shard.dir.z = dir.z;
     shard.pos_x = pos.x;
     shard.pos_y = pos.y;
     shard.pos_z = RandomRange_lece7fc(0.0f, 15.0f) + pos.z;
@@ -183,17 +214,26 @@ void fn_7100ece7fc(UnkImpactShot_lece7fc* self, const UnkImpactHit_lece7fc* hit,
     fn_7100dde3e4(Shards_lece7fc(), &shard);
 
     f32 angle = atan2f(self->normal.y, self->normal.x);
-    u32 variant = (self->flags & 0x8000000) ? 2 : (self->field_0xc == 1);
-    Vector3 at = self->pos;
-    CVector3D rotation = {0.0f, 0.0f, angle};
-    CVector3D scale = {1.0f, 1.0f, 1.0f};
-    CShotManager_StartExplosionEffect(static_cast<UnkShotManager_ed64dc*>(g_unk_71726af0b0), &at, &rotation,
-                                      static_cast<u32>(reinterpret_cast<uintptr_t>(&scale)), self->field_0x8,
-                                      self->field_0xc, variant);
+    u32 variant = self->field_0xc == 1;
+    if (self->flags & 0x8000000)
+        variant = 2;
+    auto* manager = static_cast<UnkShotManager_ed64dc*>(g_unk_71726af0b0);
+    UnkEffectPoint_lece7fc at;
+    at.pos = self->pos;
+    rotation.x = 0.0f;
+    rotation.y = 0.0f;
+    rotation.z = angle;
+    scale.x = 1.0f;
+    scale.y = 1.0f;
+    scale.z = 1.0f;
+    // The callee's fourth argument is the scale (its own file declares a word there).
+    reinterpret_cast<StartExplosionEffectFn_lece7fc>(CShotManager_StartExplosionEffect)(
+        manager, &at.pos, &rotation, &scale, self->field_0x8, self->field_0xc, variant);
 
     if (self->owner && self->owner->owner) {
         UnkImpactOwner_lece7fc* o = self->owner->owner;
-        o->vtbl->OnImpact(o, self->flags, &hit->pos, arg, self);
+        const u32 now = self->flags;
+        o->vtbl->OnImpact(o, now, &hit->pos, arg, self);
     }
     self->done = true;
 }

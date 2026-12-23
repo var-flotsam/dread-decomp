@@ -18,13 +18,6 @@
 
 struct UnkPlayer;
 
-// A probe's result point; copied through a user copy constructor, so it comes back in memory.
-struct UnkProbePoint_l9e6684 {
-    f32 x;
-    f32 y;
-    UnkProbePoint_l9e6684(const UnkProbePoint_l9e6684& o) : x(o.x), y(o.y) {}
-};
-
 inline base::math::CVector2D Negated(const base::math::CVector2D& v) {
     return {-v.x, -v.y};
 }

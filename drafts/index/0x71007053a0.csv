@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71007053a0,1168,drafts/game/UnkTU1127/UnkTU1127_UpdateDoors_l7053a0.cpp,operations,18.3,238,anyu1222p,path-id loop guard: original forms data pointer and end before testing count*2 (ours tests count first); cell-

@@ -120,7 +120,8 @@ struct UnkSaveCommand_b0235 {
 };
 
 u32 fn_710002e3ec(void* table, const CRntString* path, u32 mode, bool a, bool b, UnkNameList_lfc41e4* out);
-bool fn_7100fc4640(UnkSaveSystem_b0235* self, UnkNameNode_lfc41e4* name, UnkSlotEntry_lfc41e4* entry);
+struct UnkSaveSlot_fc4640;
+bool fn_7100fc4640(UnkSaveSystem_b0235* self, const CRntString* path, UnkSaveSlot_fc4640* slot);
 void fn_7100fc6e20(base::global::CRntVector<UnkEntry_b0235>* self, const UnkEntry_b0235* value);
 
 s32 fn_7100fc41e4(UnkSaveSystem_b0235* self, UnkSaveCommand_b0235* command) {
@@ -129,7 +130,7 @@ s32 fn_7100fc41e4(UnkSaveSystem_b0235* self, UnkSaveCommand_b0235* command) {
     if (!fn_710002e3ec(g_unk_71729f0020, &g_empty_str_id.data->String(), 0, true, false, &names)) {
         for (UnkNameNode_lfc41e4* n = names.head; n; n = n->next) {
             UnkSlotEntry_lfc41e4 entry;
-            if (fn_7100fc4640(self, n, &entry))
+            if (fn_7100fc4640(self, &n->str, reinterpret_cast<UnkSaveSlot_fc4640*>(&entry)))
                 fn_7100fc6e20(reinterpret_cast<base::global::CRntVector<UnkEntry_b0235>*>(&command->target),
                               reinterpret_cast<const UnkEntry_b0235*>(&entry));
         }

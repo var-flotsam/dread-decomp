@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100190178,2112,drafts/game/UnkTU211/UnkTU211_Build_l190178.cpp,operations,66.9,174,lanec3,one instruction of 528: in the spawner loop the original sets the emitter index to 0 once; before the empty-li

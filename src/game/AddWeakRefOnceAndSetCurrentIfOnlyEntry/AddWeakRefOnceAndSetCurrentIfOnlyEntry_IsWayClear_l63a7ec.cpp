@@ -22,7 +22,7 @@ using base::math::CVector3D;
 
 struct UnkNearSelf_l63ab04;
 struct UnkNearEntity_l63ab04;
-bool fn_710063ab04(UnkNearSelf_l63ab04* self, const CVector3D* pos, UnkNearEntity_l63ab04* ignore);
+bool fn_710063ab04(UnkNearSelf_l63ab04* self, base::math::Vector3 pos, UnkNearEntity_l63ab04* ignore);
 
 struct UnkMatrix44_7100078c9c {
     f32 m[16];
@@ -231,9 +231,7 @@ bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const b
             UnkHitObject_l63a7ec* object = reinterpret_cast<UnkHitObject_l63a7ec*>(query.hit.object.ptr);
             UnkHitComponent_l63a7ec* component = object->entity->component;
             if (component && IsRayTarget_l63a7ec(component)) {
-                const base::math::Vector3 pos = *target;
-                clear = !fn_710063ab04(reinterpret_cast<UnkNearSelf_l63ab04*>(self),
-                                       reinterpret_cast<const CVector3D*>(&pos), ignore);
+                clear = !fn_710063ab04(reinterpret_cast<UnkNearSelf_l63ab04*>(self), *target, ignore);
             }
         }
     }

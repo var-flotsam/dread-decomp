@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001191d0,956,drafts/game/UnkTU108/UnkTU108_Advance_l1191d0.cpp,registers or order,48.5,123,anyu1222o,original hoists +0.001f into w19 before the loop; ours rematerializes it; v8/v9 (minNormalY/distance) copies s

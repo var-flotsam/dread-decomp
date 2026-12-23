@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100fb8b60,1820,drafts/game/UnkTU2615/UnkTU2615_NextPage_lfb8b60.cpp,calls,56.7,183,lanec3,all but the push into the log entry's args (0x7100fb8f5c-0x7100fb8ff4): the original keeps &entry.args in x21

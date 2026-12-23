@@ -11,4 +11,4 @@ struct UnkApCallback_la6faf0;
 
 extern void* g_unk_71729efa48;
 void fn_7100fb790c(void* self);
-bool fn_7100fb7a1c(f32 a, f32 b, void* manager, const base::global::CRntVector<base::global::CStrId>* names, u32 c, u32 d, void* e, UnkApCallback_la6faf0 callback);
+bool fn_7100fb7a1c(f32 a, f32 b, void* manager, const base::global::CRntVector<base::global::CStrId>* names, bool stop, bool lower, void* text, UnkApCallback_la6faf0 callback);

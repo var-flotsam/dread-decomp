@@ -20,13 +20,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A probe's result point; copied through a user copy constructor, so it comes back in memory.
-struct UnkProbePoint_l9e6684 {
-    f32 x;
-    f32 y;
-    UnkProbePoint_l9e6684(const UnkProbePoint_l9e6684& o) : x(o.x), y(o.y) {}
-};
-
 struct UnkEdgePoint_l32e678 {
     CVector2D pos;
     f32 field_0x8;

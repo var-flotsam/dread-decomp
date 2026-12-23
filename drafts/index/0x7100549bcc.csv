@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100549bcc,764,drafts/game/UnkTU811/UnkTU811_CanAct_l549bcc.cpp,control flow,25.7,131,anyu1222n,frame 0x50 vs 0x60 (one fewer callee-saved register); 720 B vs 764; branches 37 vs 38; unchanged by CRntVector
+0x7100549bcc,764,drafts/game/UnkTU811/UnkTU811_CanAct_l549bcc.cpp,control flow,28.8,132,lanec3,opcodes 87.8% in order; frame equal; the first state search's null edges are jump-threaded here; the original

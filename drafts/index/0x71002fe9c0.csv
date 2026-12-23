@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002fe9c0,4848,drafts/game/CAbilityEnergyWave/CAbilityEnergyWave_HandleInput_l2fe9c0.cpp,control flow,36.6,769,lanec3,control flow: opcodes 93.7% in order; same size and frame; block placement of the lockon charge path (original

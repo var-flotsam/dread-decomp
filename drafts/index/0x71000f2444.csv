@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71000f2444,1372,drafts/game/UnkTU94/fn_71000f2444.cpp,calls,0.3,209,pilot14s,type-walk loops only sketched; Resize shape and frame differ; 2 attempts unused
+0x71000f2444,1372,drafts/base/serialization/CTypedRefWriter/SBaseContext/SBaseContext_BeginPointer_l0f2444.cpp,control flow,19.8,271,lanec3,control flow: same calls and loops; block order in the unswitched create loop and exit checks (do-while adds a

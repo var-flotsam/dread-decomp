@@ -5,6 +5,8 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkScaleTolerance.h"
+#include "base/math/UnkZeroVector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -13,9 +15,12 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CActorComponent.h"
 #include "game/CBlackboard.h"
+#include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMapNamedDef_ovb0203.h"
+#include "game/UnkNavElemMap_ovb0100.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
@@ -27,18 +32,10 @@ using base::reflection::CType;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
-struct UnkEnumType;
-struct UnkNavElemMap_ovb0100;
-
-extern UnkPropertyEx<> g_unk_717273e210;       // the property the nodes map is stored under
-extern UnkPropertyEx<0x160> g_unk_717273e258;  // the property the positions are stored under
-extern UnkEnumType g_unk_717273e7f0;           // the nodes map's type
-extern const f32 g_unk_7101647774;
-extern const base::math::CVector2D g_unk_7101647780;
-
 bool fn_7100df255c(UnkGameManager* self);
-CRntVector<u64>* fn_71009c09a8(UnkNavElemMap_ovb0100* self, CRntVector<u64>* it);
-CRntVector<u64>* fn_71009c478c(UnkNavElemMap_ovb0100* self, const CStrId* key, const CRntVector<u64>* value);
+UnkNavElemVector_ovb0100* fn_71009c09a8(UnkNavElemMap_ovb0100* self, UnkNavElemVector_ovb0100* it);
+UnkNavElemVector_ovb0100* fn_71009c478c(UnkNavElemMap_ovb0100* self, const CStrId* key,
+                                         const UnkNavElemVector_ovb0100* value);
 
 // A position as the sources hand it back (by hidden pointer: it is not trivially copyable).
 struct UnkNavPoint_l9bffdc {
@@ -180,9 +177,9 @@ static inline const CGameBBPropID& NodesQualifiedId() {
 }
 
 static inline UnkSubId_7100fc4b34 PositionKey(const CStrId& name) {
-    UnkQualifiedName* qualified = reinterpret_cast<UnkQualifiedName*>(g_unk_717273e258.field_0x10);
+    UnkQualifiedName* qualified = &g_unk_717273e258.name;
     if (!qualified->str || !qualified->str[0])
-        fn_7100ae9d7c(qualified, reinterpret_cast<GameBBPropDef*>(&g_unk_717273e258), g_empty_str_id);
+        fn_7100ae9d7c(qualified, &g_unk_717273e258, g_empty_str_id);
     return fn_71003327a4(qualified, &name);
 }
 
@@ -217,17 +214,10 @@ static inline void WriteNodeMap(UnkGameManager* manager, const CStrId& scenario,
     }
 }
 
-static inline bool NearlyEqualY(f32 a, f32 b) {
-    f32 lo = a - g_unk_7101647774;
-    f32 hi = g_unk_7101647774;
-    hi += a;
-    return (lo > b) || (hi < b);
-}
-
-static inline bool NearlyEqual(f32 a, f32 b) {
-    f32 lo = a - g_unk_7101647774;
-    f32 hi = a + g_unk_7101647774;
-    return (lo > b) || (hi < b);
+// Whether two points differ by more than the shared tolerance on either axis.
+static inline bool IsApart(const UnkNavPoint_l9bffdc& a, const base::math::CVector2D& b) {
+    return a.x - g_unk_7101647774 > b.x || a.x + g_unk_7101647774 < b.x || a.y - g_unk_7101647774 > b.y ||
+           a.y + g_unk_7101647774 < b.y;
 }
 
 // Appends the field_0x18 of each of the source's nodes whose kind is one of the navigable ones.
@@ -239,7 +229,8 @@ static inline void CollectNodes(UnkNavSource_l9bffdc* const& source, CRntVector<
     }
 }
 
-void fn_71009bffdc(UnkNavMeshItem_l9bffdc* self, bool force) {
+void fn_71009bffdc(UnkOwner* owner, bool force) {
+    auto* self = reinterpret_cast<UnkNavMeshItem_l9bffdc*>(owner);
     if (OwnerLifeIs<fn_71008cb078>(self) || OwnerLifeIs<fn_71008ddcf0>(self))
         return;
     if (!force && !fn_710024fb2c(reinterpret_cast<UnkActivatable_b48*>(self)) && !fn_7100df255c(g_unk_7101d47310))
@@ -259,7 +250,7 @@ void fn_71009bffdc(UnkNavMeshItem_l9bffdc* self, bool force) {
         if (self->field_0x20 && actor->field_0x1b4 && self->current && self->field_0x1b8) {
             CRntVector<u64> nodes(0xf);
             UnkNavPoint_l9bffdc pos = self->current->vf_0x28();
-            if (NearlyEqual(pos.x, g_unk_7101647780.x) || NearlyEqualY(pos.y, g_unk_7101647780.y)) {
+            if (IsApart(pos, g_unk_7101647780)) {
                 UnkTypedValue v;
                 UnkSubId_7100fc4b34 key = PositionKey(self->actor->name);
                 CBlackboard::CSection* section = fn_71010472e0(blackboard, scenario);
