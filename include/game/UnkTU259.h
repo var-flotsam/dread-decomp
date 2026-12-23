@@ -17,6 +17,7 @@ struct UnkGraphicsSystem;
 struct UnkGlobal_710b372a98;
 struct UnkMaskedEntry_b67a1;
 struct UnkRenderTargetA1;
+struct UnkDrawGather259;
 struct UnkStruct_71001cdd74;
 void fn_71001cdba4(UnkRenderTargetA1* target, void* block);
 void fn_71001cb604(UnkRenderTargetA1* target, u32 a, void* b, void* c, void* d, void* e);
@@ -51,6 +52,10 @@ extern u64 g_unk_716e554928;
 extern u64 g_unk_716e554930;
 extern bool g_unk_716e595b6c[] __attribute__((visibility("hidden")));
 void fn_71001ce148(UnkGfxN_b0154* self);
+// Fill the active list of draw entries, sorted by sort codes made anew when the flag is set
+// (game/UnkDrawGather259.h).
+void fn_71001ce2f0(UnkDrawGather259* self, bool repack);
+void fn_71001cf790(UnkDrawGather259* self, bool fromSources);
 // Draws the masked draw-list entries (the graphics system as its definition lays it out).
 struct UnkGfx_l1ce514;
 void fn_71001ce514(UnkGfx_l1ce514* self);

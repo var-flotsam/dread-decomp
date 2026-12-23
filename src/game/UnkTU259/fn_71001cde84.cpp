@@ -5,9 +5,6 @@
 #include "game/UnkTU58.h"
 #include "types.h"
 
-
-void fn_71001ce2f0(UnkRenderTargetA1* self, s32 a);
-
 // `unused` is passed by every caller and never read.
 void fn_71001cde84(UnkRenderTargetA1* self, u32 pass, bool full, bool unused) {
     if (g_unk_716e554910 == g_unk_7101d58e48)
@@ -46,7 +43,7 @@ void fn_71001cde84(UnkRenderTargetA1* self, u32 pass, bool full, bool unused) {
             break;
         }
         self->pass_kind = kind;
-        fn_71001ce2f0(self, 1);
+        fn_71001ce2f0(reinterpret_cast<UnkDrawGather259*>(self), true);
         self->field_0x317acb8 = 0;
         self->field_0x317acc0 = 0;
         switch (self->mode) {

@@ -3896,11 +3896,11 @@ address,size,name,name_source,subsystem,status
 0x71007bfa70,392,fn_71007bfa70,unknown,game?,O
 0x71007bfbf8,36,fn_71007bfbf8,unknown,game?,O
 0x71007bfc1c,8,fn_71007bfc1c,unknown,game?,O
-0x71007bfc24,960,fn_71007bfc24,unknown,game?,U
+0x71007bfc24,960,fn_71007bfc24,unknown,game?,m
 0x71007bffe4,444,CDrop_GetEasyModeScaledAmount,inferred,game?,O
 0x71007c01a0,228,fn_71007c01a0,unknown,game?,O
 0x71007c0284,88,fn_71007c0284,unknown,game?,O
-0x71007c02dc,528,fn_71007c02dc,unknown,game?,U
+0x71007c02dc,528,fn_71007c02dc,unknown,game?,O
 0x71007c04ec,4,fn_71007c04ec,unknown,game?,O
 0x71007c04f0,220,fn_71007c04f0,unknown,game?,O
 0x71007c05cc,28,CDrop::refl_GetDynamicClass,reflection,game,O

@@ -3,6 +3,7 @@
 // answer event without blocking, reads the answer and either moves the machine on or clears the
 // request (its two slot-event arrays at +0xb8/+0xc0, the slot index at +0xb4 and the words at +0x44)
 // and goes back. Names and layouts are placeholders.
+#include <nn/nn_Result.h>
 #include <nn/os.h>
 
 #include "../../base/UnkUnit36/UnkUnit36_Nfp.h"
@@ -115,7 +116,7 @@ void fn_710002af50() {
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (!nn::os::TryWaitEvent(UnkUnit36RequestEvent(request)))
         return;
-    u32 result = fn_710002d320(fn_710002cc34());
+    u32 result = fn_710002d320(fn_710002cc34()).GetInnerValueForDebug();
     UnkUnit36Machine& machine = UnkUnit36GetMachine();
     if (result == 0) {
         machine.state = 9;
@@ -135,7 +136,7 @@ void fn_710002ac00() {
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (!nn::os::TryWaitEvent(UnkUnit36RequestEvent(request)))
         return;
-    u32 result = fn_710002d320(fn_710002cc34());
+    u32 result = fn_710002d320(fn_710002cc34()).GetInnerValueForDebug();
     UnkUnit36Machine& machine = UnkUnit36GetMachine();
     if (result == 0) {
         char* raw = Raw(request);
@@ -287,7 +288,7 @@ void fn_710002b710() {
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (!nn::os::TryWaitEvent(UnkUnit36RequestEvent(request)))
         return;
-    u32 result = fn_710002d320(fn_710002cc34());
+    u32 result = fn_710002d320(fn_710002cc34()).GetInnerValueForDebug();
     UnkUnit36Machine& machine = UnkUnit36GetMachine();
     char* raw = reinterpret_cast<char*>(&request);
     char* mach = reinterpret_cast<char*>(&machine);

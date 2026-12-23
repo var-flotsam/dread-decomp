@@ -3,6 +3,7 @@
 // CTunableArenaManager: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2558,
 // 0x7100e140c0-0x7100e16e60). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTUProperty.h"
 #include "base/global/CRntString.h"
@@ -21,6 +22,8 @@ extern void* g_unk_7101aa9c90[];
 extern char g_unk_71727c09c0;
 extern UnkProperty g_unk_71727c0970;  // "AllDead".
 void fn_7100e165e8(UnkProperty* p);
+// Finds the object named "TG" and `id` without its first two characters. The first argument register is never read.
+void* fn_7100e161c0(UnkNoArg, const base::global::CStrId& id);
 extern UnkProperty g_unk_71727c0920;
 extern UnkProperty g_unk_71727c0948;
 extern UnkProperty g_unk_71727c0998;

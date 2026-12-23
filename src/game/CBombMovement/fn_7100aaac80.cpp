@@ -30,7 +30,7 @@ struct UnkHit {
     f32 field_0x1c[12] = {};
 };
 
-void fn_7100ca257c(void* where, void* filter, u32 flags, u32 max, UnkHit* hits, u32* count, f32 f);
+bool fn_7100ca257c(void* where, void* filter, bool each_contact, u32 max, UnkHit* hits, u32* count, f32 f);
 
 struct UnkSwitcher {
     virtual void vf_0x0();
@@ -46,7 +46,7 @@ void fn_7100aaac80(UnkSwitcher* self, void* where, void* filter, f32 f) {
         return;
     u32 count = 0;
     UnkHit hits[64];
-    fn_7100ca257c(where, filter, 0, 64, hits, &count, f);
+    fn_7100ca257c(where, filter, false, 64, hits, &count, f);
     for (u32 i = 0; i < count; ++i) {
         UnkQueryObj* obj = hits[i].obj;
         if (!obj)

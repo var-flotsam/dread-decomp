@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71011a12b0,1780,drafts/game/CScenario/fn_71011a12b0.cpp,operations,87.0,57,lean-fam0a,the 0x828 ref-pointer vector's release loop: original reloads the count after a null element (cmp x; x8); ours

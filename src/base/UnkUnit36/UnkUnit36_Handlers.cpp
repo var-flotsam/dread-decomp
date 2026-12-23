@@ -1,6 +1,7 @@
 // Unit 36 of tools/tu_map.py: a state handler of the NFP worker's machine (g_unk_7101a19948, run by
 // fn_710002c1b0). It waits for the worker's answer event without blocking and, once it fired,
 // reads the answer and moves the machine on. Names and layouts are placeholders.
+#include <nn/nn_Result.h>
 #include <nn/os.h>
 
 #include "UnkUnit36_Nfp.h"
@@ -11,7 +12,7 @@
 void fn_710002b7c0() {
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (nn::os::TryWaitEvent(UnkUnit36RequestEvent(request))) {
-        u32 result = fn_710002d320(fn_710002cc34());
+        u32 result = fn_710002d320(fn_710002cc34()).GetInnerValueForDebug();
         UnkUnit36Machine& machine = UnkUnit36GetMachine();
         request.field_0x38 = result;
         request.field_0x28 = machine.state;

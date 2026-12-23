@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fc0a80,1440,drafts/game/lua_lib/fn_7100fc0a80.cpp,control flow,11.1,303,lean-r2kc,frame 0x30 larger (stack slots not shared as in the original); field search loop shape; class getter must foll

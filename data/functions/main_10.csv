@@ -2711,7 +2711,7 @@ address,size,name,name_source,subsystem,status
 0x7101076234,20,base::reflection::ValueOps<luaDisplayObject*>::MoveAssign,reflection,engine/reflection,O
 0x7101076250,128,lua_lib::__gc_cacb08,string,script/bindings,O
 0x71010762d0,260,lua_lib::__eq_cacb08,string,script/bindings,O
-0x71010763e0,948,lua_lib::__newindex_cacb08,string,script/bindings,U
+0x71010763e0,948,lua_lib::__newindex_cacb08,string,script/bindings,O
 0x71010767a0,752,lua_lib::__index_cacb08,string,script/bindings,O
 0x7101076a90,716,fn_7101076a90,unknown,script/bindings?,O
 0x7101076d60,184,fn_7101076d60,unknown,script/bindings?,O
@@ -4162,7 +4162,7 @@ address,size,name,name_source,subsystem,status
 0x71010cc3bc,8,fn_71010cc3bc,unknown,game?,O
 0x71010cc3c4,20,fn_71010cc3c4,unknown,game?,O
 0x71010cc3d8,740,fn_71010cc3d8,unknown,game?,O
-0x71010cc6bc,644,fn_71010cc6bc,unknown,game?,U
+0x71010cc6bc,644,fn_71010cc6bc,unknown,game?,O
 0x71010cc940,100,fn_71010cc940,unknown,game?,O
 0x71010cc9a4,88,fn_71010cc9a4,unknown,game?,O
 0x71010cc9fc,88,fn_71010cc9fc,unknown,game?,O
@@ -4496,7 +4496,7 @@ address,size,name,name_source,subsystem,status
 0x71010e3aec,4,fn_71010e3aec,unknown,unknown,O
 0x71010e3af0,1656,fn_71010e3af0,unknown,game?,U
 0x71010e4168,120,fn_71010e4168,unknown,unknown,O
-0x71010e41e0,1260,fn_71010e41e0,unknown,game?,U
+0x71010e41e0,1260,fn_71010e41e0,unknown,game?,O
 0x71010e46cc,204,fn_71010e46cc,unknown,script/bindings?,U
 0x71010e4798,108,fn_71010e4798,unknown,unknown,O
 0x71010e4804,204,fn_71010e4804,unknown,unknown,O
@@ -4644,7 +4644,7 @@ address,size,name,name_source,subsystem,status
 0x71010ed7e8,316,fn_71010ed7e8,unknown,game?,O
 0x71010ed924,36,fn_71010ed924,unknown,game?,O
 0x71010ed948,68,fn_71010ed948,unknown,game?,O
-0x71010ed98c,984,fn_71010ed98c,unknown,game?,U
+0x71010ed98c,984,fn_71010ed98c,unknown,game?,O
 0x71010edd64,304,fn_71010edd64,unknown,game?,O
 0x71010ede94,32,fn_71010ede94,unknown,game?,O
 0x71010edeb4,316,fn_71010edeb4,unknown,game?,m
@@ -4655,7 +4655,7 @@ address,size,name,name_source,subsystem,status
 0x71010ee180,992,CCameraCtrl_ReadWritePosDirProperty,inferred,game?,O
 0x71010ee560,120,fn_71010ee560,unknown,game?,O
 0x71010ee5d8,740,fn_71010ee5d8,unknown,game?,U
-0x71010ee8bc,328,fn_71010ee8bc,unknown,game?,U
+0x71010ee8bc,328,fn_71010ee8bc,unknown,game?,O
 0x71010eea04,28,CCameraCtrl::refl_GetDynamicClass,reflection,game,O
 0x71010eea20,8,CCameraCtrl::refl_Equals,reflection,game,O
 0x71010eea28,8,CCameraCtrl::refl_Hash,reflection,game,O

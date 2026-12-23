@@ -1,6 +1,7 @@
-// CActionInstance's unit: starts an action instance, giving its target's blend skeleton transformer a
-// shared pointer made from the source's asset, then handing the instance to the target.
-// Names and layouts are placeholders.
+// CActionInstance's unit: makes an action instance play a segment (builds the segment's animation or blend
+// space, gives it the instance's blend values and hands it to the owner's skeleton transformer) and starts
+// one, giving its target's blend skeleton transformer a shared pointer made from the source's asset, then
+// handing the instance to the target. Names and layouts are placeholders.
 
 // The original has two copies of libc++'s std::__throw_bad_function_call; this unit calls the one at
 // 0x7100c97ed0, so it is declared under that address before <functional> defines it.
@@ -15,16 +16,29 @@ inline namespace __1 {
 
 #include <functional>
 #include <memory>
+#include <utility>
 
 #include "base/UnkSharedFn.h"
+#include "base/animation/CAnimationResource.h"
 #include "base/animation/UnkAnimInstanceMaker.h"
 #include "base/core/CAsset.h"
+#include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/AnimTime.h"
+#include "game/UnkActionPlayback.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
+
+struct UnkBlendSpaceRead13;
+void fn_7100007320(UnkBlendSpaceRead13* self, UnkBlendStream13* stream);
+
+using UnkBlendInstancePtr = std::unique_ptr<UnkSharedFnPointee, std::function<void(UnkSharedFnPointee*)>>;
+
+// Makes the blend space's instance (null when there is none).
+UnkBlendInstancePtr fn_7100006560(base::core::CAsset* blend_space);
 
 struct UnkEventDispatchA1;
 void fn_7100068e08(UnkEventDispatchA1* self);
@@ -35,20 +49,83 @@ void fn_7100003a40(UnkBlendTransformer_b66a1* self, const std::shared_ptr<void>&
 void fn_710070da30(char* p0, char* p1);
 
 // The made object, shared (std::shared_ptr's layout), built from the unique one.
-struct UnkMadeShared_lc965a0 {
-    UnkSharedFnPointee2* ptr;
+struct UnkMadeShared {
+    UnkSharedFnPointee* ptr;
     std::__shared_weak_count* ctrl;
 
-    explicit UnkMadeShared_lc965a0(UnkAnimInstancePtr&& made) {
+    explicit UnkMadeShared(UnkBlendInstancePtr&& made) {
+        fn_7100008bbc(reinterpret_cast<UnkSharedFnPtr<UnkSharedFnPointee>*>(this), &made, nullptr);
+    }
+    explicit UnkMadeShared(UnkAnimInstancePtr&& made) {
         fn_7100008ea4(reinterpret_cast<UnkSharedFnPtr<UnkSharedFnPointee2>*>(this), &made, nullptr);
     }
-    ~UnkMadeShared_lc965a0() {
+    ~UnkMadeShared() {
         if (ctrl)
             ctrl->__release_shared();
     }
 
     const std::shared_ptr<void>& Get() const { return reinterpret_cast<const std::shared_ptr<void>&>(*this); }
+    void MoveTo(UnkPlayedPtr& played) { reinterpret_cast<UnkPlayedPtr&>(*this).swap(played); }
 };
+
+// shared_ptr's assignment from a unique_ptr.
+template <class Unique>
+inline void AssignShared(UnkPlayedPtr& played, Unique&& made) {
+    UnkMadeShared(std::forward<Unique>(made)).MoveTo(played);
+}
+
+// A counted reference to the asset when it is an animation, else null.
+static inline UnkAssetResRef AsAnimation(base::core::CAsset* asset) {
+    bool is_animation = asset && fn_710009d50c(reinterpret_cast<ReflectedObject*>(asset)->refl_GetDynamicClass(),
+                                               fn_710000430c());
+    UnkAssetResRef ref;
+    if (is_animation) {
+        ++asset->ref_count;
+        ref.ptr = asset;
+    }
+    return ref;
+}
+
+static inline base::core::CAsset* AsBlendSpace(base::core::CAsset* asset) {
+    if (asset && fn_710009d50c(reinterpret_cast<ReflectedObject*>(asset)->refl_GetDynamicClass(), fn_71000092e4()))
+        return asset;
+    return nullptr;
+}
+
+static inline UnkBlendSpaceRead13* AsBlendSpace1D(UnkSharedFnPointee* played) {
+    if (played && fn_710009d50c(reinterpret_cast<ReflectedObject*>(played)->refl_GetDynamicClass(), fn_71000062ac()))
+        return reinterpret_cast<UnkBlendSpaceRead13*>(played);
+    return nullptr;
+}
+
+void fn_7100c9619c(UnkPlaybackInstance* self, UnkPlaybackSegment* segment, const ActionBlendTime* blend,
+                   UnkPlaybackFlags flags) {
+    if (self->segment == segment)
+        return;
+    self->segment = segment;
+    if (segment) {
+        UnkPlaybackTransformer* transformer = self->owner->transformer;
+        base::core::CAsset* asset = segment->asset;
+        if (transformer && asset) {
+            if (asset->asset_id.id == *reinterpret_cast<const base::global::CStrId*>(g_unk_7101d4b418))
+                AssignShared(self->played, fn_7100013734(AsAnimation(asset)));
+            else
+                AssignShared(self->played, fn_7100006560(AsBlendSpace(asset)));
+            if (UnkBlendStream13* values = self->blend_values) {
+                if (UnkBlendSpaceRead13* blend_space = AsBlendSpace1D(self->played.get()))
+                    fn_7100007320(blend_space, values);
+            }
+            transformer->vf_0x40(self->played, blend->time.value, blend->time.unit, blend->bone_mask_id);
+            transformer->field_0x21 = (flags.bits & 4) != 0;
+        } else {
+            self->played.reset();
+        }
+        self->field_0xa8 = segment->field_0x10;
+    } else {
+        self->played.reset();
+        self->field_0xa8 = 0;
+    }
+}
 
 struct UnkActionSource_lc965a0 {
     u8 pad_0x0[0x50];
@@ -89,7 +166,7 @@ void fn_7100c965a0(UnkActionInstance_lc965a0* self, UnkActionInstance_lc965a0** 
         ReflectedObject* transformer = self->target->transformer;
         if (transformer && fn_710009d50c(transformer->refl_GetDynamicClass(), fn_7100003520()))
             fn_7100003a40(reinterpret_cast<UnkBlendTransformer_b66a1*>(transformer),
-                          UnkMadeShared_lc965a0(fn_7100013734(AsAsset(self->source->asset))).Get());
+                          UnkMadeShared(fn_7100013734(AsAsset(self->source->asset))).Get());
     }
     fn_7100068e08(reinterpret_cast<UnkEventDispatchA1*>(self->events_0x78));
     fn_7100068e08(reinterpret_cast<UnkEventDispatchA1*>(self->events_0x30));

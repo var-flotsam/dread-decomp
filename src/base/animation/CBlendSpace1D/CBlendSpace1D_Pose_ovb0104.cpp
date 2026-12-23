@@ -224,7 +224,8 @@ static inline void ConstructShared(UnkSharedFnPtr<T>* self,
 }
 
 void fn_7100008bbc(UnkSharedFnPtr<UnkSharedFnPointee>* self,
-                   std::unique_ptr<UnkSharedFnPointee, std::function<void(UnkSharedFnPointee*)>>* r) {
+                   std::unique_ptr<UnkSharedFnPointee, std::function<void(UnkSharedFnPointee*)>>* r,
+                   decltype(nullptr)) {
     ConstructShared<UnkSharedFnPointee, g_unk_7101a19230>(self, r);
 }
 
