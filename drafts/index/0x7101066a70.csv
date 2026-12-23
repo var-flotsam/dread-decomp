@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101066a70,2444,drafts/game/UnkTU2661/UnkTU2661_PlacePlayer_l066a70.cpp,operations,92.8,42,lanec4,registers and order only; plus two moves: the next action's key is kept in x1 and saved round the id table's g

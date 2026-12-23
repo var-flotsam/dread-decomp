@@ -1,7 +1,10 @@
-// base::animation::CBlendSpace1D's unit (unit 13): samples the blend space at a position, blending
-// the poses of the two entries around it. Names and layouts are placeholders.
+// base::animation::CBlendSpace1D's unit (unit 13): samples the blend space at a position into a pose: the
+// entry at that place, or the blend of the two entries around it. Names and layouts are placeholders.
 #include "game/UnkTU23.h"
 #include "types.h"
+
+struct UnkAimBlendSpace_b8fb48;
+struct UnkAimPose_b8fb48;
 
 void fn_71000157f4(void* out, const void* a, const void* b, f32 t);
 
@@ -11,7 +14,7 @@ struct UnkBlendPose13 {
     ~UnkBlendPose13() { fn_7100014e88(this); }
 };
 
-struct UnkBlendSpaceSource13 {
+struct UnkBlendSource_l00771c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -22,73 +25,91 @@ struct UnkBlendSpaceSource13 {
     virtual void vf_0x38();
     virtual void vf_0x40();
     virtual void vf_0x48();
-    virtual void SetTime(f32 time);
+    virtual void vf_0x50(f32 time);
     virtual void vf_0x58();
     virtual void vf_0x60();
-    virtual void GetPose(UnkBlendPose13* pose);
+    virtual void vf_0x68(UnkBlendPose13* pose);
 };
 
-struct UnkBlendSpaceEntry13 {
+struct UnkBlendEntry_l00771c {
     f32 position;
-    UnkBlendSpaceSource13* source;  // 0x8
-    u64 field_0x10;
+    UnkBlendSource_l00771c* source;  // 0x8
+    void* source_owner;
 
     void Sample(f32 time, UnkBlendPose13* pose) {
-        source->SetTime(time);
-        source->GetPose(pose);
+        source->vf_0x50(time);
+        source->vf_0x68(pose);
     }
 };
 
-struct UnkBlendSpaceSampler13 {
+struct UnkBlendInput_l00771c {
+    f32 weight = 0.0f;
+    UnkBlendEntry_l00771c* entry = nullptr;
+
+    void Set(f32 w, UnkBlendEntry_l00771c* e) {
+        weight = w;
+        entry = e;
+    }
+};
+
+struct UnkBlendSpace_l00771c {
     u8 pad_0x0[0x34];
     f32 time;  // 0x34
     u8 pad_0x38[0x10];
-    UnkBlendSpaceEntry13* entries;  // 0x48
-    u32 count;  // 0x50
+    UnkBlendEntry_l00771c* entries;  // 0x48
+    u32 count;                       // 0x50
+
+    // The entries around the position, with their weights.
+    void Pick(f32 position, UnkBlendInput_l00771c& a, UnkBlendInput_l00771c& b) const {
+        if (count == 0)
+            return;
+        UnkBlendEntry_l00771c* first = entries;
+        if (count == 1) {
+            a.Set(1.0f, first);
+            b.Set(0.0f, nullptr);
+            return;
+        }
+        if (first->position >= position) {
+            a.Set(1.0f, first);
+            b.Set(0.0f, nullptr);
+            return;
+        }
+        UnkBlendEntry_l00771c* last = entries + count - 1;
+        if (last->position <= position) {
+            a.Set(1.0f, last);
+            b.Set(0.0f, nullptr);
+            return;
+        }
+        UnkBlendEntry_l00771c* lower = first;
+        UnkBlendEntry_l00771c* upper = last;
+        for (UnkBlendEntry_l00771c* entry = first + 1; entry != last; ++entry) {
+            if (!(entry->position <= position)) {
+                upper = entry;
+                break;
+            }
+            lower = entry;
+        }
+        f32 t = (position - lower->position) / (upper->position - lower->position);
+        a.Set(1.0f - t, lower);
+        b.Set(t, upper);
+    }
 };
+static_assert(__builtin_offsetof(UnkBlendSpace_l00771c, count) == 0x50, "layout");
 
-void fn_710000771c(UnkBlendSpaceSampler13* self, f32 position, UnkBlendPose13* pose) {
-    u32 count = self->count;
-    if (count == 0)
-        return;
-
-    UnkBlendSpaceEntry13* lo;
-    UnkBlendSpaceEntry13* hi = nullptr;
-    f32 t = 0.0f;
-    f32 loWeight = 1.0f;
-    if (count == 1) {
-        lo = self->entries;
-    } else {
-        UnkBlendSpaceEntry13* first = self->entries;
-        UnkBlendSpaceEntry13* last = first + count - 1;
-        if (position <= first->position) {
-            lo = first;
-        } else if (last->position <= position) {
-            lo = last;
-        } else {
-            hi = first + 1;
-            while (hi != last && hi->position <= position)
-                ++hi;
-            lo = hi - 1;
-            t = (position - lo->position) / (hi->position - lo->position);
-            loWeight = 1.0f - t;
-        }
-    }
-
-    if (loWeight > 0.0f) {
-        if (hi && lo && t > 0.0f) {
-            lo->Sample(self->time, pose);
-            UnkBlendPose13 other(*pose);
-            hi->Sample(self->time, &other);
-            fn_71000157f4(pose, pose, &other, t);
-            return;
-        }
-        if (lo) {
-            lo->Sample(self->time, pose);
-            return;
-        }
-    }
-    if (hi && t > 0.0f) {
-        hi->Sample(self->time, pose);
+void fn_710000771c(UnkAimBlendSpace_b8fb48* blend, f32 position, UnkAimPose_b8fb48* out) {
+    const UnkBlendSpace_l00771c* self = reinterpret_cast<const UnkBlendSpace_l00771c*>(blend);
+    UnkBlendPose13* pose = reinterpret_cast<UnkBlendPose13*>(out);
+    UnkBlendInput_l00771c a;
+    UnkBlendInput_l00771c b;
+    self->Pick(position, a, b);
+    if (a.weight > 0.0f && b.entry && a.entry && b.weight > 0.0f) {
+        a.entry->Sample(self->time, pose);
+        UnkBlendPose13 other(*pose);
+        b.entry->Sample(self->time, &other);
+        fn_71000157f4(pose, pose, &other, b.weight);
+    } else if (a.weight > 0.0f && a.entry) {
+        a.entry->Sample(self->time, pose);
+    } else if (b.entry && b.weight > 0.0f) {
+        b.entry->Sample(self->time, pose);
     }
 }

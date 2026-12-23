@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006d3558,504,drafts/game/CCharClassTakumakuAIComponent/CCharClassTakumakuAIComponent_Mode_l6d3558.cpp,control flow,53.2,58,laneb2,one condition: after the dot product the original tests ai before passed; ours passed before ai (94.8% of opco
+0x71006d3558,504,drafts/game/CCharClassTakumakuAIComponent/CCharClassTakumakuAIComponent_Mode_l6d3558.cpp,match,100.0,0,laneb4,matches; held: 1 declaration problem: src/game/CCharClassTakumakuAIComponent/CCharClassTakumakuAIComponent_Mode_l6d3558.cpp:21 fn_71006d6144: bool fn_71006d6144(UnkTakumaku_71006d6144*) -> src/game/CTakumakuAICom...

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100645a08,580,drafts/game/CQuetzoaEnergyWaveAttack/CQuetzoaEnergyWaveAttack_CanStart_l645a08.cpp,control flow,98.6,2,laneb1,same instructions; only two cbz targets differ (the return-false exit with or without its own mov w0; wzr): 0x

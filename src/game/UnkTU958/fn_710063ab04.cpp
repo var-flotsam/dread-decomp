@@ -2,6 +2,7 @@
 // to ignore, is frozen or answers fn_71011057fc and lies within twice the radius at +0x37c of the point.
 // Names and layouts are placeholders.
 #include "base/math/CVectorOps.h"
+#include "base/math/Vector3.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -66,7 +67,7 @@ static inline UnkFrostbiteComponent* GetFrostbite(UnkNearEntity_l63ab04* entity)
     return entity ? entity->frostbite : nullptr;
 }
 
-bool fn_710063ab04(UnkNearSelf_l63ab04* self, const CVector3D* pos, UnkNearEntity_l63ab04* ignore) {
+bool fn_710063ab04(UnkNearSelf_l63ab04* self, base::math::Vector3 pos, UnkNearEntity_l63ab04* ignore) {
     UnkNearNode_l63ab04* node = self->entities;
     if (!node)
         return false;
@@ -84,7 +85,7 @@ bool fn_710063ab04(UnkNearSelf_l63ab04* self, const CVector3D* pos, UnkNearEntit
         bool active = ai ? fn_71011057fc(ai) : false;
         if (!(frozen | active))
             continue;
-        if (DistanceSq(*pos, GetPosition(entity)) < max_dist_sq)
+        if (DistanceSq(reinterpret_cast<const CVector3D&>(pos), GetPosition(entity)) < max_dist_sq)
             return true;
     }
     return false;

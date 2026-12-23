@@ -14,7 +14,7 @@ using base::global::CStrId;
 
 struct UnkBlackboardSet_71727bebe8;
 extern UnkBlackboardSet_71727bebe8 g_unk_71727bebe8;
-void fn_7100ae8bfc(UnkBlackboardSet_71727bebe8* set, CBlackboard* blackboard);
+bool fn_7100ae8bfc(UnkBlackboardSet_71727bebe8* set, CBlackboard* blackboard);
 
 struct UnkBlackboardSlot_ldff948 {
     CBlackboard blackboard;

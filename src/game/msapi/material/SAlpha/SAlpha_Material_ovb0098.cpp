@@ -262,7 +262,7 @@ struct UnkMaterial {
 static_assert(__builtin_offsetof(UnkMaterial, ids) == 0x3a8, "UnkMaterial placeholder layout");
 
 // Empties the ids, then runs fn_71001a836c over each pass's stages (fn_71001a6644's last steps).
-void fn_71001a76cc(UnkMaterial* self) {
+void fn_71001a76cc(UnkMaterial* self, f32) {
     for (u64 i = 0; i < self->ids.count; ++i)
         self->ids.data[i].Reset();
     self->ids.count = 0;

@@ -92,7 +92,7 @@ void fn_71001ded64(UnkRenderOwner_l1ded64* self, void* object, const UnkRenderPa
         self->object = object;
         fn_71001d44bc(self->target, object);
         UnkColor_l1ded64 copy = *color;
-        fn_71001da83c(reinterpret_cast<UnkRenderOwner_b0237*>(self), a, b, &copy.r, scale);
+        fn_71001da83c(reinterpret_cast<UnkRenderOwner_l1da83c*>(self), a, b, &copy.r, scale);
     }
     TargetData(self)->mode = saved;
 }

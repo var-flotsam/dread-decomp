@@ -137,7 +137,7 @@ int fn_710108d620(lua_State* L) {
     for (UnkLuaNameNode_l08d620* node = names.head; node; node = node->next)
         ids.EmplaceBack(CStrId(node->text, true));
     void* manager = NamesManager();
-    bool ok = fn_7100fb7a1c(a, b, manager, reinterpret_cast<const CRntVector<CStrId>*>(&ids), flag, 1,
+    bool ok = fn_7100fb7a1c(a, b, manager, reinterpret_cast<const CRntVector<CStrId>*>(&ids), flag, true,
                             const_cast<char*>(text), UnkApCallback_la6faf0(nullptr, nullptr));
     return fn_71010c0b40(L, "b", ok);
 }

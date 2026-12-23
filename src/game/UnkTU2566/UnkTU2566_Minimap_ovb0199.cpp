@@ -307,7 +307,6 @@ void fn_7100e910fc(UnkMmOwner_b0199* self, const f32* pos) {
 
 // ---- fn_7100e9867c ----
 // Switches the shown area: starts the fade curve on the owner for a new area.
-void fn_7100e96c60(UnkMinimapOwner* self);
 void fn_7100e98768(UnkMinimapOwner* self);
 extern s32 g_unk_710164b8b4;
 extern const f32 g_unk_71727cc010[];
@@ -330,7 +329,7 @@ void fn_7100e9867c(void* world, const CStrId& area) {
         return;
     if (area.data == self->field_0x110.data)
         return;
-    fn_7100e96c60((UnkMinimapOwner*)self);
+    fn_7100e96c60((UnkMinimapOwner_le96c60*)self, &area);
     const CStrId* current = fn_7100de9bf8(g_unk_7101d47310);
     if (area.data != current->data && !(g_unk_710164b8b4 > 3))
         fn_7100e98768((UnkMinimapOwner*)self);

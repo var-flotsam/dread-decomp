@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100900928,536,drafts/game/CCharClassLiquidPoolComponent/CCharClassLiquidPoolComponent_SetFill_l900928.cpp,operations,45.5,70,lean-c2,rect copy into shape+0xa8: original loads min.x/min.y/max.x as words before storing them one field at a time;
+0x7100900928,536,drafts/game/CCharClassLiquidPoolComponent/CCharClassLiquidPoolComponent_SetFill_l900928.cpp,operations,94.0,8,lanec3,8 instructions; opcodes 100% in order: which two of the rectangle's three words are loaded and stored as a pai

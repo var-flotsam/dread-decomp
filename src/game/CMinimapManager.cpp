@@ -19,6 +19,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMinimapCallback.h"
 #include "game/UnkMinimapDrawList.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMinimapStatics.h"
@@ -446,7 +447,7 @@ void fn_7100e91d68(UnkMinimapOwner* self) {
     {
         u32 count = 0;
         fn_7100e79fa4(self->field_0x118, &self->view, 0x80000, &count, g_unk_71727cc99c);
-        fn_7100e951d4(self, count, g_unk_71727cc99c, 0);
+        fn_7100e951d4(self, count, g_unk_71727cc99c, false);
     }
     const UnkMinimapMap* map = self->map;
     base::math::Vector3 pos = fn_7100206154(reinterpret_cast<UnkXformNode*>(self->camera->field_0x20));
@@ -748,18 +749,6 @@ bool fn_7100eb33c8(UnkMapData* map, const UnkMapEvent_le9d0b8& event);
 void fn_7100eb33a4(void* self);
 void fn_7100eb37d8(void* self);
 void fn_7100eb37fc(void* self);
-
-// A callback: an unknown word, the object and the function.
-struct UnkMinimapCallback {
-    u64 field_0x0;
-    void* object;
-    void (*fn)(void*);
-};
-static_assert(sizeof(UnkMinimapCallback) == 0x18, "UnkMinimapCallback layout");
-
-// Two global callbacks the owner points at itself.
-extern UnkMinimapCallback g_unk_71727cbd60;
-extern UnkMinimapCallback g_unk_71727cbd78;
 
 // A string id built empty (the pointer is cleared first).
 using UnkMinimapEmptyId = UnkEmptyStrId;

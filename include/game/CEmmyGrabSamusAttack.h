@@ -4,6 +4,8 @@
 // 0x7100504d5c-0x7100511964). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/UnkVec3Bits.h"
+#include "game/UnkGrabSpot.h"
 #include "types.h"
 
 struct UnkColorIn_710050f26c;
@@ -36,5 +38,8 @@ extern void* g_unk_7101a479c8[];
 // Builds an array of four inline strings in `storage` and copies up to four of `strs` into it.
 void fn_7100505000(void* storage, const UnkInlineStr50* strs, u64 count);
 extern base::global::CStrId g_unk_71726de5c8 __attribute__((visibility("hidden")));
+struct UnkGrabOwner_l50747c;
+// The place of a grab.
+UnkGrabSpot fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 c, bool allow);
 struct UnkGrabSm_b61;
 void CEmmyGrabSamusAttack_UpdateEffectsFromCountdown(UnkGrabSm_b61* self);

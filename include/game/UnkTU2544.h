@@ -34,9 +34,14 @@ extern unk_static_init::UnkEnumType g_unk_71727bcb40;
 extern f32 g_unk_7101aa949c;
 extern f32 g_unk_7101aa94a0;
 extern f32 g_unk_7101aa94a8;
+// Whether the user data has the flag of each rush (boss, dread, survival).
+bool fn_7100dc8b88(UnkRush_b0195* self);
+bool fn_7100dc8c5c(UnkRush_b0195* self);
+bool fn_7100dc8d30(UnkRush_b0195* self);
 void fn_7100dcd070(UnkRush_b0195* self);
 void fn_7100dcdc18(void* self);
 extern base::global::CStrId g_unk_71727bdb88 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71727bdb90 __attribute__((visibility("hidden")));
 void fn_7100db8374(UnkRushRecord_b0195* record);
 void fn_7100dcb178(UnkRush_b0195* self, u32 level, bool flag);
 void fn_7100dcbd88(UnkRush_b0195* self);

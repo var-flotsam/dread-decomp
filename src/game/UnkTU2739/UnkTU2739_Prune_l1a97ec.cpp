@@ -94,7 +94,8 @@ static inline UnkPruneNode_l1a97ec* Erase(UnkPruneOwner_l1a97ec* self, UnkPruneN
     return next;
 }
 
-void fn_71011a97ec(UnkPruneOwner_l1a97ec* self) {
+// The frame time, which every caller passes, is not read.
+void fn_71011a97ec(UnkPruneOwner_l1a97ec* self, f32) {
     UnkPruneNode_l1a97ec* node = self->head;
     while (node) {
         UnkPrunedItem_l1a97ec* item = node->item;

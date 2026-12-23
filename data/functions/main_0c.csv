@@ -4100,11 +4100,11 @@ address,size,name,name_source,subsystem,status
 0x7100c70980,2644,fn_7100c70980,unknown,unknown,U
 0x7100c713d4,876,fn_7100c713d4,unknown,unknown,U
 0x7100c71740,340,fn_7100c71740,unknown,unknown,O
-0x7100c71894,880,fn_7100c71894,unknown,unknown,U
+0x7100c71894,880,fn_7100c71894,unknown,unknown,m
 0x7100c71c04,728,fn_7100c71c04,unknown,unknown,U
 0x7100c71edc,612,fn_7100c71edc,unknown,unknown,U
 0x7100c72140,220,fn_7100c72140,unknown,game?,O
-0x7100c7221c,1260,fn_7100c7221c,unknown,unknown,U
+0x7100c7221c,1260,fn_7100c7221c,unknown,unknown,m
 0x7100c72708,10052,fn_7100c72708,unknown,unknown,U
 0x7100c74e4c,2104,fn_7100c74e4c,unknown,game?,U
 0x7100c75684,1752,fn_7100c75684,unknown,unknown,U
@@ -4788,7 +4788,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9a68c,4,CSamusAimAction::refl_AddFields,reflection,game/ai,O
 0x7100c9a690,388,CSamusAimAction::refl_InitClass,reflection,game/ai,O
 0x7100c9a814,4,fn_7100c9a814,unknown,game/ai?,O
-0x7100c9a818,1444,fn_7100c9a818,unknown,game/ai?,U
+0x7100c9a818,1444,fn_7100c9a818,unknown,game/ai?,O
 0x7100c9adbc,260,fn_7100c9adbc,unknown,game/ai?,O
 0x7100c9aec0,120,fn_7100c9aec0,unknown,game/ai?,O
 0x7100c9af38,28,CSamusAimAction::refl_GetDynamicClass,reflection,game/ai,O
@@ -4849,7 +4849,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9e968,160,fn_7100c9e968,unknown,game?,O
 0x7100c9ea08,36,fn_7100c9ea08,unknown,unknown,O
 0x7100c9ea2c,220,fn_7100c9ea2c,unknown,unknown,O
-0x7100c9eb08,3572,fn_7100c9eb08,unknown,unknown,U
+0x7100c9eb08,3572,fn_7100c9eb08,unknown,unknown,O
 0x7100c9f8fc,8,fn_7100c9f8fc,unknown,game?,O
 0x7100c9f904,184,fn_7100c9f904,unknown,game?,O
 0x7100c9f9bc,588,fn_7100c9f9bc,unknown,game?,O
@@ -6619,7 +6619,7 @@ address,size,name,name_source,subsystem,status
 0x7100cdc2b8,48,fn_7100cdc2b8,unknown,game/characters?,O
 0x7100cdc2e8,4,fn_7100cdc2e8,unknown,game/characters?,O
 0x7100cdc2ec,4,fn_7100cdc2ec,unknown,linker,L
-0x7100cdc2f0,1568,fn_7100cdc2f0,unknown,game/characters?,U
+0x7100cdc2f0,1568,fn_7100cdc2f0,unknown,game/characters?,O
 0x7100cdc910,908,fn_7100cdc910,unknown,game/characters?,O
 0x7100cdcc9c,28,CCharClassSoundBaseEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100cdccb8,12,CCharClassSoundBaseEvent::refl_Equals,reflection,game/characters,O

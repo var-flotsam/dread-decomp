@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710096c038,3196,drafts/game/UnkTU1442/UnkTU1442_Move_l96c038.cpp,operations,28.3,572,lanec4,near: opcodes 98.6%; frame and stack slots equal; 802 vs 799 instructions; draft is attempt 6 (28.3%; the shif

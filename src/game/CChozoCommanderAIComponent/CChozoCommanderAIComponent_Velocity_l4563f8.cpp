@@ -56,7 +56,7 @@ struct UnkMoveStep_l4563f8 {
     Vector3 result;    // 0x6c
 };
 
-extern __attribute__((visibility("hidden"))) UnkCls_710117af10* g_unk_71726c9508;
+extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_71726c9508;
 
 static inline Vector3 operator*(f32 s, const Vector3& v) {
     return Vector3(s * v.x, s * v.y, s * v.z);
@@ -89,7 +89,8 @@ void fn_71004563f8(UnkCommanderAI_l4563f8* self, UnkMoveStep_l4563f8* step) {
     } else {
         UnkAnimationComponent* current = self->owner->animation;
         if (current && CAnimationComponent_IsPlayingActionNameContaining(
-                           reinterpret_cast<UnkStruct_710117af10*>(current), &g_unk_71726c9508, false))
+                           reinterpret_cast<UnkStruct_710117af10*>(current),
+                           reinterpret_cast<UnkCls_710117af10**>(&g_unk_71726c9508), false))
             step->result = self->scale * step->velocity;
     }
 }

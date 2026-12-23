@@ -40,8 +40,16 @@ UnkMinimapRect fn_7100e948b4(UnkMinimapOwner* self, bool flag);
 UnkMinimapRect fn_7100e94e10();
 void fn_7100e95038(void* world, void* object);
 void fn_7100e950b4(void* world, void* object);
-void fn_7100e951d4(UnkMinimapOwner* self, u32 count, void* items, u32 field_0x3);
+void fn_7100e951d4(UnkMinimapOwner* self, u32 count, void* items, bool by_kind);
 void fn_7100e957a8(UnkMinimapOwner* self);
+struct UnkMinimapOwner_le8efac;  // each file's own view of the owner
+struct UnkMinimapOwner_le94a6c;
+struct UnkMinimapOwner_le96c60;
+struct UnkMinimapOwner_le9748c;
+void fn_7100e8efac(UnkMinimapOwner_le8efac* self);                                        // takes the map down
+void fn_7100e94a6c(UnkMinimapOwner_le94a6c* self);                                        // updates the bounds
+void fn_7100e96c60(UnkMinimapOwner_le96c60* self, const base::global::CStrId* scenario);  // shows a scenario
+void fn_7100e9748c(UnkMinimapOwner_le9748c* self);                                        // builds the tiles
 // Grows the cell list (the 0x90-byte cells and their ids) to `capacity`.
 void fn_7100e97c60(void* self, u32 capacity);
 void fn_7100ea585c(UnkMmOwner_b0199* self);
@@ -62,7 +70,8 @@ void fn_7100e9d7fc(UnkMapData* self);
 extern UnkMapNamedDef_b49 g_unk_71727c9e00;
 extern void* g_unk_7101ca9e38[];
 void* fn_7100e94428(void* world, base::global::CStrId* id);
-void fn_7100e8fb5c(UnkMinimapSetter_b0200* self, bool a, bool b);
+struct UnkMinimapSetter_le8fb5c;
+void fn_7100e8fb5c(UnkMinimapSetter_le8fb5c* self, bool colors, bool area);
 UnkKeyIter_b0200 fn_7100eb39f0(UnkKeyBuckets_b0200* buckets, const base::global::CStrId* key);
 void fn_7100ea09a0(UnkMinimapOwner* self, void* record, u32 flag);
 extern UnkPropertyEx<> g_unk_71727ca190;

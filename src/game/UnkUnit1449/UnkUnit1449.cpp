@@ -16,7 +16,7 @@ struct CGrappleBeamGun;
 struct UnkTarget1449;
 
 struct UnkActor1449;
-UnkTarget1449* fn_710099b5b8(UnkActor1449* self, bool flag);
+bool fn_710099b5b8(UnkActor1449* self, bool face_target);
 
 struct UnkGunSlot1449 {
     u8 pad_0x0[0x10];

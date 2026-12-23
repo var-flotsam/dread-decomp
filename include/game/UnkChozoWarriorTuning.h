@@ -9,8 +9,10 @@ struct UnkChozoWarriorTuning {
     u8 pad_0x0[0x24];
     f32 grab_time;  // 0x24: how long the warrior's grab lasts
     u32 field_0x28;
-    u8 pad_0x2c[0x4];
+    f32 block_angle;  // 0x2c: how far to the side the warrior still blocks a hit
     f32 field_0x30;
+    bool guard_enabled;  // 0x34: whether a blocked hit is answered with the guard animation
+    f32 guard_time;      // 0x38: the wait before the next one
 };
 
 extern UnkChozoWarriorTuning g_tunable_char_class_chozo_warrior_ai_component;

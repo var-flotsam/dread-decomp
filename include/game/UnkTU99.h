@@ -46,3 +46,10 @@ extern base::UnkSubAllocator g_unk_7108b69000;
 extern u8 g_unk_7108b6abc8[] __attribute__((visibility("hidden")));
 // The sound archive (nn::atk, set up by the unit's static initialiser).
 extern u8 g_unk_7108b6bd10[] __attribute__((visibility("hidden")));
+// The sound archive player's parts.
+struct UnkArchivePlayer {
+    u8 manager[0x6f0];
+    u8 data_manager[0x240];
+    u8 player[0x30];
+};
+extern UnkArchivePlayer g_unk_7108b6acd0 __attribute__((visibility("hidden")));

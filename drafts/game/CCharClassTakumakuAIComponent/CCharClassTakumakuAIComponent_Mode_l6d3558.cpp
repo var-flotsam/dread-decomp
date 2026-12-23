@@ -29,10 +29,10 @@ static inline bool AllowsCrazy(UnkAnimationComponent* tracks) {
     return tracks && fn_710117b348(tracks, fn_7100ce9338());
 }
 
-// Whether the other actor is behind the AI's position, along the actor's facing.
-static inline bool HasPassed(ReflectedObject* ai, UnkActor* actor, UnkActor* other) {
+// How far the other actor is ahead of the AI's position, along the actor's facing.
+static inline f32 DistanceAhead(void* ai, UnkActor* actor, UnkActor* other) {
     if (!ai)
-        return false;
+        return 0.0f;
     UnkSluggerPos pos = fn_71011008a8(ai, 0);
     f32 x = other->field_0x44;
     f32 y = other->field_0x54;
@@ -44,7 +44,7 @@ static inline bool HasPassed(ReflectedObject* ai, UnkActor* actor, UnkActor* oth
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];
-    return dx * fx + dy * fy + dz * fz < -0.001f;
+    return dx * fx + dy * fy + dz * fz;
 }
 
 u32 fn_71006d3558(UnkTakumakuCharClass_l6d3558* self, UnkActor* actor, UnkActor* other) {
@@ -63,10 +63,8 @@ u32 fn_71006d3558(UnkTakumakuCharClass_l6d3558* self, UnkActor* actor, UnkActor*
     bool crazy = attack && fn_7101136308(attack) && AllowsCrazy(tracks);
     bool ready = ai != nullptr;
     if (crazy) {
-        bool passed = HasPassed(reinterpret_cast<ReflectedObject*>(ai), actor, other);
-        if (ai && !passed)
-            passed = fn_71006d6144(ai);
-        ready = passed;
+        f32 ahead = DistanceAhead(ai, actor, other);
+        ready = ai && !(ahead < -0.001f) ? fn_71006d6144(ai) : ahead < -0.001f;
         if (!ready)
             return 2;
     }

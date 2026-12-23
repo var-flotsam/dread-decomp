@@ -58,7 +58,8 @@ struct UnkDrawer_l20e56c {
 struct UnkPoolView_l1ec218;
 struct UnkFrustum_ovb0254;
 void fn_71001ec218(UnkPoolView_l1ec218* self, UnkFrustum_ovb0254* view);
-void fn_71001ea5f4(UnkBoxPool_l20e56c* self, void* view);
+struct UnkBoxPool_l1ea5f4;
+void fn_71001ea5f4(UnkBoxPool_l1ea5f4* self, void* view);
 
 void fn_710020e56c(UnkDrawer_l20e56c* self, UnkItemList_b260* list, UnkEntryPool_l20e56c* entryPool,
                    UnkBoxPool_l20e56c* boxPool, u64 a4, void* a5, bool collect, bool flag_b, bool flag_c, bool flag_d,
@@ -84,7 +85,7 @@ void fn_710020e56c(UnkDrawer_l20e56c* self, UnkItemList_b260* list, UnkEntryPool
     u32 boxCount = 0;
     if (boxPool) {
         if (collect)
-            fn_71001ea5f4(boxPool, view);
+            fn_71001ea5f4(reinterpret_cast<UnkBoxPool_l1ea5f4*>(boxPool), view);
         boxes = boxPool->seen;
         boxCount = boxPool->seenCount;
     }

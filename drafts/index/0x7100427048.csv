@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100427048,1336,drafts/game/CChozoCommanderAttack/fn_7100427048.cpp,operations,13.2,289,lean-r2ki,last version has 333 vs 334 instructions (draft is that one); float register choice and the width spill shift
+0x7100427048,1336,drafts/game/CChozoCommanderAttack/CChozoCommanderAttack_AimBeam_l427048.cpp,registers or order,94.9,17,laneb3,draft is the text of attempt 7 (KIND order; 17 instructions; same registers): fmov of start.y and the segment'

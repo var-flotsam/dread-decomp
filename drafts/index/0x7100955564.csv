@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100955564,688,drafts/game/UnkTU1436/fn_7100955564.cpp,calls,19.8,108,lean-r2ki,Clang merges the two fn_71009767f4 branches the original keeps apart; result-struct copy order
+0x7100955564,688,drafts/game/UnkTU1436/UnkTU1436_PickAction_l955564.cpp,control flow,37.2,104,lanec3,the second action == -1 test is jump-threaded here (the original compares twice); so the string-pool load is s

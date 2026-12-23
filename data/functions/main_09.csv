@@ -229,7 +229,7 @@ address,size,name,name_source,subsystem,status
 0x71009094ac,124,fn_71009094ac,unknown,game/components?,O
 0x7100909528,8,fn_7100909528,unknown,unknown,O
 0x7100909530,8,fn_7100909530,unknown,game/components?,O
-0x7100909538,1892,fn_7100909538,unknown,unknown,U
+0x7100909538,1892,fn_7100909538,unknown,unknown,O
 0x7100909c9c,8,fn_7100909c9c,unknown,game/components?,O
 0x7100909ca4,56,fn_7100909ca4,unknown,game/components?,O
 0x7100909cdc,300,fn_7100909cdc,unknown,unknown,O
@@ -2860,7 +2860,7 @@ address,size,name,name_source,subsystem,status
 0x710099b000,324,fn_710099b000,unknown,game/player?,O
 0x710099b144,8,fn_710099b144,unknown,game/player?,O
 0x710099b14c,1132,fn_710099b14c,unknown,game/player?,U
-0x710099b5b8,1040,fn_710099b5b8,unknown,game/player?,U
+0x710099b5b8,1040,fn_710099b5b8,unknown,game/player?,O
 0x710099b9c8,24,fn_710099b9c8,unknown,game/player?,O
 0x710099b9e0,208,fn_710099b9e0,unknown,game/player?,O
 0x710099bab0,1136,fn_710099bab0,unknown,game/player?,O
@@ -2927,7 +2927,7 @@ address,size,name,name_source,subsystem,status
 0x710099dad0,48,fn_710099dad0,unknown,game/player?,O
 0x710099db00,1048,fn_710099db00,unknown,game/player?,O
 0x710099df18,2044,fn_710099df18,unknown,game/player?,U
-0x710099e714,876,fn_710099e714,unknown,game/player?,U
+0x710099e714,876,fn_710099e714,unknown,game/player?,O
 0x710099ea80,928,fn_710099ea80,unknown,game/player?,m
 0x710099ee20,696,fn_710099ee20,unknown,game/player?,O
 0x710099f0d8,28,CSamusGroundMovementState::CParams::refl_GetDynamicClass,reflection,game/player,O
@@ -2956,13 +2956,13 @@ address,size,name,name_source,subsystem,status
 0x71009a0018,108,fn_71009a0018,unknown,game/player?,m
 0x71009a0084,128,fn_71009a0084,unknown,game/player?,O
 0x71009a0104,496,fn_71009a0104,unknown,game/player?,O
-0x71009a02f4,1680,fn_71009a02f4,unknown,game/player?,U
+0x71009a02f4,1680,fn_71009a02f4,unknown,game/player?,O
 0x71009a0984,764,fn_71009a0984,unknown,game/player?,M
 0x71009a0c80,688,fn_71009a0c80,unknown,game/player?,O
 0x71009a0f30,1252,fn_71009a0f30,unknown,game/player?,U
 0x71009a1414,108,fn_71009a1414,unknown,game/player?,O
 0x71009a1480,216,fn_71009a1480,unknown,game/player?,O
-0x71009a1558,2472,fn_71009a1558,unknown,game/player?,U
+0x71009a1558,2472,fn_71009a1558,unknown,game/player?,O
 0x71009a1f00,64,fn_71009a1f00,unknown,game/player?,O
 0x71009a1f40,280,fn_71009a1f40,unknown,game/player?,O
 0x71009a2058,8,fn_71009a2058,unknown,game/player?,O
@@ -3074,7 +3074,7 @@ address,size,name,name_source,subsystem,status
 0x71009a86dc,44,fn_71009a86dc,unknown,game/player?,O
 0x71009a8708,812,fn_71009a8708,unknown,game/player?,O
 0x71009a8a34,368,fn_71009a8a34,unknown,game/player?,U
-0x71009a8ba4,2192,fn_71009a8ba4,unknown,game/player?,U
+0x71009a8ba4,2192,fn_71009a8ba4,unknown,game/player?,O
 0x71009a9434,500,fn_71009a9434,unknown,game/player?,O
 0x71009a9628,348,fn_71009a9628,unknown,game/player?,O
 0x71009a9784,1340,fn_71009a9784,unknown,game/player?,O
@@ -3094,13 +3094,13 @@ address,size,name,name_source,subsystem,status
 0x71009ac9f4,80,fn_71009ac9f4,unknown,game/player?,O
 0x71009aca44,736,fn_71009aca44,unknown,game/player?,O
 0x71009acd24,732,fn_71009acd24,unknown,game/player?,U
-0x71009ad000,1072,fn_71009ad000,unknown,game/player?,U
+0x71009ad000,1072,fn_71009ad000,unknown,game/player?,O
 0x71009ad430,16,fn_71009ad430,unknown,game/player?,O
 0x71009ad440,24,fn_71009ad440,unknown,game/player?,O
 0x71009ad458,220,fn_71009ad458,unknown,game/player?,O
 0x71009ad534,220,fn_71009ad534,unknown,game/player?,O
 0x71009ad610,388,fn_71009ad610,unknown,game/player?,U
-0x71009ad794,1664,fn_71009ad794,unknown,game/player?,U
+0x71009ad794,1664,fn_71009ad794,unknown,game/player?,O
 0x71009ade14,764,fn_71009ade14,unknown,game/player?,U
 0x71009ae110,848,fn_71009ae110,unknown,game/player?,U
 0x71009ae460,824,fn_71009ae460,unknown,game/player?,U
@@ -4259,7 +4259,7 @@ address,size,name,name_source,subsystem,status
 0x71009e2778,628,fn_71009e2778,unknown,game/player?,O
 0x71009e29ec,528,fn_71009e29ec,unknown,game/player?,O
 0x71009e2bfc,56,fn_71009e2bfc,unknown,game/player?,O
-0x71009e2c34,1096,fn_71009e2c34,unknown,game/player?,U
+0x71009e2c34,1096,fn_71009e2c34,unknown,game/player?,O
 0x71009e307c,268,fn_71009e307c,unknown,game/player?,O
 0x71009e3188,408,ApplySamusForwardBackwardScaleOrReset,inferred,game/player?,O
 0x71009e3320,644,fn_71009e3320,unknown,game/player?,O
@@ -4324,7 +4324,7 @@ address,size,name,name_source,subsystem,status
 0x71009e9acc,68,fn_71009e9acc,unknown,game/player?,O
 0x71009e9b10,32,fn_71009e9b10,unknown,game/player?,O
 0x71009e9b30,136,fn_71009e9b30,unknown,game/player?,O
-0x71009e9bb8,1064,fn_71009e9bb8,unknown,game/player?,U
+0x71009e9bb8,1064,fn_71009e9bb8,unknown,game/player?,O
 0x71009e9fe0,144,fn_71009e9fe0,unknown,game/player?,O
 0x71009ea070,300,fn_71009ea070,unknown,game/player?,O
 0x71009ea19c,568,fn_71009ea19c,unknown,game/player?,O
@@ -4363,7 +4363,7 @@ address,size,name,name_source,subsystem,status
 0x71009ecd98,380,fn_71009ecd98,unknown,game/player?,O
 0x71009ecf14,32,fn_71009ecf14,unknown,game/player?,O
 0x71009ecf34,292,fn_71009ecf34,unknown,game/player?,O
-0x71009ed058,1068,fn_71009ed058,unknown,game/player?,U
+0x71009ed058,1068,fn_71009ed058,unknown,game/player?,O
 0x71009ed484,72,fn_71009ed484,unknown,game/player?,O
 0x71009ed4cc,16,fn_71009ed4cc,unknown,game/player?,O
 0x71009ed4dc,16,fn_71009ed4dc,unknown,game/player?,O

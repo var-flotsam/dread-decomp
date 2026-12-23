@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ecd1a4,2828,drafts/game/UnkTU2573/fn_7100ecd1a4.cpp,calls,2.1,692,fable1,
+0x7100ecd1a4,2828,drafts/game/UnkTU2573/UnkTU2573_Sweep_lecd1a4.cpp,calls,17.9,577,lanec4,calls 46 vs 47 (one block repeated): the loop's stop flag is folded to constants per path; the shield centre i

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710064b228,408,drafts/game/CQuetzoaAIComponent/CQuetzoaAIComponent_CanAttackFrom_l64b228.cpp,operations,49.0,50,laneb2,original computes the energy wave's address (self+0x149e0) twice; ours once and keeps it (2 instructions fewer

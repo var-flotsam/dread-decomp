@@ -33,6 +33,7 @@ void fn_7100499838(UnkChozoWarriorAI_l499838* self);
 namespace base::reflection {
 struct ReflectedObject;
 }
-struct UnkStrIdOut_b0266;  // a string id returned in memory; its users define it
-UnkStrIdOut_b0266 fn_710049c59c(base::reflection::ReflectedObject* ai);
+// The same component, as the step that picks the jump's action reads it; returns that action's id.
+struct UnkWarriorAI_l49c59c;
+base::global::CStrId fn_710049c59c(UnkWarriorAI_l49c59c* self);
 extern char g_unk_71016499d8[];

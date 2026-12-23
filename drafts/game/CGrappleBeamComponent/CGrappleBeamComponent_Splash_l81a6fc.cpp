@@ -107,7 +107,7 @@ static inline UnkShapeTester_A5_b68* Tester() {
 
 void fn_710081a6fc(UnkGrappleBeam_l81a6fc* self) {
     UnkPoolList_l81a6fc* list =
-        reinterpret_cast<UnkPoolList_l81a6fc*>(fn_71009088a0(reinterpret_cast<UnkFreezeRoom_ovb0106*>(self)));
+        reinterpret_cast<UnkPoolList_l81a6fc*>(fn_71009088a0());
     UnkPoolHandle_l81a6fc** end = list->data + list->count;
     for (UnkPoolHandle_l81a6fc** it = list->data; it != end; ++it) {
         UnkPoolHandle_l81a6fc* handle = *it;

@@ -3,6 +3,7 @@
 // the run is counted and its record saved. Then the game switches to the rewards mode.
 // Names and layouts are placeholders.
 #include "base/global/CRntString.h"
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -43,8 +44,6 @@ struct UnkBossRush_dccd90 {
     bool finished;  // 0xc78
 };
 
-bool fn_7100dc8d30();
-struct UnkRush_b0195;
 
 static inline UnkUserDataOwner* GetOwner() {
     if (!g_unk_7101d47308) {
@@ -74,7 +73,8 @@ void fn_7100dccd90(UnkBossRush_dccd90* self) {
         self->finished = true;
         fn_7100deac9c(g_unk_7101d47310, CRntString("BOSSRUSHREWARDS"));
     } else {
-        if (!self->field_0xbb && !fn_7100dc8d30()) {
+        // The unit's own call leaves out the object, which the callee does not read.
+        if (!self->field_0xbb && !reinterpret_cast<bool (*)(UnkNoArg)>(fn_7100dc8d30)(UnkNoArg())) {
             CBlackboard* data = fn_710120384c(GetOwner());
             bool done = false;
             {

@@ -40,7 +40,7 @@ struct UnkViewport_l1dc3bc {
     UnkViewport_l1dc3bc() : origin(0), width(0), height(0), min_depth(0.0f), max_depth(1.0f) {}
 };
 
-void fn_71001dc3bc(UnkRenderOwner_l1dc3bc* self, u64 id, u32 index) {
+u64 fn_71001dc3bc(UnkRenderOwner_l1dc3bc* self, u64 id, u32 index) {
     void* source = self->pairs[index].source;
     void* dest = self->pairs[index].dest;
     UnkViewport_l1dc3bc viewport;
@@ -86,4 +86,5 @@ void fn_71001dc3bc(UnkRenderOwner_l1dc3bc* self, u64 id, u32 index) {
         params[1] *= 0.0f;
         params[2] *= 0.6f;
     } while (--rounds != 0);
+    return id;
 }

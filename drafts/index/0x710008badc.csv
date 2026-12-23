@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710008badc,1348,drafts/game/UnkTU67/fn_710008badc.cpp,control flow,7.9,310,lean-r2kg,frame 0x10 larger (extra spills); loop/branch layout differs; callees and layout right
+0x710008badc,1348,drafts/base/file/CPackSetManager/CPackSetManager_ReadTable_l08badc.cpp,control flow,28.8,240,lanec3,same size; 337 vs 337 instructions; opcodes 97.3%: spill slots (frame 0x10 larger; set count in another regist

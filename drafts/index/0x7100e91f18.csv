@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e91f18,4760,drafts/game/UnkTU2566/UnkTU2566_DrawAreas_le91f18.cpp,operations,99.2,10,lanec4,registers only (10 of 1190 instructions; KIND says operations; but every opcode and offset is equal): in the i

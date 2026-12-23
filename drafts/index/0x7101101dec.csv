@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101101dec,4028,drafts/game/UnkTU2702/UnkTU2702_StepState_l101dec.cpp,control flow,4.4,876,lanec4,Draft is attempt 4 (63.9% of opcodes in order; equal frame and local offsets; all calls there); two attempts n

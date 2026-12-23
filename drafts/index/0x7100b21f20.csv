@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b21f20,1980,drafts/game/GUI/CGlobalMapArea/fn_7100b21f20.cpp,control flow,16.0,412,lean-r2ke,near: built-id temporary leaves a cbnz on the pool after each take; fourth neighbour lookup laid out inline (o
+0x7100b21f20,1980,drafts/game/GUI/CGlobalMapArea/CGlobalMapArea_Setup_lb21f20.cpp,match,100.0,0,laneb4,byte match; held: naming its class at 0x71727629e0 raises a generated getter's unchecked count

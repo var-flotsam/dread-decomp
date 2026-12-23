@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b259c8,2348,drafts/game/GUI/CGlobalMapComposition/fn_7100b259c8.cpp,build fails,,,lean-r6kb,"statics are merged with the unit's other globals (_MergedGlobals d00..e4c): offsets from the merge base differ | B3 (2026-12-01): still does not build: its own UnkGuiPos clashes with the shared one, which it also uses"
+0x7100b259c8,2348,drafts/game/GUI/CGlobalMapComposition/CGlobalMapComposition_PlaceLabels_lb259c8.cpp,match,100.0,0,laneb3,byte match; held: its padding statics leave out the anchor of the allowed form (with it 6.4%); also needs a ceiling; own-static; 0 to 12

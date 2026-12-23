@@ -63,7 +63,7 @@ struct UnkSizeParams_l1dc0a0 {
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index) {
+u64 fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index) {
     void* first = self->slots[index].first;
     void* second = self->slots[index].second;
     void* third = self->slots[index].third;
@@ -122,5 +122,5 @@ void fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index) {
     fn_710014cb98(horizontal, 0, &id, 1, 1);
     id = fn_710014d1a0(horizontal);
     fn_710014cb98(vertical, 0, &id, 1, 1);
-    fn_710014d1a0(vertical);
+    return fn_710014d1a0(vertical);
 }

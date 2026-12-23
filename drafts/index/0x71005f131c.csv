@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71005f131c,1520,drafts/game/CKraidAcidBlobsAttack/CKraidAcidBlobsAttack_Update_l5f131c.cpp,control flow,46.2,204,laneb2,one spot only: the big blob's gravity boost becomes an fcsel; the original keeps the branch (cbz); all else li

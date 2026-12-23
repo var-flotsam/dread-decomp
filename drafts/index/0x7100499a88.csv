@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100499a88,932,drafts/game/CChozoWarriorAIComponent/CChozoWarriorAIComponent_CheckDamage_l499a88.cpp,operations,52.4,110,laneb2,one instruction: original has mov w0;#1 before the shield/guard checks; which return directly; ours sends them

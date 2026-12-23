@@ -15,7 +15,7 @@ extern f32 g_unk_7172763d10 __attribute__((visibility("hidden")));  // the scrol
 struct UnkMapMenuPanel;
 void fn_7100b40434(UnkMapMenuPanel* self, bool instant, f32 dt);
 struct UnkMapMenu_lb3d2c8;
-void fn_7100b40f2c(UnkMapMenu_lb3d2c8* self, u32 mode, f32 delay);
+void fn_7100b40f2c(UnkMapMenu_lb3d2c8* self, bool instant, f32 delay);
 
 static const u32 kNoState_lb40740 = 0x7fffffff;
 
@@ -88,7 +88,7 @@ void fn_7100b40740(UnkMapMenu_lb40740* self, f32 dt) {
     if (self->part)
         self->part->Update(dt);
     fn_7100b40434(reinterpret_cast<UnkMapMenuPanel*>(self), false, dt);
-    fn_7100b40f2c(reinterpret_cast<UnkMapMenu_lb3d2c8*>(self), 0, dt);
+    fn_7100b40f2c(reinterpret_cast<UnkMapMenu_lb3d2c8*>(self), false, dt);
 
     if (!self->zoom_sound.Get())
         self->zoom_sound = fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0200), self);

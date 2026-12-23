@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71002b361c,444,drafts/game/UnkTU372/fn_71002b361c.cpp,control flow,56.8,44,pilot50,bit-0 test of merged flag (tbnz vs cbnz) and block layout
+0x71002b361c,444,drafts/game/UnkTU372/UnkTU372_IsBlocked_l2b361c.cpp,control flow,61.3,40,lanec3,two places left: the loop steps the counter before the pointer (subs; add); and the original returns true from
