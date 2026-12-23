@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkAnimTreeNode_ovb0097;
 struct UnkEntry;
 struct UnkEntry_7100403a18;
 UnkEntry_7100403a18* fn_71002d57ac(void* registry, const void* key);
+void fn_71002d589c(UnkAnimTreeNode_ovb0097* self, void* entity);

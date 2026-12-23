@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTU883.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "reflected/CCharClassHydrogigaCancelAttackActionTrack.h"
 #include "types.h"
@@ -22,8 +23,6 @@ struct UnkHydrogigaAI_b57a3 {
         return reinterpret_cast<const base::reflection::CType* (*)(UnkHydrogigaAI_b57a3*)>(vtable[0])(this);
     }
 };
-
-s32 fn_71005c0f2c(UnkHydrogigaAI_b57a3* self);
 
 struct UnkHydrogigaAttack_b57a3 {
     u8 pad_0x0[0x8];

@@ -35,6 +35,7 @@
 #include "game/UnkTU56.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTimelineId.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/animtree/CAnimTreeElement.h"
 #include "game/animtree/CAnimatedNode.h"
@@ -478,8 +479,6 @@ s32 fn_710117a018(UnkAnimComponent_a018* self, void* stream) {
 
 // ---- Action sets ----------------------------------------------------------------------------
 
-base::math::Vector3 fn_710007a320(const base::math::Vector3* v, f32 angle);
-
 // fn_7101179878 for the action `id` names, at `seconds` turned into frames on its clock.
 bool fn_7101179de0(UnkAnimActionSetsOwner* self, void* id, u64 key, f32 seconds, UnkMtx44_b46a2* out, u32 b) {
     void* entry = fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(self), id);
@@ -614,17 +613,17 @@ struct UnkOwnedPtr {
     }
 };
 
-UnkOwnedPtr<UnkAnimTracks_617c> fn_7100db27a8(void* factory);
+UnkOwnedPtr<UnkAnimTracks_617c> fn_7100db27a8(void* factory, base::global::StringPoolEntry* const& path);
 
 struct UnkAnimComponent_617c {
     u8 pad_0x0[0x40];
     UnkOwnedPtr<UnkAnimTracks_617c> tracks;
 };
 
-// Creates the tracks from the factory g_unk_7172758b18 when there are none yet.
-bool fn_710117617c(UnkAnimComponent_617c* self, void*) {
+// Creates the tracks of `path` from the factory g_unk_7172758b18 when there are none yet.
+bool fn_710117617c(UnkAnimComponent_617c* self, base::global::StringPoolEntry* const& path) {
     if (!self->tracks.ptr)
-        self->tracks = fn_7100db27a8(g_unk_7172758b18);
+        self->tracks = fn_7100db27a8(g_unk_7172758b18, path);
     return true;
 }
 

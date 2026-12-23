@@ -86,7 +86,6 @@ struct UnkStruct_7172731404 {
     f32 field_0x28;
     f32 field_0x2c;
 };
-extern UnkStruct_7172731404 g_unk_7172731404;
 void fn_71008ce190(UnkStruct_7172731438* self);  // its constructor
 void fn_71008ce35c(void* self);  // its destructor, as registered
 

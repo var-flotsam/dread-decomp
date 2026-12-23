@@ -14,8 +14,6 @@
 struct UnkTileRecord_bt;
 UnkTileRecord_bt* fn_7100758388(UnkTileRecord_bt* self, UnkTileRecord_bt* other);
 
-void fn_71007582a4(UnkTileRecordElem_b43a2* self);
-
 static inline void Grow_b43a2(base::global::CRntVector<UnkTileRecordElem_b43a2>* self, u32 index) {
     u32 capacity = self->capacity;
     if (capacity <= index && self->step != 0)

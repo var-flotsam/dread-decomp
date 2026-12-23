@@ -613,12 +613,13 @@ static inline void Update_A6_b62(UnkSmMachine_A6_b62* self, f32 dt) {
 
 // CUsableComponent's update (declared as in src/game/CThermalDeviceComponent/CThermalDeviceComponent_b50.cpp).
 struct UnkThermalDevice_b50a5;
-void fn_7100a6dec4(UnkUseStation_A6_b62<0x5e8, 0x698>*);
+struct UnkAccessPoint_la6dec4;
+void fn_7100a6dec4(UnkAccessPoint_la6dec4* self);
 
 void fn_7100a6da5c(UnkUseStation_A6_b62<0x5e8, 0x698>* self, f32 dt) {
     fn_7100a9fad8(reinterpret_cast<UnkThermalDevice_b50a5*>(self), dt);
     Update_A6_b62<4, 5>(&self->station, dt);
-    fn_7100a6dec4(self);
+    fn_7100a6dec4(reinterpret_cast<UnkAccessPoint_la6dec4*>(self));
 }
 
 void fn_7100a85c08(UnkUseStation_A6_b62<0x548, 0x7f8>* self, f32 dt) {

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71002a1bbc,1084,drafts/game/UnkTU365/UnkTU365_KeyList_l2a1bbc.cpp,operations,33.0,179,anyu1222p,94.5% opcodes; frame and slots equal; 8 extra insns: index loop lacks mov x23;x8 on miss; a stride constant he

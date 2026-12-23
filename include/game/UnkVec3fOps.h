@@ -64,4 +64,5 @@ inline f32 InvLengthEps(const base::math::Vector3& v) {
 inline base::math::Vector3 Normalized(const base::math::Vector3& v) {
     return v * InvLengthEps(v);
 }
+base::math::Vector3 fn_710007a320(const base::math::Vector3* v, f32 angle);
 base::math::Vector3 RotateVec3AboutZ(const base::math::Vector3& v, f32 angle);

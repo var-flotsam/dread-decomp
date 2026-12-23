@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101111060,888,drafts/game/UnkTU2702/UnkTU2702_Navigate_l111060.cpp,control flow,8.6,198,lean-m,original reloads record state/kind for the kind-4 compare (cmp/b.eq/reload/cmp); ours folds to cmp/ccmp; shift

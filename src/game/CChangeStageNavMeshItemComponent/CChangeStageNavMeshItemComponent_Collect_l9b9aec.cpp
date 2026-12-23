@@ -23,8 +23,6 @@ using base::global::CStrId;
 struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 struct UnkObjB_b189;
-bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
-                   u32 mask, UnkObjB_b189* skip);
 
 // The sub-area manager's list of records it starts a search from.
 struct UnkSubAreaMgr_l9b9aec {

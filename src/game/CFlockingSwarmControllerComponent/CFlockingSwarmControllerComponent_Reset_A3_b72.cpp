@@ -50,10 +50,11 @@ struct UnkFlockingSwarm2_A3_b72 {
 };
 static_assert(__builtin_offsetof(UnkFlockingSwarm2_A3_b72, field_0x3c0) == 0x3c0, "layout");
 
-void fn_7100748424(UnkFlockingSwarm2_A3_b72* self);
+struct UnkSwarmController_l748424;
+void fn_7100748424(UnkSwarmController_l748424* self);
 
 void CFlockingSwarmControllerComponent_ResetAndResizeMemberLists(UnkFlockingSwarm2_A3_b72* self) {
-    fn_7100748424(self);
+    fn_7100748424(reinterpret_cast<UnkSwarmController_l748424*>(self));
     self->current = -1;
     u32 count = self->klass->data->member_count;
     fn_7100738164(&self->list_0x340, count);

@@ -10,6 +10,8 @@
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
+struct UnkQuetzoaArea_A3_b75;
+
 // Reallocates an array of reflected values to `capacity` elements.
 void fn_7101130010(base::global::CRntVector<base::reflection::UnkReflValue>* self, u32 capacity);
 
@@ -56,3 +58,4 @@ void fn_7101127c24(CSpawnPointComponent* self, UnkWeakTarget* first, bool a, boo
 // Makes the colliders again for the two shape links (wpSceneShapeId, wpCollisionSceneShapeId) when set.
 void fn_710112b7c4(CSpawnPointComponent* self);
 bool fn_710112baa0(void* actor);
+UnkQuetzoaArea_A3_b75* fn_7101127964(void* spawn_point);

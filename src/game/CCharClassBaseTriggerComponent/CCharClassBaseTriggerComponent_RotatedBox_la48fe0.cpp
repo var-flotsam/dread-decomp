@@ -9,6 +9,7 @@
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/COBoxShape2D.h"
 #include "types.h"
 #include <math.h>
 
@@ -79,7 +80,6 @@ struct UnkRotatedShapeDesc_a48fe0 {
 };
 
 struct UnkRotatedShape_a48fe0;
-void fn_7100d68324(UnkRotatedShape_a48fe0* self, const UnkRotatedShapeDesc_a48fe0* desc);
 
 static inline UnkManager_7100863a8c* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;

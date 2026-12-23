@@ -8,3 +8,4 @@
 struct UnkMember_e8_b42;
 void fn_7100745804(UnkMember_e8_b42*);
 void fn_710074580c(void* sub);  // Resets an object's sub-object.
+void fn_71007457cc(void* self);

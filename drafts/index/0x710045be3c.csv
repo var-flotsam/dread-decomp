@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710045be3c,828,drafts/game/CChozoCommanderSentenceSphereMovementComponent/fn_710045be3c.cpp,operations,36.5,131,lean-sib3,target x/y kept in registers in original (ours reloads from stack); owner/blocker x loaded as int bits; first
+0x710045be3c,828,drafts/game/CChozoCommanderSentenceSphereMovementComponent/CChozoCommanderSentenceSphereMovementComponent_Chase_l45be3c.cpp,operations,77.4,46,lanea2,one instruction too many in the blocker branch's write-back of the target (CopyBits store order); plus s14/s15

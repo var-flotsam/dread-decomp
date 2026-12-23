@@ -42,3 +42,4 @@ void* fn_7100118950(UnkPointSet_b61* self, u32 index);
 extern base::reflection::CType g_unk_7108b6da30;
 u32 fn_71001186d8(const UnkPolygon108* poly, u32 index, const base::math::CVector2D* v);
 UnkProbePoint_l9e6684 fn_71001182bc(UnkStruct_0x48* polygon, f32 step, const base::math::CVector2D& origin, const base::math::CVector2D& dir, const UnkMatrix44_7100078c9c& xf);
+f32 fn_7100110ca8(char* point, char* plane);

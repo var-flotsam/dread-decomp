@@ -12,6 +12,7 @@
 #include "game/UnkVec3fOps.h"
 #include "game/malloc.h"
 #include "types.h"
+#include "base/UnkCountedArray.h"
 
 struct UnkStruct_71007455dc;
 
@@ -102,42 +103,30 @@ struct UnkContactPoint {
     Vector3 normal_b;
     u32 field_0x24;
     u32 flags;
+
+    UnkContactPoint() = default;
+    UnkContactPoint(const Vector3& p, const Vector3& a, const Vector3& b, u32 f24, u32 f)
+        : point(p), normal_a(a), normal_b(b), field_0x24(f24), flags(f) {}
+    UnkContactPoint& operator=(const UnkContactPoint& o) {
+        point.x = o.point.x;
+        point.y = o.point.y;
+        point.z = o.point.z;
+        normal_a = o.normal_a;
+        normal_b = o.normal_b;
+        field_0x24 = o.field_0x24;
+        flags = o.flags;
+        return *this;
+    }
 };
 static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
 
-template <u32 N>
-struct UnkContactBuffer {
-    u32 count;
-    UnkContactPoint points[N];
-};
-
-// Walks the valid contacts of a buffer.
-struct UnkValidContact_l724668 {
-    const UnkContactPoint* contact;
-    const UnkContactPoint* end;
-
-    UnkValidContact_l724668(const UnkContactPoint* first, const UnkContactPoint* last) : contact(first), end(last) {
-        Skip();
-    }
-    void Skip() {
-        while (contact != end && !(contact->flags & 8))
-            ++contact;
-    }
-    void Next() {
-        ++contact;
-        Skip();
-    }
-};
-
-static inline UnkCircle2D MakeCircle_l724668(const CVector3D& center, f32 radius) {
-    CVector2D projected;
-    fn_710007b430(&projected, &center);
-    return {projected.x, projected.y, radius};
+static inline CVector3D Moved_l724668(const Vector3& position, const UnkVec3Result& offset) {
+    return {position.x + offset.x, position.y + offset.y, position.z + offset.z};
 }
 
 UnkQueryResult_l724668 fn_7100724668(UnkBillboardCollision_l724668* self, UnkQuery_l724668* query, const void*,
                                      UnkShape_l724668* shape, UnkTransform_l724668* transform,
-                                     UnkContactPoint* out, void* arg, const Vector3* origin) {
+                                     UnkContactPoint& out, void* arg, const Vector3& origin) {
     s32 index = query->billboard;
     if (index == -1)
         return 2;
@@ -154,53 +143,56 @@ UnkQueryResult_l724668 fn_7100724668(UnkBillboardCollision_l724668* self, UnkQue
         size = hx > hy ? hx : hy;
     }
 
+    const Vector3 position(transform->m[0][3], transform->m[1][3], transform->m[2][3]);
     UnkCircle2D shapeCircle;
-    UnkCircle2D keyCircle;
     {
-        const CVector3D position = {transform->m[0][3], transform->m[1][3], transform->m[2][3]};
-        const UnkVec3Result offset = shape->GetCenterOffset();
-        const CVector3D center = {position.x + offset.x, position.y + offset.y, position.z + offset.z};
-        shapeCircle = MakeCircle_l724668(center, size);
+        CVector2D projected;
+        fn_710007b430(&projected, &static_cast<const CVector3D&>(Moved_l724668(position, shape->GetCenterOffset())));
+        shapeCircle.x = projected.x;
+        shapeCircle.y = projected.y;
+        shapeCircle.radius = size;
     }
-    keyCircle = {0.0f, 0.0f, 0.0f};
+    UnkCircle2D keyCircle = {0.0f, 0.0f, 0.0f};
     UnkBillboardDef_l724668* def = self->billboards->data->def;
     UnkBillboardDef_l724668* billboard = fn_710009d50c(def->GetClass(), fn_710072be34()) ? def : nullptr;
     keyCircle.radius = billboard->margin;
 
     UnkBillboardSetData_l724668* data = self->billboards->data;
-    UnkBillboardItem_l724668* item;
-    if (data->count > index)
-        item = data->items ? &data->items[index] : nullptr;
-    else
-        item = nullptr;
+    UnkBillboardItem_l724668* item = nullptr;
+    if (data->count > index) {
+        if (data->items)
+            item = &data->items[index];
+    }
     if (item->keyCount == 0)
         return 2;
 
-    f32 bestDist = 3.4028235e38f;
     UnkContactPoint best = {Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), 0, 0};
+    f32 bestDist = 3.4028235e38f;
     for (u64 i = 0; i < item->keyCount; ++i) {
         UnkSwarmMember_ovb6* key = item->keys[i];
         if (key && !fn_7100744e1c(key))
             continue;
-        UnkVec3Result pos = GetPositionFromParentAndOffset(reinterpret_cast<UnkStruct_71007455dc*>(key));
-        fn_710007b444(&keyCircle, reinterpret_cast<const UnkVec3*>(&pos));
+        {
+            UnkVec3Result pos = GetPositionFromParentAndOffset(reinterpret_cast<UnkStruct_71007455dc*>(key));
+            fn_710007b444(&keyCircle, reinterpret_cast<const UnkVec3*>(&pos));
+        }
 
-        UnkContactBuffer<2> buffer;
+        UnkContactPoint hit = {Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), 0, 0};
+        base::UnkCountedArray<UnkContactPoint, 2> buffer;
         buffer.count = 0;
-        UnkContactPoint hit = {Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), 0,
-                               0};
-        if (fn_7100127720(&shapeCircle, keyCircle, &buffer, true)) {
-            for (UnkValidContact_l724668 it(buffer.points, buffer.points + buffer.count); it.contact != it.end;
-                 it.Next()) {
-                f32 dist = DistanceSq(it.contact->point - *origin, out->point);
-                if (dist < bestDist) {
-                    bestDist = dist;
-                    best = hit;
+        if (fn_7100127720(&shapeCircle, keyCircle, reinterpret_cast<UnkContactBuffer<2>*>(&buffer), true)) {
+            for (const UnkContactPoint *contact = buffer.begin(), *end = buffer.end(); contact != end; ++contact) {
+                if (contact->flags & 8) {
+                    f32 dist = DistanceSq(contact->point - origin, out.point);
+                    if (dist < bestDist) {
+                        best = hit;  // as the original does: the swept contact, still empty here
+                        bestDist = dist;
+                    }
                 }
             }
         }
         if (fn_710012dd70(&shapeCircle, arg, keyCircle, &hit) && (hit.flags & 8)) {
-            f32 dist = DistanceSq(hit.point - *origin, out->point);
+            f32 dist = DistanceSq(hit.point - origin, out.point);
             if (dist < bestDist) {
                 bestDist = dist;
                 best = hit;
@@ -209,9 +201,9 @@ UnkQueryResult_l724668 fn_7100724668(UnkBillboardCollision_l724668* self, UnkQue
     }
 
     if (bestDist < 3.4028235e38f) {
-        *out = best;
-        out->point = best.point - *origin;
-        out->flags |= 8;
+        best.point = best.point - origin;
+        best.flags |= 8;
+        out = best;
         return 1;
     }
     return 2;
