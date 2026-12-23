@@ -62,7 +62,8 @@ static_assert(__builtin_offsetof(UnkCooldownXAI_l4d20a8, leave_grab) == 0x15836,
 
 void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
 void fn_71004d262c(UnkCooldownXAI_l4d20a8* self, CVector3D* position, f32 dt);
-void fn_71004d29dc(UnkCooldownXAI_l4d20a8* self);
+struct UnkCooldownAI_l4d29dc;
+void fn_71004d29dc(UnkCooldownAI_l4d29dc* self);
 void fn_71004d2cc4(UnkCooldownXBoundsAI_ovb0088* self);
 
 inline void PhaseRange(const UnkCooldownXTunable_l4d20a8& tunable, s32 phase, f32& high, f32& low) {
@@ -109,6 +110,6 @@ void fn_71004d20a8(UnkCooldownXAI_l4d20a8* self, f32 dt) {
             phase_state.timer = 0.0f;
     }
     fn_71004d28cc(reinterpret_cast<UnkCooldownXAI_l4d4a98*>(self));
-    fn_71004d29dc(self);
+    fn_71004d29dc(reinterpret_cast<UnkCooldownAI_l4d29dc*>(self));
     fn_71004d2cc4(reinterpret_cast<UnkCooldownXBoundsAI_ovb0088*>(self));
 }

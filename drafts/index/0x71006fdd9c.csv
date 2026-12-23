@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006fdd9c,736,drafts/game/SetPoint2DFromSourceAndOffsetToOwner/SetPoint2DFromSourceAndOffsetToOwner_Advance_l6fdd9c.cpp,calls,70.6,52,anyu1222n,one call too many (11 vs 10; ours 12 bytes longer) in the Step/IsReady tail of the walk loop; loop fmul regist

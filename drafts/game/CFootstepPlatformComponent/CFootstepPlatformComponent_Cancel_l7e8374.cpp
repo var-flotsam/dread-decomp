@@ -22,7 +22,6 @@ struct UnkEvacPart_b61;
 struct UnkTimelineComponent;
 
 bool fn_71008d4e14(UnkDoorLock* lock);
-bool fn_71008d5e28(UnkDoorLock* door);
 
 struct UnkCountedStep_l7e7e2c : base::RefCounted {
     void* object;  // 0x10

@@ -38,7 +38,8 @@ struct UnkAbilityShinespark_l328f58 {
 };
 
 void fn_71002f9254(UnkAbilityShinespark_l328f58* self);
-void fn_7100329114(UnkAbilityShinespark_l328f58* self);
+struct UnkShinespark_l329114;
+void fn_7100329114(UnkShinespark_l329114* self);
 void fn_7100329458(UnkAbilityShinespark_l328f58* self);
 
 void fn_7100328f58(UnkAbilityShinespark_l328f58* self) {
@@ -56,7 +57,7 @@ void fn_7100328f58(UnkAbilityShinespark_l328f58* self) {
         }
     }
     if (self->state && self->state->kind == 4) {
-        fn_7100329114(self);
+        fn_7100329114(reinterpret_cast<UnkShinespark_l329114*>(self));
         fn_7100329458(self);
     }
 }

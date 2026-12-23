@@ -821,7 +821,7 @@ address,size,name,name_source,subsystem,status
 0x7100725aa8,536,fn_7100725aa8,unknown,game/components?,U
 0x7100725cc0,180,CBillboardCollisionComponent_MoveMappedKeyCountToId,inferred,game/components?,O
 0x7100725d74,952,fn_7100725d74,unknown,game/components?,U
-0x710072612c,704,fn_710072612c,unknown,game/components?,U
+0x710072612c,704,fn_710072612c,unknown,game/components?,m
 0x71007263ec,28,CBillboardCollisionComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100726408,132,fn_7100726408,unknown,game/components?,O
 0x710072648c,4,fn_710072648c,unknown,game/components?,O
@@ -1297,7 +1297,7 @@ address,size,name,name_source,subsystem,status
 0x710074f6c4,328,fn_710074f6c4,unknown,game?,O
 0x710074f80c,272,fn_710074f80c,unknown,game?,O
 0x710074f91c,328,CBossCameraCtrl_IsFinished,inferred,game?,O
-0x710074fa64,676,fn_710074fa64,unknown,game?,U
+0x710074fa64,676,fn_710074fa64,unknown,game?,O
 0x710074fd08,1060,fn_710074fd08,unknown,game?,U
 0x710075012c,1156,fn_710075012c,unknown,game?,U
 0x71007505b0,404,fn_71007505b0,unknown,game?,U

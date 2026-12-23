@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100279fac,672,drafts/game/navmesh/CNavMesh/CNavMesh_WalkCorner_l279fac.cpp,control flow,9.5,148,anyu1222n,opcodes 95.2% in order; ours recomputes the first cell's address after the side-count check (keeps cell+0x10 o

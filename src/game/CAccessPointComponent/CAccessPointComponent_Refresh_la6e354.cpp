@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkTU1376.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
@@ -41,7 +42,6 @@ static inline UnkAccessHandle_la6e354* LinkHandle_la6e354(UnkAccessLink_la6e354*
     return reinterpret_cast<UnkAccessHandle_la6e354*>(link->handle.ptr);
 }
 
-bool fn_71008d1e10(UnkDoorLock* door);
 void CDoorLifeComponent_SetControlledByUsable(UnkDoorLife_b48* self, bool controlled);
 
 struct UnkAccessValue_la6e354 {

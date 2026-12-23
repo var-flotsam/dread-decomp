@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710110e554,728,drafts/game/UnkTU2702/fn_710110e554.cpp,operations,54.4,77,lean-ob3,last = pos copy is memcpy-shaped differently (field-wise words in original); lerp/target block not yet checked
+0x710110e554,728,drafts/game/UnkTU2702/UnkTU2702_FollowTarget_l10e554.cpp,operations,72.5,41,anyu1222n,blend with target: original loads target xyz as words and keeps phi in w regs; ours loads floats (9 insns shor

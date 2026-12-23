@@ -9,6 +9,7 @@
 #include "base/UnkBlockArrayPool.h"
 #include "base/global/CRntVector.h"
 #include "base/global/timeline/TLayers.h"
+#include "game/CTimelineComponent.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1730.h"
 #include "game/operator_new.h"
@@ -97,9 +98,10 @@ static inline UnkBoneFilter_ovb0138* Filter(UnkTimelineTrack_ovb0089* track) {
 }
 
 // The track under `key`, or the end of the table.
-static inline UnkTimelineTrackPtr_ovb0089* FindTrack(UnkTimelineTrackTable_ovb0089* table, u64 key) {
-    for (u64 i = 0; i < table->count; ++i) {
-        if (key == table->keys[i])
+static inline UnkTimelineTrackPtr_ovb0089* FindTrack(UnkTimelineTrackTable_ovb0089* table, const u64& key) {
+    const u64* slot = table->keys;
+    for (u64 i = 0; i < table->count; ++i, ++slot) {
+        if (key == *slot)
             return &table->values[i];
     }
     return &table->values[table->count];
@@ -137,7 +139,9 @@ static inline UnkTimelineTrackPtr_ovb0089 MakeTrack() {
     return UnkTimelineTrackPtr_ovb0089(track, release);
 }
 
-void fn_7100a2c200(UnkTimelineComponent_la2c200* self, UnkAction_la2c200* action, const u32* mask) {
+void fn_7100a2c200(UnkTimelineComponent* component, void* entry, __attribute__((noescape)) const u32* value) {
+    auto* self = reinterpret_cast<UnkTimelineComponent_la2c200*>(component);
+    auto* action = static_cast<UnkAction_la2c200*>(entry);
     if (!action)
         return;
     UnkTimelineTrackTable_ovb0089* table = &self->tracks;
@@ -153,6 +157,6 @@ void fn_7100a2c200(UnkTimelineComponent_la2c200* self, UnkAction_la2c200* action
     if (it == &table->values[table->count])
         return;
     UnkAnimRequest request(action, 2);
-    request.mask = *mask;
+    request.mask = *value;
     fn_710070dffc(reinterpret_cast<UnkTrack*>(it->get()), &request);
 }

@@ -21,7 +21,6 @@
 #include "types.h"
 
 struct UnkGrabComponent_ovb0057;
-void fn_710113b8cc(UnkGrabComponent_ovb0057* self);
 
 struct UnkCommanderPlayer_l4519b8 {
     void** vtable;

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006e2b9c,716,drafts/game/UnkTU1095/fn_71006e2b9c.cpp,operations,54.1,81,lean-r2ki,8 extra bytes: a branch target shifts early (around the 0x30-key path); node-matrix translation copy wants loc
+0x71006e2b9c,716,drafts/game/UnkTU1095/UnkTU1095_PickPoint_l6e2b9c.cpp,operations,72.8,48,anyu1222n,final offset = target - owner position: original stores x;y as one stp then z; ours three str (720 vs 716 B; s

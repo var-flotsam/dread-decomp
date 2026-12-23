@@ -1,6 +1,6 @@
-// Dropped-item manager (unit 2562, CLogicDroppedItemManager::CTunableDroppableBillboard): registers the
-// billboard requests, sets up the two billboard entries and every drop kind, then gives the eight drops
-// their attraction distances and lifetimes from the tunable. Names and layouts are placeholders.
+// Dropped-item manager (unit 2562): registers the billboard requests, sets up two billboard entries and every
+// drop kind, then gives the eight drops their attraction distances and lifetimes. Names and layouts are
+// placeholders.
 #include "base/UnkNoArg.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
@@ -26,7 +26,8 @@ struct UnkBillboardManager_e2a034;
 struct UnkBillboardManager_e2a734;
 struct UnkDropManager_e21b8c;
 
-int fn_7100e225e4(void* self, u32 a, UnkDropTarget_ovb0208* target, u32 b, u32 c, u32 d);
+// The first argument register is never read by the callee.
+int fn_7100e225e4(UnkNoArg, u32 a, UnkDropTarget_ovb0208* target, u32 b, u32 c, u32 d);
 void fn_7100e22744();
 void fn_7100e22a74();
 void fn_7100e2308c();
@@ -95,11 +96,11 @@ static inline void* Billboards() {
     return p;
 }
 
-static inline UnkBillboardEntry_e222a0* FindEntry(u32 id) {
+static inline UnkBillboardEntry_e222a0* FindEntry(const u32& id) {
     return reinterpret_cast<UnkBillboardEntry_e222a0*>(fn_7100e1caf0(Billboards(), id));
 }
 
-inline void Show(UnkBillboardEntry_e222a0* entry) {
+static inline void Show(UnkBillboardEntry_e222a0* entry) {
     UnkBillboardInner_e222a0* inner = entry->inner;
     inner->model->field_0x370 = false;
     inner->field_0x113 = true;
@@ -111,22 +112,19 @@ static inline UnkDropTarget_ovb0208* Target(int i) {
 
 void fn_7100e222a0(UnkDropManager_e222a0* self) {
     self->field_0xa01c = 0;
-    self->field_0x7814 = fn_7100e225e4(self, 0x180, Target(0), 3, 3, 1);
-    self->field_0x7818 = fn_7100e225e4(self, 0x80, Target(3), 1, 2, 0);
-    self->field_0x7808 = fn_7100e225e4(self, 0x80, Target(2), 1, 2, 0);
-    self->field_0x780c = fn_7100e225e4(self, 0x80, Target(4), 0x10, 8, 0);
-    self->field_0x7810 = fn_7100e225e4(self, 0x80, Target(5), 8, 8, 0);
+    self->field_0x7814 = fn_7100e225e4(UnkNoArg(), 0x180, Target(0), 3, 3, 1);
+    self->field_0x7818 = fn_7100e225e4(UnkNoArg(), 0x80, Target(3), 1, 2, 0);
+    self->field_0x7808 = fn_7100e225e4(UnkNoArg(), 0x80, Target(2), 1, 2, 0);
+    self->field_0x780c = fn_7100e225e4(UnkNoArg(), 0x80, Target(4), 0x10, 8, 0);
+    self->field_0x7810 = fn_7100e225e4(UnkNoArg(), 0x80, Target(5), 8, 8, 0);
 
     {
         UnkBillboardEntry_e222a0* entry = FindEntry(self->field_0x7814);
-        Show(entry);
         CColor4F color(0.4f, 0.4f, 0.4f, 1.0f);
+        Show(entry);
         fn_71001b70b4(reinterpret_cast<char*>(entry->inner->model), reinterpret_cast<char*>(&color));
     }
-    {
-        UnkBillboardEntry_e222a0* entry = FindEntry(self->field_0x7808);
-        Show(entry);
-    }
+    Show(FindEntry(self->field_0x7808));
 
     fn_7100e22744();
     fn_7100e22a74();
@@ -146,33 +144,30 @@ void fn_7100e222a0(UnkDropManager_e222a0* self) {
     fn_7100e2a734(reinterpret_cast<UnkBillboardManager_e2a734*>(self));
 
     const UnkDroppableTunable& tunable = g_unk_71727c10c8;
-    f32 distance = tunable.fDefaultAttractionDistanceCm;
-    distance *= distance;
-    for (int i = 0; i < 6; i++) {
+    const f32 distance = tunable.fDefaultAttractionDistanceCm * tunable.fDefaultAttractionDistanceCm;
+    for (int i = 0; i < 6; i++)
         self->drops[i]->sqrAttractionDistance = distance;
-    }
-    f32 miniXDistance = tunable.fMiniXAttractionDistanceCm;
-    miniXDistance *= miniXDistance;
-    for (int i = 6; i < 8; i++) {
+    const f32 miniXDistance = tunable.fMiniXAttractionDistanceCm * tunable.fMiniXAttractionDistanceCm;
+    for (int i = 6; i < 8; i++)
         self->drops[i]->sqrAttractionDistance = miniXDistance;
-    }
 
-    f32 maxTimeAlive = tunable.fMaxTimeAlive;
-    f32 timeToStartBlinking = tunable.fTimeToStartBlinking;
+    const f32 maxTimeAlive = tunable.fMaxTimeAlive;
+    const f32 timeToStartBlinking = tunable.fTimeToStartBlinking;
     for (int i = 0; i < 6; i++) {
         self->drops[i]->maxTimeAlive = maxTimeAlive;
         self->drops[i]->timeToStartBlinking = timeToStartBlinking;
     }
-    f32 miniXMaxTimeAlive = tunable.fMiniXMaxTimeAlive;
-    f32 miniXTimeToStartBlinking = tunable.fMiniXTimeToStartBlinking;
+    const f32 miniXMaxTimeAlive = tunable.fMiniXMaxTimeAlive;
+    const f32 miniXTimeToStartBlinking = tunable.fMiniXTimeToStartBlinking;
     for (int i = 6; i < 8; i++) {
         self->drops[i]->maxTimeAlive = miniXMaxTimeAlive;
         self->drops[i]->timeToStartBlinking = miniXTimeToStartBlinking;
     }
 
-    for (int i = 0; i < 8; i++) {
-        self->drops[i]->isMiniX = i >= 6;
-    }
+    for (int i = 0; i < 6; i++)
+        self->drops[i]->isMiniX = 0;
+    for (int i = 6; i < 8; i++)
+        self->drops[i]->isMiniX = 1;
 
     fn_7100e21b8c(reinterpret_cast<UnkDropManager_e21b8c*>(self));
 }

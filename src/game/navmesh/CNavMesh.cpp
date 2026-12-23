@@ -116,7 +116,6 @@ struct UnkNavMeshIdList {
 using UnkNavMeshVisited = UnkNavMeshIdList<32>;
 static_assert(sizeof(UnkNavMeshVisited) == 0x44, "UnkNavMeshVisited layout");
 
-f32 fn_710027d34c(UnkNavMesh* self, const u16* cell, const u8* side, u32 flags, f32 width);
 bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
                    u16* out_cell, u8* out_side, UnkNavMeshVisited visited);
 

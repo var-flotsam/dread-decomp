@@ -1,7 +1,7 @@
 // Unit 2730 (tools/tu_map.py): the cutscene manager's step: copies the current camera's position, direction
-// and field of view, steps the player at +0x58 (snapping the time to its frame grid when asked), then runs the
-// tracked targets twice, dropping the entries whose target is gone. Names and layouts are placeholders.
-#include "base/UnkLinkedList.h"
+// and field of view, steps the player at +0x58, then runs the tracked targets twice. Names and layouts are
+// placeholders.
+#include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -9,11 +9,11 @@
 
 struct UnkCutsceneManager_l19818c;
 struct UnkEventSource_b0188;
+struct UnkEntityUpd_b0220;
 void fn_710119818c(UnkCutsceneManager_l19818c* self);
 void fn_7101198348(UnkEventSource_b0188* self);
-
-void fn_7100d7b068(UnkWeakTarget* target, f32 time, bool flag);
-void fn_7100d7b1c0(UnkWeakTarget* target, f32 time, bool flag);
+void fn_7100d7b068(UnkEntityUpd_b0220* self, f32 dt, bool flag);
+void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 
 struct UnkCameraDef_l197e90 {
     u8 pad_0x0[0x80];
@@ -24,7 +24,8 @@ struct UnkCameraDef_l197e90 {
 
 struct UnkCamera_l197e90 {
     u8 pad_0x0[0x20];
-    UnkXformNode node;           // 0x20
+    UnkXformNode node;  // 0x20
+    u8 pad_node[0x130 - 0x20 - sizeof(UnkXformNode)];
     UnkCameraDef_l197e90* def;  // 0x130
 };
 
@@ -42,6 +43,12 @@ struct UnkPlayer_l197e90 {
     u32 state;  // 0x4b0
     u8 pad_0x4b4[0x8];
     f32 offset;  // 0x4bc
+
+    // The time of the frame nearest to the current one.
+    f32 SnappedTime() const {
+        const s32 frame = (frame_time + offset) * frames + 0.5f;
+        return frame_time * static_cast<u32>(frame) - offset;
+    }
 };
 
 void fn_710106b490(UnkPlayer_l197e90* player, f32 time);
@@ -58,42 +65,62 @@ struct UnkTargetNode_l197e90 {
     }
 };
 
-typedef base::UnkLinkedList<UnkTargetNode_l197e90> UnkTargetList_l197e90;
+struct UnkTargetIter_l197e90 {
+    UnkTargetNode_l197e90* node;
 
-// Unlinks `node`, destroys and frees it, and returns the node after it (null if it is not in the list).
-inline UnkTargetNode_l197e90* EraseTarget(UnkTargetList_l197e90& list, UnkTargetNode_l197e90* node) {
-    UnkTargetNode_l197e90* prev = nullptr;
-    UnkTargetNode_l197e90* cur = nullptr;
-    UnkTargetNode_l197e90* next = list.head;
-    while (next) {
-        prev = cur;
-        cur = next;
-        next = next->next;
-        if (cur == node) {
-            if (prev) {
-                prev->next = next;
-                if (list.tail == node)
-                    list.tail = prev;
-            } else {
-                list.head = next;
-            }
-            if (--list.count == 0) {
-                list.head = nullptr;
-                list.tail = nullptr;
-            }
-            node->~UnkTargetNode_l197e90();
-            list.allocator->Free(node);
-            break;
-        }
+    UnkTargetNode_l197e90* operator->() const { return node; }
+    UnkTargetIter_l197e90& operator++() {
+        node = node->next;
+        return *this;
     }
-    return next;
-}
+    bool operator!=(const UnkTargetIter_l197e90& other) const { return node != other.node; }
+};
+
+struct UnkTargetList_l197e90 {
+    void* vtable;
+    u32 count;  // 0x8
+    UnkTargetNode_l197e90* head;
+    UnkTargetNode_l197e90* tail;
+    base::IAllocator* allocator;
+    u64 field_0x28;
+
+    UnkTargetIter_l197e90 begin() { return UnkTargetIter_l197e90{head}; }
+    UnkTargetIter_l197e90 end() { return UnkTargetIter_l197e90{nullptr}; }
+
+    // Unlinks the node at `at`, destroys and frees it, and returns the one after it (the end when it is not in
+    // the list).
+    UnkTargetIter_l197e90 Erase(UnkTargetIter_l197e90 at) {
+        UnkTargetNode_l197e90* last = nullptr;
+        UnkTargetNode_l197e90* it = head;
+        while (it) {
+            UnkTargetNode_l197e90* prev = last;
+            last = it;
+            it = it->next;
+            if (last == at.node) {
+                if (prev) {
+                    prev->next = it;
+                    if (tail == at.node)
+                        tail = prev;
+                } else {
+                    head = it;
+                }
+                if (--count == 0) {
+                    head = nullptr;
+                    tail = nullptr;
+                }
+                at->~UnkTargetNode_l197e90();
+                allocator->Free(at.node);
+                break;
+            }
+        }
+        return UnkTargetIter_l197e90{it};
+    }
+};
 
 struct UnkCutscene_l197e90 {
     u8 pad_0x0[0x58];
     UnkPlayer_l197e90* player;  // 0x58
-    u8 pad_0x60[0x8];
-    UnkTargetList_l197e90 targets;  // 0x68
+    UnkTargetList_l197e90 targets;  // 0x60
     u8 pad_0x90[0x30];
     base::math::Vector3 cam_pos;  // 0xc0
     base::math::Vector3 cam_dir;  // 0xcc
@@ -110,12 +137,11 @@ void fn_7101197e90(UnkCutscene_l197e90* self, f32 time) {
     self->cam_dir = camera->def->dir;
     self->cam_fov = camera->def->fov;
 
-    if (self->snap_to_frames) {
-        UnkPlayer_l197e90* player = self->player;
-        s32 frame = (player->frame_time + player->offset) * player->frames + 0.5f;
-        time = player->frame_time * (u32)frame - player->offset;
-    }
-    fn_710106b490(self->player, time);
+    const bool snap = self->snap_to_frames;
+    UnkPlayer_l197e90* stepped = self->player;
+    if (snap)
+        time = stepped->SnappedTime();
+    fn_710106b490(stepped, time);
 
     UnkPlayer_l197e90* player = self->player;
     if (!player)
@@ -125,21 +151,23 @@ void fn_7101197e90(UnkCutscene_l197e90* self, f32 time) {
         return;
 
     fn_710119818c(reinterpret_cast<UnkCutsceneManager_l19818c*>(self));
-    for (UnkTargetNode_l197e90* node = self->targets.head; node;) {
-        if (node->handle && node->handle->target) {
-            fn_7100d7b068(node->handle->target, time, true);
-            node = node->next;
-        } else {
-            node = EraseTarget(self->targets, node);
+    UnkTargetIter_l197e90 it1 = self->targets.begin();
+    while (it1 != self->targets.end()) {
+        if (!it1->handle || !it1->handle->target) {
+            it1 = self->targets.Erase(it1);
+            continue;
         }
+        fn_7100d7b068(reinterpret_cast<UnkEntityUpd_b0220*>(it1->handle->target), time, true);
+        ++it1;
     }
-    for (UnkTargetNode_l197e90* node = self->targets.head; node;) {
-        if (node->handle && node->handle->target) {
-            fn_7100d7b1c0(node->handle->target, time, true);
-            node = node->next;
-        } else {
-            node = EraseTarget(self->targets, node);
+    UnkTargetIter_l197e90 it2 = self->targets.begin();
+    while (it2 != self->targets.end()) {
+        if (!it2->handle || !it2->handle->target) {
+            it2 = self->targets.Erase(it2);
+            continue;
         }
+        fn_7100d7b1c0(it2->handle->target, 1, time);
+        ++it2;
     }
     fn_7101198348(reinterpret_cast<UnkEventSource_b0188*>(self));
 }

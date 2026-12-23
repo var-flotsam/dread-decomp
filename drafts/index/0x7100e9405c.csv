@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e9405c,440,drafts/game/UnkTU2566/fn_7100e9405c.cpp,operations,0.0,110,lean-oc1,original addresses all fields from one base self+0xd63d40 kept in x21 across the call; ours rematerializes lar
+0x7100e9405c,440,drafts/game/UnkTU2566/UnkTU2566_Focus_le9405c.cpp,operations,34.2,72,anyu1222n,shared x21 base now right (typed accessor of first field); one extra instruction; order of pos copy fmovs and

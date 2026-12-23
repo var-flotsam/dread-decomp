@@ -23,7 +23,6 @@ struct UnkObjB_b189;
 bool fn_71002b106c(UnkNavMesh* mesh, u16 cell_id, u8 side, u32 cell_flags, u32 neighbour_flags, u32* reason);
 bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
                    u32 mask, UnkObjB_b189* skip);
-void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
 
 struct UnkNavAgent_l37dbc8 {
     u8 pad_0x0[0x218];

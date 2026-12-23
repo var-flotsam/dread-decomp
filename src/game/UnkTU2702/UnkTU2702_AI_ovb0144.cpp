@@ -343,7 +343,6 @@ bool fn_7101112070(UnkAII_b0144* self, base::math::Vector3* out) {
 // ---- Picking the next mode from a random roll
 
 extern "C" int rand();
-void fn_71010ff6f4(UnkAIJ_b0144* self, u32 mode);
 
 void fn_71010ff5e4(UnkAIJ_b0144* self) {
     f32 roll = static_cast<f32>(static_cast<f64>(rand() & 0x7fff) * 0x1.0002000400080p-15) + 0.0f;

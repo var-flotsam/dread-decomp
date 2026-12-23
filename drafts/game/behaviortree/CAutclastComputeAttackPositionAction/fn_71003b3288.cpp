@@ -15,6 +15,7 @@
 #include "game/UnkAIPath.h"
 #include "game/UnkActor.h"
 #include "game/UnkContact2D.h"
+#include "game/behaviortree/CBehavior.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -48,7 +49,6 @@ struct UnkAutclastAction_ovb0088;
 f32 fn_7100125f00(UnkCachedSegment2D* self, const UnkVec2fP* p);
 void fn_71003b50c4(f32* pos, const f32* dir);
 f32 fn_710035e5f8(const UnkAIPath* self, u32 edge_from, u32 edge_to, f32 t_from, f32 t_to);
-void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
 f32 fn_71003b5d1c(const CVector2D* dir, ReflectedObject* char_class);
 bool fn_71003b381c(UnkAutclastAction_ovb0088* self, u32 edge, UnkAIPath* path, CVector2D* pos);
 void fn_71003b3e10(UnkAutclastAction_ovb0088* self, UnkAIPath* path, const CVector2D* target, s32* edge,

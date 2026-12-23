@@ -20,3 +20,4 @@ void fn_71002ae87c(void* set, void* item);
 void fn_71002af070(UnkLinkList* list, UnkLinkList** slot);
 void fn_71002aeb9c(UnkLinkList* list, UnkLinkList** slot);
 void fn_71002aeebc(UnkLinkList* list, UnkLinkList** slot);
+f32 fn_71002aca24(void* result);

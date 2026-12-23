@@ -26,6 +26,7 @@
 #include "game/UnkSlomoFlags.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1141.h"
+#include "game/UnkTU127.h"
 #include "game/UnkTU1643.h"
 #include "game/UnkTU1728.h"
 #include "game/UnkTU1730.h"
@@ -494,7 +495,6 @@ struct UnkStruct_71007142e8;
 struct UnkParent_71002d58e4;
 
 struct UnkAnimEffect;
-void fn_7100143618(UnkAnimEffect* self, bool flag, f32 value);
 
 struct UnkAnimEffectHolder {
     u8 pad_0x0[0x50];

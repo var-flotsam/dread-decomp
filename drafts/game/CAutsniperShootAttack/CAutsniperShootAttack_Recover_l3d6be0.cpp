@@ -1,12 +1,11 @@
-// CAutsniperShootAttack's unit (tools/tu_map.py unit 576): turns the aim angle back towards pi/2 at a speed the
-// movement mode picks, publishes it to the character class's properties, and once it is back releases the attack.
-// Names and layouts are placeholders.
+// CAutsniperShootAttack's unit (576): turns the aim angle back to pi/2 at a speed the movement mode picks,
+// publishes it to the character class's properties, and releases the attack once back. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
-#include "game/CAutsniperShootAttack.h"
+// Not game/CAutsniperShootAttack.h: its fn_71003d5450 lacks noescape, without which the last call is no tail call.
 #include "game/CEnemyMovement.h"
 #include "game/PropertyBag.h"
 #include "game/UnkAnimationComponent.h"
@@ -16,7 +15,14 @@
 
 using base::reflection::ReflectedObject;
 
-__attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726bf820[2];
+struct UnkSelf_71003d5a14;
+struct UnkVec3_71003d5a14;
+void fn_71003d5450(UnkSelf_71003d5a14* self, const UnkVec3_71003d5a14* v __attribute__((noescape)), u32 a2);
+struct UnkAutsniperSend_b58;
+void fn_71003d3cf8(UnkAutsniperSend_b58* self);  // Enters state 1.
+extern char g_unk_71726bf850[] __attribute__((visibility("hidden")));
+
+__attribute__((visibility("hidden"))) extern char g_unk_71726bf820[];
 char* fn_71003db12c(char* p0);
 struct UnkAutsniperTimeline_b60a2;
 void fn_71003d6f20(UnkAutsniperTimeline_b60a2* self);
@@ -54,6 +60,13 @@ struct UnkAutsniperShootAttack_l3d6be0 {
     f32 timer;  // 0x98
     u8 pad_0x9c[0x10];
     f32 angle;  // 0xac
+
+    void EnterState1() {
+        if (state != 1) {
+            state = 1;
+            fn_71003d3cf8(reinterpret_cast<UnkAutsniperSend_b58*>(this));
+        }
+    }
 };
 static_assert(__builtin_offsetof(UnkAutsniperShootAttack_l3d6be0, angle) == 0xac, "layout");
 
@@ -63,15 +76,30 @@ static inline bool CallVf448_l3d6be0(ReflectedObject* ai, void* out) {
     return (*reinterpret_cast<Fn**>(ai))[0x448 / 8](ai, 1, &g_unk_7101647780, &g_unk_7101647780, 3, 7, nullptr, out);
 }
 
+// Steps the angle towards the target and stops on it; true once it is there.
+static inline bool TurnTowards_l3d6be0(f32& angle, f32 target, f32 speed, f32 dt) {
+    if (angle > target) {
+        angle -= speed * dt;
+        if (angle < target) {
+            angle = target;
+            return true;
+        }
+    } else if (angle < target) {
+        angle = angle + speed * dt;
+        if (angle > target) {
+            angle = target;
+            return true;
+        }
+    }
+    return angle == target;
+}
+
 void fn_71003d6be0(UnkAutsniperShootAttack_l3d6be0* self, f32 dt) {
     const f32 kRest = 1.57079633f;
 
     bool clear = CallVf448_l3d6be0(self->owner->ai, self->field_0x58);
-    bool paused = fn_7100df5740(g_unk_7101d47310);
-    if (!paused && clear && self->state != 1) {
-        self->state = 1;
-        fn_71003d3cf8(reinterpret_cast<UnkAutsniperSend_b58*>(self));
-    }
+    if (!fn_7100df5740(g_unk_7101d47310) && clear)
+        self->EnterState1();
 
     UnkAnimationComponent* charClass = self->owner->charClass;
     if (charClass && fn_710117b348(charClass, fn_7100d2b3a8()))
@@ -83,41 +111,16 @@ void fn_71003d6be0(UnkAutsniperShootAttack_l3d6be0* self, f32 dt) {
     if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         speed = fn_71010cc3a4(movement) == 4 ? 6.28318531f : 3.14159265f;
 
-    f32 angle = self->angle;
-    bool done;
-    if (angle > kRest) {
-        angle -= speed * dt;
-        self->angle = angle;
-        if (angle < kRest)
-            goto overshot;
-    } else if (angle < kRest) {
-        angle += speed * dt;
-        self->angle = angle;
-        if (angle > kRest)
-            goto overshot;
-    }
-
-    if (angle == kRest) {
-        angle = kRest;
-        done = true;
-    } else if (self->timer >= self->params->recoverTime) {
-        angle = kRest;
+    bool done = TurnTowards_l3d6be0(self->angle, kRest, speed, dt);
+    if (!done && self->timer >= self->params->recoverTime) {
         done = true;
         self->timer = 0.0f;
         self->angle = kRest;
-    } else {
-        done = false;
     }
-    goto publish;
 
-overshot:
-    // Turned past the rest angle: stop on it.
-    angle = self->angle = kRest;
-    done = true;
-
-publish:
-    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->charClass->field_0x80), g_unk_71726bf820[0], angle);
-    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->charClass->field_0x80), g_unk_71726bf820[1], self->angle);
+    const base::global::CStrId* ids = reinterpret_cast<const base::global::CStrId*>(g_unk_71726bf820);
+    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->charClass->field_0x80), ids[0], self->angle);
+    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->charClass->field_0x80), ids[1], self->angle);
     if (!done)
         return;
 
@@ -143,8 +146,5 @@ publish:
         fn_71003db12c(reinterpret_cast<char*>(ai));
         return;
     }
-    if (self->state != 1) {
-        self->state = 1;
-        fn_71003d3cf8(reinterpret_cast<UnkAutsniperSend_b58*>(self));
-    }
+    self->EnterState1();
 }

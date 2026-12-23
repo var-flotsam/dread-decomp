@@ -39,7 +39,6 @@ struct UnkLifeAim_l167348;
 struct UnkLifeMovement_l167348;
 struct UnkPlayerLife_l167348;
 struct UnkLifeDamage_l167348;
-void fn_710113b8cc(UnkGrabComponent_ovb0057* self);
 bool fn_710083eb28(UnkPlayerPart_b62a3*);
 void fn_710083f24c(UnkPlayerPart_b62a3* self);
 void CGunComponent_CancelPendingIdOrPopQueuedId(UnkGun_ovb0091* self, const CStrId& id);

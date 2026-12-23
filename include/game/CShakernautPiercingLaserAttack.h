@@ -7,3 +7,4 @@
 #include "types.h"
 // Two ids in a row (the second at 0x7172705c78).
 extern base::global::CStrId g_unk_7172705c70[2] __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_7172705ce8 __attribute__((visibility("hidden")));

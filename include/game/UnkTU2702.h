@@ -33,6 +33,9 @@ bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
 bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);
 #include "base/reflection/TypeObject.h"
 
+struct UnkCoreXAI_A2_b73;
+struct UnkCoreXQuery_A2_b73;
+struct UnkAIJ_b0144;
 struct UnkQuetzoaPart_l64b884;
 struct UnkTree;
 struct UnkIdKindKey;
@@ -165,3 +168,5 @@ char* fn_71011065a8(char* p0, char* p1);
 void fn_7101110030(UnkGroundAI_ovb0146* self);
 void fn_71011104c0(UnkPathAI_ovb0146* self, UnkIdKindKey* key, f32* p);
 UnkTree* fn_710110c498(UnkQuetzoaPart_l64b884* part);
+void fn_71010ff6f4(UnkAIJ_b0144* self, u32 mode);
+UnkCoreXQuery_A2_b73* fn_710110c438(UnkCoreXAI_A2_b73* self);

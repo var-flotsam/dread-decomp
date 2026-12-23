@@ -458,7 +458,7 @@ struct UnkSaveSystem_b0235 {
     u8 mounted;  // 0x10
 };
 s32 fn_7100fc3cc0(UnkNoArg, UnkSaveCommand_b0235* command);
-void fn_7100fc41e4(UnkSaveSystem_b0235* self, UnkSaveCommand_b0235* command);
+s32 fn_7100fc41e4(UnkSaveSystem_b0235* self, UnkSaveCommand_b0235* command);
 
 
 s32 fn_7100fc38e0(UnkSaveSystem_b0235* self, UnkSaveCommand_b0235* command) {

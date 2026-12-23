@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003d6be0,832,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_Recover_l3d6be0.cpp,calls,76.9,43,lean-n,fn_71003db12c is a tail call in the original but a bl in ours: the stack vector passed to fn_71003d5450 counts
+0x71003d6be0,832,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_Recover_l3d6be0.cpp,registers or order,99.5,1,anyu1222n,one fadd with swapped operands (orig angle+step). Needs noescape on fn_71003d5450's vector parameter for the t

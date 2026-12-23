@@ -8,13 +8,12 @@
 
 #include "../../game_s7/UnkIter.h"
 #include "game/CPullableGrapplePointComponent.h"
+#include "game/UnkTU1376.h"
 #include "game/UnkTU367.h"
 #include "types.h"
 
 struct UnkWeakTarget;
 struct UnkDoorLock;
-
-bool fn_71008d5e28(UnkDoorLock* door);
 
 struct UnkDoorPullSource_ovb0093 {
     u8 pad_0x0[0x20];

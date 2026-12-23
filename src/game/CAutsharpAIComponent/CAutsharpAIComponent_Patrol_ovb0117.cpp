@@ -15,6 +15,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkAutsharpAI_b0117.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkEffectParams_b0117.h"
 #include "game/UnkGameManager.h"
@@ -29,102 +30,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkAutsharpOwner_b0117 {
-    void** vtable;
-    u8 pad_0x8[0x38 - 0x8];
-    Transform xform;  // 0x38
-    u8 pad_0x94[0x1f0 - 0x94];
-    void* field_0x1f0;
-    u8 pad_0x1f8[0x218 - 0x1f8];
-    void* field_0x218;
-    void* field_0x220;
-    void* field_0x228;
-    u8 pad_0x230[0x298 - 0x230];
-    void* field_0x298;
-    u8 pad_0x2a0[0x37c - 0x2a0];
-    f32 radius;  // 0x37c
-    u8 pad_0x380[0x18];
-    void* field_0x398;
-};
-static_assert(__builtin_offsetof(UnkAutsharpOwner_b0117, field_0x398) == 0x398, "owner layout");
-
-// The tuning object at +0x146d0: its vf_0xb0 gives a speed for the owner.
-struct UnkAutsharpTuning_b0117 {
-    void** vtable;
-    u8 pad_0x8[0x530 - 0x8];
-    f32 field_0x530;
-    f32 field_0x534;
-    f32 field_0x538;
-    f32 field_0x53c;
-    f32 field_0x540;
-    f32 field_0x544;
-    f32 field_0x548;
-
-    f32 GetSpeed(UnkAutsharpOwner_b0117* owner) {
-        return reinterpret_cast<f32 (*)(UnkAutsharpTuning_b0117*, UnkAutsharpOwner_b0117*)>(vtable[0xb0 / 8])(this,
-                                                                                                              owner);
-    }
-};
-
-struct UnkPair_b0117 {
-    u64 first;
-    u64 second;
-};
-
-struct UnkAutsharpAI_b0117 {
-    void** vtable;
-    u8 pad_0x8[0x28];
-    UnkAutsharpOwner_b0117* owner;  // 0x30
-    u8 pad_0x38[0x30];
-    CVector3D* points;  // 0x68
-    u32 point_count;    // 0x70
-    u8 pad_0x74[0x20];
-    u8 open;  // 0x94
-    u8 pad_0x95[0x146d0 - 0x95];
-    UnkAutsharpTuning_b0117* tuning;  // 0x146d0
-    s32 state;                        // 0x146d8
-    u8 pad_0x146dc[4];
-    UnkPair_b0117 field_0x146e0;
-    u8 link[0x18];       // 0x146f0
-    bool field_0x14708;
-    bool field_0x14709;
-    bool field_0x1470a;
-    bool field_0x1470b;
-    bool field_0x1470c;
-    u8 pad_0x1470d[3];
-    f32 field_0x14710;
-    f32 timer;  // 0x14714
-    u8 pad_0x14718[8];
-    f32 field_0x14720;
-    f32 field_0x14724;
-    f32 field_0x14728;
-    f32 field_0x1472c;
-    f32 field_0x14730;
-    u8 pad_0x14734[8];
-    bool field_0x1473c;
-    u8 pad_0x1473d[0xb];
-    bool field_0x14748;
-    u8 pad_0x14749[3];
-    CVector2D field_0x1474c;
-    CVector3D field_0x14754;
-    base::math::Vector3 field_0x14760;
-    CVector2D field_0x1476c;
-    CVector2D field_0x14774;
-    u32 field_0x1477c;
-    bool field_0x14780;
-    u8 pad_0x14781[4];
-    bool field_0x14785;
-    u8 pad_0x14786[2];
-    f32 field_0x14788;
-    base::math::Vector3 field_0x1478c;
-    u8 pad_0x14798[0x11];
-    bool field_0x147a9;
-    bool field_0x147aa;
-    bool field_0x147ab;
-};
-static_assert(__builtin_offsetof(UnkAutsharpAI_b0117, field_0x147ab) == 0x147ab, "layout");
-static_assert(__builtin_offsetof(UnkAutsharpAI_b0117, field_0x14785) == 0x14785, "layout");
 
 // ---- the collision-tree segment query (as src/game/CCharacterMovement.cpp spells it) ----
 
@@ -313,7 +218,6 @@ void fn_71003c97ec(UnkAutsharpAI_b0117* self);
 void fn_71003c9b7c(UnkAutsharpAI_b0117* self, bool flag);
 void fn_71003c9eac(UnkAutsharpAI_b0117* self, bool flag);
 void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt);
-void fn_71003ca118(UnkAutsharpAI_b0117* self, f32 dt);
 void fn_71003ca3e0(UnkAutsharpAI_b0117* self, f32 dt);
 
 static inline UnkActor* Target(UnkAutsharpAI_b0117* self) {
@@ -387,16 +291,15 @@ void fn_71003c9eac(UnkAutsharpAI_b0117* self, bool flag) {
 
 struct UnkAutsharpAI_b61a2;
 void fn_71003ca540(UnkAutsharpAI_b61a2* self, bool on);
-struct UnkAutsharpAI_l3ca6e4;
-void fn_71003ca6e4(UnkAutsharpAI_l3ca6e4* self, f32 dt, f32 speed);
-void fn_7100a145a8(base::reflection::ReflectedObject* spawn_point);
+struct UnkAutsharpSend_b56;
+void fn_7100a145a8(UnkAutsharpSend_b56* spawn_point);
 
 void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
     f32 speed = self->tuning->GetSpeed(self->owner) * self->field_0x1472c;
     speed = ScaledSpeed_b0117(speed, self->field_0x14710 / self->field_0x14720);
     self->field_0x14710 += dt;
     if (!(self->field_0x14710 >= self->field_0x14720)) {
-        fn_71003ca6e4(reinterpret_cast<UnkAutsharpAI_l3ca6e4*>(self), dt, speed);
+        fn_71003ca6e4(self, dt, speed);
         return;
     }
     if (self->state != 2)
@@ -406,7 +309,7 @@ void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
     auto* slot = static_cast<UnkAutsharpSpawnSlot_b0117*>(self->owner->field_0x398);
     if (slot && slot->field_0x10)
         spawn = CastTo_b0117<fn_7100a13bd0>(slot->field_0x10);
-    fn_7100a145a8(spawn);
+    fn_7100a145a8(reinterpret_cast<UnkAutsharpSend_b56*>(spawn));
     fn_71003ca540(reinterpret_cast<UnkAutsharpAI_b61a2*>(self), false);
 }
 
@@ -428,7 +331,7 @@ void fn_71003ca3e0(UnkAutsharpAI_b0117* self, f32 dt) {
         self->field_0x14728 = self->tuning->GetSpeed(self->owner);
     } else if (fn_71003cb4f8(self)) {
         f32 speed = self->tuning->GetSpeed(self->owner) * self->field_0x1472c;
-        fn_71003ca6e4(reinterpret_cast<UnkAutsharpAI_l3ca6e4*>(self), dt, ScaledSpeed_b0117(speed, self->field_0x14710 / self->field_0x14720));
+        fn_71003ca6e4(self, dt, ScaledSpeed_b0117(speed, self->field_0x14710 / self->field_0x14720));
         return;
     } else {
         self->timer = 0.0f;

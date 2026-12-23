@@ -2968,7 +2968,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8f4e8,244,CAIAimAction::refl_GetClass,reflection,game/ai,O
 0x7100b8f5dc,4,CAIAimAction::refl_AddFields,reflection,game/ai,O
 0x7100b8f5e0,388,CAIAimAction::refl_InitClass,reflection,game/ai,O
-0x7100b8f764,792,fn_7100b8f764,unknown,game/ai?,U
+0x7100b8f764,792,fn_7100b8f764,unknown,game/ai?,O
 0x7100b8fa7c,204,fn_7100b8fa7c,unknown,game/ai?,O
 0x7100b8fb48,420,fn_7100b8fb48,unknown,game/ai?,m
 0x7100b8fcec,120,fn_7100b8fcec,unknown,game/ai?,O
@@ -2988,7 +2988,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9040c,4,CAIAimAngToFrameAction::refl_AddFields,reflection,game/ai,O
 0x7100b90410,388,CAIAimAngToFrameAction::refl_InitClass,reflection,game/ai,O
 0x7100b90594,428,CAIAimAngToFrameAction_ApplyAnglePropertyAsFrame,inferred,game/ai?,O
-0x7100b90740,792,fn_7100b90740,unknown,game/ai?,U
+0x7100b90740,792,fn_7100b90740,unknown,game/ai?,O
 0x7100b90a58,120,fn_7100b90a58,unknown,game/ai?,O
 0x7100b90ad0,28,CAIAimAngToFrameAction::refl_GetDynamicClass,reflection,game/ai,O
 0x7100b90aec,12,CAIAimAngToFrameAction::refl_Equals,reflection,game/ai,O
