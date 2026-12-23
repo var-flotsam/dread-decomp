@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d8db30,1108,drafts/base/reflection/reflection_SetSound_ld8db30.cpp,registers or order,98.9,3,nearmiss1220,final g_empty_str_id load uses x9 then x20 instead of x20 twice; padding statics (3 x 0x30) fixed the s_desc o
+0x7100d8db30,1108,drafts/base/reflection/reflection_SetSound_ld8db30.cpp,match,100.0,0,anyu1222p,bytes match; held: needs a relocation ceiling (8 unresolved; own-static s_desc guard not allowed by check.py)

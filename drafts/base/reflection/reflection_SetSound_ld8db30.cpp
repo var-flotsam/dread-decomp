@@ -1,8 +1,6 @@
-// Unit 2525 (base::reflection): the environment manager's sound setter. The new environment sound
-// replaces the current one (+0x480): the same stream (unless forced) only fades to the new levels,
-// another one stops the current sound and, unless paused, plays the new stream; then its kind is
-// muted or unmuted. With none, the current sound stops and every channel is unmuted. The name of the
-// sound is kept at +0x478. Names and layouts are placeholders.
+// Unit 2525 (base::reflection): the environment manager's sound setter. A new sound replaces the
+// current one (same stream: only the levels change) and its name is kept. Names and layouts are
+// placeholders.
 #include "base/UnkDestructors.h"
 #include "game/UnkMask.h"
 #include "game/UnkSoundHandle_b46a1.h"
@@ -116,7 +114,7 @@ inline const UnkMask& UnkEnvChannelsAll_d8db30() {
 }
 
 // Stops the current sound (fading it out); with none, the sound kind 5.
-static inline void StopCurrent(UnkEnvSound_d8db30* current) {
+static inline void StopCurrent_ld8db30(UnkEnvSound_d8db30* current) {
     if (current) {
         if (current->path.data == g_empty_file_path_id.data)
             return;
@@ -128,7 +126,7 @@ static inline void StopCurrent(UnkEnvSound_d8db30* current) {
 }
 
 // Mutes one sound kind on the first channel.
-inline void MuteKind(UnkSoundMgr* sounds, u32 kind) {
+inline void MuteKind_ld8db30(UnkSoundMgr* sounds, u32 kind) {
     alignas(8) u32 channel = 1;
     fn_7100108b90(reinterpret_cast<char*>(sounds), kind, *reinterpret_cast<const UnkSoundHandle_b46a1*>(&channel),
                   0.0f);
@@ -154,37 +152,39 @@ void fn_7100d8db30(UnkUnit2525_b51* manager, void* resource, bool force) {
     UnkEnvManager_d8db30* self = reinterpret_cast<UnkEnvManager_d8db30*>(manager);
     UnkEnvSound_d8db30* sound = static_cast<UnkEnvSound_d8db30*>(resource);
     UnkEnvSound_d8db30* current = self->sound;
+    const CStrId* name;  // the name to keep: the new sound's, or none
     if (!sound) {
-        StopCurrent(current);
+        StopCurrent_ld8db30(current);
         if (self->muting && !self->mute_blocked) {
             UnkSoundMgr* sounds = g_unk_7101d4d820;
             alignas(8) u32 channels = UnkEnvChannelsAll_d8db30().bits;
             fn_7100108be8(sounds, &channels, 0.0f);
         }
         self->sound = nullptr;
-        self->sound_name = g_empty_str_id;
-        return;
-    }
-
-    if (current && current->path == sound->path && !force) {
-        fn_7100108abc(reinterpret_cast<UnkMgr*>(g_unk_7101d4d820), reinterpret_cast<UnkHandle_7100fdd2b4*>(&sound->path),
-                      sound->field_0x18, sound->field_0x24);
+        name = &g_empty_str_id;
     } else {
-        StopCurrent(current);
-        if (self->sound_paused && sound->path.data != &g_file_path_pool->empty) {
-            static UnkEnvStreamDesc_d8db30 s_desc asm("g_unk_71727b8d98");
-            s_desc.volume = sound->field_0x24;
-            s_desc.direction = -1;
-            s_desc.field_0x30 = sound->field_0x18;
-            s_desc.field_0x34 = sound->field_0x20;
-            s_desc.group = 5;
-            s_desc.path = sound->path;
-            CSoundSystem_PlayOrRestartSound(reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(g_unk_7101d4d820),
-                                            reinterpret_cast<UnkSoundDesc_ovb0074*>(&s_desc));
+        if (current && current->path == sound->path && !force) {
+            fn_7100108abc(reinterpret_cast<UnkMgr*>(g_unk_7101d4d820),
+                          reinterpret_cast<UnkHandle_7100fdd2b4*>(&sound->path), sound->field_0x18,
+                          sound->field_0x24);
+        } else {
+            StopCurrent_ld8db30(current);
+            if (self->sound_paused && sound->path.data != &g_file_path_pool->empty) {
+                static UnkEnvStreamDesc_d8db30 s_desc asm("g_unk_71727b8d98");
+                s_desc.volume = sound->field_0x24;
+                s_desc.direction = -1;
+                s_desc.field_0x30 = sound->field_0x18;
+                s_desc.field_0x34 = sound->field_0x20;
+                s_desc.group = 5;
+                s_desc.path = sound->path;
+                CSoundSystem_PlayOrRestartSound(reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(g_unk_7101d4d820),
+                                                reinterpret_cast<UnkSoundDesc_ovb0074*>(&s_desc));
+            }
         }
+        if (self->muting && !self->mute_blocked)
+            MuteKind_ld8db30(g_unk_7101d4d820, sound->kind);
+        self->sound = sound;
+        name = &sound->name;
     }
-    if (self->muting && !self->mute_blocked)
-        MuteKind(g_unk_7101d4d820, sound->kind);
-    self->sound = sound;
-    self->sound_name = sound->name;
+    self->sound_name = *name;
 }
