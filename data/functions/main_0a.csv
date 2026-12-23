@@ -2067,7 +2067,7 @@ address,size,name,name_source,subsystem,status
 0x7100a4eea8,352,CForbiddenEdgesLogicAction::refl_InitClass,reflection,game/ai,O
 0x7100a4f008,452,fn_7100a4f008,unknown,game/ai?,O
 0x7100a4f1cc,36,fn_7100a4f1cc,unknown,game/ai?,O
-0x7100a4f1f0,688,fn_7100a4f1f0,unknown,game/ai?,U
+0x7100a4f1f0,688,fn_7100a4f1f0,unknown,game/ai?,O
 0x7100a4f4a0,28,CForbiddenEdgesLogicAction::refl_GetDynamicClass,reflection,game/ai,O
 0x7100a4f4bc,12,fn_7100a4f4bc,unknown,game/ai?,O
 0x7100a4f4c8,12,fn_7100a4f4c8,unknown,game/ai?,O

@@ -73,6 +73,7 @@ static inline const u64* PowerBombId() {
     return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x4c8);
 }
 
+// CLEANUP(steering): offset-form: the game manager's player link at +0x29a0, read at its offset
 static inline bool PowerBombActive() {
     auto* link = *reinterpret_cast<UnkZeroLaserPlayerLink_l443eac**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0);
     if (!link || !link->player || !link->player->guns)
@@ -83,6 +84,7 @@ static inline bool PowerBombActive() {
     return gun->vf_0x60();
 }
 
+// CLEANUP(steering): offset-form: PowerBombActive's read of the game manager's player link
 void fn_7100443eac(UnkZeroLaserAttack_l443eac* self, f32 dt) {
     fn_7100424b5c(self, dt);
     UnkActor* owner = self->field_0x8;
@@ -100,7 +102,7 @@ void fn_7100443eac(UnkZeroLaserAttack_l443eac* self, f32 dt) {
             return;
         }
         fn_710044450c(self);
-        fn_7100426de4(reinterpret_cast<UnkBurstStart_ovb0135*>(self), false, dt, 3.14159265f, 3.14159265f);
+        fn_7100426de4(reinterpret_cast<UnkBurstStart_ovb0135*>(self), dt, 3.14159265f, 3.14159265f, false);
         return;
     }
     case 1:

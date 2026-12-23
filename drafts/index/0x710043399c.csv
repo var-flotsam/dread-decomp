@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710043399c,588,drafts/game/CChozoCommanderKiGrabAttack/CChozoCommanderKiGrabAttack_Construct_l43399c.cpp,registers or order,69.4,45,anyu1222j,store and GOT-load scheduling only: 45 of 147 instructions reordered (prologue vtable/list stores; entry vtabl
+0x710043399c,588,drafts/game/CChozoCommanderKiGrabAttack/CChozoCommanderKiGrabAttack_Construct_l43399c.cpp,registers or order,89.8,15,laneb1,15 insns in the prologue only: the -1.0 pair's constant and the property list's vtable load come earlier in th

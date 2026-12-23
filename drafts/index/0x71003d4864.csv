@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71003d4864,396,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_CheckBlocked_l3d4864.cpp,operations,82.8,17,anyu1222l,stack frame: shape size wrong (body 0x100 gave frame 0x170; 0xd0 gives 0x140; original 0x150; so try body[0xd8

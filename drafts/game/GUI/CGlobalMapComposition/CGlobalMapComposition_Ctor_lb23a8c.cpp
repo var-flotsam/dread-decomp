@@ -31,7 +31,8 @@ struct UnkMapHolder_lb23a8c {
     u32 number;
     u64 field_0x18;
     u64 field_0x20;
-    u64 field_0x28;
+    u32 field_0x28;
+    u32 field_0x2c;
     u64 pairs[8];
 };
 static_assert(sizeof(UnkMapHolder_lb23a8c) == 0x70, "holder size");
@@ -52,6 +53,31 @@ struct UnkStates_lb23a8c {
     s32 field_0xa4;
 };
 
+// A text shown on the map: a string, its scale and a second string kept in the storage after it.
+struct UnkMapText_lb23a8c {
+    u64 field_0x0;
+    u64 field_0x8;
+    u32 field_0x10;
+    u8 pad_0x14[4];
+    CRntString text;  // 0x18
+    u32 field_0x48;
+    u8 pad_0x4c[4];
+    f32 scale[3];  // 0x50
+    u8 pad_0x5c[4];
+    CRntString inline_text;  // 0x60
+    void* storage_vtable;    // 0x90
+    u8 pad_0x98[0xb8 - 0x98];
+    u64 field_0xb8;
+    u32 field_0xc0;
+    u8 pad_0xc4[4];
+    u32 field_0xc8;
+    u8 pad_0xcc[4];
+    u32 field_0xd0;
+    bool field_0xd4;
+    bool field_0xd5;
+};
+static_assert(sizeof(UnkMapText_lb23a8c) == 0xd8, "text size");
+
 struct UnkMapComposition_lb23a8c {
     void** vtable;
     u8 pad_0x8[0x230 - 0x8];
@@ -61,32 +87,16 @@ struct UnkMapComposition_lb23a8c {
     u8 pad_0x2e2[0x2e8 - 0x2e2];
     UnkMapHolder_lb23a8c holders[6];  // 0x2e8
     u32 field_0x588;
-    u32 field_0x58c[4];
+    f32 left;              // 0x58c: a rectangle
+    f32 top;
+    f32 right;
+    f32 bottom;
     CStrId id_0x5a0;
     u64 field_0x5a8;
     CRntSmallDictionary<CStrId, UnkMapRegion_lb23a8c> regions;  // 0x5b0
     u64 field_0x5d8[8];
     s64 field_0x618;
-    u64 field_0x620;
-    u64 field_0x628;
-    u32 field_0x630;
-    u8 pad_0x634[4];
-    CRntString text;  // 0x638
-    u32 field_0x668;
-    f32 field_0x670;
-    f32 field_0x674;
-    f32 field_0x678;
-    u8 pad_0x67c[4];
-    CRntString inline_text;  // 0x680
-    void* storage_vtable;    // 0x6b0
-    u8 pad_0x6b8[0x6d8 - 0x6b8];
-    u64 field_0x6d8;
-    u32 field_0x6e0;
-    u8 pad_0x6e4[4];
-    u32 field_0x6e8;
-    u8 pad_0x6ec[4];
-    u32 field_0x6f0;
-    u16 field_0x6f4;
+    UnkMapText_lb23a8c text;  // 0x620
     CStrId id_0x6f8;
     CStrId id_0x700;
     CStrId id_0x708;
@@ -110,14 +120,14 @@ struct UnkMapComposition_lb23a8c {
 static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, holders) == 0x2e8, "layout");
 static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, id_0x5a0) == 0x5a0, "layout");
 static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, regions) == 0x5b0, "layout");
-static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, text) == 0x638, "layout");
-static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, inline_text) == 0x680, "layout");
+static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, text) == 0x620, "layout");
 static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, id_0x6f8) == 0x6f8, "layout");
 static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, reg_0x740) == 0x740, "layout");
 static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, id_0x780) == 0x780, "layout");
 static_assert(__builtin_offsetof(UnkMapComposition_lb23a8c, field_0x7a4) == 0x7a4, "layout");
 
-void fn_7100b241f0(UnkMapComposition_lb23a8c* self);
+struct UnkGlobalMap_lb241f0;
+void fn_7100b241f0(UnkGlobalMap_lb241f0* self);
 
 // An empty id, creating the pool first when there is none.
 static inline void MakeEmpty(CStrId* id) {
@@ -132,7 +142,8 @@ inline void InitHolder(UnkMapHolder_lb23a8c* h, u32 number) {
     h->number = number;
     h->field_0x18 = 0;
     h->field_0x20 = 0;
-    h->field_0x28 = 0x100000002ull;
+    h->field_0x28 = 2;
+    h->field_0x2c = 1;
     h->vtable = g_unk_7101a9b580 + 0x10;
     for (int i = 7; i >= 0; --i)
         h->pairs[i] = 0;
@@ -140,17 +151,36 @@ inline void InitHolder(UnkMapHolder_lb23a8c* h, u32 number) {
 
 inline void InitStates(UnkStates_lb23a8c* st) {
     st->vtable = g_unk_7101a9b630 + 0x10;
+    st->field_0x8 = 0;
+    st->field_0x10 = 0;
+    st->field_0x18 = 0;
+    st->field_0x20 = 0;
     st->field_0xa4 = 0x7fffffff;
+}
+
+inline void InitText(UnkMapText_lb23a8c* t) {
+    t->field_0x0 = 0;
+    t->field_0x8 = 0;
+    t->field_0x10 = 0;
+    new (&t->text) CRntString(g_empty_text);
+    t->field_0x48 = 0;
+    t->scale[0] = 1.0f;
+    t->scale[1] = 1.0f;
+    t->scale[2] = 1.0f;
+    CRntString_InitWithAllocator(&t->inline_text, reinterpret_cast<base::IAllocator*>(&t->storage_vtable));
+    t->storage_vtable = g_unk_7101a1b5a0 + 2;
+    t->field_0xb8 = 0;
+    t->field_0xc0 = 0;
+    t->field_0xc8 = 0;
+    t->field_0xd0 = 0;
+    t->field_0xd4 = true;
+    t->field_0xd5 = false;
 }
 
 void fn_7100b23a8c(UnkMapComposition_lb23a8c* self) {
     fn_71011d8d24(self);
     self->vtable = g_unk_7101a9b310 + 2;
     self->field_0x230 = 0;
-    self->states.field_0x8 = 0;
-    self->states.field_0x18 = 0;
-    self->states.field_0x10 = 0;
-    self->states.field_0x20 = 0;
     InitStates(&self->states);
     self->field_0x2e0 = 0;
     InitHolder(&self->holders[0], 1);
@@ -160,29 +190,17 @@ void fn_7100b23a8c(UnkMapComposition_lb23a8c* self) {
     InitHolder(&self->holders[4], 4);
     InitHolder(&self->holders[5], 5);
     self->field_0x588 = 1;
-    for (int i = 0; i < 4; ++i)
-        self->field_0x58c[i] = 0;
+    self->left = 0.0f;
+    self->top = 0.0f;
+    self->right = 0.0f;
+    self->bottom = 0.0f;
     MakeEmpty(&self->id_0x5a0);
     self->field_0x5a8 = 0;
     new (&self->regions) CRntSmallDictionary<CStrId, UnkMapRegion_lb23a8c>(0xe);
     for (int i = 0; i < 8; ++i)
         self->field_0x5d8[i] = 0;
     self->field_0x618 = -1;
-    self->field_0x620 = 0;
-    self->field_0x628 = 0;
-    self->field_0x630 = 0;
-    new (&self->text) CRntString(g_empty_text);
-    self->field_0x668 = 0;
-    self->field_0x670 = 1.0f;
-    self->field_0x674 = 1.0f;
-    self->field_0x678 = 1.0f;
-    CRntString_InitWithAllocator(&self->inline_text, reinterpret_cast<base::IAllocator*>(&self->storage_vtable));
-    self->storage_vtable = g_unk_7101a1b5a0 + 2;
-    self->field_0x6d8 = 0;
-    self->field_0x6e0 = 0;
-    self->field_0x6e8 = 0;
-    self->field_0x6f0 = 0;
-    self->field_0x6f4 = 1;
+    InitText(&self->text);
     MakeEmpty(&self->id_0x6f8);
     MakeEmpty(&self->id_0x700);
     MakeEmpty(&self->id_0x708);
@@ -206,5 +224,5 @@ void fn_7100b23a8c(UnkMapComposition_lb23a8c* self) {
     MakeEmpty(&self->id_0x798);
     self->field_0x7a0 = 0;
     self->field_0x7a4 = false;
-    fn_7100b241f0(self);
+    fn_7100b241f0(reinterpret_cast<UnkGlobalMap_lb241f0*>(self));
 }

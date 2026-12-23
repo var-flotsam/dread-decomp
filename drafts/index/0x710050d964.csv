@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710050d964,648,drafts/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_Update_l50d964.cpp,conditions,87.0,21,lean-l,countdown threshold compares emitted in swapped order (flag at +0x790 not hoisted); final countdown>0 test b.g
+0x710050d964,648,drafts/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_Release_l50d964.cpp,registers or order,96.9,5,laneb1,symbolic proofs agree (equiv_test.py --prove-only); not recorded: the cross-check needs P-code of instruction words the cloud cache lacks
