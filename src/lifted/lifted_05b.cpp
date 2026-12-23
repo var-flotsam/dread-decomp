@@ -1885,22 +1885,6 @@ u64 fn_71005b9ab8(char* p0, u32 p1) {
     return r6_0;
 }
 
-namespace callee { char* fn_71005b8aac(); }
-namespace h { extern HIDDEN char g_unk_71726eb298[]; }
-char* fn_71005b9b24() {
-    char* r0_0 = callee::fn_71005b8aac();
-    char* r1_0 = (char*)h::g_unk_71726eb298;
-    return r1_0;
-}
-
-namespace callee { char* fn_71005b81bc(); }
-namespace h { extern HIDDEN char g_unk_71726eb160[]; }
-char* fn_71005b9b40() {
-    char* r0_0 = callee::fn_71005b81bc();
-    char* r1_0 = (char*)h::g_unk_71726eb160;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100075104(char*); }
 namespace callee { char* fn_7100083c00(char*); }
 char* fn_71005b9b5c(char* p0) {

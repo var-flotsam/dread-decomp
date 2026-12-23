@@ -11,14 +11,16 @@
 #include "base/global/StrIdVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
-#include "game/CPerceptionRuleSetLayout.h"
 #include "game/EnemyPresetVector.h"
-#include "game/SDeathImpactDisplacementLayout.h"
+#include "reflected/CActivationPerceptionRuleSet.h"
+#include "reflected/CExtendDetectionPerceptionRuleSet.h"
+#include "reflected/CStartDetectionPerceptionRuleSet.h"
 #include "reflected/ECutPathMode.h"
 #include "reflected/EInFrustumMode.h"
 #include "reflected/ELOSMode.h"
 #include "reflected/ENavigablePathType.h"
 #include "reflected/EXpawnAngPolicy.h"
+#include "reflected/SDeathImpactDisplacement.h"
 #include "types.h"
 
 namespace navmesh { class CDynamicSmartLinkGroup; }

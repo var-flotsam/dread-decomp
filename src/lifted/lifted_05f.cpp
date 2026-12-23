@@ -2283,22 +2283,6 @@ u32 fn_71005fa8fc(char* p0, char* p1) {
     return r11_0;
 }
 
-namespace callee { char* fn_71005f9734(); }
-namespace h { extern HIDDEN char g_unk_71726f35f8[]; }
-char* fn_71005fa944() {
-    char* r0_0 = callee::fn_71005f9734();
-    char* r1_0 = (char*)h::g_unk_71726f35f8;
-    return r1_0;
-}
-
-namespace callee { char* fn_71005f866c(); }
-namespace h { extern HIDDEN char g_unk_71726f34c0[]; }
-char* fn_71005fa960() {
-    char* r0_0 = callee::fn_71005f866c();
-    char* r1_0 = (char*)h::g_unk_71726f34c0;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100075104(char*); }
 namespace callee { char* fn_7100083c00(char*); }
 char* fn_71005fa97c(char* p0) {

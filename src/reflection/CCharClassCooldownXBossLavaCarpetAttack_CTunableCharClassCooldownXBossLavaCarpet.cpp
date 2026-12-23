@@ -2,14 +2,12 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (2 types):
-// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
-// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
-// in a namespace of its name
-// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
-// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
-// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
-// byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -17,42 +15,41 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCooldownXBossLavaCarpetDef.h"
+#include "reflected/CCharClassCooldownXBossLavaCarpetAttack/CTunableCharClassCooldownXBossLavaCarpetAttack.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack
-namespace CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack { extern bool refl_fields_added asm("g_unk_71726d1f70"); }
-namespace CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726d1f48"); }
-namespace CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004a1e80"); }
-namespace CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726d1f70");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726d1f48");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004a1e80");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(s32, "iPattern", 0x24, (DefaultValue, -1));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossLavaCarpetAttack, bEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iPattern", offsetof(CTunableCharClassCooldownXBossLavaCarpetAttack, iPattern), (DefaultValue, -1));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassCooldownXBossLavaCarpetAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassCooldownXBossLavaCarpetAttack*>(obj)->~CTunableCharClassCooldownXBossLavaCarpetAttack(); }
+void* CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassCooldownXBossLavaCarpetAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -63,8 +60,9 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 // CCooldownXBossLavaCarpetDef
 #pragma GCC diagnostic push

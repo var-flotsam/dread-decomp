@@ -22,10 +22,10 @@ CCharClassUsableComponent*,0x8,0x8,class CCharClassUsableComponent;,"A usable co
 CCharClassMovablePlatformComponent*,0x8,0x8,class CCharClassMovablePlatformComponent;,"A movable platform component's definition, kept as its own class (CMovablePlatformComponent's `movable_platform_def`); the component's header needs only the name."
 ActionInsertRequest,0x30,0x8,game/ActionInsertRequest.h,"The request to insert an action into an animation track (CSamusMovementState::CParams's `request`); game/ActionInsertRequest.h lays it out."
 TActionInsertFlagset,0x4,0x4,game/TActionInsertFlagset.h,"The reflected flag set of an action's insert flags (CCharClassTweakActionBaseTrack's oAditionalActionInsertFlags); its header is the one src/reflection_types/ includes (tools/gen_types.py, FLAGSET_HEADERS)."
-CActivationPerceptionRuleSet,0x60,0x8,game/CPerceptionRuleSetLayout.h,"A perception rule set held by value (CCharClassAIComponent's oActivationPerceptionRuleSet); laid out by hand in game/CPerceptionRuleSetLayout.h, since its root's bytes hold members the subclasses register."
-CStartDetectionPerceptionRuleSet,0x60,0x8,game/CPerceptionRuleSetLayout.h,"A perception rule set held by value (CCharClassAIComponent's oStartDetectionPerceptionRuleSet); laid out by hand in game/CPerceptionRuleSetLayout.h."
-CExtendDetectionPerceptionRuleSet,0x60,0x8,game/CPerceptionRuleSetLayout.h,"A perception rule set held by value (CCharClassAIComponent's oExtendDetectionPerceptionRuleSet); laid out by hand in game/CPerceptionRuleSetLayout.h."
-SDeathImpactDisplacement,0x10,0x4,game/SDeathImpactDisplacementLayout.h,"The reflected value type of CCharClassAIComponent's oDeathImpactDisplacementDefault and oDeathImpactDisplacementStrong: four floats from 0, no virtual table, so laid out by hand in game/SDeathImpactDisplacementLayout.h."
+CActivationPerceptionRuleSet,0x60,0x8,reflected/CActivationPerceptionRuleSet.h,A reflected class held by value: CCharClassAIComponent's `oActivationPerceptionRuleSet`.
+CStartDetectionPerceptionRuleSet,0x60,0x8,reflected/CStartDetectionPerceptionRuleSet.h,A reflected class held by value: CCharClassAIComponent's `oStartDetectionPerceptionRuleSet`.
+CExtendDetectionPerceptionRuleSet,0x60,0x8,reflected/CExtendDetectionPerceptionRuleSet.h,A reflected class held by value: CCharClassAIComponent's `oExtendDetectionPerceptionRuleSet`.
+SDeathImpactDisplacement,0x10,0x4,reflected/SDeathImpactDisplacement.h,A reflected class held by value: CCharClassAIComponent's `oDeathImpactDisplacementDefault` and `oDeathImpactDisplacementStrong`.
 base::global::CRntVector<base::global::CStrId>,0x28,0x8,base/global/StrIdVector.h,"An array of string ids, the reflected collection of that name (typed by g_unk_7101d5c998): CCharClassAIComponent's tTrespassCollidersIds and tTrespassCollidersTags, animtree::CBoneFilterNodeDef's vBones and vBoneHierarchies, CCharClassDoorGrapplePointComponent's sGrappleColliderNames, CShowPopUpCompositionLogicAction's vtexts; also CActorDef's sub_actors, which the class does not reflect."
 base::global::CRntVector<CActorComponentDef*>,0x28,0x8,game/ActorComponentDefVector.h,"CActorDef's components: an array of pointers to the component definitions the actor definition creates and owns; game/ActorComponentDefVector.h brings what spells it."
 base::global::CRntVector<std::unique_ptr<CEnemyPreset>>,0x28,0x8,game/EnemyPresetVector.h,"An array of owned enemy presets, the reflected collection of that name (CCharClassAIComponent's tPresets, typed by g_unk_71726e36c8); game/EnemyPresetVector.h brings what spells it."
@@ -206,7 +206,7 @@ ColorLerp,0x38,0x4,game/ColorLerp.h,"A colour on its way to another, stepped by 
 base::global::CRntVector<DamageRequest>,0x28,0x8,game/DamageRequestVector.h,"CLifeComponent's queue of hits, handled at its next update."
 const DamageRequest*,0x8,0x8,class DamageRequest;,The hit that killed a component's owner.
 ModelColorNode*,0x8,0x8,struct ModelColorNode;,"The first node of a model's resource, whose colour (+0x240) CDemolitionBlockLifeComponent and CItemLifeComponent change when the block is hit; the class name is inferred from that, its layout is not described, and the components' headers need only the name."
-DropProbabilities,0x90,0x8,game/SDropProbabilities.h,"What a component drops, the reflected struct SDropProbabilities (CDropComponent, CCharClassDropComponent, CCharClassShelmitAIComponent): reflected, but with no virtual table, so laid out by hand in game/SDropProbabilities.h."
+SDropProbabilities,0x90,0x8,reflected/SDropProbabilities.h,"What an enemy or a block drops and how likely each thing is: CDropComponent's and CCharClassDropComponent's `oDropProbabilities` and `oMeleeChargeShotDropProbabilities`, CCharClassShelmitAIComponent's `oRegularShelmitMeleeChargeShotDropProbabilities`."
 "base::global::CRntDictionary<base::global::CStrId, f32*>",0x48,0x8,game/InventoryMaps.h,CInventoryComponent's `item_amounts`: an item's id to its amount.
 "base::global::CRntSmallDictionary<base::global::CStrId, bool>",0x28,0x8,game/InventoryMaps.h,CInventoryComponent's `reported_items`: an item's id to a flag.
 "base::global::CRntSmallDictionary<base::global::CStrId, AlternativeActionChance>",0x28,0x8,game/AlternativeActionChance.h,CAlternativeActionPlayerComponent's `actions`: an animation's id to its wait and chance.
@@ -316,3 +316,169 @@ base::DeferredCallback<const GUI::MissionLogEntry&>,0x18,0x8,game/GUI/MissionLog
 VignetteCallbacks,0x28,0x8,game/PickableItemMembers.h,"The breakable vignettes in front of an item, each with a callback (CPickableItemComponent's `vignettes`); game/PickableItemMembers.h says what they are."
 base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>>,0x80,0x8,game/PickableItemMembers.h,The callbacks told when an item is picked up (CPickableItemComponent's `on_item_picked`).
 BreakableTile*,0x8,0x8,struct BreakableTile;,"A tile of a CBreakableTileGroup (CPickableItemComponent's `breakable_tile`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+base::global::CRntVector<SFallBackPath>,0x28,0x8,game/SFallBackPath.h,CAIComponent's `tFallbackPaths`; game/SFallBackPath.h lays the element out.
+"base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>",0x28,0x8,base/global/StrIdSmallDictionary.h,A small dictionary between string ids (CCharClassAttackComponent's `dictDamageIDOverrides`).
+"base::global::CRntSmallDictionary<base::global::CStrId, base::global::CFilePathStrId>",0x28,0x8,base/global/StrIdSmallDictionary.h,File paths by string id (CCharClassMultiModelUpdaterComponent's `dctModels`).
+"base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>",0x48,0x8,base/global/StrIdVectorDictionary.h,Arrays of string ids by string id (CAccessPointComponent's `tCaptionList`).
+base::global::CRntVector<CSpawnerActorBlueprint>,0x28,0x8,game/SpawnerActorBlueprintVector.h,CSpawnPointComponent's `voActorBlueprint`; game/CSpawnerActorBlueprint.h lays the element out.
+base::global::CRntVector<CGameLink<CSpawnPointComponent>>,0x28,0x8,game/GameLinkVector.h,An array of links to spawn points (CSpawnGroupComponent's `vectSpawnPoints`).
+SLaunchConfig,0x48,0x8,game/SLaunchConfig.h,"How an enemy launches a series of balls (CCharClassBigkranXAIComponent's three, CCharClassVulkranAIComponent's four), laid out by hand from its reflection in game/SLaunchConfig.h."
+TLaunchConfigs,0x28,0x8,game/SLaunchConfig.h,The reflected array of launch configurations (CCharClassVulkranAIComponent's `tLaunchConfigs`).
+SBigkranXSpitLaunchConfig,0x30,0x8,game/SBigkranXSpitLaunchConfig.h,"CCharClassBigkranXSpitAttack's `oOffsetPatternConfig`, laid out by hand from its reflection."
+base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>>,0x28,0x8,game/AttackPatternVectors.h,An array of arrays of owned patterns: CCharClassKraidAcidBlobsAttack's `tLaunchPatterns`.
+base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>,0x28,0x8,game/AttackPatternVectors.h,An array of arrays of owned patterns: CCharClassKraidBouncingCreaturesAttack's `tPatterns`.
+base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>>,0x28,0x8,game/AttackPatternVectors.h,An array of arrays of owned patterns: CCharClassCooldownXBossWindTunnelAttack's `tLaunchPatterns`.
+base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaCarpetDef>>>,0x28,0x8,game/AttackPatternVectors.h,An array of arrays of owned patterns: CCharClassCooldownXBossLavaCarpetAttack's `tPatterns`.
+base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>,0x28,0x8,game/AttackPatternVectors.h,An array of arrays of owned patterns: CCharClassKraidSpinningNailsAttack's `tPatternsPhase1`; CCharClassKraidSpinningNailsAttack's `tPatternsPhase2`.
+base::global::CRntVector<std::unique_ptr<CChozoRobotSoldierCannonShotPattern>>,0x28,0x8,game/AttackPatternVectors.h,An array of owned objects: CCharClassChozoRobotSoldierCannonShotAttack's `tPatterns`.
+base::global::CRntVector<std::unique_ptr<CPattern>>,0x28,0x8,game/AttackPatternVectors.h,An array of owned objects: CCharClassNailongAIComponent's `tLaunchConfig`.
+base::global::CRntVector<std::unique_ptr<CPolypFallPattern>>,0x28,0x8,game/AttackPatternVectors.h,An array of owned objects: CCharClassHydrogigaPolypsAttack's `tUnbreakableFarPatterns`; CCharClassHydrogigaPolypsAttack's `tUnbreakableMiddlePatterns`; CCharClassHydrogigaPolypsAttack's `tUnbreakableClosePatterns`.
+base::global::CRntVector<std::unique_ptr<CTentacle>>,0x28,0x8,game/AttackPatternVectors.h,An array of owned objects: CCharClassCooldownXBossAIComponent's `tTentacles`; CCharClassHydrogigaAIComponent's `tTentacles`.
+base::global::CRntVector<CCooldownXBossFireBallDef>,0x28,0x8,game/AttackPatternVectors.h,An array that holds its elements in place: CCooldownXBossFireWallDef's `tFireBalls`.
+base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>,0x28,0x8,game/AttackPatternVectors.h,An array that holds its elements in place: CCooldownXBossLavaDropsDef's `tActions`.
+TPatterns,0x28,0x8,game/AttackPatternVectors.h,The reflected array of offsets (CPattern's `tOffsets`).
+base::global::CRntVector<std::unique_ptr<CEmmyAutoForbiddenEdgesDef>>,0x28,0x8,game/EmmyDefVectors.h,An array of owned definitions: CEmmyAIComponent's `tAutoForbiddenEdges`.
+base::global::CRntVector<std::unique_ptr<CEmmyAutoGlobalSmartLinkDef>>,0x28,0x8,game/EmmyDefVectors.h,An array of owned definitions: CEmmyAIComponent's `tAutoGlobalSmartLinks`.
+base::global::CRntVector<std::unique_ptr<CEmmyOverrideDeathPositionDef>>,0x28,0x8,game/EmmyDefVectors.h,An array of owned definitions: CEmmyAIComponent's `tOverrideGrabPosition`; CEmmyAIComponent's `tOverrideDeathPosition`.
+base::global::CRntVector<std::unique_ptr<CBarelyFrozenIceInfo>>,0x28,0x8,game/OwnedDefVectors.h,An array of owned objects: CCharClassFrozenAsFrostbiteComponent's `tBarelyIceInfo`.
+base::global::CRntVector<std::unique_ptr<CShotLaunchConfig>>,0x28,0x8,game/OwnedDefVectors.h,An array of owned objects: CCharClassShotComponent's `vLaunchShotConfigs`.
+base::global::CRntVector<std::unique_ptr<CTriggerLogicAction>>,0x28,0x8,game/OwnedDefVectors.h,An array of owned objects: CLogicActionTriggerComponent's `vLogicActions`; CSPBTutoLogicAction's `oSPRTuto.m_vAfterTutoLogicActions`; CSPRTutoLogicAction's `vAfterTutoLogicActions`.
+base::global::CRntVector<std::unique_ptr<CXParasiteBehavior>>,0x28,0x8,game/OwnedDefVectors.h,An array of owned objects: CXParasiteDropComponent's `vectBehaviors`.
+base::global::CRntVector<std::unique_ptr<querysystem::CFilter>>,0x28,0x8,game/querysystem/QueryPartVectors.h,An array of owned parts of a query: querysystem::CQuerySystemDef's `tFilters`.
+base::global::CRntVector<std::unique_ptr<querysystem::CEvaluator>>,0x28,0x8,game/querysystem/QueryPartVectors.h,An array of owned parts of a query: querysystem::CQuerySystemDef's `tEvaluators`.
+std::unique_ptr<querysystem::CFilter>,0x8,0x8,game/querysystem/QueryPartVectors.h,An owned filter: querysystem::CFilterToEvaluator's `pFilter`.
+base::global::CRntVector<SCameraSubRail>,0x28,0x8,game/PathVectors.h,A part of a path of the scene: SCameraRail's `tSubRails`.
+base::global::CRntVector<SCameraRailNode>,0x28,0x8,game/PathVectors.h,A part of a path of the scene: SCameraSubRail's `tNodes`.
+base::global::CRntVector<SLogicSubPath>,0x28,0x8,game/PathVectors.h,A part of a path of the scene: SLogicPath's `tSubPaths`.
+base::global::CRntVector<SLogicPathNode>,0x28,0x8,game/PathVectors.h,A part of a path of the scene: SLogicSubPath's `tNodes`.
+base::global::CRntVector<SActivatabledOnEventInfo>,0x28,0x8,game/ActivationInfos.h,CShootActivatorComponent's `vEntitiesActivatabledOnEvent` and CShootActivatorComponent's `vEntitiesDeactivatabledOnEvent`; game/ActivationInfos.h lays the element out.
+base::global::CRntVector<SBeamBoxActivatable>,0x28,0x8,game/ActivationInfos.h,CBeamBoxComponent's `vActivatables`; game/ActivationInfos.h lays the element out.
+base::global::CRntVector<DoorStateInfo>,0x28,0x8,game/ActivationInfos.h,CChangeStateDoorsLogicAction's `vDoorStateInfo`; game/ActivationInfos.h lays the element out.
+base::global::CRntVector<GUI::CDisplayObjectStateDef*>,0x28,0x8,game/GUI/DisplayObjectDefVectors.h,GUI::CDisplayObjectDef's `lstpStates`.
+base::global::CRntVector<GUI::CDisplayObjectDef*>,0x28,0x8,game/GUI/DisplayObjectDefVectors.h,GUI::CDisplayObjectDef's `lstpChildren`.
+base::global::CRntVector<EShinesparkTravellingDirection>,0x28,0x8,game/CoolShinesparkConditions.h,CAllowCoolShinesparkLogicAction's `lstAllowedDirections`.
+base::global::CRntVector<ECoolShinesparkSituation>,0x28,0x8,game/CoolShinesparkConditions.h,CAllowCoolShinesparkLogicAction's `lstAllowedSituations`.
+CDamageTriggerConfig,0x14,0x4,game/AreaDamageConfigs.h,"CDamageTriggerComponent's `oConfig`, laid out by hand from its reflection."
+CLavaPoolConfig,0x14,0x4,game/AreaDamageConfigs.h,"CLavaPoolComponent's `oConfig`, laid out by hand from its reflection."
+base::color::CColor4B_SRGB,0x4,0x4,base/color/CColor4B_SRGB.h,"A color in four bytes, the reflected primitive type of that name (CFadeScreenTrack's `vColorStart` and `vColorEnd`)."
+base::global::CRntVector<bool>,0x28,0x8,base/global/CRntVector.h,CCutsceneComponent::SActorInfo's `vctVisibilityPerTake`.
+IPath::EType,0x4,0x4,reflected/IPath.h,"The enum nested in IPath, whose generated header declares it: CAIComponent's `ePathType` and others."
+CRinkaUnitComponent::ECentralUnitType,0x4,0x4,reflected/CRinkaUnitComponent.h,"The enum nested in CRinkaUnitComponent, whose generated header declares it: CCentralUnitAIComponent's `eType`."
+CAutoolAIComponent::EThrusterMode,0x4,0x4,reflected/CAutoolAIComponent.h,"The enum nested in CAutoolAIComponent, whose generated header declares it: CCharClassAutoolBottomThrusterFXTrack's `eThrusterMode` and others."
+CDoorShieldLifeComponent::EDoorsShieldType,0x4,0x4,reflected/CDoorShieldLifeComponent.h,"The enum nested in CDoorShieldLifeComponent, whose generated header declares it: CCharClassDoorShieldLifeComponent's `eDoorShieldType`."
+SDropProbabilities::SType,0x4,0x4,reflected/SDropProbabilities.h,"The enum nested in SDropProbabilities, whose generated header declares it: CCharClassDropItemOverwriteProbabilitiesEvent's `eType`."
+CEscapeSequenceExplosionComponent::EExplosionType,0x4,0x4,reflected/CEscapeSequenceExplosionComponent.h,"The enum nested in CEscapeSequenceExplosionComponent, whose generated header declares it: CCharClassEscapeSequenceExplosionComponent's `eExplosionType`."
+GUI::CHUD::EForceVisibilityState,0x4,0x4,reflected/GUI/CHUD.h,"The enum nested in GUI::CHUD, whose generated header declares it: CCharClassHUDSetForceVisibilityStateEvent's `eForceVisibilityState`."
+CInterpolationComponent::EInterpolationType,0x4,0x4,reflected/CInterpolationComponent.h,"The enum nested in CInterpolationComponent, whose generated header declares it: CCharClassInterpolatePositionTrack's `eType` and others."
+CInterpolationComponent::EInterpDirection,0x4,0x4,reflected/CInterpolationComponent.h,"The enum nested in CInterpolationComponent, whose generated header declares it: CCharClassInterpolateRotationTrack's `eDirection`."
+CLiquidPoolBaseComponent::ELiquidType,0x4,0x4,namespace CLiquidPoolBaseComponent { enum class ELiquidType : s32; },"The enum nested in CLiquidPoolBaseComponent, which has no generated header yet, so its underlying type alone is declared: CCharClassPlayPlayerTimelineEvent's `ePlayOnly` and others."
+CMeleeComponent::EMeleeTrailFXType,0x4,0x4,reflected/CMeleeComponent.h,"The enum nested in CMeleeComponent, whose generated header declares it: CCharClassSetMeleeTrailFXEnabledEvent's `eEnabledFX`."
+CTimelineComponent::ENextPolicy,0x4,0x4,reflected/CTimelineComponent.h,"The enum nested in CTimelineComponent, whose generated header declares it: CCharClassTimelineComponent's `eNextPolicy`."
+CSamusMovement::EUpdateCollisionsPhaseOrder,0x4,0x4,reflected/CSamusMovement.h,"The enum nested in CSamusMovement, whose generated header declares it: CCharClassTweakSamusUpdateCollisionsTrack's `eOrder`."
+CAIComponent::PathLimitSelectionMode,0x4,0x4,reflected/CAIComponent.h,"The enum nested in CAIComponent, whose generated header declares it: behaviortree::CFleeFromTargetAction's `ePathLimitMode` and others."
+CRinkaUnitComponent::ERinkaType,0x4,0x4,reflected/CRinkaUnitComponent.h,"The enum nested in CRinkaUnitComponent, whose generated header declares it: behaviortree::CRinkaShootAction's `eRinkaType`."
+CXParasiteAIComponent::EXParasiteBehaviorType,0x4,0x4,reflected/CXParasiteAIComponent.h,"The enum nested in CXParasiteAIComponent, whose generated header declares it: behaviortree::CXParasiteBehaviorCondition's `eBehaviorType`."
+SCameraRail,0x60,0x8,reflected/SCameraRail.h,A reflected class held by value: CCameraRailComponent's `oCameraRail`.
+CCharClassAutclastChargeAttack,0xf0,0x8,reflected/CCharClassAutclastChargeAttack.h,A reflected class held by value: CCharClassAutclastAIComponent's `oAutclastChargeAttackDef`.
+CCharClassAutomperAutomaticIrradiationAttack,0xf8,0x8,reflected/CCharClassAutomperAutomaticIrradiationAttack.h,A reflected class held by value: CCharClassAutomperAIComponent's `oAutomperAutomaticIrradiationAttackDef`.
+CCharClassAutsniperShootAttack,0x130,0x8,reflected/CCharClassAutsniperShootAttack.h,A reflected class held by value: CCharClassAutsniperAIComponent's `oAutsniperShootAttackDef`.
+CCharClassBigFistAttack,0xf0,0x8,reflected/CCharClassBigFistAttack.h,A reflected class held by value: CCharClassBigFistAIComponent's `oBigFistAttackDef`.
+CCharClassBigkranXMagmaRainAttack,0x108,0x8,reflected/CCharClassBigkranXMagmaRainAttack.h,A reflected class held by value: CCharClassBigkranXAIComponent's `oBigkranXMagmaRainAttackDef`.
+CCharClassBigkranXSpitAttack,0x178,0x8,reflected/CCharClassBigkranXSpitAttack.h,A reflected class held by value: CCharClassBigkranXAIComponent's `oBigkranXSpitAttackDef`.
+CCharClassChozoCommanderTriComboAttack,0x100,0x8,reflected/CCharClassChozoCommanderTriComboAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderTriComboAttackDef`.
+CCharClassChozoCommanderKiStrikeAttack,0x148,0x8,reflected/CCharClassChozoCommanderKiStrikeAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderKiStrikeAttackDef`.
+CCharClassChozoCommanderSentenceSphereAttack,0x100,0x8,reflected/CCharClassChozoCommanderSentenceSphereAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderSentenceSphereAttackDef`.
+CCharClassChozoCommanderPowerPulseAttack,0x118,0x8,reflected/CCharClassChozoCommanderPowerPulseAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderPowerPulseAttackDef`.
+CCharClassChozoCommanderAuraScratchAttack,0x100,0x8,reflected/CCharClassChozoCommanderAuraScratchAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderAuraScratchAttackDef`.
+CCharClassChozoCommanderKiCounterAttack,0x110,0x8,reflected/CCharClassChozoCommanderKiCounterAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderKiCounterAttackDef`.
+CCharClassChozoCommanderLandingSlamAttack,0x108,0x8,reflected/CCharClassChozoCommanderLandingSlamAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderLandingSlamAttackDef`.
+CCharClassChozoCommanderAirChargeAttack,0xf0,0x8,reflected/CCharClassChozoCommanderAirChargeAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderAirChargeAttackDef`.
+CCharClassChozoCommanderZeroLaserAttack,0x118,0x8,reflected/CCharClassChozoCommanderZeroLaserAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderZeroLaserAttackDef`.
+CCharClassChozoCommanderBeamBurstAttack,0xf0,0x8,reflected/CCharClassChozoCommanderBeamBurstAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderBeamBurstAttackDef`.
+CCharClassChozoCommanderHypersparkAttack,0x108,0x8,reflected/CCharClassChozoCommanderHypersparkAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderHypersparkAttackDef`.
+CCharClassChozoCommanderEnergyShardsAttack,0x108,0x8,reflected/CCharClassChozoCommanderEnergyShardsAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderEnergyShardsAttackDef`.
+CCharClassChozoCommanderZeroLaserGroundedAttack,0x110,0x8,reflected/CCharClassChozoCommanderZeroLaserGroundedAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderZeroLaserGroundedAttackDef`.
+CCharClassChozoCommanderHyperDashAttack,0x108,0x8,reflected/CCharClassChozoCommanderHyperDashAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderHyperDashAttackDef`.
+CCharClassChozoCommanderUltimateGrabAttack,0xf0,0x8,reflected/CCharClassChozoCommanderUltimateGrabAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderUltimateGrabAttackDef`.
+CCharClassChozoCommanderKiGrabAttack,0xf0,0x8,reflected/CCharClassChozoCommanderKiGrabAttack.h,A reflected class held by value: CCharClassChozoCommanderAIComponent's `oChozoCommanderKiGrabAttackDef`.
+CCharClassChozoRobotSoldierCannonShotAttack,0x118,0x8,reflected/CCharClassChozoRobotSoldierCannonShotAttack.h,A reflected class held by value: CCharClassChozoRobotSoldierAIComponent's `oChozoRobotSoldierCannonShotAttackDef`.
+CCharClassChozoRobotSoldierDashSlashAttack,0xf0,0x8,reflected/CCharClassChozoRobotSoldierDashSlashAttack.h,A reflected class held by value: CCharClassChozoRobotSoldierAIComponent's `oChozoRobotSoldierDashSlashAttackDef`.
+CCharClassChozoRobotSoldierDisruptionFieldAttack,0xf0,0x8,reflected/CCharClassChozoRobotSoldierDisruptionFieldAttack.h,A reflected class held by value: CCharClassChozoRobotSoldierAIComponent's `oChozoRobotSoldierDisruptionFieldAttackDef`.
+CCharClassChozoRobotSoldierUppercutAttack,0x100,0x8,reflected/CCharClassChozoRobotSoldierUppercutAttack.h,A reflected class held by value: CCharClassChozoRobotSoldierAIComponent's `oChozoRobotSoldierUppercutAttackDef`.
+querysystem::CQuerySystemDef,0x58,0x8,reflected/querysystem/CQuerySystemDef.h,"A reflected class held by value: CCharClassChozoRobotSoldierAIComponent's `oShootingPositionQuerySystemDef`, CCharClassChozoRobotSoldierAIComponent's `oSelectedShootingPositionQuerySystemDef`, CCharClassChozoRobotSoldierAIComponent's `oNoPathFoundShootingPositionQuerySystemDef`."
+CCharClassChozoWarriorGlaiveSpinAttack,0xf0,0x8,reflected/CCharClassChozoWarriorGlaiveSpinAttack.h,A reflected class held by value: CCharClassChozoWarriorAIComponent's `oChozoWarriorGlaiveSpinAttackDef`.
+CCharClassChozoWarriorGlaiveWalljumpAttack,0xf0,0x8,reflected/CCharClassChozoWarriorGlaiveWalljumpAttack.h,A reflected class held by value: CCharClassChozoWarriorAIComponent's `oChozoWarriorGlaiveWalljumpAttackDef`.
+CCharClassChozoWarriorDeflectorShieldAttack,0xf0,0x8,reflected/CCharClassChozoWarriorDeflectorShieldAttack.h,A reflected class held by value: CCharClassChozoWarriorAIComponent's `oChozoWarriorDeflectorShieldAttackDef`.
+CCharClassChozoWarriorXGlaiveSpinAttack,0xf0,0x8,reflected/CCharClassChozoWarriorXGlaiveSpinAttack.h,A reflected class held by value: CCharClassChozoWarriorXAIComponent's `oChozoWarriorXGlaiveSpinAttackDef`.
+CCharClassChozoWarriorXWallClimbAttack,0xf0,0x8,reflected/CCharClassChozoWarriorXWallClimbAttack.h,A reflected class held by value: CCharClassChozoWarriorXAIComponent's `oChozoWarriorXWallClimbAttackDef`.
+CCharClassChozoWarriorXLandAttack,0xf0,0x8,reflected/CCharClassChozoWarriorXLandAttack.h,A reflected class held by value: CCharClassChozoWarriorXAIComponent's `oChozoWarriorXLandAttackDef`.
+CCharClassChozoWarriorXChangeWallAttack,0xf0,0x8,reflected/CCharClassChozoWarriorXChangeWallAttack.h,A reflected class held by value: CCharClassChozoWarriorXAIComponent's `oChozoWarriorXChangeWallAttackDef`.
+CCharClassChozoWarriorXSpitAttack,0xf0,0x8,reflected/CCharClassChozoWarriorXSpitAttack.h,A reflected class held by value: CCharClassChozoWarriorXAIComponent's `oChozoWarriorXSpitAttackDef`.
+CCharClassChozoWarriorXUltimateGrabAttack,0xf0,0x8,reflected/CCharClassChozoWarriorXUltimateGrabAttack.h,A reflected class held by value: CCharClassChozoWarriorXAIComponent's `oChozoWarriorXUltimateGrabAttackDef`.
+CCharClassChozoZombieXPoisonClawsAttack,0xf0,0x8,reflected/CCharClassChozoZombieXPoisonClawsAttack.h,A reflected class held by value: CCharClassChozoZombieXAIComponent's `oChozoZombieXPoisonClawsAttackDef`.
+CCharClassCooldownXBossLavaCarpetAttack,0x130,0x8,reflected/CCharClassCooldownXBossLavaCarpetAttack.h,A reflected class held by value: CCharClassCooldownXBossAIComponent's `oCooldownXBossLavaCarpetAttackDef`.
+CCharClassCooldownXBossLavaDropsAttack,0x190,0x8,reflected/CCharClassCooldownXBossLavaDropsAttack.h,A reflected class held by value: CCharClassCooldownXBossAIComponent's `oCooldownXBossLavaDropsAttackDef`.
+CCharClassCooldownXBossReaperAttack,0x100,0x8,reflected/CCharClassCooldownXBossReaperAttack.h,A reflected class held by value: CCharClassCooldownXBossAIComponent's `oCooldownXBossReaperAttackDef`.
+CCharClassCooldownXBossStrongWhipAttack,0x108,0x8,reflected/CCharClassCooldownXBossStrongWhipAttack.h,A reflected class held by value: CCharClassCooldownXBossAIComponent's `oCooldownXBossStrongWhipAttackDef`.
+CCharClassCooldownXBossWindTunnelAttack,0x148,0x8,reflected/CCharClassCooldownXBossWindTunnelAttack.h,A reflected class held by value: CCharClassCooldownXBossAIComponent's `oCooldownXBossWindTunnelAttackDef`.
+CCharClassCooldownXBossLaserBiteAttack,0x108,0x8,reflected/CCharClassCooldownXBossLaserBiteAttack.h,A reflected class held by value: CCharClassCooldownXBossAIComponent's `oCooldownXBossLaserBiteAttackDef`.
+CCharClassDaivoSpitAttack,0xf0,0x8,reflected/CCharClassDaivoSpitAttack.h,A reflected class held by value: CCharClassDaivoAIComponent's `oDaivoSpitAttackDef`.
+CCharClassDredhedDiveAttack,0xf0,0x8,reflected/CCharClassDredhedDiveAttack.h,A reflected class held by value: CCharClassDredhedAIComponent's `oDredhedDiveAttackDef`.
+CCharClassDropterDiveAttack,0xf8,0x8,reflected/CCharClassDropterDiveAttack.h,A reflected class held by value: CCharClassDropterAIComponent's `oDropterDiveAttackDef`.
+CCharClassGobblerBiteAttack,0xf0,0x8,reflected/CCharClassGobblerBiteAttack.h,A reflected class held by value: CCharClassGobblerAIComponent's `oGobblerBiteAttackDef`.
+CCharClassGoliathAttack,0xf0,0x8,reflected/CCharClassGoliathAttack.h,A reflected class held by value: CCharClassGoliathAIComponent's `oGoliathAttackDef`.
+CCharClassGoliathXBurstProjectionBombsAttack,0xf8,0x8,reflected/CCharClassGoliathXBurstProjectionBombsAttack.h,A reflected class held by value: CCharClassGoliathXAIComponent's `oGoliathXBurstProjectionBombsAttackDef`.
+CCharClassGoliathXSlamAttack,0xf0,0x8,reflected/CCharClassGoliathXSlamAttack.h,A reflected class held by value: CCharClassGoliathXAIComponent's `oGoliathXSlamAttackDef`.
+CCharClassGooplotJumpAttack,0xf0,0x8,reflected/CCharClassGooplotJumpAttack.h,A reflected class held by value: CCharClassGooplotAIComponent's `oGooplotJumpAttackDef`.
+CCharClassGooplotUndoJumpAttack,0xf0,0x8,reflected/CCharClassGooplotUndoJumpAttack.h,A reflected class held by value: CCharClassGooplotAIComponent's `oGooplotUndoJumpAttackDef`.
+CCharClassGroundShockerAttack,0xf0,0x8,reflected/CCharClassGroundShockerAttack.h,A reflected class held by value: CCharClassGroundShockerAIComponent's `oGroundShockerAttackDef`.
+CCharClassHydrogigaBraidAttack,0xf8,0x8,reflected/CCharClassHydrogigaBraidAttack.h,A reflected class held by value: CCharClassHydrogigaAIComponent's `oHydrogigaBraidAttackDef`.
+CCharClassHydrogigaMaelstormAttack,0xf0,0x8,reflected/CCharClassHydrogigaMaelstormAttack.h,A reflected class held by value: CCharClassHydrogigaAIComponent's `oHydrogigaMaelstormAttackDef`.
+CCharClassHydrogigaPolypsAttack,0x178,0x8,reflected/CCharClassHydrogigaPolypsAttack.h,A reflected class held by value: CCharClassHydrogigaAIComponent's `oHydrogigaPolypsAttackDef`.
+CCharClassHydrogigaTentacleBashAttack,0xf0,0x8,reflected/CCharClassHydrogigaTentacleBashAttack.h,A reflected class held by value: CCharClassHydrogigaAIComponent's `oHydrogigaTentacleBashAttackDef`.
+CCharClassHydrogigaTongueSwirlAttack,0xf0,0x8,reflected/CCharClassHydrogigaTongueSwirlAttack.h,A reflected class held by value: CCharClassHydrogigaAIComponent's `oHydrogigaTongueSwirlAttackDef`.
+CCharClassInfesterShootAttack,0xf0,0x8,reflected/CCharClassInfesterShootAttack.h,A reflected class held by value: CCharClassInfesterAIComponent's `oInfesterShootAttackDef`.
+CCharClassInfesterReloadAttack,0xf0,0x8,reflected/CCharClassInfesterReloadAttack.h,A reflected class held by value: CCharClassInfesterAIComponent's `oInfesterReloadAttackDef`.
+CCharClassKraidSpinningNailsAttack,0x140,0x8,reflected/CCharClassKraidSpinningNailsAttack.h,A reflected class held by value: CCharClassKraidAIComponent's `oKraidSpinningNailsAttackDef`.
+CCharClassKraidBackSlapAttack,0xf0,0x8,reflected/CCharClassKraidBackSlapAttack.h,A reflected class held by value: CCharClassKraidAIComponent's `oKraidBackSlapAttackDef`.
+CCharClassKraidFierceSwipeAttack,0xf0,0x8,reflected/CCharClassKraidFierceSwipeAttack.h,A reflected class held by value: CCharClassKraidAIComponent's `oKraidFierceSwipeAttackDef`.
+CCharClassKraidAcidBlobsAttack,0x138,0x8,reflected/CCharClassKraidAcidBlobsAttack.h,A reflected class held by value: CCharClassKraidAIComponent's `oKraidAcidBlobsAttackDef`.
+CCharClassKraidFlyingSpikesAttack,0x108,0x8,reflected/CCharClassKraidFlyingSpikesAttack.h,A reflected class held by value: CCharClassKraidAIComponent's `oKraidFlyingSpikesAttackDef`.
+CCharClassKraidTripleFlyingSpikesAttack,0x108,0x8,reflected/CCharClassKraidTripleFlyingSpikesAttack.h,A reflected class held by value: CCharClassKraidAIComponent's `oKraidTripleFlyingSpikesAttackDef`.
+CCharClassKraidBouncingCreaturesAttack,0x120,0x8,reflected/CCharClassKraidBouncingCreaturesAttack.h,A reflected class held by value: CCharClassKraidAIComponent's `oKraidBouncingCreaturesAttackDef`.
+CCharClassKraidShockerSplashAttack,0xf0,0x8,reflected/CCharClassKraidShockerSplashAttack.h,A reflected class held by value: CCharClassKraidAIComponent's `oKraidShockerSplashAttackDef`.
+CCharClassNailongThornsAttack,0x128,0x8,reflected/CCharClassNailongThornsAttack.h,A reflected class held by value: CCharClassNailongAIComponent's `oNailongThornsAttackDef`.
+CCharClassNailuggerAcidBallsAttack,0x100,0x8,reflected/CCharClassNailuggerAcidBallsAttack.h,A reflected class held by value: CCharClassNailongAIComponent's `oNailuggerAcidBallsAttackDef`.
+CCharClassObsydomithonAttack,0xf8,0x8,reflected/CCharClassObsydomithonAttack.h,A reflected class held by value: CCharClassObsydomithonAIComponent's `oObsydomithonAttackDef`.
+CCharClassPoisonFlyDiveAttack,0xf8,0x8,reflected/CCharClassPoisonFlyDiveAttack.h,A reflected class held by value: CCharClassPoisonFlyAIComponent's `oPoisonFlyDiveAttackDef`.
+CCharClassQuetzoaChargeAttack,0xf0,0x8,reflected/CCharClassQuetzoaChargeAttack.h,A reflected class held by value: CCharClassQuetzoaAIComponent's `oQuetzoaChargeAttackDef`.
+CCharClassQuetzoaEnergyWaveAttack,0xf0,0x8,reflected/CCharClassQuetzoaEnergyWaveAttack.h,A reflected class held by value: CCharClassQuetzoaAIComponent's `oQuetzoaEnergyWaveAttackDef`.
+CCharClassQuetzoaXMultiTargetAttack,0xf8,0x8,reflected/CCharClassQuetzoaXMultiTargetAttack.h,A reflected class held by value: CCharClassQuetzoaXAIComponent's `oQuetzoaXMultiTargetAttackDef`.
+CCharClassRodomithonXSuckAttack,0xf0,0x8,reflected/CCharClassRodomithonXSuckAttack.h,A reflected class held by value: CCharClassRodomithonXAIComponent's `oRodomithonXSuckAttackDef`.
+CCharClassRodotukSuckAttack,0xf0,0x8,reflected/CCharClassRodotukSuckAttack.h,A reflected class held by value: CCharClassRodotukAIComponent's `oRodotukSuckAttackDef`.
+CCharClassSabotoruTurnInDoorAttack,0xf0,0x8,reflected/CCharClassSabotoruTurnInDoorAttack.h,A reflected class held by value: CCharClassSabotoruAIComponent's `oSabotoruTurnInDoorAttackDef`.
+CCharClassScorpiusWhiplashAttack,0xf8,0x8,reflected/CCharClassScorpiusWhiplashAttack.h,A reflected class held by value: CCharClassScorpiusAIComponent's `oWhiplashAttackDef`.
+CCharClassScorpiusSpikeBallPrickAttack,0x100,0x8,reflected/CCharClassScorpiusSpikeBallPrickAttack.h,A reflected class held by value: CCharClassScorpiusAIComponent's `oSpikeBallPrickAttackDef`.
+CCharClassScorpiusPoisonousSpitAttack,0xf8,0x8,reflected/CCharClassScorpiusPoisonousSpitAttack.h,A reflected class held by value: CCharClassScorpiusAIComponent's `oPoisonousSpitAttackDef`.
+CCharClassScorpiusDefensiveSpikeBallPrickAttack,0xf8,0x8,reflected/CCharClassScorpiusDefensiveSpikeBallPrickAttack.h,A reflected class held by value: CCharClassScorpiusAIComponent's `oDefensiveSpikeBallPrickAttackDef`.
+CCharClassScorpiusTailSmashAttack,0xf8,0x8,reflected/CCharClassScorpiusTailSmashAttack.h,A reflected class held by value: CCharClassScorpiusAIComponent's `oTailSmashAttackDef`.
+CCharClassScorpiusPoisonousGasAttack,0x108,0x8,reflected/CCharClassScorpiusPoisonousGasAttack.h,A reflected class held by value: CCharClassScorpiusAIComponent's `oPoisonousGasAttackDef`.
+CCharClassScorpiusMovingPoisonousGasAttack,0x108,0x8,reflected/CCharClassScorpiusMovingPoisonousGasAttack.h,A reflected class held by value: CCharClassScorpiusAIComponent's `oMovingPoisonousGasAttackDef`.
+CCharClassScorpiusDraggedBallPrickAttack,0xf8,0x8,reflected/CCharClassScorpiusDraggedBallPrickAttack.h,A reflected class held by value: CCharClassScorpiusAIComponent's `oDraggedBallPrickAttackDef`.
+CCharClassScourgeTongueSlashAttack,0xf8,0x8,reflected/CCharClassScourgeTongueSlashAttack.h,A reflected class held by value: CCharClassScourgeAIComponent's `oScourgeTongueSlashAttackDef`.
+CCharClassShakernautDoubleGroundShockAttack,0x100,0x8,reflected/CCharClassShakernautDoubleGroundShockAttack.h,A reflected class held by value: CCharClassShakernautAIComponent's `oShakernautDoubleGroundShockAttackDef`.
+CCharClassShakernautPiercingLaserAttack,0x100,0x8,reflected/CCharClassShakernautPiercingLaserAttack.h,A reflected class held by value: CCharClassShakernautAIComponent's `oShakernautPiercingLaserAttackDef`.
+CCharClassShelmitPlasmaRayAttack,0x108,0x8,reflected/CCharClassShelmitPlasmaRayAttack.h,A reflected class held by value: CCharClassShelmitAIComponent's `oShelmitPlasmaRayAttackDef`.
+CCharClassSluggerSpitAttack,0x130,0x8,reflected/CCharClassSluggerSpitAttack.h,A reflected class held by value: CCharClassSluggerAIComponent's `oSluggerSpitAttackDef`.
+CCharClassTakumakuDashAttack,0xf0,0x8,reflected/CCharClassTakumakuDashAttack.h,A reflected class held by value: CCharClassTakumakuAIComponent's `oTakumakuDashAttackDef`.
+CCharClassYamplotXBiteAttack,0xf0,0x8,reflected/CCharClassYamplotXBiteAttack.h,A reflected class held by value: CCharClassYamplotXAIComponent's `oYamplotXBiteAttackDef`.
+CCharClassYamplotXStepAttack,0xf0,0x8,reflected/CCharClassYamplotXStepAttack.h,A reflected class held by value: CCharClassYamplotXAIComponent's `oYamplotXStepAttackDef`.
+SLogicPath,0x58,0x8,reflected/SLogicPath.h,A reflected class held by value: CLogicPathComponent's `logicPath`.
+base::global::CRntVector<CCutSceneDef::CTakeDef>,0x28,0x8,base/global/CRntVector.h,"CCutSceneDef's `aTakes`; the element is nested in the class, which declares it."
+base::global::CRntVector<CCutSceneDef::CActorDef>,0x28,0x8,base/global/CRntVector.h,"CCutSceneDef's `aActors`; the element is nested in the class, which declares it."
+base::global::CRntVector<base::global::CFilePathStrId>,0x28,0x8,base/global/FilePathVector.h,An array of file paths (CCutSceneDef's `aSounds`).
+base::global::CRntVector<CFXPool::CDefinition>,0x28,0x8,game/FXPoolDefinitionVector.h,CFXPoolPack's `lPoolDefinitions`.
+CFXPoolPack,0x28,0x8,reflected/CFXPoolPack.h,A reflected class held by value: CCutSceneDef's `oPoolDefinitions`.
+CCharClassXParasiteDropComponent*,0x8,0x8,class CCharClassXParasiteDropComponent;,"CXParasiteDropComponent's definition, kept as its own class (its `x_parasite_drop_def`); the component's header needs only the name."
+GUI::CDisplayObjectDef**,0x8,0x8,namespace GUI { class CDisplayObjectDef; },A place in an array of pointers to display object definitions (GUI::CDisplayObjectDef's `children_search_cursor`).
+std::unique_ptr<game::logic::collision::CShape>,0x8,0x8,game/CollisionShapePointer.h,An owned collision shape (CLogicShapeComponent's `pLogicShape`).

@@ -170,14 +170,6 @@ void fn_71006f2f88(char* p0) {
     return;
 }
 
-namespace callee { char* fn_71006ef064(); }
-namespace h { extern HIDDEN char g_unk_717270c4b0[]; }
-char* fn_71006f30c4() {
-    char* r0_0 = callee::fn_71006ef064();
-    char* r1_0 = (char*)h::g_unk_717270c4b0;
-    return r1_0;
-}
-
 u32 fn_71006f3258(char* p0) {
     u32 r0_8 = 0x4761;
     u32 r1_8 = 0x14761;

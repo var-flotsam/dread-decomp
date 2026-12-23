@@ -7,8 +7,8 @@
 // virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
 // constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
-#include "reflected/CCharClassProtoEmmyChaseMusicTriggerComponent.h"
 #include "reflected/CProtoEmmyChaseMusicTriggerComponent.h"
+#include "reflected/CCharClassProtoEmmyChaseMusicTriggerComponent.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
 

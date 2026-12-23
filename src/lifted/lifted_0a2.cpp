@@ -1080,14 +1080,6 @@ char* fn_7100a28aa0(char* p0) {
     return callee::fn_7100083c00(r13_0);
 }
 
-namespace callee { char* fn_7100a28800(); }
-namespace h { extern HIDDEN char g_unk_7172746980[]; }
-char* fn_7100a28af0() {
-    char* r0_0 = callee::fn_7100a28800();
-    char* r1_0 = (char*)h::g_unk_7172746980;
-    return r1_0;
-}
-
 extern char g_unk_7101a8d888[];
 namespace callee { char* fn_7100023854(char*); }
 namespace callee { char* fn_7100914248(char*); }

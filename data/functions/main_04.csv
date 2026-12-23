@@ -3981,7 +3981,7 @@ address,size,name,name_source,subsystem,status
 0x71004ab998,388,CCooldownXBossLavaDropsDef::refl_InitClass,reflection,game,O
 0x71004abb1c,172,fn_71004abb1c,unknown,unknown,O
 0x71004abbc8,172,fn_71004abbc8,unknown,unknown,O
-0x71004abc74,220,fn_71004abc74,unknown,game/characters?,O
+0x71004abc74,220,base::reflection::refl_GetType<CCooldownXBossLavaDropsDef*>,reflection,engine/reflection,O
 0x71004abd50,220,base::reflection::refl_GetType<std::unique_ptr<CCooldownXBossLavaDropsDef>>,reflection,engine/reflection,O
 0x71004abe2c,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CCooldownXBossLavaDropsDef, std::__1::default_delete<CCooldownXBossLavaDropsDef>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71004abf08,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CCooldownXBossLavaDropsDef, std::__1::default_delete<CCooldownXBossLavaDropsDef>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -4018,19 +4018,19 @@ address,size,name,name_source,subsystem,status
 0x71004ae9d8,12,fn_71004ae9d8,unknown,unknown,O
 0x71004ae9e4,12,fn_71004ae9e4,unknown,unknown,O
 0x71004ae9f0,12,fn_71004ae9f0,unknown,unknown,O
-0x71004ae9fc,368,fn_71004ae9fc,unknown,game?,O
+0x71004ae9fc,368,base::reflection::refl_InitType<CCooldownXBossLavaDropsDef*>,reflection,engine/reflection,O
 0x71004aeb6c,104,fn_71004aeb6c,unknown,unknown,O
 0x71004aebd4,12,fn_71004aebd4,unknown,unknown,O
 0x71004aebe0,16,fn_71004aebe0,unknown,unknown,O
-0x71004aebf0,20,fn_71004aebf0,unknown,unknown,O
-0x71004aec04,8,fn_71004aec04,unknown,unknown,O
-0x71004aec0c,20,fn_71004aec0c,unknown,unknown,O
-0x71004aec20,8,fn_71004aec20,unknown,unknown,O
-0x71004aec28,12,fn_71004aec28,unknown,unknown,O
-0x71004aec34,12,fn_71004aec34,unknown,unknown,O
-0x71004aec40,4,fn_71004aec40,unknown,unknown,O
-0x71004aec44,20,fn_71004aec44,unknown,unknown,O
-0x71004aec58,20,fn_71004aec58,unknown,unknown,O
+0x71004aebf0,20,base::reflection::ValueOps<CCooldownXBossLavaDropsDef*>::Equals,reflection,engine/reflection,O
+0x71004aec04,8,base::reflection::ValueOps<CCooldownXBossLavaDropsDef*>::Hash,reflection,engine/reflection,O
+0x71004aec0c,20,base::reflection::ValueOps<CCooldownXBossLavaDropsDef*>::TypeOf,reflection,engine/reflection,O
+0x71004aec20,8,base::reflection::ValueOps<CCooldownXBossLavaDropsDef*>::Construct,reflection,engine/reflection,O
+0x71004aec28,12,base::reflection::ValueOps<CCooldownXBossLavaDropsDef*>::CopyConstruct,reflection,engine/reflection,O
+0x71004aec34,12,base::reflection::ValueOps<CCooldownXBossLavaDropsDef*>::MoveConstruct,reflection,engine/reflection,O
+0x71004aec40,4,base::reflection::ValueOps<CCooldownXBossLavaDropsDef*>::Destroy,reflection,engine/reflection,O
+0x71004aec44,20,base::reflection::ValueOps<CCooldownXBossLavaDropsDef*>::CopyAssign,reflection,engine/reflection,O
+0x71004aec58,20,base::reflection::ValueOps<CCooldownXBossLavaDropsDef*>::MoveAssign,reflection,engine/reflection,O
 0x71004aec6c,352,base::reflection::refl_InitType<std::unique_ptr<CCooldownXBossLavaDropsDef>>,reflection,engine/reflection,O
 0x71004aedcc,104,fn_71004aedcc,unknown,unknown,O
 0x71004aee34,36,fn_71004aee34,unknown,unknown,O
@@ -4363,7 +4363,7 @@ address,size,name,name_source,subsystem,status
 0x71004b5ae4,388,CCooldownXBossFireWallDef::refl_InitClass,reflection,game,O
 0x71004b5c68,172,fn_71004b5c68,unknown,unknown,O
 0x71004b5d14,172,fn_71004b5d14,unknown,unknown,O
-0x71004b5dc0,220,fn_71004b5dc0,unknown,unknown,O
+0x71004b5dc0,220,base::reflection::refl_GetType<CCooldownXBossFireWallDef*>,reflection,engine/reflection,O
 0x71004b5e9c,220,base::reflection::refl_GetType<std::unique_ptr<CCooldownXBossFireWallDef>>,reflection,engine/reflection,O
 0x71004b5f78,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CCooldownXBossFireWallDef, std::__1::default_delete<CCooldownXBossFireWallDef>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71004b6054,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CCooldownXBossFireWallDef, std::__1::default_delete<CCooldownXBossFireWallDef>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -4410,19 +4410,19 @@ address,size,name,name_source,subsystem,status
 0x71004ba398,28,CCooldownXBossFireBallDef::refl_GetDynamicClass,reflection,game,O
 0x71004ba3b4,28,CCooldownXBossFireWallDef::refl_GetDynamicClass,reflection,game,O
 0x71004ba3d0,28,CCharClassCooldownXBossWindTunnelAttack::refl_GetDynamicClass,reflection,game/characters,O
-0x71004ba3ec,368,fn_71004ba3ec,unknown,game?,O
+0x71004ba3ec,368,base::reflection::refl_InitType<CCooldownXBossFireWallDef*>,reflection,engine/reflection,O
 0x71004ba55c,104,fn_71004ba55c,unknown,unknown,O
 0x71004ba5c4,12,fn_71004ba5c4,unknown,unknown,O
 0x71004ba5d0,16,fn_71004ba5d0,unknown,unknown,O
-0x71004ba5e0,20,fn_71004ba5e0,unknown,unknown,O
-0x71004ba5f4,8,fn_71004ba5f4,unknown,unknown,O
-0x71004ba5fc,20,fn_71004ba5fc,unknown,unknown,O
-0x71004ba610,8,fn_71004ba610,unknown,unknown,O
-0x71004ba618,12,fn_71004ba618,unknown,unknown,O
-0x71004ba624,12,fn_71004ba624,unknown,unknown,O
-0x71004ba630,4,fn_71004ba630,unknown,unknown,O
-0x71004ba634,20,fn_71004ba634,unknown,unknown,O
-0x71004ba648,20,fn_71004ba648,unknown,unknown,O
+0x71004ba5e0,20,base::reflection::ValueOps<CCooldownXBossFireWallDef*>::Equals,reflection,engine/reflection,O
+0x71004ba5f4,8,base::reflection::ValueOps<CCooldownXBossFireWallDef*>::Hash,reflection,engine/reflection,O
+0x71004ba5fc,20,base::reflection::ValueOps<CCooldownXBossFireWallDef*>::TypeOf,reflection,engine/reflection,O
+0x71004ba610,8,base::reflection::ValueOps<CCooldownXBossFireWallDef*>::Construct,reflection,engine/reflection,O
+0x71004ba618,12,base::reflection::ValueOps<CCooldownXBossFireWallDef*>::CopyConstruct,reflection,engine/reflection,O
+0x71004ba624,12,base::reflection::ValueOps<CCooldownXBossFireWallDef*>::MoveConstruct,reflection,engine/reflection,O
+0x71004ba630,4,base::reflection::ValueOps<CCooldownXBossFireWallDef*>::Destroy,reflection,engine/reflection,O
+0x71004ba634,20,base::reflection::ValueOps<CCooldownXBossFireWallDef*>::CopyAssign,reflection,engine/reflection,O
+0x71004ba648,20,base::reflection::ValueOps<CCooldownXBossFireWallDef*>::MoveAssign,reflection,engine/reflection,O
 0x71004ba65c,352,base::reflection::refl_InitType<std::unique_ptr<CCooldownXBossFireWallDef>>,reflection,engine/reflection,O
 0x71004ba7bc,104,fn_71004ba7bc,unknown,unknown,O
 0x71004ba824,36,fn_71004ba824,unknown,unknown,O
