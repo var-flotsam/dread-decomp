@@ -22,13 +22,18 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
 
-// A list of nodes (link at +8) freed through the allocator.
+struct UnkAttackNode_l6212a8 {
+    u8 pad_0x0[0x8];
+    void* next;  // 0x8
+};
+
+// A list of nodes freed through the allocator.
 struct UnkAttackNodeList_l6212a8 : base::UnkVtableList<void> {
     ~UnkAttackNodeList_l6212a8() {
         vtable = g_unk_7101a21540 + 0x10;
         void* n = head;
         while (n) {
-            void* next = *reinterpret_cast<void**>(static_cast<char*>(n) + 8);
+            void* next = static_cast<UnkAttackNode_l6212a8*>(n)->next;
             allocator->Free(n);
             n = next;
         }
