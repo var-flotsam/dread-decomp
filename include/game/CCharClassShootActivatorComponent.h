@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkSteamJetPart_b49;
+struct UnkSteamJetParts_b49;
 struct UnkTunable;
 struct UnkProperty;
 struct UnkEntry;
@@ -17,3 +19,4 @@ extern UnkTunable g_unk_717272c450;
 extern char g_unk_717272c9c0[];  // two listener sets
 void fn_7100893a1c(char* self);
 extern void* g_unk_7101a7c540[];
+UnkSteamJetPart_b49** fn_71008921a0(UnkSteamJetParts_b49* self, u32 index);

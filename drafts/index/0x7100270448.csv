@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100270448,888,drafts/game/navmesh/CFixedDynamicSmartLinkRule/fn_7100270448.cpp,operations,4.5,209,lean-fam0a,block layout: early-return epilogue placed after first test; from.y check shared between the direct and mirror
+0x7100270448,888,drafts/game/navmesh/CFixedDynamicSmartLinkRule/CFixedDynamicSmartLinkRule_Apply_l270448.cpp,operations,7.7,202,anyu1222o,operations; 222 vs 219 insns; opcodes 73% in order: from/to tests' load and compare form (start copy) differ.

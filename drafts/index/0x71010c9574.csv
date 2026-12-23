@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010c9574,888,drafts/game/CEnemyMovement/fn_71010c9574.cpp,control flow,5.0,210,lean-sib3,stack slot order (target local); probe-result select kept in float/pointer form instead of csel on saved ints;
+0x71010c9574,888,drafts/game/CEnemyMovement/CEnemyMovement_LimitMove_l0c9574.cpp,operations,88.3,26,anyu1222o,two spots; 222 vs 222 insns: query constructor store order (-1 in w8 not w11; id stored after the zeros); the

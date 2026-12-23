@@ -6,6 +6,7 @@
 #include "game/UnkGuiHandle.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkReportRef.h"
+#include "game/UnkTU1691.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -14,11 +15,9 @@ using base::global::CStrId;
 
 struct UnkPopUpGeneric_lb61748;
 
-extern u32 g_unk_7172763fc4;
 extern CStrId g_unk_7172765550;
 extern CStrId g_unk_7172765548;
 
-char* fn_7100b4b4a8(char* p0);
 UnkReportRef* fn_7100b4c2e8(UnkReportRef* self, const UnkReportRef* other);
 void fn_7100b4ccc0(char* p0);
 bool fn_7100b61748(UnkPopUpGeneric_lb61748* self, UnkWeakTarget* focus, const base::global::CStrId* text0,

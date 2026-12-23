@@ -9,6 +9,10 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 
+struct UnkObjMgrB_b189;
+struct UnkRecB_b189;
+struct UnkSubAreaEntry_lee2aa0;
+struct UnkSubAreaMgr_lee2aa0;
 struct UnkNamedIds;
 struct UnkPoppedRequest;
 struct UnkNamedObjectPtr_b190;
@@ -59,3 +63,5 @@ bool fn_7100eef684(char* p0);
 void fn_7100ee5dcc(CSubAreaManager* self);
 void fn_7100eeb87c(CSubAreaManager* self, const base::global::CStrId* key, base::global::CRntVector<base::global::CStrId>* out);
 extern base::global::StrIdBase g_unk_71729da9f0[9];
+UnkRecB_b189* fn_7100ee2d84(UnkObjMgrB_b189* manager, const base::global::CStrId* id);
+UnkSubAreaEntry_lee2aa0* fn_7100ee2aa0(UnkSubAreaMgr_lee2aa0* self, const base::global::CStrId* id);

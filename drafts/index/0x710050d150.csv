@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710050d150,960,drafts/game/CEmmyGrabSamusAttack/fn_710050d150.cpp,operations,43.3,130,lean-r2k,original addresses the static sound desc relative to the unit-internal path ids 0x71726de580/588 (merged globa
+0x710050d150,960,drafts/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_PlayHitFeedback_l50d150.cpp,match,100.0,0,anyu1222o,bytes match; 6 unchecked references of class other and 4 own-static; not raisable

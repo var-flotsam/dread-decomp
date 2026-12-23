@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e94a6c,932,drafts/game/UnkTU2566/fn_7100e94a6c.cpp,control flow,32.9,152,lean-ob3,two extra branches (likely the area-points find) and max compare forms in the map/marker blocks
+0x7100e94a6c,932,drafts/game/UnkTU2566/UnkTU2566_UpdateBounds_le94a6c.cpp,operations,58.5,96,anyu1222o,area-points find: orig sets index 0 before the count test and computes it; then madds; in the second lookup; o

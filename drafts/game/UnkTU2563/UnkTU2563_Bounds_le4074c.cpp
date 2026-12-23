@@ -10,16 +10,16 @@
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1176.h"
+#include "game/UnkTU2563.h"
 #include "game/UnkTU365.h"
+#include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkRecord60_7100e5493c;
-UnkRecord60_7100e5493c* fn_7100e44f58(void* self, const u64* key);
 struct UnkBoundsRec_b0223;
-void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag);
 
 struct UnkMinimapPlace_le4074c {
     u8 pad_0x0[0x30];

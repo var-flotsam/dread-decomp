@@ -5,6 +5,7 @@
 #include "base/UnkCollectionIter.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkTU341.h"
 #include "types.h"
 
 // Destroyed through its vtable's first slot.
@@ -43,7 +44,6 @@ struct UnkActorArrayMap_b49a1 {
 };
 
 struct UnkActorArrayMapIter_b49a1;
-void fn_710023c550(UnkActorArrayMapIter_b49a1* it);  // re-points `current` at the node
 
 struct UnkActorArrayMapIter_b49a1 {
     UnkActorArrayMapNode_b49a1* node;

@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBigkranXAIComponent.h"
+#include "game/CCharClassBigkranXAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU341.h"
@@ -18,8 +19,6 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-
-char* fn_71003f6358(char* p0);
 
 extern const u64 g_unk_71016493a8;  // the id of the owner's node the ball starts from
 

@@ -17,6 +17,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1102.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU54.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -27,8 +28,6 @@ using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
 // The AI component's marked node (its id) and the offset from it.
-u64 fn_710110f224(char* p0);
-u64 fn_710110f230(char* p0);
 
 struct UnkGoToPoint_l6e2b9c {
     u8 pad_0x0[0x18];

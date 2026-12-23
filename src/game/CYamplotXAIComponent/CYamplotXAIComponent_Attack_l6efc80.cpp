@@ -89,7 +89,6 @@ static_assert(__builtin_offsetof(UnkYamplotXAI_l6efc80, attack_kind) == 0x148c8,
 struct UnkBiteAttack_ybt;
 bool fn_71006eca84(UnkBiteAttack_ybt* self, void* arg1, u32 arg2);
 bool fn_71006ed69c(UnkAttackBase* self, void* a, u32 b);
-bool fn_710110592c(char* p0, char* p1);
 
 // Starts the chosen attack on the target when its check holds on a query for the actor. Non-zero: it did.
 static inline u32 StartAttack_l6efc80(UnkYamplotXAI_l6efc80* self, UnkActor* target) {

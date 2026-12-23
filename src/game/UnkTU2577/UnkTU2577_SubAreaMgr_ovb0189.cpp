@@ -731,8 +731,6 @@ struct UnkObjMgrB_b189 {
     UnkObjListB_b189* field_0x930;
 };
 
-UnkRecB_b189* fn_7100ee2d84(UnkObjMgrB_b189* self, const CStrId* id);
-
 bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
                    u32 mask, UnkObjB_b189* skip) {
     bool any = false;

@@ -201,8 +201,6 @@ base::reflection::UnkReflValue fn_7100815534(void*, char* obj, base::reflection:
     return base::reflection::refl_EmptyValue();
 }
 
-UnkFxHandle_ovb0103* fn_71011a9c2c(UnkModelManager* self, u32 id, const CFilePathStrId* path, u32 kind, u32 flags);
-
 void fn_7100811f28(UnkStandaloneFx* fx) {
     auto* self = reinterpret_cast<UnkFxInstance_ovb0103*>(fx);
     if (self->path.data == &g_file_path_pool->empty || self->handle)

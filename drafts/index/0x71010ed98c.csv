@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010ed98c,984,drafts/game/CCameraCtrl/fn_71010ed98c.cpp,calls,0.8,207,lean-oc2,original reloads pointers after f32 copies (desc+0x10; params+0x130; scene) as if the scalar fields were may_a
+0x71010ed98c,984,drafts/game/CCameraCtrl/CCameraCtrl_Activate_l0ed98c.cpp,control flow,15.9,202,anyu1222o,opcodes 94.9% in order; restore body now inline (as a member it was not inlined). Left: fade test folded (orig

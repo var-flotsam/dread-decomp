@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005cf72c,872,drafts/game/CInfesterBallAIComponent/CInfesterBallAIComponent_Land_l5cf72c.cpp,registers or order,68.3,69,anyu1222o,order only: constant 1 in w20 vs w23 and the placement of its mov among the zeroing stores of the stop params;

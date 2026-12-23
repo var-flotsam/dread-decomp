@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710020017c,324,drafts/base/reflection/reflection_ApplyRect_l20017c.cpp,control flow,50.6,39,lean-x,rect pick: original ends IsSet's y check in a csel against the fallback (we branch; one extra); view at +0xa0

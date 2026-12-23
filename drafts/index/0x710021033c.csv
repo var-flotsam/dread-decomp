@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710021033c,1048,drafts/game/UnkTU299/UnkTU299_Construct_l21033c.cpp,calls,0.0,3,ready-20261215h,Construct member not inlined into fn_710021033c (stub tail-calls it); so no body compared; make the whole body
+0x710021033c,1048,drafts/game/UnkTU299/UnkTU299_Construct_l21033c.cpp,operations,68.3,81,anyu1222o,sixth array only: original addresses it through x22=self+0xf0 (mov; two str xzr; pre-index); ours through x19

@@ -2,6 +2,7 @@
 // Gives the holder a weak reference when it has none or the one it has lost its target: the holder's
 // handle is made to refer to the weak handle of the object fn_7100303054 finds in the owner (a
 // refl_FindTyped instantiation, src/reflection_statics/), or to nothing when there is no such object.
+#include "game/CAINavigationComponent.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkTU357.h"
 #include "game_s2/WeakHandle.h"
@@ -13,7 +14,6 @@ struct UnkHolder_71008397f4 {
 UnkWeakTarget* fn_7100726598(void* owner);
 UnkWeakTarget* fn_710072bca8(void* owner);
 UnkWeakTarget* fn_71007bb354(void* owner);
-UnkWeakTarget* fn_71006f4a30(void* owner);
 void fn_71008397f4(void* owner, UnkHolder_71008397f4* holder) {
     if (!holder->field_0x0 || !holder->field_0x0->target) {
         UnkWeakTarget* target = fn_7100302014(owner);

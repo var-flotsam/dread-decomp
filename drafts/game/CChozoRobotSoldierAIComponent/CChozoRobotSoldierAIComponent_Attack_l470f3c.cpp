@@ -66,7 +66,6 @@ bool fn_710046971c(CAttack* self, void* arg, u32 mode);
 u8 CChozoRobotSoldierUppercutAttack_CanStart(UnkDashSlashAttack_b49* self, void* a, u32 b);
 bool CChozoRobotSoldierDashSlashAttack_CanStart(UnkDashSlashAttack_b49* self, void* a, u32 b);
 bool fn_7100464a50(CAttack* self, void* query, u32 mode);
-bool fn_710110592c(char* p0, char* p1);
 
 // The attacks started last: the attack at +0x8, the one before it in the node at +0x18.
 struct UnkAttackHistory_l470f3c {

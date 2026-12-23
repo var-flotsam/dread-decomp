@@ -29,8 +29,6 @@
 
 using base::global::CStrId;
 
-u64 fn_710110f224(char* p0);
-u64 fn_710110f230(char* p0);
 void fn_71006e8a18(UnkXParasiteAI* self);
 void fn_71006e8bd4(UnkXParasiteAI* self);
 void fn_71006e9798(UnkXParasiteAI* self, void* target);

@@ -227,7 +227,7 @@ static_assert(sizeof(UnkScenarioLayer_ovb0032) == 0xc8, "UnkScenarioLayer_ovb003
 // The value stored under `*key` in layer `index`, or null.
 void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_ovb0032* const* key) {
     UnkScenarioLayer_ovb0032* layer = &layers[index];
-    fn_710025bda0(layer->field_0x20);
+    fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(layer->field_0x20));
     UnkScenarioNode_ovb0032* node = nullptr;
     if (layer->bucket_count) {
         UnkScenarioKey_ovb0032* k = *key;

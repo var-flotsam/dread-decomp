@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
+#include "game/UnkTU250.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU53.h"
 #include "types.h"
@@ -16,14 +17,12 @@ struct UnkGlyphWords257 {
     u32 b;
 };
 
-u32 fn_71001bd620(UnkFrameSource* self, u32 c);
 f32 fn_71001bd628(UnkFrameSource* self);
 f32 fn_71001bd59c(UnkFrameSource* self);
 f32 fn_71001bd634(UnkFrameSource* self);
 f32 fn_71001bd644(UnkFrameSource* self);
 void fn_71001bd4e8(UnkFrameSource* self, u32 frame, CVector2D* out);
 void fn_71001bd5a8(UnkFrameSource* self, u32 frame, CVector2D* out);
-void fn_71001bd548(UnkFrameSource* self, u32 frame, f32* out);
 void fn_71001bd454(UnkFrameSource* self, u32 frame, UnkGlyphWords257* words, CVector2D* pos);
 
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7101648a94[];

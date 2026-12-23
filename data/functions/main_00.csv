@@ -468,7 +468,7 @@ address,size,name,name_source,subsystem,status
 0x7100010244,48,fn_7100010244,unknown,unknown,O
 0x7100010274,1024,fn_7100010274,unknown,engine/reflection?,U
 0x7100010680,624,fn_7100010680,unknown,engine/reflection?,U
-0x71000108f0,880,fn_71000108f0,unknown,engine/reflection?,U
+0x71000108f0,880,fn_71000108f0,unknown,engine/reflection?,O
 0x7100010c60,284,fn_7100010c60,unknown,engine/reflection?,O
 0x7100010d7c,220,base::reflection::refl_GetType<void*>,reflection,engine/reflection,O
 0x7100010e58,480,base::reflection::refl_GetType<unsigned long>,reflection,engine/reflection,O
@@ -5608,7 +5608,7 @@ address,size,name,name_source,subsystem,status
 0x71000ee314,196,InitReflValueListWithRoot,inferred,engine/reflection?,O
 0x71000ee3d8,248,fn_71000ee3d8,unknown,engine/reflection?,m
 0x71000ee4d0,24,fn_71000ee4d0,unknown,engine/reflection?,O
-0x71000ee4e8,1032,fn_71000ee4e8,unknown,engine/reflection?,U
+0x71000ee4e8,1032,fn_71000ee4e8,unknown,engine/reflection?,O
 0x71000ee8f0,268,fn_71000ee8f0,unknown,engine/reflection?,O
 0x71000ee9fc,232,fn_71000ee9fc,unknown,engine/reflection?,O
 0x71000eeae4,588,fn_71000eeae4,unknown,engine/reflection?,O

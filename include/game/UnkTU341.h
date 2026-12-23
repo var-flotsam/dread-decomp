@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkActorArrayMapIter_b49a1;
 struct ComponentMessage;
 struct UnkActorParts_b52;
 class UnkActor_7100233910;
@@ -87,3 +88,4 @@ void fn_7100233a38(void* object, ComponentMessage* command);
 char* fn_7100231cf8(char* p0, char* p1);
 void fn_71002324f0(void* entity);
 void fn_71002325f8(void* entity);
+void fn_710023c550(UnkActorArrayMapIter_b49a1* it);

@@ -122,7 +122,7 @@ u64 fn_71011a3a5c(UnkGameManagerSub_0x608* self, u32 index, const CStrId& from, 
     UnkScenarioLayer_l1a3574* layers = reinterpret_cast<UnkScenarioLayer_l1a3574*>(self);
     UnkScenarioKey_l1a3574* const* fromKey = reinterpret_cast<UnkScenarioKey_l1a3574* const*>(&from);
     UnkScenarioKey_l1a3574* const* toKey = reinterpret_cast<UnkScenarioKey_l1a3574* const*>(&to);
-    fn_710025bda0(layers[index].field_0x20);
+    fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(layers[index].field_0x20));
     if (layers[index].modulus != 0) {
         UnkScenarioKey_l1a3574* key = *fromKey;
         u32 slot = (key->lo ^ key->hi) % layers[index].divisor;

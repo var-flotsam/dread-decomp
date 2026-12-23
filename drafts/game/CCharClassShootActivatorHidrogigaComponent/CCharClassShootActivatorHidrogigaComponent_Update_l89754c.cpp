@@ -7,6 +7,7 @@
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCharClassShootActivatorComponent.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkBufferStringPool.h"
@@ -28,7 +29,6 @@ char* fn_7100a6777c(char* p0);
 
 struct UnkSteamJetParts_b49;
 struct UnkSteamJetPart_b49;
-UnkSteamJetPart_b49** fn_71008921a0(UnkSteamJetParts_b49* self, u32 index);
 
 struct UnkCounted_l89754c : base::RefCounted {
     void* object;  // 0x10

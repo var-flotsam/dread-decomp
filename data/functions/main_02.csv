@@ -6,7 +6,7 @@ address,size,name,name_source,subsystem,status
 0x710020014c,12,fn_710020014c,unknown,engine/reflection?,O
 0x7100200158,8,fn_7100200158,unknown,engine/reflection?,O
 0x7100200160,28,fn_7100200160,unknown,engine/reflection?,O
-0x710020017c,324,fn_710020017c,unknown,engine/reflection?,U
+0x710020017c,324,fn_710020017c,unknown,engine/reflection?,O
 0x71002002c0,300,fn_71002002c0,unknown,engine/reflection?,O
 0x71002003ec,236,fn_71002003ec,unknown,engine/reflection?,O
 0x71002004d8,28,fn_71002004d8,unknown,engine/reflection?,O
@@ -1235,7 +1235,7 @@ address,size,name,name_source,subsystem,status
 0x7100233910,96,fn_7100233910,unknown,game?,O
 0x7100233970,100,fn_7100233970,unknown,unknown,O
 0x71002339d4,100,fn_71002339d4,unknown,unknown,O
-0x7100233a38,1044,fn_7100233a38,unknown,unknown,U
+0x7100233a38,1044,fn_7100233a38,unknown,unknown,O
 0x7100233e4c,216,fn_7100233e4c,unknown,unknown,O
 0x7100233f24,28,CActor::refl_GetDynamicClass,reflection,game,O
 0x7100233f40,8,fn_7100233f40,unknown,unknown,O
@@ -2560,10 +2560,10 @@ address,size,name,name_source,subsystem,status
 0x710025b044,36,fn_710025b044,unknown,engine/reflection?,O
 0x710025b068,528,fn_710025b068,unknown,engine/reflection?,O
 0x710025b278,1404,fn_710025b278,unknown,engine/reflection?,U
-0x710025b7f4,924,fn_710025b7f4,unknown,engine/reflection?,U
+0x710025b7f4,924,fn_710025b7f4,unknown,engine/reflection?,O
 0x710025bb90,240,fn_710025bb90,unknown,engine/reflection?,O
 0x710025bc80,288,fn_710025bc80,unknown,engine/reflection?,O
-0x710025bda0,1028,fn_710025bda0,unknown,engine/reflection?,U
+0x710025bda0,1028,fn_710025bda0,unknown,engine/reflection?,O
 0x710025c1a4,508,fn_710025c1a4,unknown,engine/reflection?,O
 0x710025c3a0,364,"base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CActorSublayer>>::TElementIterator>",reflection,engine/reflection,O
 0x710025c50c,96,fn_710025c50c,unknown,engine/reflection?,O
@@ -3405,7 +3405,7 @@ address,size,name,name_source,subsystem,status
 0x71002747f8,388,fn_71002747f8,unknown,ai/navmesh?,O
 0x710027497c,460,fn_710027497c,unknown,ai/navmesh?,O
 0x7100274b48,680,fn_7100274b48,unknown,ai/navmesh?,O
-0x7100274df0,860,fn_7100274df0,unknown,ai/navmesh?,U
+0x7100274df0,860,fn_7100274df0,unknown,ai/navmesh?,O
 0x710027514c,1228,fn_710027514c,unknown,ai/navmesh?,O
 0x7100275618,36,fn_7100275618,unknown,ai/navmesh?,O
 0x710027563c,16324,fn_710027563c,unknown,ai/navmesh?,M

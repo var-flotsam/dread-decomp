@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAreaFXComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/CLifeComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU1370.h"
@@ -93,7 +94,6 @@ struct UnkDamageTarget_l7ffa70 {
     u8 pad_0x0[0x50];
     f32 damage;
 };
-void fn_7101160e70(UnkDamageTarget_l7ffa70* self, UnkDamageRequest_l7ffa70* request);
 
 struct UnkAreaEntity_l7ffa70 {
     u8 pad_0x0[0x1b8];

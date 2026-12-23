@@ -13,7 +13,6 @@ UnkMat4f MakePerspectiveFovMatrix(f32 fov, f32 aspect, f32 near_z, f32 far_z);
 void fn_710015bef0(f32 scale, base::math::Matrix44* m);
 void fn_710015bf00(bool keep, base::math::Matrix44* m);
 void fn_71001b8098(UnkXformTarget* target, f32 fov, f32 near_z, f32 far_z);
-void fn_71001ba374(UnkXformTarget* target, f32 value);
 void fn_71001e7ec4(struct UnkCamera_l1e7a18* self);
 
 struct UnkCamParams_l1e7a18 {

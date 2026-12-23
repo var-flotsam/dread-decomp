@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710111632c,844,drafts/game/UnkTU2702/fn_710111632c.cpp,control flow,9.0,172,lean-r2kh,neighbour-edge selection: original keeps generic EdgeCount on the i==0/closed paths (no threading); ours folds
+0x710111632c,844,drafts/game/UnkTU2702/UnkTU2702_ShiftedEdge_l11632c.cpp,calls,10.0,180,anyu1222o,PrevEdge i==0/closed branch layout: original re-tests i after the merge (untthreaded; two cbnz); ours one call

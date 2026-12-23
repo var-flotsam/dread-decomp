@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkRecord60_7100e5493c;
 struct UnkRec60IdArray_b0223;
 struct UnkArraysRecord;
 struct UnkDashMesh;
@@ -41,3 +42,4 @@ void fn_7100e4ed10(UnkRecordIdArray<UnkRecordA8_e4ed10>* self);
 void fn_7100e4eb8c(UnkRecordIdArray<UnkRecord80_7100e4ed10>* self);
 extern void* g_unk_7101aa9cf8[];
 extern char g_unk_71727c4670[];
+UnkRecord60_7100e5493c* fn_7100e44f58(void* self, const u64* key);

@@ -1,14 +1,15 @@
-// Unit 2578 (no reflected class): queues an id on the sound-id manager's pending list (+0xb0) unless it is
-// already playing or queued, loading its media first when needed. Names and layouts are placeholders.
+// Unit 2578 (no reflected class): appends an id to the sound-id manager's list at +0xb0 unless it is still playing
+// or listed already, loading it first when needed. Names and layouts are placeholders.
 #include "game/UnkSoundIdInstance.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTU324.h"
 #include "types.h"
 
-struct UnkPathId;
+class CFilePathStrId;
 struct UnkMedia324;
-bool fn_7100f00af4(UnkStruct_0x128* self, u32 id, UnkPathId* path, bool flag);
-void fn_710021f2a8(UnkMedia324* self, const char* type_name);
+struct UnkMediaObject;
+bool fn_7100f00af4(UnkStruct_0x128* self, u32 channel, const CFilePathStrId* path, bool flag);
+void fn_710021f2a8(UnkMediaObject* obj, const char* name);
 u32 fn_710021f858(UnkMedia324* self);
 
 namespace {
@@ -34,15 +35,13 @@ struct SoundRef {
     }
     SoundRef& operator=(const SoundRef& other) {
         UnkSoundIdInstance* p = other.ptr;
-        if (p) {
+        if (p)
             Retain(p);
-            if (UnkSoundIdInstance* old = ptr)
-                Release(old);
-            ptr = p;
-        }
+        if (UnkSoundIdInstance* old = ptr)
+            Release(old);
+        ptr = p;
         return *this;
     }
-    UnkMedia324* Media() const { return reinterpret_cast<UnkMedia324*>(ptr); }
 };
 
 struct SoundNode {
@@ -50,6 +49,22 @@ struct SoundNode {
     SoundRef ref;
     SoundNode* next;
 };
+
+}  // namespace
+
+struct UnkAllocator_lf014e8 {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual void vf_0x28();
+    virtual void vf_0x30();
+    virtual void vf_0x38();
+    virtual void* Alloc(u64 size, u64 align, u32 heap);
+};
+
+namespace {
 
 struct SoundList {
     u32 count;
@@ -62,24 +77,18 @@ struct SoundList {
                 return n;
         return nullptr;
     }
+
+    SoundRef Get(u32 key) {
+        if (SoundNode* n = Find(key))
+            return n->ref;
+        return SoundRef();
+    }
 };
 
 struct UnkHashNode {
     u32 key;
     u8 pad_0x4[0x2c];
     UnkHashNode* next;
-};
-
-struct UnkAllocator {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void* Alloc(u64 size, u64 align, u32 heap);
 };
 
 }  // namespace
@@ -94,8 +103,8 @@ struct UnkStruct_0x128 {
     u8 pad_0x68[0x18];
     SoundList playing;  // 0x80
     u8 pad_0x98[0x18];
-    SoundList pending;  // 0xb0
-    UnkAllocator* allocator;  // 0xc8
+    SoundList pending;        // 0xb0
+    UnkAllocator_lf014e8* allocator;  // 0xc8
     u32 heap;                 // 0xd0
     u8 pad_0xd4[0x4e];
     bool enabled;  // 0x122
@@ -109,6 +118,16 @@ struct UnkStruct_0x128 {
         for (UnkHashNode* n = *bucket; n; n = n->next)
             if (n->key == id)
                 return true;
+        return false;
+    }
+
+    // Whether the instance playing under `id` has not finished yet.
+    bool IsPlaying(u32 id) {
+        if (SoundNode* n = playing.Find(id)) {
+            SoundRef ref = n->ref;
+            u32 state = ref.ptr->state;
+            return state != 0xa && state != 0xc;
+        }
         return false;
     }
 
@@ -141,35 +160,18 @@ bool fn_7100f014e8(UnkStruct_0x128* self, u32 channel) {
     if (!self->enabled)
         return false;
 
-    for (SoundNode* n = self->playing.head; n; n = n->next) {
-        if (n->key == channel) {
-            u32 state;
-            {
-                SoundRef ref = n->ref;
-                state = ref.ptr->state;
-            }
-            if (state != 0xc && state != 0xa)
-                return true;
-            break;
-        }
-    }
-
-    if (self->pending.Find(channel))
+    if (self->IsPlaying(channel) || self->pending.Find(channel))
         return true;
     if (!self->IsKnown(channel))
         return false;
 
-    SoundNode* loaded = self->loaded.Find(channel);
-    if (!loaded) {
-        if (!fn_7100f00af4(self, channel, nullptr, false))
-            return false;
-        loaded = self->loaded.Find(channel);
-    }
+    if (!self->loaded.Find(channel) && !fn_7100f00af4(self, channel, nullptr, false))
+        return false;
 
-    SoundRef ref = loaded ? loaded->ref : SoundRef();
-    fn_710021f2a8(ref.Media(), "int");
-    fn_710021f858(ref.Media());
-    fn_710021f950(ref.Media());
+    SoundRef ref = self->loaded.Get(channel);
+    fn_710021f2a8(reinterpret_cast<UnkMediaObject*>(ref.ptr), "int");
+    fn_710021f858(reinterpret_cast<UnkMedia324*>(ref.ptr));
+    fn_710021f950(reinterpret_cast<UnkMedia324*>(ref.ptr));
     self->PushPending(channel, ref);
     return true;
 }
