@@ -77,7 +77,7 @@ void fn_7100324394(UnkOpticAbility_l324394* self, UnkCameraCtrl* gun) {
     if (!(left <= 0.0f)) {
         fn_7100a1feac(reinterpret_cast<UnkTarget429*>(energy), fn_71003245a4(self, gun));
     } else {
-        if (reinterpret_cast<const UnkOpticTunable_l324394&>(g_unk_71726affc0).off_when_empty) {
+        if (reinterpret_cast<const UnkOpticTunable_l324394&>(g_tunable_ability_optic_camouflage).off_when_empty) {
             self->vtable->vf_0xa0(self, true);
             return;
         }
@@ -93,7 +93,7 @@ void fn_7100324394(UnkOpticAbility_l324394* self, UnkCameraCtrl* gun) {
             }
         }
     }
-    const UnkEnergyTunable_l324394& tunable = reinterpret_cast<const UnkEnergyTunable_l324394&>(g_unk_7172745770);
+    const UnkEnergyTunable_l324394& tunable = reinterpret_cast<const UnkEnergyTunable_l324394&>(g_tunable_special_energy_component);
     energy->recover_time_fast = tunable.recover_time_fast;
     energy->recover_time = tunable.recover_time;
 }

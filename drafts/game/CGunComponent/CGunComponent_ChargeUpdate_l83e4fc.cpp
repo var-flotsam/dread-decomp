@@ -16,7 +16,7 @@ using base::global::CStrId;
 
 extern const u64 g_unk_710164ac60;
 extern const u64 g_unk_710164ac68;
-extern base::reflection::UnkTunable g_unk_7172726228;
+extern base::reflection::UnkTunable g_tunable_gun_component;
 
 // The gun tunable's charge threshold.
 struct UnkGunTunable_l83e4fc {
@@ -144,7 +144,7 @@ void fn_710083e4fc(UnkGunComponent_l83e4fc* self, f32 dt) {
     f32 previous = self->secondary_charge;
     if (charging)
         self->secondary_charge = ClampCharge(previous + dt, self->secondary_full);
-    f32 threshold = reinterpret_cast<UnkGunTunable_l83e4fc*>(&g_unk_7172726228)->threshold;
+    f32 threshold = reinterpret_cast<UnkGunTunable_l83e4fc*>(&g_tunable_gun_component)->threshold;
     if (previous < threshold && self->secondary_charge >= threshold) {
         if (charging)
             SetKey(timeline, &g_unk_710164ac60, charged_mask);

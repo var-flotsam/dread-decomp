@@ -1,6 +1,6 @@
 #pragma once
 
-// A component with a charge and the tunable it reads its rates from (g_unk_71726e0aa8, built by
+// A component with a charge and the tunable it reads its rates from (g_tunable_emmy_ai_component, built by
 // src/game/CEmmyOverrideDeathPositionDef/fn_7100536550.cpp's unit initialiser); only what fn_7100502628 and fn_71005028e4 touch
 // is named.
 
@@ -63,4 +63,4 @@ struct UnkChargeComponent {
     f32 field_0x5f8;
 };
 
-extern UnkChargeTunable g_unk_71726e0aa8;
+extern UnkChargeTunable g_tunable_emmy_ai_component;

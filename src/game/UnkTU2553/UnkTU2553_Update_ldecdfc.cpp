@@ -400,7 +400,7 @@ void fn_7100decdfc(UnkGameManager* manager, f32 dt) {
         self->volume_restored = true;
         EnableSounds(g_unk_7101d4d820, UnkChannels_ldecdfc(1));
         SetVolume(reinterpret_cast<UnkSoundVolume_ldecdfc*>(g_unk_7101d4d820), 0,
-                  reinterpret_cast<UnkSoundTunable_ldecdfc*>(&g_unk_7101d68580)->volume, 0.0f);
+                  reinterpret_cast<UnkSoundTunable_ldecdfc*>(&g_tunable_sound_system_atk)->volume, 0.0f);
         EnableRumble(RumbleManager(), UnkChannels_ldecdfc(9));
     }
 

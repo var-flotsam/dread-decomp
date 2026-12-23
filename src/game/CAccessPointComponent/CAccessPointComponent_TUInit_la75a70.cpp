@@ -76,7 +76,7 @@ void CAccessPointComponent_InitStatics() {
     fn_710009ec00(&g_unk_717274ec38, &tu.component_type);
     fn_7100a6bcfc();
     fn_710009ec00(&g_unk_717274ec39, &tu.tunable_type);
-    InitTunable(&g_unk_717274ec40, fn_7100136ecc, g_unk_7101a90240, fn_7100075104);
+    InitTunable(&g_tunable_access_point_component, fn_7100136ecc, g_unk_7101a90240, fn_7100075104);
 
     new (&tu.loop_high_sound) CFilePathStrId("props/emmydoor/emmydoor_loophigh.wav", true);
     fn_7100000250(CFilePathStrId_Destroy, &tu.loop_high_sound, &g_unk_7101a19000);

@@ -240,7 +240,7 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
     self->timer = Lerp_l4d1548(self->data->timer_min, self->data->timer_max, Random01_l4d1548());
     UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
     fn_7100030fc0(reinterpret_cast<u8*>(ability) + 0x5a8, &g_unk_71726d8708, 2.3f);
-    auto* tunable = reinterpret_cast<UnkCooldownXStartTunable_l4d1548*>(&g_unk_71726d8260);
+    auto* tunable = reinterpret_cast<UnkCooldownXStartTunable_l4d1548*>(&g_tunable_char_class_cooldown_x_boss_ai_component);
     if (tunable->start_state)
         self->SetState(tunable->start_state, true);
     UnkCooldownXOwner_l4d1548* camera = FindEntity(g_unk_7101d47310, g_unk_71726d8748, g_unk_71727bebb8);

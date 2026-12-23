@@ -40,15 +40,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CAbilitySpeedBooster, CAbility);
 
 // CAbilitySpeedBooster::CTunableAbilitySpeedBooster
-namespace CAbilitySpeedBooster::CTunableAbilitySpeedBooster { extern bool refl_fields_added asm("g_unk_71726b1010"); }
-namespace CAbilitySpeedBooster::CTunableAbilitySpeedBooster { extern base::tunable::CTunable refl_tunable asm("g_unk_71726b0fc0"); }
-namespace CAbilitySpeedBooster::CTunableAbilitySpeedBooster { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710033b030"); }
+namespace CAbilitySpeedBooster::CTunableAbilitySpeedBooster { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_ability_speed_booster;
+namespace CAbilitySpeedBooster::CTunableAbilitySpeedBooster { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CAbilitySpeedBooster::CTunableAbilitySpeedBooster {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fTimeToShowPreparationFX", 0x24, (DefaultValue, 0.0f));
@@ -62,7 +62,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fDefaultDamageAndRepelVerticalImpulse", 0x44, (DefaultValue, 300.0f), (Description, "Vertical impulse to apply to Samus when hitting an entity that receives damage and repels her"));
     DREAD_REFLECTED_FIELD(f32, "fMorphBallDamageAndRepelImpulse", 0x48, (DefaultValue, 1500.0f), (Description, "When Morph Ball can't convert to Samus after hitting an entity that repels her, apply this impulse to Morph Ball"));
     DREAD_REFLECTED_FIELD(f32, "fBufferedActivationTime", 0x4c, (DefaultValue, 0.25f), (Description, "When player tries to activate the ability and it can't be done, we re-check for activation for this time"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_ability_speed_booster, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

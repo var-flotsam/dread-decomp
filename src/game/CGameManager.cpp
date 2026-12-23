@@ -625,7 +625,7 @@ void fn_7100df19c0(UnkGameManager* self) {
     }
     fn_710006cea8(Singleton<UnkSoundHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340), true);
     UnkSoundMgr* sound = g_unk_7101d4d820;
-    f32 volume = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_7101d68580) + 0x28);
+    f32 volume = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_sound_system_atk) + 0x28);
     fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<char*>(sound) + 8), 0, volume, 0.0f);
     if (!steps->field_0x578) {
         CBlackboard* blackboard = &self->field_0x968;
@@ -1381,7 +1381,7 @@ void fn_7100df28d0(UnkGameManager* manager, const CRntString& a, const CRntStrin
     fn_7100000790("guicallbacks.OnLoadScenarioRequest", "sssb", Text(self->scenario), Text(self->field_0x4e8),
                   "Samus", self->field_0x578);
     self->load_requested = true;
-    g_unk_717271b668.bForceXParasiteDrop = false;
+    g_tunable_drop_component.bForceXParasiteDrop = false;
 }
 
 #include "game/UnkTU2523.h"

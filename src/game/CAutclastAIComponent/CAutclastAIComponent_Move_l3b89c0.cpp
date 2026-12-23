@@ -78,7 +78,7 @@ void fn_71003b89c0(UnkAutclastAI* self, f32 dt) {
     f32 sign = (d > 0.0f) - (d < 0.0f);
     f32 dist = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
     f32 step = dist * sign * dt;
-    velocity.y = reinterpret_cast<const UnkAutclastTuning*>(&g_unk_71726bd2c8)->speed * step;
+    velocity.y = reinterpret_cast<const UnkAutclastTuning*>(&g_tunable_char_class_autclast_ai_component)->speed * step;
     fn_710007b518(&mover->velocity, &velocity);
     if (mover->mirror)
         *mover->mirror->velocity = velocity;

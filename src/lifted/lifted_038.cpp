@@ -766,14 +766,6 @@ u32 fn_7100384e18() {
     return r0_0;
 }
 
-namespace callee { char* fn_7100383064(); }
-namespace h { extern HIDDEN char g_unk_71726b62b8[]; }
-char* fn_7100384e20() {
-    char* r0_0 = callee::fn_7100383064();
-    char* r1_0 = (char*)h::g_unk_71726b62b8;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100383a10(char*); }
 char* fn_7100384f68(char* p0) {
     char* r0_19 = p0;

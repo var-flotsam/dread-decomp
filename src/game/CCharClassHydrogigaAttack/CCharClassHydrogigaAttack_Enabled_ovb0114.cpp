@@ -13,7 +13,7 @@ struct UnkReflField;
 struct UnkReflFieldObject;
 struct UnkReflValueArg;
 
-extern base::reflection::UnkTunable g_unk_71726eb108;
+extern base::reflection::UnkTunable g_tunable_char_class_hydrogiga_ai_component;
 
 // A reflected field (0xb0 bytes).
 struct UnkHydrogigaAttackField_ovb0114 {
@@ -78,7 +78,7 @@ struct UnkHydrogigaAttack_ovb0114 {
 
 f32 CCharClassHydrogigaAttack_GetTunableEnabledByName(UnkHydrogigaAttack_ovb0114* self) {
     bool enabled = true;
-    UnkHydrogigaAttackObject_ovb0114* tunable = reinterpret_cast<UnkHydrogigaAttackObject_ovb0114*>(&g_unk_71726eb108);
+    UnkHydrogigaAttackObject_ovb0114* tunable = reinterpret_cast<UnkHydrogigaAttackObject_ovb0114*>(&g_tunable_char_class_hydrogiga_ai_component);
     Get(tunable, self->name->key, &enabled);
     return enabled;
 }

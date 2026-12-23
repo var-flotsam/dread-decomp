@@ -89,7 +89,7 @@ static inline bool IsFrontal(const UnkChozoWarriorOwner_l499a88* owner, const ba
 
 u32 fn_7100499a88(UnkChozoWarriorAI_l499a88* self, UnkRequest* request) {
     UnkChozoWarriorDamage_l499a88* damage = reinterpret_cast<UnkChozoWarriorDamage_l499a88*>(request);
-    const UnkChozoWarriorTuning& tuning = g_unk_71726d0e00;
+    const UnkChozoWarriorTuning& tuning = g_tunable_char_class_chozo_warrior_ai_component;
 
     u32 result = fn_71003adaf8(reinterpret_cast<UnkQuetzoaXAI_b58*>(self),
                                reinterpret_cast<UnkQuetzoaXMessage_b58*>(damage));

@@ -78,7 +78,7 @@ struct UnkKraidAttack_ovb0114 {
 
 f32 CCharClassKraidAttack_GetBoolTunableForNameAsFloat(UnkKraidAttack_ovb0114* self) {
     bool enabled = true;
-    UnkKraidAttackObject_ovb0114* tunable = reinterpret_cast<UnkKraidAttackObject_ovb0114*>(&g_unk_71726f3440);
+    UnkKraidAttackObject_ovb0114* tunable = reinterpret_cast<UnkKraidAttackObject_ovb0114*>(&g_tunable_char_class_kraid_ai_component);
     Get(tunable, self->name->key, &enabled);
     return enabled;
 }

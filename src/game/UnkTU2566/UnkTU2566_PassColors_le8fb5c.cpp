@@ -12,7 +12,7 @@
 using base::math::CVector3D;
 using base::math::Vector3;
 
-// The minimap tunable's colours (g_unk_71727ca410).
+// The minimap tunable's colours (g_tunable_minimap_manager).
 struct UnkMinimapColors_le8fb5c {
     u8 pad_0x0[0x24];
     Vector3 field_0x24;
@@ -60,7 +60,7 @@ struct UnkMinimapSetter_le8fb5c {
 static_assert(__builtin_offsetof(UnkMinimapSetter_le8fb5c, state) == 0xd63d68, "layout");
 
 static inline const UnkMinimapColors_le8fb5c& Colors() {
-    return reinterpret_cast<const UnkMinimapColors_le8fb5c&>(g_unk_71727ca410);
+    return reinterpret_cast<const UnkMinimapColors_le8fb5c&>(g_tunable_minimap_manager);
 }
 
 static inline Vector3 Scaled(const Vector3& v, f32 factor) {

@@ -20,21 +20,19 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack
-extern bool refl_fields_added asm("g_unk_71726ceae0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726ceab0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047fc00");
+extern CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack g_tunable_char_class_chozo_warrior_x_wall_climb_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_AddAttributes(CClass*) {}
 void CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoWarriorXWallClimbAttack, fMinAttackDistance), (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoWarriorXWallClimbAttack, fMaxAttackDistance), (DefaultValue, 2000.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoWarriorXWallClimbAttack");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_warrior_x_wall_climb_attack, "ChozoWarriorXWallClimbAttack");
 }
 bool CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_Hash() { return -1; }

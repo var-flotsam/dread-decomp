@@ -39,21 +39,19 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyProtoAIComponent, CCharClassEmmyAIC
 const base::reflection::CClass* CCharClassEmmyProtoAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent
-extern bool refl_fields_added asm("g_unk_71726dceb8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726dcc88");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004f9e58");
+extern CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent g_tunable_emmy_proto_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", offsetof(CTunableEmmyProtoAIComponent, rConfig));
     DREAD_REFLECTED_FIELD(f32, "fGrabTutoCameraDistance", offsetof(CTunableEmmyProtoAIComponent, fGrabTutoCameraDistance), (DefaultValue, 120.0f), (ShowInConfig, true), (Description, "Grab tuto camera distance"), (MinValue, 50.0f), (MaxValue, 500.0f), (ControlFloatStep, 5.0f), (InternalTag, "Emmy|Common"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_emmy_proto_ai_component, "Emmy");
 }
 bool CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_Hash() { return -1; }

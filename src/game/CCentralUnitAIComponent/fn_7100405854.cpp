@@ -21,7 +21,7 @@ struct UnkSmOwner_A2_b63;
 bool fn_71003fc314(UnkSmOwner_A2_b63<0x14978>* self);
 
 // The central unit's tunable (CTunableCharClassCentralUnitAIComponent).
-extern base::reflection::UnkTunable g_unk_71726c42a0;
+extern base::reflection::UnkTunable g_tunable_char_class_central_unit_ai_component;
 struct UnkCentralUnitTunable_l405854 {
     u8 pad_0x0[0x21];
     bool bAllowSimultaneousRinkas;  // 0x21
@@ -117,7 +117,7 @@ bool fn_7100405854(UnkCentralUnitAI_l405854* self, u32 index) {
     void* rinka = fn_7100405ba0(link.Target());
     if (rinka && registered->vf_0x168(0.0f)) {
         const UnkCentralUnitTunable_l405854* tunable =
-            reinterpret_cast<const UnkCentralUnitTunable_l405854*>(&g_unk_71726c42a0);
+            reinterpret_cast<const UnkCentralUnitTunable_l405854*>(&g_tunable_char_class_central_unit_ai_component);
         if (tunable->bAllowSimultaneousRinkas || !part) {
             CRinkaUnitComponent_RequestState2WithOwnRinkaType(static_cast<UnkRinkaUnit_b61*>(rinka), self->field_0x14730);
             return true;

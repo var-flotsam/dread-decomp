@@ -69,7 +69,7 @@ void fn_71004716e0(UnkRobotSoldierAI_l4716e0* self, UnkJumpInfo_l4716e0* info, C
     bool replaced = false;
     if (info->field_0x2 != -1 && info->field_0x1e != -1 &&
         (!self->field_0x121e ||
-         (!(self->timer >= g_unk_71726cc6d8.field_0x2c) && IsWellAbove(info->field_0x8, info->field_0x24)))) {
+         (!(self->timer >= g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c) && IsWellAbove(info->field_0x8, info->field_0x24)))) {
         ++anim->data->reads;
         const CRntString& name = anim->data->String();
         if (CRntString_Find(&name, "_spinjump", 0) >= 0) {

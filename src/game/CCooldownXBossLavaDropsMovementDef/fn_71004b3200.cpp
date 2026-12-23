@@ -23,7 +23,7 @@ struct UnkStatics_71004b3200 {
 };
 extern UnkStatics_71004b3200 g_unk_71726d4d68 __attribute__((visibility("hidden")));
 extern char g_unk_71726d37b0[];
-extern UnkTunable g_unk_71726d37b8;
+extern UnkTunable g_tunable_char_class_cooldown_x_boss_lava_drops_attack;
 extern void* g_unk_7101a3e130[];
 enum class ELavaDropArm : s32;
 template <> UnkEnumType base::reflection::TypeObject<ELavaDropArm, UnkEnumType>::object asm("g_unk_71726d37e8");
@@ -95,7 +95,7 @@ void fn_71004b3200() {
     InitHeaderIds(&g_unk_71726d4d68.ids);
     fn_71004aa3a8();
     fn_710009ec00(g_unk_71726d37b0, g_unk_71726d4d68.field_0x38);
-    InitTunable(&g_unk_71726d37b8, fn_7100136ecc, g_unk_7101a3e130, fn_7100075104);
+    InitTunable(&g_tunable_char_class_cooldown_x_boss_lava_drops_attack, fn_7100136ecc, g_unk_7101a3e130, fn_7100075104);
     InitEnum(&base::reflection::TypeObject<ELavaDropArm, UnkEnumType>::object, "ELavaDropArm", fn_71004aacc0, fn_71004aaab4, g_unk_71726d3900, &g_unk_71726d3908, fn_71004ae9cc, &g_unk_71726d3928, fn_71004ae9d8);
     InitEnum(&base::reflection::TypeObject<ELavaDropArmPos, UnkEnumType>::object, "ELavaDropArmPos", fn_71004aaf8c, fn_71004aae40, g_unk_71726d3a60, &g_unk_71726d3a68, fn_71004ae9e4, &g_unk_71726d3a88, fn_71004ae9f0);
     fn_71004ab110();

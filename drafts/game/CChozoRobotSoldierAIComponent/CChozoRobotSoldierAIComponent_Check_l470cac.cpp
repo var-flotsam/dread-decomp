@@ -54,7 +54,7 @@ extern char g_unk_71726cca00[] __attribute__((visibility("hidden")));
 bool fn_7100474b20(UnkRobotSoldierAI_l470cac* self);
 
 static inline const UnkRobotSoldierTuning_l470cac& Tuning() {
-    return reinterpret_cast<const UnkRobotSoldierTuning_l470cac&>(g_unk_71726cc6d8);
+    return reinterpret_cast<const UnkRobotSoldierTuning_l470cac&>(g_tunable_char_class_chozo_robot_soldier_ai_component);
 }
 
 static inline UnkManager_71726af468* GetManager() {

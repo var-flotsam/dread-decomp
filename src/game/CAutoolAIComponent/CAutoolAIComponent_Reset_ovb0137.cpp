@@ -178,7 +178,7 @@ void fn_71003c6fa4(UnkAutoolPointArray_ovb0137* self, u32 n) {
 }
 
 extern "C" int rand();
-extern base::reflection::UnkTunable g_unk_71726beb18;
+extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 
 // CTunableCharClassAutoolAIComponent's two wait times (+0x28, +0x2c).
 struct UnkAutoolTunable_ovb0137 {
@@ -240,7 +240,7 @@ void CAutoolAIComponent_ResetState(UnkAutoolAIReset_ovb0137* self) {
     s->field_0x98 = false;
     s->field_0x99 = false;
     s->field_0x9a = false;
-    UnkAutoolTunable_ovb0137* tunable = reinterpret_cast<UnkAutoolTunable_ovb0137*>(&g_unk_71726beb18);
+    UnkAutoolTunable_ovb0137* tunable = reinterpret_cast<UnkAutoolTunable_ovb0137*>(&g_tunable_char_class_autool_ai_component);
     f32 min = tunable->wait_min;
     f32 max = tunable->wait_max;
     f32 r = Random01();

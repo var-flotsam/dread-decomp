@@ -121,7 +121,7 @@ void CBouncingCreaturesLaunchPattern_InitStatics() {
     InitConversion(&g_unk_71726ef3c8, fn_71005dd1e0, fn_71005dd104, fn_71005e2034);
     fn_71005df184();
     fn_710009ec00(g_unk_71726ef3e8, g_unk_71726efec0.field_0x168);
-    InitTunable(&g_unk_71726ef3f0, fn_7100136ecc, g_unk_7101a53690, fn_7100075104);
+    InitTunable(&g_tunable_char_class_kraid_bouncing_creatures_attack, fn_7100136ecc, g_unk_7101a53690, fn_7100075104);
     fn_71005df894();
     fn_710009ec00(g_unk_71726ef419, g_unk_71726efec0.field_0x2a0);
 }

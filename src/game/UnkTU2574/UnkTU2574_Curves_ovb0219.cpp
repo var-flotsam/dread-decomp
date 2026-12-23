@@ -1,5 +1,5 @@
 // Unit 2574 (tools/tu_map.py): two easing curves of a timed effect (the duration at +0x8): the
-// vector they return starts from the default g_unk_71016477a8 and gets an x from the elapsed time and
+// vector they return starts from the default g_vector3d_one and gets an x from the elapsed time and
 // a y and z that blend from 1 towards the first curve's end. Names and layouts are placeholders.
 #include <math.h>
 

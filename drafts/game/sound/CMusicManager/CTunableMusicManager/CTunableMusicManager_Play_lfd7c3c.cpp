@@ -129,7 +129,7 @@ void fn_7100fd7c3c(UnkMgr_0xf18* manager, u32 index, UnkRequest_7100fd16ec* requ
 
     if (!(kind.bits & 2)) {
         UnkSoundMgr* sound = g_unk_7101d4d820;
-        f32 volume = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_7101d68580) + 0x3c);
+        f32 volume = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_sound_system_atk) + 0x3c);
         fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<char*>(sound) + 8), 5, volume,
                       time < 0.0f ? 1.0f : time);
         return;

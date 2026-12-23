@@ -35,4 +35,4 @@ struct UnkSonarTunable {
     u8 pad_0x7c[4];
     UnkSonarCurve* curve;  // 0x80
 };
-extern UnkSonarTunable g_unk_71726b0c48;
+extern UnkSonarTunable g_tunable_ability_sonar;

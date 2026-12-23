@@ -43,16 +43,14 @@ const base::reflection::CClass* CCharClassScorpiusSpikeBallPrickAttack::refl_Get
 #pragma GCC diagnostic pop
 
 // CCharClassScorpiusSpikeBallPrickAttack::CTunableCharClassScorpiusSpikeBallPrickAttack
-extern bool refl_fields_added asm("g_unk_7172702640");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172702608");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100683e98");
+extern CCharClassScorpiusSpikeBallPrickAttack::CTunableCharClassScorpiusSpikeBallPrickAttack g_tunable_char_class_scorpius_spike_ball_prick_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassScorpiusSpikeBallPrickAttack::CTunableCharClassScorpiusSpikeBallPrickAttack::refl_AddAttributes(CClass*) {}
 void CCharClassScorpiusSpikeBallPrickAttack::CTunableCharClassScorpiusSpikeBallPrickAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusSpikeBallPrickAttack, bEnabled), (DefaultValue, true), (ShowInDevConfig, true), (Description, "Enabled"), (InternalDevTag, "Bosses|Scorpius|SpikeBall"));
@@ -60,7 +58,7 @@ void CCharClassScorpiusSpikeBallPrickAttack::CTunableCharClassScorpiusSpikeBallP
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassScorpiusSpikeBallPrickAttack, fMaxAttackDistance), (DefaultValue, 500.0f), (ShowInDevConfig, true), (Description, "Max distance"), (MinValue, -1.0f), (MaxValue, 2000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "Bosses|Scorpius|SpikeBall"));
     DREAD_REFLECTED_FIELD(f32, "fTimeToDisableAttackAfterMeleeSuccess", offsetof(CTunableCharClassScorpiusSpikeBallPrickAttack, fTimeToDisableAttackAfterMeleeSuccess), (DefaultValue, 50.0f));
     DREAD_REFLECTED_FIELD(f32, "fFrameToReleaseTail", offsetof(CTunableCharClassScorpiusSpikeBallPrickAttack, fFrameToReleaseTail), (DefaultValue, 136.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_scorpius_spike_ball_prick_attack, "Scorpius");
 }
 bool CCharClassScorpiusSpikeBallPrickAttack::CTunableCharClassScorpiusSpikeBallPrickAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassScorpiusSpikeBallPrickAttack::CTunableCharClassScorpiusSpikeBallPrickAttack::refl_Hash() { return -1; }

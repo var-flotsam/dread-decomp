@@ -60,7 +60,7 @@ void fn_7100e2a034(UnkBillboardManager_e2a034* self) {
     }
     entry.field_0x8 = g_unk_71727c1088[6];
     entry.field_0x3c = -1;
-    entry.field_0x34 = g_unk_71727c10c8.fMiniXGreenMotionScale;
+    entry.field_0x34 = g_tunable_droppable_billboard.fMiniXGreenMotionScale;
     entry.color = CColor4F(0.1f, 1.0f, 0.0f, 1.0f);
     entry.field_0x20 = CColor4F(0.0f, 0.0f, 0.0f, 0.0f);
     fn_7100e2c124(0.5f, UnkNoArg(), reinterpret_cast<UnkDropTarget_ovb0208*>(&g_unk_71727c1078), &entry.id, 0x10, 0x10,
@@ -69,10 +69,10 @@ void fn_7100e2a034(UnkBillboardManager_e2a034* self) {
     CDrop* billboard = &self->billboard;
     {
         UnkDropTable copy = set;
-        Show(billboard, g_unk_71727c1078, self, g_unk_71727c10c8.fMiniXMissileAmount, copy);
+        Show(billboard, g_unk_71727c1078, self, g_tunable_droppable_billboard.fMiniXMissileAmount, copy);
     }
     billboard->mode = 2;
-    const CRntString& name = g_unk_71727c10c8.sMiniXFlyPresetName;
+    const CRntString& name = g_tunable_droppable_billboard.sMiniXFlyPresetName;
     LoadPath(g_unk_71727c13c8[0] + name + g_unk_71727c13c8[2], &billboard->field_0x4a0);
     LoadPath(g_unk_71727c13c8[0] + name + g_unk_71727c13c8[3], &billboard->field_0x4b8);
     LoadPath(g_unk_71727c13c8[0] + name + g_unk_71727c13c8[4], &billboard->field_0x4d0);

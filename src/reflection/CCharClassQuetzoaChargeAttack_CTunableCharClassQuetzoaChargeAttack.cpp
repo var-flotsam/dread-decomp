@@ -20,20 +20,18 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassQuetzoaChargeAttack::CTunableCharClassQuetzoaChargeAttack
-extern bool refl_fields_added asm("g_unk_71726faf90");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726faf68");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006427bc");
+extern CCharClassQuetzoaChargeAttack::CTunableCharClassQuetzoaChargeAttack g_tunable_char_class_quetzoa_charge_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassQuetzoaChargeAttack::CTunableCharClassQuetzoaChargeAttack::refl_AddAttributes(CClass*) {}
 void CCharClassQuetzoaChargeAttack::CTunableCharClassQuetzoaChargeAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMaxChargingDistance", offsetof(CTunableCharClassQuetzoaChargeAttack, fMaxChargingDistance), (DefaultValue, 1500.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "QuetzoaChargeAttack");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_quetzoa_charge_attack, "QuetzoaChargeAttack");
 }
 bool CCharClassQuetzoaChargeAttack::CTunableCharClassQuetzoaChargeAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassQuetzoaChargeAttack::CTunableCharClassQuetzoaChargeAttack::refl_Hash() { return -1; }

@@ -16,7 +16,7 @@ struct UnkRecB_b189;
 struct UnkObjMgrB_b189;
 struct UnkScreenFadeState_b48a3;
 
-// The unit's tunable (g_unk_71729da878), as far as read here.
+// The unit's tunable (g_tunable_sub_area_manager), as far as read here.
 struct UnkTunableView_lee49f0 {
     u8 pad_0x0[0x2c];
     bool field_0x2c;
@@ -109,6 +109,6 @@ void fn_7100ee49f0(void* object, f32 dt) {
                 fn_7100ee4704(manager, popped, request.flags.field_0x1 != 0, request.flags.field_0x2 != 0);
         }
     }
-    if (reinterpret_cast<const UnkTunableView_lee49f0&>(g_unk_71729da878).field_0x2c)
+    if (reinterpret_cast<const UnkTunableView_lee49f0&>(g_tunable_sub_area_manager).field_0x2c)
         fn_7100ee5588(manager);
 }

@@ -31,7 +31,7 @@ struct UnkAutclastTunable_l3b5a14 {
     u8 pad_0x30[0x24];
     f32 corner_length;  // 0x54
 };
-extern UnkAutclastTunable_l3b5a14 g_unk_71726bd2c8;
+extern UnkAutclastTunable_l3b5a14 g_tunable_char_class_autclast_ai_component;
 
 // Where the autclast stands on the mesh: the cell, and the side of it it stands on.
 struct UnkNavPlace_l3b5a14 {
@@ -115,7 +115,7 @@ bool fn_71003b5a14(UnkAutclastChargeAttack_l3b5a14* self, s32 direction) {
     u16 cell = *reinterpret_cast<GetCell_l3b5a14>(movement->vtable[0x2d0 / 8])(movement);
     u8 side = reinterpret_cast<GetPlace_l3b5a14>(movement->vtable[0x2d8 / 8])(movement).side;
 
-    const UnkAutclastTunable_l3b5a14& tunable = g_unk_71726bd2c8;
+    const UnkAutclastTunable_l3b5a14& tunable = g_tunable_char_class_autclast_ai_component;
     f32 remaining = tunable.step_length * (f32)(tunable.steps + 1);
     while (remaining > 0.0f) {
         UnkSegment2D wall = SideSegment(self, cell, &side);

@@ -78,9 +78,9 @@ static inline u64 Key(const base::global::CStrId* id) {
 
 f32 fn_71008bbc24(const base::global::CStrId* id) {
     f32 v = 0.0f;
-    Get(reinterpret_cast<UnkLifeObject_l8bbc24*>(&g_unk_717272fd38), Key(id), &v);
+    Get(reinterpret_cast<UnkLifeObject_l8bbc24*>(&g_tunable_char_class_life_component), Key(id), &v);
     if (fn_7100dffc58(g_unk_7101d47310) == 3) {
-        if (g_unk_7172a0a0a8.bEasyModeEnemyProjectileOneHit) {
+        if (g_tunable_player_life_component.bEasyModeEnemyProjectileOneHit) {
             switch (Key(id)) {
             case 0x1e3aac87b61753fbull:
             case 0x23984f5a2f80d606ull:
@@ -100,7 +100,7 @@ f32 fn_71008bbc24(const base::global::CStrId* id) {
             }
         }
         if (Key(id) == 0x87463de79a0a9546ull) {
-            f32 scaled = g_unk_7172a0a0a8.fEasyModeKraidBouncingCreatureLifeFactor * v;
+            f32 scaled = g_tunable_player_life_component.fEasyModeKraidBouncingCreatureLifeFactor * v;
             v = scaled > 1.0f ? scaled : 1.0f;
         }
     }

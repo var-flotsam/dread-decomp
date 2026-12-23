@@ -1,5 +1,5 @@
 // behaviortree::CScorpiusRegereratingMaskAction's unit: updates the node. It scales the tunable value
-// (g_unk_7172790a08 +0xac) with how far the mask has regenerated and, while the owner is idle, walks the
+// (g_tunable_char_class_tweak_play_rate_track +0xac) with how far the mask has regenerated and, while the owner is idle, walks the
 // action through its stages (+0x2c): 0 waits for the AI to allow it and turns the owner's target away,
 // 1 waits for the regeneration time, 2 waits and then either sends the animation a request or tells the AI
 // to go on. Names and layouts are placeholders.
@@ -147,7 +147,7 @@ static inline void SendTurn_l68d3b8(UnkAnimationComponent* animation, base::refl
 }
 
 u32 fn_710068d3b8(UnkMaskUpdate_l68d3b8* self, f32 dt) {
-    UnkMaskTunable_l68d3b8* tunable = reinterpret_cast<UnkMaskTunable_l68d3b8*>(&g_unk_7172790a08);
+    UnkMaskTunable_l68d3b8* tunable = reinterpret_cast<UnkMaskTunable_l68d3b8*>(&g_tunable_char_class_tweak_play_rate_track);
     UnkScorpiusAI_l68d3b8* ai = self->owner->ai;
     if (ai && !IsA_l68d3b8(ai, fn_7100690c74))
         ai = nullptr;
@@ -190,7 +190,7 @@ u32 fn_710068d3b8(UnkMaskUpdate_l68d3b8* self, f32 dt) {
     case 0: {
         f32 value = 0.0f;
         if (fn_71010fc68c(reinterpret_cast<UnkGoliathAI_b58a3*>(self->owner->ai), &value) &&
-            value <= reinterpret_cast<UnkScorpiusTunable_l68d3b8*>(&g_unk_7172703e88)->field_0x38 &&
+            value <= reinterpret_cast<UnkScorpiusTunable_l68d3b8*>(&g_tunable_char_class_scorpius_ai_component)->field_0x38 &&
             fn_710069409c(reinterpret_cast<UnkScorpiusAI_b59a4*>(ai), &g_unk_7172703bc0, false, -1.0f, -1.0f)) {
             self->stage = 1;
             self->timer1 = 0.0f;

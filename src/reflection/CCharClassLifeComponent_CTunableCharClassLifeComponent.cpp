@@ -20,16 +20,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassLifeComponent::CTunableCharClassLifeComponent
-extern bool refl_fields_added asm("g_unk_717272ff68");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717272fd38");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008bb96c");
+extern CCharClassLifeComponent::CTunableCharClassLifeComponent g_tunable_char_class_life_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_AddAttributes(CClass*) {}
 void CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fLifeArachnus", offsetof(CTunableCharClassLifeComponent, fLifeArachnus), (DefaultValue, 3000.0f));
@@ -163,7 +161,7 @@ void CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_AddFields(CCl
     DREAD_REFLECTED_FIELD(f32, "fLifeYampa", offsetof(CTunableCharClassLifeComponent, fLifeYampa), (DefaultValue, 100.0f));
     DREAD_REFLECTED_FIELD(f32, "fLifeYamplotX", offsetof(CTunableCharClassLifeComponent, fLifeYamplotX), (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(f32, "fLifeYojimbee", offsetof(CTunableCharClassLifeComponent, fLifeYojimbee), (DefaultValue, 100.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Life");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_life_component, "Life");
 }
 bool CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_Hash() { return -1; }

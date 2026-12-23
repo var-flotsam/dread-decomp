@@ -2,14 +2,12 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (3 types):
-// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
-// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
-// in a namespace of its name
-// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
-// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
-// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
-// byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -19,11 +17,11 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "reflected/SLogicPath.h"
 #include "reflected/SLogicPathNode.h"
+#include "reflected/SLogicSubPath.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
@@ -84,9 +82,10 @@ base::reflection::CTypedValue fn_710105d328(void* data, void* object, base::refl
 void fn_710105d188(CFunction* fn);
 void fn_7101055bf4(CFunction* fn, const char* name);
 void fn_7101055d70(CFunction* fn, const char* name);
-namespace SLogicSubPath {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void SLogicSubPath::refl_AddAttributes(CClass*) {}
+void SLogicSubPath::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("AfterNodesDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_710105d0a8);
     DREAD_REFLECTED_FUNCTION_OF("AfterSegmentDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_710105d0bc);
     DREAD_REFLECTED_FUNCTION("CreateElement") {
@@ -117,19 +116,14 @@ void refl_AddFields(CClass* cls) {
         ResizeParameterAttributes(fn, fn->params.count);
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
     }
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SLogicPathNode>", "tNodes", 0x8, (Description, base::global::CRntString("LogicPathNode")), (EditorVisible, false), (CreateElement, CStrId("CreateElement", true)), (InsertElement, CStrId("InsertElement", true)), (EraseElement, CStrId("EraseElement", true)), (DeleteElement, CStrId("DeleteElement", true)), (AfterElementDeserialization, CStrId("AfterNodesDeserialization", true)));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SLogicPathNode>", "tNodes", offsetof(SLogicSubPath, tNodes), (Description, base::global::CRntString("LogicPathNode")), (EditorVisible, false), (CreateElement, CStrId("CreateElement", true)), (InsertElement, CStrId("InsertElement", true)), (EraseElement, CStrId("EraseElement", true)), (DeleteElement, CStrId("DeleteElement", true)), (AfterElementDeserialization, CStrId("AfterNodesDeserialization", true)));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x50;
+bool SLogicSubPath::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 SLogicSubPath::refl_Hash() { return -1; }
+const base::reflection::CType& SLogicSubPath::refl_TypeOf(const void* obj) { return *static_cast<const SLogicSubPath*>(obj)->refl_GetDynamicClass(); }
+void SLogicSubPath::refl_Destroy(void* obj) { static_cast<SLogicSubPath*>(obj)->~SLogicSubPath(); }
+struct SLogicSubPath::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SLogicSubPath);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -140,26 +134,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace SLogicSubPath
-DREAD_REFLECTED_CLASS(SLogicSubPath, ISubPath);
+DREAD_REFLECTED_DECLARED_CLASS(SLogicSubPath, ISubPath);
+#pragma GCC diagnostic pop
 
 // SLogicPath
-namespace SLogicPath {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SLogicSubPath>", "tSubPaths", 0x10);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void SLogicPath::refl_AddAttributes(CClass*) {}
+void SLogicPath::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SLogicSubPath>", "tSubPaths", offsetof(SLogicPath, tSubPaths));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x58;
+bool SLogicPath::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 SLogicPath::refl_Hash() { return -1; }
+const base::reflection::CType& SLogicPath::refl_TypeOf(const void* obj) { return *static_cast<const SLogicPath*>(obj)->refl_GetDynamicClass(); }
+void SLogicPath::refl_Destroy(void* obj) { static_cast<SLogicPath*>(obj)->~SLogicPath(); }
+struct SLogicPath::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SLogicPath);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -170,8 +160,9 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace SLogicPath
-DREAD_REFLECTED_CLASS(SLogicPath, IPath);
+DREAD_REFLECTED_DECLARED_CLASS(SLogicPath, IPath);
+const base::reflection::CClass* SLogicPath::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 const base::reflection::CType* fn_71010561fc();
 const base::reflection::CType* fn_71010568c8();
@@ -186,27 +177,9 @@ void fn_710105a99c();
 void fn_710105b218();
 void fn_710105b280();
 void fn_710105b28c();
-void fn_710105b29c();
-void fn_710105b2b0();
-void fn_710105b2b8();
-void fn_710105b2cc();
-void fn_710105b2d4();
-void fn_710105b2e0();
-void fn_710105b2ec();
-void fn_710105b2f0();
-void fn_710105b304();
 void fn_710105b488();
 void fn_710105b4f0();
 void fn_710105b4fc();
-void fn_710105b50c();
-void fn_710105b520();
-void fn_710105b528();
-void fn_710105b53c();
-void fn_710105b544();
-void fn_710105b550();
-void fn_710105b55c();
-void fn_710105b560();
-void fn_710105b574();
 void fn_710105ddd4();
 void fn_710105dddc();
 void fn_710105de3c();
@@ -312,60 +285,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7101056f94> {
     static constexpr SlotFn const_end = &fn_710105e51c;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7101056f94*, void*);
-struct UnkRefl_fn_710105b0a8;
-struct UnkRefl_fn_710105718c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710105b0a8> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710105b2cc;
-    static constexpr SlotFn copy_construct = &fn_710105b2d4;
-    static constexpr SlotFn move_construct = &fn_710105b2e0;
-    static constexpr SlotFn destroy = &fn_710105b2ec;
-    static constexpr SlotFn copy_assign = &fn_710105b2f0;
-    static constexpr SlotFn move_assign = &fn_710105b304;
-    static constexpr SlotFn equals = &fn_710105b29c;
-    static constexpr SlotFn hash = &fn_710105b2b0;
-    static constexpr SlotFn type_of = &fn_710105b2b8;
     static constexpr SlotFn get = &fn_710105b218;
     static constexpr SlotFn set = &fn_710105b280;
     static constexpr SlotFn increment = &fn_710105b28c;
     static const CType* pointee() { return SLogicSubPath::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_710105718c> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementIterator";
-    using Init = UnkRefl_fn_710105b0a8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710105b0a8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_710105718c>();
-struct UnkRefl_fn_710105b318;
-struct UnkRefl_fn_7101057268;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710105b318> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710105b53c;
-    static constexpr SlotFn copy_construct = &fn_710105b544;
-    static constexpr SlotFn move_construct = &fn_710105b550;
-    static constexpr SlotFn destroy = &fn_710105b55c;
-    static constexpr SlotFn copy_assign = &fn_710105b560;
-    static constexpr SlotFn move_assign = &fn_710105b574;
-    static constexpr SlotFn equals = &fn_710105b50c;
-    static constexpr SlotFn hash = &fn_710105b520;
-    static constexpr SlotFn type_of = &fn_710105b528;
     static constexpr SlotFn get = &fn_710105b488;
     static constexpr SlotFn set = &fn_710105b4f0;
     static constexpr SlotFn increment = &fn_710105b4fc;
     static const CType* pointee() { return SLogicSubPath::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7101057268> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementConstIterator";
-    using Init = UnkRefl_fn_710105b318;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710105b318*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7101057268>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicSubPath>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7101057f24;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7101057f24> {

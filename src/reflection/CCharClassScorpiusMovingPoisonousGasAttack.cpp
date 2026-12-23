@@ -38,23 +38,21 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusMovingPoisonousGasAttack, CChar
 const base::reflection::CClass* CCharClassScorpiusMovingPoisonousGasAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack
-extern bool refl_fields_added asm("g_unk_7172701d88");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172701d58");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100680540");
+extern CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack g_tunable_char_class_scorpius_moving_poisonous_gas_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_AddAttributes(CClass*) {}
 void CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusMovingPoisonousGasAttack, bEnabled), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(f32, "fTimeToMove", offsetof(CTunableCharClassScorpiusMovingPoisonousGasAttack, fTimeToMove), (DefaultValue, 5.0f));
     DREAD_REFLECTED_FIELD(f32, "fDistanceToStopMoving", offsetof(CTunableCharClassScorpiusMovingPoisonousGasAttack, fDistanceToStopMoving), (DefaultValue, 300.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToSmash", offsetof(CTunableCharClassScorpiusMovingPoisonousGasAttack, fTimeToSmash), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_scorpius_moving_poisonous_gas_attack, "Scorpius");
 }
 bool CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_Hash() { return -1; }

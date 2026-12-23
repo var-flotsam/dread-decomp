@@ -42,7 +42,7 @@ struct UnkMoveTransition_ovb0004 {
 };
 static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
 
-extern base::reflection::UnkTunable g_unk_71726b0fc0;
+extern base::reflection::UnkTunable g_tunable_ability_speed_booster;
 
 // The speed booster's tunables: the slide speed factor at +0x30.
 struct UnkBoosterTunable_l994db8 {
@@ -114,7 +114,7 @@ void fn_7100994db8(UnkSlideState_ovb0004* state, bool keep) {
     push.x = speed * Sign(fn_710002614c(&self->owner->transform).m[2]);
     if (UnkAbility* booster = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310))) {
         if (fn_710033cf20(booster))
-            push.x *= reinterpret_cast<const UnkBoosterTunable_l994db8*>(&g_unk_71726b0fc0)->slide_factor;
+            push.x *= reinterpret_cast<const UnkBoosterTunable_l994db8*>(&g_tunable_ability_speed_booster)->slide_factor;
     }
     fn_710099230c(state);
     if (self->movement->sliding) {

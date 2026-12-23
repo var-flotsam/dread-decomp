@@ -11,7 +11,7 @@
 using base::global::CRntString;
 using base::reflection::UnkReflValue;
 
-extern UnkTunable g_unk_71727298b0;
+extern UnkTunable g_tunable_input_component;
 
 struct UnkSlotNameData_lf0edfc {
     u8 pad_0x0[0x10];
@@ -86,7 +86,7 @@ UnkReflValue fn_7100f0edfc(UnkInfoOwner_lf0edfc* obj, UnkReflValue** source) {
         UnkSlot_lf0edfc* it = first;
         for (u32 i = 0; it != first->Ahead(owner->count); it = it->Ahead(1), ++i) {
             if (it->NameKey() == key) {
-                reinterpret_cast<UnkInputTunableView_lf0edfc*>(&g_unk_71727298b0)->slot = i;
+                reinterpret_cast<UnkInputTunableView_lf0edfc*>(&g_tunable_input_component)->slot = i;
                 break;
             }
         }

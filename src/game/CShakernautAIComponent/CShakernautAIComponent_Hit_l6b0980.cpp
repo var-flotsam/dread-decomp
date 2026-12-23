@@ -191,7 +191,7 @@ void fn_71006b0980(UnkShakernautHitBox_l6b0980* self, f32 dt) {
     AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
     AssignRef(&request.target, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(target)));
     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                  reinterpret_cast<const UnkShakernautTunables_l6b0980*>(&g_unk_7172716160)->damage);
+                  reinterpret_cast<const UnkShakernautTunables_l6b0980*>(&g_tunable_char_class_attack_component)->damage);
     request.hit.object = query.object ? query.object->target : nullptr;
     request.hit.id = query.id;
     request.hit.point = query.point;

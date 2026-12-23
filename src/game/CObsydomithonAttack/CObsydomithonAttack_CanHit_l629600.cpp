@@ -109,7 +109,7 @@ bool fn_7100629600(UnkObsydomithonAttack_l629600* self, f32 angle) {
             return true;
     }
 
-    f32 arc = reinterpret_cast<UnkObsydomithonTunable_l629600&>(g_unk_71726f8988).arc;
+    f32 arc = reinterpret_cast<UnkObsydomithonTunable_l629600&>(g_tunable_char_class_obsydomithon_attack).arc;
     if (fn_7100d7c990(self->owner)->field_0x54 > self->owner->field_0x54 && !InArc(angle, 90.0f, arc))
         return false;
     if (fn_7100d7c990(self->owner)->field_0x54 < self->owner->field_0x54)

@@ -46,7 +46,7 @@ struct UnkDashPickTunables_l312c08 {
 };
 
 static inline const UnkDashPickTunables_l312c08& Tunables() {
-    return reinterpret_cast<const UnkDashPickTunables_l312c08&>(g_unk_71726af3a0);
+    return reinterpret_cast<const UnkDashPickTunables_l312c08&>(g_tunable_ability_ghost_aura);
 }
 
 static inline UnkDashPickActor_l312c08* Actor(const UnkDashPick_l312c08* self) {

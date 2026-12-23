@@ -8,5 +8,5 @@
 struct UnkRobotSoldierTuning_ovb0002;
 
 extern void* g_unk_7101a38c40[];
-extern UnkRobotSoldierTuning_ovb0002 g_unk_71726cc6d8;
+extern UnkRobotSoldierTuning_ovb0002 g_tunable_char_class_chozo_robot_soldier_ai_component;
 extern f32 g_unk_7101a38b20;

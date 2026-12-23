@@ -70,7 +70,7 @@ void fn_7100a876fc(UnkMapAcquisition_la876fc* self, f32 dt) {
     const char* name = char_class->music->text;
     alignas(8) u32 mask = AllMusicLayers_la876fc();
     if (fn_7100fd6f74(music, name, &mask)) {
-        f32 wait = g_unk_71727531f0.music_wait;
+        f32 wait = g_tunable_usable_component.music_wait;
         if (wait + 0.001f >= 0.0f && wait - 0.001f <= 0.0f)
             return;
         if (!(self->time >= wait))

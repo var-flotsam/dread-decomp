@@ -170,7 +170,7 @@ void fn_71004885b0(UnkUltimateGrabAttack_l4885b0* self, UnkUltimateGrabPoints_l4
     }
 
     const UnkUltimateGrabTunable_l4885b0& tunable =
-        reinterpret_cast<const UnkUltimateGrabTunable_l4885b0&>(g_unk_71726ce7d0);
+        reinterpret_cast<const UnkUltimateGrabTunable_l4885b0&>(g_tunable_char_class_chozo_warrior_x_ultimate_grab_attack);
     const base::math::Vector3 offset(0.0f, 0.0f, 0.0f);
     base::math::Vector3 grab = target->xform.GetTranslation();
     f32 start_x, start_y, start_z;

@@ -15,7 +15,7 @@
 #include "game/UnkTU441.h"
 #include "types.h"
 
-// The AI tunables (g_unk_71727bc558) as this function reads them.
+// The AI tunables (g_tunable_ai_manager) as this function reads them.
 struct UnkTunableBlock_ovb0259 {
     u8 pad_0x0[0x28];
     bool field_0x28;
@@ -26,7 +26,7 @@ struct UnkStruct_710020a5a0;
 
 void fn_710035d5c4(UnkFadeQuads_ovb0259* self, f32 t) {
     bool release = false;
-    if (reinterpret_cast<const UnkTunableBlock_ovb0259*>(&g_unk_71727bc558)->field_0x28) {
+    if (reinterpret_cast<const UnkTunableBlock_ovb0259*>(&g_tunable_ai_manager)->field_0x28) {
         UnkCameraCtrl* camera = fn_71010e2080(fn_7100defcec(g_unk_7101d47310));
         release = camera && fn_710009d50c(camera->vf_0x0(), fn_71010e7f90());
         if (!camera)

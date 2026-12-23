@@ -16,14 +16,14 @@
 
 extern void* g_unk_7101a862b8[];
 
-// The grapple movement tunable (g_unk_717273ba88).
+// The grapple movement tunable (g_tunable_samus_grapple_movement_state).
 struct UnkGrappleTunable_l985a08 {
     u8 pad_0x0[0x2c];
     f32 field_0x2c;
 };
 
 static inline const UnkGrappleTunable_l985a08& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l985a08&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l985a08&>(g_tunable_samus_grapple_movement_state);
 }
 
 struct UnkCircleShape_l985a08 {

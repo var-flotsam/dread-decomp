@@ -72,7 +72,7 @@ struct UnkHangUpdate_l9a02f4 {
     Transform placement;  // 0x4
 };
 
-extern CSamusHangMovementState::CTunableSamusHangMovementState g_unk_717273bf50;
+extern CSamusHangMovementState::CTunableSamusHangMovementState g_tunable_samus_hang_movement_state;
 
 // The hang's tunable as it is read here: its flag is tested as one bit.
 struct UnkHangTunable_l9a02f4 {
@@ -83,7 +83,7 @@ struct UnkHangTunable_l9a02f4 {
 static_assert(__builtin_offsetof(UnkHangTunable_l9a02f4, min_climb_time) == 0x24, "tunable layout");
 
 static inline const UnkHangTunable_l9a02f4& HangTunable() {
-    return reinterpret_cast<const UnkHangTunable_l9a02f4&>(g_unk_717273bf50);
+    return reinterpret_cast<const UnkHangTunable_l9a02f4&>(g_tunable_samus_hang_movement_state);
 }
 
 
@@ -211,7 +211,7 @@ static inline void Stop(UnkHangMovement_l9a02f4* movement) {
 }
 
 static inline f32 JumpOffAngle() {
-    return reinterpret_cast<const UnkAimLimits_l9a02f4&>(g_unk_71726b1438).jump_off_angle;
+    return reinterpret_cast<const UnkAimLimits_l9a02f4&>(g_tunable_aim).jump_off_angle;
 }
 
 // Whether the stick points where she jumps off the ledge: up, or away from the ledge by more than `limit`.

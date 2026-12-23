@@ -127,7 +127,7 @@ __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09
 
 // CLEANUP(steering): goto: keeps the plain action's two arguments in stack slots of their own
 void fn_710032f000(UnkSparkAbility_l32f000* self) {
-    const UnkSparkTunable_l32f000* tunable = reinterpret_cast<const UnkSparkTunable_l32f000*>(&g_unk_71726b0378);
+    const UnkSparkTunable_l32f000* tunable = reinterpret_cast<const UnkSparkTunable_l32f000*>(&g_tunable_ability_shinespark);
     self->timer = tunable->field_0x2c;
     self->blocked = false;
     UnkSparkActor_l32f000* actor = self->link->actor;
@@ -147,7 +147,7 @@ void fn_710032f000(UnkSparkAbility_l32f000* self) {
         if (facing.z >= 0.2f) {
             f32 side = __builtin_fabsf(facing.x);
             f32 angle = atan2f(facing.y, side);
-            if (angle >= reinterpret_cast<const UnkSparkAim_l32f000*>(&g_unk_71726b1438)->limit ||
+            if (angle >= reinterpret_cast<const UnkSparkAim_l32f000*>(&g_tunable_aim)->limit ||
                 !fn_710117b348(actor->animation,
                                CCharClassForbidImmediateShinesparkDownTrack::refl_GetClass())) {
                 CAbilityShinespark_SnapDirectionToTunableAngle(reinterpret_cast<UnkSmShinespark_A1_b64*>(self),

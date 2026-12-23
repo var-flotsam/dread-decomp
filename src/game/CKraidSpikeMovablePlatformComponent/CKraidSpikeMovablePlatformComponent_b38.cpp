@@ -45,7 +45,7 @@ void CKraidSpikeMovablePlatformComponent_OnStickedWallTimeElapsed(UnkSpikePlatfo
 void fn_7100951f40(UnkSpikePlatform* self, f32 dt);
 
 static inline const UnkKraidTunableDelays* Delays() {
-    return reinterpret_cast<const UnkKraidTunableDelays*>(&g_unk_71726f3440);
+    return reinterpret_cast<const UnkKraidTunableDelays*>(&g_tunable_char_class_kraid_ai_component);
 }
 
 void CKraidSpikeMovablePlatformComponent_AdvanceTimersAndSwitchToMotionSpeed(UnkSpikePlatform* self, f32 dt) {

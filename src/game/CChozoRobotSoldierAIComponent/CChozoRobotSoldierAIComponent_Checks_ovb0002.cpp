@@ -1,6 +1,6 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py unit 694): three small checks of the component.
 // fn_7100472fa4: whether the timer at +0x14b1c is running (at least 0 and under the tuning's limit at
-// +0x2c of g_unk_71726cc6d8). fn_7100474ae0: whether the owner's (+0x30) target (fn_7100d7c990) has a
+// +0x2c of g_tunable_char_class_chozo_robot_soldier_ai_component). fn_7100474ae0: whether the owner's (+0x30) target (fn_7100d7c990) has a
 // +0x208 object whose count (fn_71009e8590) is above 1. fn_7100473378: after the base step
 // (fn_7101106af4), when the flag at +0x48 is set and +0x14b84 is still 0, sets +0x14b84 to 1 with the
 // tuning's chance (+0x50), unless the state machine (+0x1170 count, +0x1178 node) is in a state other
@@ -48,7 +48,7 @@ static_assert(__builtin_offsetof(UnkRobotSoldierAI_ovb0002, field_0x14b84) == 0x
 
 bool fn_7100472fa4(UnkRobotSoldierAI_ovb0002* self) {
     f32 t = self->field_0x14b1c;
-    return (t >= 0.0f) & (t < g_unk_71726cc6d8.field_0x2c);
+    return (t >= 0.0f) & (t < g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c);
 }
 
 // As src/game/CChozoWarriorAIComponent/fn_710049cbd8.cpp declares it.
@@ -80,6 +80,6 @@ void fn_7100473378(UnkRobotSoldierAI_ovb0002* self) {
         }
     }
     f32 r = (f32)((rand() & 0x7fff) * (1.0 / 32767.0));
-    if (r <= g_unk_71726cc6d8.field_0x50)
+    if (r <= g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x50)
         self->field_0x14b84 = 1;
 }

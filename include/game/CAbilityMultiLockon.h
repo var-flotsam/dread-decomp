@@ -12,7 +12,7 @@ struct UnkSmLockon_A1_b64;
 
 const base::global::CStrId& fn_71003182d8();  // The ability's id.
 extern char g_unk_7101a22fe8[];
-extern UnkTunable g_unk_71726af8b0;
+extern UnkTunable g_tunable_ability_multi_lockon;
 extern void* g_unk_7101a22db8[];  // CAbilityMultiLockon's vtable
 extern void* g_unk_7101a23040[];  // the vtable of the member at +0x3f0
 void fn_710031c208(UnkSmLockon_A1_b64*);

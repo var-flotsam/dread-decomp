@@ -12,10 +12,10 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/GUI/CHUD.h"
-#include "reflected/GUI/CHUD/SResourceAnimation.h"
+#include "reflected/GUI/CHUD/CBombAnimation.h"
 #include "reflected/GUI/CHUD/CEnergyAnimation.h"
 #include "reflected/GUI/CHUD/CMissileAnimation.h"
-#include "reflected/GUI/CHUD/CBombAnimation.h"
+#include "reflected/GUI/CHUD/SResourceAnimation.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;

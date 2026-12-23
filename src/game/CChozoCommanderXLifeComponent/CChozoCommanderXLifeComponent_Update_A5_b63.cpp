@@ -1,7 +1,7 @@
 // CChozoCommanderXLifeComponent's unit (tools/tu_map.py): after the base update fn_7101160078, follows the
 // wanted flag (+0x269) with the active flag (+0x268), setting a timeline id on the owner (+0x30, +0x2e8) when
 // it turns on and removing it when it turns off. While active it clears the wanted flag, adds the time to
-// +0x26c and puts the +0x240 object's +0xa8 (at least 0.1) into +0x7c of the tunable g_unk_7172790a08;
+// +0x26c and puts the +0x240 object's +0xa8 (at least 0.1) into +0x7c of the tunable g_tunable_char_class_tweak_play_rate_track;
 // otherwise it moves that value towards 1.3 at twice the time step. Then counts +0x274 down at twice the time
 // step and reports the owner's +0x220 bag value (fn_710033187c). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
@@ -47,7 +47,7 @@ struct UnkCommanderLife_A5_b63 {
 };
 
 static inline f32& Rate_A5_b63() {
-    return g_unk_7172790a08.field_0x7c;
+    return g_tunable_char_class_tweak_play_rate_track.field_0x7c;
 }
 
 struct UnkCommanderBagHolder_A5_b63 {

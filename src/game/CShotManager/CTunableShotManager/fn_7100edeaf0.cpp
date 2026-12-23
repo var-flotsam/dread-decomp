@@ -167,7 +167,7 @@ extern char g_unk_71729cf278[];
 extern char g_unk_71729cf279[];
 UnkEnumType* fn_7100ad648c();
 extern char g_unk_71729cf27a[];
-extern UnkStruct_71729cf280 g_unk_71729cf280;
+extern UnkStruct_71729cf280 g_tunable_shot_manager;
 void fn_7100ed4024(UnkStruct_71729cf280* self);  // its constructor
 void fn_7100ed40dc(void* self);  // its destructor, as registered
 
@@ -271,8 +271,8 @@ void CShotManager_InitStatics() {
     fn_710009ec00(g_unk_71729cf279, fn_7100ad648c());
     fn_7100ed365c();
     fn_710009ec00(g_unk_71729cf27a, g_unk_71729da448.field_0x190);
-    fn_7100ed4024(&g_unk_71729cf280);
-    __cxa_atexit(fn_7100ed40dc, &g_unk_71729cf280, g_unk_7101a19000);
+    fn_7100ed4024(&g_tunable_shot_manager);
+    __cxa_atexit(fn_7100ed40dc, &g_tunable_shot_manager, g_unk_7101a19000);
     g_unk_71729da448.field_0x40 = 1.0f;
     g_unk_71729da448.field_0x44 = 0.5f;
     g_unk_71729da448.field_0x48 = 0.0f;

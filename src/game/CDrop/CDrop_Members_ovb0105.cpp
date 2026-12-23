@@ -75,23 +75,23 @@ f32 CDrop_GetEasyModeScaledAmount(CDrop* self) {
     if (fn_7100dffc58(g_unk_7101d47310) == 3) {
         base::global::StringPoolEntry* item = self->item.data;
         if (item == g_unk_71727c1048.data)
-            return ScaledAmount(self->amount, g_unk_7172a0a0a8.fEasyModeDropAmountFactor_Life);
+            return ScaledAmount(self->amount, g_tunable_player_life_component.fEasyModeDropAmountFactor_Life);
         if (item == g_unk_71727c1050.data)
-            return ScaledAmount(self->amount, g_unk_7172a0a0a8.fEasyModeDropAmountFactor_LifeBig);
+            return ScaledAmount(self->amount, g_tunable_player_life_component.fEasyModeDropAmountFactor_LifeBig);
         if (item == g_unk_71727c1058.data)
-            return ScaledAmount(self->amount, g_unk_7172a0a0a8.fEasyModeDropAmountFactor_Missile);
+            return ScaledAmount(self->amount, g_tunable_player_life_component.fEasyModeDropAmountFactor_Missile);
         if (item == g_unk_71727c1060.data)
-            return ScaledAmount(self->amount, g_unk_7172a0a0a8.fEasyModeDropAmountFactor_MissileBig);
+            return ScaledAmount(self->amount, g_tunable_player_life_component.fEasyModeDropAmountFactor_MissileBig);
         if (item == g_unk_71727c1068.data)
-            return ScaledAmount(self->amount, g_unk_7172a0a0a8.fEasyModeDropAmountFactor_PowerBomb);
+            return ScaledAmount(self->amount, g_tunable_player_life_component.fEasyModeDropAmountFactor_PowerBomb);
         if (item == g_unk_71727c1070.data)
-            return ScaledAmount(self->amount, g_unk_7172a0a0a8.fEasyModeDropAmountFactor_PowerBombBig);
+            return ScaledAmount(self->amount, g_tunable_player_life_component.fEasyModeDropAmountFactor_PowerBombBig);
         if (item == g_unk_71727c1078.data) {
             f32 amount = self->amount;
-            f32 limit = g_unk_71727c10c8.fMiniXMissileAmount;
+            f32 limit = g_tunable_droppable_billboard.fMiniXMissileAmount;
             if (amount + 0.001f >= limit && amount - 0.001f <= limit)
-                return ScaledAmount(amount, g_unk_7172a0a0a8.fEasyModeDropAmountFactor_MiniXMissile);
-            return ScaledAmount(amount, g_unk_7172a0a0a8.fEasyModeDropAmountFactor_MiniXLife);
+                return ScaledAmount(amount, g_tunable_player_life_component.fEasyModeDropAmountFactor_MiniXMissile);
+            return ScaledAmount(amount, g_tunable_player_life_component.fEasyModeDropAmountFactor_MiniXLife);
         }
     }
     return self->amount;

@@ -38,16 +38,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassGroundShockerAttack, CCharClassAttack);
 const base::reflection::CClass* CCharClassGroundShockerAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack
-extern bool refl_fields_added asm("g_unk_71726e7c20");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726e7be0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710059fc94");
+extern CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack g_tunable_char_class_ground_shocker_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_AddAttributes(CClass*) {}
 void CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassGroundShockerAttack, fMinAttackDistance), (DefaultValue, -1.0f));
@@ -56,7 +54,7 @@ void CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_A
     DREAD_REFLECTED_FIELD(f32, "fHitLoopDuration", offsetof(CTunableCharClassGroundShockerAttack, fHitLoopDuration), (DefaultValue, 2.0f));
     DREAD_REFLECTED_FIELD(f32, "fVulnerableAfterHitDuration", offsetof(CTunableCharClassGroundShockerAttack, fVulnerableAfterHitDuration), (DefaultValue, 2.5f));
     DREAD_REFLECTED_FIELD(f32, "fVulnerableOnPushDuration", offsetof(CTunableCharClassGroundShockerAttack, fVulnerableOnPushDuration), (DefaultValue, 2.5f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "GroundShocker");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_ground_shocker_attack, "GroundShocker");
 }
 bool CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_Hash() { return -1; }

@@ -18,7 +18,7 @@ struct UnkHeatDefaults_l86bf60 {
     u8 pad_0x0[0x60];
     f32 factor;  // +0x60
 };
-extern UnkHeatDefaults_l86bf60 g_unk_7172729300;
+extern UnkHeatDefaults_l86bf60 g_tunable_heatable_shield;
 
 struct UnkHeatTarget_l86bf60 {
     u8 pad_0x0[0x30];
@@ -95,11 +95,11 @@ inline bool IsSet(const CStrId& id) {
 }
 
 static inline UnkTunableRegistry* Registry() {
-    UnkTunableRegistry* registry = g_unk_7101d47350;
+    UnkTunableRegistry* registry = g_tunable_manager;
     if (!registry) {
         registry = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(registry);
-        g_unk_7101d47350 = registry;
+        g_tunable_manager = registry;
     }
     return registry;
 }
@@ -140,7 +140,7 @@ u32 fn_710086bf60(UnkHeatableShield_l86bf60* self, UnkHeatHit_l86bf60* hit) {
         f32 max_heat = hit->max_heat;
         if (max_heat > heat) {
             f32 rate = hit->rate;
-            f32 factor = g_unk_7172729300.factor;
+            f32 factor = g_tunable_heatable_shield.factor;
             if (IsSet(e->group) && IsSet(e->name)) {
                 UnkTunableRegistry* registry = Registry();
                 const char* group = e->group.Text();

@@ -72,7 +72,7 @@ struct UnkColor4_lb4190c {
 };
 
 static inline const base::math::CVector3D* MarkerColors_lb4190c() {
-    return reinterpret_cast<const base::math::CVector3D*>(&g_unk_71727ca410);
+    return reinterpret_cast<const base::math::CVector3D*>(&g_tunable_minimap_manager);
 }
 
 // The colour of a marker kind: one of nine kinds picks its entry of the table.

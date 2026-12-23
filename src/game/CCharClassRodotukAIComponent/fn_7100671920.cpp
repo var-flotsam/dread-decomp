@@ -19,7 +19,7 @@ struct UnkStatics_7100671920 {
 extern UnkStatics_7100671920 g_unk_71726ff920 __attribute__((visibility("hidden")));
 extern char g_unk_71726fede8[];
 extern char g_unk_71726fede9[];
-extern UnkTunable g_unk_71726fedf0;
+extern UnkTunable g_tunable_char_class_rodotuk_ai_component;
 extern void* g_unk_7101a5dc20[];
 namespace CCharClassRodotukAIComponent::SAbsorbConfig { enum class EType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig::EType, UnkEnumType>::object asm("g_unk_71726fee48");
@@ -60,7 +60,7 @@ void CCharClassRodotukAIComponent_InitStatics() {
     fn_710009ec00(g_unk_71726fede8, g_unk_71726ff920.field_0x28);
     fn_710066d22c();
     fn_710009ec00(g_unk_71726fede9, g_unk_71726ff920.field_0x160);
-    InitTunable(&g_unk_71726fedf0, fn_7100136ecc, g_unk_7101a5dc20, fn_7100075104);
+    InitTunable(&g_tunable_char_class_rodotuk_ai_component, fn_7100136ecc, g_unk_7101a5dc20, fn_7100075104);
     InitEnum(&base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig::EType, UnkEnumType>::object, "CCharClassRodotukAIComponent::SAbsorbConfig::EType", fn_710066e054, fn_710066de48,
              g_unk_71726fef60, &g_unk_71726fef68, fn_710066fc5c, &g_unk_71726fef88, fn_710066fc68);
     {

@@ -11,10 +11,10 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
-#include "reflected/CGameManager/CTunableMusicVolume.h"
-#include "reflected/CGameManager/CTunableGraphicSettings.h"
-#include "reflected/CGameManager/CTunableGameManager.h"
 #include "reflected/CGameManager/CTunableEnemies.h"
+#include "reflected/CGameManager/CTunableGameManager.h"
+#include "reflected/CGameManager/CTunableGraphicSettings.h"
+#include "reflected/CGameManager/CTunableMusicVolume.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -22,16 +22,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CGameManager::CTunableGameManager
-extern bool g_unk_71727be8a0;
-extern base::tunable::CTunable g_unk_71727be870;
-base::tunable::CTunable* fn_7100de2e20(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category);
+extern CGameManager::CTunableGameManager g_tunable_game_manager;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CGameManager::CTunableGameManager::refl_AddAttributes(CClass*) {}
 void CGameManager::CTunableGameManager::refl_AddFields(CClass* cls) {
-    if (g_unk_71727be8a0)
+    if (fields_added)
         return;
-    g_unk_71727be8a0 = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(s32, "iConfigMode", offsetof(CTunableGameManager, iConfigMode), (DefaultValue, 1));
@@ -39,7 +37,7 @@ void CGameManager::CTunableGameManager::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bSamusCenterPointDebug", offsetof(CTunableGameManager, bSamusCenterPointDebug), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bCheatDetectedDebug", offsetof(CTunableGameManager, bCheatDetectedDebug), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bForceHardMode", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    fn_7100de2e20(base::tunable::TunableManager(), &g_unk_71727be870, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_game_manager, "");
 }
 bool CGameManager::CTunableGameManager::refl_Equals(const void*, const void*) { return false; }
 s32 CGameManager::CTunableGameManager::refl_Hash() { return -1; }
@@ -91,20 +89,18 @@ DREAD_REFLECTED_DECLARED_CLASS(CGameManager::CTunableGraphicSettings, base::tuna
 const base::reflection::CClass* CGameManager::CTunableGraphicSettings::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CGameManager::CTunableMusicVolume
-extern bool g_unk_71727be900;
-extern base::tunable::CTunable g_unk_71727be8d8;
-base::tunable::CTunable* fn_7100de3a68(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category);
+extern CGameManager::CTunableMusicVolume g_tunable_music_volume;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CGameManager::CTunableMusicVolume::refl_AddAttributes(CClass*) {}
 void CGameManager::CTunableMusicVolume::refl_AddFields(CClass* cls) {
-    if (g_unk_71727be900)
+    if (fields_added)
         return;
-    g_unk_71727be900 = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fVolumeInMenu", offsetof(CTunableMusicVolume, fVolumeInMenu), (DefaultValue, 0.7f), (Description, "Multiplier for the music volume in menu"));
-    fn_7100de3a68(base::tunable::TunableManager(), &g_unk_71727be8d8, "MUSIC");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_music_volume, "MUSIC");
 }
 bool CGameManager::CTunableMusicVolume::refl_Equals(const void*, const void*) { return false; }
 s32 CGameManager::CTunableMusicVolume::refl_Hash() { return -1; }

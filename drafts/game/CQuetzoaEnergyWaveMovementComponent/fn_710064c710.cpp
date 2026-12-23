@@ -26,7 +26,7 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
                    u32 mask, UnkObjB_b189* skip);
 
 // CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack
-extern base::reflection::UnkTunable g_unk_71726fb238;
+extern base::reflection::UnkTunable g_tunable_char_class_quetzoa_energy_wave_attack;
 
 struct UnkEnergyWaveTunable_l64c710 {
     u8 pad_0x0[0x28];
@@ -136,7 +136,7 @@ void fn_710064c710(UnkEnergyWaveMovement_l64c710* self, f32 dt) {
     fn_7100ac3a78(reinterpret_cast<UnkNailongThornMovement*>(self), dt);
     f32 charge = self->charge_time + dt;
     self->charge_time = charge;
-    const UnkEnergyWaveTunable_l64c710* tunable = reinterpret_cast<const UnkEnergyWaveTunable_l64c710*>(&g_unk_71726fb238);
+    const UnkEnergyWaveTunable_l64c710* tunable = reinterpret_cast<const UnkEnergyWaveTunable_l64c710*>(&g_tunable_char_class_quetzoa_energy_wave_attack);
     if (self->state == 2) {
         if (charge > tunable->electrify_time)
             fn_7100232c68(self->owner);

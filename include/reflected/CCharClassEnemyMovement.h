@@ -45,7 +45,7 @@ public:
     EAIAnimationStates eInitialState;  // 0x70
     ETurn180Mode eTurn180Mode;  // 0x74
     base::global::CStrId sIdleAnim;  // 0x78: the property sIdleAnim of its reflection, which the getter finds here (the name is the property's)
-    CEnemyMovementWalkingAnims oWalkingAnims;  // 0x80: the animations of walking (the name is inferred, after those properties and CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingAnims;  // 0x80: the animations of walking (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
     base::global::CStrId sFlyingRelaxAnim;  // 0xc0: the property sFlyingRelaxAnim of its reflection, which the getter finds here (the name is the property's)
     base::global::CStrId sFlyingFrontAnim;  // 0xc8: the property sFlyingFrontAnim of its reflection, which the getter finds here (the name is the property's)
     base::global::CStrId sFlyingBackAnim;  // 0xd0: the property sFlyingBackAnim of its reflection, which the getter finds here (the name is the property's)

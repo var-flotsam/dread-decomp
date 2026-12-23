@@ -1093,7 +1093,7 @@ address,size,name,name_source,subsystem,status
 0x7100923654,244,CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_GetClass,reflection,game/characters,O
 0x7100923748,476,CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_AddFields,reflection,game/characters,O
 0x7100923924,388,CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_InitClass,reflection,game/characters,O
-0x7100923aa8,696,fn_7100923aa8,unknown,game/characters?,O
+0x7100923aa8,696,CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x7100923d60,348,fn_7100923d60,unknown,game/characters?,O
 0x7100923ebc,196,fn_7100923ebc,unknown,game/characters?,O
 0x7100923f80,36,fn_7100923f80,unknown,game/characters?,O
@@ -1374,7 +1374,7 @@ address,size,name,name_source,subsystem,status
 0x7100933200,244,CMetroidCameraCtrl::CTunableMetroidCameraCtrl::refl_GetClass,reflection,game,O
 0x71009332f4,4084,CMetroidCameraCtrl::CTunableMetroidCameraCtrl::refl_AddFields,reflection,game,O
 0x71009342e8,388,CMetroidCameraCtrl::CTunableMetroidCameraCtrl::refl_InitClass,reflection,game,O
-0x710093446c,696,fn_710093446c,unknown,game?,O
+0x710093446c,696,CMetroidCameraCtrl::CTunableMetroidCameraCtrl::refl_RegisterTunable,reflection,game?,O
 0x7100934724,176,fn_7100934724,unknown,game?,O
 0x71009347d4,56,fn_71009347d4,unknown,game?,O
 0x710093480c,64,fn_710093480c,unknown,game?,O
@@ -1529,7 +1529,7 @@ address,size,name,name_source,subsystem,status
 0x710093c928,3104,CMorphBallMovement::CTunableMorphBallMovement::refl_AddFields,reflection,game,O
 0x710093d548,388,CMorphBallMovement::CTunableMorphBallMovement::refl_InitClass,reflection,game,O
 0x710093d6cc,380,fn_710093d6cc,unknown,game?,O
-0x710093d848,696,fn_710093d848,unknown,game?,O
+0x710093d848,696,CMorphBallMovement::CTunableMorphBallMovement::refl_RegisterTunable,reflection,game?,O
 0x710093db00,2684,fn_710093db00,unknown,game?,U
 0x710093e57c,1256,fn_710093e57c,unknown,game?,O
 0x710093ea64,36,fn_710093ea64,unknown,game?,O
@@ -2202,7 +2202,7 @@ address,size,name,name_source,subsystem,status
 0x71009754a8,244,CCharacterMovement::CTunableCharacterMovement::refl_GetClass,reflection,game/characters,O
 0x710097559c,352,CCharacterMovement::CTunableCharacterMovement::refl_AddFields,reflection,game/characters,O
 0x71009756fc,388,CCharacterMovement::CTunableCharacterMovement::refl_InitClass,reflection,game/characters,O
-0x7100975880,696,fn_7100975880,unknown,game/characters?,O
+0x7100975880,696,CCharacterMovement::CTunableCharacterMovement::refl_RegisterTunable,reflection,game/characters?,O
 0x7100975b38,4,CCharacterMovement::refl_AddAttributes,reflection,game/characters,O
 0x7100975b3c,244,CCharacterMovement::refl_GetClass,reflection,game/characters,O
 0x7100975c30,4,CCharacterMovement::refl_AddFields,reflection,game/characters,O
@@ -2587,7 +2587,7 @@ address,size,name,name_source,subsystem,status
 0x71009885d0,244,CSamusAirMovementState::CTunableSamusAirMovementState::refl_GetClass,reflection,game/player,O
 0x71009886c4,632,CSamusAirMovementState::CTunableSamusAirMovementState::refl_AddFields,reflection,game/player,O
 0x710098893c,388,CSamusAirMovementState::CTunableSamusAirMovementState::refl_InitClass,reflection,game/player,O
-0x7100988ac0,696,fn_7100988ac0,unknown,game/player?,O
+0x7100988ac0,696,CSamusAirMovementState::CTunableSamusAirMovementState::refl_RegisterTunable,reflection,game/player?,O
 0x7100988d78,132,fn_7100988d78,unknown,game/player?,m
 0x7100988dfc,144,fn_7100988dfc,unknown,game/player?,O
 0x7100988e8c,140,fn_7100988e8c,unknown,game/player?,O
@@ -2840,7 +2840,7 @@ address,size,name,name_source,subsystem,status
 0x7100997c84,244,CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_GetClass,reflection,game/player,O
 0x7100997d78,6696,CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_AddFields,reflection,game/player,O
 0x71009997a0,388,CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_InitClass,reflection,game/player,O
-0x7100999924,696,fn_7100999924,unknown,game/player?,O
+0x7100999924,696,CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_RegisterTunable,reflection,game/player?,O
 0x7100999bdc,4,CSamusGrappleMovementState::CParams::refl_AddAttributes,reflection,game/player,O
 0x7100999be0,244,CSamusGrappleMovementState::CParams::refl_GetClass,reflection,game/player,O
 0x7100999cd4,4,CSamusGrappleMovementState::CParams::refl_AddFields,reflection,game/player,O
@@ -2952,7 +2952,7 @@ address,size,name,name_source,subsystem,status
 0x710099f814,244,CSamusHangMovementState::CTunableSamusHangMovementState::refl_GetClass,reflection,game/player,O
 0x710099f908,724,CSamusHangMovementState::CTunableSamusHangMovementState::refl_AddFields,reflection,game/player,O
 0x710099fbdc,388,CSamusHangMovementState::CTunableSamusHangMovementState::refl_InitClass,reflection,game/player,O
-0x710099fd60,696,fn_710099fd60,unknown,game/player?,O
+0x710099fd60,696,CSamusHangMovementState::CTunableSamusHangMovementState::refl_RegisterTunable,reflection,game/player?,O
 0x71009a0018,108,fn_71009a0018,unknown,game/player?,m
 0x71009a0084,128,fn_71009a0084,unknown,game/player?,O
 0x71009a0104,496,fn_71009a0104,unknown,game/player?,O
@@ -3056,7 +3056,7 @@ address,size,name,name_source,subsystem,status
 0x71009a4d20,244,CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_GetClass,reflection,game/player,O
 0x71009a4e14,3660,CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_AddFields,reflection,game/player,O
 0x71009a5c60,388,CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_InitClass,reflection,game/player,O
-0x71009a5de4,696,fn_71009a5de4,unknown,game/player?,O
+0x71009a5de4,696,CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_RegisterTunable,reflection,game/player?,O
 0x71009a609c,96,fn_71009a609c,unknown,game/player?,O
 0x71009a60fc,8,fn_71009a60fc,unknown,game/player?,O
 0x71009a6104,8,fn_71009a6104,unknown,game/player?,O
@@ -4222,7 +4222,7 @@ address,size,name,name_source,subsystem,status
 0x71009dc3c0,244,CSamusMovement::CTunableSamusMovement::refl_GetClass,reflection,game/player,O
 0x71009dc4b4,4392,CSamusMovement::CTunableSamusMovement::refl_AddFields,reflection,game/player,O
 0x71009dd5dc,388,CSamusMovement::CTunableSamusMovement::refl_InitClass,reflection,game/player,O
-0x71009dd760,696,fn_71009dd760,unknown,game/player?,O
+0x71009dd760,696,CSamusMovement::CTunableSamusMovement::refl_RegisterTunable,reflection,game/player?,O
 0x71009dda18,4,CSamusMovement::refl_AddAttributes,reflection,game/player,O
 0x71009dda1c,244,CSamusMovement::refl_GetClass,reflection,game/player,O
 0x71009ddb10,5308,CSamusMovement::refl_AddFields,reflection,game/player,O

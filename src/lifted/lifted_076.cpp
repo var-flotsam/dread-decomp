@@ -946,14 +946,6 @@ char* fn_7100769d84(char* p0) {
     return callee::fn_710024fad0(r6_0);
 }
 
-namespace callee { char* fn_7100769854(); }
-namespace h { extern HIDDEN char g_unk_7172713c98[]; }
-char* fn_7100769dc0() {
-    char* r0_0 = callee::fn_7100769854();
-    char* r1_0 = (char*)h::g_unk_7172713c98;
-    return r1_0;
-}
-
 extern char g_unk_7101a6eb18[];
 namespace callee { char* fn_710024f6d4(char*); }
 namespace callee { char* fn_7100c04264(char*); }

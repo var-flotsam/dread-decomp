@@ -1,6 +1,6 @@
 // CChozoCommanderSentenceSphereMovementComponent's unit (the name from reflection): with the movement
 // component as second argument, sets its state (+0xc8) to 1, gives its damage request the tunable's value
-// (+0xc0 of g_unk_7172716160, fn_71008c1538) and copies the unit's static string id into +0xb8.
+// (+0xc0 of g_tunable_char_class_attack_component, fn_71008c1538) and copies the unit's static string id into +0xb8.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -28,6 +28,6 @@ struct UnkTunableView_A2_b70 {
 void CChozoCommanderSentenceSphereMovementComponent_FillDamageParams(void*, UnkSentenceSphereMovement_A2_b70* self) {
     self->state = 1;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self),
-                  reinterpret_cast<const UnkTunableView_A2_b70*>(&g_unk_7172716160)->field_0xc0);
+                  reinterpret_cast<const UnkTunableView_A2_b70*>(&g_tunable_char_class_attack_component)->field_0xc0);
     self->id = g_unk_71726ca0f0;
 }

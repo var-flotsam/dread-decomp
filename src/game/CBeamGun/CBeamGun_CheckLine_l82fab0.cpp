@@ -21,7 +21,7 @@ struct UnkLineCheck_l82fab0;
 
 void fn_71008350e0(UnkGun_b44a2* self, UnkActor* actor, f32* distance, bool* found);
 bool fn_7100ecd1a4(UnkLineCheck_l82fab0* self, const Vector3* from, const Vector3* to);
-extern UnkGun_b44a2 g_unk_7172725ea8;
+extern UnkGun_b44a2 g_tunable_gun;
 
 struct UnkBeamGun_l82fab0 {
     u8 pad_0x0[0x18];
@@ -104,7 +104,7 @@ bool fn_710082fab0(UnkBeamGun_l82fab0* self, const Vector3* pos, const Vector3* 
                    bool use_tree) {
     f32 distance = 0.0f;
     bool found = false;
-    fn_71008350e0(&g_unk_7172725ea8, self->actor, &distance, &found);
+    fn_71008350e0(&g_tunable_gun, self->actor, &distance, &found);
     Vector3 back = *pos - distance * *dir;
     Vector3 start = *pos;
     if (found) {

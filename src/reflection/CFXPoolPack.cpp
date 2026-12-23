@@ -2,10 +2,12 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (2 types):
-// each class's functions are in a namespace of its name (base/reflection/ReflectedClass.h): its
-// getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass), the functions the
-// descriptor points to (those of a known uniform shape defined, the others declared) and the
-// attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -15,35 +17,30 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "reflected/CFXPool/CDefinition.h"
+#include "reflected/CFXPoolPack.h"
+#include "base/reflection/ValueOps.h"
+#include "base/global/CRntVector.h"
+#include "base/reflection/CollectionTypeMapper.h"
 namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CFXPoolPack
-namespace CFXPoolPack {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CFXPoolPack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10200u);
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CFXPool::CDefinition>", "lPoolDefinitions", 0x0);
+void CFXPoolPack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CFXPool::CDefinition>", "lPoolDefinitions", offsetof(CFXPoolPack, lPoolDefinitions));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj);
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj);
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CFXPoolPack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CFXPoolPack::refl_Hash() { return -1; }
+struct CFXPoolPack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CFXPoolPack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -54,28 +51,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CFXPoolPack
-DREAD_REFLECTED_ROOT_CLASS(CFXPoolPack);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CFXPoolPack);
+#pragma GCC diagnostic pop
 
 // CFXPool::CDefinition
-namespace CFXPool::CDefinition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sFile", 0x0, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("EFXType", "eType", 0x8, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(u32, "uSize", 0xc, (DefaultValue, 1));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CFXPool::CDefinition::refl_AddAttributes(CClass*) {}
+void CFXPool::CDefinition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sFile", offsetof(CDefinition, sFile), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD_OF("EFXType", "eType", offsetof(CDefinition, eType), (DefaultValue, EFXType::FXTYPE_PARTICLESYSTEM));
+    DREAD_REFLECTED_FIELD(u32, "uSize", offsetof(CDefinition, uSize), (DefaultValue, 1));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj);
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj);
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x10;
+bool CFXPool::CDefinition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CFXPool::CDefinition::refl_Hash() { return -1; }
+struct CFXPool::CDefinition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDefinition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -86,35 +77,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CFXPool::CDefinition
-DREAD_REFLECTED_ROOT_CLASS(CFXPool::CDefinition);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CFXPool::CDefinition);
+#pragma GCC diagnostic pop
 
 const base::reflection::CType* fn_710104c598();
 const base::reflection::CType* fn_710104cc64();
 void fn_710104e078();
 void fn_710104e0e0();
 void fn_710104e0ec();
-void fn_710104e0fc();
-void fn_710104e110();
-void fn_710104e118();
-void fn_710104e12c();
-void fn_710104e134();
-void fn_710104e140();
-void fn_710104e14c();
-void fn_710104e150();
-void fn_710104e164();
 void fn_710104e2e8();
 void fn_710104e350();
 void fn_710104e35c();
-void fn_710104e36c();
-void fn_710104e380();
-void fn_710104e388();
-void fn_710104e39c();
-void fn_710104e3a4();
-void fn_710104e3b0();
-void fn_710104e3bc();
-void fn_710104e3c0();
-void fn_710104e3d4();
 void fn_710104f5f8();
 void fn_710104f600();
 void fn_710104f6b4();
@@ -137,60 +110,34 @@ void fn_71010500b8();
 void fn_71010500c4();
 void fn_71010500d8();
 void fn_71010501b0();
-struct UnkRefl_fn_710104df08;
-struct UnkRefl_fn_710104c598;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710104df08> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710104e12c;
-    static constexpr SlotFn copy_construct = &fn_710104e134;
-    static constexpr SlotFn move_construct = &fn_710104e140;
-    static constexpr SlotFn destroy = &fn_710104e14c;
-    static constexpr SlotFn copy_assign = &fn_710104e150;
-    static constexpr SlotFn move_assign = &fn_710104e164;
-    static constexpr SlotFn equals = &fn_710104e0fc;
-    static constexpr SlotFn hash = &fn_710104e110;
-    static constexpr SlotFn type_of = &fn_710104e118;
     static constexpr SlotFn get = &fn_710104e078;
     static constexpr SlotFn set = &fn_710104e0e0;
     static constexpr SlotFn increment = &fn_710104e0ec;
     static const CType* pointee() { return CFXPool::CDefinition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_710104c598> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementIterator";
-    using Init = UnkRefl_fn_710104df08;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710104df08*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_710104c598>();
-struct UnkRefl_fn_710104e178;
-struct UnkRefl_fn_710104c674;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710104e178> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710104e39c;
-    static constexpr SlotFn copy_construct = &fn_710104e3a4;
-    static constexpr SlotFn move_construct = &fn_710104e3b0;
-    static constexpr SlotFn destroy = &fn_710104e3bc;
-    static constexpr SlotFn copy_assign = &fn_710104e3c0;
-    static constexpr SlotFn move_assign = &fn_710104e3d4;
-    static constexpr SlotFn equals = &fn_710104e36c;
-    static constexpr SlotFn hash = &fn_710104e380;
-    static constexpr SlotFn type_of = &fn_710104e388;
     static constexpr SlotFn get = &fn_710104e2e8;
     static constexpr SlotFn set = &fn_710104e350;
     static constexpr SlotFn increment = &fn_710104e35c;
     static const CType* pointee() { return CFXPool::CDefinition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_710104c674> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_710104e178;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710104e178*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_710104c674>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CFXPool::CDefinition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_710104d330;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_710104d330> {

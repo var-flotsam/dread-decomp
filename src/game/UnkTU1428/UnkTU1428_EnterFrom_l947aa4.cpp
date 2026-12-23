@@ -36,7 +36,7 @@ struct UnkKraidCreatureVec {
 };
 
 struct UnkBallTunable_l9459b8;
-extern UnkBallTunable_l9459b8 g_unk_71727393d8;
+extern UnkBallTunable_l9459b8 g_tunable_morph_ball_movement;
 extern __attribute__((visibility("hidden"))) char g_unk_71727394b0[];
 
 struct UnkMorphBallTunable_7aa4 {
@@ -176,7 +176,7 @@ void fn_7100947aa4(UnkMorphBallMovement_7aa4* self, UnkMorphBallActor_7aa4* acto
             actor->movement->SetVelocity(&v);
             self->field_0x2608 = actor->movement->field_0x2324;
             self->can_pop_up = false;
-            const auto* tunable = reinterpret_cast<const UnkMorphBallTunable_7aa4*>(&g_unk_71727393d8);
+            const auto* tunable = reinterpret_cast<const UnkMorphBallTunable_7aa4*>(&g_tunable_morph_ball_movement);
             if (actor->movement->field_0x51a5 && tunable->field_0x3c == 2) {
                 self->can_pop_up = true;
                 if (actor->movement->field_0xf9) {

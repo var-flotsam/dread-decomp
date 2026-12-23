@@ -61,7 +61,7 @@ void CKraidSpinningNailsAttack_StartAndSelectPattern(UnkKraidNailsAttack_A3_b73*
     }
     ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
     ReflectedObject* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr;
-    s32 index = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_unk_71726f0b10) + 0x24);
+    s32 index = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_tunable_char_class_kraid_spinning_nails_attack) + 0x24);
     if (index == -1) {
         bool alt = *reinterpret_cast<u32*>(reinterpret_cast<char*>(kraid) + 0x1140) != 0;
         u32 count = *reinterpret_cast<u32*>(self->set + (alt ? 0x120 : 0xf8));

@@ -153,7 +153,7 @@ struct UnkGrappleSmTunable_ovb0047 {
     f32 retract_speed;  // fRetractSpeed
 };
 static inline const UnkGrappleSmTunable_ovb0047* Tunable_ovb0047() {
-    return reinterpret_cast<const UnkGrappleSmTunable_ovb0047*>(&g_unk_71727232d8);
+    return reinterpret_cast<const UnkGrappleSmTunable_ovb0047*>(&g_tunable_grapple_beam_component);
 }
 
 static inline bool CantFire_ovb0047(UnkGrappleSmOwner_ovb0047* self) {

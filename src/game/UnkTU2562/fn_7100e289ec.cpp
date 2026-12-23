@@ -49,7 +49,7 @@ void fn_7100e289ec(UnkBillboardManager_e289ec* self) {
         CStrId id("Missile0", true);
         second.id.ReleaseAndTake(id);
     }
-    second.field_0x8 = g_unk_71727c1088[g_unk_71727c10c8.bDropsDoRelaxMovement];
+    second.field_0x8 = g_unk_71727c1088[g_tunable_droppable_billboard.bDropsDoRelaxMovement];
     second.color = CColor4F(1.0f, 1.0f, 1.0f, 1.0f);
     second.field_0x20 = CColor4F(0.0f, 0.0f, 0.0f, 0.0f);
     second.field_0x34 = 1.0f;
@@ -62,7 +62,7 @@ void fn_7100e289ec(UnkBillboardManager_e289ec* self) {
         CStrId id("Missile1", true);
         first.id.ReleaseAndTake(id);
     }
-    first.field_0x8 = g_unk_71727c1088[g_unk_71727c10c8.bDropsDoRelaxMovement];
+    first.field_0x8 = g_unk_71727c1088[g_tunable_droppable_billboard.bDropsDoRelaxMovement];
     first.color = CColor4F(1.0f, 1.0f, 1.0f, 1.0f);
     first.field_0x20 = CColor4F(1.0f, 0.0f, 0.0f, 0.0f);
     first.color.a = 1.0f;
@@ -71,7 +71,7 @@ void fn_7100e289ec(UnkBillboardManager_e289ec* self) {
     CDrop* billboard = &self->billboard;
     {
         UnkDropTable copy = set;
-        Show(billboard, g_unk_71727c1058, self, g_unk_71727c10c8.fMissileAmount, copy);
+        Show(billboard, g_unk_71727c1058, self, g_tunable_droppable_billboard.fMissileAmount, copy);
     }
     self->current = billboard;
 }

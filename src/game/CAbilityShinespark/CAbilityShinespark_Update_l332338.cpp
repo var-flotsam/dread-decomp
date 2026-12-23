@@ -58,7 +58,7 @@ void fn_710033003c(UnkShinesparkUpdate_l332338* self);
 void fn_7100332338(UnkShinesparkUpdate_l332338* self, f32 dt) {
     f32 speed = self->link->body->mover->speed;
     const UnkShinesparkTunable_l332338* tunable =
-        reinterpret_cast<const UnkShinesparkTunable_l332338*>(&g_unk_71726b0378);
+        reinterpret_cast<const UnkShinesparkTunable_l332338*>(&g_tunable_ability_shinespark);
     if (tunable->enabled && speed > 50.0f)
         fn_710033003c(self);
 

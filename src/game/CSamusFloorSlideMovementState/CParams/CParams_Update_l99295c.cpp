@@ -76,9 +76,9 @@ void fn_710099295c(UnkFloorSlide_l9931f4* slide, f32 dt) {
 
     f32 limit;
     if (fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)))
-        limit = g_unk_7172740de0.field_0x28 - self->field_0x1d0 - self->field_0x1d4;
+        limit = g_tunable_samus_movement.field_0x28 - self->field_0x1d0 - self->field_0x1d4;
     else
-        limit = g_unk_7172740de0.field_0x24 - self->field_0x1c8 - self->field_0x1cc;
+        limit = g_tunable_samus_movement.field_0x24 - self->field_0x1c8 - self->field_0x1cc;
     if (self->field_0x1b4 >= 0.0f)
         limit += -50.0f;
 

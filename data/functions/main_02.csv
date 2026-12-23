@@ -6109,7 +6109,7 @@ address,size,name,name_source,subsystem,status
 0x71002facc4,244,CAbilityComponent::CTunableAbilityComponent::refl_GetClass,reflection,game/components,O
 0x71002fadb8,2304,CAbilityComponent::CTunableAbilityComponent::refl_AddFields,reflection,game/components,O
 0x71002fb6b8,388,CAbilityComponent::CTunableAbilityComponent::refl_InitClass,reflection,game/components,O
-0x71002fb83c,696,fn_71002fb83c,unknown,game/components?,O
+0x71002fb83c,696,CAbilityComponent::CTunableAbilityComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71002fbaf4,4,CAbilityComponent::refl_AddAttributes,reflection,game/components,O
 0x71002fbaf8,244,CAbilityComponent::refl_GetClass,reflection,game/components,O
 0x71002fbbec,2128,CAbilityComponent::refl_AddFields,reflection,game/components,O

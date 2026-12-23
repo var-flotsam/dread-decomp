@@ -84,7 +84,7 @@ s32 fn_710056a6a8(UnkEmmyAttack_l56a6a8* self, UnkActor* other, UnkHitSource_l56
     }
     if (reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310)) == other) {
         const bool paused = fn_7100df5740(g_unk_7101d47310);
-        const u32 mode = reinterpret_cast<UnkEmmyTunable_l56a6a8*>(&g_unk_71726affc0)->mode;
+        const u32 mode = reinterpret_cast<UnkEmmyTunable_l56a6a8*>(&g_tunable_ability_optic_camouflage)->mode;
         if ((mode == 1 || mode == 2) && paused)
             return 0;
         const bool emmy_paused = is_emmy && paused;

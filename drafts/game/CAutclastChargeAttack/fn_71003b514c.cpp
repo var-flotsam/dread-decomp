@@ -129,7 +129,7 @@ bool fn_71003b514c(UnkActor* actor, const CVector2D* from, const CVector2D* dir)
     if (!body)
         return false;
 
-    const UnkAutclastChargeTunable& tunable = static_cast<UnkAutclastChargeTunable&>(g_unk_71726bd2c8);
+    const UnkAutclastChargeTunable& tunable = static_cast<UnkAutclastChargeTunable&>(g_tunable_char_class_autclast_ai_component);
     CVector2D origin = {from->x, from->y};
     UnkNavHit hit;
     u32 attempts = tunable.field_0x24;

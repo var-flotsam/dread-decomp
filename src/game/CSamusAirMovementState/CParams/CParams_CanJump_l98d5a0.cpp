@@ -20,7 +20,7 @@ struct UnkAirTunable_l98d5a0 {
     u8 pad_0x0[0x23];
     bool free_jumps;  // 0x23
 };
-extern UnkAirTunable_l98d5a0 g_unk_717273afe0;
+extern UnkAirTunable_l98d5a0 g_tunable_samus_air_movement_state;
 
 // The game manager's bytes that this function reads.
 struct UnkManagerFlags_l98d5a0 {
@@ -80,7 +80,7 @@ bool fn_710098d5a0(UnkAirParams_l98d5a0* self) {
     if (!self->MovementAllowsJump())
         return false;
     bool allowed = ManagerFlags()->AllowsJump();
-    if (!allowed || g_unk_717273afe0.free_jumps)
+    if (!allowed || g_tunable_samus_air_movement_state.free_jumps)
         return allowed;
     if (fn_71011428bc(self->owner->inventory, Qid_l98d5a0(g_unk_717275a898)) && !ManagerFlags()->field_0x430)
         return fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));

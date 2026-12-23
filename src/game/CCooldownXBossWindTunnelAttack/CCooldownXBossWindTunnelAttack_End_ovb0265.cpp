@@ -56,7 +56,7 @@ void fn_71004cc42c(UnkWindTunnelEnd_ovb0265* self) {
     ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004cf318())) {
         fn_71004d1fb0(reinterpret_cast<UnkCooldownAI_ovb0265*>(ai));
-        reinterpret_cast<UnkWindTunnelFlag*>(&g_unk_7172790a08)->field_0x40 = 1.0f;
+        reinterpret_cast<UnkWindTunnelFlag*>(&g_tunable_char_class_tweak_play_rate_track)->field_0x40 = 1.0f;
     }
     UnkGameManager* manager = g_unk_7101d47310;
     u64 key;

@@ -7,4 +7,4 @@
 
 struct UnkTunable;
 extern void* g_unk_7101a538e0[];
-extern UnkTunable g_unk_71726f0b10;
+extern UnkTunable g_tunable_char_class_kraid_spinning_nails_attack;

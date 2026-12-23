@@ -20,7 +20,7 @@ struct UnkObsyTunable_l62e3bc {
     u8 pad_0x0[0x24];
     f32 turn_speed;  // 0x24
 };
-extern UnkObsyTunable_l62e3bc g_unk_71726f9128;
+extern UnkObsyTunable_l62e3bc g_tunable_char_class_obsydomithon_ai_component;
 
 struct UnkObsyCtrl_l62e3bc {
     u8 pad_0x0[0x80];
@@ -136,7 +136,7 @@ void fn_710062e3bc(UnkObsydomithonAI_l62e3bc* self, f32 dt) {
     f32 aim = target_rad * 57.29578f;
     f->target_angle = aim;
 
-    f32 step = g_unk_71726f9128.turn_speed * dt;
+    f32 step = g_tunable_char_class_obsydomithon_ai_component.turn_speed * dt;
     f32 cur = f->facing;
     f32 low = cur - step;
     f32 high = cur + step;

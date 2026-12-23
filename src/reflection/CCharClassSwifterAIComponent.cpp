@@ -38,20 +38,18 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassSwifterAIComponent, CCharClassBehaviorT
 const base::reflection::CClass* CCharClassSwifterAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent
-extern bool refl_fields_added asm("g_unk_7172708d50");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172708d28");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006ccd84");
+extern CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent g_tunable_char_class_swifter_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassSwifterAIComponent, fMotionSpeed), (DefaultValue, 100.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Swifter");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_swifter_ai_component, "Swifter");
 }
 bool CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_Hash() { return -1; }

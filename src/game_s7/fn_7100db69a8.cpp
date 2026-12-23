@@ -59,11 +59,11 @@ void fn_7100db69a8(CClass* cls) {
     field23->attrs.Add<f32>(base::reflection::attr::DefaultValue(), 0.0f);
     CVariable* field24 = AddReflectedField(cls, CStrId("iDebugSurvivalLoop", true), base::reflection::ValueType<s32>(), 0x1e0, -1, -1);
     field24->attrs.Add<s32>(base::reflection::attr::DefaultValue(), 0);
-    UnkTunableRegistry* registry = g_unk_7101d47350;
+    UnkTunableRegistry* registry = g_tunable_manager;
     if (!registry) {
         registry = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(registry);
-        g_unk_7101d47350 = registry;
+        g_tunable_manager = registry;
     }
     fn_7100db78b4(registry, &reinterpret_cast<UnkTunable&>(g_unk_71727bd078), "");
 }

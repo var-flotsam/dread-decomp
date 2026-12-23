@@ -19,22 +19,20 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CSubAreaManager::CTunableSubAreaManager
-extern bool refl_fields_added asm("g_unk_71729da8a8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71729da878");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100edff64");
+extern CSubAreaManager::CTunableSubAreaManager g_tunable_sub_area_manager;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSubAreaManager::CTunableSubAreaManager::refl_AddAttributes(CClass*) {}
 void CSubAreaManager::CTunableSubAreaManager::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMaxFadeOutTimeLights", offsetof(CTunableSubAreaManager, fMaxFadeOutTimeLights), (DefaultValue, 1.2f), (Description, "Time that the lights that are dissapearing in the previous subarea take to fade"));
     DREAD_REFLECTED_FIELD(f32, "fMaxFadeInTimeLights", offsetof(CTunableSubAreaManager, fMaxFadeInTimeLights), (DefaultValue, 0.9f), (Description, "Time that the lights that are appearing in the next subarea take to fade"));
     DREAD_REFLECTED_FIELD(bool, "bKillPlayerOutsideScenario", offsetof(CTunableSubAreaManager, bKillPlayerOutsideScenario), (DefaultValue, false), (Description, "Tracks if the player cross the scenario boundaries and kills it"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "SubAreaManager");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_sub_area_manager, "SubAreaManager");
 }
 bool CSubAreaManager::CTunableSubAreaManager::refl_Equals(const void*, const void*) { return false; }
 s32 CSubAreaManager::CTunableSubAreaManager::refl_Hash() { return -1; }

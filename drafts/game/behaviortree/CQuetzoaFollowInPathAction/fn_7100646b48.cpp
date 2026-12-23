@@ -17,7 +17,7 @@ using base::reflection::UnkReflValue;
 
 extern void* g_unk_7101a25b38[];
 extern void* g_unk_7101a59f90[];
-extern UnkTunable g_unk_71726fbbf0;
+extern UnkTunable g_tunable_char_class_quetzoa_ai_component;
 
 // CCharClassQuetzoaAIComponent's tunable: +0x24 is how long the owner may face away before it turns.
 struct UnkQuetzoaTunable_l646b48 : UnkTunable {
@@ -145,7 +145,7 @@ struct UnkQuetzoaAI_l646b48 : ReflectedObject {
         ReflectedObject* cc = charClass;
         if (cc)
             fn_710009d50c(cc->refl_GetDynamicClass(), fn_7100648ce0());
-        return static_cast<UnkQuetzoaTunable_l646b48&>(g_unk_71726fbbf0).turnDelay;
+        return static_cast<UnkQuetzoaTunable_l646b48&>(g_tunable_char_class_quetzoa_ai_component).turnDelay;
     }
 };
 

@@ -2,7 +2,7 @@
 // camera. Taking it (fn_7100722254) sets the start, current and slide slots from the argument's
 // definition (+0x130, its +0xb4) and node position (+0x20, fn_7100206154), clears three members, runs
 // the base step (fn_71010ed98c), gives the player's aim object (+0x2b0) the aim tunables' colours
-// (g_unk_71726b1438; fn_71003440dc), tells the central-unit registry (fn_7100ddbabc) and every E.M.M.I.
+// (g_tunable_aim; fn_71003440dc), tells the central-unit registry (fn_7100ddbabc) and every E.M.M.I.
 // (fn_7100540810) and calls the script's CurrentScenario.OnAimCameraPossess. Giving it up: after
 // the base reset (fn_71010edd64) every E.M.M.I. of the global list (g_unk_71726af0a8: a count and
 // 4-byte-aligned ref-counted pointers, each entry's actor at +0x10) is told the aim camera is off
@@ -43,7 +43,7 @@ struct UnkFixedCamera_fc;
 struct UnkArg_fc;
 struct UnkAimTunable;
 
-// The aim tunables' colours (g_unk_71726b1438).
+// The aim tunables' colours (g_tunable_aim).
 struct UnkAimColours_afc {
     u8 pad_0x0[0x64];
     base::math::Vector3 lock_inner;  // 0x64
@@ -156,7 +156,7 @@ void CAutofocusAimCameraCtrl_OnPossess(UnkAutofocusCtrl_afc* self, UnkAutofocusA
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), reinterpret_cast<UnkArg_fc*>(arg), 1);
     UnkPlayerAim_afc* player = reinterpret_cast<UnkPlayerAim_afc*>(fn_7100dec788(g_unk_7101d47310));
     if (player && player->aim) {
-        const UnkAimColours_afc* t = reinterpret_cast<const UnkAimColours_afc*>(&g_unk_71726b1438);
+        const UnkAimColours_afc* t = reinterpret_cast<const UnkAimColours_afc*>(&g_tunable_aim);
         UnkColour_afc lock_inner(t->lock_inner, 1.0f);
         UnkColour_afc lock_outer(t->lock_outer, 0.5f);
         UnkColour_afc aim_inner(t->aim_inner, 1.0f);
@@ -164,7 +164,7 @@ void CAutofocusAimCameraCtrl_OnPossess(UnkAutofocusCtrl_afc* self, UnkAutofocusA
         fn_71003440dc(player->aim, 1, reinterpret_cast<char*>(&lock_inner), reinterpret_cast<char*>(&lock_outer),
                       reinterpret_cast<char*>(&aim_inner), reinterpret_cast<char*>(&aim_outer));
     }
-    const UnkAutofocusTunable_afc* tunable = reinterpret_cast<const UnkAutofocusTunable_afc*>(&g_unk_717270f910);
+    const UnkAutofocusTunable_afc* tunable = reinterpret_cast<const UnkAutofocusTunable_afc*>(&g_tunable_autofocus_aim_camera_ctrl);
     fn_7100ddbabc(Registry_afc(), 1, tunable->field_0x48);
     NotifyEmmys_afc(true);
     fn_7100000790("CurrentScenario.OnAimCameraPossess", g_empty_text);

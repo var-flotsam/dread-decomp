@@ -1,4 +1,4 @@
-// Unit 794 (no hint; its tunable is g_unk_71726e0aa8): when fn_7100500790 holds, hands over to
+// Unit 794 (no hint; its tunable is g_tunable_emmy_ai_component): when fn_7100500790 holds, hands over to
 // fn_7100500a50; otherwise reloads the timer (+0x18) and the delay (+0x1c, zero when the owner's
 // vf_0x2f8 holds) from the tunable, clears +0x24 and fades out (0.2, fn_7100105a80) the sound its
 // handle (+0x38, checked against the id at +0x40) still points at. Names and layouts are placeholders.
@@ -32,7 +32,7 @@ bool fn_7100500790(UnkUnit794_A3_b70* self);
 void fn_7100500a50(UnkUnit794_A3_b70* self, f32 value);
 
 static inline f32 TunableAt_A3_b70(u32 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_71726e0aa8) + offset);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_emmy_ai_component) + offset);
 }
 
 void fn_71005006c0(UnkUnit794_A3_b70* self, f32 value) {

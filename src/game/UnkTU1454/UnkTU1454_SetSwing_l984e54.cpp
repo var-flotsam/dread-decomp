@@ -30,7 +30,7 @@ struct UnkGrappleStateParams_l984e54 {
     UnkGrappleParams_l984e54 params;
 };
 
-// CSamusGrappleMovementState::CTunableSamusGrappleMovementState, the tunable g_unk_717273ba88 is.
+// CSamusGrappleMovementState::CTunableSamusGrappleMovementState, the tunable g_tunable_samus_grapple_movement_state is.
 struct UnkGrappleTunable_l984e54 {
     u8 pad_0x0[0x6c];
     f32 fSwingLongPerpendicularFrictionInImpulseBraking;
@@ -39,7 +39,7 @@ struct UnkGrappleTunable_l984e54 {
 };
 
 static inline const UnkGrappleTunable_l984e54& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l984e54&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l984e54&>(g_tunable_samus_grapple_movement_state);
 }
 
 struct UnkTrackRecord_l984e54 {

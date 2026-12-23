@@ -66,7 +66,7 @@ ActionInsertRequest fn_7100346c38(UnkAimUpdate_l351830* self, u32* first, u32 mo
 
 // How long the gun is held before it is released: its own time when it has one, else the tunable's.
 static inline f32 ReleaseTime(const UnkAimUpdate_l351830* self) {
-    f32 time = reinterpret_cast<const UnkAimTunable_l351830&>(g_unk_71726b1438).release_time;
+    f32 time = reinterpret_cast<const UnkAimTunable_l351830&>(g_tunable_aim).release_time;
     const UnkAimGun_l351830* gun = static_cast<const UnkAimGun_l351830*>(self->actor->gun);
     if (gun && gun->release_time > 0.0f)
         time = gun->release_time;
@@ -92,7 +92,7 @@ void fn_7100351830(UnkAimUpdate_l351830* self, f32 dt) {
     }
 
     if (UnkAimCamera_l351830* camera = self->actor->camera) {
-        if (self->clock >= reinterpret_cast<const UnkAbilityTunables_l351830&>(g_unk_71726aeb90).field_0x3c)
+        if (self->clock >= reinterpret_cast<const UnkAbilityTunables_l351830&>(g_tunable_ability_component).field_0x3c)
             camera->field_0x233c = 0;
     }
 

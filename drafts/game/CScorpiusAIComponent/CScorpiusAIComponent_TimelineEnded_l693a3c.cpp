@@ -153,7 +153,7 @@ extern const u64 g_unk_710164a550;
 void fn_7101199768(void* manager, void* entry);
 
 static inline const UnkScorpiusTunables_l693a3c* Tunables() {
-    return reinterpret_cast<const UnkScorpiusTunables_l693a3c*>(&g_unk_7172703e88);
+    return reinterpret_cast<const UnkScorpiusTunables_l693a3c*>(&g_tunable_char_class_scorpius_ai_component);
 }
 
 // Whether the event is about the cutscene the link leads to.

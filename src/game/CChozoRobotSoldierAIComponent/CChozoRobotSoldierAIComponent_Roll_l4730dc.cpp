@@ -16,7 +16,7 @@ struct UnkRobotSoldierChances_l4730dc {
 };
 
 static inline const UnkRobotSoldierChances_l4730dc& Chances_l4730dc() {
-    return reinterpret_cast<const UnkRobotSoldierChances_l4730dc&>(g_unk_71726cc6d8);
+    return reinterpret_cast<const UnkRobotSoldierChances_l4730dc&>(g_tunable_char_class_chozo_robot_soldier_ai_component);
 }
 
 // A node of the state machine: its state at +0x8 and its child node at +0x18.

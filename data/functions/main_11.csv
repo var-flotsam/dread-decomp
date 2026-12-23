@@ -1098,7 +1098,7 @@ address,size,name,name_source,subsystem,status
 0x710113fa70,904,CInventoryComponent::CTunableInventoryComponent::refl_AddFields,reflection,game/components,O
 0x710113fdf8,388,CInventoryComponent::CTunableInventoryComponent::refl_InitClass,reflection,game/components,O
 0x710113ff7c,380,fn_710113ff7c,unknown,game/components?,O
-0x71011400f8,696,fn_71011400f8,unknown,game/components?,O
+0x71011400f8,696,CInventoryComponent::CTunableInventoryComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71011403b0,772,fn_71011403b0,unknown,game/components?,O
 0x71011406b4,24,fn_71011406b4,unknown,game/components?,O
 0x71011406cc,500,fn_71011406cc,unknown,game/components?,O
@@ -1356,7 +1356,7 @@ address,size,name,name_source,subsystem,status
 0x7101159fe4,244,CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_GetClass,reflection,game/components,O
 0x710115a0d8,468,CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_AddFields,reflection,game/components,O
 0x710115a2ac,388,CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_InitClass,reflection,game/components,O
-0x710115a430,696,fn_710115a430,unknown,game/components?,O
+0x710115a430,696,CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_RegisterTunable,reflection,game/components?,O
 0x710115a6e8,268,fn_710115a6e8,unknown,game/components?,O
 0x710115a7f4,84,fn_710115a7f4,unknown,game/components?,O
 0x710115a848,136,fn_710115a848,unknown,game/components?,O
@@ -1482,7 +1482,7 @@ address,size,name,name_source,subsystem,status
 0x710116253c,244,CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_GetClass,reflection,game/player,O
 0x7101162630,7492,CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_AddFields,reflection,game/player,O
 0x7101164374,388,CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_InitClass,reflection,game/player,O
-0x71011644f8,696,fn_71011644f8,unknown,game/player?,O
+0x71011644f8,696,CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_RegisterTunable,reflection,game/player?,O
 0x71011647b0,340,fn_71011647b0,unknown,game/player?,O
 0x7101164904,224,fn_7101164904,unknown,game/player?,O
 0x71011649e4,36,fn_71011649e4,unknown,game/player?,O
@@ -1977,7 +1977,7 @@ address,size,name,name_source,subsystem,status
 0x7101183378,380,fn_7101183378,unknown,game?,O
 0x71011834f4,380,fn_71011834f4,unknown,game?,O
 0x7101183670,380,fn_7101183670,unknown,game?,O
-0x71011837ec,696,fn_71011837ec,unknown,game?,O
+0x71011837ec,696,CCreditsMode::CTunableCredits::refl_RegisterTunable,reflection,game?,O
 0x7101183ab0,660,fn_7101183ab0,unknown,game?,U
 0x7101183d44,576,fn_7101183d44,unknown,game?,m
 0x7101183f84,164,CCreditsMode_Construct,inferred,game?,O
@@ -2282,7 +2282,7 @@ address,size,name,name_source,subsystem,status
 0x710119f5a8,244,CScenario::CTunableScenario::refl_GetClass,reflection,game/world,O
 0x710119f69c,800,CScenario::CTunableScenario::refl_AddFields,reflection,game/world,O
 0x710119f9bc,388,CScenario::CTunableScenario::refl_InitClass,reflection,game/world,O
-0x710119fb40,696,fn_710119fb40,unknown,game/world?,O
+0x710119fb40,696,CScenario::CTunableScenario::refl_RegisterTunable,reflection,game/world?,O
 0x710119fdf8,88,fn_710119fdf8,unknown,game/world?,O
 0x710119fe50,4900,fn_710119fe50,unknown,game/world?,U
 0x71011a1174,316,fn_71011a1174,unknown,game/world?,O
@@ -2361,7 +2361,7 @@ address,size,name,name_source,subsystem,status
 0x71011a5f00,244,CTeamManager::CTunableTeamManager::refl_GetClass,reflection,game,O
 0x71011a5ff4,540,CTeamManager::CTunableTeamManager::refl_AddFields,reflection,game,O
 0x71011a6210,388,CTeamManager::CTunableTeamManager::refl_InitClass,reflection,game,O
-0x71011a6394,696,fn_71011a6394,unknown,game?,O
+0x71011a6394,696,CTeamManager::CTunableTeamManager::refl_RegisterTunable,reflection,game?,O
 0x71011a664c,84,fn_71011a664c,unknown,game?,O
 0x71011a66a0,280,fn_71011a66a0,unknown,game?,O
 0x71011a67b8,320,fn_71011a67b8,unknown,game?,O

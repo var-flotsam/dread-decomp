@@ -94,7 +94,7 @@ void fn_71004a9c40() {
     InitHeaderIds(&g_unk_71726d3398.ids);
     fn_71004a1a2c();
     fn_710009ec00(g_unk_71726d1f40, g_unk_71726d3398.field_0x70);
-    InitTunable(&g_unk_71726d1f48, fn_7100136ecc, g_unk_7101a3e038, fn_7100075104);
+    InitTunable(&g_tunable_char_class_cooldown_x_boss_lava_carpet_attack, fn_7100136ecc, g_unk_7101a3e038, fn_7100075104);
     InitEnum(&base::reflection::TypeObject<ELavaCarpetState, UnkEnumType>::object, "ELavaCarpetState", fn_71004a2404, fn_71004a2138, g_unk_71726d2090, &g_unk_71726d2098, fn_71004a52c4, &g_unk_71726d20b8, fn_71004a52d0);
     fn_71004a2588();
     fn_710009ec00(g_unk_71726d20d8, g_unk_71726d3398.field_0x1a8);

@@ -8,7 +8,7 @@
 
 struct UnkNamedIds;
 
-extern UnkTunable g_unk_717274ec40;
+extern UnkTunable g_tunable_access_point_component;
 void fn_7100a72af4(UnkNamedIds* self);
 void fn_7100a73ec8(UnkNamedIds* self);
 extern void* g_unk_7101a8fe10[];

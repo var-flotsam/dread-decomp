@@ -88,7 +88,7 @@ static inline const char* Text(const CRntString* str) {
 }
 
 static inline const base::math::CVector3D* MapColors() {
-    return reinterpret_cast<const base::math::CVector3D*>(&g_unk_71727ca410);
+    return reinterpret_cast<const base::math::CVector3D*>(&g_tunable_minimap_manager);
 }
 
 // The colour of a scenario on the map, white for an unknown one.

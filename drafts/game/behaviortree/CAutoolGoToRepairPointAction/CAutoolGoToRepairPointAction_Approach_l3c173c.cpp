@@ -29,7 +29,7 @@ using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 namespace base::reflection { struct UnkTunable; }
-extern base::reflection::UnkTunable g_unk_71726beb18;
+extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 extern void* g_unk_7101a25b60[];
 char* fn_71003c29e4(char* p0);
 
@@ -43,7 +43,7 @@ struct UnkAutoolTunable_l3c173c {
 };
 
 struct UnkAutoolCharClass_l3c173c {
-    UnkAutoolTunable_l3c173c* Tunable() { return reinterpret_cast<UnkAutoolTunable_l3c173c*>(&g_unk_71726beb18); }
+    UnkAutoolTunable_l3c173c* Tunable() { return reinterpret_cast<UnkAutoolTunable_l3c173c*>(&g_tunable_char_class_autool_ai_component); }
 };
 
 // CAutoolAIComponent: its char class, and the flag that picks between two of the animations.

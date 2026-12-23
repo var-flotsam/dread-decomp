@@ -1,6 +1,6 @@
 // CScorpiusPoisonousSpitMovementComponent's unit (tools/tu_map.py): the update. After the base update
 // (fn_7100ac3a78), while the flag at +0x5d8 is set the timer at +0x5dc grows by `dt`; once it passes
-// the Scorpius tunable's (g_unk_7172702318) +0x30 plus +0x34 minus +0x38, the first time (flag at
+// the Scorpius tunable's (g_tunable_char_class_scorpius_poisonous_spit_attack) +0x30 plus +0x34 minus +0x38, the first time (flag at
 // +0x5d9) the owner (+0x30) has a timeline (+0x2e8), the id g_unk_710164a610 is set to the all-flags
 // mask (as src/game/CKraidAIComponent/fn_7100600c98.cpp). Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
@@ -12,7 +12,7 @@
 
 struct UnkNailongThornMovement;
 
-extern UnkTunable g_unk_7172702318;
+extern UnkTunable g_tunable_char_class_scorpius_poisonous_spit_attack;
 
 struct UnkSpitTunable_b59a4 {
     u8 pad_0x0[0x30];
@@ -42,7 +42,7 @@ void CScorpiusPoisonousSpitMovementComponent_Update(UnkSpitMovement_b59a4* self,
     self->field_0x5dc = t;
     if (self->field_0x5d9)
         return;
-    const UnkSpitTunable_b59a4* tunable = reinterpret_cast<const UnkSpitTunable_b59a4*>(&g_unk_7172702318);
+    const UnkSpitTunable_b59a4* tunable = reinterpret_cast<const UnkSpitTunable_b59a4*>(&g_tunable_char_class_scorpius_poisonous_spit_attack);
     if (t > tunable->field_0x30 + tunable->field_0x34 - tunable->field_0x38) {
         if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             self->field_0x5d9 = true;

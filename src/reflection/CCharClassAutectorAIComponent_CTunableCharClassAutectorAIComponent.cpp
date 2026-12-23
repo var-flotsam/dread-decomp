@@ -20,23 +20,21 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent
-extern bool refl_fields_added asm("g_unk_71726bdbd0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726bdb98");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003bcc38");
+extern CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent g_tunable_char_class_autector_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", offsetof(CTunableCharClassAutectorAIComponent, fExplosionRadius), (DefaultValue, 600.0f), (ShowInDevConfig, true), (Description, "Explosion radius"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 100.0f), (InternalDevTag, "RegularEnemies|Autector"));
     DREAD_REFLECTED_FIELD(f32, "fTimeToExplosion", offsetof(CTunableCharClassAutectorAIComponent, fTimeToExplosion), (DefaultValue, 0.1f), (ShowInDevConfig, true), (Description, "Explosion time"), (MinValue, 0.0f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "RegularEnemies|Autector"));
     DREAD_REFLECTED_FIELD(f32, "fTimeAtMaxRadiusExplosion", offsetof(CTunableCharClassAutectorAIComponent, fTimeAtMaxRadiusExplosion), (DefaultValue, 0.1f), (ShowInDevConfig, true), (Description, "Explosion time at max radius"), (MinValue, 0.0f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "RegularEnemies|Autector"));
     DREAD_REFLECTED_FIELD(bool, "bCanBeSpawned", offsetof(CTunableCharClassAutectorAIComponent, bCanBeSpawned), (DefaultValue, true), (ShowInDevConfig, true), (Description, "Can be spawned"), (InternalDevTag, "RegularEnemies|Autector"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Autector");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_autector_ai_component, "Autector");
 }
 bool CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_Hash() { return -1; }

@@ -6,4 +6,4 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 extern void* g_unk_7101a3dfc0[];
-extern UnkTunable g_unk_71726d1f48;
+extern UnkTunable g_tunable_char_class_cooldown_x_boss_lava_carpet_attack;

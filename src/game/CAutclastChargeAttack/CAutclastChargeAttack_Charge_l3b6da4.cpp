@@ -116,7 +116,7 @@ void fn_71003b6da4(UnkAutclastChargeAttack_l3b6da4* self, s32 side, const CVecto
         point = offset + point;
     }
 
-    u32 charge_count = reinterpret_cast<UnkAutclastTunable_l3b6da4*>(&g_unk_71726bd2c8)->charge_count;
+    u32 charge_count = reinterpret_cast<UnkAutclastTunable_l3b6da4*>(&g_tunable_char_class_autclast_ai_component)->charge_count;
     u32 index = self->state + charge_count * side - 1;
     fn_71003b7000(reinterpret_cast<UnkChargeAttack_l3b7000*>(&self->entries.At(index)), direction, &point,
                   state == 1, reinterpret_cast<UnkWeakTarget*>(self->owner));

@@ -402,7 +402,7 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
     const bool paused = hud && hud->field_0x236;
     const bool instant = fn_710002fb70(self->timer) || self->instant;
     const f32 time = reinterpret_cast<const UnkFrameTimer_le9e164*>(g_unk_7101d47328)->time;
-    const UnkMinimapTunable_le9e164& tunable = reinterpret_cast<const UnkMinimapTunable_le9e164&>(g_unk_71727ca410);
+    const UnkMinimapTunable_le9e164& tunable = reinterpret_cast<const UnkMinimapTunable_le9e164&>(g_tunable_minimap_manager);
     const UnkMinimapVec3& one = reinterpret_cast<const UnkMinimapVec3&>(g_vector3d_one);
     const UnkMinimapVec3& zero = reinterpret_cast<const UnkMinimapVec3&>(g_unk_710164779c);
 

@@ -23,7 +23,7 @@ using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::CVector4D;
 
-extern base::reflection::UnkTunable g_unk_717270f910;
+extern base::reflection::UnkTunable g_tunable_autofocus_aim_camera_ctrl;
 extern const u64 g_unk_710164a910 __attribute__((visibility("hidden")));
 extern const CVector3D g_unk_710164a918 __attribute__((visibility("hidden")));
 extern const CVector3D g_unk_710164a924 __attribute__((visibility("hidden")));
@@ -111,7 +111,7 @@ inline f32 Blend(f32 from, f32 to, f32 t) {
 void fn_7100722ab8(UnkAutofocusCtrl_l722ab8* self, f32 dt) {
     if (!self->camera || !self->camera->def)
         return;
-    const UnkAutofocusTunable_l722ab8* tunable = reinterpret_cast<const UnkAutofocusTunable_l722ab8*>(&g_unk_717270f910);
+    const UnkAutofocusTunable_l722ab8* tunable = reinterpret_cast<const UnkAutofocusTunable_l722ab8*>(&g_tunable_autofocus_aim_camera_ctrl);
     f32 t = self->elapsed / tunable->duration;
     UnkAutofocusPlayer_l722ab8* player = reinterpret_cast<UnkAutofocusPlayer_l722ab8*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {

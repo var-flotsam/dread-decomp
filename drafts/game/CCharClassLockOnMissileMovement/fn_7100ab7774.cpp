@@ -82,7 +82,7 @@ void fn_7100ab7774(UnkLockOnMissileMover* self, CVector3D* pos, CVector3D* vel, 
     }
 
     CVector3D next = *vel * dt + *pos;
-    const UnkLockOnMissileSteering& tunable = static_cast<UnkLockOnMissileSteering&>(g_unk_7172754868);
+    const UnkLockOnMissileSteering& tunable = static_cast<UnkLockOnMissileSteering&>(g_tunable_lock_on_missile_movement);
     f32 homing = tunable.field_0x34;
     f32 turnRate = tunable.field_0x38;
     f32 correction = tunable.field_0x44;

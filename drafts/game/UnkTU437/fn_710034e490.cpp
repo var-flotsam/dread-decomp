@@ -26,7 +26,7 @@ struct UnkSamusGunComponent;
 
 bool fn_71009e9250(void* body, u32 mode);
 
-// The aim limits (angles) of g_unk_71726b1438.
+// The aim limits (angles) of g_tunable_aim.
 struct UnkAimLimits_l34e490 {
     u8 pad_0x0[0xa4];
     f32 up_ground;      // 0xa4
@@ -40,7 +40,7 @@ struct UnkAimLimits_l34e490 {
 };
 
 static inline const UnkAimLimits_l34e490& AimLimits() {
-    return reinterpret_cast<const UnkAimLimits_l34e490&>(g_unk_71726b1438);
+    return reinterpret_cast<const UnkAimLimits_l34e490&>(g_tunable_aim);
 }
 
 struct UnkAimTrack_l34e490 {

@@ -47,15 +47,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CCharClassRodotukAIComponent, CCharClassBehaviorTreeAIComponent);
 
 // CCharClassRodotukAIComponent::CTunableCharClassRodotukAIComponent
-namespace CCharClassRodotukAIComponent::CTunableCharClassRodotukAIComponent { extern bool refl_fields_added asm("g_unk_71726fee40"); }
-namespace CCharClassRodotukAIComponent::CTunableCharClassRodotukAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726fedf0"); }
-namespace CCharClassRodotukAIComponent::CTunableCharClassRodotukAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710066db90"); }
+namespace CCharClassRodotukAIComponent::CTunableCharClassRodotukAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_rodotuk_ai_component;
+namespace CCharClassRodotukAIComponent::CTunableCharClassRodotukAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassRodotukAIComponent::CTunableCharClassRodotukAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fBaseAbsorbDistance", 0x28, (DefaultValue, 800.0f));
@@ -68,7 +68,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fBombAbsorbBaseSpeed", 0x40, (DefaultValue, 1000.0f));
     DREAD_REFLECTED_FIELD(f32, "fBombAbsorbAcceleration", 0x44, (DefaultValue, 800.0f));
     DREAD_REFLECTED_FIELD(f32, "fBiteAnticipationDistance", 0x48, (DefaultValue, 400.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Rodotuk");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_rodotuk_ai_component, "Rodotuk");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

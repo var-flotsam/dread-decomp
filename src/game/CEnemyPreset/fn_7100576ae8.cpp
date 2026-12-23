@@ -30,11 +30,11 @@ f32 fn_7100576ae8(UnkSelf_576ae8* self) {
     if ((u64)group_data == empty || (u64)self->name == empty)
         return value;
     f32 found = -1.0f;
-    UnkTunableRegistry* registry = g_unk_7101d47350;
+    UnkTunableRegistry* registry = g_tunable_manager;
     if (!registry) {
         registry = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(registry);
-        g_unk_7101d47350 = registry;
+        g_tunable_manager = registry;
     }
     ++self->group->uses;
     const char* group = self->group->text ? self->group->text : "";

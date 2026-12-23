@@ -1,5 +1,5 @@
 // CNailuggerAcidBallMovementComponent: fn_7100626c90 sets up a damage request (fn_71008c1538) with the
-// tunable value at +0x41c of g_unk_7172716160 and copies a unit-static id into the request's id at
+// tunable value at +0x41c of g_tunable_char_class_attack_component and copies a unit-static id into the request's id at
 // +0xb8, like fn_71006238ec (CNailongThornMovementComponent_2.cpp). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -25,6 +25,6 @@ struct UnkNailuggerAcidBallTunable_7100626c90 {
 
 void CNailuggerAcidBallMovementComponent_FillSpitDamageRequest(void* self, UnkNailuggerAcidBallRequest* request) {
     fn_71008c1538(reinterpret_cast<UnkRequest*>(request),
-                  reinterpret_cast<const UnkNailuggerAcidBallTunable_7100626c90&>(g_unk_7172716160).field_0x41c);
+                  reinterpret_cast<const UnkNailuggerAcidBallTunable_7100626c90&>(g_tunable_char_class_attack_component).field_0x41c);
     request->id = g_unk_71726f8838;
 }

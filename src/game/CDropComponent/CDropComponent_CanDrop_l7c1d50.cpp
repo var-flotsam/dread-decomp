@@ -55,12 +55,12 @@ static inline void GetBool(CBlackboard* set, const CStrId& section, const CGameB
 bool fn_71007c1d50(UnkDropSpawnComp_ovb0096* component) {
     UnkDrop_71007c1d50* self = reinterpret_cast<UnkDrop_71007c1d50*>(component);
     bool allowed = false;
-    if (g_unk_717271b668.bIgnoreXParasiteDrop || g_unk_717271b668.bForceNoDrop)
+    if (g_tunable_drop_component.bIgnoreXParasiteDrop || g_tunable_drop_component.bForceNoDrop)
         return false;
     if (self->source->field_0x68) {
         GetBool(&g_unk_7101d47310->field_0x968, GameManagerIdTable().field_0x1150, Qid(g_unk_7172759178), &allowed);
         if (!allowed)
-            allowed = g_unk_717271b668.bForceXParasiteDrop || g_unk_717271b668.bForceXParasiteSelfSpawnLoop;
+            allowed = g_tunable_drop_component.bForceXParasiteDrop || g_tunable_drop_component.bForceXParasiteSelfSpawnLoop;
         if (allowed) {
             UnkDropOwner_71007c1d50* owner = self->owner;
             UnkDropState_71007c1d50* state = owner->field_0x1b8;

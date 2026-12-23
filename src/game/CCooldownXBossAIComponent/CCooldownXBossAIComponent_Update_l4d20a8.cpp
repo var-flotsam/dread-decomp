@@ -92,7 +92,7 @@ void fn_71004d20a8(UnkCooldownXAI_l4d20a8* self, f32 dt) {
             fn_71004d2258(reinterpret_cast<UnkCooldownXBoss_l4d2258*>(self), dt);
             if (UnkCooldownXValueObject_l4d20a8* object = self->owner->value_object) {
                 const f32 current = object->value;
-                const UnkCooldownXTunable_l4d20a8& tunable = g_unk_71726d8260;
+                const UnkCooldownXTunable_l4d20a8& tunable = g_tunable_char_class_cooldown_x_boss_ai_component;
                 f32 high, low;
                 PhaseRange(tunable, phase_state.phase, high, low);
                 // The value moves across the phase's range in the tunable's duration.

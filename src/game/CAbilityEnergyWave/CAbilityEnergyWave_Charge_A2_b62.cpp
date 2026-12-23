@@ -1,5 +1,5 @@
 // CAbilityEnergyWave's unit (tools/tu_map.py): once the timer at +0xe0 reaches the tunable's limit (+0x54 of
-// g_unk_71726af8b0) the key g_unk_7101648cf8 is set on the owner's (+0x30) timeline (+0x2e8) to the all-flags mask;
+// g_tunable_ability_multi_lockon) the key g_unk_7101648cf8 is set on the owner's (+0x30) timeline (+0x2e8) to the all-flags mask;
 // the timer is cleared and the multi-lockon entry (fn_71003182d8, found by fn_7100300970) is told (slot 0xa0) to
 // stop when its state is 6 (state at +0xb4, or while that is 7 the state of its object at +0x20). Names are
 // placeholders.
@@ -25,7 +25,7 @@ struct UnkTunableView_b60a2 {
 };
 
 void fn_71002fe318(CAbilityComponent* self) {
-    if (self->timer >= reinterpret_cast<UnkTunableView_b60a2*>(&g_unk_71726af8b0)->field_0x54) {
+    if (self->timer >= reinterpret_cast<UnkTunableView_b60a2*>(&g_tunable_ability_multi_lockon)->field_0x54) {
         auto* timeline = static_cast<UnkTimelineComponent*>(self->Owner<UnkActor>()->field_0x2e8);
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;

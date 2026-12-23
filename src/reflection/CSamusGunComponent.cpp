@@ -44,23 +44,21 @@ const base::reflection::CClass* CSamusGunComponent::refl_GetDynamicClass() const
 #pragma GCC diagnostic pop
 
 // CSamusGunComponent::CTunableSamusGunComponent
-extern bool refl_fields_added asm("g_unk_7172728188");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172728150");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100857fdc");
+extern CSamusGunComponent::CTunableSamusGunComponent g_tunable_samus_gun_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSamusGunComponent::CTunableSamusGunComponent::refl_AddAttributes(CClass*) {}
 void CSamusGunComponent::CTunableSamusGunComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fScrewAttackDamage", offsetof(CTunableSamusGunComponent, fScrewAttackDamage), (DefaultValue, 75.0f), (Description, "Screw attack damage"));
     DREAD_REFLECTED_FIELD(f32, "fBurstChargeBeamActiveTime", offsetof(CTunableSamusGunComponent, fBurstChargeBeamActiveTime), (DefaultValue, 5.0f), (Description, "Burst Charge Beam max active time"));
     DREAD_REFLECTED_FIELD(f32, "fBurstChargeBeamIdleActiveTimeFactor", offsetof(CTunableSamusGunComponent, fBurstChargeBeamIdleActiveTimeFactor), (DefaultValue, 1.3f), (Description, "Burst Charge Beam idle active time factor"));
     DREAD_REFLECTED_FIELD(f32, "fBurstChargeBeamInitialBurstTime", offsetof(CTunableSamusGunComponent, fBurstChargeBeamInitialBurstTime), (DefaultValue, 0.0f), (Description, "Burst Charge Beam Initial burst time"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_samus_gun_component, "Player");
 }
 bool CSamusGunComponent::CTunableSamusGunComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CSamusGunComponent::CTunableSamusGunComponent::refl_Hash() { return -1; }

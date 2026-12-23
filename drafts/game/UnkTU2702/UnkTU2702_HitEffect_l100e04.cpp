@@ -314,7 +314,7 @@ void fn_7101100e04(UnkHitAnswer* self_, void* actor_, UnkRequest_l100d0c* reques
     void* own_body = self->owner->field_0x1f8;
     UnkFxContainer_l100e04* container = reinterpret_cast<UnkFxContainer_l100e04*>(self->owner->field_0x2a0);
     CVector3D dir = Plain(point) - start;
-    switch (reinterpret_cast<const UnkFxTunables_l100e04*>(&g_unk_71727bc558)->hit_mode) {
+    switch (reinterpret_cast<const UnkFxTunables_l100e04*>(&g_tunable_ai_manager)->hit_mode) {
     case 0:
         dir = Plain(point) - start;
         break;

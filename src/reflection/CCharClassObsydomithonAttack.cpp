@@ -44,16 +44,14 @@ const base::reflection::CClass* CCharClassObsydomithonAttack::refl_GetDynamicCla
 #pragma GCC diagnostic pop
 
 // CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack
-extern bool refl_fields_added asm("g_unk_71726f89c0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726f8988");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006279b0");
+extern CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack g_tunable_char_class_obsydomithon_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_AddAttributes(CClass*) {}
 void CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassObsydomithonAttack, fMinAttackDistance), (DefaultValue, -1.0f));
@@ -61,7 +59,7 @@ void CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_Add
     DREAD_REFLECTED_FIELD(f32, "fChargeLoopDuration", offsetof(CTunableCharClassObsydomithonAttack, fChargeLoopDuration), (DefaultValue, 1.5f));
     DREAD_REFLECTED_FIELD(f32, "fAttackLoopDuration", offsetof(CTunableCharClassObsydomithonAttack, fAttackLoopDuration), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fVerticalAttackAngleToleranceForOtherPlatform", offsetof(CTunableCharClassObsydomithonAttack, fVerticalAttackAngleToleranceForOtherPlatform), (DefaultValue, 30.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Obsydomithon");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_obsydomithon_attack, "Obsydomithon");
 }
 bool CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_Hash() { return -1; }

@@ -24,15 +24,15 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CAbilityComponent::CTunableAbilityComponent
-namespace CAbilityComponent::CTunableAbilityComponent { extern bool refl_fields_added asm("g_unk_71726aebe8"); }
-namespace CAbilityComponent::CTunableAbilityComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726aeb90"); }
-namespace CAbilityComponent::CTunableAbilityComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71002fb83c"); }
+namespace CAbilityComponent::CTunableAbilityComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_ability_component;
+namespace CAbilityComponent::CTunableAbilityComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CAbilityComponent::CTunableAbilityComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fSynchronizedBlockTime", 0x28, (DefaultValue, 0.34f), (Description, "Time to start synch block"));
@@ -47,7 +47,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fDashMeleeVariaSuitDamage", 0x4c, (DefaultValue, 20.0f));
     DREAD_REFLECTED_FIELD(f32, "fDashMeleeGravitySuitDamage", 0x50, (DefaultValue, 20.0f));
     DREAD_REFLECTED_FIELD(bool, "bStunnedEnemiesLoseCollision", 0x54, (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_ability_component, "Player");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

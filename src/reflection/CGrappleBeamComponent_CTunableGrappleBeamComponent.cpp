@@ -20,22 +20,22 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CGrappleBeamComponent::CTunableGrappleBeamComponent
-namespace CGrappleBeamComponent::CTunableGrappleBeamComponent { extern bool refl_fields_added asm("g_unk_7172723310"); }
-namespace CGrappleBeamComponent::CTunableGrappleBeamComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71727232d8"); }
-namespace CGrappleBeamComponent::CTunableGrappleBeamComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008174c0"); }
+namespace CGrappleBeamComponent::CTunableGrappleBeamComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_grapple_beam_component;
+namespace CGrappleBeamComponent::CTunableGrappleBeamComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CGrappleBeamComponent::CTunableGrappleBeamComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fAdvanceSpeed", 0x24, (DefaultValue, 3500.0f), (Description, "advance speed"));
     DREAD_REFLECTED_FIELD(f32, "fRetractSpeed", 0x28, (DefaultValue, 8000.0f), (Description, "retract speed"));
     DREAD_REFLECTED_FIELD(f32, "fMaxLength", 0x2c, (DefaultValue, 1100.0f), (Description, "max length"));
     DREAD_REFLECTED_FIELD(f32, "fMaxLengthToStartRetract", 0x30, (DefaultValue, 1100.0f), (Description, "max length before retracting"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Grapple");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_grapple_beam_component, "Grapple");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

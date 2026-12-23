@@ -84,7 +84,7 @@ void CLockOnMissileGun_DestroyAndDelete(UnkLockOnMissileGun* self) {
 
 // The tunables (CLockOnMissileGun::CTunableLockOnMissile, src/reflection/CLockOnMissileGun.cpp): two
 // flags at +0x28 and +0x29 pick which retry timer runs.
-extern base::reflection::UnkTunable g_unk_7172726e58;
+extern base::reflection::UnkTunable g_tunable_lock_on_missile;
 
 void fn_7100835bbc(UnkLockOnMissileGun* self, f32 dt);
 void fn_710084cd84(UnkLockOnMissileGun* self);
@@ -96,7 +96,7 @@ void fn_710084ccd0(UnkLockOnMissileGun* self, f32 dt) {
     fn_7100835bbc(self, dt);
     if (!self->field_0x199c)
         return;
-    const u8* tunable = reinterpret_cast<const u8*>(&g_unk_7172726e58);
+    const u8* tunable = reinterpret_cast<const u8*>(&g_tunable_lock_on_missile);
     if (tunable[0x28]) {
         f32 t = self->field_0x19a8 - dt;
         self->field_0x19a8 = t;

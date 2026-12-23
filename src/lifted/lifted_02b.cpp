@@ -2018,14 +2018,6 @@ f32 fn_71002bd664(char* p0, char* p1, char* p2) {
     return r13_100;
 }
 
-namespace callee { char* fn_71002bd144(); }
-namespace h { extern HIDDEN char g_unk_71726a5d78[]; }
-char* fn_71002bd6a4() {
-    char* r0_0 = callee::fn_71002bd144();
-    char* r1_0 = (char*)h::g_unk_71726a5d78;
-    return r1_0;
-}
-
 char* fn_71002bd870(char* p0, char* p1) {
     char* r0_8 = p0;
     u64 r1_9 = (u64)*(u64*)((char*)(p1) + 8);

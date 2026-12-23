@@ -5,7 +5,7 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-extern UnkTunable g_unk_71727298b0;
+extern UnkTunable g_tunable_input_component;
 
 struct UnkKeyedValue_b49 {
     u8 pad_0x0[0x8];
@@ -28,7 +28,7 @@ struct __attribute__((packed)) UnkKeyedSlot_b49 {
 };
 
 u32 fn_7100f0cc48(UnkKeyedSlot_b49* self, s32 key) {
-    UnkInputTunableView_b49* tunable = reinterpret_cast<UnkInputTunableView_b49*>(&g_unk_71727298b0);
+    UnkInputTunableView_b49* tunable = reinterpret_cast<UnkInputTunableView_b49*>(&g_tunable_input_component);
     s32 slot = tunable->slot;
     if (slot >= self->slot_count) {
         slot = 0;

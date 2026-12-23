@@ -96,7 +96,7 @@ static inline f32 ZeroIfNear(f32 v) {
 }
 
 static inline const UnkMoveTunable_l989278& MoveTunable() {
-    return *reinterpret_cast<const UnkMoveTunable_l989278*>(&g_unk_7172a03d80);
+    return *reinterpret_cast<const UnkMoveTunable_l989278*>(&g_tunable_player_movement);
 }
 
 void fn_7100989278(void* object, void* arg) {

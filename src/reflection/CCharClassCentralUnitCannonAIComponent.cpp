@@ -38,23 +38,21 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassCentralUnitCannonAIComponent, CCharClas
 const base::reflection::CClass* CCharClassCentralUnitCannonAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent
-extern bool refl_fields_added asm("g_unk_71726c32d8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726c32a0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003ff338");
+extern CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent g_tunable_char_class_central_unit_cannon_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fAimAngleInterpolationSpeed", offsetof(CTunableCharClassCentralUnitCannonAIComponent, fAimAngleInterpolationSpeed), (DefaultValue, 1.5f));
     DREAD_REFLECTED_FIELD(f32, "fAimAngleTolerance", offsetof(CTunableCharClassCentralUnitCannonAIComponent, fAimAngleTolerance), (DefaultValue, 0.1f));
     DREAD_REFLECTED_FIELD(f32, "fAttackPreparationTime", offsetof(CTunableCharClassCentralUnitCannonAIComponent, fAttackPreparationTime), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fAttackCooldownTime", offsetof(CTunableCharClassCentralUnitCannonAIComponent, fAttackCooldownTime), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CentralUnitCannon");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_central_unit_cannon_ai_component, "CentralUnitCannon");
 }
 bool CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_Hash() { return -1; }

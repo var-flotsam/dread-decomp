@@ -57,7 +57,7 @@ bool fn_7100473450(UnkRobotSoldierAI_b61a2* self);
 void fn_71004737c0(UnkRobotSoldierAI_b61a2* self);
 
 static inline const UnkRobotSoldierTuning_l4706d4& Tuning() {
-    return reinterpret_cast<const UnkRobotSoldierTuning_l4706d4&>(g_unk_71726cc6d8);
+    return reinterpret_cast<const UnkRobotSoldierTuning_l4706d4&>(g_tunable_char_class_chozo_robot_soldier_ai_component);
 }
 
 static inline UnkManager_71726af468* GetManager() {

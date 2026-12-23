@@ -48,5 +48,5 @@ void CGrappleBeamGun_InitStatics() {
              g_unk_7172725b78, &g_unk_7172725b80, fn_71008340c8, &g_unk_7172725ba0, fn_71008340d4);
     fn_71008329cc();
     fn_710009ec00(g_unk_7172725bc0, g_unk_7172725c08.field_0x160);
-    InitTunable(&g_unk_7172725bc8, fn_7100136ecc, g_unk_7101a77950, fn_7100075104);
+    InitTunable(&g_tunable_grapple_beam_gun, fn_7100136ecc, g_unk_7101a77950, fn_7100075104);
 }

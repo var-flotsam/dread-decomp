@@ -9,7 +9,7 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-extern base::reflection::UnkTunable g_unk_7172701a80;  // the "Scorpius" tunable
+extern base::reflection::UnkTunable g_tunable_char_class_scorpius_dragged_ball_prick_attack;  // the "Scorpius" tunable
 
 struct UnkScorpiusTunable_b44a2 {
     u8 pad_0x0[0x28];
@@ -27,6 +27,6 @@ f32 fn_710067fa34(void* self, UnkActor* actor) {
     (*reinterpret_cast<Get**>(ai))[0x5e0 / 8](ai, &second, &first);
     f32 d = fn_7100d7c990(actor)->field_0x44 - first;
     f32 v = first < second ? -d : d;
-    f32 limit = reinterpret_cast<UnkScorpiusTunable_b44a2*>(&g_unk_7172701a80)->field_0x28;
+    f32 limit = reinterpret_cast<UnkScorpiusTunable_b44a2*>(&g_tunable_char_class_scorpius_dragged_ball_prick_attack)->field_0x28;
     return v < limit ? limit : v + 15.0f;
 }

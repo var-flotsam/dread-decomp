@@ -163,7 +163,7 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
             if (!self->shielded) {
                 f32 bottom = ground->bottom;
                 f32 top = ground->top;
-                const UnkStageLimits_l4519b8* limits = reinterpret_cast<const UnkStageLimits_l4519b8*>(&g_unk_717272fd38);
+                const UnkStageLimits_l4519b8* limits = reinterpret_cast<const UnkStageLimits_l4519b8*>(&g_tunable_char_class_life_component);
                 f32 low = limits->field_0x94;
                 f32 high = limits->field_0x98;
                 bool alt = UsesSecondFactors(self);

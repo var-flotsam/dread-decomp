@@ -60,21 +60,19 @@ DREAD_REFLECTED_DECLARED_CLASS(CEnemyLifeComponent, CCharacterLifeComponent);
 const base::reflection::CClass* CEnemyLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEnemyLifeComponent::CTunableEnemyLifeComponent
-extern bool refl_fields_added asm("g_unk_7172a09b90");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172a09b68");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710115a430");
+extern CEnemyLifeComponent::CTunableEnemyLifeComponent g_tunable_enemy_life_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_AddAttributes(CClass*) {}
 void CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnemiesLifeLocked", offsetof(CTunableEnemyLifeComponent, bEnemiesLifeLocked), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fOverrideDamage", offsetof(CTunableEnemyLifeComponent, fOverrideDamage), (DefaultValue, 0.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "EnemyLife");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_enemy_life_component, "EnemyLife");
 }
 bool CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_Hash() { return -1; }

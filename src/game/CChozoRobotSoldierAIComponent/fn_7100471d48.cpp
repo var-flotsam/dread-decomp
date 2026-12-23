@@ -114,7 +114,7 @@ u32 fn_7100471d48(UnkRobotSoldierAI_l471d48* self, UnkRobotSoldierMessage_l471d4
     UnkRobotSoldierLife_l471d48* life = self->owner->field_0x1b8;
     if (life && life->field_0x54 > 0.0f && msg->source &&
         self->attack->def->field_0x30 == msg->source->field_0x18) {
-        fn_71008c1538(reinterpret_cast<UnkRequest*>(msg), msg->damage * reinterpret_cast<UnkRobotSoldierTuning_l471d48&>(g_unk_71726cc6d8).field_0x3c);
+        fn_71008c1538(reinterpret_cast<UnkRequest*>(msg), msg->damage * reinterpret_cast<UnkRobotSoldierTuning_l471d48&>(g_tunable_char_class_chozo_robot_soldier_ai_component).field_0x3c);
         self->hit = true;
         if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
             base::reflection::UnkReflTypeIdArg arg;

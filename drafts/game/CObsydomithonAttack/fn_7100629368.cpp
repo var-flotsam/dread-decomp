@@ -111,7 +111,7 @@ f32 fn_7100629368(UnkObsydomithonAttack_l629368* self) {
         }
         if (UnkActionEntry_l629368* action = FindAction(animation, g_unk_71726f8e00))
             result += action->length;
-        f32 delay = reinterpret_cast<UnkObsydomithonTunable_l629368&>(g_unk_71726f8988).field_0x2c;
+        f32 delay = reinterpret_cast<UnkObsydomithonTunable_l629368&>(g_tunable_char_class_obsydomithon_attack).field_0x2c;
         if (delay > kEpsilon)
             result += delay;
         f32 extra = g_unk_7101a57428;

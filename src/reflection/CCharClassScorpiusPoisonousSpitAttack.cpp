@@ -38,16 +38,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusPoisonousSpitAttack, CCharClass
 const base::reflection::CClass* CCharClassScorpiusPoisonousSpitAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack
-extern bool refl_fields_added asm("g_unk_7172702360");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172702318");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100682d18");
+extern CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack g_tunable_char_class_scorpius_poisonous_spit_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_AddAttributes(CClass*) {}
 void CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, bEnabled), (DefaultValue, true), (ShowInDevConfig, true), (Description, "Enabled"), (InternalDevTag, "Bosses|Scorpius|PoisonSpit"));
@@ -59,7 +57,7 @@ void CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSp
     DREAD_REFLECTED_FIELD(f32, "fTimeToDisapear", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fTimeToDisapear), (DefaultValue, 0.4f));
     DREAD_REFLECTED_FIELD(f32, "fPoisonDamagePerSecond", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fPoisonDamagePerSecond), (DefaultValue, 5.0f));
     DREAD_REFLECTED_FIELD(f32, "fPoisonDamage", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fPoisonDamage), (DefaultValue, 20.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_scorpius_poisonous_spit_attack, "Scorpius");
 }
 bool CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_Hash() { return -1; }

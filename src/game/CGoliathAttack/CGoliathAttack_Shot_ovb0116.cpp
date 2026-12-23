@@ -2,7 +2,7 @@
 // (fn_7100360b84) must pass, the actor must have a target (fn_7100d7c990) and the game manager's
 // collision tracker (+0x608, its +0x820) must exist. The actor's AI component (+0x240), taken as a
 // CBaseBigFistAIComponent (null when it isn't one), must then fail fn_71003e6c04 for the tunable
-// distance (g_unk_71726e5e70, +0x30); the answer is fn_71003e60ac's for it. Names and layouts are
+// distance (g_tunable_char_class_goliath_attack, +0x30); the answer is fn_71003e60ac's for it. Names and layouts are
 // placeholders. Then the attack's shot (fn_710058f1c8): a shot description is built
 // (fn_71009f35b0), given the Goliath AI's shot path (vtable slot 0x850) when the AI component is a
 // CGoliathAIComponent, fired for the owner the link at +0x68 holds (fn_71009f5470) and destroyed.
@@ -38,7 +38,7 @@ bool fn_710058e488(CAttack* self, void* arg, u32 mode) {
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     if (!sub || !sub->field_0x820)
         return false;
-    f32 distance = g_unk_71726e5e70.distance;
+    f32 distance = g_tunable_char_class_goliath_attack.distance;
     if (fn_71003e6c04(BigFistAI_gla(OwnerActor(self)), distance))
         return false;
     s32 out = 0;

@@ -50,22 +50,6 @@ char* fn_710078d448(char* p0) {
     return callee::fn_7100083c00(r2_0);
 }
 
-namespace callee { char* fn_710078a054(); }
-namespace h { extern HIDDEN char g_unk_7172716710[]; }
-char* fn_710078d754() {
-    char* r0_0 = callee::fn_710078a054();
-    char* r1_0 = (char*)h::g_unk_7172716710;
-    return r1_0;
-}
-
-namespace callee { char* fn_710077f674(); }
-namespace h { extern HIDDEN char g_unk_71727165d8[]; }
-char* fn_710078d770() {
-    char* r0_0 = callee::fn_710077f674();
-    char* r1_0 = (char*)h::g_unk_71727165d8;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100075104(char*); }
 namespace callee { char* fn_7100083c00(char*); }
 char* fn_710078d78c(char* p0) {

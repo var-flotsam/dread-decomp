@@ -2,17 +2,16 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (2 types):
-// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
-// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
-// in a namespace of its name
-// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
-// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
-// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
-// byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassHydrogigaPolypsAttack.h"
 #include "reflected/CPolypFallPattern.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
@@ -20,8 +19,6 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CPolypFallPattern
 #pragma GCC diagnostic push
@@ -54,13 +51,14 @@ const base::reflection::CClass* CPolypFallPattern::refl_GetDynamicClass() const 
 
 // CCharClassHydrogigaPolypsAttack
 extern base::reflection::CType g_unk_71726e9b38;
-namespace CCharClassHydrogigaPolypsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(s32, "iAttackPattern", 0xec, (DefaultValue, -1));
-    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenWaves", 0xf0, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(u32, "uMinNumWaves", 0xf4, (DefaultValue, 5));
-    DREAD_REFLECTED_FIELD(u32, "uMaxNumWaves", 0xf8, (DefaultValue, 5));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassHydrogigaPolypsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassHydrogigaPolypsAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(s32, "iAttackPattern", offsetof(CCharClassHydrogigaPolypsAttack, iAttackPattern), (DefaultValue, -1));
+    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenWaves", offsetof(CCharClassHydrogigaPolypsAttack, fTimeBetweenWaves), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(u32, "uMinNumWaves", offsetof(CCharClassHydrogigaPolypsAttack, uMinNumWaves), (DefaultValue, 5));
+    DREAD_REFLECTED_FIELD(u32, "uMaxNumWaves", offsetof(CCharClassHydrogigaPolypsAttack, uMaxNumWaves), (DefaultValue, 5));
     CVariable* field4 = AddReflectedField(cls, CStrId("tUnbreakableFarPatterns", true), &g_unk_71726e9b38, 0x100, -1, -1);
     field4->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     CVariable* field5 = AddReflectedField(cls, CStrId("tUnbreakableMiddlePatterns", true), &g_unk_71726e9b38, 0x128, -1, -1);
@@ -68,21 +66,21 @@ void refl_AddFields(CClass* cls) {
     CVariable* field6 = AddReflectedField(cls, CStrId("tUnbreakableClosePatterns", true), &g_unk_71726e9b38, 0x150, -1, -1);
     field6->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x178;
+bool CCharClassHydrogigaPolypsAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassHydrogigaPolypsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassHydrogigaPolypsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassHydrogigaPolypsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassHydrogigaPolypsAttack::refl_Destroy(void* obj) { static_cast<CCharClassHydrogigaPolypsAttack*>(obj)->~CCharClassHydrogigaPolypsAttack(); }
+struct CCharClassHydrogigaPolypsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassHydrogigaPolypsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassHydrogigaPolypsAttack
-DREAD_REFLECTED_CLASS(CCharClassHydrogigaPolypsAttack, CCharClassHydrogigaAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassHydrogigaPolypsAttack, CCharClassHydrogigaAttack);
+const base::reflection::CClass* CCharClassHydrogigaPolypsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 void fn_71005afc08();
 void fn_71005afc70();

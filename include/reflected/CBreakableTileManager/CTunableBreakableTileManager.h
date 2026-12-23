@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+namespace base::tunable { struct CTunableManager; }
+
 // CBreakableTileManager is a class with no declaration yet; the namespace stands for it (both mangle alike).
 namespace CBreakableTileManager {
 class CTunableBreakableTileManager : public base::tunable::CTunable {
@@ -27,6 +29,11 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    // Files the class's tunable with the manager, under "<category>|<short class name>" (the short name alone when
+    // the category is empty), and returns it. Each class has a function of its own, all alike.
+    static base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager,
+                                                         base::tunable::CTunable* tunable, const char* category);
+    static bool fields_added;  // set by refl_AddFields' first call; a later call returns at once
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTunableBreakableTileManager() override;
     f32 fPowerBeamRespawnTime;  // 0x24

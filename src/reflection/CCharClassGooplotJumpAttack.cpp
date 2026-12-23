@@ -38,21 +38,19 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassGooplotJumpAttack, CCharClassAttack);
 const base::reflection::CClass* CCharClassGooplotJumpAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack
-extern bool refl_fields_added asm("g_unk_71726e6a58");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726e6a28");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100592f20");
+extern CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack g_tunable_char_class_gooplot_jump_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_AddAttributes(CClass*) {}
 void CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassGooplotJumpAttack, fMinAttackDistance), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassGooplotJumpAttack, fMaxAttackDistance), (DefaultValue, 300.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Gooplot");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_gooplot_jump_attack, "Gooplot");
 }
 bool CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_Hash() { return -1; }

@@ -31,7 +31,7 @@ struct UnkGhostAuraTunables_l30bcdc {
 };
 
 static inline const UnkGhostAuraTunables_l30bcdc& Tunables() {
-    return reinterpret_cast<const UnkGhostAuraTunables_l30bcdc&>(g_unk_71726af3a0);
+    return reinterpret_cast<const UnkGhostAuraTunables_l30bcdc&>(g_tunable_ability_ghost_aura);
 }
 
 struct UnkGhostAuraMeter_l30bcdc {

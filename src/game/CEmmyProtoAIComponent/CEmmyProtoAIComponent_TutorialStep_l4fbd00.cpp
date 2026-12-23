@@ -64,7 +64,7 @@ struct UnkEmmyProtoTunables_l4fbd00 {
     u8 pad_0x0[0x228];
     f32 pass_distance;  // 0x228
 };
-extern UnkEmmyProtoTunables_l4fbd00 g_unk_71726dcc88;
+extern UnkEmmyProtoTunables_l4fbd00 g_tunable_emmy_proto_ai_component;
 
 // The game manager's slow-motion callback.
 struct UnkSlomoManager_l4fbd00 {
@@ -291,7 +291,7 @@ void fn_71004fbd00(UnkEmmyProtoAI_l4fbd00* self, f32 dt) {
                 Vector3 target_pos = TargetOf(self->owner)->Position();
                 const Matrix44& facing = fn_710002614c(reinterpret_cast<const Matrix44*>(target->transform));
                 if ((facing.m[2] < 0.0f && pos.x > target_pos.x) || (facing.m[2] > 0.0f && pos.x < target_pos.x)) {
-                    if (__builtin_fabsf(pos.x - target_pos.x) > g_unk_71726dcc88.pass_distance) {
+                    if (__builtin_fabsf(pos.x - target_pos.x) > g_tunable_emmy_proto_ai_component.pass_distance) {
                         fn_71004fb4ec(reinterpret_cast<UnkEmmyProtoAI_l4fb4ec*>(self), false);
                         state->tutorial = false;
                         fn_7101178e08(TargetOf(self->owner)->animation, 0x10, false, false, -1.0f);

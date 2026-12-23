@@ -37,8 +37,8 @@ public:
     base::StateMachine state_machine;  // 0x58: the door's state machine; its states' ids are 1 to 2 (the name is inferred)
     std::array<base::CallbackState, 2> states;  // 0x108: the states of state_machine (the name is inferred)
     bool forced_open;  // 0x1e8: whether ForceOpen opened the door for good (the name is inferred, after that function)
-    bool delaying;  // 0x1e9: whether the delay before the door may close or open again is running (the name is inferred, after those times)
-    f32 delay_time;  // 0x1ec: how long the door has been open or closed, up to that delay (the name is inferred, after those times)
+    bool delaying;  // 0x1e9: whether the delay before the door may close or open again is running (the name is inferred)
+    f32 delay_time;  // 0x1ec: how long the door has been open or closed, counted while delaying is set (the name is inferred)
 };
 static_assert(sizeof(CSensorDoorComponent) == 0x1f0, "CSensorDoorComponent size");
 #pragma GCC diagnostic push

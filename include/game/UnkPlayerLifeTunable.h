@@ -2,7 +2,7 @@
 
 // CPlayerLifeComponent::CTunablePlayerLifeComponent's data (0xd0 bytes; unit 2716 of tools/tu_map.py): the
 // reflected members by offset (tools/gen_fields.py), behind its base, base::tunable::CTunable, which this
-// layout does not name. The one instance is g_unk_7172a0a0a8 (game/CPlayerLifeComponent.h).
+// layout does not name. The one instance is g_tunable_player_life_component (game/CPlayerLifeComponent.h).
 #include "types.h"
 
 struct UnkPlayerLifeTunable {

@@ -187,7 +187,7 @@ struct UnkGunTunable_ovb0091 {
 };
 
 static inline UnkGunTunable_ovb0091* GunTunable() {
-    return reinterpret_cast<UnkGunTunable_ovb0091*>(&g_unk_7172790a08);
+    return reinterpret_cast<UnkGunTunable_ovb0091*>(&g_tunable_char_class_tweak_play_rate_track);
 }
 
 struct UnkGunModeSource_ovb0091 {

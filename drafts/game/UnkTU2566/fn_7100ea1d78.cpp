@@ -354,7 +354,7 @@ void fn_7100ea1d78(UnkMinimapManager_lea1d78* self) {
             fn_710006d11c(s, &id.id, &finished);
     }
 
-    const UnkMinimapTunable_lea1d78& tunable = reinterpret_cast<const UnkMinimapTunable_lea1d78&>(g_unk_71727ca410);
+    const UnkMinimapTunable_lea1d78& tunable = reinterpret_cast<const UnkMinimapTunable_lea1d78&>(g_tunable_minimap_manager);
     UnkMapDoors_lea1d78& doors = self->map->doors;
     UnkMapDoorIter_lea1d78 it;
     it.SetRef(doors.keys, doors.values);

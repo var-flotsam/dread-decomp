@@ -109,7 +109,7 @@ inline UnkMenuInput_lb3d6b8* MenuInput_lb3d6b8() {
 }
 
 inline const UnkPanTunables_lb3d6b8& Tunables_lb3d6b8() {
-    return reinterpret_cast<const UnkPanTunables_lb3d6b8&>(g_unk_71727ca410);
+    return reinterpret_cast<const UnkPanTunables_lb3d6b8&>(g_tunable_minimap_manager);
 }
 
 inline void PlaySound_lb3d6b8(UnkMapMenuPan_lb3d6b8* self, UnkEnumType* event) {

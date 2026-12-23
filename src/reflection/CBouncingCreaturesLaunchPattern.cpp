@@ -2,28 +2,26 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (3 types):
-// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
-// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
-// in a namespace of its name
-// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
-// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
-// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
-// byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CBouncingCreaturesLaunchPattern.h"
+#include "reflected/CCharClassKraidBouncingCreaturesAttack.h"
+#include "reflected/CCharClassKraidBouncingCreaturesAttack/CTunableCharClassKraidBouncingCreaturesAttack.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CBouncingCreaturesLaunchPattern
 #pragma GCC diagnostic push
@@ -56,32 +54,30 @@ const base::reflection::CClass* CBouncingCreaturesLaunchPattern::refl_GetDynamic
 #pragma GCC diagnostic pop
 
 // CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack
-namespace CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack { extern bool refl_fields_added asm("g_unk_71726ef418"); }
-namespace CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726ef3f0"); }
-namespace CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005df5d8"); }
-namespace CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+extern CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack g_tunable_char_class_kraid_bouncing_creatures_attack;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_AddFields(CClass* cls) {
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(s32, "iPattern", 0x24, (DefaultValue, -1));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassKraidBouncingCreaturesAttack, bEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iPattern", offsetof(CTunableCharClassKraidBouncingCreaturesAttack, iPattern), (DefaultValue, -1));
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_kraid_bouncing_creatures_attack, "Kraid");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassKraidBouncingCreaturesAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassKraidBouncingCreaturesAttack*>(obj)->~CTunableCharClassKraidBouncingCreaturesAttack(); }
+void* CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassKraidBouncingCreaturesAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -92,33 +88,35 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassKraidBouncingCreaturesAttack::CTunableCharClassKraidBouncingCreaturesAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 // CCharClassKraidBouncingCreaturesAttack
 extern base::reflection::CType g_unk_71726ef250;
-namespace CCharClassKraidBouncingCreaturesAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sEndAttackAnim", 0xf0, (DefaultValue, CStrId(CStrId::Empty())));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidBouncingCreaturesAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidBouncingCreaturesAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sEndAttackAnim", offsetof(CCharClassKraidBouncingCreaturesAttack, sEndAttackAnim), (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field1 = AddReflectedField(cls, CStrId("tPatterns", true), &g_unk_71726ef250, 0xf8, -1, -1);
     field1->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x120;
+bool CCharClassKraidBouncingCreaturesAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassKraidBouncingCreaturesAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidBouncingCreaturesAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassKraidBouncingCreaturesAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidBouncingCreaturesAttack::refl_Destroy(void* obj) { static_cast<CCharClassKraidBouncingCreaturesAttack*>(obj)->~CCharClassKraidBouncingCreaturesAttack(); }
+struct CCharClassKraidBouncingCreaturesAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassKraidBouncingCreaturesAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassKraidBouncingCreaturesAttack
-DREAD_REFLECTED_CLASS(CCharClassKraidBouncingCreaturesAttack, CCharClassKraidAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidBouncingCreaturesAttack, CCharClassKraidAttack);
+const base::reflection::CClass* CCharClassKraidBouncingCreaturesAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 void fn_71005e00ec();
 void fn_71005e0154();

@@ -283,7 +283,7 @@ void fn_7100e91f18(UnkMinimapManager_le91f18* self) {
     CStrId section = fn_7100dfbda4(manager, self->scenario);
     bool changed = RoomsChanged_le91f18(g_unk_7101d47310, self->scenario);
     CBlackboard* blackboard = &manager->field_0x968;
-    const UnkMinimapTunable_le91f18& tunable = reinterpret_cast<const UnkMinimapTunable_le91f18&>(g_unk_71727ca410);
+    const UnkMinimapTunable_le91f18& tunable = reinterpret_cast<const UnkMinimapTunable_le91f18&>(g_tunable_minimap_manager);
     const Vector3& zero = reinterpret_cast<const Vector3&>(g_unk_710164779c);
 
     const UnkMinimapVec3 emmy_color = self->field_0xd63d6a ? tunable.emmy_calm_color : tunable.emmy_color;

@@ -1,6 +1,6 @@
 // CHecathonAIComponent's unit: ends the attack started at +0x147c8 (starts the plankton FX and the
 // g_unk_710164a0b8 timeline id unless the stop-cone track is playing), re-arms the attack and reloads
-// the delays from the tunable g_unk_71726e8d00. Names and layouts are placeholders.
+// the delays from the tunable g_tunable_char_class_hecatho_ai_component. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -20,7 +20,7 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 void fn_710080c944(char* p0);
 
 static inline f32 Tunable_l5ab918(u32 offset) {
-    return *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726e8d00) + offset);
+    return *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_char_class_hecatho_ai_component) + offset);
 }
 
 static inline bool StopConePlaying(void* charClass) {

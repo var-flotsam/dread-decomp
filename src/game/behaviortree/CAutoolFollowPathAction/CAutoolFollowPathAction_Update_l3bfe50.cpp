@@ -13,7 +13,7 @@
 
 using base::reflection::ReflectedObject;
 
-extern base::reflection::UnkTunable g_unk_71726beb18;
+extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 
 // CTunableCharClassAutoolAIComponent's speed limit (+0x3c).
 struct UnkAutoolPathTunable_l3bfe50 {
@@ -235,7 +235,7 @@ s32 fn_71003bfe50(UnkAutoolFollowPath_l3bfe50* self) {
         const base::math::Vector3 position = state->position;
         request.position.Set(position);
         request.speed.Set(state->request_speed);
-        f32 limit = reinterpret_cast<UnkAutoolPathTunable_l3bfe50*>(&g_unk_71726beb18)->speed_limit;
+        f32 limit = reinterpret_cast<UnkAutoolPathTunable_l3bfe50*>(&g_tunable_char_class_autool_ai_component)->speed_limit;
         if (state->speed <= limit) {
             request.speed.Set(0.0f);
             request.max_distance.Set(100.0f);

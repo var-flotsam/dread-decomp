@@ -88,14 +88,6 @@ char* fn_7100601c90(char* p0) {
     return (char*)(u64)(r1_0);
 }
 
-namespace callee { char* fn_71005fac74(); }
-namespace h { extern HIDDEN char g_unk_71726f3828[]; }
-char* fn_7100601e20() {
-    char* r0_0 = callee::fn_71005fac74();
-    char* r1_0 = (char*)h::g_unk_71726f3828;
-    return r1_0;
-}
-
 namespace callee { char* fn_71005fb3d4(char*); }
 char* fn_7100601eec(char* p0) {
     char* r0_19 = p0;

@@ -39,16 +39,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyLabAIComponent, CCharClassEmmyAICom
 const base::reflection::CClass* CCharClassEmmyLabAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent
-extern bool refl_fields_added asm("g_unk_71726dc228");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726dbfa0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004f687c");
+extern CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent g_tunable_emmy_lab_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", offsetof(CTunableEmmyLabAIComponent, rConfig));
@@ -76,7 +74,7 @@ void CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_AddFields(CC
     DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectorDestroyedOutOfCameraCloseSpeed", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectorDestroyedOutOfCameraCloseSpeed), (DefaultValue, 3.0f), (ShowInConfig, true), (Description, "Speed booster phase 2 protector destroyed out of cmaera close speed"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
     DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterPhase2ProtectionHeadImpactedSpeedFactor", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterPhase2ProtectionHeadImpactedSpeedFactor), (DefaultValue, 0.5f), (ShowInConfig, true), (Description, "Speed booster phase 2 protection head impacted speed factor"), (MinValue, 0.05f), (MaxValue, 4.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
     DREAD_REFLECTED_FIELD(f32, "fSpeedBoosterAudioVolumeIncrease", offsetof(CTunableEmmyLabAIComponent, fSpeedBoosterAudioVolumeIncrease), (DefaultValue, 1.5f), (ShowInConfig, true), (Description, "Speed booster VolumeIncrease"), (MinValue, 1.0f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Emmy|EmmyLab|SpeedBoost"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_emmy_lab_ai_component, "Emmy");
 }
 bool CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_Hash() { return -1; }

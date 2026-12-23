@@ -79,16 +79,14 @@ const base::reflection::CClass* CAimComponent::refl_GetDynamicClass() const { re
 #pragma GCC diagnostic pop
 
 // CAimComponent::CTunableAim
-extern bool refl_fields_added asm("g_unk_71726b1500");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726b1438");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100342780");
+extern CAimComponent::CTunableAim g_tunable_aim;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CAimComponent::CTunableAim::refl_AddAttributes(CClass*) {}
 void CAimComponent::CTunableAim::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLaserLockedColor0", offsetof(CTunableAim, vLaserLockedColor0), (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (Description, "Laser locked constat 0"));
@@ -115,7 +113,7 @@ void CAimComponent::CTunableAim::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fFrontDownDown", offsetof(CTunableAim, fFrontDownDown), (DefaultValue, -1.1780972f));
     DREAD_REFLECTED_FIELD(f32, "fFrontLockUp", offsetof(CTunableAim, fFrontLockUp), (DefaultValue, 0.19634955f));
     DREAD_REFLECTED_FIELD(f32, "fFrontLockDown", offsetof(CTunableAim, fFrontLockDown), (DefaultValue, -0.19634955f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Aim");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_aim, "Aim");
 }
 bool CAimComponent::CTunableAim::refl_Equals(const void*, const void*) { return false; }
 s32 CAimComponent::CTunableAim::refl_Hash() { return -1; }

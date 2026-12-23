@@ -28,7 +28,7 @@ void fn_71004d3f44(UnkCooldownXBossTimeline_b60a2* self);
 
 extern CStrId g_unk_71726d82d0;
 extern CStrId g_unk_71726d82c8;
-extern UnkTunable g_unk_71726d37b8;
+extern UnkTunable g_tunable_char_class_cooldown_x_boss_lava_drops_attack;
 
 // What this function reads of the two attacks' tunables.
 struct UnkCooldownXPatternTunable_l4d3aac {
@@ -101,13 +101,13 @@ static inline u32 RandBelow(u32 n) { return n == 0 ? 0 : (rand() & 0x7fff) % n; 
 static inline f32 HighLife(s32 phase) {
     switch (phase) {
     case 0:
-        return g_unk_71726d8260.phases[0].high;
+        return g_tunable_char_class_cooldown_x_boss_ai_component.phases[0].high;
     case 1:
-        return g_unk_71726d8260.phases[1].high;
+        return g_tunable_char_class_cooldown_x_boss_ai_component.phases[1].high;
     case 2:
-        return g_unk_71726d8260.phases[2].high;
+        return g_tunable_char_class_cooldown_x_boss_ai_component.phases[2].high;
     case 3:
-        return g_unk_71726d8260.phases[3].high;
+        return g_tunable_char_class_cooldown_x_boss_ai_component.phases[3].high;
     default:
         return 0.0f;
     }
@@ -116,13 +116,13 @@ static inline f32 HighLife(s32 phase) {
 static inline f32 LowLife(s32 phase) {
     switch (phase) {
     case 0:
-        return g_unk_71726d8260.phases[0].low;
+        return g_tunable_char_class_cooldown_x_boss_ai_component.phases[0].low;
     case 1:
-        return g_unk_71726d8260.phases[1].low;
+        return g_tunable_char_class_cooldown_x_boss_ai_component.phases[1].low;
     case 2:
-        return g_unk_71726d8260.phases[2].low;
+        return g_tunable_char_class_cooldown_x_boss_ai_component.phases[2].low;
     case 3:
-        return g_unk_71726d8260.phases[3].low;
+        return g_tunable_char_class_cooldown_x_boss_ai_component.phases[3].low;
     default:
         return 0.0f;
     }
@@ -149,9 +149,9 @@ void fn_71004d3aac(UnkCooldownXAI_l4d3aac* self, const UnkCooldownXEvent_l4d3aac
         UnkCooldownXLavaDrops_l4d3aac* attack = self->attack;
         attack = fn_710009d50c(attack->refl_GetDynamicClass(), fn_71004add20()) ? attack : nullptr;
         s32 count = attack->pattern_count;
-        s32 forced = PatternTunable(g_unk_71726d37b8).pattern;
+        s32 forced = PatternTunable(g_tunable_char_class_cooldown_x_boss_lava_drops_attack).pattern;
         if (forced >= 0 && forced < count)
-            self->pattern = PatternTunable(g_unk_71726d6438).pattern;
+            self->pattern = PatternTunable(g_tunable_char_class_cooldown_x_boss_wind_tunnel_attack).pattern;
         else
             self->pattern = RandBelow(count);
 

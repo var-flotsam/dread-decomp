@@ -39,7 +39,7 @@ extern __attribute__((visibility("hidden"))) u64 g_unk_71726f3798;  // the layer
 extern CStrId g_unk_71726f3790 __attribute__((visibility("hidden")));
 extern u64 g_unk_710164a220;  // the timeline id set when a bomb timer runs out
 extern u64 g_unk_710164a228;  // the timeline id set when bombs appear
-extern UnkTunable g_unk_7172753ad0;
+extern UnkTunable g_tunable_bomb_movement;
 
 // What a bomb's movement points at (+0x18).
 struct UnkKraidBombOwner_l5fdb80 {
@@ -231,7 +231,7 @@ void fn_71005fdb80(UnkKraidAI_l5fdb80* self, f32 dt) {
         u32 left = belly.bombsLeft;
         belly.bombsLeft = left < new_bombs ? 0 : left - new_bombs;
         belly.bombs.EmplaceBack(
-            UnkKraidBombTimer_l5fdb80(reinterpret_cast<UnkKraidBombTunable_l5fdb80*>(&g_unk_7172753ad0)->bombTime));
+            UnkKraidBombTimer_l5fdb80(reinterpret_cast<UnkKraidBombTunable_l5fdb80*>(&g_tunable_bomb_movement)->bombTime));
         SetTimelines(self, &g_unk_710164a228);
         if (belly.bombsLeft == 0) {
             UnkKraidPlayer_l5fdb80* player =
@@ -254,7 +254,7 @@ void fn_71005fdb80(UnkKraidAI_l5fdb80* self, f32 dt) {
     UnkKraidDamageRequest_l5fdb80 request;
     request.Id() = g_unk_71726f3790;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                  reinterpret_cast<UnkKraidDamageTunable_l5fdb80*>(&g_unk_7172716160)->damage);
+                  reinterpret_cast<UnkKraidDamageTunable_l5fdb80*>(&g_tunable_char_class_attack_component)->damage);
     request.flags = 0x10000000;
     request.field_0x21 = true;
     request.field_0x29 = true;

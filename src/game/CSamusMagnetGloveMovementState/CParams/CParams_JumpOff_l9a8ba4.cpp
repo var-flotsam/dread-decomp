@@ -253,7 +253,7 @@ static inline f32 Select(bool condition, f32 yes, f32 no) {
 
 // How long input towards the wall is ignored after a jump off it.
 static inline f32 AwayTime() {
-    const UnkMagnetTunable_l9a8ba4& tunable = reinterpret_cast<const UnkMagnetTunable_l9a8ba4&>(g_unk_717273c650);
+    const UnkMagnetTunable_l9a8ba4& tunable = reinterpret_cast<const UnkMagnetTunable_l9a8ba4&>(g_tunable_samus_magnet_glove_movement_state);
     return Select(fn_7100df5740(g_unk_7101d47310), tunable.fOpticalCamouflageMagnetWallJumpIgnoreMovementTime,
                   tunable.fMagnetWallJumpIgnoreMovementTime);
 }
@@ -295,7 +295,7 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
     if (surface == 0) {
         const UnkMagnetStick_l9a8ba4* stick = self->owner->stick;
         f32 angle = atan2f(stick->y, fabsf(stick->x));
-        if (angle <= reinterpret_cast<const UnkMagnetAimTunable_l9a8ba4&>(g_unk_71726b1438).min_angle) {
+        if (angle <= reinterpret_cast<const UnkMagnetAimTunable_l9a8ba4&>(g_tunable_aim).min_angle) {
             fn_71009a9434(reinterpret_cast<UnkMagnetFallState_ovb0082*>(self));
             return;
         }

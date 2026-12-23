@@ -3,7 +3,7 @@
 // fn_71004c98dc (src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp); clears +0x58; when the
 // owner's AI component (+0x240) is a CCooldownXBossAIComponent, picks the pattern at +0x1c0 (the tunable's +0x24
 // unless it is -1; else 0 or 3 at random while the AI's +0x1581c is positive, or a random one of the +0x108 count of
-// the definition at +0x68), resets the pattern state, sets +0x80 of g_unk_7172790a08 to 1, switches on the entity
+// the definition at +0x68), resets the pattern state, sets +0x80 of g_tunable_char_class_tweak_play_rate_track to 1, switches on the entity
 // the AI's +0x156d0 handle (fn_71003b0c4c) leads to and sets the id 0xe582b5412ec250e3 on its timeline when the
 // timeline has a resource entry for it; always clears +0x785 and +0x780. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
@@ -114,7 +114,7 @@ void fn_71004c3664(UnkCarpetStart_b62a2* self) {
     self->field_0x58 = 0;
     UnkCarpetStartAI_b62a2* ai = self->owner->field_0x240;
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_71004cf318())) {
-        s32 pattern = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_unk_71726d1f48) + 0x24);
+        s32 pattern = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_tunable_char_class_cooldown_x_boss_lava_carpet_attack) + 0x24);
         if (pattern == -1) {
             if (ai->field_0x1581c > 0.0f) {
                 pattern = (fn_71012395a0() & 1) ? 3 : 0;
@@ -128,7 +128,7 @@ void fn_71004c3664(UnkCarpetStart_b62a2* self) {
         self->field_0x1c8 = 1;
         self->field_0x786 = false;
         self->field_0x1d8 = 0;
-        g_unk_7172790a08.field_0x80 = 1.0f;
+        g_tunable_char_class_tweak_play_rate_track.field_0x80 = 1.0f;
         UnkCarpetStartRef_b62a2* ref = *reinterpret_cast<UnkCarpetStartRef_b62a2**>(
             fn_71003b0c4c(&ai->field_0x156d0));
         if (ref) {

@@ -44,21 +44,19 @@ const base::reflection::CClass* CCharClassPoisonFlyDiveAttack::refl_GetDynamicCl
 #pragma GCC diagnostic pop
 
 // CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack
-extern bool refl_fields_added asm("g_unk_71726f95d8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726f95a8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006309d4");
+extern CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack g_tunable_char_class_poison_fly_dive_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_AddAttributes(CClass*) {}
 void CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassPoisonFlyDiveAttack, fMinAttackDistance), (DefaultValue, 50.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassPoisonFlyDiveAttack, fMaxAttackDistance), (DefaultValue, 550.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "PoisonFly");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_poison_fly_dive_attack, "PoisonFly");
 }
 bool CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_Hash() { return -1; }

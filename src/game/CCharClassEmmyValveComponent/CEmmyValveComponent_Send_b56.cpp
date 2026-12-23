@@ -1,6 +1,6 @@
 // CCharClassEmmyValveComponent's unit (tools/tu_map.py): fn_71007b3050 and fn_71007b358c, when the
 // sub-object at +0x240 has it and fn_710117ae38 says no for two hashes, send it the first hash with
-// mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h), with second descriptor g_unk_7172769794 instead
+// mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h), with second descriptor g_anim_time_ref_to_end_fraction instead
 // when fn_710117ae38 says yes for a third hash; then look the owner's (+0x30) collision container
 // (+0x2a0) up for the string id g_unk_717271a2c0 (fn_71008640a4) and call the found object's
 // vf_0x60 with 0x408 or 0x40a. Names are placeholders.

@@ -80,7 +80,7 @@ void InitSamusMovementStatics() {
     InitId(&g_unk_7172740fc8.field_0x58, "CCharClassSamusActivateLegsNodesOverrideTrack");
     fn_71009dc3c0();
     fn_710009ec00(g_unk_7172740dd8, g_unk_7172740fc8.field_0xb0);
-    InitTunable(reinterpret_cast<UnkTunable*>(&g_unk_7172740de0), fn_7100136ecc, g_unk_7101a8a468, fn_7100075104);
+    InitTunable(reinterpret_cast<UnkTunable*>(&g_tunable_samus_movement), fn_7100136ecc, g_unk_7101a8a468, fn_7100075104);
     fn_71009dda1c();
     fn_710009ec00(g_unk_7172740e61, g_unk_7172740fc8.field_0x1e8);
     InitEnum(&base::reflection::TypeObject<CSamusMovement::EUpdateCollisionsPhaseOrder, UnkEnumType>::object, "CSamusMovement::EUpdateCollisionsPhaseOrder", fn_71009df32c, fn_71009df1e0,

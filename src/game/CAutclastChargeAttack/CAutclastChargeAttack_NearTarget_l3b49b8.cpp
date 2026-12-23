@@ -112,7 +112,7 @@ static inline void SnapToCellMiddle(f32* c) {
 
 bool fn_71003b49b8(CAttack* self) {
     UnkActor* target = fn_7100d7c990(OwnerActor(self));
-    f32 reach = reinterpret_cast<const UnkAutclastTunable_l3b49b8*>(&g_unk_71726bd2c8)->field_0x50;
+    f32 reach = reinterpret_cast<const UnkAutclastTunable_l3b49b8*>(&g_tunable_char_class_autclast_ai_component)->field_0x50;
     reach += g_unk_7101a2adf8;
     reach += 50.0f;
 

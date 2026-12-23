@@ -17,7 +17,7 @@ struct UnkMovementVec_71010d08d4 {
     f32 x, y, z;
 };
 
-// The grapple movement tunable (g_unk_717273ba88).
+// The grapple movement tunable (g_tunable_samus_grapple_movement_state).
 struct UnkGrappleTunable_l98558c {
     u8 pad_0x0[0x54];
     f32 max_acceleration;  // 0x54
@@ -26,7 +26,7 @@ struct UnkGrappleTunable_l98558c {
 };
 
 static inline const UnkGrappleTunable_l98558c& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l98558c&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l98558c&>(g_tunable_samus_grapple_movement_state);
 }
 
 struct UnkGrappleOwner_l98558c {

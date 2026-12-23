@@ -79,7 +79,7 @@ struct UnkDroppable_l7ba60c {
 
 UnkDropPlayerItem_l7ba60c* fn_71007bad34(UnkPlayer* player);
 void fn_71009ce294(void* target, UnkPlayer* player);
-extern UnkDropTunables_l7ba60c g_unk_717271ab10;
+extern UnkDropTunables_l7ba60c g_tunable_droppable;
 
 static inline UnkSound* GetSound_l7ba60c(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
@@ -174,8 +174,8 @@ void fn_71007ba60c(UnkDroppable_l7ba60c* self, f32 dt) {
     }
 
     if (self->fleeing) {
-        f32 step = self->fleeSpeed * g_unk_717271ab10.field_0x24;
-        step = step > 0.0f ? (step >= g_unk_717271ab10.field_0x28 ? g_unk_717271ab10.field_0x28 : step) : 0.0f;
+        f32 step = self->fleeSpeed * g_tunable_droppable.field_0x24;
+        step = step > 0.0f ? (step >= g_tunable_droppable.field_0x28 ? g_tunable_droppable.field_0x28 : step) : 0.0f;
         step = step * dt;
         self->fleeSpeed = self->fleeSpeed - step;
         base::math::Vector3 next(step * self->fleeDir[0] + pos0.x, step * self->fleeDir[1] + pos0.y,

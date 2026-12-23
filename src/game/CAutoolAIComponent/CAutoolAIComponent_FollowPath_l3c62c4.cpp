@@ -24,7 +24,7 @@ using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-extern base::reflection::UnkTunable g_unk_71726beb18;
+extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 
 struct UnkAutoolPathTunable_l3c62c4 {
     u8 pad_0x0[0x21];
@@ -253,7 +253,7 @@ inline void SetSectionValue_l3c62c4(CBlackboard* blackboard, const CStrId& secti
 }
 
 bool fn_71003c62c4(UnkAutoolAI_l3c62c4* self, const CVector3D& pos) {
-    if (!reinterpret_cast<const UnkAutoolPathTunable_l3c62c4*>(&g_unk_71726beb18)->follows_path)
+    if (!reinterpret_cast<const UnkAutoolPathTunable_l3c62c4*>(&g_tunable_char_class_autool_ai_component)->follows_path)
         return false;
     if (self->owner->movement->progress >= 0.5f)
         return false;

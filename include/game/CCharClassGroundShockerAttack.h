@@ -7,4 +7,4 @@
 namespace base::reflection {
 struct UnkTunable;
 }  // namespace base::reflection
-extern base::reflection::UnkTunable g_unk_71726e7be0;  // the attack's tunable
+extern base::reflection::UnkTunable g_tunable_char_class_ground_shocker_attack;  // the attack's tunable

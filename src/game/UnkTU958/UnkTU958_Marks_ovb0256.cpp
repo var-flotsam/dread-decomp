@@ -121,7 +121,7 @@ struct UnkTunableView_b256 {
 };
 
 void ZeroHeldOwnerCountIncrementOthersAndReleaseHandle(UnkFlyMgr_b256* self) {
-    self->field_0xb4 = reinterpret_cast<const UnkTunableView_b256*>(&g_unk_71726fa0f8)->field_0x4c;
+    self->field_0xb4 = reinterpret_cast<const UnkTunableView_b256*>(&g_tunable_char_class_poison_fly_ai_component)->field_0x4c;
     if (!self->handle)
         return;
     UnkFlyOwner_b256* owner = static_cast<UnkFlyOwner_b256*>(self->handle->target);

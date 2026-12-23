@@ -17,7 +17,7 @@ struct UnkChozoWarriorTuning_l49b40c {
     f32 drop_chance;  // 0x2c
 };
 
-extern UnkChozoWarriorTuning_l49b40c g_unk_71726d05a0;
+extern UnkChozoWarriorTuning_l49b40c g_tunable_char_class_chozo_warrior_glaive_walljump_attack;
 
 struct UnkFanBombs_l49b40c {
     u8 pad_0x0[0x8];
@@ -168,7 +168,7 @@ void fn_710049b40c(UnkChozoWarriorXAI_l48f748* component, UnkChozoXOther_l48f748
         u64 dropped = reinterpret_cast<u64>(self->attack_0x14a78);
         if (IndexOf(&other->list, dropped) >= 0) {
             f32 roll = Random01();
-            if (g_unk_71726d05a0.drop_chance > roll) {
+            if (g_tunable_char_class_chozo_warrior_glaive_walljump_attack.drop_chance > roll) {
                 f32 x = self->owner->transform.m[3];
                 f32 start = PathStart(self);
                 f32 end = PathEnd(self);

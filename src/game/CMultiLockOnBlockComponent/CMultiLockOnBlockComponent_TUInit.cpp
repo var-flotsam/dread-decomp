@@ -46,7 +46,7 @@ void CMultiLockOnBlockComponent_InitStatics() {
     InitHeader(tu.header);
     fn_7100881a68();
     fn_710009ec00(&g_unk_717272b5f8, &tu.tunable_type);
-    InitTunable(&g_unk_717272b600, fn_7100136ecc, reinterpret_cast<void**>(g_unk_7101a7bb48), fn_7100075104);
+    InitTunable(&g_tunable_multi_lock_on_block_component, fn_7100136ecc, reinterpret_cast<void**>(g_unk_7101a7bb48), fn_7100075104);
     fn_7100882100();
     fn_710009ec00(&g_unk_717272b629, &tu.type);
     new (&g_unk_717272b630) CStrId("MULTI_LOCK_ON_BLOCK", true);

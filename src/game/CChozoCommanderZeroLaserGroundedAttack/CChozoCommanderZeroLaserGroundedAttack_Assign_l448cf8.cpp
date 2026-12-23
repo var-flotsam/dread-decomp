@@ -3,7 +3,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAttack.h"
-#include "game/CChozoCommanderGroundAttackLayout.h"
+#include "reflected/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderZeroLaserGroundedAttackLayout.h"
 #include "game_s2/WeakHandle.h"
 

@@ -19,20 +19,18 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CVulkranAttackManager::CTunableVulkranAttackManager
-extern bool refl_fields_added asm("g_unk_717270a798");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717270a770");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006de4d8");
+extern CVulkranAttackManager::CTunableVulkranAttackManager g_tunable_vulkran_attack_manager;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CVulkranAttackManager::CTunableVulkranAttackManager::refl_AddAttributes(CClass*) {}
 void CVulkranAttackManager::CTunableVulkranAttackManager::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fLockTime", offsetof(CTunableVulkranAttackManager, fLockTime), (DefaultValue, 0.5f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "AI");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_vulkran_attack_manager, "AI");
 }
 bool CVulkranAttackManager::CTunableVulkranAttackManager::refl_Equals(const void*, const void*) { return false; }
 s32 CVulkranAttackManager::CTunableVulkranAttackManager::refl_Hash() { return -1; }

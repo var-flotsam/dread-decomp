@@ -19,7 +19,7 @@ struct UnkOpticTunables_71003245a4 {
 
 // The tunable value for the class of the gun: one f32 per gun class, 0 for any other.
 f32 fn_71003245a4(void* self, const UnkCameraCtrl* gun) {
-    const UnkOpticTunables_71003245a4* tunables = reinterpret_cast<const UnkOpticTunables_71003245a4*>(&g_unk_71726affc0);
+    const UnkOpticTunables_71003245a4* tunables = reinterpret_cast<const UnkOpticTunables_71003245a4*>(&g_tunable_ability_optic_camouflage);
     const f32* value;
     if (fn_7100023d00(gun, fn_71008424e8())) {
         value = &tunables->field_0x48;

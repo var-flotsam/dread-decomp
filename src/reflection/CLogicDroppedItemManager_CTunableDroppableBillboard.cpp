@@ -21,20 +21,18 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CLogicDroppedItemManager::CTunableDroppableBillboard
-extern bool refl_fields_added asm("g_unk_71727c1320");
 base::reflection::CTypedValue fn_7100e2f79c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e20c1c(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100e2f894(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e20d98(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_71727c10c8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e20f14");
+extern CLogicDroppedItemManager::CTunableDroppableBillboard g_tunable_droppable_billboard;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLogicDroppedItemManager::CTunableDroppableBillboard::refl_AddAttributes(CClass*) {}
 void CLogicDroppedItemManager::CTunableDroppableBillboard::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fSpawnSpeedFactor", offsetof(CTunableDroppableBillboard, fSpawnSpeedFactor), (DefaultValue, 2.0f), (Description, "Speed factor related with the distance"));
@@ -86,7 +84,7 @@ void CLogicDroppedItemManager::CTunableDroppableBillboard::refl_AddFields(CClass
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbMissilePresetName", offsetof(CTunableDroppableBillboard, sDropAbsorbMissilePresetName), (DefaultValue, ""), (Description, "Audio Preset Launched when a Missile Drop is absorbed"));
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbPowerBombPresetName", offsetof(CTunableDroppableBillboard, sDropAbsorbPowerBombPresetName), (DefaultValue, ""), (Description, "Audio Preset Launched when a Power Bomb Drop is absorbed"));
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sAbsorbingSoundPresetName", offsetof(CTunableDroppableBillboard, sAbsorbingSoundPresetName), (DefaultValue, ""), (Description, "Audio Preset Launched when a Drop is being atracted"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_droppable_billboard, "");
 }
 bool CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Equals(const void*, const void*) { return false; }
 s32 CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Hash() { return -1; }

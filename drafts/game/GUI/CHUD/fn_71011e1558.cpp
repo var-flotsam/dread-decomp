@@ -278,7 +278,7 @@ void fn_71011e1558(UnkHudSelf_l1e1558* self, f32 dt) {
             }
             u32 alpha = *reinterpret_cast<u32*>(tint_timer);
             const f32* src = tint_timer[6] ? reinterpret_cast<const f32*>(&g_vector3d_one)
-                                           : reinterpret_cast<const f32*>(reinterpret_cast<char*>(&g_unk_71727ca410) + 0x84);
+                                           : reinterpret_cast<const f32*>(reinterpret_cast<char*>(&g_tunable_minimap_manager) + 0x84);
             UnkGuiDisplayObject* label = Target(self->counter);
             UnkHudColor_l1e1558 color;
             color.r = powf(src[0], 0.4545f);

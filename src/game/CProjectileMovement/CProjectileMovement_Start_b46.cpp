@@ -121,7 +121,7 @@ bool fn_7100ac6850(UnkFarMovement_lac6850* self, UnkFarDefinition_lac6850* def) 
     CVector3D a = Pos(owner);
     CVector3D b = Pos(player);
     f32 distSq = DistanceSq(a, b);
-    f32 limit = reinterpret_cast<const UnkFarTunable_lac6850*>(&g_unk_71727bc558)->distance;
+    f32 limit = reinterpret_cast<const UnkFarTunable_lac6850*>(&g_tunable_ai_manager)->distance;
     if (!(distSq > limit * limit))
         return false;
     UnkTimelineComponent* timeline = owner->timeline;

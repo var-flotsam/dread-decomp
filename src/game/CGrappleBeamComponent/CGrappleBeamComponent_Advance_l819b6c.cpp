@@ -99,7 +99,7 @@ struct UnkBeamTunable_l819b6c {
     f32 max_length;     // 0x2c
 };
 static inline const UnkBeamTunable_l819b6c* Tunable_l819b6c() {
-    return reinterpret_cast<const UnkBeamTunable_l819b6c*>(&g_unk_71727232d8);
+    return reinterpret_cast<const UnkBeamTunable_l819b6c*>(&g_tunable_grapple_beam_component);
 }
 
 struct UnkGrappleSm_b60;

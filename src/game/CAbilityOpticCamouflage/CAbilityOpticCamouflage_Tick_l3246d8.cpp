@@ -89,7 +89,7 @@ void fn_71003246d8(void* ability) {
 
     UnkOpticOwner_l3246d8* owner = self->owner;
     UnkOpticEnergy_l3246d8* energy = owner->part->energy;
-    const UnkOpticTunable_l3246d8& tunable = reinterpret_cast<const UnkOpticTunable_l3246d8&>(g_unk_71726affc0);
+    const UnkOpticTunable_l3246d8& tunable = reinterpret_cast<const UnkOpticTunable_l3246d8&>(g_tunable_ability_optic_camouflage);
     if (!(energy->energy <= 0.0f)) {
         fn_7100a1feac(reinterpret_cast<UnkTarget429*>(energy), tunable.energy_cost);
     } else {
@@ -110,7 +110,7 @@ void fn_71003246d8(void* ability) {
         }
     }
     const UnkEnergyTunable_l3246d8& energy_tunable =
-        reinterpret_cast<const UnkEnergyTunable_l3246d8&>(g_unk_7172745770);
+        reinterpret_cast<const UnkEnergyTunable_l3246d8&>(g_tunable_special_energy_component);
     energy->recover_time_fast = energy_tunable.recover_time_fast;
     energy->recover_time = energy_tunable.recover_time;
 }

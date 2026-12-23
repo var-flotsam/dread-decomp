@@ -1,6 +1,6 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py unit 665): a message handler. Message 0x12 sends the
 // owner's (+0x30, fn_7100d7c990) component at +0x1b8 a damage request (fn_71008c0c74) flagged at +0x21,
-// with the tunable's value (+0xac of g_unk_7172716160, fn_71008c1538) and the unit's static string id
+// with the tunable's value (+0xac of g_tunable_char_class_attack_component, fn_71008c1538) and the unit's static string id
 // at +0xb8 (virtual 0x188); message 0x2a clears the byte at +0x15d06 and calls fn_71004546e0. Always
 // returns true. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
@@ -57,7 +57,7 @@ bool fn_71004550f0(UnkCommanderAI_A2_b71* self, UnkCommanderMessage_A2_b71* mess
             UnkCommanderRequest_A2_b71 request;
             request.raw[0x21] = 1;
             fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                          reinterpret_cast<const UnkTunables_71004550f0&>(g_unk_7172716160).field_0xac);
+                          reinterpret_cast<const UnkTunables_71004550f0&>(g_tunable_char_class_attack_component).field_0xac);
             request.Id() = g_unk_71726c9500;
             static_cast<UnkCommanderTarget_A2_b71*>(actor->field_0x1b8)->vf_0x188(&request);
         }

@@ -40,7 +40,7 @@ void fn_7100e01978(UnkGameManager* self);
 extern char g_unk_71726cca00[] __attribute__((visibility("hidden")));
 __attribute__((visibility("hidden"))) extern u64 g_unk_71726cca20;
 
-// The tunables the life component reads (g_unk_717272fd38): the value passed to the owner's part.
+// The tunables the life component reads (g_tunable_char_class_life_component): the value passed to the owner's part.
 struct UnkRobotSoldierTunables_l46f6a0 {
     u8 pad_0x0[0xa0];
     f32 field_0xa0;
@@ -176,7 +176,7 @@ void fn_710046f6a0(UnkChozoRobotSoldierAI_l46f6a0* self) {
     if (self->field_0x27790) {
         if (UnkRobotSoldierPart_l46f6a0* part = self->owner->part) {
             const UnkRobotSoldierTunables_l46f6a0* tunables =
-                reinterpret_cast<const UnkRobotSoldierTunables_l46f6a0*>(&g_unk_717272fd38);
+                reinterpret_cast<const UnkRobotSoldierTunables_l46f6a0*>(&g_tunable_char_class_life_component);
             f32 value = tunables->field_0xa0;
             part->vtable->vf_0x170(part, value);
             part = self->owner->part;

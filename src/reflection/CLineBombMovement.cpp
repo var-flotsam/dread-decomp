@@ -46,16 +46,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CLineBombMovement, CBombMovement);
 const base::reflection::CClass* CLineBombMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CLineBombMovement::CTunableLineBombMovement
-extern bool refl_fields_added asm("g_unk_7172753df8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172753dc0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100aad3c4");
+extern CLineBombMovement::CTunableLineBombMovement g_tunable_line_bomb_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLineBombMovement::CTunableLineBombMovement::refl_AddAttributes(CClass*) {}
 void CLineBombMovement::CTunableLineBombMovement::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", offsetof(CTunableLineBombMovement, fExplosionRadius), (DefaultValue, 100.0f), (Description, "Final explosion radius"));
@@ -66,7 +64,7 @@ void CLineBombMovement::CTunableLineBombMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bEachBombImpulsesPlayer", offsetof(CTunableLineBombMovement, bEachBombImpulsesPlayer), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bStickyBomb", offsetof(CTunableLineBombMovement, bStickyBomb), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bOrientateToClosestSurfaceNormal", offsetof(CTunableLineBombMovement, bOrientateToClosestSurfaceNormal), (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_line_bomb_movement, "");
 }
 bool CLineBombMovement::CTunableLineBombMovement::refl_Equals(const void*, const void*) { return false; }
 s32 CLineBombMovement::CTunableLineBombMovement::refl_Hash() { return -1; }

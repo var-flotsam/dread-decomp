@@ -48,15 +48,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CAbilitySonar, CAbility);
 
 // CAbilitySonar::CTunableAbilitySonar
-namespace CAbilitySonar::CTunableAbilitySonar { extern bool refl_fields_added asm("g_unk_71726b0cd0"); }
-namespace CAbilitySonar::CTunableAbilitySonar { extern base::tunable::CTunable refl_tunable asm("g_unk_71726b0c48"); }
-namespace CAbilitySonar::CTunableAbilitySonar { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710033492c"); }
+namespace CAbilitySonar::CTunableAbilitySonar { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_ability_sonar;
+namespace CAbilitySonar::CTunableAbilitySonar { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CAbilitySonar::CTunableAbilitySonar {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fConsumptionOnActivation", 0x24, (DefaultValue, 200.0f), (Description, "Consumption on activation"));
@@ -74,7 +74,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sChargeCancelSound", 0x70, (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(f32, "fRadiusPropagationTotalTime", 0x78, (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(CStrId, "sRadiusPropagationEasingFunction", 0x80, (DefaultValue, CStrId(CStrId::Empty())));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_ability_sonar, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

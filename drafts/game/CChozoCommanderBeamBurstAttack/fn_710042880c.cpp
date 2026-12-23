@@ -36,7 +36,7 @@ struct UnkAIReach {
 void fn_7100424b54(UnkChozoCommanderAttack* self);
 void fn_710042a7dc();
 
-extern UnkTunable g_unk_71726c56e8;
+extern UnkTunable g_tunable_char_class_chozo_commander_beam_burst_attack;
 extern void* g_unk_7101a25b38[];
 extern void* g_unk_7101a25b60[];
 
@@ -165,7 +165,7 @@ struct UnkBeamBurstPrepare_l42880c {
 void fn_710042880c(UnkBeamBurstPrepare_l42880c* self) {
     fn_7100424b54(reinterpret_cast<UnkChozoCommanderAttack*>(self));
     self->component = nullptr;
-    const UnkBurstTunable_l42880c& tunable = reinterpret_cast<const UnkBurstTunable_l42880c&>(g_unk_71726c56e8);
+    const UnkBurstTunable_l42880c& tunable = reinterpret_cast<const UnkBurstTunable_l42880c&>(g_tunable_char_class_chozo_commander_beam_burst_attack);
     self->shooting_time = tunable.time_shooting;
     if (self->short_next) {
         self->short_next = false;

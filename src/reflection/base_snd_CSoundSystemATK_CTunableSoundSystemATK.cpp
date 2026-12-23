@@ -19,16 +19,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // base::snd::CSoundSystemATK::CTunableSoundSystemATK
-extern bool refl_fields_added asm("g_unk_7101d685c0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7101d68580");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71000f60e4");
+extern base::snd::CSoundSystemATK::CTunableSoundSystemATK g_tunable_sound_system_atk;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_AddAttributes(CClass*) {}
 void base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMainVolume", offsetof(CTunableSoundSystemATK, fMainVolume), (DefaultValue, 0.5f), (Description, "Main Volume"));
@@ -38,7 +36,7 @@ void base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_AddFields(CClass* 
     DREAD_REFLECTED_FIELD(f32, "fGruntVolume", offsetof(CTunableSoundSystemATK, fGruntVolume), (DefaultValue, 0.5f), (Description, "Grunt Volume"));
     DREAD_REFLECTED_FIELD(f32, "fGUIVolume", offsetof(CTunableSoundSystemATK, fGUIVolume), (DefaultValue, 0.5f), (Description, "GUI Volume"));
     DREAD_REFLECTED_FIELD(f32, "fEnvironmentStreamsVolume", offsetof(CTunableSoundSystemATK, fEnvironmentStreamsVolume), (DefaultValue, 0.5f), (Description, "Environment Streams Volume"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Sounds");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_sound_system_atk, "Sounds");
 }
 bool base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_Equals(const void*, const void*) { return false; }
 s32 base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_Hash() { return -1; }

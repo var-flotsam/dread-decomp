@@ -29,7 +29,7 @@ struct UnkShotTuning_l85ab64 {
     u8 pad_0x0[0x24];
     f32 held_damage;  // 0x24
 };
-extern UnkShotTuning_l85ab64 g_unk_7172728150;
+extern UnkShotTuning_l85ab64 g_tunable_samus_gun_component;
 
 struct UnkVec3_l85ab64 {
     f32 x;
@@ -285,7 +285,7 @@ s32 fn_710085ab64(UnkSamusGun_l85ab64* self, UnkActor_l85ab64* actor, UnkShotHit
     request.other = hit->part ? hit->part->object : nullptr;
     AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner)));
     if (self->holding) {
-        fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), g_unk_7172728150.held_damage);
+        fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), g_tunable_samus_gun_component.held_damage);
         request.flags = 0x40;
     } else {
         f32 damage = GunDamage(self);

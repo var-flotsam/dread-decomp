@@ -26,7 +26,7 @@ void fn_7100677498(void* dst, const void* src) __attribute__((visibility("hidden
 void fn_71006774a4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_7172700820[];
 extern char g_unk_7172700821[];
-extern UnkTunable g_unk_7172700828;
+extern UnkTunable g_tunable_char_class_sabotoru_ai_component;
 extern void* g_unk_7101a5e950[];
 
 void CCharClassSabotoruAIComponent_InitStatics() {
@@ -37,5 +37,5 @@ void CCharClassSabotoruAIComponent_InitStatics() {
     fn_710009ec00(g_unk_7172700820, g_unk_7172700860.field_0x28);
     fn_7100676c10();
     fn_710009ec00(g_unk_7172700821, g_unk_7172700860.field_0x160);
-    InitTunable(&g_unk_7172700828, fn_7100136ecc, g_unk_7101a5e950, fn_7100075104);
+    InitTunable(&g_tunable_char_class_sabotoru_ai_component, fn_7100136ecc, g_unk_7101a5e950, fn_7100075104);
 }

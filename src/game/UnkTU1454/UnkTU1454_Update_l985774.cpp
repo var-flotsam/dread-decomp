@@ -10,14 +10,14 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 
-// CSamusGrappleMovementState::CTunableSamusGrappleMovementState, the tunable g_unk_717273ba88 is.
+// CSamusGrappleMovementState::CTunableSamusGrappleMovementState, the tunable g_tunable_samus_grapple_movement_state is.
 struct UnkGrappleTunable_l985774 {
     u8 pad_0x0[0x80];
     bool bSwingPlayAnimations;
 };
 
 static inline const UnkGrappleTunable_l985774& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l985774&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l985774&>(g_tunable_samus_grapple_movement_state);
 }
 
 struct UnkIdHolder_l985774 {

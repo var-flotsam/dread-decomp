@@ -19,16 +19,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CEvacuationCountDown::CTunableEvacuationCountDown
-extern bool refl_fields_added asm("g_unk_717271e8f0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717271e848");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007d9774");
+extern CEvacuationCountDown::CTunableEvacuationCountDown g_tunable_evacuation_count_down;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEvacuationCountDown::CTunableEvacuationCountDown::refl_AddAttributes(CClass*) {}
 void CEvacuationCountDown::CTunableEvacuationCountDown::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fRumbleMinGain", offsetof(CTunableEvacuationCountDown, fRumbleMinGain), (DefaultValue, 1.0f), (Description, "Gain min Rumble progression "));
@@ -56,7 +54,7 @@ void CEvacuationCountDown::CTunableEvacuationCountDown::refl_AddFields(CClass* c
     DREAD_REFLECTED_FIELD(f32, "fMinEmberFlyingPercentage", offsetof(CTunableEvacuationCountDown, fMinEmberFlyingPercentage), (DefaultValue, 0.0f), (Description, "Min ember percentage"));
     DREAD_REFLECTED_FIELD(f32, "fMaxEmberFlyingPercentage", offsetof(CTunableEvacuationCountDown, fMaxEmberFlyingPercentage), (DefaultValue, 1.0f), (Description, "Max ember percentage"));
     DREAD_REFLECTED_FIELD(CStrId, "sEmberFyingEasingFunction", offsetof(CTunableEvacuationCountDown, sEmberFyingEasingFunction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function ember progression"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "EvacuationCountDown");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_evacuation_count_down, "EvacuationCountDown");
 }
 bool CEvacuationCountDown::CTunableEvacuationCountDown::refl_Equals(const void*, const void*) { return false; }
 s32 CEvacuationCountDown::CTunableEvacuationCountDown::refl_Hash() { return -1; }

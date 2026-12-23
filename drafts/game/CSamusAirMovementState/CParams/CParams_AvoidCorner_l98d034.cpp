@@ -18,7 +18,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-// The movement settings (g_unk_7172740de0), as far as this function reads them.
+// The movement settings (g_tunable_samus_movement), as far as this function reads them.
 struct UnkAirSettings_l98d034 {
     u8 pad_0x0[0x4c];
     f32 probe_margin;  // 0x4c
@@ -182,7 +182,7 @@ inline bool Probe_l98d034(UnkTree* tree, const UnkAirState_l98d034* self, const 
 }
 
 Vector3 fn_710098d034(UnkAirState_l98d034* self, const Vector3* move) {
-    const UnkAirSettings_l98d034* settings = reinterpret_cast<const UnkAirSettings_l98d034*>(&g_unk_7172740de0);
+    const UnkAirSettings_l98d034* settings = reinterpret_cast<const UnkAirSettings_l98d034*>(&g_tunable_samus_movement);
     if (settings->probe_margin <= 0.0f)
         return *move;
     if (!self->movement->vf_0x350() || move->y <= 0.0f || self->pushed)

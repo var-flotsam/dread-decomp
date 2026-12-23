@@ -15,5 +15,5 @@ struct UnkQuetzoaAI_ovb0001 {
 };
 
 f32 CQuetzoaAIComponent_GetTunableBySubspecies(UnkQuetzoaAI_ovb0001* self) {
-    return self->charClass->field_0x708 == 0 ? g_unk_71726c4890.field_0x34 : g_unk_71726c4890.field_0x60.value;
+    return self->charClass->field_0x708 == 0 ? g_tunable_char_class_blockable_warning_radius.field_0x34 : g_tunable_char_class_blockable_warning_radius.field_0x60.value;
 }

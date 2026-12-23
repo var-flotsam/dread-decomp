@@ -45,7 +45,7 @@ struct UnkChargeTunable_l6444ac {
     u8 pad_0x0[0x24];
     f32 speed;  // 0x24
 };
-extern UnkChargeTunable_l6444ac g_unk_71726faf68;
+extern UnkChargeTunable_l6444ac g_tunable_char_class_quetzoa_charge_attack;
 
 // What the hit object refers to: its flags come from a virtual call (0x10: solid).
 struct UnkChargeCollider_l6444ac {
@@ -147,7 +147,7 @@ static inline UnkChargeVec_l644148 Scale(const UnkChargeVec_l644148& v, f32 s) {
 
 // How far the charge moves: the direction's x and y scaled by the tunable's speed.
 static inline base::math::CVector2D ChargeDelta(const base::math::CVector3D* dir) {
-    f32 speed = g_unk_71726faf68.speed;
+    f32 speed = g_tunable_char_class_quetzoa_charge_attack.speed;
     base::math::CVector2D flat;
     fn_710007b430(&flat, dir);
     base::math::CVector2D delta;

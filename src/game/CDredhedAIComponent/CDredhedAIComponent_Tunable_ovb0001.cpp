@@ -15,5 +15,5 @@ struct UnkDredhedAI_ovb0001 {
 };
 
 f32 CDredhedAIComponent_GetTunableFloatForSubspecies(UnkDredhedAI_ovb0001* self) {
-    return self->charClass->field_0x600 == 0 ? g_unk_71726c4890.field_0x40.value : g_unk_71726c4890.field_0x58;
+    return self->charClass->field_0x600 == 0 ? g_tunable_char_class_blockable_warning_radius.field_0x40.value : g_tunable_char_class_blockable_warning_radius.field_0x58;
 }

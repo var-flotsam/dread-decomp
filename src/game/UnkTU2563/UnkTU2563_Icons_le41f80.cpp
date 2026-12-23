@@ -17,6 +17,7 @@
 #include "game/CElectricReactionComponent.h"
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/CSpawnGroupComponent.h"
+#include "reflected/CBossSpawnGroupComponent.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkGameManager.h"
@@ -425,7 +426,7 @@ void fn_7100e41f80(UnkMinimapData_le41f80* self) {
         if (!entry || !entry->object)
             continue;
         auto* group = static_cast<UnkBossGroup_le41f80*>(entry->object);
-        if (!fn_710009d50c(group->refl_GetDynamicClass(), fn_7100a10ab8()))
+        if (!fn_710009d50c(group->refl_GetDynamicClass(), CBossSpawnGroupComponent::refl_GetClass()))
             continue;
         UnkIcon_le41f80* icon = self->bosses.Add(group->owner->id);
         icon->SetPosition(group->owner->Position());

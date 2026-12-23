@@ -19,16 +19,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CBreakableTileManager::CTunableBreakableTileManager
-extern bool refl_fields_added asm("g_unk_7172796970");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172796920");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ca4c4c");
+extern CBreakableTileManager::CTunableBreakableTileManager g_tunable_breakable_tile_manager;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CBreakableTileManager::CTunableBreakableTileManager::refl_AddAttributes(CClass*) {}
 void CBreakableTileManager::CTunableBreakableTileManager::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fPowerBeamRespawnTime", offsetof(CTunableBreakableTileManager, fPowerBeamRespawnTime), (DefaultValue, 5.0f));
@@ -41,7 +39,7 @@ void CBreakableTileManager::CTunableBreakableTileManager::refl_AddFields(CClass*
     DREAD_REFLECTED_FIELD(f32, "fSpeedBoostRespawnTime", offsetof(CTunableBreakableTileManager, fSpeedBoostRespawnTime), (DefaultValue, -1.0f));
     DREAD_REFLECTED_FIELD(f32, "fChainDestructionTimePerTile", offsetof(CTunableBreakableTileManager, fChainDestructionTimePerTile), (DefaultValue, 0.05f));
     DREAD_REFLECTED_FIELD(f32, "fRespawnTimeWhenDestroyedWithHyperBeam", offsetof(CTunableBreakableTileManager, fRespawnTimeWhenDestroyedWithHyperBeam), (DefaultValue, 5.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_breakable_tile_manager, "");
 }
 bool CBreakableTileManager::CTunableBreakableTileManager::refl_Equals(const void*, const void*) { return false; }
 s32 CBreakableTileManager::CTunableBreakableTileManager::refl_Hash() { return -1; }

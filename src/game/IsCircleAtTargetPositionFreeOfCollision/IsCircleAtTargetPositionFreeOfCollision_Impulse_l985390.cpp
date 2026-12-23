@@ -7,14 +7,14 @@
 #include "game/UnkTU1454.h"
 #include "types.h"
 
-// The grapple movement tunable (g_unk_717273ba88).
+// The grapple movement tunable (g_tunable_samus_grapple_movement_state).
 struct UnkGrappleTunable_l985390 {
     u8 pad_0x0[0x58];
     f32 max_time;  // 0x58
 };
 
 static inline const UnkGrappleTunable_l985390& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l985390&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l985390&>(g_tunable_samus_grapple_movement_state);
 }
 
 static inline bool NearRest(f32 v) {

@@ -199,7 +199,7 @@ bool fn_71006077d4(UnkShockerSplash_l6077d4* self, UnkShockerOther_l6077d4* othe
         UnkRequest* request = desc.Request();
         desc.Effect() = g_unk_71726f44b8;
         f32 value = desc.field_0x100;
-        Get(reinterpret_cast<UnkShockerTunable_l6077d4*>(&g_unk_7172716160),
+        Get(reinterpret_cast<UnkShockerTunable_l6077d4*>(&g_tunable_char_class_attack_component),
             g_unk_71726f44b8.data->Key(), &value);
         fn_71008c1538(request, value);
         desc.field_0x138 = true;

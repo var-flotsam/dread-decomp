@@ -136,8 +136,8 @@ void fn_7100335eb8(UnkAbilitySonar_l335b58* ability, UnkSonarPulses_l335b58* pul
 
     for (UnkRefPtr* it = self->handles.begin(); it != self->handles.end() && hits.count < 64; ++it) {
         UnkSonarComponent_l335eb8* component = ComponentOf(*it);
-        if (component->IsReached(&self->position, g_unk_71726b0c48.max_radius))
-            component->Collect(&self->position, g_unk_71726b0c48.max_radius, pulses, &hits);
+        if (component->IsReached(&self->position, g_tunable_ability_sonar.max_radius))
+            component->Collect(&self->position, g_tunable_ability_sonar.max_radius, pulses, &hits);
     }
     self->handles.Clear();
 }

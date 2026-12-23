@@ -109,7 +109,7 @@ static_assert(__builtin_offsetof(UnkTakeover_l9e947c, field_0x51a4) == 0x51a4, "
 void fn_71009e947c(UnkTakeover_l9e947c* self, UnkTakeoverOther_l9e947c* other) {
     fn_71010da468(reinterpret_cast<UnkMoveCopy_b0204*>(self), reinterpret_cast<UnkMoveSource_b0204*>(other));
     const UnkTakeoverSettings_l9e947c& settings =
-        *reinterpret_cast<const UnkTakeoverSettings_l9e947c*>(&g_unk_7172740de0);
+        *reinterpret_cast<const UnkTakeoverSettings_l9e947c*>(&g_tunable_samus_movement);
     if (other->morph) {
         UnkTakeoverState_l9e947c* state = self->field_0x2d08;
         if (state && state->field_0x10 == 3) {

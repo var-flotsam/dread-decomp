@@ -65,7 +65,7 @@ void fn_7100689f80(UnkPoisonGasAttack_l689f80* self, f32 dt) {
     f32 time = self->timer + dt;
     self->timer = time;
     if (self->state == 0) {
-        if (fn_7100689c0c(reinterpret_cast<UnkGasAttack*>(self)) && self->timer >= g_unk_7172702030.charging_time) {
+        if (fn_7100689c0c(reinterpret_cast<UnkGasAttack*>(self)) && self->timer >= g_tunable_char_class_scorpius_poisonous_gas_attack.charging_time) {
             self->timer = 0.0f;
             self->state = 1;
             UnkSendAction(OwnerActor(self)->field_0x220, self->data->sAfterChargeAttackAnim.data->Key(), 0xf4061ff25a2163d6, 0,
@@ -73,7 +73,7 @@ void fn_7100689f80(UnkPoisonGasAttack_l689f80* self, f32 dt) {
         }
     } else if (self->state == 1) {
         if (self->growing) {
-            const UnkScorpiusTunable_ovb0127& tunable = g_unk_7172702030;
+            const UnkScorpiusTunable_ovb0127& tunable = g_tunable_char_class_scorpius_poisonous_gas_attack;
             if (self->spread && time >= tunable.attack_time) {
                 fn_7100686960(reinterpret_cast<UnkGasAttack*>(self), &g_unk_71727034b8, 0, -1.0f, -1.0f);
                 fn_710080f3c4(self->wave, 0.0f, -1.0f);

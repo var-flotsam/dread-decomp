@@ -94,7 +94,7 @@ void fn_7100599ec4(UnkGooplotAI_A3_b66* ai) {
     u32 count = model->materials->list->count;
     if (count != 0) {
         const UnkGooplotTunable_l599ec4& tunable =
-            reinterpret_cast<UnkGooplotTunable_l599ec4&>(g_unk_71726e72b8);
+            reinterpret_cast<UnkGooplotTunable_l599ec4&>(g_tunable_char_class_gooplot_ai_component);
         f32 alpha = 1.0f - static_cast<f32>(self->field_0x147f8 - 1) / static_cast<f32>(tunable.field_0x2c);
         for (u32 i = 0; i < count; ++i) {
             UnkVector4D color(model->Material(i)->color);

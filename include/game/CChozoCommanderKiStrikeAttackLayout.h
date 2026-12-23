@@ -4,7 +4,8 @@
 // know it (the unit header game/CChozoCommanderKiStrikeAttack.h stays declarations only). The class and its
 // base are from reflection (src/reflection/CChozoCommanderKiStrikeAttack.cpp); the members' names are
 // inferred.
-#include "game/CChozoCommanderGroundAttackLayout.h"
+#include "game/CChozoCommanderAttack.h"
+#include "reflected/CChozoCommanderGroundAttack.h"
 #include "reflected/CCharClassChozoCommanderKiStrikeAttack.h"
 #include "types.h"
 

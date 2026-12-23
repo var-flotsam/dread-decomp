@@ -282,6 +282,23 @@ def reflection_names(g: "Getter") -> dict[int, str]:
     return out
 
 
+def tunable_registration(orig: asmdiff.Original, add_fields: int) -> int | None:
+    """The function a tunable class's refl_AddFields registers the class's tunable with, the last it calls: the first
+    call or tail call after the manager's constructor. None for a class that registers none. There is one per class,
+    all alike (base::refl_RegisterNamed in base/UnkNamedRegistry.h, which src/clones/ instantiates)."""
+    code = orig.function(add_fields)
+    made = False
+    for off in range(0, len(code), 4):
+        insn = int.from_bytes(code[off:off + 4], "little")
+        if insn & 0x7C000000 != 0x14000000:
+            continue
+        target = asmdiff.branch_target(insn, add_fields + off)
+        if made and not add_fields <= target < add_fields + len(code):
+            return target
+        made = made or target == refl_attrs.TUNABLE_REGISTRY_CTOR
+    return None
+
+
 # Declarations ReflectedFields.h already brings: the typed attribute keys' enum types. (Every key's
 # address-named declaration stays until attribute_keys_by_name or typed_keys_by_name writes its calls by name.)
 KEY_DECL_RE = re.compile(r"^(?:const base::reflection::AttributeKey& fn_|extern base::reflection::CType g_unk_)([0-9a-f]+)(?:\(\))?;$")
@@ -1207,12 +1224,13 @@ def typed_attribute_keys() -> dict[str, tuple[str, str]]:
     return {f"fn_{getters[name]:x}": (name, obj) for name, obj in TYPED_KEY_RE.findall(text)}
 
 
-# A reflected class's run-once guard (refl_AddFields' first statements) and its tunable object (registered in the
-# global registry), both named in the class's namespace: refl_fields_added and refl_tunable.
+# A tunable class's run-once guard (refl_AddFields' first statements), its tunable (the object registered with the
+# manager) and the function that registers it. The first two are named in data/global_names.csv, the guard as the
+# class's member (GUARD_NAME); the function is refl_RegisterTunable of the class, named in data/functions/
+# (tunable_registration).
 GUARD_RE = re.compile(r"^    if \((g_unk_[0-9a-f]{10})\)\n        return;\n    \1 = true;$", re.M)
+GUARD_NAME = "fields_added"
 TUNABLE_USE_RE = re.compile(r"\(base::tunable::TunableManager\(\), &(g_unk_[0-9a-f]{10}), ")
-# The registration of that object: the manager's function for the class, one copy per class in the original, named
-# in the class's namespace too (refl_RegisterTunable).
 TUNABLE_REGISTER_RE = re.compile(r"^    (fn_[0-9a-f]{10})\(base::tunable::TunableManager\(\), &", re.M)
 TUNABLE_REGISTER_ARGS = "(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category)"
 NAMESPACE_RE = re.compile(r"^namespace ([\w:]+) \{$", re.M)
@@ -1230,39 +1248,50 @@ def namespace_at(lines: list[str], i: int) -> str | None:
     return scope
 
 
-def class_statics_by_name(text: str, declared: set[str] | frozenset = frozenset()) -> str:
-    """`text` with each class's run-once guard, tunable object and tunable registration written by name,
-    `refl_fields_added`, `refl_tunable` and `refl_RegisterTunable`, declared in the class's namespace with the
-    object's or function's own label (asm("g_unk_<addr>"), asm("fn_<addr>")) in place of the file's
-    `extern bool g_unk_<addr>;` / `extern base::tunable::CTunable g_unk_<addr>;` / `base::tunable::CTunable*
-    fn_<addr>(...);`. Those of a class tools/gen_classes.py declares (`declared`) are declared at the unit's scope
-    instead, where its members' bodies find them: a namespace of its name would clash with the class. One named
-    twice in one scope, declared otherwise or used outside its class's block keeps its address."""
+def class_statics_by_name(text: str, declared: set[str] | frozenset = frozenset(),
+                          names: dict[int, str] | None = None) -> str:
+    """`text` with each tunable class's run-once guard, tunable and registration written by name, in place of the
+    file's `extern bool g_unk_<addr>;`, `extern base::tunable::CTunable g_unk_<addr>;` and `base::tunable::CTunable*
+    fn_<addr>(...);`: the guard and the tunable by the names `names` ({address: name}, data/global_names.csv) gives
+    them, the registration as the class's refl_RegisterTunable. A class tools/gen_classes.py declares (`declared`)
+    has the guard and the registration as members, and its tunable is an object of the class, declared at the unit's
+    scope; of another class they are declared in a namespace of its name (the same symbols), and its tunable by its
+    base class. One the map does not name, or a guard or registration used outside its class's block, keeps its
+    address."""
+    if names is None:
+        names = asmdiff.global_names.mapped().by_address
     lines = text.split(chr(10))
-    found: dict[str, tuple[str, str, str, str]] = {}  # symbol -> (namespace, name, before the name, after it)
-    for regex, name, before, after in ((GUARD_RE, "refl_fields_added", "extern bool ", ""),
-                                       (TUNABLE_USE_RE, "refl_tunable", "extern base::tunable::CTunable ", ""),
-                                       (TUNABLE_REGISTER_RE, "refl_RegisterTunable", "base::tunable::CTunable* ",
-                                        TUNABLE_REGISTER_ARGS)):
+
+    def member(scope: str, decl: str) -> str:   # nothing for a declared class: its header has the member
+        return "" if scope in declared else f"namespace {scope} {{ {decl} }}"
+
+    found: dict[str, tuple[str, str, str, str]] = {}  # symbol -> (its class, its name, its declaration, the new one)
+    for regex, kind in ((GUARD_RE, "guard"), (TUNABLE_USE_RE, "tunable"), (TUNABLE_REGISTER_RE, "register")):
         for m in regex.finditer(text):
             scope = namespace_at(lines, text.count(chr(10), 0, m.start()))
-            if scope:
-                found.setdefault(m.group(1), (scope, name, before, after))
-    def where(scope: str) -> str:
-        return "" if scope in declared else scope
-
-    taken = collections.Counter((where(scope), name) for scope, name, _, _ in found.values())
-    for g, (scope, name, before, after) in found.items():
-        decl = f"{before}{g}{after};"
-        if taken[(where(scope), name)] != 1 or lines.count(decl) != 1:
+            if not scope or m.group(1) in found:
+                continue
+            g = m.group(1)
+            mapped = names.get(int(g.rpartition("_")[2], 16))
+            if kind == "guard" and mapped == f"{scope}::{GUARD_NAME}":
+                found[g] = (scope, GUARD_NAME, f"extern bool {g};", member(scope, f"extern bool {GUARD_NAME};"))
+            elif kind == "tunable" and mapped:
+                cls = scope if scope in declared else "base::tunable::CTunable"
+                found[g] = ("", mapped, f"extern base::tunable::CTunable {g};", f"extern {cls} {mapped};")
+            elif kind == "register":
+                head = "base::tunable::CTunable* "
+                found[g] = (scope, "refl_RegisterTunable", f"{head}{g}{TUNABLE_REGISTER_ARGS};",
+                            member(scope, f"{head}refl_RegisterTunable{TUNABLE_REGISTER_ARGS};"))
+    for g, (scope, name, old, new) in found.items():
+        if lines.count(old) != 1:
             continue
-        uses = [i for i, line in enumerate(lines) if re.search(rf"\b{g}\b", line) and line != decl]
-        if any(namespace_at(lines, i) != scope for i in uses):
+        uses = [i for i, line in enumerate(lines) if re.search(rf"\b{g}\b", line) and line != old]
+        if scope and any(namespace_at(lines, i) != scope for i in uses):
             continue
         for i in uses:
             lines[i] = re.sub(rf"\b{g}\b", name, lines[i])
-        named = f'{before}{name}{after} asm("{g}");'
-        lines[lines.index(decl)] = named if where(scope) == "" else f"namespace {scope} {{ {named} }}"
+        at = lines.index(old)
+        lines[at:at + 1] = [new] if new else []
     return chr(10).join(lines)
 
 
@@ -1367,7 +1396,7 @@ def with_declared_classes(text: str, includes: dict[str, str], sizes: dict[str, 
         return members + use
 
     new = CLASS_BLOCK.sub(one, text)
-    for name, include in includes.items():
+    for name, include in sorted(includes.items()):   # in one order, whatever order the headers were listed in
         if new != text and re.search(rf"^DREAD_REFLECTED_DECLARED_(?:ROOT_)?CLASS\({re.escape(name)}[,)]", new, re.M):
             new = with_include(new, f'#include "{include}"')
     new = with_declared_field_classes(new, includes)
@@ -1447,17 +1476,48 @@ def enumerator_defaults() -> dict[tuple[str, str], tuple[str, dict[int, str]]]:
     return out
 
 
-def dynamic_classes() -> frozenset[str]:
+def shared_descriptors(orig: asmdiff.Original, functions: list[int]) -> set[int]:
+    """The refl_GetDynamicClass functions among `functions` whose descriptor other code of the tree names by address
+    (g_unk_<addr>), with no row of data/reloc_ceiling.csv. tools/check.py verifies the getter's static outside the
+    getter only while nothing else of the tree names its address (dread/inline_statics.py), and a definition written
+    `return refl_GetClass();` would be a new unchecked reference; the lifted copy, which names the descriptor by
+    address, is compared. src/reflection/ is this tool's own output and is not read."""
+    import gen_lift
+    from dread import reloc_ceiling
+    allowed = {scope for scope, _kind in reloc_ceiling.read()}
+    descriptor: dict[int, int] = {}
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    cs.detail = True
+    for a in functions:
+        ins = list(cs.disasm(orig.function(a), a))
+        if len(ins) == len(DYNAMIC_CLASS_CODE) and reloc_ceiling.scope_of(a, True) not in allowed:
+            descriptor[a] = ins[3].operands[1].imm + ins[4].operands[2].imm
+    own = {f"fn_{a:x}": d for a, d in descriptor.items()}
+    named: set[int] = set()
+    for f in sorted([*(ROOT / "src").rglob("*.cpp"), *(ROOT / "include").rglob("*.h")]):
+        if f.is_relative_to(OUT):
+            continue
+        # a lifted function and the declarations it needs are one paragraph: its own does not count
+        text = f.read_text(encoding="utf-8")
+        for part in text.split("\n\n") if f.is_relative_to(gen_lift.OUT) else [text]:
+            found = {int(m, 16) for m in re.findall(r"\bg_unk_([0-9a-f]+)\b", part)}
+            m = re.search(r"^[^\n;=]*\b(fn_[0-9a-f]+)\([^\n;]*\{", part, re.M) if found else None
+            named |= found - ({own[m.group(1)]} if m and m.group(1) in own else set())
+    return {a for a, d in descriptor.items() if d in named}
+
+
+def dynamic_classes(orig: asmdiff.Original) -> frozenset[str]:
     """The classes data/functions/ names a refl_GetDynamicClass for, but those whose one a hand-written source
-    defines (by its address)."""
+    defines (by its address) and those left to their lifted copy (shared_descriptors)."""
     import gen_lift
     by_hand = gen_lift.defined_outside(gen_lift.OUT, also=gen_lift.TAGGED_DIRS)
-    out = set()
+    out: dict[int, str] = {}
     for f in (ROOT / "data" / "functions").glob("main_*.csv"):
         with f.open(newline="", encoding="utf-8") as fh:
-            out |= {r["name"].removesuffix("::refl_GetDynamicClass") for r in csv.DictReader(fh)
+            out |= {int(r["address"], 16): r["name"].removesuffix("::refl_GetDynamicClass") for r in csv.DictReader(fh)
                     if r["name"].endswith("::refl_GetDynamicClass") and int(r["address"], 16) not in by_hand}
-    return frozenset(out)
+    shared = shared_descriptors(orig, sorted(out))
+    return frozenset(n for a, n in out.items() if a not in shared)
 
 
 # The getter of a class a reflected field has as its type, declared in a namespace of the class's name for
@@ -2223,7 +2283,7 @@ def main() -> int:
     typed_keys = typed_attribute_keys()
     # Classes tools/gen_classes.py declares: their blocks as the class's members.
     declared = declared_classes()
-    dynamic = dynamic_classes()
+    dynamic = dynamic_classes(orig)
     enum_defaults = enumerator_defaults()
     for f in sorted(OUT.glob("*.cpp")):
         old = f.read_text(encoding="utf-8")

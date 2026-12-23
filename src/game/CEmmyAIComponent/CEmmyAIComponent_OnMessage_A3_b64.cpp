@@ -43,6 +43,6 @@ bool fn_71005519cc(UnkEmmyMsgAI_A3_b64* self, const u64* message) {
         record->field_0x800 = true;
         return false;
     }
-    fn_710054efb0(self, 2, g_unk_71726e0aa8.field_0xec);
+    fn_710054efb0(self, 2, g_tunable_emmy_ai_component.field_0xec);
     return false;
 }

@@ -52,5 +52,5 @@ void CAbilityOpticCamouflage_InitStatics() {
     InitEnum(&base::reflection::TypeObject<CAbilityOpticCamouflage::ESelectionInput, UnkEnumType>::object, "CAbilityOpticCamouflage::ESelectionInput", fn_7100320904, fn_71003207b8, g_unk_71726aff70, &g_unk_71726aff78, fn_7100324a98, &g_unk_71726aff98, fn_7100324aa4);
     fn_7100320a88();
     fn_710009ec00(g_unk_71726affb8, g_unk_71726b00b8.field_0x180);
-    InitTunable(&g_unk_71726affc0, fn_7100136ecc, g_unk_7101a23250, fn_7100075104);
+    InitTunable(&g_tunable_ability_optic_camouflage, fn_7100136ecc, g_unk_7101a23250, fn_7100075104);
 }

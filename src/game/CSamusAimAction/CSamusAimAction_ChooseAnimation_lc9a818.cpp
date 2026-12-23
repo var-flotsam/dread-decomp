@@ -148,7 +148,7 @@ struct UnkAimBlendTimes_c9a818 {
     f32 to_aim;       // 0x2c
     f32 to_default;   // 0x30
 };
-extern UnkAimBlendTimes_c9a818 g_unk_717270e8d0;
+extern UnkAimBlendTimes_c9a818 g_tunable_samus_animation_component;
 extern UnkTimelineId g_unk_7101647910 __attribute__((visibility("hidden")));  // the default bone mask
 
 static const u64 kAimHash = 0x56FFAA4887B8E2E8;
@@ -193,7 +193,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                                                  CCharClassIgnoreRecoilTopBoneMaskTrack::refl_GetClass());
         if (!request->keep_blend) {
             if (entry->Key() == kAimHash) {
-                request->SetBlend(g_unk_717270e8d0.aim, masked ? recoil_mask : g_unk_7101647910);
+                request->SetBlend(g_tunable_samus_animation_component.aim, masked ? recoil_mask : g_unk_7101647910);
             } else {
                 bool from_recoil = false;
                 if (entry->name == GameManagerIdTable().field_0xd88) {
@@ -203,7 +203,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                                                -1.0f};
                         self->FindPlaying(&query);
                         request->SetBlend(query.result ? PlayingValue<CCharClassToDefaultBlendTimeOverrideTrack>(query)
-                                                       : g_unk_717270e8d0.to_default,
+                                                       : g_tunable_samus_animation_component.to_default,
                                           kNoMask);
                     }
                 } else if (entry->Key() == kHoldHash) {
@@ -212,7 +212,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                         UnkTrackQuery query = {CCharClassToAimBlendTimeOverrideTrack::refl_GetClass(), nullptr, -1.0f};
                         self->FindPlaying(&query);
                         request->SetBlend(query.result ? PlayingValue<CCharClassToAimBlendTimeOverrideTrack>(query)
-                                                       : g_unk_717270e8d0.to_aim,
+                                                       : g_tunable_samus_animation_component.to_aim,
                                           kNoMask);
                     }
                 }
@@ -223,7 +223,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                         request->SetBlend(PlayingValue<CCharClassFromRecoilBlendTimeOverrideTrack>(query), kNoMask);
                     } else {
                         UnkTimelineId mask = masked ? recoil_mask : g_unk_7101647910;
-                        request->SetBlend(g_unk_717270e8d0.from_recoil, mask);
+                        request->SetBlend(g_tunable_samus_animation_component.from_recoil, mask);
                     }
                 }
             }

@@ -20,7 +20,7 @@ struct UnkEmmyLabTunable_l4f7570 {
     u8 pad_0x0[0x284];
     f32 volume;  // 0x284
 };
-extern UnkEmmyLabTunable_l4f7570 g_unk_71726dbfa0;
+extern UnkEmmyLabTunable_l4f7570 g_tunable_emmy_lab_ai_component;
 
 struct UnkEmmyLabOwner_l4f7570 {
     u8 pad_0x0[0x218];
@@ -105,7 +105,7 @@ void fn_71004f7570(UnkEmmyLabAI_A2_b70* self, bool on) {
         self->field_0x2a710 = 0;
         if (UnkAudioVolumes_l71a398* audio = owner->audio) {
             mask.id = AllChannels_ovb0008();
-            fn_710071a398(audio, &mask.id, on ? g_unk_71726dbfa0.volume : 1.0f, 1.0f);
+            fn_710071a398(audio, &mask.id, on ? g_tunable_emmy_lab_ai_component.volume : 1.0f, 1.0f);
         }
         if (self->mark.active)
             PlayTimeline_l4f7570(timeline, &g_unk_7101649ce8);

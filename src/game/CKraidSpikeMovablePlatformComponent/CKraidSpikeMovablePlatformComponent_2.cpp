@@ -2,7 +2,7 @@
 // hit: nothing to do while fn_7100952694 holds; no hit when the player is grabbing this platform's
 // collision (its grab record's object is a CCollisionComponent of the same entity); without a delay at
 // +0x26c a player not yet in the air flags +0x269 instead. Otherwise it builds a damage request on the
-// stack (fn_71008c0c74) with the tunable at +0x28c of g_unk_7172716160 and a unit-static id, hands it
+// stack (fn_71008c0c74) with the tunable at +0x28c of g_tunable_char_class_attack_component and a unit-static id, hands it
 // to the player's component at +0x1b8 (virtual slot 49) and answers whether that took it.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
@@ -162,7 +162,7 @@ bool CKraidSpikeMovablePlatformComponent_TryDamagePlayer(UnkKraidSpikePlatform* 
             UnkSpikeDamageRequest request;
             fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(&request));
             fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                          reinterpret_cast<const UnkTunable_7100608cd4*>(&g_unk_7172716160)->field_0x28c);
+                          reinterpret_cast<const UnkTunable_7100608cd4*>(&g_tunable_char_class_attack_component)->field_0x28c);
             request.id = g_unk_71726f4628;
             result = player->field_0x1b8->vf_0x188(&request) == 1;
             fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(&request));

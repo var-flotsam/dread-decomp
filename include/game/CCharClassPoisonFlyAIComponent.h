@@ -5,4 +5,4 @@
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
 #include "types.h"
-extern UnkTunable g_unk_71726fa0f8;
+extern UnkTunable g_tunable_char_class_poison_fly_ai_component;
