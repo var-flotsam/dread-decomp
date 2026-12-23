@@ -1,6 +1,7 @@
 // CChozoRobotSoldierAIComponent's unit (tools/tu_map.py): two more timeline-set callers on the owner's (+0x30)
 // timeline (+0x2e8), with the all-flags mask. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/CCharClassChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
@@ -9,7 +10,6 @@ struct UnkRobotSoldierKey_b61a2;
 extern UnkRobotSoldierKey_b61a2 g_unk_71016497f8;  // reached through the GOT
 extern UnkRobotSoldierKey_b61a2 g_unk_7101649808;  // reached through the GOT
 extern UnkRobotSoldierKey_b61a2 g_unk_7101649810;  // reached through the GOT
-extern f32 g_unk_7101a38b20;                       // reached through the GOT
 
 struct UnkRobotSoldierAI_b61a2 {
     u8 pad_0x0[0x30];

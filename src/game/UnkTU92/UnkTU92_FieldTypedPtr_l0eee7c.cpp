@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
+#include "game/IsLinkAttributeSet.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -11,7 +12,6 @@ using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkTypedRef;
 
 struct UnkReflField_ovb0221;
-UnkReflTypedPtr fn_71000e7614(UnkReflField_ovb0221* self, const UnkReflTypedPtr* obj);
 
 struct UnkField_l0eee7c {
     u8 pad_0x0[0xb0];

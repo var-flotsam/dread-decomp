@@ -3143,7 +3143,7 @@ template <> struct UnkCloneDtorTraits<UnkClone_fn_7100a73808> {
 };
 template base::UnkKeyedPairIter<UnkClone_fn_7100a73808, 0x30>* base::refl_KeyedPairIterAssign(base::UnkKeyedPairIter<UnkClone_fn_7100a73808, 0x30>*, const base::UnkKeyedPairIter<UnkClone_fn_7100a73808, 0x30>*);
 struct UnkClone_fn_7100a73b5c;
-void fn_7100a70b74(char*, const void*);
+bool fn_7100a70b74(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_7100a73b5c> {
     static void call(char* t, const void* v) { fn_7100a70b74(t, v); }

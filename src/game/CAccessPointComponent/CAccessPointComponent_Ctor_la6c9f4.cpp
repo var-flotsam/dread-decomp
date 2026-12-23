@@ -19,7 +19,8 @@ using base::global::CRntVector;
 using base::global::CStrId;
 
 extern void* g_unk_7101a90270[];
-void fn_7100a73c74();
+struct UnkAccessPoint_la70b74;  // the access point as its callback's file reads it
+bool fn_7100a73c74(UnkAccessPoint_la70b74* self, const CStrId& id);
 void fn_7100a72a28(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones
 char* fn_7100065efc(char* self);
 
@@ -165,7 +166,7 @@ void fn_7100a6c9f4(UnkAp_la6c9f4* self) {
     InitState(&self->states[3], 3);
 
     self->field_0x860 = 0;
-    self->field_0x868 = {self, fn_7100a73c74};
+    self->field_0x868 = {self, reinterpret_cast<void (*)()>(fn_7100a73c74)};
 
     self->listener_vtable = g_unk_7101a22d48 + 2;
     self->field_0x880 = 0;

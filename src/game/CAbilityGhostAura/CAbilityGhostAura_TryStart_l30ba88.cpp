@@ -28,7 +28,6 @@ struct UnkTunable;
 base::math::Vector3 fn_71010d2b08(UnkMovement2_ovb0048* self);
 
 // CAbilityGhostAura::CTunableAbilityGhostAura (src/reflection/CAbilityGhostAura.cpp).
-extern UnkTunable g_unk_71726af3a0;
 
 struct UnkGhostAuraTunables_l30ba88 {
     u8 pad_0x0[0x94];

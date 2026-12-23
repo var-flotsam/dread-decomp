@@ -14,3 +14,4 @@ struct UnkUnusedArg_b49;
 bool fn_710119d5f0(UnkUnusedArg_b49, UnkSweepEntry_b49* entry, bool flag);
 UnkSweepNode_b49* fn_710119d7e4(UnkSweepList_b49* self, UnkSweepNode_b49* node);
 s32 fn_710119db04(UnkSubAreaGuiCache* self, const base::global::CStrId* name);
+bool fn_710119dc88(UnkSubAreaGuiCache* self, void* actor, bool flag);

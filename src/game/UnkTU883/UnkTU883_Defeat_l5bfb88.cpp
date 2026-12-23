@@ -17,6 +17,7 @@
 #include "game/UnkTU2730.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
+#include "game/UnkTU883.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
@@ -24,7 +25,6 @@
 using base::global::CStrId;
 
 void fn_7100e2e78c(void* self_, bool flag);
-char* fn_71005c4824(char* p0, char* p1, char* p2);
 
 struct UnkHydrogigaAI_l5bfb88 {
     u8 pad_0x0[0x30];

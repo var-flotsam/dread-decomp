@@ -3,6 +3,7 @@
 // flag of both parts' objects (+0x149a8, +0x149b0; fn_7100898434); turning the flag off also forces both
 // objects' second flag on (fn_7100898498) and sets +0x149c0. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHydrogigaAI_b0166.h"
 #include "types.h"
@@ -16,8 +17,6 @@ struct UnkHidrogigaActivator_ovb0036;
 struct UnkShootActivatorHidrogiga_b47;
 UnkZiplineRail_A5_b65* fn_71005c32d4(UnkWeakTarget* entity);
 void CHydrogigaZiplineRailComponent_SetHydrogigaDead(UnkZiplineRail_A5_b65* self, bool dead);
-void fn_7100898434(UnkHidrogigaActivator_ovb0036* self, bool enabled);
-void fn_7100898498(UnkShootActivatorHidrogiga_b47* self, bool value);
 
 struct UnkStrIdHashed_b0166 {
     u8 pad_0x0[0x30];

@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkPool_0x48.h"
+#include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU54.h"
@@ -23,9 +24,6 @@ struct UnkProbePoint_l9e6684 {
     f32 y;
     UnkProbePoint_l9e6684(const UnkProbePoint_l9e6684& o) : x(o.x), y(o.y) {}
 };
-
-UnkProbePoint_l9e6684 fn_71001182bc(UnkStruct_0x48* polygon, f32 step, const base::math::CVector2D& origin,
-                                    const base::math::CVector2D& dir, const UnkMatrix44_7100078c9c& xf);
 
 inline base::math::CVector2D Negated(const base::math::CVector2D& v) {
     return {-v.x, -v.y};

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101197e90,764,drafts/game/UnkTU2730/UnkTU2730_Update_l197e90.cpp,operations,31.1,131,lean-n,one extra instruction per inlined list-erase loop (x9/x10 vs x22/x9 in the find walk); float snap block regist
+0x7101197e90,764,drafts/game/UnkTU2730/UnkTU2730_Update_l197e90.cpp,registers or order,94.8,10,anyu1222n,one extra instruction in each inlined list-erase loop (193 vs 191); float registers in the frame snap; draft i

@@ -27,6 +27,7 @@
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkTU2734.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -38,7 +39,6 @@ struct UnkStateObject;
 struct UnkKraidGrab_b57a4;
 
 void fn_71010ff850(void* target, bool flag, void* arg);
-bool fn_710119dc88(UnkSubAreaGuiCache* self, void* actor, bool flag);
 
 extern u8 g_unk_7172a09100[] __attribute__((visibility("hidden")));
 
@@ -228,7 +228,6 @@ struct UnkGrabComponent_ovb0057 {
 };
 static_assert(__builtin_offsetof(UnkGrabComponent_ovb0057, field_0x1f0) == 0x1f0, "UnkGrabComponent_ovb0057 layout");
 
-void fn_710113b8cc(UnkGrabComponent_ovb0057* self);
 void fn_710113c060(UnkGrabComponent_ovb0057* self);
 void fn_710113f6d8();
 bool fn_710113d4f4(UnkGrabComponent_ovb0057* self, UnkGrabRequest_ovb0057* req, void* part,

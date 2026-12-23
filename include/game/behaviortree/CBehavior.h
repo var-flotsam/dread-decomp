@@ -22,3 +22,4 @@ bool CBehavior_ReadStringProperty(UnkStringEqualsCondition_A2_b72* self, base::g
 bool CBehavior_LoadVector3DValue(UnkSelf* self, void* arg, base::math::CVector3D* out);
 void fn_7100395474(UnkSelf* behavior, void* record, bool value);
 bool fn_7100395d3c(CBlackboard::CSection* section, const base::global::CStrId* name, base::math::CVector3D* out);
+void fn_7100395600(UnkSelf* behavior, void* record, const base::math::CVector3D* value);

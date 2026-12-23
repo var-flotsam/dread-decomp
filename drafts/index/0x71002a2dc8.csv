@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71002a2dc8,704,drafts/game/UnkTU365/fn_71002a2dc8.cpp,control flow,14.9,149,lean-r2kb,stack slot order of segment vs end point; and the link-at-index loop shape (head check before index countdown)
+0x71002a2dc8,704,drafts/game/UnkTU365/UnkTU365_AddCorner_l2a2dc8.cpp,control flow,25.4,130,anyu1222n,link-at-index countdown loop shape (ours peels cbz w21; original cbz head then subs/b.eq/cbnz next); segment a

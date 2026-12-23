@@ -1,10 +1,9 @@
-// CChozoRobotSoldierAIComponent unit: picks the attack the robot soldier starts against its target (a
-// fixed attack, then one chosen by the current state) and starts it; with none it hands control back.
+// CChozoRobotSoldierAIComponent's unit: picks the attack the robot soldier starts against its target (a
+// fixed attack, else one chosen by the current state) and starts it; with none, slot 0x220 is told.
 // Names and layouts are placeholders.
 #include <stdlib.h>
 
 #include "base/UnkVtableList.h"
-#include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
 #include "game/UnkActor.h"
@@ -15,18 +14,18 @@
 #include "types.h"
 
 // A node of the list below: its link to the next node is at +8.
-struct UnkQueryNode_l470f3c {
+struct UnkRobotSoldierNode_l470f3c {
     u64 field_0x0;
-    UnkQueryNode_l470f3c* next;
+    UnkRobotSoldierNode_l470f3c* next;
 };
 
 // A list of nodes freed through the allocator.
-struct UnkQueryNodeList_l470f3c : base::UnkVtableList<void> {
-    ~UnkQueryNodeList_l470f3c() {
+struct UnkRobotSoldierNodeList_l470f3c : base::UnkVtableList<void> {
+    ~UnkRobotSoldierNodeList_l470f3c() {
         vtable = g_unk_7101a21540 + 0x10;
-        UnkQueryNode_l470f3c* n = static_cast<UnkQueryNode_l470f3c*>(head);
+        UnkRobotSoldierNode_l470f3c* n = static_cast<UnkRobotSoldierNode_l470f3c*>(head);
         while (n) {
-            UnkQueryNode_l470f3c* next = n->next;
+            UnkRobotSoldierNode_l470f3c* next = n->next;
             allocator->Free(n);
             n = next;
         }
@@ -37,9 +36,9 @@ struct UnkQueryNodeList_l470f3c : base::UnkVtableList<void> {
 };
 
 // A counted reference released on destruction.
-struct UnkQueryRef_l470f3c {
+struct UnkRobotSoldierRef_l470f3c {
     UnkRefObject* p;
-    ~UnkQueryRef_l470f3c() {
+    ~UnkRobotSoldierRef_l470f3c() {
         if (p) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
@@ -48,20 +47,19 @@ struct UnkQueryRef_l470f3c {
 };
 
 // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
-struct UnkAttackQuery_l470f3c {
-    UnkQueryRef_l470f3c ref;
+struct UnkRobotSoldierQuery_l470f3c {
+    UnkRobotSoldierRef_l470f3c ref;
     f32 field_0x8;
-    f32 field_0xc;
-    u8 pad_0x10[9];
+    f32 distance;  // 0xc
+    u8 pad_0x10[0x9];
     bool field_0x19;
     u8 pad_0x1a[0xe];
-    UnkQueryNodeList_l470f3c nodes;  // 0x28
+    UnkRobotSoldierNodeList_l470f3c nodes;  // 0x28
 
-    UnkAttackQuery_l470f3c(UnkActor* actor, void* params) {
+    UnkRobotSoldierQuery_l470f3c(UnkActor* actor, void* params) {
         fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);
     }
 };
-static_assert(__builtin_offsetof(UnkAttackQuery_l470f3c, nodes) == 0x28, "layout");
 
 struct UnkDashSlashAttack_b49;
 bool fn_710046971c(CAttack* self, void* arg, u32 mode);
@@ -78,8 +76,8 @@ struct UnkAttackHistory_l470f3c {
     UnkAttackHistory_l470f3c* previous;
 };
 
-// The tuning values this function reads.
-struct UnkRobotSoldierTuning_l470f3c {
+// The distance limits this function reads from the tuning block.
+struct UnkRobotSoldierLimits_l470f3c {
     u8 pad_0x0[0x40];
     f32 field_0x40;  // the distance limit
     f32 field_0x44;  // the distance limit with the target's special state
@@ -109,14 +107,8 @@ struct UnkManagerView_l470f3c {
     UnkActor* field_0x2a0;
 };
 
-struct UnkRobotSoldierAI_l470f3c;
-struct UnkRobotSoldierAIVtable_l470f3c {
-    u8 pad_0x0[0x220];
-    void (*vf_0x220)(UnkRobotSoldierAI_l470f3c* self, bool value);
-};
-
 struct UnkRobotSoldierAI_l470f3c {
-    UnkRobotSoldierAIVtable_l470f3c* vtable;
+    void** vtable;
     u8 pad_0x8[0x28];
     UnkActor* actor;  // 0x30
     u8 pad_0x38[0x10ec];
@@ -131,22 +123,26 @@ struct UnkRobotSoldierAI_l470f3c {
     u8 pad_0x1180[0x9e];
     bool enabled;  // 0x121e
     u8 pad_0x121f[0x13789];
-    u8 attack_0x149a8[0x70];
-    u8 dashSlash[0x48];  // 0x14a18
-    u8 attack_0x14a60[0x30];
-    u8 uppercut[0xf8];  // 0x14a90
-    u32 state;  // 0x14b88
+    char attack_0x149a8[0x70];
+    char dashSlash[0x48];  // 0x14a18
+    char attack_0x14a60[0x30];
+    char uppercut[0xf8];  // 0x14a90
+    u32 state;            // 0x14b88
 
     bool LastTwoAttacksAre(void* attack) const {
         return historyCount != 0 && history && history->attack == attack && history->previous &&
                history->previous->attack == attack;
+    }
+
+    void vf_0x220(bool value) {
+        reinterpret_cast<void (*)(UnkRobotSoldierAI_l470f3c*, bool)>(vtable[0x220 / 8])(this, value);
     }
 };
 static_assert(__builtin_offsetof(UnkRobotSoldierAI_l470f3c, enabled) == 0x121e, "layout");
 static_assert(__builtin_offsetof(UnkRobotSoldierAI_l470f3c, attack_0x149a8) == 0x149a8, "layout");
 static_assert(__builtin_offsetof(UnkRobotSoldierAI_l470f3c, state) == 0x14b88, "layout");
 
-static inline UnkManager_71726af468* AIManager() {
+static inline UnkManager_71726af468* Manager_l470f3c() {
     if (!g_unk_71726af468) {
         UnkManager_71726af468* m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
@@ -155,77 +151,81 @@ static inline UnkManager_71726af468* AIManager() {
     return g_unk_71726af468;
 }
 
-static inline f32 RandomUnit() {
-    f32 r = (rand() & 0x7fff) * (1.0 / 32767.0);
-    return r + 0.0f;
+static inline f32 RandomUnit_l470f3c() {
+    return (f32)((rand() & 0x7fff) * (1.0 / 32767.0));
+}
+
+static inline f32 RandomRange_l470f3c(f32 low, f32 high) {
+    return low + RandomUnit_l470f3c() * (high - low);
 }
 
 // Whether the target is out of the range the ranged attack keeps to.
-static inline bool OutOfRange(UnkRobotSoldierAI_l470f3c* self, UnkActor* actor) {
-    const UnkRobotSoldierTuning_l470f3c* tuning =
-        reinterpret_cast<const UnkRobotSoldierTuning_l470f3c*>(&g_unk_71726cc6d8);
+static inline bool OutOfRange_l470f3c(UnkRobotSoldierAI_l470f3c* self, UnkActor* actor) {
+    const UnkRobotSoldierLimits_l470f3c& limits =
+        reinterpret_cast<const UnkRobotSoldierLimits_l470f3c&>(g_unk_71726cc6d8);
     UnkTargetInfo_l470f3c* info = static_cast<UnkTargetInfo_l470f3c*>(actor->field_0x298);
     if (info) {
         UnkTargetSlots_l470f3c* slots = info->slots;
         if (slots->entry && slots->entry->state && slots->entry->state->kind == 5 && slots->field_0x28)
-            return self->distance < 0.0f || self->distance > tuning->field_0x44;
+            return self->distance < 0.0f || self->distance > limits.field_0x44;
     }
-    return self->distance < 0.0f || self->distance > tuning->field_0x40;
+    return self->distance < 0.0f || self->distance > limits.field_0x40;
 }
 
-static inline bool Start(UnkRobotSoldierAI_l470f3c* self, char* attack) {
+// Starts the first attack the query allows, picked by the current state. Non-zero: it did.
+static inline u32 StartAttack_l470f3c(UnkRobotSoldierAI_l470f3c* self, UnkActor* target) {
+    UnkRobotSoldierQuery_l470f3c query(self->actor, self->params);
+    query.field_0x19 = true;
+    query.field_0x8 = query.distance = __builtin_fabsf(self->actor->field_0x44 - target->field_0x44);
+    char* attack = self->attack_0x14a60;
+    if (!fn_710046971c(reinterpret_cast<CAttack*>(attack), &query, self->mode)) {
+        switch (self->state) {
+        case 0: {
+            char* uppercut = self->uppercut;
+            u8 canUppercut = CChozoRobotSoldierUppercutAttack_CanStart(
+                reinterpret_cast<UnkDashSlashAttack_b49*>(uppercut), &query, self->mode);
+            char* dashSlash = self->dashSlash;
+            bool canDashSlash = CChozoRobotSoldierDashSlashAttack_CanStart(
+                reinterpret_cast<UnkDashSlashAttack_b49*>(dashSlash), &query, self->mode);
+            if ((canUppercut & 1) && canDashSlash) {
+                if (!(RandomRange_l470f3c(0.0f, 1.0f) <= 0.6f))
+                    attack = self->LastTwoAttacksAre(dashSlash) ? uppercut : dashSlash;
+                else
+                    attack = self->LastTwoAttacksAre(uppercut) ? dashSlash : uppercut;
+            } else if (canUppercut & 1) {
+                attack = uppercut;
+            } else if (canDashSlash) {
+                attack = dashSlash;
+            } else {
+                return false;
+            }
+            break;
+        }
+        case 1: {
+            UnkManager_71726af468* manager = Manager_l470f3c();
+            UnkActor* actor = self->actor;
+            if (reinterpret_cast<UnkManagerView_l470f3c*>(manager)->field_0x2a0 != actor &&
+                !OutOfRange_l470f3c(self, actor))
+                return false;
+            attack = self->attack_0x149a8;
+            if (!fn_7100464a50(reinterpret_cast<CAttack*>(attack), &query, self->mode))
+                return false;
+            break;
+        }
+        default:
+            return false;
+        }
+    }
     fn_710110592c(reinterpret_cast<char*>(self), attack);
     return true;
-}
-
-// Starts the first attack the query allows, picked by the current state.
-static inline bool TryStartAttack(UnkRobotSoldierAI_l470f3c* self, UnkAttackQuery_l470f3c* query) {
-    if (fn_710046971c(reinterpret_cast<CAttack*>(self->attack_0x14a60), query, self->mode))
-        return Start(self, reinterpret_cast<char*>(self->attack_0x14a60));
-    switch (self->state) {
-    case 0: {
-        char* uppercut = reinterpret_cast<char*>(self->uppercut);
-        bool canUppercut = CChozoRobotSoldierUppercutAttack_CanStart(
-            reinterpret_cast<UnkDashSlashAttack_b49*>(uppercut), query, self->mode);
-        char* dashSlash = reinterpret_cast<char*>(self->dashSlash);
-        bool canDashSlash = CChozoRobotSoldierDashSlashAttack_CanStart(
-            reinterpret_cast<UnkDashSlashAttack_b49*>(dashSlash), query, self->mode);
-        if (canUppercut && canDashSlash) {
-            if (!(RandomUnit() <= 0.6f))
-                return Start(self, self->LastTwoAttacksAre(dashSlash) ? uppercut : dashSlash);
-            return Start(self, self->LastTwoAttacksAre(uppercut) ? dashSlash : uppercut);
-        }
-        if (canUppercut)
-            return Start(self, uppercut);
-        if (canDashSlash)
-            return Start(self, dashSlash);
-        return false;
-    }
-    case 1: {
-        UnkManager_71726af468* manager = AIManager();
-        UnkActor* actor = self->actor;
-        if ((reinterpret_cast<UnkManagerView_l470f3c*>(manager)->field_0x2a0 == actor || OutOfRange(self, actor)) &&
-            fn_7100464a50(reinterpret_cast<CAttack*>(self->attack_0x149a8), query, self->mode))
-            return Start(self, reinterpret_cast<char*>(self->attack_0x149a8));
-        return false;
-    }
-    }
-    return false;
 }
 
 bool fn_7100470f3c(UnkRobotSoldierAI_l470f3c* self) {
     UnkActor* target = fn_7100d7c990(self->actor);
     if (target && self->enabled && !fn_71011057fc(reinterpret_cast<UnkRobotSoldierAI_A2_b69*>(self))) {
-        bool started;
-        {
-            UnkAttackQuery_l470f3c query(self->actor, self->params);
-            query.field_0x19 = true;
-            query.field_0x8 = query.field_0xc = __builtin_fabsf(self->actor->field_0x44 - target->field_0x44);
-            started = TryStartAttack(self, &query);
-        }
-        if (started)
+        if (StartAttack_l470f3c(self, target))
             return true;
     }
-    self->vtable->vf_0x220(self, true);
+    self->vf_0x220(true);
     return false;
 }

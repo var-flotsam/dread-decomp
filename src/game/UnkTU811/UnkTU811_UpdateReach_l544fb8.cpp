@@ -7,6 +7,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkTU2568.h"
 #include "game/UnkTU811.h"
 #include "game/UnkVec3Bits.h"
 #include "types.h"
@@ -18,7 +19,6 @@ struct UnkReachContext_l544fb8 {
     bool alwaysReachable;  // 0x601
 };
 struct UnkSource_7100286798;
-bool fn_7100ec14e4(void* self, const base::math::CVector3D* a, const base::math::CVector3D* b, u32 c, u32 d);
 
 struct UnkReachState_l544fb8 {
     bool shown;  // 0x0

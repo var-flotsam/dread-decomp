@@ -14,6 +14,7 @@ inline namespace __1 {
 #include <memory>
 
 #include "base/UnkSharedFn.h"
+#include "base/animation/UnkAnimInstanceMaker.h"
 #include "base/core/CAsset.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -30,25 +31,12 @@ void fn_7100003a40(UnkBlendTransformer_b66a1* self, const std::shared_ptr<void>&
 
 void fn_710070da30(char* p0, char* p1);
 
-struct UnkAssetResRef {
-    base::core::CAsset* ptr;
-    ~UnkAssetResRef() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
-};
-
-using UnkMadeUnique_lc965a0 = std::unique_ptr<UnkSharedFnPointee2, std::function<void(UnkSharedFnPointee2*)>>;
-
-// Makes the object the transformer shares from the asset (null when there is none).
-UnkMadeUnique_lc965a0 fn_7100013734(UnkAssetResRef asset);
-
 // The made object, shared (std::shared_ptr's layout), built from the unique one.
 struct UnkMadeShared_lc965a0 {
     UnkSharedFnPointee2* ptr;
     std::__shared_weak_count* ctrl;
 
-    explicit UnkMadeShared_lc965a0(UnkMadeUnique_lc965a0&& made) {
+    explicit UnkMadeShared_lc965a0(UnkAnimInstancePtr&& made) {
         fn_7100008ea4(reinterpret_cast<UnkSharedFnPtr<UnkSharedFnPointee2>*>(this), &made, nullptr);
     }
     ~UnkMadeShared_lc965a0() {
@@ -84,7 +72,7 @@ struct UnkActionInstance_lc965a0 {
 
 // A counted reference to the resource when it is an asset, else null.
 static inline UnkAssetResRef AsAsset(base::core::CAsset* res) {
-    UnkAssetResRef ref{nullptr};
+    UnkAssetResRef ref;
     if (res && fn_710009d50c(reinterpret_cast<ReflectedObject*>(res)->refl_GetDynamicClass(),
                              fn_7100016894())) {
         ++res->ref_count;

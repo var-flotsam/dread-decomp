@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100512e60,788,drafts/game/behaviortree/CEmmyChaseAction/fn_7100512e60.cpp,calls,23.8,149,lean-sib3,all calls and branches in place; the second AI register (x21 beside x19) now matches via the Parts helper; but
+0x7100512e60,788,drafts/game/behaviortree/CEmmyChaseAction/CEmmyChaseAction_Update_l512e60.cpp,operations,44.2,109,anyu1222n,best (attempt 1; saved draft): 98.5% opcodes; chase field at 0x14b00 must be read as [x25;#0x438] off the 0x14

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101118d5c,732,drafts/game/CSpawnGroupComponent/fn_7101118d5c.cpp,operations,14.8,155,lean-r2kb,holders vector (+0x68) is built with step 3; flags 5 before the allocator call: needs a CRntVector(u32 step; u
+0x7101118d5c,732,drafts/game/CSpawnGroupComponent/CSpawnGroupComponent_Construct_l118d5c.cpp,operations,41.0,106,anyu1222n,operations; 183 vs 189 insns (opcodes 90.3-90.9%); frame 0x70 vs 0x60. Seen in last diff; not fixed (budget):

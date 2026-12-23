@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71007feb70,812,drafts/game/CAreaFXComponent/fn_71007feb70.cpp,operations,36.3,129,lean-r2kh,hit-path stores: original keeps the dead z store and reloads self->owner after it (pos store aliases); query v
+0x71007feb70,812,drafts/game/CAreaFXComponent/CAreaFXComponent_Anchor_l7feb70.cpp,registers or order,97.0,6,anyu1222n,only the two float registers (s0/s1) of the z near-test are swapped (6 insns); everything else identical. Draf

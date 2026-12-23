@@ -33,7 +33,6 @@ struct UnkAIPathSearchOut {
 bool fn_710035e8d8(UnkAIPathFollower* self, const CVector2D* from, const CVector2D* to, const CVector2D* dir_a,
                    const CVector2D* dir_b, bool flag, CVector2D* point, u32* out_0x7, f32 limit, bool* blocked,
                    f32* out_a, f32* out_b, u32* out_c, UnkAIPathSearchOut* out, std::function<void()> filter);
-void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
 
 // The kind of limits asked for.
 struct UnkPathLimitKind_l37e690 {
