@@ -172,7 +172,7 @@ address,size,name,name_source,subsystem,status
 0x71007089a8,144,fn_71007089a8,unknown,game/characters?,O
 0x7100708a38,280,fn_7100708a38,unknown,game/characters?,O
 0x7100708b50,36,fn_7100708b50,unknown,unknown,O
-0x7100708b74,220,fn_7100708b74,unknown,unknown,O
+0x7100708b74,220,base::reflection::refl_GetType<CTentacle*>,reflection,engine/reflection,O
 0x7100708c50,220,base::reflection::refl_GetType<std::unique_ptr<CTentacle>>,reflection,engine/reflection,O
 0x7100708d2c,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CTentacle, std::__1::default_delete<CTentacle>>>>::TElementIterator>",reflection,engine/reflection,O
 0x7100708e08,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CTentacle, std::__1::default_delete<CTentacle>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -190,19 +190,19 @@ address,size,name,name_source,subsystem,status
 0x710070a5f8,356,fn_710070a5f8,unknown,unknown,O
 0x710070a75c,56,fn_710070a75c,unknown,unknown,O
 0x710070a794,28,CTentacle::refl_GetDynamicClass,reflection,game,O
-0x710070a7b0,368,fn_710070a7b0,unknown,game?,O
+0x710070a7b0,368,base::reflection::refl_InitType<CTentacle*>,reflection,engine/reflection,O
 0x710070a920,104,fn_710070a920,unknown,unknown,O
 0x710070a988,12,fn_710070a988,unknown,unknown,O
 0x710070a994,16,fn_710070a994,unknown,unknown,O
-0x710070a9a4,20,fn_710070a9a4,unknown,unknown,O
-0x710070a9b8,8,fn_710070a9b8,unknown,unknown,O
-0x710070a9c0,20,fn_710070a9c0,unknown,unknown,O
-0x710070a9d4,8,fn_710070a9d4,unknown,unknown,O
-0x710070a9dc,12,fn_710070a9dc,unknown,unknown,O
-0x710070a9e8,12,fn_710070a9e8,unknown,unknown,O
-0x710070a9f4,4,fn_710070a9f4,unknown,unknown,O
-0x710070a9f8,20,fn_710070a9f8,unknown,unknown,O
-0x710070aa0c,20,fn_710070aa0c,unknown,unknown,O
+0x710070a9a4,20,base::reflection::ValueOps<CTentacle*>::Equals,reflection,engine/reflection,O
+0x710070a9b8,8,base::reflection::ValueOps<CTentacle*>::Hash,reflection,engine/reflection,O
+0x710070a9c0,20,base::reflection::ValueOps<CTentacle*>::TypeOf,reflection,engine/reflection,O
+0x710070a9d4,8,base::reflection::ValueOps<CTentacle*>::Construct,reflection,engine/reflection,O
+0x710070a9dc,12,base::reflection::ValueOps<CTentacle*>::CopyConstruct,reflection,engine/reflection,O
+0x710070a9e8,12,base::reflection::ValueOps<CTentacle*>::MoveConstruct,reflection,engine/reflection,O
+0x710070a9f4,4,base::reflection::ValueOps<CTentacle*>::Destroy,reflection,engine/reflection,O
+0x710070a9f8,20,base::reflection::ValueOps<CTentacle*>::CopyAssign,reflection,engine/reflection,O
+0x710070aa0c,20,base::reflection::ValueOps<CTentacle*>::MoveAssign,reflection,engine/reflection,O
 0x710070aa20,352,base::reflection::refl_InitType<std::unique_ptr<CTentacle>>,reflection,engine/reflection,O
 0x710070ab80,104,fn_710070ab80,unknown,unknown,O
 0x710070abe8,36,fn_710070abe8,unknown,unknown,O
