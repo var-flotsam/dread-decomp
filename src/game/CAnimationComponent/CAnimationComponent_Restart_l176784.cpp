@@ -49,6 +49,7 @@ struct UnkAnimUpdate_l176784 {
 struct UnkAnimRecord_l176784 {
     u32 words[23];
 
+    // CLEANUP(steering): barrier: fn_7101176784 reads the owner again after the record copy
     UnkAnimRecord_l176784& operator=(const UnkAnimRecord_l176784& other) {
         if (&other != this) {
             const u32* from = other.words;
