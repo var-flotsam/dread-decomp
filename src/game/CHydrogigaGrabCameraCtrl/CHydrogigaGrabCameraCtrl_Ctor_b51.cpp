@@ -12,16 +12,16 @@ extern void* g_unk_7101a7a408[];
 struct UnkGrabCameraCtrlCtor {
     void** vtable;
     u8 pad_0x8[0x20];
-    u32 field_0x28;
+    u32 priority;
     u8 pad_0x2c[0x9];
     bool field_0x35;
     u8 pad_0x36[0x66];
-    u32 field_0x9c;
+    u32 update_mode;
     u8 pad_0xa0[0x4];
-    u32 field_0xa4;
+    u32 update_period;
     u8 pad_0xa8[0x18];
-    f32 field_0xc0;
-    f32 field_0xc4;
+    f32 interp_speed;
+    f32 current_interp_speed;
     u8 pad_0xc8[0x110];
     base::global::StringPoolEntry* camera;  // 0x1d8
     u64 field_0x1e0;
@@ -47,10 +47,10 @@ void fn_710086e7c8(UnkGrabCameraCtrlCtor* self) {
     self->field_0x1e8 = 0;
     InitEmpty_hg(&self->field_0x1f8);
     self->field_0x200 = 0;
-    self->field_0x28 = 3;
+    self->priority = 3;
     self->field_0x35 = true;
-    self->field_0xa4 = 0;
-    self->field_0x9c = 0;
-    self->field_0xc0 = 1000.0f;
-    self->field_0xc4 = 1000.0f;
+    self->update_period = 0;
+    self->update_mode = 0;
+    self->interp_speed = 1000.0f;
+    self->current_interp_speed = 1000.0f;
 }

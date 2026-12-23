@@ -13,7 +13,7 @@ struct UnkBase_7100763ed4;
 struct UnkEmmyFloorSlideCameraCtrl {
     void** vtable;
     u8 pad_0x8[0x20];
-    u32 field_0x28;
+    u32 priority;
     u8 pad_0x2c[9];
     bool field_0x35;
     u8 pad_0x36[0x1a2];
@@ -29,7 +29,7 @@ void fn_71007d3700(UnkEmmyFloorSlideCameraCtrl* self) {
     self->vtable = g_unk_7101a72188 + 2;
     self->field_0x1d8 = false;
     __builtin_memset(self->field_0x1dc, 0, sizeof(self->field_0x1dc));
-    self->field_0x28 = 3;
+    self->priority = 3;
     self->field_0x35 = true;
     self->field_0x1f4 = 0.0f;
     self->field_0x1f8 = 0.3f;

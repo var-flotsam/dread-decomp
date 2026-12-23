@@ -71,28 +71,28 @@ struct UnkCameraCtrl_ovb0049 {
     u8 pad_0x8[0x8];
     bool field_0x10;
     u8 pad_0x11[0x7];
-    u64 field_0x18;
+    u64 camera;
     CStrId name;  // 0x20
-    s32 field_0x28;
+    s32 priority;
     f32 field_0x2c;
-    f32 field_0x30;
+    f32 setup_fov;
     bool field_0x34;
     bool field_0x35;
     u8 pad_0x36[0x2];
     UnkCameraPose_ovb0049 previous;  // 0x38
     UnkCameraPose_ovb0049 current;   // 0x68
-    bool field_0x98;
+    bool never_possessed;
     u8 pad_0x99[0x3];
     s32 mode;  // 0x9c
     f32 blend;  // 0xa0
     f32 period;  // 0xa4
-    f32 field_0xa8;
-    bool field_0xac;
+    f32 interp;
+    bool possessed_ahead;
     u8 pad_0xad[0x3];
     WeakHandle* handle;  // 0xb0
     WeakHandle* follow;  // 0xb8
-    f32 field_0xc0;
-    f32 field_0xc4;
+    f32 interp_speed;
+    f32 current_interp_speed;
     CStrId sLuaCallbackOnPossess;
     CStrId on_reset;  // 0xd0, the script function called with the controller
     UnkCameraLists_ovb0049 field_0xd8;
@@ -119,10 +119,10 @@ void fn_71010eea84(void* list, UnkCameraCtrl_ovb0049* const* ctrl);
 void fn_71010e6470(UnkCameraTarget_ovb0049* target, UnkCameraCtrl_ovb0049* ctrl, bool flag, f32 value, f32 fallback);
 
 void fn_71010edd64(UnkCameraCtrl_ovb0049* self) {
-    self->field_0xac = false;
+    self->possessed_ahead = false;
     self->field_0x34 = false;
     self->field_0x2c = 0.0f;
-    self->field_0x18 = 0;
+    self->camera = 0;
     self->vf_0x90();
     UnkCameraCtrl_ovb0049* ctrl = self;
     fn_71010eea84(&self->field_0x158, &ctrl);
@@ -133,7 +133,7 @@ void fn_71010edd64(UnkCameraCtrl_ovb0049* self) {
         self->on_reset = base::global::CStrId::Empty();
     }
     if (reinterpret_cast<UnkCameraTarget_ovb0049*>(self->handle->target)->field_0xc40 > 0.0f)
-        fn_71010e6470(self->Target(), self, true, self->field_0xc0, -1.0f);
+        fn_71010e6470(self->Target(), self, true, self->interp_speed, -1.0f);
 }
 
 f32 CCameraComponent_GetTargetDepthDistance(UnkCameraTarget_ovb0049* target, UnkPlayer* player, UnkCameraPose_ovb0049* pose, f32 fallback);
@@ -189,7 +189,7 @@ void fn_71010ed5d4(UnkCameraCtrl_ovb0049* self, UnkWeakTarget* target, const CSt
     self->previous.field_0x28 = a;
     self->current.field_0x2c = b;
     self->previous.field_0x2c = b;
-    self->field_0x30 = fov;
+    self->setup_fov = fov;
 }
 
 // Releases a string id in two steps (the count is reloaded after the decrement) and leaves the

@@ -27,23 +27,23 @@ struct UnkCameraCtrl_l0ed044 {
     u8 pad_0x8[0x8];
     bool field_0x10;
     u8 pad_0x11[0x7];
-    u64 field_0x18;
+    u64 camera;
     CStrId name;              // 0x20
     UnkState_l0ed044 state;   // 0x28
     CameraView view;          // 0x38
     CameraView dest_view;     // 0x68
-    bool field_0x98;
+    bool never_possessed;
     u8 pad_0x99[0x3];
-    s32 mode;     // 0x9c
-    f32 blend;    // 0xa0
-    f32 period;   // 0xa4
-    f32 field_0xa8;
-    bool field_0xac;
+    s32 update_mode;     // 0x9c
+    f32 stepped_interp;    // 0xa0
+    f32 update_period;   // 0xa4
+    f32 interp;
+    bool possessed_ahead;
     u8 pad_0xad[0x3];
-    void* handle;  // 0xb0
-    void* follow;  // 0xb8
-    f32 field_0xc0;
-    f32 field_0xc4;
+    void* camera_component;  // 0xb0
+    void* logic_camera;  // 0xb8
+    f32 interp_speed;
+    f32 current_interp_speed;
     CStrId field_0xc8;
     CStrId on_reset;  // 0xd0
     base::DeferredSet<void> field_0xd8;
@@ -78,21 +78,21 @@ void fn_71010ed044(UnkBase_7100763ed4* base) {
     UnkCameraCtrl_l0ed044* self = reinterpret_cast<UnkCameraCtrl_l0ed044*>(base);
     self->vtable = reinterpret_cast<void**>(g_unk_7101cb1720 + 0x10);
     self->field_0x10 = true;
-    self->field_0x18 = 0;
+    self->camera = 0;
     new (&self->name) CStrId();
     new (&self->state) UnkState_l0ed044();
     ResetView(&self->view);
     ResetView(&self->dest_view);
-    self->field_0x98 = true;
-    self->mode = 1;
-    self->blend = 1.0f;
-    self->period = 0.15f;
-    self->field_0xa8 = 0.0f;
-    self->field_0xac = false;
-    self->handle = nullptr;
-    self->follow = nullptr;
-    self->field_0xc0 = -1.0f;
-    self->field_0xc4 = -1.0f;
+    self->never_possessed = true;
+    self->update_mode = 1;
+    self->stepped_interp = 1.0f;
+    self->update_period = 0.15f;
+    self->interp = 0.0f;
+    self->possessed_ahead = false;
+    self->camera_component = nullptr;
+    self->logic_camera = nullptr;
+    self->interp_speed = -1.0f;
+    self->current_interp_speed = -1.0f;
     new (&self->field_0xc8) CStrId(g_empty_str_id);
     new (&self->on_reset) CStrId(g_empty_str_id);
     InitSet(&self->field_0xd8);
