@@ -4,5 +4,9 @@
 // 0x71007e6070-0x71007e6a08). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkWaterTarget;
+
 extern void* g_unk_7101a73768[];
 extern char g_unk_717271f800[] __attribute__((visibility("hidden")));
+void fn_71007e66bc(UnkWaterTarget* target);

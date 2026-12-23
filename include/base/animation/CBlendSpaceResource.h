@@ -6,6 +6,9 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/UnkCloneHelpers.h"
+#include "base/global/CRntFile.h"
+#include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkParseContext;
@@ -22,3 +25,4 @@ const base::reflection::AttributeKey& fn_710000d120();
 const base::reflection::CType* fn_7100010e58();  // An 8-byte type's getter.
 extern const base::reflection::CType g_unk_7101d4cfb0 __attribute__((visibility("hidden")));
 base::reflection::UnkReflValue fn_710000cf10(void* field, const base::reflection::AttributeKey& key, bool inherited);
+bool fn_710000fbb0(base::global::CRntFile* file, u32 kind, base::reflection::UnkTypedRef* value, const base::global::CStrId* name);

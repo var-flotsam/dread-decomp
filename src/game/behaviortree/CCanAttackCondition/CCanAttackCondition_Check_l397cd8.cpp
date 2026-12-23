@@ -132,7 +132,6 @@ struct UnkCanAttack_l397cd8 {
 
 struct UnkAICall_b0143;
 struct UnkAIResult_b0143;
-void* fn_71010ffe3c(UnkAICall_b0143* ai, UnkAIResult_b0143* query, bool flag);
 bool fn_7101134648(UnkAIAttackComponent4_ovb0050* self, UnkGoliathXSlamAttack_b58a3* attack, bool flag);
 
 static inline UnkCanAttackActor_l397cd8* Owner(UnkActor* actor) {

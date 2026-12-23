@@ -7,12 +7,12 @@
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
+#include "game/CFloatingPropActingComponent.h"
 #include "game/UnkCountedWater_b51.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
 
 struct UnkWaterTarget;
-void fn_71007e66bc(UnkWaterTarget* target);
 
 // A callback set (vtable 0x7101a33fa0 over the base 0x7101a20998) with a lazily resolved handle.
 struct UnkWaterSet {

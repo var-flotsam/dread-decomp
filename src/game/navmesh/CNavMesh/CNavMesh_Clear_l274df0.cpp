@@ -8,6 +8,7 @@
 #include "game/UnkTU107.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU372.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -23,7 +24,6 @@ extern template void base::UnkKeyedVecArray<UnkClone_fn_710027e494>::Clear();
 extern template void base::UnkKeyedVecArray<UnkClone_fn_710027e70c>::Clear();
 extern template void base::UnkKeyedVecArray<UnkClone_fn_710027ead8>::Clear();
 void fn_710027e818(UnkNavLoadMap<UnkNavLoadMap<base::global::CRntVector<UnkNavLoadSlot360>>>* self);
-void fn_710027e93c(UnkNavTablesE93c* self);
 void fn_7100ebfa68(UnkNavMeshManager* self);
 
 // A cell record (0x70 bytes) with its out-of-line destructor.

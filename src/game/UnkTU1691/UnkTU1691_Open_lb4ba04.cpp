@@ -4,11 +4,13 @@
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CBlackboard.h"
+#include "game/GUI/CList.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU1691.h"
 #include "game/UnkTU2544.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2747.h"
@@ -19,11 +21,8 @@
 
 using base::global::CStrId;
 
-extern u32 g_unk_7172763fc4;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172763fe0;
 
-char* fn_7100b4b4a8(char* p0);
-char* fn_7101201558(char* p0, u32 p1);
 char* fn_710120164c(char* p0, u32 p1);
 
 struct UnkScreenRoot_lb4ba04 {

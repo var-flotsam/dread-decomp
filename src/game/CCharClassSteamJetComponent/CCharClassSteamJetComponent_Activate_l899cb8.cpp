@@ -7,6 +7,7 @@
 #include "game/CBlackboard.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
+#include "game/CFloatingPropActingComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkCollisionRecord.h"
@@ -23,7 +24,6 @@
 
 using base::global::CStrId;
 
-void fn_71007e66bc(UnkWaterTarget* target);
 extern u64 g_unk_710164af18;
 
 struct UnkSteamJetCollider_l899cb8 {

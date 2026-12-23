@@ -10,6 +10,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU116.h"
 #include "game/UnkTU252.h"
+#include "game/UnkTU275.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -30,7 +31,6 @@ void fn_7100140f00(UnkSwitchObject116_ovb0168* self, UnkLinkSource116_ovb0168* s
 void fn_7100140eac(UnkSwitchObject116* self, bool enable);
 
 struct UnkMarkerShape_lab8b88;
-void fn_71001f751c(UnkMarkerShape_lab8b88* shape, f32 size, f32 scale, f32 limit);
 
 struct UnkTunable;
 

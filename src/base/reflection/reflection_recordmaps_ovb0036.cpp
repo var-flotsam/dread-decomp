@@ -30,8 +30,6 @@ using base::IAllocator;
 using base::global::CRntVector;
 using namespace base::global;
 
-void fn_7100262dd4(char*);
-
 struct alignas(8) UnkReflRecord60_ovb0036 {
     u8 data[0x60];
     ~UnkReflRecord60_ovb0036() { fn_7100262dd4(reinterpret_cast<char*>(this)); }
@@ -160,8 +158,6 @@ struct UnkMapRecord_ovb0036 {
     virtual ~UnkMapRecord_ovb0036();
     u64 unk_0x8[0x58 / 8];
 };
-
-void fn_7100262f74(UnkMapRecord_ovb0036* self, UnkMapRecord_ovb0036* other);  // move constructor
 
 using UnkRecordMap_ovb0036 = base::global::CRntSmallDictionary<UnkMapKey_ovb0036, UnkMapRecord_ovb0036>;
 

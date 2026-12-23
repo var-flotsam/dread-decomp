@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCharClassBigkranXAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2729.h"
@@ -21,7 +22,6 @@ struct UnkPowerUpLifeEntry_b52;
 struct UnkPowerUpLifeType_b52;
 
 // The projectile's actor definition, as CCharClassBigkranXAIComponent names it.
-char* fn_71003f6358(char* p0);
 
 struct alignas(8) UnkSpitDefType_3f3390 {
     u32 id;

@@ -1,7 +1,9 @@
 // Unit 281 ("base::reflection"): applies a request to the view of a rectangle owner: rescales the selected
 // entry's target when the request's aspect has changed, then hands the view the entry's rectangle (or the
 // owner's fallback) and the innermost parent. Names and layouts are placeholders.
+#include "base/reflection.h"
 #include "base/reflection/UnkRectEntries_ovb0061.h"
+#include "game/UnkTU244.h"
 #include "types.h"
 
 struct UnkSceneItem;
@@ -11,10 +13,6 @@ struct UnkApplyRecord_ovb0108;
 struct UnkApplyObject_ovb0108;
 struct UnkApplyVec_ovb0108;
 
-void fn_71001ba374(UnkXformTarget* target, f32 value);
-char* fn_71001ee904(char* p0, char* p1);
-void fn_71001ef898(UnkApplyRecord_ovb0108* self, UnkApplyObject_ovb0108* obj, void* a, void* b, bool c, bool d,
-                   const UnkApplyVec_ovb0108* v, f32 t);
 UnkRectEntry_ovb0061* fn_71002002c0(UnkRectEntries_ovb0061* self, u32 index);
 
 // What an entry's owner scales.

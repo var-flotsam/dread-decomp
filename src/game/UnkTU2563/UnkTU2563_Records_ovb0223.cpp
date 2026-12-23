@@ -36,6 +36,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU83.h"
+#include "game/malloc.h"
 #include "types.h"
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
@@ -190,7 +191,6 @@ using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
 struct UnkRecord60_7100e5493c;
-UnkRecord60_7100e5493c* fn_7100e44f58(void* self, const u64* key);
 
 struct UnkPlaceOwner_b0223 {
     u8 unk_0x0[0x30];
@@ -247,7 +247,6 @@ struct UnkTracker;
 struct UnkFreezeRoom_ovb0106;
 struct UnkFreezeList_ovb0106;
 UnkHandleList_b0223* fn_7100a26740(UnkRoom_b0223* self);
-void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag);
 
 struct UnkPoolComp_b0223 : ReflectedObject {
     u8 unk_0x8[0x10];

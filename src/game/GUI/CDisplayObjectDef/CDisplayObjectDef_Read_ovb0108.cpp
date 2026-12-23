@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/GUI/CDisplayObjectDef.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTU92.h"
@@ -28,8 +29,6 @@ struct UnkDisplayReader_ovb0108 {
     u8 pad_0x0[0x30];
     void* reader;
 };
-s32 fn_7100b09820(UnkDisplayReader_ovb0108* self, base::reflection::ReflectedObject* obj,
-                  const base::reflection::CType* type);
 
 static inline void ReadId(void* reader, u32 flags, UnkDisplayReadArg_ovb0108* arg, u64* id) {
     arg->type = base::reflection::ValueType<base::global::CName>();

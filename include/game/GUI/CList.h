@@ -16,3 +16,4 @@ char* fn_7101201658(char* p0);
 void CList_SelectItemById(UnkList_ovb0059* self, const base::global::CStrId* id);
 void fn_71011ff97c(UnkStruct_71011ff97c* self, bool quiet);
 void fn_710120186c(UnkGuiDisplayObject* list);
+char* fn_7101201558(char* p0, u32 p1);

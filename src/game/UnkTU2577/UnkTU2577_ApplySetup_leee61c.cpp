@@ -9,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
 #include "game/UnkTU2577.h"
+#include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
 
@@ -21,11 +22,6 @@ struct UnkSubAreaEntry_lee2aa0;
 struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 
-bool fn_7100fad0bc(UnkSubAreaRecord_0x188* self, const CStrId* id, bool flag, bool other);
-void fn_7100fad6b0(UnkSubareaSetupState* state, const CStrId& from, const CStrId& to);
-void fn_7100faca84(void* self, char* source);
-UnkSubAreaEntry_lee2aa0* fn_7100ee2aa0(UnkSubAreaMgr_lee2aa0* self, const CStrId* id);
-UnkRecB_b189* fn_7100ee2d84(UnkObjMgrB_b189* manager, const CStrId* id);
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
 
 struct UnkSubAreaEntry_leee61c {

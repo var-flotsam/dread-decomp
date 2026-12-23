@@ -14,6 +14,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/serialization/CTypedRefWriter/SBaseContext.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU83.h"
 #include "types.h"
@@ -34,14 +35,8 @@ struct UnkReadFrame_0108f0 {
     base::reflection::ReflectedObject* element_type;  // 0xf0
 };
 
-bool fn_710000fbb0(CRntFile* file, u32 kind, UnkTypedRef* value, const base::global::CStrId* name);
 void fn_7100010c60(const UnkParseContext* ctx, const CType* type);
-s32 fn_71000f17c8(UnkReadTarget* target, UnkReadFrame_0108f0* frame, u32 count);
-s32 fn_71000f1c94(UnkReadTarget* target, UnkReadFrame_0108f0* frame, const TypedValueRef* key, const CType* type,
-                  u32 version);
-u32 fn_71000f1c7c(char* target);
 struct UnkTypedRefWriter_l0f21bc;
-bool fn_71000f21bc(UnkTypedRefWriter_l0f21bc* self);
 
 // A reflected value that releases what it holds.
 struct UnkOwnedValue_0108f0 : UnkReflValue {

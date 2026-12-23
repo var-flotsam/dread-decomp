@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkTU2611.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
@@ -14,7 +15,6 @@ using base::global::CStrId;
 struct UnkSubAreaRef_lfa6954;
 void fn_7100fa6954(UnkSubAreaRef_lfa6954* self, const CStrId* area, const CStrId* first, const CStrId* second);
 struct UnkNameSet_ovb0259;
-bool fn_7100fab880(UnkNameSet_ovb0259* self, bool flag);
 extern const u32 g_unk_710164c28c[];
 extern char g_unk_71729ee1b8[];
 

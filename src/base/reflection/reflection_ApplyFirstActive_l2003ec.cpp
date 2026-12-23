@@ -1,16 +1,13 @@
 // Unit 281 (base::reflection): finds the first active entry of an item's list, hands its object to
 // the target record and applies it with the entry's vector (or the default one when that is all
 // zero). Names and layouts are placeholders.
+#include "base/reflection.h"
 #include "types.h"
 
 struct UnkItem;
 struct UnkApplyRecord_ovb0108;
 struct UnkApplyObject_ovb0108;
 struct UnkApplyVec_ovb0108;
-
-void fn_71001ef898(UnkApplyRecord_ovb0108* self, UnkApplyObject_ovb0108* obj, void* a, void* b, bool c, bool d,
-                   const UnkApplyVec_ovb0108* v, f32 t);
-char* fn_71001ee904(char* p0, char* p1);
 
 struct UnkApplyQuad_l2003ec {
     u32 x, y, z, w;

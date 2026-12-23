@@ -13,6 +13,7 @@
 #include "game/PropertyBag.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -133,7 +134,6 @@ static_assert(__builtin_offsetof(UnkNailongAI_l6212a8, mode) == 0x148c8, "layout
 extern CType g_unk_71726f7e68 __attribute__((visibility("hidden")));  // CNailongAIComponent's type
 
 void CNailongAIComponent_FlipDirectionToOwnerTransform(UnkNailongAI_l6212a8* self);
-bool fn_710110592c(char* p0, char* p1);
 
 static inline void StartAttack(UnkNailongAI_l6212a8* ai, UnkNailongAttack_l6212a8* attack) {
     fn_710110592c(reinterpret_cast<char*>(ai), reinterpret_cast<char*>(attack));

@@ -9,6 +9,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -35,8 +36,6 @@ void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, cons
 struct UnkCoreXNodeName_l4d9b88 {
     base::global::StringPoolEntry* data;
 };
-u64 fn_710110f224(char* p0);
-u64 fn_710110f230(char* p0);
 
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7101649bc0[3];
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7101649bcc[3];

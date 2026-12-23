@@ -9,14 +9,14 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection.h"
+#include "game/UnkTU341.h"
 #include "types.h"
 
 using base::global::CRntDictionary;
 using base::global::CRntSmallDictionary;
 using base::global::CRntVector;
 using base::global::CStrId;
-
-void fn_7100262dd4(char*);
 
 // A record of the id map: polymorphic, destroyed out of line.
 struct UnkRecord_l25b7f4 {
@@ -26,7 +26,6 @@ struct UnkRecord_l25b7f4 {
 };
 
 struct UnkMapRecord_ovb0036;
-void fn_7100262f74(UnkMapRecord_ovb0036* self, UnkMapRecord_ovb0036* other);  // move constructor
 
 struct UnkIdVirtualRecordMap;
 void fn_710025fdf4(UnkIdVirtualRecordMap* self, u32 capacity);  // Reserve
@@ -40,7 +39,6 @@ struct UnkNodeValueTag_l25b7f4;
 using UnkNodeValue_l25b7f4 = UnkClonePolyVec<UnkNodeValueTag_l25b7f4>;
 
 struct UnkActorArrayMapIter_b49a1;
-void fn_710023c550(UnkActorArrayMapIter_b49a1* it);  // re-points an iterator's `current` at its node
 
 // An iterator over the node map's list, caching the node's (key, value).
 struct UnkNodeIter_l25b7f4 {

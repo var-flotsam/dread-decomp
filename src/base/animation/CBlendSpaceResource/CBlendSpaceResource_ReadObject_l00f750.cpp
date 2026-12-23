@@ -19,7 +19,6 @@ using base::reflection::CType;
 using base::reflection::UnkTypedRef;
 
 struct UnkVersionEntry;
-bool fn_710000fbb0(CRntFile* file, u32 kind, UnkTypedRef* value, const base::global::CStrId* name);
 
 // Reads the id named `name` (kind 0 the object's own, 1 its pointee's type) into `id`.
 static inline void ReadId(UnkFileReader* reader, u32 kind, UnkTypedRef* arg, u64* id) {

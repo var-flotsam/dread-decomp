@@ -37,7 +37,6 @@ base::reflection::refl_FindTyped<UnkRefl_fn_71008922f0>(void*);
 struct UnkSteamJetPart_b49;
 struct UnkSteamJetParts_b49;
 // The element at `index` (the vector's grow-on-index access).
-UnkSteamJetPart_b49** fn_71008921a0(UnkSteamJetParts_b49* self, u32 index);
 
 extern const u64 g_unk_710164aee0;
 extern const u64 g_unk_710164aee8;

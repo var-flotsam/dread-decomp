@@ -1,14 +1,12 @@
 // UnkTU257: the width of a label's text in its font. A control character 1 to 9 escapes the next
 // character (after 9 its code is a width of its own); colour tags "{c<digit>}" take no width.
 // Names and layouts are placeholders.
+#include "game/UnkTU250.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 struct UnkFrameSource;
 struct UnkLabelTextNode;
-
-u32 fn_71001bd620(UnkFrameSource* self, u32 c);
-void fn_71001bd548(UnkFrameSource* self, u32 frame, f32* out);
 
 struct UnkTextBuffer_l1c4510 {
     void* vtable;

@@ -7,6 +7,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
+#include "base/serialization/CTypedRefWriter/SBaseContext.h"
+#include "game/GUI/CDisplayObjectDef.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTU92.h"
@@ -24,8 +26,6 @@ struct UnkDisplayReader_ovb0108 {
     u8 pad_0x0[0x30];
     void* reader;
 };
-s32 fn_7100b09820(UnkDisplayReader_ovb0108* self, base::reflection::ReflectedObject* obj,
-                  const base::reflection::CType* type);
 
 struct UnkStream_lb09d80 {
     u8 pad_0x0[0x10];
@@ -44,12 +44,7 @@ struct UnkReadFrame_0108f0 {
     base::reflection::ReflectedObject* element_type;  // 0xf0
 };
 
-s32 fn_71000f17c8(UnkReadTarget* target, UnkReadFrame_0108f0* frame, u32 count);
-s32 fn_71000f1c94(UnkReadTarget* target, UnkReadFrame_0108f0* frame, const TypedValueRef* key, const CType* type,
-                  u32 version);
-u32 fn_71000f1c7c(char* target);
 struct UnkTypedRefWriter_l0f21bc;
-bool fn_71000f21bc(UnkTypedRefWriter_l0f21bc* self);
 char* fn_7100b0a0f0(char* self);
 
 // A reflected value that releases what it holds.

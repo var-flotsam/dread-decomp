@@ -22,10 +22,6 @@ struct UnkSubAreaEntry_lee2aa0;
 struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 
-void fn_7100fad6b0(UnkSubareaSetupState* state, const CStrId& from, const CStrId& to);
-void fn_7100faca84(void* self, char* source);
-UnkSubAreaEntry_lee2aa0* fn_7100ee2aa0(UnkSubAreaMgr_lee2aa0* self, const CStrId* id);
-UnkRecB_b189* fn_7100ee2d84(UnkObjMgrB_b189* manager, const CStrId* id);
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
 void CSubAreaManager_ChangeSubAreaResources(CSubAreaManager* self, UnkSubArea* prev, UnkSubArea* cur, UnkIdSet* set,
                                             bool flag);

@@ -26,8 +26,6 @@ struct UnkTargetData_ovo0303 {
     bool field_0x27d;
 };
 
-void fn_71001ba374(UnkXformTarget* target, f32 value);
-
 static inline UnkXformNodeVtbl2_ovo0303* Vtbl2_ovo0303(UnkXformNode* self) {
     return *reinterpret_cast<UnkXformNodeVtbl2_ovo0303**>(self);
 }

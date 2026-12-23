@@ -11,6 +11,8 @@
 #include "game/CFXComponent.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU132.h"
+#include "game/UnkTU2739.h"
+#include "game/UnkTU275.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -95,9 +97,7 @@ void CFXComponent_AddNamedEffect(UnkRinkaControl_ovb0090* control, UnkFxObject_o
 }
 
 struct UnkFxHandle_ovb0103;
-UnkFxHandle_ovb0103* fn_71011a9c2c(UnkModelManager* self, u32 id, const CFilePathStrId* path, u32 kind, u32 flags);
 struct UnkMarkerShape_lab8b88;
-void fn_71001f751c(UnkMarkerShape_lab8b88* shape, f32 size, f32 scale, f32 limit);
 
 struct UnkCreateEffect_l15439c;
 struct UnkCreateEffectVtable_l15439c {

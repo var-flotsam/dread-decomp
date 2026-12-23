@@ -1,8 +1,7 @@
 // CTeamManager::CTunableTeamManager: checks an actor against a request and flags its list node.
 // Names and layouts are placeholders.
+#include "game/UnkTU2702.h"
 #include "types.h"
-
-bool fn_710110592c(char* comp, char* request);
 
 struct UnkTeamActor {
     char pad_0x0[0x240];

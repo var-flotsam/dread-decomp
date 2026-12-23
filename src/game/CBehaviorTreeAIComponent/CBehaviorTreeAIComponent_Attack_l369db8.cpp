@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -79,7 +80,6 @@ static_assert(__builtin_offsetof(UnkBTAIComponent_l369db8, settings) == 0x146b8,
 
 struct UnkAICall_b0143;
 struct UnkAIResult_b0143;
-void* fn_71010ffe3c(UnkAICall_b0143* self, UnkAIResult_b0143* arg, bool flag);
 void* fn_7101105950(UnkBTAIComponent_l369db8* self);
 
 // Whether the actor's AI moves in mode 1 (then only the x distance counts).

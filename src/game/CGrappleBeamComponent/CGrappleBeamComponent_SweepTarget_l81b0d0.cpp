@@ -6,6 +6,7 @@
 #include "base/math/IsNear.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGrappleBeamComponent.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
@@ -175,7 +176,6 @@ static inline CVector3D OnPlane_ovb0198u(const CVector2D& p) {
 }
 
 struct UnkGrappleBeamPos_ovb0047;
-void fn_71008191e4(UnkGrappleBeamPos_ovb0047* self);
 struct UnkBeamVec_ovb0138;
 
 struct UnkGrappleAnimation_l81b0d0 : base::reflection::ReflectedObject {

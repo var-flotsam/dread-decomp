@@ -12,12 +12,11 @@
 #include "game/CGunComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2553.h"
 #include "reflected/CCharClassIgnoreGrappleSelectionTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-bool fn_7100df5b00(UnkGameManager* gm);
 
 // The grapple selection mode of the grapple beam's tunable.
 struct UnkGrappleTunable_l83ce68 {

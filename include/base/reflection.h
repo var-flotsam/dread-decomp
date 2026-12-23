@@ -13,6 +13,12 @@
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 
+struct UnkEntryList_b0236;
+struct UnkListEntry_b0236;
+struct UnkApplyObject_ovb0108;
+struct UnkApplyRecord_ovb0108;
+struct UnkApplyVec_ovb0108;
+struct UnkMapRecord_ovb0036;
 struct UnkChild_b257g;
 struct UnkRecord_b257g;
 struct UnkRectEntries_ovb0061;
@@ -172,3 +178,8 @@ char* fn_710025b7f4(char* self, char* other);
 void fn_7100fa64bc(void* self);
 bool fn_7100ad0294(UnkRecord_b257g* self, bool a, u32 b, UnkChild_b257g* child);
 void fn_71000937a8(base::reflection::Attributes* self, const base::reflection::Attributes* other);
+void fn_71000ee3d8(UnkEntryList_b0236* list, const UnkListEntry_b0236* source);
+char* fn_71001ee904(char* p0, char* p1);
+void fn_71001ef898(UnkApplyRecord_ovb0108* self, UnkApplyObject_ovb0108* obj, void* a, void* b, bool c, bool d, const UnkApplyVec_ovb0108* v, f32 t);
+void fn_7100262dd4(char*);
+void fn_7100262f74(UnkMapRecord_ovb0036* self, UnkMapRecord_ovb0036* other);

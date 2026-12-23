@@ -132,3 +132,4 @@ void fn_7100dffe04(UnkGameManager* manager, s32 value);
 void fn_7100e01fc8(UnkGameManager* self);
 void* fn_7100dea8d0(UnkGameManager* manager, const char* name, void* char_class, bool flag);
 bool fn_7100df34c8(UnkGameManager* self, void* a, void* b, void* c, void* d, bool e, bool f);
+bool fn_7100df5b00(UnkGameManager* gm);

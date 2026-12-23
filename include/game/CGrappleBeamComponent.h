@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkGrappleBeamPos_ovb0047;
 struct UnkTarget1449;
 
 extern void* g_unk_7101a75548[];
@@ -16,3 +17,4 @@ struct UnkGrappleBeam_b50;
 UnkGrappleAnswer_b50 fn_710081b920(UnkGrappleBeam_b50* self);
 bool fn_710081b0d0(UnkTarget1449* self, bool flag);
 void fn_710081b510(UnkTarget1449* self);
+void fn_71008191e4(UnkGrappleBeamPos_ovb0047* self);

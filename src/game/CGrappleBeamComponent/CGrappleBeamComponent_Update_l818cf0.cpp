@@ -6,6 +6,7 @@
 #include "base/UnkCountedArray.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGrappleBeamComponent.h"
 #include "game/UnkMovementComponent.h"
 #include "game/UnkTU437.h"
 #include "game/UnkBeamVec_ovb0138.h"
@@ -16,7 +17,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkGrappleBeamPos_ovb0047;
 struct UnkGrappleBeam_l8194e8;
-void fn_71008191e4(UnkGrappleBeamPos_ovb0047* self);
 void fn_71008194e8(UnkGrappleBeam_l8194e8* self);
 
 struct UnkGrappleState_l818cf0 {

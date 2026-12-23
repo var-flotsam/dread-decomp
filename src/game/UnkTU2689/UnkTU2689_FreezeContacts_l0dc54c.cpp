@@ -5,10 +5,12 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAINavigationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CCollisionComponent.h"
 #include "game/CDroppableLifeComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/CLifeComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMove_b152.h"
@@ -26,9 +28,6 @@ struct UnkBase_71003cc474;
 struct UnkEntry;
 struct UnkDamageTarget_l7ffa70;
 struct UnkDamageRequest_l7ffa70;
-
-UnkWeakTarget* fn_71006f4a30(void* owner);
-void fn_7101160e70(UnkDamageTarget_l7ffa70* self, UnkDamageRequest_l7ffa70* request);
 
 struct UnkSpanArg_b152 {
     const void* data;
