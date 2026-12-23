@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710096f05c,472,drafts/game/UnkTU1442/UnkTU1442_CanReach_l96f05c.cpp,operations,65.3,41,anyu1222h,stack layout: with inline search helper x28 is saved as in original but frame is 0x120 vs 0x110 and distance n

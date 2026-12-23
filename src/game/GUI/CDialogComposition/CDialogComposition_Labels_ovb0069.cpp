@@ -81,7 +81,7 @@ void fn_7100b01c08(void* self, const UnkDlgId_ovb0069* text) {
     UnkGuiObj* label = FindLabel(self, g_unk_717275db90);
     {
         UnkDlgText_ovb0069 t(text->Text());
-        fn_71011ec468(label, t.text, false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(label), t.text, false);
     }
     fn_71011ef0c8(label, true);
 }

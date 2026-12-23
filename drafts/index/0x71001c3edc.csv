@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001c3edc,404,drafts/game/UnkTU257/UnkTU257_Refresh_l1c3edc.cpp,control flow,41.3,58,anyu1222o,count loop: original loads the character only when control == 0 (ours loads it before the test; so try no `c`

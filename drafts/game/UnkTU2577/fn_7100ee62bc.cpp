@@ -132,7 +132,7 @@ void fn_710024fa0c(UnkStruct_710024fa0c*, bool);
 bool fn_7101196fd8(void*);
 bool fn_710113d83c(void* p);
 void fn_7100450950(UnkCameraHolder* holder);
-void fn_7101053c14(void* fx, const base::math::CVector3D* color, f32 a, f32 b, f32 time);
+void fn_7101053c14(void* fx, f32 delay, f32 duration, const base::math::CVector3D* color, f32 alpha);
 void fn_7100eea25c(CSubAreaManager* self);
 void fn_7100faced0(UnkBitMaskHolder_b47a3* self, u32 bit, bool set);
 void fn_7100219560(UnkRenderManager* self, void* item, f32 value, bool flag);
@@ -199,7 +199,7 @@ void fn_7100ee62bc(CSubAreaManager* self, UnkSubArea* area) {
             color.x = 0.0f;
             color.y = 0.0f;
             color.z = 0.0f;
-            fn_7101053c14(manager->field_0x1040, &color, 0.033f, 0.2f, 1.0f);
+            fn_7101053c14(manager->field_0x1040, 0.033f, 0.2f, &color, 1.0f);
         }
         self->field_0x108 = 1;
         fn_7100eea25c(self);

@@ -3550,7 +3550,7 @@ address,size,name,name_source,subsystem,status
 0x7100287958,4,fn_7100287958,unknown,unknown,O
 0x710028795c,4,fn_710028795c,unknown,unknown,O
 0x7100287960,140,fn_7100287960,unknown,unknown,O
-0x71002879ec,1020,fn_71002879ec,unknown,ai/navmesh?,U
+0x71002879ec,1020,fn_71002879ec,unknown,ai/navmesh?,O
 0x7100287de8,576,GetOrGrowOwnedListAt,inferred,unknown,O
 0x7100288028,172,fn_7100288028,unknown,unknown,O
 0x71002880d4,508,fn_71002880d4,unknown,unknown,O

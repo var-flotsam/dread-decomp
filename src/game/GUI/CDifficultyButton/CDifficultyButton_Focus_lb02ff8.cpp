@@ -94,7 +94,7 @@ void fn_7100b02ff8(UnkDifficultyButton_lb02ff8* self) {
     fn_71011cd5a0(label);
 
     UnkGuiDisplayObject* sprite = As<fn_71011f6890>(fn_71011d94d4(popup, CStrId("ImgSprite", true)));
-    fn_71011f8bdc(sprite, self->image);
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(sprite), self->image);
     Tint(sprite, self->locked);
 
     UnkGuiDisplayObject* accept = As<fn_71011e8dfc>(fn_71011d98ec(root, CStrId("Accept", true).data->Key()));

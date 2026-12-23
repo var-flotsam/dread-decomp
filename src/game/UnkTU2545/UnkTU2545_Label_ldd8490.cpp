@@ -27,12 +27,12 @@ void fn_7100dd8490(UnkLabelOwner_ldd8490* self) {
     if (alternate) {
         UnkGuiText text;
         fn_7100066a50(&text, g_unk_7101aa9708);
-        fn_71011ec468(label, text, false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(label), text, false);
         fn_7100066e44(&text);
     } else {
         UnkGuiText text;
         fn_7100066a50(&text, g_unk_7101aa9700);
-        fn_71011ec468(label, text, false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(label), text, false);
         fn_7100066e44(&text);
     }
     fn_71011cdce8(self->label, true);

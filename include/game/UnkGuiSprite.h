@@ -8,6 +8,9 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 
+// A sprite: a display object with members this does not list yet (0x1f0 bytes).
+struct UnkGuiSprite : UnkGuiDisplayObject {};
+
 // Sets the sprite's image from an id of the form "sheet/image": the two parts become string ids,
 // compared with the ones the sprite has (+0x1c8, +0x1d0). Not decompiled yet.
-void fn_71011f8bdc(UnkGuiDisplayObject* self, base::global::CStrId id);
+void fn_71011f8bdc(UnkGuiSprite* self, base::global::CStrId id);

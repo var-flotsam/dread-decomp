@@ -923,7 +923,7 @@ address,size,name,name_source,subsystem,status
 0x710072f3cc,1108,fn_710072f3cc,unknown,game/characters?,O
 0x710072f820,36,fn_710072f820,unknown,game/characters?,O
 0x710072f844,780,CCharClassBillboardComponent_FillPoolFromPaths,inferred,game/characters?,O
-0x710072fb50,580,fn_710072fb50,unknown,game/characters?,U
+0x710072fb50,580,fn_710072fb50,unknown,game/characters?,O
 0x710072fd94,204,fn_710072fd94,unknown,game/characters?,O
 0x710072fe60,820,fn_710072fe60,unknown,game/characters?,U
 0x7100730194,336,fn_7100730194,unknown,game/characters?,O
@@ -3213,7 +3213,7 @@ address,size,name,name_source,subsystem,status
 0x71007a804c,564,fn_71007a804c,unknown,game/components?,O
 0x71007a8280,1188,fn_71007a8280,unknown,game/components?,U
 0x71007a8724,716,CCutsceneComponent_SetEntryFlagAtCurrentListIndex,inferred,game/components?,O
-0x71007a89f0,960,fn_71007a89f0,unknown,game/components?,U
+0x71007a89f0,960,fn_71007a89f0,unknown,game/components?,O
 0x71007a8db0,316,fn_71007a8db0,unknown,game/components?,O
 0x71007a8eec,348,fn_71007a8eec,unknown,game/components?,O
 0x71007a9048,544,fn_71007a9048,unknown,game/components?,O
@@ -5009,7 +5009,7 @@ address,size,name,name_source,subsystem,status
 0x71007eaa40,3688,fn_71007eaa40,unknown,game/components?,U
 0x71007eb8a8,108,fn_71007eb8a8,unknown,game/components?,O
 0x71007eb914,132,fn_71007eb914,unknown,game/components?,O
-0x71007eb998,884,fn_71007eb998,unknown,game/components?,U
+0x71007eb998,884,fn_71007eb998,unknown,game/components?,O
 0x71007ebd0c,1164,fn_71007ebd0c,unknown,game/components?,U
 0x71007ec198,132,fn_71007ec198,unknown,game/components?,O
 0x71007ec21c,320,fn_71007ec21c,unknown,game/components?,O

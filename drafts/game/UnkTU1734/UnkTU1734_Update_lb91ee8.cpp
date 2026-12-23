@@ -124,7 +124,7 @@ void fn_7100b91ee8(UnkMenu_lb91ee8* self) {
     const base::math::CVector3D* origin = &g_unk_710164779c;
     fn_7101053850(effects, reinterpret_cast<UnkVec_710048a194*>(const_cast<base::math::CVector3D*>(origin)), 1,
                   0.3f, 1.0f);
-    fn_7101053c14(effects, origin, 0.3f, 0.3f, 1.0f);
+    fn_7101053c14(effects, 0.3f, 0.3f, origin, 1.0f);
     base::reflection::ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
     if (menu)
         menu = fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr;
