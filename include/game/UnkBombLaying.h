@@ -3,7 +3,7 @@
 // Laying a bomb: what the bomb guns (CBombGun, CLineBombGun; in part CPowerBombGun) do alike when they fire. The actor definition named
 // by the owner's tweak track, or by the game's own id without such a track, is loaded through the actordef
 // factory; when it is an entity with the bomb's movement, the movement is set up from the gun's owner and
-// tunables, aimed at the owner's target, handed to a boss AI, and the entity gets its timeline key.
+// tunables, tied to the floor the owner stands on when it rotates, handed to a boss AI, and the entity gets its timeline key.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

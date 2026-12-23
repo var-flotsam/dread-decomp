@@ -13,6 +13,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "game/GunBillboards.h"
 #include "game/UnkGameBlackboard.h"
+#include "reflected/EWeaponType.h"
 #include "types.h"
 
 class CActor;
@@ -39,17 +40,17 @@ public:
     CActor* actor;  // 0x18: the actor that holds the gun (the name is inferred)
     base::global::CStrId id;  // 0x20: the id the gun is found by (the name is inferred)
     CGameBBPropID required_item;  // 0x28: the inventory item the gun needs to be usable, or empty for none (the name is inferred)
-    f32 fire_interval;  // 0x38: the least time between two shots, in seconds (the name is inferred)
+    f32 fire_interval;  // 0x38: the least time between two shots, in seconds, for the guns that check it (the name is inferred)
     s32 group;  // 0x3c: which of the gun component's lists the gun is in (the name is inferred)
     s32 priority;  // 0x40: the usable gun of a list with the greatest is taken (the name is inferred)
     f32 last_fire_time;  // 0x44: the game time of the last shot (the name is inferred)
     f32 last_hit_time;  // 0x48: the game time slot 0x160 last played a hit's sound (the name is inferred)
-    bool use_second_timeline;  // 0x4c: which of the two fire timelines the next shot starts (the name is inferred)
-    base::global::CStrId fire_timeline_0;  // 0x50: the timeline every other shot starts (the name is inferred)
-    base::global::CStrId fire_timeline_1;  // 0x58: the timeline the shots between start (the name is inferred)
-    base::global::CName charge_burst_timeline;  // 0x60: the timeline a shot whose flag is set starts instead (the name is inferred from the one the secondary guns get, WaveBeamChargeBurst)
+    bool use_second_timeline;  // 0x4c: which of a primary gun's two fire timelines the next shot starts (the name is inferred)
+    base::global::CStrId fire_timeline_0;  // 0x50: the timeline every other shot of a primary gun starts, and every shot of a secondary gun (the name is inferred)
+    base::global::CStrId fire_timeline_1;  // 0x58: the timeline a primary gun's shots between start; secondary guns leave it empty (the name is inferred)
+    base::global::CName charge_burst_timeline;  // 0x60: the timeline a primary gun's shot whose flag is set starts instead (the name is inferred from the one the secondary guns get, WaveBeamChargeBurst)
     base::global::CName charging_timeline;  // 0x68: a timeline's name, which nothing found reads (the name is inferred from the one the secondary guns get, WaveBeamBurstChargeBeamCharging)
-    base::global::CStrId fire_callback;  // 0x70: the script function a shot calls (the name is inferred)
+    base::global::CStrId fire_callback;  // 0x70: the script function a shot of CPowerBombGun or CSPBGun calls (the name is inferred)
     bool can_charge;  // 0x78: whether the gun was given charge parameters (the name is inferred)
     base::global::CName charge_start;  // 0x80: slot 0xc8, called when a charge starts, does nothing when it is not set (the name is inferred)
     base::global::CName charge_ready;  // 0x88: slot 0xd0, called during a charge, does nothing when it is not set (the name is inferred)
@@ -62,7 +63,7 @@ public:
     bool has_billboards;  // 0xc4: whether a billboard was created (the name is inferred)
     std::array<BillboardNode*, 3> billboards;  // 0xc8: the gun's billboards, or null (the name is inferred)
     std::array<BillboardInstance, 150> billboard_instances;  // 0xe0: 50 instances for each billboard, one billboard's after another's (the name is inferred)
-    bool has_model_color;  // 0x1850: whether model_color is set (the name is inferred)
+    bool has_model_color;  // 0x1850: whether the gun's file entry gave model_color (the name is inferred)
     base::color::CColor4F model_color;  // 0x1854: the colour the gun gives Samus's model (the name is inferred)
     // Documented unknown: a file's path nothing found sets or reads (data/documented_unknowns.csv)
     base::global::CFilePathStrId field_0x1868;  // 0x1868
@@ -70,7 +71,7 @@ public:
     bool possessed;  // 0x1871: whether the component has taken the gun up (the name is inferred from the track CCharClassGunUnpossessCheckCantFireTrack)
     bool hold_fire;  // 0x1872: set by a shot when hold_fire_requested is set; the gun component copies it as its firing flag (the name is inferred)
     bool hold_fire_requested;  // 0x1873: makes the next shot set hold_fire (the name is inferred)
-    s32 sound_set;  // 0x1874: which of the shot manager's sets of sounds the gun plays (the name is inferred)
+    EWeaponType weapon_type;  // 0x1874: which weapon the gun is, by which the shot manager picks its sounds (the name is inferred)
     f32 sound_cooldown;  // 0x1878: the time until fn_7100836908 plays a sound again (the name is inferred)
 };
 static_assert(sizeof(CGun) == 0x1880, "CGun size");
@@ -108,6 +109,6 @@ static_assert(offsetof(CGun, effects_loaded) == 0x1870, "CGun::effects_loaded");
 static_assert(offsetof(CGun, possessed) == 0x1871, "CGun::possessed");
 static_assert(offsetof(CGun, hold_fire) == 0x1872, "CGun::hold_fire");
 static_assert(offsetof(CGun, hold_fire_requested) == 0x1873, "CGun::hold_fire_requested");
-static_assert(offsetof(CGun, sound_set) == 0x1874, "CGun::sound_set");
+static_assert(offsetof(CGun, weapon_type) == 0x1874, "CGun::weapon_type");
 static_assert(offsetof(CGun, sound_cooldown) == 0x1878, "CGun::sound_cooldown");
 #pragma GCC diagnostic pop

@@ -32,7 +32,7 @@ public:
     base::global::CStrId sName;  // 0x38
     f32 fMinDistance;  // 0x40
     f32 fMaxDistance;  // 0x44
-    s32 target_flying_condition = 0;  // 0x48: whether the target must be flying: 0 either way, 1 only a target not playing a flying track, 2 only one playing it (the name is inferred)
+    s32 owner_flying_condition = 0;  // 0x48: whether the owner must be flying: 0 either way, 1 only an owner not playing a flying track, 2 only one playing it (the name is inferred)
     bool bCheckInFrustum;  // 0x4c
     f32 min_time_in_frustum = 0.4f;  // 0x50: how long the owner must have been in the frustum, when bCheckInFrustum is set (the name is inferred)
     bool skip_frustum_check_in_melee_camera = false;  // 0x54: the frustum time is not required while the melee camera is active (the name is inferred)
@@ -61,7 +61,7 @@ public:
     s32 iMaxWithoutLaunch;  // 0xa8
     bool bCheckViewDirection;  // 0xac
     bool bCheckNotViewDirection;  // 0xad
-    u32 required_player_states = 0;  // 0xb0: what the player's movement has to be for the attack to start, a bit each: on a floor that faces up, in the air; nothing was found that sets it (the name is inferred)
+    u32 required_player_states = 0;  // 0xb0: what the player's movement has to be for the attack to start, a bit each: on the ground (on a floor that faces up, when it has a floor), in the air; nothing was found that sets it (the name is inferred)
     bool check_straight_line_distance = false;  // 0xb4: fMinDistance and fMaxDistance are also checked against the straight-line distance to the target (the name is inferred)
     f32 min_time_near_arena_limit = -1.0f;  // 0xb8: how long the boss must have been near the arena limit on its target's side (negative: no minimum; the name is inferred)
     f32 max_time_near_arena_limit = -1.0f;  // 0xbc: how long the boss may have been near the arena limit on its target's side (negative: no maximum; the name is inferred)
@@ -83,7 +83,7 @@ static_assert(offsetof(CCharClassAttack, sAttackAnim) == 0x30, "CCharClassAttack
 static_assert(offsetof(CCharClassAttack, sName) == 0x38, "CCharClassAttack::sName");
 static_assert(offsetof(CCharClassAttack, fMinDistance) == 0x40, "CCharClassAttack::fMinDistance");
 static_assert(offsetof(CCharClassAttack, fMaxDistance) == 0x44, "CCharClassAttack::fMaxDistance");
-static_assert(offsetof(CCharClassAttack, target_flying_condition) == 0x48, "CCharClassAttack::target_flying_condition");
+static_assert(offsetof(CCharClassAttack, owner_flying_condition) == 0x48, "CCharClassAttack::owner_flying_condition");
 static_assert(offsetof(CCharClassAttack, bCheckInFrustum) == 0x4c, "CCharClassAttack::bCheckInFrustum");
 static_assert(offsetof(CCharClassAttack, min_time_in_frustum) == 0x50, "CCharClassAttack::min_time_in_frustum");
 static_assert(offsetof(CCharClassAttack, skip_frustum_check_in_melee_camera) == 0x54, "CCharClassAttack::skip_frustum_check_in_melee_camera");

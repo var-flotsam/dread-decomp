@@ -33,14 +33,14 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBombMovement() override;
     base::global::CFilePathStrId sCollisionFX;  // 0x480
-    bool exploded = false;  // 0x488: whether the bomb has gone off (the name is inferred)
-    f32 explosion_radius = 0.0f;  // 0x48c: the radius of the explosion now (the name is inferred, after CTunableBombMovement's fExplosionRadius)
-    f32 explosion_radius_player = 0.0f;  // 0x490: the radius of the explosion now as the player meets it (the name is inferred, after fExplosionRadiusPlayer)
-    f32 time_to_explode = 0.0f;  // 0x494: the time the bomb has lain (the name is inferred, after fTimeToExplode)
-    f32 explosion_time = 0.0f;  // 0x498: the time since the bomb went off (the name is inferred)
-    f32 spin = 0.0f;  // 0x49c: how fast the bomb spins (the name is inferred)
-    WeakHandle* target = nullptr;  // 0x4a0: what the bomb is stuck to (the name is inferred)
-    f32 target_angle = 0.0f;  // 0x4a8: target's angle at the last update (the name is inferred)
+    bool exploded = false;  // 0x488: set when the bomb has gone off; a power bomb never sets it (the name is inferred)
+    f32 explosion_radius = 0.0f;  // 0x48c: how far the explosion reaches now for enemies, props and breakable tiles; a power bomb leaves it at 0 and keeps a radius of its own (the name is inferred, after CTunableBombMovement's fExplosionRadius)
+    f32 explosion_radius_player = 0.0f;  // 0x490: how far the explosion reaches the player now; the burst projection and power bombs leave it at 0 (the name is inferred, after fExplosionRadiusPlayer)
+    f32 time_laid = 0.0f;  // 0x494: the time since the bomb was laid, counted up to fTimeToExplode (the name is inferred)
+    f32 explosion_time = 0.0f;  // 0x498: the time since the bomb's explosion started; a power bomb leaves it at 0 (the name is inferred)
+    f32 spin = 0.0f;  // 0x49c: how fast the bomb spins; nothing was found that sets it (the name is inferred)
+    WeakHandle* rotating_floor = nullptr;  // 0x4a0: the rotating floor the bomb was laid on, which carries it round as it turns (the name is inferred)
+    f32 rotating_floor_angle = 0.0f;  // 0x4a8: rotating_floor's angle at the last update (the name is inferred)
     WeakHandle* sucked_by = nullptr;  // 0x4b0: the Rodotuk that sucks the bomb in (the name is inferred, after CRodotukSuckAttack)
 };
 static_assert(sizeof(CBombMovement) == 0x4b8, "CBombMovement size");
@@ -50,10 +50,10 @@ static_assert(offsetof(CBombMovement, sCollisionFX) == 0x480, "CBombMovement::sC
 static_assert(offsetof(CBombMovement, exploded) == 0x488, "CBombMovement::exploded");
 static_assert(offsetof(CBombMovement, explosion_radius) == 0x48c, "CBombMovement::explosion_radius");
 static_assert(offsetof(CBombMovement, explosion_radius_player) == 0x490, "CBombMovement::explosion_radius_player");
-static_assert(offsetof(CBombMovement, time_to_explode) == 0x494, "CBombMovement::time_to_explode");
+static_assert(offsetof(CBombMovement, time_laid) == 0x494, "CBombMovement::time_laid");
 static_assert(offsetof(CBombMovement, explosion_time) == 0x498, "CBombMovement::explosion_time");
 static_assert(offsetof(CBombMovement, spin) == 0x49c, "CBombMovement::spin");
-static_assert(offsetof(CBombMovement, target) == 0x4a0, "CBombMovement::target");
-static_assert(offsetof(CBombMovement, target_angle) == 0x4a8, "CBombMovement::target_angle");
+static_assert(offsetof(CBombMovement, rotating_floor) == 0x4a0, "CBombMovement::rotating_floor");
+static_assert(offsetof(CBombMovement, rotating_floor_angle) == 0x4a8, "CBombMovement::rotating_floor_angle");
 static_assert(offsetof(CBombMovement, sucked_by) == 0x4b0, "CBombMovement::sucked_by");
 #pragma GCC diagnostic pop

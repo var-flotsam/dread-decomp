@@ -19,7 +19,7 @@ class CType;
 class CTypedValue {
 public:
     // The value: a pointer to it when it is held by reference or is larger than 8 bytes (then in a block from
-    // the default allocator), else the value itself, copied into these 8 bytes by its type's copy function.
+    // the default allocator), else the value itself, built in these 8 bytes by its type's constructors.
     void* data;
     // The value's type, null for an empty value: the descriptor whose size (CType::m_size) says where the value
     // is and whose copy, construct and destroy functions fn_71000a18d4, fn_71000a2014 and fn_71000a1c60 call.
@@ -28,7 +28,7 @@ public:
     // third argument in fn_71000a18d4 and fn_71000a2014).
     u32 kind;
     // 1: `data` points to a value the caller owns (fn_71000a18d4's last argument), which is never copied or
-    // destroyed; 0: the value is this object's own.
+    // destroyed, or the value is empty; 0: the value is this object's own.
     u32 by_reference;
 };
 static_assert(sizeof(CTypedValue) == 0x18, "CTypedValue layout");

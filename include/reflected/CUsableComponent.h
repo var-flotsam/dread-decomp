@@ -47,10 +47,10 @@ public:
     WeakHandle* user;  // 0xe8: a weak reference to the actor using the usable (the name is inferred)
     bool use_timed;  // 0xf0: whether the use lasts fUseTime (the name is inferred)
     f32 use_time_left;  // 0xf4: the time left before a timed use is done (the name is inferred, from fUseTime)
-    bool discovered;  // 0xf8: whether the usable has been discovered, saved to the blackboard as "Discovered" (the name is inferred, from the blackboard property)
+    bool discovered;  // 0xf8: whether the usable counts as discovered, saved to the blackboard as "Discovered" (the name is inferred, from the blackboard property)
     bool finds_cube_map;  // 0xf9: whether the usable looks up the cube map component linked with its owner (the name is inferred)
     bool activated;  // 0xfa: whether the usable has been activated, the state the reflected function Activate sets (the name is inferred)
-    bool enabled;  // 0xfb: whether the usable can be used (the name is inferred, from the blackboard property Disabled)
+    bool enabled;  // 0xfb: cleared to keep the usable from being used (the name is inferred, from the blackboard property Disabled)
     bool frozen;  // 0xfc: whether the thermal reaction has frozen the usable (the name is inferred)
     bool bFadeInActived;  // 0xfd
     base::StateMachine state_machine;  // 0x100: the usable's state machine; its states' ids are 1 to 7 (the name is inferred)
@@ -61,7 +61,7 @@ public:
     bool facing_right;  // 0x508: whether the player faces right while they discover the usable, for the use that follows to pick its animation by (the name is inferred)
     WeakHandle* cube_map;  // 0x510: a weak reference to the cube map component linked with the owner, found when finds_cube_map is set (the name is inferred)
     TimelineListener timeline_listener;  // 0x518: listens to the owner's timeline component for the end of the "discover" timeline, after which the usable is discovered (the name is inferred)
-    bool discovered_timeline_pending;  // 0x538: whether the timeline that shows the usable as discovered is still to be played on the owner (the name is inferred)
+    bool discovered_timeline_pending;  // 0x538: whether the update is still to play the owner a timeline, set only for a discovered usable (the name is inferred)
 };
 static_assert(sizeof(CUsableComponent) == 0x540, "CUsableComponent size");
 #pragma GCC diagnostic push
