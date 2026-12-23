@@ -11,6 +11,7 @@
 #include "base/reflection/CType.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkReadFrame.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
@@ -26,14 +27,6 @@ using base::reflection::TypedValueRef;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 using base::reflection::ValueType;
-
-// The collection being read.
-struct UnkReadFrame_0108f0 {
-    u8 pad_0x0[0xe0];
-    u32 kind;                                         // 0xe0: 2 for a map
-    const CType* key_type;                            // 0xe8
-    base::reflection::ReflectedObject* element_type;  // 0xf0
-};
 
 void fn_7100010c60(const UnkParseContext* ctx, const CType* type);
 struct UnkTypedRefWriter_l0f21bc;

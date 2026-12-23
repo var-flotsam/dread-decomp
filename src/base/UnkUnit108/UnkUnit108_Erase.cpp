@@ -9,11 +9,6 @@
 #include "base/UnkValueType108.h"
 #include "types.h"
 
-struct UnkEntryArray108 {
-    UnkEntry108* data;
-    u32 count;  // 0x8
-};
-
 struct UnkArrayOwner108 {
     u8 pad_0x0[0x8];
     UnkEntryArray108* array;  // 0x8

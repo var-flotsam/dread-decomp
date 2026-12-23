@@ -4114,7 +4114,7 @@ address,size,name,name_source,subsystem,status
 0x7100f9915c,88,fn_7100f9915c,unknown,game?,O
 0x7100f991b4,112,fn_7100f991b4,unknown,game?,O
 0x7100f99224,3948,fn_7100f99224,unknown,game?,O
-0x7100f9a190,316,fn_7100f9a190,unknown,game?,U
+0x7100f9a190,316,fn_7100f9a190,unknown,game?,O
 0x7100f9a2cc,316,fn_7100f9a2cc,unknown,game?,O
 0x7100f9a408,344,fn_7100f9a408,unknown,game?,O
 0x7100f9a560,376,fn_7100f9a560,unknown,game?,U
@@ -4123,7 +4123,7 @@ address,size,name,name_source,subsystem,status
 0x7100f9ac60,324,fn_7100f9ac60,unknown,game?,O
 0x7100f9ada4,328,fn_7100f9ada4,unknown,game?,O
 0x7100f9aeec,332,fn_7100f9aeec,unknown,game?,O
-0x7100f9b038,312,fn_7100f9b038,unknown,game?,U
+0x7100f9b038,312,fn_7100f9b038,unknown,game?,O
 0x7100f9b170,292,fn_7100f9b170,unknown,game?,U
 0x7100f9b2a0,140,fn_7100f9b2a0,unknown,game?,O
 0x7100f9b32c,1836,fn_7100f9b32c,unknown,game?,O
@@ -5009,7 +5009,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc2700,744,fn_7100fc2700,unknown,engine/reflection?,O
 0x7100fc29e8,848,fn_7100fc29e8,unknown,engine/reflection?,U
 0x7100fc2d40,624,fn_7100fc2d40,unknown,engine/reflection?,O
-0x7100fc2fb0,880,fn_7100fc2fb0,unknown,engine/reflection?,U
+0x7100fc2fb0,880,fn_7100fc2fb0,unknown,engine/reflection?,O
 0x7100fc3320,284,fn_7100fc3320,unknown,engine/reflection?,O
 0x7100fc3440,204,fn_7100fc3440,unknown,unknown,O
 0x7100fc3510,208,fn_7100fc3510,unknown,unknown,O
@@ -5085,7 +5085,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc9990,1000,fn_7100fc9990,unknown,audio?,O
 0x7100fc9d78,224,fn_7100fc9d78,unknown,audio?,O
 0x7100fc9e58,664,fn_7100fc9e58,unknown,audio?,O
-0x7100fca0f0,848,fn_7100fca0f0,unknown,audio?,U
+0x7100fca0f0,848,fn_7100fca0f0,unknown,audio?,O
 0x7100fca440,60,fn_7100fca440,unknown,audio?,O
 0x7100fca47c,212,fn_7100fca47c,unknown,audio?,M
 0x7100fca550,892,fn_7100fca550,unknown,audio?,O
@@ -5219,7 +5219,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd0980,24,fn_7100fd0980,unknown,unknown,O
 0x7100fd0998,636,fn_7100fd0998,unknown,audio?,U
 0x7100fd0c14,300,fn_7100fd0c14,unknown,unknown,O
-0x7100fd0d40,308,fn_7100fd0d40,unknown,audio?,U
+0x7100fd0d40,308,fn_7100fd0d40,unknown,audio?,O
 0x7100fd0e74,136,fn_7100fd0e74,unknown,unknown,O
 0x7100fd0efc,16,fn_7100fd0efc,unknown,unknown,O
 0x7100fd0f0c,4,fn_7100fd0f0c,unknown,unknown,O
@@ -6545,7 +6545,7 @@ address,size,name,name_source,subsystem,status
 0x7100ffd4f8,68,fn_7100ffd4f8,unknown,unknown,O
 0x7100ffd53c,48,fn_7100ffd53c,unknown,unknown,O
 0x7100ffd56c,116,fn_7100ffd56c,unknown,unknown,O
-0x7100ffd5e0,616,fn_7100ffd5e0,unknown,unknown,U
+0x7100ffd5e0,616,fn_7100ffd5e0,unknown,unknown,O
 0x7100ffd848,640,fn_7100ffd848,unknown,unknown,O
 0x7100ffdac8,584,fn_7100ffdac8,unknown,unknown,O
 0x7100ffdd10,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<sound::TMusicTrack>>::Begin,reflection,engine/reflection,O

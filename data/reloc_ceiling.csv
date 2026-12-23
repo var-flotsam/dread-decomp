@@ -5907,6 +5907,7 @@ generated:0x71012040c8,unresolved,3,
 0x710072b250,unresolved,4,
 0x7100737d58,unresolved,10,
 0x710073807c,unresolved,8,
+0x71007410a4,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: cloud2-20261223: byte match whose only unchecked references are EnsureStringPool's s_holder and its guard
 0x7100742750,unresolved,8,
 0x7100743030,unresolved,2,
 0x710075a400,unresolved,7,
@@ -6233,6 +6234,7 @@ generated:0x71012040c8,unresolved,3,
 0x7101083c30,unresolved,6,
 0x7101083e40,unresolved,6,
 0x710108af30,unresolved,8,
+0x710108b410,unresolved,10,"classes: own-static 10; by: Claude; on: 2026-12-23; why: cloud2-20261223: byte match whose only unchecked references are the function's own registered static s_params and its guard, as in 0x710108b820 and 0x710108bdd0"
 0x710108b820,unresolved,9,"classes: own-static 9; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
 0x710108bb10,unresolved,9,"classes: own-static 9; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
 0x710108bdd0,unresolved,9,"classes: own-static 9; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"

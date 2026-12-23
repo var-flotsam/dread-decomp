@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71000ed2b8,456,drafts/game/InitRntFileWriterAndWriteHeader/UnkTU90_Root_l0ed2b8.cpp,operations,8.8,101,anyu1222,pad copy now reproduced (ternary inside ctor argument; 96.9% opcodes in order); temp at sp not sharing CName s
+0x71000ed2b8,456,drafts/game/InitRntFileWriterAndWriteHeader/InitRntFileWriterAndWriteHeader_WriteRoot_l0ed2b8.cpp,operations,78.9,24,cloud2,the two branches' entry temporaries (their 7 unset bytes; copied by address) get a stack slot each; one slot a

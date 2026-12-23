@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fc2fb0,880,drafts/game/UnkTU2620/UnkTU2620_ReadElements_lfc2fb0.cpp,control flow,15.0,186,anyu1222o,87.9% opcodes; 876 vs 880 B; frame 0xd0 vs 0xb0 (one temporary slot not shared); branches 26 vs 27; fn_71000f1

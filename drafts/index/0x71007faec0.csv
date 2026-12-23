@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71007faec0,352,drafts/game/CFrozenComponent/CFrozenComponent_EnterFrozen_l7faec0.cpp,control flow,15.9,71,statefind,two branches and twelve bytes short
