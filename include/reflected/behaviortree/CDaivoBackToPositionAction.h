@@ -32,7 +32,7 @@ public:
     ~CDaivoBackToPositionAction() override;
     base::math::CVector3D goal = {};  // 0x2c: the end of the platform the owner is sent to (the name is inferred)
     base::math::CVector3D goal_facing = {};  // 0x38: the direction the owner is to face at goal (the name is inferred)
-    NavigationCallback arrival_callback;  // 0x48: called by the navigation when the owner has got to goal (the name is inferred)
+    NavigationCallback arrival_callback = {};  // 0x48: called by the navigation when the owner has got to goal (the name is inferred)
     // Documented unknown: twelve bytes the constructor and the start zero and nothing reads (data/documented_unknowns.csv)
     base::math::CVector3D field_0x58 = {};  // 0x58
 };

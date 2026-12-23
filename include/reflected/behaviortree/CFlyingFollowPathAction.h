@@ -33,7 +33,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFlyingFollowPathAction() override;
     SLogicPath* path = nullptr;  // 0x30: the path to follow: the logicPath of the actor wpPathToFollow links to (the name is inferred)
-    s32 path_type = 3;  // 0x38: the AI component's ePathType, an IPath::EType (the name is inferred)
+    s32 path_type = 3;  // 0x38: the AI component's ePathType, an IPath::EType (3 is Loop) (the name is inferred)
     f32 fAcceleration;  // 0x3c
     f32 fSpeedMultiplier;  // 0x40
     f32 fHareDistance;  // 0x44
@@ -43,7 +43,7 @@ public:
     bool patrol_anim_started;  // 0x50: whether sPatrolAnim is playing, or was not asked for; unset in the original until the first start (the name is inferred)
     bool bIgnoreCollisionInPath;  // 0x51
     base::global::CStrId sPatrolAnim;  // 0x58
-    NavigationCallback path_end_callback;  // 0x60: called by the navigation when the owner has got to the end of the path (the name is inferred)
+    NavigationCallback path_end_callback = {};  // 0x60: called by the navigation when the owner has got to the end of the path (the name is inferred)
     bool path_ended = false;  // 0x70: whether the navigation has reported the end of the path (the name is inferred)
     bool bShouldSetPatrolAnim;  // 0x71
     bool bUseSteering;  // 0x72

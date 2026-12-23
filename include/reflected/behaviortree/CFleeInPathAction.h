@@ -45,7 +45,7 @@ public:
     u8 field_0x60;  // 0x60
     bool reached = false;  // 0x61: whether the owner has got to flee_point (the name is inferred)
     bool at_flee_point;  // 0x62: whether the owner already was at flee_point when it was chosen; the constructor leaves it unset (the name is inferred)
-    bool interrupted;  // 0x63: whether something else was moving the owner when the action started; the constructor leaves it unset (the name is inferred)
+    bool in_smart_link;  // 0x63: whether the owner was in a smart link when the action started; the constructor leaves it unset (the name is inferred)
     bool bSuccessOnFinish;  // 0x64
     bool bSetAnimOnReach;  // 0x65
     base::global::CStrId sAnimOnReach;  // 0x68
@@ -60,7 +60,7 @@ static_assert(offsetof(behaviortree::CFleeInPathAction, flee_point) == 0x50, "be
 static_assert(offsetof(behaviortree::CFleeInPathAction, fReachedDistance) == 0x5c, "behaviortree::CFleeInPathAction::fReachedDistance");
 static_assert(offsetof(behaviortree::CFleeInPathAction, reached) == 0x61, "behaviortree::CFleeInPathAction::reached");
 static_assert(offsetof(behaviortree::CFleeInPathAction, at_flee_point) == 0x62, "behaviortree::CFleeInPathAction::at_flee_point");
-static_assert(offsetof(behaviortree::CFleeInPathAction, interrupted) == 0x63, "behaviortree::CFleeInPathAction::interrupted");
+static_assert(offsetof(behaviortree::CFleeInPathAction, in_smart_link) == 0x63, "behaviortree::CFleeInPathAction::in_smart_link");
 static_assert(offsetof(behaviortree::CFleeInPathAction, bSuccessOnFinish) == 0x64, "behaviortree::CFleeInPathAction::bSuccessOnFinish");
 static_assert(offsetof(behaviortree::CFleeInPathAction, bSetAnimOnReach) == 0x65, "behaviortree::CFleeInPathAction::bSetAnimOnReach");
 static_assert(offsetof(behaviortree::CFleeInPathAction, sAnimOnReach) == 0x68, "behaviortree::CFleeInPathAction::sAnimOnReach");

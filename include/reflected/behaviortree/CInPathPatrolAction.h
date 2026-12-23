@@ -37,9 +37,9 @@ public:
     ~CInPathPatrolAction() override;
     CAIComponent* ai = nullptr;  // 0x30: the owner's AI component (the name is inferred)
     CAINavigationComponent* navigation = nullptr;  // 0x38: the owner's navigation component (the name is inferred)
-    NavigationCallback arrival_callback;  // 0x40: called by the navigation when the owner has got to goal (the name is inferred)
+    NavigationCallback arrival_callback = {};  // 0x40: called by the navigation when the owner has got to goal (the name is inferred)
     bool going_to_goal = false;  // 0x50: whether the owner is on its way (the name is inferred)
-    s32 goal_choice = 0x7fffffff;  // 0x54: what the AI component is asked for when it chooses the next goal: 1 after the last was reached, else 2 or 3 (the name is inferred)
+    s32 goal_choice = 0x7fffffff;  // 0x54: how the AI component chooses the next goal: 1 the end of the path farther from the owner, once the last was reached, 2 the end ahead of it, 3 the end away from the target (the name is inferred)
     base::math::CVector3D goal = {};  // 0x58: the point the patrol sent the owner to (the name is inferred)
     f32 fReachedDistance;  // 0x64
     base::global::CStrId sGrazeInitAction;  // 0x68
@@ -54,7 +54,7 @@ public:
     f32 time_to_next_grazing = 0.0f;  // 0x9c: the time left until the owner grazes, or -1 (the name is inferred)
     f32 grazing_time_left = 0.0f;  // 0xa0: the time the owner still grazes, or -1 when it does not (the name is inferred)
     bool grazing_ending = false;  // 0xa4: whether sGrazeEndAction is playing (the name is inferred)
-    bool waiting_for_target = false;  // 0xa5: whether the owner stands at the end of its path until the target has gone (the name is inferred)
+    bool waiting_for_target_to_leave = false;  // 0xa5: whether the owner stands near the end of its path until the target has gone (the name is inferred)
     AnimationListener animation_listener;  // 0xa8: listens to the owner's animation component for the end of sGrazeEndAction (the name is inferred)
     bool bCheckDirToMove;  // 0xc8
     bool bAlwaysInDir;  // 0xc9
@@ -84,7 +84,7 @@ static_assert(offsetof(behaviortree::CInPathPatrolAction, grazes) == 0x9a, "beha
 static_assert(offsetof(behaviortree::CInPathPatrolAction, time_to_next_grazing) == 0x9c, "behaviortree::CInPathPatrolAction::time_to_next_grazing");
 static_assert(offsetof(behaviortree::CInPathPatrolAction, grazing_time_left) == 0xa0, "behaviortree::CInPathPatrolAction::grazing_time_left");
 static_assert(offsetof(behaviortree::CInPathPatrolAction, grazing_ending) == 0xa4, "behaviortree::CInPathPatrolAction::grazing_ending");
-static_assert(offsetof(behaviortree::CInPathPatrolAction, waiting_for_target) == 0xa5, "behaviortree::CInPathPatrolAction::waiting_for_target");
+static_assert(offsetof(behaviortree::CInPathPatrolAction, waiting_for_target_to_leave) == 0xa5, "behaviortree::CInPathPatrolAction::waiting_for_target_to_leave");
 static_assert(offsetof(behaviortree::CInPathPatrolAction, animation_listener) == 0xa8, "behaviortree::CInPathPatrolAction::animation_listener");
 static_assert(offsetof(behaviortree::CInPathPatrolAction, bCheckDirToMove) == 0xc8, "behaviortree::CInPathPatrolAction::bCheckDirToMove");
 static_assert(offsetof(behaviortree::CInPathPatrolAction, bAlwaysInDir) == 0xc9, "behaviortree::CInPathPatrolAction::bAlwaysInDir");

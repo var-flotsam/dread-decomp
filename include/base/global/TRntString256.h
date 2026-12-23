@@ -15,8 +15,8 @@ public:
     TRntString256(const TRntString256& other);
     ~TRntString256();
 
-    // 0x30: the string's own allocator: its virtual table, the 0x100 bytes it hands out, and what it has handed
-    // out (the word at 0x138 and the count at 0x140, both zero to begin with).
+    // 0x30: the string's own allocator: its virtual table, the 0x100 bytes it hands out, a pointer to the end of
+    // the last block handed out (0x138) and how many blocks are out (0x140), both zero to begin with.
     alignas(8) u8 inline_allocator[0x118];
 };
 static_assert(sizeof(TRntString256) == 0x148, "base::global::TRntString256 layout");

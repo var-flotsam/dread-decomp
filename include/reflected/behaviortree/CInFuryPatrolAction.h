@@ -37,9 +37,9 @@ public:
     ~CInFuryPatrolAction() override;
     CAIComponent* ai = nullptr;  // 0x30: the owner's AI component (the name is inferred)
     CAINavigationComponent* navigation = nullptr;  // 0x38: the owner's navigation component (the name is inferred)
-    NavigationCallback arrival_callback;  // 0x40: called by the navigation when the owner has got to goal (the name is inferred)
+    NavigationCallback arrival_callback = {};  // 0x40: called by the navigation when the owner has got to goal (the name is inferred)
     bool going_to_goal = false;  // 0x50: whether the owner is on its way to goal (the name is inferred)
-    s32 goal_choice = 2;  // 0x54: what the AI component is asked for when it chooses the next goal: 1 after the last was reached, 2 otherwise (the name is inferred)
+    s32 goal_choice = 2;  // 0x54: how the AI component chooses the next goal: 1 the end of the path farther from the owner, once the last was reached, 2 the end ahead of it (the name is inferred)
     base::math::CVector3D goal = {};  // 0x58: the point the patrol sent the owner to (the name is inferred)
     f32 fReachedDistance;  // 0x64
     bool bStopInAbort;  // 0x68
@@ -49,7 +49,7 @@ public:
     bool anim_started;  // 0xa0: whether the abort got sAnim playing; unset in the original until the first start (the name is inferred)
     f32 anim_displacement;  // 0xa4: how far sAnim moves the owner forward; unset in the original until the first start (the name is inferred)
     bool plays_anim_on_abort;  // 0xa8: whether the abort may still play sAnim; unset in the original until the first start (the name is inferred)
-    bool interrupted;  // 0xa9: whether something else was moving the owner when the action started; unset in the original until the first start (the name is inferred)
+    bool in_smart_link;  // 0xa9: whether the owner is still in the smart link it was in when the action started; unset in the original until the first start (the name is inferred)
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CInFuryPatrolAction) == 0xb0, "behaviortree::CInFuryPatrolAction size");
@@ -69,5 +69,5 @@ static_assert(offsetof(behaviortree::CInFuryPatrolAction, sReturnActionDisp) == 
 static_assert(offsetof(behaviortree::CInFuryPatrolAction, anim_started) == 0xa0, "behaviortree::CInFuryPatrolAction::anim_started");
 static_assert(offsetof(behaviortree::CInFuryPatrolAction, anim_displacement) == 0xa4, "behaviortree::CInFuryPatrolAction::anim_displacement");
 static_assert(offsetof(behaviortree::CInFuryPatrolAction, plays_anim_on_abort) == 0xa8, "behaviortree::CInFuryPatrolAction::plays_anim_on_abort");
-static_assert(offsetof(behaviortree::CInFuryPatrolAction, interrupted) == 0xa9, "behaviortree::CInFuryPatrolAction::interrupted");
+static_assert(offsetof(behaviortree::CInFuryPatrolAction, in_smart_link) == 0xa9, "behaviortree::CInFuryPatrolAction::in_smart_link");
 #pragma GCC diagnostic pop

@@ -32,8 +32,8 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CStopInIdleAction() override;
     CAINavigationComponent* navigation = nullptr;  // 0x30: the owner's navigation component (the name is inferred)
-    bool interrupted = false;  // 0x38: whether something else was moving the owner when the action started (the name is inferred)
-    bool reacting_to_shot = false;  // 0x39: whether the interruption was the reaction to a shot (the name is inferred)
+    bool in_smart_link = false;  // 0x38: whether the owner was in a smart link when the action started, or the AI component's flag at +0x14676 was set (the name is inferred)
+    bool reacting_to_shot = false;  // 0x39: whether the owner was reacting to a shot in the smart link, so that it is still to be stopped after it (the name is inferred)
     bool turning = false;  // 0x3a: whether the owner was turning when the action started (the name is inferred)
     bool waits_for_anim = true;  // 0x3b: whether the action lasts as long as the idle animation, not fTimeWaitting (the name is inferred)
     f32 fTimeWaitting;  // 0x3c
@@ -46,7 +46,7 @@ static_assert(sizeof(behaviortree::CStopInIdleAction) == 0x58, "behaviortree::CS
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(behaviortree::CStopInIdleAction, navigation) == 0x30, "behaviortree::CStopInIdleAction::navigation");
-static_assert(offsetof(behaviortree::CStopInIdleAction, interrupted) == 0x38, "behaviortree::CStopInIdleAction::interrupted");
+static_assert(offsetof(behaviortree::CStopInIdleAction, in_smart_link) == 0x38, "behaviortree::CStopInIdleAction::in_smart_link");
 static_assert(offsetof(behaviortree::CStopInIdleAction, reacting_to_shot) == 0x39, "behaviortree::CStopInIdleAction::reacting_to_shot");
 static_assert(offsetof(behaviortree::CStopInIdleAction, turning) == 0x3a, "behaviortree::CStopInIdleAction::turning");
 static_assert(offsetof(behaviortree::CStopInIdleAction, waits_for_anim) == 0x3b, "behaviortree::CStopInIdleAction::waits_for_anim");
