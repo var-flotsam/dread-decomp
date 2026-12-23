@@ -11,10 +11,10 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
-#include "reflected/CGameManager/CTunableEnemies.h"
-#include "reflected/CGameManager/CTunableGameManager.h"
-#include "reflected/CGameManager/CTunableGraphicSettings.h"
 #include "reflected/CGameManager/CTunableMusicVolume.h"
+#include "reflected/CGameManager/CTunableGraphicSettings.h"
+#include "reflected/CGameManager/CTunableGameManager.h"
+#include "reflected/CGameManager/CTunableEnemies.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;

@@ -225,7 +225,6 @@ void fn_7100bf1c0c(UnkRootTwoIds<g_unk_7101aa2230>* self) {
 
 extern UnkClass g_unk_7172777e98 __attribute__((visibility("hidden")));
 extern UnkClass g_unk_7172783918 __attribute__((visibility("hidden")));
-extern UnkClass g_unk_717278a9e8 __attribute__((visibility("hidden")));
 extern UnkClass g_unk_71727a0f98 __attribute__((visibility("hidden")));
 
 void fn_7100bf24fc(UnkRootTwoIds<g_unk_7101aa2258>* self) {
@@ -240,11 +239,11 @@ void fn_7100ced754(UnkRootWordIds<g_unk_7101aa68c8, 3>* self) {
     fn_7100cecf98();
     new (self) UnkRootWordIds<g_unk_7101aa68c8, 3>(&g_unk_71727a0f98);
 }
-// NON_MATCHING(minor): the vtable store post-increments to the second id instead of the third,
-// so the ids' addresses are formed the other way round.
+// NON_MATCHING(major): the original addresses the class object directly, its getter being inline there; here it
+// comes from the getter's result. The vtable store also post-increments to the second id instead of the third.
 void fn_7100c45f60(UnkRootThreeIdsWord<g_unk_7101aa41f8>* self) {
-    fn_7100c455b8();
-    new (self) UnkRootThreeIdsWord<g_unk_7101aa41f8>(&g_unk_717278a9e8);
+    auto* cls = reinterpret_cast<const UnkClass*>(fn_7100c455b8());
+    new (self) UnkRootThreeIdsWord<g_unk_7101aa41f8>(const_cast<UnkClass*>(cls));
 }
 
 // Classes on the root with an empty string id and an empty array (flags 0xf), or an empty string

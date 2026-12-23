@@ -316,3 +316,5 @@ base::DeferredCallback<const GUI::MissionLogEntry&>,0x18,0x8,game/GUI/MissionLog
 VignetteCallbacks,0x28,0x8,game/PickableItemMembers.h,"The breakable vignettes in front of an item, each with a callback (CPickableItemComponent's `vignettes`); game/PickableItemMembers.h says what they are."
 base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>>,0x80,0x8,game/PickableItemMembers.h,The callbacks told when an item is picked up or can be seen (CPickableItemComponent's `on_item_picked` and `on_unveiled`).
 BreakableTile*,0x8,0x8,struct BreakableTile;,"A tile of a CBreakableTileGroup (CPickableItemComponent's `breakable_tile`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+IPath::EType,0x4,0x4,reflected/IPath.h,"How a path is followed: the reflected enum nested in IPath, whose header declares it with its values."
+CLiquidPoolBaseComponent::ELiquidType,0x4,0x4,game/CLiquidPoolBaseComponent.h,"A kind of liquid: the reflected enum of a class that has no declaration yet; the header declares it with its registered values."

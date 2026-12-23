@@ -33,7 +33,7 @@ public:
     ~CStopInIdleAction() override;
     CAINavigationComponent* navigation = nullptr;  // 0x30: the owner's navigation component (the name is inferred)
     bool in_smart_link = false;  // 0x38: whether the owner was in a smart link when the action started, or the AI component's flag at +0x14676 was set (the name is inferred)
-    bool reacting_to_shot = false;  // 0x39: whether the owner was reacting to a shot in the smart link, so that it is still to be stopped after it (the name is inferred)
+    bool reacting_to_shot = false;  // 0x39: whether the owner was reacting to a shot, or the AI component's flag at +0x14677 (its meaning is not known) was set, in the smart link, so that it is still to be stopped after it (the name is inferred)
     bool turning = false;  // 0x3a: whether the owner was turning when the action started (the name is inferred)
     bool waits_for_anim = true;  // 0x3b: whether the action lasts as long as the idle animation, not fTimeWaitting (the name is inferred)
     f32 fTimeWaitting;  // 0x3c
