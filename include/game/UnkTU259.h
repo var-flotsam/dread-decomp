@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkGfx_l1ccdd8;
+struct UnkTargetInfo_b0154t;
 struct UnkGfxN_b0154;
 struct UnkGfxO_b0154;
 struct UnkGfxJ_b0154;
@@ -85,3 +87,10 @@ struct CVector4D;
 void fn_71001d09a8(UnkRenderTargetA1* target, const base::math::CVector4D& v);
 void fn_71001d09b8(UnkRenderTargetA1* target, f32 a, f32 b);
 void fn_71001d09d0(UnkRenderTargetA1* target, f32 a);
+void fn_71001cb588(UnkGlobal_710b372a98* self);
+void fn_71001ccdd8(UnkGfx_l1ccdd8* self);
+void fn_71001cf5e4(UnkRenderTargetA1* target, s32 mode);
+void fn_71001d09fc(UnkRenderTargetA1* target, u8 value);
+void fn_71001d0acc(void* object, f32 value);
+extern __attribute__((visibility("hidden"))) bool g_unk_7101a1e838;
+extern UnkTargetInfo_b0154t g_unk_716e595ef8;

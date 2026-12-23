@@ -176,8 +176,6 @@ struct UnkPlainCountedRes {
 
 // The resource already loaded under `key`, counted (null when there is none).
 UnkResRef fn_71000eac38(UnkResRegistry* self, const UnkResKey* key);
-// Loads the resource `key` names (null when it can't), uncounted.
-base::core::CAsset* fn_71000eaf20(UnkResRegistry* self, const UnkResKey* key, u8 flag, void* a);
 
 // The record of `key`'s type, or the slot past the last one: the names and the records walked
 // together.

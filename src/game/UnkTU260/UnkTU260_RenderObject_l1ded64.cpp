@@ -3,16 +3,11 @@
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU259.h"
+#include "game/UnkTU260.h"
 #include "types.h"
 
 struct UnkRenderTargetA1;
 struct UnkRenderOwner_b0237;
-
-extern u32 g_unk_716e595ff4;
-extern u32 g_unk_716e595ff8;
-extern u32 g_unk_716e596050[16] __attribute__((visibility("hidden")));
-
-void fn_71001da83c(UnkRenderOwner_b0237* self, bool a, bool b, u32* values, f32 scale);
 
 struct UnkViewport_l1ded64 {
     u32 x, y;

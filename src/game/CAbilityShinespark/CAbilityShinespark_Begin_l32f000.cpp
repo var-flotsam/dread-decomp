@@ -125,6 +125,7 @@ extern const u64 g_unk_7101648ea8;
 __attribute__((visibility("hidden"))) extern const UnkMovementVec_71010d08d4 g_unk_7101648e68;
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09a0;
 
+// CLEANUP(steering): goto: keeps the plain action's two arguments in stack slots of their own
 void fn_710032f000(UnkSparkAbility_l32f000* self) {
     const UnkSparkTunable_l32f000* tunable = reinterpret_cast<const UnkSparkTunable_l32f000*>(&g_unk_71726b0378);
     self->timer = tunable->field_0x2c;
@@ -178,10 +179,11 @@ void fn_710032f000(UnkSparkAbility_l32f000* self) {
         fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(body), &request);
         if (UnkCollisionObject* obj = fn_71008640a4(actor->field_0x2a0, &g_unk_71726b09a0))
             reinterpret_cast<void (*)(UnkSparkBody_l32f000*, UnkCollisionObject*)>(body->vtable[0x2b0 / 8])(body, obj);
+        // Skips the two arguments declared below, so they keep stack slots of their own.
         goto sent;
     }
 
-    // Without a body, the plain start action. The jump above skips the two arguments, so they keep slots of their own.
+    // Without a body, the plain start action.
     UnkAnimationComponent* animation;
     animation = actor->animation;
     base::reflection::UnkReflTypeIdArg mode;

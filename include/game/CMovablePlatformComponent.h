@@ -5,3 +5,5 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkList_kr;
+UnkList_kr* fn_71009526a4();

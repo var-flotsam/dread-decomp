@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/CProgressStatsManager/CTunableProgressStatManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRecord_7101147868.h"
 #include "game/UnkTU2553.h"
@@ -37,7 +38,6 @@ extern CStrId g_unk_71726e2100 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726e2108 __attribute__((visibility("hidden")));
 
 struct UnkCounters_b0166;
-void fn_7100ec78e8(UnkCounters_b0166* self, const CStrId* name);
 struct UnkInventory_7101147868;
 void fn_7101148b6c(UnkInventory_7101147868* self, CRntVector<UnkRecord_7101147868>* records);
 void CInventoryComponent_AppendSamusInventoryRecord(UnkInventory_7101147868* self,

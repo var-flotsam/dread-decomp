@@ -13,6 +13,7 @@
 #include "game/CActorComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CProgressStatsManager/CTunableProgressStatManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRecord_7101147868.h"
 #include "game/UnkTU2553.h"
@@ -33,7 +34,6 @@ extern CStrId g_unk_71726c4100 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726c4108 __attribute__((visibility("hidden")));
 
 struct UnkCounters_b0166;
-void fn_7100ec78e8(UnkCounters_b0166* self, const CStrId* name);
 struct UnkRenderItemPair_b64a2;
 void fn_71008ca284(UnkCentralUnitDoor_b46a2* door);
 struct UnkInventory_7101147868;

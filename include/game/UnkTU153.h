@@ -4,4 +4,4 @@
 // 0x710014dd8c-0x710014deec). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
-
+void fn_710014dd8c(void* self);

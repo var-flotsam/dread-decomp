@@ -17,9 +17,7 @@ struct UnkTargetInfo_b0154t;
 struct UnkEffect_l1d85b8;
 
 extern UnkHandle* g_unk_716e595ee8;
-extern UnkTargetInfo_b0154t g_unk_716e595ef8;
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_716e595fa8;
-extern __attribute__((visibility("hidden"))) bool g_unk_7101a1e838;
 
 struct UnkViewport_b0154r {
     s32 x, y, width, height;
@@ -35,7 +33,6 @@ void fn_71001d8880(UnkEffect_l1d85b8* self, const UnkViewport_b0154r* viewport, 
                    f32 strength);
 void* fn_71001d8944(UnkEffect_l1d85b8* self);
 void fn_710015c3f0(UnkBoundTarget* target);
-void fn_71001cb588(UnkGlobal_710b372a98* self);
 
 struct UnkEffect_l1d85b8 {
     u8 pad_0x0[0x8];

@@ -4,10 +4,9 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU2668.h"
+#include "game/UnkTU2734.h"
 #include "game/UnkTU344.h"
 #include "types.h"
-
-void fn_710119dff8(UnkSubAreaGuiCache* self, base::core::CAsset* def, bool flag);
 
 // An actor definition as this function reads it: its key at +0x98.
 struct UnkFillDef_l19deb8 {

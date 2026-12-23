@@ -16,6 +16,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2729.h"
+#include "game/UnkTU2734.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU56.h"
 #include "reflected/CCharClassComponent.h"
@@ -37,7 +38,6 @@ struct UnkTypedObject {
 bool fn_71000edda0(const base::global::CRntFile* source, const UnkTypedObject* object, u32 mode, u32 flags,
                    const UnkParseCallbacks* callbacks);
 extern UnkParseCallbacks g_unk_7172a0ba80 __attribute__((visibility("hidden")));
-bool fn_710119daa0(UnkObjectSet* self, UnkSetObject* const* object);
 void* fn_710119db5c(UnkSubAreaGuiCache* cache, const base::UnkStrIdMember* id);
 void fn_7100dea774(UnkGameManager* manager, void* object);
 struct UnkActor_7100232160;
@@ -142,7 +142,7 @@ void* fn_7101193f88(UnkActorDefFactory* factory, const CRntString* name, void* c
                     const UnkSpawnFlags_le0014c& flags, void* extra) {
     if (!char_class)
         return char_class;
-    UnkSpawnedEntity* entity;
+    UnkSpawnedEntity* entity = nullptr;
     auto* object = static_cast<UnkSpawnedEntity*>(char_class);
     bool cached = false;
     if (flags.bits & 0x10) {

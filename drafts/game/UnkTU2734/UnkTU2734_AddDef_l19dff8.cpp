@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkSubAreaGuiCache.h"
+#include "game/UnkTU2734.h"
 #include "game/UnkTU344.h"
 #include "types.h"
 
@@ -25,7 +26,6 @@ struct UnkPowerUpLifeEntry_b52;
 struct UnkPoolOwner_b0231;
 UnkPowerUpLifeEntry_b52* fn_710119e5b8(UnkUnusedArg_b49, UnkPoolOwner_b0231* owner);
 ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
-void fn_710119dff8(UnkSubAreaGuiCache* self, base::core::CAsset* def, bool flag);
 
 namespace {
 

@@ -2,6 +2,7 @@
 // weak handle in the owner's handle list, then tells each matching listener. Names and layouts are placeholders.
 #include "../../../src/game_s7/UnkIter.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkTU2178.h"
 #include "game/UnkTU2510.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -23,7 +24,6 @@ struct UnkSet {
     }
 };
 void fn_7100d5a9e4(UnkSet* self, UnkTrackedEntry** it);
-void fn_7100c787ec(void* self, UnkWeakTarget* target);
 
 struct UnkGroup_ld5ac50 : UnkWeakTarget {
     virtual void vf_0x30();

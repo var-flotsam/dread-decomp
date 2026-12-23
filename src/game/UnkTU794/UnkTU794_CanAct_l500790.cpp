@@ -97,7 +97,6 @@ static inline const CGameBBPropID& ItemId(UnkPropertyEx<>& item) {
 }
 
 // The checks on the target and the tunable switches: nonzero when the AI may act.
-// CLEANUP(steering): barrier: keeps the switch's fixed answer (+0x7c) tested again after it is set.
 static inline int MayAct(UnkSelf_l500790* self) {
     UnkActor* target = fn_7100d7c990(self->actor);
     if (target) {
@@ -124,6 +123,7 @@ static inline int MayAct(UnkSelf_l500790* self) {
     int can_act;
     if (Tunables().field_0x7c) {
         can_act = 1;
+        // Keeps the fixed answer tested again below, as the original does.
         asm("" : "+r"(can_act));
     } else {
         can_act = !fn_7100543b30(self->owner->View());
@@ -133,6 +133,7 @@ static inline int MayAct(UnkSelf_l500790* self) {
     return can_act;
 }
 
+// CLEANUP(steering): barrier: keeps the switch's fixed answer (+0x7c, in MayAct) tested again after it is set
 bool fn_7100500790(UnkUnit794_A3_b70* unit) {
     auto* self = reinterpret_cast<UnkSelf_l500790*>(unit);
     if (!self->owner->vtable->field_0x7e0(self->owner))

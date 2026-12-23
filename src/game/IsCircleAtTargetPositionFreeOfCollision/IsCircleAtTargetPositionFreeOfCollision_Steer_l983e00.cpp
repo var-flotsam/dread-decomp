@@ -10,6 +10,7 @@
 #include "base/math/Vector3.h"
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkTU1450.h"
+#include "game/UnkTU1461.h"
 #include "game/UnkTurnTarget_l983970.h"
 #include "types.h"
 
@@ -159,7 +160,6 @@ static_assert(__builtin_offsetof(UnkGrapple_l983e00, field_0x3f0) == 0x3f0, "lay
 UnkAim_l983e00 fn_71009842e4(UnkGrapple_l983e00* self, const base::math::Vector3& position, f32 stickX);
 struct UnkTurnSelf_l98475c;
 void fn_710098475c(UnkTurnSelf_l98475c* self, void*, void*, UnkTurnTarget_l983970* target);
-void fn_710099c364(void* object, UnkTurnTarget_l983970* target, const UnkParams_l983e00& params, bool flag);
 
 static inline UnkStickState_l983e00 ReadStick(const UnkStick_l983e00* stick) {
     UnkStickState_l983e00 state = {0, 0.0f, 0};

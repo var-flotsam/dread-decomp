@@ -6,6 +6,7 @@
 #include "base/UnkResKey.h"
 #include "base/core/CAsset.h"
 #include "base/global/ChainedHashSet.h"
+#include "game/UnkTU88.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -15,13 +16,6 @@ using UnkNamedSet_b257j = base::global::ChainedHashSet<UnkSetNode_b257j>;
 
 // The bucket head of the registry's type set.
 UnkSetNode_b257j** fn_71000ec52c(UnkNamedSet_b257j* set, u32 index);
-
-struct UnkResPathMapView;
-struct UnkResPathNode;
-// The bucket head of a path map.
-UnkResPathNode** fn_71000ec350(UnkResPathMapView* map, u32 bucket);
-
-base::core::CAsset* fn_71000eaf20(UnkResRegistry* self, const UnkResKey* key, u8 flag, void* a);
 
 namespace {
 

@@ -1,5 +1,5 @@
 address,size,name,name_source,subsystem,status
-0x71007003b4,480,fn_71007003b4,unknown,unknown,U
+0x71007003b4,480,fn_71007003b4,unknown,unknown,O
 0x7100700594,416,fn_7100700594,unknown,unknown,m
 0x7100700734,1572,fn_7100700734,unknown,game/components?,U
 0x7100700d58,192,fn_7100700d58,unknown,unknown,O
@@ -115,7 +115,7 @@ address,size,name,name_source,subsystem,status
 0x7100703d64,36,fn_7100703d64,unknown,game/ai?,O
 0x7100703d88,72,fn_7100703d88,unknown,unknown,O
 0x7100703dd0,4,fn_7100703dd0,unknown,unknown,O
-0x7100703dd4,536,fn_7100703dd4,unknown,unknown,U
+0x7100703dd4,536,fn_7100703dd4,unknown,unknown,m
 0x7100703fec,432,fn_7100703fec,unknown,game/components?,M
 0x710070419c,1588,fn_710070419c,unknown,game/components?,U
 0x71007047d0,248,fn_71007047d0,unknown,game/ai?,O
@@ -1447,7 +1447,7 @@ address,size,name,name_source,subsystem,status
 0x71007593dc,20,fn_71007593dc,unknown,game?,O
 0x71007593f0,20,fn_71007593f0,unknown,game?,O
 0x7100759404,60,fn_7100759404,unknown,unknown,O
-0x7100759440,1780,fn_7100759440,unknown,unknown,U
+0x7100759440,1780,fn_7100759440,unknown,unknown,O
 0x7100759b34,556,CBreakableTileGroupComponent_ReadTileStatesAndWriteFakeHusks,inferred,unknown,O
 0x7100759d60,20,fn_7100759d60,unknown,unknown,O
 0x7100759d74,68,fn_7100759d74,unknown,game?,O
@@ -2033,7 +2033,7 @@ address,size,name,name_source,subsystem,status
 0x71007717c0,628,fn_71007717c0,unknown,unknown,O
 0x7100771a34,624,fn_7100771a34,unknown,unknown,O
 0x7100771ca4,512,fn_7100771ca4,unknown,unknown,O
-0x7100771ea4,1104,fn_7100771ea4,unknown,unknown,U
+0x7100771ea4,1104,fn_7100771ea4,unknown,unknown,O
 0x71007722f4,464,fn_71007722f4,unknown,unknown,U
 0x71007724c4,332,fn_71007724c4,unknown,game/components?,U
 0x7100772610,136,fn_7100772610,unknown,unknown,O
@@ -2059,7 +2059,7 @@ address,size,name,name_source,subsystem,status
 0x71007740f0,156,fn_71007740f0,unknown,unknown,O
 0x710077418c,396,fn_710077418c,unknown,unknown,O
 0x7100774318,440,fn_7100774318,unknown,unknown,O
-0x71007744d0,1284,fn_71007744d0,unknown,unknown,U
+0x71007744d0,1284,fn_71007744d0,unknown,unknown,O
 0x71007749d4,336,fn_71007749d4,unknown,unknown,O
 0x7100774b24,608,fn_7100774b24,unknown,unknown,O
 0x7100774d84,580,fn_7100774d84,unknown,unknown,O

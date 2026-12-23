@@ -2,6 +2,7 @@
 // (fn_7100d498fc) with one shape's settings, deferring removals while the lists are walked. Names and
 // layouts are placeholders.
 #include "game/UnkScenarioSub.h"
+#include "game/UnkTU2178.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "types.h"
@@ -73,7 +74,6 @@ struct UnkPairTest_ld497b0 {
 };
 
 void fn_7100d498fc(UnkPairTest_ld497b0* test, UnkShape_ld47a40* other);
-void fn_7100c78914(UnkShapeGroup_ld47a40* group);
 
 void fn_7100d497b0(UnkWorld_ld47a40* self, UnkTracker_ld47a40* tracker, f32 time, UnkShape_ld47a40* shape, u16 flags,
                    u32 layers, u32 value, const UnkBounds_ld47a40* bounds) {

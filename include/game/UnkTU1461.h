@@ -5,3 +5,6 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkParams_l983e00;
+struct UnkTurnTarget_l983970;
+void fn_710099c364(void* object, UnkTurnTarget_l983970* target, const UnkParams_l983e00& params, bool flag);

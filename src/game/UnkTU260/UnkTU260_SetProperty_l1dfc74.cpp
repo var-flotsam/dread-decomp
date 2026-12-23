@@ -7,6 +7,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU259.h"
+#include "game/UnkTU260.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -16,29 +17,22 @@ using base::math::UnkVector4D;
 
 struct UnkCountedObject259;
 
-extern base::math::CVector4D g_unk_7101a1e98c __attribute__((visibility("hidden")));
-extern base::math::CVector4D g_unk_7101a1e99c __attribute__((visibility("hidden")));
 extern base::math::CVector4D g_unk_7101a1e9ac __attribute__((visibility("hidden")));
 extern u8 g_unk_7101a1e968 __attribute__((visibility("hidden")));
 extern u8 g_unk_7101a1e96c __attribute__((visibility("hidden")));
-extern u8 g_unk_7101a1e970 __attribute__((visibility("hidden")));
 extern f32 g_unk_7101a1e974 __attribute__((visibility("hidden")));
 extern u8 g_unk_716e596024 __attribute__((visibility("hidden")));
-extern bool g_unk_716e596028 __attribute__((visibility("hidden")));
 extern u8 g_unk_716e59602c __attribute__((visibility("hidden")));
 extern u8 g_unk_716e596030 __attribute__((visibility("hidden")));
-extern u8 g_unk_716e596034 __attribute__((visibility("hidden")));
 extern bool g_unk_716e596038 __attribute__((visibility("hidden")));
 extern f32 g_unk_716e596040 __attribute__((visibility("hidden")));
 extern f32 g_unk_716e596044 __attribute__((visibility("hidden")));
 
-void fn_71001d09fc(UnkRenderTargetA1* target, u8 value);
 void fn_71001d0a10(UnkRenderTargetA1* target, f32 value);
 void fn_71001d0a28(UnkRenderTargetA1* target, f32 value);
 void fn_71001d0a40(UnkRenderTargetA1* target, f32 value);
 void fn_71001d0a4c(UnkRenderTargetA1* target, f32 value);
 void fn_71001d0a88(UnkRenderTargetA1* target, f32 value);
-void fn_71001d0acc(void* object, f32 value);
 void fn_71001d0ad8(UnkRenderTargetA1* target, f32 value);
 void fn_71001d50c4(UnkRenderTargetA1* target, bool enable);
 void fn_71001d50d8(UnkRenderTargetA1* target, const UnkVector4D* color);

@@ -144,6 +144,7 @@ static inline Vector3 Front(const UnkShinesparkActor_l32fb58* actor) {
     return {0.0f, 0.0f, 0.0f};
 }
 
+// CLEANUP(steering): goto: keeps the two calls' arguments in four stack slots of their own
 void fn_710032fb58(UnkShinespark_l32fb58* self) {
     self->field_0x398 = -1.0f;
     self->field_0x3fc = 0;
@@ -218,10 +219,10 @@ void fn_710032fb58(UnkShinespark_l32fb58* self) {
         actor->vf_0xd8(&angles, true);
     }
 
-    // Each jump below skips a pair of arguments, so all four keep slots of their own.
     const u64 track = 0xf4061ff25a2163d6;
     UnkWeakTarget* target;
     if (!facing)
+        // This jump and the next each skip a pair of arguments, so all four keep stack slots of their own.
         goto without_body;
     target = actor->animation;
     base::reflection::UnkReflTypeIdArg mode;
@@ -230,6 +231,7 @@ void fn_710032fb58(UnkShinespark_l32fb58* self) {
     mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, action, track, &mode, &g_action_blend_time_default,
                                           &g_anim_time_ref_start, &mask);
+    // Skips the second pair of arguments.
     goto sent;
 
 without_body:

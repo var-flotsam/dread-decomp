@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/SetPoint2DFromSourceAndOffsetToOwner.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1118.h"
@@ -36,8 +37,6 @@ struct UnkReadyObject_l6fe894;
 struct UnkTU1118Stepper;
 struct UnkNavPath_b66a4;
 struct UnkNavKind2_b66a4;
-bool fn_71006ff330(UnkTU1118Stepper* self);
-bool fn_71006fda48(UnkTU1119_l6ff9c4* self);
 void fn_71006ffce4(UnkTU1119_l6ff9c4* self, f32 dt, CVector2D* pos);
 
 void fn_71006ff9c4(UnkTU1119_l6ff9c4* self, f32 dt) {

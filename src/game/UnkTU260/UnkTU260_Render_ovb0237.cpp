@@ -10,6 +10,7 @@
 #include "game/UnkTU179.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
+#include "game/UnkTU260.h"
 #include "game/UnkU64P_b0237.h"
 #include "types.h"
 #include "game/UnkTU151.h"
@@ -28,22 +29,16 @@ extern CStrId g_unk_716e596158 __attribute__((visibility("hidden")));
 extern CStrId g_unk_716e596208 __attribute__((visibility("hidden")));
 extern CStrId g_unk_716e596210 __attribute__((visibility("hidden")));
 extern CStrId g_unk_716e596120 __attribute__((visibility("hidden")));
-extern u32 g_unk_716e596050[16] __attribute__((visibility("hidden")));
-extern u8 g_unk_7101a1e970 __attribute__((visibility("hidden")));
 
 void fn_71001d6b94(UnkRenderTargetA1* target);
 void fn_71001d0c84(UnkRenderTargetA1* target, void* p, u32 n, s32 a, s32 b);
 void fn_71001d1c50(UnkRenderTargetA1* target, void* p, u32 n);
-void fn_71001d09fc(UnkRenderTargetA1* target, u8 value);
 void fn_71001d54e0(UnkRenderTargetA1* target, void* a, void* b, void** c, u32 n);
 void fn_71001d476c(UnkRenderTargetA1* target, f32 a, f32 b, f32 c, f32 d);
 void fn_71001d09b8(UnkRenderTargetA1* target, f32 a, f32 b);
 void fn_71001d09d0(UnkRenderTargetA1* target, f32 a);
 
-extern u32 g_unk_716e595ff4;
-extern u32 g_unk_716e595ff8;
 struct UnkRenderOwner_b0237;
-void fn_71001da83c(UnkRenderOwner_b0237* self, bool a, bool b, u32* values, f32 scale);
 
 struct __attribute__((packed)) UnkRect24_b0237 {
     u64 a, b, c;
@@ -317,10 +312,6 @@ void fn_71001de3a8(UnkRenderOwner_b0237* self) {
 
 
 
-
-extern base::math::CVector4D g_unk_7101a1e98c __attribute__((visibility("hidden")));
-extern base::math::CVector4D g_unk_7101a1e99c __attribute__((visibility("hidden")));
-extern u8 g_unk_716e596034 __attribute__((visibility("hidden")));
 
 int fn_71001e065c(UnkRenderOwner_b0237* self, u64 id, void* out) {
     switch (id) {

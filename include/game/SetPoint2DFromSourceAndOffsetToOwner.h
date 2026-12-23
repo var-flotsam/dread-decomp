@@ -5,3 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkTU1119_l6ff9c4;
+struct UnkTU1118Stepper;
+bool fn_71006fda48(UnkTU1119_l6ff9c4* self);
+bool fn_71006ff330(UnkTU1118Stepper* self);

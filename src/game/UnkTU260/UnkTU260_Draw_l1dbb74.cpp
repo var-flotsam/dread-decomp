@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "base/global/CStrId.h"
+#include "game/SetGraphicsSlotPointer.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU182.h"
@@ -15,10 +16,6 @@ struct UnkGfx_l1ccdd8;
 
 extern CStrId g_unk_716e596160 __attribute__((visibility("hidden")));
 extern CStrId g_unk_716e5961a8 __attribute__((visibility("hidden")));
-
-void fn_7100160cf0(u32 index, u32 value, u32 slot);
-void fn_71001ccdd8(UnkGfx_l1ccdd8* self);
-void fn_71001cf5e4(UnkRenderTargetA1* target, s32 mode);
 
 // The bound targets handed to fn_71001cdba4: a count, raw storage for the entries and a trailing pointer.
 struct UnkBindSlots_l1dbb74 {
