@@ -20,7 +20,6 @@ struct UnkColor;
 // Sets the display object's colour.
 void fn_71011ce488(UnkGuiDisplayObject* self, const unk_gui::UnkColor* color);
 
-struct UnkSprite_spr;
 struct UnkGuiEntryIter;
 // Applies the entry the iterator is at; true when that changed the object.
 bool fn_71011cd5dc(UnkGuiDisplayObject* self, const UnkGuiEntryIter* __attribute__((noescape)) it);
@@ -41,7 +40,7 @@ void* fn_71011cff5c(UnkDisplayContainer_l1d9e90* self, u32 input, void* event, b
 extern char g_unk_7101cb5b90[];  // GUI::CDisplayObject's vtable.
 bool fn_71011ceac0(UnkGuiDisplayObject* self);
 bool fn_71011ceb34(UnkGuiDisplayObject* self);
-void fn_71011cf8d0(UnkSprite_spr* self, const base::math::CVector2D* size);  // Sets the sprite's size.
+void fn_71011cf8d0(UnkGuiDisplayObject* self, const base::math::CVector2D* size);  // Sets the object's size.
 void fn_71011cee40(UnkGuiDisplayObject* object);
 // Applies each of the bag's values to the object.
 void fn_71011cd424(UnkGuiDisplayObject* self, const PropertyBag* properties);

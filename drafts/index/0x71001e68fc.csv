@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001e68fc,1016,drafts/game/UnkTU265/UnkTU265_ShadowmapPointLight_l1e68fc.cpp,operations,17.6,209,nodraft1220b,early stop; viewport copy and the viewport-ready flag branches (empty test and return) are ordered differently

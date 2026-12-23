@@ -83,7 +83,7 @@ void fn_7100a6ebc0(UnkAp_la6ebc0* self) {
     color.x = 0.0f;
     color.y = 0.0f;
     color.z = 0.0f;
-    fn_7101053c14(fx, &color, fade_in, fade_out, 1.0f);
+    fn_7101053c14(fx, fade_in, fade_out, &color, 1.0f);
     if (CRntString_EqualsCString(&reinterpret_cast<UnkGameManagerMode_la6ebc0*>(g_unk_7101d47310)->mode, "MAINMENU")) {
         UnkApCharClass_la6ebc0* char_class = self->char_class;
         void* music = MusicManager();

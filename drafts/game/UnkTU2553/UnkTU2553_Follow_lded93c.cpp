@@ -220,7 +220,7 @@ void fn_7100ded93c(UnkGameManager* manager) {
                 reinterpret_cast<UnkAttachComponent_lded93c*>(component)->field_0x216 = 1;
             fn_71007aa7d0(component);
             base::math::CVector3D color = {0.0f, 0.0f, 0.0f};
-            fn_7101053c14(&self->field_0x1040, &color, 0.032869f, 1.0f, 1.0f);
+            fn_7101053c14(&self->field_0x1040, 0.032869f, 1.0f, &color, 1.0f);
             UnkCallback_kr callback = {manager, fn_7100e0620c};
             fn_71011995c0(g_unk_7101d47330, callback);
         }

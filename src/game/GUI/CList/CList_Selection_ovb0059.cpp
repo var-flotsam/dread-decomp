@@ -25,7 +25,6 @@ using base::global::CStrId;
 struct UnkStruct_71011ff97c;
 struct UnkSmBase_A6_b62;
 struct UnkSmArg_A6_b62;
-struct UnkSprite_spr;
 struct UnkGuiButtonFocus_ovb0000;
 
 struct UnkPanel_71011dfeb0;
@@ -298,7 +297,7 @@ UnkList_ovb0059* CList_CreateListComposition() {
     }
     {
         base::math::CVector2D size = {1.0f, 0.85f};
-        fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(list), &size);
+        fn_71011cf8d0(reinterpret_cast<UnkGuiDisplayObject*>(list), &size);
     }
     return list;
 }

@@ -114,13 +114,13 @@ int fn_71010981d0(lua_State* L) {
     }
     {
         CVector2D size{1.0f, 1.0f};
-        fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(sprite), &size);
+        fn_71011cf8d0(sprite, &size);
     }
     fn_71011d0088(sprite, false);
     fn_71011f88e8(sprite, 0);
     SetField1c0_l0981d0(sprite, 0);
     SetField1c4_l0981d0(sprite, 0);
-    fn_71011f8bdc(sprite, CStrId("global/WhiteSquare", true));
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(sprite), CStrId("global/WhiteSquare", true));
     UnkPanelColor_l0981d0 color(0.0f, 0.0f, 0.0f, 1.0f);
     unk_gui::fn_71011cfc24(sprite, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
     fn_71011d968c(panel, sprite);

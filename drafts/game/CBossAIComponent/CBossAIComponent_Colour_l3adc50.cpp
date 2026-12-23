@@ -65,7 +65,7 @@ static inline f32 Positive(f32 v) { return v <= 0.0f ? 0.0f : v; }
 // Sets slot `id` to `colour`, blending over `time` when it is positive.
 static inline void SetColour(UnkColourTarget_l3adc50* target, u32 id, CVector4D* colour, f32 time) {
     if (time > 0.0f)
-        fn_71001c2ec0(target->slots, id, 2, colour, 1, time);
+        fn_71001c2ec0(target->slots, id, 2, colour, time, 1);
     else
         fn_71001c2764(target->slots, id, 2, colour, 1, true);
 }

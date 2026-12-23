@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003901c4,1072,drafts/game/behaviortree/CScaredAction/fn_71003901c4.cpp,control flow,21.9,208,lean-r2ki,block placement after case 1 send (state=2 store tail) and case 4/3 join blocks differ; rest of shape matches
+0x71003901c4,1072,drafts/game/behaviortree/CScaredAction/CScaredAction_Update_l3901c4.cpp,control flow,24.2,201,cloud4,only the shared end differs: the original reloads the state there and tests (state == 5 | no animation) once i

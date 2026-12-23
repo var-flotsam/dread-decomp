@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009817c4,744,drafts/game/UnkTU1452/UnkTU1452_PlayByTarget_l9817c4.cpp,calls,3.7,179,anyu1222g,calls 19 vs 18; frame 0xa0 vs 0xd0: the two inlined request blocks do not share stack slots; send kind constan
+0x71009817c4,744,drafts/game/UnkTU1452/UnkTU1452_PlayByTarget_l9817c4.cpp,registers or order,98.4,3,cloud4,x22/x23 swapped for the two words of the blend time in the first branch (3 insns); all else equal; the draft s

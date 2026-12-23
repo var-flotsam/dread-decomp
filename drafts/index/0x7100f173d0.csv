@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100f173d0,836,drafts/game/UnkTU2596/UnkTU2596_RewardsSprites_lf173d0.cpp,calls,11.0,183,anyu1222d,one extra call (30 vs 29); 948 vs 836 bytes; sprite slot pointer not strength-reduced as in the original; self

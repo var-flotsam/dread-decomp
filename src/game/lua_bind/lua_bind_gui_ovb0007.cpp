@@ -182,7 +182,7 @@ int SetLabelText(lua_State* L) {
         if (fn_71010c0270(L, "_s", &str)) {
             UnkGuiText text;
             fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(&text), str);
-            fn_71011ec468(object, text, false);
+            fn_71011ec468(static_cast<UnkGuiLabel*>(object), text, false);
             fn_7100066e44(&text);
         }
     }

@@ -43,7 +43,6 @@ struct UnkObject_l969ff4;
 void fn_7100969ff4(UnkObject_l969ff4* self, u32 arg);
 void fn_710096939c(UnkUnit1441* self, u32 arg);
 void fn_710097061c(UnkUnit1443* self, u32 arg);
-void fn_71009714bc(void* self, u32 kind);
 void fn_71009550dc(void* self, u32 kind);
 void fn_71009558bc(void* self, u32 kind);
 void fn_710095495c(void* self, u32 kind);
@@ -157,7 +156,7 @@ void fn_71010c7920(UnkEnemyMovement_t* self) {
     fn_7100969ff4(reinterpret_cast<UnkObject_l969ff4*>(self->field_0x8e8), 1);
     fn_710096939c(reinterpret_cast<UnkUnit1441*>(self->field_0x15b0), 2);
     fn_710097061c(reinterpret_cast<UnkUnit1443*>(self->field_0x16d0), 3);
-    fn_71009714bc(self->field_0x17a0, 4);
+    fn_71009714bc(reinterpret_cast<UnkCtorObject_l9714bc*>(self->field_0x17a0), 4);
     self->field_0x19d0 = nullptr;
     self->field_0x19d8 = nullptr;
     self->field_0x19e0 = nullptr;

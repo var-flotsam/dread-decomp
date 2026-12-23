@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010da220,584,drafts/game/UnkTU2689/UnkTU2689_Hold_l0da220.cpp,operations,27.4,105,anyu1222g,one instruction short (146 vs 145); self+0x29c address hoisted into x20 before the timeline test; 0x18d0/0x18b
+0x71010da220,584,drafts/game/UnkTU2689/UnkTU2689_Hold_l0da220.cpp,operations,44.5,80,cloud4,one instruction short: in the visible part of the last diff (cut after +0x2c0) ours merges the copies of +0x2b

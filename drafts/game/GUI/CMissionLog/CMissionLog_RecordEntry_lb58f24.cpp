@@ -106,7 +106,7 @@ void fn_7100b58f24(UnkObject_lb30fa0* log, UnkMsg_lb30fa0 msg) {
                     text.Append(UnkLogText_lb58f24("\n\n"));
                     text.Append(UnkLogText_lb58f24(self->label->shown_text));
                 }
-                fn_71011ec468(reinterpret_cast<UnkGuiDisplayObject*>(self->label), text, false);
+                fn_71011ec468(reinterpret_cast<UnkGuiLabel*>(self->label), text, false);
                 fn_7100b593d0(reinterpret_cast<UnkElem38Array*>(&goals), reinterpret_cast<const UnkElem38*>(&msg));
             }
             break;
