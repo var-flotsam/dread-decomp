@@ -71,20 +71,23 @@ void refl_UnkStaticsUse_710050f04c(void** out) {
     out[24] = &unk_statics_anchor;
 }
 
-struct UnkGrabFx4_b61 {
+struct UnkGrabFx4_b61;
+// The same attack, as this function reads it.
+struct UnkGrabSoundAttack_l50f04c {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
 };
 
 // CLEANUP(steering): padding: the unit's statics between the grab sound's path and its description
 void fn_710050f04c(UnkGrabFx4_b61* self) {
+    auto* attack = reinterpret_cast<UnkGrabSoundAttack_l50f04c*>(self);
     static UnkSoundDesc s_desc;
     s_desc.kind.field_0x0 = 0;
     s_desc.path = s_grab_sound;
     s_desc.field_0x6d = true;
-    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(attack->owner->field_0x240);
     s_desc.field_0x38 = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004fa488()) ? 2.5f : 3.5f;
     s_desc.field_0x4c = 0.0f;
-    fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->owner), &s_desc, &base::global::CStrId::Empty(), false,
+    fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(attack->owner), &s_desc, &base::global::CStrId::Empty(), false,
                   true, true);
 }
