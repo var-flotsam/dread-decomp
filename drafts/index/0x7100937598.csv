@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100937598,264,drafts/game/CModelInstanceComponent/fn_7100937598.cpp,operations,60.6,26,match-fd-pilot1,first draft: Same binding; but the component pointer is read first; the near test uses explicit lower and upper bound locals; and the

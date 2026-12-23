@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710104bad0,880,drafts/game/CBlackboard/CBlackboard_ReadEntries_l04bad0.cpp,calls,23.5,167,lean-x,loop layout: original duplicates the key destroy (cset fail flag; two fn_71000a1c60 calls) and does not rotate

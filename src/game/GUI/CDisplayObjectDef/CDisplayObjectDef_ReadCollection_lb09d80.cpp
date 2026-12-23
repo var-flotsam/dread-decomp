@@ -5,6 +5,7 @@
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkReadFrame.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/serialization/CTypedRefWriter/SBaseContext.h"
@@ -34,14 +35,6 @@ struct UnkStream_lb09d80 {
 
 struct UnkCollectionReader_lb09d80 : UnkDisplayReader_ovb0108 {
     UnkReadTarget* target;  // 0x38
-};
-
-// The collection being read.
-struct UnkReadFrame_0108f0 {
-    u8 pad_0x0[0xe0];
-    u32 kind;                                         // 0xe0: 2 for a map
-    const CType* key_type;                            // 0xe8
-    base::reflection::ReflectedObject* element_type;  // 0xf0
 };
 
 struct UnkTypedRefWriter_l0f21bc;

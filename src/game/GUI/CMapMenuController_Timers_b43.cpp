@@ -53,10 +53,12 @@ struct UnkMapTimersController_b43a3 {
 };
 static_assert(__builtin_offsetof(UnkMapTimersController_b43a3, delay) == 0x8b0, "UnkMapTimersController_b43a3 layout");
 
+// CLEANUP(steering): offset-form: the map view read at a fixed offset of the game manager, a member not named there yet
 static inline UnkMapTimersView_b43a3* MapView_b43a3() {
     return *reinterpret_cast<UnkMapTimersView_b43a3**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2228);
 }
 
+// CLEANUP(steering): offset-form: the map view read at a fixed offset of the game manager, a member not named there yet
 void fn_7100b3e45c(UnkMapTimersController_b43a3* self, f32 dt) {
     if (self->delay > 0.0f) {
         self->delay -= dt;
@@ -79,7 +81,7 @@ void fn_7100b3e45c(UnkMapTimersController_b43a3* self, f32 dt) {
     bool a = fn_7100eb7470(self->transition_0x7d0, dt);
     bool b = fn_7100eb7470(self->transition_0x6f8, dt);
     if (a && b) {
-        fn_7100b3feb8(self, self->mode, 0);
+        fn_7100b3feb8(self, self->mode, false);
         return;
     }
     fn_7100e94054(MapView_b43a3(), self->zoom);
