@@ -37,7 +37,7 @@ public:
     CAnimationComponent* animation;  // 0x240: the owner's animation component (the name is inferred)
     game::logic::collision::CCollider* collision_collider;  // 0x248: the owner's collider "collision" (the name is inferred, after the collider's)
     game::logic::collision::CCollider* emmy_sensor;  // 0x250: the owner's collider "emmysensor" (the name is inferred, after the collider's)
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x258: the qualified blackboard ids of the unit's properties (the name is inferred)
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x258: the qualified blackboard ids of the valve's properties (the name is inferred)
     bool state_forced;  // 0x290: whether the valve stays in the state it was set to (the name is inferred, after CleanForceStateFlag)
 };
 static_assert(sizeof(CEmmyValveComponent) == 0x298, "CEmmyValveComponent size");

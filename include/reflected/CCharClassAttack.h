@@ -40,11 +40,9 @@ public:
     u32 clear_path_steps = 3;  // 0x5c: the number of segments clear_path_test's mode 3 casts (the name is inferred)
     base::math::CVector2D clear_path_owner_offset = {};  // 0x60: where on the owner the clear-path test starts, in the owner's facing (the name is inferred)
     base::math::CVector2D clear_path_target_offset = {};  // 0x68: where on the target the clear-path test ends, for clear_path_test's modes 1 and 3; mode 2 ends at the target's position (the name is inferred)
-    // Documented unknown: a time the AI component's timer at +0x1110 must reach, gated by its list at +0x1168; neither has a name (data/documented_unknowns.csv)
-    f32 field_0x70 = -1.0f;  // 0x70
+    f32 min_time_before_first_attack = -1.0f;  // 0x70: when the AI has not attacked since its reset, how long after the reset the attack may start; not above 0, at once (the name is inferred)
     u32 refusing_target_states = 0;  // 0x74: the states of the target in which the attack does not start, a bit each: on the ground, in the air, crouching, as a morph ball, hanging; nothing was found that sets it (the name is inferred)
-    // Documented unknown: requires the AI component's unnamed slot 0x230 (data/documented_unknowns.csv)
-    bool field_0x78 = true;  // 0x78
+    bool waits_for_cooldown = true;  // 0x78: whether the attack waits for the AI's attack cooldown to end (the name is inferred)
     bool bCheckTargetReachable;  // 0x79
     bool bCheckTargetOnFloor;  // 0x7a
     bool bCheckTargetDetected;  // 0x7b
@@ -54,20 +52,16 @@ public:
     bool bFreezeEndsAttack;  // 0x7f
     base::global::CStrId sCancelAttackAnim;  // 0x80
     base::global::CStrId sAttackOnEndTimeline;  // 0x88
-    // Documented unknown: a time after the AI event that fn_7101107e94 handles; the event has no name (data/documented_unknowns.csv)
-    f32 field_0x90 = -1.0f;  // 0x90
-    // Documented unknown: a reach used only inside the unnamed windows of field_0x90 and field_0x98 (data/documented_unknowns.csv)
-    f32 field_0x94 = -1.0f;  // 0x94
-    // Documented unknown: a time after the AI event that fn_7101108124 handles; the event has no name (data/documented_unknowns.csv)
-    f32 field_0x98 = -1.0f;  // 0x98
-    // Documented unknown: a time after the AI events that fn_71011088e4, fn_71011088ec and fn_710110825c handle; they have no name (data/documented_unknowns.csv)
-    f32 field_0x9c = -1.0f;  // 0x9c
+    f32 min_time_since_melee_crazy = -1.0f;  // 0x90: how long after a melee attack drove the owner crazy the attack may start again, unless max_distance_after_melee allows it; not above 0, at once (the name is inferred)
+    f32 max_distance_after_melee = -1.0f;  // 0x94: how near the target must be for the attack to start before min_time_since_melee_crazy or min_time_since_melee_hit is over; not above 0, it does not (the name is inferred)
+    f32 min_time_since_melee_hit = -1.0f;  // 0x98: how long after a melee attack that hit the owner without driving it crazy the attack may start again, unless max_distance_after_melee allows it; not above 0, at once (the name is inferred)
+    f32 min_time_since_failed_melee = -1.0f;  // 0x9c: how long after a melee attack on the owner that failed, was blocked or only did damage the attack may start again; not above 0, at once (the name is inferred)
     f32 fMinTimeBossInCombatToAttack;  // 0xa0
     s32 iMaxToRepeat;  // 0xa4
     s32 iMaxWithoutLaunch;  // 0xa8
     bool bCheckViewDirection;  // 0xac
     bool bCheckNotViewDirection;  // 0xad
-    u32 required_player_states = 0;  // 0xb0: what the player's movement has to be for the attack to start, a bit each: on a level floor, in the air; nothing was found that sets it (the name is inferred)
+    u32 required_player_states = 0;  // 0xb0: what the player's movement has to be for the attack to start, a bit each: on a floor that faces up, in the air; nothing was found that sets it (the name is inferred)
     bool check_straight_line_distance = false;  // 0xb4: fMinDistance and fMaxDistance are also checked against the straight-line distance to the target (the name is inferred)
     f32 min_time_near_arena_limit = -1.0f;  // 0xb8: how long the boss must have been near the arena limit on its target's side (negative: no minimum; the name is inferred)
     f32 max_time_near_arena_limit = -1.0f;  // 0xbc: how long the boss may have been near the arena limit on its target's side (negative: no maximum; the name is inferred)
@@ -75,8 +69,7 @@ public:
     base::global::CStrId repeat_group;  // 0xc8: attacks sharing this id count as repeats of each other (the name is inferred)
     f32 fMinTimeToReachDesiredAttackPos;  // 0xd0
     f32 fChaseCenterDistance;  // 0xd4
-    // Documented unknown: gates a call to the movement's unnamed fn_7100974798 in mode 4 (data/documented_unknowns.csv)
-    bool field_0xd8 = true;  // 0xd8
+    bool ends_smart_link = true;  // 0xd8: whether the start of the attack ends the smart link the owner is in (the name is inferred)
     f32 fTimeSinceLastFrozen;  // 0xdc
     bool bCheckInSubarea;  // 0xe0
     f32 max_target_height = -1.0f;  // 0xe4: how far above the owner the target may be (negative: no limit; the name is inferred)
@@ -98,7 +91,9 @@ static_assert(offsetof(CCharClassAttack, clear_path_test) == 0x58, "CCharClassAt
 static_assert(offsetof(CCharClassAttack, clear_path_steps) == 0x5c, "CCharClassAttack::clear_path_steps");
 static_assert(offsetof(CCharClassAttack, clear_path_owner_offset) == 0x60, "CCharClassAttack::clear_path_owner_offset");
 static_assert(offsetof(CCharClassAttack, clear_path_target_offset) == 0x68, "CCharClassAttack::clear_path_target_offset");
+static_assert(offsetof(CCharClassAttack, min_time_before_first_attack) == 0x70, "CCharClassAttack::min_time_before_first_attack");
 static_assert(offsetof(CCharClassAttack, refusing_target_states) == 0x74, "CCharClassAttack::refusing_target_states");
+static_assert(offsetof(CCharClassAttack, waits_for_cooldown) == 0x78, "CCharClassAttack::waits_for_cooldown");
 static_assert(offsetof(CCharClassAttack, bCheckTargetReachable) == 0x79, "CCharClassAttack::bCheckTargetReachable");
 static_assert(offsetof(CCharClassAttack, bCheckTargetOnFloor) == 0x7a, "CCharClassAttack::bCheckTargetOnFloor");
 static_assert(offsetof(CCharClassAttack, bCheckTargetDetected) == 0x7b, "CCharClassAttack::bCheckTargetDetected");
@@ -108,6 +103,10 @@ static_assert(offsetof(CCharClassAttack, bUpdateAttackWhileFrozen) == 0x7e, "CCh
 static_assert(offsetof(CCharClassAttack, bFreezeEndsAttack) == 0x7f, "CCharClassAttack::bFreezeEndsAttack");
 static_assert(offsetof(CCharClassAttack, sCancelAttackAnim) == 0x80, "CCharClassAttack::sCancelAttackAnim");
 static_assert(offsetof(CCharClassAttack, sAttackOnEndTimeline) == 0x88, "CCharClassAttack::sAttackOnEndTimeline");
+static_assert(offsetof(CCharClassAttack, min_time_since_melee_crazy) == 0x90, "CCharClassAttack::min_time_since_melee_crazy");
+static_assert(offsetof(CCharClassAttack, max_distance_after_melee) == 0x94, "CCharClassAttack::max_distance_after_melee");
+static_assert(offsetof(CCharClassAttack, min_time_since_melee_hit) == 0x98, "CCharClassAttack::min_time_since_melee_hit");
+static_assert(offsetof(CCharClassAttack, min_time_since_failed_melee) == 0x9c, "CCharClassAttack::min_time_since_failed_melee");
 static_assert(offsetof(CCharClassAttack, fMinTimeBossInCombatToAttack) == 0xa0, "CCharClassAttack::fMinTimeBossInCombatToAttack");
 static_assert(offsetof(CCharClassAttack, iMaxToRepeat) == 0xa4, "CCharClassAttack::iMaxToRepeat");
 static_assert(offsetof(CCharClassAttack, iMaxWithoutLaunch) == 0xa8, "CCharClassAttack::iMaxWithoutLaunch");
@@ -121,6 +120,7 @@ static_assert(offsetof(CCharClassAttack, blocked_by_melee_camera) == 0xc0, "CCha
 static_assert(offsetof(CCharClassAttack, repeat_group) == 0xc8, "CCharClassAttack::repeat_group");
 static_assert(offsetof(CCharClassAttack, fMinTimeToReachDesiredAttackPos) == 0xd0, "CCharClassAttack::fMinTimeToReachDesiredAttackPos");
 static_assert(offsetof(CCharClassAttack, fChaseCenterDistance) == 0xd4, "CCharClassAttack::fChaseCenterDistance");
+static_assert(offsetof(CCharClassAttack, ends_smart_link) == 0xd8, "CCharClassAttack::ends_smart_link");
 static_assert(offsetof(CCharClassAttack, fTimeSinceLastFrozen) == 0xdc, "CCharClassAttack::fTimeSinceLastFrozen");
 static_assert(offsetof(CCharClassAttack, bCheckInSubarea) == 0xe0, "CCharClassAttack::bCheckInSubarea");
 static_assert(offsetof(CCharClassAttack, max_target_height) == 0xe4, "CCharClassAttack::max_target_height");

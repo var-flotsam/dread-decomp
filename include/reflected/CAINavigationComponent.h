@@ -41,7 +41,7 @@ public:
     base::math::CVector3D ignore_node_start;  // 0x58: where ignore_node was when the track started (the name is inferred)
     f32 ignore_time;  // 0x64: how long ignore_node has carried the owner (the name is inferred)
     MovementListener movement_listener;  // 0x68: the registration told of the owner's movement (the name is inferred)
-    NavigationListener navigation_listener;  // 0x88: the registration told of that component's events (the name is inferred)
+    NavigationListener navigation_listener;  // 0x88: the registration told of the hits of the owner's attack component (the name is inferred)
     CCharClassAINavigationComponent* ai_navigation_def;  // 0xa8: the component's definition as a CCharClassAINavigationComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     NavigationSlot* navigation_slot = nullptr;  // 0xb0: the component's navigation states, as the manager keeps them (the name is inferred)
 };

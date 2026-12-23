@@ -33,7 +33,7 @@ public:
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x80: what the blackboard keeps of the generator (the name is inferred)
     CGameLink<CEntity> wpPowerGeneratorUsable;  // 0xb8
     CGameLink<CEntity> wpPowerGeneratorUsablePlatform;  // 0xf8
-    bool used;  // 0x138: whether the generator has been used (the name is inferred, after those functions)
+    bool used;  // 0x138: whether the generator has been used (the name is inferred)
     AnimationListener animation_listener;  // 0x140: its registration with an animation component (the name is inferred)
 };
 static_assert(sizeof(CPowerGeneratorComponent) == 0x160, "CPowerGeneratorComponent size");

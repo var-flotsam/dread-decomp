@@ -28,7 +28,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTimerComponent() override;
-    f32 duration = -1.0f;  // 0x40: how long the timer runs, negative for no timer (the name is inferred)
+    f32 duration = -1.0f;  // 0x40: how long the timer runs, not above zero for no timer (the name is inferred)
     f32 elapsed = 0.0f;  // 0x44: how long the timer has run (the name is inferred)
     bool one_shot = false;  // 0x48: whether the timer stops once its time is up, and does not start again (the name is inferred)
     bool running = false;  // 0x49: whether the timer runs (the name is inferred)
