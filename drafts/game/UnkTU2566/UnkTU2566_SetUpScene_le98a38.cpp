@@ -240,5 +240,5 @@ void fn_7100e98a38(UnkMinimapOwner* self) {
 
     fn_7100e90c28(reinterpret_cast<UnkMinimapScene_le90c28*>(self));
     fn_7100e99e18(reinterpret_cast<UnkMinimapOwner_v*>(self), reinterpret_cast<const CFilePathStrId*>(&self->area));
-    fn_7100e8fb5c(reinterpret_cast<UnkMinimapSetter_b0200*>(self), true, true);
+    fn_7100e8fb5c(reinterpret_cast<UnkMinimapSetter_le8fb5c*>(self), true, true);
 }
