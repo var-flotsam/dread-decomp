@@ -9,19 +9,15 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/SetPoint2DFromSourceAndOffsetToOwner.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1118.h"
+#include "game/UnkTU1119.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-template <class T>
-struct UnkOpt_l6ff9c4 {
-    T value;
-    bool has;
-};
 
 // The block sent to the effect sink (vtable g_unk_7101a2e208, kind 3).
 struct UnkSinkParams_l6ff9c4 {
@@ -36,68 +32,12 @@ struct UnkSinkParams_l6ff9c4 {
 };
 static_assert(__builtin_offsetof(UnkSinkParams_l6ff9c4, kind) == 0x38, "layout");
 
-struct UnkFollowed_l6ff9c4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual bool vf_0x20();  // whether it is active
-};
-
-struct UnkPair_l6ff9c4 {
-    u64 field_0x0;
-    u64 field_0x8;
-};
-
-// Values that override the object's own (each with whether it is set).
-struct UnkOverrides_l6ff9c4 {
-    UnkOpt_l6ff9c4<CVector3D> field_0x0;
-    UnkOpt_l6ff9c4<u32> field_0x10;
-    UnkOpt_l6ff9c4<UnkPair_l6ff9c4> field_0x18;
-    UnkOpt_l6ff9c4<UnkFollowed_l6ff9c4*> followed;  // 0x30
-    u8 pad_0x40[0x10f - 0x40];
-    UnkOpt_l6ff9c4<u8> field_0x10f;
-    u8 pad_0x111[0x170 - 0x111];
-    u64 field_0x170;
-};
-static_assert(__builtin_offsetof(UnkOverrides_l6ff9c4, field_0x10f) == 0x10f, "layout");
-static_assert(__builtin_offsetof(UnkOverrides_l6ff9c4, field_0x170) == 0x170, "layout");
-
-struct UnkTU1119_l6ff9c4 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;   // 0x30
-    CVector3D target;  // 0x38
-    CVector3D field_0x44;
-    u32 field_0x50;
-    u8 pad_0x54[4];
-    UnkPair_l6ff9c4 field_0x58;
-    u8 pad_0x68[0xac - 0x68];
-    s32 field_0xac;
-    u8 pad_0xb0[0xc8 - 0xb0];
-    bool field_0xc8;
-    u8 pad_0xc9[0xd4 - 0xc9];
-    CVector2D field_0xd4;
-    u8 pad_0xdc[8];
-    CVector2D field_0xe4;
-    u8 pad_0xec[0xf8 - 0xec];
-    u32 field_0xf8;
-    u8 pad_0xfc[0x210 - 0xfc];
-    bool field_0x210;
-    u8 pad_0x211[0x12cb0 - 0x211];
-    UnkOverrides_l6ff9c4 overrides;  // 0x12cb0
-};
-static_assert(__builtin_offsetof(UnkTU1119_l6ff9c4, field_0x210) == 0x210, "layout");
-static_assert(__builtin_offsetof(UnkTU1119_l6ff9c4, overrides) == 0x12cb0, "layout");
-
 struct UnkAIState_l6fe894;
 struct UnkReadyObject_l6fe894;
 struct UnkTU1118Stepper;
 struct UnkNavPath_b66a4;
 struct UnkNavKind2_b66a4;
-bool fn_71006ff330(UnkTU1118Stepper* self);
-bool fn_71006fda48(UnkTU1119_l6ff9c4* self);
 void fn_71006ffce4(UnkTU1119_l6ff9c4* self, f32 dt, CVector2D* pos);
-void fn_71007003b4(UnkTU1119_l6ff9c4* self, CVector2D* pos);
 
 void fn_71006ff9c4(UnkTU1119_l6ff9c4* self, f32 dt) {
     UnkOverrides_l6ff9c4& overrides = self->overrides;

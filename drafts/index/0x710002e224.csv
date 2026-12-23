@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710002e224,456,drafts/base/file/nx/CDeviceNX/CDeviceNX_DeleteDir_l02e224.cpp,calls,53.9,45,anyu1222j,list teardown emitted twice (22 calls vs 20): use one files.Destroy(first) after `if (listed == 0) {loop}` wit
+0x710002e224,456,drafts/base/file/nx/CDeviceNX/CDeviceNX_DeleteDir_l02e224.cpp,operations,36.0,72,lanec2,matches only with fn_710002e6e0 (same unit; not matched yet) defined in its file: 0 differing beside a stand-in body for it

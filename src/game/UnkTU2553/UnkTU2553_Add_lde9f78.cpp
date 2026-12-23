@@ -8,15 +8,13 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CActorDef.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
 #include "types.h"
 
-// Signature as src/game/CActorDef/CActorDef_ModeFlag.cpp defines it.
-struct UnkActorDefFlags345;
-bool fn_7100255268(const UnkActorDefFlags345* self);
 // Signature as src/lifted/lifted_0d8.cpp defines it.
 void fn_7100d8b984(char* p0, char* p1);
 

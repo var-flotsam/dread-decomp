@@ -52,8 +52,8 @@ static_assert(sizeof(UnkVector4D) == 0x10, "UnkVector4D layout");
 
 // The vector's operations, all out of line in the original (unit 55, 0x710007b518-0x710007b744);
 // base/math/CVectorOps.h gives them operator forms. Those returning a vector return it in memory.
-// The assignment (the reflected assignment of CVector4D calls it).
-void fn_710007b518(base::math::CVector4D* self, const base::math::CVector4D* other);
+// The assignment (the reflected assignment of CVector4D calls it); it returns the vector it writes.
+base::math::CVector4D& fn_710007b518(base::math::CVector4D* self, const base::math::CVector4D* other);
 // Scales in place, and divides in place.
 void fn_710007b53c(base::math::CVector4D* self, f32 s);
 void fn_710007b568(base::math::CVector4D* self, f32 s);

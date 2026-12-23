@@ -2,6 +2,7 @@
 // sub-tree's plain list, keeping those whose layers and bounds overlap it and adding their results.
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
+#include "game/QueryCollisionTreeForTransformedShapeOverlaps.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVisitResult_b0040.h"
@@ -13,9 +14,6 @@ using base::reflection::ReflectedObject;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
-
-UnkColliderResult fn_7100d58ab4(void* a, void* b, ReflectedObject* obj, void* c, void* d, u32 layers, void* e,
-                                bool flag);
 
 static inline void InitSkip() {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4780), __ATOMIC_ACQUIRE) & 1), 0)) {

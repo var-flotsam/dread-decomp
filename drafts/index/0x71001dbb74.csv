@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001dbb74,712,drafts/game/UnkTU260/UnkTU260_Draw_l1dbb74.cpp,operations,1.7,175,lean-i,one fewer callee-saved reg (orig keeps self+0xae51 flag addr in x24 and 3 in x26); 178 vs 179 instrs; prologue

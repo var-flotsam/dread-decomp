@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005596c4,1428,drafts/game/UnkTU811/fn_71005596c4.cpp,operations,18.2,282,lean-r2k,unit-local path globals g_unk_71726e2010/2028/2030 are GlobalMerged with the static sound desc g_unk_71726e239
+0x71005596c4,1428,drafts/game/UnkTU811/UnkTU811_LoopSounds_l5596c4.cpp,match,100.0,0,lanec2,matches; held: 2 unresolved over a ceiling of 0 (own-static: the guard of s_sound); sibling row 0x7100551588

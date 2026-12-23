@@ -36,8 +36,16 @@ __attribute__((visibility("hidden"))) extern const u64 g_unk_7101649e78[3];
 __attribute__((visibility("hidden"))) extern const u64 g_unk_7101649e90[3];
 __attribute__((visibility("hidden"))) extern const u64 g_unk_7101649ea8[3];
 
-struct UnkEmmyComponent_l545c8c;
 struct UnkInlineString_l545c8c;
+struct UnkEmmyOwner_l545c8c;
+
+struct UnkEmmyComponent_l545c8c {
+    u8 pad_0x0[0x30];
+    UnkEmmyOwner_l545c8c* owner;  // 0x30
+    u8 pad_0x38[0x2a60c - 0x38];
+    bool requested;  // 0x2a60c
+    bool ignoring;  // 0x2a60d
+};
 
 struct UnkEmmyDirection_l546074 {
     u8 pad_0x0[0xfc];
@@ -73,6 +81,7 @@ struct UnkEmmyOwner_l546074 {
     void* ai;  // 0x240
 };
 
+// The component's flags from `ignoring` (0x2a60d) on.
 struct UnkSearchFlags_l546074 {
     bool ignoring;  // 0x0
     bool turning;   // 0x1
@@ -84,8 +93,6 @@ struct UnkEmmyComponent_l546074 {
     UnkEmmyOwner_l546074* owner;  // 0x30
     u8 pad_0x38[0x146c8 - 0x38];
     u64 action;  // 0x146c8
-    u8 pad_0x146d0[0x2a60d - 0x146d0];
-    UnkSearchFlags_l546074 search;  // 0x2a60d
 };
 
 bool fn_71005464d0(UnkEmmyComponent_l546074* self);
@@ -109,15 +116,15 @@ inline UnkEmmyAI_l546074* AsEmmyAI_l546074(void* component) {
     return fn_710009d50c(type, &g_unk_71726e2950) ? reinterpret_cast<UnkEmmyAI_l546074*>(object) : nullptr;
 }
 
-// The id's key, counting the read.
-inline s64 CountedKey_l546074(const CStrId& id) {
+// Whether `string` spells `id`, counting the read of the id.
+inline bool Spells_l546074(const CRntString& string, const CStrId& id) {
     ++id.data->reads;
-    return id.data->string.key;
+    return string.key == id.data->string.key;
 }
 
 bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c* name, bool* chase) {
     UnkEmmyComponent_l546074* self = reinterpret_cast<UnkEmmyComponent_l546074*>(component);
-    UnkSearchFlags_l546074& search = self->search;
+    UnkSearchFlags_l546074& search = reinterpret_cast<UnkSearchFlags_l546074&>(component->ignoring);
     u64& action = self->action;
     UnkEmmyMovement_l546074* movement = AsMovement_l546074(self->owner->movement);
     u32 kind = fn_71010cc3a4(movement);
@@ -133,28 +140,14 @@ bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c*
         base::math::CVector2D flat;
         base::math::Vector3 pos = movement->vf_0x280();
         fn_710007b430(&flat, reinterpret_cast<const base::math::CVector3D*>(&pos));
-        s32 index = fn_71005717d4(movement->Movement(), &flat);
+        s32 found = fn_71005717d4(movement->Movement(), &flat);
         if (kind == 1 && !*chase)
-            index = fn_71005717d4(movement->Movement(), direction->field_0xfc);
+            found = fn_71005717d4(movement->Movement(), direction->field_0xfc);
+        s64 index = found;
         bool turned = fn_71005464d0(self);
 
         const CStrId& searching = *reinterpret_cast<const CStrId*>(g_unk_71726df1a0);
-        if (reinterpret_cast<CRntString*>(name)->key != CountedKey_l546074(searching)) {
-            const u64* table;
-            if (search.ignoring) {
-                if (turned)
-                    table = g_unk_7101649e78;
-                else
-                    table = g_unk_7101649e60;
-            } else {
-                if (turned)
-                    table = g_unk_7101649ea8;
-                else
-                    table = g_unk_7101649e90;
-            }
-            action = table[index];
-            ok = true;
-        } else {
+        if (Spells_l546074(*reinterpret_cast<CRntString*>(name), searching)) {
             CStrId current = *fn_7101177ae8(animation, 0xf4061ff25a2163d6);
             u64 current_key = current.data->string.key;
             ok = true;
@@ -166,8 +159,8 @@ bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c*
                     ok = false;
                 }
             }
-            const u64* plain;
             const u64* mirrored;
+            const u64* plain;
             if (search.ignoring || search.turning) {
                 plain = g_unk_7101649e00;
                 mirrored = g_unk_7101649e18;
@@ -176,6 +169,19 @@ bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c*
                 mirrored = g_unk_7101649e48;
             }
             action = (turned ? mirrored : plain)[index];
+        } else {
+            if (search.ignoring) {
+                if (turned)
+                    action = g_unk_7101649e78[index];
+                else
+                    action = g_unk_7101649e60[index];
+            } else {
+                if (turned)
+                    action = g_unk_7101649ea8[index];
+                else
+                    action = g_unk_7101649e90[index];
+            }
+            ok = true;
         }
     }
 

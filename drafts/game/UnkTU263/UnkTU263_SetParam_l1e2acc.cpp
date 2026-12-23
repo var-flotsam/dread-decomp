@@ -43,19 +43,12 @@ struct UnkRect {
     u32 y_end;
 };
 
-inline void Merge(UnkRect& rect, const UnkRegion& r) {
-    rect.x_begin = rect.x_begin < r.x_begin ? rect.x_begin : r.x_begin;
-    rect.x_end = rect.x_end > r.x_end ? rect.x_end : r.x_end;
-    rect.y_begin = rect.y_begin < r.y_begin ? rect.y_begin : r.y_begin;
-    rect.y_end = rect.y_end > r.y_end ? rect.y_end : r.y_end;
-}
-
-inline void Set(UnkRect& rect, const UnkRegion& r) {
-    rect.x_begin = r.x_begin;
-    rect.x_end = r.x_end;
-    rect.y_begin = r.y_begin;
-    rect.y_end = r.y_end;
-}
+// The start of the statics block (UnkMinimapRenderStatics): whether a region waits, and the region.
+struct UnkPendingUpload {
+    bool pending;
+    u32 field_0x4;
+    UnkRect rect;  // 0x8
+};
 
 static inline void SetColor(f32* dst, const void* value) {
     const f32* src = static_cast<const f32*>(value);
@@ -68,27 +61,36 @@ void fn_71001e2acc(void* self, s64 hash, void* value) {
     switch (hash) {
     case 0x7bc15ce967f525d2: {
         const UnkRegion* r = static_cast<const UnkRegion*>(value);
-        if (r->x_begin > r->x_end || r->y_begin > r->y_end)
+        u32 x_begin = r->x_begin;
+        u32 x_end = r->x_end;
+        if (x_begin > x_end)
             break;
-        UnkMinimapRenderStatics& s = g_unk_716e596638;
-        UnkRect& rect = reinterpret_cast<UnkRect&>(s.x_begin);
-        if (s.pending & 1)
-            Merge(rect, *r);
-        else
-            Set(rect, *r);
-        s.pending = true;
+        u32 y_begin = r->y_begin;
+        u32 y_end = r->y_end;
+        if (y_begin > y_end)
+            break;
+        UnkPendingUpload& upload = reinterpret_cast<UnkPendingUpload&>(g_unk_716e596638);
+        UnkRect& rect = upload.rect;
+        if (upload.pending) {
+            rect.x_begin = rect.x_begin < x_begin ? rect.x_begin : x_begin;
+            rect.y_begin = rect.y_begin < y_begin ? rect.y_begin : y_begin;
+            rect.x_end = rect.x_end > x_end ? rect.x_end : x_end;
+            rect.y_end = rect.y_end > y_end ? rect.y_end : y_end;
+        } else {
+            rect.x_begin = x_begin;
+            rect.y_begin = y_begin;
+            rect.x_end = x_end;
+            rect.y_end = y_end;
+        }
+        upload.pending = true;
         break;
     }
     case static_cast<s64>(0xfad8a189175fde2e): {
-        const UnkScreenSetup* setup = static_cast<const UnkScreenSetup*>(value);
-        u32 width = setup->width;
-        u32 height = setup->height;
-        u32 a = setup->field_0x8;
-        u32 b = setup->field_0xc;
-        g_unk_7101a1ea68[0] = a;
-        g_unk_7101a1ea68[1] = b;
-        g_unk_7101a1e9bc = width;
-        g_unk_7101a1e9c0 = height;
+        const UnkScreenSetup setup = *static_cast<const UnkScreenSetup*>(value);
+        g_unk_7101a1ea68[0] = setup.field_0x8;
+        g_unk_7101a1ea68[1] = setup.field_0xc;
+        g_unk_7101a1e9c0 = (u32)setup.height;
+        g_unk_7101a1e9bc = (u32)setup.width;
         break;
     }
     case 0x64a1192276c42eb8:

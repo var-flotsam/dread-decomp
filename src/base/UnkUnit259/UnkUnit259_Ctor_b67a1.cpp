@@ -1,12 +1,12 @@
 // tools/tu_map.py unit 259 (no class hint): a constructor (fn_71001d81f8) that sets the vtable
 // unk_7101a1e7a0, constructs four members and clears the tail. Names and layouts are placeholders.
+#include "game/UnkTU152.h"
+#include "game/UnkTU153.h"
+#include "game/UnkTU158.h"
 #include "types.h"
 
 extern void* g_unk_7101a1e7a0[];
 
-void fn_710014e6cc(void* self);
-void fn_710014dc2c(void* self);
-void fn_710014dd8c(void* self);
 void fn_710014f03c(void* self);
 
 struct UnkUnit259Object_b67a1 {

@@ -8,6 +8,7 @@
 #include "base/tunable/CTunable.h"
 #include "engine/UnkSceneItem.h"
 #include "game/UnkGlobal_710b372a98.h"
+#include "game/UnkTU259.h"
 #include "game/UnkTU280.h"
 #include "types.h"
 
@@ -116,7 +117,6 @@ void fn_71001fcca0(UnkSceneManager* self, f32 dt) {
     }
 }
 
-void fn_71001cb588(UnkGlobal_710b372a98* self);
 bool fn_7100200158(UnkSceneItem* item);  // the flag at +0x141
 void fn_710020017c(UnkSceneItem* item, const UnkSceneEntry* entry);
 

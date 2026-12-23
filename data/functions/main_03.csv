@@ -505,7 +505,7 @@ address,size,name,name_source,subsystem,status
 0x7100328e68,240,CAbilityShinespark_UpdateModelUpdaterPulse,inferred,unknown,O
 0x7100328f58,444,fn_7100328f58,unknown,game/components?,O
 0x7100329114,836,fn_7100329114,unknown,unknown,O
-0x7100329458,832,fn_7100329458,unknown,unknown,U
+0x7100329458,832,fn_7100329458,unknown,unknown,O
 0x7100329798,180,fn_7100329798,unknown,unknown,O
 0x710032984c,268,fn_710032984c,unknown,game?,O
 0x7100329958,4,fn_7100329958,unknown,unknown,O
@@ -535,13 +535,13 @@ address,size,name,name_source,subsystem,status
 0x710032eaa0,484,fn_710032eaa0,unknown,unknown,O
 0x710032ec84,332,fn_710032ec84,unknown,unknown,O
 0x710032edd0,560,fn_710032edd0,unknown,unknown,O
-0x710032f000,860,fn_710032f000,unknown,unknown,U
+0x710032f000,860,fn_710032f000,unknown,unknown,O
 0x710032f35c,368,fn_710032f35c,unknown,unknown,m
 0x710032f4cc,428,CAbilityShinespark_SnapDirectionToTunableAngle,inferred,unknown,O
 0x710032f678,408,fn_710032f678,unknown,game/player?,O
 0x710032f810,416,fn_710032f810,unknown,unknown,O
 0x710032f9b0,424,fn_710032f9b0,unknown,game/components?,O
-0x710032fb58,1252,fn_710032fb58,unknown,unknown,U
+0x710032fb58,1252,fn_710032fb58,unknown,unknown,O
 0x710033003c,1576,fn_710033003c,unknown,unknown,U
 0x7100330664,588,fn_7100330664,unknown,unknown,O
 0x71003308b0,776,fn_71003308b0,unknown,game/components?,U
