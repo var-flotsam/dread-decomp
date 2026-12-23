@@ -32,7 +32,7 @@ public:
     ~CSluggerGoToPlatformEdgeAction() override;
     base::math::CVector3D goal = {};  // 0x2c: the end of the platform the owner is sent to (the name is inferred)
     base::math::CVector3D goal_facing = {};  // 0x38: the direction the owner is to face at goal (the name is inferred)
-    NavigationCallback arrival_callback;  // 0x48: called by the navigation when the owner has got to goal (the name is inferred)
+    NavigationCallback arrival_callback = {};  // 0x48: called by the navigation when the owner has got to goal (the name is inferred)
     base::math::CVector3D lost_target_offset = {};  // 0x58: how far the target had moved from the AI component's own record of its position when it was lost from sight, or zero while it is in sight (the name is inferred)
 };
 }  // namespace behaviortree

@@ -31,7 +31,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInIdleNavigationAction() override;
     CAINavigationComponent* navigation = nullptr;  // 0x30: the owner's navigation component (the name is inferred)
-    bool interrupted = false;  // 0x38: whether something else was moving the owner when the action started (the name is inferred)
+    bool in_smart_link = false;  // 0x38: whether the owner was in a smart link when the action started (the name is inferred)
     bool turning = false;  // 0x39: whether the owner was turning when the action started (the name is inferred)
 };
 }  // namespace behaviortree
@@ -39,6 +39,6 @@ static_assert(sizeof(behaviortree::CInIdleNavigationAction) == 0x40, "behaviortr
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(behaviortree::CInIdleNavigationAction, navigation) == 0x30, "behaviortree::CInIdleNavigationAction::navigation");
-static_assert(offsetof(behaviortree::CInIdleNavigationAction, interrupted) == 0x38, "behaviortree::CInIdleNavigationAction::interrupted");
+static_assert(offsetof(behaviortree::CInIdleNavigationAction, in_smart_link) == 0x38, "behaviortree::CInIdleNavigationAction::in_smart_link");
 static_assert(offsetof(behaviortree::CInIdleNavigationAction, turning) == 0x39, "behaviortree::CInIdleNavigationAction::turning");
 #pragma GCC diagnostic pop
