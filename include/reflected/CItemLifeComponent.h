@@ -31,16 +31,16 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CItemLifeComponent() override;
-    u32 accepted_damage_flags = 0;  // 0x240: the kinds of damage that hurt the block (the name is inferred)
+    u32 accepted_damage_flags = 0;  // 0x240: the kinds of damage that hurt the owner (the name is inferred)
     HitCallback accept_damage = {};  // 0x248: who else judges a hit (the name is inferred)
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x258: what the blackboard keeps of the block (the name is inferred)
-    base::DeferredSet<ActorCallback> on_broken;  // 0x290: who is told when the block is gone (the name is inferred)
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x258: what the blackboard keeps of the owner (the name is inferred)
+    base::DeferredSet<ActorCallback> on_broken;  // 0x290: who is told when the owner has broken and is taken out, which it is not while its debris stays (the name is inferred)
     CCharClassItemLifeComponent* item_life_def;  // 0x310: the component's definition as a CCharClassItemLifeComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     AnimationListener animation_listener;  // 0x318: its registration with the owner's animation component (the name is inferred)
-    const DamageRequest* death_request = nullptr;  // 0x338: the hit that broke the block (the name is inferred)
-    s32 hits_left = 1;  // 0x340: how many more hits the block takes (the name is inferred, after iHitCount)
+    const DamageRequest* death_request = nullptr;  // 0x338: the hit that broke the owner (the name is inferred)
+    s32 hits_left = 1;  // 0x340: how many more hits the owner takes (the name is inferred, after iHitCount)
     ModelColorNode* color_node = nullptr;  // 0x348: the node of the model that takes the colour (the name is inferred)
-    ColorLerp hit_color = {};  // 0x350: the colour that shows how damaged the block is (the name is inferred)
+    ColorLerp hit_color = {};  // 0x350: the colour that shows how damaged the owner is (the name is inferred)
 };
 static_assert(sizeof(CItemLifeComponent) == 0x388, "CItemLifeComponent size");
 #pragma GCC diagnostic push
