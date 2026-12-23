@@ -2,7 +2,7 @@
 
 // The NFP worker's retrying calls (unit 36 of tools/tu_map.py): a call to the NFP library is tried again while the
 // library answers that it is busy, 200 ms after each such answer. Names are placeholders.
-#include <nn/nn_Result.h>
+#include <nn/nfp.h>
 #include <nn/os.h>
 
 #include "types.h"

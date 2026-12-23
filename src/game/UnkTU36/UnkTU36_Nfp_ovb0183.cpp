@@ -3,7 +3,6 @@
 // answer event without blocking, reads the answer and either moves the machine on or clears the
 // request (its two slot-event arrays at +0xb8/+0xc0, the slot index at +0xb4 and the words at +0x44)
 // and goes back. Names and layouts are placeholders.
-#include <nn/nn_Result.h>
 #include <nn/os.h>
 
 #include "../../base/UnkUnit36/UnkUnit36_Nfp.h"

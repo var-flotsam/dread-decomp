@@ -4,7 +4,6 @@
 // current slot (+0xb4: arrays of 0x30-byte events at +0xb8 and +0xc0) and the one at +0xc8, hands
 // the slot's word (+0x44) to the worker (fn_710002ccfc), posts the next request (fn_710002d3e0)
 // and moves to state 6. Names and layouts are placeholders.
-#include <nn/nn_Result.h>
 #include <nn/os.h>
 
 #include "UnkUnit36_Nfp.h"
