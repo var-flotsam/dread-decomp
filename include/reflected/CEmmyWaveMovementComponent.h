@@ -28,7 +28,7 @@ public:
     ~CEmmyWaveMovementComponent() override;
     CCharClassEmmyWaveMovementComponent* emmy_wave_movement_def;  // 0x5d0: the component's definition as a CCharClassEmmyWaveMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     u32 impact_kind = 0;  // 0x5d8: why the wave ends, 0 while it goes on (the name is inferred)
-    f32 size = -1.0f;  // 0x5dc: the wave's size now (the name is inferred, after that function)
+    f32 size = -1.0f;  // 0x5dc: the wave's size now (the name is inferred)
     f32 collider_radius = 0.0f;  // 0x5e0: the radius the collider was made with (the name is inferred)
     bool impact_done = false;  // 0x5e4: whether the end of the wave has been started (the name is inferred)
     base::math::CVector2D start_pos = {};  // 0x5e8: where the wave starts (the name is inferred)

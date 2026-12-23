@@ -34,7 +34,7 @@ public:
     ~CDropComponent() override;
     DropProbabilities oDropProbabilities;  // 0x40: what the owner drops now (the name is the definition's member's)
     DropProbabilities oMeleeChargeShotDropProbabilities;  // 0xd0: what the owner drops now to a melee or charged shot (the name is the definition's member's)
-    f32 radius = 0.0f;  // 0x160: the radius of the owner, which its drops start from (the name is inferred, after that function)
+    f32 radius = 0.0f;  // 0x160: the radius of the owner, which its drops start from (the name is inferred)
     u32 crazy_drop_count = 0;  // 0x164: how often the owner has dropped for its crazy event (the name is inferred)
     bool force_x_parasite_drop;  // 0x168: whether the owner drops an X parasite in any case (the name is inferred, after the tunable bForceXParasiteDrop)
     CCharClassDropComponent* drop_def;  // 0x170: the component's definition as a CCharClassDropComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)

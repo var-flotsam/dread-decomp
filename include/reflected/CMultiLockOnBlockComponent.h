@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMultiLockOnBlockComponent() override;
-    bool activated = false;  // 0x3d: whether the block is open (the name is inferred, after that function)
+    bool activated = false;  // 0x3d: whether the block is open (the name is inferred)
     // Documented unknown: a flag only the constructor clears (data/documented_unknowns.csv)
     bool field_0x3e = false;  // 0x3e
     s32 point_count = 0;  // 0x40: how many points the block has (the name is inferred)
