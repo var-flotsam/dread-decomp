@@ -11,6 +11,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassPlayerLifeComponent;
+
 class CPlayerLifeComponent : public CCharacterLifeComponent {
 public:
     // The reflected classes nested in it, each defined in a header of its own.
@@ -29,13 +31,19 @@ public:
     ~CPlayerLifeComponent() override;
     u8 pad_0x248[0xb8];
     base::global::CStrId sImpactHardAnim;  // 0x300
-    u8 pad_0x308[0x20];
+    u8 pad_0x308[0x10];
+    f32 fLifeShards;  // 0x318: the property fLifeShards of its reflection, which the getter reads here (the name is the property's)
+    u8 pad_0x31c[0xc];
     base::global::CFilePathStrId sHardImpactFX;  // 0x328
-    u8 pad_0x330[0x1f0];
+    u8 pad_0x330[0x128];
+    CCharClassPlayerLifeComponent* player_life_def;  // 0x458: the component's definition as a CCharClassPlayerLifeComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x460[0xc0];
 };
 static_assert(sizeof(CPlayerLifeComponent) == 0x520, "CPlayerLifeComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CPlayerLifeComponent, sImpactHardAnim) == 0x300, "CPlayerLifeComponent::sImpactHardAnim");
+static_assert(offsetof(CPlayerLifeComponent, fLifeShards) == 0x318, "CPlayerLifeComponent::fLifeShards");
 static_assert(offsetof(CPlayerLifeComponent, sHardImpactFX) == 0x328, "CPlayerLifeComponent::sHardImpactFX");
+static_assert(offsetof(CPlayerLifeComponent, player_life_def) == 0x458, "CPlayerLifeComponent::player_life_def");
 #pragma GCC diagnostic pop

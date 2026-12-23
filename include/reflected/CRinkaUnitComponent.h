@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassRinkaUnitComponent;
+
 class CRinkaUnitComponent : public CComponent {
 public:
     // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
@@ -45,12 +47,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRinkaUnitComponent() override;
-    u8 pad_0x3d[0xf];
+    CCharClassRinkaUnitComponent* rinka_unit_def;  // 0x40: the component's definition as a CCharClassRinkaUnitComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x48[0x4];
     ERinkaType eRinkaType;  // 0x4c
     u8 pad_0x50[0x228];
 };
 static_assert(sizeof(CRinkaUnitComponent) == 0x278, "CRinkaUnitComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CRinkaUnitComponent, rinka_unit_def) == 0x40, "CRinkaUnitComponent::rinka_unit_def");
 static_assert(offsetof(CRinkaUnitComponent, eRinkaType) == 0x4c, "CRinkaUnitComponent::eRinkaType");
 #pragma GCC diagnostic pop

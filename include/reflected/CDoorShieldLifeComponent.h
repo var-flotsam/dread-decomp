@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassDoorShieldLifeComponent;
+
 class CDoorShieldLifeComponent : public CItemLifeComponent {
 public:
     // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
@@ -47,7 +49,9 @@ public:
     base::global::CRntString sDamageSound;  // 0x388
     base::global::CRntString sKillSound;  // 0x3b8
     f32 fDamageFXTime;  // 0x3e8
-    u8 pad_0x3ec[0xac];
+    u8 pad_0x3ec[0x9c];
+    CCharClassDoorShieldLifeComponent* door_shield_life_def;  // 0x488: the component's definition as a CCharClassDoorShieldLifeComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x490[0x8];
 };
 static_assert(sizeof(CDoorShieldLifeComponent) == 0x498, "CDoorShieldLifeComponent size");
 #pragma GCC diagnostic push
@@ -55,4 +59,5 @@ static_assert(sizeof(CDoorShieldLifeComponent) == 0x498, "CDoorShieldLifeCompone
 static_assert(offsetof(CDoorShieldLifeComponent, sDamageSound) == 0x388, "CDoorShieldLifeComponent::sDamageSound");
 static_assert(offsetof(CDoorShieldLifeComponent, sKillSound) == 0x3b8, "CDoorShieldLifeComponent::sKillSound");
 static_assert(offsetof(CDoorShieldLifeComponent, fDamageFXTime) == 0x3e8, "CDoorShieldLifeComponent::fDamageFXTime");
+static_assert(offsetof(CDoorShieldLifeComponent, door_shield_life_def) == 0x488, "CDoorShieldLifeComponent::door_shield_life_def");
 #pragma GCC diagnostic pop

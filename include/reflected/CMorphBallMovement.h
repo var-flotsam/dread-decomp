@@ -11,6 +11,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassMorphBallMovement;
+
 class CMorphBallMovement : public CPlayerMovement {
 public:
     // The reflected classes nested in it, each defined in a header of its own.
@@ -27,7 +29,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMorphBallMovement() override;
-    u8 pad_0x2278[0x14];
+    u8 pad_0x2278[0x8];
+    CCharClassMorphBallMovement* morph_ball_movement_def;  // 0x2280: the component's definition as a CCharClassMorphBallMovement, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x2288[0x4];
     f32 fRunningSpeedX;  // 0x228c
     f32 fSpiderRunningSpeedX;  // 0x2290
     f32 fSpiderImpulseSpeedX;  // 0x2294
@@ -60,6 +64,7 @@ public:
 static_assert(sizeof(CMorphBallMovement) == 0x2660, "CMorphBallMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CMorphBallMovement, morph_ball_movement_def) == 0x2280, "CMorphBallMovement::morph_ball_movement_def");
 static_assert(offsetof(CMorphBallMovement, fRunningSpeedX) == 0x228c, "CMorphBallMovement::fRunningSpeedX");
 static_assert(offsetof(CMorphBallMovement, fSpiderRunningSpeedX) == 0x2290, "CMorphBallMovement::fSpiderRunningSpeedX");
 static_assert(offsetof(CMorphBallMovement, fSpiderImpulseSpeedX) == 0x2294, "CMorphBallMovement::fSpiderImpulseSpeedX");

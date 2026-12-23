@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassNailuggerAcidBallMovementComponent;
+
 class CNailuggerAcidBallMovementComponent : public CProjectileMovement {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -23,6 +25,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CNailuggerAcidBallMovementComponent() override;
-    u8 pad_0x5d0[0x30];
+    CCharClassNailuggerAcidBallMovementComponent* nailugger_acid_ball_movement_def;  // 0x5d0: the component's definition as a CCharClassNailuggerAcidBallMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    bool collided = false;  // 0x5d8: whether the ball has struck something (the name is inferred)
+    u8 pad_0x5d9[0x27];
 };
 static_assert(sizeof(CNailuggerAcidBallMovementComponent) == 0x600, "CNailuggerAcidBallMovementComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CNailuggerAcidBallMovementComponent, nailugger_acid_ball_movement_def) == 0x5d0, "CNailuggerAcidBallMovementComponent::nailugger_acid_ball_movement_def");
+static_assert(offsetof(CNailuggerAcidBallMovementComponent, collided) == 0x5d8, "CNailuggerAcidBallMovementComponent::collided");
+#pragma GCC diagnostic pop

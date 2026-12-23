@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassLockOnMissileMovement;
+
 class CLockOnMissileMovement : public CMissileMovement {
 public:
     // The reflected classes nested in it, each defined in a header of its own.
@@ -35,6 +37,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLockOnMissileMovement() override;
-    u8 pad_0x620[0x12ce0];
+    CCharClassLockOnMissileMovement* lock_on_missile_movement_def;  // 0x620: the component's definition as a CCharClassLockOnMissileMovement, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x628[0x12cd8];
 };
 static_assert(sizeof(CLockOnMissileMovement) == 0x13300, "CLockOnMissileMovement size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CLockOnMissileMovement, lock_on_missile_movement_def) == 0x620, "CLockOnMissileMovement::lock_on_missile_movement_def");
+#pragma GCC diagnostic pop

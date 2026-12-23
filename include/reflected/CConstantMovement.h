@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassCharacterMovement;
+
 class CConstantMovement : public CCharacterMovement {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -23,6 +25,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CConstantMovement() override;
-    u8 pad_0x6e8[0x18];
+    CCharClassCharacterMovement* constant_movement_def;  // 0x6e8: the component's definition as a CCharClassCharacterMovement, which the base class keeps too, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x6f0[0x10];
 };
 static_assert(sizeof(CConstantMovement) == 0x700, "CConstantMovement size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CConstantMovement, constant_movement_def) == 0x6e8, "CConstantMovement::constant_movement_def");
+#pragma GCC diagnostic pop
