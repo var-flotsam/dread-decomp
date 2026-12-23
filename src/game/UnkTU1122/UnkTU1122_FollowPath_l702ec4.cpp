@@ -3,6 +3,7 @@
 // follows, the handler's callback is called. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEnemyMovement.h"
+#include "game/GetPathSegmentEntryOrFallback.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1122.h"
 #include "game/UnkTU1124.h"
@@ -11,7 +12,6 @@
 
 using base::math::Vector3;
 
-u8 fn_710035e53c(char* p0);
 
 // The block sent to the movement (vtable g_unk_7101a24db8, kind 1).
 struct UnkMoveParams_l702ec4 {
@@ -76,7 +76,7 @@ void fn_7100702ec4(UnkHandler_l702ec4* self, f32 dt) {
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->owner->movement), &params, 1);
 
     UnkPathFollower_l702ec4* follower = self->owner->follower;
-    if (follower && !(fn_710035e53c(reinterpret_cast<char*>(&follower->path)) & 1) && fn_7100703058(self))
+    if (follower && !fn_710035e53c(reinterpret_cast<char*>(&follower->path)) && fn_7100703058(self))
         self->callback.Call(self->owner);
     reinterpret_cast<UnkBaseStepFn>(fn_71007038c0)(reinterpret_cast<UnkTU1123_b257c*>(self), dt);
 }

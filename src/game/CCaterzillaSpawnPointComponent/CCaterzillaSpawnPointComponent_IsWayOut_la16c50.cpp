@@ -9,6 +9,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "game/CCaterzillaSpawnPointComponent.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU55.h"
 #include "game_s2/WeakHandle.h"
@@ -167,14 +168,15 @@ static inline void ProjectWayOut(UnkCaterzillaSegment_la16c50* self, const CVect
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-bool fn_7100a16c50(UnkCaterzillaSegment_la16c50* self, const CVector2D* pos, const CVector2D* forward,
-                   const CVector2D* side, f32* out_distance) {
-    f32 distance = Distance(*pos, self->next ? PositionOf(self->LinkedActor()) : PositionOf(self->owner));
+bool fn_7100a16c50(UnkCaterzillaSpawn_l3f78cc* spawn, UnkPlanar_l3f78cc pos, UnkPlanar_l3f78cc forward,
+                   UnkPlanar_l3f78cc side, f32* out_distance) {
+    auto* self = reinterpret_cast<UnkCaterzillaSegment_la16c50*>(spawn);
+    f32 distance = Distance(pos, self->next ? PositionOf(self->LinkedActor()) : PositionOf(self->owner));
     if (!(distance < 70.0f))
         return false;
 
     f32 along_forward, along_side;
-    ProjectWayOut(self, *forward, *side, along_forward, along_side);
+    ProjectWayOut(self, forward, side, along_forward, along_side);
     if (Near(along_side, -1.0f))
         return false;
     if (along_forward < 0.0f || Near(along_forward, 0.0f)) {

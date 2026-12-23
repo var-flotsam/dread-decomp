@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
+#include "game/CCaterzillaSpawnPointComponent.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -108,13 +109,14 @@ static inline bool IsNamed(const CStrId& id, const CRntString& name) {
     return id.data->Key() == name.key;
 }
 
-s32 fn_7100a17190(UnkCaterzillaSpawnPoint_la17190* self, const CVector2D* pos, const CVector2D* forward,
-                  const CVector2D* side, f32* out_distance) {
+s32 fn_7100a17190(UnkCaterzillaSpawn_l3f78cc* spawn, UnkPlanar_l3f78cc pos, UnkPlanar_l3f78cc forward,
+                  UnkPlanar_l3f78cc side, f32* out_distance) {
+    auto* self = reinterpret_cast<UnkCaterzillaSpawnPoint_la17190*>(spawn);
     auto* links = reinterpret_cast<UnkCaterzillaLinks_ovb0054*>(self->links);
     u32 count = self->link_count;
     for (u32 i = 0; i != count; ++i) {
         UnkCaterzillaActor_ovb0054* actor = fn_7100247340(links, i)->Target()->actor;
-        f32 distance = Distance(*pos, Flatten(actor->x, actor->y, actor->z));
+        f32 distance = Distance(pos, Flatten(actor->x, actor->y, actor->z));
         if (distance < 70.0f) {
             const base::math::Matrix44& m = TransformOf(ActorOf(fn_7100247340(links, i)->Target()));
             CVector2D dir;
@@ -125,8 +127,8 @@ s32 fn_7100a17190(UnkCaterzillaSpawnPoint_la17190* self, const CVector2D* pos, c
                 const base::math::Matrix44& n = TransformOf(ActorOf(fn_7100247340(links, i)->Target()));
                 dir = Flatten(n.m[1], n.m[5], n.m[9]);
             }
-            f32 along_forward = Dot(dir, *forward);
-            f32 along_side = Dot(dir, *side);
+            f32 along_forward = Dot(dir, forward);
+            f32 along_side = Dot(dir, side);
             if (!IsNear(along_side, -1.0f) && (along_forward < 0.0f || IsNear(along_forward, 0.0f))) {
                 *out_distance = distance;
                 return i;
