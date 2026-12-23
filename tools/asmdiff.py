@@ -45,7 +45,9 @@ strings, local data) and symbols that do not resolve are counted as unchecked by
 mismatch; the references to guard variables and inline functions' statics among the unresolved ones
 are listed in RelocReport.statics, for check.py to verify across functions (tools/dread/inline_statics.py), and
 the references to a static or guard of a function of the object itself (one that is not inline) in
-RelocReport.owned, for check.py to compare with what that function encodes (inline_statics.owned).
+RelocReport.owned, for check.py to compare with what that function encodes (inline_statics.owned). A page load is
+paired with the first low half after it; a later low half of a function's own static registered at exit is compared
+too, when every path back from it ends at one page load of the same symbol and addend (tools/dread/shared_page.py).
 
 Usage:
   python tools/asmdiff.py --version 2.1.0 build/obj/foo.o [-v] [--no-reloc]
@@ -375,7 +377,8 @@ class RelocReport:
     statics: list[tuple[str, str, int]] = field(default_factory=list)
     # (offset, symbol, use, original address) of each unresolved reference to a function-local static or guard
     # that belongs to our object alone (local_static): still counted as unresolved here; check.py compares it with
-    # the address the static's own function encodes, when that function matches (tools/dread/inline_statics.py)
+    # the address the static's own function encodes, when that function matches (tools/dread/inline_statics.py).
+    # A page load's later low halves are among them only by tools/dread/shared_page.py's rule
     owned: list[tuple[int, str, str, int]] = field(default_factory=list)
     # (slot, what the original's cell holds: an address or an import's name) of each GOT reference read through a
     # cell inside the GOT, for tools/name_check.py --strict (one target, one slot)
@@ -1874,6 +1877,13 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                 if inline_static(r):
                     rep.statics.append((r.symbol, "address", where - r.addend))
                 else:
+                    rep.owned.append((off, r.symbol, "address", where - r.addend))
+            elif local_static(r) and r.type in LO12_SCALE:
+                # a later low half on the page load of the function's own static registered at exit
+                from dread import shared_page   # (here: tools/abi_facts.py loads this file and compares nothing)
+                page_off = shared_page.page_load(res.symbol, orig, res.address, res.relocs, off)
+                if page_off is not None:
+                    where = adrp_target(insn(page_off), res.address + page_off) + lo12_field(insn(off), r.type)
                     rep.owned.append((off, r.symbol, "address", where - r.addend))
         elif (r.type in ADRP_TYPES or r.type in LO12_SCALE) and in_got is not None and in_got(expected):
             # a plain reference, paired or not, to an address of ours inside the original's GOT (the mirror above,
