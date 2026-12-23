@@ -62,8 +62,8 @@ void fn_7100af2b94(UnkArchivesInspector* self, const UnkGuiText& text, const CSt
         if (fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()))
             fn_71011cf2a4(reinterpret_cast<UnkGuiDisplayObject*>(menu), false);
     }
-    fn_71011f8bdc(self->sprite, image);
-    fn_71011ec468(self->label, text, false);
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->sprite), image);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(self->label), text, false);
     self->field_0x308 = true;
     self->SendEvent("OnShow", false);
     self->SendEvent("UI_Show", false);
@@ -84,9 +84,9 @@ void fn_7100af2b94(UnkArchivesInspector* self, const UnkGuiText& text, const CSt
 }
 
 void CArchivesInspectorComposition_SetImageAndLabel(UnkArchivesInspector* self, const UnkGuiText& text, const CStrId& image) {
-    fn_71011f8bdc(self->sprite, image);
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->sprite), image);
     fn_71011cd5a0(self->sprite);
-    fn_71011ec468(self->label, text, false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(self->label), text, false);
     fn_71011cd5a0(self->label);
     fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_717275c5e0);
     self->field_0x30c = 0.12f;

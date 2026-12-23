@@ -75,21 +75,23 @@ void fn_7100b921e0(UnkPractice_7100b921e0* self) {
     fn_71011ec424(self->stat_label, CRntString("#GUI_BOSSRUSH_PRACTICE_TIME_RESULT"));
     fn_71011cdce8(self->stat_label, 1);
     fn_71011cfba8(self->stat_label, 0.0f);
-    fn_71011ec468(self->stat_value, fn_7100af45b0((s32)Trunc((f32)stats->field_0xa38), 0), false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(self->stat_value),
+                  fn_7100af45b0((s32)Trunc((f32)stats->field_0xa38), 0), false);
     fn_71011cdce8(self->stat_value, 1);
     fn_71011cfba8(self->stat_value, 0.0f);
-    fn_71011f8bdc(self->Find("Background", fn_71011f6890), dread ? g_unk_7172769ca0[1] : g_unk_7172769ca0[0]);
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->Find("Background", fn_71011f6890)),
+                  dread ? g_unk_7172769ca0[1] : g_unk_7172769ca0[0]);
     fn_71011ec424(self->title, CRntString(dread ? "#GUI_BOSSRUSH_DREADRUSH_PRACTICE_TITLE"
                                                 : "#GUI_BOSSRUSH_BOSSRUSH_PRACTICE_TITLE"));
     s32 boss = stats->field_0x100;
-    fn_71011ecfbc(self->times_defeated, fn_7100af4650(boss, 0));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->times_defeated), fn_7100af4650(boss, 0));
     fn_71011ed084(self->times_defeated, 0);
     {
         UnkVec2f offset = {0.035f, -0.3f};
         fn_71011cde64(self->times_defeated, &offset, 2, 1);
     }
     fn_71011cdce8(self->new_record, stats->field_0xc68);
-    fn_71011ed018(self->new_record, 0);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(self->new_record), 0);
     fn_71011ccb28(self->new_record, 0.322f);
     fn_71011cc844(self->new_record, 0.385f);
     fn_71011cfba8(self->new_record, 0.0f);
@@ -97,7 +99,7 @@ void fn_7100b921e0(UnkPractice_7100b921e0* self) {
     f32* best = stats->times.Find(boss);
     if (best != stats->times.End()) {
         s32 diff = (s32)fn_7100dce130(stats) - (s32)*best;
-        fn_71011ec468(self->stat_value_diff, fn_7100af45b0(diff, 1), false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(self->stat_value_diff), fn_7100af45b0(diff, 1), false);
         if (diff == 0)
             fn_71011cfc24(self->stat_value_diff, UnkColor(g_unk_7101aa00b8), 1);
         else

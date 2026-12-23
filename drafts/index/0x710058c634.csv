@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710058c634,272,drafts/game/CGoliathXBurstProjectionBombMovement/CGoliathXBurstProjectionBombMovement_Ctor_l58c634.cpp,operations,67.6,22,ready-20261215e,0xda9 bool placed at 0xda8 (needs pad); vtable GOT load/store order; array init store order

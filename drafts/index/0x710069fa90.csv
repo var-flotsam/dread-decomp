@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710069fa90,356,drafts/game/CScourgeAIComponent/CScourgeAIComponent_Outline_l69fa90.cpp,registers or order,92.1,7,anyu1222g,instruction order and float registers in the corner arithmetic and outline reset stores
+0x710069fa90,356,drafts/game/CScourgeAIComponent/CScourgeAIComponent_TurnedCorners_l69fa90.cpp,registers or order,93.3,6,cloud4,registers only; the walk proof passes; the verdict waits for the machine with Ghidra

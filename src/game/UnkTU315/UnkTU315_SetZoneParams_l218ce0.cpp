@@ -7,7 +7,7 @@
 using base::global::CStrId;
 
 void fn_71001d6c50(void* scene, u32 flags);
-void fn_71001d6e00(void* scene, const u64* hash, const CStrId* name, const f32* value);
+bool fn_71001d6e00(void* scene, const u64* hash, const CStrId* name, const f32* value);
 
 static inline void SetParam(const char* hashText, u32 hashLen, const char* name, f32 x, f32 y, f32 z, f32 w) {
     UnkRenderManager* manager = g_unk_7101d47300;

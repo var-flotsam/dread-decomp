@@ -91,7 +91,7 @@ void fn_7100ec9b60(UnkMusicStep_lec9b60* self) {
     }
     UnkMusicEntry_b0166* next = fn_7100ec9780(list, self->index);
     if (cur->mode == next->mode) {
-        fn_71011ecfbc(self->current, reinterpret_cast<const char32_t*>(next + 1));
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->current), reinterpret_cast<const char32_t*>(next + 1));
         fn_71011cdce8(self->current, true);
         fn_71011cdc30(self->current, true);
         self->current->vf_0xa0();

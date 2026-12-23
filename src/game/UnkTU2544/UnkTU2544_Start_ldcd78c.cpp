@@ -169,7 +169,7 @@ void fn_7100dcd78c(UnkModeFlags* flags) {
         color.x = 0.0f;
         color.y = 0.0f;
         color.z = 0.0f;
-        fn_7101053c14(g_unk_7101d47310->field_0x1040, &color, 0.01f, 0.3f, 1.0f);
+        fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.01f, 0.3f, &color, 1.0f);
     }
 
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310)) {

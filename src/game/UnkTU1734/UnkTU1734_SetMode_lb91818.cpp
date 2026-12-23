@@ -78,7 +78,7 @@ void fn_7100b91818(UnkMenu_lb91818* self, u32 mode) {
     fn_7101053850(manager->field_0x1040,
                   reinterpret_cast<UnkVec_710048a194*>(const_cast<base::math::CVector3D*>(origin)), 1, 0.0f,
                   1.0f);
-    fn_7101053c14(manager->field_0x1040, origin, 0.1f, 0.3f, 1.0f);
+    fn_7101053c14(manager->field_0x1040, 0.1f, 0.3f, origin, 1.0f);
     switch (mode) {
     case 0:
         self->highlighted = false;

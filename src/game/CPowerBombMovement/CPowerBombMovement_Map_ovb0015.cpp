@@ -157,7 +157,7 @@ void fn_7100ab0944(UnkPbMovement_ovb0015* self) {
     white.x = 1.0f;
     white.y = 1.0f;
     white.z = 1.0f;
-    fn_7101053c14(fx, &white, 0.0f, 0.0f, 0.15f);
+    fn_7101053c14(fx, 0.0f, 0.0f, &white, 0.15f);
 }
 
 // ---- Another movement's reset ----

@@ -15,13 +15,20 @@ struct UnkGuiText {
 };
 static_assert(sizeof(UnkGuiText) == 0x20, "UnkGuiText placeholder layout");
 
+struct UnkGuiLabel : UnkGuiDisplayObject {
+    u8 pad_0x198[0x2f8 - 0x198];
+    u32 field_0x2f8;
+    u8 pad_0x2fc[0x340 - 0x2fc];
+};
+static_assert(sizeof(UnkGuiDisplayObject) == 0x198 && sizeof(UnkGuiLabel) == 0x340, "layout");
+
 // Sets the label's text (+0x238; `force` sets it in a case where the label otherwise keeps its own)
 // and builds the text it shows from it (+0x218), the localization keys in it replaced by their
 // texts; vf_0x88 runs when the shown text changes. Not decompiled yet.
-void fn_71011ec468(UnkGuiDisplayObject* self, const UnkGuiText& text, bool force);
+void fn_71011ec468(UnkGuiLabel* self, const UnkGuiText& text, bool force);
 
 // Set the two values the label lays its text out by (+0x2b4: the map markers pass the side their
 // widget is anchored on; +0x328), each re-laying the text out (fn_71011ec768) when it changes.
 // Defined in the unit's generated code.
-void fn_71011ed018(UnkGuiDisplayObject* self, u32 value);
+void fn_71011ed018(UnkGuiLabel* self, u32 value);
 void fn_71011ed084(UnkGuiDisplayObject* self, u32 value);

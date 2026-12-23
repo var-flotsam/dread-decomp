@@ -96,7 +96,7 @@ void fn_71008d0c24(UnkDoorLifeA5_b61* door, f32 target, f32 speed) {
     const u32 slot = self->slot;
     UnkSlots* slots = model->slots;
     if (time > 0.0f) {
-        fn_71001c2ec0(slots, slot, 0, reinterpret_cast<CVector4D*>(&colour), 1, time);
+        fn_71001c2ec0(slots, slot, 0, reinterpret_cast<CVector4D*>(&colour), time, 1);
         self->SetLevel(target, time);
     } else {
         fn_71001c2764(slots, slot, 0, reinterpret_cast<const CVector4D*>(&colour), 1, true);

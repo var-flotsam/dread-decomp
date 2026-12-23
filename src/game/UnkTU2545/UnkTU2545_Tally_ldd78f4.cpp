@@ -123,7 +123,7 @@ static inline f32 Clamp01(f32 v) {
 static inline void SetLabelText(UnkGuiObj* label, const UnkGuiText& text) {
     fn_71011cdce8(label, false);
     fn_71011cdc30(label, false);
-    fn_71011ec468(label, text, false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(label), text, false);
     fn_71011cdce8(label, true);
     fn_71011cdc30(label, true);
 }
@@ -159,7 +159,7 @@ void fn_7100dd78f4(UnkTally_ldd78f4* self, f32 dt) {
                 UnkTallyText_ldd78f4 text(buf);
                 fn_71011cdce8(self->totalLabel, false);
                 fn_71011cdc30(self->totalLabel, false);
-                fn_71011ec468(self->totalLabel, text.text, false);
+                fn_71011ec468(static_cast<UnkGuiLabel*>(self->totalLabel), text.text, false);
                 fn_71011cdce8(self->totalLabel, true);
                 fn_71011cdc30(self->totalLabel, true);
             }

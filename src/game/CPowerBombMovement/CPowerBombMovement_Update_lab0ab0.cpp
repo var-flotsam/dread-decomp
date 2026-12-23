@@ -216,7 +216,7 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
             white.x = 1.0f;
             white.y = 1.0f;
             white.z = 1.0f;
-            fn_7101053c14(fx, &white, 0.0f, 0.5f, 0.15f);
+            fn_7101053c14(fx, 0.0f, 0.5f, &white, 0.15f);
         }
         f32 t = self->radius / tunables.field_0x28;
         {
