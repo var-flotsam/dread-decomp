@@ -57,9 +57,9 @@ struct UnkHudAnim_3204 {
     f32 speed;              // 0x18
     bool done;              // 0x1c
 
-    UnkHudAnim_3204(char* vtable_, UnkHud_3204* hud_, f32 duration_)
-        : vtable(vtable_), hud(hud_), time(), done(false) {
+    UnkHudAnim_3204(UnkHud_3204* hud_, f32 duration_) : hud(hud_), time() {
         time.duration = duration_;
+        done = false;
     }
 };
 
@@ -71,7 +71,8 @@ struct UnkPowerBombAnim_3204 : UnkHudAnim_3204 {
     f32 field_0x2c;
 
     UnkPowerBombAnim_3204(UnkHud_3204* hud_, f32 duration_, s32 current_, s32 max_)
-        : UnkHudAnim_3204(g_unk_7101cb62e8 + 0x10, hud_, duration_), current(current_), max(max_) {
+        : UnkHudAnim_3204(hud_, duration_), current(current_), max(max_) {
+        vtable = g_unk_7101cb62e8 + 0x10;
         field_0x2c = 0.0f;
         speed = 1.0f;
         shown = current_;

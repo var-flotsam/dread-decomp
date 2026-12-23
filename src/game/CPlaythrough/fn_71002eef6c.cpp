@@ -4,6 +4,7 @@
 // with fn_71002332e0, fn_71002eeef8 with fn_71002ec674).
 
 #include "base/UnkCloneCalls.h"
+#include "game/CBlackboard.h"
 #include "types.h"
 
 struct UnkKeyedValues_71002eef6c;
@@ -44,11 +45,16 @@ void fn_71002eeef8(UnkValuesByKey* a, const u64* key) { RemoveKey<fn_71002ec674>
 
 // The same removal in three other units, each with its own out-of-line removal.
 u64* fn_7100d86e94(UnkValuesByKey* a, u64* value);
-u64* fn_7101048588(UnkValuesByKey* a, u64* value);
 u64* fn_71010c6cdc(UnkValuesByKey* a, u64* value);
 
 void fn_7100d86490(UnkValuesByKey* a, const u64* key) { RemoveKey<fn_7100d86e94>(a, key); }
 
-void fn_710104aad8(UnkValuesByKey* a, const u64* key) { RemoveKey<fn_7101048588>(a, key); }
+// The blackboard's, whose values are its sections.
+static inline u64* RemoveSection(UnkValuesByKey* a, u64* value) {
+    return reinterpret_cast<u64*>(fn_7101048588(reinterpret_cast<UnkSectionArray_b0026*>(a),
+                                                reinterpret_cast<CBlackboard::CSection**>(value)));
+}
+
+void fn_710104aad8(UnkValuesByKey* a, const u64* key) { RemoveKey<RemoveSection>(a, key); }
 
 void fn_71010c62d8(UnkValuesByKey* a, const u64* key) { RemoveKey<fn_71010c6cdc>(a, key); }

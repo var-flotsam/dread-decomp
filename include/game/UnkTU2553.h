@@ -133,3 +133,9 @@ void fn_7100e01fc8(UnkGameManager* self);
 void* fn_7100dea8d0(UnkGameManager* manager, const char* name, void* char_class, bool flag);
 bool fn_7100df34c8(UnkGameManager* self, void* a, void* b, void* c, void* d, bool e, bool f);
 bool fn_7100df5b00(UnkGameManager* gm);
+// Destroys the result a scenario load reports.
+struct UnkLoadResult;
+void fn_7100de8ac4(UnkLoadResult* self);
+// Runs a callback over the manager's entities.
+struct UnkSmallFunction_b205;
+void fn_7100dec38c(UnkGameManager* self, UnkSmallFunction_b205* f, f32 dt, bool flag, u32 a, u32 b);

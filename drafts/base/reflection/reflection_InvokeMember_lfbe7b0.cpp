@@ -17,6 +17,8 @@
 #include "game/lua_lib.h"
 #include "types.h"
 
+namespace unk_static_init { struct UnkEnumType; }
+
 using base::global::CStrId;
 using base::reflection::Attributes;
 using base::reflection::CType;
@@ -24,6 +26,7 @@ using base::reflection::FunctionArguments;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
+using unk_static_init::UnkEnumType;
 
 struct UnkGameObjectTyped_ovb0115 {
     char* type;
@@ -32,7 +35,20 @@ struct UnkGameObjectTyped_ovb0115 {
 
 // A reflected value that is destroyed with its scope.
 struct UnkValue_lfbe7b0 : UnkReflValue {
-    UnkValue_lfbe7b0() {}
+    // Empty until a type is set.
+    UnkValue_lfbe7b0() {
+        data = nullptr;
+        type = nullptr;
+        kind = 2;
+        by_reference = 1;
+    }
+    // A reference to `object` as a value of `type`.
+    UnkValue_lfbe7b0(const CType* object_type, const void* object) {
+        data = nullptr;
+        type = nullptr;
+        kind = 2;
+        fn_71000a18d4(this, object_type, object, true);
+    }
     UnkValue_lfbe7b0(const UnkValue_lfbe7b0& other) { fn_71000a179c(this, &other); }
     UnkValue_lfbe7b0& operator=(const UnkValue_lfbe7b0& other) {
         fn_71000a1ba4(reinterpret_cast<UnkAssignedRecord_a1ba4*>(this),
@@ -60,10 +76,23 @@ struct UnkFunction_lfbe7b0 {
 struct UnkTypeSpan_lfbe7b0 {
     const CType* const* types;
     u64 count;
+
+    const CType* const* begin() const { return types; }
+    const CType* const* end() const { return types + count; }
 };
 
+// An array of values freed with its scope.
 struct UnkValueList_lfbe7b0 : base::global::CRntVector<UnkValue_lfbe7b0> {
-    ~UnkValueList_lfbe7b0() { Free(); }
+    using CRntVector::CRntVector;
+    ~UnkValueList_lfbe7b0() {
+        if (data) {
+            for (u64 i = 0; i < count; ++i)
+                data[i].~UnkValue_lfbe7b0();
+            count = 0;
+            allocator->Free(data);
+            capacity = 0;
+        }
+    }
 };
 
 // Up to two values held in place.
@@ -96,11 +125,8 @@ struct UnkPackedArgs_lfbe7b0 : UnkHashStream_0x38 {
     }
 };
 
-// Defined in this unit: the original caller keeps the returned list's data and count in registers across
-// Invoke, which this compiler does only when it sees this function's body in the same file.
-UnkValueList_lfbe7b0 fn_7100fbe580(lua_State* L, const UnkTypeSpan_lfbe7b0& params, int first);
-const CType* fn_710009d884();
-extern char g_unk_7101d58bd0[];
+UnkEnumType* fn_710009d884();   // base::reflection::refl_GetType<base::reflection::CTypedValue>
+extern u8 g_unk_7101d58bd0[];  // the packed parameters' type descriptor
 
 struct UnkFormatArgs;
 struct UnkTextBuffer200;
@@ -128,6 +154,17 @@ static inline s32 PushTyped(void* state, UnkReflTypedPtr* value, s32 arg0, s32 a
     return v.result;
 }
 
+// The unit's argument reader (vtable 0x7101cab7c0): reads the Lua argument at `index` into each value
+// it visits.
+extern void* g_unk_7101cab7c0[] __attribute__((visibility("hidden")));
+
+struct UnkLuaArgReader_lfbe580 {
+    void** vtable;
+    u32 kind;
+    lua_State* L;
+    int index;
+};
+
 // `type` if it describes a class (or one derived from it), else null.
 static inline char* AsClass(char* type) {
     return type && fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(),
@@ -144,14 +181,28 @@ static inline void* ValueAddress(UnkReflValue* value) {
     return value;
 }
 
-// A reference to `object` as a value of `type`.
-static inline UnkValue_lfbe7b0 MakeReference(const CType* type, const void* object) {
-    UnkValue_lfbe7b0 r;
-    r.data = nullptr;
-    r.type = nullptr;
-    r.kind = 2;
-    fn_71000a18d4(&r, type, object, true);
-    return r;
+// Reads the Lua arguments from `first` on as values, one for each type in the list, through the unit's
+// argument reader; it stops at the first missing argument.
+UnkValueList_lfbe7b0 fn_7100fbe580(lua_State* L, const UnkTypeSpan_lfbe7b0* types, int first) {
+    UnkValueList_lfbe7b0 args(0xf);
+    for (const CType* type : *types) {
+        int index = first + args.count;
+        if (lua_type(L, index) == LUA_TNONE)
+            break;
+        UnkLuaArgReader_lfbe580 reader;
+        UnkValue_lfbe7b0 arg;
+        fn_71000a2014(&arg, type);
+        UnkReflTypedPtr pair;
+        pair.type = const_cast<char*>(reinterpret_cast<const char*>(arg.type));
+        pair.ptr = arg.type ? ValueAddress(&arg) : nullptr;
+        reader.kind = 0;
+        reader.vtable = g_unk_7101cab7c0;
+        reader.L = L;
+        reader.index = index;
+        fn_71000a1784(reinterpret_cast<UnkFormatArgs*>(&pair), reinterpret_cast<UnkTextBuffer200*>(&reader));
+        args.EmplaceBack(static_cast<UnkValue_lfbe7b0&&>(arg));
+    }
+    return args;
 }
 
 int fn_7100fbe7b0(lua_State* L, UnkGameObjectTyped_ovb0115* value, CStrId* name) {
@@ -160,25 +211,21 @@ int fn_7100fbe7b0(lua_State* L, UnkGameObjectTyped_ovb0115* value, CStrId* name)
         return 0;
 
     UnkValue_lfbe7b0 result;
-    result.data = nullptr;
-    result.type = nullptr;
-    result.kind = 2;
-    result.by_reference = 1;
 
     static const CStrId s_packedParams("RntFilePackedParams", true);
     const Attributes* attributes = function->Attrs();
     if (attributes->values.Find(s_packedParams) != attributes->values.End()) {
         if (UnkPackedArgs_lfbe7b0* packed = reinterpret_cast<UnkPackedArgs_lfbe7b0*>(fn_710109ead0(L, 2))) {
             UnkInlineValues_lfbe7b0 values;
-            values.Add(MakeReference(reinterpret_cast<const CType*>(g_unk_7101d58bd0), packed));
-            values.Add(MakeReference(fn_710009d884(), &result));
+            values.Add(UnkValue_lfbe7b0(reinterpret_cast<const CType*>(g_unk_7101d58bd0), packed));
+            values.Add(UnkValue_lfbe7b0(reinterpret_cast<const CType*>(fn_710009d884()), &result));
             FunctionArguments args = {values.values(), values.count};
             function->Invoke(value, &args, 0);
             delete packed;
         }
     } else {
         UnkTypeSpan_lfbe7b0 params = {function->params.data, function->params.count};
-        UnkValueList_lfbe7b0 values = fn_7100fbe580(L, params, 2);
+        UnkValueList_lfbe7b0 values = fn_7100fbe580(L, &params, 2);
         FunctionArguments args = {values.data, values.count};
         result = function->Invoke(value, &args, 0);
     }

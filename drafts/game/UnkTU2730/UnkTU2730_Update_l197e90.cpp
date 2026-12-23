@@ -12,7 +12,7 @@ struct UnkEventSource_b0188;
 struct UnkEntityUpd_b0220;
 void fn_710119818c(UnkCutsceneManager_l19818c* self);
 void fn_7101198348(UnkEventSource_b0188* self);
-void fn_7100d7b068(UnkEntityUpd_b0220* self, f32 dt, bool flag);
+void fn_7100d7b068(f32 dt, UnkEntityUpd_b0220* self, bool flag);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 
 struct UnkCameraDef_l197e90 {
@@ -157,7 +157,7 @@ void fn_7101197e90(UnkCutscene_l197e90* self, f32 time) {
             it1 = self->targets.Erase(it1);
             continue;
         }
-        fn_7100d7b068(reinterpret_cast<UnkEntityUpd_b0220*>(it1->handle->target), time, true);
+        fn_7100d7b068(time, reinterpret_cast<UnkEntityUpd_b0220*>(it1->handle->target), true);
         ++it1;
     }
     UnkTargetIter_l197e90 it2 = self->targets.begin();

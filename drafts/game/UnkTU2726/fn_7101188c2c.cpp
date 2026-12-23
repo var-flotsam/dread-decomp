@@ -45,7 +45,7 @@ using base::math::CVector4D;
 bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 // As src/game/UnkTU2523/UnkTU2523_Misc_ovb0220.cpp defines it.
 struct UnkEntityUpd_b0220;
-void fn_7100d7b068(UnkEntityUpd_b0220* self, f32 dt, bool flag);
+void fn_7100d7b068(f32 dt, UnkEntityUpd_b0220* self, bool flag);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 // As src/game/animtree/CAnimTreeNode/CAnimTreeNode_GlobalWeight_ovb0097.cpp defines it.
 struct UnkAnimTreeNode_ovb0097;
@@ -286,13 +286,13 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             player->xform.SetAngle(angle);
             player->field_0x3c0 = true;
         }
-        fn_7100d7b068(Entity(player), dt, false);
+        fn_7100d7b068(dt, Entity(player), false);
         fn_7100d7b1c0(player, 0, dt);
         if (self->timer <= 0.0f)
             fn_710118bf50(self);
         break;
     case 2:
-        fn_7100d7b068(Entity(player), dt, false);
+        fn_7100d7b068(dt, Entity(player), false);
         fn_7100d7b1c0(player, 0, dt);
         if (Wait(self, dt))
             break;
@@ -323,9 +323,9 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         fn_710118c7a0(self);
         break;
     case 4:
-        fn_7100d7b068(Entity(left), dt, false);
+        fn_7100d7b068(dt, Entity(left), false);
         fn_7100d7b1c0(left, 0, dt);
-        fn_7100d7b068(Entity(right), dt, false);
+        fn_7100d7b068(dt, Entity(right), false);
         fn_7100d7b1c0(right, 0, dt);
         if (Wait(self, dt))
             break;
@@ -333,9 +333,9 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         self->state = 5;
         break;
     case 5:
-        fn_7100d7b068(Entity(left), dt, false);
+        fn_7100d7b068(dt, Entity(left), false);
         fn_7100d7b1c0(left, 0, dt);
-        fn_7100d7b068(Entity(right), dt, false);
+        fn_7100d7b068(dt, Entity(right), false);
         fn_7100d7b1c0(right, 0, dt);
         if (Wait(self, dt))
             break;
@@ -343,9 +343,9 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         self->state = 6;
         break;
     case 6:
-        fn_7100d7b068(Entity(left), dt, false);
+        fn_7100d7b068(dt, Entity(left), false);
         fn_7100d7b1c0(left, 0, dt);
-        fn_7100d7b068(Entity(right), dt, false);
+        fn_7100d7b068(dt, Entity(right), false);
         fn_7100d7b1c0(right, 0, dt);
         if (Wait(self, dt))
             break;
@@ -470,9 +470,9 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
 
     if (self->state > 1) {
         UnkGameManagerTarget* target = fn_7100decab0(g_unk_7101d47310);
-        fn_7100d7b068(Entity(target), dt, false);
-        fn_7100d7b068(Entity(left), dt, false);
-        fn_7100d7b068(Entity(right), dt, false);
+        fn_7100d7b068(dt, Entity(target), false);
+        fn_7100d7b068(dt, Entity(left), false);
+        fn_7100d7b068(dt, Entity(right), false);
         fn_7100d7b1c0(target, 0, dt);
         fn_7100d7b1c0(left, 0, dt);
         fn_7100d7b1c0(right, 0, dt);

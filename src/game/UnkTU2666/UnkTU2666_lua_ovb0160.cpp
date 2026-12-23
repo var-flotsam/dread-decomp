@@ -222,7 +222,8 @@ s32 GetFirstAliveInstanceOfCharClass(lua_State* L) {
 
 struct UnkStateSink;
 void fn_710101eee8(void* self, const CFilePathStrId* path, bool flag, u32 mode, f32 a, f32 b, f32 c);
-void fn_7100fc8dec(void* self, const CFilePathStrId* path, bool flag, u32 mode, f32 a, f32 b, f32 c);
+base::snd::SoundHandle fn_7100fc8dec(void* self, const CFilePathStrId* path, bool flag, bool rumble, f32 a, f32 b,
+                                     f32 c);
 
 namespace lua_bind {
 s32 PlaySound(lua_State* L) {
@@ -248,7 +249,7 @@ s32 PlayGUISound(lua_State* L) {
     if (fn_71010c0270(L, "sffbf", &path, &a, &b, &flag, &c)) {
         void* fx = g_unk_717275c380;
         CFilePathStrId id(path, true);
-        fn_7100fc8dec(fx, &id, flag, 0, a, b, c);
+        fn_7100fc8dec(fx, &id, flag, false, a, b, c);
     }
     return 0;
 }

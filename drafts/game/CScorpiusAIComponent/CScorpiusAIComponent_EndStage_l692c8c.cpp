@@ -117,9 +117,9 @@ void fn_7100692c8c(UnkScorpiusAI_l693150* self, s32 value, bool flag) {
     }
     if (void* audio = Owner(self)->audio) {
         maskA = 1;
-        fn_710071a398(audio, &maskA, 1.0f, 0.0f);
+        fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(audio), &maskA, 1.0f, 0.0f);
         maskB = 0x40;
-        fn_710071a398(audio, &maskB, 0.0f, 0.0f);
+        fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(audio), &maskB, 0.0f, 0.0f);
     }
     if (self->field_0x14d80) {
         fn_7100fdcf2c(MusicManager(), 0, false, 0.2f);

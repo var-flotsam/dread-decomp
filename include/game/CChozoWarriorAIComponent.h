@@ -26,6 +26,9 @@ bool CChozoWarriorAIComponent_IsTargetHighEnoughToForceGlaiveSpinAttack(UnkWarri
 // The component's update, on the component as its definition lays it out.
 struct UnkChozoWarriorAI_l4990ac;
 void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt);
+// The same component, as the step that aims the animation reads it.
+struct UnkChozoWarriorAI_l499838;
+void fn_7100499838(UnkChozoWarriorAI_l499838* self);
 
 namespace base::reflection {
 struct ReflectedObject;

@@ -1,48 +1,51 @@
-// CSamusHangMovementState::CParams unit: picks the hang animation track (the id table's slot, or the
-// ignore-track id when the owner is in that class), asks the movement for a position, and plays it; when that
-// fails and the player has the morph ball item, retries with the second track and sends a request record.
-// Names and layouts are placeholders.
-#include "../../../../src/game_s2/UnkSpitSend.h"
+// CSamusHangMovementState::CParams unit: starts the hang animation, from this movement's own position or, when it does
+// not fit there and the player has the morph ball, from the player's movement; keeps the position it ends at. Names and
+// layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "base/reflection/UnkReflStatics.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
 
 using base::global::CStrId;
+using base::math::Vector3;
 
-struct UnkHangVec3_l9a0f30 {
-    f32 x, y, z;
-    UnkHangVec3_l9a0f30() : x(0), y(0), z(0) {}
-    UnkHangVec3_l9a0f30(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
+struct UnkSamusMovementB47;
 
-struct UnkHangTarget_l9a0f30 {
+struct UnkSamusMovement_l9eaf78;
+bool fn_71009eaf78(UnkSamusMovement_l9eaf78* self, const u64* key, void* arg, u32 value, const base::math::Vector3* from,
+                   base::math::Vector3* out);
+
+struct UnkMove_b152;
+struct UnkRequest_7101176ea8;
+bool fn_71009e8218(UnkMove_b152* self, const UnkRequest_7101176ea8* request, bool flag);
+
+struct UnkHangAnim_l9a0f30 {
     u8 pad_0x0[0x158];
-    u64 field_0x158;
+    void* field_0x158;
 };
 
-struct UnkHangMove_l9a0f30 {
-    void (**vtable)(UnkHangMove_l9a0f30*);
-    u8 pad_0x8[0x3b8 - 8];
-    UnkHangTarget_l9a0f30* field_0x3b8;
-    UnkHangTarget_l9a0f30* field_0x3c0;
-    u8 pad_0x3c8[8];
+struct UnkHangMovement_l9a0f30 {
+    void** vtable;
+    u8 pad_0x8[0x3b8 - 0x8];
+    UnkHangAnim_l9a0f30* field_0x3b8;
+    UnkHangAnim_l9a0f30* field_0x3c0;
+    u8 pad_0x3c8[0x3d0 - 0x3c8];
     u32 field_0x3d0;
 
-    u64 Target() const {
-        UnkHangTarget_l9a0f30* target = field_0x3c0;
-        if (!target)
-            target = field_0x3b8;
-        return target ? target->field_0x158 : 0;
-    }
+    void vf_0x288() { reinterpret_cast<void (*)(UnkHangMovement_l9a0f30*)>(vtable[0x288 / 8])(this); }
+    void vf_0x380() { reinterpret_cast<void (*)(UnkHangMovement_l9a0f30*)>(vtable[0x380 / 8])(this); }
 };
 
 struct UnkHangOwner_l9a0f30 {
@@ -54,126 +57,109 @@ struct UnkHangOwner_l9a0f30 {
 
 struct UnkHangParams_l9a0f30 {
     u8 pad_0x0[0x30];
-    UnkHangOwner_l9a0f30* owner;  // 0x30
-    UnkHangMove_l9a0f30* move;    // 0x38
+    UnkHangOwner_l9a0f30* owner;        // 0x30
+    UnkHangMovement_l9a0f30* movement;  // 0x38
     u8 pad_0x40[0x190 - 0x40];
-    UnkHangVec3_l9a0f30 position;  // 0x190
+    Vector3 position;  // 0x190
 };
 
-struct UnkHangPlayerHolder;
-struct UnkHangGameManager_l9a0f30 {
-    u8 pad_0x0[0x29a0];
-    UnkHangPlayerHolder* holder;  // 0x29a0
+// What the hang starts from: its position is the last column of a row-major transform.
+struct UnkHangInput_l9a0f30 {
+    u32 field_0x0;
+    f32 transform[3][4];  // 0x4
+
+    Vector3 Position() const { return Vector3(transform[0][3], transform[1][3], transform[2][3]); }
 };
 
 struct UnkHangPlayer_l9a0f30 {
     u8 pad_0x0[0x200];
-    UnkHangMove_l9a0f30* move;  // 0x200
+    UnkHangMovement_l9a0f30* movement;  // 0x200
 };
 
-struct UnkHangPlayerHolder {
+struct UnkHangHolder_l9a0f30 {
     u8 pad_0x0[0x10];
     UnkHangPlayer_l9a0f30* player;  // 0x10
 };
 
-// The id table's two hang tracks, past the slots the table names.
-struct UnkHangTracks_l9a0f30 {
-    u8 pad_0x0[0x12f0];
-    CStrId first;   // 0x12f0
-    CStrId second;  // 0x12f8
+struct UnkHangManager_l9a0f30 {
+    u8 pad_0x0[0x29a0];
+    UnkHangHolder_l9a0f30* holder;  // 0x29a0
 };
 
-struct UnkHangRequest_l9a0f30 {
-    u64 hash;
-    u64 desc_a[2];
-    u64 desc_b;
-    u32 desc_b_value;
-    u32 mode;
-    u32 mask;
-};
-
-struct UnkHangDescPair_l9a0f30 {
-    u64 value;
-    u32 extra;
-};
-
-bool fn_71009ebe04(UnkHangMove_l9a0f30* move);
-bool fn_71009eaf78(UnkHangMove_l9a0f30* move, u64* track, u64 target, u32 flags, UnkHangVec3_l9a0f30* in,
-                   UnkHangVec3_l9a0f30* out);
-bool fn_71009e8218(UnkHangMove_l9a0f30* move, const UnkHangRequest_l9a0f30* request, bool flag);
-
-static inline const UnkHangTracks_l9a0f30& Tracks() {
-    return *reinterpret_cast<const UnkHangTracks_l9a0f30*>(&GameManagerIdTable());
+static inline void* AnimOf(UnkHangMovement_l9a0f30* movement) {
+    UnkHangAnim_l9a0f30* anim = movement->field_0x3c0;
+    if (!anim)
+        anim = movement->field_0x3b8;
+    return anim ? anim->field_0x158 : nullptr;
 }
 
-bool fn_71009a0f30(UnkHangParams_l9a0f30* self, const u8* request) {
+// The id table names its tracks 0x12f0 and 0x12f8 inside a gap of its placeholder layout.
+static inline const CStrId& HangId(u32 index) {
+    return reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x12c8)[index];
+}
+
+// Switches to the track that allows an early jump, when the owner has one playing.
+static inline void UseEarlyJump(UnkAnimationComponent* animation, u64 id, u64& key) {
+    if (fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(id), nullptr))
+        key = id;
+}
+
+static inline CGameBBPropID& Qid_l9a0f30(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
+    if (qid.id.data == &g_string_pool->empty)
+        fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
+    return qid;
+}
+
+// Hands the request to the movement, which plays it.
+static inline void Send(UnkHangMovement_l9a0f30* movement, const ActionInsertRequest& request) {
+    fn_71009e8218(reinterpret_cast<UnkMove_b152*>(movement), reinterpret_cast<const UnkRequest_7101176ea8*>(&request),
+                  false);
+}
+
+bool fn_71009a0f30(UnkHangParams_l9a0f30* self, const UnkHangInput_l9a0f30* input) {
     if (!self->owner)
         return false;
     UnkAnimationComponent* animation = self->owner->animation;
     if (!animation)
         return false;
-    u64 target = self->move->Target();
-    f32 in_x = *reinterpret_cast<const f32*>(request + 0x10);
-    f32 in_y = *reinterpret_cast<const f32*>(request + 0x20);
-    f32 in_z = *reinterpret_cast<const f32*>(request + 0x30);
-    UnkHangVec3_l9a0f30 in = {in_x, in_y, in_z};
-    u64 track = Tracks().first.data->Key();
-    bool in_class = fn_710117b348(animation, fn_7100bfb658());
-    if (in_class && fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
-                                  reinterpret_cast<void*>(0xcbf6c73aa7b5b849), nullptr))
-        track = 0xcbf6c73aa7b5b849;
-    UnkHangVec3_l9a0f30 out;
-    if (!fn_71009ebe04(self->move) && fn_71009eaf78(self->move, &track, target, self->move->field_0x3d0, &in, &out)) {
-        self->position = out;
-        base::reflection::UnkReflTypeIdArg mode;
-        mode.id = 2;
-        base::reflection::UnkReflTypeIdArg mask;
-        mask.id = base::global::timeline::AllLayers().bits;
-        CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero,
-                                              &g_anim_time_ref_start, &mask);
-        self->move->vtable[0x380 / 8](self->move);
-        return true;
+
+    void* anim = AnimOf(self->movement);
+    Vector3 pos = input->Position();
+    u64 key = HangId(5).data->Key();
+    bool has_track = fn_710117b348(animation, fn_7100bfb658());
+    if (has_track)
+        UseEarlyJump(animation, 0xcbf6c73aa7b5b849, key);
+    Vector3 end(0.0f, 0.0f, 0.0f);
+    if (!fn_71009ebe04(reinterpret_cast<UnkSamusMovementB47*>(self->movement)) &&
+        fn_71009eaf78(reinterpret_cast<UnkSamusMovement_l9eaf78*>(self->movement), &key, anim,
+                      self->movement->field_0x3d0, &pos, &end)) {
+        self->position = end;
+        UnkSendAction(animation, key, 0xf4061ff25a2163d6, 2, g_action_blend_time_zero, g_anim_time_ref_start,
+                      base::global::timeline::AllLayers().bits);
+    } else {
+        UnkHangManager_l9a0f30* manager = reinterpret_cast<UnkHangManager_l9a0f30*>(g_unk_7101d47310);
+        UnkHangPlayer_l9a0f30* player = manager->holder ? manager->holder->player : nullptr;
+        if (player && fn_71011428bc(self->owner->inventory, Qid_l9a0f30(g_unk_717275a8d8))) {
+            Vector3 player_pos = pos;
+            UnkHangMovement_l9a0f30* player_movement = player->movement;
+            player_movement->vf_0x288();
+            void* player_anim = AnimOf(player_movement);
+            key = HangId(6).data->Key();
+            if (has_track)
+                UseEarlyJump(animation, 0xffdf32709742b79c, key);
+            Vector3 player_end(0.0f, 0.0f, 0.0f);
+            if (fn_71009ebe04(reinterpret_cast<UnkSamusMovementB47*>(self->movement)) ||
+                !fn_71009eaf78(reinterpret_cast<UnkSamusMovement_l9eaf78*>(self->movement), &key, player_anim,
+                               self->movement->field_0x3d0, &player_pos, &player_end))
+                return false;
+            self->position = player_end;
+            Send(self->movement, ActionInsertRequest(key, g_action_blend_time_zero, g_anim_time_ref_start, 1,
+                                                     base::global::timeline::AllLayers().bits));
+        } else {
+            return false;
+        }
     }
-
-    UnkHangGameManager_l9a0f30* manager = reinterpret_cast<UnkHangGameManager_l9a0f30*>(g_unk_7101d47310);
-    if (!manager->holder)
-        return false;
-    UnkHangPlayer_l9a0f30* player = manager->holder->player;
-    if (!player)
-        return false;
-    UnkInventory* inventory = self->owner->inventory;
-    CGameBBPropID& qid = ItemQualifiedId(g_unk_717275a8d8);
-    if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
-        fn_7100ae9a10(&qid, ItemSource(g_unk_717275a8d8), g_empty_str_id);
-    if (!fn_71011428bc(inventory, qid))
-        return false;
-
-    UnkHangVec3_l9a0f30 in2 = in;
-    UnkHangMove_l9a0f30* player_move = player->move;
-    player_move->vtable[0x288 / 8](player_move);
-    u64 target2 = player_move->Target();
-    track = Tracks().second.data->Key();
-    if (in_class && fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
-                                  reinterpret_cast<void*>(0xffdf32709742b79c), nullptr))
-        track = 0xffdf32709742b79c;
-    UnkHangVec3_l9a0f30 out2;
-    if (fn_71009ebe04(self->move))
-        return false;
-    if (!fn_71009eaf78(self->move, &track, target2, self->move->field_0x3d0, &in2, &out2))
-        return false;
-    self->position = out2;
-    UnkHangMove_l9a0f30* move = self->move;
-    const UnkHangDescPair_l9a0f30* a = reinterpret_cast<const UnkHangDescPair_l9a0f30*>(&g_action_blend_time_zero);
-    const UnkHangDescPair_l9a0f30* b = reinterpret_cast<const UnkHangDescPair_l9a0f30*>(&g_anim_time_ref_start);
-    UnkHangRequest_l9a0f30 req;
-    req.hash = track;
-    req.desc_a[0] = a->value;
-    req.desc_a[1] = *(reinterpret_cast<const u64*>(&g_action_blend_time_zero) + 1);
-    req.desc_b = b->value;
-    req.desc_b_value = b->extra;
-    req.mode = 1;
-    req.mask = base::global::timeline::AllLayers().bits;
-    fn_71009e8218(move, &req, false);
-    self->move->vtable[0x380 / 8](self->move);
+    self->movement->vf_0x380();
     return true;
 }

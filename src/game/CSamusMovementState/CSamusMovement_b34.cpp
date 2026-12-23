@@ -26,13 +26,14 @@ struct UnkSamusMovement2 {
 };
 
 bool fn_71010d7a28(UnkSamusMovement2* self);
-void fn_71009e0754(UnkSamusMovement2* self);
+struct UnkMoveOwner_l9e0754;
+void fn_71009e0754(UnkMoveOwner_l9e0754* self);
 
 // When fn_71010d7a28 accepts, runs fn_71009e0754 and reloads 0x2290 from the tuning with 0x2298 unset.
 bool fn_71009e070c(UnkSamusMovement2* self) {
     bool ok = fn_71010d7a28(self);
     if (ok) {
-        fn_71009e0754(self);
+        fn_71009e0754(reinterpret_cast<UnkMoveOwner_l9e0754*>(self));
         self->field_0x2290 = self->tuning->field_0xc4;
         self->field_0x2298 = -1.0f;
     }

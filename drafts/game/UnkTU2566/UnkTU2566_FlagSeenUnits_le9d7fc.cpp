@@ -37,12 +37,13 @@ static inline UnkSubId_7100fc4b34 SubId(UnkSetFlagDef_b0200& def, const CStrId& 
     return fn_71003327a4(&def.name, &name);
 }
 
-static inline void SetBool(CBlackboard* blackboard, const CStrId& section_id, const UnkSubId_7100fc4b34& key, bool value) {
+static inline void SetBool(CBlackboard* blackboard, const CStrId& section_id, const UnkSubId_7100fc4b34& key,
+                           const bool& value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<bool>();
-            v.value = &value;
+            v.value = const_cast<bool*>(&value);
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CStrId*>(&key.id)), &v);
         }
     }
@@ -109,6 +110,20 @@ struct UnkPlayerPosition_le9d7fc {
     f32 z;  // 0x64
 };
 
+// What a handle leads to (nothing for no handle).
+static inline auto TargetOf_le9d7fc(UnkBreakableTarget* handle) -> decltype(handle->field_0x10) {
+    return handle ? handle->field_0x10 : nullptr;
+}
+
+// Whether the player is inside the shape, seen from above.
+static inline bool HoldsPlayer(UnkView_le9d7fc* view) {
+    UnkPlayerPosition_le9d7fc* player = reinterpret_cast<UnkPlayerPosition_le9d7fc*>(fn_7100dec788(g_unk_7101d47310));
+    base::math::CVector3D position3d = {player->x, player->y, player->z};
+    base::math::CVector2D position;
+    fn_710007b430(&position, &position3d);
+    return view->vf_0x50(&position);
+}
+
 void fn_7100e9d7fc(UnkMapData* map) {
     UnkMinimapSelf_le9d7fc* self = reinterpret_cast<UnkMinimapSelf_le9d7fc*>(map);
     UnkGameManager* manager = g_unk_7101d47310;
@@ -118,30 +133,23 @@ void fn_7100e9d7fc(UnkMapData* map) {
     for (UnkCentralUnitEntry **it = units->data, **end = units->data + units->count; it != end; ++it) {
         ReflectedObject* object = *it ? (*it)->object : nullptr;
         UnkCentralUnit_le9d7fc* unit =
-            object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710076cf58())
-                ? static_cast<UnkCentralUnit_le9d7fc*>(object)
-                : nullptr;
-        UnkBreakableTarget* slot = *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(unit->part));
-        if (!slot || !slot->field_0x10)
+            object == nullptr || !fn_710009d50c(object->refl_GetDynamicClass(), fn_710076cf58())
+                ? nullptr
+                : static_cast<UnkCentralUnit_le9d7fc*>(object);
+        void* link = TargetOf_le9d7fc(*fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(unit->part)));
+        if (!link)
             continue;
         if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710077d9b4()))
             continue;
-        UnkTracker_le9d7fc* tracker = reinterpret_cast<UnkTracker_le9d7fc*>(fn_710028aca8(slot->field_0x10));
+        UnkTracker_le9d7fc* tracker = reinterpret_cast<UnkTracker_le9d7fc*>(fn_710028aca8(link));
         if (!tracker || !tracker->view)
             continue;
-        UnkView_le9d7fc* view = tracker->view;
-        UnkPlayerPosition_le9d7fc* player =
-            reinterpret_cast<UnkPlayerPosition_le9d7fc*>(fn_7100dec788(g_unk_7101d47310));
-        base::math::CVector3D position3d = {player->x, player->y, player->z};
-        base::math::CVector2D position;
-        fn_710007b430(&position, &position3d);
-        if (!view->vf_0x50(&position))
+        if (!HoldsPlayer(tracker->view))
             continue;
 
         // The unit's own flag, when its link holds a target.
-        UnkBreakableTarget* target = *reinterpret_cast<UnkBreakableTarget**>(
-            fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(unit->link)));
-        if (target && target->field_0x10) {
+        if (TargetOf_le9d7fc(*reinterpret_cast<UnkBreakableTarget**>(
+                fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(unit->link))))) {
             UnkSubId_7100fc4b34 key = SubId(g_unk_71727c9968, unit->def->name);
             SetBool(blackboard, section_id, key, true);
         }
