@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006c8de4,1568,drafts/game/CSpitclawkAIComponent/CSpitclawkAIComponent_SpawnWave_l6c8de4.cpp,registers or order,98.2,7,cloud1223,w10/w11 swapped (vertex stride and polygon count) in the inlined edge helper; the draft is attempt 5 (attempt

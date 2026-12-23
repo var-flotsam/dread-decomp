@@ -15,7 +15,9 @@ using base::global::StringPool;
 void fn_7100f10c4c(void* self);
 void fn_7100f10e18(void* self);
 void fn_7100f10f20(void* self);
-void fn_7100f0f4d0();
+struct UnkPlayerInfo_ovb0071;
+struct UnkPlayerInfoMsg_ovb0071;
+bool fn_7100f0f4d0(UnkPlayerInfo_ovb0071* self, const UnkPlayerInfoMsg_ovb0071& msg);
 
 // A string id copied from a global id, its count incremented unless it is the pool's empty string.
 struct UnkPlayerInfoId {
@@ -143,7 +145,7 @@ void fn_7100f086c8(UnkPlayerInfo* self) {
     fn_7100f10f20(self->field_0x1b8);
     self->field_0x1e8.field_0x0 = nullptr;
     self->field_0x1e8.owner = self;
-    self->field_0x1e8.function = fn_7100f0f4d0;
+    self->field_0x1e8.function = reinterpret_cast<void (*)()>(&fn_7100f0f4d0);
     new (&self->records[0]) UnkPlayerInfoRecord();
     new (&self->records[1]) UnkPlayerInfoRecord();
     new (&self->records[2]) UnkPlayerInfoRecord();

@@ -356,7 +356,7 @@ address,size,name,name_source,subsystem,status
 0x710090c6d4,248,base::reflection::ConstKeyElementValue<base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>>::refl_Destroy,reflection,engine/reflection,O
 0x710090c7cc,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>>::refl_CopyAssign,reflection,engine/reflection,O
 0x710090c7d4,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>>::refl_MoveAssign,reflection,engine/reflection,O
-0x710090c7dc,420,fn_710090c7dc,unknown,unknown,U
+0x710090c7dc,420,fn_710090c7dc,unknown,unknown,O
 0x710090c980,80,fn_710090c980,unknown,engine/reflection?,O
 0x710090c9d0,56,fn_710090c9d0,unknown,engine/reflection?,O
 0x710090ca08,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<CWaterPoolComponent::FloatingEntitiesInfo>>::Count,reflection,engine/reflection,O
@@ -1300,7 +1300,7 @@ address,size,name,name_source,subsystem,status
 0x71009304b8,532,fn_71009304b8,unknown,game/components?,O
 0x71009306cc,640,fn_71009306cc,unknown,game/components?,O
 0x710093094c,2748,fn_710093094c,unknown,game/components?,U
-0x7100931408,428,fn_7100931408,unknown,game/components?,U
+0x7100931408,428,fn_7100931408,unknown,game/components?,O
 0x71009315b4,592,fn_71009315b4,unknown,game/components?,O
 0x7100931804,472,fn_7100931804,unknown,game/components?,O
 0x71009319dc,600,fn_71009319dc,unknown,game/components?,O
@@ -4337,7 +4337,7 @@ address,size,name,name_source,subsystem,status
 0x71009eae2c,332,fn_71009eae2c,unknown,game/player?,U
 0x71009eaf78,712,fn_71009eaf78,unknown,game/player?,O
 0x71009eb240,2456,fn_71009eb240,unknown,game/player?,U
-0x71009ebbd8,484,fn_71009ebbd8,unknown,game/player?,U
+0x71009ebbd8,484,fn_71009ebbd8,unknown,game/player?,O
 0x71009ebdbc,64,fn_71009ebdbc,unknown,game/player?,O
 0x71009ebdfc,8,fn_71009ebdfc,unknown,game/player?,O
 0x71009ebe04,100,fn_71009ebe04,unknown,game/player?,O

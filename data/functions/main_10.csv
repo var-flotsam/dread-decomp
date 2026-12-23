@@ -487,7 +487,7 @@ address,size,name,name_source,subsystem,status
 0x710101e524,152,fn_710101e524,unknown,audio?,O
 0x710101e5c0,404,fn_710101e5c0,unknown,audio?,O
 0x710101e754,132,fn_710101e754,unknown,unknown,O
-0x710101e7d8,836,fn_710101e7d8,unknown,unknown,U
+0x710101e7d8,836,fn_710101e7d8,unknown,unknown,O
 0x710101eb1c,132,fn_710101eb1c,unknown,unknown,O
 0x710101eba0,840,fn_710101eba0,unknown,engine/reflection?,O
 0x710101eee8,620,fn_710101eee8,unknown,script/bindings?,U
@@ -1663,7 +1663,7 @@ address,size,name,name_source,subsystem,status
 0x710104b498,168,fn_710104b498,unknown,unknown,O
 0x710104b540,252,fn_710104b540,unknown,engine/reflection?,O
 0x710104b640,540,fn_710104b640,unknown,engine/reflection?,U
-0x710104b860,624,fn_710104b860,unknown,engine/reflection?,U
+0x710104b860,624,fn_710104b860,unknown,engine/reflection?,O
 0x710104bad0,880,fn_710104bad0,unknown,engine/reflection?,U
 0x710104be40,1016,CBlackboard_InitStatics,inferred,engine/reflection?,O
 0x710104c238,88,CFXPoolPack::refl_AddAttributes,reflection,game,O
@@ -2214,7 +2214,7 @@ address,size,name,name_source,subsystem,status
 0x710105e3a8,172,fn_710105e3a8,unknown,engine/reflection?,O
 0x710105e454,12,fn_710105e454,unknown,engine/reflection?,O
 0x710105e460,20,fn_710105e460,unknown,engine/reflection?,O
-0x710105e474,168,fn_710105e474,unknown,engine/reflection?,U
+0x710105e474,168,fn_710105e474,unknown,engine/reflection?,O
 0x710105e51c,172,fn_710105e51c,unknown,engine/reflection?,O
 0x710105e5c8,12,base::reflection::KeyElementValue<base::global::CRntVector<SLogicSubPath>>::refl_Equals,reflection,engine/reflection,O
 0x710105e5d4,8,base::reflection::KeyElementValue<base::global::CRntVector<SLogicSubPath>>::refl_Hash,reflection,engine/reflection,O
@@ -2259,7 +2259,7 @@ address,size,name,name_source,subsystem,status
 0x710105f168,172,fn_710105f168,unknown,engine/reflection?,O
 0x710105f214,596,fn_710105f214,unknown,engine/reflection?,m
 0x710105f468,936,fn_710105f468,unknown,engine/reflection?,U
-0x710105f810,732,fn_710105f810,unknown,engine/reflection?,U
+0x710105f810,732,fn_710105f810,unknown,engine/reflection?,O
 0x710105faec,12,fn_710105faec,unknown,engine/reflection?,O
 0x710105faf8,24,fn_710105faf8,unknown,engine/reflection?,O
 0x710105fb10,276,fn_710105fb10,unknown,engine/reflection?,O
@@ -2562,8 +2562,8 @@ address,size,name,name_source,subsystem,status
 0x710106f298,172,fn_710106f298,unknown,engine/reflection?,O
 0x710106f344,648,fn_710106f344,unknown,engine/reflection?,O
 0x710106f5cc,704,fn_710106f5cc,unknown,engine/reflection?,O
-0x710106f88c,744,fn_710106f88c,unknown,engine/reflection?,U
-0x710106fb74,744,fn_710106fb74,unknown,engine/reflection?,U
+0x710106f88c,744,fn_710106f88c,unknown,engine/reflection?,O
+0x710106fb74,744,fn_710106fb74,unknown,engine/reflection?,O
 0x710106fe5c,12,fn_710106fe5c,unknown,engine/reflection?,O
 0x710106fe68,24,fn_710106fe68,unknown,engine/reflection?,O
 0x710106fe80,332,fn_710106fe80,unknown,engine/reflection?,O
@@ -4134,7 +4134,7 @@ address,size,name,name_source,subsystem,status
 0x71010c9ad0,56,fn_71010c9ad0,unknown,game?,O
 0x71010c9b08,60,fn_71010c9b08,unknown,game?,O
 0x71010c9b44,240,fn_71010c9b44,unknown,game?,O
-0x71010c9c34,596,fn_71010c9c34,unknown,game?,U
+0x71010c9c34,596,fn_71010c9c34,unknown,game?,O
 0x71010c9e88,100,fn_71010c9e88,unknown,game?,O
 0x71010c9eec,60,fn_71010c9eec,unknown,game?,O
 0x71010c9f28,1652,fn_71010c9f28,unknown,game?,U
@@ -4189,18 +4189,18 @@ address,size,name,name_source,subsystem,status
 0x71010cde1c,16,fn_71010cde1c,unknown,game?,O
 0x71010cde2c,4,fn_71010cde2c,unknown,game?,O
 0x71010cde30,4,fn_71010cde30,unknown,game?,O
-0x71010cde34,596,fn_71010cde34,unknown,game?,U
+0x71010cde34,596,fn_71010cde34,unknown,game?,O
 0x71010ce088,60,fn_71010ce088,unknown,game?,O
 0x71010ce0c4,60,fn_71010ce0c4,unknown,game?,O
 0x71010ce100,4,operator.delete,symbol,game?,O
-0x71010ce104,596,fn_71010ce104,unknown,game?,U
+0x71010ce104,596,fn_71010ce104,unknown,game?,O
 0x71010ce358,4,operator.delete,symbol,game?,O
 0x71010ce35c,16,fn_71010ce35c,unknown,game?,O
 0x71010ce36c,4,fn_71010ce36c,unknown,game?,O
 0x71010ce370,4,fn_71010ce370,unknown,game?,O
 0x71010ce374,28,fn_71010ce374,unknown,game?,O
 0x71010ce390,4,operator.delete,symbol,game?,O
-0x71010ce394,596,fn_71010ce394,unknown,game?,U
+0x71010ce394,596,fn_71010ce394,unknown,game?,O
 0x71010ce5e8,8,CEnemyMovement::refl_Equals,reflection,game,O
 0x71010ce5f0,8,CEnemyMovement::refl_Hash,reflection,game,O
 0x71010ce5f8,28,CEnemyMovement::refl_TypeOf,reflection,game,O

@@ -30,6 +30,7 @@
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CLiquidSimulationComponent.h"
+#include "game/CPlayerInfo.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
@@ -511,13 +512,12 @@ struct UnkLiquidPoolMover_ovb0075 {
     }
 };
 
-s32 fn_7100f0d7b0(void* list, UnkLiquidPoolEnter_ovb0075* self, const base::math::Vector3* pos);
-
 void fn_7100901dd4(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolActor_ovb0075* actor, const base::math::Vector3* pos) {
     fn_7100a45f08(self, actor, pos);
     if (self->field_0x9b8 == 0 && !actor->field_0x1b5 && fn_7100df5c38(g_unk_7101d47310, actor)) {
         char* player = reinterpret_cast<char*>(fn_7100dec788(g_unk_7101d47310));
-        if (fn_7100f0d7b0(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38, self, pos) == 0)
+        if (fn_7100f0d7b0(reinterpret_cast<UnkPlayerInfo_ovb0071*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38), self,
+                          reinterpret_cast<const base::math::CVector3D*>(pos)) == 0)
             self->SetRatio(reinterpret_cast<const f32*>(player + 0x44), 4, true);
         return;
     }

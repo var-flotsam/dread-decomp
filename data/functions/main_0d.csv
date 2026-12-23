@@ -2652,7 +2652,7 @@ address,size,name,name_source,subsystem,status
 0x7100d4cf04,336,fn_7100d4cf04,unknown,unknown,O
 0x7100d4d054,2256,fn_7100d4d054,unknown,unknown,U
 0x7100d4d924,476,fn_7100d4d924,unknown,game?,U
-0x7100d4db00,484,fn_7100d4db00,unknown,ai/navmesh?,U
+0x7100d4db00,484,fn_7100d4db00,unknown,ai/navmesh?,O
 0x7100d4dce4,204,fn_7100d4dce4,unknown,game/player?,m
 0x7100d4ddb0,76,fn_7100d4ddb0,unknown,game?,m
 0x7100d4de00,4900,fn_7100d4de00,unknown,ai/navmesh?,m
@@ -4110,7 +4110,7 @@ address,size,name,name_source,subsystem,status
 0x7100d87bd0,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<CGameLink<CEntity>>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100d87bd8,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<CGameLink<CEntity>>>::refl_MoveAssign,reflection,engine/reflection,O
 0x7100d87be0,432,fn_7100d87be0,unknown,engine/reflection?,O
-0x7100d87d90,400,fn_7100d87d90,unknown,engine/reflection?,U
+0x7100d87d90,400,fn_7100d87d90,unknown,engine/reflection?,O
 0x7100d87f20,80,fn_7100d87f20,unknown,engine/reflection?,O
 0x7100d87f70,56,fn_7100d87f70,unknown,engine/reflection?,O
 0x7100d87fa8,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<CGameLink<CEntity>>>::Count,reflection,engine/reflection,O

@@ -271,6 +271,10 @@ void EraseEntry48AtIndex(UnkCollection48_A2_b68* collection, u32 index) {
 
 __attribute__((flatten)) void fn_71002cb454(base::UnkCollectionIter<UnkElement>* it) { base::refl_IterSync(it); }
 
+// The same code as fn_71002cb454, at another address.
+// CLEANUP(steering): inlining: the shared sync is inlined here, as in fn_71002cb454
+__attribute__((flatten)) void fn_71002cafac(base::UnkCollectionIter<UnkElement>* it) { base::refl_IterSync(it); }
+
 typedef base::UnkIterValue<UnkElement, u32> UnkElementValue;
 
 void fn_71002cc9fc(void* dst, const void* src) {

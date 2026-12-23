@@ -315,8 +315,8 @@ address,size,name,name_source,subsystem,status
 0x7100b095c4,168,base::reflection::CollectionTypeMapper<base::global::CRntVector<GUI::CDisplayObjectDef*>>::ConstBegin,reflection,engine/reflection,O
 0x7100b0966c,176,base::reflection::CollectionTypeMapper<base::global::CRntVector<GUI::CDisplayObjectDef*>>::ConstEnd,reflection,engine/reflection,O
 0x7100b09720,252,fn_7100b09720,unknown,engine/reflection?,O
-0x7100b09820,744,fn_7100b09820,unknown,engine/reflection?,U
-0x7100b09b10,624,fn_7100b09b10,unknown,engine/reflection?,U
+0x7100b09820,744,fn_7100b09820,unknown,engine/reflection?,O
+0x7100b09b10,624,fn_7100b09b10,unknown,engine/reflection?,O
 0x7100b09d80,880,fn_7100b09d80,unknown,engine/reflection?,O
 0x7100b0a0f0,8,fn_7100b0a0f0,unknown,engine/reflection?,O
 0x7100b0a100,848,fn_7100b0a100,unknown,engine/reflection?,O
@@ -3916,7 +3916,7 @@ address,size,name,name_source,subsystem,status
 0x7100baaf38,4,fn_7100baaf38,unknown,game/characters?,O
 0x7100baaf3c,36,fn_7100baaf3c,unknown,game/characters?,O
 0x7100baaf60,648,fn_7100baaf60,unknown,game/characters?,O
-0x7100bab1e8,428,fn_7100bab1e8,unknown,game/characters?,U
+0x7100bab1e8,428,fn_7100bab1e8,unknown,game/characters?,O
 0x7100bab394,28,CCharClassFakeDropEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bab3b0,12,CCharClassFakeDropEvent::refl_Equals,reflection,game/characters,O
 0x7100bab3bc,8,CCharClassFakeDropEvent::refl_Hash,reflection,game/characters,O

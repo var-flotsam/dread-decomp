@@ -1,12 +1,14 @@
 // CSamusGunComponent unit (unit 1315 of tools/tu_map.py): on an item change, a change of the current
 // missile runs fn_7100859938, and each of eleven item ids makes the gun refresh one of two states
-// (its virtual 0x170 or 0x178). Names and layouts are placeholders.
+// (its virtual 0x170 or 0x178). fn_710085befc is the callback that hands it a copy of the message.
+// Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/CSamusGunComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "types.h"
 
+struct UnkSamusGun_ovb0070;
 struct UnkSamusGun_l85a498;
 
 struct UnkSamusGunVtable_l85a498 {
@@ -17,6 +19,13 @@ struct UnkSamusGunVtable_l85a498 {
 
 struct UnkSamusGun_l85a498 {
     UnkSamusGunVtable_l85a498* vtable;
+};
+
+// The item-change message.
+struct UnkGunRequest_ovb0070 {
+    base::global::CStrId id;
+    u32 field_0x8;
+    bool field_0xc;
 };
 
 static inline CGameBBPropID& Qid_l85a498(UnkPropertyEx<>& item) {
@@ -53,5 +62,11 @@ bool fn_710085a498(UnkSamusGun_l85a498* self, const base::global::CStrId* item) 
         self->vtable->vf_0x178(self);
     if (item->data->Key() == 0x9409e1193b571675)
         self->vtable->vf_0x178(self);
+    return false;
+}
+
+bool fn_710085befc(UnkSamusGun_ovb0070* self, const UnkGunRequest_ovb0070& request) {
+    UnkGunRequest_ovb0070 copy = request;
+    fn_710085a498(reinterpret_cast<UnkSamusGun_l85a498*>(self), &copy.id);
     return false;
 }

@@ -935,7 +935,7 @@ address,size,name,name_source,subsystem,status
 0x710034dc8c,200,fn_710034dc8c,unknown,game/components?,M
 0x710034dd54,220,fn_710034dd54,unknown,game/components?,O
 0x710034de30,220,fn_710034de30,unknown,game/components?,O
-0x710034df0c,428,fn_710034df0c,unknown,game/components?,U
+0x710034df0c,428,fn_710034df0c,unknown,game/components?,O
 0x710034e0b8,180,fn_710034e0b8,unknown,game/components?,O
 0x710034e16c,192,fn_710034e16c,unknown,game/components?,O
 0x710034e22c,612,fn_710034e22c,unknown,game/components?,m
@@ -3948,7 +3948,7 @@ address,size,name,name_source,subsystem,status
 0x71003b78f8,364,fn_71003b78f8,unknown,game/ai?,O
 0x71003b7a64,240,fn_71003b7a64,unknown,game/ai?,O
 0x71003b7b54,604,fn_71003b7b54,unknown,game/ai?,O
-0x71003b7db0,440,fn_71003b7db0,unknown,game/ai?,U
+0x71003b7db0,440,fn_71003b7db0,unknown,game/ai?,O
 0x71003b7f70,488,fn_71003b7f70,unknown,game/ai?,O
 0x71003b8158,4,CCharClassAutclastChargeAttack::refl_AddAttributes,reflection,game/characters,O
 0x71003b815c,244,CCharClassAutclastChargeAttack::refl_GetClass,reflection,game/characters,O
