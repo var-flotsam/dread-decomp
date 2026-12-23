@@ -25,12 +25,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSceneModelAnimationComponent() override;
-    // Documented unknown: a string id nothing but the constructor and the destructor touches (data/documented_unknowns.csv)
-    base::global::CStrId field_0x58;  // 0x58
+    base::global::CStrId model_anim;  // 0x58: the animation last set as the component's sModelAnim (the name is inferred, after that property)
     base::global::CRntVector<SceneModelAnimation> animations;  // 0x60: the scene models' animations (the name is inferred)
 };
 static_assert(sizeof(CCharClassSceneModelAnimationComponent) == 0x88, "CCharClassSceneModelAnimationComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CCharClassSceneModelAnimationComponent, model_anim) == 0x58, "CCharClassSceneModelAnimationComponent::model_anim");
 static_assert(offsetof(CCharClassSceneModelAnimationComponent, animations) == 0x60, "CCharClassSceneModelAnimationComponent::animations");
 #pragma GCC diagnostic pop

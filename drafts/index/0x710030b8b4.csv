@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710030b8b4,352,drafts/game/CAbilityGhostAura/fn_710030b8b4.cpp,control flow,79.3,15,lean-callee1,tail release layout: one extra branch; 16 bytes longer around the hit-ref destructors
+0x710030b8b4,352,drafts/game/CAbilityGhostAura/CAbilityGhostAura_ProbeBelow_l30b8b4.cpp,registers or order,85.2,13,cloud3,only x19 and x20 swapped (the movement pointer against the third argument and the result)

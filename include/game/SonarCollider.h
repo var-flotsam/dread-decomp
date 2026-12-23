@@ -2,7 +2,7 @@
 
 // One collider of CDemolitionBlockSonarTargetComponent that the sonar can show (the name is inferred: no RTTI,
 // reflected type or string names it). fn_7100a0ed5c builds it from the owner, the collider and an id; it is polymorphic
-// (its virtual table is the original's object at 0x7101a8b8b0, its destructor fn_7100a0ef60). fn_7100a0f37c says
+// (its virtual table is the original's object at 0x7101a8b8a0, its destructor fn_7100a0ef60). fn_7100a0f37c says
 // whether the collider is on.
 #include "base/global/CRntVector.h"
 #include "types.h"

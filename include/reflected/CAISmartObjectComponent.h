@@ -34,7 +34,7 @@ public:
     f32 fUseTime;  // 0x4c
     f32 reset_time_left = 0.0f;  // 0x50: the time until the object can be used again (the name is inferred, after fResetTime)
     s32 iSpawnDirection;  // 0x54
-    bool spawned_actor_gone;  // 0x58: whether the actor of the owner's spawn point is gone (the name is inferred)
+    bool spawn_group_disabled;  // 0x58: whether the spawn group of the owner's spawn point is off (the name is inferred)
 };
 static_assert(sizeof(CAISmartObjectComponent) == 0x60, "CAISmartObjectComponent size");
 #pragma GCC diagnostic push
@@ -44,5 +44,5 @@ static_assert(offsetof(CAISmartObjectComponent, fResetTime) == 0x48, "CAISmartOb
 static_assert(offsetof(CAISmartObjectComponent, fUseTime) == 0x4c, "CAISmartObjectComponent::fUseTime");
 static_assert(offsetof(CAISmartObjectComponent, reset_time_left) == 0x50, "CAISmartObjectComponent::reset_time_left");
 static_assert(offsetof(CAISmartObjectComponent, iSpawnDirection) == 0x54, "CAISmartObjectComponent::iSpawnDirection");
-static_assert(offsetof(CAISmartObjectComponent, spawned_actor_gone) == 0x58, "CAISmartObjectComponent::spawned_actor_gone");
+static_assert(offsetof(CAISmartObjectComponent, spawn_group_disabled) == 0x58, "CAISmartObjectComponent::spawn_group_disabled");
 #pragma GCC diagnostic pop

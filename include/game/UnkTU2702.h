@@ -176,3 +176,6 @@ void* fn_71010ffe3c(UnkAICall_b0143* self, UnkAIResult_b0143* arg, bool flag);
 bool fn_710110592c(char* p0, char* p1);
 u64 fn_710110f224(char* p0);
 u64 fn_710110f230(char* p0);
+// Whether any slot of the component's slot set has both of its ids set.
+struct UnkSlotSelf_l10a0a4;
+bool fn_710110a0a4(UnkSlotSelf_l10a0a4* self);

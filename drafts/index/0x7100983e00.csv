@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100983e00,1252,drafts/game/UnkTU1454/UnkTU1454_Aim_l983e00.cpp,operations,14.7,255,anyu1222d,opcodes 90.9% in order; frame matches; 301 vs 313 instrs: reset tails (armed/heldTime/heldDirection) laid out

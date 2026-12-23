@@ -26,13 +26,13 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CNailongThornMovementComponent() override;
     CCharClassNailongThornMovementComponent* nailong_thorn_movement_def;  // 0x5d0: the component's definition as a CCharClassNailongThornMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
-    bool hit_done = false;  // 0x5d8: whether the thorn has hit an entity (the name is inferred)
-    bool impact_triggered = false;  // 0x5d9: whether the timeline "onimpact" has been started (the name is inferred)
-    u32 thorn_type = 0;  // 0x5dc: which attack shot the thorn: 0 a Nailong's, else a Depthorn's (the name is inferred)
-    bool use_sine_wave = false;  // 0x5e0: whether the thorn swings (the name is inferred, after CCharClassNailongThornsAttack's bUseSineWavesInSequenceShoot)
-    f32 sine_phase = 0.0f;  // 0x5e4: the phase of the swing (the name is inferred)
-    f32 amplitude = 0.0f;  // 0x5e8: the amplitude of the swing (the definition's fAmplitude)
-    f32 frequency = 0.0f;  // 0x5ec: the frequency of the swing (the definition's fFrequency)
+    bool hit_done;  // 0x5d8: whether the thorn has hit an entity (the name is inferred)
+    bool impact_triggered;  // 0x5d9: whether the timeline "onimpact" has been started (the name is inferred)
+    u32 thorn_type;  // 0x5dc: which attack shot the thorn: 0 a Nailong's, else a Depthorn's (the name is inferred)
+    bool use_sine_wave;  // 0x5e0: whether the thorn swings (the name is inferred, after CCharClassNailongThornsAttack's bUseSineWavesInSequenceShoot)
+    f32 sine_phase;  // 0x5e4: the phase of the swing (the name is inferred)
+    f32 amplitude;  // 0x5e8: the amplitude of the swing (the definition's fAmplitude)
+    f32 frequency;  // 0x5ec: the frequency of the swing (the definition's fFrequency)
 };
 static_assert(sizeof(CNailongThornMovementComponent) == 0x5f0, "CNailongThornMovementComponent size");
 #pragma GCC diagnostic push

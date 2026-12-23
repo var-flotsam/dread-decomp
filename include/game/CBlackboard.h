@@ -8,6 +8,7 @@
 // a section is created on first use. Which method does what is inferred from the code, so the
 // methods keep their addresses as names, and members and layouts are placeholders.
 
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntString.h"
@@ -82,6 +83,11 @@ __attribute__((always_inline)) inline CBlackboard::CSection** UnkBlackboardFindS
     }
     return &self->sections[self->count];
 }
+
+// The sections as parallel arrays (the blackboard's at +0x8, a group's at +0x38).
+using UnkSectionArray_b0026 = base::global::CRntSmallDictionary<base::global::CStrId, CBlackboard::CSection*>;
+// Removes the entry in `slot`; returns the slot.
+CBlackboard::CSection** fn_7101048588(UnkSectionArray_b0026* self, CBlackboard::CSection** slot);
 
 // Whether a section is named by `key` (src/game/CBlackboard.cpp).
 bool fn_7101047208(CBlackboard* self, const base::global::CStrId& key);

@@ -36,8 +36,7 @@ public:
     DropProbabilities oMeleeChargeShotDropProbabilities;  // 0xd0: what the owner drops now to a melee or charged shot (the name is the definition's member's)
     f32 radius = 0.0f;  // 0x160: the radius of the owner, which its drops start from (the name is inferred, after that function)
     u32 crazy_drop_count = 0;  // 0x164: how often the owner has dropped for its crazy event (the name is inferred)
-    // Documented unknown: a flag of the X parasites it drops that nothing found sets (data/documented_unknowns.csv)
-    bool field_0x168 = false;  // 0x168
+    bool force_x_parasite_drop;  // 0x168: whether the owner drops an X parasite in any case (the name is inferred, after the tunable bForceXParasiteDrop)
     CCharClassDropComponent* drop_def;  // 0x170: the component's definition as a CCharClassDropComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CDropComponent) == 0x178, "CDropComponent size");
@@ -47,5 +46,6 @@ static_assert(offsetof(CDropComponent, oDropProbabilities) == 0x40, "CDropCompon
 static_assert(offsetof(CDropComponent, oMeleeChargeShotDropProbabilities) == 0xd0, "CDropComponent::oMeleeChargeShotDropProbabilities");
 static_assert(offsetof(CDropComponent, radius) == 0x160, "CDropComponent::radius");
 static_assert(offsetof(CDropComponent, crazy_drop_count) == 0x164, "CDropComponent::crazy_drop_count");
+static_assert(offsetof(CDropComponent, force_x_parasite_drop) == 0x168, "CDropComponent::force_x_parasite_drop");
 static_assert(offsetof(CDropComponent, drop_def) == 0x170, "CDropComponent::drop_def");
 #pragma GCC diagnostic pop

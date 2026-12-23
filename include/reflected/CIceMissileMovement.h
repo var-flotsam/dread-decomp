@@ -23,10 +23,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIceMissileMovement() override;
-    bool uses_base_lists = true;  // 0x620: whether slots 0x2d8 and 0x2e0 give every projectile's lists and not the ice missile's own (the name is inferred)
+    bool has_ice = true;  // 0x620: whether the missile still has its ice, which lava melts (the name is inferred, after its timelines onlaunchnoice and onimpactnoicesucceed)
 };
 static_assert(sizeof(CIceMissileMovement) == 0x628, "CIceMissileMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CIceMissileMovement, uses_base_lists) == 0x620, "CIceMissileMovement::uses_base_lists");
+static_assert(offsetof(CIceMissileMovement, has_ice) == 0x620, "CIceMissileMovement::has_ice");
 #pragma GCC diagnostic pop

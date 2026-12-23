@@ -59,3 +59,8 @@ base::math::Vector3 fn_7100d7c7a0(const UnkEntityCollided* self);
 void* fn_7100d7c214(char* self);
 base::snd::SoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 bool fn_7100d7b184(UnkBossOwner_b49* owner);
+// The entity's step, and the factor its time is scaled by.
+struct UnkEntityUpd_b0220;
+struct UnkFactorEntity;
+void fn_7100d7b068(f32 dt, UnkEntityUpd_b0220* self, bool flag);
+f32 fn_7100d7ce40(UnkFactorEntity* self);

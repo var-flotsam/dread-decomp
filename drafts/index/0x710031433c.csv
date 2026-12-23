@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710031433c,456,drafts/game/CAbilityGhostAura/CAbilityGhostAura_Request_l31433c.cpp,control flow,48.7,58,anyu1222d,range test placed before the busy test; found state not kept in two registers (x23/x21 plus flag w24)
+0x710031433c,456,drafts/game/CAbilityGhostAura/CAbilityGhostAura_Request_l31433c.cpp,registers or order,77.2,26,cloud3,block placement only: the 'state found' block sits before the leave-state block; original places it after

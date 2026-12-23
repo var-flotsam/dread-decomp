@@ -46,9 +46,6 @@ using base::reflection::UnkReflValue;
 
 using UnkNameSet_b0026 = base::global::CRntSmallDictionary<CStrId, CStrId>;
 
-// The sections as parallel arrays (the blackboard's at +0x8, a group's at +0x38).
-using UnkSectionArray_b0026 = base::global::CRntSmallDictionary<CStrId, CBlackboard::CSection*>;
-
 // Releases the ids and empties the arrays (the storage is kept), testing the count first.
 static void ClearIfAny(UnkSectionArray_b0026* self) {
     if (self->count && self->keys) {

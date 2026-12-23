@@ -36,7 +36,7 @@ public:
     u32 collision_flags = 0x1090;  // 0x80: the collision flags its collider gets (the name is inferred)
     game::logic::collision::CCollider* collider = nullptr;  // 0x88: the collider that has the trigger's shape (the name is its class's)
     game::logic::collision::CShape* shape;  // 0x90: the trigger's shape (the name is its class's)
-    u32 bounds_flags = 0;  // 0x98: the collision flags of the colliders an actor's box is taken from (the name is inferred)
+    u32 entity_collider_flags = 0;  // 0x98: the collision flags of the colliders by which an entity is taken to be inside (the name is inferred)
     CCharClassBaseTriggerComponent* base_trigger_def;  // 0xa0: the component's definition as a CCharClassBaseTriggerComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     base::FixedVector<TriggerEntityContact, 32> entities_inside;  // 0xa8: the entities inside the trigger, and where each touches it (the name is inferred)
     base::FixedVector<TriggerShotContact, 64> shots_inside;  // 0x3ac: the shots inside the trigger, and where each touches it (the name is inferred)
@@ -57,7 +57,7 @@ static_assert(sizeof(CBaseTriggerComponent) == 0xac0, "CBaseTriggerComponent siz
 static_assert(offsetof(CBaseTriggerComponent, collision_flags) == 0x80, "CBaseTriggerComponent::collision_flags");
 static_assert(offsetof(CBaseTriggerComponent, collider) == 0x88, "CBaseTriggerComponent::collider");
 static_assert(offsetof(CBaseTriggerComponent, shape) == 0x90, "CBaseTriggerComponent::shape");
-static_assert(offsetof(CBaseTriggerComponent, bounds_flags) == 0x98, "CBaseTriggerComponent::bounds_flags");
+static_assert(offsetof(CBaseTriggerComponent, entity_collider_flags) == 0x98, "CBaseTriggerComponent::entity_collider_flags");
 static_assert(offsetof(CBaseTriggerComponent, base_trigger_def) == 0xa0, "CBaseTriggerComponent::base_trigger_def");
 static_assert(offsetof(CBaseTriggerComponent, entities_inside) == 0xa8, "CBaseTriggerComponent::entities_inside");
 static_assert(offsetof(CBaseTriggerComponent, shots_inside) == 0x3ac, "CBaseTriggerComponent::shots_inside");

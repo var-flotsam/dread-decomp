@@ -10,7 +10,17 @@
 
 struct UnkTable_0x28_01025a9c;
 struct UnkSoundOwned_b0038;
-struct UnkAudioPreset_b0038;
+// An audio preset, as the sound manager reads it.
+struct UnkAudioPreset_b0038 {
+    u8 pad_0x0[0x58];
+    u64 key;  // 0x58
+    u8 pad_0x60[0x578 - 0x60];
+    s32 max_sounds;  // 0x578
+    f32 min_volume;  // 0x57c
+    u8 pad_0x580[0x5a8 - 0x580];
+    f32 field_0x5a8;
+};
+static_assert(__builtin_offsetof(UnkAudioPreset_b0038, field_0x5a8) == 0x5a8, "UnkAudioPreset_b0038 layout");
 namespace base::snd { struct SoundHandle; }
 struct UnkDropPlayer_ovb0208;
 struct UnkDropTarget;

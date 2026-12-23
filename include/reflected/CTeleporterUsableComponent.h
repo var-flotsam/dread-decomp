@@ -37,7 +37,7 @@ public:
     base::global::CStrId sScenarioName;  // 0x548
     base::global::CStrId sTargetSpawnPoint;  // 0x550
     base::global::CStrId target_scenario;  // 0x558: the scenario the teleporter goes to (the name is inferred)
-    base::global::CStrId target_actor;  // 0x560: where in target_scenario the player appears (the name is inferred)
+    base::global::CStrId target_spawn_point;  // 0x560: the spawn point of target_scenario where the player appears (the name is inferred, after sTargetSpawnPoint)
     AnimationListener animation_listener;  // 0x568: its registration with the player's animation component (the name is inferred)
     ETeleporterColorSphere eTeleporterColorSphere;  // 0x588
     CGameLink<CEntity> wpFrozenPlatform;  // 0x590
@@ -50,7 +50,7 @@ static_assert(offsetof(CTeleporterUsableComponent, sLevelName) == 0x540, "CTelep
 static_assert(offsetof(CTeleporterUsableComponent, sScenarioName) == 0x548, "CTeleporterUsableComponent::sScenarioName");
 static_assert(offsetof(CTeleporterUsableComponent, sTargetSpawnPoint) == 0x550, "CTeleporterUsableComponent::sTargetSpawnPoint");
 static_assert(offsetof(CTeleporterUsableComponent, target_scenario) == 0x558, "CTeleporterUsableComponent::target_scenario");
-static_assert(offsetof(CTeleporterUsableComponent, target_actor) == 0x560, "CTeleporterUsableComponent::target_actor");
+static_assert(offsetof(CTeleporterUsableComponent, target_spawn_point) == 0x560, "CTeleporterUsableComponent::target_spawn_point");
 static_assert(offsetof(CTeleporterUsableComponent, animation_listener) == 0x568, "CTeleporterUsableComponent::animation_listener");
 static_assert(offsetof(CTeleporterUsableComponent, eTeleporterColorSphere) == 0x588, "CTeleporterUsableComponent::eTeleporterColorSphere");
 static_assert(offsetof(CTeleporterUsableComponent, wpFrozenPlatform) == 0x590, "CTeleporterUsableComponent::wpFrozenPlatform");

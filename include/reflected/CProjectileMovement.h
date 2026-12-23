@@ -47,31 +47,31 @@ public:
     WeakHandle* hit_listener = nullptr;  // 0x4d0: what is told about the projectile's hits (the name is inferred)
     base::color::CColor4F color = {1.0f, 1.0f, 1.0f, 1.0f};  // 0x4d8: a colour of the projectile, white unless its class sets one (the name is inferred)
     bool has_color = false;  // 0x4e8: whether color has been set (the name is inferred)
-    base::math::CVector3D aim_dir = {};  // 0x4ec: the direction of the line the projectile was shot along (the name is inferred)
-    base::math::CVector3D aim_side = {};  // 0x4f8: the direction across aim_dir (the name is inferred)
+    base::math::CVector3D cast_back_dir = {};  // 0x4ec: the direction the hit check is started back along (the name is inferred)
+    base::math::CVector3D side_dir = {};  // 0x4f8: the direction across the flight in which side_speed moves the projectile (the name is inferred)
     // Documented unknown: a number only the constructor and the start zero (data/documented_unknowns.csv)
     f32 field_0x504 = 0.0f;  // 0x504
-    f32 side_speed = 0.0f;  // 0x508: the speed along aim_side (the name is inferred)
+    f32 side_speed = 0.0f;  // 0x508: the speed along side_dir (the name is inferred)
     f32 side_friction = 0.0f;  // 0x50c: how fast side_speed dies away (the name is inferred)
-    base::math::CVector3D aim_pos = {};  // 0x510: the point aim_dir starts from (the name is inferred)
-    f32 aim_dist = 0.0f;  // 0x51c: how far before aim_pos the check starts (the name is inferred)
+    base::math::CVector3D cast_back_limit_pos = {};  // 0x510: a point of the line behind which the hit check is not started (the name is inferred)
+    f32 cast_back_dist = 0.0f;  // 0x51c: how far back the hit check is started (the name is inferred)
     f32 life_time_left = -1.0f;  // 0x520: the time left of fMaxLifeTime (the name is inferred)
     bool end_timeline_started = false;  // 0x524: whether the timeline of the projectile's end has been started (the name is inferred)
     bool hit_stopped = false;  // 0x525: whether a hit has stopped the projectile (the name is inferred)
     CollisionHit last_hit;  // 0x528: the hit the projectile went by last (the name is inferred; game/CollisionHit.h)
-    bool follow_shooter = true;  // 0x570: whether the drift follows the shooter's velocity (the name is inferred)
+    bool follow_shooter = true;  // 0x570: whether the drift is kept up with the shooter's velocity (the name is inferred)
     bool update_angles = true;  // 0x571: whether the update turns the owner (the name is inferred)
     bool check_overlap = false;  // 0x572: whether the hit check looks for overlaps too (the name is inferred)
     u32 overlap_mask = 0;  // 0x574: the collision layers of that check (the name is inferred)
     bool stopped = false;  // 0x578: whether the projectile has stopped moving (the name is inferred)
-    bool move_sound_playing = false;  // 0x579: whether move_sound is playing (the name is inferred)
-    u32 move_sound_arg = 0;  // 0x57c: the third argument move_sound was started with (the name is inferred)
-    base::core::CAssetLink move_sound;  // 0x580: the sound of the flight, with the resource its path resolves to (the name is inferred)
+    bool in_liquid = false;  // 0x579: whether the projectile is in a liquid (the name is inferred)
+    u32 liquid_type = 0;  // 0x57c: which liquid the projectile is in, a CLiquidPoolBaseComponent::ELiquidType (the name is inferred)
+    base::core::CAssetLink liquid_splash_sound;  // 0x580: the sound of the projectile entering or leaving a liquid (the name is its preset's, liquidsplash)
     base::global::CStrId timeline_id;  // 0x598: the id of the timeline started last (the name is inferred)
     SubAreaCallback sub_area_callback;  // 0x5a0: its registration for changes of the sub-area (the name is inferred)
-    f32 launch_dir_y = 0.0f;  // 0x5b8: the y of the direction the parabola starts in (the name is inferred)
-    f32 launch_dir_x = 0.0f;  // 0x5bc: the x of the direction the parabola starts in (the name is inferred)
-    f32 launch_speed = 0.0f;  // 0x5c0: the speed the parabola starts with (the name is inferred)
+    f32 launch_dir_y;  // 0x5b8: the y of the direction the parabola starts in (the name is inferred)
+    f32 launch_dir_x;  // 0x5bc: the x of the direction the parabola starts in (the name is inferred)
+    f32 launch_speed;  // 0x5c0: the speed the parabola starts with (the name is inferred)
     CCharClassProjectileMovement* projectile_movement_def;  // 0x5c8: the component's definition as a CCharClassProjectileMovement, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CProjectileMovement) == 0x5d0, "CProjectileMovement size");
@@ -91,12 +91,12 @@ static_assert(offsetof(CProjectileMovement, last_shooter_pos) == 0x4c4, "CProjec
 static_assert(offsetof(CProjectileMovement, hit_listener) == 0x4d0, "CProjectileMovement::hit_listener");
 static_assert(offsetof(CProjectileMovement, color) == 0x4d8, "CProjectileMovement::color");
 static_assert(offsetof(CProjectileMovement, has_color) == 0x4e8, "CProjectileMovement::has_color");
-static_assert(offsetof(CProjectileMovement, aim_dir) == 0x4ec, "CProjectileMovement::aim_dir");
-static_assert(offsetof(CProjectileMovement, aim_side) == 0x4f8, "CProjectileMovement::aim_side");
+static_assert(offsetof(CProjectileMovement, cast_back_dir) == 0x4ec, "CProjectileMovement::cast_back_dir");
+static_assert(offsetof(CProjectileMovement, side_dir) == 0x4f8, "CProjectileMovement::side_dir");
 static_assert(offsetof(CProjectileMovement, side_speed) == 0x508, "CProjectileMovement::side_speed");
 static_assert(offsetof(CProjectileMovement, side_friction) == 0x50c, "CProjectileMovement::side_friction");
-static_assert(offsetof(CProjectileMovement, aim_pos) == 0x510, "CProjectileMovement::aim_pos");
-static_assert(offsetof(CProjectileMovement, aim_dist) == 0x51c, "CProjectileMovement::aim_dist");
+static_assert(offsetof(CProjectileMovement, cast_back_limit_pos) == 0x510, "CProjectileMovement::cast_back_limit_pos");
+static_assert(offsetof(CProjectileMovement, cast_back_dist) == 0x51c, "CProjectileMovement::cast_back_dist");
 static_assert(offsetof(CProjectileMovement, life_time_left) == 0x520, "CProjectileMovement::life_time_left");
 static_assert(offsetof(CProjectileMovement, end_timeline_started) == 0x524, "CProjectileMovement::end_timeline_started");
 static_assert(offsetof(CProjectileMovement, hit_stopped) == 0x525, "CProjectileMovement::hit_stopped");
@@ -106,9 +106,9 @@ static_assert(offsetof(CProjectileMovement, update_angles) == 0x571, "CProjectil
 static_assert(offsetof(CProjectileMovement, check_overlap) == 0x572, "CProjectileMovement::check_overlap");
 static_assert(offsetof(CProjectileMovement, overlap_mask) == 0x574, "CProjectileMovement::overlap_mask");
 static_assert(offsetof(CProjectileMovement, stopped) == 0x578, "CProjectileMovement::stopped");
-static_assert(offsetof(CProjectileMovement, move_sound_playing) == 0x579, "CProjectileMovement::move_sound_playing");
-static_assert(offsetof(CProjectileMovement, move_sound_arg) == 0x57c, "CProjectileMovement::move_sound_arg");
-static_assert(offsetof(CProjectileMovement, move_sound) == 0x580, "CProjectileMovement::move_sound");
+static_assert(offsetof(CProjectileMovement, in_liquid) == 0x579, "CProjectileMovement::in_liquid");
+static_assert(offsetof(CProjectileMovement, liquid_type) == 0x57c, "CProjectileMovement::liquid_type");
+static_assert(offsetof(CProjectileMovement, liquid_splash_sound) == 0x580, "CProjectileMovement::liquid_splash_sound");
 static_assert(offsetof(CProjectileMovement, timeline_id) == 0x598, "CProjectileMovement::timeline_id");
 static_assert(offsetof(CProjectileMovement, sub_area_callback) == 0x5a0, "CProjectileMovement::sub_area_callback");
 static_assert(offsetof(CProjectileMovement, launch_dir_y) == 0x5b8, "CProjectileMovement::launch_dir_y");

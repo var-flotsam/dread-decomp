@@ -37,7 +37,7 @@ public:
     // Documented unknown: a time or factor of 0.5 only the constructor sets (data/documented_unknowns.csv)
     f32 field_0x55c = 0.5f;  // 0x55c
     bool can_use = true;  // 0x560: whether the station can be used now (the name is inferred)
-    f32 cube_map_value = 0.0f;  // 0x564: the cube map's number as it was when the station was enabled, given back when it is disabled (the name is inferred)
+    f32 cube_map_intensity = 1.0f;  // 0x564: the cube map's intensity as it was when the station was enabled, given back when it is disabled (the name is inferred, after CCubeMapComponent's intensity)
     bool use_started = false;  // 0x568: whether the use has begun (the name is inferred)
 };
 static_assert(sizeof(CSaveStationUsableComponent) == 0x570, "CSaveStationUsableComponent size");
@@ -48,6 +48,6 @@ static_assert(offsetof(CSaveStationUsableComponent, game_saved) == 0x550, "CSave
 static_assert(offsetof(CSaveStationUsableComponent, level_music_wait_time) == 0x554, "CSaveStationUsableComponent::level_music_wait_time");
 static_assert(offsetof(CSaveStationUsableComponent, save_time) == 0x558, "CSaveStationUsableComponent::save_time");
 static_assert(offsetof(CSaveStationUsableComponent, can_use) == 0x560, "CSaveStationUsableComponent::can_use");
-static_assert(offsetof(CSaveStationUsableComponent, cube_map_value) == 0x564, "CSaveStationUsableComponent::cube_map_value");
+static_assert(offsetof(CSaveStationUsableComponent, cube_map_intensity) == 0x564, "CSaveStationUsableComponent::cube_map_intensity");
 static_assert(offsetof(CSaveStationUsableComponent, use_started) == 0x568, "CSaveStationUsableComponent::use_started");
 #pragma GCC diagnostic pop

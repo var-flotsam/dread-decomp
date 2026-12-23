@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710082c28c,552,drafts/game/CPlatformTrapGrapplePointComponent/CPlatformTrapGrapplePointComponent_Send_l82c28c.cpp,operations,67.9,43,anyu1222d,95.7% opcodes in order: original keeps three values (two request words pairs and w8) across the guard with ldp

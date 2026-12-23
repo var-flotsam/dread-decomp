@@ -35,13 +35,11 @@ bool fn_7100438a44(UnkPowerPulse_l438a44* self) {
     UnkActor* owner = self->owner;
     base::math::CVector3D toTarget = Pos_l438a44(target) - Pos_l438a44(owner);
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
-    bool ahead = toTarget.x * m.m[2] + toTarget.y * m.m[6] + toTarget.z * m.m[10] >= 0.0f;
-    bool turns = false;
-    if (!ahead) {
-        void* movement = self->owner->field_0x218;
-        if (!movement)
-            return false;
-        turns = fn_71010cab0c(movement);
-    }
-    return ahead | turns;
+    f32 forwardX = m.m[2];
+    f32 forwardY = m.m[6];
+    f32 forwardZ = m.m[10];
+    bool ahead = toTarget.x * forwardX + toTarget.y * forwardY + toTarget.z * forwardZ >= 0.0f;
+    if (!ahead && !self->owner->field_0x218)
+        return false;
+    return (!ahead && fn_71010cab0c(self->owner->field_0x218)) || ahead;
 }

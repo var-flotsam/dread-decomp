@@ -25,7 +25,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFrozenPlatformComponent() override;
-    base::DeferredCallback<bool> freeze_callback;  // 0x40: its registration with the game manager's callbacks on that flag (the name is inferred)
+    base::DeferredCallback<bool> cooldown_callback;  // 0x40: told when the cooldown flag changes (the name is inferred, after SetCooldownFlag)
     CGameLink<CEntity> wpWeightPlatform;  // 0x58
     // Documented unknown: the last bytes of the class, which nothing touches; their type is unknown and u64 stands for them (data/documented_unknowns.csv)
     u64 field_0x98;  // 0x98
@@ -33,6 +33,6 @@ public:
 static_assert(sizeof(CFrozenPlatformComponent) == 0xa0, "CFrozenPlatformComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CFrozenPlatformComponent, freeze_callback) == 0x40, "CFrozenPlatformComponent::freeze_callback");
+static_assert(offsetof(CFrozenPlatformComponent, cooldown_callback) == 0x40, "CFrozenPlatformComponent::cooldown_callback");
 static_assert(offsetof(CFrozenPlatformComponent, wpWeightPlatform) == 0x58, "CFrozenPlatformComponent::wpWeightPlatform");
 #pragma GCC diagnostic pop

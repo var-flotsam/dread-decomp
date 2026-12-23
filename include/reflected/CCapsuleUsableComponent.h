@@ -32,20 +32,20 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCapsuleUsableComponent() override;
-    base::global::CRntString use_action;  // 0x578: the action the player plays in the capsule (the name is inferred)
+    base::global::CRntString level_name;  // 0x578: the level the capsule goes to (the name is inferred)
     CGameLink<CEntity> wpCapsule;  // 0x5a8
     CGameLink<CEntity> wpSkybase;  // 0x5e8
     AnimationListener animation_listener;  // 0x628: its registration with an animation component (the name is inferred)
     CCharClassCapsuleUsableComponent* capsule_usable_def;  // 0x648: the component's definition as a CCharClassCapsuleUsableComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
-    bool arrival_done = false;  // 0x650: whether slot 0x360 has done its work (the name is inferred)
+    bool leaving = false;  // 0x650: whether the capsule plays its leaving animation (the name is inferred)
 };
 static_assert(sizeof(CCapsuleUsableComponent) == 0x658, "CCapsuleUsableComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CCapsuleUsableComponent, use_action) == 0x578, "CCapsuleUsableComponent::use_action");
+static_assert(offsetof(CCapsuleUsableComponent, level_name) == 0x578, "CCapsuleUsableComponent::level_name");
 static_assert(offsetof(CCapsuleUsableComponent, wpCapsule) == 0x5a8, "CCapsuleUsableComponent::wpCapsule");
 static_assert(offsetof(CCapsuleUsableComponent, wpSkybase) == 0x5e8, "CCapsuleUsableComponent::wpSkybase");
 static_assert(offsetof(CCapsuleUsableComponent, animation_listener) == 0x628, "CCapsuleUsableComponent::animation_listener");
 static_assert(offsetof(CCapsuleUsableComponent, capsule_usable_def) == 0x648, "CCapsuleUsableComponent::capsule_usable_def");
-static_assert(offsetof(CCapsuleUsableComponent, arrival_done) == 0x650, "CCapsuleUsableComponent::arrival_done");
+static_assert(offsetof(CCapsuleUsableComponent, leaving) == 0x650, "CCapsuleUsableComponent::leaving");
 #pragma GCC diagnostic pop

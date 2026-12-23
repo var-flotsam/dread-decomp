@@ -30,7 +30,7 @@ public:
     ~CTimerComponent() override;
     f32 duration = -1.0f;  // 0x40: how long the timer runs, negative for no timer (the name is inferred)
     f32 elapsed = 0.0f;  // 0x44: how long the timer has run (the name is inferred)
-    bool loop = false;  // 0x48: whether the timer starts again (the name is inferred)
+    bool one_shot = false;  // 0x48: whether the timer stops once its time is up, and does not start again (the name is inferred)
     bool running = false;  // 0x49: whether the timer runs (the name is inferred)
     base::global::CRntString callback;  // 0x50: the script function called when the time is up (the name is inferred)
 };
@@ -39,7 +39,7 @@ static_assert(sizeof(CTimerComponent) == 0x80, "CTimerComponent size");
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CTimerComponent, duration) == 0x40, "CTimerComponent::duration");
 static_assert(offsetof(CTimerComponent, elapsed) == 0x44, "CTimerComponent::elapsed");
-static_assert(offsetof(CTimerComponent, loop) == 0x48, "CTimerComponent::loop");
+static_assert(offsetof(CTimerComponent, one_shot) == 0x48, "CTimerComponent::one_shot");
 static_assert(offsetof(CTimerComponent, running) == 0x49, "CTimerComponent::running");
 static_assert(offsetof(CTimerComponent, callback) == 0x50, "CTimerComponent::callback");
 #pragma GCC diagnostic pop

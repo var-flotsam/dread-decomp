@@ -1,6 +1,7 @@
 // sound::CSoundManager unit: for the entry stored under a preset's key, passes each live sound
 // handle's sound to fn_7100105a80 with the two given floats. Names and layouts are placeholders.
 #include "base/snd/UnkSound.h"
+#include "game/sound/CSoundManager.h"
 #include "types.h"
 
 struct UnkSoundRecord_l025628 {
@@ -45,13 +46,6 @@ struct UnkSoundSlot_l025628 {
 };
 
 struct UnkDropTarget;
-
-struct UnkAudioPreset_b0038 {
-    u8 unk_0x0[0x58];
-    u64 key;
-    u8 unk_0x60[0x548];
-    f32 field_0x5a8;
-};
 
 struct UnkSoundMap_l025628 {
     UnkSoundSlot_l025628* values;  // 0x0

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100456b7c,1448,drafts/game/CChozoCommanderAIComponent/CChozoCommanderAIComponent_Dispatch_l456b7c.cpp,operations,72.3,99,anyu1222d,removed-list loop keeps an extra copy of the listener count (2 insns over); 'count > i' compare operand order;

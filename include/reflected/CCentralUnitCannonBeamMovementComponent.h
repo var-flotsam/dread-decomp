@@ -26,7 +26,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCentralUnitCannonBeamMovementComponent() override;
     CCharClassCentralUnitCannonBeamMovementComponent* central_unit_cannon_beam_movement_def;  // 0x5d0: the component's definition as a CCharClassCentralUnitCannonBeamMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
-    u32 area = 0;  // 0x5d8: which area's central unit fired the beam (the name is inferred)
+    u32 area = 0x7fffffff;  // 0x5d8: which area's central unit fired the beam (the name is inferred)
 };
 static_assert(sizeof(CCentralUnitCannonBeamMovementComponent) == 0x5e0, "CCentralUnitCannonBeamMovementComponent size");
 #pragma GCC diagnostic push

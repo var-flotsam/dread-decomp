@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CActor;
 class CCharClassMagnetSurfaceHuskComponent;
 
 class CMagnetSurfaceHuskComponent : public CComponent {
@@ -30,19 +31,19 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMagnetSurfaceHuskComponent() override;
-    // Documented unknown: four bytes only the constructor clears (data/documented_unknowns.csv)
-    u32 field_0x40 = 0;  // 0x40
-    // Documented unknown: eight bytes only the constructor clears; their type is unknown and u64 stands for them (data/documented_unknowns.csv)
-    u64 field_0x48 = 0;  // 0x48
-    // Documented unknown: cleared once the husk has gone, and read by nothing found (data/documented_unknowns.csv)
-    bool field_0x50 = true;  // 0x50
-    bool breakable = true;  // 0x51: whether the husk can still be broken (the name is inferred, after that function)
+    f32 respawn_time = 0.0f;  // 0x40: how much of fTimeToRespawn has gone since the husk broke (the name is inferred, after that tunable)
+    CActor* attached_actor = nullptr;  // 0x48: the actor that holds on to the surface (the name is inferred, like CMagnetSurfaceComponent's attached_actor)
+    bool intact = true;  // 0x50: whether the husk has not broken yet (the name is inferred, after its timelines onregenerate and onbreak)
+    bool breakable = false;  // 0x51: whether the surface can be broken, which its broken husk shows (the name is the blackboard property's, Breakable)
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x58: the blackboard ids of the component's properties (the name is inferred)
     CCharClassMagnetSurfaceHuskComponent* magnet_surface_husk_def;  // 0x90: the component's definition as a CCharClassMagnetSurfaceHuskComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CMagnetSurfaceHuskComponent) == 0x98, "CMagnetSurfaceHuskComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CMagnetSurfaceHuskComponent, respawn_time) == 0x40, "CMagnetSurfaceHuskComponent::respawn_time");
+static_assert(offsetof(CMagnetSurfaceHuskComponent, attached_actor) == 0x48, "CMagnetSurfaceHuskComponent::attached_actor");
+static_assert(offsetof(CMagnetSurfaceHuskComponent, intact) == 0x50, "CMagnetSurfaceHuskComponent::intact");
 static_assert(offsetof(CMagnetSurfaceHuskComponent, breakable) == 0x51, "CMagnetSurfaceHuskComponent::breakable");
 static_assert(offsetof(CMagnetSurfaceHuskComponent, blackboard_ids) == 0x58, "CMagnetSurfaceHuskComponent::blackboard_ids");
 static_assert(offsetof(CMagnetSurfaceHuskComponent, magnet_surface_husk_def) == 0x90, "CMagnetSurfaceHuskComponent::magnet_surface_husk_def");

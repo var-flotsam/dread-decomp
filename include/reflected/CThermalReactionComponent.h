@@ -24,12 +24,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CThermalReactionComponent() override;
-    base::DeferredCallback<bool> freeze_callback;  // 0x40: its registration for the change between hot and frozen rooms (the name is inferred)
-    bool was_enabled = false;  // 0x58: whether the component was enabled before the change (the name is inferred)
+    base::DeferredCallback<bool> cooldown_callback;  // 0x40: told when the cooldown flag changes (the name is inferred, after SetCooldownFlag)
+    bool was_enabled;  // 0x58: whether the component was enabled before the change (the name is inferred)
 };
 static_assert(sizeof(CThermalReactionComponent) == 0x60, "CThermalReactionComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CThermalReactionComponent, freeze_callback) == 0x40, "CThermalReactionComponent::freeze_callback");
+static_assert(offsetof(CThermalReactionComponent, cooldown_callback) == 0x40, "CThermalReactionComponent::cooldown_callback");
 static_assert(offsetof(CThermalReactionComponent, was_enabled) == 0x58, "CThermalReactionComponent::was_enabled");
 #pragma GCC diagnostic pop
