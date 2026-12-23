@@ -263,8 +263,8 @@ GUI::CDisplayObjectContainer*,0x8,0x8,namespace GUI { class CDisplayObjectContai
 "std::array<base::CallbackState, 2>",0xe0,0x8,base/StateMachine.h,"The states a component's state machine runs, each calling the component back (CWeightActivablePropComponent's and CSensorDoorComponent's `states`)."
 "std::array<base::CallbackState, 3>",0x150,0x8,base/StateMachine.h,"The states a component's state machine runs, each calling the component back (CEmmyValveComponent's, CQuarentineDoorComponent's and CRinkaUnitComponent's `states`)."
 base::TimedCurve,0x50,0x8,base/TimedCurve.h,"A value that runs to a target over a time, held by value (CFloatingPropActingComponent's `water_movement_curve`); base/TimedCurve.h lays it out."
-SoundListener,0x8,0x8,game/SoundListener.h,What a component gives a playing sound to hear that it is over (CPositionalSoundComponent's and CAreaSoundComponent's `sound_listener`); game/SoundListener.h declares it.
-ShotLaunch,0x98,0x8,game/ShotLaunch.h,What a launch configuration works out for a shot (CShotComponent's `last_launch`); game/ShotLaunch.h lays it out.
+SoundListener,0x8,0x8,game/SoundListener.h,What a component gives a playing sound to hear that it is over and to answer for its owner (CPositionalSoundComponent's and CAreaSoundComponent's `sound_listener`); game/SoundListener.h declares it.
+ShotLaunch,0x98,0x8,game/ShotLaunch.h,What a launch configuration works out for a shot (CShotComponent's `best_launch`); game/ShotLaunch.h lays it out.
 ShotLaunchChooser,0x10,0x8,game/ShotLaunch.h,"The function asked which of two launches to keep, with its context (CShotComponent's `launch_chooser`)."
 base::global::CRntVector<base::global::CName>,0x28,0x8,base/global/NameVector.h,Names kept as their hashes (CScriptComponent's `missing_functions`).
 "base::FixedVector<SceneEffect*, 50>",0x194,0x4,game/ScorpiusGasEffects.h,"A list of up to fifty effects, its 32-bit count first and the pointers in place after it (CScorpiusFXComponent's `gas_effects`)."
