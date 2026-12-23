@@ -41,22 +41,20 @@ struct CSamusAirMovementState::CParams::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CSamusAirMovementState::CParams, CSamusMovementState::CParams);
 
 // CSamusAirMovementState::CTunableSamusAirMovementState
-extern bool refl_fields_added asm("g_unk_717273b008");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717273afe0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100988ac0");
+extern CSamusAirMovementState::CTunableSamusAirMovementState g_tunable_samus_air_movement_state;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSamusAirMovementState::CTunableSamusAirMovementState::refl_AddAttributes(CClass*) {}
 void CSamusAirMovementState::CTunableSamusAirMovementState::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bSpinDoubleJump", offsetof(CTunableSamusAirMovementState, bSpinDoubleJump), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bWallDoubleJump", offsetof(CTunableSamusAirMovementState, bWallDoubleJump), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bAllowKickJumpWithSpaceJump", offsetof(CTunableSamusAirMovementState, bAllowKickJumpWithSpaceJump), (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "SamusAir");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_samus_air_movement_state, "SamusAir");
 }
 bool CSamusAirMovementState::CTunableSamusAirMovementState::refl_Equals(const void*, const void*) { return false; }
 s32 CSamusAirMovementState::CTunableSamusAirMovementState::refl_Hash() { return -1; }

@@ -108,7 +108,7 @@ struct UnkSpeedBoosterTunable_l33dec8 {
 };
 
 static inline const UnkSpeedBoosterTunable_l33dec8& Tunable() {
-    return reinterpret_cast<const UnkSpeedBoosterTunable_l33dec8&>(g_unk_71726b0fc0);
+    return reinterpret_cast<const UnkSpeedBoosterTunable_l33dec8&>(g_tunable_ability_speed_booster);
 }
 
 static inline bool ManagerAllows() {

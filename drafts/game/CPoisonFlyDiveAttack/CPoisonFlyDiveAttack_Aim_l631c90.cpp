@@ -233,7 +233,7 @@ static inline CVector3D Pos(const UnkPoisonFlyOwner_l631c90* owner) {
 }
 
 void fn_7100631c90(UnkPoisonFlyDiveAttack_l631c90* self) {
-    const UnkPoisonFlyTunable_l631c90& tunable = static_cast<const UnkPoisonFlyTunable_l631c90&>(g_unk_71726fa0f8);
+    const UnkPoisonFlyTunable_l631c90& tunable = static_cast<const UnkPoisonFlyTunable_l631c90&>(g_tunable_char_class_poison_fly_ai_component);
     f32 dx = -self->dir.x;
     f32 dy = -self->dir.y;
     f32 dz = -self->dir.z;

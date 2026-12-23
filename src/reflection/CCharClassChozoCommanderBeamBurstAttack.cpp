@@ -38,16 +38,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderBeamBurstAttack, CCharCla
 const base::reflection::CClass* CCharClassChozoCommanderBeamBurstAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack
-extern bool refl_fields_added asm("g_unk_71726c5740");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726c56e8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710041e058");
+extern CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack g_tunable_char_class_chozo_commander_beam_burst_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack::refl_AddAttributes(CClass*) {}
 void CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassChozoCommanderBeamBurstAttack, bEnabled), (DefaultValue, true));
@@ -64,7 +62,7 @@ void CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBea
     DREAD_REFLECTED_FIELD(f32, "fTimeToResetHittingPlayer", offsetof(CTunableCharClassChozoCommanderBeamBurstAttack, fTimeToResetHittingPlayer), (DefaultValue, 0.3f));
     DREAD_REFLECTED_FIELD(f32, "fContinuosDamage", offsetof(CTunableCharClassChozoCommanderBeamBurstAttack, fContinuosDamage), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fImpactDamage", offsetof(CTunableCharClassChozoCommanderBeamBurstAttack, fImpactDamage), (DefaultValue, 50.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoCommander");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_commander_beam_burst_attack, "ChozoCommander");
 }
 bool CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack::refl_Hash() { return -1; }

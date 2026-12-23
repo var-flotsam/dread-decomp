@@ -34,21 +34,21 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CShootActivatorComponent::CTunableShootActivatorComponent
-namespace CShootActivatorComponent::CTunableShootActivatorComponent { extern bool refl_fields_added asm("g_unk_717272c480"); }
-namespace CShootActivatorComponent::CTunableShootActivatorComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_717272c450"); }
-namespace CShootActivatorComponent::CTunableShootActivatorComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710088d830"); }
+namespace CShootActivatorComponent::CTunableShootActivatorComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_shoot_activator_component;
+namespace CShootActivatorComponent::CTunableShootActivatorComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CShootActivatorComponent::CTunableShootActivatorComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fVolumeMin", 0x24, (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fDecreaseVolumeFactor", 0x28, (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fPitchMin", 0x2c, (DefaultValue, 0.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ShootActivator");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_shoot_activator_component, "ShootActivator");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

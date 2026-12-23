@@ -86,22 +86,22 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CTriggerComponent, CComponent);
 
 // CTriggerComponent::CTunableTriggerComponent
-namespace CTriggerComponent::CTunableTriggerComponent { extern bool refl_fields_added asm("g_unk_717274de10"); }
-namespace CTriggerComponent::CTunableTriggerComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_717274ddd8"); }
-namespace CTriggerComponent::CTunableTriggerComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a5d808"); }
+namespace CTriggerComponent::CTunableTriggerComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_trigger_component;
+namespace CTriggerComponent::CTunableTriggerComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CTriggerComponent::CTunableTriggerComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(s32, "iWaterReverb", 0x24, (DefaultValue, -1));
     DREAD_REFLECTED_FIELD(s32, "iWaterLowPassFilter", 0x28, (DefaultValue, 1550));
     DREAD_REFLECTED_FIELD(s32, "iLavaReverb", 0x2c, (DefaultValue, -1));
     DREAD_REFLECTED_FIELD(s32, "iLavaLowPassFilter", 0x30, (DefaultValue, 1900));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_trigger_component, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

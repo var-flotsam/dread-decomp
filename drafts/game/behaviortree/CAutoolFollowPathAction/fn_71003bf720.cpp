@@ -20,7 +20,7 @@ using base::global::CRntVector;
 using base::reflection::ReflectedObject;
 
 extern char g_unk_7101a264d0[];
-extern f32* g_unk_71726beb18;
+extern f32* g_tunable_char_class_autool_ai_component;
 u32 fn_71006f5104(void* navigation, void* path_holder);
 void fn_7101059fec(void* path, const base::math::Vector3* position, u32* a, u32* index, f32* t, f32* distance);
 struct UnkFollowPointOut {
@@ -243,7 +243,7 @@ void fn_71003bf720(UnkAutoolFollow_l3bf720* self) {
     ReflectedObject* ai_class = *reinterpret_cast<ReflectedObject**>(reinterpret_cast<u8*>(ai) + 0x10);
     if (ai_class)
         fn_710009d50c(ai_class->refl_GetDynamicClass(), fn_71003c855c());
-    params.field_0x4c = *reinterpret_cast<u32*>(g_unk_71726beb18 + 0xf);
+    params.field_0x4c = *reinterpret_cast<u32*>(g_tunable_char_class_autool_ai_component + 0xf);
     params.has_0x4c = true;
     UnkPart48 part(*reinterpret_cast<UnkPart48*>(reinterpret_cast<u8*>(ai) + 0x14730));
     fn_71000cbcf0(reinterpret_cast<UnkCopiedVector<UnkThreeWords>*>(&params.path),

@@ -18,14 +18,14 @@ void fn_710013c7e0(UnkTunableRegistry* registry, const char* group, const char* 
 
 f32 CCharClassCentralUnitAIComponent_GetArmorLifeTunableValue(UnkSelf_408770* self) {
     f32 found = 0.0f;
-    UnkTunableRegistry* registry = g_unk_7101d47350;
+    UnkTunableRegistry* registry = g_tunable_manager;
     if (!registry) {
         registry = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(registry);
-        g_unk_7101d47350 = registry;
+        g_tunable_manager = registry;
     }
-    ++g_unk_717272fd38.group->uses;
-    const char* group = g_unk_717272fd38.group->text ? g_unk_717272fd38.group->text : "";
+    ++g_tunable_char_class_life_component.group->uses;
+    const char* group = g_tunable_char_class_life_component.group->text ? g_tunable_char_class_life_component.group->text : "";
     ++self->name->uses;
     const char* name = self->name->text;
     fn_710013c7e0(registry, group, name, &found);

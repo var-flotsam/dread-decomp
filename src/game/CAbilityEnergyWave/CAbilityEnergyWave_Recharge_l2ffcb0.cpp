@@ -93,7 +93,7 @@ static inline bool LockonBlocks(CAbilityComponent* self) {
     if (!lockon)
         return false;
     if (lockon->Virtual<bool>(0xa8))
-        return self->timer >= reinterpret_cast<UnkTunableView_l2ffcb0*>(&g_unk_71726af8b0)->field_0x54;
+        return self->timer >= reinterpret_cast<UnkTunableView_l2ffcb0*>(&g_tunable_ability_multi_lockon)->field_0x54;
     return IsActive(lockon);
 }
 

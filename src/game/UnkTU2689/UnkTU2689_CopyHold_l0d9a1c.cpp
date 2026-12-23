@@ -90,9 +90,9 @@ void fn_71010d9a1c(UnkSamusMovement_e9390* movement, UnkSamusMovementOwner_e9390
         fn_71010d80e8(reinterpret_cast<UnkPlayerMovementD_b0204*>(to), 1);
     }
     if (from->held) {
-        const f32* charge = g_unk_71726e0aa8.field_0xd8;
+        const f32* charge = g_tunable_emmy_ai_component.field_0xd8;
         fn_71010da220(reinterpret_cast<UnkPlayerMovementD_b0204*>(to), charge[0], charge[1],
-                      *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172a03d80) + 0x60));
+                      *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_player_movement) + 0x60));
         to->field_0x18b4 = from->field_0x18b4;
         to->field_0x18b8 = from->field_0x18b8;
     } else {

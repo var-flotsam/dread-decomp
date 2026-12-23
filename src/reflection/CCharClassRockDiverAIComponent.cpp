@@ -43,20 +43,18 @@ const base::reflection::CClass* CCharClassRockDiverAIComponent::refl_GetDynamicC
 #pragma GCC diagnostic pop
 
 // CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent
-extern bool refl_fields_added asm("g_unk_71726fd538");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726fd510");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100662b70");
+extern CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent g_tunable_char_class_rock_diver_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassRockDiverAIComponent, fMotionSpeed), (DefaultValue, 0.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "RockDiver");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_rock_diver_ai_component, "RockDiver");
 }
 bool CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_Hash() { return -1; }

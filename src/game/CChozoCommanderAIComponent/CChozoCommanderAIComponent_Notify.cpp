@@ -1,5 +1,5 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py unit 665): when the commander's tunable flag
-// (+0x2a of g_unk_71726c91d0) is on and the owner's (+0x30) +0x278 object points at this
+// (+0x2a of g_tunable_char_class_chozo_commander_ai_component) is on and the owner's (+0x30) +0x278 object points at this
 // component's part at +0x14bf0 (through its +0x1a0), hands that part to fn_710042eb58. Names are
 // placeholders.
 #include "base/reflection/ReflectedAttributes.h"
@@ -33,7 +33,7 @@ struct UnkComponent665 {
 
 // `arg` (x1) reaches fn_710042eb58's tail call untouched in the original (tools/forwarded_args.py).
 void CChozoCommanderAIComponent_ForwardToActiveKiCounterAttack(UnkComponent665* self, void* arg) {
-    if (!reinterpret_cast<const UnkTunableFlags665*>(&g_unk_71726c91d0)->field_0x2a) {
+    if (!reinterpret_cast<const UnkTunableFlags665*>(&g_tunable_char_class_chozo_commander_ai_component)->field_0x2a) {
         return;
     }
     UnkLink665* link = self->owner->link;

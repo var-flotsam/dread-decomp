@@ -821,24 +821,23 @@ class ClassStatics(unittest.TestCase):
         "}",
         "}  // namespace A::CTunableA"])
 
+    NAMES = {0x7100000010: "A::CTunableA::fields_added", 0x7100000020: "g_tunable_a"}
+
     def test_named_in_the_class_namespace(self):
-        out = gr.class_statics_by_name(self.TEXT).split("\n")
-        self.assertEqual(out[0], 'namespace A::CTunableA { extern bool refl_fields_added asm("g_unk_7100000010"); }')
-        self.assertEqual(out[1], 'namespace A::CTunableA { extern base::tunable::CTunable refl_tunable asm("g_unk_7100000020"); }')
+        out = gr.class_statics_by_name(self.TEXT, names=self.NAMES).split("\n")
+        self.assertEqual(out[0], "namespace A::CTunableA { extern bool fields_added; }")
+        self.assertEqual(out[1], "extern base::tunable::CTunable g_tunable_a;")
         self.assertEqual(out[2], "namespace A::CTunableA { base::tunable::CTunable* refl_RegisterTunable("
                                  "base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, "
-                                 'const char* category) asm("fn_7100000030"); }')
-        self.assertEqual(out[5:8], ["    if (refl_fields_added)", "        return;", "    refl_fields_added = true;"])
-        self.assertEqual(out[8], '    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "A");')
-        self.assertEqual(gr.class_statics_by_name("\n".join(out)), "\n".join(out))
+                                 "const char* category); }")
+        self.assertEqual(out[5:8], ["    if (fields_added)", "        return;", "    fields_added = true;"])
+        self.assertEqual(out[8], '    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_a, "A");')
+        self.assertEqual(gr.class_statics_by_name("\n".join(out), names=self.NAMES), "\n".join(out))
 
-    def test_use_outside_the_namespace_keeps_the_address(self):
-        text = self.TEXT + "\nvoid f() { use(&g_unk_7100000020); fn_7100000030(nullptr, nullptr, nullptr); }"
-        out = gr.class_statics_by_name(text)
-        self.assertIn("extern base::tunable::CTunable g_unk_7100000020;", out)
-        self.assertIn("base::tunable::CTunable* fn_7100000030(", out)
-        self.assertNotIn("refl_RegisterTunable", out)
-        self.assertIn("refl_fields_added", out)
+    def test_what_the_map_does_not_name_or_another_class_uses_keeps_the_address(self):
+        text = self.TEXT + "\nvoid f() { fn_7100000030(nullptr, nullptr, nullptr); }"
+        out = gr.class_statics_by_name(text, names={0x7100000010: "B::fields_added"})
+        self.assertEqual(out, text)
 
 
 class LocalPointersByType(unittest.TestCase):

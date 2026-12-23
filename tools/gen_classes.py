@@ -80,13 +80,14 @@ src/reflection/ names no type nested in it other than a reflected enum or class)
 converts (src/reflection/ writes its block in the declared form, or tools/gen_reflection.py's pass would), and
 then every unit compiles: a source of src/reflection/ that would both see a declared class (through a class it
 converts, its bases or the classes it is nested in) and open a namespace of that class's name (a block it keeps
-in the namespace form, the getter of a parent that is not declared, the statics `refl_fields_added`,
-`refl_tunable` and `refl_RegisterTunable` of a class that keeps the namespace form) leaves that class, its
+in the namespace form, the getter of a parent that is not declared, the guard and the registration of a tunable
+class that keeps the namespace form, `fields_added` and `refl_RegisterTunable`) leaves that class, its
 subclasses and the classes nested in it out. A namespace-form block under a declared parent opens no namespace
 of the parent's name: it takes the getter from the class (DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT). A
-declared class's statics are declared at the unit's scope, by their labels (tools/gen_reflection.py,
-class_statics_by_name). A reflected class nested in another (a CTunable* class in its host, say) is declared in
-its host's body and defined in a header of its own, `class X::Y`, which includes the host's.
+declared tunable class has its guard, which data/global_names.csv names, and its registration as members
+(tools/gen_reflection.py, class_statics_by_name). A reflected class nested in another (a CTunable* class in its
+host, say) is declared in its host's body and defined in a header of its own, `class X::Y`, which includes the
+host's.
 data/class_scope.csv (`class,reason`) limits the output: `*` for every class, or the classes by name (the
 classes the two tables name are in scope too); a row with a reason leaves that class (and its subclasses)
 out, for a reason the rule cannot see. A class in scope that fails the rule is an error.
@@ -110,6 +111,7 @@ from pathlib import Path
 
 # Tracked files and the standard library only: CI's policy job runs --check without game data or capstone.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dread import global_names  # noqa: E402
 from dread.declared_class import CLASS_BLOCK, declared_class_block  # noqa: E402
 
 ROOT =Path(__file__).resolve().parent.parent
@@ -491,6 +493,22 @@ REFL_MEMBERS = [
     ("refl_CopyAssign", "static void* refl_CopyAssign(void* dst, const void* src)"),
     ("refl_MoveAssign", "static void* refl_MoveAssign(void* dst, const void* src)"),
 ]
+# A tunable class's other two statics: the function that registers its tunable with the manager, which data/functions/
+# names its refl_RegisterTunable, and the run-once guard of its refl_AddFields, which data/global_names.csv names.
+REGISTER_MEMBER = [
+    "    // Files the class's tunable with the manager, under \"<category>|<short class name>\" (the short name alone when",
+    "    // the category is empty), and returns it. Each class has a function of its own, all alike.",
+    "    static base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager,",
+    "                                                         base::tunable::CTunable* tunable, const char* category);"]
+REGISTER_FORWARD = "namespace base::tunable { struct CTunableManager; }"
+GUARD_MEMBER = "    static bool fields_added;  // set by refl_AddFields' first call; a later call returns at once"
+
+
+def guarded_classes() -> set[str]:
+    """The classes data/global_names.csv names a guard of refl_AddFields for (`T::fields_added`)."""
+    return {n.removesuffix("::fields_added") for n in global_names.mapped().by_name if n.endswith("::fields_added")}
+
+
 REFL_NAME = re.compile(r"\brefl_(?!Description\b)\w+")
 
 
@@ -640,6 +658,11 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
     lines += ["    // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.",
               *[f"    {decl};" for fn, decl in REFL_MEMBERS if refl is None or fn in refl.get(name, ())],
               "    struct refl_Description;"]
+    if refl is not None and "refl_RegisterTunable" in refl.get(name, ()):
+        lines += REGISTER_MEMBER
+        includes.add(REGISTER_FORWARD)
+    if name in guarded_classes():
+        lines.append(GUARD_MEMBER)
     if not parent:
         lines += ["    // The object's class (the getter's own name is not known) and the destructor, as the reflection",
                   "    // functions call them.",
@@ -902,8 +925,8 @@ class Unit:
     # (scope, enum) of its forward declarations of enums (ENUM_FORWARD): where the unit sees a class of the scope's
     # name that declares the enum, tools/gen_reflection.py drops the line (without_nested_declarations)
     enums: set[tuple[str, str]] = field(default_factory=set)
-    # classes whose statics (STATICS_LINE) it declares in a namespace of the class's name: tools/gen_reflection.py
-    # declares them at the unit's scope instead once the class is declared (class_statics_by_name)
+    # classes whose statics (STATICS_LINE) it declares in a namespace of the class's name: they are the class's
+    # members once it is declared (tools/gen_reflection.py, class_statics_by_name)
     statics: set[str] = field(default_factory=set)
     # the classes its reflected fields have as their type (CLASS_FIELD): tools/gen_reflection.py declares such a
     # class's getter in a namespace of its name (FIELD_GETTER) while the class is not declared, and includes the
@@ -918,10 +941,9 @@ CLASS_FIELD = re.compile(r"\bDREAD_REFLECTED_CLASS_FIELD\(([\w:]+),")
 FIELD_GETTER = re.compile(r"^namespace ([\w:]+) \{ const base::reflection::CClass\* refl_GetClass\(\); \}$", re.M)
 
 
-# A class's statics as tools/gen_reflection.py declares them while the class keeps the namespace form
-# (class_statics_by_name): `namespace X { extern bool refl_fields_added asm("g_unk_<addr>"); }`.
-STATICS_LINE = re.compile(r'^namespace ([\w:]+) \{ [^{}\n]*\b(?:refl_fields_added|refl_tunable|refl_RegisterTunable)\b'
-                          r'[^{}\n]* asm\("\w+"\); \}$', re.M)
+# A tunable class's statics as tools/gen_reflection.py declares them while the class keeps the namespace form
+# (class_statics_by_name): `namespace X { extern bool fields_added; }`.
+STATICS_LINE = re.compile(r"^namespace ([\w:]+) \{ [^{}\n]*\b(?:fields_added|refl_RegisterTunable\([^{}\n]*\)); \}$", re.M)
 
 
 def prefixes(name: str) -> set[str]:
@@ -1078,14 +1100,14 @@ def clashes(classes: set[str], types: dict[str, dict], units: list[Unit],
     """{declared class: the source that would also open a namespace of its name}. A unit includes the header of
     every class it writes in the declared form (and so its bases'); a block it keeps in the namespace form opens
     its class's namespace and declares its parent's getter in the parent's (DREAD_REFLECTED_CLASS), and the
-    lines outside the blocks open theirs (the CTunable* statics, `refl_fields_added` and `refl_tunable`). A
+    lines outside the blocks open theirs (the CTunable* statics, `fields_added` and `refl_RegisterTunable`). A
     namespace-form block whose parent is declared opens the namespaces around the parent, not the parent's:
     where its unit sees the parent's class, tools/gen_reflection.py has it take the getter from the class
     (DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT). A forward declaration of an enum nested in a class (`namespace X {
     enum class E : u32; }`) opens X's namespace unless X's header declares E (`nested`: class -> its nested enums):
     a unit that sees the class drops that line (tools/gen_reflection.py, without_nested_declarations). A class's
-    statics open its namespace only while it keeps the namespace form: a declared class's are declared at the
-    unit's scope (tools/gen_reflection.py, class_statics_by_name). The getter of a field's class opens the class's
+    statics open its namespace only while it keeps the namespace form: a declared class's are its members
+    (tools/gen_reflection.py, class_statics_by_name). The getter of a field's class opens the class's
     namespace while the class is not declared; a declared one's header is included instead (tools/gen_reflection.py,
     with_declared_field_classes). A unit that includes a class's header sees the classes it is nested in too (deps)."""
     out: dict[str, str] = {}

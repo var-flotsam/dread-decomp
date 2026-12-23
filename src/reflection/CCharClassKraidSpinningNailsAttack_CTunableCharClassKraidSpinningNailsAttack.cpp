@@ -27,20 +27,20 @@ using base::reflection::ClassOf;
 using base::reflection::Destroy;
 
 // CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack
-namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack { extern bool refl_fields_added asm("g_unk_71726f0b38"); }
-namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726f0b10"); }
-namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005e7880"); }
+namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_kraid_spinning_nails_attack;
+namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(s32, "iPattern", 0x24, (DefaultValue, -1));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_kraid_spinning_nails_attack, "Kraid");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

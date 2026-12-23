@@ -141,7 +141,7 @@ void fn_7100e93848(UnkMinimapManager_le93848* self) {
     self->layer = self->layer == 0;
     ClearLists();
 
-    const UnkMinimapColors_le93848& colors = reinterpret_cast<const UnkMinimapColors_le93848&>(g_unk_71727ca410);
+    const UnkMinimapColors_le93848& colors = reinterpret_cast<const UnkMinimapColors_le93848&>(g_tunable_minimap_manager);
     if (self->scenario == *fn_7100de9bf8(g_unk_7101d47310) && (fn_710002fb70(self->timer) || self->always_bounds)) {
         const UnkMinimapVec3 color = colors.bounds;
         UnkMinimapRect box = self->bounds;

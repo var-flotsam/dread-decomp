@@ -15,7 +15,7 @@ UnkEntry* fn_7100892528(void* self, u32 key);  // Finds or adds the entry for a 
 void fn_710089566c(UnkEntryVector* v, const UnkEntry* value);
 extern UnkProperty g_unk_717272c420;
 void fn_7100895498(UnkEntryVector* v, u32 n);
-extern UnkTunable g_unk_717272c450;
+extern UnkTunable g_tunable_shoot_activator_component;
 extern char g_unk_717272c9c0[];  // two listener sets
 void fn_7100893a1c(char* self);
 extern void* g_unk_7101a7c540[];

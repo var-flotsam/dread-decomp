@@ -140,7 +140,7 @@ static inline UnkContactObject_l33d6e8* ObjectOf(const UnkContact_l33d6e8& c) {
 static void EndOrTrack(UnkSpeedBoosterContacts_l33d6e8* self, UnkBoostActor_l33d6e8* actor, UnkMoverGround_l33d6e8* mover) {
     UnkHoldObject_l33d6e8* hold = actor->hold;
     if (!hold || hold->field_0xf9) {
-        f32 allowance = reinterpret_cast<const UnkSpeedBoosterTunable_l33d6e8*>(&g_unk_71726b0fc0)->field_0x3c;
+        f32 allowance = reinterpret_cast<const UnkSpeedBoosterTunable_l33d6e8*>(&g_tunable_ability_speed_booster)->field_0x3c;
         if (allowance > 0.0f) {
             if (!self->tracking) {
                 self->tracking = true;

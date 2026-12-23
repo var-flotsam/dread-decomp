@@ -40,15 +40,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CMissileGun, CMissileBaseGun);
 
 // CMissileGun::CTunableMissile
-namespace CMissileGun::CTunableMissile { extern bool refl_fields_added asm("g_unk_7172727458"); }
-namespace CMissileGun::CTunableMissile { extern base::tunable::CTunable refl_tunable asm("g_unk_7172727420"); }
-namespace CMissileGun::CTunableMissile { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100850680"); }
+namespace CMissileGun::CTunableMissile { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_missile;
+namespace CMissileGun::CTunableMissile { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CMissileGun::CTunableMissile {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", 0x24, (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -56,7 +56,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTimeInInitialSpeedInGrab", 0x2c, (DefaultValue, 0.1f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToReachSpeedInGrab", 0x30, (DefaultValue, 0.1f));
     DREAD_REFLECTED_FIELD(f32, "fRateOfFireInGrab", 0x34, (DefaultValue, 0.2f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_missile, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

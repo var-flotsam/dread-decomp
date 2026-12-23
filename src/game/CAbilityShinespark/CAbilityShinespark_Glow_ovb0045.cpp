@@ -67,7 +67,7 @@ void CAbilityShinespark_UpdateModelUpdaterPulse(UnkSmAbility3_A2_b63* ability, f
     ReflectedObject* comp = self->link->actor->model_updater;
     if (comp && fn_710009d50c(comp->refl_GetDynamicClass(), fn_7100939af4())) {
         const UnkShinesparkTunable_b0045* tunable =
-            reinterpret_cast<const UnkShinesparkTunable_b0045*>(&g_unk_71726b0378);
+            reinterpret_cast<const UnkShinesparkTunable_b0045*>(&g_tunable_ability_shinespark);
         f32 t = sinf(self->glow_time * tunable->pulse_rate) * 0.5f + 0.5f;
         const UnkV4_b47& from = *reinterpret_cast<const UnkV4_b47*>(&g_unk_7101648ed8);
         const UnkV4_b47& to = *reinterpret_cast<const UnkV4_b47*>(&g_unk_7101648ee8);

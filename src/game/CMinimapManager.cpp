@@ -846,7 +846,7 @@ struct UnkMinimapModifierHead {
 static_assert(sizeof(UnkMinimapModifierHead) == 0x50, "UnkMinimapModifierHead layout");
 
 // A set over a block pool (as base/UnkHashMap.h's chained set): the buckets, a cursor, the nodes'
-// allocator, flags and counts, then the pool (vtable g_unk_7101a1a4c8).
+// allocator, flags and counts, then the pool (vtable g_block_pool_vtable).
 struct UnkMinimapPooledSet {
     base::global::CRntVector<void*> buckets;  // flags 0xe
     s32 field_0x28;

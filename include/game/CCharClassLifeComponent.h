@@ -6,7 +6,7 @@
 #include "game/UnkNamedString.h"
 #include "types.h"
 
-// The tunable g_unk_717272fd38: its group name and the floats its readers take.
+// The tunable g_tunable_char_class_life_component: its group name and the floats its readers take.
 struct UnkGroupIds {
     u8 unk_0x0[0x18];
     UnkNamedString* group;
@@ -18,4 +18,4 @@ struct UnkGroupIds {
 
 void fn_71008bca30(void* self);
 void fn_71008bcb3c(char* self);
-extern UnkGroupIds g_unk_717272fd38;
+extern UnkGroupIds g_tunable_char_class_life_component;

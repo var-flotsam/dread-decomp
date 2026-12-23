@@ -1,6 +1,6 @@
 // CCharClassLavaPumpComponent unit (unit 1333 of tools/tu_map.py): the update, fn_7100879d60. After
 // the base update (fn_71010c424c), while active (+0x91) the remaining time (+0x94) runs down by the
-// frame time, clamped to the tunable's duration (g_unk_717272a728, +0x28) and to zero, and its
+// frame time, clamped to the tunable's duration (g_tunable_lava_pump_component, +0x28) and to zero, and its
 // share of the duration is passed to the floating prop found for the actor (+0x30, fn_71007e4924;
 // cached at +0x88) through fn_710117ad18. Once the share is within 0.001 of zero both flags (+0x90,
 // +0x91) are cleared. Names and layouts are placeholders.
@@ -16,7 +16,7 @@ struct UnkWeakTarget;
 struct UnkActionSwitcherAnimation_b48;
 
 // As src/reflection/CCharClassLavaPumpComponent.cpp declares it.
-extern base::reflection::UnkTunable g_unk_717272a728;
+extern base::reflection::UnkTunable g_tunable_lava_pump_component;
 
 struct UnkLavaPumpTunable_b52 {
     u8 unk_0x0[0x28];
@@ -46,7 +46,7 @@ void fn_7100879d60(UnkLavaPump_b52* self, f32 dt) {
             return;
     }
     f32 time = self->time - dt;
-    f32 duration = reinterpret_cast<UnkLavaPumpTunable_b52*>(&g_unk_717272a728)->duration;
+    f32 duration = reinterpret_cast<UnkLavaPumpTunable_b52*>(&g_tunable_lava_pump_component)->duration;
     f32 clamped = time <= 0.0f ? 0.0f : (time >= duration ? duration : time);
     f32 share = clamped / duration;
     self->time = clamped;

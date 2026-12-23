@@ -37,5 +37,5 @@ void CCharClassHecathonAIComponent_InitStatics() {
     fn_710009ec00(g_unk_71726e8cf8, g_unk_71726e8d70.field_0x28);
     fn_71005a65bc();
     fn_710009ec00(g_unk_71726e8cf9, g_unk_71726e8d70.field_0x160);
-    InitTunable(&g_unk_71726e8d00, fn_7100136ecc, g_unk_7101a4f768, fn_7100075104);
+    InitTunable(&g_tunable_char_class_hecatho_ai_component, fn_7100136ecc, g_unk_7101a4f768, fn_7100075104);
 }

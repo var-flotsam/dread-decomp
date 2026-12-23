@@ -84,7 +84,7 @@ address,size,name,name_source,subsystem,status
 0x7100303390,244,CAbilityEnergyWave::CTunableAbilityEnergyWave::refl_GetClass,reflection,game,O
 0x7100303484,1164,CAbilityEnergyWave::CTunableAbilityEnergyWave::refl_AddFields,reflection,game,O
 0x7100303910,388,CAbilityEnergyWave::CTunableAbilityEnergyWave::refl_InitClass,reflection,game,O
-0x7100303a94,696,fn_7100303a94,unknown,game?,O
+0x7100303a94,696,CAbilityEnergyWave::CTunableAbilityEnergyWave::refl_RegisterTunable,reflection,game?,O
 0x7100303d4c,992,fn_7100303d4c,unknown,game?,O
 0x710030412c,8,fn_710030412c,unknown,game?,O
 0x7100304134,4,fn_7100304134,unknown,game?,O
@@ -136,7 +136,7 @@ address,size,name,name_source,subsystem,status
 0x7100306b70,244,CAbilityGhostAura::CTunableAbilityGhostAura::refl_GetClass,reflection,game,O
 0x7100306c64,6312,CAbilityGhostAura::CTunableAbilityGhostAura::refl_AddFields,reflection,game,O
 0x710030850c,388,CAbilityGhostAura::CTunableAbilityGhostAura::refl_InitClass,reflection,game,O
-0x7100308690,696,fn_7100308690,unknown,game?,O
+0x7100308690,696,CAbilityGhostAura::CTunableAbilityGhostAura::refl_RegisterTunable,reflection,game?,O
 0x7100308950,320,fn_7100308950,unknown,game?,O
 0x7100308a90,484,fn_7100308a90,unknown,game?,O
 0x7100308c74,128,fn_7100308c74,unknown,game?,O
@@ -262,7 +262,7 @@ address,size,name,name_source,subsystem,status
 0x71003169f8,244,CAbilityMultiLockon::CTunableAbilityMultiLockon::refl_GetClass,reflection,game,O
 0x7100316aec,2272,CAbilityMultiLockon::CTunableAbilityMultiLockon::refl_AddFields,reflection,game,O
 0x71003173cc,388,CAbilityMultiLockon::CTunableAbilityMultiLockon::refl_InitClass,reflection,game,O
-0x7100317550,696,fn_7100317550,unknown,game?,O
+0x7100317550,696,CAbilityMultiLockon::CTunableAbilityMultiLockon::refl_RegisterTunable,reflection,game?,O
 0x7100317808,1148,fn_7100317808,unknown,game?,O
 0x7100317c84,1196,fn_7100317c84,unknown,game?,O
 0x7100318130,328,fn_7100318130,unknown,game?,O
@@ -390,7 +390,7 @@ address,size,name,name_source,subsystem,status
 0x7100320a88,244,CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage::refl_GetClass,reflection,game,O
 0x7100320b7c,9688,CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage::refl_AddFields,reflection,game,O
 0x7100323154,388,CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage::refl_InitClass,reflection,game,O
-0x71003232d8,696,fn_71003232d8,unknown,game?,O
+0x71003232d8,696,CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage::refl_RegisterTunable,reflection,game?,O
 0x7100323590,128,fn_7100323590,unknown,game?,O
 0x7100323610,48,fn_7100323610,unknown,game?,O
 0x7100323640,44,fn_7100323640,unknown,game?,O
@@ -484,7 +484,7 @@ address,size,name,name_source,subsystem,status
 0x7100325824,244,CAbilityShinespark::CTunableAbilityShinespark::refl_GetClass,reflection,game,O
 0x7100325918,5544,CAbilityShinespark::CTunableAbilityShinespark::refl_AddFields,reflection,game,O
 0x7100326ec0,388,CAbilityShinespark::CTunableAbilityShinespark::refl_InitClass,reflection,game,O
-0x7100327044,696,fn_7100327044,unknown,game?,O
+0x7100327044,696,CAbilityShinespark::CTunableAbilityShinespark::refl_RegisterTunable,reflection,game?,O
 0x71003272fc,908,fn_71003272fc,unknown,unknown,O
 0x7100327688,384,base::reflection::refl_InitType<EShinesparkTravellingDirection>,reflection,engine/reflection,O
 0x7100327808,336,base::reflection::refl_InitType<TShinesparkTravellingDirectionFlagSet>,reflection,engine/reflection,O
@@ -681,7 +681,7 @@ address,size,name,name_source,subsystem,status
 0x71003344a8,388,CAbilitySonar::CTunableAbilitySonar::refl_InitClass,reflection,game,O
 0x710033462c,500,fn_710033462c,unknown,game?,O
 0x7100334820,268,fn_7100334820,unknown,game?,O
-0x710033492c,696,fn_710033492c,unknown,game?,O
+0x710033492c,696,CAbilitySonar::CTunableAbilitySonar::refl_RegisterTunable,reflection,game?,O
 0x7100334be4,380,fn_7100334be4,unknown,game?,O
 0x7100334d60,128,fn_7100334d60,unknown,game?,O
 0x7100334de0,68,fn_7100334de0,unknown,game?,O
@@ -763,7 +763,7 @@ address,size,name,name_source,subsystem,status
 0x710033a578,244,CAbilitySpeedBooster::CTunableAbilitySpeedBooster::refl_GetClass,reflection,game,O
 0x710033a66c,2112,CAbilitySpeedBooster::CTunableAbilitySpeedBooster::refl_AddFields,reflection,game,O
 0x710033aeac,388,CAbilitySpeedBooster::CTunableAbilitySpeedBooster::refl_InitClass,reflection,game,O
-0x710033b030,696,fn_710033b030,unknown,game?,O
+0x710033b030,696,CAbilitySpeedBooster::CTunableAbilitySpeedBooster::refl_RegisterTunable,reflection,game?,O
 0x710033b2e8,956,fn_710033b2e8,unknown,game?,O
 0x710033b6a4,128,fn_710033b6a4,unknown,game?,O
 0x710033b724,4,fn_710033b724,unknown,game?,O
@@ -890,7 +890,7 @@ address,size,name,name_source,subsystem,status
 0x71003412a0,244,CAimComponent::CTunableAim::refl_GetClass,reflection,game/components,O
 0x7100341394,4712,CAimComponent::CTunableAim::refl_AddFields,reflection,game/components,O
 0x71003425fc,388,CAimComponent::CTunableAim::refl_InitClass,reflection,game/components,O
-0x7100342780,696,fn_7100342780,unknown,game/components?,O
+0x7100342780,696,CAimComponent::CTunableAim::refl_RegisterTunable,reflection,game/components?,O
 0x7100342a38,812,fn_7100342a38,unknown,game/components?,O
 0x7100342d64,384,base::reflection::refl_InitType<EInputAimDir>,reflection,engine/reflection,O
 0x7100342ee4,368,fn_7100342ee4,unknown,game/components?,O
@@ -3990,7 +3990,7 @@ address,size,name,name_source,subsystem,status
 0x71003b8d0c,244,CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003b8e00,3528,CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent::refl_AddFields,reflection,game/characters,O
 0x71003b9bc8,388,CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent::refl_InitClass,reflection,game/characters,O
-0x71003b9d4c,696,fn_71003b9d4c,unknown,game/characters?,O
+0x71003b9d4c,696,CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71003ba004,4,CCharClassAutclastAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x71003ba008,244,CCharClassAutclastAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003ba0fc,148,CCharClassAutclastAIComponent::refl_AddFields,reflection,game/characters,O
@@ -4093,7 +4093,7 @@ address,size,name,name_source,subsystem,status
 0x71003bc35c,244,CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003bc450,1636,CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_AddFields,reflection,game/characters,O
 0x71003bcab4,388,CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_InitClass,reflection,game/characters,O
-0x71003bcc38,696,fn_71003bcc38,unknown,game/characters?,O
+0x71003bcc38,696,CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71003bcef0,4,CCharClassAutectorAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x71003bcef4,244,CCharClassAutectorAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003bcfe8,4,CCharClassAutectorAIComponent::refl_AddFields,reflection,game/characters,O
@@ -4345,7 +4345,7 @@ address,size,name,name_source,subsystem,status
 0x71003c745c,244,CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003c7550,3020,CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_AddFields,reflection,game/characters,O
 0x71003c811c,388,CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_InitClass,reflection,game/characters,O
-0x71003c82a0,696,fn_71003c82a0,unknown,game/characters?,O
+0x71003c82a0,696,CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71003c8558,4,CCharClassAutoolAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x71003c855c,244,CCharClassAutoolAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003c8650,4,CCharClassAutoolAIComponent::refl_AddFields,reflection,game/characters,O
@@ -4461,7 +4461,7 @@ address,size,name,name_source,subsystem,status
 0x71003d11d4,244,CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003d12c8,1180,CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_AddFields,reflection,game/characters,O
 0x71003d1764,388,CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_InitClass,reflection,game/characters,O
-0x71003d18e8,696,fn_71003d18e8,unknown,game/characters?,O
+0x71003d18e8,696,CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71003d1ba0,4,CCharClassAutsharpAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x71003d1ba4,244,CCharClassAutsharpAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003d1c98,2000,CCharClassAutsharpAIComponent::refl_AddFields,reflection,game/characters,O
@@ -4806,7 +4806,7 @@ address,size,name,name_source,subsystem,status
 0x71003e1d50,244,CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_GetClass,reflection,game/characters,O
 0x71003e1e44,1528,CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_AddFields,reflection,game/characters,O
 0x71003e243c,388,CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_InitClass,reflection,game/characters,O
-0x71003e25c0,696,fn_71003e25c0,unknown,game/characters?,O
+0x71003e25c0,696,CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x71003e2878,48,fn_71003e2878,unknown,game/characters?,O
 0x71003e28a8,4,fn_71003e28a8,unknown,game/characters?,O
 0x71003e28ac,36,fn_71003e28ac,unknown,game/characters?,O
@@ -5008,7 +5008,7 @@ address,size,name,name_source,subsystem,status
 0x71003e9450,244,CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003e9544,648,CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent::refl_AddFields,reflection,game/characters,O
 0x71003e97cc,388,CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent::refl_InitClass,reflection,game/characters,O
-0x71003e9950,696,fn_71003e9950,unknown,game/characters?,O
+0x71003e9950,696,CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71003e9c08,28,fn_71003e9c08,unknown,game/characters?,O
 0x71003e9c24,28,CCharClassBigFistAIComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x71003e9c40,56,fn_71003e9c40,unknown,game/characters?,O
@@ -5490,7 +5490,7 @@ address,size,name,name_source,subsystem,status
 0x71003feda0,244,CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_GetClass,reflection,game/characters,O
 0x71003fee94,800,CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_AddFields,reflection,game/characters,O
 0x71003ff1b4,388,CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_InitClass,reflection,game/characters,O
-0x71003ff338,696,fn_71003ff338,unknown,game/characters?,O
+0x71003ff338,696,CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71003ff5f0,4,fn_71003ff5f0,unknown,game/characters?,O
 0x71003ff5f4,36,fn_71003ff5f4,unknown,game/characters?,O
 0x71003ff618,8,fn_71003ff618,unknown,game/characters?,O

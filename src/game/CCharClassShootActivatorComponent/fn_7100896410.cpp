@@ -92,7 +92,7 @@ void CCharClassShootActivatorComponent_InitStatics() {
                             fn_7100893ae8, fn_710088d2c4);
     fn_710088d340();
     fn_710009ec00(g_unk_717272c448, tu.field_0x50);
-    InitTunable(&g_unk_717272c450, fn_7100136ecc, g_unk_7101a7c7c8, fn_7100075104);
+    InitTunable(&g_tunable_shoot_activator_component, fn_7100136ecc, g_unk_7101a7c7c8, fn_7100075104);
     fn_710088daec();
     fn_710009ec00(g_unk_717272c481, tu.field_0x188);
     {

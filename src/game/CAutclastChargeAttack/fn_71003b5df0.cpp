@@ -60,7 +60,7 @@ static_assert(__builtin_offsetof(UnkAutclastChargeAttack_l3b5df0, entries) == 0x
 void fn_71003b5df0(UnkAutclastChargeAttack_l3b5df0* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
 
-    u32 n = reinterpret_cast<UnkAutclastTunable_l3b5df0*>(&g_unk_71726bd2c8)->charge_count * 2;
+    u32 n = reinterpret_cast<UnkAutclastTunable_l3b5df0*>(&g_tunable_char_class_autclast_ai_component)->charge_count * 2;
     base::global::CRntVector<UnkChargeEntry_l3b5df0>& entries = self->entries;
     if (entries.count < n) {
         fn_71003b78f8(reinterpret_cast<base::global::CRntVector<UnkChargeEntry_ovb0016>*>(&entries), n);

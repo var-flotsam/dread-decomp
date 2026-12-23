@@ -41,7 +41,7 @@ extern void* g_unk_7101a94220[];
 extern void* g_unk_7101a94718[];
 void fn_7100a9ea64(UnkStateObject* self);
 void fn_7100aa2850(UnkAmmoRecharge_la77790* self);
-extern UnkSaveStationTunables_ovb0118 g_unk_71727531f0;
+extern UnkSaveStationTunables_ovb0118 g_tunable_usable_component;
 void fn_7100a9dbac(UnkLinkGroups* self);
 void fn_7100a9dd78(UnkLinkGroups* self);
 extern u8 g_unk_7172753170[];

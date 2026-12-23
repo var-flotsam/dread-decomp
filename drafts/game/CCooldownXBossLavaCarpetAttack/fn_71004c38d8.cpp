@@ -110,7 +110,7 @@ static inline bool InLavaTrack(UnkAnimationComponent* anim) { return fn_710117b3
 // Lays the newest segment along the current step.
 static inline bool LayLast(UnkCarpetSelf_l4c38d8* self) {
     UnkCarpetStep_l4c38d8* current = self->current;
-    reinterpret_cast<UnkCarpetTunable_l4c38d8*>(&g_unk_7172790a08)->field_0x80 = current->field_0x14;
+    reinterpret_cast<UnkCarpetTunable_l4c38d8*>(&g_tunable_char_class_tweak_play_rate_track)->field_0x80 = current->field_0x14;
     UnkCarpetSegment_l4c38d8& seg = self->segments.Last();
     return fn_71004c3d9c(self, seg.start, seg.end, &seg.active, &seg.timer, &seg.field_0x20, current->field_0xc,
                          current->field_0x10);
@@ -171,7 +171,7 @@ void fn_71004c38d8(UnkCarpetSelf_l4c38d8* self, f32 dt) {
         }
         break;
     case 4: {
-        reinterpret_cast<UnkCarpetTunable_l4c38d8*>(&g_unk_7172790a08)->field_0x80 = self->current->field_0x14;
+        reinterpret_cast<UnkCarpetTunable_l4c38d8*>(&g_tunable_char_class_tweak_play_rate_track)->field_0x80 = self->current->field_0x14;
         UnkCarpetSegment_l4c38d8& seg = self->segments.Last();
         seg.timer += dt;
         self->field_0x77c += dt * 60.0f * self->def->field_0x128;

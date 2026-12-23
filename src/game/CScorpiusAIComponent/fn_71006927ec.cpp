@@ -112,13 +112,13 @@ inline void MakeUnbreakable(const CStrId& name) {
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71006927ec(UnkScorpiusAI_l6927ec* self) {
     fn_71003acb5c(reinterpret_cast<UnkCoreXAI_A2_b73*>(self));
-    self->timer = reinterpret_cast<const UnkScorpiusTimes_l6927ec&>(g_unk_717272fd38).start_time;
+    self->timer = reinterpret_cast<const UnkScorpiusTimes_l6927ec&>(g_tunable_char_class_life_component).start_time;
     TintGlow(self);
     fn_71003aff64(reinterpret_cast<UnkCoreXAI_A2_b73*>(self), 0, 1);
     MakeUnbreakable(g_unk_7172704208[0]);
     MakeUnbreakable(g_unk_7172704208[1]);
     fn_7100692c8c(reinterpret_cast<CScorpiusAIComponent*>(self), true, true);
-    switch (reinterpret_cast<const UnkScorpiusTunables_l6927ec&>(g_unk_7172703e88).mode) {
+    switch (reinterpret_cast<const UnkScorpiusTunables_l6927ec&>(g_tunable_char_class_scorpius_ai_component).mode) {
     case 1:
         self->vtable->vf_0x208(self, 1, true);
         break;

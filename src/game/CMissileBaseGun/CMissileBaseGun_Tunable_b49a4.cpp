@@ -1,5 +1,5 @@
 // CMissileBaseGun unit (tools/tu_map.py): a tunable float of CTunableMissileBaseGun
-// (g_unk_7172727148, +0x24 or +0x28) when the game manager's current object (fn_7100df5460) is in
+// (g_tunable_spr, +0x24 or +0x28) when the game manager's current object (fn_7100df5460) is in
 // state 6, else 0. An object of kind 7 takes its state from the sub-object at +0x20. Names are
 // placeholders.
 #include "game/UnkGameManager.h"
@@ -11,7 +11,7 @@ namespace reflection {
 struct UnkTunable;
 }
 }  // namespace base
-extern base::reflection::UnkTunable g_unk_7172727148;
+extern base::reflection::UnkTunable g_tunable_spr;
 
 struct UnkMissileGunTunable_b49a4 {
     u8 pad_0x0[0x24];
@@ -38,7 +38,7 @@ struct UnkMissileGunState_b49a4 {
 };
 
 static inline UnkMissileGunTunable_b49a4& Tunable() {
-    return reinterpret_cast<UnkMissileGunTunable_b49a4&>(g_unk_7172727148);
+    return reinterpret_cast<UnkMissileGunTunable_b49a4&>(g_tunable_spr);
 }
 
 f32 fn_710084f768() {

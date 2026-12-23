@@ -36,7 +36,7 @@ void CCharClassPoisonFlyAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726fa2e0.ids);
     fn_71006367c4();
     fn_710009ec00(g_unk_71726fa0f0, g_unk_71726fa2e0.field_0x28);
-    InitTunable(&g_unk_71726fa0f8, fn_7100136ecc, g_unk_7101a584e0, fn_7100075104);
+    InitTunable(&g_tunable_char_class_poison_fly_ai_component, fn_7100136ecc, g_unk_7101a584e0, fn_7100075104);
     InitEnum(&base::reflection::TypeObject<CCharClassPoisonFlyAIComponent::ESubspecies, UnkEnumType>::object, "CCharClassPoisonFlyAIComponent::ESubspecies", fn_7100638090, fn_7100637f44,
              g_unk_71726fa278, &g_unk_71726fa280, fn_71006387b8, &g_unk_71726fa2a0, fn_71006387c4);
     fn_7100638214();

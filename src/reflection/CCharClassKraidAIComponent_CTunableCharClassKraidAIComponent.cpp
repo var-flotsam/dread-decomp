@@ -28,15 +28,15 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent
-namespace CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent { extern bool refl_fields_added asm("g_unk_71726f3480"); }
-namespace CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726f3440"); }
-namespace CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005f9478"); }
+namespace CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_kraid_ai_component;
+namespace CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fFlyingSpikeMotionSpeed", 0x24, (DefaultValue, 1400.0f), (ShowInConfig, true), (Description, "Kraid flying spike motion speed"), (MinValue, 1.0f), (MaxValue, 100000.0f), (ControlFloatStep, 50.0f), (InternalTag, "Bosses"));
@@ -52,7 +52,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "BOUNCING_CREATURES", 0x3d, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "SHOCKER_SPLASH", 0x3e, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "FIERCE_SWIPE", 0x3f, (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_kraid_ai_component, "Kraid");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

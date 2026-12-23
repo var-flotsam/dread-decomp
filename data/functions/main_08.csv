@@ -450,7 +450,7 @@ address,size,name,name_source,subsystem,status
 0x7100816e74,244,CGrappleBeamComponent::CTunableGrappleBeamComponent::refl_GetClass,reflection,game/components,O
 0x7100816f68,980,CGrappleBeamComponent::CTunableGrappleBeamComponent::refl_AddFields,reflection,game/components,O
 0x710081733c,388,CGrappleBeamComponent::CTunableGrappleBeamComponent::refl_InitClass,reflection,game/components,O
-0x71008174c0,696,fn_71008174c0,unknown,game/components?,O
+0x71008174c0,696,CGrappleBeamComponent::CTunableGrappleBeamComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100817778,4,CGrappleBeamComponent::refl_AddAttributes,reflection,game/components,O
 0x710081777c,244,CGrappleBeamComponent::refl_GetClass,reflection,game/components,O
 0x7100817870,692,CGrappleBeamComponent::refl_AddFields,reflection,game/components,O
@@ -1109,7 +1109,7 @@ address,size,name,name_source,subsystem,status
 0x7100830724,388,CBombGun::CTunableBomb::refl_InitClass,reflection,game,O
 0x71008308a8,52,fn_71008308a8,unknown,game?,O
 0x71008308dc,380,fn_71008308dc,unknown,game?,O
-0x7100830a58,696,fn_7100830a58,unknown,game?,O
+0x7100830a58,696,CBombGun::CTunableBomb::refl_RegisterTunable,reflection,game?,O
 0x7100830d10,4,fn_7100830d10,unknown,game?,O
 0x7100830d14,36,fn_7100830d14,unknown,game?,O
 0x7100830d38,576,fn_7100830d38,unknown,game?,O
@@ -1178,7 +1178,7 @@ address,size,name,name_source,subsystem,status
 0x71008329cc,244,CGrappleBeamGun::CTunableGrappleBeamGun::refl_GetClass,reflection,game,O
 0x7100832ac0,1356,CGrappleBeamGun::CTunableGrappleBeamGun::refl_AddFields,reflection,game,O
 0x710083300c,388,CGrappleBeamGun::CTunableGrappleBeamGun::refl_InitClass,reflection,game,O
-0x7100833190,696,fn_7100833190,unknown,game?,O
+0x7100833190,696,CGrappleBeamGun::CTunableGrappleBeamGun::refl_RegisterTunable,reflection,game?,O
 0x7100833448,200,fn_7100833448,unknown,game?,O
 0x7100833510,36,fn_7100833510,unknown,game?,O
 0x7100833534,4,fn_7100833534,unknown,game?,O
@@ -1251,7 +1251,7 @@ address,size,name,name_source,subsystem,status
 0x7100834640,244,CGun::CTunableGun::refl_GetClass,reflection,game,O
 0x7100834734,1392,CGun::CTunableGun::refl_AddFields,reflection,game,O
 0x7100834ca4,388,CGun::CTunableGun::refl_InitClass,reflection,game,O
-0x7100834e28,696,fn_7100834e28,unknown,game?,O
+0x7100834e28,696,CGun::CTunableGun::refl_RegisterTunable,reflection,game?,O
 0x71008350e0,200,fn_71008350e0,unknown,game?,O
 0x71008351a8,4,CGun::refl_AddAttributes,reflection,game,O
 0x71008351ac,244,CGun::refl_GetClass,reflection,game,O
@@ -1320,7 +1320,7 @@ address,size,name,name_source,subsystem,status
 0x7100837520,244,CGunComponent::CTunableGunComponent::refl_GetClass,reflection,game/components,O
 0x7100837614,1792,CGunComponent::CTunableGunComponent::refl_AddFields,reflection,game/components,O
 0x7100837d14,388,CGunComponent::CTunableGunComponent::refl_InitClass,reflection,game/components,O
-0x7100837e98,696,fn_7100837e98,unknown,game/components?,O
+0x7100837e98,696,CGunComponent::CTunableGunComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100838150,4,CGunComponent::refl_AddAttributes,reflection,game/components,O
 0x7100838154,244,CGunComponent::refl_GetClass,reflection,game/components,O
 0x7100838248,1360,CGunComponent::refl_AddFields,reflection,game/components,O
@@ -1456,7 +1456,7 @@ address,size,name,name_source,subsystem,status
 0x7100842744,244,CHyperBeamGun::CTunableHyperBeam::refl_GetClass,reflection,game,O
 0x7100842838,2008,CHyperBeamGun::CTunableHyperBeam::refl_AddFields,reflection,game,O
 0x7100843010,388,CHyperBeamGun::CTunableHyperBeam::refl_InitClass,reflection,game,O
-0x7100843194,696,fn_7100843194,unknown,game?,O
+0x7100843194,696,CHyperBeamGun::CTunableHyperBeam::refl_RegisterTunable,reflection,game?,O
 0x710084344c,4,fn_710084344c,unknown,game?,O
 0x7100843450,36,fn_7100843450,unknown,game?,O
 0x7100843474,68,fn_7100843474,unknown,game?,O
@@ -1527,7 +1527,7 @@ address,size,name,name_source,subsystem,status
 0x7100849804,244,CIceMissileGun::CTunableIceMissile::refl_GetClass,reflection,game,O
 0x71008498f8,560,CIceMissileGun::CTunableIceMissile::refl_AddFields,reflection,game,O
 0x7100849b28,388,CIceMissileGun::CTunableIceMissile::refl_InitClass,reflection,game,O
-0x7100849cac,696,fn_7100849cac,unknown,game?,O
+0x7100849cac,696,CIceMissileGun::CTunableIceMissile::refl_RegisterTunable,reflection,game?,O
 0x7100849f64,4,fn_7100849f64,unknown,game?,O
 0x7100849f68,36,fn_7100849f68,unknown,game?,O
 0x7100849f8c,16,fn_7100849f8c,unknown,game?,O
@@ -1562,7 +1562,7 @@ address,size,name,name_source,subsystem,status
 0x710084aa64,388,CLineBombGun::CTunableLineBomb::refl_InitClass,reflection,game,O
 0x710084abe8,52,fn_710084abe8,unknown,game?,O
 0x710084ac1c,380,fn_710084ac1c,unknown,game?,O
-0x710084ad98,696,fn_710084ad98,unknown,game?,O
+0x710084ad98,696,CLineBombGun::CTunableLineBomb::refl_RegisterTunable,reflection,game?,O
 0x710084b050,4,fn_710084b050,unknown,game?,O
 0x710084b054,36,fn_710084b054,unknown,game?,O
 0x710084b078,564,fn_710084b078,unknown,game?,O
@@ -1608,7 +1608,7 @@ address,size,name,name_source,subsystem,status
 0x710084c524,388,CLockOnMissileGun::CTunableLockOnMissile::refl_InitClass,reflection,game,O
 0x710084c6a8,124,fn_710084c6a8,unknown,game?,O
 0x710084c724,380,fn_710084c724,unknown,game?,O
-0x710084c8a0,696,fn_710084c8a0,unknown,game?,O
+0x710084c8a0,696,CLockOnMissileGun::CTunableLockOnMissile::refl_RegisterTunable,reflection,game?,O
 0x710084cb58,148,CLockOnMissileGun_Destroy,inferred,game?,O
 0x710084cbec,156,CLockOnMissileGun_DestroyAndDelete,inferred,game?,O
 0x710084cc88,16,fn_710084cc88,unknown,game?,O
@@ -1655,7 +1655,7 @@ address,size,name,name_source,subsystem,status
 0x710084e0dc,244,CMissileBaseGun::CTunableSPR::refl_GetClass,reflection,game,O
 0x710084e1d0,572,CMissileBaseGun::CTunableSPR::refl_AddFields,reflection,game,O
 0x710084e40c,388,CMissileBaseGun::CTunableSPR::refl_InitClass,reflection,game,O
-0x710084e590,696,fn_710084e590,unknown,game?,O
+0x710084e590,696,CMissileBaseGun::CTunableSPR::refl_RegisterTunable,reflection,game?,O
 0x710084e848,180,fn_710084e848,unknown,game?,O
 0x710084e8fc,288,fn_710084e8fc,unknown,game?,O
 0x710084ea1c,296,fn_710084ea1c,unknown,game?,O
@@ -1698,7 +1698,7 @@ address,size,name,name_source,subsystem,status
 0x710084ffe8,244,CMissileGun::CTunableMissile::refl_GetClass,reflection,game,O
 0x71008500dc,1056,CMissileGun::CTunableMissile::refl_AddFields,reflection,game,O
 0x71008504fc,388,CMissileGun::CTunableMissile::refl_InitClass,reflection,game,O
-0x7100850680,696,fn_7100850680,unknown,game?,O
+0x7100850680,696,CMissileGun::CTunableMissile::refl_RegisterTunable,reflection,game?,O
 0x7100850938,92,fn_7100850938,unknown,game?,O
 0x7100850994,4,fn_7100850994,unknown,game?,O
 0x7100850998,36,fn_7100850998,unknown,game?,O
@@ -1736,7 +1736,7 @@ address,size,name,name_source,subsystem,status
 0x7100850fb4,244,CPlasmaBeamGun::CTunablePlasmaBeam::refl_GetClass,reflection,game,O
 0x71008510a8,1128,CPlasmaBeamGun::CTunablePlasmaBeam::refl_AddFields,reflection,game,O
 0x7100851510,388,CPlasmaBeamGun::CTunablePlasmaBeam::refl_InitClass,reflection,game,O
-0x7100851694,696,fn_7100851694,unknown,game?,O
+0x7100851694,696,CPlasmaBeamGun::CTunablePlasmaBeam::refl_RegisterTunable,reflection,game?,O
 0x710085194c,100,fn_710085194c,unknown,game?,O
 0x71008519b0,4,fn_71008519b0,unknown,game?,O
 0x71008519b4,36,fn_71008519b4,unknown,game?,O
@@ -1786,7 +1786,7 @@ address,size,name,name_source,subsystem,status
 0x7100852ba8,244,CPowerBeamGun::CTunablePowerBeam::refl_GetClass,reflection,game,O
 0x7100852c9c,1292,CPowerBeamGun::CTunablePowerBeam::refl_AddFields,reflection,game,O
 0x71008531a8,388,CPowerBeamGun::CTunablePowerBeam::refl_InitClass,reflection,game,O
-0x710085332c,696,fn_710085332c,unknown,game?,O
+0x710085332c,696,CPowerBeamGun::CTunablePowerBeam::refl_RegisterTunable,reflection,game?,O
 0x71008535e4,104,fn_71008535e4,unknown,game?,O
 0x710085364c,4,fn_710085364c,unknown,game?,O
 0x7100853650,36,fn_7100853650,unknown,game?,O
@@ -1841,7 +1841,7 @@ address,size,name,name_source,subsystem,status
 0x7100855efc,388,CPowerBombGun::CTunablePowerBomb::refl_InitClass,reflection,game,O
 0x7100856080,52,fn_7100856080,unknown,game?,O
 0x71008560b4,380,fn_71008560b4,unknown,game?,O
-0x7100856230,696,fn_7100856230,unknown,game?,O
+0x7100856230,696,CPowerBombGun::CTunablePowerBomb::refl_RegisterTunable,reflection,game?,O
 0x71008564e8,100,fn_71008564e8,unknown,game?,O
 0x710085654c,92,fn_710085654c,unknown,game?,O
 0x71008565a8,336,fn_71008565a8,unknown,game?,O
@@ -1902,7 +1902,7 @@ address,size,name,name_source,subsystem,status
 0x7100857994,244,CSamusGunComponent::CTunableSamusGunComponent::refl_GetClass,reflection,game/player,O
 0x7100857a88,976,CSamusGunComponent::CTunableSamusGunComponent::refl_AddFields,reflection,game/player,O
 0x7100857e58,388,CSamusGunComponent::CTunableSamusGunComponent::refl_InitClass,reflection,game/player,O
-0x7100857fdc,696,fn_7100857fdc,unknown,game/player?,O
+0x7100857fdc,696,CSamusGunComponent::CTunableSamusGunComponent::refl_RegisterTunable,reflection,game/player?,O
 0x7100858294,424,fn_7100858294,unknown,game/player?,O
 0x710085843c,328,fn_710085843c,unknown,game/player?,O
 0x7100858584,36,fn_7100858584,unknown,game/player?,O
@@ -1989,7 +1989,7 @@ address,size,name,name_source,subsystem,status
 0x710085d150,244,CSPBGun::CTunableSPB::refl_GetClass,reflection,game,O
 0x710085d244,964,CSPBGun::CTunableSPB::refl_AddFields,reflection,game,O
 0x710085d608,388,CSPBGun::CTunableSPB::refl_InitClass,reflection,game,O
-0x710085d78c,696,fn_710085d78c,unknown,game?,O
+0x710085d78c,696,CSPBGun::CTunableSPB::refl_RegisterTunable,reflection,game?,O
 0x710085da44,4,fn_710085da44,unknown,game?,O
 0x710085da48,36,fn_710085da48,unknown,game?,O
 0x710085da6c,160,fn_710085da6c,unknown,game?,O
@@ -2050,7 +2050,7 @@ address,size,name,name_source,subsystem,status
 0x710085f1a8,244,CSuperMissileGun::CTunableSuperMissile::refl_GetClass,reflection,game,O
 0x710085f29c,560,CSuperMissileGun::CTunableSuperMissile::refl_AddFields,reflection,game,O
 0x710085f4cc,388,CSuperMissileGun::CTunableSuperMissile::refl_InitClass,reflection,game,O
-0x710085f650,696,fn_710085f650,unknown,game?,O
+0x710085f650,696,CSuperMissileGun::CTunableSuperMissile::refl_RegisterTunable,reflection,game?,O
 0x710085f908,4,fn_710085f908,unknown,game?,O
 0x710085f90c,36,fn_710085f90c,unknown,game?,O
 0x710085f930,16,fn_710085f930,unknown,game?,O
@@ -2176,7 +2176,7 @@ address,size,name,name_source,subsystem,status
 0x7100867108,244,CWaveBeamGun::CTunableWaveBeam::refl_GetClass,reflection,game,O
 0x71008671fc,1128,CWaveBeamGun::CTunableWaveBeam::refl_AddFields,reflection,game,O
 0x7100867664,388,CWaveBeamGun::CTunableWaveBeam::refl_InitClass,reflection,game,O
-0x71008677e8,696,fn_71008677e8,unknown,game?,O
+0x71008677e8,696,CWaveBeamGun::CTunableWaveBeam::refl_RegisterTunable,reflection,game?,O
 0x7100867aa0,100,fn_7100867aa0,unknown,game?,O
 0x7100867b04,4,fn_7100867b04,unknown,game?,O
 0x7100867b08,36,fn_7100867b08,unknown,game?,O
@@ -2219,7 +2219,7 @@ address,size,name,name_source,subsystem,status
 0x71008684e8,244,CWideBeamGun::CTunableWideBeam::refl_GetClass,reflection,game,O
 0x71008685dc,1160,CWideBeamGun::CTunableWideBeam::refl_AddFields,reflection,game,O
 0x7100868a64,388,CWideBeamGun::CTunableWideBeam::refl_InitClass,reflection,game,O
-0x7100868be8,696,fn_7100868be8,unknown,game?,O
+0x7100868be8,696,CWideBeamGun::CTunableWideBeam::refl_RegisterTunable,reflection,game?,O
 0x7100868ea0,56,fn_7100868ea0,unknown,game?,O
 0x7100868ed8,4,fn_7100868ed8,unknown,game?,O
 0x7100868edc,36,fn_7100868edc,unknown,game?,O
@@ -2256,7 +2256,7 @@ address,size,name,name_source,subsystem,status
 0x7100869bd0,1552,CHeatableShieldComponent::CTunableHeatableShield::refl_AddFields,reflection,game/components,O
 0x710086a1e0,388,CHeatableShieldComponent::CTunableHeatableShield::refl_InitClass,reflection,game/components,O
 0x710086a364,52,fn_710086a364,unknown,game/components?,O
-0x710086a398,696,fn_710086a398,unknown,game/components?,O
+0x710086a398,696,CHeatableShieldComponent::CTunableHeatableShield::refl_RegisterTunable,reflection,game/components?,O
 0x710086a650,4,CHeatableShieldComponent::refl_AddAttributes,reflection,game/components,O
 0x710086a654,244,CHeatableShieldComponent::refl_GetClass,reflection,game/components,O
 0x710086a748,780,CHeatableShieldComponent::refl_AddFields,reflection,game/components,O
@@ -2365,7 +2365,7 @@ address,size,name,name_source,subsystem,status
 0x7100870b14,244,CInputComponent::CTunableInputComponent::refl_GetClass,reflection,game/components,O
 0x7100870c08,1444,CInputComponent::CTunableInputComponent::refl_AddFields,reflection,game/components,O
 0x71008711ac,388,CInputComponent::CTunableInputComponent::refl_InitClass,reflection,game/components,O
-0x7100871330,696,fn_7100871330,unknown,game/components?,O
+0x7100871330,696,CInputComponent::CTunableInputComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71008715e8,492,fn_71008715e8,unknown,game/components?,O
 0x71008717d4,1448,fn_71008717d4,unknown,game/components?,M
 0x7100871d7c,88,fn_7100871d7c,unknown,game/components?,O
@@ -2594,7 +2594,7 @@ address,size,name,name_source,subsystem,status
 0x7100879530,244,CLavaPumpComponent::CTunableLavaPumpComponent::refl_GetClass,reflection,game/components,O
 0x7100879624,568,CLavaPumpComponent::CTunableLavaPumpComponent::refl_AddFields,reflection,game/components,O
 0x710087985c,388,CLavaPumpComponent::CTunableLavaPumpComponent::refl_InitClass,reflection,game/components,O
-0x71008799e0,696,fn_71008799e0,unknown,game/components?,O
+0x71008799e0,696,CLavaPumpComponent::CTunableLavaPumpComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100879c98,4,fn_7100879c98,unknown,game/components?,O
 0x7100879c9c,36,fn_7100879c9c,unknown,game/components?,O
 0x7100879cc0,116,fn_7100879cc0,unknown,game/components?,O
@@ -2839,7 +2839,7 @@ address,size,name,name_source,subsystem,status
 0x7100881a68,244,CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_GetClass,reflection,game/components,O
 0x7100881b5c,356,CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_AddFields,reflection,game/components,O
 0x7100881cc0,388,CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_InitClass,reflection,game/components,O
-0x7100881e44,696,fn_7100881e44,unknown,game/components?,O
+0x7100881e44,696,CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71008820fc,4,CMultiLockOnBlockComponent::refl_AddAttributes,reflection,game/components,O
 0x7100882100,244,CMultiLockOnBlockComponent::refl_GetClass,reflection,game/components,O
 0x71008821f4,148,CMultiLockOnBlockComponent::refl_AddFields,reflection,game/components,O
@@ -3133,7 +3133,7 @@ address,size,name,name_source,subsystem,status
 0x710088d340,244,CShootActivatorComponent::CTunableShootActivatorComponent::refl_GetClass,reflection,game/components,O
 0x710088d434,632,CShootActivatorComponent::CTunableShootActivatorComponent::refl_AddFields,reflection,game/components,O
 0x710088d6ac,388,CShootActivatorComponent::CTunableShootActivatorComponent::refl_InitClass,reflection,game/components,O
-0x710088d830,696,fn_710088d830,unknown,game/components?,O
+0x710088d830,696,CShootActivatorComponent::CTunableShootActivatorComponent::refl_RegisterTunable,reflection,game/components?,O
 0x710088dae8,4,CCharClassShootActivatorComponent::refl_AddAttributes,reflection,game/characters,O
 0x710088daec,244,CCharClassShootActivatorComponent::refl_GetClass,reflection,game/characters,O
 0x710088dbe0,476,CCharClassShootActivatorComponent::refl_AddFields,reflection,game/characters,O
@@ -3508,7 +3508,7 @@ address,size,name,name_source,subsystem,status
 0x71008a0764,244,CWaterNozzleComponent::CTunableWaterNozzle::refl_GetClass,reflection,game/components,O
 0x71008a0858,352,CWaterNozzleComponent::CTunableWaterNozzle::refl_AddFields,reflection,game/components,O
 0x71008a09b8,388,CWaterNozzleComponent::CTunableWaterNozzle::refl_InitClass,reflection,game/components,O
-0x71008a0b3c,696,fn_71008a0b3c,unknown,game/components?,O
+0x71008a0b3c,696,CWaterNozzleComponent::CTunableWaterNozzle::refl_RegisterTunable,reflection,game/components?,O
 0x71008a0df4,4,CWaterNozzleComponent::refl_AddAttributes,reflection,game/components,O
 0x71008a0df8,244,CWaterNozzleComponent::refl_GetClass,reflection,game/components,O
 0x71008a0eec,216,CWaterNozzleComponent::refl_AddFields,reflection,game/components,O
@@ -4052,7 +4052,7 @@ address,size,name,name_source,subsystem,status
 0x71008b4e94,244,CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_GetClass,reflection,game/characters,O
 0x71008b4f88,26720,CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_AddFields,reflection,game/characters,O
 0x71008bb7e8,388,CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_InitClass,reflection,game/characters,O
-0x71008bb96c,696,fn_71008bb96c,unknown,game/characters?,O
+0x71008bb96c,696,CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71008bbc24,868,fn_71008bbc24,unknown,game/characters?,O
 0x71008bbf88,4,CCharClassLifeComponent::refl_AddAttributes,reflection,game/characters,O
 0x71008bbf8c,244,CCharClassLifeComponent::refl_GetClass,reflection,game/characters,O
@@ -4326,7 +4326,7 @@ address,size,name,name_source,subsystem,status
 0x71008cd3bc,1284,CDoorLifeComponent::CTunableDoorLifeComponent::refl_AddFields,reflection,game/components,O
 0x71008cd8c0,388,CDoorLifeComponent::CTunableDoorLifeComponent::refl_InitClass,reflection,game/components,O
 0x71008cda44,380,fn_71008cda44,unknown,game/components?,O
-0x71008cdbc0,696,fn_71008cdbc0,unknown,game/components?,O
+0x71008cdbc0,696,CDoorLifeComponent::CTunableDoorLifeComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71008cde78,244,fn_71008cde78,unknown,game/components?,O
 0x71008cdf6c,24,fn_71008cdf6c,unknown,game/components?,O
 0x71008cdf84,524,BreakDoorVignettesAndNotifyDoorOpened,inferred,game/components?,O

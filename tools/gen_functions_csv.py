@@ -292,12 +292,16 @@ def main() -> int:
     class_getters = {t.getter for t in types.values() if t.kind == "class"}
     unique_inits = {t.init_helper for t in types.values()
                     if t.kind == "class" and t.init_helper is not None and helper_users[t.init_helper] == 1}
+    registrations: dict[int, tuple[str, str]] = {}  # a tunable class's registration, T::refl_RegisterTunable
     for t in sorted(types.values(), key=lambda t: t.getter):
         if t.kind == "class" and t.init_helper in unique_inits:
             g = gen_reflection.Getter(t.name, t.getter)
             gen_reflection.analyse(orig, g, class_getters, "", unique_inits)
             for a, n in sorted(gen_reflection.reflection_names(g).items()):
                 put(a, n, "reflection")
+                register = gen_reflection.tunable_registration(orig, a) if n.endswith("::refl_AddFields") else None
+                if register is not None:
+                    registrations[register] = (f"{t.name}::refl_RegisterTunable", "reflection")
 
     # 3b'. Descriptor constructors no class getter calls, named by the static initialiser that builds their
     # descriptor, and the functions they store: T::refl_InitClass and T::refl_<role>, the names
@@ -351,7 +355,8 @@ def main() -> int:
 
     # 5. Names people chose (data/names.csv, tools/rename.py), for functions the binary does not name. They
     # are applied to the written rows only, after the subsystems: a chosen name never moves a function to
-    # another subsystem or status, so tools/rename.py writes the same row this does (dread.names.apply).
+    # another subsystem or status, so tools/rename.py writes the same row this does (dread.names.apply). The
+    # tunable registrations' names (3b) are applied the same way.
     chosen = name_map.read()
     chosen_names: dict[int, tuple[str, str]] = {}
     problems = name_map.row_problems(chosen)
@@ -413,7 +418,7 @@ def main() -> int:
                 status = old_status.get(addr)
                 if status not in DECOMP_STATUSES:
                     status = "L" if is_library(subsystem, source) else "U"
-                name, source = chosen_names.get(a, (name, source))
+                name, source = chosen_names.get(a) or registrations.get(a, (name, source))
                 w.writerow([addr, funcs[a], name, source, subsystem, status])
 
     rt = args.out / "reflection_types.csv"

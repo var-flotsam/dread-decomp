@@ -13,5 +13,5 @@ struct WeakHandle;
 const base::global::CStrId& fn_7100323590();  // The ability's id.
 
 extern void* g_unk_7101a23280[];  // The listener's vtable.
-extern UnkTunable g_unk_71726affc0;
+extern UnkTunable g_tunable_ability_optic_camouflage;
 void fn_7100325184(UnkWeakTarget* self, WeakHandle** out);

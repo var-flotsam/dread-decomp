@@ -282,8 +282,8 @@ static inline void TryMorph_ovb0004(UnkSlideState_ovb0004* self) {
 
 f32 fn_7100996dcc(UnkSlideState_ovb0004* self, bool alt) {
     if (alt)
-        return g_unk_7172740de0.field_0x28 - self->field_0x1d4;
-    return g_unk_7172740de0.field_0x24 - self->field_0x1cc;
+        return g_tunable_samus_movement.field_0x28 - self->field_0x1d4;
+    return g_tunable_samus_movement.field_0x24 - self->field_0x1cc;
 }
 
 // ---- fn_7100996e00: whether the body no longer has the slide's height ----
@@ -318,7 +318,7 @@ const CStrId& fn_710099674c(UnkSlideState_ovb0004* self) {
 
 void fn_7100994a30(UnkSlideState_ovb0004* self) {
     if (fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(self->movement)))
-        self->field_0x2a8 = g_unk_7172740de0.field_0x34;
+        self->field_0x2a8 = g_tunable_samus_movement.field_0x34;
     auto* shape = reinterpret_cast<UnkSlideShape_ovb0004*>(
         fn_7100976588(reinterpret_cast<UnkFlagged*>(self->movement)));
     void* shape_kind = shape->kind;
@@ -373,9 +373,9 @@ void fn_7100992044(UnkSlideState_ovb0004* self, s32 mode) {
     self->field_0x1f4 = true;
     if (fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(self->movement))) {
         if (mode == 1)
-            self->field_0x2a8 = g_unk_7172740de0.field_0x34;
+            self->field_0x2a8 = g_tunable_samus_movement.field_0x34;
         else if (mode == 2)
-            self->field_0x2a8 = g_unk_7172740de0.field_0x38;
+            self->field_0x2a8 = g_tunable_samus_movement.field_0x38;
         f32 facing = self->movement->field_0x154;
         base::math::Vector3 rotation(0.0f, (s32)((facing > 0.0f) - (facing < 0.0f)) * 1.5707964f, 0.0f);
         self->owner->vf_0xd8(&rotation, true);

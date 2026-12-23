@@ -190,9 +190,9 @@ void fn_7100679410(base::reflection::ReflectedObject* ai, bool force) {
 
     self->state = 0;
     fn_71010fa790(self->owner->field_0x240);
-    f32 rate = reinterpret_cast<UnkSabTunables_l679410&>(g_unk_717272fd38).field_0x1bc;
+    f32 rate = reinterpret_cast<UnkSabTunables_l679410&>(g_tunable_char_class_life_component).field_0x1bc;
     self->owner->playback->vf_0x170(rate);
-    self->owner->playback->vf_0x168(reinterpret_cast<UnkSabTunables_l679410&>(g_unk_717272fd38).field_0x1bc, true);
+    self->owner->playback->vf_0x168(reinterpret_cast<UnkSabTunables_l679410&>(g_tunable_char_class_life_component).field_0x1bc, true);
     self->field_0x3e = false;
     fn_71006786ec(reinterpret_cast<UnkSabotoruUpdAI_A3_b75*>(self));
 

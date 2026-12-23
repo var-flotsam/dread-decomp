@@ -93,7 +93,7 @@ struct UnkCannon_l3fd520 {
     const UnkCannonTunables_l3fd520& GetTunables() {
         if (object)
             fn_710009d50c(object->vf_0x0(), fn_71003feb44());
-        return reinterpret_cast<const UnkCannonTunables_l3fd520&>(g_unk_71726c32a0);
+        return reinterpret_cast<const UnkCannonTunables_l3fd520&>(g_tunable_char_class_central_unit_cannon_ai_component);
     }
 };
 static_assert(__builtin_offsetof(UnkCannon_l3fd520, aim) == 0x146bc, "layout");

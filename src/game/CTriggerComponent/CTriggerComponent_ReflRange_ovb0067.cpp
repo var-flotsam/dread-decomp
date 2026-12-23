@@ -35,7 +35,7 @@ struct UnkTriggerIdHash_ovb0067 {
 };
 
 static inline const UnkTriggerTunable_ovb0067* Tunable() {
-    return reinterpret_cast<const UnkTriggerTunable_ovb0067*>(&g_unk_717274ddd8);
+    return reinterpret_cast<const UnkTriggerTunable_ovb0067*>(&g_tunable_trigger_component);
 }
 
 static inline void SetRange(UnkTriggerRangeTarget_ovb0067* target, const UnkTriggerRange_ovb0067& range) {
@@ -48,7 +48,7 @@ static inline void SetRange(UnkTriggerRangeTarget_ovb0067* target, const UnkTrig
 
 // A reflected function of the unit: sets the string id at +0x420 of the object at 8 of the reflected
 // object from the argument and, for two known ids (by their CRC64), takes one of two ranges of the
-// unit's tunable (g_unk_717274ddd8) into +0x40, with +0x49 telling whether it is set. It returns an
+// unit's tunable (g_tunable_trigger_component) into +0x40, with +0x49 telling whether it is set. It returns an
 // empty reflected value.
 UnkReflValue fn_7100a647d4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];

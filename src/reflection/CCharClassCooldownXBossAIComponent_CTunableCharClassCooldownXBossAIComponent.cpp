@@ -30,15 +30,15 @@ namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object asm("g_unk_717270d668");
 
 // CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent
-namespace CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent { extern bool refl_fields_added asm("g_unk_71726d82b8"); }
-namespace CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726d8260"); }
-namespace CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004cdb44"); }
+namespace CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_cooldown_x_boss_ai_component;
+namespace CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(s32, "iInitialStage", 0x24, (DefaultValue, 0));
@@ -57,7 +57,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fMinLifeRestored1Arms", 0x48, (DefaultValue, 4000.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxLifeRestored1Arms", 0x4c, (DefaultValue, 6000.0f));
     DREAD_REFLECTED_FIELD(f32, "fPhase2Timeout", 0x50, (DefaultValue, 20.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_cooldown_x_boss_ai_component, "CooldownXBoss");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

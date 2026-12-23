@@ -352,7 +352,7 @@ void fn_7100536550() {
     __cxa_atexit(fn_7100536450, nullptr, g_unk_7101a19000);
     fn_7100537bf4();
     fn_710009ec00(g_unk_71726e0aa0, g_unk_71726e1f30.field_0x8e8);
-    InitTunable(&g_unk_71726e0aa8, fn_7100136ecc, g_unk_7101a48b50, fn_7100075104);
+    InitTunable(&g_tunable_emmy_ai_component, fn_7100136ecc, g_unk_7101a48b50, fn_7100075104);
     fn_710053b934();
     fn_710009ec00(g_unk_71726e0bb1, g_unk_71726e1f30.field_0xa20);
     InitId(&g_unk_71726e0bb8, "TargetPosition");

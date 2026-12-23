@@ -15,4 +15,4 @@ struct UnkCooldownXTunable_l4d20a8 {
     f32 duration;                         // 0x50
 };
 
-extern UnkCooldownXTunable_l4d20a8 g_unk_71726d8260;
+extern UnkCooldownXTunable_l4d20a8 g_tunable_char_class_cooldown_x_boss_ai_component;

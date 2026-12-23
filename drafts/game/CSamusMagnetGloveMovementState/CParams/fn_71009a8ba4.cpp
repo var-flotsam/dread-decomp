@@ -270,7 +270,7 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
     if (surface == 0) {
         UnkMagnetBody_l9a8ba4* body = self->actor->body;
         f32 angle = atan2f(body->y, fabsf(body->x));
-        if (!(angle > *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_71726b1438) + 0xb0))) {
+        if (!(angle > *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_aim) + 0xb0))) {
             fn_71009a9434(reinterpret_cast<UnkMagnetFallState_ovb0082*>(self));
             return;
         }
@@ -368,7 +368,7 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
     }
 
     {
-        const f32* tunables = reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_717273c650));
+        const f32* tunables = reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_samus_magnet_glove_movement_state));
         f32 t = fn_7100df5740(g_unk_7101d47310) ? tunables[0x5c / 4] : tunables[0x58 / 4];
         self->samus->field_0x2330 = dir.x;
         self->samus->field_0x2334 = t;

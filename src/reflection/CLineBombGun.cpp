@@ -51,17 +51,17 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CLineBombGun, CSecondaryGun);
 
 // CLineBombGun::CTunableLineBomb
-namespace CLineBombGun::CTunableLineBomb { extern bool refl_fields_added asm("g_unk_7172726bb0"); }
+namespace CLineBombGun::CTunableLineBomb { extern bool fields_added; }
 base::reflection::CTypedValue fn_710084b964(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710084ac1c(CFunction* fn, const char* name);
-namespace CLineBombGun::CTunableLineBomb { extern base::tunable::CTunable refl_tunable asm("g_unk_7172726b48"); }
-namespace CLineBombGun::CTunableLineBomb { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710084ad98"); }
+extern base::tunable::CTunable g_tunable_line_bomb;
+namespace CLineBombGun::CTunableLineBomb { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CLineBombGun::CTunableLineBomb {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", 0x24, (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -70,7 +70,7 @@ void refl_AddFields(CClass* cls) {
         fn_710084ac1c(fn, "_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "sDamageSource", (DefaultValue, base::global::CRntString(base::global::CRntString::Empty())), (Description, base::global::CRntString("Source of the damage to be dealt")));
     DREAD_REFLECTED_FIELD(f32, "fHeat", 0x60, (DefaultValue, 0.7f), (Description, "Maximun damage to the shield"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_line_bomb, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

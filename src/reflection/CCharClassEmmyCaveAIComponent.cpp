@@ -39,23 +39,21 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyCaveAIComponent, CCharClassEmmyAICo
 const base::reflection::CClass* CCharClassEmmyCaveAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassEmmyCaveAIComponent::CTunableEmmyCaveAIComponent
-extern bool refl_fields_added asm("g_unk_71726db4a0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726db268");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004efad4");
+extern CCharClassEmmyCaveAIComponent::CTunableEmmyCaveAIComponent g_tunable_emmy_cave_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassEmmyCaveAIComponent::CTunableEmmyCaveAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassEmmyCaveAIComponent::CTunableEmmyCaveAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", offsetof(CTunableEmmyCaveAIComponent, rConfig));
     DREAD_REFLECTED_FIELD(f32, "fHeadHeatIncrementFactor", offsetof(CTunableEmmyCaveAIComponent, fHeadHeatIncrementFactor), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToStartHeatRecover", offsetof(CTunableEmmyCaveAIComponent, fTimeToStartHeatRecover), (DefaultValue, 0.2f));
     DREAD_REFLECTED_FIELD(f32, "fHeadHeatRecoveredPerSecond", offsetof(CTunableEmmyCaveAIComponent, fHeadHeatRecoveredPerSecond), (DefaultValue, 0.2f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_emmy_cave_ai_component, "Emmy");
 }
 bool CCharClassEmmyCaveAIComponent::CTunableEmmyCaveAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassEmmyCaveAIComponent::CTunableEmmyCaveAIComponent::refl_Hash() { return -1; }

@@ -42,7 +42,7 @@ f32 fn_710058d9c4(UnkGoliathAttack_l58d9c4* self, UnkGoliathActor_l58d9c4* actor
             value = -1.0f;
             if (!fn_71010fc68c(reinterpret_cast<UnkGoliathAI_b58a3*>(ai), &value))
                 return 0.0f;
-            UnkGoliathTunables_gla* t = &g_unk_71726e5e70;
+            UnkGoliathTunables_gla* t = &g_tunable_char_class_goliath_attack;
             // picks between the two bit patterns, as the original does
             f32 mine = self->fMaxDistance;
             u32 mine_bits, fallback_bits;

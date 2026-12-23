@@ -160,9 +160,9 @@ void fn_71005ab53c(UnkHecathonAI_l5ab53c* self, UnkLavaDropsShape_A2_b71* shape)
     if (touching) {
         UnkActor* player = fn_7100d7c990(self->owner);
         if (player && !IsBoosting(player)) {
-            self->field_0x1477c = reinterpret_cast<const UnkHecathonTunable_l5ab53c*>(&g_unk_71726e8d00)->field_0x44;
+            self->field_0x1477c = reinterpret_cast<const UnkHecathonTunable_l5ab53c*>(&g_tunable_char_class_hecatho_ai_component)->field_0x44;
             UnkHecathonDamage_l5ab53c request;
-            const auto* tunable = reinterpret_cast<const UnkHecathonDamageTunable_l5ab53c*>(&g_unk_7172716160);
+            const auto* tunable = reinterpret_cast<const UnkHecathonDamageTunable_l5ab53c*>(&g_tunable_char_class_attack_component);
             f32 damage;
             if (self->mode->field_0x50c) {
                 request.DamageId() = g_unk_71726e91a0;

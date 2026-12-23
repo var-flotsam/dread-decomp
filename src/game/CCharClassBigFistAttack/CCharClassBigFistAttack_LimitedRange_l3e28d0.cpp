@@ -27,7 +27,7 @@ struct UnkBigFistSelf_l3e28d0 {
     void GetLeast(f32* least) const {
         *least = field_0x44;
         if (*least < 0.0f)
-            *least = g_unk_71726c06a8.fMaxAttackDistance;
+            *least = g_tunable_char_class_big_fist_attack.fMaxAttackDistance;
     }
 };
 

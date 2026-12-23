@@ -99,9 +99,9 @@ struct UnkSlideMovement_l94d310 {
 };
 static_assert(__builtin_offsetof(UnkSlideMovement_l94d310, field_0x3f8) == 0x3f8, "UnkSlideMovement_l94d310 layout");
 
-// The morph ball tunables (g_unk_71727393d8), as this handler reads them.
+// The morph ball tunables (g_tunable_morph_ball_movement), as this handler reads them.
 struct UnkBallTunable_l9459b8;
-extern UnkBallTunable_l9459b8 g_unk_71727393d8;
+extern UnkBallTunable_l9459b8 g_tunable_morph_ball_movement;
 struct UnkSlideTunable_l94d310 {
     u8 pad_0x0[0x48];
     f32 slow_reach;  // 0x48
@@ -134,7 +134,7 @@ u32 fn_710094d310(UnkSlideMovement_l94d310* self, UnkSlideContact_l94d310* conta
     const CVector3D extent = (bounds.max - bounds.min) * 0.5f;
     CVector2D half = {extent.x, extent.y};
 
-    const UnkSlideTunable_l94d310& tunable = reinterpret_cast<const UnkSlideTunable_l94d310&>(g_unk_71727393d8);
+    const UnkSlideTunable_l94d310& tunable = reinterpret_cast<const UnkSlideTunable_l94d310&>(g_tunable_morph_ball_movement);
     const f32 radius = self->owner->radius;
     const f32 fast_reach = tunable.fast_reach;
     const f32 speed = fabsf(from->speed);

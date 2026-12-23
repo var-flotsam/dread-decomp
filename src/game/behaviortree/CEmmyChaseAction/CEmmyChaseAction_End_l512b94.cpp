@@ -89,7 +89,7 @@ void fn_7100512b94(UnkEmmyChaseAction_l512b94* self, u32 arg) {
     mover->field_0x19e0 = 0;
     mover->field_0x19e8 = 0;
 
-    if (reinterpret_cast<UnkEmmyDoorTunable_l512b94*>(&g_unk_71726e0aa8)->doors_fx) {
+    if (reinterpret_cast<UnkEmmyDoorTunable_l512b94*>(&g_tunable_emmy_ai_component)->doors_fx) {
         UnkDoorList_b0193* doors = fn_71007b5d90();
         for (u32 i = 0; i < doors->count; ++i) {
             UnkEmmyDoor_l512b94* door = reinterpret_cast<UnkEmmyDoor_l512b94*>(doors->items[i]);

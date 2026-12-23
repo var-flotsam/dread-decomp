@@ -43,17 +43,17 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CLockOnMissileGun, CMissileBaseGun);
 
 // CLockOnMissileGun::CTunableLockOnMissile
-namespace CLockOnMissileGun::CTunableLockOnMissile { extern bool refl_fields_added asm("g_unk_7172726e98"); }
+namespace CLockOnMissileGun::CTunableLockOnMissile { extern bool fields_added; }
 base::reflection::CTypedValue fn_710084db80(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710084c724(CFunction* fn, const char* name);
-namespace CLockOnMissileGun::CTunableLockOnMissile { extern base::tunable::CTunable refl_tunable asm("g_unk_7172726e58"); }
-namespace CLockOnMissileGun::CTunableLockOnMissile { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710084c8a0"); }
+extern base::tunable::CTunable g_tunable_lock_on_missile;
+namespace CLockOnMissileGun::CTunableLockOnMissile { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CLockOnMissileGun::CTunableLockOnMissile {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", 0x24, (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -65,7 +65,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fHeat", 0x38, (DefaultValue, 0.75f), (Description, "Maximun damage to the shield"));
     DREAD_REFLECTED_FIELD(bool, "bSwarmMode", 0x28, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bMachineGunMode", 0x29, (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_lock_on_missile, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

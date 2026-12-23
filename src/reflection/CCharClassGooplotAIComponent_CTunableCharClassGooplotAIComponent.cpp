@@ -23,15 +23,15 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassGooplotAIComponent::CTunableCharClassGooplotAIComponent
-namespace CCharClassGooplotAIComponent::CTunableCharClassGooplotAIComponent { extern bool refl_fields_added asm("g_unk_71726e7310"); }
-namespace CCharClassGooplotAIComponent::CTunableCharClassGooplotAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726e72b8"); }
-namespace CCharClassGooplotAIComponent::CTunableCharClassGooplotAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100598718"); }
+namespace CCharClassGooplotAIComponent::CTunableCharClassGooplotAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_gooplot_ai_component;
+namespace CCharClassGooplotAIComponent::CTunableCharClassGooplotAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassGooplotAIComponent::CTunableCharClassGooplotAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fAwareTime", 0x24, (DefaultValue, 1.5f), (ShowInDevConfig, true), (Description, "Detection time"), (MinValue, 0.0f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "RegularEnemies|Gooplot"));
@@ -47,7 +47,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fJumpTargetYOffset1", 0x4c, (DefaultValue, 70.0f), (ShowInDevConfig, true), (Description, "Aiming Y offset 1"), (MinValue, -200.0f), (MaxValue, 200.0f), (ControlFloatStep, 5.0f), (InternalDevTag, "RegularEnemies|Gooplot"));
     DREAD_REFLECTED_FIELD(f32, "fJumpTargetYOffset2", 0x50, (DefaultValue, 0.0f), (ShowInDevConfig, true), (Description, "Aiming Y offset 2"), (MinValue, -200.0f), (MaxValue, 200.0f), (ControlFloatStep, 5.0f), (InternalDevTag, "RegularEnemies|Gooplot"));
     DREAD_REFLECTED_FIELD(f32, "fJumpTargetYOffset3", 0x54, (DefaultValue, -70.0f), (ShowInDevConfig, true), (Description, "Aiming Y offset 3"), (MinValue, -200.0f), (MaxValue, 200.0f), (ControlFloatStep, 5.0f), (InternalDevTag, "RegularEnemies|Gooplot"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Gooplot");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_gooplot_ai_component, "Gooplot");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

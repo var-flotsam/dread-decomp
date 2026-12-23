@@ -38,22 +38,20 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusDefensiveSpikeBallPrickAttack, 
 const base::reflection::CClass* CCharClassScorpiusDefensiveSpikeBallPrickAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack
-extern bool refl_fields_added asm("g_unk_71727017d8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71727017a8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710067ea08");
+extern CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack g_tunable_char_class_scorpius_defensive_spike_ball_prick_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack::refl_AddAttributes(CClass*) {}
 void CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack, bEnabled), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack, fMinAttackDistance), (DefaultValue, -1.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack, fMaxAttackDistance), (DefaultValue, 300.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_scorpius_defensive_spike_ball_prick_attack, "Scorpius");
 }
 bool CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack::refl_Hash() { return -1; }

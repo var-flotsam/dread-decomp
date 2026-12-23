@@ -187,7 +187,7 @@ void CGooplotJumpAttack_StartJump(UnkGooplotStart_ovb0123* self) {
         fn_7100595e28(records, &key, 0.0f);
     }
     self->field_0x60 = false;
-    auto* tunable = reinterpret_cast<UnkGooplotTunable_ovb0123*>(&g_unk_71726e72b8);
+    auto* tunable = reinterpret_cast<UnkGooplotTunable_ovb0123*>(&g_tunable_char_class_gooplot_ai_component);
     self->field_0x7c = tunable->field_0x34;
     self->field_0x80 = tunable->field_0x38;
     fn_710059462c(reinterpret_cast<UnkGooplotJumpAttack*>(self), &self->point);

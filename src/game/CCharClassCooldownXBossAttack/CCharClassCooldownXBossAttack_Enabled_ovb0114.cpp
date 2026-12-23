@@ -78,7 +78,7 @@ struct UnkCooldownXAttack_ovb0114 {
 
 f32 CCharClassCooldownXBossAttack_GetTunableBoolForAttackName(UnkCooldownXAttack_ovb0114* self) {
     bool enabled = true;
-    UnkCooldownXAttackObject_ovb0114* tunable = reinterpret_cast<UnkCooldownXAttackObject_ovb0114*>(&g_unk_71726d8260);
+    UnkCooldownXAttackObject_ovb0114* tunable = reinterpret_cast<UnkCooldownXAttackObject_ovb0114*>(&g_tunable_char_class_cooldown_x_boss_ai_component);
     Get(tunable, self->name->key, &enabled);
     return enabled;
 }

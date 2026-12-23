@@ -135,7 +135,7 @@ bool fn_7100591198(UnkGoliathAI_l591198* self, UnkGoliathShape_l591198* shape) {
 
     UnkTileOutline box;
     UnkTilePoint corner;
-    const UnkGoliathTunables_l591198& tunables = reinterpret_cast<const UnkGoliathTunables_l591198&>(g_unk_71726e5e70);
+    const UnkGoliathTunables_l591198& tunables = reinterpret_cast<const UnkGoliathTunables_l591198&>(g_tunable_char_class_goliath_attack);
     UnkVec2Result base(left);
     base.x -= tunables.half_width + 800.0f + 150.0f;
     corner = {base.x, base.y, 0.0f};

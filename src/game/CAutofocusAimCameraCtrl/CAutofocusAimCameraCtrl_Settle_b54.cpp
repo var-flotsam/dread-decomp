@@ -21,7 +21,7 @@ struct UnkAutofocusCtrl_b54 {
 };
 
 void fn_7100723408(UnkAutofocusCtrl_b54* self) {
-    const UnkAutofocusTunable_b54* tunable = reinterpret_cast<const UnkAutofocusTunable_b54*>(&g_unk_717270f910);
+    const UnkAutofocusTunable_b54* tunable = reinterpret_cast<const UnkAutofocusTunable_b54*>(&g_tunable_autofocus_aim_camera_ctrl);
     f32 ratio = self->pending ? self->value / tunable->duration : 0.0f;
     self->pending = false;
     if (ratio >= tunable->threshold)

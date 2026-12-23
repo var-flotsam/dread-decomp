@@ -6,4 +6,4 @@
 #include "types.h"
 
 struct UnkGoliathTunables_gla;
-extern UnkGoliathTunables_gla g_unk_71726e5e70;
+extern UnkGoliathTunables_gla g_tunable_char_class_goliath_attack;

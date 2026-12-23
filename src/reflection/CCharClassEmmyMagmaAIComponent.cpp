@@ -39,23 +39,21 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyMagmaAIComponent, CCharClassEmmyAIC
 const base::reflection::CClass* CCharClassEmmyMagmaAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassEmmyMagmaAIComponent::CTunableEmmyMagmaAIComponent
-extern bool refl_fields_added asm("g_unk_71726dc880");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726dc648");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004f8aec");
+extern CCharClassEmmyMagmaAIComponent::CTunableEmmyMagmaAIComponent g_tunable_emmy_magma_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassEmmyMagmaAIComponent::CTunableEmmyMagmaAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassEmmyMagmaAIComponent::CTunableEmmyMagmaAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", offsetof(CTunableEmmyMagmaAIComponent, rConfig));
     DREAD_REFLECTED_FIELD(f32, "fHeadHeatIncrementFactor", offsetof(CTunableEmmyMagmaAIComponent, fHeadHeatIncrementFactor), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToStartHeatRecover", offsetof(CTunableEmmyMagmaAIComponent, fTimeToStartHeatRecover), (DefaultValue, 0.2f));
     DREAD_REFLECTED_FIELD(f32, "fHeadHeatRecoveredPerSecond", offsetof(CTunableEmmyMagmaAIComponent, fHeadHeatRecoveredPerSecond), (DefaultValue, 0.2f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_emmy_magma_ai_component, "Emmy");
 }
 bool CCharClassEmmyMagmaAIComponent::CTunableEmmyMagmaAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassEmmyMagmaAIComponent::CTunableEmmyMagmaAIComponent::refl_Hash() { return -1; }

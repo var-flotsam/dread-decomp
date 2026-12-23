@@ -44,7 +44,7 @@ struct UnkCannonDamageRequest_l3ffe6c {
     CStrId id;  // 0xb8
 };
 
-// The beam damages of the attack tunable (g_unk_7172716160).
+// The beam damages of the attack tunable (g_tunable_char_class_attack_component).
 struct UnkCannonDamageTunable_l3ffe6c {
     u8 pad_0x0[0x7c];
     f32 damage_caves;   // 0x7c
@@ -60,7 +60,7 @@ static inline bool IsCannonAI(ReflectedObject* obj) {
 
 void CCentralUnitCannonBeamMovementComponent_SetBeamDamage(UnkCannonBeamMovement_l3ffe6c* self, UnkCannonDamageRequest_l3ffe6c* request) {
     const UnkCannonDamageTunable_l3ffe6c* tunable =
-        reinterpret_cast<const UnkCannonDamageTunable_l3ffe6c*>(&g_unk_7172716160);
+        reinterpret_cast<const UnkCannonDamageTunable_l3ffe6c*>(&g_tunable_char_class_attack_component);
     UnkRequest* damage = reinterpret_cast<UnkRequest*>(request);
     switch (self->area) {
     case 0: {

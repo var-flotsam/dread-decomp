@@ -198,7 +198,7 @@ struct UnkStruct_71729cf280 {
     u8 pad_0x0[0x28];
     UnkShotTunable_led4454 field_0x28[14];
 };
-extern UnkStruct_71729cf280 g_unk_71729cf280;
+extern UnkStruct_71729cf280 g_tunable_shot_manager;
 
 void fn_7100ed4454(void* self) {
     UnkShotManager_led4454* manager = new (self) UnkShotManager_led4454;
@@ -213,7 +213,7 @@ void fn_7100ed4454(void* self) {
     manager->tables = UnkShotTables_led4454();
     CShotManager_LoadProjectileModels(reinterpret_cast<UnkProjectiles*>(manager));
 
-    UnkShotTunable_led4454* tunables = g_unk_71729cf280.field_0x28;
+    UnkShotTunable_led4454* tunables = g_tunable_shot_manager.field_0x28;
     manager->field_0x240[0][0] = &tunables[0];
     manager->field_0x240[0][1] = &tunables[1];
     manager->field_0x240[0][2] = &tunables[2];

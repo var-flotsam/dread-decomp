@@ -1,7 +1,7 @@
 // CSensorDoorComponent's unit (tools/tu_map.py): fn_71007b877c and fn_71007b8adc (the latter only
 // while the flag at +0x1e8 is clear), when the owner (+0x30) has its sub-object at +0x220 and
 // fn_710117ae38 says no for "open"/"opened" (or "close"/"closed"), send it "open" (or "close") with
-// mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h), with second descriptor g_unk_7172769794 instead
+// mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h), with second descriptor g_anim_time_ref_to_end_fraction instead
 // when fn_710117ae38 says yes for the other one; then give the owner's weak target (fn_71002b3b84) a
 // hash (fn_71009c0f1c), clear +0x1ec and set +0x1e9. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"

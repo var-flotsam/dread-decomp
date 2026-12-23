@@ -33,5 +33,5 @@ void fn_7100c9fe00(UnkBreakableTile* self, s32 kind, s32 mode, bool flag, bool f
     self->timer = -1.0f;
     fn_7100c9e6ac(reinterpret_cast<UnkQueryObj*>(self), 2, false, flag);
     if (mode == 1 && self->field_0x10 > 0.0f)
-        self->field_0x10 = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_7172796920) + 0x48);
+        self->field_0x10 = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_breakable_tile_manager) + 0x48);
 }

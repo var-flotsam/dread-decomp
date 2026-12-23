@@ -53,7 +53,7 @@ void fn_7100e28594(UnkDroppedItems_e28594* self) {
     CDrop* drop = &self->drops[1];
     {
         UnkDropTable copy = table;
-        f32 amount = g_unk_71727c10c8.fLifeBigAmount;
+        f32 amount = g_tunable_droppable_billboard.fLifeBigAmount;
         drop->item = g_unk_71727c1050;
         drop->owner = self;
         drop->callback = fn_7100e2f98c;

@@ -42,8 +42,8 @@ void fn_7100baaf60(UnkFakeDrop_lbaaf60* self) {
     UnkFakeDropPlayer_lbaaf60* player = reinterpret_cast<UnkFakeDropPlayer_lbaaf60*>(fn_7100dec788(g_unk_7101d47310));
     if ((player != nullptr) & (self->missiles >= 1)) {
         if (UnkInventory* inventory = player->inventory) {
-            f32 amount = g_unk_71727c10c8.fMissileAmount;
-            amount = fn_7100dffc58(g_unk_7101d47310) == 3 ? amount * g_unk_7172a0a0a8.fEasyModeDropAmountFactor_Missile : amount;
+            f32 amount = g_tunable_droppable_billboard.fMissileAmount;
+            amount = fn_7100dffc58(g_unk_7101d47310) == 3 ? amount * g_tunable_player_life_component.fEasyModeDropAmountFactor_Missile : amount;
             f32 current = fn_7101142928(inventory, ItemId_lbaaf60(g_unk_717275a1d8));
             f32 scaled = amount * (f32)self->missiles;
             f32 whole = scaled > 0 ? __builtin_ceilf(scaled) : __builtin_floorf(scaled);
@@ -61,8 +61,8 @@ void fn_7100baaf60(UnkFakeDrop_lbaaf60* self) {
     }
     if ((player != nullptr) & (self->life >= 1)) {
         if (void* life = player->life) {
-            f32 amount = g_unk_71727c10c8.fLifeAmount;
-            amount = fn_7100dffc58(g_unk_7101d47310) == 3 ? amount * g_unk_7172a0a0a8.fEasyModeDropAmountFactor_Life : amount;
+            f32 amount = g_tunable_droppable_billboard.fLifeAmount;
+            amount = fn_7100dffc58(g_unk_7101d47310) == 3 ? amount * g_tunable_player_life_component.fEasyModeDropAmountFactor_Life : amount;
             f32 scaled = amount * (f32)self->life;
             f32 whole = scaled > 0 ? __builtin_ceilf(scaled) : __builtin_floorf(scaled);
             fn_7101160348(life, whole);

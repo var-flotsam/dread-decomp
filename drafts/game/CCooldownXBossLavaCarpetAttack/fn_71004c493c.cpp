@@ -259,7 +259,7 @@ void fn_71004c493c(UnkLavaCarpet_l4c493c* self, f32 dt) {
                     UnkLavaRequest_l4c493c request;
                     request.Id() = g_unk_71726d7b68;
                     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) +
+                                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) +
                                                                 0x1a0));
                     request.flags = 0x10000000;
                     request.field_0x21 = true;

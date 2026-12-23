@@ -5,7 +5,7 @@
 #include "types.h"
 
 namespace base { namespace reflection { struct UnkTunable; } }
-extern base::reflection::UnkTunable g_unk_717273ba88;
+extern base::reflection::UnkTunable g_tunable_samus_grapple_movement_state;
 
 struct UnkGrappleState_b65a6;
 struct UnkGrappleParams_b65a6;

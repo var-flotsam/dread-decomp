@@ -34,7 +34,7 @@ static inline f32 SmootherStep_71009e801c(f32 x) {
 void fn_71009e801c(UnkMove_71009e801c* self, f32 dt) {
     if (!self->field_0x2348)
         return;
-    self->field_0x2344 += g_unk_7172740de0.field_0x68 * dt;
+    self->field_0x2344 += g_tunable_samus_movement.field_0x68 * dt;
     f32 time = self->field_0x2344;
     f32 value;
     if (time < 0.15f) {

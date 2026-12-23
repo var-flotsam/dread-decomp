@@ -36,14 +36,14 @@ struct UnkMatrix44_7100078c9c {
     f32 m[16];
 };
 
-// The grapple movement tunable (g_unk_717273ba88).
+// The grapple movement tunable (g_tunable_samus_grapple_movement_state).
 struct UnkGrappleTunable_l97d3f8 {
     u8 pad_0x0[0x48];
     f32 field_0x48;
 };
 
 static inline const UnkGrappleTunable_l97d3f8& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l97d3f8&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l97d3f8&>(g_tunable_samus_grapple_movement_state);
 }
 
 // The body moved: its position and collision mask.

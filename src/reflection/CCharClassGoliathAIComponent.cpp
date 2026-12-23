@@ -44,21 +44,21 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CCharClassGoliathAIComponent, CCharClassBaseBigFistAIComponent);
 
 // CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent
-namespace CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent { extern bool refl_fields_added asm("g_unk_71726e6468"); }
-namespace CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726e6438"); }
-namespace CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710059015c"); }
+namespace CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_goliath_ai_component;
+namespace CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fFleeTimeToReturnToPatrol", 0x24, (DefaultValue, 5.0f));
     DREAD_REFLECTED_FIELD(f32, "fChaseMinDistance", 0x28, (DefaultValue, 550.0f));
     DREAD_REFLECTED_FIELD(f32, "fChaseMaxDistance", 0x2c, (DefaultValue, 550.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Goliath");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_goliath_ai_component, "Goliath");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

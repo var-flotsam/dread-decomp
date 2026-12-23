@@ -11,7 +11,7 @@
 
 using base::reflection::UnkReflValue;
 
-extern base::reflection::UnkTunable g_unk_71726beb18;
+extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 
 typedef base::UnkUpdatedStateMachine<base::UnkUpdatedState, 6, 7> UnkRepairMachine_l3c0d3c;
 
@@ -171,7 +171,7 @@ s32 fn_71003c0d3c(UnkGoToRepairPoint_l3c0d3c* self, f32 dt) {
         const base::math::Vector3 position = point->position;
         params.SetTarget(position);
         params.SetSpeed(point->speed);
-        f32 near_distance = reinterpret_cast<const UnkAutoolTunable_l3c0d3c*>(&g_unk_71726beb18)->near_distance;
+        f32 near_distance = reinterpret_cast<const UnkAutoolTunable_l3c0d3c*>(&g_tunable_char_class_autool_ai_component)->near_distance;
         if (point->distance <= near_distance)
             params.SetSpeed(0.0f);
         fn_71006f4b0c(self->actor->navigation, &params, 0);

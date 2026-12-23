@@ -63,7 +63,7 @@ struct UnkGhostAuraTunables_l30c7a8 {
 };
 
 static inline const UnkGhostAuraTunables_l30c7a8& Tunables() {
-    return reinterpret_cast<const UnkGhostAuraTunables_l30c7a8&>(g_unk_71726af3a0);
+    return reinterpret_cast<const UnkGhostAuraTunables_l30c7a8&>(g_tunable_ability_ghost_aura);
 }
 
 struct UnkDashPose_l30c7a8 {

@@ -114,7 +114,7 @@ struct UnkAimBlendTimes_c9a818 {
     f32 to_aim;       // 0x2c
     f32 to_default;   // 0x30
 };
-extern UnkAimBlendTimes_c9a818 g_unk_717270e8d0;
+extern UnkAimBlendTimes_c9a818 g_tunable_samus_animation_component;
 __attribute__((visibility("hidden"))) extern const u64 g_unk_7101647910;  // the default bone mask
 
 // The track record the blend time overrides resolve to.
@@ -188,7 +188,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
         if (!request->keep_blend) {
             if (entry->name.data->Key() == kAimHash) {
                 const u64& key = mask ? no_recoil_mask : g_unk_7101647910;
-                request->blend = UnkAimBlend_c9a818{key, g_unk_717270e8d0.aim, true};
+                request->blend = UnkAimBlend_c9a818{key, g_tunable_samus_animation_component.aim, true};
             } else {
                 bool from_aim = false;
                 if (entry->name == DefaultAimId_c9a818()) {
@@ -196,7 +196,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                     if (!from_aim) {
                         UnkTrackQuery query = {CCharClassToDefaultBlendTimeOverrideTrack::refl_GetClass(), nullptr, -1.0f};
                         fn_710117b08c(reinterpret_cast<UnkAnimationComponent*>(self->owner->animation), &query);
-                        request->blend = UnkAimBlend_c9a818{~0ull, OverrideTime(query, g_unk_717270e8d0.to_default),
+                        request->blend = UnkAimBlend_c9a818{~0ull, OverrideTime(query, g_tunable_samus_animation_component.to_default),
                                                             true};
                     }
                 } else if (entry->name.data->Key() == kHoldHash) {
@@ -204,7 +204,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                     if (!from_aim) {
                         UnkTrackQuery query = {CCharClassToAimBlendTimeOverrideTrack::refl_GetClass(), nullptr, -1.0f};
                         fn_710117b08c(reinterpret_cast<UnkAnimationComponent*>(self->owner->animation), &query);
-                        request->blend = UnkAimBlend_c9a818{~0ull, OverrideTime(query, g_unk_717270e8d0.to_aim),
+                        request->blend = UnkAimBlend_c9a818{~0ull, OverrideTime(query, g_tunable_samus_animation_component.to_aim),
                                                             true};
                     }
                 }
@@ -216,7 +216,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                             ~0ull, reinterpret_cast<const UnkBlendTimeRecord_c9a818*>(query.result)->time, true};
                     } else {
                         const u64& key = mask ? no_recoil_mask : g_unk_7101647910;
-                        request->blend = UnkAimBlend_c9a818{key, g_unk_717270e8d0.from_recoil, true};
+                        request->blend = UnkAimBlend_c9a818{key, g_tunable_samus_animation_component.from_recoil, true};
                     }
                 }
             }

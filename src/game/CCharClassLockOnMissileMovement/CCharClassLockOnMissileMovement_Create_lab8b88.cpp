@@ -103,7 +103,7 @@ void fn_7100ab8b88(char* object) {
     if (!self->marker)
         return;
 
-    const UnkLockOnTunable_lab8b88* tunable = reinterpret_cast<UnkLockOnTunable_lab8b88*>(&g_unk_7172754868);
+    const UnkLockOnTunable_lab8b88* tunable = reinterpret_cast<UnkLockOnTunable_lab8b88*>(&g_tunable_lock_on_missile_movement);
     UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(base::math::Vector3(0.0f, tunable->field_0x5c, 0.0f));
     UnkOwner_lab8b88* owner = self->owner;
     fn_7100140f00(reinterpret_cast<UnkSwitchObject116_ovb0168*>(self->marker),

@@ -42,7 +42,7 @@ struct UnkParams5_l5cfa94 {
     u8 field_0x3d;
 };
 
-// The attack component's tunables (g_unk_7172716160).
+// The attack component's tunables (g_tunable_char_class_attack_component).
 struct UnkAttackTunables_l5cfa94 {
     u8 pad_0x0[0x43c];
     f32 burst_damage;  // 0x43c
@@ -115,7 +115,7 @@ static_assert(__builtin_offsetof(UnkInfesterBallAI_l5cfa94, ball) == 0x146d0, ""
 // Sets the burst's effect and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_l5cfa94* desc) {
     desc->Effect() = g_unk_71726ecb60;
-    return reinterpret_cast<const UnkAttackTunables_l5cfa94&>(g_unk_7172716160).burst_damage;
+    return reinterpret_cast<const UnkAttackTunables_l5cfa94&>(g_tunable_char_class_attack_component).burst_damage;
 }
 
 // CLEANUP(steering): fixed-store: the parameter block cleared piece by piece, as the original stores it

@@ -4,4 +4,4 @@
 // 0x7100461940-0x71004626b8). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
-extern u8 g_unk_71726cb118[];
+extern u8 g_tunable_char_class_chozo_robot_soldier_dash_slash_attack[];

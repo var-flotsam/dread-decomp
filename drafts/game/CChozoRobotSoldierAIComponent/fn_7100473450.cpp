@@ -15,7 +15,7 @@ struct UnkRobotSoldierTuning_l473450 {
     u8 pad_0x30[0x24];
     bool field_0x54;
 };
-extern UnkRobotSoldierTuning_l473450 g_unk_71726cc6d8;  // reached through the GOT
+extern UnkRobotSoldierTuning_l473450 g_tunable_char_class_chozo_robot_soldier_ai_component;  // reached through the GOT
 
 struct UnkSoldierOwnerState_l473450 {
     u8 pad_0x0[0x70];
@@ -91,13 +91,13 @@ static inline UnkManager_71726af468* Manager_l473450() {
 // Whether the attack timer is running (as fn_7100472fa4).
 inline bool AttackTimerRunning_l473450(const UnkRobotSoldierAI_l473450* ai) {
     f32 t = ai->field_0x14b1c;
-    return (t >= 0.0f) & (t < g_unk_71726cc6d8.field_0x2c);
+    return (t >= 0.0f) & (t < g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c);
 }
 
 bool fn_7100473450(UnkRobotSoldierAI_l473450* self) {
     UnkSoldierActor_l473450* owner = self->owner;
     bool ready = !owner->field_0x1b8 || owner->field_0x1b8->state != 2;
-    if (!g_unk_71726cc6d8.field_0x54 && !self->field_0x27790)
+    if (!g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x54 && !self->field_0x27790)
         ready = false;
     if (!ready)
         return false;
@@ -114,7 +114,7 @@ bool fn_7100473450(UnkRobotSoldierAI_l473450* self) {
         UnkRobotSoldierAI_l473450* other = entry ? entry->ai : nullptr;
         if (other == self)
             continue;
-        if (AttackTimerRunning_l473450(other) || other->field_0x14b1c >= g_unk_71726cc6d8.field_0x2c ||
+        if (AttackTimerRunning_l473450(other) || other->field_0x14b1c >= g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c ||
             fn_71011057fc(reinterpret_cast<UnkRobotSoldierAI_A2_b69*>(other)))
             return false;
     }

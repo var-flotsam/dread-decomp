@@ -46,7 +46,7 @@ struct UnkRobotSoldierRequest_l4712bc {
     u32 field_0xc8;  // 0xc8
 };
 
-// The damages of the attack tunable (g_unk_7172716160).
+// The damages of the attack tunable (g_tunable_char_class_attack_component).
 struct UnkRobotSoldierDamageTunable_l4712bc {
     u8 pad_0x0[0xd0];
     f32 damage_charged;  // 0xd0
@@ -80,7 +80,7 @@ void CChozoRobotSoldierAIComponent_ApplyChargedCannonShotDamageToRequest(UnkRobo
     if (!self->charged)
         return;
     const UnkRobotSoldierDamageTunable_l4712bc* tunable =
-        reinterpret_cast<const UnkRobotSoldierDamageTunable_l4712bc*>(&g_unk_7172716160);
+        reinterpret_cast<const UnkRobotSoldierDamageTunable_l4712bc*>(&g_tunable_char_class_attack_component);
     UnkRequest* damage = reinterpret_cast<UnkRequest*>(request);
     if (self->elite) {
         static CStrId s_id("fDamageChozoRobotSoldierCannonShotChargedElite", true);

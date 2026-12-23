@@ -33,7 +33,7 @@ bool CBigFistAttack_CanStart(CAttack* self, void* arg, u32 mode) {
     if (ok && target) {
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
         if (sub && sub->field_0x820) {
-            f32 distance = g_unk_71726c06a8.fFrontSpaceToForbidAttack;
+            f32 distance = g_tunable_char_class_big_fist_attack.fFrontSpaceToForbidAttack;
             result = !fn_71003e6c04(CastAI<fn_71003e70dc>(OwnerActor(self)), distance);
         }
     }

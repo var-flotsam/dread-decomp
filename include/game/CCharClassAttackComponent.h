@@ -7,5 +7,5 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "types.h"
 f32 fn_7100789f5c(const base::global::CStrId* id);
-extern base::reflection::UnkTunable g_unk_7172716160;
+extern base::reflection::UnkTunable g_tunable_char_class_attack_component;
 extern char g_unk_7101a6f348[];

@@ -70,6 +70,6 @@ static inline bool Get(UnkAttackObject_l789f5c* obj, u64 key, f32* out) {
 f32 fn_7100789f5c(const base::global::CStrId* id) {
     f32 v = 0.0f;
     u64 key = reinterpret_cast<UnkAttackStrData_l789f5c*>(id->data)->key;
-    UnkAttackObject_l789f5c* tunable = reinterpret_cast<UnkAttackObject_l789f5c*>(&g_unk_7172716160);
+    UnkAttackObject_l789f5c* tunable = reinterpret_cast<UnkAttackObject_l789f5c*>(&g_tunable_char_class_attack_component);
     return __builtin_floorf(Get(tunable, key, &v) ? v : 0.0f);
 }

@@ -87,7 +87,7 @@ void CLogicDroppedItemManager_InitStatics() {
     fn_7100e1e360();
     fn_710009ec00(g_unk_71727c10c0, s.billboard_entry);
 
-    UnkDroppableTunable& tunable = g_unk_71727c10c8;
+    UnkDroppableTunable& tunable = g_tunable_droppable_billboard;
     fn_7100136ecc(&tunable);
     tunable.vtable = g_unk_7101aa9cc8 + 2;
     fn_710007e6c4(&tunable.sMiniXAbsorbSmallGroupPresetName);

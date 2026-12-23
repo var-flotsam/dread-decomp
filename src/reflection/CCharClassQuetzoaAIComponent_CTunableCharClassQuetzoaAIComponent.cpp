@@ -23,19 +23,19 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassQuetzoaAIComponent::CTunableCharClassQuetzoaAIComponent
-namespace CCharClassQuetzoaAIComponent::CTunableCharClassQuetzoaAIComponent { extern bool refl_fields_added asm("g_unk_71726fbc18"); }
-namespace CCharClassQuetzoaAIComponent::CTunableCharClassQuetzoaAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726fbbf0"); }
-namespace CCharClassQuetzoaAIComponent::CTunableCharClassQuetzoaAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100648758"); }
+namespace CCharClassQuetzoaAIComponent::CTunableCharClassQuetzoaAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_quetzoa_ai_component;
+namespace CCharClassQuetzoaAIComponent::CTunableCharClassQuetzoaAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassQuetzoaAIComponent::CTunableCharClassQuetzoaAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDodgeTimeThreshold", 0x24, (DefaultValue, 2.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Quetzoa");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_quetzoa_ai_component, "Quetzoa");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

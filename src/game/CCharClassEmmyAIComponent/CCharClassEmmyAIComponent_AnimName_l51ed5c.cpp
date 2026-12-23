@@ -154,7 +154,7 @@ const CStrId* fn_710051ed5c(UnkEmmyAIComponent_l51ed5c* self, UnkEmmyOwner_l51ed
         (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(ai)) ||
          fn_710054aecc(reinterpret_cast<UnkEmmyAI2_b62a3*>(ai)))) {
         bool waiting = fn_710002fb70(ai->timer);
-        if (!waiting && !reinterpret_cast<UnkEmmyTunable_l51ed5c*>(&g_unk_71726e0aa8)->field_0xf4) {
+        if (!waiting && !reinterpret_cast<UnkEmmyTunable_l51ed5c*>(&g_tunable_emmy_ai_component)->field_0xf4) {
             if (fn_71010cc38c(target) == 3 || fn_71010cc38c(target) == 4)
                 return &g_unk_71726df5c0[1];
             return &g_unk_71726df5c0[0];

@@ -20,16 +20,16 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CShotManager::CTunableShotManager
-namespace CShotManager::CTunableShotManager { extern bool refl_fields_added asm("g_unk_71729d1540"); }
-namespace CShotManager::CTunableShotManager { extern base::tunable::CTunable refl_tunable asm("g_unk_71729cf280"); }
-namespace CShotManager::CTunableShotManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ed419c"); }
+namespace CShotManager::CTunableShotManager { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_shot_manager;
+namespace CShotManager::CTunableShotManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CExplosionGfx { const base::reflection::CClass* refl_GetClass(); }
 namespace CShotManager::CTunableShotManager {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_CLASS_FIELD(CExplosionGfx, "rPowerBeamNormalExplosion", 0x28);
@@ -47,7 +47,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_CLASS_FIELD(CExplosionGfx, "rNoDamageExplosion", 0x1dc8);
     DREAD_REFLECTED_CLASS_FIELD(CExplosionGfx, "rHeatedExplosion", 0x2040);
     DREAD_REFLECTED_FIELD(f32, "fShotSpeed", 0x22b8, (DefaultValue, 2700.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ShotManager");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_shot_manager, "ShotManager");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

@@ -41,22 +41,20 @@ struct CSamusHangMovementState::CParams::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CSamusHangMovementState::CParams, CSamusMovementState::CParams);
 
 // CSamusHangMovementState::CTunableSamusHangMovementState
-extern bool refl_fields_added asm("g_unk_717273bf78");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717273bf50");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710099fd60");
+extern CSamusHangMovementState::CTunableSamusHangMovementState g_tunable_samus_hang_movement_state;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSamusHangMovementState::CTunableSamusHangMovementState::refl_AddAttributes(CClass*) {}
 void CSamusHangMovementState::CTunableSamusHangMovementState::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bAnalogAimLimitAngles", offsetof(CTunableSamusHangMovementState, bAnalogAimLimitAngles), (DefaultValue, false), (Description, "Whether to apply limits to analog aim while hanging"));
     DREAD_REFLECTED_FIELD(bool, "bAllowPreInputResetClimbToMorphBall", offsetof(CTunableSamusHangMovementState, bAllowPreInputResetClimbToMorphBall), (DefaultValue, false), (Description, "If player is pressing the stick to climb right after hanging and we would convert to MorphBall by climbing, should we allow this stick-based climb?"));
     DREAD_REFLECTED_FIELD(f32, "fTimeToIgnoreFastClimbAfterMorphBall", offsetof(CTunableSamusHangMovementState, fTimeToIgnoreFastClimbAfterMorphBall), (DefaultValue, 0.6f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Hang");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_samus_hang_movement_state, "Hang");
 }
 bool CSamusHangMovementState::CTunableSamusHangMovementState::refl_Equals(const void*, const void*) { return false; }
 s32 CSamusHangMovementState::CTunableSamusHangMovementState::refl_Hash() { return -1; }

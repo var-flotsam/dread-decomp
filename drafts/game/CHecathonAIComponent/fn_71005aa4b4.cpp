@@ -116,7 +116,7 @@ static inline f32 RandomRange_l5aa4b4(f32 lo, f32 hi) {
 
 template <class T>
 static inline T Tunable_l5aa4b4(u32 offset) {
-    return *reinterpret_cast<T*>(reinterpret_cast<char*>(&g_unk_71726e8d00) + offset);
+    return *reinterpret_cast<T*>(reinterpret_cast<char*>(&g_tunable_char_class_hecatho_ai_component) + offset);
 }
 
 static inline UnkHecathonFX_l5aa4b4* FindFx_l5aa4b4(UnkHecathonAI_l5aa4b4* self) {

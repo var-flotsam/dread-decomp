@@ -144,7 +144,7 @@ void fn_71006943c0(UnkScorpiusAI_l6943c0* self) {
             const base::math::Matrix44& matrix =
                 fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->transform));
             const UnkScorpiusTunables_l6943c0& tunables =
-                reinterpret_cast<const UnkScorpiusTunables_l6943c0&>(g_unk_7172703e88);
+                reinterpret_cast<const UnkScorpiusTunables_l6943c0&>(g_tunable_char_class_scorpius_ai_component);
             if (matrix.m[2] > 0.0f) {
                 self->field_0x14cf0 = tunables.field_0x50 + first.x;
                 self->field_0x14cf4 = last.x - tunables.field_0x4c;

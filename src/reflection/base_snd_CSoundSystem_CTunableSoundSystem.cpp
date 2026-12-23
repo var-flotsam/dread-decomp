@@ -20,15 +20,15 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // base::snd::CSoundSystem::CTunableSoundSystem
-namespace base::snd::CSoundSystem::CTunableSoundSystem { extern bool refl_fields_added asm("g_unk_7108b6c620"); }
-namespace base::snd::CSoundSystem::CTunableSoundSystem { extern base::tunable::CTunable refl_tunable asm("g_unk_7108b6c5f0"); }
-namespace base::snd::CSoundSystem::CTunableSoundSystem { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100107410"); }
+namespace base::snd::CSoundSystem::CTunableSoundSystem { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_sound_system;
+namespace base::snd::CSoundSystem::CTunableSoundSystem { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace base::snd::CSoundSystem::CTunableSoundSystem {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bSFXEnabled", 0x21, (DefaultValue, true), (Description, "SFX Group enabled"));
@@ -38,7 +38,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bGUIEnabled", 0x25, (DefaultValue, true), (Description, "GUI Group enabled"));
     DREAD_REFLECTED_FIELD(bool, "bENVIRONMENT_STREAMSEnabled", 0x26, (DefaultValue, true), (Description, "ENVIRONMENT_STREAMS Group enabled"));
     DREAD_REFLECTED_FIELD(bool, "bSFX_EMMYEnabled", 0x27, (DefaultValue, true), (Description, "SFX_EMMY Group enabled"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "SoundSystem");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_sound_system, "SoundSystem");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

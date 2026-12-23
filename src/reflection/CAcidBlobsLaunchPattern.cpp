@@ -56,19 +56,19 @@ const base::reflection::CClass* CAcidBlobsLaunchPattern::refl_GetDynamicClass() 
 #pragma GCC diagnostic pop
 
 // CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack
-namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack { extern bool refl_fields_added asm("g_unk_71726ed920"); }
-namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726ed8f8"); }
-namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005d5fcc"); }
+namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_kraid_acid_blobs_attack;
+namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_kraid_acid_blobs_attack, "Kraid");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

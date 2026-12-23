@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009439dc,1376,drafts/game/UnkTU1428/fn_71009439dc.cpp,build fails,,,lean-r2kh,dot-product load scheduling at both Dot sites; compare order in the near-zero tests; surface check order; tuna | B3 (2026-12-01): still does not build: it declares g_unk_71726b0fc0 with another type than the tree's one declaration
+0x71009439dc,1376,drafts/game/UnkTU1428/fn_71009439dc.cpp,build fails,,,lean-r2kh,dot-product load scheduling at both Dot sites; compare order in the near-zero tests; surface check order; tuna | B3 (2026-12-01): still does not build: it declares g_tunable_ability_speed_booster with another type than the tree's one declaration

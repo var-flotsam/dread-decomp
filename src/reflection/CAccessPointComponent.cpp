@@ -59,15 +59,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CAccessPointComponent, CUsableComponent);
 
 // CAccessPointComponent::CTunableAccessPointComponent
-namespace CAccessPointComponent::CTunableAccessPointComponent { extern bool refl_fields_added asm("g_unk_717274ec88"); }
-namespace CAccessPointComponent::CTunableAccessPointComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_717274ec40"); }
-namespace CAccessPointComponent::CTunableAccessPointComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a6c73c"); }
+namespace CAccessPointComponent::CTunableAccessPointComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_access_point_component;
+namespace CAccessPointComponent::CTunableAccessPointComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CAccessPointComponent::CTunableAccessPointComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fLoopGainMax", 0x24, (DefaultValue, 0.2f), (Description, "Loop Gain"));
@@ -79,7 +79,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fVoiceFadeOutTime", 0x3c, (DefaultValue, 0.2f), (Description, "Voice Fade Out Time"));
     DREAD_REFLECTED_FIELD(f32, "fVoiceReverb", 0x40, (DefaultValue, 0.5f), (Description, "Voice Reverb Intensity"));
     DREAD_REFLECTED_FIELD(f32, "fAdamSpeechVolume", 0x44, (DefaultValue, 1.0f), (Description, "Adam Speech Volume"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Logic");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_access_point_component, "Logic");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

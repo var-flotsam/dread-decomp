@@ -78,7 +78,7 @@ struct UnkBombTunables_laaa1a0 {
     f32 ramp_time;   // 0x30
 };
 
-extern UnkBombTunables_laaa1a0 g_unk_7172753ad0;
+extern UnkBombTunables_laaa1a0 g_tunable_bomb_movement;
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_7172753b40;
 
 void fn_7100ac77c4(UnkBombMovement_laaa1a0* self);
@@ -99,7 +99,7 @@ void fn_7100aaa1a0(UnkBombMovement_laaa1a0* self, f32 dt) {
         self->owner->SetRotation(rotation + turn);
     }
 
-    UnkBombTunables_laaa1a0* tunables = &g_unk_7172753ad0;
+    UnkBombTunables_laaa1a0* tunables = &g_tunable_bomb_movement;
     if (self->armed) {
         self->arm_timer = tunables->arm_delay;
     } else {

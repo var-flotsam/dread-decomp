@@ -38,23 +38,21 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassBigFistAttack, CCharClassAttack);
 const base::reflection::CClass* CCharClassBigFistAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassBigFistAttack::CTunableCharClassBigFistAttack
-extern bool refl_fields_added asm("g_unk_71726c06e0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726c06a8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003e25c0");
+extern CCharClassBigFistAttack::CTunableCharClassBigFistAttack g_tunable_char_class_big_fist_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_AddAttributes(CClass*) {}
 void CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassBigFistAttack, fMinAttackDistance), (DefaultValue, -1.0f), (ShowInDevConfig, true), (Description, "Min attack distance"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|BigFist"));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassBigFistAttack, fMaxAttackDistance), (DefaultValue, 300.0f), (ShowInDevConfig, true), (Description, "Max attack distance"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|BigFist"));
     DREAD_REFLECTED_FIELD(f32, "fPostAttackLoopDuration", offsetof(CTunableCharClassBigFistAttack, fPostAttackLoopDuration), (DefaultValue, 0.8f), (ShowInDevConfig, true), (Description, "Post attack loop duration"), (MinValue, 0.0f), (MaxValue, 30.0f), (ControlFloatStep, 0.2f), (InternalDevTag, "RegularEnemies|BigFist"));
     DREAD_REFLECTED_FIELD(f32, "fFrontSpaceToForbidAttack", offsetof(CTunableCharClassBigFistAttack, fFrontSpaceToForbidAttack), (DefaultValue, 250.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "BigFist");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_big_fist_attack, "BigFist");
 }
 bool CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_Hash() { return -1; }

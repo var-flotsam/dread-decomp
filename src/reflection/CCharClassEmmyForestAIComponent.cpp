@@ -39,16 +39,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyForestAIComponent, CCharClassEmmyAI
 const base::reflection::CClass* CCharClassEmmyForestAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent
-extern bool refl_fields_added asm("g_unk_71726dbb58");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726db920");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004f2204");
+extern CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent g_tunable_emmy_forest_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", offsetof(CTunableEmmyForestAIComponent, rConfig));
@@ -56,7 +54,7 @@ void CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent::refl_AddFie
     DREAD_REFLECTED_FIELD(f32, "fHeadHeatIncrementFactorForGround", offsetof(CTunableEmmyForestAIComponent, fHeadHeatIncrementFactorForGround), (DefaultValue, 0.1f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToStartHeatRecover", offsetof(CTunableEmmyForestAIComponent, fTimeToStartHeatRecover), (DefaultValue, 0.5f));
     DREAD_REFLECTED_FIELD(f32, "fHeadHeatRecoveredPerSecond", offsetof(CTunableEmmyForestAIComponent, fHeadHeatRecoveredPerSecond), (DefaultValue, 0.15f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_emmy_forest_ai_component, "Emmy");
 }
 bool CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent::refl_Hash() { return -1; }

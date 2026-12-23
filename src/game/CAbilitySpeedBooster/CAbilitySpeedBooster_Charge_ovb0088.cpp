@@ -340,7 +340,7 @@ struct UnkSpeedBoosterGlow_ovb0088 {
 static_assert(__builtin_offsetof(UnkSpeedBoosterGlow_ovb0088, charge) == 0x398, "layout");
 
 void CAbilitySpeedBooster_UpdateModelTint(UnkSpeedBoosterGlow_ovb0088* self, f32 dt) {
-    const auto* tunable = reinterpret_cast<const UnkSpeedBoosterGlowTunable_ovb0088*>(&g_unk_71726b0fc0);
+    const auto* tunable = reinterpret_cast<const UnkSpeedBoosterGlowTunable_ovb0088*>(&g_tunable_ability_speed_booster);
     if (!self->IsBoosting() && (!self->active || !(self->charge >= tunable->glow_charge)))
         return;
     UnkSpeedBoosterGlowActor_ovb0088* actor = self->owner->actor;

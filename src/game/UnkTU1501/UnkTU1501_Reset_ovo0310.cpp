@@ -226,7 +226,7 @@ bool fn_71009ea19c(UnkSlideMovement_b0153* self) {
             if (fn_710117b348(comp, fn_7100cf1628()))
                 goto veto;
             f32 angle = atan2f(self->field_0x6ec, fabsf(self->field_0x6e8));
-            if (!(angle > g_unk_71726b1438.field_0xa8) && !(angle < g_unk_71726b1438.field_0xb8)) {
+            if (!(angle > g_tunable_aim.field_0xa8) && !(angle < g_tunable_aim.field_0xb8)) {
                 const base::math::Matrix44& m = fn_710002614c(&self->owner->field_0x38);
                 base::math::CVector2D flat;
                 f32 ux = m.m[2];

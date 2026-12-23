@@ -38,23 +38,21 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderAirChargeAttack, CCharCla
 const base::reflection::CClass* CCharClassChozoCommanderAirChargeAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack
-extern bool refl_fields_added asm("g_unk_71726c5180");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726c5150");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710041c188");
+extern CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack g_tunable_char_class_chozo_commander_air_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_AddAttributes(CClass*) {}
 void CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassChozoCommanderAirAttack, bEnabled), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(f32, "fMinDistanceBetweenPlayerAndWall", offsetof(CTunableCharClassChozoCommanderAirAttack, fMinDistanceBetweenPlayerAndWall), (DefaultValue, 700.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxDistanceToDashBack", offsetof(CTunableCharClassChozoCommanderAirAttack, fMaxDistanceToDashBack), (DefaultValue, 600.0f));
     DREAD_REFLECTED_FIELD(f32, "fDistanceToEndCharge", offsetof(CTunableCharClassChozoCommanderAirAttack, fDistanceToEndCharge), (DefaultValue, 200.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoCommander");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_commander_air_attack, "ChozoCommander");
 }
 bool CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_Hash() { return -1; }

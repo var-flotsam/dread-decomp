@@ -95,7 +95,7 @@ struct UnkCountDownEmpty_ovb0259 : UnkLeftoverReg {};
 void fn_71007da43c(UnkCountDownEmpty_ovb0259 tag, u32 a, u32 b);
 
 void TriggerCountdownStagesByElapsedShare(UnkCountDown_ovb0259* self) {
-    UnkCountDownTunables_ovb0259* t = &g_unk_717271e848;
+    UnkCountDownTunables_ovb0259* t = &g_tunable_evacuation_count_down;
     f32 total = t->total;
     if (total + 0.00001f >= 0.0f && total - 0.00001f <= 0.0f)
         return;
@@ -138,7 +138,7 @@ void fn_71007da730(UnkCountDown_ovb0259* self) {
     }
     if (!label)
         return;
-    UnkCountDownTunables_ovb0259* t = &g_unk_717271e848;
+    UnkCountDownTunables_ovb0259* t = &g_tunable_evacuation_count_down;
     s32 remaining = (s32)(t->total - self->elapsed);
     if (t->first >= remaining && t->second < remaining)
         self->field_0x80->gui->SendEvent("On60Remaining", false);
@@ -229,7 +229,7 @@ static inline void* Manager() {
 
 void fn_71007db2b0(UnkCountDown_ovb0259* self);
 void UpdateCountdownCameraShake(UnkCountDown_ovb0259* self) {
-    UnkCountDownTunables_ovb0259* t = &g_unk_717271e848;
+    UnkCountDownTunables_ovb0259* t = &g_tunable_evacuation_count_down;
     f32 ratio = self->elapsed / t->total;
     f32 clamped = ratio <= 0.0f ? 0.0f : (ratio >= 1.0f ? 1.0f : ratio);
     f32 v = fn_7100076020(clamped, t->curve_0x48.Text());
@@ -320,7 +320,7 @@ void fn_71007da92c(UnkCountDown_ovb0259* self, f32 dt) {
     TriggerCountdownStagesByElapsedShare(self);
     fn_71007da730(self);
     fn_71007db054(self, dt);
-    UnkCountDownTunables_ovb0259* t = &g_unk_717271e848;
+    UnkCountDownTunables_ovb0259* t = &g_tunable_evacuation_count_down;
     f32 ratio = self->elapsed / t->total;
     f32 v = CurveAt(t, ratio);
     f32 value = LerpClamped(t->field_0x98, t->field_0x9c, v);

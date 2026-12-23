@@ -26,17 +26,17 @@ void fn_71009ecf34(UnkSamusInputMovement* self, UnkSamusInputSample* out, bool s
     out->x = fn_7100796590(self->info);
     if (UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310))) {
         if (fn_710033cf20(ability))
-            out->x = TunableAt(g_unk_71726b0fc0, 0x30) * out->x;
+            out->x = TunableAt(g_tunable_ability_speed_booster, 0x30) * out->x;
     }
     UnkGameManager* manager = g_unk_7101d47310;
     const u8* bytes = reinterpret_cast<const u8*>(manager);
     if ((manager->field_0xc8 != 0 || manager->field_0x10c) && bytes[0xc4] && !bytes[0xc6]) {
-        out->y.value = TunableAt(g_unk_7172a03d80, 0x2c) * out->y.value;
+        out->y.value = TunableAt(g_tunable_player_movement, 0x2c) * out->y.value;
         out->x = fn_71010d6858() * out->x;
     }
     if (self->field_0x7e4) {
-        out->x = TunableAt(g_unk_7172a03d80, 0x34) * out->x;
-        out->y.value = TunableAt(g_unk_7172a03d80, 0x30) * out->y.value;
+        out->x = TunableAt(g_tunable_player_movement, 0x34) * out->x;
+        out->y.value = TunableAt(g_tunable_player_movement, 0x30) * out->y.value;
     }
     UnkSamusAim* aim = self->actor->aim;
     if (aim && aim->field_0x360 && !fn_710034f8dc(reinterpret_cast<UnkAimComponent_34f8dc*>(aim)))

@@ -19,7 +19,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern base::reflection::UnkTunable g_unk_717270f910;
+extern base::reflection::UnkTunable g_tunable_autofocus_aim_camera_ctrl;
 
 struct UnkBeamVec_ovb0138;
 void fn_710034f54c(void* object, u32 id, UnkBeamVec_ovb0138* dir);
@@ -169,7 +169,7 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     f32 half_fov = ToRadians(fov) * 0.5f;
     camera->vf_0x48(true, 0.0f);
 
-    const auto* tunable = reinterpret_cast<const UnkAutofocusTunable_l722588*>(&g_unk_717270f910);
+    const auto* tunable = reinterpret_cast<const UnkAutofocusTunable_l722588*>(&g_tunable_autofocus_aim_camera_ctrl);
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->transform));
     f32 facing = m.m[2];
     CVector3D column = Facing(player);

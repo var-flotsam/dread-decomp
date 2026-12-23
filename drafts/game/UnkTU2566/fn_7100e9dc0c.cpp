@@ -148,7 +148,7 @@ void fn_7100e9dc0c(UnkMinimapOwner_le9dc0c* self, UnkIconDraw_le9dc0c* draw, Unk
     draw->entry = entry == map->values + map->count ? nullptr : entry;
     draw->def = icon->def;
     draw->rect = icon->rect;
-    const UnkMinimapTunable_le9dc0c& tunable = static_cast<const UnkMinimapTunable_le9dc0c&>(g_unk_71727ca410);
+    const UnkMinimapTunable_le9dc0c& tunable = static_cast<const UnkMinimapTunable_le9dc0c&>(g_tunable_minimap_manager);
     draw->color = highlighted ? tunable.highlighted_color : tunable.color;
 
     f32 scale = icon->scale;

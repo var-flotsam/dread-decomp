@@ -14,7 +14,7 @@ using base::global::CStrId;
 // the limits read at +0xa8..+0xc0.
 struct UnkAimTunable;
 static inline f32 AimLimit(u64 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_unk_71726b1438) + offset);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_aim) + offset);
 }
 
 // The aim component the angle comes from: its current mode object and two angles.

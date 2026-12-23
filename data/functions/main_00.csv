@@ -1668,7 +1668,7 @@ address,size,name,name_source,subsystem,status
 0x7100072568,244,base::input::CRumbleManager::CTunableRumbleManager::refl_GetClass,reflection,engine/base,O
 0x710007265c,352,base::input::CRumbleManager::CTunableRumbleManager::refl_AddFields,reflection,engine/base,O
 0x71000727bc,388,base::input::CRumbleManager::CTunableRumbleManager::refl_InitClass,reflection,engine/base,O
-0x7100072940,696,fn_7100072940,unknown,engine/base?,O
+0x7100072940,696,base::input::CRumbleManager::CTunableRumbleManager::refl_RegisterTunable,reflection,engine/base?,O
 0x7100072c00,1184,fn_7100072c00,unknown,engine/base?,U
 0x71000730a0,564,fn_71000730a0,unknown,engine/base?,O
 0x71000732d4,272,fn_71000732d4,unknown,engine/base?,O
@@ -5746,7 +5746,7 @@ address,size,name,name_source,subsystem,status
 0x71000f583c,244,base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_GetClass,reflection,engine/base,O
 0x71000f5930,1584,base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_AddFields,reflection,engine/base,O
 0x71000f5f60,388,base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_InitClass,reflection,engine/base,O
-0x71000f60e4,696,fn_71000f60e4,unknown,engine/base?,O
+0x71000f60e4,696,base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_RegisterTunable,reflection,engine/base?,O
 0x71000f639c,8,fn_71000f639c,unknown,unknown,O
 0x71000f63a4,4,fn_71000f63a4,unknown,unknown,O
 0x71000f63b0,952,fn_71000f63b0,unknown,unknown,m

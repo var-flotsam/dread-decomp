@@ -126,7 +126,7 @@ static inline bool Allowed(UnkAbility_l32366c* self, UnkOwner_l32366c* owner) {
             return false;
     }
     bool ok = owner->grab ? !fn_710113d83c(owner->grab) : true;
-    const auto& tunable = reinterpret_cast<const UnkOpticTunable_l32366c&>(g_unk_71726affc0);
+    const auto& tunable = reinterpret_cast<const UnkOpticTunable_l32366c&>(g_tunable_ability_optic_camouflage);
     if (MustCheckEmmys(ok, tunable.field_0x3c)) {
         for (UnkListedItem* item : *fn_7100552d7c()) {
             auto* emmy = Cast<UnkEmmyAIComponent_b46a1>(Component(reinterpret_cast<UnkListEntry_l32366c*>(item)),

@@ -21,7 +21,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 extern ActionBlendTime g_action_blend_time_default;
-extern UnkTunable g_unk_717273c650;
+extern UnkTunable g_tunable_samus_magnet_glove_movement_state;
 
 struct UnkTrackTime_ovb0021 {
     u64 key;
@@ -133,12 +133,12 @@ static UnkTrackParams_ovb0021 ReleaseTrack(UnkMagnetState_l9aea30* self) {
         CVector2D flat;
         fn_710007b430(&flat, &unit);
         const UnkMagnetTunable_l9aea30& tunable =
-            reinterpret_cast<const UnkMagnetTunable_l9aea30&>(g_unk_717273c650);
+            reinterpret_cast<const UnkMagnetTunable_l9aea30&>(g_tunable_samus_magnet_glove_movement_state);
         release = flat.x * self->input.x + flat.y * self->input.y >= tunable.min_release_dot;
     } else if (!(IsNear(self->direction.x, 0.0f, 0.001f) && IsNear(self->direction.y, 0.0f, 0.001f) &&
                  IsNear(self->direction.z, 0.0f, 0.001f))) {
         f32 angle = atan2f(self->input.y, fabsf(self->input.x));
-        const UnkAimLimits_l9aea30& limits = reinterpret_cast<const UnkAimLimits_l9aea30&>(g_unk_71726b1438);
+        const UnkAimLimits_l9aea30& limits = reinterpret_cast<const UnkAimLimits_l9aea30&>(g_tunable_aim);
         switch (self->surface) {
         case 0:
             release = angle >= limits.max_angle || angle <= limits.min_angle;

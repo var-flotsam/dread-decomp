@@ -1,6 +1,6 @@
 // base::snd::CSoundSystem's unit (tools/tu_map.py, the name from reflection). The group flags at
 // +0x400910 (fn_7100107eb8: a flag turned off also clears its group in the member at +0x8, and each one
-// is mirrored into the global settings g_unk_7108b6c5f0 from +0x21), the two group masks at +0x400918
+// is mirrored into the global settings g_tunable_sound_system from +0x21), the two group masks at +0x400918
 // and +0x40091c (fn_71001082a8, fn_7100108464), and two ways of playing a sound under the system's
 // mutex at +0x400920 (fn_7100108620, fn_71001088d4). The temporaries handed to the member by address
 // sit in 8-byte slots in the original (alignas). Names and layouts are placeholders.
@@ -38,28 +38,28 @@ void fn_7100107eb8(UnkSoundSystemFlags_ovb0074* self, bool on, s32 index) {
     }
     switch (index) {
     case 0:
-        g_unk_7108b6c5f0.flags[0] = on;
+        g_tunable_sound_system.flags[0] = on;
         break;
     case 1:
-        g_unk_7108b6c5f0.flags[1] = on;
+        g_tunable_sound_system.flags[1] = on;
         break;
     case 2:
-        g_unk_7108b6c5f0.flags[2] = on;
+        g_tunable_sound_system.flags[2] = on;
         break;
     case 3:
-        g_unk_7108b6c5f0.flags[3] = on;
+        g_tunable_sound_system.flags[3] = on;
         break;
     case 4:
-        g_unk_7108b6c5f0.flags[4] = on;
+        g_tunable_sound_system.flags[4] = on;
         break;
     case 5:
-        g_unk_7108b6c5f0.flags[5] = on;
+        g_tunable_sound_system.flags[5] = on;
         break;
     case 6:
-        g_unk_7108b6c5f0.flags[6] = on;
+        g_tunable_sound_system.flags[6] = on;
         break;
     case 7:
-        g_unk_7108b6c5f0.flags[7] = on;
+        g_tunable_sound_system.flags[7] = on;
         break;
     }
 }

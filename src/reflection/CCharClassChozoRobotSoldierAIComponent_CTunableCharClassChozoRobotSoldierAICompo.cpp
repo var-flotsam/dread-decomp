@@ -25,15 +25,15 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent
-namespace CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent { extern bool refl_fields_added asm("g_unk_71726cc730"); }
-namespace CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726cc6d8"); }
-namespace CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710046d724"); }
+namespace CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_chozo_robot_soldier_ai_component;
+namespace CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinTimeToStartChargeBeam", 0x24, (DefaultValue, 10.0f));
@@ -49,7 +49,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fMeleeAttackAfterRangedAttackProbability", 0x4c, (DefaultValue, 0.5f));
     DREAD_REFLECTED_FIELD(f32, "fChangeToRangedAttackOnSamePlatformProbability", 0x50, (DefaultValue, 0.2f));
     DREAD_REFLECTED_FIELD(bool, "bAllCanUseChargeBeam", 0x54, (DefaultValue, false));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoRobotSoldier");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_robot_soldier_ai_component, "ChozoRobotSoldier");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

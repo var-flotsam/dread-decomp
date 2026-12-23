@@ -27,7 +27,7 @@ struct UnkAutclastTunable_l3b4c7c {
     u8 pad_0x0[0x58];
     f32 wall_length;  // 0x58
 };
-extern UnkAutclastTunable_l3b4c7c g_unk_71726bd2c8;
+extern UnkAutclastTunable_l3b4c7c g_tunable_char_class_autclast_ai_component;
 
 // Where the autclast stands on the mesh: the cell, and the side of it it stands on.
 struct UnkNavPlace_l3b4c7c {
@@ -117,7 +117,7 @@ bool fn_71003b4c7c(UnkAutclastChargeAttack_l3b4c7c* self) {
         UnkPosition_l3b4c7c position = start;
         u16 cell = start_cell;
         u8 side = start_side;
-        for (f32 remaining = g_unk_71726bd2c8.wall_length; remaining > 0.0f;) {
+        for (f32 remaining = g_tunable_char_class_autclast_ai_component.wall_length; remaining > 0.0f;) {
             UnkSegment2D wall = SideSegment(self, cell, &side);
             const CVector2D& corner = forward ? wall.end : wall.start;
             f32 dx = corner.x - position.x;

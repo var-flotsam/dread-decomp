@@ -477,7 +477,7 @@ address,size,name,name_source,subsystem,status
 0x71007132b4,244,CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_GetClass,reflection,game/player,O
 0x71007133a8,968,CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_AddFields,reflection,game/player,O
 0x7100713770,388,CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_InitClass,reflection,game/player,O
-0x71007138f4,696,fn_71007138f4,unknown,game/player?,O
+0x71007138f4,696,CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_RegisterTunable,reflection,game/player?,O
 0x7100713bac,4,CSamusAnimationComponent::refl_AddAttributes,reflection,game/player,O
 0x7100713bb0,244,CSamusAnimationComponent::refl_GetClass,reflection,game/player,O
 0x7100713ca4,4,CSamusAnimationComponent::refl_AddFields,reflection,game/player,O
@@ -743,7 +743,7 @@ address,size,name,name_source,subsystem,status
 0x71007219f0,388,CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_InitClass,reflection,game,O
 0x7100721b74,380,fn_7100721b74,unknown,game?,O
 0x7100721cf0,380,fn_7100721cf0,unknown,game?,O
-0x7100721e6c,696,fn_7100721e6c,unknown,game?,O
+0x7100721e6c,696,CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_RegisterTunable,reflection,game?,O
 0x7100722124,112,fn_7100722124,unknown,game?,O
 0x7100722194,100,fn_7100722194,unknown,game?,O
 0x71007221f8,92,fn_71007221f8,unknown,game?,O
@@ -1200,7 +1200,7 @@ address,size,name,name_source,subsystem,status
 0x7100746e28,244,CSwarmControllerComponent::CTunableSwarmDamage::refl_GetClass,reflection,game/components,O
 0x7100746f1c,1184,CSwarmControllerComponent::CTunableSwarmDamage::refl_AddFields,reflection,game/components,O
 0x71007473bc,388,CSwarmControllerComponent::CTunableSwarmDamage::refl_InitClass,reflection,game/components,O
-0x7100747540,696,fn_7100747540,unknown,game/components?,O
+0x7100747540,696,CSwarmControllerComponent::CTunableSwarmDamage::refl_RegisterTunable,reflection,game/components?,O
 0x71007477f8,492,fn_71007477f8,unknown,game/components?,M
 0x71007479e4,1176,fn_71007479e4,unknown,game/components?,O
 0x7100747e7c,36,fn_7100747e7c,unknown,game/components?,O
@@ -2531,7 +2531,7 @@ address,size,name,name_source,subsystem,status
 0x710077f674,244,CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_GetClass,reflection,game/characters,O
 0x710077f768,41912,CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_AddFields,reflection,game/characters,O
 0x7100789b20,388,CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_InitClass,reflection,game/characters,O
-0x7100789ca4,696,fn_7100789ca4,unknown,game/characters?,O
+0x7100789ca4,696,CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x7100789f5c,244,fn_7100789f5c,unknown,game/characters?,O
 0x710078a050,4,CCharClassAttackComponent::refl_AddAttributes,reflection,game/characters,O
 0x710078a054,244,CCharClassAttackComponent::refl_GetClass,reflection,game/characters,O
@@ -3734,7 +3734,7 @@ address,size,name,name_source,subsystem,status
 0x71007b9974,244,CDroppableComponent::CTunableDroppable::refl_GetClass,reflection,game/components,O
 0x71007b9a68,564,CDroppableComponent::CTunableDroppable::refl_AddFields,reflection,game/components,O
 0x71007b9c9c,388,CDroppableComponent::CTunableDroppable::refl_InitClass,reflection,game/components,O
-0x71007b9e20,696,fn_71007b9e20,unknown,game/components?,O
+0x71007b9e20,696,CDroppableComponent::CTunableDroppable::refl_RegisterTunable,reflection,game/components?,O
 0x71007ba0d8,196,fn_71007ba0d8,unknown,game/components?,O
 0x71007ba19c,308,fn_71007ba19c,unknown,game/components?,O
 0x71007ba2d0,4,fn_71007ba2d0,unknown,linker,L
@@ -3918,7 +3918,7 @@ address,size,name,name_source,subsystem,status
 0x71007c0714,244,CDropComponent::CTunableDropComponent::refl_GetClass,reflection,game/components,O
 0x71007c0808,2708,CDropComponent::CTunableDropComponent::refl_AddFields,reflection,game/components,O
 0x71007c129c,388,CDropComponent::CTunableDropComponent::refl_InitClass,reflection,game/components,O
-0x71007c1420,696,fn_71007c1420,unknown,game/components?,O
+0x71007c1420,696,CDropComponent::CTunableDropComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71007c16d8,4,CDropComponent::refl_AddAttributes,reflection,game/components,O
 0x71007c16dc,244,CDropComponent::refl_GetClass,reflection,game/components,O
 0x71007c17d0,4,CDropComponent::refl_AddFields,reflection,game/components,O
@@ -4614,7 +4614,7 @@ address,size,name,name_source,subsystem,status
 0x71007d908c,388,CEvacuationCountDown::CTunableEvacuationCountDown::refl_InitClass,reflection,game,O
 0x71007d9210,896,fn_71007d9210,unknown,game?,O
 0x71007d9590,484,fn_71007d9590,unknown,game?,O
-0x71007d9774,696,fn_71007d9774,unknown,game?,O
+0x71007d9774,696,CEvacuationCountDown::CTunableEvacuationCountDown::refl_RegisterTunable,reflection,game?,O
 0x71007d9a2c,4,CEvacuationCountDown::refl_AddAttributes,reflection,game,O
 0x71007d9a30,244,CEvacuationCountDown::refl_GetClass,reflection,game,O
 0x71007d9b24,396,CEvacuationCountDown::refl_AddFields,reflection,game,O
@@ -5234,7 +5234,7 @@ address,size,name,name_source,subsystem,status
 0x71007f3790,244,CFrozenAsFrostbiteComponent::CTunableFrozenAsFrostbiteComponent::refl_GetClass,reflection,game/components,O
 0x71007f3884,968,CFrozenAsFrostbiteComponent::CTunableFrozenAsFrostbiteComponent::refl_AddFields,reflection,game/components,O
 0x71007f3c4c,388,CFrozenAsFrostbiteComponent::CTunableFrozenAsFrostbiteComponent::refl_InitClass,reflection,game/components,O
-0x71007f3dd0,696,fn_71007f3dd0,unknown,game/components?,O
+0x71007f3dd0,696,CFrozenAsFrostbiteComponent::CTunableFrozenAsFrostbiteComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71007f4088,112,fn_71007f4088,unknown,game/components?,O
 0x71007f40f8,120,fn_71007f40f8,unknown,game/components?,O
 0x71007f4170,264,CFrozenAsFrostbiteComponent_InitFromCharClass,inferred,game/components?,O
@@ -5296,7 +5296,7 @@ address,size,name,name_source,subsystem,status
 0x71007f8568,244,CFrozenComponent::CTunableFrozenComponent::refl_GetClass,reflection,game/components,O
 0x71007f865c,296,CFrozenComponent::CTunableFrozenComponent::refl_AddFields,reflection,game/components,O
 0x71007f8784,388,CFrozenComponent::CTunableFrozenComponent::refl_InitClass,reflection,game/components,O
-0x71007f8908,696,fn_71007f8908,unknown,game/components?,O
+0x71007f8908,696,CFrozenComponent::CTunableFrozenComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71007f8bc0,448,fn_71007f8bc0,unknown,game/components?,M
 0x71007f8d80,576,fn_71007f8d80,unknown,game/components?,O
 0x71007f8fc0,28,fn_71007f8fc0,unknown,game/components?,O

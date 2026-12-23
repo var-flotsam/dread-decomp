@@ -10,4 +10,4 @@ struct UnkCountDownTunables_ovb0259;
 extern void* g_unk_7101a72ba8[];
 // The tunable block: the curves and ranges of the camera and screen effects, the total time, the three stage
 // thresholds and the remaining-time marks.
-extern UnkCountDownTunables_ovb0259 g_unk_717271e848;
+extern UnkCountDownTunables_ovb0259 g_tunable_evacuation_count_down;

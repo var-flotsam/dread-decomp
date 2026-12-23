@@ -1,7 +1,7 @@
 // The CEmmyAIComponent unit. fn_710055b1e8: enters state g_unk_71726debd0 (off), clears the id property
 // g_unk_71726debd8 of the blackboard section g_unk_71726b7cb8 (blackboard at +0x1260, unless locked) to
 // the empty id; stops layer 8 of the owner's (+0x30) sub-object at +0x220 and sends it a two under the
-// "relax" id (refl_EmitU32, first descriptor g_unk_710164b968), then fn_7101176a88 on it. When the owner
+// "relax" id (refl_EmitU32, first descriptor g_action_blend_time_zero), then fn_7101176a88 on it. When the owner
 // has an actor to act against and fn_710054782c says no, asks fn_7100546a30 for state 2 against it, resets
 // the record at +0x14b40 when it is live and leaves with fn_71005479a0. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"

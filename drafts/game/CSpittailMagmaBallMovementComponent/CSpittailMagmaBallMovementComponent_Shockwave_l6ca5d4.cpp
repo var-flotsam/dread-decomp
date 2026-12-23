@@ -41,7 +41,7 @@ struct UnkPoint_l6ca5d4 {
     f32 x, y, z;
 };
 
-// The attack component's tunables (g_unk_7172716160).
+// The attack component's tunables (g_tunable_char_class_attack_component).
 struct UnkAttackTunables_l6ca5d4 {
     u8 pad_0x0[0x3b4];
     f32 ball_damage;  // 0x3b4: fDamageSpittailAcid
@@ -190,7 +190,7 @@ static inline f32 RandomIn(f32 low, f32 high) {
 // Sets the shock wave's effect and returns the damage that goes with it.
 static inline f32 SetEffect(UnkPoolWaveDesc_l6ca5d4* desc) {
     desc->Effect() = g_unk_7172708910;
-    return reinterpret_cast<const UnkAttackTunables_l6ca5d4&>(g_unk_7172716160).ball_damage;
+    return reinterpret_cast<const UnkAttackTunables_l6ca5d4&>(g_tunable_char_class_attack_component).ball_damage;
 }
 
 // The collection when it holds polygons.

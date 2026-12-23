@@ -23,16 +23,14 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CSpecialEnergyComponent::CTunableSpecialEnergyComponent
-extern bool refl_fields_added asm("g_unk_71727457b0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172745770");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a1e21c");
+extern CSpecialEnergyComponent::CTunableSpecialEnergyComponent g_tunable_special_energy_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_AddAttributes(CClass*) {}
 void CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fTimeToStartEnergyRecover", offsetof(CTunableSpecialEnergyComponent, fTimeToStartEnergyRecover), (DefaultValue, 0.25f));
@@ -41,7 +39,7 @@ void CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_AddFields(CCl
     DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergyOpticalCamuflage", offsetof(CTunableSpecialEnergyComponent, fTimeToRecoverAllEnergyOpticalCamuflage), (DefaultValue, 6.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergyOpticalCamuflageNotMoving", offsetof(CTunableSpecialEnergyComponent, fTimeToRecoverAllEnergyOpticalCamuflageNotMoving), (DefaultValue, 12.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergySonar", offsetof(CTunableSpecialEnergyComponent, fTimeToRecoverAllEnergySonar), (DefaultValue, 1.5f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_special_energy_component, "Player");
 }
 bool CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_Hash() { return -1; }

@@ -1,4 +1,4 @@
-// CBTObserverComponent unit: a float tunable of the breakable tile manager (g_unk_7172796920) picked by
+// CBTObserverComponent unit: a float tunable of the breakable tile manager (g_tunable_breakable_tile_manager) picked by
 // a type 1 to 9, or -1 for a type outside that. Names and layouts are placeholders.
 #include "game/CBreakableTileManager/CTunableBreakableTileManager.h"
 
@@ -15,7 +15,7 @@ struct UnkBreakableTunables : UnkTunable {
 };
 
 f32 fn_7100ca6af8(u32 type) {
-    const UnkBreakableTunables& tunables = static_cast<const UnkBreakableTunables&>(g_unk_7172796920);
+    const UnkBreakableTunables& tunables = static_cast<const UnkBreakableTunables&>(g_tunable_breakable_tile_manager);
     switch (type) {
     case 1:
         return tunables.field_0x24;

@@ -1,6 +1,6 @@
 #pragma once
 
-// The Goliath attack's tunables, the global g_unk_71726e5e70 (include/game/CCharClassGoliathAttack.h).
+// The Goliath attack's tunables, the global g_tunable_char_class_goliath_attack (include/game/CCharClassGoliathAttack.h).
 // Layout and name are placeholders.
 #include "types.h"
 

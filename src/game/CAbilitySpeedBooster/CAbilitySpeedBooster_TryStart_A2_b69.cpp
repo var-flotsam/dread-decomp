@@ -1,7 +1,7 @@
 // CAbilitySpeedBooster unit (tools/tu_map.py, the name from reflection): unless the ability is already in state 6
 // (CAbility's state, 7 deferring to the ability at +0x20), starts it (fn_71002fa070) when the owner actor has no
 // character class (+0x220) or the charge (+0x398) has reached the threshold: the list value at +0x5a8
-// (fn_7100030dec) when the list is not empty, else the tunable's +0x2c (g_unk_71726b0fc0).
+// (fn_7100030dec) when the list is not empty, else the tunable's +0x2c (g_tunable_ability_speed_booster).
 // Names and layouts are placeholders.
 #include "game/CAbilitySpeedBooster.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -60,7 +60,7 @@ void CAbilitySpeedBooster_TryActivate(UnkSpeedBooster_A2_b69* self) {
     if (actor && actor->character_class) {
         f32 threshold = self->thresholds.count != 0
                             ? fn_7100030dec(&self->thresholds)
-                            : reinterpret_cast<UnkTunableView_710033f6fc&>(g_unk_71726b0fc0).field_0x2c;
+                            : reinterpret_cast<UnkTunableView_710033f6fc&>(g_tunable_ability_speed_booster).field_0x2c;
         if (!(self->charge >= threshold))
             return;
     }

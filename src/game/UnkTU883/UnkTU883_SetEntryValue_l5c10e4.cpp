@@ -39,7 +39,7 @@ struct UnkHolder_l5c10e4 {
 };
 
 void fn_71005c10e4(UnkHolder_l5c10e4* self, const u64* key, bool flag) {
-    f32 amount = reinterpret_cast<const UnkTunable_l5c10e4&>(g_unk_717272fd38).field_0x140;
+    f32 amount = reinterpret_cast<const UnkTunable_l5c10e4&>(g_tunable_char_class_life_component).field_0x140;
     if (self->map.Contains(*key)) {
         if (flag)
             amount = -1.0f;

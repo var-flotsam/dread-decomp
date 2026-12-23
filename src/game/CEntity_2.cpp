@@ -66,7 +66,7 @@ struct UnkTunables_7100d7b394 {
 
 void fn_7100d7b394(UnkEntityComponents* self, void* a) {
     UnkEntityComponents* player = reinterpret_cast<UnkEntityComponents*>(fn_7100defcd4(g_unk_7101d47310));
-    const UnkTunables_7100d7b394* tunable = reinterpret_cast<const UnkTunables_7100d7b394*>(&g_unk_7172a03d80);
+    const UnkTunables_7100d7b394* tunable = reinterpret_cast<const UnkTunables_7100d7b394*>(&g_tunable_player_movement);
     f32 a0 = tunable->field_0x24;
     f32 a1 = tunable->field_0x28;
     fn_71010d6878(player == self ? a0 : a1);

@@ -16,13 +16,13 @@ struct UnkRinkaUnit_b61;
 void CRinkaUnitComponent_SetKindAndRequestState2(UnkRinkaUnit_b61* self, u32 a, u32 b);
 
 // The central unit's tunable (CTunableCharClassCentralUnitAIComponent).
-extern base::reflection::UnkTunable g_unk_71726c42a0;
+extern base::reflection::UnkTunable g_tunable_char_class_central_unit_ai_component;
 struct UnkCentralUnitTunable_l405d58 {
     u8 pad_0x0[0x21];
     bool bAllowSimultaneousRinkas;  // 0x21
 };
 static inline const UnkCentralUnitTunable_l405d58* Tunable() {
-    return reinterpret_cast<const UnkCentralUnitTunable_l405d58*>(&g_unk_71726c42a0);
+    return reinterpret_cast<const UnkCentralUnitTunable_l405d58*>(&g_tunable_char_class_central_unit_ai_component);
 }
 
 // A link to an actor (the 0x40-byte callback set of vtable g_unk_7101a20950): the key the lookup reads, a state

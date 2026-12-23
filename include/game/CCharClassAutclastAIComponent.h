@@ -5,4 +5,4 @@
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
 #include "types.h"
-extern UnkTunable g_unk_71726bd2c8;  // CTunableCharClassAutclastAIComponent
+extern UnkTunable g_tunable_char_class_autclast_ai_component;  // CTunableCharClassAutclastAIComponent

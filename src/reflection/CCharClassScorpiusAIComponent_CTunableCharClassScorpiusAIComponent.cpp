@@ -30,15 +30,15 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent
-namespace CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent { extern bool refl_fields_added asm("g_unk_7172703ee8"); }
-namespace CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172703e88"); }
-namespace CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710068f380"); }
+namespace CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_scorpius_ai_component;
+namespace CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD_OF("EForceOpticCamouflageMode", "eForceOpticCamouflageDisabledMode", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -57,7 +57,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fBackMaxDistance", 0x50, (DefaultValue, 1000.0f));
     DREAD_REFLECTED_FIELD(f32, "fDamageMultiplayerInPhase2", 0x54, (DefaultValue, 0.5f));
     DREAD_REFLECTED_FIELD(f32, "fTailDamageToActivateCamouflage", 0x58, (DefaultValue, 300.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_scorpius_ai_component, "Scorpius");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

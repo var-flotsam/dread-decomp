@@ -109,7 +109,7 @@ void fn_7100498b30(UnkChozoWarriorAI_l498b30* self) {
     fn_71003ad278(reinterpret_cast<UnkObject_71003ad278*>(self));
     self->field_0x14999 = self->def->field_0x7f8;
     self->field_0x1499a = 0;
-    self->field_0x1499c = g_unk_71726d0e00.field_0x28;
+    self->field_0x1499c = g_tunable_char_class_chozo_warrior_ai_component.field_0x28;
     self->field_0x149a0 = 1;
     self->field_0x149a1 = 1;
     self->field_0x14a18 = 0;

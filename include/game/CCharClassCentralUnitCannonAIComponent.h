@@ -7,4 +7,4 @@
 
 struct UnkTunable;
 struct UnkTunable_71003fd0b0;
-extern UnkTunable_71003fd0b0 g_unk_71726c32a0;
+extern UnkTunable_71003fd0b0 g_tunable_char_class_central_unit_cannon_ai_component;

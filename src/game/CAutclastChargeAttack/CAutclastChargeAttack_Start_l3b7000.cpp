@@ -113,7 +113,7 @@ void fn_71003b7000(UnkChargeAttack_l3b7000* self, const base::math::CVector2D* d
     fn_71003b74a8(reinterpret_cast<UnkSelf_3b74a8*>(self), owner);
 
     const UnkAutclastTunable_l3b7000& tunable =
-        reinterpret_cast<const UnkAutclastTunable_l3b7000&>(g_unk_71726bd2c8);
+        reinterpret_cast<const UnkAutclastTunable_l3b7000&>(g_tunable_char_class_autclast_ai_component);
     self->field_0x0 = tunable.field_0x48;
     self->field_0x8 = tunable.field_0x2c;
     const f32 min_reach = tunable.min_reach;

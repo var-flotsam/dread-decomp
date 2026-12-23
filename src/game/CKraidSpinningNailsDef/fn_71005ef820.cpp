@@ -91,7 +91,7 @@ void CKraidSpinningNailsDef_InitStatics() {
     InitHeaderIds(&g_unk_71726f20c0.ids);
     fn_71005e742c();
     fn_710009ec00(g_unk_71726f0b08, g_unk_71726f20c0.field_0x30);
-    InitTunable(&g_unk_71726f0b10, fn_7100136ecc, g_unk_7101a53958, fn_7100075104);
+    InitTunable(&g_tunable_char_class_kraid_spinning_nails_attack, fn_7100136ecc, g_unk_7101a53958, fn_7100075104);
     InitEnum(&base::reflection::TypeObject<ESpinningNailsState, UnkEnumType>::object, "ESpinningNailsState", fn_71005e7e04, fn_71005e7b38,
              g_unk_71726f0c58, &g_unk_71726f0c60, fn_71005eae18, &g_unk_71726f0c80, fn_71005eae24);
     InitEnum(&base::reflection::TypeObject<ESpinningNailsSpeed, UnkEnumType>::object, "ESpinningNailsSpeed", fn_71005e8130, fn_71005e7f84,

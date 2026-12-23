@@ -41,7 +41,7 @@ void CAbilityMultiLockon_InitStatics() {
     fn_710009ec00(g_unk_71726af8a8, g_unk_71726af948.field_0x138);
     fn_71003169f8();
     fn_710009ec00(g_unk_71726af8a9, g_unk_71726af948.field_0x270);
-    InitTunableZeroed<0x24, 0x30>(&g_unk_71726af8b0, fn_7100136ecc, g_unk_7101a22f60, fn_7100075104);
+    InitTunableZeroed<0x24, 0x30>(&g_tunable_ability_multi_lockon, fn_7100136ecc, g_unk_7101a22f60, fn_7100075104);
     InitId(&g_unk_71726af948.field_0x28, "MultiLockon");
     InitId(&g_unk_71726af948.field_0x30, "LockOnMissile");
     InitId(&g_unk_71726af948.field_0x38, "lockonmissilemarker");

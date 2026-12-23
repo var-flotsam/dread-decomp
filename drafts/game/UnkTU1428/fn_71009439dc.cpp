@@ -25,8 +25,8 @@ struct UnkMorphBallTunable_l9439dc {
     f32 field_0x5c;
 };
 
-extern UnkSpeedBoosterTunable_l9439dc g_unk_71726b0fc0;
-extern UnkMorphBallTunable_l9439dc g_unk_71727393d8;
+extern UnkSpeedBoosterTunable_l9439dc g_tunable_ability_speed_booster;
+extern UnkMorphBallTunable_l9439dc g_tunable_morph_ball_movement;
 
 // The slow-motion flags as bytes of the game manager's word at +0xc4.
 struct UnkSlomoFlags_l9439dc {
@@ -109,7 +109,7 @@ static inline bool IsRolling(s32 state) {
 }
 
 static inline f32 SpeedFactor() {
-    return g_unk_71726b0fc0.speed_factor;
+    return g_tunable_ability_speed_booster.speed_factor;
 }
 
 // Turning against the speed: the speed left is the part the grip keeps, the other way.
@@ -206,7 +206,7 @@ void fn_71009439dc(UnkRollMovement_l9439dc* self, const UnkVec3_l9439dc* dir, f3
     }
 
     f32 limit = self->field_0x7e4
-                    ? top * g_unk_71727393d8.field_0x5c
+                    ? top * g_tunable_morph_ball_movement.field_0x5c
                     : top;
     f32 result;
     if (self->field_0x2658 > 0.0f && !IsNear(speed, 0.1f) && Sign(target) == Sign(speed) &&

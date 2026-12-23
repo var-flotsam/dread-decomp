@@ -18,7 +18,7 @@ using base::math::Vector3;
 
 struct UnkGun_b44a2;
 void fn_71008350e0(UnkGun_b44a2* self, UnkActor* actor, f32* distance, bool* found);
-extern UnkGun_b44a2 g_unk_7172725ea8;
+extern UnkGun_b44a2 g_tunable_gun;
 
 struct UnkHitObject_l8199a0 : base::RefCounted {};
 
@@ -113,7 +113,7 @@ void fn_71008199a0(UnkGrappleBeam_l8199a0* self) {
 
     f32 distance = 0.0f;
     bool checked = false;
-    fn_71008350e0(&g_unk_7172725ea8, self->link ? self->link->actor : nullptr, &distance, &checked);
+    fn_71008350e0(&g_tunable_gun, self->link ? self->link->actor : nullptr, &distance, &checked);
 
     const Vector3 position = Position(self->owner);
     Vector3 end = position - distance * self->dir;

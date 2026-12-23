@@ -143,7 +143,7 @@ bool fn_7100309204(UnkGhostAura_b0040* aura) {
     f32 x = aim->x;
     f32 y = aim->y;
     f32 z = aim->z;
-    const UnkStartAngles_l309204* angles = reinterpret_cast<const UnkStartAngles_l309204*>(&g_unk_71726b1438);
+    const UnkStartAngles_l309204* angles = reinterpret_cast<const UnkStartAngles_l309204*>(&g_tunable_aim);
     f32 up_angle = AimAngle(x, y, z);
     bool up = z >= 0.33f && !IsNearZero(x) && up_angle <= angles->up_max && up_angle >= angles->up_min;
     f32 side_angle = AimAngle(x, y, z);

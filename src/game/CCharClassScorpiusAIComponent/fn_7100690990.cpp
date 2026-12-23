@@ -40,7 +40,7 @@ void CCharClassScorpiusAIComponent_InitStatics() {
              g_unk_7172703e38, &g_unk_7172703e40, fn_71006907c4, &g_unk_7172703e60, fn_71006907d0);
     fn_710068e010();
     fn_710009ec00(g_unk_7172703e80, g_unk_7172703f08.field_0x38);
-    InitTunable(&g_unk_7172703e88, fn_7100136ecc, g_unk_7101a60f28, fn_7100075104);
+    InitTunable(&g_tunable_char_class_scorpius_ai_component, fn_7100136ecc, g_unk_7101a60f28, fn_7100075104);
     fn_710068f63c();
     fn_710009ec00(g_unk_7172703ee9, g_unk_7172703f08.field_0x170);
     InitId(&g_unk_7172703ef0, "STAGE_1");

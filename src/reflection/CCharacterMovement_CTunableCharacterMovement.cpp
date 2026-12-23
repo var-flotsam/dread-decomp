@@ -20,20 +20,18 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharacterMovement::CTunableCharacterMovement
-extern bool refl_fields_added asm("g_unk_717273a7c8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717273a7a0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100975880");
+extern CCharacterMovement::CTunableCharacterMovement g_tunable_character_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharacterMovement::CTunableCharacterMovement::refl_AddAttributes(CClass*) {}
 void CCharacterMovement::CTunableCharacterMovement::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fFixPositionDefaultTolerance", offsetof(CTunableCharacterMovement, fFixPositionDefaultTolerance), (DefaultValue, 42.0f), (Description, "Fix position default tolerance"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_character_movement, "Player");
 }
 bool CCharacterMovement::CTunableCharacterMovement::refl_Equals(const void*, const void*) { return false; }
 s32 CCharacterMovement::CTunableCharacterMovement::refl_Hash() { return -1; }

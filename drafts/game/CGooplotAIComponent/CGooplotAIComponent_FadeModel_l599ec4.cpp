@@ -78,7 +78,7 @@ static_assert(__builtin_offsetof(UnkGooplotAI_l599ec4, field_0x147f8) == 0x147f8
 void fn_7100599ec4(UnkGooplotAI_l599ec4* self) {
     UnkGooplotModel_l599ec4* model = self->owner->render->model;
     u32 count = model->data->meshes->count;
-    const UnkGooplotTunable_l599ec4& tunable = reinterpret_cast<UnkGooplotTunable_l599ec4&>(g_unk_71726e72b8);
+    const UnkGooplotTunable_l599ec4& tunable = reinterpret_cast<UnkGooplotTunable_l599ec4&>(g_tunable_char_class_gooplot_ai_component);
     f32 alpha = 1.0f - (f32)(self->field_0x147f8 - 1) / (f32)tunable.field_0x2c;
     for (u32 i = 0; i < count; ++i) {
         base::math::UnkVector4D color(model->data->meshes->meshes[i]->color);

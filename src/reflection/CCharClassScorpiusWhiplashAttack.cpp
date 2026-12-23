@@ -38,22 +38,20 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusWhiplashAttack, CCharClassScorp
 const base::reflection::CClass* CCharClassScorpiusWhiplashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack
-extern bool refl_fields_added asm("g_unk_7172702bf0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172702bc0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100685cd8");
+extern CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack g_tunable_char_class_scorpius_whiplash_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack::refl_AddAttributes(CClass*) {}
 void CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusWhiplashAttack, bEnabled), (DefaultValue, true), (ShowInDevConfig, true), (Description, "Enabled"), (InternalDevTag, "Bosses|Scorpius|Whiplash"));
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassScorpiusWhiplashAttack, fMinAttackDistance), (DefaultValue, -1.0f), (ShowInDevConfig, true), (Description, "Min distance"), (MinValue, -1.0f), (MaxValue, 2000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "Bosses|Scorpius|Whiplash"));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassScorpiusWhiplashAttack, fMaxAttackDistance), (DefaultValue, 1200.0f), (ShowInDevConfig, true), (Description, "Max distance"), (MinValue, -1.0f), (MaxValue, 2000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "Bosses|Scorpius|Whiplash"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_scorpius_whiplash_attack, "Scorpius");
 }
 bool CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack::refl_Hash() { return -1; }

@@ -1,6 +1,6 @@
 #pragma once
 
-// The Chozo warrior's tuning values (g_unk_71726d0e00, among the statics of CChozoWarriorAIComponent's unit,
+// The Chozo warrior's tuning values (g_tunable_char_class_chozo_warrior_ai_component, among the statics of CChozoWarriorAIComponent's unit,
 // tools/tu_map.py unit 733): read by the AI's attack choice (src/game/CChozoWarriorAIComponent). Only the fields
 // read so far are spelled out. Names and layout are placeholders.
 #include "types.h"
@@ -13,4 +13,4 @@ struct UnkChozoWarriorTuning {
     f32 field_0x30;
 };
 
-extern UnkChozoWarriorTuning g_unk_71726d0e00;
+extern UnkChozoWarriorTuning g_tunable_char_class_chozo_warrior_ai_component;

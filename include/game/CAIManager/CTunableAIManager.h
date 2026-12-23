@@ -46,7 +46,7 @@ namespace CAIManager { enum class EBumpMode : s32; }
 template <> UnkReflType base::reflection::TypeObject<CAIManager::EBumpMode, UnkReflType>::object asm("g_unk_71727bc3f0");
 extern UnkTUHeader g_unk_71727bc598 __attribute__((visibility("hidden")));
 extern UnkTUData g_unk_71727bc5b0 __attribute__((visibility("hidden")));
-extern UnkTunable g_unk_71727bc558;  // The AI tunables (unit 2539's data).
+extern UnkTunable g_tunable_ai_manager;  // The AI tunables (unit 2539's data).
 void fn_7100daa92c(UnkManager_71726af468* self, base::global::CStrId name, u32 value);
 void fn_7100daa638(UnkManager_71726af468* self, base::global::CStrId name, u32 value, const base::math::CVector3D& pos);
 extern base::reflection::TypeConverter g_unk_71727bc3b0;

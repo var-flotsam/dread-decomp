@@ -5,7 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-// The tunable g_unk_7172790a08, as far as its readers and writers go.
+// The tunable g_tunable_char_class_tweak_play_rate_track, as far as its readers and writers go.
 struct UnkGlobal2 {
     u8 pad_0x0[0x40];
     u32 field_0x40;
@@ -13,4 +13,4 @@ struct UnkGlobal2 {
     f32 field_0x7c;
     f32 field_0x80;
 };
-extern UnkGlobal2 g_unk_7172790a08;
+extern UnkGlobal2 g_tunable_char_class_tweak_play_rate_track;

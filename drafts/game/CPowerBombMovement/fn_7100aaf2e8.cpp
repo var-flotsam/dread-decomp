@@ -68,7 +68,7 @@ struct UnkPowerBombTuning_laaf2e8 {
     bool push_back;       // 0x36
     bool tilt;            // 0x37
 };
-extern UnkPowerBombTuning_laaf2e8 g_unk_7172753dc0;
+extern UnkPowerBombTuning_laaf2e8 g_tunable_line_bomb_movement;
 
 struct UnkGroundSource_laaf2e8 {
     u8 pad_0x0[0x10];
@@ -111,7 +111,7 @@ void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8
     UnkGround_laaf2e8* ground = actor ? actor->ground : nullptr;
     UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
     void* tracker = world ? world->field_0x820 : nullptr;
-    f32 reach = g_unk_7172753dc0.reach;
+    f32 reach = g_tunable_line_bomb_movement.reach;
     UnkMotion_laaf2e8* motion = actor ? actor->motion : nullptr;
 
     CVector3D normal;
@@ -157,14 +157,14 @@ void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8
                   pos, rotation);
     if (!found) {
         normal = {0.0f, 1.0f, 0.0f};
-    } else if (g_unk_7172753dc0.push_back) {
+    } else if (g_tunable_line_bomb_movement.push_back) {
         f32 back = actor->radius * 0.33f;
         pos->x = pos->x - normal.x * back;
         pos->y = pos->y - normal.y * back;
         pos->z = pos->z - normal.z * back;
     }
 
-    if (g_unk_7172753dc0.tilt) {
+    if (g_tunable_line_bomb_movement.tilt) {
         // The angle between the normal and up, signed by the normal's side.
         f32 inv = 1.0f / (sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z) + 0.0001f);
         f32 nx = normal.x * inv;

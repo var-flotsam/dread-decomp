@@ -50,15 +50,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CAbilityMultiLockon, CAbility);
 
 // CAbilityMultiLockon::CTunableAbilityMultiLockon
-namespace CAbilityMultiLockon::CTunableAbilityMultiLockon { extern bool refl_fields_added asm("g_unk_71726af920"); }
-namespace CAbilityMultiLockon::CTunableAbilityMultiLockon { extern base::tunable::CTunable refl_tunable asm("g_unk_71726af8b0"); }
-namespace CAbilityMultiLockon::CTunableAbilityMultiLockon { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100317550"); }
+namespace CAbilityMultiLockon::CTunableAbilityMultiLockon { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_ability_multi_lockon;
+namespace CAbilityMultiLockon::CTunableAbilityMultiLockon { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CAbilityMultiLockon::CTunableAbilityMultiLockon {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorLocked0", 0x24, (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 1.0f}));
@@ -74,7 +74,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bActivationInput_R3", 0x6c, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bActivationInput_FireCharge", 0x6d, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bActivationInput_AimCharge", 0x6e, (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_ability_multi_lockon, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

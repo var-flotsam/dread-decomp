@@ -116,7 +116,7 @@ void fn_71005a0c78(UnkGroundShockerUpdate_l5a0c78* self, f32 dt) {
         SendShock(ai, g_unk_71726e8050, UnkShockKey_l5a0c78(GameManagerIdTable().field_0x10c0),
                   UnkShockFlags_l5a0c78(0));
         fn_71005a50ec(ai);
-        fn_71005a4bd8(ai, reinterpret_cast<const UnkGroundShockerTunable_l5a0c78*>(&g_unk_71726e7be0)->field_0x34);
+        fn_71005a4bd8(ai, reinterpret_cast<const UnkGroundShockerTunable_l5a0c78*>(&g_tunable_char_class_ground_shocker_attack)->field_0x34);
         self->next_phase = 7;
         break;
     }

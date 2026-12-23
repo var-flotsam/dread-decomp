@@ -183,7 +183,7 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
                 mask.id = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &g_unk_7101648d48, &mask.id, false, -1.0f);
             }
-            self->charge += dt / reinterpret_cast<UnkSprTunable_l3041c0*>(&g_unk_71726af060)->chargeTime;
+            self->charge += dt / reinterpret_cast<UnkSprTunable_l3041c0*>(&g_tunable_ability_energy_wave)->chargeTime;
             if (self->charge > 1.0f) {
                 self->charge = 1.0f;
                 if (timeline) {

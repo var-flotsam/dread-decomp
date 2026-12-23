@@ -55,15 +55,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CAbilityOpticCamouflage, CAbility);
 
 // CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage
-namespace CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage { extern bool refl_fields_added asm("g_unk_71726b0050"); }
-namespace CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage { extern base::tunable::CTunable refl_tunable asm("g_unk_71726affc0"); }
-namespace CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003232d8"); }
+namespace CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_ability_optic_camouflage;
+namespace CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamagePerSecondStill", 0x30, (DefaultValue, 2.5f), (ShowInConfig, true), (Description, "Damage per second still"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 0.5f), (InternalTag, "OpticCamouflage"));
@@ -107,7 +107,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fDamageOnFireLineBomb", 0x78, (DefaultValue, 0.0f), (Description, "Consumed energy when placing a line bomb"), (ShowInConfig, true), (InternalTag, "OpticCamouflage"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 50.0f));
     DREAD_REFLECTED_FIELD(f32, "fDamageOnFirePowerBomb", 0x7c, (DefaultValue, 0.0f), (Description, "Consumed energy when placing a power bomb"), (ShowInConfig, true), (InternalTag, "OpticCamouflage"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 50.0f));
     DREAD_REFLECTED_FIELD(f32, "fDamageOnMelee", 0x80, (DefaultValue, 0.0f), (Description, "Consumed energy when performing a melee attack"), (ShowInConfig, true), (InternalTag, "OpticCamouflage"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 50.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_ability_optic_camouflage, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

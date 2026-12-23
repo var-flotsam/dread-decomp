@@ -44,7 +44,7 @@ void fn_71006920f8(CScorpiusAIComponent* self, s32 id, s32* mode, u8* out, bool 
 void fn_7100697ce0(CScorpiusAIComponent* self, UnkScorpiusState* state) {
     fn_71003ad414(self);
     if (state == &self->start_state) {
-        f32 duration = reinterpret_cast<const UnkScorpiusTunables_l697ce0&>(g_unk_717272fd38).duration;
+        f32 duration = reinterpret_cast<const UnkScorpiusTunables_l697ce0&>(g_tunable_char_class_life_component).duration;
         self->timer = duration;
         CScorpiusAIComponent_SetPartColorFromCubedAmount(reinterpret_cast<UnkScorpiusAI_l692a98*>(self), self->timer / duration);
         self->field_0x14cc0 = false;

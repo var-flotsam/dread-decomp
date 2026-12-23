@@ -6,4 +6,4 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 // A tunable of this unit, read by its users in other files.
-extern UnkTunable g_unk_71726e8d00;
+extern UnkTunable g_tunable_char_class_hecatho_ai_component;

@@ -50,5 +50,5 @@ void fn_71007c46b4(UnkDrop_b46a2* self, UnkDropActor_b46a2* actor, UnkInventory*
     f32* weights = self->weights;
     f32 total = weights[1] + weights[0] + weights[2];
     self->weights[3] =
-        total / (1.0f - g_unk_717271b668.fXParasiteOrangeRelativeProbabilityOnOtherResourcesFull) - total;
+        total / (1.0f - g_tunable_drop_component.fXParasiteOrangeRelativeProbabilityOnOtherResourcesFull) - total;
 }

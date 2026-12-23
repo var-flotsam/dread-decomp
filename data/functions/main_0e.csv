@@ -396,7 +396,7 @@ address,size,name,name_source,subsystem,status
 0x7100e1413c,244,CArenaManager::CTunableArenaManager::refl_GetClass,reflection,game,O
 0x7100e14230,352,CArenaManager::CTunableArenaManager::refl_AddFields,reflection,game,O
 0x7100e14390,388,CArenaManager::CTunableArenaManager::refl_InitClass,reflection,game,O
-0x7100e14514,696,fn_7100e14514,unknown,game?,O
+0x7100e14514,696,CArenaManager::CTunableArenaManager::refl_RegisterTunable,reflection,game?,O
 0x7100e147cc,64,fn_7100e147cc,unknown,game?,O
 0x7100e1480c,140,fn_7100e1480c,unknown,game?,O
 0x7100e14898,8,fn_7100e14898,unknown,game?,O
@@ -518,7 +518,7 @@ address,size,name,name_source,subsystem,status
 0x7100e20ba0,124,fn_7100e20ba0,unknown,game?,O
 0x7100e20c1c,380,fn_7100e20c1c,unknown,game?,O
 0x7100e20d98,380,fn_7100e20d98,unknown,game?,O
-0x7100e20f14,696,fn_7100e20f14,unknown,game?,O
+0x7100e20f14,696,CLogicDroppedItemManager::CTunableDroppableBillboard::refl_RegisterTunable,reflection,game?,O
 0x7100e211cc,1012,fn_7100e211cc,unknown,game?,m
 0x7100e215c0,1484,fn_7100e215c0,unknown,game?,O
 0x7100e21b8c,1812,fn_7100e21b8c,unknown,game?,O
@@ -2366,7 +2366,7 @@ address,size,name,name_source,subsystem,status
 0x7100e85284,380,fn_7100e85284,unknown,game/world?,O
 0x7100e85400,380,fn_7100e85400,unknown,game/world?,O
 0x7100e8557c,380,fn_7100e8557c,unknown,game/world?,O
-0x7100e856f8,696,fn_7100e856f8,unknown,game/world?,O
+0x7100e856f8,696,CMinimapManager::CTunableMinimapManager::refl_RegisterTunable,reflection,game/world?,O
 0x7100e859b0,2452,fn_7100e859b0,unknown,game/world?,O
 0x7100e86344,388,CMinimapManager::SMarkerData::refl_InitClass,reflection,game/world,O
 0x7100e864c8,380,fn_7100e864c8,unknown,game/world?,O
@@ -3276,7 +3276,7 @@ address,size,name,name_source,subsystem,status
 0x7100ec5a30,244,CProgressStatsManager::CTunableProgressStatManager::refl_GetClass,reflection,game,O
 0x7100ec5b24,1100,CProgressStatsManager::CTunableProgressStatManager::refl_AddFields,reflection,game,O
 0x7100ec5f70,388,CProgressStatsManager::CTunableProgressStatManager::refl_InitClass,reflection,game,O
-0x7100ec60f4,696,fn_7100ec60f4,unknown,game?,O
+0x7100ec60f4,696,CProgressStatsManager::CTunableProgressStatManager::refl_RegisterTunable,reflection,game?,O
 0x7100ec63b0,248,fn_7100ec63b0,unknown,game?,O
 0x7100ec64b0,332,fn_7100ec64b0,unknown,game?,O
 0x7100ec65fc,12,fn_7100ec65fc,unknown,game?,O
@@ -3418,7 +3418,7 @@ address,size,name,name_source,subsystem,status
 0x7100ed3ea0,388,CShotManager::CTunableShotManager::refl_InitClass,reflection,game,O
 0x7100ed4024,184,fn_7100ed4024,unknown,game?,O
 0x7100ed40dc,192,fn_7100ed40dc,unknown,game?,O
-0x7100ed419c,696,fn_7100ed419c,unknown,game?,O
+0x7100ed419c,696,CShotManager::CTunableShotManager::refl_RegisterTunable,reflection,game?,O
 0x7100ed4454,1672,fn_7100ed4454,unknown,game?,U
 0x7100ed4adc,140,fn_7100ed4adc,unknown,game?,O
 0x7100ed4b68,336,fn_7100ed4b68,unknown,unknown,O
@@ -3813,7 +3813,7 @@ address,size,name,name_source,subsystem,status
 0x7100edf9e4,244,CSubAreaManager::CTunableSubAreaManager::refl_GetClass,reflection,game,O
 0x7100edfad8,776,CSubAreaManager::CTunableSubAreaManager::refl_AddFields,reflection,game,O
 0x7100edfde0,388,CSubAreaManager::CTunableSubAreaManager::refl_InitClass,reflection,game,O
-0x7100edff64,696,fn_7100edff64,unknown,game?,O
+0x7100edff64,696,CSubAreaManager::CTunableSubAreaManager::refl_RegisterTunable,reflection,game?,O
 0x7100ee021c,3028,fn_7100ee021c,unknown,game?,O
 0x7100ee0df0,328,CSubAreaManager::refl_InitClass,reflection,game,O
 0x7100ee0f38,220,"base::reflection::refl_GetType<base::global::CRntVector<std::__1::unique_ptr<CSubareaSetup, std::__1::default_delete<CSubareaSetup>>> const*>",reflection,engine/reflection,O

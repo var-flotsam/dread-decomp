@@ -4,7 +4,7 @@
 // src/game/CShelmitAIComponent/CShelmitAIComponent_Timeline_b59.cpp; the unused second argument is
 // passed as false by fn_71005a9eac). fn_71005a9eac resets the attack: turns it off, clears the
 // HECATHONPLANKTONFX child's intensity (fn_710080c9bc) unless +0x147c8 was set, removes the id
-// g_unk_710164a0b8 once (+0x147d3), and draws two delays from the tunable g_unk_71726e8d00's ranges.
+// g_unk_710164a0b8 once (+0x147d3), and draws two delays from the tunable g_tunable_char_class_hecatho_ai_component's ranges.
 // Names are placeholders.
 #include <stdlib.h>
 
@@ -37,7 +37,7 @@ static inline f32 RandomRange_b60(f32 lo, f32 hi) {
 }
 
 static inline f32 Tunable_b60(u32 offset) {
-    return *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726e8d00) + offset);
+    return *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_char_class_hecatho_ai_component) + offset);
 }
 
 void fn_71005ab080(UnkHecathonAI_b60* self, bool) {

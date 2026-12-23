@@ -115,7 +115,7 @@ void fn_71003b5fb0(UnkAutclastChargeAttack_l3b6338* attack, u32 state) {
     self->state = state;
     switch (state) {
     case 1: {
-        const f32 cooldown = reinterpret_cast<UnkAutclastTunable_l3b5fb0*>(&g_unk_71726bd2c8)->cooldown;
+        const f32 cooldown = reinterpret_cast<UnkAutclastTunable_l3b5fb0*>(&g_tunable_char_class_autclast_ai_component)->cooldown;
         self->field_0x60 = 0;
         self->cooldown = cooldown;
         auto* movement = static_cast<UnkAutclastMovement_l3b5fb0*>(owner->field_0x218);
@@ -149,7 +149,7 @@ void fn_71003b5fb0(UnkAutclastChargeAttack_l3b6338* attack, u32 state) {
         break;
     }
     case 2:
-        self->wait = reinterpret_cast<UnkAutclastTunable_l3b5fb0*>(&g_unk_71726bd2c8)->wait;
+        self->wait = reinterpret_cast<UnkAutclastTunable_l3b5fb0*>(&g_tunable_char_class_autclast_ai_component)->wait;
         break;
     case 3: {
         UnkSendAction(owner->field_0x220, 0xf37e3742fa8ad075, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);

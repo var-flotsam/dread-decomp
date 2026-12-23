@@ -244,7 +244,7 @@ void fn_710094f9f8(UnkEnergyWaveCompB_b49* comp);
 // its slot 0xa0, else, with energy (fn_7100a1ff18) for its cost (slot 0xc0, at least 1e-5), through
 // fn_71002fa070. A failed attempt sets the hold mode to 1.
 void fn_7100300ec0(CAbilityComponent* self) {
-    if (!(self->field_0xcc < g_unk_71726aeb90.field_0x34))
+    if (!(self->field_0xcc < g_tunable_ability_component.field_0x34))
         return;
     if (!self->current)
         return;

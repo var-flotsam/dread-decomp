@@ -1,5 +1,5 @@
 // CGooplotAIComponent (tools/tu_map.py): the reset. After the behaviour-tree AI's own steps
-// (fn_71003695b8) it takes the tunable's value (+0x2c of g_unk_71726e72b8) into +0x147f8, sets two flags
+// (fn_71003695b8) it takes the tunable's value (+0x2c of g_tunable_char_class_gooplot_ai_component) into +0x147f8, sets two flags
 // on the owner's (+0x30) component at +0x228, frees the nodes of the list at +0x14810 through its
 // allocator (+0x14820, slot 0x48), clears the list and three flags, and copies each part's colour
 // (+0x160..+0x168, alpha 0) into its +0x15c and its renderer's +0x30 (the parts of +0x78 of +0x138 of
@@ -91,7 +91,7 @@ struct UnkGooplotAI_b49 {
 void fn_710059a0a8(UnkGooplotAI_b49* self) {
     UnkGooplotState_b49* state = &self->state;
     fn_71003695b8(reinterpret_cast<UnkBehaviorTreeAI*>(self));
-    state->field_0x130 = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&g_unk_71726e72b8) + 0x2c);
+    state->field_0x130 = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&g_tunable_char_class_gooplot_ai_component) + 0x2c);
     if (UnkGooplotComp_b49* comp = self->owner->comp) {
         fn_7101172780(reinterpret_cast<UnkFlagTarget*>(comp), g_unk_710164a040);
         fn_7101172764(reinterpret_cast<UnkFlagTarget*>(comp), g_unk_710164a048);

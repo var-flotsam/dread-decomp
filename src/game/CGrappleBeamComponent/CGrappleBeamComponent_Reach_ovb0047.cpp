@@ -33,7 +33,7 @@ bool fn_710081c3b0(UnkGrappleBeam_b50* self, const UnkGrappleTransform_ovb0047* 
     const UnkGrappleVec3_ovb0047& point = *reinterpret_cast<const UnkGrappleVec3_ovb0047*>(&answer);
     if (!point.IsZero())
         pos = point;
-    const UnkGrappleTunable_ovb0047* tunable = reinterpret_cast<const UnkGrappleTunable_ovb0047*>(&g_unk_71727232d8);
+    const UnkGrappleTunable_ovb0047* tunable = reinterpret_cast<const UnkGrappleTunable_ovb0047*>(&g_tunable_grapple_beam_component);
     f32 max = tunable->max_length;
     f32 max2 = max * max;
     f32 dx = target->x - pos.x;

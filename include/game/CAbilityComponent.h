@@ -6,4 +6,4 @@
 #include "types.h"
 
 struct UnkEnergyWaveTunables_ovb22;
-extern UnkEnergyWaveTunables_ovb22 g_unk_71726aeb90;
+extern UnkEnergyWaveTunables_ovb22 g_tunable_ability_component;

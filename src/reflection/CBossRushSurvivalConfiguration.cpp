@@ -11,9 +11,9 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "reflected/CBossRushSurvivalConfiguration.h"
 #include "reflected/CBossRushDebugTime.h"
 #include "reflected/CBossRushManager/CTunableBossRushManager.h"
+#include "reflected/CBossRushSurvivalConfiguration.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;

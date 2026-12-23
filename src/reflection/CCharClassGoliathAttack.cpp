@@ -43,16 +43,14 @@ const base::reflection::CClass* CCharClassGoliathAttack::refl_GetDynamicClass() 
 #pragma GCC diagnostic pop
 
 // CCharClassGoliathAttack::CTunableCharClassGoliathAttack
-extern bool refl_fields_added asm("g_unk_71726e5eb8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726e5e70");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710058d6a8");
+extern CCharClassGoliathAttack::CTunableCharClassGoliathAttack g_tunable_char_class_goliath_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_AddAttributes(CClass*) {}
 void CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassGoliathAttack, fMinAttackDistance), (DefaultValue, -1.0f));
@@ -63,7 +61,7 @@ void CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_AddFields(CCl
     DREAD_REFLECTED_FIELD(f32, "fShockWaveTimeGrowing", offsetof(CTunableCharClassGoliathAttack, fShockWaveTimeGrowing), (DefaultValue, 0.4f));
     DREAD_REFLECTED_FIELD(f32, "fShockWaveTimeAtMaxRadius", offsetof(CTunableCharClassGoliathAttack, fShockWaveTimeAtMaxRadius), (DefaultValue, 0.6f));
     DREAD_REFLECTED_FIELD(f32, "fShockWaveAttackHeight", offsetof(CTunableCharClassGoliathAttack, fShockWaveAttackHeight), (DefaultValue, 110.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Goliath");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_goliath_attack, "Goliath");
 }
 bool CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_Hash() { return -1; }

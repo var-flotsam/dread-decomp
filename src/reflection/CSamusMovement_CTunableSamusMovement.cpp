@@ -22,16 +22,14 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CSamusMovement::CTunableSamusMovement
-extern bool refl_fields_added asm("g_unk_7172740e60");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172740de0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71009dd760");
+extern CSamusMovement::CTunableSamusMovement g_tunable_samus_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSamusMovement::CTunableSamusMovement::refl_AddAttributes(CClass*) {}
 void CSamusMovement::CTunableSamusMovement::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fFallEndTransitionSpeedOut", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -59,7 +57,7 @@ void CSamusMovement::CTunableSamusMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bConvertToMorphBallOnWallNoLowerTunnel", offsetof(CTunableSamusMovement, bConvertToMorphBallOnWallNoLowerTunnel), (DefaultValue, false), (Description, "When pushing a wall (runnearwall) without a lower tunnel to slide into, should we convert to MorphBall instead?"));
     DREAD_REFLECTED_FIELD(bool, "bForceSnapRotationToSides", offsetof(CTunableSamusMovement, bForceSnapRotationToSides), (DefaultValue, false), (Description, "After each ApplyDeltas, ensure Samus is facing a valid orientation?"));
     DREAD_REFLECTED_FIELD(f32, "fTimeIgnoringKickJumpAfterWeightBlock", offsetof(CTunableSamusMovement, fTimeIgnoringKickJumpAfterWeightBlock), (DefaultValue, 0.3f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Samus");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_samus_movement, "Samus");
 }
 bool CSamusMovement::CTunableSamusMovement::refl_Equals(const void*, const void*) { return false; }
 s32 CSamusMovement::CTunableSamusMovement::refl_Hash() { return -1; }

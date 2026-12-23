@@ -10,7 +10,8 @@ address_of; tools/data_map.py --address). tools/rename_global.py writes it and r
 
   address      the global, as the original addresses it (0x7101d47108)
   name         its qualified name as the declaration demangles to it (g_string_pool, or base::g_foo in a
-               namespace): a namespace-scope variable, never a function-local static or a class member
+               namespace): a namespace-scope variable or a class's static data member, never a
+               function-local static
   name_source  inferred (worked out from what the code does with it), or string|rtti|reflection when the
                binary's own metadata names it; the reason cites the evidence
   reason       one line: what the name is based on

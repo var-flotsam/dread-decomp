@@ -1,6 +1,6 @@
 // CCharClassLavaPumpComponent unit (unit 1333 of tools/tu_map.py): sets the pump level. A positive level
 // starts the pump (+0x90; the first time plays the timeline key g_unk_710164adf0) and is eased from the
-// tunable's minimum (g_unk_717272a728, +0x24) towards 1; a level within 0.001 of zero while started
+// tunable's minimum (g_tunable_lava_pump_component, +0x24) towards 1; a level within 0.001 of zero while started
 // switches to the timed run down (+0x91, the time +0x94 is the tunable's +0x24 times +0x28). Unless
 // running down, the level goes to the floating prop (as fn_7100879fb0), then the key for full, partial
 // or zero level is played. Names and layouts are placeholders.
@@ -15,7 +15,7 @@ struct UnkWeakTarget;
 struct UnkActionSwitcherAnimation_b48;
 
 // As src/reflection/CCharClassLavaPumpComponent.cpp declares it.
-extern base::reflection::UnkTunable g_unk_717272a728;
+extern base::reflection::UnkTunable g_tunable_lava_pump_component;
 
 extern u64 g_unk_710164adf0;
 extern u64 g_unk_710164adf8;
@@ -40,7 +40,7 @@ struct UnkLavaPump_ovb0131 {
 };
 
 void fn_7100879e54(UnkLavaPump_ovb0131* self, f32 level) {
-    UnkLavaPumpTunable_ovb0131* tunable = reinterpret_cast<UnkLavaPumpTunable_ovb0131*>(&g_unk_717272a728);
+    UnkLavaPumpTunable_ovb0131* tunable = reinterpret_cast<UnkLavaPumpTunable_ovb0131*>(&g_tunable_lava_pump_component);
     if (level > 0.0f) {
         if (!self->started)
             fn_7100d7c828(self->actor, &g_unk_710164adf0, false);

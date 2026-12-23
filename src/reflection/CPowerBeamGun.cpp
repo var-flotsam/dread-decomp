@@ -48,15 +48,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CPowerBeamGun, CBeamGun);
 
 // CPowerBeamGun::CTunablePowerBeam
-namespace CPowerBeamGun::CTunablePowerBeam { extern bool refl_fields_added asm("g_unk_7172727a38"); }
-namespace CPowerBeamGun::CTunablePowerBeam { extern base::tunable::CTunable refl_tunable asm("g_unk_71727279f8"); }
-namespace CPowerBeamGun::CTunablePowerBeam { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710085332c"); }
+namespace CPowerBeamGun::CTunablePowerBeam { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_power_beam;
+namespace CPowerBeamGun::CTunablePowerBeam { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CPowerBeamGun::CTunablePowerBeam {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", 0x24, (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -65,7 +65,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fFractionOfHeatAddedPerShot", 0x30, (DefaultValue, 0.0f), (Description, "fraction of heat incremented per shot"));
     DREAD_REFLECTED_FIELD(f32, "fDiffusionRadius", 0x34, (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(f32, "fWideTime", 0x38, (DefaultValue, 0.1f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_power_beam, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

@@ -127,7 +127,7 @@ void fn_71005c14cc(UnkHydrogigaAI_l5c14cc* self) {
             fn_7100d35a98(reinterpret_cast<UnkRecord_l5c14cc*>(*it)->entry, true);
         found.Free();
     }
-    state.field_0x14 = reinterpret_cast<const UnkTunable_l5c14cc&>(g_unk_717272fd38).field_0x13c;
+    state.field_0x14 = reinterpret_cast<const UnkTunable_l5c14cc&>(g_tunable_char_class_life_component).field_0x13c;
     state.field_0x18 = true;
     if (UnkWeakTarget* animation = self->owner->animation) {
         UnkSendAction(animation, 0x455ffe40f48e5f6d, 0x853f6fad912026e1, 0, base::global::timeline::NoLayers().bits);

@@ -9,4 +9,4 @@
 struct UnkKraidBouncingList_b57a4;
 void** fn_71005e2c08(UnkKraidBouncingList_b57a4* list, u32 index);
 extern void* g_unk_7101a53618[];
-extern UnkTunable g_unk_71726ef3f0;
+extern UnkTunable g_tunable_char_class_kraid_bouncing_creatures_attack;

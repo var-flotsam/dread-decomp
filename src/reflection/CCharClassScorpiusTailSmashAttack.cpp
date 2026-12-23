@@ -38,23 +38,21 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusTailSmashAttack, CCharClassScor
 const base::reflection::CClass* CCharClassScorpiusTailSmashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassScorpiusTailSmashAttack::CTunableCharClassScorpiusTailSmashAttack
-extern bool refl_fields_added asm("g_unk_7172702918");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71727028e8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100684d94");
+extern CCharClassScorpiusTailSmashAttack::CTunableCharClassScorpiusTailSmashAttack g_tunable_char_class_scorpius_tail_smash_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassScorpiusTailSmashAttack::CTunableCharClassScorpiusTailSmashAttack::refl_AddAttributes(CClass*) {}
 void CCharClassScorpiusTailSmashAttack::CTunableCharClassScorpiusTailSmashAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusTailSmashAttack, bEnabled), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassScorpiusTailSmashAttack, fMinAttackDistance), (DefaultValue, -1.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassScorpiusTailSmashAttack, fMaxAttackDistance), (DefaultValue, 1050.0f));
     DREAD_REFLECTED_FIELD(f32, "fMinTimeToAttack", offsetof(CTunableCharClassScorpiusTailSmashAttack, fMinTimeToAttack), (DefaultValue, 2.5f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_scorpius_tail_smash_attack, "Scorpius");
 }
 bool CCharClassScorpiusTailSmashAttack::CTunableCharClassScorpiusTailSmashAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassScorpiusTailSmashAttack::CTunableCharClassScorpiusTailSmashAttack::refl_Hash() { return -1; }

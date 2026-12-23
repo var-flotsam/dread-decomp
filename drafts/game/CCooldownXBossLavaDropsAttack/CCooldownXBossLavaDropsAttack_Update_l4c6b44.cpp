@@ -1,7 +1,7 @@
 // CCooldownXBossLavaDropsAttack's unit (tools/tu_map.py unit 748): the attack's update. After the base step, once
 // the AI component's (+0x240 of the owner) timer at +0x1581c has run out, updates the state machine at +0x68; then,
 // with the animation (+0x220) and the target there, steps the AI and the attack and plays the pattern at +0x308:
-// each due entry toggles one of four flags (+0x310), puts the entry's value into the tunable g_unk_7172790a08 and
+// each due entry toggles one of four flags (+0x310), puts the entry's value into the tunable g_tunable_char_class_tweak_play_rate_track and
 // sends the matching action. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkUpdatedStateMachine.h"
@@ -88,7 +88,7 @@ void fn_71004c6b44(UnkLavaDropsAttack_l4c6b44* self, f32 dt) {
     fn_71004c7324(reinterpret_cast<UnkLavaDropsAttack_l4c7324*>(self));
     self->timer -= dt;
     auto* tunable =
-        reinterpret_cast<CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack*>(&g_unk_7172790a08);
+        reinterpret_cast<CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack*>(&g_tunable_char_class_tweak_play_rate_track);
     while (self->timer <= 0.0f) {
         UnkLavaDropsPattern_l4c6b44* pattern = self->pattern;
         u32 index = self->index;

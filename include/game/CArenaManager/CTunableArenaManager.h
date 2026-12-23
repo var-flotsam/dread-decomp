@@ -29,7 +29,7 @@ extern UnkProperty g_unk_71727c0948;
 extern UnkProperty g_unk_71727c0998;
 extern UnkTUHeader g_unk_71727c0a38 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71727c0918;
-extern UnkTunable g_unk_71727c09c8;
+extern UnkTunable g_tunable_arena_manager;
 extern base::global::CRntString g_unk_71727c0a58 __attribute__((visibility("hidden")));
 void fn_7100e14fc8(UnkArenaEntry_ovb0108* entry, UnkGameManagerSub_0x608* owner, CBlackboard* blackboard);
 void fn_7100e15cec(UnkArenaEntry_ovb0108* entry, UnkGameManagerSub_0x608* owner, CBlackboard* blackboard, UnkArenaItemDef_ovb0108* item);

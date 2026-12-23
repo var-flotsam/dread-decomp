@@ -38,20 +38,18 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidShockerSplashAttack, CCharClassKra
 const base::reflection::CClass* CCharClassKraidShockerSplashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAttack
-extern bool refl_fields_added asm("g_unk_71726f0868");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726f0840");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005e6ed4");
+extern CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAttack g_tunable_char_class_kraid_shocker_splash_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAttack::refl_AddAttributes(CClass*) {}
 void CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassKraidShockerSplashAttack, bEnabled), (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_kraid_shocker_splash_attack, "Kraid");
 }
 bool CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassKraidShockerSplashAttack::CTunableCharClassKraidShockerSplashAttack::refl_Hash() { return -1; }

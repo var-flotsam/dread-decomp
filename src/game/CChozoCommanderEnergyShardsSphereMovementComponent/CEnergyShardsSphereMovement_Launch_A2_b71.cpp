@@ -1,6 +1,6 @@
 // CChozoCommanderEnergyShardsSphereMovementComponent's unit (tools/tu_map.py unit 671): with the movement
 // component as second argument, sets its state (+0xc8) to 1, gives its damage request the tunable's value
-// (+0xa4 of g_unk_7172716160, fn_71008c1538), copies the unit's static string id into +0xb8 and sets bit
+// (+0xa4 of g_tunable_char_class_attack_component, fn_71008c1538), copies the unit's static string id into +0xb8 and sets bit
 // 26 of the flags at +0xb4 (as CCooldownXBossFireBallMovement_Launch_A2_b70.cpp). Names and layouts are
 // placeholders.
 #include "base/global/CStrId.h"
@@ -30,7 +30,7 @@ struct UnkTunableValues_A2_b71 {
 void fn_710045a8b4(void*, UnkShardsSphereMover_A2_b71* self) {
     self->state = 1;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self),
-                  reinterpret_cast<const UnkTunableValues_A2_b71*>(&g_unk_7172716160)->field_0xa4);
+                  reinterpret_cast<const UnkTunableValues_A2_b71*>(&g_tunable_char_class_attack_component)->field_0xa4);
     self->id = g_unk_71726c9e00;
     self->flags |= 0x4000000;
 }

@@ -136,7 +136,7 @@ address,size,name,name_source,subsystem,status
 0x7100106b68,244,base::snd::CSoundSystem::CTunableSoundSystem::refl_GetClass,reflection,engine/base,O
 0x7100106c5c,1584,base::snd::CSoundSystem::CTunableSoundSystem::refl_AddFields,reflection,engine/base,O
 0x710010728c,388,base::snd::CSoundSystem::CTunableSoundSystem::refl_InitClass,reflection,engine/base,O
-0x7100107410,696,fn_7100107410,unknown,engine/base?,O
+0x7100107410,696,base::snd::CSoundSystem::CTunableSoundSystem::refl_RegisterTunable,reflection,engine/base?,O
 0x71001076c8,4,base::snd::CSoundSystem::refl_AddAttributes,reflection,engine/base,O
 0x71001076cc,240,base::snd::CSoundSystem::refl_GetClass,reflection,engine/base,O
 0x71001077bc,4,base::snd::CSoundSystem::refl_AddFields,reflection,engine/base,O

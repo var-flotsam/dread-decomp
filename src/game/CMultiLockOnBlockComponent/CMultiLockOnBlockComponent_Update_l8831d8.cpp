@@ -100,7 +100,7 @@ void fn_71008831d8(UnkMultiLockOnBlock_l8831d8* self, f32 dt) {
     for (UnkMultiLockOnPoint_l8831d8* p = self->points; p; p = p->next) {
         if (!p->locked)
             continue;
-        if (!(p->timer >= reinterpret_cast<const UnkMultiLockOnTunable_l8831d8*>(&g_unk_717272b600)->lock_time)) {
+        if (!(p->timer >= reinterpret_cast<const UnkMultiLockOnTunable_l8831d8*>(&g_tunable_multi_lock_on_block_component)->lock_time)) {
             p->timer += dt;
             continue;
         }

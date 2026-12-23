@@ -90,7 +90,7 @@ u32 fn_710059c04c(UnkGooplotAI_l59c04c* self, UnkGooplotMsg_l59c04c* msg) {
                         CVector3D a = Pos(owner);
                         CVector3D b = Pos(player);
                         f32 distSq = DistanceSq(a, b);
-                        f32 limit = reinterpret_cast<const UnkGooplotTunable_l59c04c*>(&g_unk_71727bc558)->distance;
+                        f32 limit = reinterpret_cast<const UnkGooplotTunable_l59c04c*>(&g_tunable_ai_manager)->distance;
                         if (distSq > limit * limit || self->hits > 1) {
                             owner->attack->vf_0x178();
                             self->pos = self->saved_pos;

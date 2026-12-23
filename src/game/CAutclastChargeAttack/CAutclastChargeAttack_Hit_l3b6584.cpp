@@ -214,7 +214,7 @@ void fn_71003b6584(UnkAutclastCharge_l3b6584* self, f32 dt) {
         return;
     f32 timer = self->timer - dt;
     self->timer = timer;
-    const auto* tunable = reinterpret_cast<const UnkChargeTunable_l3b6584*>(&g_unk_71726bd2c8);
+    const auto* tunable = reinterpret_cast<const UnkChargeTunable_l3b6584*>(&g_tunable_char_class_autclast_ai_component);
     f32 grown = self->length * (1.0f - timer / tunable->duration);
     f32 height = self->height;
     f32 angle = self->angle;
@@ -251,7 +251,7 @@ void fn_71003b6584(UnkAutclastCharge_l3b6584* self, f32 dt) {
         AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
         AssignRef(&request.target, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(player)));
         fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                      reinterpret_cast<const UnkChargeDamageTunable_l3b6584*>(&g_unk_7172716160)->damage);
+                      reinterpret_cast<const UnkChargeDamageTunable_l3b6584*>(&g_tunable_char_class_attack_component)->damage);
         request.hit_object = query.hit.object.ptr ? query.hit.object.ptr->target : nullptr;
         request.hit = query.hit.info;
         request.field_0x2a = false;

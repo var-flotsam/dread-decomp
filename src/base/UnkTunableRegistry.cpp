@@ -1,10 +1,11 @@
 // The tunable manager's unit (the one lua_bind::GenerateMissingTunables reaches). The manager is
 // base::tunable::CTunableManager (base/tunable/CTunableManager.h; UnkTunableRegistry here): 0x58 bytes,
 // the registered tunables by name in a small dictionary at +0x00 (its reflected member hashTunables), a
-// word at +0x28 its constructor leaves unset, and at +0x30 the part this file works on: groups of
-// tunables (0x80 bytes each) kept in two parallel arrays, the groups and their names (CStrId), that
-// share a count, a capacity and a growth step (the constructor, CTunableManager_Construct, builds both
-// parts; fn_710013c2ac appends a group; src/game_lo/fn_710013c3c8.cpp looks one up). The names and
+// word at +0x28 its constructor leaves unset, and at +0x30 the part this file works on, the manager's
+// change_callbacks: groups (0x80 bytes each) of the callbacks to call when a tunable changes, kept in two
+// parallel arrays, the groups and their names (CStrId, the tunables' keys), that share a count, a capacity
+// and a growth step (the constructor, CTunableManager_Construct, builds both parts; fn_710013c2ac appends a
+// group; src/game_lo/fn_710013c3c8.cpp looks one up). A group is a base::DeferredSet. The names and
 // layouts defined here are placeholders inferred from the code.
 #include "base/UnkTunableField.h"
 #include "base/UnkTunableLine.h"

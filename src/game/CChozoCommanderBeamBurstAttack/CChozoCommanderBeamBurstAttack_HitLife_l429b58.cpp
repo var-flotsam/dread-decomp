@@ -13,7 +13,7 @@ struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
 
 using base::reflection::UnkTunable;
-extern UnkTunable g_unk_71726c56e8;
+extern UnkTunable g_tunable_char_class_chozo_commander_beam_burst_attack;
 
 // The members of the attack's tunables read here.
 struct UnkBeamBurstTunables_l429b58 {
@@ -146,7 +146,7 @@ void fn_7100429b58(UnkBeamBurstAttack_l429b58* self, UnkBeamTarget_l429b58* targ
     request.collider = hit->collider ? hit->collider->collider : nullptr;
     request.kind = 4;
     const UnkBeamBurstTunables_l429b58* tunables =
-        reinterpret_cast<const UnkBeamBurstTunables_l429b58*>(&g_unk_71726c56e8);
+        reinterpret_cast<const UnkBeamBurstTunables_l429b58*>(&g_tunable_char_class_chozo_commander_beam_burst_attack);
     f32 alt_damage = tunables->alt_damage;
     f32 damage = tunables->damage;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), alt ? alt_damage : damage);

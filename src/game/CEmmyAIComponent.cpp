@@ -16,7 +16,7 @@ struct UnkEmmyAIView {
 };
 static_assert(__builtin_offsetof(UnkEmmyAIView, field_0x2a250) == 0x2a250, "UnkEmmyAIView placeholder layout");
 
-// The tunable (g_unk_71726e0aa8, game_s2/UnkChargeComponent.h) seen with the members read here: a
+// The tunable (g_tunable_emmy_ai_component, game_s2/UnkChargeComponent.h) seen with the members read here: a
 // threshold and the mode of the check.
 struct UnkEmmyTunableView {
     u8 pad_0x0[0x78];
@@ -25,7 +25,7 @@ struct UnkEmmyTunableView {
     s32 field_0x100;
 };
 static inline const UnkEmmyTunableView& Tunable() {
-    return reinterpret_cast<const UnkEmmyTunableView&>(g_unk_71726e0aa8);
+    return reinterpret_cast<const UnkEmmyTunableView&>(g_tunable_emmy_ai_component);
 }
 
 // The check the tunable's mode selects: 1 always, 2 while the value at +0x2a250 is within the

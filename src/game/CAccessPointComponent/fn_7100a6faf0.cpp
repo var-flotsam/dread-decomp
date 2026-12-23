@@ -159,7 +159,7 @@ void fn_7100a6faf0(UnkAccessPointPair_A6_b62* pair) {
                     fn_71000ce19c(reinterpret_cast<UnkStruct_0x28*>(&names),
                                   reinterpret_cast<const UnkStruct_0x28*>(&self->names.At(self->key)));
                 void* manager = NamesManager();
-                const UnkApTunable_la6faf0* tunable = reinterpret_cast<const UnkApTunable_la6faf0*>(&g_unk_717274ec40);
+                const UnkApTunable_la6faf0* tunable = reinterpret_cast<const UnkApTunable_la6faf0*>(&g_tunable_access_point_component);
                 fn_7100fb7a1c(tunable->field_0x44, tunable->field_0x40, manager, &names, 0, 1, nullptr,
                               UnkApCallback_la6faf0(self, fn_7100a74650));
                 names.Free();
