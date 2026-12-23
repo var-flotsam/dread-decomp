@@ -13,6 +13,8 @@
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "types.h"
 
+using base::reflection::UnkReflTypeIdArg;
+
 extern char g_unk_710164a040[];
 extern char g_unk_710164a048[];
 __attribute__((visibility("hidden"))) extern const base::global::CStrId g_unk_71726e7738;  // the bag key
@@ -85,6 +87,45 @@ struct UnkGooplotAI_l59b324 {
 static_assert(__builtin_offsetof(UnkGooplotAI_l59b324, count) == 0x147f8, "");
 static_assert(__builtin_offsetof(UnkGooplotAI_l59b324, pos) == 0x14880, "");
 
+// A send's argument that travels as the address of the caller's copy.
+struct UnkGooplotSendArg_l59b324 {
+    UnkReflTypeIdArg arg;
+
+    UnkGooplotSendArg_l59b324() {}
+    UnkGooplotSendArg_l59b324(u32 bits) { arg.id = bits; }
+    UnkGooplotSendArg_l59b324(const UnkGooplotSendArg_l59b324& other) { arg.id = other.arg.id; }
+};
+
+// Sends the action on every layer: `layers` is filled in here, once the mode is in place.
+static inline void SendOnAllLayers(void* animation, u64 id, UnkGooplotSendArg_l59b324 mode,
+                                   UnkGooplotSendArg_l59b324 layers) {
+    UnkReflTypeIdArg* modeArg = &mode.arg;
+    layers.arg.id = base::global::timeline::AllLayers().bits;
+    CAnimationComponent_SendActionToTrack(animation, id, 0xf4061ff25a2163d6ull, modeArg, &g_action_blend_time_default,
+                                          &g_anim_time_ref_start, &layers.arg);
+}
+
+// Sets the component off again when it may go; whether it did.
+static inline bool StartAgain(UnkGooplotAI_l59b324* self) {
+    if (fn_710059ad88()) {
+        self->field_0x146d8 = true;
+        return true;
+    }
+    return false;
+}
+
+// Counts the jump that has just ended; whether it was the last one, with no chance of another.
+static inline bool UseJump(UnkGooplotAI_l59b324* self) {
+    if (!self->field_0x14871 || !self->field_0x14872)
+        return false;
+    self->count--;
+    self->field_0x14872 = false;
+    fn_7100599ec4(reinterpret_cast<UnkGooplotAI_A3_b66*>(self));
+    if (self->count > 0)
+        return false;
+    return self->limit->value == 0 && !StartAgain(self);
+}
+
 void fn_710059b324(UnkGooplotAI_l59b324* self) {
     UnkGooplotOwner_l59b324* owner = self->owner;
     UnkGooplotAnim_l59b324* animation = owner->animation;
@@ -94,18 +135,7 @@ void fn_710059b324(UnkGooplotAI_l59b324* self) {
 
     void* movement = self->owner->movement;
     if (self->active) {
-        bool finished = false;
-        if (self->field_0x14871 && self->field_0x14872) {
-            self->count--;
-            self->field_0x14872 = false;
-            fn_7100599ec4(reinterpret_cast<UnkGooplotAI_A3_b66*>(self));
-            if (self->count <= 0 && self->limit->value == 0) {
-                if (fn_710059ad88())
-                    self->field_0x146d8 = true;
-                else
-                    finished = true;
-            }
-        }
+        bool finished = UseJump(self);
         self->field_0x14871 = true;
 
         owner = self->owner;
@@ -125,11 +155,9 @@ void fn_710059b324(UnkGooplotAI_l59b324* self) {
 
         if (!finished) {
             if (self->field_0x14870) {
-                UnkSendAction(animation, 0xf01ae707797ad5a8ull, 0xf4061ff25a2163d6ull, 0,
-                              base::global::timeline::AllLayers().bits);
+                SendOnAllLayers(animation, 0xf01ae707797ad5a8ull, 0, UnkGooplotSendArg_l59b324());
             } else {
-                UnkSendAction(animation, 0x57283d1470fff249ull, 0xf4061ff25a2163d6ull, 0,
-                              base::global::timeline::AllLayers().bits);
+                SendOnAllLayers(animation, 0x57283d1470fff249ull, 0, UnkGooplotSendArg_l59b324());
             }
         }
         self->vf_0x3d8();

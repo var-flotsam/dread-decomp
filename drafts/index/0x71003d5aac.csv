@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003d5aac,464,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_SetMode_l3d5aac.cpp,operations,49.1,59,lean-h,two sound-handle checks not tail-merged; mode-2 handle gets its own slot instead of sharing the params slot (d
+0x71003d5aac,464,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_SetMode_l3d5aac.cpp,registers or order,53.4,54,laneb2,same size and instructions; the sound check shared by modes 1 and 2 is laid out after mode 2 instead of after

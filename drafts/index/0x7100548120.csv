@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100548120,1228,drafts/game/UnkTU811/fn_7100548120.cpp,operations,7.2,284,lean-fam0a,opcodes 95.6% in order; large-offset base choice differs (ours rebases +0x29xxx fields on self+0x27720; origin
+0x7100548120,1228,drafts/game/UnkTU811/UnkTU811_Reset_l548120.cpp,operations,34.2,200,laneb2,matches through instruction 100 now (large-offset bases and stack slots solved: the set entries are DeferredCa

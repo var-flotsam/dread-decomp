@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710050747c,892,drafts/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_FindGrabSpot_l50747c.cpp,operations,43.1,126,anyu1222o,opcodes 98.2% in order (draft = attempt 3): make the loop a range-for over Entry*& (cached end; *it reloaded);

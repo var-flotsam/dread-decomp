@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710064b228,408,drafts/game/CQuetzoaAIComponent/CQuetzoaAIComponent_CanAttackFrom_l64b228.cpp,operations,45.1,54,anyu1222l,102 vs 100 instructions (opcodes 97% in order); self/pos in x19/x20 swapped; zero stores of out and hit vector
+0x710064b228,408,drafts/game/CQuetzoaAIComponent/CQuetzoaAIComponent_CanAttackFrom_l64b228.cpp,operations,49.0,50,laneb2,original computes the energy wave's address (self+0x149e0) twice; ours once and keeps it (2 instructions fewer

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004c65c4,1408,drafts/game/CCooldownXBossLavaDropsAttack/fn_71004c65c4.cpp,operations,22.4,273,lean-r2ke,state-find loop folds a post-increment the original lacks (one-insn shift lowers score); &handle kept in a reg
+0x71004c65c4,1408,drafts/game/CCooldownXBossLavaDropsAttack/CCooldownXBossLavaDropsAttack_Start_l4c65c4.cpp,operations,40.1,210,laneb2,matches up to instruction 127 (state machine; cast csel; listener); SendTrack must read the hash by value (u64
