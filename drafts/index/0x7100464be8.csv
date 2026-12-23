@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100464be8,904,drafts/game/CChozoRobotSoldierCannonShotAttack/CChozoRobotSoldierCannonShotAttack_CanHit_l464be8.cpp,registers or order,71.7,64,anyu1222o,instruction order only (904 B both; 64 insns differ; hit mov w8;#-1 and query setup). fn_7100466d54 is declare
+0x7100464be8,904,drafts/game/CChozoRobotSoldierCannonShotAttack/CChozoRobotSoldierCannonShotAttack_CanHit_l464be8.cpp,registers or order,99.1,2,laneb1,walk proofs agree (equiv_test.py --prove-only); not recorded: the cross-check needs P-code of instruction words the cloud cache lacks

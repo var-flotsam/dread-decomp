@@ -85,10 +85,12 @@ inline f32 DegToRad_l63d920(f32 deg) {
     return deg * 3.141592653589793 / 180.0;
 }
 
-// The safe normalisation, with the factor leading in y and z.
-inline base::math::Vector3 Normalized_l63d920(const base::math::Vector3& v) {
+// Normalises a vector in place.
+inline void Normalize_l63d920(base::math::Vector3& v) {
     const f32 inv = InvLengthEps(v);
-    return base::math::Vector3(v.x * inv, inv * v.y, inv * v.z);
+    v.x *= inv;
+    v.y *= inv;
+    v.z *= inv;
 }
 
 void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
@@ -135,13 +137,15 @@ void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
                                                               : nullptr;
     f32 spread = DegToRad_l63d920(cls->spread);
     base::math::Vector3 aim = RotateVec3AboutZ(dir, self->side * spread);
-    aim = Normalized_l63d920(aim);
+    Normalize_l63d920(aim);
     self->side = -self->side;
 
     SetPosition_l63d920(projectile, origin + aim * 50.0f, true);
 
-    const base::math::Vector3 right = Normalized_l63d920(Cross(base::math::Vector3(0.0f, 1.0f, 0.0f), aim));
-    const base::math::Vector3 up = Normalized_l63d920(Cross(aim, right));
+    base::math::Vector3 right = Cross(base::math::Vector3(0.0f, 1.0f, 0.0f), aim);
+    Normalize_l63d920(right);
+    base::math::Vector3 up = Cross(aim, right);
+    Normalize_l63d920(up);
     base::math::Matrix44 basis;
     fn_71000769f0(&basis, &right, &up, &aim, g_unk_710164a398);
     SetAngles_l63d920(projectile, fn_7100076acc(reinterpret_cast<const Transform*>(&basis)), true);

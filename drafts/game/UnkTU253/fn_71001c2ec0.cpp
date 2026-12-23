@@ -37,7 +37,7 @@ static inline bool GetSlotColour(UnkSlots* self, u32 id, u32 kind, CColor4F* out
     return found;
 }
 
-bool fn_71001c2ec0(void* target, u32 id, u32 kind, CVector4D* colour, u32 mode, f32 time) {
+bool fn_71001c2ec0(void* target, u32 id, u32 kind, CVector4D* colour, f32 time, u32 mode) {
     UnkSlots* self = static_cast<UnkSlots*>(target);
     CColor4F current(1.0f, 1.0f, 1.0f, 1.0f);
     bool found = GetSlotColour(self, id, kind, &current, mode);

@@ -100,7 +100,7 @@ void fn_7100443eac(UnkZeroLaserAttack_l443eac* self, f32 dt) {
             return;
         }
         fn_710044450c(self);
-        fn_7100426de4(reinterpret_cast<UnkBurstStart_ovb0135*>(self), false, dt, 3.14159265f, 3.14159265f);
+        fn_7100426de4(reinterpret_cast<UnkBurstStart_ovb0135*>(self), dt, 3.14159265f, 3.14159265f, false);
         return;
     }
     case 1:

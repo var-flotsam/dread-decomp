@@ -93,7 +93,7 @@ static_assert(__builtin_offsetof(UnkLaserAttack_l4469b4, count) == 0x80, "layout
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_71726c8da8;
 void** fn_7100443d5c(void* list, u32 index);
 void fn_710042bb44(UnkLaserAttack_l4469b4* self, f32 dt);
-void fn_7100426de4(UnkLaserAttack_l4469b4* self, u32 a, f32 b, f32 c, f32 d);
+void fn_7100426de4(UnkLaserAttack_l4469b4* self, f32 b, f32 c, f32 d, bool a);
 
 static inline const u64* PowerBombId() {
     return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x4c8);
@@ -165,7 +165,7 @@ void fn_71004469b4(UnkLaserAttack_l4469b4* self, f32 dt) {
         base::reflection::UnkReflTypeIdArg mode_laser, mask_laser;
     case 0:
         FollowPosition(self);
-        fn_7100426de4(self, 1, 1.0f, self->tunables->field_0x10c, self->tunables->field_0x10c);
+        fn_7100426de4(self, 1.0f, self->tunables->field_0x10c, self->tunables->field_0x10c, true);
         break;
     case 4:
         self->timer = self->timer + dt;
@@ -197,7 +197,7 @@ void fn_71004469b4(UnkLaserAttack_l4469b4* self, f32 dt) {
         break;
     case 2:
         FollowPosition(self);
-        fn_7100426de4(self, 1, 1.0f, self->tunables->field_0x10c, self->tunables->field_0x10c);
+        fn_7100426de4(self, 1.0f, self->tunables->field_0x10c, self->tunables->field_0x10c, true);
         break;
     case 3:
         if (self->gunState == 1) {
@@ -228,7 +228,7 @@ void fn_71004469b4(UnkLaserAttack_l4469b4* self, f32 dt) {
                     value = value * t + other * (1.0f - t);
             }
             FollowPosition(self);
-            fn_7100426de4(self, 0, dt, value, value);
+            fn_7100426de4(self, dt, value, value, false);
         } else {
             UnkActor* owner = self->owner;
             self->timer = 0.0f;
@@ -248,7 +248,7 @@ void fn_71004469b4(UnkLaserAttack_l4469b4* self, f32 dt) {
                     fn_71006f4b0c(self->owner->field_0x298, &query, 0);
                 }
                 SendMode(cls, 0xb5ce19a18ce52788, 0xf4061ff25a2163d6, 1, mode_turn, mask_turn);
-                fn_7100426de4(self, 1, 1.0f, self->tunables->field_0x10c, self->tunables->field_0x10c);
+                fn_7100426de4(self, 1.0f, self->tunables->field_0x10c, self->tunables->field_0x10c, true);
             }
         }
         break;

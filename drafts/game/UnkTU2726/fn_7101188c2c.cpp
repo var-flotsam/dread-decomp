@@ -307,7 +307,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         }
         if (self->field_0x2b0) {
             UnkColorValue_l188c2c white(1.0f, 1.0f, 1.0f, 1.0f);
-            fn_71001c2ec0(self->field_0x2b0->field_0x160, 0, 0, reinterpret_cast<CVector4D*>(&white), 1, 0.2f);
+            fn_71001c2ec0(self->field_0x2b0->field_0x160, 0, 0, reinterpret_cast<CVector4D*>(&white), 0.2f, 1);
         }
         break;
     case 3:

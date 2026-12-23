@@ -110,7 +110,7 @@ static inline void SetSlot(u32 slot, UnkSlots* slots, u32 kind, base::math::CVec
 }
 
 static inline void FadeSlot(u32 slot, UnkSlots* slots, u32 kind, base::math::CVector4D* colour) {
-    fn_71001c2ec0(slots, slot, kind, colour, 1, 0.15f);
+    fn_71001c2ec0(slots, slot, kind, colour, 0.15f, 1);
 }
 
 void fn_71008d75d0(UnkDoorLife_l8d75d0* self) {

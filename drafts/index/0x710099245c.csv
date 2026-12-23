@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710099245c,712,drafts/game/CSamusFloorSlideMovementState/CParams/fn_710099245c.cpp,registers or order,70.8,52,lean-r2ki,instruction scheduling only by the end (owner-position load/store order; sweep and query init order); but the
+0x710099245c,712,drafts/game/CSamusFloorSlideMovementState/CParams/CParams_Ceiling_l99245c.cpp,registers or order,75.8,43,laneb1,order only: the query's flags/found stores come after the origin loads; and the hit flags test comes before th
