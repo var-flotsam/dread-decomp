@@ -4788,7 +4788,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9a68c,4,CSamusAimAction::refl_AddFields,reflection,game/ai,O
 0x7100c9a690,388,CSamusAimAction::refl_InitClass,reflection,game/ai,O
 0x7100c9a814,4,fn_7100c9a814,unknown,game/ai?,O
-0x7100c9a818,1444,fn_7100c9a818,unknown,game/ai?,U
+0x7100c9a818,1444,fn_7100c9a818,unknown,game/ai?,O
 0x7100c9adbc,260,fn_7100c9adbc,unknown,game/ai?,O
 0x7100c9aec0,120,fn_7100c9aec0,unknown,game/ai?,O
 0x7100c9af38,28,CSamusAimAction::refl_GetDynamicClass,reflection,game/ai,O
@@ -6619,7 +6619,7 @@ address,size,name,name_source,subsystem,status
 0x7100cdc2b8,48,fn_7100cdc2b8,unknown,game/characters?,O
 0x7100cdc2e8,4,fn_7100cdc2e8,unknown,game/characters?,O
 0x7100cdc2ec,4,fn_7100cdc2ec,unknown,linker,L
-0x7100cdc2f0,1568,fn_7100cdc2f0,unknown,game/characters?,U
+0x7100cdc2f0,1568,fn_7100cdc2f0,unknown,game/characters?,O
 0x7100cdc910,908,fn_7100cdc910,unknown,game/characters?,O
 0x7100cdcc9c,28,CCharClassSoundBaseEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100cdccb8,12,CCharClassSoundBaseEvent::refl_Equals,reflection,game/characters,O

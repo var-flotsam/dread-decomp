@@ -1017,7 +1017,7 @@ address,size,name,name_source,subsystem,status
 0x710042e4cc,352,CChozoCommanderKiCounterAttack::refl_InitClass,reflection,game/ai,O
 0x710042e62c,68,fn_710042e62c,unknown,game/ai?,O
 0x710042e670,96,fn_710042e670,unknown,game/ai?,O
-0x710042e6d0,492,fn_710042e6d0,unknown,game/ai?,U
+0x710042e6d0,492,fn_710042e6d0,unknown,game/ai?,O
 0x710042e8bc,656,fn_710042e8bc,unknown,game/ai?,O
 0x710042eb4c,12,fn_710042eb4c,unknown,game/ai?,O
 0x710042eb58,848,fn_710042eb58,unknown,game/ai?,U
@@ -1592,7 +1592,7 @@ address,size,name,name_source,subsystem,status
 0x7100452108,352,fn_7100452108,unknown,game/ai?,O
 0x7100452268,928,fn_7100452268,unknown,game/ai?,O
 0x7100452608,260,fn_7100452608,unknown,game/ai?,O
-0x710045270c,2544,fn_710045270c,unknown,game/ai?,U
+0x710045270c,2544,fn_710045270c,unknown,game/ai?,O
 0x71004530fc,208,fn_71004530fc,unknown,game/ai?,O
 0x71004531cc,216,fn_71004531cc,unknown,game/ai?,O
 0x71004532a4,136,fn_71004532a4,unknown,game/ai?,O
@@ -2112,7 +2112,7 @@ address,size,name,name_source,subsystem,status
 0x710046534c,504,fn_710046534c,unknown,game/ai?,O
 0x7100465544,52,fn_7100465544,unknown,game/ai?,O
 0x7100465578,32,fn_7100465578,unknown,game/ai?,O
-0x7100465598,1628,fn_7100465598,unknown,game/ai?,U
+0x7100465598,1628,fn_7100465598,unknown,game/ai?,O
 0x7100465bf4,420,fn_7100465bf4,unknown,game/ai?,O
 0x7100465d98,3204,fn_7100465d98,unknown,game/ai?,U
 0x7100466a1c,356,fn_7100466a1c,unknown,game/ai?,O
@@ -3467,7 +3467,7 @@ address,size,name,name_source,subsystem,status
 0x71004996b0,392,CChozoWarriorAIComponent_ReleaseHandleAndClearTimer,inferred,game/ai?,O
 0x7100499838,552,fn_7100499838,unknown,game/ai?,O
 0x7100499a60,40,fn_7100499a60,unknown,game/ai?,O
-0x7100499a88,932,fn_7100499a88,unknown,game/ai?,U
+0x7100499a88,932,fn_7100499a88,unknown,game/ai?,O
 0x7100499e2c,332,fn_7100499e2c,unknown,game/ai?,O
 0x7100499f78,512,CChozoWarriorAIComponent_SignalShieldImpactAndPickAttack,inferred,game/ai?,O
 0x710049a178,468,fn_710049a178,unknown,game/ai?,O
@@ -4829,9 +4829,9 @@ address,size,name,name_source,subsystem,status
 0x71004c3590,116,CCooldownXBossLavaCarpetAttack_Construct,inferred,game/ai?,O
 0x71004c3604,96,fn_71004c3604,unknown,game/ai?,O
 0x71004c3664,628,fn_71004c3664,unknown,game/ai?,O
-0x71004c38d8,1220,fn_71004c38d8,unknown,game/ai?,U
+0x71004c38d8,1220,fn_71004c38d8,unknown,game/ai?,O
 0x71004c3d9c,1016,fn_71004c3d9c,unknown,game/ai?,O
-0x71004c4194,1960,fn_71004c4194,unknown,game/ai?,U
+0x71004c4194,1960,fn_71004c4194,unknown,game/ai?,O
 0x71004c493c,1648,fn_71004c493c,unknown,game/ai?,U
 0x71004c4fac,568,fn_71004c4fac,unknown,game/ai?,O
 0x71004c51e4,236,fn_71004c51e4,unknown,game/ai?,O
@@ -4989,7 +4989,7 @@ address,size,name,name_source,subsystem,status
 0x71004cbaa8,384,fn_71004cbaa8,unknown,game/ai?,O
 0x71004cbc28,252,fn_71004cbc28,unknown,game/ai?,O
 0x71004cbd24,756,fn_71004cbd24,unknown,game/ai?,O
-0x71004cc018,1044,fn_71004cc018,unknown,game/ai?,U
+0x71004cc018,1044,fn_71004cc018,unknown,game/ai?,O
 0x71004cc42c,528,fn_71004cc42c,unknown,game/ai?,O
 0x71004cc63c,4,fn_71004cc63c,unknown,game/ai?,O
 0x71004cc640,4,fn_71004cc640,unknown,game/ai?,O
@@ -6057,7 +6057,7 @@ address,size,name,name_source,subsystem,status
 0x71004fb4c4,40,fn_71004fb4c4,unknown,game/ai?,O
 0x71004fb4ec,1968,fn_71004fb4ec,unknown,game/ai?,O
 0x71004fbc9c,100,fn_71004fbc9c,unknown,game/ai?,O
-0x71004fbd00,1956,fn_71004fbd00,unknown,game/ai?,U
+0x71004fbd00,1956,fn_71004fbd00,unknown,game/ai?,O
 0x71004fc4a4,4,fn_71004fc4a4,unknown,game/ai?,O
 0x71004fc4a8,192,CEmmyProtoAIComponent_IsGrabTutoNotLaunched,inferred,game/ai?,O
 0x71004fc568,628,CEmmyProtoAIComponent_ShowFloorSlideTutorial,inferred,game/ai?,O

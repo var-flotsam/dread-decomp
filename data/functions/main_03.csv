@@ -515,7 +515,7 @@ address,size,name,name_source,subsystem,status
 0x710032a5ac,1324,fn_710032a5ac,unknown,unknown,U
 0x710032aad8,304,fn_710032aad8,unknown,unknown,m
 0x710032ac08,296,fn_710032ac08,unknown,unknown,m
-0x710032ad30,1528,fn_710032ad30,unknown,game/player?,U
+0x710032ad30,1528,fn_710032ad30,unknown,game/player?,m
 0x710032b328,288,fn_710032b328,unknown,unknown,O
 0x710032b448,2120,fn_710032b448,unknown,unknown,U
 0x710032bc90,220,fn_710032bc90,unknown,unknown,O
@@ -1194,7 +1194,7 @@ address,size,name,name_source,subsystem,status
 0x710035e5c0,56,fn_710035e5c0,unknown,unknown,O
 0x710035e5f8,736,fn_710035e5f8,unknown,ai/behaviortree?,m
 0x710035e8d8,2416,fn_710035e8d8,unknown,unknown,m
-0x710035f248,696,fn_710035f248,unknown,game/ai?,U
+0x710035f248,696,fn_710035f248,unknown,game/ai?,O
 0x710035f500,524,fn_710035f500,unknown,unknown,O
 0x710035f70c,260,fn_710035f70c,unknown,unknown,O
 0x710035f810,356,fn_710035f810,unknown,unknown,O
@@ -3773,7 +3773,7 @@ address,size,name,name_source,subsystem,status
 0x71003ae428,1072,fn_71003ae428,unknown,game/ai?,U
 0x71003ae858,488,CBossAIComponent_UpdateDamageFX,inferred,game/ai?,O
 0x71003aea40,2364,fn_71003aea40,unknown,game/ai?,O
-0x71003af37c,1284,fn_71003af37c,unknown,game/ai?,U
+0x71003af37c,1284,fn_71003af37c,unknown,game/ai?,O
 0x71003af880,520,fn_71003af880,unknown,game/ai?,O
 0x71003afa88,536,fn_71003afa88,unknown,game/ai?,O
 0x71003afca0,200,CBossAIComponent_DispatchInventoryItemOnKilled,inferred,game/ai?,O
@@ -4309,13 +4309,13 @@ address,size,name,name_source,subsystem,status
 0x71003c4e64,332,fn_71003c4e64,unknown,game/ai?,O
 0x71003c4fb0,440,fn_71003c4fb0,unknown,game/ai?,O
 0x71003c5168,836,fn_71003c5168,unknown,game/ai?,U
-0x71003c54ac,1564,fn_71003c54ac,unknown,game/ai?,U
+0x71003c54ac,1564,fn_71003c54ac,unknown,game/ai?,O
 0x71003c5ac8,72,fn_71003c5ac8,unknown,game/ai?,O
 0x71003c5b10,612,fn_71003c5b10,unknown,game/ai?,O
 0x71003c5d74,844,fn_71003c5d74,unknown,game/ai?,O
 0x71003c60c0,428,fn_71003c60c0,unknown,game/ai?,O
 0x71003c626c,88,fn_71003c626c,unknown,game/ai?,O
-0x71003c62c4,1508,fn_71003c62c4,unknown,game/ai?,U
+0x71003c62c4,1508,fn_71003c62c4,unknown,game/ai?,O
 0x71003c68a8,436,fn_71003c68a8,unknown,game/ai?,O
 0x71003c6a5c,448,CAutoolAIComponent_ResetEntryAtPoint,inferred,game/ai?,O
 0x71003c6c1c,32,fn_71003c6c1c,unknown,game/ai?,O
@@ -4390,7 +4390,7 @@ address,size,name,name_source,subsystem,status
 0x71003c94b0,296,fn_71003c94b0,unknown,game/ai?,O
 0x71003c95d8,532,fn_71003c95d8,unknown,game/ai?,O
 0x71003c97ec,912,fn_71003c97ec,unknown,game/ai?,U
-0x71003c9b7c,816,fn_71003c9b7c,unknown,game/ai?,U
+0x71003c9b7c,816,fn_71003c9b7c,unknown,game/ai?,O
 0x71003c9eac,300,fn_71003c9eac,unknown,game/ai?,O
 0x71003c9fd8,320,fn_71003c9fd8,unknown,game/ai?,O
 0x71003ca118,712,fn_71003ca118,unknown,game/ai?,O
@@ -4398,7 +4398,7 @@ address,size,name,name_source,subsystem,status
 0x71003ca540,420,fn_71003ca540,unknown,game/ai?,O
 0x71003ca6e4,452,fn_71003ca6e4,unknown,game/ai?,O
 0x71003ca8a8,432,fn_71003ca8a8,unknown,game/ai?,O
-0x71003caa58,1776,fn_71003caa58,unknown,game/ai?,U
+0x71003caa58,1776,fn_71003caa58,unknown,game/ai?,O
 0x71003cb148,264,fn_71003cb148,unknown,game/ai?,O
 0x71003cb250,680,fn_71003cb250,unknown,game/ai?,O
 0x71003cb4f8,552,fn_71003cb4f8,unknown,game/ai?,O
@@ -4525,7 +4525,7 @@ address,size,name,name_source,subsystem,status
 0x71003d3cf8,248,fn_71003d3cf8,unknown,game/ai?,O
 0x71003d3df0,304,fn_71003d3df0,unknown,game/ai?,O
 0x71003d3f20,572,fn_71003d3f20,unknown,game/ai?,U
-0x71003d415c,420,fn_71003d415c,unknown,game/ai?,U
+0x71003d415c,420,fn_71003d415c,unknown,game/ai?,O
 0x71003d4300,1380,fn_71003d4300,unknown,game/ai?,U
 0x71003d4864,396,fn_71003d4864,unknown,game/ai?,O
 0x71003d49f0,2656,fn_71003d49f0,unknown,game/ai?,U
@@ -4533,7 +4533,7 @@ address,size,name,name_source,subsystem,status
 0x71003d57dc,284,fn_71003d57dc,unknown,game/ai?,O
 0x71003d58f8,284,fn_71003d58f8,unknown,game/ai?,O
 0x71003d5a14,152,fn_71003d5a14,unknown,game/ai?,m
-0x71003d5aac,464,fn_71003d5aac,unknown,game/ai?,U
+0x71003d5aac,464,fn_71003d5aac,unknown,game/ai?,O
 0x71003d5c7c,712,fn_71003d5c7c,unknown,game/ai?,U
 0x71003d5f44,1028,fn_71003d5f44,unknown,game/ai?,O
 0x71003d6348,940,fn_71003d6348,unknown,game/ai?,O
