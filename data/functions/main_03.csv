@@ -504,7 +504,7 @@ address,size,name,name_source,subsystem,status
 0x7100328c68,512,fn_7100328c68,unknown,unknown,O
 0x7100328e68,240,CAbilityShinespark_UpdateModelUpdaterPulse,inferred,unknown,O
 0x7100328f58,444,fn_7100328f58,unknown,game/components?,O
-0x7100329114,836,fn_7100329114,unknown,unknown,U
+0x7100329114,836,fn_7100329114,unknown,unknown,O
 0x7100329458,832,fn_7100329458,unknown,unknown,U
 0x7100329798,180,fn_7100329798,unknown,unknown,O
 0x710032984c,268,fn_710032984c,unknown,game?,O

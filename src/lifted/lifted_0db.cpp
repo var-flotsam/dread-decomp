@@ -46,6 +46,7 @@ namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
+namespace lift_guard { using base::global::EnsureFilePathPool; }
 char* fn_7100db2038(char* p0, char* p1) {
     u32 r0_8 = (u32)*(u32*)((char*)(p1) + 0);
     *(u32*)((char*)(p0) + 0) = (u32)(u64)(r0_8);
