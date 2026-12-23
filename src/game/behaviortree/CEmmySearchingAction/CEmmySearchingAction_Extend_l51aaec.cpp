@@ -94,7 +94,7 @@ struct UnkPath_l51aaec {
     UnkPathList_l51aaec list;  // 0x8
 };
 
-struct UnkEmmySearchingAction_b0068 {
+struct UnkEmmySearch_l51aaec {
     u8 pad_0x0[0x18];
     UnkEmmyActor_l51aaec* actor;  // 0x18
     u8 pad_0x20[0x12af0 - 0x20];
@@ -102,7 +102,7 @@ struct UnkEmmySearchingAction_b0068 {
     u8 pad_0x12af1[0xf];
     UnkPath_l51aaec path;  // 0x12b00
 };
-static_assert(__builtin_offsetof(UnkEmmySearchingAction_b0068, path.list.flags) == 0x12b28, "layout");
+static_assert(__builtin_offsetof(UnkEmmySearch_l51aaec, path.list.flags) == 0x12b28, "layout");
 
 UnkVec2 fn_710055657c(UnkEmmyAI_l51aaec* ai, const base::math::CVector2D* from, const base::math::CVector2D* to,
                       bool normalize);
@@ -112,7 +112,7 @@ static inline const base::math::CVector2D* Position(const void* record) {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_710051aaec(UnkEmmySearchingAction_b0068* self) {
+void fn_710051aaec(UnkEmmySearch_l51aaec* self) {
     UnkEmmyAI_l51aaec* ai = self->actor->ai;
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
         return;

@@ -149,13 +149,13 @@ struct UnkPath_l519cec {
     UnkPathList_l519cec list;  // 0x10
 };
 
-struct UnkEmmySearchingAction_b0068 {
+struct UnkEmmySearch_l519cec {
     u8 pad_0x0[0x18];
     UnkEmmyActor_l519cec* actor;  // 0x18
     u8 pad_0x20[0x12af8 - 0x20];
     UnkPath_l519cec path;  // 0x12af8
 };
-static_assert(__builtin_offsetof(UnkEmmySearchingAction_b0068, path.list.allocator) == 0x12b20, "layout");
+static_assert(__builtin_offsetof(UnkEmmySearch_l519cec, path.list.allocator) == 0x12b20, "layout");
 
 static inline UnkZone_l519cec* CurrentZone(const UnkNav_l519cec& nav) {
     if (!nav.link || !nav.link->owner)
@@ -194,7 +194,7 @@ static inline UnkNavMeshManager* NavMesh() {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-bool fn_7100519cec(UnkEmmySearchingAction_b0068* self, bool flag) {
+bool fn_7100519cec(UnkEmmySearch_l519cec* self, bool flag) {
     UnkEmmyAI_l519cec* ai = self->actor->ai;
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
         return false;

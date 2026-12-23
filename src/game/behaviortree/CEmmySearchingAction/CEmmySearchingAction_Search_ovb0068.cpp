@@ -92,9 +92,11 @@ void fn_710051857c(UnkEmmySearchingAction_b0068* self) {
     flags[1] = false;
 }
 
-bool fn_7100519cec(UnkEmmySearchingAction_b0068* self, bool flag);
+struct UnkEmmySearch_l519cec;
+bool fn_7100519cec(UnkEmmySearch_l519cec* self, bool flag);
 bool fn_710051a00c(UnkEmmySearchingAction_b0068* self);
-void fn_710051aaec(UnkEmmySearchingAction_b0068* self);
+struct UnkEmmySearch_l51aaec;
+void fn_710051aaec(UnkEmmySearch_l51aaec* self);
 s32 fn_71005193a0(UnkEmmySearchingAction_b0068* self, bool a, bool b);
 void fn_710051d60c(UnkEmmySearchingAction_b0068* self);
 
@@ -102,16 +104,16 @@ void fn_710051d60c(UnkEmmySearchingAction_b0068* self);
 // stopping it otherwise; a search that ends at once (result 0 or 3) is handed to the AI with the
 // action's callbacks.
 void CEmmySearchingAction_TryStartSearch(UnkEmmySearchingAction_b0068* self, bool flag) {
-    if (!fn_7100519cec(self, false)) {
+    if (!fn_7100519cec(reinterpret_cast<UnkEmmySearch_l519cec*>(self), false)) {
         UnkEmmyAI_b0068* ai = EmmyAI(self);
-        if (!ai || !fn_71005472bc(ai) || !fn_7100519cec(self, true)) {
+        if (!ai || !fn_71005472bc(ai) || !fn_7100519cec(reinterpret_cast<UnkEmmySearch_l519cec*>(self), true)) {
             fn_710051857c(self);
             return;
         }
     }
     UnkEmmySearchState_b0068* state = &self->state;
     if (fn_710051a00c(self))
-        fn_710051aaec(self);
+        fn_710051aaec(reinterpret_cast<UnkEmmySearch_l51aaec*>(self));
     if (!state->field_0x12b08) {
         fn_710051857c(self);
         return;
