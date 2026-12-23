@@ -734,7 +734,7 @@ address,size,name,name_source,subsystem,status
 0x710112f350,12,base::reflection::KeyElementValue<base::global::CRntVector<CSpawnerActorBlueprint>>::refl_TypeOf,reflection,engine/reflection,O
 0x710112f35c,8,base::reflection::KeyElementValue<base::global::CRntVector<CSpawnerActorBlueprint>>::refl_Construct,reflection,engine/reflection,O
 0x710112f364,4,base::reflection::KeyElementValue<base::global::CRntVector<CSpawnerActorBlueprint>>::refl_CopyConstruct,reflection,engine/reflection,O
-0x710112f368,76,base::reflection::KeyElementValue<base::global::CRntVector<CSpawnerActorBlueprint>>::refl_MoveConstruct,reflection,engine/reflection,U
+0x710112f368,76,base::reflection::KeyElementValue<base::global::CRntVector<CSpawnerActorBlueprint>>::refl_MoveConstruct,reflection,engine/reflection,O
 0x710112f3b4,180,base::reflection::KeyElementValue<base::global::CRntVector<CSpawnerActorBlueprint>>::refl_Destroy,reflection,engine/reflection,O
 0x710112f468,8,base::reflection::KeyElementValue<base::global::CRntVector<CSpawnerActorBlueprint>>::refl_CopyAssign,reflection,engine/reflection,O
 0x710112f470,48,base::reflection::KeyElementValue<base::global::CRntVector<CSpawnerActorBlueprint>>::refl_MoveAssign,reflection,engine/reflection,O
@@ -2286,7 +2286,7 @@ address,size,name,name_source,subsystem,status
 0x710119fdf8,88,fn_710119fdf8,unknown,game/world?,O
 0x710119fe50,4900,fn_710119fe50,unknown,game/world?,U
 0x71011a1174,316,fn_71011a1174,unknown,game/world?,O
-0x71011a12b0,1780,fn_71011a12b0,unknown,game/world?,U
+0x71011a12b0,1780,fn_71011a12b0,unknown,game/world?,O
 0x71011a19a4,860,fn_71011a19a4,unknown,game/world?,O
 0x71011a1d00,272,fn_71011a1d00,unknown,game/world?,O
 0x71011a1e10,36,fn_71011a1e10,unknown,game/world?,O
@@ -2310,8 +2310,8 @@ address,size,name,name_source,subsystem,status
 0x71011a3234,164,fn_71011a3234,unknown,game/world?,O
 0x71011a32d8,668,fn_71011a32d8,unknown,game/world?,m
 0x71011a3574,416,fn_71011a3574,unknown,game/world?,O
-0x71011a3714,840,fn_71011a3714,unknown,game/world?,U
-0x71011a3a5c,792,fn_71011a3a5c,unknown,game/world?,U
+0x71011a3714,840,fn_71011a3714,unknown,game/world?,O
+0x71011a3a5c,792,fn_71011a3a5c,unknown,game/world?,O
 0x71011a3d74,188,fn_71011a3d74,unknown,game/world?,M
 0x71011a3e30,108,fn_71011a3e30,unknown,game/world?,O
 0x71011a3e9c,80,fn_71011a3e9c,unknown,game/world?,O
@@ -2572,7 +2572,7 @@ address,size,name,name_source,subsystem,status
 0x71011b77e8,516,fn_71011b77e8,unknown,unknown,O
 0x71011b79ec,96,fn_71011b79ec,unknown,unknown,O
 0x71011b7a4c,52,fn_71011b7a4c,unknown,unknown,O
-0x71011b7a80,424,fn_71011b7a80,unknown,game?,U
+0x71011b7a80,424,fn_71011b7a80,unknown,game?,O
 0x71011b7c28,588,fn_71011b7c28,unknown,script/bindings?,O
 0x71011b7e74,8,fn_71011b7e74,unknown,gui?,O
 0x71011b7e7c,68,fn_71011b7e7c,unknown,gui?,m
@@ -3518,7 +3518,7 @@ address,size,name,name_source,subsystem,status
 0x71011e27dc,4,fn_71011e27dc,unknown,unknown,O
 0x71011e27e0,64,fn_71011e27e0,unknown,gui?,O
 0x71011e2820,4,fn_71011e2820,unknown,unknown,O
-0x71011e2824,300,fn_71011e2824,unknown,game/core?,U
+0x71011e2824,300,fn_71011e2824,unknown,game/core?,O
 0x71011e2950,860,CHUD_UpdateMissileCounterOnItemChange,inferred,unknown,O
 0x71011e2cac,308,fn_71011e2cac,unknown,game/components?,O
 0x71011e2de0,640,fn_71011e2de0,unknown,unknown,U

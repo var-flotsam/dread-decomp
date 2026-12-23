@@ -181,6 +181,12 @@ static inline void SendBombChange(UnkHud_2950* self, UnkItemChange_2950 change) 
     fn_71011e42cc(self, &change);
 }
 
+// Tells the missile counter that the missile maximum changed, with no ammo added.
+void fn_71011e2824(UnkHud_2950* self) {
+    const base::global::CStrId id = Qid_2950(g_unk_717275a218).id;
+    SendMissileChange(self, UnkItemChange_2950{id});
+}
+
 // When the game has a player, refreshes both counters with a change of each maximum.
 bool fn_71011e47d0(UnkHud_2950* self) {
     if (fn_7100defcd4(g_unk_7101d47310)) {

@@ -1,60 +1,41 @@
-// UnkTU34: per-segment mode curve (step, linear or cubic Hermite) with f32 keys and 3-float values.
+// UnkTU34 (unit 34 of tools/tu_map.py, keyed float curves): samples a curve with a mode per segment (step,
+// linear or Hermite), with f32 times and keys of a value, an incoming and an outgoing tangent.
 // Names and layouts are placeholders.
+#include "base/UnkKeyedCurve.h"
 #include "types.h"
 
-struct UnkCurveKey3 {
-    f32 value;
-    f32 field_0x4;
-    f32 field_0x8;
+// Keys of a value and two tangents.
+struct UnkTwoTangentKeys {
+    struct Key {
+        f32 value;
+        f32 in_tangent;
+        f32 out_tangent;
+    };
+    Key keys[1];
+
+    f32 Value(const Key& key) const { return key.value; }
+    f32 InTangent(const Key& key) const { return key.in_tangent; }
+    f32 OutTangent(const Key& key) const { return key.out_tangent; }
+    f32 Value(s32 i) const { return keys[i].value; }
+    f32 InTangent(s32 i) const { return keys[i].in_tangent; }
+    f32 OutTangent(s32 i) const { return keys[i].out_tangent; }
 };
 
-struct UnkModeCurve3 {
+// A segment curve with a 32-bit count: the modes, then, each aligned to 4 bytes, the key times and the keys.
+struct UnkSegmentCurveF32 {
     u32 field_0x0;
     u32 count;
-    u8 modes[1];
+    u8 modes[4];
 
-    f32* Keys() { return (f32*)(((u64)(modes + count) + 3) & ~(u64)3); }
-    UnkCurveKey3* Values() {
-        u32 bytes = (count << 2) | 3;
-        return (UnkCurveKey3*)(((u64)Keys() + bytes) & ~(u64)3);
+    const f32* Times() const {
+        return reinterpret_cast<const f32*>(UnkAlignUp<4>(reinterpret_cast<u64>(modes + count)));
+    }
+    const UnkTwoTangentKeys* Keys() const {
+        const u32 size = count * sizeof(f32) + 3;
+        return reinterpret_cast<const UnkTwoTangentKeys*>((size + reinterpret_cast<u64>(Times())) & ~u64(3));
     }
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-f32 fn_7100028784(void* self, const f32* input, UnkModeCurve3* curve) {
-    u32 n = curve->count;
-    f32* keys = curve->Keys();
-    s32 last = n - 1;
-    f32 x = *input;
-    UnkCurveKey3* values = curve->Values();
-    if (keys[(u32)last] <= x)
-        return values[last].value;
-    if (keys[0] >= x)
-        return values[0].value;
-    s32 lo = 0, hi = n;
-    while (lo < hi) {
-        s32 mid = (hi + lo) / 2;
-        if (keys[(u32)mid] > x)
-            hi = mid;
-        else
-            lo = mid + 1;
-    }
-    s64 prev = hi - 1;
-    u8 mode = curve->modes[prev];
-    if (mode == 2)
-        return values[prev].value;
-    f32 k0 = keys[(u32)prev];
-    f32 delta = x - k0;
-    f32 t = delta / (keys[(u32)hi] - k0);
-    if (mode == 0) {
-        const UnkCurveKey3& p0 = values[prev];
-        const UnkCurveKey3& p1 = values[hi];
-        return p0.value * (1.0f - t) + p1.value * t;
-    }
-    const UnkCurveKey3& p0 = values[prev];
-    const UnkCurveKey3& p1 = values[hi];
-    f32 u = t - 1.0f;
-    f32 pos = p0.value + t * (t * ((p0.value - p1.value) * (t + t - 3.0f)));
-    f32 tan = p0.field_0x8 * u + t * p1.field_0x4;
-    return delta * u * tan + pos;
+f32 fn_7100028784(void* self, const f32* input, UnkSegmentCurveF32* curve) {
+    return UnkSampleSegmentCurve(curve, *input);
 }

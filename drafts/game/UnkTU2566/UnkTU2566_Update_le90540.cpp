@@ -28,15 +28,21 @@ struct UnkMinimapItemNode {
 };
 static_assert(__builtin_offsetof(UnkMinimapItemNode, next) == 0x15f8, "UnkMinimapItemNode layout");
 
+struct UnkMinimapTransition {
+    u8 data[0xd8];
+
+    void Update(f32 dt) { fn_7100eb7470(this, dt); }
+};
+
 struct UnkMinimapTransitionRecord {
     u8 pad_0x0[0x40];
-    u8 transition[0xd8];
+    UnkMinimapTransition transition;
 };
 static_assert(sizeof(UnkMinimapTransitionRecord) == 0x118, "UnkMinimapTransitionRecord layout");
 
 struct UnkMinimapTransitionArray {
     UnkMinimapTransitionRecord* data;
-    u8 pad_0x8[8];
+    u64* ids;
     u32 count;
 
     UnkMinimapTransitionRecord* begin() { return data; }
@@ -64,7 +70,7 @@ struct UnkMinimapManager {
     UnkMinimapItemTable table;
 };
 
-// An iteration over the set, in bucket order.
+// An iteration over the set, in bucket order; it ends early once the set has changed.
 struct UnkMinimapItemIter {
     UnkMinimapItemSet* set;
     UnkMinimapItemNode* node;
@@ -73,6 +79,7 @@ struct UnkMinimapItemIter {
 
     explicit UnkMinimapItemIter(UnkMinimapItemSet* s)
         : set(s), node(s->first_node), bucket(s->first_bucket), version(s->version) {}
+
     bool Changed() const { return set->version != version; }
     void Next() {
         node = node->next;
@@ -83,6 +90,7 @@ struct UnkMinimapItemIter {
             if (node)
                 return;
         }
+        node = nullptr;
     }
 };
 
@@ -94,10 +102,18 @@ void fn_7100e90540(UnkMinimapManager* self, f32 dt) {
         if (it.Changed())
             break;
     }
-    for (UnkMinimapTransitionRecord& record : table.b)
-        fn_7100eb7470(record.transition, dt);
-    for (UnkMinimapTransitionRecord& record : table.a)
-        fn_7100eb7470(record.transition, dt);
+    for (UnkMinimapTransitionRecord *record = table.b.begin(), *end = table.b.end(); record != end;) {
+        UnkMinimapTransition* transition = &record->transition;
+        ++record;
+        transition->Update(dt);
+    }
+    if (table.a.count) {
+        UnkMinimapTransitionRecord* record = table.a.begin();
+        UnkMinimapTransitionRecord* end = table.a.end();
+        do {
+            record->transition.Update(dt);
+        } while (++record != end);
+    }
     fn_7100eb7470(table.transition_0x260, dt);
     fn_7100eb7470(table.transition_0x338, dt);
     fn_7100eb7470(table.transition_0x460, dt);

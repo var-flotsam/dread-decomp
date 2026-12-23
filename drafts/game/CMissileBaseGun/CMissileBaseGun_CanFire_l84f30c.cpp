@@ -74,14 +74,35 @@ struct UnkSegmentQuery_l8199a0 {
     ~UnkSegmentQuery_l8199a0() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkSegment_l8199a0 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
+// A 2D point, copied a component at a time; made from a 3D point it takes its x and y.
+struct UnkPoint_l84f30c {
+    f32 x;
+    f32 y;
 
-    UnkSegment_l8199a0(const CVector2D& s, const CVector2D& e) : start(s), end(e), delta(e - s) {}
+    UnkPoint_l84f30c(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkPoint_l84f30c(const UnkPoint_l84f30c& other) : x(other.x), y(other.y) {}
+    explicit UnkPoint_l84f30c(const Vector3& v) {
+        fn_710007b430(reinterpret_cast<CVector2D*>(this), reinterpret_cast<const CVector3D*>(&v));
+    }
 };
+
+// The segment fn_7100d5c518 tests: its two ends and the vector between them.
+struct UnkSegment_l84f30c {
+    UnkPoint_l84f30c start;
+    UnkPoint_l84f30c end;
+    UnkPoint_l84f30c delta;
+
+    UnkSegment_l84f30c(const UnkPoint_l84f30c& s, const UnkPoint_l84f30c& e)
+        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
+};
+
+inline Vector3& operator+=(Vector3& a, const Vector3& b) {
+    a.x += b.x;
+    a.y += b.y;
+    a.z += b.z;
+    return a;
+}
+
 
 struct UnkTree;
 struct UnkBox;
@@ -133,7 +154,7 @@ struct UnkCaster_l84f30c {
     u8 pad_0x8[0x4a0];
     UnkCastShapeHolder_l84f30c* field_0x4a8;
 
-    bool Cast(const Vector3* to, const Vector3* from, bool flag, bool flag2, UnkHitRef_l8199a0&& out) {
+    bool Cast(const Vector3* to, const Vector3* from, bool flag, bool flag2, UnkHitRef_l8199a0 out) {
         return reinterpret_cast<bool (*)(UnkCaster_l84f30c*, const Vector3*, const Vector3*, bool, bool,
                                          UnkHitRef_l8199a0*)>(vtable[0x2b0 / 8])(this, to, from, flag, flag2, &out);
     }
@@ -156,9 +177,8 @@ bool fn_710084f30c(UnkMissileGun_l84f30c* self, const Vector3* pos, const Vector
     f32 distance = 0.0f;
     bool found = false;
     fn_71008350e0(&g_unk_7172725ea8, self->actor, &distance, &found);
-    f32 length = distance + 15.0f;
-    Vector3 to(pos->x - dir->x * length, pos->y - length * dir->y, pos->z - length * dir->z);
-    Vector3 from(pos->x, pos->y, pos->z);
+    Vector3 to = *pos - *dir * (distance + 15.0f);
+    Vector3 from = *pos;
 
     bool clear;
     if (found) {
@@ -167,13 +187,13 @@ bool fn_710084f30c(UnkMissileGun_l84f30c* self, const Vector3* pos, const Vector
             caster->field_0x4a8->shape == nullptr)
             return false;
 
-        CVector2D a;
-        fn_710007b430(&a, reinterpret_cast<const CVector3D*>(&from));
-        CVector2D b;
-        fn_710007b430(&b, reinterpret_cast<const CVector3D*>(&to));
-        UnkSegment_l8199a0 segment(a, b);
+        UnkPoint_l84f30c a(from);
+        UnkPoint_l84f30c b(to);
+        UnkSegment_l84f30c segment(a, b);
         UnkSegmentQuery_l8199a0 query(Vector3(a.x, a.y, 0.0f));
-        if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
+        if (!fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
+            clear = caster->Cast(&to, &from, true, false, UnkHitRef_l8199a0());
+        } else {
             Vector3 start = query.hit.point - *dir;
             if (caster->field_0x4a8) {
                 UnkCastShape_l84f30c* shape = caster->field_0x4a8->shape;
@@ -181,24 +201,21 @@ bool fn_710084f30c(UnkMissileGun_l84f30c* self, const Vector3* pos, const Vector
                     if (shape->field_0x60)
                         shape->vf_0x98();
                     f32 half = (shape->field_0x48 - shape->field_0x40) * 0.5f;
-                    start.x = dir->x * half + start.x;
-                    start.y = dir->y * half + start.y;
-                    start.z = half * dir->z + start.z;
+                    start += *dir * half;
                 }
             }
             clear = caster->Cast(&start, &from, true, false, UnkHitRef_l8199a0());
-        } else {
-            clear = caster->Cast(&to, &from, true, false, UnkHitRef_l8199a0());
         }
     } else {
         clear = caster->Cast(&to, &from, false, false, UnkHitRef_l8199a0());
     }
 
-    if (!clear)
-        return false;
-    if (UnkAnimationComponent* animation = owner->field_0x220) {
-        const UnkIdTableSlot_l84f30c& ids = reinterpret_cast<const UnkIdTableSlot_l84f30c&>(GameManagerIdTable());
-        return !fn_710117ae38(animation, ids.field_0x9c0.data->Key(), false);
+    if (clear) {
+        if (UnkAnimationComponent* animation = owner->field_0x220) {
+            const UnkIdTableSlot_l84f30c& ids = reinterpret_cast<const UnkIdTableSlot_l84f30c&>(GameManagerIdTable());
+            if (!fn_710117ae38(animation, ids.field_0x9c0.data->Key(), false))
+                return true;
+        }
     }
     return false;
 }

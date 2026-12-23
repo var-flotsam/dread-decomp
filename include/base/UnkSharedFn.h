@@ -6,6 +6,7 @@
 #include <functional>
 #include <memory>
 
+struct UnkSharedFnPointee;
 struct UnkSharedFnPointee2;
 
 template <class T>
@@ -14,6 +15,9 @@ struct UnkSharedFnPtr {
     void* ctrl;
 };
 
+void fn_7100008bbc(UnkSharedFnPtr<UnkSharedFnPointee>* self,
+                   std::unique_ptr<UnkSharedFnPointee, std::function<void(UnkSharedFnPointee*)>>* r,
+                   decltype(nullptr));
 void fn_7100008ea4(UnkSharedFnPtr<UnkSharedFnPointee2>* self,
                    std::unique_ptr<UnkSharedFnPointee2, std::function<void(UnkSharedFnPointee2*)>>* r,
                    decltype(nullptr));

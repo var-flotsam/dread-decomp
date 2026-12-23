@@ -15,6 +15,7 @@ struct Result {
 
     constexpr bool IsSuccess() const { return value == 0; }
     constexpr bool IsFailure() const { return value != 0; }
+    constexpr u32 GetInnerValueForDebug() const { return value; }
 };
 
 constexpr Result ResultSuccess() { return Result{0}; }

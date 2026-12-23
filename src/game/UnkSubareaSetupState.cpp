@@ -58,10 +58,10 @@ static inline const base::global::StringPoolEntry* EmptyData() {
     return reinterpret_cast<const base::global::StringPoolEntry*>(reinterpret_cast<const char*>(g_string_pool) + 0x10);
 }
 
-void fn_71011a3714(UnkGameManagerSub_0x608* self, u32 kind, const CStrId& from, const CStrId& to, bool arg4);
-void fn_71011a3a5c(UnkGameManagerSub_0x608* self, u32 kind, const CStrId& from, const CStrId& to);
+u64 fn_71011a3714(UnkGameManagerSub_0x608* self, u32 kind, const CStrId& from, const CStrId& to, bool arg4);
+u64 fn_71011a3a5c(UnkGameManagerSub_0x608* self, u32 kind, const CStrId& from, const CStrId& to);
 void fn_7100219c8c(UnkRenderManager* self, bool enable, u64 from, u64 to, bool arg4);
-void fn_7100ca7740(UnkGameManagerSub_0x1af8* self, const CStrId& from, const CStrId& to, bool enable);
+bool fn_7100ca7740(UnkGameManagerSub_0x1af8* self, const CStrId& from, const CStrId& to, bool enable);
 u64 fn_71011a3574(UnkGameManagerSub_0x608* self, u32 kind, const CStrId& id);
 void fn_71011a4944(UnkGameManagerSub_0x608* self);
 void fn_71011a4954(UnkGameManagerSub_0x608* self);

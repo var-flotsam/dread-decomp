@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710002a790,1132,drafts/game/UnkTU36/fn_710002a790.cpp,operations,83.2,46,lean-r2kd,result masks done in 64 bits (fn_710002d320 likely returns a 4-byte struct/u64; scratch 43.1%); slot-state byt
+0x710002a790,1132,drafts/base/reflection/reflection_SetUpTagEvents_l02a790.cpp,operations,87.7,33,cloud6,only the address of g_unk_7101d4fa80 differs: loaded once before the second count test in the original; once o

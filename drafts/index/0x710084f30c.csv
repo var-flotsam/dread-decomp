@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710084f30c,1004,drafts/game/CMissileBaseGun/CMissileBaseGun_CanFire_l84f30c.cpp,control flow,13.9,214,anyu1222o,control flow (branches 26 vs 25); frame 0x110 vs 0x120: original keeps three separate slots for the dropped hi
+0x710084f30c,1004,drafts/game/CMissileBaseGun/CMissileBaseGun_CanFire_l84f30c.cpp,registers or order,73.7,66,cloud6,only the tail merge differs: the two hit-reference releases share one copy; which the original keeps in the hi

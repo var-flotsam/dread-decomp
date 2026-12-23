@@ -80,9 +80,18 @@ void fn_7100ea6304(UnkMapData* map, CStrId* id);
 void fn_7100ea6234(UnkMmIds_b0199* self, const CStrId* id);
 CStrId fn_7100e68f44(const CStrId* id, CRntVector<CStrId>* ids);
 
-inline bool Contains_lb45014(CRntVector<CStrId>& ids, const CStrId& id) {
-    for (CStrId& e : ids)
-        if (e == id)
+// A copy of the selected record's id, or the empty id when there are no records.
+inline CStrId SelectedId_lb45014(UnkMapPage_lb45014* self) {
+    UnkMapRecord_lb45014* records = static_cast<UnkMapRecord_lb45014*>(
+        fn_7100e94428(g_unk_7101d47310->field_0x2228, &self->record_set));
+    if (records)
+        return *records[self->record].id;
+    return CStrId::Empty();
+}
+
+inline bool Contains_lb45014(const CRntVector<CStrId>& ids, const CStrId& id) {
+    for (u32 i = 0; i < ids.count; ++i)
+        if (ids[i] == id)
             return true;
     return false;
 }
@@ -99,6 +108,12 @@ inline void PlaySound_lb45014(UnkMapPage_lb45014* self, UnkEnumType* event) {
                   self->sound_state ? self->sound_state->state : nullptr);
 }
 
+inline s32 CloseEntry_lb45014(UnkMapPage_lb45014* self) {
+    if (self->close_entry != 0x7fffffff)
+        return self->close_entry;
+    return self->pending ? self->pending->entry : 0x7fffffff;
+}
+
 void fn_7100b45014(UnkMapPage_lb45014* self, UnkMenuEvent_lb45014* event) {
     fn_71011cf758(self, event);
     if (!self->active || event->kind != 2)
@@ -108,15 +123,13 @@ void fn_7100b45014(UnkMapPage_lb45014* self, UnkMenuEvent_lb45014* event) {
         return;
     }
     if (fn_7100b41e84(self)) {
-        UnkMapRecord_lb45014* records = static_cast<UnkMapRecord_lb45014*>(
-            fn_7100e94428(g_unk_7101d47310->field_0x2228, &self->record_set));
-        const CStrId id(records ? *records[self->record].id : CStrId::Empty());
+        const CStrId id = SelectedId_lb45014(self);
         if (Contains_lb45014(self->ids, id)) {
             self->shown.Reset();
             ClearIds_lb45014(self->ids);
         } else {
             ClearIds_lb45014(self->ids);
-            self->shown = fn_7100e68f44(&id, &self->ids);
+            self->shown.ReleaseAndTake(fn_7100e68f44(&id, &self->ids));
             for (CStrId& e : self->ids)
                 fn_7100ea6234(reinterpret_cast<UnkMmIds_b0199*>(fn_7100e8d8b0()), &e);
             PlaySound_lb45014(self, &g_unk_71729f01b8);
@@ -128,8 +141,5 @@ void fn_7100b45014(UnkMapPage_lb45014* self, UnkMenuEvent_lb45014* event) {
         CRntString_Assign(&self->title, &g_empty_rnt_string);
         PlaySound_lb45014(self, &g_unk_71729f01c0);
     }
-    s32 entry = self->close_entry;
-    if (entry == 0x7fffffff)
-        entry = self->pending ? self->pending->entry : 0x7fffffff;
-    fn_7100b3e5ac(reinterpret_cast<UnkMapMenuControllerClose*>(self), entry, 0);
+    fn_7100b3e5ac(reinterpret_cast<UnkMapMenuControllerClose*>(self), CloseEntry_lb45014(self), 0);
 }

@@ -2,10 +2,12 @@
 // followed by a name without its first two characters, through the game manager's id lookup.
 // Names and layouts are placeholders.
 #include "../../../game_aca57c/UnkBufferString.h"
+#include "base/UnkNoArg.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
+#include "game/CArenaManager/CTunableArenaManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -23,7 +25,7 @@ inline void* FindByName_le161c0(UnkGameManager* manager, u32 kind, const CRntStr
     return fn_7100deba8c(manager, &id, &flags);
 }
 
-void* fn_7100e161c0(void* self, const base::global::CStrId& id) {
+void* fn_7100e161c0(UnkNoArg, const base::global::CStrId& id) {
     UnkNameBuffer_le161c0 text("TG");
     {
         ++id.data->reads;

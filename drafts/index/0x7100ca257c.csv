@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ca257c,1020,drafts/game/CBreakableTileGroup/fn_7100ca257c.cpp,control flow,8.4,233,lean-r2ki,frame 0x10 larger (self spilled; register pressure); loop jump shape 3 vs 4; declared elsewhere (CBombMovement
+0x7100ca257c,1020,drafts/game/CBreakableTileGroup/CBreakableTileGroup_CircleHits_lca257c.cpp,operations,66.3,82,cloud6,Everything up to the inner loop matches and the opcodes agree; original leaves the float stores after the sqrt
