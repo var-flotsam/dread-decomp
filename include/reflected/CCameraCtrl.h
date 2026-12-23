@@ -29,26 +29,26 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraCtrl() override;
     bool bEnabled;  // 0x10
-    // Pointee's class not known yet: the object the controller was possessed with (no RTTI, reflection or declaration ties a class to it)
-    void* field_0x18;  // 0x18
+    // Pointee's class not known yet: the camera the controller was possessed with, whose view it sets (the name is inferred)
+    void* camera;  // 0x18
     base::global::CStrId name;  // 0x20: the controller's name, its key in its camera component's list (the name is inferred)
-    s32 field_0x28 = 0;  // 0x28: a value each subclass sets; no reader read yet
+    s32 priority = 0;  // 0x28: where the controller stands among those of its component, the highest first (the name is inferred)
     f32 elapsed_time = 0.0f;  // 0x2c: the time since the controller was possessed or last reset (the name is inferred)
-    f32 field_0x30 = 0.0f;  // 0x30: the field of view the controller was set up with
+    f32 setup_fov = 0.0f;  // 0x30: the field of view the controller was set up with (the name is inferred)
     bool possessed = false;  // 0x34: whether the controller is possessed (the name is inferred: fn_71010ed98c calls the script function sLuaCallbackOnPossess names, fn_71010edd64 the one sLuaCallbackOnUnPossess names)
-    bool field_0x35 = false;  // 0x35
+    bool remove_when_replaced = false;  // 0x35: the controller leaves its component's list when another takes its place (the name is inferred)
     CameraView view;  // 0x38: the view the controller shows (the name is inferred; game/CameraView.h)
     CameraView dest_view;  // 0x68: the view the controller moves towards (the name is inferred, from "DestPos" and "DestDir")
-    bool field_0x98 = true;  // 0x98: set until the controller is first possessed
-    s32 field_0x9c = 1;  // 0x9c: how the update is paced; values 0, 1 and 2 seen, no enum names them and no other reader is read yet
-    f32 field_0xa0 = 1.0f;  // 0xa0
-    f32 update_period = 0.15f;  // 0xa4: the time between the update's slot 0x48 calls when field_0x9c is 0 or 1 (the name is inferred)
-    f32 field_0xa8 = 0.0f;  // 0xa8
-    bool field_0xac = false;  // 0xac
+    bool never_possessed = true;  // 0x98: the controller has not been possessed yet (the name is inferred)
+    s32 update_mode = 1;  // 0x9c: how the update is paced: 0 and 1 wait for update_period, 2 goes to dest_view at once (the name is inferred)
+    f32 stepped_interp = 1.0f;  // 0xa0: interp as it is worked out when update_mode is 0 (the name is inferred)
+    f32 update_period = 0.15f;  // 0xa4: the time between the update's slot 0x48 calls when update_mode is 0 or 1 (the name is inferred)
+    f32 interp = 0.0f;  // 0xa8: how much of the way from view to dest_view the update goes, 1 for all of it (the name is inferred)
+    bool possessed_ahead = false;  // 0xac: the controller was possessed ahead of time, and the next time it is asked to be is passed over (the name is inferred)
     WeakHandle* camera_component;  // 0xb0: the camera component that owns the controller, through its weak handle (the name is inferred)
-    WeakHandle* field_0xb8;  // 0xb8: a camera description, through its weak handle; its class is not established
-    f32 field_0xc0 = -1.0f;  // 0xc0
-    f32 field_0xc4 = -1.0f;  // 0xc4
+    WeakHandle* logic_camera;  // 0xb8: the logic camera the view comes from, through its weak handle (the name is inferred)
+    f32 interp_speed = -1.0f;  // 0xc0: the speed the component's fCurrentInterp is set to when the controller lets the camera go, -1 unless a controller sets its own (the name is inferred)
+    f32 current_interp_speed = -1.0f;  // 0xc4: the interpolation speed now, which fn_71010e6470, fn_71010e63ec and fn_71010e6278 set with the component's fCurrentInterp (the name is inferred)
     base::global::CStrId sLuaCallbackOnPossess;  // 0xc8
     base::global::CStrId sLuaCallbackOnUnPossess;  // 0xd0
     base::DeferredSet<base::DeferredCallback<CCameraCtrl*>> on_possess;  // 0xd8: the callbacks told when the controller is possessed (the name is inferred, after sLuaCallbackOnPossess; game/CameraCtrlCallbacks.h)
@@ -58,25 +58,25 @@ static_assert(sizeof(CCameraCtrl) == 0x1d8, "CCameraCtrl size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCameraCtrl, bEnabled) == 0x10, "CCameraCtrl::bEnabled");
-static_assert(offsetof(CCameraCtrl, field_0x18) == 0x18, "CCameraCtrl::field_0x18");
+static_assert(offsetof(CCameraCtrl, camera) == 0x18, "CCameraCtrl::camera");
 static_assert(offsetof(CCameraCtrl, name) == 0x20, "CCameraCtrl::name");
-static_assert(offsetof(CCameraCtrl, field_0x28) == 0x28, "CCameraCtrl::field_0x28");
+static_assert(offsetof(CCameraCtrl, priority) == 0x28, "CCameraCtrl::priority");
 static_assert(offsetof(CCameraCtrl, elapsed_time) == 0x2c, "CCameraCtrl::elapsed_time");
-static_assert(offsetof(CCameraCtrl, field_0x30) == 0x30, "CCameraCtrl::field_0x30");
+static_assert(offsetof(CCameraCtrl, setup_fov) == 0x30, "CCameraCtrl::setup_fov");
 static_assert(offsetof(CCameraCtrl, possessed) == 0x34, "CCameraCtrl::possessed");
-static_assert(offsetof(CCameraCtrl, field_0x35) == 0x35, "CCameraCtrl::field_0x35");
+static_assert(offsetof(CCameraCtrl, remove_when_replaced) == 0x35, "CCameraCtrl::remove_when_replaced");
 static_assert(offsetof(CCameraCtrl, view) == 0x38, "CCameraCtrl::view");
 static_assert(offsetof(CCameraCtrl, dest_view) == 0x68, "CCameraCtrl::dest_view");
-static_assert(offsetof(CCameraCtrl, field_0x98) == 0x98, "CCameraCtrl::field_0x98");
-static_assert(offsetof(CCameraCtrl, field_0x9c) == 0x9c, "CCameraCtrl::field_0x9c");
-static_assert(offsetof(CCameraCtrl, field_0xa0) == 0xa0, "CCameraCtrl::field_0xa0");
+static_assert(offsetof(CCameraCtrl, never_possessed) == 0x98, "CCameraCtrl::never_possessed");
+static_assert(offsetof(CCameraCtrl, update_mode) == 0x9c, "CCameraCtrl::update_mode");
+static_assert(offsetof(CCameraCtrl, stepped_interp) == 0xa0, "CCameraCtrl::stepped_interp");
 static_assert(offsetof(CCameraCtrl, update_period) == 0xa4, "CCameraCtrl::update_period");
-static_assert(offsetof(CCameraCtrl, field_0xa8) == 0xa8, "CCameraCtrl::field_0xa8");
-static_assert(offsetof(CCameraCtrl, field_0xac) == 0xac, "CCameraCtrl::field_0xac");
+static_assert(offsetof(CCameraCtrl, interp) == 0xa8, "CCameraCtrl::interp");
+static_assert(offsetof(CCameraCtrl, possessed_ahead) == 0xac, "CCameraCtrl::possessed_ahead");
 static_assert(offsetof(CCameraCtrl, camera_component) == 0xb0, "CCameraCtrl::camera_component");
-static_assert(offsetof(CCameraCtrl, field_0xb8) == 0xb8, "CCameraCtrl::field_0xb8");
-static_assert(offsetof(CCameraCtrl, field_0xc0) == 0xc0, "CCameraCtrl::field_0xc0");
-static_assert(offsetof(CCameraCtrl, field_0xc4) == 0xc4, "CCameraCtrl::field_0xc4");
+static_assert(offsetof(CCameraCtrl, logic_camera) == 0xb8, "CCameraCtrl::logic_camera");
+static_assert(offsetof(CCameraCtrl, interp_speed) == 0xc0, "CCameraCtrl::interp_speed");
+static_assert(offsetof(CCameraCtrl, current_interp_speed) == 0xc4, "CCameraCtrl::current_interp_speed");
 static_assert(offsetof(CCameraCtrl, sLuaCallbackOnPossess) == 0xc8, "CCameraCtrl::sLuaCallbackOnPossess");
 static_assert(offsetof(CCameraCtrl, sLuaCallbackOnUnPossess) == 0xd0, "CCameraCtrl::sLuaCallbackOnUnPossess");
 static_assert(offsetof(CCameraCtrl, on_possess) == 0xd8, "CCameraCtrl::on_possess");
