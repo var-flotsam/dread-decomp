@@ -1,7 +1,7 @@
 #pragma once
 
 // CollisionHit (inferred name; no reflection type, RTTI or string names it): the 0x48-byte record of one
-// collision query's hit. CMovementComponent holds two (its floor and the one at 0x178). Its constructor is
+// collision query's hit. CMovementComponent holds two (floor and last_valid_floor). Its constructor is
 // inlined where it is built: CMovementComponent's constructor (fn_71010d0754, and refl_Construct,
 // fn_71010d482c) zeroes both references and every word after the id, and sets the id to -1, as the probe
 // fn_71010d0fc8 does for the hit it passes to the query fn_7100d5b714. Its references are counted:

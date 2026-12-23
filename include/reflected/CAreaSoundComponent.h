@@ -28,7 +28,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAreaSoundComponent() override;
-    u8 pad_0xacc[0x3c];
+    alignas(4) u8 pad_0xacc[0x3c];
     base::global::CFilePathStrId sOnEnterSound;  // 0xb08
     base::global::CFilePathStrId sLoopSound;  // 0xb10
     base::global::CFilePathStrId sOnExitSound;  // 0xb18

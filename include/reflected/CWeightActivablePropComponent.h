@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassWeightActivablePropComponent;
+
 class CWeightActivablePropComponent : public CComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -27,6 +29,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWeightActivablePropComponent() override;
-    u8 pad_0x3d[0x1fb];
+    u8 pad_0x3d[0xb];
+    CCharClassWeightActivablePropComponent* weight_activable_prop_def;  // 0x48: the component's definition as a CCharClassWeightActivablePropComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x50[0x1e8];
 };
 static_assert(sizeof(CWeightActivablePropComponent) == 0x238, "CWeightActivablePropComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CWeightActivablePropComponent, weight_activable_prop_def) == 0x48, "CWeightActivablePropComponent::weight_activable_prop_def");
+#pragma GCC diagnostic pop

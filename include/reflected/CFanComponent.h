@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassFanComponent;
+
 class CFanComponent : public CBaseTriggerComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -25,6 +27,22 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFanComponent() override;
-    u8 pad_0xac0[0x128];
+    f32 fWindLength;  // 0xac0: the property fWindLength of its reflection, which the getter reads here (the name is the property's)
+    f32 fHurricaneLength;  // 0xac4: the property fHurricaneLength of its reflection, which the getter reads here (the name is the property's)
+    f32 fBarrierLength;  // 0xac8: the property fBarrierLength of its reflection, which the getter reads here (the name is the property's)
+    f32 fWidth;  // 0xacc: the property fWidth of its reflection, which the getter reads here (the name is the property's)
+    u8 pad_0xad0[0x28];
+    f32 fParticleScale;  // 0xaf8: the property fParticleScale of its reflection, which the getter finds here (the name is the property's)
+    CCharClassFanComponent* fan_def;  // 0xb00: the component's definition as a CCharClassFanComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0xb08[0xe0];
 };
 static_assert(sizeof(CFanComponent) == 0xbe8, "CFanComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CFanComponent, fWindLength) == 0xac0, "CFanComponent::fWindLength");
+static_assert(offsetof(CFanComponent, fHurricaneLength) == 0xac4, "CFanComponent::fHurricaneLength");
+static_assert(offsetof(CFanComponent, fBarrierLength) == 0xac8, "CFanComponent::fBarrierLength");
+static_assert(offsetof(CFanComponent, fWidth) == 0xacc, "CFanComponent::fWidth");
+static_assert(offsetof(CFanComponent, fParticleScale) == 0xaf8, "CFanComponent::fParticleScale");
+static_assert(offsetof(CFanComponent, fan_def) == 0xb00, "CFanComponent::fan_def");
+#pragma GCC diagnostic pop
