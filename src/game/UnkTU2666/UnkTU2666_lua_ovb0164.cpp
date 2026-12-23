@@ -194,7 +194,6 @@ struct UnkEnergy_b0164 {
     f32 max_energy;      // 0x40
     f32 current_energy;  // 0x44
 };
-UnkEnergy_b0164* fn_7100df55c8(UnkGameManager* self);
 
 namespace lua_bind {
 s32 GetPlayerSpecialEnergyStatus(lua_State* L) {

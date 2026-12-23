@@ -2407,7 +2407,7 @@ address,size,name,name_source,subsystem,status
 0x710106be24,3128,fn_710106be24,unknown,unknown,U
 0x710106ca5c,72,fn_710106ca5c,unknown,unknown,O
 0x710106caa4,260,fn_710106caa4,unknown,unknown,O
-0x710106cba8,424,fn_710106cba8,unknown,game/components?,U
+0x710106cba8,424,fn_710106cba8,unknown,game/components?,O
 0x710106cd50,96,fn_710106cd50,unknown,game?,O
 0x710106cdb0,352,fn_710106cdb0,unknown,game/components?,O
 0x710106cf10,100,fn_710106cf10,unknown,game?,O
@@ -4919,7 +4919,7 @@ address,size,name,name_source,subsystem,status
 0x71010ff5d4,16,fn_71010ff5d4,unknown,game/characters?,O
 0x71010ff5e4,272,fn_71010ff5e4,unknown,game/ai?,O
 0x71010ff6f4,348,fn_71010ff6f4,unknown,unknown,O
-0x71010ff850,480,fn_71010ff850,unknown,game/components?,U
+0x71010ff850,480,fn_71010ff850,unknown,game/components?,O
 0x71010ffa30,12,fn_71010ffa30,unknown,unknown,O
 0x71010ffa3c,244,fn_71010ffa3c,unknown,unknown,O
 0x71010ffb30,240,fn_71010ffb30,unknown,unknown,O

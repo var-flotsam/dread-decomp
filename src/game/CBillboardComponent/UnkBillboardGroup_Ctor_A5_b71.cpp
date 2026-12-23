@@ -3,10 +3,10 @@
 // fn_71007457cc at +0xe8 and a back pointer plus callback (fn_7100745fd8) at +0x138. Names and layouts are
 // placeholders.
 #include "base/global/CRntVector.h"
+#include "game/UnkTU1160.h"
 #include "game/UnkTU1161.h"
 #include "types.h"
 
-void fn_71007457cc(void* self);
 void fn_7100745fd8();
 
 struct UnkBillboardGroup_A5_b71 {

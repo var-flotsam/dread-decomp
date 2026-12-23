@@ -95,7 +95,7 @@ void fn_7100ddb9a4(UnkUnit2547* self, void* arg) {
     }
 }
 
-void fn_71007724c4(UnkCentralUnit* unit, f32* value, u32* id);
+void fn_71007724c4(UnkCentralUnit* unit, f32* level, f32* scale);
 
 // The highest value any unit reports (fn_71007724c4) and the id that came with it; both 0 without one.
 void GetHighestCentralUnitValueAndId(UnkUnit2547* self, f32* best, u32* best_id) {
@@ -107,7 +107,7 @@ void GetHighestCentralUnitValueAndId(UnkUnit2547* self, f32* best, u32* best_id)
             if (UnkCentralUnit* unit = (*it)->object) {
                 f32 value = 0.0f;
                 u32 id = 0;
-                fn_71007724c4(unit, &value, &id);
+                fn_71007724c4(unit, &value, reinterpret_cast<f32*>(&id));
                 if (value > *best) {
                     *best = value;
                     *best_id = id;

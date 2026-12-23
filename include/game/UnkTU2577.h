@@ -7,8 +7,10 @@
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
+#include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkObjB_b189;
 struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 struct UnkSubAreaEntry_lee2aa0;
@@ -66,3 +68,4 @@ void fn_7100eeb87c(CSubAreaManager* self, const base::global::CStrId* key, base:
 extern base::global::StrIdBase g_unk_71729da9f0[9];
 UnkRecB_b189* fn_7100ee2d84(UnkObjMgrB_b189* manager, const base::global::CStrId* id);
 UnkSubAreaEntry_lee2aa0* fn_7100ee2aa0(UnkSubAreaMgr_lee2aa0* self, const base::global::CStrId* id);
+bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos, u32 mask, UnkObjB_b189* skip);

@@ -2,6 +2,7 @@
 // when the hit has a linked actor, picks the collider to attack with (the hit's own when its flags have
 // 0x100, else the container's by mask or by two table names), builds a request and passes it on.
 // Names and layouts are placeholders.
+#include "game/CMeleeComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game_s2/WeakHandle.h"
@@ -74,9 +75,6 @@ struct UnkMeleeRequest_l92b738 {
     UnkMeleeRef_l92b738 other;
     u8 settings[0x38];
 };
-
-void fn_710092b970(UnkMelee_l92b738* self, UnkMeleeActor_l92b738* actor, UnkWeakTarget* other,
-                   UnkMeleeRequest_l92b738* request, UnkMeleeHit_l92b738* hit);
 
 void fn_710092b738(UnkMelee_l92b738* self, UnkMeleeHit_l92b738* hit) {
     if (self->pending) {

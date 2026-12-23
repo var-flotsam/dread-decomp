@@ -1722,11 +1722,6 @@ char* fn_7100a2e12c(char* p0, char* p1) {
     return m0;
 }
 
-namespace noret { [[noreturn]] void fn_7101238e20(); }
-void fn_7100a2e300() {
-    noret::fn_7101238e20();
-}
-
 namespace callee { char* fn_7100232864(u64, u32); }
 namespace callee { char* fn_7100234f78(char*, char*); }
 namespace callee { char* fn_710024fa0c(char*, u32); }

@@ -18,6 +18,7 @@
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
+#include "game/UnkTU399.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTU63.h"
 #include "game/animtree/CAnimTreeNode.h"
@@ -97,7 +98,6 @@ struct UnkCreateFlags_l065c4c {
     UnkCreateFlags_l065c4c(const UnkCreateFlags_l065c4c& other) : bits(other.bits) {}
 };
 bool fn_710117617c(UnkAnimComponent_617c* self, const CFilePathStrId& path);
-void fn_71002d589c(UnkAnimTreeNode_ovb0097* self, void* entity);
 extern CFilePathStrId g_unk_7172a0ae48;  // the path of the animation tree
 // The actor factory's create call as made here: the flags go by value (a temporary).
 using CreateActor_l065c4c = ReflectedObject* (*)(UnkActorDefFactory*, const CRntString*, base::core::CAsset*,

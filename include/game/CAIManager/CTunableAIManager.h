@@ -60,3 +60,4 @@ void fn_7100dae8a4(UnkDoorKeyOwner_dae8a4* self, bool add, base::global::CStrId*
 bool fn_7100da9018(UnkTimedRef* self, UnkWeakTarget* target, f32 time);
 f32 fn_7100da9260(UnkManager_71726af468* self);
 void fn_7100da8f00(UnkSlotOwner_b0025* self, UnkSwitchObject* object);
+UnkSwitchObject* fn_7100daaf3c(UnkManager_71726af468* self, const u64* key, bool flag);
