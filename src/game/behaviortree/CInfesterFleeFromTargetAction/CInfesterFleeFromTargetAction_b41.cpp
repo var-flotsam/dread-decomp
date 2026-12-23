@@ -8,6 +8,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIComponent.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/CInfesterFleeFromTargetAction.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -38,8 +39,6 @@ struct UnkSelf_if41 {
     f32 field_0x64;
     u8 field_0x68;
 };
-
-void fn_71005c8160(UnkSelf_if41* self, u32 arg);
 
 void fn_71005c804c(UnkSelf_if41* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));

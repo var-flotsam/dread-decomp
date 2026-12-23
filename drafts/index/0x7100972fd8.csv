@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100972fd8,1592,drafts/game/UnkTU1444/UnkTU1444_PlayNamedAction_l972fd8.cpp,operations,59.5,160,anyu1222h,398 vs 400 insns: original loads id key once before the third/default sends (untried: local before that test);

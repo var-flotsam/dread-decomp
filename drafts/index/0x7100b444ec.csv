@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b444ec,1360,drafts/game/UnkTU1689/UnkTU1689_Magnet_lb444ec.cpp,operations,67.4,110,lean-t,x/y register swap in record box center; one instruction short somewhere after the box math
+0x7100b444ec,1360,drafts/game/UnkTU1689/UnkTU1689_Magnet_lb444ec.cpp,operations,93.5,22,cloud6,the same 340 instructions; another order in two blocks: the zero before the add in the reset branch; and the s

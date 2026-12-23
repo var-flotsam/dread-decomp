@@ -744,7 +744,8 @@ void fn_7100eb2e8c(void* self);
 void fn_7100eb2ea4(void* self);
 struct UnkMinimapManager_leb2eac;
 bool fn_7100eb2eac(UnkMinimapManager_leb2eac* self, const base::global::CStrId* id);
-void fn_7100eb33c8(void* self);
+struct UnkMapEvent_le9d0b8;
+bool fn_7100eb33c8(UnkMapData* map, const UnkMapEvent_le9d0b8& event);
 void fn_7100eb33a4(void* self);
 void fn_7100eb37d8(void* self);
 void fn_7100eb37fc(void* self);
@@ -1026,7 +1027,7 @@ void fn_7100e8c114(UnkMinimapManager* self) {
     cb[15] = {0, self, fn_7100eb2e8c};
     cb[16] = {0, self, fn_7100eb2ea4};
     cb[17] = {0, self, reinterpret_cast<void (*)(void*)>(&fn_7100eb2eac)};
-    cb[18] = {0, self, fn_7100eb33c8};
+    cb[18] = {0, self, reinterpret_cast<void (*)(void*)>(&fn_7100eb33c8)};
     cb[19] = {0, self, fn_7100eb33a4};
     self->field_0xd641b8 = 0;
     self->field_0xd641bc = 1.0f;

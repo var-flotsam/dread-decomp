@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010244a8,828,drafts/game/sound/CSoundManager/fn_71010244a8.cpp,operations,45.4,112,lean-o2,original keeps the already-present flag (cset/orr; tbnz after loop); ours folds it; entry resolve branch order
+0x71010244a8,828,drafts/game/sound/CSoundManager/CSoundManager_AddHandle_l0244a8.cpp,operations,50.5,102,lanea1,one extra instruction in the search loop: ours clears the entry's object again when the generations differ (mo

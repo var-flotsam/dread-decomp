@@ -3,6 +3,7 @@
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "game/CInputComponent.h"
+#include "game/CMorphBallLauncherComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU437.h"
@@ -41,9 +42,7 @@ struct UnkLauncher_l8881dc {
     UnkLauncherLink_l8881dc* link;
 };
 
-void* fn_7100887c30(void* target);
 void* fn_7100889c54(void* self, UnkLauncherActor_l8881dc* actor);
-void* fn_7100887b50(void* target);
 
 static inline void StoreHandle(UnkLauncher_l8881dc* self, base::UnkRefPtrMember fresh) {
     fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));

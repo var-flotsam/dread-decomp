@@ -35,10 +35,11 @@ struct UnkIdWords_A6_b74 {
     u32 field_0xc;
 };
 
-UnkIdWords_A6_b74* fn_7100eb0058(void* self, u32 index);
+struct UnkIdSlot_b0200;
+UnkIdSlot_b0200* fn_7100eb0058(void* self, u32 index);
 
 void fn_7100eaf68c(void* self, const u32* index, UnkIdWords_A6_b74* value) {
-    UnkIdWords_A6_b74* dst = fn_7100eb0058(self, *index);
+    UnkIdWords_A6_b74* dst = reinterpret_cast<UnkIdWords_A6_b74*>(fn_7100eb0058(self, *index));
     dst->id.MoveFrom(value->id);
     dst->field_0x8 = value->field_0x8;
     dst->field_0xc = value->field_0xc;

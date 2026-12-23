@@ -6,3 +6,5 @@
 #include "types.h"
 extern void* g_unk_7101a7bdf0[];
 extern void* g_unk_7101a7c058[];
+void* fn_7100887b50(void* target);
+void* fn_7100887c30(void* target);

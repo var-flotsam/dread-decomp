@@ -66,13 +66,9 @@ inline CVector3D Position(const UnkGrappleActor_l81bf14* actor) {
     return CVector3D{actor->placement[3], actor->placement[7], actor->placement[11]};
 }
 
-inline CVector2D Velocity(const UnkGrappleMovement_l81bf14* movement) {
-    if (movement != nullptr) {
-        return movement->velocity;
-    }
-    return CVector2D{0.0f, 0.0f};
-}
 
+
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_710081bf14(UnkGrappleBeam_l81bf14* self, const UnkGrappleContact_l81bf14* contact,
                    const UnkGrappleMessage_l81bf14* msg) {
     if (msg->kind - 1 > 1) {
@@ -117,7 +113,10 @@ bool fn_710081bf14(UnkGrappleBeam_l81bf14* self, const UnkGrappleContact_l81bf14
     }
 
     const CVector2D side{-axis.y, axis.x};
-    const CVector2D velocity = Velocity(self->owner->components->movement);
+    CVector2D velocity = {0.0f, 0.0f};
+    if (const UnkGrappleMovement_l81bf14* movement = self->owner->components->movement) {
+        velocity = movement->velocity;
+    }
 
     CVector2D heading = delta;
     const f32 length = base::math::Length(heading);
@@ -131,8 +130,12 @@ bool fn_710081bf14(UnkGrappleBeam_l81bf14* self, const UnkGrappleContact_l81bf14
     const f32 direction_across = base::math::Dot(direction, side);
     const f32 velocity_across = base::math::Dot(velocity, side);
 
-    const bool pushed = (offset * direction_across > 0.0f) & (fabsf(direction_across) >= 10.0f);
-    const bool moving = offset * velocity_across > 0.0f;
-    const bool closing = velocity.x * heading.x > 0.0f;
-    return closing | moving | pushed;
+    bool release = offset * direction_across > 0.0f && fabsf(direction_across) >= 10.0f;
+    if (offset * velocity_across > 0.0f) {
+        release = true;
+    }
+    if (velocity.x * heading.x > 0.0f) {
+        release = true;
+    }
+    return release;
 }

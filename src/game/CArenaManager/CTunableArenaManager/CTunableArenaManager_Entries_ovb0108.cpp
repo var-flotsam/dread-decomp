@@ -25,15 +25,12 @@
 #include "../../../game_s7/UnkIter.h"
 #include "game/UnkTypedValue.h"
 
-// An intrusively refcounted object; the count is a union member so its decrement forces the
-// reload of the array's count, as in the original.
+// An intrusively refcounted object.
 struct UnkArenaItemDef_ovb0108;
 struct UnkArenaRefObj_ovb0108 {
     virtual void vf_0x0();
     virtual ~UnkArenaRefObj_ovb0108();
-    union {
-        s32 ref_count;
-    };
+    s32 ref_count;
     UnkArenaItemDef_ovb0108* def;  // 0x10
 };
 

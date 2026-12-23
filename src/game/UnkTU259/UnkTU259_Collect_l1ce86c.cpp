@@ -2,6 +2,7 @@
 // optionally repacking each entry's code first, then hands the active range on.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "game/UnkDrawGather259.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -24,10 +25,6 @@ struct UnkPackContext_ovb0262k {
     u8 pad_0x398[0xc];
     u16 field_0x3a4;
 };
-
-u32 fn_7100168f30(UnkPackKind_ovb0262k* self, u32 argument, u32 value, UnkPackContext_ovb0262k* context,
-                  void* unused, const CVector3D* a, const CVector3D* b, f32 bias);
-char* fn_710016998c(char* p0);
 
 struct UnkCollectOwner_l1ce86c {
     u8 pad_0x0[0x18];
@@ -64,9 +61,6 @@ struct UnkCollector_l1ce86c {
 static_assert(__builtin_offsetof(UnkCollector_l1ce86c, activeCount) == 0xd0140, "layout");
 static_assert(__builtin_offsetof(UnkCollector_l1ce86c, mask) == 0x317a998, "layout");
 
-struct UnkSortOwner_l1d2984;
-void fn_71001d2984(UnkSortOwner_l1d2984* self, s32 lo, s32 hi);
-
 void fn_71001ce86c(UnkCollector_l1ce86c* self, bool repack) {
     self->activeCount = 0;
     if (!repack) {
@@ -92,7 +86,7 @@ void fn_71001ce86c(UnkCollector_l1ce86c* self, bool repack) {
             UnkCollectArgs_l1ce86c args;
             fn_710016998c(args.data);
             entry->code = fn_7100168f30(&self->packer, self->mask, entry->owner->value, entry->context,
-                                        &args, &origin, &origin, 0.0f);
+                                        &args, &origin, 0.0f, &origin);
         }
         self->active[self->activeCount++] = entry;
     }

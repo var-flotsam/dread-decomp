@@ -8,6 +8,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkAimKeyListOwner;
+struct UnkAimUpdate_l351830;
 struct UnkDrainNotify_l7738c8;
 struct UnkAimUpdate_b49;
 struct UnkAimComponent_34f8dc;
@@ -36,3 +38,8 @@ void fn_710034f8d8(void* obj);
 bool fn_7100347540(UnkAimUpdate_b49* self);
 void* fn_710035379c(void* owner);
 void fn_710034ff84(UnkDrainNotify_l7738c8* self, s32 state);
+void fn_710034a7b4(UnkAimUpdate_b49* self, f32 value);
+void fn_71003448d4(UnkAimKeyListOwner* self, bool on, base::global::CStrId* key);
+void fn_71003448ec(UnkAimKeyListOwner* self, bool on, base::global::CStrId* key);
+f32 fn_71003460ec(UnkAimUpdate_b49* self, void* aim, u32 mode, f32 dt);
+void fn_710034a170(UnkAimUpdate_l351830* self, f32 dt, u32 mode);

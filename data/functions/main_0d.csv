@@ -5029,7 +5029,7 @@ address,size,name,name_source,subsystem,status
 0x7100dca630,2444,fn_7100dca630,unknown,unknown,U
 0x7100dcafbc,444,fn_7100dcafbc,unknown,unknown,O
 0x7100dcb178,3088,fn_7100dcb178,unknown,unknown,U
-0x7100dcbd88,476,fn_7100dcbd88,unknown,game/components?,U
+0x7100dcbd88,476,fn_7100dcbd88,unknown,game/components?,O
 0x7100dcbf64,356,fn_7100dcbf64,unknown,unknown,O
 0x7100dcc0c8,72,fn_7100dcc0c8,unknown,unknown,O
 0x7100dcc110,444,fn_7100dcc110,unknown,unknown,O

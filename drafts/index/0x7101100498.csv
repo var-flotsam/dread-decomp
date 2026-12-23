@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101100498,172,drafts/game/UnkTU2702/UnkTU2702_CheckRatio_l100498.cpp,control flow,48.8,18,anyu1222i,original duplicates the forced test and target-pointer load on the no-frost-component path (jump threading); o

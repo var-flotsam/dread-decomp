@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101136bb4,884,drafts/game/CAttackComponent/fn_7101136bb4.cpp,registers or order,93.7,14,declland,its declarations agree with src/; not proved under RULES 14: s3 differs at the call of fn_71006d4d4c; whose argument bound includes it
+0x7101136bb4,884,drafts/game/CAttackComponent/CAttackComponent_TakeHit_l136bb4.cpp,registers or order,95.5,10,lanea1,order of the stores that fill the settings struct (id; position; direction; negated direction) before fn_71006

@@ -1,8 +1,10 @@
-// The map menu's unit (tools/tu_map.py unit 1689, hint GUI::CMapMenuController): while the stick is near
-// rest, pulls the map view toward the nearest record (doors get a shifted box) or snaps onto it.
-// Names and layouts are placeholders.
+// GUI::CMapMenuController's unit (1689): while the stick is near rest, pulls the map view toward the nearest
+// record (doors get a shifted box) or snaps onto it. Names and layouts are placeholders.
+#include <math.h>
+
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2564.h"
@@ -11,48 +13,46 @@
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
-#include <math.h>
-
 using base::global::CStrId;
+using base::math::CVector2D;
 
 struct UnkMapCamera_lb444ec {
     u8 pad_0x0[0x20];
     UnkXformNode xform;  // 0x20
 };
 
-// The world the game manager keeps at +0x2228: the visible rectangle, its camera and its zoom.
+// The visible part of the map: its rectangle, its camera and its zoom.
 struct UnkMapView_lb444ec {
-    u8 pad_0x0[0xd63d30];
-    f32 view_x0;  // 0xd63d30
-    f32 view_y0;  // 0xd63d34
-    f32 view_x1;  // 0xd63d38
-    f32 view_y1;  // 0xd63d3c
-    u8 pad_0xd63d40[0xd63f48 - 0xd63d40];
-    UnkMapCamera_lb444ec* camera;  // 0xd63f48
-    u8 pad_0xd63f50[0xd643e4 - 0xd63f50];
-    f32 zoom;  // 0xd643e4
+    CVector2D min;  // 0x0
+    CVector2D max;  // 0x8
+    u8 pad_0x10[0x208];
+    UnkMapCamera_lb444ec* camera;  // 0x218
+    u8 pad_0x220[0x494];
+    f32 zoom;  // 0x6b4
 
-    base::math::CVector2D Center() const { return {(view_x0 + view_x1) * 0.5f, (view_y0 + view_y1) * 0.5f}; }
+    CVector2D Center() const { return (min + max) * 0.5f; }
+};
+static_assert(__builtin_offsetof(UnkMapView_lb444ec, zoom) == 0x6b4, "UnkMapView_lb444ec layout");
+
+struct UnkMapWorld_lb444ec {
+    u8 pad_0x0[0xd63d30];
+    UnkMapView_lb444ec view;  // 0xd63d30
 };
 
 // A record of the map (fn_7100e91018): its kind, its position and its box.
 struct UnkMapRecord_lb444ec {
-    CStrId* kind;
-    f32 x;   // 0x8
-    f32 y;   // 0xc
-    f32 x0;  // 0x10
-    f32 y0;  // 0x14
-    f32 x1;  // 0x18
-    f32 y1;  // 0x1c
+    const CStrId* kind;
+    CVector2D position;  // 0x8
+    CVector2D min;       // 0x10
+    CVector2D max;       // 0x18
 };
 
-struct UnkMapMenuController_lb444ec {
+struct UnkMapMenuMagnet_lb444ec {
     u8 pad_0x0[0x4a8];
     CStrId id;  // 0x4a8
     u8 pad_0x4b0[0x8];
-    CStrId target;  // 0x4b8
-    f32 target_x;   // 0x4c0
-    f32 target_y;   // 0x4c4
+    CStrId target;              // 0x4b8
+    CVector2D target_position;  // 0x4c0
 };
 
 struct UnkMapTunable_lb444ec {
@@ -60,105 +60,107 @@ struct UnkMapTunable_lb444ec {
     f32 pull;  // 0x29c
 };
 
+struct UnkMapMenuController_ovb0203;
+struct UnkMapMenu_lb3d508;
+struct UnkMapPoint_lb3d508;
 struct UnkRecordTable_le91018;
 struct UnkKeyHolder_le91018;
 void* fn_7100e91018(UnkRecordTable_le91018* self, UnkKeyHolder_le91018** keyRef, u32 index);
-struct UnkMmOwner_b0199;
-void fn_7100e910fc(UnkMmOwner_b0199* self, const f32* pos);
-void fn_7100b43414(UnkMapMenuController_lb444ec* self, const base::math::CVector2D* from, CStrId* found, u32* index,
-                   f32 range);
+void fn_7100b43414(UnkMapMenu_lb3d508* self, const UnkMapPoint_lb3d508* point, CStrId* id, u32* mode, f32 scale);
 struct UnkEnumType;
 extern UnkEnumType g_unk_71729f0220;
-__attribute__((visibility("hidden"))) extern bool g_unk_7172763d58;
+// Whether the pull's sound has been played.
+static bool g_unk_7172763d58;
 
-static inline f32 ClampUnit_lb444ec(f32 v) {
-    return v > -1.0f ? (!(v >= 1.0f) ? v : 1.0f) : -1.0f;
+inline f32 Clamp_lb444ec(f32 v, f32 low, f32 high) {
+    return v <= low ? low : v >= high ? high : v;
 }
 
-void fn_7100b444ec(UnkMapMenuController_lb444ec* self, f32* stick_x, f32* stick_y) {
-    if (!(fabsf(*stick_x) < 0.2f))
+inline f32 Sign_lb444ec(f32 v) {
+    return static_cast<f32>((v > 0.0f) - (v < 0.0f));
+}
+
+// How far a record is, as a share of the range it pulls from: false when it is near enough to snap onto.
+inline bool IsApart_lb444ec(f32 share, f32* apart) {
+    if (share <= 0.0f)
+        return false;
+    if (share >= 1.0f) {
+        *apart = 1.0f;
+        return true;
+    }
+    if (share < 0.07f)
+        return false;
+    *apart = share;
+    return true;
+}
+
+// Slow at both ends, fast in the middle.
+inline f32 EaseInOut_lb444ec(f32 t) {
+    return t < 0.5f ? t * (t + t) : t * 4.0f + t * (t * -2.0f) + -1.0f;
+}
+
+void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* stick_x, f32* stick_y) {
+    UnkMapMenuMagnet_lb444ec* self = reinterpret_cast<UnkMapMenuMagnet_lb444ec*>(controller);
+    if (!(fabsf(*stick_x) < 0.2f) || !(fabsf(*stick_y) < 0.2f))
         return;
-    if (!(fabsf(*stick_y) < 0.2f))
-        return;
-    UnkMapView_lb444ec* map = static_cast<UnkMapView_lb444ec*>(g_unk_7101d47310->field_0x2228);
+    UnkMapWorld_lb444ec* world = static_cast<UnkMapWorld_lb444ec*>(g_unk_7101d47310->field_0x2228);
+    UnkMapView_lb444ec& view = world->view;
     if (self->target.data != &g_string_pool->empty) {
-        base::math::Vector3 eye = fn_7100206154(&map->camera->xform);
-        base::math::CVector2D pos;
-        fn_710007b430(&pos, reinterpret_cast<const base::math::CVector3D*>(&eye));
-        f32 dx = self->target_x - pos.x;
-        f32 dy = self->target_y - pos.y;
-        if (dx * dx + dy * dy < 0.01f)
+        const base::math::Vector3 eye = fn_7100206154(&view.camera->xform);
+        CVector2D position;
+        fn_710007b430(&position, reinterpret_cast<const base::math::CVector3D*>(&eye));
+        if (LengthSq(self->target_position - position) < 0.01f)
             return;
     }
-    f32 range = map->zoom * 250.0f;
+
+    const f32 range = view.zoom * 250.0f;
     CStrId found;
     u32 index = 0;
-    base::math::CVector2D center = map->Center();
-    fn_7100b43414(self, &center, &found, &index, range);
+    {
+        const CVector2D center = view.Center();
+        fn_7100b43414(reinterpret_cast<UnkMapMenu_lb3d508*>(self), reinterpret_cast<const UnkMapPoint_lb3d508*>(&center),
+                      &found, &index, range);
+    }
     if (found.data == &g_string_pool->empty) {
         self->target.Reset();
         g_unk_7172763d58 = false;
         return;
     }
-    UnkMapRecord_lb444ec* record = static_cast<UnkMapRecord_lb444ec*>(
-        fn_7100e91018(reinterpret_cast<UnkRecordTable_le91018*>(map), reinterpret_cast<UnkKeyHolder_le91018**>(&found), index));
-    f32 x0, y0, x1, y1;
+
+    const UnkMapRecord_lb444ec* record = static_cast<const UnkMapRecord_lb444ec*>(
+        fn_7100e91018(reinterpret_cast<UnkRecordTable_le91018*>(world),
+                      reinterpret_cast<UnkKeyHolder_le91018**>(&found), index));
+    CVector2D max;
+    CVector2D min;
     if (*record->kind == g_unk_71727c8198) {
-        y0 = record->y + 0.0f;
-        x0 = record->x + -100.0f;
-        x1 = record->x + -50.0f;
-        y1 = record->y + 300.0f;
+        min = record->position + CVector2D{-100.0f, 0.0f};
+        max = record->position + CVector2D{-50.0f, 300.0f};
     } else if (*record->kind == g_unk_71727c81a0) {
-        y0 = record->y + 0.0f;
-        x0 = record->x + 50.0f;
-        x1 = record->x + 100.0f;
-        y1 = record->y + 300.0f;
+        min = record->position + CVector2D{50.0f, 0.0f};
+        max = record->position + CVector2D{100.0f, 300.0f};
     } else {
-        x1 = record->x1;
-        y1 = record->y1;
-        x0 = record->x0;
-        y0 = record->y0;
+        max = record->max;
+        min = record->min;
     }
-    f32 cx = (x0 + x1) * 0.5f;
-    f32 cy = (y0 + y1) * 0.5f;
-    base::math::CVector2D view = map->Center();
-    f32 dy = cy - view.y;
-    f32 dx = cx - view.x;
-    f32 strength = sqrtf(dx * dx + dy * dy) / range;
-    bool push = false;
-    f32 clamped = 1.0f;
-    if (strength > 0.0f) {
-        if (strength >= 1.0f) {
-            push = true;
-        } else if (!(strength < 0.07f)) {
-            clamped = strength;
-            push = true;
+    const CVector2D center = (min + max) * 0.5f;
+    const CVector2D offset = center - view.Center();
+    f32 distance;
+    if (!IsApart_lb444ec(Length(offset) / range, &distance)) {
+        self->target = found;
+        self->target_position.x = center.x;
+        self->target_position.y = center.y;
+        fn_7100e910fc(reinterpret_cast<UnkMapData*>(world), &self->target_position);
+        g_unk_7172763d58 = false;
+    } else {
+        const f32 pull = reinterpret_cast<const UnkMapTunable_lb444ec&>(g_unk_71727ca410).pull;
+        const f32 ease = EaseInOut_lb444ec(1.0f - distance * 0.5f);
+        const f32 x = Sign_lb444ec(offset.x) * 0.1f + offset.x / range;
+        const f32 y = Sign_lb444ec(offset.y) * 0.1f + offset.y / range;
+        *stick_x = pull * ease * (1.0f - fabsf(*stick_x)) * Clamp_lb444ec(x, -1.0f, 1.0f);
+        *stick_y = pull * ease * (1.0f - fabsf(*stick_y)) * Clamp_lb444ec(y, -1.0f, 1.0f);
+        if (!g_unk_7172763d58 && self->id.data == &g_string_pool->empty) {
+            fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0220), self);
+            g_unk_7172763d58 = true;
         }
     }
-    {
-        if (push) {
-            f32 u = 1.0f - clamped * 0.5f;
-            f32 pull = reinterpret_cast<UnkMapTunable_lb444ec*>(&g_unk_71727ca410)->pull;
-            f32 ease;
-            if (u < 0.5f)
-                ease = u * (u + u);
-            else
-                ease = u * 4.0f + u * (u * -2.0f) + -1.0f;
-            f32 move_x = dx / range + static_cast<f32>((dx > 0.0f) - (dx < 0.0f)) * 0.1f;
-            f32 move_y = dy / range + static_cast<f32>((dy > 0.0f) - (dy < 0.0f)) * 0.1f;
-            f32 speed = pull * ease;
-            *stick_x = ClampUnit_lb444ec(move_x) * (speed * (1.0f - fabsf(*stick_x)));
-            *stick_y = ClampUnit_lb444ec(move_y) * (speed * (1.0f - fabsf(*stick_y)));
-            if (!g_unk_7172763d58 && self->id.data == &g_string_pool->empty) {
-                fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0220), self);
-                g_unk_7172763d58 = true;
-            }
-            return;
-        }
-    }
-    self->target = found;
-    self->target_x = cx;
-    self->target_y = cy;
-    fn_7100e910fc(reinterpret_cast<UnkMmOwner_b0199*>(map), &self->target_x);
-    g_unk_7172763d58 = false;
 }

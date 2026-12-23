@@ -109,7 +109,7 @@ struct UnkChaseAction_ovb0132 {
 };
 static_assert(__builtin_offsetof(UnkChaseAction_ovb0132, field_0xd0) == 0xd0, "layout");
 
-void fn_710037b5c4(UnkChaseAction_ovb0132* self, void* out);
+bool fn_710037b5c4(UnkChaseAction_ovb0132* self, void* out);
 struct UnkChaseAction_l37b7b4;
 struct UnkChaseHit_l37b7b4;
 bool fn_710037b7b4(UnkChaseAction_l37b7b4* self, UnkChaseHit_l37b7b4* out);

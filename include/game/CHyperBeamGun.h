@@ -14,3 +14,4 @@ void fn_7100843a50(char* self, bool on);
 void fn_71008449ec(UnkHyperBeamGun_b56* self, bool a, bool b);
 void* fn_7100846678(void* self, const void* path, u32 a, u32 b);
 void fn_71008458f8(CHyperBeamGunState_ovb0127* self, bool flag);
+char* fn_7100846e7c(char* p0, u32 p1);

@@ -29,7 +29,7 @@ extern UnkPropertyEx<> g_unk_7172711588;  // "MINIMAP_TILES"
 extern UnkEnumType g_unk_71727122c0;      // the type of the tile states below
 extern const f32 g_unk_710164ba70;        // the tile size
 
-void fn_7100eb7700(void* part, u32 a, u32 b, u32 c);
+void fn_7100eb7700(void* item, bool shown, bool a, bool b);
 
 // The text of an id, counting the read.
 static inline const base::global::CRntString& TextOf(const CStrId& id) {
@@ -333,7 +333,7 @@ void fn_7100e9748c(UnkMinimapOwner_le9748c* self) {
                 entry->box = box;
                 entry->state = 0;
                 if (UnkTileRecordPart_le9748c* part = self->records.Part(tile_name, 0))
-                    fn_7100eb7700(part, 0, 1, 0);
+                    fn_7100eb7700(part, false, true, false);
             }
         }
         for (UnkTileKind_le9748c& kind : cell->kinds)

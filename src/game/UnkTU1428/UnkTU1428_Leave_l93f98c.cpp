@@ -80,7 +80,7 @@ void fn_710093f98c(UnkMorphBall_l93f98c* self) {
     self->roll.active = false;
     self->roll.field_0x94[0] = 0.0f;
     self->roll.field_0x94[1] = 0.0f;
-    fn_710093fab8(self, false, 0.0f);
+    fn_710093fab8(self, 0.0f, false);
     fn_7100027044(&self->preset);
     fn_710097973c(reinterpret_cast<UnkCharacterMovementOwner_ovb0021*>(self));
 }

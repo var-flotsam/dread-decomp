@@ -1,7 +1,8 @@
 // CMinimapManager::CTunableMinimapManager's unit (tools/tu_map.py; the unit has no reliable name): the keyed array
 // of ids and words (erase, insert, grow-to-index and copy assignment), the same for the string-id and word-pair
 // records, the input queue's per-frame update, the hashed set's find-or-insert, the blackboard flag setters, a
-// tolerance comparison of two tagged records, and the map menu toggle. Names and layouts are placeholders.
+// tolerance comparison of two tagged records, the map menu toggle, the icon unlocks and the cutscene-end callback.
+// Names and layouts are placeholders.
 #include <new>
 
 #include "base/UnkAtExit.h"
@@ -24,6 +25,11 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMapMenuController.h"
 #include "game/UnkMinimapRecord.h"
+#include "game/UnkTU2564.h"
+#include "game/UnkTU1645.h"
+#include "game/UnkMinimapIconKinds.h"
+#include "game/UnkMapData.h"
+#include "game/UnkItemProperties.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1689.h"
@@ -224,7 +230,9 @@ struct UnkKeyOwner_b0200 {
 // As src/game/CMinimapManager/fn_7100ea5c40.cpp declares it.
 struct UnkRecord_e9bf60;
 struct UnkRecordBuckets;
-void fn_7100e94608(UnkKeyOwner_b0200* self, UnkNoArg, void* arg, void* value);
+struct UnkMmLookup_b0199;
+struct UnkMmSrc_b0199;
+void fn_7100e94608(UnkMmLookup_b0199* self, UnkNoArg, UnkMmSrc_b0199* src, u8* value);
 
 void* fn_7100e944bc(UnkKeyOwner_b0200* self, const CStrId* key, void* arg) {
     UnkKeyBuckets_b0200* buckets = &self->records;
@@ -244,7 +252,7 @@ void* fn_7100e944bc(UnkKeyOwner_b0200* self, const CStrId* key, void* arg) {
     if (!node) {
         node = fn_7100eb39f0(buckets, key).node;
         self->keys.PushBack(*key);
-        fn_7100e94608(self, UnkNoArg(), arg, node->value);
+        fn_7100e94608(reinterpret_cast<UnkMmLookup_b0199*>(self), UnkNoArg(), static_cast<UnkMmSrc_b0199*>(arg), node->value);
     }
     return node->value;
 }
@@ -274,6 +282,117 @@ void fn_7100e9cbac(void* world, const CStrId* current, CStrId* id, bool flag) {
             fn_7100332c80(s, (UnkPropertyName*)&key.id, &v);
         }
     }
+}
+
+extern StrIdBase g_unk_71727c4668;
+extern CStrId g_unk_71727c83d0;
+
+struct UnkMinimapHiddenView_e9c43c {
+    u8 pad_0x0[0xd642c8];
+    CRntVector<CStrId> hidden_kinds;
+};
+
+// The item's qualified id, built on first use.
+inline const CStrId& BuiltItemId_e9c43c(UnkPropertyEx<>& item) {
+    CGameBBPropID& id = ItemQualifiedId(item);
+    if (id.id.data == &g_string_pool->empty)
+        fn_7100ae9a10(&id, ItemSource(item), CStrId::Empty());
+    return id.id;
+}
+
+// When an item is picked up, takes the icon kinds it unlocks out of the hidden ones (the magnet glove sets a
+// blackboard flag instead), then refreshes the map.
+void fn_7100e9c43c(UnkMapData* map, const CStrId* id) {
+    UnkMinimapHiddenView_e9c43c* self = reinterpret_cast<UnkMinimapHiddenView_e9c43c*>(map);
+    if (*id == BuiltItemId_e9c43c(g_unk_717275aa58)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8198);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c81a0);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275ac58)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8058);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c81e0);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a518)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8158);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8160);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8168);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8170);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a598)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8178);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8180);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8368);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8370);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8358);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8360);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c83c0);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a758)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c81f8);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8200);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c80c8);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a6d8)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8208);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8210);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a658)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8218);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8220);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a5d8)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8188);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8190);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c83a0);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8398);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275aad8)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c81a8);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c83b0);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275ab98)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c83a8);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a418)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8390);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a798)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c83d0);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a4d8)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c80b8);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8378);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8380);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a818)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c80d0);
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c8348);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275aa98)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c80e8);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a918)) {
+        fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c80d8);
+    } else if (*id == BuiltItemId_e9c43c(g_unk_717275a9d8)) {
+        fn_7100e9cbac(map, &static_cast<const CStrId&>(g_unk_71727c7fe8),
+                      &static_cast<CStrId&>(g_unk_71727c4668), true);
+    }
+    fn_7100e957a8(reinterpret_cast<UnkMinimapOwner*>(map));
+}
+
+struct UnkMapEvent_le9d0b8 {
+    CStrId id;          // 0x0
+    f32 progress;       // 0x8
+    bool finished;      // 0xc
+};
+
+// When an event finishes (flag set, progress at 1.0) and the game intro's flashback-end cutscene has been played,
+// passes the event's id on to the map data.
+bool fn_7100e9d0b8(UnkMapData* map, UnkMapEvent_le9d0b8* event) {
+    if (event->finished && event->progress == 1.0f) {
+        static CFilePathStrId s_intro("cutscenes/0001gameintro_flashbackend/0001gameintro_flashbackend.bmscu", true);
+        u32 played;
+        {
+            void* manager = g_unk_7101d47330;
+            CFilePathStrId path(s_intro);
+            played = fn_710119882c(manager, &path);
+        }
+        if (played)
+            fn_7100e9c43c(map, &event->id);
+    }
+    return false;
+}
+
+// The event's callback: hands a copy of it on.
+bool fn_7100eb33c8(UnkMapData* map, const UnkMapEvent_le9d0b8& event) {
+    UnkMapEvent_le9d0b8 copy = event;
+    fn_7100e9d0b8(map, &copy);
+    return false;
 }
 
 struct UnkNamedId_b0200 : GameBBPropDef {

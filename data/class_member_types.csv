@@ -34,7 +34,7 @@ SamusMovementOffsetMode,0x4,0x4,game/SamusMovementOffsetMode.h,"How CSamusMoveme
 DamageRequest,0x100,0x8,game/DamageRequest.h,"The record of one hit's damage (CWeaponMovement's damage and hit_damage), laid out by hand in game/DamageRequest.h: not reflected, built in tools/tu_map.py unit 1370."
 base::global::CRntVector<WeaponHit>,0x28,0x8,game/WeaponHit.h,"The actors a weapon has hit (CWeaponMovement's hits); game/WeaponHit.h lays the element out and brings the array."
 CCharClassWeaponMovement*,0x8,0x8,class CCharClassWeaponMovement;,"A weapon movement's character class (CWeaponMovement's char_class); the movement's header needs only the name."
-CameraView,0x30,0x4,game/CameraView.h,"A camera controller's view: position, direction, a third vector, field of view and two scalars (CCameraCtrl's view and dest_view), laid out by hand in game/CameraView.h."
+CameraView,0x30,0x4,game/CameraView.h,"A camera controller's view: position, direction, up vector, field of view, roll and distance to what it looks at (CCameraCtrl's view and dest_view), laid out by hand in game/CameraView.h."
 base::DeferredSet<base::DeferredCallback<CCameraCtrl*>>,0x80,0x8,game/CameraCtrlCallbacks.h,"The callbacks a camera controller calls when it is possessed or unpossessed (CCameraCtrl's on_possess and on_unpossess); game/CameraCtrlCallbacks.h brings what spells it."
 Transform,0x5c,0x4,game/UnkXformNode.h,"A transform: matrix, cached angles and scale, and their flags (CMovementComponent's last_owner_xform, a copy of its owner's at +0x38), laid out in game/UnkXformNode.h; fn_7100025624 constructs one in place."
 CollisionHit,0x48,0x8,game/CollisionHit.h,"The record of one collision query's hit (CMovementComponent's floor and field_0x178), laid out by hand in game/CollisionHit.h."
@@ -260,3 +260,61 @@ base::global::CRntVector<std::unique_ptr<GUI::CHUD::SResourceAnimation>>,0x28,0x
 base::global::CRntVector<u64>,0x28,0x8,base/global/CRntVector.h,"An array whose element type is not known, of eight bytes for want of better evidence (GUI::CHUD's field_0x2f0, a documented unknown)."
 base::DeferredCallback<u32>,0x18,0x8,base/DeferredSet.h,"A callback in the game manager's set at +0x1f28, given a number: GUI::CHUD's `map_border_alert`."
 GUI::CDisplayObjectContainer*,0x8,0x8,namespace GUI { class CDisplayObjectContainer; },A container of a layout (GUI::CHUD's boss rush panel).
+"std::array<base::CallbackState, 2>",0xe0,0x8,base/StateMachine.h,"The states a component's state machine runs, each calling the component back (CWeightActivablePropComponent's and CSensorDoorComponent's `states`)."
+"std::array<base::CallbackState, 3>",0x150,0x8,base/StateMachine.h,"The states a component's state machine runs, each calling the component back (CEmmyValveComponent's, CQuarentineDoorComponent's and CRinkaUnitComponent's `states`)."
+base::TimedCurve,0x50,0x8,base/TimedCurve.h,"A value that runs to a target over a time, held by value (CFloatingPropActingComponent's `water_movement_curve`); base/TimedCurve.h lays it out."
+SoundListener,0x8,0x8,game/SoundListener.h,What a component gives a playing sound to hear that it is over and to answer for its owner (CPositionalSoundComponent's and CAreaSoundComponent's `sound_listener`); game/SoundListener.h declares it.
+ShotLaunch,0x98,0x8,game/ShotLaunch.h,What a launch configuration works out for a shot (CShotComponent's `best_launch`); game/ShotLaunch.h lays it out.
+ShotLaunchChooser,0x10,0x8,game/ShotLaunch.h,"The function asked which of two launches to keep, with its context (CShotComponent's `launch_chooser`)."
+base::global::CRntVector<base::global::CName>,0x28,0x8,base/global/NameVector.h,Names kept as their hashes (CScriptComponent's `missing_functions`).
+"base::FixedVector<SceneEffect*, 50>",0x194,0x4,game/ScorpiusGasEffects.h,"A list of up to fifty effects, its 32-bit count first and the pointers in place after it (CScorpiusFXComponent's `gas_effects`)."
+GunListener,0x20,0x8,game/GunListener.h,An object's registration with an actor's gun component (CMorphBallLauncherComponent's `gun_listener`); game/GunListener.h lays it out.
+CCharClassMorphBallLauncherComponent*,0x8,0x8,class CCharClassMorphBallLauncherComponent;,"CMorphBallLauncherComponent's definition, the character class the component is set up from (its `launcher_def`); the component's header needs only the name."
+base::global::CRntVector<CEntity*>,0x28,0x8,game/EntityVector.h,A vector of entities (CCharClassSetDoorStateEvent's `door_entities`); the header needs only the name of the element's class.
+"std::array<sound::CAudioMaterial, 16>",0x500,0x8,game/AudioMaterial.h,"sound::CAudioPreset's arrMatFiles: the files of each of the sixteen base::snd::EMaterial, as the CArray it is reflected as holds them."
+GUI::SpriteBlendMode,0x4,0x4,game/GUI/DisplayModes.h,"How a sprite, a sprite grid or a text is blended (GUI::CSprite's, GUI::CSpriteGrid's, GUI::CLabel's and GUI::CText's `blend_mode`); game/GUI/DisplayModes.h gives the two values the game's names."
+GUI::TextureFit,0x4,0x4,game/GUI/DisplayModes.h,How a sprite's texture is fitted along one axis (GUI::CSprite's `u_sel_mode` and `v_sel_mode`); game/GUI/DisplayModes.h gives the four values the game's names.
+GUI::TextAlignment,0x4,0x4,game/GUI/DisplayModes.h,Which side a text is laid out from (GUI::CLabel's and GUI::CText's `text_alignment`); game/GUI/DisplayModes.h gives the three values the game's names.
+GUI::TextVerticalAlignment,0x4,0x4,game/GUI/DisplayModes.h,Which edge a text is laid out from (GUI::CLabel's `text_vertical_alignment`); game/GUI/DisplayModes.h gives the three values the game's names.
+GUI::TextBorder,0x4,0x4,game/GUI/DisplayModes.h,What a label draws behind its text (GUI::CLabel's `text_border`); game/GUI/DisplayModes.h says what each value draws.
+SceneSprite*,0x8,0x8,class SceneSprite;,"The scene object that shows an image (GUI::CSprite's `scene_sprite`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+SceneSpriteBatch*,0x8,0x8,class SceneSpriteBatch;,"A scene object that draws several sprites at once (GUI::CSprite's `batch`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+SceneSpriteGrid*,0x8,0x8,class SceneSpriteGrid;,"The scene object that shows an image in rows and columns of cells (GUI::CSpriteGrid's `scene_grid`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+SceneText*,0x8,0x8,class SceneText;,"The scene object that shows a text (GUI::CText's `scene_text`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+SceneCameraAnimation*,0x8,0x8,class SceneCameraAnimation;,"The scene object that plays a camera animation file (GUI::CScene3D's `camera_animation`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+GUI::CSpriteSheetItem*,0x8,0x8,namespace GUI { class CSpriteSheetItem; },"An image of a sprite sheet (GUI::CSprite's `sprite_sheet_item`), the class reflection names in GUI::CSpriteSheetItem*; the header needs only the name."
+GUI::Font*,0x8,0x8,namespace GUI { class Font; },"A font the GUI root loads by its id (GUI::CLabel's and GUI::CText's `font`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+base::WideString,0x20,0x8,base/WideString.h,A text of 32-bit characters held by value (GUI::CLabel's `text`); base/WideString.h lays it out.
+base::DeferredSet<base::DeferredCallback<bool>>,0x80,0x8,base/DeferredSet.h,A set of callbacks called with a flag (GUI::CLabel's `on_typing_finished`).
+base::LinkedList<GUI::LabelPage*>,0x30,0x8,game/GUI/LabelPages.h,The pages of a label (GUI::CLabel's `pages`); game/GUI/LabelPages.h lays a page and its lines out.
+base::LinkedList<GUI::SceneProp*>,0x30,0x8,game/GUI/SceneProps.h,The entities a 3D scene shows beside its own (GUI::CScene3D's `props`); game/GUI/SceneProps.h lays one out.
+"base::global::CRntDictionary<base::global::CStrId, u64>",0x48,0x8,base/global/CRntDictionary.h,A dictionary by string id whose values are eight plain bytes (GUI::CScene3D's two).
+base::input::InputListener,0x9a0,0x8,base/input/InputListener.h,"What the input system hands the events of the buttons to, held by value (GUI::CScene3D's `input_listener`); base/input/InputListener.h lays it out."
+CCharClass*,0x8,0x8,class CCharClass;,A character class (GUI::CModel3D's `custom_char_class`); the header needs only the name.
+GUI::CButton*,0x8,0x8,namespace GUI { class CButton; },A button (GUI::CDebugMenuEntryItemRenderer's `text_button`); the header needs only the name.
+GUI::CList*,0x8,0x8,namespace GUI { class CList; },A list of display objects (GUI::CMainMenuComposition's `list`); the header needs only the name.
+GUI::CHUD*,0x8,0x8,namespace GUI { class CHUD; },The HUD (GUI::CHUD::SResourceAnimation's `hud`); the header needs only the name.
+GUI::CGlobalMapArea*,0x8,0x8,namespace GUI { class CGlobalMapArea; },An area of the global map (GUI::CGlobalMapArea's four neighbours); the header needs only the name.
+GUI::CArchivesInspectorComposition*,0x8,0x8,namespace GUI { class CArchivesInspectorComposition; },The view of one archive (GUI::CChozoGalleryBase's `inspector`); the header needs only the name.
+base::DeferredCallback<GUI::Event*>,0x18,0x8,game/GUI/EventCallbacks.h,"A callback called with the event that closed a composition, or with none (GUI::CNewGameButton's `pop_up_closed`, GUI::CHUD's `optical_camo_pop_up_closed`)."
+base::DeferredSet<base::DeferredCallback<GUI::Event*>>,0x80,0x8,game/GUI/EventCallbacks.h,The callbacks of those who wait for a composition to close (GUI::CPopUpComposition's `on_closed`).
+GUI::ObjectCallback,0x10,0x8,game/GUI/CompositionMembers.h,A function and the object to call it with (GUI::CPopUpComposition's `on_accept`); game/GUI/CompositionMembers.h lays it out.
+base::global::CRntVector<GUI::MenuEntry*>,0x28,0x8,game/GUI/CompositionMembers.h,"The entries of a menu, owned (GUI::CMenuEntryDataSet's `entries`); game/GUI/CompositionMembers.h lays one out."
+base::global::CRntVector<GUI::LegendEntry*>,0x28,0x8,game/GUI/CompositionMembers.h,"The entries of a legend, owned (GUI::CLegendMenuEntryDataSet's `entries`); game/GUI/CompositionMembers.h lays one out."
+base::global::CRntVector<GUI::GalleryItem>,0x28,0x8,game/GUI/CompositionMembers.h,The memories of a gallery (GUI::CChozoGalleryBase's `items`); game/GUI/CompositionMembers.h lays one out.
+base::global::CRntVector<GUI::QueuedPopUp>,0x28,0x8,game/GUI/CompositionMembers.h,The pop-ups that wait for the one shown (GUI::CPopUpComposition's `queue`); game/GUI/CompositionMembers.h lays one out.
+base::global::CRntVector<GUI::IngameMenuState>,0x28,0x8,game/GUI/CompositionMembers.h,What the in-game menu does in each of its states (GUI::CIngameMenu's `states`); game/GUI/CompositionMembers.h lays one out.
+GUI::HiddenFlags,0x28,0x8,game/GUI/CompositionMembers.h,"A list of flags, one a memory or an archive (GUI::CEndingRewardsComposition's `hidden_memories`); game/GUI/CompositionMembers.h says what they are."
+base::global::CRntVector<s32>,0x28,0x8,base/global/CRntVector.h,A list of numbers (GUI::CChozoGalleryBase's `memories_to_reveal`).
+base::core::CBaseObject*,0x8,0x8,namespace base::core { class CBaseObject; },An object with reflection (GUI::CIntTunableButton's `tunable_object`); the header needs only the name.
+const base::reflection::CEnumType*,0x8,0x8,namespace base::reflection { class CEnumType; },The type of an enum (GUI::CIntTunableButton's `value_names`); the header needs only the name.
+base::reflection::ReflectedField*,0x8,0x8,namespace base::reflection { class ReflectedField; },"A field that reflection describes (GUI::CIntTunableButton's `tunable_field`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+base::LinkedList<GUI::CLabel*>,0x30,0x8,game/GUI/LabelList.h,The labels that show the pieces of a menu entry's value (GUI::CScrollMenuEntryItemRenderer's `value_labels`).
+base::DeferredSet<void>,0x80,0x8,base/DeferredSet.h,"A set of callbacks that nothing found adds to or calls, so what they are called with is not known (GUI::CPopUpGeneric's two)."
+base::global::CRntVector<WeakHandle*>,0x28,0x8,game/GUI/HandleVector.h,"Weak handles to display objects, counted (GUI::CCustomMarkersDialog's `marker_buttons`)."
+base::DeferredCallback<const GUI::MissionLogEntry&>,0x18,0x8,game/GUI/MissionLogEntry.h,A callback called with an entry for the mission log (GUI::CIngameMenu's `mission_log_entry_added`); game/GUI/MissionLogEntry.h lays the entry out.
+VignetteCallbacks,0x28,0x8,game/PickableItemMembers.h,"The breakable vignettes in front of an item, each with a callback (CPickableItemComponent's `vignettes`); game/PickableItemMembers.h says what they are."
+base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>>,0x80,0x8,game/PickableItemMembers.h,The callbacks told when an item is picked up or can be seen (CPickableItemComponent's `on_item_picked` and `on_unveiled`).
+BreakableTile*,0x8,0x8,struct BreakableTile;,"A tile of a CBreakableTileGroup (CPickableItemComponent's `breakable_tile`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+IPath::EType,0x4,0x4,reflected/IPath.h,"How a path is followed: the reflected enum nested in IPath, whose header declares it with its values."
+CLiquidPoolBaseComponent::ELiquidType,0x4,0x4,game/CLiquidPoolBaseComponent.h,"A kind of liquid: the reflected enum of a class that has no declaration yet; the header declares it with its registered values."

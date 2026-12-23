@@ -11,6 +11,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CChozoCommanderXLifeComponent.h"
 #include "game/CCutsceneComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/CScenario.h"
@@ -31,7 +32,6 @@
 
 using base::global::CStrId;
 
-void fn_71008bdd84(void* self, bool flag);
 void fn_71008c0000();
 extern __attribute__((visibility("hidden"))) char g_unk_71727302a0[];
 

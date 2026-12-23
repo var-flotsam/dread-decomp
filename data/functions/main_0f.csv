@@ -10,12 +10,12 @@ address,size,name,name_source,subsystem,status
 0x7100f00f20,44,fn_7100f00f20,unknown,script/bindings?,O
 0x7100f00f4c,632,fn_7100f00f4c,unknown,unknown,O
 0x7100f011c4,804,fn_7100f011c4,unknown,unknown,O
-0x7100f014e8,848,fn_7100f014e8,unknown,media?,U
+0x7100f014e8,848,fn_7100f014e8,unknown,media?,O
 0x7100f01838,2204,fn_7100f01838,unknown,unknown,U
 0x7100f020d4,156,fn_7100f020d4,unknown,unknown,O
 0x7100f02170,156,fn_7100f02170,unknown,game?,O
 0x7100f0220c,184,fn_7100f0220c,unknown,unknown,O
-0x7100f022c4,612,fn_7100f022c4,unknown,media?,U
+0x7100f022c4,612,fn_7100f022c4,unknown,media?,O
 0x7100f02528,152,fn_7100f02528,unknown,unknown,O
 0x7100f025c0,152,fn_7100f025c0,unknown,unknown,O
 0x7100f02660,224,fn_7100f02660,unknown,unknown,O
@@ -384,7 +384,7 @@ address,size,name,name_source,subsystem,status
 0x7100f14994,4,fn_7100f14994,unknown,engine/reflection?,O
 0x7100f149a0,480,fn_7100f149a0,unknown,engine/reflection?,O
 0x7100f14b80,12,fn_7100f14b80,unknown,unknown,O
-0x7100f14b90,260,fn_7100f14b90,unknown,game?,U
+0x7100f14b90,260,fn_7100f14b90,unknown,game?,O
 0x7100f14ca0,268,fn_7100f14ca0,unknown,game?,O
 0x7100f14db0,208,fn_7100f14db0,unknown,game?,O
 0x7100f14e80,252,fn_7100f14e80,unknown,unknown,O
@@ -4979,7 +4979,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc0710,252,lua_lib::__eq_cab5d8,string,script/bindings,O
 0x7100fc0810,308,lua_lib::__newindex_cab5d8,string,script/bindings,O
 0x7100fc0950,296,lua_lib::__index_cab5d8,string,script/bindings,O
-0x7100fc0a80,1440,fn_7100fc0a80,unknown,engine/reflection?,U
+0x7100fc0a80,1440,fn_7100fc0a80,unknown,engine/reflection?,O
 0x7100fc1020,220,fn_7100fc1020,unknown,unknown,O
 0x7100fc10fc,360,fn_7100fc10fc,unknown,gui?,O
 0x7100fc1264,88,fn_7100fc1264,unknown,unknown,O

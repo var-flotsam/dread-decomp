@@ -10,11 +10,6 @@ struct UnkMovementOwner {
     UnkAnimationComponent* animation;
 };
 
-struct UnkMovement_71010d0e38 {
-    u8 pad_0x0[0x30];
-    UnkMovementOwner* owner;
-};
-
 bool fn_71010d0e38(UnkMovement_71010d0e38* self) {
     if (self->owner) {
         if (UnkAnimationComponent* animation = self->owner->animation) {

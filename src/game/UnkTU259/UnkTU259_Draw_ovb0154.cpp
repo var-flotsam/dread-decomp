@@ -51,7 +51,6 @@ extern "C" float powf(float, float);
 
 struct UnkCollector_l1ce86c;
 void fn_71001ce86c(UnkCollector_l1ce86c* self, bool repack);
-void fn_71001cf790(UnkGfxO_b0154* self, s32 a);
 void fn_710014e6fc(void* p);
 void fn_710014dc5c(void* p);
 void fn_710014ddbc(void* p);
@@ -491,7 +490,7 @@ void fn_71001cf5e4(UnkGfxO_b0154* self, s32 mode) {
     g_unk_716e554938 = 0;
     fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 0, 0, 0);
     if (mode != 2)
-        fn_71001cf790(self, 1);
+        fn_71001cf790(reinterpret_cast<UnkDrawGather259*>(self), true);
     UnkDrawObject_b0154o** p = self->objects;
     for (u32 n = self->object_count; n != 0; n--) {
         UnkDrawObject_b0154o* object = *p++;

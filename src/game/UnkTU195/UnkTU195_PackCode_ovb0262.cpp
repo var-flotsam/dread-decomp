@@ -39,7 +39,7 @@ static inline f32 Distance(const CVector3D* a, const CVector3D* b) {
 }
 
 u32 fn_7100168f30(UnkPackKind_ovb0262k* self, u32 argument, u32 value, UnkPackContext_ovb0262k* context,
-                  void* unused, const CVector3D* a, const CVector3D* b, f32) {
+                  void* unused, const CVector3D* a, f32 radius, const CVector3D* b) {
     u32 index = argument - 2;
     index = (index >> 1) | (index << 31);
     u32 selector = index <= 6 ? g_unk_7101648094[(s32)index] : 0;

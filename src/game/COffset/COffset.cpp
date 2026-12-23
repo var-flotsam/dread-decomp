@@ -3,11 +3,10 @@
 // which fn_7100622194 holds, else the float at +0x414. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CNailongAIComponent.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-bool fn_7100622194(ReflectedObject* ai);
 
 struct UnkNailongOther {
     u8 pad_0x0[0x240];

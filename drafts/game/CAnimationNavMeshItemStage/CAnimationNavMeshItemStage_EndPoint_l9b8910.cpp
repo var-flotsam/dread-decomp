@@ -71,84 +71,79 @@ struct UnkNavMeshItemStage_l9b8910 {
     UnkNavMeshStageObject_l9b8910* object;  // 0x8
 };
 
-// A transform's rotation rows with no translation part, then its translation row.
-struct UnkNavMeshMatrix_l9b8910 {
-    f32 m[16];
-
-    explicit UnkNavMeshMatrix_l9b8910(const Matrix44& src) {
-        m[0] = src.m[0];
-        m[1] = src.m[1];
-        m[2] = src.m[2];
-        m[3] = 0.0f;
-        m[4] = src.m[4];
-        m[5] = src.m[5];
-        m[6] = src.m[6];
-        m[7] = 0.0f;
-        m[8] = src.m[8];
-        m[9] = src.m[9];
-        m[10] = src.m[10];
-        m[11] = 0.0f;
-        m[12] = src.m[12];
-        m[13] = src.m[13];
-        m[14] = src.m[14];
-        m[15] = src.m[15];
-    }
-};
+// A matrix with its translation cleared.
+static inline Matrix44 WithoutTranslation(const Matrix44& m) {
+    Matrix44 rotation;
+    base::math::CopyMatrix(&rotation, m);
+    rotation.m[3] = 0.0f;
+    rotation.m[7] = 0.0f;
+    rotation.m[11] = 0.0f;
+    return rotation;
+}
 
 // A 2D point, returned through x8.
 struct UnkNavMeshEndPoint_l9b8910 : CVector2D {
-    explicit UnkNavMeshEndPoint_l9b8910(const CVector3D& v) { fn_710007b430(this, &v); }
-    explicit UnkNavMeshEndPoint_l9b8910(const CVector2D& o) {
-        x = o.x;
-        y = o.y;
-    }
+    UnkNavMeshEndPoint_l9b8910() {}
     UnkNavMeshEndPoint_l9b8910(const UnkNavMeshEndPoint_l9b8910& o) {
         x = o.x;
         y = o.y;
     }
+    void Set(const CVector2D& o) {
+        x = o.x;
+        y = o.y;
+    }
 };
 
-UnkNavMeshEndPoint_l9b8910 fn_71009b8910(UnkNavMeshItemStage_l9b8910* self) {
+// Where the item's animation has moved to, turned as the owner is; returns how many points it wrote (none when nothing moves it).
+static inline s32 AnimationEnd(UnkNavMeshItemStage_l9b8910* self, CVector2D* out) {
     CVector3D pos = g_unk_710164779c;
     UnkNavMeshStageObject_l9b8910*& object = self->object;
-    if (object && object->owner) {
-        CStrId name(g_empty_str_id);
-        if (UnkAnimationNavMeshItem_ov110* item = fn_71009b8c78(object->owner)) {
-            UnkAnimId_ov110 id = CAnimationNavMeshItemComponent_GetAnimationId(item);
-            name.ReleaseAndTake(reinterpret_cast<CStrId&>(id));
-        }
-        if (UnkWeakTarget* target = fn_71007e4924(object->owner)) {
-            u64 key = name.data->Key();
-            UnkTimeline* timeline = static_cast<UnkTimeline*>(
-                fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(target), reinterpret_cast<void*>(key)));
-            if (timeline) {
-                UnkAnimationComponent* animation = reinterpret_cast<UnkAnimationComponent*>(target);
-                UnkStruct_71007142e8 motion;
-                fn_71007142e8(&motion);
-                // Up to how far the animation has played, or over its whole length.
-                if (fn_710117ae38(animation, key, false)) {
-                    f32 end = fn_7101177ea0(animation, 0xf4061ff25a2163d6ull);
-                    if (end != 0.0f) {
-                        UnkMotionTracks* tracks = timeline->tracks;
-                        UnkFlags_71007142e8 flags(2);
-                        fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, end);
-                    }
-                } else {
-                    UnkMotionTracks* tracks = timeline->tracks;
-                    UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
-                    fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
-                }
-                UnkNavMeshMatrix_l9b8910 world(fn_710002614c(&object->owner->transform));
-                if (motion.mode) {
-                    const Matrix44& m = fn_710002614c(reinterpret_cast<const Matrix44*>(&motion.xform));
-                    pos = CVector3D{m.m[3], m.m[7], m.m[11]};
-                    base::math::Vector3 moved = TransformPointByMatrixWithPerspectiveDivide(
-                        reinterpret_cast<const UnkMat4f*>(&world), reinterpret_cast<const base::math::Vector3*>(&pos));
-                    pos = *reinterpret_cast<const CVector3D*>(&moved);
-                    return UnkNavMeshEndPoint_l9b8910(pos);
-                }
-            }
-        }
+    if (!object || !object->owner)
+        return 0;
+    CStrId name(g_empty_str_id);
+    if (UnkAnimationNavMeshItem_ov110* item = fn_71009b8c78(object->owner)) {
+        UnkAnimId_ov110 id = CAnimationNavMeshItemComponent_GetAnimationId(item);
+        name.ReleaseAndTake(reinterpret_cast<CStrId&>(id));
     }
-    return UnkNavMeshEndPoint_l9b8910(g_unk_7101647780);
+    UnkWeakTarget* target = fn_71007e4924(object->owner);
+    if (!target)
+        return 0;
+    u64 key = name.data->Key();
+    UnkTimeline* timeline = static_cast<UnkTimeline*>(
+        fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(target), reinterpret_cast<void*>(key)));
+    if (!timeline)
+        return 0;
+    UnkAnimationComponent* animation = reinterpret_cast<UnkAnimationComponent*>(target);
+    UnkStruct_71007142e8 motion;
+    fn_71007142e8(&motion);
+    // Up to how far the animation has played, or over its whole length.
+    if (fn_710117ae38(animation, key, false)) {
+        f32 end = fn_7101177ea0(animation, 0xf4061ff25a2163d6ull);
+        if (end != 0.0f) {
+            UnkMotionTracks* tracks = timeline->tracks;
+            UnkFlags_71007142e8 flags(2);
+            fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, end);
+        }
+    } else {
+        UnkMotionTracks* tracks = timeline->tracks;
+        UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
+        fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
+    }
+    Matrix44 world = WithoutTranslation(fn_710002614c(&object->owner->transform));
+    if (!motion.mode)
+        return 0;
+    const Matrix44& m = fn_710002614c(reinterpret_cast<const Matrix44*>(&motion.xform));
+    pos = CVector3D{m.m[3], m.m[7], m.m[11]};
+    base::math::Vector3 moved = TransformPointByMatrixWithPerspectiveDivide(
+        reinterpret_cast<const UnkMat4f*>(&world), reinterpret_cast<const base::math::Vector3*>(&pos));
+    pos = *reinterpret_cast<const CVector3D*>(&moved);
+    fn_710007b430(out, &pos);
+    return 1;
+}
+
+UnkNavMeshEndPoint_l9b8910 fn_71009b8910(UnkNavMeshItemStage_l9b8910* self) {
+    UnkNavMeshEndPoint_l9b8910 end;
+    if (AnimationEnd(self, &end) == 0)
+        end.Set(g_unk_7101647780);
+    return end;
 }

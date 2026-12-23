@@ -3430,7 +3430,7 @@ address,size,name,name_source,subsystem,status
 0x710027a92c,1172,fn_710027a92c,unknown,ai/navmesh?,U
 0x710027adc0,536,fn_710027adc0,unknown,ai/navmesh?,O
 0x710027afe0,356,fn_710027afe0,unknown,ai/navmesh?,O
-0x710027b144,576,fn_710027b144,unknown,ai/navmesh?,U
+0x710027b144,576,fn_710027b144,unknown,ai/navmesh?,O
 0x710027b384,1020,fn_710027b384,unknown,ai/navmesh?,U
 0x710027b780,1136,fn_710027b780,unknown,ai/navmesh?,O
 0x710027bbf0,1348,fn_710027bbf0,unknown,ai/navmesh?,m
@@ -3774,7 +3774,7 @@ address,size,name,name_source,subsystem,status
 0x71002ae2d8,8,fn_71002ae2d8,unknown,ai/navmesh?,O
 0x71002ae2e0,8,fn_71002ae2e0,unknown,ai/navmesh?,O
 0x71002ae2e8,8,fn_71002ae2e8,unknown,ai/navmesh?,O
-0x71002ae2f0,464,fn_71002ae2f0,unknown,ai/navmesh?,U
+0x71002ae2f0,464,fn_71002ae2f0,unknown,ai/navmesh?,O
 0x71002ae4c0,12,navmesh::SNavMeshPath::refl_Equals,reflection,ai/navmesh,O
 0x71002ae4cc,8,navmesh::SNavMeshPath::refl_Hash,reflection,ai/navmesh,O
 0x71002ae4d4,28,navmesh::SNavMeshPath::refl_TypeOf,reflection,ai/navmesh,O
