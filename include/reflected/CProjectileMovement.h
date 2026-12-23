@@ -12,6 +12,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/CLiquidPoolBaseComponent.h"
 #include "game/CollisionHit.h"
 #include "game/SubAreaCallback.h"
 #include "types.h"
@@ -43,7 +44,7 @@ public:
     WeakHandle* collision_collider = nullptr;  // 0x4a8: the collider checked for collisions (the name is inferred, after sColliderToCheckCollisions)
     WeakHandle* damage_collider = nullptr;  // 0x4b0: the collider checked for damage (the name is inferred, after sColliderToCheckDamage)
     base::math::CVector3D projectile_velocity = {};  // 0x4b8: the velocity the projectile flies with, apart from CMovementComponent's own velocity (the name is inferred)
-    base::math::CVector3D last_shooter_pos = {};  // 0x4c4: where the actor at +0x230 was at the last update (the name is inferred)
+    base::math::CVector3D last_shooter_pos = {};  // 0x4c4: where the shooter was at the last update (the name is inferred)
     WeakHandle* hit_listener = nullptr;  // 0x4d0: what is told about the projectile's hits (the name is inferred)
     base::color::CColor4F color = {1.0f, 1.0f, 1.0f, 1.0f};  // 0x4d8: a colour of the projectile, white unless its class sets one (the name is inferred)
     bool has_color = false;  // 0x4e8: whether color has been set (the name is inferred)
@@ -65,12 +66,12 @@ public:
     u32 overlap_mask = 0;  // 0x574: the collision layers of that check (the name is inferred)
     bool stopped = false;  // 0x578: whether the projectile has stopped moving (the name is inferred)
     bool in_liquid = false;  // 0x579: whether the projectile is in a liquid (the name is inferred)
-    u32 liquid_type = 0;  // 0x57c: which liquid the projectile is in, a CLiquidPoolBaseComponent::ELiquidType (the name is inferred)
+    CLiquidPoolBaseComponent::ELiquidType liquid_type = {};  // 0x57c: which liquid the projectile is in (the name is inferred)
     base::core::CAssetLink liquid_splash_sound;  // 0x580: the sound of the projectile entering or leaving a liquid (the name is its preset's, liquidsplash)
     base::global::CStrId timeline_id;  // 0x598: the id of the timeline started last (the name is inferred)
     SubAreaCallback sub_area_callback;  // 0x5a0: its registration for changes of the sub-area (the name is inferred)
-    f32 launch_dir_y;  // 0x5b8: the y of the direction the parabola starts in (the name is inferred)
-    f32 launch_dir_x;  // 0x5bc: the x of the direction the parabola starts in (the name is inferred)
+    f32 launch_dir_y;  // 0x5b8: the size of the y of the direction the parabola starts in (the name is inferred)
+    f32 launch_dir_x;  // 0x5bc: the size of the x of the direction the parabola starts in (the name is inferred)
     f32 launch_speed;  // 0x5c0: the speed the parabola starts with (the name is inferred)
     CCharClassProjectileMovement* projectile_movement_def;  // 0x5c8: the component's definition as a CCharClassProjectileMovement, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };

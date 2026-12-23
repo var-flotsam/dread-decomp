@@ -7,6 +7,7 @@
 
 #include "reflected/behaviortree/CBaseAction.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/IPath.h"
 #include "types.h"
 
 class SLogicPath;
@@ -31,7 +32,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGroundShockerFollowPathAction() override;
     SLogicPath* path = nullptr;  // 0x30: the path to follow, held by the logic path component of the actor wpPathToFollow links to (the name is inferred)
-    s32 path_type = 2;  // 0x38: how the path is followed, from the AI component's ePathType: a value of the reflected IPath::EType (2 is PingPong) (the name is inferred)
+    IPath::EType path_type = IPath::EType::PingPong;  // 0x38: how the path is followed, from the AI component's ePathType (the name is inferred)
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CGroundShockerFollowPathAction) == 0x40, "behaviortree::CGroundShockerFollowPathAction size");
