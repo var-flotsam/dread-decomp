@@ -3270,7 +3270,7 @@ address,size,name,name_source,subsystem,status
 0x71009b4688,800,fn_71009b4688,unknown,game/player?,O
 0x71009b49a8,52,fn_71009b49a8,unknown,game/player?,O
 0x71009b49dc,372,fn_71009b49dc,unknown,game/player?,O
-0x71009b4b50,656,fn_71009b4b50,unknown,game/player?,U
+0x71009b4b50,656,fn_71009b4b50,unknown,game/player?,O
 0x71009b4de0,1148,fn_71009b4de0,unknown,game/player?,U
 0x71009b525c,392,fn_71009b525c,unknown,game/player?,O
 0x71009b53e4,20,fn_71009b53e4,unknown,game/player?,O

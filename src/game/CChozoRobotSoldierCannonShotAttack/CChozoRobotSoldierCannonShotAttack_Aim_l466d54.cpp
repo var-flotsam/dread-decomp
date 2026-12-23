@@ -21,7 +21,7 @@ bool fn_71004672a8(UnkCannonShotAim* self, f32 value, f32* bestScore, f32* bestV
                    Matrix44* bestMatrix);
 
 void fn_7100466d54(void* self, const Matrix44* frame, const CVector3D* targetPos, f32* outAngle,
-                   Matrix44* outMatrix) {
+                   Matrix44* outMatrix, bool) {
     f32 bestAngle = 0.0f;
     Matrix44 best;
     for (s32 i = 0; i < 16; i++)
