@@ -11,6 +11,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
+#include "game/CInventoryComponent.h"
 #include "game/CProgressStatsManager/CTunableProgressStatManager.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkBossAIComponent.h"
@@ -42,7 +43,6 @@ extern u8 g_unk_71726bc5a0[] __attribute__((visibility("hidden")));
 
 struct UnkCounters_b0166;
 struct UnkInventory_7101147868;
-void fn_7101148b6c(UnkInventory_7101147868* self, CRntVector<UnkRecord_7101147868>* records);
 void CInventoryComponent_AppendSamusInventoryRecord(UnkInventory_7101147868* self,
                                                     CRntVector<UnkRecord_7101147868>* records);
 struct UnkSelf_3afca0;
