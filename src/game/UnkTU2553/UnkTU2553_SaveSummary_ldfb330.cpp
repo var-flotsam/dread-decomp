@@ -31,9 +31,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-// Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
-
 // The text the language gives (as src/game/CScenario.cpp declares it).
 struct UnkDialogText : UnkGuiText {
     ~UnkDialogText() { fn_7100066e44(this); }

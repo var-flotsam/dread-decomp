@@ -44,8 +44,6 @@ using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::CVector4D;
 
-// Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 // As src/game/UnkTU2523/UnkTU2523_Misc_ovb0220.cpp defines it.
 struct UnkEntityUpd_b0220;
 void fn_7100d7b068(f32 dt, UnkEntityUpd_b0220* self, bool flag);

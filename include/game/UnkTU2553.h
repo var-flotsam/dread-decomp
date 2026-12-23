@@ -148,3 +148,7 @@ bool fn_7100de4a60();
 struct UnkResetManager_ldfe560;
 // Resets the scenario state and loads the scenario the blackboard at `index` names, if any.
 void fn_7100dfe560(UnkResetManager_ldfe560* self, u32 index);
+struct PropertyBag;  // game/PropertyBag.h
+// Calls the script function `name` with the arguments `fmt` describes, collecting what it returns in `results`;
+// true when the call returned 1.
+bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);

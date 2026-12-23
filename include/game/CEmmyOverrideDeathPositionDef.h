@@ -6,3 +6,4 @@
 #include "types.h"
 extern u32 g_unk_71726e1ee8;
 extern void* g_unk_7101a48248[];
+extern void* g_unk_7101a48298[];

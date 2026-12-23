@@ -18,6 +18,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU56.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -25,9 +26,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-// Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 
 struct UnkIngameMenu_l18cdfc {
     u8 pad_0x0[0x260];

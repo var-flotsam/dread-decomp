@@ -18,9 +18,6 @@ struct UnkWaveBeamGun_ovb0138 {
     bool fx_registered;
 };
 
-struct UnkPlasmaBeamGun_ovb0135;
-void CPowerBeamGun_PreloadEffects(UnkPlasmaBeamGun_ovb0135*);
-
 static inline UnkFxCache* GetCache() {
     if (!g_unk_71726b0cd8) {
         UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
