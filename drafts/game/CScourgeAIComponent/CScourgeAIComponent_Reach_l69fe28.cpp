@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CScourgeAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCircle2D.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/logic/collision/CCircleShape2D.h"
@@ -33,21 +34,12 @@ struct UnkScourgeHits_l69fe28 {
     f32 fraction;  // 0x40
 };
 
-// A circle: its centre and radius.
-struct UnkCircle_l69fe28 {
-    UnkVec2Result center;
-    f32 radius;
-
-    UnkCircle_l69fe28(const UnkVec2Result& c, f32 r) : center(c), radius(r) {}
-};
-
-struct UnkCircleShape_l69fe28;
-void fn_7100d616fc(UnkCircleShape_l69fe28* self, const UnkCircle_l69fe28* circle);
-
 struct UnkCircleShape_l69fe28 {
     u8 body[0xb0];
 
-    explicit UnkCircleShape_l69fe28(const UnkCircle_l69fe28& circle) { fn_7100d616fc(this, &circle); }
+    explicit UnkCircleShape_l69fe28(const UnkCircle2D& circle) {
+        fn_7100d616fc(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this), &circle);
+    }
     ~UnkCircleShape_l69fe28() { fn_7100d61750(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this)); }
 };
 
@@ -107,7 +99,7 @@ bool fn_710069fe28(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, 
         CVector2D center;
         fn_710007b430(&center, reinterpret_cast<const CVector3D*>(pos));
         f32 reach = width * 0.5f;
-        UnkCircleShape_l69fe28 shape(UnkCircle_l69fe28(reinterpret_cast<const UnkVec2Result&>(center), reach));
+        UnkCircleShape_l69fe28 shape(UnkCircle2D{center.x, center.y, reach});
         bool found = false;
         if (QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&shape),
                                                           reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), hits, 0) ||

@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/CTunableMenuHelperClass.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -12,8 +13,7 @@ using base::reflection::UnkTunable;
 #include "base/reflection/TypeObject.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 extern const base::reflection::CType g_unk_71727586d0 __attribute__((visibility("hidden")));
-// The functions' invokers (base::reflection::FunctionInvoker).
-base::reflection::CTypedValue fn_7100adeaf4(void* data, void* object, base::reflection::FunctionArguments* args);
+// The functions' invokers (base::reflection::FunctionInvoker); AddElement's is in the unit's header.
 void fn_7100add688(CFunction* fn, const char* name);
 base::reflection::UnkReflValue CTunableMenuHelperClass_InvokeSetInfo(void* data, void* object,
                                                                      base::reflection::FunctionArguments* args);

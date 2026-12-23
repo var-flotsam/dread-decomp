@@ -8,6 +8,7 @@
 #include "base/color/CColor4F.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkZeroVector3.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CItemLifeComponent.h"
 #include "game/UnkStruct_71727313a4.h"
@@ -21,8 +22,6 @@ using base::color::CColor4F;
 using base::global::CRntVector;
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-extern const CVector2D g_unk_7101647778;
 
 extern void* g_unk_7101a7eb08[];
 

@@ -3,6 +3,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"
+#include "game/CHeatableShieldComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -14,7 +15,6 @@
 
 using base::global::CStrId;
 
-u32 fn_710086bf60(UnkDoorLifePart_b56* part, void* event);
 void* fn_7100554660(void* object);
 
 struct UnkDamageKind_l5542c0 {
@@ -114,7 +114,7 @@ u32 fn_71005542c0(UnkEmmyAI_l5542c0* self, UnkDamageEvent_l5542c0* event) {
     UnkEmmyRecord_l5542c0* record = &self->record;
     u32 partResult = 0;
     if (UnkDoorLifePart_b56* part = fn_71005012bc(reinterpret_cast<UnkDoorLifeOwner_b56*>(self->owner)))
-        partResult = fn_710086bf60(part, event);
+        partResult = fn_710086bf60(part, reinterpret_cast<UnkDoorHit_l8ca3f8*>(event));
 
     u32 result = fn_7101105e44(reinterpret_cast<UnkSluggerAI*>(self), reinterpret_cast<UnkSluggerEvent*>(event));
     if (!result) {

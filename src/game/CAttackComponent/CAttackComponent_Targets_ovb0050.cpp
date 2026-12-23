@@ -6,9 +6,8 @@
 // fn_71011384e0. Names and layouts are placeholders.
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CRntVector.h"
+#include "game/CAttackComponent.h"
 #include "types.h"
-
-using UnkAttackTargets = base::UnkCountedDeferredSet<void>;
 
 // base::global::CRntVector<void*>::GrowAt, out of line.
 void** fn_71011384e0(base::global::CRntVector<void*>* self, u32 index);

@@ -5,16 +5,17 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/CCharClassChozoCommanderAIComponent.h"
+#include "game/CChozoCommanderSentenceSphereMovementComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU0.h"
 #include "types.h"
 
+// The commander's tunable (g_unk_71726c91d0) as this unit reads it.
 struct UnkSphereTunable673 {
     u8 pad_0x0[0x30];
     f32 speed;  // 0x30
 };
-
-extern UnkSphereTunable673 g_unk_71726c91d0;
 
 struct UnkFrameTimer673 {
     u8 pad_0x0[0x30];
@@ -65,7 +66,8 @@ inline base::math::CVector2D Project(const base::math::CVector3D& v) {
     return out;
 }
 
-void fn_710045ba68(UnkSphereMovement673* self) {
+void fn_710045ba68(UnkSphereData_l45b078* data) {
+    UnkSphereMovement673* self = reinterpret_cast<UnkSphereMovement673*>(data);
     if (self->state == 1) {
         return;
     }
@@ -101,7 +103,7 @@ void fn_710045ba68(UnkSphereMovement673* self) {
     }
 
     const base::math::CVector3D direction = base::math::Normalized(base::math::CVector3D{x, y, 0.0f});
-    const f32 speed = g_unk_71726c91d0.speed;
+    const f32 speed = reinterpret_cast<const UnkSphereTunable673&>(g_unk_71726c91d0).speed;
     self->velocity = base::math::Vector3(speed * direction.x, speed * direction.y, speed * direction.z);
 
     UnkActor* owner = self->owner;

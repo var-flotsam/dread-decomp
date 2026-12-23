@@ -3,17 +3,13 @@
 // Names and layouts are placeholders.
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkZeroVector3.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CCharClassMushroomPlatformComponent.h"
 #include "game/CLifeComponent.h"
 #include "types.h"
 
-extern void* g_unk_7101a7c210[];
-extern void* g_unk_7101a7c4a8[];
 extern void* g_unk_7101a7c3f8[];
-
-extern const base::math::CVector2D g_unk_7101647778;
-
-void fn_710088cea8();
 
 struct UnkMushroomMember_l88ccd8 {
     void** vtable;
@@ -51,8 +47,8 @@ struct UnkMushroomListener_l88ccd8 {
     u64 field_0x10;
     u64 field_0x18;
     u64 field_0x20;
-    void* object;
-    void (*callback)();
+    UnkMushroomSmA5_b61* object;
+    bool (*callback)(UnkMushroomSmA5_b61* object, const u8* message);
 };
 
 struct UnkMushroomPlatform_l88ccd8 {
@@ -130,7 +126,7 @@ void fn_710088ccd8(UnkMushroomPlatform_l88ccd8* self) {
     listener.field_0x10 = 0;
     listener.field_0x18 = 0;
     listener.field_0x20 = 0;
-    listener.object = self;
+    listener.object = reinterpret_cast<UnkMushroomSmA5_b61*>(self);
     listener.callback = fn_710088cea8;
     self->field_0x528 = false;
     CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));

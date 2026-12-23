@@ -2,10 +2,10 @@
 // angle to it (unless mirrored), steps a degree each way while the score improves, then refines with a
 // tenth of the gap between the two best. Names and layouts are placeholders.
 #include "types.h"
-#include "base/UnkNoArg.h"
 #include "base/animation/UnkSkeletonTransformerMember_b49a1.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "game/UnkTU19.h"
 #include "game/UnkTU23.h"
 
 #include <math.h>
@@ -28,7 +28,7 @@ struct UnkAimCandidate {
 bool fn_7100012450(UnkAimCandidate* self, f32 angle, f32* bestScore, f32* bestAngle, f32* secondScore,
                    f32* secondAngle, Matrix44* bestMatrix, bool mirror);
 
-void fn_71000121b0(UnkAimBlendSpace_b8fb48* blend, f32* angleInOut, UnkNoArg, const Matrix44* frame,
+void fn_71000121b0(UnkAimBlendSpace_b8fb48* blend, f32* angleInOut, const Matrix44*, const Matrix44* frame,
                    const u64* boneId, const CVector3D* targetPos, bool mirror) {
     f32 bestAngle;
     f32 secondAngle;

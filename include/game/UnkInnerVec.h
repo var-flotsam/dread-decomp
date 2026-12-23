@@ -39,3 +39,7 @@ struct UnkInnerVec {
         count = other.count;
     }
 };
+
+// An array of arrays, and its copy constructor (unit 1115 of tools/tu_map.py).
+typedef base::global::CRntVector<UnkInnerVec> UnkOuterVec;
+void CopyConstructNestedRntVector(UnkOuterVec* self, const UnkOuterVec* other);

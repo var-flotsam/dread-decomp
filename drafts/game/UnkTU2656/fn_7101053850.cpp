@@ -4,6 +4,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2656.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU286.h"
 #include "types.h"
@@ -42,7 +43,9 @@ struct UnkFadePlayer_l053850 {
 
 static inline f32 UnkClampPositive(f32 x) { return x <= 0.0f ? 0.0f : x; }
 
-void fn_7101053850(UnkFadeUser_l053850* self, const UnkRgb_l053850* color, bool request, f32 time, f32 alpha) {
+void fn_7101053850(void* effects, const UnkVec_710048a194* rgb, bool request, f32 time, f32 alpha) {
+    UnkFadeUser_l053850* self = static_cast<UnkFadeUser_l053850*>(effects);
+    const UnkRgb_l053850* color = reinterpret_cast<const UnkRgb_l053850*>(rgb);
     if (fn_7101198688(g_unk_7101d47330))
         return;
     if (fn_7100080e30(g_unk_7101d47328) <= time)

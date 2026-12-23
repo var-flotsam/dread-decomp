@@ -18,4 +18,7 @@ void fn_71011a2770(UnkGameManagerSub_0x608* points, void* object);
 void fn_71011a2fd0(UnkGameManagerSub_0x608* self, const base::global::CStrId& id, bool arg2);
 base::global::CStrId fn_71011a2fbc(UnkGameManagerSub_0x608*);
 char* fn_71011a2d7c(UnkGameManagerSub_0x608* scenario);
+// Registers the actors of the group `id` of layer `index` (the scenario itself is an array of 0xc8-byte layers)
+// with the game manager. Always returns 1.
+u64 fn_71011a32d8(UnkGameManagerSub_0x608* self, u32 index, const base::global::CStrId& id, bool flag);
 void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_ovb0032* const* key);

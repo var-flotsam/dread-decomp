@@ -13,3 +13,4 @@ extern void* g_unk_7101a38c68[];  // CChozoRobotSoldierAIComponent's vtable
 bool fn_71004718fc(UnkRobotSoldierAI_b49* self);
 bool fn_7100472fa4(UnkRobotSoldierAI_b49* self);
 char* fn_710046eee4();
+extern const u64 g_unk_71016497f0;  // the key of one of the soldier's timeline entries, reached through the GOT

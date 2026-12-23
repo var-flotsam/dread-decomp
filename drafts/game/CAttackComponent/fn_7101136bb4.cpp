@@ -4,19 +4,15 @@
 #include "base/UnkCountedDeferredSet.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAbilityEnergyWave.h"
+#include "game/CAbilityShinespark.h"
+#include "game/CAbilitySpeedBooster.h"
+#include "game/CAttackComponent.h"
+#include "game/CTakumakuAIComponent.h"
 #include "types.h"
 
 using base::reflection::CClass;
 using base::reflection::ReflectedObject;
-
-struct UnkAbility;
-struct UnkAbilitySet;
-UnkAbility* fn_71003012f8(UnkAbilitySet* set, u64 id);
-u64 fn_7100327d14();
-u64 fn_710033b6a4();
-
-void fn_7101138188(base::UnkCountedDeferredSet<void>* self, void* target);
-void fn_710113831c(base::UnkCountedDeferredWalk<void>* walk);
 
 struct UnkHitVec_l136bb4 {
     f32 x, y, z;
@@ -54,14 +50,12 @@ struct UnkHitData_l136bb4 {
 
 struct UnkHitInfo_l136bb4 {
     u8 pad_0x0[0x60];
-    void* field_0x60;
+    UnkWeakTarget* field_0x60;
     UnkHitData_l136bb4 data;  // 0x68
 };
 
 struct UnkHitAbility_l136bb4;
-bool fn_710033c4cc(UnkHitAbility_l136bb4* self);
 s32 fn_710033c500(UnkHitAbility_l136bb4* self, UnkHitInfo_l136bb4* info);
-bool fn_710032d650(UnkHitAbility_l136bb4* self);
 s32 fn_710032d684(UnkHitAbility_l136bb4* self, UnkHitInfo_l136bb4* info);
 
 // A reference-counted object: count at 8, destroyed through vtable slot 2.
@@ -87,6 +81,7 @@ struct UnkHitResult_l136bb4 {
     }
 };
 
+// The settings of the request the gun gets (UnkTakumakuSettings, twelve words).
 struct UnkHitShape_l136bb4 {
     s32 id;
     UnkHitVec_l136bb4 pos;      // 0x4
@@ -95,8 +90,6 @@ struct UnkHitShape_l136bb4 {
     u32 field_0x28;
     u32 field_0x2c;
 };
-
-void fn_71006d4d4c(UnkHitResult_l136bb4* out, void* param, UnkHitShape_l136bb4* shape, void* source);
 
 struct UnkHitGun_l136bb4 {
     virtual const CClass* vf_0x0();
@@ -160,7 +153,7 @@ static inline UnkHitAbility_l136bb4* CastAbility(UnkAbility* a) {
 }
 
 s32 fn_7101136bb4(UnkAttackComponent_l136bb4* self, UnkHitActor_l136bb4* actor, UnkHitInfo_l136bb4* info,
-                  void* unused, void* param) {
+                  void* unused, UnkWeakTarget* source) {
     self->hit.Assign(info->data);
     if (!actor)
         return 0;
@@ -174,9 +167,11 @@ s32 fn_7101136bb4(UnkAttackComponent_l136bb4* self, UnkHitActor_l136bb4* actor, 
             CastAbility<fn_710033a31c>(fn_71003012f8(abilities, fn_710033b6a4()));
         UnkHitAbility_l136bb4* spark =
             CastAbility<fn_71003255a4>(fn_71003012f8(abilities, fn_7100327d14()));
-        if (booster && fn_710033c4cc(booster) && fn_710033c500(booster, info) == 1)
+        if (booster && fn_710033c4cc(reinterpret_cast<const UnkAbility_2f8da8*>(booster)) &&
+            fn_710033c500(booster, info) == 1)
             return 6;
-        if (spark && fn_710032d650(spark) && fn_710032d684(spark, info) == 1)
+        if (spark && fn_710032d650(reinterpret_cast<const UnkAbility_2f8da8*>(spark)) &&
+            fn_710032d684(spark, info) == 1)
             return 6;
     }
 
@@ -196,7 +191,8 @@ s32 fn_7101136bb4(UnkAttackComponent_l136bb4* self, UnkHitActor_l136bb4* actor, 
         s32 r;
         {
             UnkHitResult_l136bb4 result;
-            fn_71006d4d4c(&result, param, &shape, info->field_0x60);
+            fn_71006d4d4c(reinterpret_cast<UnkTakumakuRequest*>(&result), source,
+                          reinterpret_cast<const UnkTakumakuSettings*>(&shape), info->field_0x60);
             r = fn_710085b110(gun, info, &result);
         }
         if (r == 6)

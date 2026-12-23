@@ -108,7 +108,8 @@ static inline void* MainCamera() {
 }
 
 // CLEANUP(steering): barrier: keeps the null test of an empty slot before the virtual call
-void fn_7100eed550(UnkSubAreaMgr_leed550* self, UnkSubArea* area, UnkMask mask, bool a, bool b) {
+void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b) {
+    UnkSubAreaMgr_leed550* self = static_cast<UnkSubAreaMgr_leed550*>(manager);
     if (self->field_0x3f0 == area) {
         if (a) {
             fn_7100fac120(area, mask, true, b, nullptr, false);

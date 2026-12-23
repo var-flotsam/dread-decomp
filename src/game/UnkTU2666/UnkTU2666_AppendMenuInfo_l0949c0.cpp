@@ -1,15 +1,12 @@
 // Unit 2666 (lua bindings): msemenu_ingame.AppendMenuInfo, which reads the tunable menu from Lua, walks
 // its table of value arrays and hands the table to the tunable manager. Names and layouts are placeholders.
 #include "base/tunable/CTunableManager.h"
+#include "game/CTunableMenuHelperClass.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTunableMenuTable.h"
 #include "game/lua_lib.h"
 #include "types.h"
 
-struct UnkTunableMenuItem_b0105;
-
-void fn_7100ade6e8(UnkTunableMenuItem_b0105* self);
-void fn_7100ade944(UnkTunableMenuItem_b0105* self);
 void fn_71001336c4(UnkTunableMenuValues* values);
 void fn_710013d6bc(base::tunable::CTunableManager* self, UnkTunableMenuTable* table);
 

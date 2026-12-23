@@ -8,6 +8,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
+#include "game/CChozoRobotSoldierAIComponent.h"
 #include "game/CShockWaveComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
@@ -17,8 +18,6 @@
 
 using base::global::CStrId;
 
-struct UnkRobotSoldierKey_l473b24;
-extern UnkRobotSoldierKey_l473b24 g_unk_71016497f0;  // reached through the GOT
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726cca08;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726cca10;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726cca18;
@@ -108,9 +107,8 @@ static inline f32 SetEffect(UnkShockWaveDesc_l473b24* desc, bool elite) {
 
 void fn_7100473b24(UnkRobotSoldierAI_l473b24* self) {
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
-        const u64* id = reinterpret_cast<const u64*>(&g_unk_71016497f0);
-        if (fn_7100a2c13c(timeline, id))
-            fn_7100a2b7b8(timeline, id);
+        if (fn_7100a2c13c(timeline, &g_unk_71016497f0))
+            fn_7100a2b7b8(timeline, &g_unk_71016497f0);
     }
     UnkShockWaveSize_l473b24 size = reinterpret_cast<const UnkRobotSoldierTuning_ovb0002&>(g_unk_71726cc6d8).size;
 

@@ -32,7 +32,9 @@ struct UnkCutSceneDef_lc8d9c0 {
 static_assert(__builtin_offsetof(UnkCutSceneDef_lc8d9c0, field_0x70) == 0x70, "field_0x70");
 static_assert(__builtin_offsetof(UnkCutSceneDef_lc8d9c0, field_0x98) == 0x98, "field_0x98");
 
-UnkCutSceneDef_lc8d9c0* fn_7100c8d9c0(UnkCutSceneDef_lc8d9c0* self, const UnkCutSceneDef_lc8d9c0* other) {
+void* fn_7100c8d9c0(void* dst, const void* src) {
+    auto* self = static_cast<UnkCutSceneDef_lc8d9c0*>(dst);
+    auto* other = static_cast<const UnkCutSceneDef_lc8d9c0*>(src);
     self->field_0x0 = other->field_0x0;
     self->field_0x8 = other->field_0x8;
     self->field_0x10 = other->field_0x10;

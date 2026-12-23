@@ -604,7 +604,6 @@ UnkColliderResult fn_7100d551c8(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         fn_710012d6b0);
 }
 
-bool fn_710012d770(const UnkPlacement2D* a, void* x5, const void* b, UnkContactPoint* out);
 bool fn_710012d960(const UnkSegment2D* segment, const base::math::CVector2D* delta, const UnkOrientedBox2D* box,
                    UnkContact2D* out);
 
@@ -634,7 +633,9 @@ UnkColliderResult fn_7100d55484(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
                      ? fn_710012d960(
                            static_cast<const UnkSegment2D*>(Geometry(b)), static_cast<const base::math::CVector2D*>(x5),
                            reinterpret_cast<const UnkOrientedBox2D*>(&local), reinterpret_cast<UnkContact2D*>(&point))
-                     : fn_710012d770(&local, x5, Geometry(b), &point);
+                     : fn_710012d770(&local, static_cast<const base::math::CVector2D*>(x5),
+                                     static_cast<const UnkSegment2D*>(Geometry(b)),
+                                     reinterpret_cast<UnkContact2D*>(&point));
     if (found) {
         CVector3D offset = MakeVec3(xb->m[0][3], xb->m[1][3], (xa->m[2][3] + xb->m[2][3]) * 0.5f);
         UnkColliderResult dropped = sink ? sink->vf_0x10(HitFor(&point, &offset)) : MakeContact(3);

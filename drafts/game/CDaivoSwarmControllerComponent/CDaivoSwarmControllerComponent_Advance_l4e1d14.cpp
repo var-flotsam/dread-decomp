@@ -3,6 +3,7 @@
 // (fn_7100656f3c) and extends the path to `target` (fn_7100658310). Names and layouts are placeholders.
 #include "base/math/CVectorOps.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
+#include "game/CSwarmControllerComponent.h"
 #include "game/UnkVec3Result.h"
 #include "game/UnkZeroVec_b0012.h"
 #include "types.h"
@@ -91,15 +92,20 @@ public:
 
 #undef UNK_VF8
 
-UnkSwarmNode_l4e1d14* fn_7100749e44(UnkDaivoSwarm_l4e1d14* self, const UnkNodeKey_l4e1d14* key);
 void fn_71010590c0(UnkPathPoint_l4e1d14* point, const UnkVec3Result* position);
+
+// The node of the base controller's graph with that key.
+static inline UnkSwarmNode_l4e1d14* FindNode(UnkDaivoSwarm_l4e1d14* self, UnkNodeKey_l4e1d14* key) {
+    return reinterpret_cast<UnkSwarmNode_l4e1d14*>(fn_7100749e44(reinterpret_cast<UnkFlockingSwarm_l73f888*>(self),
+                                                                 reinterpret_cast<UnkSwarmNodeKey_l73f888*>(key)));
+}
 
 bool fn_71004e1d14(UnkDaivoSwarm_l4e1d14* self, const CVector3D* target, const UnkSwarmStep_l4e1d14* step,
                    void* unused, UnkSwarmPath_l4e1d14* path, bool flag, f32 speed) {
     UnkNodeKey_l4e1d14 from = step->from;
     UnkNodeKey_l4e1d14 to = step->to;
-    UnkSwarmNode_l4e1d14* fromNode = fn_7100749e44(self, &from);
-    UnkSwarmNode_l4e1d14* toNode = fn_7100749e44(self, &to);
+    UnkSwarmNode_l4e1d14* fromNode = FindNode(self, &from);
+    UnkSwarmNode_l4e1d14* toNode = FindNode(self, &to);
     if (!fromNode || !toNode)
         return false;
 

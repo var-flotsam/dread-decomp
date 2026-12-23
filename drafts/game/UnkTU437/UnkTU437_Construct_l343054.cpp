@@ -11,6 +11,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityLayout.h"
 #include "game/CAbilityOpticCamouflage.h"
+#include "game/CAimComponent.h"
 #include "game/CComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU39.h"
@@ -25,9 +26,9 @@ extern void* g_unk_7101a23db8[];
 struct UnkStateObject;
 struct UnkMoveSlot_0xb0;
 
+bool fn_7100354634(void* self, u32 kind);  // the first listener's callback
+
 // The state callbacks (this unit's thunks into the component).
-void fn_7100354634(void* self);
-void fn_71003546d8(void* self);
 void fn_7100354754(void* self);
 void fn_7100354778(void* self);
 void fn_710035477c(void* self);
@@ -135,10 +136,15 @@ struct UnkAimMachine_l343054 {
 static_assert(sizeof(UnkAimMachine_l343054) == 0xb0, "layout");
 
 // A listener with a bound callback and the counted link it registers through (+0x18).
+template <class Object, class Arg>
 struct UnkAimListener_l343054 {
+    struct Delegate {
+        Object* object;
+        bool (*function)(Object* object, Arg arg);
+    };
     void** vtable;
-    UnkAimDelegate_l343054 callback;  // 0x8
-    void* link;                       // 0x18
+    Delegate callback;  // 0x8
+    void* link;         // 0x18
 };
 
 struct UnkAimTarget_l343054;
@@ -208,8 +214,8 @@ struct UnkAim_l343054 : UnkBaseComponent {
     CStrId field_0x4e8;
     u64 field_0x4f0[7];
     bool field_0x528;
-    UnkAimListener_l343054 listener_a;  // 0x530
-    UnkAimListener_l343054 listener_b;  // 0x550
+    UnkAimListener_l343054<void, u32> listener_a;                              // 0x530
+    UnkAimListener_l343054<UnkAimComponent, const UnkAimMessage*> listener_b;  // 0x550
     bool field_0x570;
     u32 field_0x574;
     u32 field_0x578;
@@ -268,7 +274,8 @@ static_assert(__builtin_offsetof(UnkAim_l343054, field_0x6e8) == 0x6e8, "layout"
 static_assert(__builtin_offsetof(UnkAim_l343054, field_0x950) == 0x950, "layout");
 static_assert(__builtin_offsetof(UnkAim_l343054, field_0x990) == 0x990, "layout");
 
-static inline void InitListener(UnkAimListener_l343054* listener, void** vtable) {
+template <class Object, class Arg>
+static inline void InitListener(UnkAimListener_l343054<Object, Arg>* listener, void** vtable) {
     listener->vtable = vtable;
     listener->callback = {nullptr, nullptr};
     listener->link = nullptr;
@@ -383,7 +390,7 @@ void fn_7100343054(UnkAim_l343054* self) {
     self->field_0x990 = false;
 
     self->listener_a.callback = {self, fn_7100354634};
-    self->listener_b.callback = {self, fn_71003546d8};
+    self->listener_b.callback = {reinterpret_cast<UnkAimComponent*>(self), fn_71003546d8};
     machine->owner = self;
     machine->Add(&self->state_1);
     self->state_1.on_update = {self, fn_7100354754};

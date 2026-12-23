@@ -3,6 +3,7 @@
 // 1.0 when there is no such field. Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
+#include "game/CCharClassChozoCommanderAIComponent.h"
 #include "game/UnkTU85.h"
 #include "types.h"
 
@@ -12,8 +13,6 @@ using base::reflection::UnkReflTypedPtr;
 struct UnkReflField;
 struct UnkReflFieldObject;
 struct UnkReflValueArg;
-
-extern base::reflection::UnkTunable g_unk_71726c91d0;
 
 // A reflected field (0xb0 bytes).
 struct UnkChozoAttackField_ovb0114 {

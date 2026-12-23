@@ -10,13 +10,6 @@
 using base::global::CRntSmallDictionary;
 using base::global::CRntVector;
 
-typedef base::global::CRntVector<UnkInnerVec> UnkOuterVec;
-void CopyConstructNestedRntVector(UnkOuterVec* self, const UnkOuterVec* other);
-
-struct UnkEntry_l6fb648;
-using UnkEntryPairArray_l6fb648 = base::global::CRntSmallDictionary<u32, UnkEntry_l6fb648>;
-void fn_71006fb648(UnkEntryPairArray_l6fb648* self, u32 capacity);
-
 struct UnkList_l6fa570 {
     CRntVector<u32> items;
 
@@ -42,7 +35,8 @@ struct UnkRegistry_l6fa570 {
 };
 static_assert(__builtin_offsetof(UnkRegistry_l6fa570, keys) == 0x98, "layout");
 
-void fn_71006fa570(UnkRegistry_l6fa570* self, u32 key, u32 value) {
+void fn_71006fa570(UnkLuaDoorObj* registry, u32 key, u32 value) {
+    auto* self = reinterpret_cast<UnkRegistry_l6fa570*>(registry);
     if (g_unk_7101a6b7f0 == key)
         return;
     auto& records = self->records;

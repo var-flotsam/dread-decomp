@@ -47,6 +47,8 @@ void fn_7100eea3fc(void* manager, const base::global::CStrId* id, bool a, bool b
 void fn_7100eea334(void* manager, const base::global::CStrId* id, bool a, bool b);
 void fn_7100eee1f8(void* manager, base::global::CStrId* subArea, const base::global::CStrId* setup, bool a, bool b);
 void fn_7100eed3a4(void* manager, const base::global::CStrId* id, UnkCamMask_b0101 mask, bool flag);
+// Enters a sub-area; for the current one without the flag, the sub-area that holds the camera boundary.
+void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b);
 void fn_7100eee61c(void* manager, base::global::CStrId* a, base::global::CStrId* b, bool flag, bool other);
 void fn_7100eeeda4(void* manager, const base::global::CStrId* setup, bool enable, const u32* mask);
 extern base::global::StrIdBase g_unk_71729daa38[/* 9; unsized: x86-64 would assume 16-byte alignment */];

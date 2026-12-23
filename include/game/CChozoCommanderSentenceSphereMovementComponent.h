@@ -20,3 +20,7 @@ struct UnkSentenceSphereMovement_b46a1 {
 static_assert(__builtin_offsetof(UnkSentenceSphereMovement_b46a1, activated) == 0x5e8, "layout");
 
 void fn_710045c5e8(UnkSentenceSphereMovement_b46a1*, u32);
+
+// Launches the sphere, once. The component as fn_710043abd8 (game/CChozoCommanderSentenceSphereAttack.h) gives it.
+struct UnkSphereData_l45b078;
+void fn_710045ba68(UnkSphereData_l45b078* data);

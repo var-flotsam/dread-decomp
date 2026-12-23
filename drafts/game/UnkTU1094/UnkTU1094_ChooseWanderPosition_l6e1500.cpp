@@ -21,12 +21,6 @@ using base::math::operator+;
 using base::math::operator*;
 using base::reflection::ReflectedObject;
 
-struct UnkBehaviorName_ovb0265;
-
-bool fn_7100394bdc(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, bool* out, const base::global::CStrId* section,
-                   bool global);
-void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
-
 struct UnkAngles4 {
     f32 v[4];
 };

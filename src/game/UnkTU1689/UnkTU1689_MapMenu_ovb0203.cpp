@@ -280,7 +280,6 @@ void fn_7100b459e4(UnkMapMenuController_ovb0203* self, bool flag) {
 
 // ---- fn_7100b464e0
 void fn_7100ea64b4(UnkMapData* self);
-void fn_7100e91a28(UnkMapData* self, bool flag);
 struct UnkEnumType;
 extern UnkEnumType g_unk_71729f0238;
 
@@ -298,7 +297,7 @@ void fn_7100b464e0(UnkMapMenuController_ovb0203* self) {
     case 2:
         self->mode = 3;
         fn_7100e9d7fc(fn_7100e8d8b0());
-        fn_7100e91a28(fn_7100e8d8b0(), true);
+        fn_7100e91a28(reinterpret_cast<UnkMinimapTunable_le91a28*>(fn_7100e8d8b0()), true);
         self->field_0xc = 1.5f;
         break;
     case 3:

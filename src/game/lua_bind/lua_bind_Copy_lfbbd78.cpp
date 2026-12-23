@@ -14,13 +14,6 @@ using base::global::CRntSmallDictionary;
 using base::global::CRntVector;
 using base::global::CStrId;
 
-typedef CRntVector<UnkInnerVec> UnkOuterVec;
-void CopyConstructNestedRntVector(UnkOuterVec* self, const UnkOuterVec* other);
-
-struct UnkEntry_l6fb648;
-using UnkEntryPairArray_l6fb648 = CRntSmallDictionary<u32, UnkEntry_l6fb648>;
-void fn_71006fb648(UnkEntryPairArray_l6fb648* self, u32 capacity);
-
 char* fn_7100fbbfe8(char* p0, char* p1);
 
 struct UnkEntry_lfbbd78 {

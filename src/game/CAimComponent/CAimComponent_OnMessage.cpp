@@ -2,6 +2,7 @@
 // low bit cleared) is 2 and the message's type hash is 0xf4061ff25a2163d6, kind 2 copies +0x670
 // to +0x674 and kind 1 sets the flag at +0x6a2 when the sender's word at +0x14 is zero. Names and
 // layouts are placeholders.
+#include "game/CAimComponent.h"
 #include "types.h"
 
 struct UnkAimState {

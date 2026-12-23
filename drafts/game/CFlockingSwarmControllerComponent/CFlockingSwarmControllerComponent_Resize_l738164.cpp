@@ -2,13 +2,8 @@
 // to exactly `n` (the records copied word by word) and the new records are zeroed.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/CFlockingSwarmControllerComponent.h"
 #include "types.h"
-
-struct UnkRec12_l738164 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-};
 
 void fn_7100738164(base::global::CRntVector<UnkRec12_l738164>* self, u32 n) {
     u32 old = self->count;

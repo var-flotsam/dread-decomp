@@ -6,12 +6,8 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game_s2/WeakHandle.h"
 #include "game/CCollisionComponent.h"
+#include "game/CTakumakuAIComponent.h"
 #include "types.h"
-
-struct UnkTakumakuRequest;
-struct UnkTakumakuSettings;
-void fn_71006d4d4c(UnkTakumakuRequest* self, UnkWeakTarget* owner, const UnkTakumakuSettings* src,
-                   UnkWeakTarget* other);
 
 struct UnkColliderShape_b44a2;
 struct UnkCollisionComponent_b44a2;

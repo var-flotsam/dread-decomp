@@ -3,6 +3,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"
+#include "game/UnkTU2645.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "types.h"
 
@@ -27,8 +28,6 @@ struct UnkSoundPlayer_l01f3d4 {
         return &sounds[count];
     }
 };
-
-base::snd::SoundHandle fn_710101f154(void* player, const u32* params);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

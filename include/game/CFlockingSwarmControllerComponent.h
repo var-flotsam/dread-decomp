@@ -3,6 +3,7 @@
 // CFlockingSwarmControllerComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1158,
 // 0x7100737af0-0x7100744c80). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "types.h"
 
@@ -32,5 +33,12 @@ struct UnkRedenkiScratch_ovb0084;
 // Whether a route from `from` to `to` can be found.
 bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, base::math::CVector2D* from, base::math::CVector2D* to,
                    UnkRedenkiScratch_ovb0084* scratch, bool flag);
-void fn_7100738164(void* list, u32 count);
+// A member's record: three words, all zero in a new one.
+struct UnkRec12_l738164 {
+    u32 field_0x0;
+    u32 field_0x4;
+    u32 field_0x8;
+};
+// Resizes the list to exactly `n` records.
+void fn_7100738164(base::global::CRntVector<UnkRec12_l738164>* self, u32 n);
 UnkEntryList_fs* fn_7100738c9c(UnkArray_fs* array, u32 index);
