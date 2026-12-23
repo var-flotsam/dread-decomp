@@ -12,7 +12,8 @@ function's), and the function calls __cxa_atexit. The rule is all paths: walking
 predecessor (fall-through and direct branches), every path must end at one page load, the same for all of them, of the
 same symbol and addend, into the low half's base register, with that register not written in between. It answers None,
 and the reference stays unchecked, when any path meets another write of the register, a call when the register is not
-callee-saved, a second page load, the function's start or an instruction nothing known leads to; and for any function
+callee-saved, an ARMv8.1 atomic (ATOMICS), a second page load, the function's start or an instruction nothing known
+leads to; and for any function
 with an indirect jump, an instruction capstone does not decode, or a reference to the C++ unwinder (its landing pads
 are entered from calls; the project compiles without exceptions).
 
@@ -26,6 +27,10 @@ from dread import inline_statics
 
 UNWINDER = ("_Unwind_", "__cxa_begin_catch", "__cxa_end_cleanup", "__cxa_rethrow", "__clang_call_terminate",
             "__gxx_personality")
+# (mask, value) of the ARMv8.1 atomics: ldadd, swp and the rest of that class; cas; casp. Some return a value into a
+# register that is not their first operand, which registrations._writes does not see. The project's compiler emits none
+# for this target, so any of them on a path refuses, whatever registers it names.
+ATOMICS = ((0x3B200C00, 0x38200000), (0x3FA07C00, 0x08A07C00), (0xBFA07C00, 0x08207C00))
 
 
 def applies(function: str, r, relocs: dict) -> bool:
@@ -68,6 +73,9 @@ def page_load(function: str, code: bytes, base: int, relocs: dict, low: int) -> 
                 continue
             seen.add(off)
             insn = insns[off // 4]
+            word = int.from_bytes(code[off:off + 4], "little")
+            if any(word & mask == value for mask, value in ATOMICS):
+                return None
             if insn.mnemonic.startswith("bl"):   # bl, blr and its authenticated forms
                 if reg not in registrations.CALLEE_SAVED:
                     return None

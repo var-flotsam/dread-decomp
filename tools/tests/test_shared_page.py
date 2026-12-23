@@ -66,11 +66,11 @@ def call(target: int, symbol: str):
     return (lambda pc, _at: bl(pc, target)), asmdiff.ObjReloc(283, symbol, 0)
 
 
-def assignment(*, before=(), after_page=(), before_store=(), reg: int = PAGE_REG, store: int = STATIC + FIELD,
+def assignment(*, before=(), after_page=(), before_store=(), after_store=(), reg: int = PAGE_REG, store: int = STATIC + FIELD,
                store_symbol: str = S, store_addend: int = FIELD, symbol: str = S, atexit: bool = True, tail=()):
     """The assignment, with instructions `(make, relocation, label)` added before the page load (`before`), after its
-    first low half (`after_page`), just before the store (`before_store`, on the fall-through path into it) and at the
-    end (`tail`). The store's low half encodes `store` and our relocation there is `store_symbol` + `store_addend`."""
+    first low half (`after_page`), just before the store (`before_store`, on the fall-through path into it), just after
+    it (`after_store`) and at the end (`tail`). The store's low half encodes `store` and our relocation there is `store_symbol` + `store_addend`."""
     code = Code()
     for item in before:
         code.put(*item)
@@ -84,6 +84,8 @@ def assignment(*, before=(), after_page=(), before_store=(), reg: int = PAGE_REG
     for item in before_store:
         code.put(*item)
     code.put(str_(0, reg, store & 0xFFF), ref(LDST, store_symbol, store_addend), "store")
+    for item in after_store:
+        code.put(*item)
     if atexit:
         code.put(*call(ATEXIT, "__cxa_atexit"))
     code.put(RET)
@@ -173,6 +175,41 @@ class SharedPage(unittest.TestCase):
 
     def test_a_path_from_the_start(self):
         self.assert_store_unchecked(assignment(before=[((lambda pc, at: cbz(0, pc, at["store"])), None)]))
+
+    def test_a_loop_back_to_the_start(self):
+        """The first instruction branches past the page load and a loop comes back to it, so it has a predecessor, on
+        whose path the page is loaded; the entry itself reaches the store with nothing loaded."""
+        self.assert_store_unchecked(assignment(
+            before=[((lambda pc, at: cbz(0, pc, at["store"])), None, "start")],
+            after_store=[((lambda pc, at: cbz(9, pc, at["start"])), None)]))
+
+    def test_a_straight_line_overwrite(self):
+        """No branch at all: page load, low half, another write of the register, low half."""
+        for name, make in (("mov", mov(PAGE_REG, 9)), ("add", add(PAGE_REG, PAGE_REG, 8)),
+                           ("ldr", ldr(PAGE_REG, 9, 0)), ("adrp", lambda pc, _at: adrp(PAGE_REG, pc, STATIC)),
+                           (None, mov(9, PAGE_REG))):
+            code = Code().put(*page(), label="page").put(ldr(8, PAGE_REG, (STATIC + FIELD) & 0xFFF), ref(LDST))
+            code.put(make).put(str_(0, PAGE_REG, (STATIC + FIELD) & 0xFFF), ref(LDST), "store")
+            built = code.put(*call(ATEXIT, "__cxa_atexit")).put(RET).build()
+            with self.subTest(name):
+                if name is None:   # a read of the register: the same function is compared
+                    _rep, compared, at = self.report(built)
+                    self.assertIn(at["store"], compared)
+                else:
+                    self.assert_store_unchecked(built)
+
+    def test_an_atomic_on_a_path(self):
+        """ARMv8.1 atomics that return into x21 as a later operand, which capstone's written registers leave out."""
+        for name, word in (("ldadd x1, x21, [x2]", 0xF8210055), ("ldaddal x1, x21, [x2]", 0xF8E10055),
+                           ("swp x1, x21, [x2]", 0xF8218055), ("cas x21, x1, [x2]", 0xC8B57C41),
+                           ("casp x20, x21, x2, x3, [x4]", 0x48347C82)):
+            with self.subTest(name):
+                self.assert_store_unchecked(assignment(before_store=[(word, None)]))
+
+    def test_the_second_register_of_a_pair_load(self):
+        for name, word in (("ldp x1, x21, [x2]", 0xA9405441), ("ldxp x1, x21, [x2]", 0xC87F5441)):
+            with self.subTest(name):
+                self.assert_store_unchecked(assignment(before_store=[(word, None)]))
 
     def test_two_page_loads(self):
         """Two paths, each with its own load of the same page: not one page load."""
