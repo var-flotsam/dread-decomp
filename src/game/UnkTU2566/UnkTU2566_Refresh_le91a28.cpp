@@ -63,11 +63,6 @@ struct UnkMinimapTunable_le91a28 {
 static_assert(__builtin_offsetof(UnkMinimapTunable_le91a28, flag) == 0xd63d68, "layout");
 static_assert(__builtin_offsetof(UnkMinimapTunable_le91a28, hidden_kinds) == 0xd642c8, "layout");
 
-inline const CStrId& SectionId_le91a28() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return s_table.field_0x1150;
-}
-
 static inline UnkSubId_7100fc4b34 SubId(UnkSetFlagDef_b0200& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
@@ -111,7 +106,7 @@ void fn_7100e91a28(UnkMinimapTunable_le91a28* self, bool refresh_doors) {
     u64 n = self->hidden_kinds.count;
     for (CStrId* it = self->hidden_kinds.data; n != 0; --n, ++it) {
         if (*it == g_unk_71727c81b0) {
-            const CStrId& name = SectionId_le91a28();
+            const CStrId& name = GameManagerIdTable().field_0x1150;
             if (fn_71010474f4(blackboard, name, QualifiedId(g_unk_71727593b8).id)) {
                 fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c81b0);
                 fn_7100e9565c(&self->hidden_kinds, &g_unk_71727c81b8);

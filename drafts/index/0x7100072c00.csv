@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100072c00,1184,drafts/base/input/CRumbleManager/CTunableRumbleManager/CTunableRumbleManager_FilePath_l072c00.cpp,match,100.0,0,declland,matches; its declarations agree with src/; needs a relocation ceiling: 2 (address guard variable of a function-local static)
+0x7100072c00,1184,drafts/base/input/CRumbleManager/CTunableRumbleManager/CTunableRumbleManager_FilePath_l072c00.cpp,match,100.0,0,declland,matches; its declarations agree with src/; check.py cannot verify 2 references of class other (the guard of a labelled static)

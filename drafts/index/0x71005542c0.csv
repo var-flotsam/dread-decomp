@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005542c0,928,drafts/game/UnkTU811/UnkTU811_AnswerHit_l5542c0.cpp,match,100.0,0,declland,matches; its declarations agree with src/; needs a relocation ceiling: 8 (address and guard variable of a function-local static)
+0x71005542c0,928,drafts/game/UnkTU811/UnkTU811_AnswerHit_l5542c0.cpp,match,100.0,0,declland,matches; its declarations agree with src/; check.py cannot verify 8 references of class other (an inline helper's static and its guard)

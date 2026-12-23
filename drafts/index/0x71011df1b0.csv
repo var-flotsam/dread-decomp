@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71011df1b0,624,drafts/game/GUI/CHUD/CHUD_AeionIds_l1df1b0.cpp,match,100.0,0,declland,matches; its declarations agree with src/; needs a relocation ceiling: 2 (address guard variable of a function-local static)
+0x71011df1b0,624,drafts/game/GUI/CHUD/CHUD_AeionIds_l1df1b0.cpp,match,100.0,0,declland,matches; its declarations agree with src/; check.py cannot verify 2 references of class own-static (a guard named without its static)
