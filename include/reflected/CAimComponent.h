@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassAimComponent;
+
 class CAimComponent : public CComponent {
 public:
     // The reflected classes nested in it, each defined in a header of its own.
@@ -26,14 +28,27 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAimComponent() override;
-    u8 pad_0x3d[0x4a3];
+    u8 pad_0x3d[0x273];
+    CCharClassAimComponent* aim_def;  // 0x2b0: the component's definition as a CCharClassAimComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x2b8[0x228];
     base::global::CStrId sLaserFX;  // 0x4e0
     base::global::CStrId sAutoAimLaserFX;  // 0x4e8
-    u8 pad_0x4f0[0x4a8];
+    u8 pad_0x4f0[0x80];
+    bool bAutoAimActive;  // 0x570: the property bAutoAimActive of its reflection, which the getter reads here (the name is the property's)
+    f32 fCurrentAutoAimWidth;  // 0x574: the property fCurrentAutoAimWidth of its reflection, which the getter reads here (the name is the property's)
+    f32 fCurrentAutoAimConeLength;  // 0x578: the property fCurrentAutoAimConeLength of its reflection, which the getter reads here (the name is the property's)
+    u8 pad_0x57c[0x116];
+    bool bLockOnSoundAllowed;  // 0x692: the property bLockOnSoundAllowed of its reflection, which the getter reads here (the name is the property's)
+    u8 pad_0x693[0x305];
 };
 static_assert(sizeof(CAimComponent) == 0x998, "CAimComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CAimComponent, aim_def) == 0x2b0, "CAimComponent::aim_def");
 static_assert(offsetof(CAimComponent, sLaserFX) == 0x4e0, "CAimComponent::sLaserFX");
 static_assert(offsetof(CAimComponent, sAutoAimLaserFX) == 0x4e8, "CAimComponent::sAutoAimLaserFX");
+static_assert(offsetof(CAimComponent, bAutoAimActive) == 0x570, "CAimComponent::bAutoAimActive");
+static_assert(offsetof(CAimComponent, fCurrentAutoAimWidth) == 0x574, "CAimComponent::fCurrentAutoAimWidth");
+static_assert(offsetof(CAimComponent, fCurrentAutoAimConeLength) == 0x578, "CAimComponent::fCurrentAutoAimConeLength");
+static_assert(offsetof(CAimComponent, bLockOnSoundAllowed) == 0x692, "CAimComponent::bLockOnSoundAllowed");
 #pragma GCC diagnostic pop

@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassEnemyMovement;
+
 class CSideEnemyMovement : public CEnemyMovement {
 public:
     // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
@@ -32,12 +34,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSideEnemyMovement() override;
-    u8 pad_0x1c20[0x14];
+    CCharClassEnemyMovement* side_enemy_movement_def;  // 0x1c20: the component's definition as a CCharClassEnemyMovement, which the base class keeps too, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x1c28[0xc];
     EDir eInitialDir;  // 0x1c34
     u8 pad_0x1c38[0x8];
 };
 static_assert(sizeof(CSideEnemyMovement) == 0x1c40, "CSideEnemyMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CSideEnemyMovement, side_enemy_movement_def) == 0x1c20, "CSideEnemyMovement::side_enemy_movement_def");
 static_assert(offsetof(CSideEnemyMovement, eInitialDir) == 0x1c34, "CSideEnemyMovement::eInitialDir");
 #pragma GCC diagnostic pop

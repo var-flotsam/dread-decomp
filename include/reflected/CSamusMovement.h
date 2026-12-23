@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassSamusMovement;
+
 class CSamusMovement : public CPlayerMovement {
 public:
     // The reflected classes nested in it, each defined in a header of its own.
@@ -35,7 +37,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSamusMovement() override;
-    u8 pad_0x2278[0x3200];
+    u8 pad_0x2278[0x31e0];
+    CCharClassSamusMovement* samus_movement_def;  // 0x5458: the component's definition as a CCharClassSamusMovement, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x5460[0x18];
     base::math::CVector3D fFixedRightLegOffsetGoingUp;  // 0x5478
     base::math::CVector3D fFixedLeftLegOffsetGoingUp;  // 0x5484
     base::math::CVector3D fFixedRightLegOffsetGoingDown;  // 0x5490
@@ -66,6 +70,7 @@ public:
 static_assert(sizeof(CSamusMovement) == 0x5520, "CSamusMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CSamusMovement, samus_movement_def) == 0x5458, "CSamusMovement::samus_movement_def");
 static_assert(offsetof(CSamusMovement, fFixedRightLegOffsetGoingUp) == 0x5478, "CSamusMovement::fFixedRightLegOffsetGoingUp");
 static_assert(offsetof(CSamusMovement, fFixedLeftLegOffsetGoingUp) == 0x5484, "CSamusMovement::fFixedLeftLegOffsetGoingUp");
 static_assert(offsetof(CSamusMovement, fFixedRightLegOffsetGoingDown) == 0x5490, "CSamusMovement::fFixedRightLegOffsetGoingDown");

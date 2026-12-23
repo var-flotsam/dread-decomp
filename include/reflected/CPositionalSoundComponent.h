@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
+#include "base/global/CFilePathStrId.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -25,7 +26,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPositionalSoundComponent() override;
-    u8 pad_0x3d[0x33];
+    u8 pad_0x3d[0x13];
+    base::global::CFilePathStrId sSound1;  // 0x50: the property sSound1 of its reflection, which the getter finds here (the name is the property's)
+    base::global::CFilePathStrId sSound2;  // 0x58: the property sSound2 of its reflection, which the getter finds here (the name is the property's)
+    base::global::CFilePathStrId sSound3;  // 0x60: the property sSound3 of its reflection, which the getter finds here (the name is the property's)
+    base::global::CFilePathStrId sSound4;  // 0x68: the property sSound4 of its reflection, which the getter finds here (the name is the property's)
     f32 fMinAtt;  // 0x70
     f32 fMaxAtt;  // 0x74
     f32 fLaunchEvery;  // 0x78
@@ -43,6 +48,10 @@ public:
 static_assert(sizeof(CPositionalSoundComponent) == 0xd8, "CPositionalSoundComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CPositionalSoundComponent, sSound1) == 0x50, "CPositionalSoundComponent::sSound1");
+static_assert(offsetof(CPositionalSoundComponent, sSound2) == 0x58, "CPositionalSoundComponent::sSound2");
+static_assert(offsetof(CPositionalSoundComponent, sSound3) == 0x60, "CPositionalSoundComponent::sSound3");
+static_assert(offsetof(CPositionalSoundComponent, sSound4) == 0x68, "CPositionalSoundComponent::sSound4");
 static_assert(offsetof(CPositionalSoundComponent, fMinAtt) == 0x70, "CPositionalSoundComponent::fMinAtt");
 static_assert(offsetof(CPositionalSoundComponent, fMaxAtt) == 0x74, "CPositionalSoundComponent::fMaxAtt");
 static_assert(offsetof(CPositionalSoundComponent, fLaunchEvery) == 0x78, "CPositionalSoundComponent::fLaunchEvery");

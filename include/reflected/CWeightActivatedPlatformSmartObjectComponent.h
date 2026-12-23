@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassWeightActivatedPlatformSmartObjectComponent;
+
 class CWeightActivatedPlatformSmartObjectComponent : public CSmartObjectComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -29,7 +31,9 @@ public:
     u8 pad_0x180[0x3d8];
     bool bDisableWhenEmmyNearby;  // 0x558
     bool bDisableWhenUsed;  // 0x559
-    u8 pad_0x55a[0x56];
+    u8 pad_0x55a[0x3e];
+    CCharClassWeightActivatedPlatformSmartObjectComponent* weight_activated_platform_smart_object_def;  // 0x598: the component's definition as a CCharClassWeightActivatedPlatformSmartObjectComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x5a0[0x10];
 };
 static_assert(sizeof(CWeightActivatedPlatformSmartObjectComponent) == 0x5b0, "CWeightActivatedPlatformSmartObjectComponent size");
 #pragma GCC diagnostic push
@@ -37,4 +41,5 @@ static_assert(sizeof(CWeightActivatedPlatformSmartObjectComponent) == 0x5b0, "CW
 static_assert(offsetof(CWeightActivatedPlatformSmartObjectComponent, sDustFX) == 0x178, "CWeightActivatedPlatformSmartObjectComponent::sDustFX");
 static_assert(offsetof(CWeightActivatedPlatformSmartObjectComponent, bDisableWhenEmmyNearby) == 0x558, "CWeightActivatedPlatformSmartObjectComponent::bDisableWhenEmmyNearby");
 static_assert(offsetof(CWeightActivatedPlatformSmartObjectComponent, bDisableWhenUsed) == 0x559, "CWeightActivatedPlatformSmartObjectComponent::bDisableWhenUsed");
+static_assert(offsetof(CWeightActivatedPlatformSmartObjectComponent, weight_activated_platform_smart_object_def) == 0x598, "CWeightActivatedPlatformSmartObjectComponent::weight_activated_platform_smart_object_def");
 #pragma GCC diagnostic pop

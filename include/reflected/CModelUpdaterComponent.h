@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CSceneComponent.h"
+#include "base/global/CFilePathStrId.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -27,6 +28,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CModelUpdaterComponent() override;
-    alignas(4) u8 pad_0x48[0x1a0];
+    alignas(4) u8 pad_0x48[0x10];
+    base::global::CFilePathStrId sDefaultModelPath;  // 0x58: the property sDefaultModelPath of its reflection, which the getter finds here (the name is the property's)
+    u8 pad_0x60[0x188];
 };
 static_assert(sizeof(CModelUpdaterComponent) == 0x1e8, "CModelUpdaterComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CModelUpdaterComponent, sDefaultModelPath) == 0x58, "CModelUpdaterComponent::sDefaultModelPath");
+#pragma GCC diagnostic pop

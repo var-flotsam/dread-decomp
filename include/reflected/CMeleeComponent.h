@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassMeleeComponent;
+
 class CMeleeComponent : public CComponent {
 public:
     // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
@@ -35,10 +37,12 @@ public:
     ~CMeleeComponent() override;
     u8 pad_0x3d[0x93];
     base::global::CStrId sBlockSyncFX;  // 0xd0
-    u8 pad_0xd8[0x1b8];
+    u8 pad_0xd8[0x1b0];
+    CCharClassMeleeComponent* melee_def;  // 0x288: the component's definition as a CCharClassMeleeComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CMeleeComponent) == 0x290, "CMeleeComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CMeleeComponent, sBlockSyncFX) == 0xd0, "CMeleeComponent::sBlockSyncFX");
+static_assert(offsetof(CMeleeComponent, melee_def) == 0x288, "CMeleeComponent::melee_def");
 #pragma GCC diagnostic pop
