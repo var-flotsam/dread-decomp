@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ac77c4,436,drafts/game/CWeaponMovement/fn_7100ac77c4.cpp,operations,98.2,2,lean-r2ke,remove_if find loop reads the element as [next-0x18] (ldur) where ours reads [cur]; then registers only (x8/x9

@@ -5,8 +5,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/UnkCamMask_b0101.h"
-#include "game/UnkSubareaStaticZero_ovb0139.h"
+#include "game/UnkMask.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2730.h"
@@ -18,7 +17,7 @@ using base::global::CStrId;
 struct UnkManager;
 
 
-void fn_7100eed7b0(void* manager, const base::UnkStrIdMember* name, UnkCamMask_b0101 mask, bool enable,
+void fn_7100eed7b0(void* manager, const base::UnkStrIdMember* name, UnkMask mask, bool enable,
                    bool a, bool b);
 
 
@@ -99,11 +98,11 @@ void fn_71007a9e60(UnkCutsceneComponent_l7a9e60* self) {
     if (self->field_0x20c && self->subareas.count) {
         void* manager = SubareaManager();
         for (u32 i = 0; i < self->subareas.count; ++i) {
-            fn_7100eed7b0(manager, fn_71000ce740(&self->subareas, i), UnkCamMask_b0101(UnkSubareaAllMask()), false,
+            fn_7100eed7b0(manager, fn_71000ce740(&self->subareas, i), UnkMaskOf<UnkSubAreaMaskTag>::All(), false,
                           true, true);
             if (SameId(*fn_71000ce740(&self->subareas, i),
                        static_cast<UnkSubareaManager_l7a9e60*>(manager)->CurrentName()))
-                fn_7100eed7b0(manager, fn_71000ce740(&self->subareas, i), UnkCamMask_b0101(UnkSubareaAllMask()),
+                fn_7100eed7b0(manager, fn_71000ce740(&self->subareas, i), UnkMaskOf<UnkSubAreaMaskTag>::All(),
                               true, true, false);
         }
     }

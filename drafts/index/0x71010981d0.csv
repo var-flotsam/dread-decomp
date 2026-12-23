@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010981d0,1156,drafts/game/lua_bind/lua_bind_AddPanel_l0981d0.cpp,calls,16.8,238,anyu1222i,ours duplicates the first CStrId destructor after 'if (!panel)' (46 calls vs 45); original keeps one and tests

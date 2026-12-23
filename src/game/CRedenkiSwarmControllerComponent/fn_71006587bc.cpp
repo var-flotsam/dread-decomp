@@ -58,7 +58,7 @@ static inline void SetNormalized_l6587bc(f32* out, f32 x, f32 y, f32 z) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71006587bc(UnkSwarmController_l6587bc* self, UnkSwarmMember_l6587bc* member) {
-    if (member->field_0x180 && fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)))
+    if (member->field_0x180 && fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)))
         fn_7100655280(reinterpret_cast<UnkRedenkiController_b55*>(self), reinterpret_cast<UnkTarget*>(member));
 
     UnkSwarmParams_l6587bc* params = self->params;

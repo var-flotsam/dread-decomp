@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
 #include "game/UnkSubareaEvent_ovb0139.h"
-#include "game/UnkSubareaStaticZero_ovb0139.h"
+#include "game/UnkMask.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -19,7 +19,7 @@ void CCharClassForceDisableSubareaEvent_ApplyDisableSubareaMask(UnkSubareaEvent_
         return;
     alignas(8) u32 mask = 0;
     if (self->all) {
-        mask |= UnkSubareaAllMask();
+        mask |= UnkMaskOf<UnkSubAreaMaskTag>::All().bits;
     } else {
         for (int i = 0; i < 9; i++)
             if (self->bits[i])

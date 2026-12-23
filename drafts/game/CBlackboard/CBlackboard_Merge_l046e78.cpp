@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
@@ -17,9 +18,13 @@ struct UnkSectionOwner {
     bool changed;
 };
 
+static inline UnkSectionArray_b0026* Sections(CBlackboard* self) {
+    return reinterpret_cast<UnkSectionArray_b0026*>(&self->sections);
+}
+
 // Removes the section at `slot` (vtable slot 0x30, not declared in CBlackboard).
 static inline void EraseSection(CBlackboard* self, CBlackboard::CSection** slot) {
-    if (slot != &self->sections[self->count]) {
+    if (slot != Sections(self)->End()) {
         typedef void (*EraseFn)(CBlackboard*, CBlackboard::CSection**);
         (*reinterpret_cast<EraseFn**>(self))[0x30 / 8](self, slot);
     }
@@ -46,13 +51,13 @@ bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool onlyChanged, bool
     if (!other || !other->count)
         return false;
     CBlackboard::CSection** end = &other->sections[other->count];
-    for (CBlackboard::CSection** it = other->sections; it != end; ++it) {
+    for (CBlackboard::CSection** it = other->sections; end != it; ++it) {
         CBlackboard::CSection* section = *it;
         CStrId key = other->ids[static_cast<u32>(it - other->sections)];
-        CBlackboard::CSection** slot = UnkBlackboardFindSlot(self, key);
-        bool added = (slot == &self->sections[self->count]) & !keepExisting;
+        CBlackboard::CSection** slot = Sections(self)->Find(key);
+        bool added = (slot == Sections(self)->End()) & !keepExisting;
         // Only changed sections are copied, apart from those added here.
-        if (added | !onlyChanged | section->data.field_0x38) {
+        if (added || !onlyChanged || section->data.field_0x38) {
             EraseSection(self, slot);
             CBlackboard::CSection* copy = CloneSection(self, section);
             self->vf_0x28(key, copy);

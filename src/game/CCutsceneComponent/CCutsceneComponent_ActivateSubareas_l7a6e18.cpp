@@ -5,7 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
-#include "game/UnkCamMask_b0101.h"
+#include "game/UnkMask.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -14,7 +14,7 @@ using base::global::CStrId;
 
 struct UnkManager;
 
-void fn_7100eed7b0(void* manager, const base::UnkStrIdMember* name, UnkCamMask_b0101 mask, bool enable, bool a,
+void fn_7100eed7b0(void* manager, const base::UnkStrIdMember* name, UnkMask mask, bool enable, bool a,
                    bool b);
 
 // A sub-area as the sub-area manager lists them (0x188 bytes, its name first).
@@ -49,7 +49,7 @@ static_assert(__builtin_offsetof(UnkCutsceneComponent_l7a6e18, active_subareas) 
 void fn_71007a6e18(UnkCutsceneComponent_l7a6e18* self) {
     void* manager = SubareaManager();
     for (u32 i = 0; i < self->subareas.count; ++i)
-        fn_7100eed7b0(manager, fn_71000ce740(&self->subareas, i), UnkCamMask_b0101(0x1fd), true, true, true);
+        fn_7100eed7b0(manager, fn_71000ce740(&self->subareas, i), UnkMask(0x1fd), true, true, true);
     if (self->subareas.count && !self->active_subareas.count) {
         UnkSubareaManager_l7a6e18* sub = static_cast<UnkSubareaManager_l7a6e18*>(SubareaManager());
         // An empty id the original builds and drops around the search without reading it.

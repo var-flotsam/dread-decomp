@@ -3014,7 +3014,7 @@ address,size,name,name_source,subsystem,status
 0x710017afe0,1320,fn_710017afe0,unknown,engine/reflection?,O
 0x710017b508,1336,fn_710017b508,unknown,engine/reflection?,O
 0x710017ba40,1420,fn_710017ba40,unknown,engine/reflection?,O
-0x710017bfcc,1296,fn_710017bfcc,unknown,engine/reflection?,U
+0x710017bfcc,1296,fn_710017bfcc,unknown,engine/reflection?,O
 0x710017c4dc,1312,fn_710017c4dc,unknown,engine/reflection?,O
 0x710017c9fc,1456,fn_710017c9fc,unknown,engine/reflection?,O
 0x710017cfac,1320,fn_710017cfac,unknown,engine/reflection?,m
@@ -3073,9 +3073,9 @@ address,size,name,name_source,subsystem,status
 0x710018e288,1320,fn_710018e288,unknown,engine/reflection?,O
 0x710018e7b0,1224,fn_710018e7b0,unknown,engine/reflection?,O
 0x710018ec78,1232,fn_710018ec78,unknown,engine/reflection?,U
-0x710018f148,1292,fn_710018f148,unknown,engine/reflection?,U
+0x710018f148,1292,fn_710018f148,unknown,engine/reflection?,O
 0x710018f654,1180,fn_710018f654,unknown,engine/reflection?,m
-0x710018faf0,1200,fn_710018faf0,unknown,engine/reflection?,U
+0x710018faf0,1200,fn_710018faf0,unknown,engine/reflection?,O
 0x710018ffa0,60,fn_710018ffa0,unknown,unknown,O
 0x710018ffdc,60,fn_710018ffdc,unknown,unknown,O
 0x7100190018,60,fn_7100190018,unknown,unknown,O
@@ -3546,8 +3546,8 @@ address,size,name,name_source,subsystem,status
 0x71001aa410,112,fn_71001aa410,unknown,msapi?,O
 0x71001aa480,416,fn_71001aa480,unknown,msapi?,O
 0x71001aa620,680,fn_71001aa620,unknown,msapi?,O
-0x71001aa8c8,276,fn_71001aa8c8,unknown,msapi?,U
-0x71001aa9dc,260,fn_71001aa9dc,unknown,msapi?,M
+0x71001aa8c8,276,fn_71001aa8c8,unknown,msapi?,O
+0x71001aa9dc,260,fn_71001aa9dc,unknown,msapi?,O
 0x71001aaae0,48,fn_71001aaae0,unknown,msapi?,O
 0x71001aab10,12,msapi::res::CCameraAnimationResource::refl_Equals,reflection,msapi,O
 0x71001aab1c,8,msapi::res::CCameraAnimationResource::refl_Hash,reflection,msapi,O
@@ -3593,8 +3593,8 @@ address,size,name,name_source,subsystem,status
 0x71001ac238,112,fn_71001ac238,unknown,msapi?,O
 0x71001ac2a8,416,fn_71001ac2a8,unknown,msapi?,O
 0x71001ac448,688,fn_71001ac448,unknown,msapi?,O
-0x71001ac6f8,260,fn_71001ac6f8,unknown,msapi?,M
-0x71001ac7fc,344,fn_71001ac7fc,unknown,msapi?,M
+0x71001ac6f8,260,fn_71001ac6f8,unknown,msapi?,O
+0x71001ac7fc,344,fn_71001ac7fc,unknown,msapi?,O
 0x71001ac954,12,msapi::res::CLightResource::refl_Equals,reflection,msapi,O
 0x71001ac960,8,msapi::res::CLightResource::refl_Hash,reflection,msapi,O
 0x71001ac968,12,msapi::res::CLightResource::refl_TypeOf,reflection,msapi,O
@@ -3982,7 +3982,7 @@ address,size,name,name_source,subsystem,status
 0x71001cea20,608,fn_71001cea20,unknown,engine/reflection?,O
 0x71001cec80,136,fn_71001cec80,unknown,unknown,O
 0x71001ced08,20,fn_71001ced08,unknown,unknown,O
-0x71001ced1c,612,fn_71001ced1c,unknown,engine/reflection?,U
+0x71001ced1c,612,fn_71001ced1c,unknown,engine/reflection?,O
 0x71001cef80,1636,fn_71001cef80,unknown,unknown,U
 0x71001cf5e4,428,fn_71001cf5e4,unknown,unknown,O
 0x71001cf790,604,fn_71001cf790,unknown,engine/reflection?,U
@@ -4210,7 +4210,7 @@ address,size,name,name_source,subsystem,status
 0x71001e6814,144,fn_71001e6814,unknown,unknown,O
 0x71001e68a4,88,fn_71001e68a4,unknown,unknown,O
 0x71001e68fc,1016,fn_71001e68fc,unknown,unknown,O
-0x71001e6cf4,1852,fn_71001e6cf4,unknown,engine/reflection?,U
+0x71001e6cf4,1852,fn_71001e6cf4,unknown,engine/reflection?,O
 0x71001e7430,140,fn_71001e7430,unknown,unknown,O
 0x71001e74bc,232,fn_71001e74bc,unknown,unknown,O
 0x71001e75a4,148,fn_71001e75a4,unknown,unknown,O
@@ -4457,7 +4457,7 @@ address,size,name,name_source,subsystem,status
 0x71001f17f0,4,"base::reflection::ValueOps<base::global::CRntDictionary<base::global::CName, engine::scene::sceneItems::CSceneGroup*> const*>::Destroy",reflection,engine/reflection,O
 0x71001f17f4,20,"base::reflection::ValueOps<base::global::CRntDictionary<base::global::CName, engine::scene::sceneItems::CSceneGroup*> const*>::CopyAssign",reflection,engine/reflection,O
 0x71001f1808,20,"base::reflection::ValueOps<base::global::CRntDictionary<base::global::CName, engine::scene::sceneItems::CSceneGroup*> const*>::MoveAssign",reflection,engine/reflection,O
-0x71001f181c,664,fn_71001f181c,unknown,engine/reflection?,U
+0x71001f181c,664,fn_71001f181c,unknown,engine/reflection?,O
 0x71001f1ab4,236,fn_71001f1ab4,unknown,engine/reflection?,O
 0x71001f1ba0,4,operator.delete,symbol,engine/reflection?,O
 0x71001f1ba4,12,fn_71001f1ba4,unknown,engine/reflection?,O
