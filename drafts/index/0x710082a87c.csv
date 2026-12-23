@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710082a87c,984,drafts/game/CMovableGrapplePointComponent/fn_710082a87c.cpp,operations,3.7,236,lean-sib4,frame 0x120 vs 0x130 and temp slots; fn_710115217c and vf_0x1b0 take base::math::Vector3 by value (cast used); x/y kept i
+0x710082a87c,984,drafts/game/CMovableGrapplePointComponent/CMovableGrapplePointComponent_Pull_l82a87c.cpp,operations,41.3,144,anyu1222o,ours keeps one value in d12 (original uses integer w23/x26; likely the pi spin); +1 insn; identity-matrix stor

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710115439c,924,drafts/game/CFXComponent/CFXComponent_Create_l15439c.cpp,registers or order,98.7,3,anyu1222o,proved by tools/equiv_test.py; held: src/ defines 1 other function of this file already: CFXComponent_AddNamedEffect (0x7101152988)

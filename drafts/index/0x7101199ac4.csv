@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101199ac4,872,drafts/game/UnkTU2730/UnkTU2730_SetVolume_l199ac4.cpp,control flow,6.9,198,lean-m,local list entry is split into registers (SROA) in ours; the original keeps the whole 0x38 entry on the stack
+0x7101199ac4,872,drafts/game/UnkTU2730/UnkTU2730_SetVolume_l199ac4.cpp,operations,28.6,155,anyu1222o,stack layout: ref at sp+0x10 and entry address held in x23 where the original has the entry at sp+8 and sp-rel

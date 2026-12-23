@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006d49e4,872,drafts/game/CTakumakuAIComponent/fn_71006d49e4.cpp,control flow,1.8,213,lean-sib4,vectors kept in float regs (d8-d10 saved) where original keeps them as ints; attack-id pick (hit id unless emp
+0x71006d49e4,872,drafts/game/CTakumakuAIComponent/CTakumakuAIComponent_OnDamage_l6d49e4.cpp,control flow,2.3,213,anyu1222o,front vector stays in d8-d10 (original keeps it in w23-w25): frame 0xc0 vs 0xb0; 35 vs 33 branches; opcodes 95

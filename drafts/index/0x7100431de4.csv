@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100431de4,956,drafts/game/CChozoCommanderKiGrabAttack/fn_7100431de4.cpp,registers or order,82.8,41,lean-r2ki,store scheduling of the facing vectors and fadd operand order; attempt 2 lost to try.py crashing on another wo
+0x7100431de4,956,drafts/game/CChozoCommanderKiGrabAttack/CChozoCommanderKiGrabAttack_PlaceGrab_l431de4.cpp,registers or order,84.9,36,anyu1222o,store scheduling of first-block facing vectors and last hold points; fadd operand order for origin.x and y - 2

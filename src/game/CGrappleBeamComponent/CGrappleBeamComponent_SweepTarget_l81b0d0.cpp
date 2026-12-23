@@ -177,7 +177,6 @@ static inline CVector3D OnPlane_ovb0198u(const CVector2D& p) {
 struct UnkGrappleBeamPos_ovb0047;
 void fn_71008191e4(UnkGrappleBeamPos_ovb0047* self);
 struct UnkBeamVec_ovb0138;
-void fn_710034f54c(void* object, u32 id, UnkBeamVec_ovb0138* dir);
 
 struct UnkGrappleAnimation_l81b0d0 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x530 - 0x8];

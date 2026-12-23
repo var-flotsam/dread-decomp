@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100944ca0,872,drafts/game/UnkTU1428/fn_7100944ca0.cpp,operations,42.2,112,lean-r2kh,15 fewer instructions (likely the edge-end tolerance checks: the original rematerialises the 0.001 constants p
+0x7100944ca0,872,drafts/game/UnkTU1428/UnkTU1428_BallPush_l944ca0.cpp,operations,43.1,110,anyu1222o,14 instructions short (218 vs 204); probably in the edge-end tolerance checks (diff truncated there; if/else f

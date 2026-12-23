@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710057c3d8,928,drafts/game/CFulmiteBellyMineAIComponent/fn_710057c3d8.cpp,control flow,3.0,224,lean-fam0a,facing/up vectors: original selects them as integers (cset/csel; -1.0f kept in w21; so x22 saved); ours uses f
+0x710057c3d8,928,drafts/game/CFulmiteBellyMineAIComponent/CFulmiteBellyMineAIComponent_Start_l57c3d8.cpp,control flow,6.0,216,anyu1222o,control flow (12 vs 10 branches on last try); original keeps -1.0f in w21 (x22 saved); ours does not; even wit

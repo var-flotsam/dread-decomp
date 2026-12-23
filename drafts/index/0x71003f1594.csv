@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003f1594,868,drafts/game/CBigkranXSpitAttack/fn_71003f1594.cpp,operations,5.9,204,lean-sib4,our build keeps &self->handle (+0x50) in x22 across the weak-handle hook; original recomputes it (sibling matc
+0x71003f1594,868,drafts/game/CBigkranXSpitAttack/CBigkranXSpitAttack_Start_l3f1594.cpp,registers or order,95.9,9,anyu1222o,params block (fn_71006f4b0c) store order; target +0xec words copied one by one instead of stp (218 vs 217 insn
