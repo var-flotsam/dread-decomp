@@ -14,6 +14,7 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkEntityWithSound;
+struct UnkStepBall_l946a9c;
 
 struct UnkBallSoundOwner {
     u8 pad_0x0[0x30];
@@ -39,7 +40,8 @@ void refl_UnkStaticsUse_7100947780(void** out) {
 }
 
 // CLEANUP(steering): padding: the unit's unwritten 0x1a8 bytes of statics between the params' guard and the params
-void fn_7100947780(UnkBallSoundOwner* self) {
+void fn_7100947780(UnkStepBall_l946a9c* ball) {
+    UnkBallSoundOwner* self = reinterpret_cast<UnkBallSoundOwner*>(ball);
     static const CFilePathStrId s_in01("actors/morphball/spiderball_oil_in_01.wav", true);
     static const CFilePathStrId s_in02("actors/morphball/spiderball_oil_in_02.wav", true);
     static UnkSoundDesc s_params;

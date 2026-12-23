@@ -2881,7 +2881,7 @@ address,size,name,name_source,subsystem,status
 0x710107f640,256,lua_bind::RestorePadVibration,string,script/bindings,O
 0x710107f740,108,lua_bind::SetPadVibrationEnabled,string,script/bindings,O
 0x710107f7b0,100,lua_bind::IsVibrationAvailableFromSystem,string,script/bindings,O
-0x710107f820,436,lua_bind::PlayVibration,string,script/bindings,U
+0x710107f820,436,lua_bind::PlayVibration,string,script/bindings,O
 0x710107f9e0,232,lua_bind::GetStat,string,script/bindings,O
 0x710107fad0,212,lua_bind::SetStat,string,script/bindings,O
 0x710107fbb0,152,lua_bind::PrintAnims,string,script/bindings,O
@@ -3071,9 +3071,9 @@ address,size,name,name_source,subsystem,status
 0x710108b310,76,lua_bind::SetGlobalPitch,string,script/bindings,O
 0x710108b360,164,lua_bind::PreloadSound,string,script/bindings,O
 0x710108b410,1036,lua_bind::PlayEntitySound,string,script/bindings,U
-0x710108b820,752,lua_bind::PlayEntityGUISound,string,script/bindings,U
-0x710108bb10,692,lua_bind::PlayEntityLoop,string,script/bindings,U
-0x710108bdd0,700,lua_bind::PlayEntityGUILoop,string,script/bindings,U
+0x710108b820,752,lua_bind::PlayEntityGUISound,string,script/bindings,O
+0x710108bb10,692,lua_bind::PlayEntityLoop,string,script/bindings,O
+0x710108bdd0,700,lua_bind::PlayEntityGUILoop,string,script/bindings,O
 0x710108c090,316,lua_bind::StopEntitySound,string,script/bindings,O
 0x710108c1d0,380,lua_bind::SetEntitySoundPitch,string,script/bindings,O
 0x710108c350,384,lua_bind::SetEntitySoundVol,string,script/bindings,O
@@ -3093,7 +3093,7 @@ address,size,name,name_source,subsystem,status
 0x710108d620,908,lua_bind::PlayCaptionSoundList,string,script/bindings,O
 0x710108d9b0,108,lua_bind::SetCaptionsAllowed,string,script/bindings,O
 0x710108da20,92,lua_bind::GetCaptionsAllowed,string,script/bindings,O
-0x710108da80,824,lua_bind::CreateEntityPositionalSound,string,script/bindings,U
+0x710108da80,824,lua_bind::CreateEntityPositionalSound,string,script/bindings,O
 0x710108ddc0,316,lua_bind::StopEntityPositionalSound,string,script/bindings,O
 0x710108df00,508,lua_bind::OverrideSoundListener,string,script/bindings,O
 0x710108e100,48,lua_bind::ResetOverrideSoundListener,string,script/bindings,O

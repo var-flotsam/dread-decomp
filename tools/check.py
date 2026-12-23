@@ -1223,7 +1223,7 @@ def with_destructors(e: dict, definitions: dict[str, int], checked: Counter, unc
 
 def with_registrations(e: dict, verified_dtors: set[int], statics_ok: dict[str, int], owned_ok: dict[str, int],
                        reasons: dict[str, set[str]], addresses: dict[str, int], checked: Counter, unchecked: Counter,
-                       unresolved: list[list[str]]) -> int:
+                       unresolved: list[list[str]], counted: set[str] | None = None) -> int:
     """Count as checked (kind `registered`) an entry's references to each function-local static it registers for
     destruction at exit, and to that static's guard (owner, 2026-12-10, issue #1174: not a ceiling class; check.py
     verifies them; tools/dread/exit_registrations.py). A registration (exit_registrations_of) verifies when its call is
@@ -1234,7 +1234,8 @@ def with_registrations(e: dict, verified_dtors: set[int], statics_ok: dict[str, 
     is writable data, a guard's .bss, and no other symbol or named global of the tree is there), the static itself is
     among them, and for an inline function's guard the guard lies after its variable (`addresses`, inline_statics'
     recordable addresses). Anything else leaves the references unresolved. Returns the registrations verified;
-    `checked`, `unchecked`, `unresolved` are updated in place."""
+    `checked`, `unchecked`, `unresolved` are updated in place, and the owned keys whose references it counted are added
+    to `counted`, when given: all of a key's references at once, so none of them is still unresolved."""
     done: set[str] = set()
     for _call, call_ok, static, dtor, off, state, _why in e.get("registrations", []):
         if not call_ok or static is None or dtor is None or static in done:
@@ -1262,6 +1263,8 @@ def with_registrations(e: dict, verified_dtors: set[int], statics_ok: dict[str, 
                 unresolved.remove([use, name])
                 unchecked["unresolved"] -= 1
                 checked["registered"] += 1
+        if counted is not None:
+            counted.update(key for key, _u, _n in own)
         done.add(static)
     return len(done)
 
@@ -2588,8 +2591,11 @@ def judge_entry(e: dict, tree: TreeVerdicts) -> EntryVerdict:
     # Statics registered for destruction at exit (owner, 2026-12-10; issue #1174): checked, not raised.
     dtor_wrong, dtors_ok = with_destructors(e, tree.instances, checked, unchecked, unresolved)
     wrong += dtor_wrong
+    # The own statics a registration verified: their compared references are checked, so one still unresolved under the
+    # same name is another relocation, which nothing compared, and classify must find it in no list (class `other`).
+    registered: set[str] = set()
     registrations = with_registrations(e, dtors_ok, tree.statics_ok, tree.owned_ok, tree.static_reasons,
-                                       tree.statics_recordable, checked, unchecked, unresolved)
+                                       tree.statics_recordable, checked, unchecked, unresolved, registered)
     unchecked = +unchecked
     found, problems = Counter(), []
     if unchecked:   # what a raise of this scope's ceiling would allow (reloc_ceiling.classify)
@@ -2597,7 +2603,8 @@ def judge_entry(e: dict, tree: TreeVerdicts) -> EntryVerdict:
         found, problems = reloc_ceiling.classify(
             unchecked, unresolved,
             [(s, u, n, static_reason.get(s, "")) for s, u, _w, n in e.get("statics", []) if s not in tree.statics_ok],
-            [(k, u, n, owned_reason.get(k, "")) for k, u, _w, n in e.get("owned", []) if k not in tree.owned_ok],
+            [(k, u, n, owned_reason.get(k, "")) for k, u, _w, n in e.get("owned", [])
+             if k not in tree.owned_ok and k not in registered],
             {k for k, *_ in e.get("owned", [])}, e.get("sections", []), e.get("atexit", False))
     return EntryVerdict(checked, unchecked, unresolved, wrong, instance_wrong, len(dtor_wrong), registrations,
                         found, problems)

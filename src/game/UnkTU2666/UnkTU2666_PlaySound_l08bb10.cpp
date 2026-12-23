@@ -42,6 +42,7 @@ alignas(8) char unk_statics_3[0x50];
 alignas(8) char unk_statics_1[0x58];
 char unk_statics_anchor;
 }  // namespace
+// CLEANUP(steering): padding: the unit's unwritten statics between the guard and the sound parameters
 void refl_UnkStaticsUse_710108bb10(void** out) {
     out[0] = unk_statics_0;
     out[1] = unk_statics_1;

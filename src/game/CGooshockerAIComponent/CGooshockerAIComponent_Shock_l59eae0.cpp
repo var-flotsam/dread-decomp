@@ -96,14 +96,14 @@ void fn_710059eae0(UnkGooshockerAI_l59eae0* self) {
             if (!sound->field_0x118)
                 fn_71001059f0(reinterpret_cast<UnkInterp_7100105d34*>(sound), 0.2f);
         } else {
-            static UnkSoundDesc g_unk_71726e7a30;
-            g_unk_71726e7a30.kind.field_0x0 = 0;
-            g_unk_71726e7a30.path = g_unk_71726e7a20;
-            g_unk_71726e7a30.field_0x38 = 1.0f;
-            g_unk_71726e7a30.field_0x4c = 0.0f;
-            g_unk_71726e7a30.field_0x6c = true;
-            g_unk_71726e7a30.field_0x6d = true;
-            self->sound = fn_7100d7c374(self->owner, &g_unk_71726e7a30, &g_empty_str_id, false, true, true);
+            static UnkSoundDesc s_desc;
+            s_desc.kind.field_0x0 = 0;
+            s_desc.path = g_unk_71726e7a20;
+            s_desc.field_0x38 = 1.0f;
+            s_desc.field_0x4c = 0.0f;
+            s_desc.field_0x6c = true;
+            s_desc.field_0x6d = true;
+            self->sound = fn_7100d7c374(self->owner, &s_desc, &g_empty_str_id, false, true, true);
         }
     }
     if (!self->field_0x148e0) {

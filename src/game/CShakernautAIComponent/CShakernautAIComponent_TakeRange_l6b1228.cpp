@@ -26,6 +26,7 @@ namespace {
 alignas(8) char unk_statics_0[0x8];
 char unk_statics_anchor;
 }  // namespace
+// CLEANUP(steering): padding: the 8 bytes of unit statics between the sound path and the description's guard
 void refl_UnkStaticsUse_71006b1228(void** out) {
     out[0] = unk_statics_0;
     out[1] = &unk_statics_anchor;

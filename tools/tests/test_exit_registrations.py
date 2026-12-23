@@ -11,7 +11,7 @@ from collections import Counter
 from unittest import mock
 
 from tools.tests import _path  # noqa: F401
-from dread import inline_statics, special_copies
+from dread import inline_statics, reloc_ceiling, special_copies
 
 try:
     import asmdiff
@@ -375,6 +375,29 @@ class ExitRegistrations(unittest.TestCase):
                 unresolved = [["address", "fn_7100000100()::s"]]
                 n = check.with_registrations(e, set(), {}, {}, reasons, {}, checked, unchecked, unresolved)
                 self.assertEqual((n, checked["registered"], unchecked["unresolved"]), (want, want, 1 - want))
+
+    def test_an_uncompared_low_half_of_a_registered_static_is_of_class_other(self):
+        """The registration verifies and its static's compared references are checked; a later low half, ours at s + 8
+        where the original encodes +0x40, is on the page load of s + 0, so nothing compares it. It has the name of the
+        checked ones, but it is not one of them: class `other`, which no ceiling allows."""
+        a = Asm()
+        a.emit(adrp(19, a.at(), STATIC), reloc(275, S))
+        a.emit(add(20, 19, STATIC & 0xFFF), reloc(277, S))
+        a.emit(adrp(0, a.at(), SLOT), reloc(311, D))
+        a.emit(ldr(0, 0, SLOT & 0xFFF), reloc(312, D))
+        a.emit(mov(1, 20))
+        a.emit(bl(a.at(), ATEXIT), reloc(283, "__cxa_atexit"))
+        a.emit(ldr(3, 19, (STATIC + 0x40) & 0xFFF), asmdiff.ObjReloc(286, S, 8))
+        a.emit(RET)
+        original = Original(a.code())
+        tree = self.tree(original, a.code(), a.relocs)
+        verdicts = check.tree_verdicts(tree, {}, original.region, frozenset, True, [])
+        v = check.judge_entry(next(e for _src, e in tree if e["address"] == CALLER), verdicts)
+        self.assertEqual((v.registrations, v.checked["registered"], v.wrong), (1, 1, []))
+        self.assertEqual((v.unchecked, v.classes), (Counter({"unresolved": 1}), Counter({"other": 1})))
+        refused = reloc_ceiling.refusals(v.classes, v.problems, {"own-static", "other"}, reloc_ceiling.read_classes())
+        self.assertEqual(len(refused), 1)
+        self.assertIn("class other", refused[0])
 
     def test_a_definition_whose_own_destructor_reference_is_wrong_stands_for_nothing(self):
         code, relocs = registration()
