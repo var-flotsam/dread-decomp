@@ -17,7 +17,6 @@ using base::reflection::ReflectedObject;
 struct UnkCollisionContainer;
 struct UnkCollisionObject;
 
-void fn_71008639a8(UnkCollisionContainer* self, const CStrId* id, const u32* extra);
 
 extern CStrId g_unk_71727bc7c8 __attribute__((visibility("hidden")));
 

@@ -42,7 +42,6 @@ struct UnkSteamJetParts_b49 {
     u32 count;
 };
 // The element at `index` (the vector's grow-on-index access).
-UnkSteamJetPart_b49** fn_71008921a0(UnkSteamJetParts_b49* self, u32 index);
 
 struct UnkSteamJetValue_b49 {
     UnkPropertyName name;

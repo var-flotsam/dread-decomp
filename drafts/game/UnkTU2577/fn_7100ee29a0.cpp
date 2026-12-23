@@ -4,6 +4,7 @@
 // that is not locked (+0x105 clear); the last such object is returned, or null. Names and layouts are
 // placeholders.
 #include "base/global/CStrId.h"
+#include "game/UnkTU2577.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
 
@@ -11,7 +12,6 @@ using base::global::CStrId;
 
 struct UnkSubAreaMgr_lee2aa0;
 struct UnkSubAreaEntry_lee2aa0;
-UnkSubAreaEntry_lee2aa0* fn_7100ee2aa0(UnkSubAreaMgr_lee2aa0* self, const CStrId* id);
 
 struct UnkShapeComponent_lee29a0 {
     virtual void vf_0x0();

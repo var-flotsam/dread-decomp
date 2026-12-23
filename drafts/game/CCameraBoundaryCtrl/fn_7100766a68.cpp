@@ -36,7 +36,6 @@ void fn_71010e6158(UnkWeakRefAt<0xc38>* self, UnkWeakTarget* other);
 
 struct UnkRecB_b189;
 struct UnkObjMgrB_b189;
-UnkRecB_b189* fn_7100ee2d84(UnkObjMgrB_b189* manager, const CStrId* id);
 struct UnkAreaObject_b189;
 struct UnkAreaMgr_b189;
 UnkAreaObject_b189* fn_7100eeb730(UnkAreaMgr_b189* self, const base::math::CVector2D* pos);

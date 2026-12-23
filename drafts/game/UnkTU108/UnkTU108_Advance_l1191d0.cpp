@@ -27,9 +27,8 @@ struct UnkPolyline108 {
 };
 static_assert(__builtin_offsetof(UnkPolyline108, z) == 0x28, "UnkPolyline108 layout");
 
-inline bool Near(f32 a, f32 b) {
-    const f32 eps = 0.001f;
-    return a >= b - eps && a <= b + eps;
+static inline bool Near(f32 a, f32 b, f32 eps) {
+    return a - eps <= b && b <= a + eps;
 }
 
 void fn_71001191d0(const UnkPolyline108* path, u32 index, const CVector2D* from, bool forward, f32 distance,
@@ -46,7 +45,7 @@ void fn_71001191d0(const UnkPolyline108* path, u32 index, const CVector2D* from,
         u32 next = index + 1;
         if (wantedNormal != nullptr) {
             UnkVec2Result n = fn_7100125e78(&seg);
-            if (!Near(n.x, wantedNormal->x) || !Near(n.y, wantedNormal->y))
+            if (!Near(wantedNormal->x, n.x, 0.001f) || !Near(wantedNormal->y, n.y, 0.001f))
                 return;
         } else {
             UnkVec2Result n = fn_7100125e78(&seg);
@@ -56,13 +55,12 @@ void fn_71001191d0(const UnkPolyline108* path, u32 index, const CVector2D* from,
 
         const CVector2D* corner;
         bool canContinue;
-        u8 closed = path->closed;
         if (forward) {
             corner = &seg.end;
-            canContinue = closed || path->EdgeCount() - 1 > index;
+            canContinue = path->closed || path->EdgeCount() - 1 > index;
         } else {
             corner = &seg.start;
-            canContinue = closed || index != 0;
+            canContinue = path->closed || index != 0;
         }
 
         f32 dist = 0.0f;
@@ -87,7 +85,7 @@ void fn_71001191d0(const UnkPolyline108* path, u32 index, const CVector2D* from,
                 if (outT != nullptr) {
                     *outT = remaining / len;
                     if (forward)
-                        *outT = 1.0f - remaining / len;
+                        *outT = 1.0f - *outT;
                 }
                 if (outReached != nullptr)
                     *outReached = true;
@@ -98,7 +96,8 @@ void fn_71001191d0(const UnkPolyline108* path, u32 index, const CVector2D* from,
         }
         if (!canContinue)
             return;
-        remaining = distance >= 0.0f ? remaining - dist : remaining;
+        if (distance >= 0.0f)
+            remaining -= dist;
 
         if (outPos != nullptr)
             *outPos = CVector3D{corner->x, corner->y, path->z};

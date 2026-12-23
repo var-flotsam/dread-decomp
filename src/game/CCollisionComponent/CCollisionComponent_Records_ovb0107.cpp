@@ -293,7 +293,8 @@ void fn_71008635a4(UnkCollisionContainer* self, const CStrId* id, const u32* ext
     }
 }
 
-UnkCollisionObject* CCollisionComponent_AddFlagsToFirstObjectWithId(UnkCollisionContainer* self, const CStrId* id, const u32* extra) {
+UnkCollisionObject* CCollisionComponent_AddFlagsToFirstObjectWithId(UnkCollisionContainer* self, const CStrId* id,
+                                                                    const u32* __attribute__((noescape)) extra) {
     for (u32 i = 0; i < self->records.count; ++i) {
         if (fn_71007253b8(&self->records, i).field_0x0.data == id->data) {
             AddFlags(self, i, extra);

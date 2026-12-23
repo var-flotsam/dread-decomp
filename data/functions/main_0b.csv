@@ -317,7 +317,7 @@ address,size,name,name_source,subsystem,status
 0x7100b09720,252,fn_7100b09720,unknown,engine/reflection?,O
 0x7100b09820,744,fn_7100b09820,unknown,engine/reflection?,U
 0x7100b09b10,624,fn_7100b09b10,unknown,engine/reflection?,U
-0x7100b09d80,880,fn_7100b09d80,unknown,engine/reflection?,U
+0x7100b09d80,880,fn_7100b09d80,unknown,engine/reflection?,O
 0x7100b0a0f0,8,fn_7100b0a0f0,unknown,engine/reflection?,O
 0x7100b0a100,848,fn_7100b0a100,unknown,engine/reflection?,O
 0x7100b0a450,636,fn_7100b0a450,unknown,engine/reflection?,O
@@ -1660,7 +1660,7 @@ address,size,name,name_source,subsystem,status
 0x7100b4b26c,456,fn_7100b4b26c,unknown,gui?,O
 0x7100b4b434,116,fn_7100b4b434,unknown,unknown,O
 0x7100b4b4a8,1372,fn_7100b4b4a8,unknown,gui?,U
-0x7100b4ba04,892,fn_7100b4ba04,unknown,gui?,U
+0x7100b4ba04,892,fn_7100b4ba04,unknown,gui?,O
 0x7100b4bd80,1384,fn_7100b4bd80,unknown,unknown,U
 0x7100b4c2e8,340,fn_7100b4c2e8,unknown,unknown,O
 0x7100b4c43c,272,fn_7100b4c43c,unknown,gui?,O
@@ -1977,7 +1977,7 @@ address,size,name,name_source,subsystem,status
 0x7100b5fde0,944,CPopUpComposition_ShowAcceptBackPrompt,inferred,gui?,O
 0x7100b60190,220,fn_7100b60190,unknown,gui?,O
 0x7100b6026c,192,fn_7100b6026c,unknown,gui?,O
-0x7100b6032c,1032,fn_7100b6032c,unknown,gui?,U
+0x7100b6032c,1032,fn_7100b6032c,unknown,gui?,O
 0x7100b60734,28,GUI::CPopUpComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b60750,8,GUI::CPopUpComposition::refl_Equals,reflection,gui,O
 0x7100b60758,8,GUI::CPopUpComposition::refl_Hash,reflection,gui,O

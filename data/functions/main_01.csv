@@ -3912,7 +3912,7 @@ address,size,name,name_source,subsystem,status
 0x71001c3edc,404,fn_71001c3edc,unknown,unknown,U
 0x71001c4070,936,fn_71001c4070,unknown,unknown,U
 0x71001c4418,248,fn_71001c4418,unknown,unknown,O
-0x71001c4510,332,fn_71001c4510,unknown,gui?,U
+0x71001c4510,332,fn_71001c4510,unknown,gui?,O
 0x71001c465c,52,fn_71001c465c,unknown,gui?,O
 0x71001c4690,140,fn_71001c4690,unknown,unknown,O
 0x71001c4720,156,fn_71001c4720,unknown,unknown,O

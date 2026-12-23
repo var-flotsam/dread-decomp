@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkNameSet_ovb0259;
 struct UnkSubAreaRecord_0x188;
 struct UnkSubareaIdLists;
 struct UnkSubareaNamedEntry;
@@ -29,3 +30,7 @@ bool fn_7100fabd60(UnkSubareaSetupState* self, const base::global::CStrId* id, b
 // Destroys a 0x188-byte sub-area record.
 void fn_7100faa3d8(UnkSubAreaRecord_0x188* self);
 void fn_7100facf04(UnkSubArea* area, UnkMask mask, bool on);
+bool fn_7100fad0bc(UnkSubAreaRecord_0x188* self, const base::global::CStrId* id, bool flag, bool other);
+bool fn_7100fab880(UnkNameSet_ovb0259* self, bool flag);
+void fn_7100faca84(void* self, char* source);
+void fn_7100fad6b0(UnkSubareaSetupState* state, const base::global::CStrId& from, const base::global::CStrId& to);

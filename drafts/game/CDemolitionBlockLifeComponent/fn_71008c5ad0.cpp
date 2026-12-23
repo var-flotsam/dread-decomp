@@ -192,20 +192,20 @@ static const CVector4D kPhaseColors[3] = {
 };
 
 // The model's named parts (fn_71001c1440 counts them, fn_71001c1450 returns one).
-static inline u32 PartCount(UnkDemolitionModelResource* resource) {
+inline u32 PartCount(UnkDemolitionModelResource* resource) {
     return fn_71001c1440(reinterpret_cast<UnkPowerBombPartList_ovb0127*>(resource));
 }
-static inline UnkDemolitionPart* PartAt(UnkDemolitionModelResource* resource, u32 index) {
+inline UnkDemolitionPart* PartAt(UnkDemolitionModelResource* resource, u32 index) {
     return reinterpret_cast<UnkDemolitionPart*>(
         fn_71001c1450(reinterpret_cast<UnkPowerBombPartList_ovb0127*>(resource), index));
 }
 
-static inline UnkDemolitionModel* ModelOf(UnkDemolitionLoadOwner* owner) {
+inline UnkDemolitionModel* ModelOf(UnkDemolitionLoadOwner* owner) {
     return reinterpret_cast<UnkDemolitionModel*>(fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(owner)));
 }
 
 // Whether the name contains `str` (an empty name doesn't); reading it counts a use of the string.
-static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
+inline bool NameHas(StringPoolEntry* const& name, const char* str) {
     ++name->reads;
     if (name == &g_string_pool->empty)
         return false;
@@ -213,7 +213,7 @@ static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
 }
 
 // The same, for the text of a string id, read only once the name is known not to be empty.
-static inline bool NameHas(StringPoolEntry* const& name, const CStrId& sub) {
+inline bool NameHas(StringPoolEntry* const& name, const CStrId& sub) {
     ++name->reads;
     if (name == &g_string_pool->empty)
         return false;
@@ -221,26 +221,26 @@ static inline bool NameHas(StringPoolEntry* const& name, const CStrId& sub) {
 }
 
 // The last of a name's `length` characters; reading it counts a use of the string.
-static inline char LastChar(StringPoolEntry* const& name, u32 length) {
+inline char LastChar(StringPoolEntry* const& name, u32 length) {
     ++name->reads;
     const char* text = name->string.data ? name->string.data : g_empty_text;
     return text[length - 1];
 }
 
 // A string id's text; reading it counts a use of the string.
-static inline const CRntString& TextOf(const CStrId& id) {
+inline const CRntString& TextOf(const CStrId& id) {
     ++id.data->reads;
     return id.data->String();
 }
 
 // The text from `start` to the end.
-static inline UnkTunableLine Tail(const CRntString& text, u32 start) {
+inline UnkTunableLine Tail(const CRntString& text, u32 start) {
     u32 length = text.length - start;
     return UnkTunableLine(text.data + start, length);
 }
 
 // The text in upper case (ASCII letters only).
-static inline UnkTunableLine ToUpper(const UnkTunableLine& text) {
+inline UnkTunableLine ToUpper(const UnkTunableLine& text) {
     char upper[256];
     upper[0] = '\0';
     const char* src = text.Data();
@@ -266,12 +266,12 @@ struct UnkTextStrId {
     const CStrId& Id() const { return *reinterpret_cast<const CStrId*>(this); }
 };
 
-static inline UnkCollisionObject* FindCollider(UnkCollisionContainer* colliders, const CStrId& name) {
+inline UnkCollisionObject* FindCollider(UnkCollisionContainer* colliders, const CStrId& name) {
     return fn_7100864194(colliders, &name);
 }
 
 // Shows the colour of the block's level on its tracked node.
-static inline void ApplyLevelColor(UnkDemolitionBlockLoad* self) {
+inline void ApplyLevelColor(UnkDemolitionBlockLoad* self) {
     if (UnkDemolitionNode* node = self->node) {
         s32 level = self->level;
         level = level < 3 ? level : 3;
@@ -285,7 +285,7 @@ static inline void ApplyLevelColor(UnkDemolitionBlockLoad* self) {
     }
 }
 
-static inline void SetPhaseTwo(UnkDemolitionBlockLoad* self) {
+inline void SetPhaseTwo(UnkDemolitionBlockLoad* self) {
     self->level = 2;
     self->phase = 3;
     ApplyLevelColor(self);

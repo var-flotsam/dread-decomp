@@ -485,7 +485,7 @@ address,size,name,name_source,subsystem,status
 0x710081a6fc,988,fn_710081a6fc,unknown,game/components?,U
 0x710081aad8,784,fn_710081aad8,unknown,game/components?,m
 0x710081ade8,744,fn_710081ade8,unknown,game/components?,O
-0x710081b0d0,868,fn_710081b0d0,unknown,game/components?,U
+0x710081b0d0,868,fn_710081b0d0,unknown,game/components?,O
 0x710081b434,220,fn_710081b434,unknown,game/components?,O
 0x710081b510,276,fn_710081b510,unknown,game/components?,O
 0x710081b624,484,fn_710081b624,unknown,game/components?,O
@@ -1365,7 +1365,7 @@ address,size,name,name_source,subsystem,status
 0x710083cd30,28,fn_710083cd30,unknown,game/components?,O
 0x710083cd4c,8,fn_710083cd4c,unknown,game/components?,O
 0x710083cd54,276,fn_710083cd54,unknown,game/components?,O
-0x710083ce68,1044,fn_710083ce68,unknown,game/components?,U
+0x710083ce68,1044,fn_710083ce68,unknown,game/components?,O
 0x710083d27c,1656,fn_710083d27c,unknown,game/components?,U
 0x710083d8f4,260,fn_710083d8f4,unknown,game/components?,O
 0x710083d9f8,172,fn_710083d9f8,unknown,game/components?,O
@@ -2102,7 +2102,7 @@ address,size,name,name_source,subsystem,status
 0x71008618cc,400,fn_71008618cc,unknown,game/components?,O
 0x7100861a5c,156,fn_7100861a5c,unknown,game/components?,O
 0x7100861af8,188,fn_7100861af8,unknown,game/components?,O
-0x7100861bb4,644,fn_7100861bb4,unknown,game/components?,U
+0x7100861bb4,644,fn_7100861bb4,unknown,game/components?,O
 0x7100861e38,400,fn_7100861e38,unknown,game/components?,O
 0x7100861fc8,192,fn_7100861fc8,unknown,game/components?,O
 0x7100862088,336,fn_7100862088,unknown,game/components?,O
@@ -3171,7 +3171,7 @@ address,size,name,name_source,subsystem,status
 0x7100891b08,328,fn_7100891b08,unknown,game/components?,O
 0x7100891c50,60,fn_7100891c50,unknown,game/components?,O
 0x7100891c8c,336,fn_7100891c8c,unknown,game/components?,O
-0x7100891ddc,964,fn_7100891ddc,unknown,game/components?,U
+0x7100891ddc,964,fn_7100891ddc,unknown,game/components?,O
 0x71008921a0,336,fn_71008921a0,unknown,game/components?,O
 0x71008922f0,220,fn_71008922f0,unknown,game/components?,O
 0x71008923cc,312,fn_71008923cc,unknown,game/components?,O

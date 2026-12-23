@@ -10,112 +10,100 @@
 #include "game/malloc.h"
 #include "types.h"
 
-f32 fn_7100125a28(char* p0);
+// The squared length of the sweep's movement.
+f32 fn_7100125a28(const UnkSweep2D* sweep);
 
 bool fn_710012caa0(const UnkSweep2D* sweep, const base::math::CVector2D* a, const base::math::CVector2D* b,
                    UnkContact2D* out, u32 flags, f32 radius) {
-    f32 bx = b->x;
-    f32 by = b->y;
-    f32 ax = a->x;
-    f32 ay = a->y;
-    f32 dx = bx - ax;
-    f32 dy = by - ay;
-    f32 px = sweep->start.x;
-    f32 py = sweep->start.y;
-    f32 len_sq = dx * dx + dy * dy;
+    const f32 bx = b->x;
+    const f32 by = b->y;
+    const f32 ax = a->x;
+    const f32 ay = a->y;
+    const f32 px = sweep->start.x;
+    const f32 py = sweep->start.y;
+    const f32 dx = bx - ax;
+    const f32 dy = by - ay;
+    const f32 len_sq = dx * dx + dy * dy;
 
     // Closest point of the segment to the sweep's start.
-    f32 cx = ax;
     f32 cy = ay;
+    f32 cx = ax;
     if (!(len_sq < 1.4210855e-14f)) {
         f32 t = (dx * (px - ax) + dy * (py - ay)) / len_sq;
-        f32 clamped = !(t >= 1.0f) ? t : 1.0f;
-        t = t <= 0.0f ? 0.0f : clamped;
+        t = !(t <= 0.0f) ? (!(t >= 1.0f) ? t : 1.0f) : 0.0f;
         cx = ax + dx * t;
         cy = ay + dy * t;
     }
-    f32 radius_sq = radius * radius;
-    if ((cx - px) * (cx - px) + (cy - py) * (cy - py) <= radius_sq)
-        return (flags & 2) == 0;
+    const f32 dist_sq = (cx - px) * (cx - px) + (cy - py) * (cy - py);
+    const f32 radius_sq = radius * radius;
+    if (!(dist_sq <= radius_sq)) {
 
-    base::math::CVector2D ends[2];
-    ends[0].x = ax;
-    ends[0].y = ay;
-    ends[1].x = bx;
-    ends[1].y = by;
+    const base::math::CVector2D ends[2] = {{ax, ay}, {bx, by}};
 
     // The side of the capsule facing the start: the segment moved out by the radius.
-    f32 cross = dx * (ay - py) - dy * (ax - px);
+    const f32 rx = ax - px;
+    const f32 ry = ay - py;
+    const f32 cross = dx * ry - dy * rx;
     if (!(cross * cross <= radius_sq * len_sq)) {
-        f32 scale = radius / sqrtf(len_sq);
-        f32 ox = dx * scale;
-        f32 oy = dy * scale;
-        base::math::CVector2D from;
-        base::math::CVector2D to;
+        const f32 scale = radius / sqrtf(len_sq);
+        const f32 ox = dx * scale;
+        const f32 oy = dy * scale;
+        base::math::CVector2D side[2] = {};
         if (cross >= 0.0f) {
-            from.x = oy + bx;
-            from.y = by - ox;
-            to.x = oy + ax;
-            to.y = ay - ox;
+            side[0].x = oy + bx;
+            side[0].y = by - ox;
+            side[1].x = oy + ax;
+            side[1].y = ay - ox;
         } else {
-            from.x = ax - oy;
-            from.y = ox + ay;
-            to.x = bx - oy;
-            to.y = ox + by;
+            side[0].x = ax - oy;
+            side[0].y = ox + ay;
+            side[1].x = bx - oy;
+            side[1].y = ox + by;
         }
-        UnkSegment2D side(from, to);
-        if (fn_710012bcd0(sweep, &side, out))
+        const UnkSegment2D segment(side[0], side[1]);
+        if (fn_710012bcd0(sweep, &segment, out))
             return true;
     }
 
     // The round ends, the nearer one first.
-    f32 delta_sq = fn_7100125a28((char*)sweep);
+    const f32 delta_sq = fn_7100125a28(sweep);
     if (delta_sq < 1.1920929e-07f)
         return false;
-    px = sweep->start.x;
-    py = sweep->start.y;
-    bool b_nearer = (bx - px) * (bx - px) + (by - py) * (by - py) < (ax - px) * (ax - px) + (ay - py) * (ay - py);
-    f32 t;
-    f32 off_x;
-    f32 off_y;
-    bool hit = false;
-    u32 which = b_nearer;
-    for (s32 i = 0; i < 2; ++i, which = !b_nearer) {
-        off_x = sweep->start.x - ends[which].x;
-        off_y = sweep->start.y - ends[which].y;
+    const bool b_nearer = (bx - sweep->start.x) * (bx - sweep->start.x) + (by - sweep->start.y) * (by - sweep->start.y) <
+                          (ax - sweep->start.x) * (ax - sweep->start.x) + (ay - sweep->start.y) * (ay - sweep->start.y);
+    const u32 order[2] = {b_nearer, !b_nearer};
+    for (u32 i = 0; i < 2; ++i) {
+        const u32 index = order[i];
+        const f32 off_x = sweep->start.x - ends[index].x;
+        const f32 off_y = sweep->start.y - ends[index].y;
         // The start must be outside the circle.
-        f32 c = off_x * off_x + off_y * off_y - radius_sq;
+        const f32 c = off_x * off_x + off_y * off_y - radius_sq;
         if (c < 0.0f)
             return false;
-        f32 half_b = off_x * sweep->delta.x + off_y * sweep->delta.y;
-        f32 disc = half_b * half_b - delta_sq * c;
+        const f32 half_b = off_x * sweep->delta.x + off_y * sweep->delta.y;
+        const f32 disc = half_b * half_b - delta_sq * c;
         if (disc < 0.0f)
             continue;
-        f32 s = half_b + sqrtf(disc);
-        t = -s;
-        if (s <= 0.0f && delta_sq >= t) {
-            hit = true;
-            break;
+        const f32 s = half_b + sqrtf(disc);
+        if (s <= 0.0f && delta_sq >= -s) {
+            const f32 param = -s / delta_sq;
+            out->SetParam(param);
+            out->SetPoint(param * sweep->delta.x + sweep->start.x, param * sweep->delta.y + sweep->start.y);
+            f32 nx = off_x + param * sweep->delta.x;
+            f32 ny = off_y + param * sweep->delta.y;
+            const f32 len = sqrtf(nx * nx + ny * ny);
+            if (len != 0.0f) {
+                const f32 inv = 1.0f / len;
+                nx = nx * inv;
+                ny = inv * ny;
+            }
+            const base::math::CVector2D normal = {nx, ny};
+            out->SetNormalB(normal);
+            out->SetNormalA(fn_7100125a64(sweep));
+            return true;
         }
     }
-    if (!hit)
         return false;
-
-    f32 param = t / delta_sq;
-    out->SetParam(param);
-    out->SetPoint(param * sweep->delta.x + sweep->start.x, param * sweep->delta.y + sweep->start.y);
-    f32 nx = off_x + param * sweep->delta.x;
-    f32 ny = off_y + param * sweep->delta.y;
-    f32 len = sqrtf(nx * nx + ny * ny);
-    if (len != 0.0f) {
-        f32 inv = 1.0f / len;
-        nx = nx * inv;
-        ny = inv * ny;
     }
-    base::math::CVector2D normal;
-    normal.x = nx;
-    normal.y = ny;
-    out->SetNormalB(normal);
-    out->SetNormalA(fn_7100125a64(sweep));
-    return true;
+    return (flags & 2) == 0;
 }

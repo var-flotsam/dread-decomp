@@ -43,3 +43,4 @@ void fn_7100b062cc(UnkReflType* self, const base::global::CStrId& name, void* a,
 s32 fn_7100b09720(UnkDisplayReader_ovb0108* self, base::reflection::ReflectedObject* obj);
 void fn_7100b05a88(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100b0606c(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
+s32 fn_7100b09820(UnkDisplayReader_ovb0108* self, base::reflection::ReflectedObject* obj, const base::reflection::CType* type);

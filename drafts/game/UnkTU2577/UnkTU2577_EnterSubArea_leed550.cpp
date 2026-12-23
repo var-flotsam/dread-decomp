@@ -9,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
@@ -26,8 +27,6 @@ struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 
 base::reflection::ReflectedObject* fn_7100d786c0(void* entity);  // its "CAMERA" component
-UnkSubAreaEntry_lee2aa0* fn_7100ee2aa0(UnkSubAreaMgr_lee2aa0* self, const CStrId* id);
-UnkRecB_b189* fn_7100ee2d84(UnkObjMgrB_b189* manager, const CStrId* id);
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
 
 // A shape whose kind 0x10 is the polygon one.

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100345464,956,drafts/game/UnkTU437/fn_7100345464.cpp,control flow,12.7,208,lean-oc2,frame 0x10 larger with an extra callee-saved register (x23); return-0 path laid out differently; threshold cha
+0x7100345464,956,drafts/game/UnkTU437/UnkTU437_ClearanceAhead_l345464.cpp,control flow,18.0,195,anyu1222o,control flow: return-0 after the probe is laid out inline; original branches to the shared final 'fmov s8; wzr

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b2866c,904,drafts/game/GUI/CGlobalMapComposition/CGlobalMapComposition_Prompt_lb2866c.cpp,control flow,16.8,175,lean-c,inlined CStrId-keyed lookup loops (byte-offset vs index form) and stack frame 0x70 vs 0x60: bounds/CStrId slot
+0x7100b2866c,904,drafts/game/GUI/CGlobalMapComposition/CGlobalMapComposition_UpdatePrompt_lb2866c.cpp,control flow,27.0,161,anyu1222o,area lookup: ours turns the second Find's end test into csel and reloads differently (31 vs 30 branches; opcod

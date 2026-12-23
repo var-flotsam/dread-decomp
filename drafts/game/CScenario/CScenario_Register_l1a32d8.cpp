@@ -85,7 +85,7 @@ static UnkScenarioActor_l1a32d8* ResolveActor_l1a32d8(UnkScenarioLink_l1a32d8* l
 
 u64 fn_71011a32d8(UnkScenarioLayer_l1a32d8* layers, u32 index, UnkScenarioKey_l1a32d8* const* key, bool flag) {
     UnkGameManager* manager = g_unk_7101d47310;
-    fn_710025bda0(layers[index].field_0x20);
+    fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(layers[index].field_0x20));
     if (layers[index].modulus == 0)
         return 1;
     UnkScenarioKey_l1a32d8* k = *key;

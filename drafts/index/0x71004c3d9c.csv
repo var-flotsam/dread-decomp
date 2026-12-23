@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004c3d9c,1016,drafts/game/CCooldownXBossLavaCarpetAttack/fn_71004c3d9c.cpp,control flow,46.5,128,lean-r2ki,control flow 17 vs 14 branches (cleanup/return shape); b.lt vs b.mi on the 0.9 normal test; hit-point copy as
+0x71004c3d9c,1016,drafts/game/CCooldownXBossLavaCarpetAttack/CCooldownXBossLavaCarpetAttack_Probe_l4c3d9c.cpp,operations,46.9,134,anyu1222o,operations: 254 vs 253 insns; opcodes 95.1% in order; frame and stack slots equal; self/target registers swapp
