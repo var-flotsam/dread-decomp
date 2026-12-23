@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a920f0,820,drafts/game/UnkTU1601/fn_7100a920f0.cpp,control flow,74.1,53,sendslots-20261222,slots right; the flag is read again before each state test in the original and the first arm's code is not shared
+0x7100a920f0,820,drafts/game/UnkTU1601/UnkTU1601_Refresh_la920f0.cpp,registers or order,85.9,29,lanec1,one of the two reloads after the first pair of render calls (state +0x540 or the usable flag) sits one instruc

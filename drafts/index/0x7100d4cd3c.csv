@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d4cd3c,456,drafts/game/UnkTU2508/fn_7100d4cd3c.cpp,registers or order,78.9,24,fd-r3b,first draft: Same layout; with the normalise as its own inlined helper taking the precomputed length and returning zero below FLT_EPS
+0x7100d4cd3c,456,drafts/game/UnkTU2508/UnkTU2508_Predict_ld4cd3c.cpp,registers or order,90.4,11,lanec1,same instructions; two fmul with swapped operands (x lane of the per-second scales); register names in the fir

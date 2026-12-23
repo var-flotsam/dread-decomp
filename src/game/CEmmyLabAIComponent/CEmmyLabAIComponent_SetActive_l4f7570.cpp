@@ -44,7 +44,7 @@ struct UnkEmmyLabTarget_l4f7570 {
     UnkEmmyLabTargetVt_l4f7570* vt;
 };
 
-void fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool flag);
+bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool flag);
 
 // Sets the timeline value of `id` to the all-bits mask.
 inline void PlayTimeline_l4f7570(UnkTimelineComponent* timeline, const u64* id) {

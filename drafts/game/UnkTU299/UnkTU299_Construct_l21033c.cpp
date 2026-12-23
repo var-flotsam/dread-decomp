@@ -27,6 +27,19 @@ struct UnkArray_l21033c : base::global::CRntVector<void*> {
     UnkArray_l21033c() : CRntVector(0x38, 0x20) { Reserve(0x80); }
 };
 
+// An array of the helpers' work, with the helpers a content object may have.
+struct UnkHelpers_l21033c : UnkArray_l21033c {
+    bool enabled;  // 0x28
+    UnkHolder_b0247* field_0x30 = nullptr;
+    UnkTU264Object* field_0x38 = nullptr;
+    UnkTU265Object* field_0x40 = nullptr;
+};
+
+struct UnkArrayPair_l21033c {
+    UnkArray_l21033c field_0x0;
+    UnkArray_l21033c field_0x28;
+};
+
 struct UnkContent_l21033c {
     UnkContent_l21033c(u32 id, bool large, bool with_helpers);
 
@@ -35,21 +48,16 @@ struct UnkContent_l21033c {
     UnkAuxObject_b0247* aux;                // 0x10
     u32 id;                                 // 0x18
     void* render;                           // 0x20
-    UnkArray_l21033c field_0x28;
-    UnkArray_l21033c field_0x50;
-    UnkArray_l21033c field_0x78;
-    UnkArray_l21033c field_0xa0;
+    UnkArrayPair_l21033c field_0x28;
+    UnkArrayPair_l21033c field_0x78;
     UnkArray_l21033c field_0xc8;
-    UnkArray_l21033c field_0xf0;
-    bool has_helpers;                       // 0x118
-    UnkHolder_b0247* field_0x120 = nullptr;
-    UnkTU264Object* field_0x128 = nullptr;
-    UnkTU265Object* field_0x130 = nullptr;
+    UnkHelpers_l21033c helpers;             // 0xf0
 };
 static_assert(sizeof(UnkContent_l21033c) == 0x138, "content layout");
 
 UnkContent_l21033c::UnkContent_l21033c(u32 id, bool large, bool with_helpers)
-    : id(id), has_helpers(with_helpers) {
+    : id(id) {
+    helpers.enabled = with_helpers;
     auto* new_aux = static_cast<UnkAuxObject_b0247*>(AllocateObject(0x10, 0x38));
     fn_710020e93c(new_aux);
     aux = new_aux;
@@ -64,16 +72,16 @@ UnkContent_l21033c::UnkContent_l21033c(u32 id, bool large, bool with_helpers)
         render = owner;
     }
 
-    if (has_helpers) {
+    if (helpers.enabled) {
         auto* second = static_cast<UnkTU264Object*>(AllocateObject(0x130, 8));
         fn_71001e5284(second);
-        field_0x128 = second;
+        helpers.field_0x38 = second;
         auto* first = static_cast<UnkHolder_b0247*>(AllocateObject(0x140, 8));
         fn_71001e74bc(first);
-        field_0x120 = first;
+        helpers.field_0x30 = first;
         auto* third = static_cast<UnkTU265Object*>(AllocateObject(0x188, 8));
         fn_71001e659c(third);
-        field_0x130 = third;
+        helpers.field_0x40 = third;
     }
 }
 

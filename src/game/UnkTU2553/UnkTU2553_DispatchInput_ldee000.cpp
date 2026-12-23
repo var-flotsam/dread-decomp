@@ -3,10 +3,9 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkSoundHolder.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU2553.h"
 #include "game/nn/time.h"
 #include "types.h"
-
-void fn_7100de4a60();
 
 struct UnkSoundGroupId_ldee000 {
     u8 pad_0x0[0x10];

@@ -138,4 +138,8 @@ struct UnkLoadResult;
 void fn_7100de8ac4(UnkLoadResult* self);
 // Runs a callback over the manager's entities.
 struct UnkSmallFunction_b205;
-void fn_7100dec38c(UnkGameManager* self, UnkSmallFunction_b205* f, f32 dt, bool flag, u32 a, u32 b);
+void fn_7100dec38c(UnkGameManager* self, UnkSmallFunction_b205* f, f32 dt, bool with_target, bool with_extra,
+                   bool in_viewer);
+void* fn_7100dec7a0(void* self);
+// Whether the in-game mode is running and one of four buttons is pressed.
+bool fn_7100de4a60();

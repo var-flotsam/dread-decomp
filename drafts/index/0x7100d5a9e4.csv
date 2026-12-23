@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d5a9e4,536,drafts/game/UnkTU2510/UnkTU2510_Erase_ld5a9e4.cpp,control flow,19.4,103,lean-f,block layout of the first record release: original puts its Delete call out of line and duplicates the shift l

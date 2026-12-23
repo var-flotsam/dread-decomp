@@ -77,7 +77,9 @@ struct UnkSmartLinkEntry_ovb0128 {
 void fn_71002681a8(base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self,
                    const base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* other);
 
+struct UnkNavLink;
 struct UnkNavMesh;
+struct UnkNavMeshLinks;
 struct UnkNavMeshQueryState;
 struct UnkNavPathNode;
 struct UnkUnit357Object;
@@ -127,7 +129,7 @@ struct UnkTU356LinkList {
 
 // Can the link be taken from `node` (the mesh, a node's size, flags and two filters)?
 struct UnkTU356Node;
-bool fn_71002b63a0(const UnkTU356Link* link, UnkNavMesh* mesh, const UnkSize2f* size, u32 flags, u32 kind,
+bool fn_71002b63a0(UnkNavLink* link, UnkNavMeshLinks* mesh, const UnkSize2f& size, u32 flags, u32 kind,
                    void* filter_a, void* filter_b, bool check);
 
 // The search node expanded (a UnkNavPathNode).
@@ -233,9 +235,11 @@ bool fn_71002842e4(UnkTU356Search* self, UnkTU356Node* node) {
         for (UnkTU356Link** it = links.begin(); it != links.end(); ++it) {
             UnkTU356Link* link = *it;
             if (link->from_cell == node->cell && (link->from_side == node->side || node->kind == 1)) {
-                UnkSize2f size = fn_7100286a0c(context.AsObject(), node->field_0x108);
-                if (fn_71002b63a0(link, mesh, &size, context.field_0x60, node->kind, context.filter_a,
-                                  context.filter_b, true))
+                bool can_take = fn_71002b63a0(reinterpret_cast<UnkNavLink*>(link),
+                                              reinterpret_cast<UnkNavMeshLinks*>(mesh),
+                                              fn_7100286a0c(context.AsObject(), node->field_0x108),
+                                              context.field_0x60, node->kind, context.filter_a, context.filter_b, true);
+                if (can_take)
                     ok &= self->Open(link, node) == 3;
             }
         }

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d56cec,476,drafts/game/UnkTU2509/UnkTU2509_SegmentQuery_ld56cec.cpp,operations,58.8,49,lean-f,one extra 8-byte stack slot shifts every slot below the segment; the fadd operands are swapped (shape point +
+0x7100d56cec,476,drafts/game/UnkTU2509/UnkTU2509_Segment_ld56cec.cpp,match,100.0,0,lanec1-held,matches; held: 6 unresolved over the ceiling of 0; class inline-static (NoFlags_d56604's static and guard); as the row of its sibling fn_7100d570cc

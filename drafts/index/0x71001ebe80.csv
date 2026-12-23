@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001ebe80,540,drafts/game/UnkTU270/fn_71001ebe80.cpp,control flow,65.9,38,lean-r2kg,block layout of the tree walk (rotated loop entry; tail-duplicated increments); fn_71001b823c undeclared outsi
+0x71001ebe80,540,drafts/game/UnkTU270/UnkTU270_ListSeen_l1ebe80.cpp,conditions,73.3,36,lanec1,block placement of the tree walk only: same size and the same instructions; but the original puts the link tes
