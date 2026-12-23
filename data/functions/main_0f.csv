@@ -239,7 +239,7 @@ address,size,name,name_source,subsystem,status
 0x7100f0f380,84,fn_7100f0f380,unknown,game/player?,O
 0x7100f0f3d4,84,fn_7100f0f3d4,unknown,game/player?,O
 0x7100f0f428,168,fn_7100f0f428,unknown,game/player?,O
-0x7100f0f4d0,164,fn_7100f0f4d0,unknown,game/player?,U
+0x7100f0f4d0,164,fn_7100f0f4d0,unknown,game/player?,O
 0x7100f0f574,292,fn_7100f0f574,unknown,game/player?,O
 0x7100f0f698,248,fn_7100f0f698,unknown,game/player?,O
 0x7100f0f790,36,fn_7100f0f790,unknown,game/player?,O
@@ -316,7 +316,7 @@ address,size,name,name_source,subsystem,status
 0x7100f12b18,344,fn_7100f12b18,unknown,game/ai?,O
 0x7100f12c70,28,fn_7100f12c70,unknown,unknown,O
 0x7100f12c8c,4,operator.delete,symbol,unknown,O
-0x7100f12c90,596,fn_7100f12c90,unknown,unknown,U
+0x7100f12c90,596,fn_7100f12c90,unknown,unknown,O
 0x7100f12ee4,16,fn_7100f12ee4,unknown,unknown,O
 0x7100f12ef4,4,fn_7100f12ef4,unknown,unknown,O
 0x7100f12ef8,4,fn_7100f12ef8,unknown,unknown,O
@@ -5006,9 +5006,9 @@ address,size,name,name_source,subsystem,status
 0x7100fc22a0,548,fn_7100fc22a0,unknown,script/bindings?,O
 0x7100fc24d0,296,fn_7100fc24d0,unknown,unknown,O
 0x7100fc2600,252,fn_7100fc2600,unknown,engine/reflection?,O
-0x7100fc2700,744,fn_7100fc2700,unknown,engine/reflection?,U
+0x7100fc2700,744,fn_7100fc2700,unknown,engine/reflection?,O
 0x7100fc29e8,848,fn_7100fc29e8,unknown,engine/reflection?,U
-0x7100fc2d40,624,fn_7100fc2d40,unknown,engine/reflection?,U
+0x7100fc2d40,624,fn_7100fc2d40,unknown,engine/reflection?,O
 0x7100fc2fb0,880,fn_7100fc2fb0,unknown,engine/reflection?,U
 0x7100fc3320,284,fn_7100fc3320,unknown,engine/reflection?,O
 0x7100fc3440,204,fn_7100fc3440,unknown,unknown,O
@@ -5124,7 +5124,7 @@ address,size,name,name_source,subsystem,status
 0x7100fcbf50,5160,fn_7100fcbf50,unknown,audio?,O
 0x7100fcd380,912,fn_7100fcd380,unknown,game?,O
 0x7100fcd710,224,fn_7100fcd710,unknown,unknown,O
-0x7100fcd7f0,836,fn_7100fcd7f0,unknown,unknown,U
+0x7100fcd7f0,836,fn_7100fcd7f0,unknown,unknown,O
 0x7100fcdb34,132,fn_7100fcdb34,unknown,unknown,O
 0x7100fcdbb8,840,fn_7100fcdbb8,unknown,engine/reflection?,O
 0x7100fcdf00,652,fn_7100fcdf00,unknown,unknown,U

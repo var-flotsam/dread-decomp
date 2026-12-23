@@ -1537,7 +1537,7 @@ address,size,name,name_source,subsystem,status
 0x7100a3afbc,248,base::reflection::ConstKeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_Destroy,reflection,engine/reflection,O
 0x7100a3b0b4,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100a3b0bc,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<DoorStateInfo>>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100a3b0c4,420,fn_7100a3b0c4,unknown,unknown,U
+0x7100a3b0c4,420,fn_7100a3b0c4,unknown,unknown,O
 0x7100a3b268,80,fn_7100a3b268,unknown,engine/reflection?,O
 0x7100a3b2b8,56,fn_7100a3b2b8,unknown,engine/reflection?,O
 0x7100a3b2f0,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<DoorStateInfo>>::Count,reflection,engine/reflection,O
@@ -3731,7 +3731,7 @@ address,size,name,name_source,subsystem,status
 0x7100a94d94,248,base::reflection::ConstKeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_Destroy,reflection,engine/reflection,O
 0x7100a94e8c,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100a94e94,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<SDoorInfo>>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100a94e9c,420,fn_7100a94e9c,unknown,unknown,U
+0x7100a94e9c,420,fn_7100a94e9c,unknown,unknown,O
 0x7100a95040,80,fn_7100a95040,unknown,engine/reflection?,O
 0x7100a95090,56,fn_7100a95090,unknown,engine/reflection?,O
 0x7100a950c8,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<SDoorInfo>>::Count,reflection,engine/reflection,O
@@ -4991,7 +4991,7 @@ address,size,name,name_source,subsystem,status
 0x7100ad2004,164,fn_7100ad2004,unknown,engine/reflection?,O
 0x7100ad20a8,508,fn_7100ad20a8,unknown,engine/reflection?,O
 0x7100ad22a4,556,fn_7100ad22a4,unknown,engine/reflection?,O
-0x7100ad24d0,568,fn_7100ad24d0,unknown,engine/reflection?,U
+0x7100ad24d0,568,fn_7100ad24d0,unknown,engine/reflection?,O
 0x7100ad2708,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<SWorldGraphNode>>::Begin,reflection,engine/reflection,O
 0x7100ad2714,20,fn_7100ad2714,unknown,engine/reflection?,O
 0x7100ad2728,216,fn_7100ad2728,unknown,engine/reflection?,O

@@ -1,0 +1,45 @@
+// CShakernautDoubleGroundShockAttack's unit: plays an animation id on the attack's animation component
+// (+0x58) in mode 2. With `plain` set the id is sent as it is; otherwise the name of the side the attack is on
+// (+0x34) goes in front of it and the joined string's key is sent. Names and layouts are placeholders.
+#include "base/UnkTunableLine.h"
+#include "base/global/CRntString.h"
+#include "base/global/CStrId.h"
+#include "base/global/timeline/CEvent.h"
+#include "game/CShakernautDoubleGroundShockAttack.h"
+#include "game/UnkActionSend.h"
+#include "game/UnkTU57.h"
+#include "types.h"
+
+using base::global::CRntString;
+using base::global::CStrId;
+
+// The two sides' names.
+extern CStrId g_unk_71727057e0[2] __attribute__((visibility("hidden")));
+
+static inline const CRntString* Address(const CRntString& s) {
+    return &s;
+}
+
+struct UnkShockAttack_l6a4d74 {
+    u8 pad_0x0[0x34];
+    s32 side;  // 0x34
+    u8 pad_0x38[0x20];
+    void* animation;  // 0x58
+};
+
+void fn_71006a4d74(UnkShakernautShockAttack_ovb0020* attack, const CStrId* id, bool plain) {
+    auto* self = reinterpret_cast<UnkShockAttack_l6a4d74*>(attack);
+    if (plain) {
+        UnkSendAction(self->animation, id->data->Key(), 0xf4061ff25a2163d6, 2,
+                      base::global::timeline::AllLayers().bits);
+    } else {
+        UnkTunableLine name;
+        CRntString_AssignStrId(name.Str(), id);
+        const void* side_id = self->side == 1 ? &g_unk_71727057e0[0] : &g_unk_71727057e0[1];
+        UnkTunableLine side;
+        CRntString_AssignStrId(side.Str(), side_id);
+        u64 key;
+        fn_7100066630(&key, Address(CRntString_Concat(side.Str(), name.Str())));
+        UnkSendAction(self->animation, key, 0xf4061ff25a2163d6, 2, base::global::timeline::AllLayers().bits);
+    }
+}

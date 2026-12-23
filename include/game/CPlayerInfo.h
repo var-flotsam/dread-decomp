@@ -21,6 +21,8 @@ void fn_7100f0e4e4(void* a, void* b, void* c, void* d);
 void fn_7100f0dd3c(UnkPlayerInfo_ovb0071* self);
 void fn_7100f0e238(void* target, bool on);
 void fn_7100f0c248(UnkPlayerInfo_ovb0071* self, const base::math::CVector3D* pos, f32 time);
+// Starts the gravity-suit update now or records it as pending; returns the count of active entries.
+u32 fn_7100f0d7b0(UnkPlayerInfo_ovb0071* self, void* source, const base::math::CVector3D* pos);
 void CPlayerInfo_TickTimedEntries(UnkPlayerInfo_ovb0071* self, f32 dt);
 char* fn_7100f0e208(char* p0, u32 p1);
 char* fn_7100f0e21c(char* p0, u32 p1);

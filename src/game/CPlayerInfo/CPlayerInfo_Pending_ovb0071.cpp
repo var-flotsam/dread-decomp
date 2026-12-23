@@ -152,6 +152,12 @@ bool CPlayerInfo_RefreshHasItemFlagOnMessage(UnkPlayerInfo_ovb0071* self, UnkPla
     return false;
 }
 
+// The callback that hands CPlayerInfo_RefreshHasItemFlagOnMessage a copy of the message.
+bool fn_7100f0f4d0(UnkPlayerInfo_ovb0071* self, const UnkPlayerInfoMsg_ovb0071& msg) {
+    CPlayerInfo_RefreshHasItemFlagOnMessage(self, msg);
+    return false;
+}
+
 u32 fn_7100f0d7b0(UnkPlayerInfo_ovb0071* self, void* source, const CVector3D* pos) {
     fn_7100f0d88c(self, source);
     if (self->count == 0) {

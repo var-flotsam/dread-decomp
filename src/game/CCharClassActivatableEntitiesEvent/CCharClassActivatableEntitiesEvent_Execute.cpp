@@ -9,7 +9,7 @@ using base::global::CStrId;
 struct UnkActivatableEntity;
 struct UnkActivatableComponent;
 UnkActivatableComponent* fn_7100b96bb8(UnkActivatableEntity* entity);
-void fn_71008910a0(UnkActivatableComponent* component, CStrId* name, u32 mode);
+void fn_71008910a0(UnkActivatableComponent* component, CStrId* name, bool all);
 
 struct UnkActivatableEntitiesEvent {
     u8 unk_0x0[0x10];
@@ -23,5 +23,5 @@ void CCharClassActivatableEntitiesEvent_SendActivationIdToOwnerComponent(UnkActi
     if (!component)
         return;
     CStrId name(self->name);
-    fn_71008910a0(component, &name, 0);
+    fn_71008910a0(component, &name, false);
 }

@@ -2563,7 +2563,7 @@ address,size,name,name_source,subsystem,status
 0x7100667c5c,8,fn_7100667c5c,unknown,unknown,O
 0x7100667c64,16,fn_7100667c64,unknown,unknown,O
 0x7100667c74,16,fn_7100667c74,unknown,unknown,O
-0x7100667c84,92,fn_7100667c84,unknown,unknown,U
+0x7100667c84,92,fn_7100667c84,unknown,unknown,O
 0x7100667ce0,12,fn_7100667ce0,unknown,unknown,O
 0x7100667cec,36,fn_7100667cec,unknown,unknown,O
 0x7100667d10,44,fn_7100667d10,unknown,unknown,O
@@ -2582,7 +2582,7 @@ address,size,name,name_source,subsystem,status
 0x7100668394,336,fn_7100668394,unknown,unknown,O
 0x71006684e4,12,fn_71006684e4,unknown,unknown,O
 0x71006684f0,20,fn_71006684f0,unknown,unknown,O
-0x7100668504,168,fn_7100668504,unknown,unknown,U
+0x7100668504,168,fn_7100668504,unknown,unknown,O
 0x71006685ac,172,fn_71006685ac,unknown,unknown,O
 0x7100668660,1216,CCharClassRodomithonXAIComponent_InitStatics,inferred,engine/reflection?,O
 0x7100668b20,4,CRodomithonXAIComponent::refl_AddAttributes,reflection,game/ai,O
@@ -2835,7 +2835,7 @@ address,size,name,name_source,subsystem,status
 0x7100671638,352,fn_7100671638,unknown,unknown,O
 0x7100671798,12,fn_7100671798,unknown,unknown,O
 0x71006717a4,24,fn_71006717a4,unknown,unknown,O
-0x71006717bc,168,fn_71006717bc,unknown,unknown,U
+0x71006717bc,168,fn_71006717bc,unknown,unknown,O
 0x7100671864,176,fn_7100671864,unknown,unknown,O
 0x7100671920,1236,CCharClassRodotukAIComponent_InitStatics,inferred,engine/reflection?,O
 0x7100671df4,4,CRodotukAIComponent::refl_AddAttributes,reflection,game/ai,O
@@ -4141,7 +4141,7 @@ address,size,name,name_source,subsystem,status
 0x71006a43c4,88,fn_71006a43c4,unknown,game/ai?,M
 0x71006a441c,460,fn_71006a441c,unknown,game/ai?,O
 0x71006a45e8,1932,fn_71006a45e8,unknown,game/ai?,U
-0x71006a4d74,716,fn_71006a4d74,unknown,game/ai?,U
+0x71006a4d74,716,fn_71006a4d74,unknown,game/ai?,O
 0x71006a5040,284,fn_71006a5040,unknown,game/ai?,O
 0x71006a515c,252,CShakernautDoubleGroundShockAttack_UpdateChargeTimerToShot,inferred,game/ai?,O
 0x71006a5258,912,fn_71006a5258,unknown,game/ai?,O
@@ -4196,7 +4196,7 @@ address,size,name,name_source,subsystem,status
 0x71006a71f0,596,fn_71006a71f0,unknown,game/ai?,O
 0x71006a7444,4,fn_71006a7444,unknown,game/ai?,O
 0x71006a7448,1716,fn_71006a7448,unknown,game/ai?,U
-0x71006a7afc,716,fn_71006a7afc,unknown,game/ai?,U
+0x71006a7afc,716,fn_71006a7afc,unknown,game/ai?,O
 0x71006a7dc8,284,fn_71006a7dc8,unknown,game/ai?,O
 0x71006a7ee4,1528,fn_71006a7ee4,unknown,game/ai?,U
 0x71006a84dc,644,fn_71006a84dc,unknown,game/ai?,U

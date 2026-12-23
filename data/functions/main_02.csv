@@ -3570,7 +3570,7 @@ address,size,name,name_source,subsystem,status
 0x7100289098,144,fn_7100289098,unknown,ai/navmesh?,O
 0x7100289128,236,fn_7100289128,unknown,ai/navmesh?,O
 0x7100289214,304,fn_7100289214,unknown,ai/navmesh?,O
-0x7100289344,420,fn_7100289344,unknown,ai/navmesh?,U
+0x7100289344,420,fn_7100289344,unknown,ai/navmesh?,O
 0x71002894e8,108,fn_71002894e8,unknown,ai/navmesh?,O
 0x7100289554,276,fn_7100289554,unknown,ai/navmesh?,O
 0x7100289668,100,fn_7100289668,unknown,ai/navmesh?,O
@@ -4569,7 +4569,7 @@ address,size,name,name_source,subsystem,status
 0x71002cae8c,160,fn_71002cae8c,unknown,unknown,O
 0x71002caf2c,64,fn_71002caf2c,unknown,unknown,O
 0x71002caf6c,64,fn_71002caf6c,unknown,unknown,O
-0x71002cafac,336,fn_71002cafac,unknown,unknown,U
+0x71002cafac,336,fn_71002cafac,unknown,unknown,O
 0x71002cb0fc,364,fn_71002cb0fc,unknown,unknown,O
 0x71002cb268,60,fn_71002cb268,unknown,engine/reflection?,O
 0x71002cb2a4,4,fn_71002cb2a4,unknown,unknown,O
@@ -4635,12 +4635,12 @@ address,size,name,name_source,subsystem,status
 0x71002cbbd4,76,fn_71002cbbd4,unknown,unknown,O
 0x71002cbc20,444,fn_71002cbc20,unknown,unknown,O
 0x71002cbddc,444,fn_71002cbddc,unknown,unknown,O
-0x71002cbf98,496,fn_71002cbf98,unknown,unknown,U
-0x71002cc188,496,fn_71002cc188,unknown,unknown,U
+0x71002cbf98,496,fn_71002cbf98,unknown,unknown,O
+0x71002cc188,496,fn_71002cc188,unknown,unknown,O
 0x71002cc378,412,fn_71002cc378,unknown,unknown,U
 0x71002cc514,12,fn_71002cc514,unknown,unknown,O
 0x71002cc520,20,fn_71002cc520,unknown,unknown,O
-0x71002cc534,168,fn_71002cc534,unknown,unknown,U
+0x71002cc534,168,fn_71002cc534,unknown,unknown,O
 0x71002cc5dc,172,fn_71002cc5dc,unknown,unknown,O
 0x71002cc688,12,SLaunchConfig::refl_Equals,reflection,game,O
 0x71002cc694,8,SLaunchConfig::refl_Hash,reflection,game,O

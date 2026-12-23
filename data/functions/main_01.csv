@@ -468,7 +468,7 @@ address,size,name,name_source,subsystem,status
 0x7100118bc0,40,fn_7100118bc0,unknown,unknown,O
 0x7100118be8,144,IsPolylineClockwiseXY,inferred,unknown,O
 0x7100118c78,212,ReversePolygonVertexXYOrder,inferred,engine/base?,O
-0x7100118d4c,420,fn_7100118d4c,unknown,ai/navmesh?,U
+0x7100118d4c,420,fn_7100118d4c,unknown,ai/navmesh?,O
 0x7100118ef0,432,fn_7100118ef0,unknown,ai/navmesh?,U
 0x71001190a0,304,GetAdjacentPolygonEdgeAlongDirection,inferred,unknown,O
 0x71001191d0,956,fn_71001191d0,unknown,unknown,U

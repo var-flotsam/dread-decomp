@@ -35,6 +35,8 @@ UnkPart* fn_7101152b90(UnkWorld* world, u64 hash);  // The part whose name has t
 void fn_710114fe8c(UnkWorld* world, u64 hash, u32 a, u32 b);
 bool fn_710114e668(UnkObject*, u8);
 void fn_710115217c(void* object, void* effect, u32 a, u32 b, const base::global::CStrId* name, const base::math::CVector3D& offset, const base::math::CVector3D& rotation, void* extra);
+// fn_710115217c's counterpart for an effect whose place is not looked up by a name of its own.
+void fn_7101154024(void* object, void* effect, u32 part, const base::math::CVector3D& offset, const base::math::CVector3D& rotation, const char* anchor);
 void fn_71011531cc(UnkFXComponent_b0052* self, u32 flag, __attribute__((noescape)) void* arg, f32 value);
 void fn_710115351c(UnkFXComponent_b0052* component);
 void fn_710115399c(UnkFXComponent_ovb51* self, void* item, f32 value);
