@@ -50,7 +50,7 @@ public:
     s32 FocusIdx;  // 0x138: the reflected property FocusIdx's storage (the name is the property's); the constructor leaves it unset
     s32 sort_key = 0;  // 0x13c: the place the object was given in the drawing order (the name is inferred)
     s32 sort_key_override;  // 0x140: the drawing order the object was given in place of sort_key, INT32_MAX when none (the name is inferred, after the reflected function SetSortKeyOverride); the constructor leaves it unset
-    u32 change_flags = 0xffffffffu;  // 0x144: what changed since the derived state was last composed, a bit per kind (the name is inferred)
+    u32 change_flags = 0xffffffffu;  // 0x144: what changed since vf_0x90 last ran, which clears it, a bit per kind; composing the derived state adds the parent's bits to it (the name is inferred)
     base::spatial::CPolygon2D* clickable_area_shape = nullptr;  // 0x148: the shape the object is clicked in, when it has one (the name is inferred; its class is the value type of GUI::CGUIManager::ShapeContainer's reflected mapShapes)
     base::global::CRntString ClickableAreaShapeID;  // 0x150: the reflected property ClickableAreaShapeID's storage, as text (the name is the property's)
     bool initialized = false;  // 0x180: whether Init has run and Release has not (the name is inferred)
@@ -59,7 +59,7 @@ public:
     bool derived_state_stale = true;  // 0x183: derived_state must be composed again (the name is inferred)
     bool dirty = true;  // 0x184: the object changed since vf_0x60 last ran (the name is inferred)
     bool Autosize;  // 0x185: the reflected property Autosize's storage (the name is the property's); the constructor leaves it unset
-    bool sort_key_changed = true;  // 0x186: sort_key changed since vf_0x68 last ran (the name is inferred)
+    bool sort_key_changed = true;  // 0x186: sort_key or sort_key_override was set since vf_0x68 last ran (the name is inferred)
     bool queued_for_update = false;  // 0x187: the object is in the GUI root's list of objects to update (the name is inferred)
     bool keep_updating = false;  // 0x188: while set, the GUI root updates the object every frame even when nothing changed (the name is inferred)
 };

@@ -21,7 +21,7 @@ struct UnkGrabCameraCtrlCtor {
     u32 update_period;
     u8 pad_0xa8[0x18];
     f32 interp_speed;
-    f32 current_interp_speed;
+    f32 target_interp_speed;
     u8 pad_0xc8[0x110];
     base::global::StringPoolEntry* camera;  // 0x1d8
     u64 field_0x1e0;
@@ -52,5 +52,5 @@ void fn_710086e7c8(UnkGrabCameraCtrlCtor* self) {
     self->update_period = 0;
     self->update_mode = 0;
     self->interp_speed = 1000.0f;
-    self->current_interp_speed = 1000.0f;
+    self->target_interp_speed = 1000.0f;
 }

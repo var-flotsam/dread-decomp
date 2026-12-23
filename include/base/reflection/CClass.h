@@ -122,8 +122,8 @@ public:
     const CType* m_parent;
     Attributes* m_attributes = nullptr;  // 0x80: the attribute container, created on first use (TypeAttributes)
     CType* m_nextRegistered = nullptr;   // 0x88: the next type in the registry's list (fn_710009ec00 links it)
-    // 0x90: the types derived from this one, as the drafts of the registry's start-up pass (fn_71000a4b60)
-    // and of CPointerType's referred types (fn_710009c150) read it; no matching function fills it yet.
+    // 0x90: the types derived from this one: the registry's start-up pass (fn_71000a4b60) adds each type to
+    // its parent's.
     base::global::CRntVector<CType*> m_derivedTypes;
     // 0xb8: the conversions registered for the type (CType_AddConversion, from the static initialisers'
     // converters), each under the hash of the other type's name; a null one says the type is not converted

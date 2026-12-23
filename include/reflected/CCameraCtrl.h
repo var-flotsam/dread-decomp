@@ -39,7 +39,7 @@ public:
     bool remove_when_replaced = false;  // 0x35: the controller leaves its component's list when another takes its place (the name is inferred)
     CameraView view;  // 0x38: the view the controller shows (the name is inferred; game/CameraView.h)
     CameraView dest_view;  // 0x68: the view the controller moves towards (the name is inferred, from "DestPos" and "DestDir")
-    bool never_possessed = true;  // 0x98: the controller has not been possessed yet (the name is inferred)
+    bool interp_on_possess = true;  // 0x98: the next time the controller is possessed it starts from the camera's view and moves on from there, rather than put the camera at its own (the name is inferred)
     s32 update_mode = 1;  // 0x9c: how the update is paced: 0 and 1 wait for update_period, 2 goes to dest_view at once (the name is inferred)
     f32 stepped_interp = 1.0f;  // 0xa0: interp as it is worked out when update_mode is 0 (the name is inferred)
     f32 update_period = 0.15f;  // 0xa4: the time between the update's slot 0x48 calls when update_mode is 0 or 1 (the name is inferred)
@@ -47,8 +47,8 @@ public:
     bool possessed_ahead = false;  // 0xac: the controller was possessed ahead of time, and the next time it is asked to be is passed over (the name is inferred)
     WeakHandle* camera_component;  // 0xb0: the camera component that owns the controller, through its weak handle (the name is inferred)
     WeakHandle* logic_camera;  // 0xb8: the logic camera the view comes from, through its weak handle (the name is inferred)
-    f32 interp_speed = -1.0f;  // 0xc0: the speed the component's fCurrentInterp is set to when the controller lets the camera go, -1 unless a controller sets its own (the name is inferred)
-    f32 current_interp_speed = -1.0f;  // 0xc4: the interpolation speed now, which fn_71010e6470, fn_71010e63ec and fn_71010e6278 set with the component's fCurrentInterp (the name is inferred)
+    f32 interp_speed = -1.0f;  // 0xc0: the controller's own interpolation speed, taken up again when a timed one ends or is cut short; 0 or less leaves the speed to the component (the name is inferred)
+    f32 target_interp_speed = -1.0f;  // 0xc4: the speed the component's update moves its fCurrentInterp to under this controller; at 0 or less the component picks another, such as its fDefaultInterp (the name is inferred)
     base::global::CStrId sLuaCallbackOnPossess;  // 0xc8
     base::global::CStrId sLuaCallbackOnUnPossess;  // 0xd0
     base::DeferredSet<base::DeferredCallback<CCameraCtrl*>> on_possess;  // 0xd8: the callbacks told when the controller is possessed (the name is inferred, after sLuaCallbackOnPossess; game/CameraCtrlCallbacks.h)
@@ -67,7 +67,7 @@ static_assert(offsetof(CCameraCtrl, possessed) == 0x34, "CCameraCtrl::possessed"
 static_assert(offsetof(CCameraCtrl, remove_when_replaced) == 0x35, "CCameraCtrl::remove_when_replaced");
 static_assert(offsetof(CCameraCtrl, view) == 0x38, "CCameraCtrl::view");
 static_assert(offsetof(CCameraCtrl, dest_view) == 0x68, "CCameraCtrl::dest_view");
-static_assert(offsetof(CCameraCtrl, never_possessed) == 0x98, "CCameraCtrl::never_possessed");
+static_assert(offsetof(CCameraCtrl, interp_on_possess) == 0x98, "CCameraCtrl::interp_on_possess");
 static_assert(offsetof(CCameraCtrl, update_mode) == 0x9c, "CCameraCtrl::update_mode");
 static_assert(offsetof(CCameraCtrl, stepped_interp) == 0xa0, "CCameraCtrl::stepped_interp");
 static_assert(offsetof(CCameraCtrl, update_period) == 0xa4, "CCameraCtrl::update_period");
@@ -76,7 +76,7 @@ static_assert(offsetof(CCameraCtrl, possessed_ahead) == 0xac, "CCameraCtrl::poss
 static_assert(offsetof(CCameraCtrl, camera_component) == 0xb0, "CCameraCtrl::camera_component");
 static_assert(offsetof(CCameraCtrl, logic_camera) == 0xb8, "CCameraCtrl::logic_camera");
 static_assert(offsetof(CCameraCtrl, interp_speed) == 0xc0, "CCameraCtrl::interp_speed");
-static_assert(offsetof(CCameraCtrl, current_interp_speed) == 0xc4, "CCameraCtrl::current_interp_speed");
+static_assert(offsetof(CCameraCtrl, target_interp_speed) == 0xc4, "CCameraCtrl::target_interp_speed");
 static_assert(offsetof(CCameraCtrl, sLuaCallbackOnPossess) == 0xc8, "CCameraCtrl::sLuaCallbackOnPossess");
 static_assert(offsetof(CCameraCtrl, sLuaCallbackOnUnPossess) == 0xd0, "CCameraCtrl::sLuaCallbackOnUnPossess");
 static_assert(offsetof(CCameraCtrl, on_possess) == 0xd8, "CCameraCtrl::on_possess");

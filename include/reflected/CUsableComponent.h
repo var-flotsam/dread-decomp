@@ -58,9 +58,9 @@ public:
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x4c0: the blackboard ids of the unit's registered properties, as in CActivatableComponent (the name is inferred)
     bool deactivate_abilities;  // 0x4f8: whether the player's abilities are still to be deactivated for the use (the name is inferred, from the reflected function DeactivateAllAbilities)
     CCharClassUsableComponent* usable_def;  // 0x500: the component's definition as a CCharClassUsableComponent, or null when it is not one (the name is inferred, like CGrapplePointComponent's grapple_point_def)
-    bool facing_right;  // 0x508: whether the player faced right when the use started (the name is inferred)
+    bool facing_right;  // 0x508: whether the player faces right while they discover the usable, for the use that follows to pick its animation by (the name is inferred)
     WeakHandle* cube_map;  // 0x510: a weak reference to the cube map component linked with the owner, found when finds_cube_map is set (the name is inferred)
-    TimelineListener timeline_listener;  // 0x518: listens to the owner's timeline component for the end of the use timeline (the name is inferred)
+    TimelineListener timeline_listener;  // 0x518: listens to the owner's timeline component for the end of the "discover" timeline, after which the usable is discovered (the name is inferred)
     bool discovered_timeline_pending;  // 0x538: whether the timeline that shows the usable as discovered is still to be played on the owner (the name is inferred)
 };
 static_assert(sizeof(CUsableComponent) == 0x540, "CUsableComponent size");

@@ -32,8 +32,8 @@ public:
     struct refl_Description;
     ~CParams() override;
     ActionInsertRequest request;  // 0x8: the action the movement state is entered with (the name is inferred)
-    SamusMovementOffsetMode offset_mode;  // 0x38: how `offset` is applied when the state is entered: kSamusMovementOffsetSet (1), kSamusMovementOffsetAdd (2), or kSamusMovementOffsetNone (3, the default) (the type's and the values' names are inferred, game/SamusMovementOffsetMode.h)
-    base::math::CVector3D offset;  // 0x3c: the offset applied to the target when the state is entered (the name is inferred)
+    SamusMovementOffsetMode offset_mode;  // 0x38: how `offset` goes into the movement's velocity when the state takes the parameters: kSamusMovementOffsetSet (1) replaces it, kSamusMovementOffsetAdd (2) adds to it, kSamusMovementOffsetNone (3, the default) leaves it (the type's and the values' names are inferred, game/SamusMovementOffsetMode.h)
+    base::math::CVector3D offset;  // 0x3c: the velocity the state sets on Samus's movement, or adds to its velocity, when it takes the parameters, as offset_mode says (the name is inferred)
 };
 }  // namespace CSamusMovementState
 static_assert(sizeof(CSamusMovementState::CParams) == 0x48, "CSamusMovementState::CParams size");

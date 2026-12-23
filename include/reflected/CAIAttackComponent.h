@@ -34,18 +34,18 @@ public:
     base::global::CRntString field_0x138;  // 0x138
     // Documented unknown: the second of two strings from the file, which nothing found reads (data/documented_unknowns.csv)
     base::global::CRntString field_0x168;  // 0x168
-    f32 time_between_hits = 0.0f;  // 0x198: how long the component waits after a hit (the name is inferred)
+    f32 blocked_wait_time = 0.0f;  // 0x198: how long the component waits after a melee has blocked its attack (the name is inferred)
     CAttack* attack = nullptr;  // 0x1a0: the attack being made (the name is inferred)
     bool attack_hit = false;  // 0x1a8: whether attack has hit (the name is inferred)
-    f32 hit_wait = -1.0f;  // 0x1ac: the time still to wait after a hit (the name is inferred)
+    f32 blocked_wait = -1.0f;  // 0x1ac: the time still to wait after a melee has blocked the attack (the name is inferred)
     // Documented unknown: a second time the update counts down and nothing found starts (data/documented_unknowns.csv)
     f32 field_0x1b0 = -1.0f;  // 0x1b0
     // Documented unknown: data only built, emptied and destroyed (data/documented_unknowns.csv)
     AIAttackData field_0x1b8;  // 0x1b8
     // Documented unknown: a word only zeroed (data/documented_unknowns.csv)
     u32 field_0x2c8 = 0;  // 0x2c8
-    u32 hit_count = 0;  // 0x2cc: how often the owner was hit during such a track (the name is inferred)
-    bool damage_forced = false;  // 0x2d0: whether damage was forced since the last update (the name is inferred, after that function)
+    u32 blocked_count = 0;  // 0x2cc: how often a melee has blocked the owner's attack while a CCharClassAttackFailActionTrack played (the name is inferred)
+    bool hit_landed = false;  // 0x2d0: whether a hit of the owner's has landed since the last update (the name is inferred)
     // Documented unknown: a string nothing found sets or reads (data/documented_unknowns.csv)
     base::global::CRntString field_0x2d8;  // 0x2d8
     MovementListener movement_listener;  // 0x308: its registration with the owner's movement component (the name is inferred)
@@ -55,12 +55,12 @@ public:
 static_assert(sizeof(CAIAttackComponent) == 0x348, "CAIAttackComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CAIAttackComponent, time_between_hits) == 0x198, "CAIAttackComponent::time_between_hits");
+static_assert(offsetof(CAIAttackComponent, blocked_wait_time) == 0x198, "CAIAttackComponent::blocked_wait_time");
 static_assert(offsetof(CAIAttackComponent, attack) == 0x1a0, "CAIAttackComponent::attack");
 static_assert(offsetof(CAIAttackComponent, attack_hit) == 0x1a8, "CAIAttackComponent::attack_hit");
-static_assert(offsetof(CAIAttackComponent, hit_wait) == 0x1ac, "CAIAttackComponent::hit_wait");
-static_assert(offsetof(CAIAttackComponent, hit_count) == 0x2cc, "CAIAttackComponent::hit_count");
-static_assert(offsetof(CAIAttackComponent, damage_forced) == 0x2d0, "CAIAttackComponent::damage_forced");
+static_assert(offsetof(CAIAttackComponent, blocked_wait) == 0x1ac, "CAIAttackComponent::blocked_wait");
+static_assert(offsetof(CAIAttackComponent, blocked_count) == 0x2cc, "CAIAttackComponent::blocked_count");
+static_assert(offsetof(CAIAttackComponent, hit_landed) == 0x2d0, "CAIAttackComponent::hit_landed");
 static_assert(offsetof(CAIAttackComponent, movement_listener) == 0x308, "CAIAttackComponent::movement_listener");
 static_assert(offsetof(CAIAttackComponent, frostbite_callback) == 0x328, "CAIAttackComponent::frostbite_callback");
 static_assert(offsetof(CAIAttackComponent, ai_attack_def) == 0x340, "CAIAttackComponent::ai_attack_def");

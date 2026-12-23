@@ -37,7 +37,7 @@ using base::reflection::UnkReflValue;
 
 struct UnkCamTarget_ovb5 {
     u8 pad_0x0[0xc4];
-    f32 current_interp_speed;
+    f32 target_interp_speed;
 };
 
 struct UnkCamSlot_ovb5 {
@@ -63,7 +63,7 @@ void fn_71010e6470(UnkCamComp_ovb5* self, UnkCamTarget_ovb5* target, bool both, 
     if (self->Current() != target)
         return;
     self->field_0xc40 = -1.0f;
-    target->current_interp_speed = a;
+    target->target_interp_speed = a;
     if (both)
         self->field_0x25c = a;
     self->field_0x264 = b;
@@ -78,7 +78,7 @@ bool fn_71010e63ec(UnkCamComp_ovb5* self, UnkCamTarget_ovb5* target, f32 a, f32,
         return false;
     if (self->Current() == target) {
         self->field_0xc40 = -1.0f;
-        target->current_interp_speed = a;
+        target->target_interp_speed = a;
         self->field_0x264 = -1.0f;
     }
     return true;
@@ -241,7 +241,7 @@ void fn_71010e76f0(char* obj, UnkReflValue* const* args) {
 struct UnkCamTarget2_ovb5 : UnkWeakTarget {
     u8 pad_0x8[0xb8];
     f32 interp_speed;
-    f32 current_interp_speed;
+    f32 target_interp_speed;
 };
 
 struct UnkCamComp8_ovb5 {
@@ -259,11 +259,11 @@ static_assert(__builtin_offsetof(UnkCamComp8_ovb5, target) == 0xc48, "layout");
 void fn_71010e6278(UnkCamComp8_ovb5* self, UnkCamTarget2_ovb5* target, f32 a, f32 b, f32 time) {
     UnkCamTarget2_ovb5* cur = self->target ? static_cast<UnkCamTarget2_ovb5*>(self->target->target) : nullptr;
     if (cur && cur != target)
-        cur->current_interp_speed = cur->interp_speed;
+        cur->target_interp_speed = cur->interp_speed;
     WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(&self->target, handle);
     self->field_0xc40 = time;
-    target->current_interp_speed = a;
+    target->target_interp_speed = a;
     if (b < 0.0f)
         self->field_0x25c = a;
     self->field_0x264 = b;
