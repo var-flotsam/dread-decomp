@@ -5,9 +5,13 @@
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
 #include "base/global/CRntVector.h"
+#include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkSwitchObject;
 
 extern UnkTunable g_unk_7172720dc0;
+// The names of the two marks on the actor that get an effect.
+extern base::global::CStrId g_unk_7172720e40 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_7172720e48 __attribute__((visibility("hidden")));
 UnkSwitchObject*& fn_71007f4d8c(base::global::CRntVector<UnkSwitchObject*>* self, u32 index);

@@ -12,6 +12,8 @@
 using base::UnkStrIdVec;
 using base::global::CRntVector;
 using base::global::CStrId;
+using base::global::StringPool;
+using base::global::StringPoolEntry;
 
 struct UnkSubAreaRecord;
 struct UnkSubAreaRecords;
@@ -77,13 +79,21 @@ struct UnkNavItemComponent_l9b9f6c {
     UnkNavIdMap_l9b9f6c map;
 };
 
-inline bool IsEmptyId(const CStrId& id) {
-    return id.data == &g_string_pool->empty;
+// Walks a sub-area's names from the last to the first, with room for an id of its own.
+struct UnkNavNameCursor_l9b9f6c {
+    CStrId own;
+    CStrId* at;
+
+    explicit UnkNavNameCursor_l9b9f6c(CRntVector<CStrId>& names) : at(names.end()) {}
+};
+
+inline bool IsEmptyEntry(const StringPoolEntry* entry) {
+    return &g_string_pool->empty == entry;
 }
 
-inline bool Contains(const UnkStrIdVec* list, const CStrId& id) {
+inline bool Contains(const UnkStrIdVec* list, const StringPoolEntry* id) {
     for (const CStrId *p = list->data, *end = p + list->count; p != end; ++p)
-        if (*p == id)
+        if (p->data == id)
             return true;
     return false;
 }
@@ -103,15 +113,13 @@ bool fn_71009b9f6c(UnkChangeStageItem_b49a4* item) {
             reinterpret_cast<UnkSubAreaRecords*>(manager), reinterpret_cast<const u64*>(it.Key())));
         if (!subArea)
             continue;
-        CStrId none;
-        for (CStrId* p = subArea->names.end(); p != subArea->names.begin();) {
-            --p;
+        for (UnkNavNameCursor_l9b9f6c name(subArea->names); name.at != subArea->names.begin();
+             --name.at) {
             UnkNavNamedEntry_l9b9f6c* entry = reinterpret_cast<UnkNavNamedEntry_l9b9f6c*>(
-                fn_7100fab838(reinterpret_cast<UnkSubareaNamedList*>(subArea), p));
-            if (IsEmptyId(entry->id))
-                continue;
+                fn_7100fab838(reinterpret_cast<UnkSubareaNamedList*>(subArea), name.at - 1));
             CStrId id = entry->id;
-            return Contains(it.List(), id);
+            if (!IsEmptyEntry(id.data))
+                return Contains(it.List(), id.data);
         }
     }
     return false;

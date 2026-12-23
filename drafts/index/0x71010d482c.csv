@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010d482c,332,drafts/game/CMovementComponent/CMovementComponent_Construct_l0d482c.cpp,operations,15.7,68,lean-ready-20261214,constructor store order/merging of zero stores; GOT adrp for vtable not hoisted
+0x71010d482c,332,drafts/game/CMovementComponent/CMovementComponent_Construct_l0d482c.cpp,operations,80.7,16,lanea2,same 83 instructions but for one pairing: original stores +0x60 alone and pairs +0x68/+0x70; ours pairs +0x60/

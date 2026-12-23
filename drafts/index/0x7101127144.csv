@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101127144,1172,drafts/game/UnkTU2704/UnkTU2704_ReadGenerateName_l127144.cpp,control flow,1.0,281,nodraft1220b,early stop; control flow jumps 9 vs 7 (section find loop shape); our guard/table registers differ; fewer calle

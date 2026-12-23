@@ -11,6 +11,7 @@
 #include "game/CBlackboard.h"
 #include "game/CComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkTU2704.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -35,7 +36,6 @@ struct UnkQuetzoaArea_A3_b75 {
     virtual void vf_0x48();
     virtual bool vf_0x50(const base::math::CVector2D* point);  // whether the area holds the point
 };
-UnkQuetzoaArea_A3_b75* fn_7101127964(void* spawn_point);
 
 struct UnkQuetzoaSpawnHolder_A3_b75 {
     u8 pad_0x0[0x10];

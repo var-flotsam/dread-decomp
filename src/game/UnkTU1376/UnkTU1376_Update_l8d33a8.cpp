@@ -29,7 +29,6 @@ struct UnkStruct_7172731404 {
     f32 field_0x28;
     f32 field_0x2c;
 };
-extern UnkStruct_7172731404 g_unk_7172731404;
 
 struct UnkDoor_b0251;
 struct UnkDoorFlow_b0251;

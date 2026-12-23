@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710073cbe4,420,drafts/game/CFlockingSwarmControllerComponent/CFlockingSwarmControllerComponent_PlanPath_l73cbe4.cpp,operations,67.6,34,anyu1222l,same size; side classify helper: original computes route as (diff&2)|!(diff bit1) without folding and branches
+0x710073cbe4,420,drafts/game/CFlockingSwarmControllerComponent/CFlockingSwarmControllerComponent_PlanPath_l73cbe4.cpp,operations,97.1,3,lanea2,3 instructions: the wanted-side test is cset ne; cmp; b.eq in the original; ours cset eq; eor; tbnz (same with

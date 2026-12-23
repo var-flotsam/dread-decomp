@@ -48,3 +48,4 @@ struct UnkProbePoint_l9e6684 {
     UnkProbePoint_l9e6684(const UnkProbePoint_l9e6684& o) : x(o.x), y(o.y) {}
 };
 UnkProbePoint_l9e6684 fn_71001182bc(UnkStruct_0x48* polygon, f32 step, const base::math::CVector2D& origin, const base::math::CVector2D& dir, const UnkMatrix44_7100078c9c& xf);
+f32 fn_7100110ca8(char* point, char* plane);

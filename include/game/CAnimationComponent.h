@@ -11,6 +11,7 @@
 #include "base/math/Matrix44.h"
 #include "types.h"
 
+struct UnkAnimResRef_b52;
 struct UnkAnimComponent_ovb0009;
 struct UnkAnimMaskHolder_b47a3;
 struct UnkReturnAreaEntries_la064c4;
@@ -94,3 +95,4 @@ bool fn_7101179808(UnkAnimationComponent* self);
 bool fn_7101179cbc(UnkAnimMaskHolder_b47a3* self, const u32* bits);
 bool fn_7101178394(UnkAnimComponent_ovb0009* self, u64 key, void* id, const u32* flags);
 bool fn_7101177258(UnkAnimationComponent* self, void* id, u64 variant, u64 key, const u32& flags, const ActionBlendTime& time, const AnimTimeRef& start, const u32& c);
+void fn_710117c2e4(base::global::CRntVector<UnkAnimResRef_b52>* self, u32 capacity);

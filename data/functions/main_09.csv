@@ -1277,8 +1277,8 @@ address,size,name,name_source,subsystem,status
 0x7100929bbc,2008,fn_7100929bbc,unknown,game/components?,U
 0x710092a394,24,fn_710092a394,unknown,game/components?,O
 0x710092a3ac,1932,fn_710092a3ac,unknown,game/components?,U
-0x710092ab38,1464,fn_710092ab38,unknown,game/components?,U
-0x710092b0f0,1112,fn_710092b0f0,unknown,game/components?,U
+0x710092ab38,1464,fn_710092ab38,unknown,game/components?,O
+0x710092b0f0,1112,fn_710092b0f0,unknown,game/components?,O
 0x710092b548,188,fn_710092b548,unknown,game/components?,O
 0x710092b604,68,fn_710092b604,unknown,game/components?,O
 0x710092b648,68,fn_710092b648,unknown,game/components?,O
@@ -1295,7 +1295,7 @@ address,size,name,name_source,subsystem,status
 0x710092f0b4,336,fn_710092f0b4,unknown,game/components?,O
 0x710092f204,2208,fn_710092f204,unknown,game/components?,m
 0x710092faa4,488,fn_710092faa4,unknown,game/components?,O
-0x710092fc8c,872,fn_710092fc8c,unknown,game/components?,U
+0x710092fc8c,872,fn_710092fc8c,unknown,game/components?,O
 0x710092fff4,1220,fn_710092fff4,unknown,game/components?,O
 0x71009304b8,532,fn_71009304b8,unknown,game/components?,O
 0x71009306cc,640,fn_71009306cc,unknown,game/components?,O
@@ -4513,7 +4513,7 @@ address,size,name,name_source,subsystem,status
 0x71009f4080,1036,fn_71009f4080,unknown,game/components?,U
 0x71009f448c,36,fn_71009f448c,unknown,game/components?,O
 0x71009f44b0,308,fn_71009f44b0,unknown,game/components?,O
-0x71009f45e4,1556,fn_71009f45e4,unknown,game/components?,U
+0x71009f45e4,1556,fn_71009f45e4,unknown,game/components?,O
 0x71009f4bf8,288,CShockWaveComponent_AddActor,inferred,game/components?,O
 0x71009f4d18,560,CShockWaveComponent_CanHitActor,inferred,game/components?,O
 0x71009f4f48,688,CShockWaveComponent_GetDirection,inferred,game/components?,O
@@ -4547,7 +4547,7 @@ address,size,name,name_source,subsystem,status
 0x71009f6d40,2576,fn_71009f6d40,unknown,game/components?,U
 0x71009f7750,36,fn_71009f7750,unknown,game/components?,O
 0x71009f7774,264,fn_71009f7774,unknown,game/components?,O
-0x71009f787c,1320,fn_71009f787c,unknown,game/components?,U
+0x71009f787c,1320,fn_71009f787c,unknown,game/components?,O
 0x71009f7da4,288,CShockWavePoolComponent_AddActor,inferred,game/components?,O
 0x71009f7ec4,432,CShockWavePoolComponent_CanHitActor,inferred,game/components?,O
 0x71009f8074,356,CShockWavePoolComponent_GetDirection,inferred,game/components?,O

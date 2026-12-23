@@ -3,6 +3,7 @@
 // fade, lets the light know and releases the door's two linked objects. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
+#include "game/CCharClassLightingComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1376.h"
@@ -13,7 +14,6 @@
 using base::global::CStrId;
 
 struct UnkLightingComponent2_8e7d20;
-void fn_71008e7d20(UnkLightingComponent2_8e7d20* self, const u64* id, bool flag);
 extern const u64 g_unk_710164b090;
 extern const u64 g_unk_710164b0a0;
 extern const u64 g_unk_710164b0a8;

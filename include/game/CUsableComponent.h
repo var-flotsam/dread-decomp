@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkUsable_laa1b08;
+struct UnkUser_laa1b08;
 struct CBlackboard;
 struct UnkMapAcquisition_la8593c;
 struct UnkUsable_A5_b73;
@@ -54,3 +56,4 @@ extern const u64 g_unk_710164b648[];
 extern const u8 g_unk_710164b590[] __attribute__((visibility("hidden")));  // The last argument of fn_7100aa0b04.
 bool fn_7100aa1098(UnkUsable_A5_b73* self, UnkWeakTarget* target);
 void fn_7100a9eff4(UnkMapAcquisition_la8593c* self, CBlackboard* blackboard);
+bool fn_7100aa1b08(UnkUsable_laa1b08* self, UnkUser_laa1b08* user, const char* const* level);

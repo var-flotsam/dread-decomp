@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010d0754,384,drafts/game/CMovementComponent/CMovementComponent_Construct_l0d0754.cpp,operations,26.0,67,anyu1222l,4 instructions short (early zero of measured_velocity at +0x10c dropped); second hit zeroed in descending orde
+0x71010d0754,384,drafts/game/CMovementComponent/CMovementComponent_Construct_l0d0754.cpp,operations,27.1,68,lanea2,2 instructions short: the first zero of measured_velocity at +0x10c is dropped as dead; the original keeps it.

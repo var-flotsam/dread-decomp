@@ -7,6 +7,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAutoolAIComponent.h"
+#include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CRobotAIComponent.h"
 #include "game/UnkActor.h"
@@ -25,7 +26,6 @@ struct UnkComponent;
 struct UnkPart;
 struct UnkWorld;
 struct UnkSwitchObject;
-void fn_7100863730(void* collision, const CStrId* name, const u32* flags);
 void fn_71008635a4(void* collision, const CStrId* name, const u32* flags);
 
 // The colliders switched off with the effects (names not recovered).

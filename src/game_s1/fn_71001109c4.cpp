@@ -157,7 +157,7 @@ UnkReflValue fn_71010c57bc(void*, char* obj) { return MakeValue<base::reflection
 // Hand the first argument's value to a method of the object and return what it returns as an int,
 // or 0 whatever the method returns (four units' copies, each calling its own method).
 s32 CAnimationComponent_ScriptSendNamedActionToMainTrack(void* self, const void* value);
-void fn_7100873bf8(void* self, const void* value);
+s32 fn_7100873bf8(void* self, const void* value);
 s32 fn_7101173ddc(void* self, const void* value);
 s32 fn_710117a018(void* self, const void* value);
 
@@ -182,6 +182,6 @@ static inline s32 ReturningZero(void* self, const void* value) {
     return MakeValue<base::reflection::ValueType<s32>, s32>(method(target, value));
 
 UnkReflValue fn_710117bba0(void*, char* obj, UnkReflValue* const* args) { UNK_CALL_WITH_ARG((ReturningZero<s32, CAnimationComponent_ScriptSendNamedActionToMainTrack>)) }
-UnkReflValue fn_7100874214(void*, char* obj, UnkReflValue* const* args) { UNK_CALL_WITH_ARG((ReturningZero<void, fn_7100873bf8>)) }
+UnkReflValue fn_7100874214(void*, char* obj, UnkReflValue* const* args) { UNK_CALL_WITH_ARG((ReturningZero<s32, fn_7100873bf8>)) }
 UnkReflValue fn_71011746a4(void*, char* obj, UnkReflValue* const* args) { UNK_CALL_WITH_ARG(fn_7101173ddc) }
 UnkReflValue fn_710117bc1c(void*, char* obj, UnkReflValue* const* args) { UNK_CALL_WITH_ARG((ReturningZero<s32, fn_710117a018>)) }
