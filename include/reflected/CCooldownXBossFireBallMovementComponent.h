@@ -31,8 +31,7 @@ public:
     f32 preparation_time = 0.0f;  // 0x5dc: the time the ball has been prepared for (the name is inferred, after fPreparationTime)
     f32 preparation_time_offset = 0.0f;  // 0x5e0: what this ball waits beyond fPreparationTime (CCooldownXBossFireBallDef's fPreparationTimeOffset)
     bool breakable = false;  // 0x5e4: whether the ball can be broken (CCooldownXBossFireBallDef's bBreakable)
-    // Documented unknown: a flag only the reset clears (data/documented_unknowns.csv)
-    bool field_0x5e5 = false;  // 0x5e5
+    bool spawn_wall_damage = false;  // 0x5e5: whether the ball's fire wall hurts as it appears (CCooldownXBossFireWallDef's bSpawnWallDamage)
     WeakHandle* previous_ball = nullptr;  // 0x5e8: the ball thrown before this one (the name is inferred)
     WeakHandle* next_ball = nullptr;  // 0x5f0: the ball thrown after this one (the name is inferred)
 };
@@ -44,6 +43,7 @@ static_assert(offsetof(CCooldownXBossFireBallMovementComponent, state) == 0x5d8,
 static_assert(offsetof(CCooldownXBossFireBallMovementComponent, preparation_time) == 0x5dc, "CCooldownXBossFireBallMovementComponent::preparation_time");
 static_assert(offsetof(CCooldownXBossFireBallMovementComponent, preparation_time_offset) == 0x5e0, "CCooldownXBossFireBallMovementComponent::preparation_time_offset");
 static_assert(offsetof(CCooldownXBossFireBallMovementComponent, breakable) == 0x5e4, "CCooldownXBossFireBallMovementComponent::breakable");
+static_assert(offsetof(CCooldownXBossFireBallMovementComponent, spawn_wall_damage) == 0x5e5, "CCooldownXBossFireBallMovementComponent::spawn_wall_damage");
 static_assert(offsetof(CCooldownXBossFireBallMovementComponent, previous_ball) == 0x5e8, "CCooldownXBossFireBallMovementComponent::previous_ball");
 static_assert(offsetof(CCooldownXBossFireBallMovementComponent, next_ball) == 0x5f0, "CCooldownXBossFireBallMovementComponent::next_ball");
 #pragma GCC diagnostic pop

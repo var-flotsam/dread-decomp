@@ -31,8 +31,8 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDemolitionBlockComponent() override;
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x80: what the blackboard keeps of the block (the name is inferred)
-    bool destroyed = false;  // 0xb8: whether the block was destroyed before (the name is inferred)
-    bool intact = false;  // 0xb9: whether the block still stands (the name is inferred)
+    bool destroyed;  // 0xb8: whether the block was destroyed before (the name is inferred)
+    bool intact;  // 0xb9: whether the block still stands (the name is inferred)
     AnimationListener animation_listener;  // 0xc0: its registration with the owner's animation component (the name is inferred)
     base::global::CRntVector<CGameLink<CEntity>> vObjsToEnable;  // 0xe0
     base::global::CRntVector<CGameLink<CEntity>> vObjsToDisable;  // 0x108

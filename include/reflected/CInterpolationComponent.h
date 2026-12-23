@@ -48,10 +48,10 @@ public:
     base::math::CVector3D pos = {};  // 0x40: the interpolated position (the name is the key's)
     base::math::CVector3D ang = {};  // 0x4c: the interpolated direction (the name is the key's)
     f32 pos_type_time = 0.0f;  // 0x58: how long pos_type still differs from default_type (the name is inferred)
-    f32 ang_type_time = 0.0f;  // 0x5c: a second time like pos_type_time, by its place that of ang_type (the name is inferred)
+    f32 second_pos_type_time = 0.0f;  // 0x5c: a second time after which pos_type goes back to default_type (the name is inferred)
     EInterpolationType pos_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x60: how the position is interpolated (the name is inferred)
     EInterpolationType default_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x64: the way pos_type goes back to (the name is inferred)
-    f32 pos_speed = 0.0f;  // 0x68: how fast the position is interpolated (the name is inferred)
+    f32 pos_speed = 1.0f;  // 0x68: how fast the position is interpolated (the name is inferred)
     EInterpolationType ang_type = CInterpolationComponent::EInterpolationType::LINEAR;  // 0x6c: how the direction is interpolated (the name is inferred)
     // Documented unknown: set to 1 with ang_type and read by nothing found (data/documented_unknowns.csv)
     u32 field_0x70 = 1;  // 0x70
@@ -68,7 +68,7 @@ static_assert(sizeof(CInterpolationComponent) == 0x98, "CInterpolationComponent 
 static_assert(offsetof(CInterpolationComponent, pos) == 0x40, "CInterpolationComponent::pos");
 static_assert(offsetof(CInterpolationComponent, ang) == 0x4c, "CInterpolationComponent::ang");
 static_assert(offsetof(CInterpolationComponent, pos_type_time) == 0x58, "CInterpolationComponent::pos_type_time");
-static_assert(offsetof(CInterpolationComponent, ang_type_time) == 0x5c, "CInterpolationComponent::ang_type_time");
+static_assert(offsetof(CInterpolationComponent, second_pos_type_time) == 0x5c, "CInterpolationComponent::second_pos_type_time");
 static_assert(offsetof(CInterpolationComponent, pos_type) == 0x60, "CInterpolationComponent::pos_type");
 static_assert(offsetof(CInterpolationComponent, default_type) == 0x64, "CInterpolationComponent::default_type");
 static_assert(offsetof(CInterpolationComponent, pos_speed) == 0x68, "CInterpolationComponent::pos_speed");

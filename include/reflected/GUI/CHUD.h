@@ -58,34 +58,30 @@ public:
     bool children_shown = false;  // 0x234: whether the children were last faded in (the name is inferred)
     // Documented unknown: overrides the look at the current cutscene, but nothing found sets it (data/documented_unknowns.csv)
     bool field_0x235 = false;  // 0x235
-    bool hidden = false;  // 0x236: whether the HUD is hidden (the name is inferred)
+    bool hidden;  // 0x236: whether the HUD is hidden (the name is inferred)
     bool in_cutscene = false;  // 0x237: whether the HUD is kept out by a cutscene (the name is inferred)
     // Documented unknown: set to -1 by the constructor and touched by nothing else (data/documented_unknowns.csv)
     s32 field_0x238 = -1;  // 0x238
-    base::DeferredCallback<bool> aeion_acquired_closed;  // 0x240: told when the pop-up for the Aeion ability has closed (the name is inferred)
+    base::DeferredCallback<bool> optical_camo_pop_up_closed;  // 0x240: told when the pop-up for the optical camouflage has closed (the name is inferred, after that pop-up)
     bool filling_aeion = false;  // 0x258: whether the Aeion gauge is being filled after the pop-up (the name is inferred)
     WeakHandle* life_label = nullptr;  // 0x260: the layout's life label (the name is the child's)
     WeakHandle* missile_label = nullptr;  // 0x268: the layout's missile label (the name is the child's)
     WeakHandle* bomb_label = nullptr;  // 0x270: the layout's bomb label (the name is the child's)
-    // Documented unknown: the handle of a child of the layout whose name is only known by its hash (data/documented_unknowns.csv)
-    WeakHandle* field_0x278 = nullptr;  // 0x278
+    WeakHandle* energy_icon = nullptr;  // 0x278: the layout's EnergyIcon (the name is the child's, found by its hash)
     WeakHandle* missile_icon = nullptr;  // 0x280: the layout's missile icon (the name is the child's)
-    WeakHandle* missile_frame = nullptr;  // 0x288: the layout's missile frame (the name is inferred)
-    WeakHandle* missile_back = nullptr;  // 0x290: the layout's missile back (the name is inferred)
+    WeakHandle* missile_icon_glow = nullptr;  // 0x288: the layout's MissileIcon_glow (the name is the child's, found by its hash)
+    WeakHandle* missile_back_glow = nullptr;  // 0x290: the layout's Missile_BackGlow (the name is the child's, found by its hash)
     WeakHandle* bomb_icon = nullptr;  // 0x298: the layout's bomb icon (the name is the child's)
-    WeakHandle* bomb_frame = nullptr;  // 0x2a0: the layout's bomb frame (the name is inferred)
-    WeakHandle* bomb_back = nullptr;  // 0x2a8: the layout's bomb back (the name is inferred)
-    // Documented unknown: the handle of a child of the layout whose name is only known by its hash (data/documented_unknowns.csv)
-    WeakHandle* field_0x2b0 = nullptr;  // 0x2b0
-    // Documented unknown: the handle of a child of the layout whose name is only known by its hash (data/documented_unknowns.csv)
-    WeakHandle* field_0x2b8 = nullptr;  // 0x2b8
-    // Documented unknown: the handle of a child of the layout whose name is only known by its hash (data/documented_unknowns.csv)
-    WeakHandle* field_0x2c0 = nullptr;  // 0x2c0
-    WeakHandle* minimap = nullptr;  // 0x2c8: the layout's minimap (the name is inferred)
+    WeakHandle* bomb_icon_glow = nullptr;  // 0x2a0: the layout's BombIcon_glow (the name is the child's, found by its hash)
+    WeakHandle* bomb_back_glow = nullptr;  // 0x2a8: the layout's Bomb_BackGlow (the name is the child's, found by its hash)
+    WeakHandle* energy_back_glow = nullptr;  // 0x2b0: the layout's Energy_BackGlow (the name is the child's, found by its hash)
+    WeakHandle* hud_panel = nullptr;  // 0x2b8: the layout's hud_Panel (the name is the child's, found by its hash)
+    WeakHandle* frame_energy = nullptr;  // 0x2c0: the layout's Frame_energy (the name is the child's, found by its hash)
+    WeakHandle* minimap_composition = nullptr;  // 0x2c8: the layout's minimapComposition (the name is the child's, found by its hash)
     WeakHandle* energy_tanks_composition = nullptr;  // 0x2d0: the layout's energy tanks composition (the name is the child's)
-    WeakHandle* aeion_gauge = nullptr;  // 0x2d8: the layout's aeion gauge (the name is inferred)
-    WeakHandle* aeion_bar = nullptr;  // 0x2e0: the layout's aeion bar (the name is inferred)
-    WeakHandle* aeion_bar_2 = nullptr;  // 0x2e8: the layout's aeion bar 2 (the name is inferred)
+    WeakHandle* aeion_bar_composition = nullptr;  // 0x2d8: the layout's AEIONBARComposition (the name is the child's, found by its hash)
+    WeakHandle* aeion_bar = nullptr;  // 0x2e0: the layout's AEIONBar (the name is the child's, found by its hash)
+    WeakHandle* bar_glow = nullptr;  // 0x2e8: the layout's BarGlow (the name is the child's, found by its hash)
     // Documented unknown: an array nothing found fills (data/documented_unknowns.csv)
     base::global::CRntVector<u64> field_0x2f0;  // 0x2f0
     GUI::CDisplayObjectContainer* boss_rush_panel = nullptr;  // 0x318: the layout's boss rush panel (the name is the child's)
@@ -108,7 +104,7 @@ public:
     ItemChangeCallback aeion_item_changed;  // 0x410: told of a change to the Aeion abilities (the name is inferred)
     base::DeferredCallback<bool> refresh_counters;  // 0x428: told to refresh the missile and power bomb counters (the name is inferred)
     base::DeferredCallback<bool> player_ready;  // 0x440: told when the player is there to be shown (the name is inferred)
-    base::DeferredCallback<bool> hide_requested;  // 0x458: told to hide the HUD or show it again (the name is inferred)
+    base::DeferredCallback<bool> death_screen_shown;  // 0x458: told when the player's death screen shows or goes (the name is inferred)
     base::DeferredCallback<u32> map_border_alert;  // 0x470: told of an alert at the minimap's border (the name is inferred, after its events)
     base::DeferredCallback<bool> map_border_default;  // 0x488: told when the alert at the minimap's border is over (the name is inferred, after that event)
     EForceVisibilityState force_visibility = GUI::CHUD::EForceVisibilityState::DONT_FORCE;  // 0x4a0: whether the HUD is forced to be shown or hidden (the name is inferred, after its type)
@@ -125,22 +121,26 @@ static_assert(offsetof(GUI::CHUD, shown) == 0x232, "GUI::CHUD::shown");
 static_assert(offsetof(GUI::CHUD, children_shown) == 0x234, "GUI::CHUD::children_shown");
 static_assert(offsetof(GUI::CHUD, hidden) == 0x236, "GUI::CHUD::hidden");
 static_assert(offsetof(GUI::CHUD, in_cutscene) == 0x237, "GUI::CHUD::in_cutscene");
-static_assert(offsetof(GUI::CHUD, aeion_acquired_closed) == 0x240, "GUI::CHUD::aeion_acquired_closed");
+static_assert(offsetof(GUI::CHUD, optical_camo_pop_up_closed) == 0x240, "GUI::CHUD::optical_camo_pop_up_closed");
 static_assert(offsetof(GUI::CHUD, filling_aeion) == 0x258, "GUI::CHUD::filling_aeion");
 static_assert(offsetof(GUI::CHUD, life_label) == 0x260, "GUI::CHUD::life_label");
 static_assert(offsetof(GUI::CHUD, missile_label) == 0x268, "GUI::CHUD::missile_label");
 static_assert(offsetof(GUI::CHUD, bomb_label) == 0x270, "GUI::CHUD::bomb_label");
+static_assert(offsetof(GUI::CHUD, energy_icon) == 0x278, "GUI::CHUD::energy_icon");
 static_assert(offsetof(GUI::CHUD, missile_icon) == 0x280, "GUI::CHUD::missile_icon");
-static_assert(offsetof(GUI::CHUD, missile_frame) == 0x288, "GUI::CHUD::missile_frame");
-static_assert(offsetof(GUI::CHUD, missile_back) == 0x290, "GUI::CHUD::missile_back");
+static_assert(offsetof(GUI::CHUD, missile_icon_glow) == 0x288, "GUI::CHUD::missile_icon_glow");
+static_assert(offsetof(GUI::CHUD, missile_back_glow) == 0x290, "GUI::CHUD::missile_back_glow");
 static_assert(offsetof(GUI::CHUD, bomb_icon) == 0x298, "GUI::CHUD::bomb_icon");
-static_assert(offsetof(GUI::CHUD, bomb_frame) == 0x2a0, "GUI::CHUD::bomb_frame");
-static_assert(offsetof(GUI::CHUD, bomb_back) == 0x2a8, "GUI::CHUD::bomb_back");
-static_assert(offsetof(GUI::CHUD, minimap) == 0x2c8, "GUI::CHUD::minimap");
+static_assert(offsetof(GUI::CHUD, bomb_icon_glow) == 0x2a0, "GUI::CHUD::bomb_icon_glow");
+static_assert(offsetof(GUI::CHUD, bomb_back_glow) == 0x2a8, "GUI::CHUD::bomb_back_glow");
+static_assert(offsetof(GUI::CHUD, energy_back_glow) == 0x2b0, "GUI::CHUD::energy_back_glow");
+static_assert(offsetof(GUI::CHUD, hud_panel) == 0x2b8, "GUI::CHUD::hud_panel");
+static_assert(offsetof(GUI::CHUD, frame_energy) == 0x2c0, "GUI::CHUD::frame_energy");
+static_assert(offsetof(GUI::CHUD, minimap_composition) == 0x2c8, "GUI::CHUD::minimap_composition");
 static_assert(offsetof(GUI::CHUD, energy_tanks_composition) == 0x2d0, "GUI::CHUD::energy_tanks_composition");
-static_assert(offsetof(GUI::CHUD, aeion_gauge) == 0x2d8, "GUI::CHUD::aeion_gauge");
+static_assert(offsetof(GUI::CHUD, aeion_bar_composition) == 0x2d8, "GUI::CHUD::aeion_bar_composition");
 static_assert(offsetof(GUI::CHUD, aeion_bar) == 0x2e0, "GUI::CHUD::aeion_bar");
-static_assert(offsetof(GUI::CHUD, aeion_bar_2) == 0x2e8, "GUI::CHUD::aeion_bar_2");
+static_assert(offsetof(GUI::CHUD, bar_glow) == 0x2e8, "GUI::CHUD::bar_glow");
 static_assert(offsetof(GUI::CHUD, boss_rush_panel) == 0x318, "GUI::CHUD::boss_rush_panel");
 static_assert(offsetof(GUI::CHUD, time_bg) == 0x320, "GUI::CHUD::time_bg");
 static_assert(offsetof(GUI::CHUD, time_label) == 0x328, "GUI::CHUD::time_label");
@@ -155,7 +155,7 @@ static_assert(offsetof(GUI::CHUD, bombs_changed) == 0x3f8, "GUI::CHUD::bombs_cha
 static_assert(offsetof(GUI::CHUD, aeion_item_changed) == 0x410, "GUI::CHUD::aeion_item_changed");
 static_assert(offsetof(GUI::CHUD, refresh_counters) == 0x428, "GUI::CHUD::refresh_counters");
 static_assert(offsetof(GUI::CHUD, player_ready) == 0x440, "GUI::CHUD::player_ready");
-static_assert(offsetof(GUI::CHUD, hide_requested) == 0x458, "GUI::CHUD::hide_requested");
+static_assert(offsetof(GUI::CHUD, death_screen_shown) == 0x458, "GUI::CHUD::death_screen_shown");
 static_assert(offsetof(GUI::CHUD, map_border_alert) == 0x470, "GUI::CHUD::map_border_alert");
 static_assert(offsetof(GUI::CHUD, map_border_default) == 0x488, "GUI::CHUD::map_border_default");
 static_assert(offsetof(GUI::CHUD, force_visibility) == 0x4a0, "GUI::CHUD::force_visibility");

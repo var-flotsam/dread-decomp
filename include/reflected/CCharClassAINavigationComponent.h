@@ -36,7 +36,7 @@ public:
     // Documented unknown: a number between two named properties that no property names and nothing found reads (data/documented_unknowns.csv)
     f32 field_0x6c = 3.0f;  // 0x6c
     // Documented unknown: a number between two named properties that no property names and nothing found reads (data/documented_unknowns.csv)
-    f32 field_0x70 = 0.0f;  // 0x70
+    f32 field_0x70 = 0.5f;  // 0x70
     bool bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir;  // 0x74: the property bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir of its reflection, which the getter reads here (the name is the property's)
     f32 fGotoPointReachedDistance;  // 0x78: the property fGotoPointReachedDistance of its reflection, which the getter reads here (the name is the property's)
     f32 fTurnWeightPenalization;  // 0x7c

@@ -44,7 +44,7 @@ public:
     virtual ~CNavMeshItemStage();
     CNavMeshItemComponent* component = nullptr;  // 0x8: the component the stage belongs to (the name is inferred)
     base::global::CRntVector<NavMeshRegion*> regions;  // 0x10: the parts of the navigation mesh the stage covers (the name is inferred)
-    u32 index = 0;  // 0x38: the stage's place among the component's stages (the name is inferred)
+    u32 index = 0xffffffff;  // 0x38: the stage's place among the component's stages (the name is inferred)
     base::global::CStrId name;  // 0x40: the stage's name (the name is inferred)
     ESide side;  // 0x48: which side of the owner the stage is for (the name is SetStageSide's)
     base::FixedVector<NavMeshStageCollider, 12> colliders;  // 0x4c: the owner's colliders that shape the stage (the name is AddStageCollider's)

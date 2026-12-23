@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSpittailMagmaBallMovementComponent() override;
-    bool magma_spawned = false;  // 0x5d8: whether the magma has been spawned (the name is inferred)
+    bool magma_spawned;  // 0x5d8: whether the magma has been spawned (the name is inferred)
     CCharClassSpittailMagmaBallMovementComponent* spittail_magma_ball_movement_def;  // 0x5e0: the component's definition as a CCharClassSpittailMagmaBallMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     SceneEffect* effect = nullptr;  // 0x5e8: the effect that shows the ball (the name is inferred)
 };

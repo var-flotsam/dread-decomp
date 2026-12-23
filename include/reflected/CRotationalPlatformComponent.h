@@ -31,7 +31,7 @@ public:
     CollisionListener collision_listener;  // 0x40: told what touches the platform's player detectors (the name is inferred)
     CGameLink<CEntity> wpDestructibleBlock;  // 0x48
     bool rotating = false;  // 0x88: whether the platform is turning (the name is inferred)
-    bool angle_reached = false;  // 0x89: whether the platform has reached target_angle (the name is inferred)
+    bool angle_reached;  // 0x89: whether the platform has reached target_angle (the name is inferred)
     f32 rotation_time = 0.0f;  // 0x8c: how long the platform has been turning (the name is inferred)
     f32 target_angle = -90.0f;  // 0x90: the angle the platform turns to (the name is inferred)
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x98: the blackboard ids of the component's properties (the name is inferred)

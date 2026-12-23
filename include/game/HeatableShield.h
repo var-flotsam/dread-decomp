@@ -25,7 +25,7 @@ struct HeatableShield {
     f32 time_since_heated;                                      // 0x54: the shield cools once it is long enough
     f32 field_0x58;
     f32 field_0x5c;                                             // 0x5c: a hit (fn_710086bf60) sets it; the update tests it for 1
-    f32 disabled_time;                                          // 0x60: counted up while the shield is not enabled
+    f32 cold_time;                                              // 0x60: counted up while the shield is cold and its owner not in a grab
     u32 field_0x64[5];
     // 0x78 to 0x98: the tunable class that says how the shield behaves, and the names of its tunables; each is empty
     // where the component's own tunable counts (0x80's is not read by the functions above).

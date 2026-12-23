@@ -28,8 +28,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassChozoCommanderSentenceSphereMovementComponent() override;
     f32 fRotationSpeedDeg;  // 0x134: the property fRotationSpeedDeg of its reflection, which the getter reads here (the name is the property's)
-    // Documented unknown: a number of the definition that nothing found reads (data/documented_unknowns.csv)
-    f32 field_0x138 = 0.0f;  // 0x138
+    f32 rotation_speed = 1.5707964f;  // 0x138: fRotationSpeedDeg in radians a second (the name is inferred, after that property)
     f32 fInitialRadius;  // 0x13c
     f32 fMinRadius;  // 0x140
     f32 fMaxRadius;  // 0x144
@@ -40,6 +39,7 @@ static_assert(sizeof(CCharClassChozoCommanderSentenceSphereMovementComponent) ==
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fRotationSpeedDeg) == 0x134, "CCharClassChozoCommanderSentenceSphereMovementComponent::fRotationSpeedDeg");
+static_assert(offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, rotation_speed) == 0x138, "CCharClassChozoCommanderSentenceSphereMovementComponent::rotation_speed");
 static_assert(offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fInitialRadius) == 0x13c, "CCharClassChozoCommanderSentenceSphereMovementComponent::fInitialRadius");
 static_assert(offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fMinRadius) == 0x140, "CCharClassChozoCommanderSentenceSphereMovementComponent::fMinRadius");
 static_assert(offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fMaxRadius) == 0x144, "CCharClassChozoCommanderSentenceSphereMovementComponent::fMaxRadius");

@@ -49,7 +49,7 @@ public:
     TimelineListener timeline_listener;  // 0x310: its registration with the owner's timeline component (the name is inferred)
     AnimationListener animation_listener;  // 0x330: its registration with the owner's animation component (the name is inferred)
     const DamageRequest* death_request = nullptr;  // 0x350: the hit that broke the block (the name is inferred)
-    s32 hits_left = 0;  // 0x358: how many more hits the block takes (the name is inferred, after iHitCount)
+    s32 hits_left = 1;  // 0x358: how many more hits the block takes (the name is inferred, after iHitCount)
     ModelColorNode* color_node = nullptr;  // 0x360: the node of the model that takes the colour (the name is inferred)
     ColorLerp hit_color = {};  // 0x368: the colour that shows how damaged the block is (the name is inferred)
     EDemolitionPhase demolition_phase;  // 0x3a0: the phase the block is in now (the name is inferred, after the definition's eDemolitionPhase)

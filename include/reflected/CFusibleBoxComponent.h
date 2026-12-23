@@ -27,11 +27,11 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFusibleBoxComponent() override;
     CCharClassFusibleBoxComponent* fusible_box_def;  // 0x40: the component's definition as a CCharClassFusibleBoxComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
-    base::DeferredCallback<bool> callback;  // 0x48: its registration with the game manager's callbacks (the name is inferred)
+    base::DeferredCallback<bool> cooldown_callback;  // 0x48: told when the cooldown flag changes (the name is inferred, after SetCooldownFlag)
 };
 static_assert(sizeof(CFusibleBoxComponent) == 0x60, "CFusibleBoxComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CFusibleBoxComponent, fusible_box_def) == 0x40, "CFusibleBoxComponent::fusible_box_def");
-static_assert(offsetof(CFusibleBoxComponent, callback) == 0x48, "CFusibleBoxComponent::callback");
+static_assert(offsetof(CFusibleBoxComponent, cooldown_callback) == 0x48, "CFusibleBoxComponent::cooldown_callback");
 #pragma GCC diagnostic pop

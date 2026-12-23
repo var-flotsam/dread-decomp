@@ -29,8 +29,8 @@ public:
     base::global::CRntSmallDictionary<base::global::CStrId, HeatableShield> shields;  // 0x40: the shields, by name (the name is CreateShield's)
     base::DeferredSet<HeatableShieldCallback> on_shield_broken;  // 0x68: who is told that a shield broke (the name is inferred)
     base::DeferredSet<HeatableShieldCallback> on_shield_hot;  // 0xe8: who is told that a shield is hot through (the name is inferred)
-    base::DeferredSet<HeatableShieldCallback> on_shield_cooling;  // 0x168: who is told that a shield cools (the name is inferred)
-    base::DeferredSet<HeatableShieldCallback> on_shield_disabled_update;  // 0x1e8: who is told of a shield that is not enabled (the name is inferred)
+    base::DeferredSet<HeatableShieldCallback> on_shield_warm;  // 0x168: who is told of a shield that is neither cold nor hot through (the name is inferred)
+    base::DeferredSet<HeatableShieldCallback> on_shield_cold;  // 0x1e8: who is told of a shield that is cold (the name is inferred)
     HeatableShieldQuery hot_query = {};  // 0x268: who decides about a shield that is hot through (the name is inferred)
 };
 static_assert(sizeof(CHeatableShieldComponent) == 0x278, "CHeatableShieldComponent size");
@@ -39,7 +39,7 @@ static_assert(sizeof(CHeatableShieldComponent) == 0x278, "CHeatableShieldCompone
 static_assert(offsetof(CHeatableShieldComponent, shields) == 0x40, "CHeatableShieldComponent::shields");
 static_assert(offsetof(CHeatableShieldComponent, on_shield_broken) == 0x68, "CHeatableShieldComponent::on_shield_broken");
 static_assert(offsetof(CHeatableShieldComponent, on_shield_hot) == 0xe8, "CHeatableShieldComponent::on_shield_hot");
-static_assert(offsetof(CHeatableShieldComponent, on_shield_cooling) == 0x168, "CHeatableShieldComponent::on_shield_cooling");
-static_assert(offsetof(CHeatableShieldComponent, on_shield_disabled_update) == 0x1e8, "CHeatableShieldComponent::on_shield_disabled_update");
+static_assert(offsetof(CHeatableShieldComponent, on_shield_warm) == 0x168, "CHeatableShieldComponent::on_shield_warm");
+static_assert(offsetof(CHeatableShieldComponent, on_shield_cold) == 0x1e8, "CHeatableShieldComponent::on_shield_cold");
 static_assert(offsetof(CHeatableShieldComponent, hot_query) == 0x268, "CHeatableShieldComponent::hot_query");
 #pragma GCC diagnostic pop

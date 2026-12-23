@@ -35,7 +35,7 @@ public:
     // Documented unknown: a flag only the constructor clears (data/documented_unknowns.csv)
     bool field_0x4e0 = false;  // 0x4e0
     f32 arm_radius = 0.0f;  // 0x4e4: the radius of the arm being checked (the name is inferred)
-    f32 time_to_next_step = 0.1f;  // 0x4e8: the time until the explosion runs on (the name is inferred)
+    f32 time_to_next_step = 0.0f;  // 0x4e8: the time until the explosion runs on (the name is inferred)
     u8 step = 0;  // 0x4ec: how far the explosion has run (the name is inferred)
     u16 open_arms = 0;  // 0x4ee: which of the twelve points the explosion reaches (the name is inferred)
     u16 closed_arms = 0;  // 0x4f0: which of the twelve points are blocked (the name is inferred)

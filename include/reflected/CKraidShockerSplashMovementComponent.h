@@ -29,7 +29,7 @@ public:
     CCharClassKraidShockerSplashMovementComponent* kraid_shocker_splash_movement_def;  // 0x5d0: the component's definition as a CCharClassKraidShockerSplashMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     WeakHandle* second_splash = nullptr;  // 0x5d8: one of the two splashes that run apart (the name is inferred)
     WeakHandle* first_splash = nullptr;  // 0x5e0: the other of the two splashes (the name is inferred)
-    f32 splash_time = 0.0f;  // 0x5e8: the time since the splash began (the name is inferred)
+    f32 splash_time;  // 0x5e8: the time since the splash began (the name is inferred)
     f32 splash_duration;  // 0x5ec: how long the splash takes (the name is inferred)
 };
 static_assert(sizeof(CKraidShockerSplashMovementComponent) == 0x5f0, "CKraidShockerSplashMovementComponent size");

@@ -34,13 +34,12 @@ public:
     base::global::CStrId sBurstFX;  // 0x5e0
     base::global::CStrId sIgnitionFX;  // 0x5e8
     CCharClassMissileMovement* missile_movement_def;  // 0x5f0: the component's definition as a CCharClassMissileMovement, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
-    bool fast_shot = false;  // 0x5f8: whether the missile flies at the tunable's speed (the name is inferred)
-    bool keep_update_angles = false;  // 0x5f9: the flag at +0x571 from before the missile was aimed (the name is inferred)
+    bool special_rocket = false;  // 0x5f8: whether the missile is a special rocket (the name is inferred, after the tunable fSpecialRocketSpeed)
+    bool keep_update_angles = true;  // 0x5f9: the flag at +0x571 from before the missile was aimed (the name is inferred)
     base::global::CFilePathStrId sSPRNoDamageFX;  // 0x600
-    // Documented unknown: a flag that changes how the missile flies and that nothing found sets (data/documented_unknowns.csv)
-    bool field_0x608 = false;  // 0x608
+    bool caught_by_fan = false;  // 0x608: whether a fan's wind has caught the missile (the name is inferred)
     SceneEffect* effect = nullptr;  // 0x610: an effect that follows the missile (the name is inferred)
-    // Pointee's class not known yet: the object whose shape the missile may not leave (no RTTI, reflection or declaration ties a class to it; the member's name is inferred from that use)
+    // Pointee's class not known yet: the area whose shape the missile may not leave (no RTTI, reflection or declaration ties a class to it; the member's name is inferred from that use)
     void* bounds = nullptr;  // 0x618
 };
 static_assert(sizeof(CMissileMovement) == 0x620, "CMissileMovement size");
@@ -52,9 +51,10 @@ static_assert(offsetof(CMissileMovement, sTrailFX) == 0x5d8, "CMissileMovement::
 static_assert(offsetof(CMissileMovement, sBurstFX) == 0x5e0, "CMissileMovement::sBurstFX");
 static_assert(offsetof(CMissileMovement, sIgnitionFX) == 0x5e8, "CMissileMovement::sIgnitionFX");
 static_assert(offsetof(CMissileMovement, missile_movement_def) == 0x5f0, "CMissileMovement::missile_movement_def");
-static_assert(offsetof(CMissileMovement, fast_shot) == 0x5f8, "CMissileMovement::fast_shot");
+static_assert(offsetof(CMissileMovement, special_rocket) == 0x5f8, "CMissileMovement::special_rocket");
 static_assert(offsetof(CMissileMovement, keep_update_angles) == 0x5f9, "CMissileMovement::keep_update_angles");
 static_assert(offsetof(CMissileMovement, sSPRNoDamageFX) == 0x600, "CMissileMovement::sSPRNoDamageFX");
+static_assert(offsetof(CMissileMovement, caught_by_fan) == 0x608, "CMissileMovement::caught_by_fan");
 static_assert(offsetof(CMissileMovement, effect) == 0x610, "CMissileMovement::effect");
 static_assert(offsetof(CMissileMovement, bounds) == 0x618, "CMissileMovement::bounds");
 #pragma GCC diagnostic pop

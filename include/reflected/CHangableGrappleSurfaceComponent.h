@@ -31,7 +31,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CHangableGrappleSurfaceComponent() override;
     base::math::CVector3D hang_point = {};  // 0x88: the point the grapple holds on to (the name is inferred, after that function)
-    bool grapple_allowed = false;  // 0x94: whether the surface can be grappled now (the name is inferred)
+    bool grapple_allowed = true;  // 0x94: whether the surface can be grappled now (the name is inferred)
     CCharClassHangableGrappleSurfaceComponent* hangable_grapple_surface_def;  // 0x98: the component's definition as a CCharClassHangableGrappleSurfaceComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CHangableGrappleSurfaceComponent) == 0xa0, "CHangableGrappleSurfaceComponent size");

@@ -29,7 +29,7 @@ public:
     ~CSoundTrigger() override;
     base::snd::EReverbIntensity eReverb;  // 0xac0: the property eReverb of its reflection, which the getter reads here (the name is the property's)
     base::snd::ELowPassFilter iLowPassFilter;  // 0xac4: the property iLowPassFilter of its reflection, which the getter reads here (the name is the property's)
-    bool applied = false;  // 0xac8: whether eReverb and iLowPassFilter are applied now (the name is inferred)
+    bool applied;  // 0xac8: whether eReverb and iLowPassFilter are applied now (the name is inferred)
 };
 static_assert(sizeof(CSoundTrigger) == 0xad0, "CSoundTrigger size");
 #pragma GCC diagnostic push

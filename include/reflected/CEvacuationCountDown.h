@@ -44,7 +44,7 @@ public:
     bool ambient_fx_hard_started = false;  // 0xc6: whether the hard ambient effect has started (the name is inferred, after fPercentActivationAmbientFXHard)
     base::global::CRntVector<CGameLink<CEntity>> vEntitiesToPowerOff;  // 0xc8
     bool running = true;  // 0xf0: whether the time runs (the name is inferred)
-    bool pulse_up = true;  // 0xf1: which way the colour's pulse moves (the name is inferred)
+    bool pulse_enabled = true;  // 0xf1: whether the countdown's colour pulses (the name is inferred)
 };
 static_assert(sizeof(CEvacuationCountDown) == 0xf8, "CEvacuationCountDown size");
 #pragma GCC diagnostic push
@@ -57,5 +57,5 @@ static_assert(offsetof(CEvacuationCountDown, ambient_fx_medium_started) == 0xc5,
 static_assert(offsetof(CEvacuationCountDown, ambient_fx_hard_started) == 0xc6, "CEvacuationCountDown::ambient_fx_hard_started");
 static_assert(offsetof(CEvacuationCountDown, vEntitiesToPowerOff) == 0xc8, "CEvacuationCountDown::vEntitiesToPowerOff");
 static_assert(offsetof(CEvacuationCountDown, running) == 0xf0, "CEvacuationCountDown::running");
-static_assert(offsetof(CEvacuationCountDown, pulse_up) == 0xf1, "CEvacuationCountDown::pulse_up");
+static_assert(offsetof(CEvacuationCountDown, pulse_enabled) == 0xf1, "CEvacuationCountDown::pulse_enabled");
 #pragma GCC diagnostic pop

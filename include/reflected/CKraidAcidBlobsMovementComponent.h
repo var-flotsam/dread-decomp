@@ -29,11 +29,11 @@ public:
     CCharClassKraidAcidBlobsMovementComponent* kraid_acid_blobs_movement_def;  // 0x5d0: the component's definition as a CCharClassKraidAcidBlobsMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     // Documented unknown: a sound handle that nothing found fills (data/documented_unknowns.csv)
     base::snd::SoundHandle field_0x5d8;  // 0x5d8
-    s32 spin_level = 0;  // 0x5e8: how fast the owner spins, 0 to 13 (the name is inferred)
+    s32 launch_distance = 0;  // 0x5e8: how far the blob is launched, 0 to 13 (the name is inferred, after iDistance)
 };
 static_assert(sizeof(CKraidAcidBlobsMovementComponent) == 0x5f0, "CKraidAcidBlobsMovementComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CKraidAcidBlobsMovementComponent, kraid_acid_blobs_movement_def) == 0x5d0, "CKraidAcidBlobsMovementComponent::kraid_acid_blobs_movement_def");
-static_assert(offsetof(CKraidAcidBlobsMovementComponent, spin_level) == 0x5e8, "CKraidAcidBlobsMovementComponent::spin_level");
+static_assert(offsetof(CKraidAcidBlobsMovementComponent, launch_distance) == 0x5e8, "CKraidAcidBlobsMovementComponent::launch_distance");
 #pragma GCC diagnostic pop

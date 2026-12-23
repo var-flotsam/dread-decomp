@@ -26,7 +26,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CNailuggerAcidBallMovementComponent() override;
     CCharClassNailuggerAcidBallMovementComponent* nailugger_acid_ball_movement_def;  // 0x5d0: the component's definition as a CCharClassNailuggerAcidBallMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
-    bool collided = false;  // 0x5d8: whether the ball has struck something (the name is inferred)
+    bool collided;  // 0x5d8: whether the ball has struck something (the name is inferred)
     u8 pad_0x5d9[0x27];
 };
 static_assert(sizeof(CNailuggerAcidBallMovementComponent) == 0x600, "CNailuggerAcidBallMovementComponent size");

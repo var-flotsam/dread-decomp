@@ -32,9 +32,9 @@ public:
     base::math::CVector3D field_0x5e4 = {};  // 0x5e4
     f32 radius;  // 0x5f0: the sphere's radius (the name is inferred)
     f32 time_to_shards = 0.0f;  // 0x5f4: the time until the next shards (the name is inferred)
-    s32 shard_waves = 0;  // 0x5f8: how often shards have gone (the name is inferred)
-    f32 shard_angle = 0.0f;  // 0x5fc: the angle of the first shard (the name is inferred)
-    u32 state = 0;  // 0x600: 0 while the sphere flies, 1 while it lets shards go (the name is inferred)
+    s32 shard_waves;  // 0x5f8: how often shards have gone (the name is inferred)
+    f32 shard_angle;  // 0x5fc: the angle of the first shard (the name is inferred)
+    u32 state;  // 0x600: 0 while the commander holds the sphere, 1 once it has let it go (the name is inferred)
 };
 static_assert(sizeof(CChozoCommanderEnergyShardsSphereMovementComponent) == 0x608, "CChozoCommanderEnergyShardsSphereMovementComponent size");
 #pragma GCC diagnostic push

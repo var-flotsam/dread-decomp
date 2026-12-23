@@ -42,7 +42,7 @@ public:
     base::math::CVector3D origin_pos = {};  // 0x84: the position the component started from (the name is the key's, OriginPos)
     base::math::CVector3D origin_ang = {};  // 0x90: the angles the component started from (the name is the key's, OriginAng)
     Transform last_owner_xform;  // 0x9c: the owner's transform as of the last update (the name is inferred)
-    bool cancel_floor_slide = true;  // 0xf8: whether a step on the floor drops the displacement along it (the name is inferred)
+    bool cancel_motion_along_floor = true;  // 0xf8: whether a step on the floor drops the displacement along it (the name is inferred)
     bool in_air = false;  // 0xf9: whether the owner is off the ground (the name is inferred)
     bool was_in_air = false;  // 0xfa: in_air as of the step before (the name is inferred)
     f32 ghost_time_left = 0.0f;  // 0xfc: the time in_ghost_time stays set for (the name is inferred, after CCharClassGhostTimeTrack, which sets in_ghost_time otherwise)
@@ -87,7 +87,7 @@ static_assert(offsetof(CMovementComponent, last_speed) == 0x80, "CMovementCompon
 static_assert(offsetof(CMovementComponent, origin_pos) == 0x84, "CMovementComponent::origin_pos");
 static_assert(offsetof(CMovementComponent, origin_ang) == 0x90, "CMovementComponent::origin_ang");
 static_assert(offsetof(CMovementComponent, last_owner_xform) == 0x9c, "CMovementComponent::last_owner_xform");
-static_assert(offsetof(CMovementComponent, cancel_floor_slide) == 0xf8, "CMovementComponent::cancel_floor_slide");
+static_assert(offsetof(CMovementComponent, cancel_motion_along_floor) == 0xf8, "CMovementComponent::cancel_motion_along_floor");
 static_assert(offsetof(CMovementComponent, in_air) == 0xf9, "CMovementComponent::in_air");
 static_assert(offsetof(CMovementComponent, was_in_air) == 0xfa, "CMovementComponent::was_in_air");
 static_assert(offsetof(CMovementComponent, ghost_time_left) == 0xfc, "CMovementComponent::ghost_time_left");

@@ -41,8 +41,7 @@ public:
     f32 spin = 0.0f;  // 0x49c: how fast the bomb spins (the name is inferred)
     WeakHandle* target = nullptr;  // 0x4a0: what the bomb is stuck to (the name is inferred, after that function)
     f32 target_angle = 0.0f;  // 0x4a8: target's angle at the last update (the name is inferred, after that function)
-    // Documented unknown: a weak handle that is dropped and never set (data/documented_unknowns.csv)
-    WeakHandle* field_0x4b0 = nullptr;  // 0x4b0
+    WeakHandle* sucked_by = nullptr;  // 0x4b0: the Rodotuk that sucks the bomb in (the name is inferred, after CRodotukSuckAttack)
 };
 static_assert(sizeof(CBombMovement) == 0x4b8, "CBombMovement size");
 #pragma GCC diagnostic push
@@ -56,4 +55,5 @@ static_assert(offsetof(CBombMovement, explosion_time) == 0x498, "CBombMovement::
 static_assert(offsetof(CBombMovement, spin) == 0x49c, "CBombMovement::spin");
 static_assert(offsetof(CBombMovement, target) == 0x4a0, "CBombMovement::target");
 static_assert(offsetof(CBombMovement, target_angle) == 0x4a8, "CBombMovement::target_angle");
+static_assert(offsetof(CBombMovement, sucked_by) == 0x4b0, "CBombMovement::sucked_by");
 #pragma GCC diagnostic pop
