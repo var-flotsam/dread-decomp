@@ -89,11 +89,11 @@ public:
     }
 
 protected:
-    // Leaves `data` for an out-of-line constructor to set (fn_7100000850).
+    // Leaves `data` for the derived constructor to set: an out-of-line one (fn_7100000850), or the default one.
     struct BuiltOutOfLine {};
     explicit StrIdBase(BuiltOutOfLine) {}
 
-    // Inlined into the move-assignments. Unlike the destructors, it decrements and tests in
+    // Inlined into the move-assignments. Like the destructor, it decrements and tests in
     // two steps (the original reloads `data` and the count after the decrement). The
     // moved-from id gets the empty string of a freshly loaded pool.
     void MoveFrom(StrIdBase& other) {
@@ -184,8 +184,8 @@ public:
         }
     }
     // The move assignment of the records that hold an id (fn_71002e1dc0, fn_71003eeca8) and of the
-    // keyed arrays' iterator values (fn_7100e558f8, fn_7100e5ae40): the id is released like a
-    // destructor would, but in two steps (the original reloads `data` and the count after the
+    // keyed arrays' iterator values (fn_7100e558f8, fn_7100e5ae40): the id is released as the
+    // destructor releases it, in two steps (the original reloads `data` and the count after the
     // decrement), left empty, then takes the other's; the other gets the empty id. The game has
     // this second move form beside operator=: the emptying store is overwritten at once, but with
     // it a moved-from temporary's destructor folds away entirely (CFunction's name in every

@@ -142,7 +142,7 @@ address,size,name,name_source,subsystem,status
 0x7101003fa4,48,"base::reflection::KeyElementValue<base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSpawnGroupConfig>>::refl_CopyAssign",reflection,engine/reflection,O
 0x7101003fd4,48,"base::reflection::KeyElementValue<base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSpawnGroupConfig>>::refl_MoveAssign",reflection,engine/reflection,O
 0x7101004004,412,fn_7101004004,unknown,engine/reflection?,O
-0x71010041a0,488,fn_71010041a0,unknown,engine/reflection?,U
+0x71010041a0,488,fn_71010041a0,unknown,engine/reflection?,O
 0x7101004388,80,fn_7101004388,unknown,engine/reflection?,O
 0x71010043d8,56,fn_71010043d8,unknown,engine/reflection?,O
 0x7101004410,12,"base::reflection::ConstKeyElementValue<base::global::CRntDictionary<base::global::CStrId, sound::TBossMusicSpawnGroupConfig>>::refl_Equals",reflection,engine/reflection,O
@@ -1664,7 +1664,7 @@ address,size,name,name_source,subsystem,status
 0x710104b540,252,fn_710104b540,unknown,engine/reflection?,O
 0x710104b640,540,fn_710104b640,unknown,engine/reflection?,U
 0x710104b860,624,fn_710104b860,unknown,engine/reflection?,O
-0x710104bad0,880,fn_710104bad0,unknown,engine/reflection?,U
+0x710104bad0,880,fn_710104bad0,unknown,engine/reflection?,O
 0x710104be40,1016,CBlackboard_InitStatics,inferred,engine/reflection?,O
 0x710104c238,88,CFXPoolPack::refl_AddAttributes,reflection,game,O
 0x710104c290,240,CFXPoolPack::refl_GetClass,reflection,game,O
@@ -1797,7 +1797,7 @@ address,size,name,name_source,subsystem,status
 0x710104f9e4,256,fn_710104f9e4,unknown,unknown,O
 0x710104fae4,440,fn_710104fae4,unknown,game/cutscene?,O
 0x710104fc9c,404,fn_710104fc9c,unknown,game/cutscene?,O
-0x710104fe30,308,fn_710104fe30,unknown,unknown,U
+0x710104fe30,308,fn_710104fe30,unknown,unknown,O
 0x710104ff64,340,fn_710104ff64,unknown,game/cutscene?,O
 0x71010500b8,12,fn_71010500b8,unknown,unknown,O
 0x71010500c4,20,fn_71010500c4,unknown,unknown,O
@@ -1858,7 +1858,7 @@ address,size,name,name_source,subsystem,status
 0x7101052948,12,CGameLink<CLogicCamera>::refl_Destroy,reflection,game/core,O
 0x7101052954,76,CGameLink<CLogicCamera>::refl_CopyAssign,reflection,game/core,O
 0x71010529a0,144,CGameLink<CLogicCamera>::refl_MoveAssign,reflection,game/core,O
-0x7101052a30,572,fn_7101052a30,unknown,unknown,U
+0x7101052a30,572,fn_7101052a30,unknown,unknown,O
 0x7101052c6c,224,fn_7101052c6c,unknown,unknown,O
 0x7101052d4c,224,fn_7101052d4c,unknown,unknown,O
 0x7101052e2c,80,fn_7101052e2c,unknown,unknown,O
@@ -2825,7 +2825,7 @@ address,size,name,name_source,subsystem,status
 0x710107bdf0,28,lua_bind::GetPlayerMaxLifeOverride,string,script/bindings,O
 0x710107be10,360,lua_bind::OnGunsPropertiesChanged,string,script/bindings,O
 0x710107bf80,1260,lua_bind::GetPlayerAbilityStatus,string,script/bindings,U
-0x710107c470,660,lua_bind::SetPlayerInteractMovementState,string,script/bindings,U
+0x710107c470,660,lua_bind::SetPlayerInteractMovementState,string,script/bindings,O
 0x710107c710,152,lua_bind::GetVariaSuitOn,string,script/bindings,O
 0x710107c7b0,152,lua_bind::GetGravitySuitOn,string,script/bindings,O
 0x710107c850,152,lua_bind::GetHyperSuitOn,string,script/bindings,O
@@ -3070,7 +3070,7 @@ address,size,name,name_source,subsystem,status
 0x710108b2b0,96,lua_bind::GetSoundMode,string,script/bindings,O
 0x710108b310,76,lua_bind::SetGlobalPitch,string,script/bindings,O
 0x710108b360,164,lua_bind::PreloadSound,string,script/bindings,O
-0x710108b410,1036,lua_bind::PlayEntitySound,string,script/bindings,U
+0x710108b410,1036,lua_bind::PlayEntitySound,string,script/bindings,O
 0x710108b820,752,lua_bind::PlayEntityGUISound,string,script/bindings,O
 0x710108bb10,692,lua_bind::PlayEntityLoop,string,script/bindings,O
 0x710108bdd0,700,lua_bind::PlayEntityGUILoop,string,script/bindings,O
@@ -3174,7 +3174,7 @@ address,size,name,name_source,subsystem,status
 0x7101090e90,100,lua_bind::GetMusicVolume,string,script/bindings,O
 0x7101090f00,80,lua_bind::SetEnvironmentVolume,string,script/bindings,O
 0x7101090f50,232,lua_bind::PlayCustomMusic,string,script/bindings,O
-0x7101091040,984,lua_bind::PlayMusicStream,string,script/bindings,U
+0x7101091040,984,lua_bind::PlayMusicStream,string,script/bindings,O
 0x7101091420,344,lua_bind::StopMusic,string,script/bindings,O
 0x7101091580,444,lua_bind::StopMusicPreset,string,script/bindings,O
 0x7101091740,728,lua_bind::StopMusicStream,string,script/bindings,O
@@ -4170,7 +4170,7 @@ address,size,name,name_source,subsystem,status
 0x71010cca60,2072,fn_71010cca60,unknown,game?,U
 0x71010cd278,184,CEnemyMovement_ProbeHitAlongDirFromOwnerPos,inferred,game?,O
 0x71010cd330,24,fn_71010cd330,unknown,game?,O
-0x71010cd348,340,fn_71010cd348,unknown,game?,U
+0x71010cd348,340,fn_71010cd348,unknown,game?,O
 0x71010cd49c,148,fn_71010cd49c,unknown,game?,O
 0x71010cd530,164,fn_71010cd530,unknown,game?,O
 0x71010cd5d4,60,fn_71010cd5d4,unknown,game?,O

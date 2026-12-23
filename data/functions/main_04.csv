@@ -160,7 +160,7 @@ address,size,name,name_source,subsystem,status
 0x7100405854,844,fn_7100405854,unknown,game/ai?,O
 0x7100405ba0,220,fn_7100405ba0,unknown,game/ai?,O
 0x7100405c7c,220,fn_7100405c7c,unknown,game/ai?,O
-0x7100405d58,808,fn_7100405d58,unknown,game/ai?,U
+0x7100405d58,808,fn_7100405d58,unknown,game/ai?,O
 0x7100406080,640,fn_7100406080,unknown,game/ai?,O
 0x7100406300,628,fn_7100406300,unknown,game/ai?,O
 0x7100406574,76,fn_7100406574,unknown,game/ai?,O
@@ -5741,7 +5741,7 @@ address,size,name,name_source,subsystem,status
 0x71004ed238,2960,fn_71004ed238,unknown,game/ai?,U
 0x71004eddc8,1644,fn_71004eddc8,unknown,game/ai?,U
 0x71004ee434,348,fn_71004ee434,unknown,game/ai?,O
-0x71004ee590,448,fn_71004ee590,unknown,game/ai?,U
+0x71004ee590,448,fn_71004ee590,unknown,game/ai?,O
 0x71004ee750,476,CDropterAIComponent_StartDyingOnMessage,inferred,game/ai?,O
 0x71004ee92c,220,fn_71004ee92c,unknown,game/ai?,O
 0x71004eea08,224,fn_71004eea08,unknown,game/ai?,O

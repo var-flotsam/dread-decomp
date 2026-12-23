@@ -4226,7 +4226,7 @@ address,size,name,name_source,subsystem,status
 0x71008c5414,456,fn_71008c5414,unknown,game/components?,O
 0x71008c55dc,52,fn_71008c55dc,unknown,game/components?,O
 0x71008c5610,648,fn_71008c5610,unknown,game/components?,O
-0x71008c5898,216,fn_71008c5898,unknown,game/components?,U
+0x71008c5898,216,fn_71008c5898,unknown,game/components?,O
 0x71008c5970,244,CDemolitionBlockLifeComponent_GetBlackboardDeadFlag,inferred,game/components?,O
 0x71008c5a64,108,fn_71008c5a64,unknown,game/components?,O
 0x71008c5ad0,2836,fn_71008c5ad0,unknown,game/components?,U

@@ -1127,7 +1127,7 @@ address,size,name,name_source,subsystem,status
 0x7100b235e0,812,fn_7100b235e0,unknown,gui?,O
 0x7100b2390c,384,base::reflection::refl_InitType<GUI::CGlobalMapComposition::SState>,reflection,engine/reflection,O
 0x7100b23a8c,1892,fn_7100b23a8c,unknown,gui?,U
-0x7100b241f0,976,fn_7100b241f0,unknown,gui?,U
+0x7100b241f0,976,fn_7100b241f0,unknown,gui?,O
 0x7100b245c0,1272,fn_7100b245c0,unknown,gui?,O
 0x7100b24ab8,44,fn_7100b24ab8,unknown,gui?,O
 0x7100b24ae4,28,fn_7100b24ae4,unknown,gui?,O
@@ -1483,7 +1483,7 @@ address,size,name,name_source,subsystem,status
 0x7100b3e020,1084,fn_7100b3e020,unknown,engine/reflection?,O
 0x7100b3e45c,336,fn_7100b3e45c,unknown,unknown,O
 0x7100b3e5ac,6412,fn_7100b3e5ac,unknown,unknown,U
-0x7100b3feb8,532,fn_7100b3feb8,unknown,unknown,U
+0x7100b3feb8,532,fn_7100b3feb8,unknown,unknown,O
 0x7100b400cc,872,fn_7100b400cc,unknown,unknown,O
 0x7100b40434,320,fn_7100b40434,unknown,unknown,O
 0x7100b40574,276,fn_7100b40574,unknown,engine/reflection?,O
@@ -1677,7 +1677,7 @@ address,size,name,name_source,subsystem,status
 0x7100b4c670,8,fn_7100b4c670,unknown,engine/reflection?,O
 0x7100b4c678,8,fn_7100b4c678,unknown,unknown,O
 0x7100b4c680,4,operator.delete,symbol,unknown,O
-0x7100b4c684,596,fn_7100b4c684,unknown,unknown,U
+0x7100b4c684,596,fn_7100b4c684,unknown,unknown,O
 0x7100b4c8d8,16,fn_7100b4c8d8,unknown,unknown,O
 0x7100b4c8e8,4,fn_7100b4c8e8,unknown,unknown,O
 0x7100b4c8ec,4,fn_7100b4c8ec,unknown,unknown,O
@@ -1927,8 +1927,8 @@ address,size,name,name_source,subsystem,status
 0x7100b5cbf0,216,fn_7100b5cbf0,unknown,unknown,O
 0x7100b5ccc8,12,fn_7100b5ccc8,unknown,unknown,O
 0x7100b5ccd4,24,fn_7100b5ccd4,unknown,unknown,O
-0x7100b5ccec,212,fn_7100b5ccec,unknown,gui?,U
-0x7100b5cdc0,224,fn_7100b5cdc0,unknown,gui?,U
+0x7100b5ccec,212,fn_7100b5ccec,unknown,gui?,O
+0x7100b5cdc0,224,fn_7100b5cdc0,unknown,gui?,O
 0x7100b5cea0,32,fn_7100b5cea0,unknown,gui?,O
 0x7100b5cec0,92,fn_7100b5cec0,unknown,unknown,O
 0x7100b5cf1c,4,fn_7100b5cf1c,unknown,unknown,O

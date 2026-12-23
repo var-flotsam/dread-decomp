@@ -300,8 +300,8 @@ address,size,name,name_source,subsystem,status
 0x7101113d9c,24,fn_7101113d9c,unknown,unknown,O
 0x7101113db4,20,fn_7101113db4,unknown,unknown,O
 0x7101113dc8,40,fn_7101113dc8,unknown,unknown,O
-0x7101113df0,364,fn_7101113df0,unknown,unknown,U
-0x7101113f5c,432,fn_7101113f5c,unknown,unknown,U
+0x7101113df0,364,fn_7101113df0,unknown,unknown,O
+0x7101113f5c,432,fn_7101113f5c,unknown,unknown,O
 0x710111410c,136,fn_710111410c,unknown,engine/reflection?,O
 0x7101114194,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<SFallBackPath>>::Hash,reflection,engine/reflection,O
 0x710111419c,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<SFallBackPath>>::TypeOf,reflection,engine/reflection,O

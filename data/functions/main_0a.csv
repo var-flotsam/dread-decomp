@@ -359,7 +359,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0fea4,8,CDemolitionBlockSonarTargetComponent::refl_MoveAssign,reflection,game/components,O
 0x7100a0feac,324,fn_7100a0feac,unknown,game/components?,O
 0x7100a0fff0,760,fn_7100a0fff0,unknown,game/components?,O
-0x7100a102e8,368,fn_7100a102e8,unknown,game/components?,U
+0x7100a102e8,368,fn_7100a102e8,unknown,game/components?,O
 0x7100a10460,284,fn_7100a10460,unknown,game/components?,O
 0x7100a1057c,4,CSonarTargetComponent::refl_AddAttributes,reflection,game/components,O
 0x7100a10580,244,CSonarTargetComponent::refl_GetClass,reflection,game/components,O
@@ -1901,7 +1901,7 @@ address,size,name,name_source,subsystem,status
 0x7100a47e00,264,fn_7100a47e00,unknown,game/components?,O
 0x7100a47f08,2000,fn_7100a47f08,unknown,game/components?,U
 0x7100a486d8,700,fn_7100a486d8,unknown,game/components?,U
-0x7100a48994,460,fn_7100a48994,unknown,game/components?,U
+0x7100a48994,460,fn_7100a48994,unknown,game/components?,O
 0x7100a48b60,220,fn_7100a48b60,unknown,game/components?,O
 0x7100a48c3c,428,fn_7100a48c3c,unknown,game/components?,O
 0x7100a48de8,504,fn_7100a48de8,unknown,game/components?,O
@@ -2456,7 +2456,7 @@ address,size,name,name_source,subsystem,status
 0x7100a5f62c,380,CTriggerComponent_SendOnEnterEvent,inferred,game/components?,O
 0x7100a5f7a8,220,CTriggerComponent_SendOnExitEvent,inferred,game/components?,O
 0x7100a5f884,220,CTriggerComponent_SendOnAllExitEvent,inferred,game/components?,O
-0x7100a5f960,876,fn_7100a5f960,unknown,game/components?,U
+0x7100a5f960,876,fn_7100a5f960,unknown,game/components?,O
 0x7100a5fccc,256,fn_7100a5fccc,unknown,game/components?,U
 0x7100a5fdcc,824,fn_7100a5fdcc,unknown,game/components?,O
 0x7100a60104,200,CTriggerComponent_IsEntityInside,inferred,game/components?,O
@@ -3327,7 +3327,7 @@ address,size,name,name_source,subsystem,status
 0x7100a85bec,28,CMapAcquisitionComponent_GetUseEndAction,inferred,game/components?,O
 0x7100a85c08,612,fn_7100a85c08,unknown,game/components?,O
 0x7100a85e6c,512,fn_7100a85e6c,unknown,game/components?,O
-0x7100a8606c,204,fn_7100a8606c,unknown,game/components?,U
+0x7100a8606c,204,fn_7100a8606c,unknown,game/components?,O
 0x7100a86138,376,fn_7100a86138,unknown,game/components?,O
 0x7100a862b0,416,fn_7100a862b0,unknown,game/components?,U
 0x7100a86450,64,fn_7100a86450,unknown,game/components?,O
@@ -3460,7 +3460,7 @@ address,size,name,name_source,subsystem,status
 0x7100a8a1e8,4,fn_7100a8a1e8,unknown,game/components?,O
 0x7100a8a1ec,588,fn_7100a8a1ec,unknown,game/components?,m
 0x7100a8a438,568,CSaveStationUsableComponent_TickStartLevelMusicWait,inferred,game/components?,O
-0x7100a8a670,1148,fn_7100a8a670,unknown,game/components?,U
+0x7100a8a670,1148,fn_7100a8a670,unknown,game/components?,O
 0x7100a8aaec,40,fn_7100a8aaec,unknown,game/components?,O
 0x7100a8ab14,28,CSaveStationUsableComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100a8ab30,132,fn_7100a8ab30,unknown,game/components?,O
@@ -3875,7 +3875,7 @@ address,size,name,name_source,subsystem,status
 0x7100a9a9d4,388,CTrainUsableComponentCutScene::refl_InitClass,reflection,game,O
 0x7100a9ab58,244,fn_7100a9ab58,unknown,game?,O
 0x7100a9ac4c,252,fn_7100a9ac4c,unknown,game?,O
-0x7100a9ad48,1268,fn_7100a9ad48,unknown,game?,U
+0x7100a9ad48,1268,fn_7100a9ad48,unknown,game?,O
 0x7100a9b23c,28,CTrainUsableComponentCutScene::refl_GetDynamicClass,reflection,game,O
 0x7100a9b258,132,fn_7100a9b258,unknown,game?,O
 0x7100a9b2dc,8,CTrainUsableComponentCutScene::refl_Equals,reflection,game,O
@@ -4253,7 +4253,7 @@ address,size,name,name_source,subsystem,status
 0x7100aaf898,8,CLineBombMovement::refl_Equals,reflection,game,O
 0x7100aaf8a0,8,CLineBombMovement::refl_Hash,reflection,game,O
 0x7100aaf8a8,28,CLineBombMovement::refl_TypeOf,reflection,game,O
-0x7100aaf8c4,148,CLineBombMovement::refl_Construct,reflection,game,U
+0x7100aaf8c4,148,CLineBombMovement::refl_Construct,reflection,game,O
 0x7100aaf958,4,CLineBombMovement::refl_CopyConstruct,reflection,game,O
 0x7100aaf95c,4,CLineBombMovement::refl_MoveConstruct,reflection,game,O
 0x7100aaf960,12,CLineBombMovement::refl_Destroy,reflection,game,O
@@ -4406,7 +4406,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab6954,268,fn_7100ab6954,unknown,game?,O
 0x7100ab6a60,344,fn_7100ab6a60,unknown,game?,O
 0x7100ab6bb8,276,fn_7100ab6bb8,unknown,game?,O
-0x7100ab6ccc,828,fn_7100ab6ccc,unknown,game?,U
+0x7100ab6ccc,828,fn_7100ab6ccc,unknown,game?,O
 0x7100ab7008,556,fn_7100ab7008,unknown,game?,O
 0x7100ab7234,396,fn_7100ab7234,unknown,game?,O
 0x7100ab73c0,884,fn_7100ab73c0,unknown,game?,O
@@ -5746,7 +5746,7 @@ address,size,name,name_source,subsystem,status
 0x7100af2f54,8,GUI::CArchivesInspectorComposition::refl_Equals,reflection,gui,O
 0x7100af2f5c,8,GUI::CArchivesInspectorComposition::refl_Hash,reflection,gui,O
 0x7100af2f64,28,GUI::CArchivesInspectorComposition::refl_TypeOf,reflection,gui,O
-0x7100af2f80,240,GUI::CArchivesInspectorComposition::refl_Construct,reflection,gui,U
+0x7100af2f80,240,GUI::CArchivesInspectorComposition::refl_Construct,reflection,gui,O
 0x7100af3070,12,GUI::CArchivesInspectorComposition::refl_Destroy,reflection,gui,O
 0x7100af307c,28,fn_7100af307c,unknown,gui?,O
 0x7100af3098,8,fn_7100af3098,unknown,gui?,O

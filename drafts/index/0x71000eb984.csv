@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71000eb984,324,drafts/game/UnkTU88/fn_71000eb984.cpp,control flow,51.9,39,fd-run2,first draft: Same walk; but the resource's path is viewed as UnkPooledStrId<g_unk_7101d47200> (as AssetName's path is) and the elemen
+0x71000eb984,324,drafts/game/UnkTU88/UnkTU88_PathsOfType_l0eb984.cpp,control flow,98.8,1,cloud2,one branch target: on a type mismatch ours skips the (redundant) version check; the original makes it

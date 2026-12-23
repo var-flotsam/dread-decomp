@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004005d0,584,drafts/game/CCentralUnitCannonBeamMovementComponent/fn_71004005d0.cpp,calls,6.2,99,lean-sib2,original tail-duplicates the hash+mask guard for case 4 (12 calls vs 7) and tests flags&0xc; other; flags&2 as
+0x71004005d0,584,drafts/game/CCentralUnitCannonBeamMovementComponent/CCentralUnitCannonBeamMovementComponent_OnHit_l4005d0.cpp,control flow,78.1,32,cloud2,only the test of flags & 0xc; other; flags & 2 differs (original: a cmp/ccmp/ccmp chain on two separate masks)
