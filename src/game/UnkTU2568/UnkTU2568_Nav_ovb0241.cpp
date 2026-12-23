@@ -24,6 +24,7 @@
 #include "game/UnkTU2568.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU357.h"
+#include "game/UnkTU372.h"
 #include "game/UnkTU373.h"
 #include "game/UnkTU39.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -219,10 +220,6 @@ struct UnkNavCellOwner_a1644 {
     u8 pad_0x0[0x68];
     UnkNavCellData_a1644* data;  // 0x68
 };
-
-bool fn_71002b361c(UnkNavCellData_a1644* data, u32 flags);
-bool fn_71002b497c(UnkNavMeshReach_0x5038* tester, UnkNavCellData_a1644* from, UnkNavCellData_a1644* to, u32 flags,
-                   u32 extra);
 
 bool fn_7100ec1644(UnkNavMeshManager* self, u16 a, u16 b, u32 flags, u32 extra) {
     if (b != 0xffff && self->navmesh && a != 0xffff) {

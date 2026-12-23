@@ -5039,7 +5039,7 @@ address,size,name,name_source,subsystem,status
 0x7100dccd90,736,fn_7100dccd90,unknown,engine/reflection?,O
 0x7100dcd070,520,fn_7100dcd070,unknown,unknown,O
 0x7100dcd278,1300,fn_7100dcd278,unknown,unknown,O
-0x7100dcd78c,1164,fn_7100dcd78c,unknown,unknown,U
+0x7100dcd78c,1164,fn_7100dcd78c,unknown,unknown,O
 0x7100dcdc18,20,fn_7100dcdc18,unknown,game/ai?,O
 0x7100dcdc2c,184,fn_7100dcdc2c,unknown,game/ai?,O
 0x7100dcdce4,40,fn_7100dcdce4,unknown,game/ai?,O

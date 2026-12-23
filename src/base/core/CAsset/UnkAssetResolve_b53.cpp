@@ -5,14 +5,13 @@
 #include "base/UnkStrIdPathPair.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/core/CAsset.h"
+#include "game/MakeResourceFromRegistryFactory.h"
 #include "game/UnkTU27.h"
 #include "types.h"
 
 // The resource registry (src/game_s7/fn_7100d92158.cpp registers its descriptors; reached through
 // the GOT).
 struct UnkRegistry_7100d92158;
-
-void fn_7100020468(UnkRegistry_7100d92158* registry, base::core::CAsset* resource);
 
 // A counted reference to a resource, as the registry returns it (in memory); as base/UnkAssetResRef.h,
 // with fn_710001737c inlined (same behaviour): this unit holds it.

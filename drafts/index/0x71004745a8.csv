@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004745a8,440,drafts/game/CChozoRobotSoldierAIComponent/fn_71004745a8.cpp,control flow,6.4,97,lean-r2kh,speed==0 early-return block laid out inline (orig: placed at end); shift hides the rest of the diff
+0x71004745a8,440,drafts/game/CChozoRobotSoldierAIComponent/CChozoRobotSoldierAIComponent_LimitSpeed_l4745a8.cpp,control flow,31.5,75,anyu1222p,control flow: orig speed==0 has own return epilogue placed after the loop preheader; while !ai and count==0 sh

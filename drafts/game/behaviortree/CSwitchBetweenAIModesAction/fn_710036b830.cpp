@@ -19,7 +19,6 @@
 using base::global::CStrId;
 
 struct UnkAnimComponent_ovb0009;
-bool fn_7101178394(UnkAnimComponent_ovb0009* self, u64 key, void* id, const u32* flags);
 
 struct UnkModesAI_l36b830 {
     void** vtable;

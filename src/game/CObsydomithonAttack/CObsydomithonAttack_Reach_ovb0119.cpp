@@ -102,7 +102,6 @@ bool fn_71006298d4(UnkObsydomithonCheck_b0119* self) {
 // stage 1 on to 2 on their own event hashes, and to 6 while the owner's character class (+0x220)
 // plays a CCharClassAttackFailTrack (fn_710117b348). Always returns true. Names and layouts are
 // placeholders.
-extern CStrId g_unk_71726f8e10 __attribute__((visibility("hidden")));
 
 struct UnkObsydomithonOwner_b0119 {
     u8 pad_0x0[0x220];

@@ -26,7 +26,6 @@ void fn_7100b3dbe0(UnkMapMenuController_ovb0203* self, const base::math::CVector
 void fn_7100b444ec(UnkMapMenuController_ovb0203* self, f32* x, f32* y);
 void* fn_7100e91018(UnkRecordTable_le91018* self, UnkKeyHolder_le91018** keyRef, u32 index);
 void fn_7100e9867c(void* world, const CStrId& area);
-void fn_7100e90e6c(UnkMinimapOwner* self);
 void fn_7100e9405c(UnkMinimapOwner* self, const void* v);
 extern UnkStateKey g_unk_71729f0210;
 extern UnkStateKey g_unk_71729f0218;

@@ -3,6 +3,7 @@
 #include <math.h>
 
 #include "game/CActorComponent.h"
+#include "game/CCollisionComponent.h"
 #include "types.h"
 
 // A 2D box, returned through memory (its copy constructor is not trivial).
@@ -21,7 +22,6 @@ struct UnkSonarPoint_la0fbd8 {
 struct UnkSonarPart_la0fbd8;
 
 bool fn_71008c5898(UnkSonarPart_la0fbd8* part);
-UnkSonarBounds_la0fbd8 fn_71008653c0(void* object, s32 mask, u32 flags);
 
 struct UnkSonarActor_la0fbd8 {
     u8 pad_0x0[0x2a0];

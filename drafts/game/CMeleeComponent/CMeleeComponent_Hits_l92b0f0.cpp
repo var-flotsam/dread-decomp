@@ -1,6 +1,6 @@
-// CMeleeComponent's unit (tools/tu_map.py unit 1421): while the owner plays a melee damage track that checks
-// colliders, queries the collision tree with the melee collider and sends a damage request for every
-// collision component found whose actor was not hit yet. Names and layouts are placeholders.
+// CMeleeComponent's unit: while the owner plays a melee damage track that checks colliders, queries the
+// collision tree with the melee collider and sends a damage request for every collision component found
+// whose actor was not hit yet. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
@@ -20,19 +20,32 @@
 #include "game/nn/time.h"
 #include "game_s2/UnkRefObject.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CBillboardCollisionComponent.h"
+#include "reflected/CCharClassDashMeleeDamageTrack.h"
 #include "reflected/CCharClassMeleeDamageProgressiveArcTrack.h"
 #include "reflected/CCharClassMeleeDamageTrack.h"
+#include "reflected/CCollisionComponent.h"
 #include "types.h"
 
+#include <algorithm>
+
+using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
 struct UnkMelee2_ovb0041;
 struct UnkMeleeVictim_ovb0041;
 bool fn_710092e4e8(UnkMelee2_ovb0041* self, UnkMeleeVictim_ovb0041* victim);
-bool fn_710092e0a8(UnkMelee2_ovb0041* self, const base::math::CVector3D* pos, UnkMeleeVictim_ovb0041* victim,
-                   void* extra, bool meleeable, f32 scale);
+bool fn_710092e0a8(UnkMelee2_ovb0041* self, const CVector3D* pos, UnkMeleeVictim_ovb0041* victim, void* extra,
+                   bool meleeable, f32 scale);
 const base::global::CStrId* fn_710092dfd4(bool second);
 UnkWeakTarget* fn_7100726598(void* owner);
+
+struct UnkMelee_l92b738;
+struct UnkMeleeActor_l92b738;
+struct UnkMeleeRequest_l92b738;
+struct UnkMeleeHit_l92b738;
+void fn_710092b970(UnkMelee_l92b738* self, UnkMeleeActor_l92b738* actor, UnkWeakTarget* other,
+                   UnkMeleeRequest_l92b738* request, UnkMeleeHit_l92b738* hit);
 
 struct UnkMeleeVictim_l92b0f0 {
     u8 pad_0x0[0x44];
@@ -70,18 +83,12 @@ struct UnkMeleeHitRef_l92b0f0 : UnkRefObject {
     UnkMeleeHitLink_l92b0f0* link;  // 0x10
 };
 
-struct UnkMeleePoint_l92b0f0 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 #pragma pack(push, 4)
 struct UnkMeleeHit_l92b0f0 {
     UnkMeleeHitRef_l92b0f0* ref;
     UnkRefObject* second;
     u8 pad_0x10[4];
-    UnkMeleePoint_l92b0f0 position;  // 0x14
+    CVector3D position;  // 0x14
     u8 pad_0x20[0x28];
 
     // The collision component hit, when it is there.
@@ -150,29 +157,37 @@ struct UnkMelee_l92b0f0 {
     u32 hit_count;                           // 0xe0
     UnkMeleeVictim_l92b0f0* hit_victims[1];  // 0xe4
 
-    // Whether the victim was hit already.
-    bool WasHit(UnkMeleeVictim_l92b0f0* victim) {
-        UnkMeleeVictim_l92b0f0** end = hit_victims + hit_count;
-        for (UnkMeleeVictim_l92b0f0** p = hit_victims; p != end; ++p) {
-            if (*p == victim)
-                return true;
-        }
-        return false;
-    }
+    UnkMeleeVictim_l92b0f0** HitEnd() { return hit_victims + hit_count; }
 };
 #pragma pack(pop)
 static_assert(__builtin_offsetof(UnkMelee_l92b0f0, hit_victims) == 0xe4, "melee layout");
 
-void fn_710092b970(UnkMelee_l92b0f0* self, UnkMeleeVictim_l92b0f0* victim, UnkCollisionObject* collider,
-                   UnkMeleeHit_l92b0f0* hit, UnkMeleeRequest_l92b0f0* request);
-
 static const u64 kMeleeTrackKey_l92b0f0 = 0xf4061ff25a2163d6ull;
 
-void fn_710092b0f0(UnkMelee_l92b0f0* self) {
-    UnkAnimationComponent* ownerAnim = self->owner->anim;
+static inline bool ChecksColliders_l92b0f0(UnkAnimationComponent* anim) {
     UnkTrackQuery query = {fn_7100d19258(), nullptr, -1.0f};
-    fn_710117b08c(ownerAnim, &query);
-    if (!query.result || !static_cast<CCharClassMeleeDamageTrack*>(query.result)->bCheckCollider)
+    fn_710117b08c(anim, &query);
+    return query.result && static_cast<CCharClassMeleeDamageTrack*>(query.result)->bCheckCollider;
+}
+
+// How far the progressive arc track playing has gone (0 to 1), or 1 when there is none.
+static inline f32 ArcProgress_l92b0f0(UnkAnimationComponent* anim) {
+    if (anim) {
+        UnkTimeline* timeline = static_cast<UnkTimeline*>(fn_7101177d2c(anim, kMeleeTrackKey_l92b0f0));
+        f32 frame = fn_7101177ea0(anim, kMeleeTrackKey_l92b0f0);
+        UnkTimelineEvent* event =
+            fn_710006bb80(frame, &timeline->events, CCharClassMeleeDamageProgressiveArcTrack::refl_GetClass(),
+                          timeline->frame_count);
+        if (event) {
+            f32 t = (frame - event->start) / (event->end - event->start);
+            return !(t <= 0.0f) ? (!(t >= 1.0f) ? t : 1.0f) + 0.0f : 0.0f;
+        }
+    }
+    return 1.0f;
+}
+
+void fn_710092b0f0(UnkMelee_l92b0f0* self) {
+    if (!ChecksColliders_l92b0f0(self->owner->anim))
         return;
 
     UnkCollisionObject* collider = fn_71008640a4(self->owner->collision, fn_710092dfd4(self->second));
@@ -189,14 +204,15 @@ void fn_710092b0f0(UnkMelee_l92b0f0* self) {
         UnkMeleeCollision_l92b0f0* object = it->Object();
         if (!object)
             continue;
-        if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44()))
+        if (!fn_710009d50c(object->refl_GetDynamicClass(), CCollisionComponent::refl_GetClass()))
             continue;
+        UnkMeleeVictim_l92b0f0** end = self->HitEnd();
         UnkMeleeVictim_l92b0f0* victim = object->victim;
-        if (self->WasHit(victim))
+        if (std::find(self->hit_victims, end, victim) != end)
             continue;
 
-        base::math::CVector3D pos = {0.0f, 0.0f, 0.0f};
-        if (fn_710009d50c(object->refl_GetDynamicClass(), fn_7100723914())) {
+        CVector3D pos = {0.0f, 0.0f, 0.0f};
+        if (fn_710009d50c(object->refl_GetDynamicClass(), CBillboardCollisionComponent::refl_GetClass())) {
             s32 index = it->ref->link->index;
             UnkMeleeBillboards_l92b0f0* billboards =
                 reinterpret_cast<UnkMeleeBillboards_l92b0f0*>(fn_7100726598(victim));
@@ -204,28 +220,20 @@ void fn_710092b0f0(UnkMelee_l92b0f0* self) {
             if (billboards->part_count > index && billboards->parts)
                 part = &billboards->parts[index];
             UnkVec3Result at = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(part));
-            pos = {at.x, at.y, at.z};
+            pos = reinterpret_cast<const CVector3D&>(at);
         } else {
-            f32 x = victim->x, y = victim->y, z = victim->z;
-            pos = {x, y, z};
+            UnkMeleeVictim_l92b0f0* at = object->victim;
+            pos = {at->x, at->y, at->z};
         }
 
-        f32 scale = 1.0f;
-        if (UnkAnimationComponent* anim = self->owner->anim) {
-            UnkTimeline* timeline = static_cast<UnkTimeline*>(fn_7101177d2c(anim, kMeleeTrackKey_l92b0f0));
-            f32 frame = fn_7101177ea0(anim, kMeleeTrackKey_l92b0f0);
-            UnkTimelineEvent* event = fn_710006bb80(frame, &timeline->events, CCharClassMeleeDamageProgressiveArcTrack::refl_GetClass(), timeline->frame_count);
-            if (event) {
-                f32 progress = (frame - event->start) / (event->end - event->start);
-                scale = !(progress <= 0.0f) ? (!(progress >= 1.0f) ? progress : 1.0f) + 0.0f : 0.0f;
-            }
-        }
+        f32 scale = ArcProgress_l92b0f0(self->owner->anim);
 
         UnkWeakTarget* attacked = fn_7100726598(victim) ? nullptr : reinterpret_cast<UnkWeakTarget*>(victim);
-        bool meleeable = fn_710092e4e8(reinterpret_cast<UnkMelee2_ovb0041*>(self),
-                                       reinterpret_cast<UnkMeleeVictim_ovb0041*>(victim));
         if (!fn_710092e0a8(reinterpret_cast<UnkMelee2_ovb0041*>(self), &pos,
-                           reinterpret_cast<UnkMeleeVictim_ovb0041*>(attacked), &it->position, meleeable, scale))
+                           reinterpret_cast<UnkMeleeVictim_ovb0041*>(attacked), &it->position,
+                           fn_710092e4e8(reinterpret_cast<UnkMelee2_ovb0041*>(self),
+                                         reinterpret_cast<UnkMeleeVictim_ovb0041*>(victim)),
+                           scale))
             continue;
 
         UnkMeleeRequest_l92b0f0 request;
@@ -235,6 +243,10 @@ void fn_710092b0f0(UnkMelee_l92b0f0* self) {
             if (fn_710117b348(anim, fn_7100c13dd8()))
                 request.flags = 0x40000;
         }
-        fn_710092b970(self, victim, collider, it, &request);
+        fn_710092b970(reinterpret_cast<UnkMelee_l92b738*>(self),
+                      reinterpret_cast<UnkMeleeActor_l92b738*>(victim),
+                      reinterpret_cast<UnkWeakTarget*>(collider),
+                      reinterpret_cast<UnkMeleeRequest_l92b738*>(it),
+                      reinterpret_cast<UnkMeleeHit_l92b738*>(&request));
     }
 }

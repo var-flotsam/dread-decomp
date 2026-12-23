@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710012d770,484,drafts/game/malloc/malloc_BoxVsOrientedBox_l12d770.cpp,operations,80.2,24,lean-f,local box from size: fmul/stp schedule differs; stack slots of step/flat/world results swapped
+0x710012d770,484,drafts/game/malloc/malloc_HitOrientedBoxBox_l12d770.cpp,registers or order,92.6,9,anyu1222p,proved by tools/equiv_test.py; held: 1 declaration problem: src/game/malloc/malloc_HitOrientedBoxBox_l12d770.cpp:59 fn_710012d770: defined as bool fn_710012d770(const UnkOrientedBox2D_l12d770*; const CVector2D*; const UnkBox2D*; UnkCo...

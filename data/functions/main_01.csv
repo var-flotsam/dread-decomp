@@ -3592,7 +3592,7 @@ address,size,name,name_source,subsystem,status
 0x71001ac1f8,64,fn_71001ac1f8,unknown,msapi?,O
 0x71001ac238,112,fn_71001ac238,unknown,msapi?,O
 0x71001ac2a8,416,fn_71001ac2a8,unknown,msapi?,O
-0x71001ac448,688,fn_71001ac448,unknown,msapi?,U
+0x71001ac448,688,fn_71001ac448,unknown,msapi?,O
 0x71001ac6f8,260,fn_71001ac6f8,unknown,msapi?,M
 0x71001ac7fc,344,fn_71001ac7fc,unknown,msapi?,M
 0x71001ac954,12,msapi::res::CLightResource::refl_Equals,reflection,msapi,O

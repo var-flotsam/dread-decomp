@@ -5,5 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkNavCellData_a1644;
 struct UnkNavMeshReach_0x5038;
 void fn_71002b4934(UnkNavMeshReach_0x5038* self);
+bool fn_71002b497c(UnkNavMeshReach_0x5038* tester, UnkNavCellData_a1644* from, UnkNavCellData_a1644* to, u32 flags, u32 extra);

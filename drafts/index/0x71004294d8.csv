@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004294d8,1156,drafts/game/CChozoCommanderBeamBurstAttack/fn_71004294d8.cpp,operations,34.8,187,lean-r2ki,scheduling: original keeps 1/len and 5000 in d13/d12 across the segment query and computes the miss-path z lat
+0x71004294d8,1156,drafts/game/CChozoCommanderBeamBurstAttack/CChozoCommanderBeamBurstAttack_Aim_l4294d8.cpp,registers or order,95.2,14,anyu1222p,24 insns in another order: matrix init stores (store at +0x24 and w9 constant come before the zero stores) and

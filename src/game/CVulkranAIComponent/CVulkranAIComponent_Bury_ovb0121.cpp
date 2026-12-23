@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/CVulkranAttackManager/CTunableVulkranAttackManager.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2702.h"
@@ -169,7 +170,6 @@ struct UnkVulkranAI_ovb0121 {
     bool registered;  // 0x14731
 };
 
-bool fn_71006de9f8(void* list, UnkVulkranOwner_ovb0121* owner);
 void fn_71006dd0c0(UnkVulkranAI_ovb0121* self);
 
 static inline UnkManager_71726af468* Manager() {

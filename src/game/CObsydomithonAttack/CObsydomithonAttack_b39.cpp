@@ -1,5 +1,6 @@
 // CObsydomithonAttack unit (tools/tu_map.py): whether the value from fn_7100629368 lies strictly
 // between -0.001 and the limit at +0xec of the object at +0x28. Names and layouts are placeholders.
+#include "game/CObsydomithonAttack.h"
 #include "types.h"
 
 struct UnkObsydomithonParams {
@@ -11,8 +12,6 @@ struct UnkObsydomithonAttack_b39 {
     u8 pad_0x0[0x28];
     UnkObsydomithonParams* params;  // 0x28
 };
-
-f32 fn_7100629368(UnkObsydomithonAttack_b39* self);
 
 bool fn_710062a0c8(UnkObsydomithonAttack_b39* self) {
     f32 v = fn_7100629368(self);

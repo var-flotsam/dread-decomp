@@ -1,6 +1,7 @@
-// malloc unit (tools/tu_map.py unit 110): the closest points of two 2D segments, their squared
-// distance and where along each segment they lie. Names and layouts are placeholders.
+// Unit 110 (2D geometry): the closest points of two segments, their squared distance and where
+// along each segment they lie. Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU53.h"
 #include "types.h"
@@ -76,24 +77,25 @@ void fn_7100126550(const UnkSegment2D* seg1, const UnkSegment2D* seg2, f32* dist
         f64 e = d2x * d2x + d2y * d2y;
         f64 f = d2x * rx + d2y * ry;
         f64 denom = a * e - b * b;
-        f64 sN, sD = denom;
-        f64 tN, tD = denom;
+        f64 sN = 0.0, sD = denom;
+        f64 tN, tD;
         if (denom < 1e-8) {
-            sN = 0.0;
             sD = 1.0;
             tN = f;
             tD = e;
         } else {
-            sN = b * f - e * c;
-            tN = a * f - b * c;
-            if (sN < 0.0) {
-                sN = 0.0;
+            f64 num = b * f - e * c;
+            if (num < 0.0) {
                 tN = f;
                 tD = e;
-            } else if (sN > sD) {
+            } else if (num > sD) {
                 sN = sD;
                 tN = f + b;
                 tD = e;
+            } else {
+                sN = num;
+                tN = a * f - b * c;
+                tD = denom;
             }
         }
         if (tN < 0.0) {
@@ -121,10 +123,12 @@ void fn_7100126550(const UnkSegment2D* seg1, const UnkSegment2D* seg2, f32* dist
         f64 tc = __builtin_fabs(tN) < 1e-8 ? 0.0 : tN / tD;
         *s = sc;
         *t = tc;
-        closest1->x = seg1->start.x * (f32)(1.0 - sc) + seg1->end.x * (f32)sc;
-        closest1->y = seg1->start.y * (f32)(1.0 - sc) + seg1->end.y * (f32)sc;
-        closest2->x = seg2->start.x * (f32)(1.0 - tc) + seg2->end.x * (f32)tc;
-        closest2->y = seg2->start.y * (f32)(1.0 - tc) + seg2->end.y * (f32)tc;
+        const CVector2D on1 = seg1->start * (f32)(1.0 - sc) + seg1->end * (f32)sc;
+        closest1->y = on1.y;
+        closest1->x = on1.x;
+        const CVector2D on2 = seg2->start * (f32)(1.0 - tc) + seg2->end * (f32)tc;
+        closest2->x = on2.x;
+        closest2->y = on2.y;
         f32 dx = closest1->x - closest2->x;
         f32 dy = closest1->y - closest2->y;
         *dist = dx * dx + dy * dy;

@@ -2,13 +2,13 @@
 // (+0x30) usual track (key 0xf4061ff25a2163d6, fn_7101178394) with `flag` as its mode; an empty id
 // counts as played. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkAnimComponent_ovb0009;
-bool fn_7101178394(UnkAnimComponent_ovb0009* self, u64 key, void* id, const u32* flags);
 
 struct UnkAttackComponent_l137bf8 {
     u8 pad_0x0[0x30];

@@ -3085,7 +3085,7 @@ address,size,name,name_source,subsystem,status
 0x7100a7c630,384,base::reflection::refl_InitType<CElectricGeneratorComponent::EBlackOutZone>,reflection,engine/reflection,O
 0x7100a7c7b0,276,fn_7100a7c7b0,unknown,game/components?,O
 0x7100a7c8c4,36,fn_7100a7c8c4,unknown,game/components?,O
-0x7100a7c8e8,1064,fn_7100a7c8e8,unknown,game/components?,U
+0x7100a7c8e8,1064,fn_7100a7c8e8,unknown,game/components?,O
 0x7100a7cd10,472,fn_7100a7cd10,unknown,game/components?,O
 0x7100a7cee8,220,fn_7100a7cee8,unknown,game/components?,O
 0x7100a7cfc4,220,fn_7100a7cfc4,unknown,game/components?,O

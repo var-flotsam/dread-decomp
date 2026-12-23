@@ -29,7 +29,7 @@ address,size,name,name_source,subsystem,status
 0x710090248c,332,fn_710090248c,unknown,game/components?,O
 0x71009025d8,56,fn_71009025d8,unknown,game/components?,O
 0x7100902610,20,fn_7100902610,unknown,unknown,O
-0x7100902624,1136,fn_7100902624,unknown,game/components?,U
+0x7100902624,1136,fn_7100902624,unknown,game/components?,O
 0x7100902a94,40,fn_7100902a94,unknown,game?,O
 0x7100902abc,152,fn_7100902abc,unknown,unknown,O
 0x7100902b54,28,CLiquidPoolBaseComponent::refl_GetDynamicClass,reflection,game/components,O
@@ -2162,7 +2162,7 @@ address,size,name,name_source,subsystem,status
 0x71009706a8,624,fn_71009706a8,unknown,game/components?,U
 0x7100970918,4,fn_7100970918,unknown,unknown,O
 0x710097091c,1552,fn_710097091c,unknown,unknown,U
-0x7100970f2c,1068,fn_7100970f2c,unknown,game/components?,U
+0x7100970f2c,1068,fn_7100970f2c,unknown,game/components?,O
 0x7100971358,200,fn_7100971358,unknown,game/components?,O
 0x7100971420,4,fn_7100971420,unknown,unknown,O
 0x7100971430,140,fn_7100971430,unknown,unknown,O
@@ -2863,7 +2863,7 @@ address,size,name,name_source,subsystem,status
 0x710099b5b8,1040,fn_710099b5b8,unknown,game/player?,U
 0x710099b9c8,24,fn_710099b9c8,unknown,game/player?,O
 0x710099b9e0,208,fn_710099b9e0,unknown,game/player?,O
-0x710099bab0,1136,fn_710099bab0,unknown,game/player?,U
+0x710099bab0,1136,fn_710099bab0,unknown,game/player?,O
 0x710099bf20,484,fn_710099bf20,unknown,game/player?,M
 0x710099c104,128,fn_710099c104,unknown,game/player?,O
 0x710099c184,480,fn_710099c184,unknown,game/player?,U
@@ -4124,7 +4124,7 @@ address,size,name,name_source,subsystem,status
 0x71009d81cc,416,fn_71009d81cc,unknown,game/components?,O
 0x71009d836c,36,fn_71009d836c,unknown,game/components?,O
 0x71009d8390,40,fn_71009d8390,unknown,game/components?,O
-0x71009d83b8,908,fn_71009d83b8,unknown,game/components?,U
+0x71009d83b8,908,fn_71009d83b8,unknown,game/components?,O
 0x71009d8744,456,fn_71009d8744,unknown,game/components?,O
 0x71009d890c,644,CRotationalPlatformComponent_UpdateRotation,inferred,game/components?,O
 0x71009d8b90,60,fn_71009d8b90,unknown,game/components?,O

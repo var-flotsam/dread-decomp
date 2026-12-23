@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b45014,1312,drafts/game/UnkTU1689/fn_7100b45014.cpp,control flow,29.9,225,lean-sib3,block layout of the id move-assign and list clears; sink load order before the sound call (draft is the 29.9%
+0x7100b45014,1312,drafts/game/UnkTU1689/UnkTU1689_ToggleShownIds_lb45014.cpp,control flow,32.3,217,anyu1222p,1292 vs 1312 B; 15 vs 14 jumps; ours keeps the g_string_pool GOT address in x23 from the id copy on; the origi

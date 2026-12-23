@@ -1,6 +1,6 @@
-// Unit 424 (CPlaythrough): builds one record per checkpoint of the playthrough definition, checks
-// each record against the definition and the file registry, and drops the records whose checkpoint
-// is gone. Names and layouts are placeholders.
+// Unit 424 (CPlaythrough): makes sure there is a record per checkpoint of the playthrough definition,
+// checks each record against the definition and its save file, and drops the records whose
+// checkpoint is gone. Names and layouts are placeholders.
 #include <new>
 
 #include "base/UnkCloneCalls.h"
@@ -57,12 +57,12 @@ struct UnkCheckpointRecord_l2ebe84 {
     u64 version;
     s64 field_0x20;
     s32 result;
-    u64 field_0x30;
+    void* owned;
     UnkCheckpointRecord_l2ebe84* prev;
 
     UnkCheckpointRecord_l2ebe84(const CStrId& name_, UnkCheckpointRecord_l2ebe84* prev_)
         : status(0), error(0), name(name_), kind(2), field_0x14(0), version(-1), field_0x20(-1), result(-1),
-          field_0x30(0), prev(prev_) {}
+          owned(nullptr), prev(prev_) {}
 };
 static_assert(sizeof(UnkCheckpointRecord_l2ebe84) == 0x40, "record layout");
 
@@ -74,29 +74,32 @@ struct UnkRecordMap_l2ebe84 {
     u32 capacity;
     u32 step;
 
+    UnkCheckpointRecord_l2ebe84** End() { return &records[count]; }
     UnkCheckpointRecord_l2ebe84** Find(const CStrId& key) {
+        for (u64 i = 0; i < count; ++i)
+            if (names[i] == key)
+                return &records[i];
+        return End();
+    }
+    UnkCheckpointRecord_l2ebe84*& Get(const CStrId& key) {
         u64 i = 0;
         for (; i < count; ++i)
             if (names[i] == key)
                 break;
-        return &records[i];
+        return records[i];
     }
-    UnkCheckpointRecord_l2ebe84** End() { return &records[count]; }
-    UnkCheckpointRecord_l2ebe84* Get(const CStrId& key) {
-        u64 i = 0;
-        for (; i != count; ++i)
-            if (names[i] == key)
-                return records[i];
-        return records[count];
+    UnkCheckpointRecord_l2ebe84*& Last() {
+        UnkCheckpointRecord_l2ebe84** data = records;
+        u32 n = count;
+        return n ? *(&data[n] - 1) : *data;
     }
     UnkCheckpointRecord_l2ebe84*& Add(const CStrId& key, UnkCheckpointRecord_l2ebe84* record) {
         if (count == capacity)
             fn_71002ef2d0(reinterpret_cast<UnkRecordArrays_l2ef2d0*>(this), count + step);
         new (&names[count]) CStrId(key);
         records[count] = record;
-        u32 n = ++count;
-        UnkCheckpointRecord_l2ebe84** end = &records[n];
-        return n ? end[-1] : *end;
+        ++count;
+        return Last();
     }
     UnkCheckpointRecord_l2ebe84** Erase(UnkCheckpointRecord_l2ebe84** it) {
         return reinterpret_cast<UnkCheckpointRecord_l2ebe84**>(
@@ -124,26 +127,40 @@ struct UnkGameInfo_l2ebe84 {
     u32 version;
 };
 
+inline bool SaveExists_l2ebe84(const CFilePathStrId& path) {
+    UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
+    if (!reg) {
+        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
+        fn_7100087388(reg);
+        g_unk_7101d4b5a0 = reg;
+    }
+    UnkStrPair_0x10 key;
+    fn_710008d2ec(&key, &path);
+    const bool exists = static_cast<UnkRegistryVtable_l2ebe84*>(reg->vtable)->exists(reg, &key);
+    fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&key));
+    return exists;
+}
+
 bool fn_71002ebe84(UnkPlaythrough_l2ebe84* self) {
     UnkPlaythroughDef_l2ebe84* def = self->def;
     if (!def || !fn_710009d50c(def->vf_0x0(), fn_71002effc4()))
         return false;
 
-    UnkRecordMap_l2ebe84& map = self->records;
     UnkCheckpointRecord_l2ebe84* prev = nullptr;
     for (UnkCheckpoint_l2ebe84* checkpoint : *def) {
         const CStrId& name = checkpoint->name;
-        if (map.Find(name) == map.End()) {
-            prev = map.Add(name, new UnkCheckpointRecord_l2ebe84(checkpoint ? checkpoint->name : g_empty_str_id, prev));
-        } else {
-            UnkCheckpointRecord_l2ebe84* record = map.Get(name);
+        if (self->records.Find(name) != self->records.End()) {
+            UnkCheckpointRecord_l2ebe84* record = self->records.Get(name);
             record->prev = prev;
             prev = record;
+        } else {
+            prev = self->records.Add(name, new UnkCheckpointRecord_l2ebe84(
+                                               checkpoint ? checkpoint->name : g_empty_str_id, prev));
         }
     }
 
-    UnkCheckpointRecord_l2ebe84** it = map.records;
-    for (UnkCheckpointRecord_l2ebe84** end = it + map.count; it != end; ++it) {
+    UnkCheckpointRecord_l2ebe84** it = self->records.records;
+    for (UnkCheckpointRecord_l2ebe84** end = it + self->records.count; it != end; ++it) {
         if (!CPlaythroughDef_FindCheckpointDef(reinterpret_cast<const UnkPlaythroughDef425*>(def),
                                                reinterpret_cast<const u64*>(&(*it)->name))) {
             (*it)->status = -1;
@@ -158,23 +175,11 @@ bool fn_71002ebe84(UnkPlaythrough_l2ebe84* self) {
             continue;
         }
         CFilePathStrId path = fn_71002ec304(self, &(*it)->name);
-        UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
-        if (!reg) {
-            reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
-            fn_7100087388(reg);
-            g_unk_7101d4b5a0 = reg;
-        }
-        bool exists;
-        {
-            UnkStrPair_0x10 key;
-            fn_710008d2ec(&key, &path);
-            exists = static_cast<UnkRegistryVtable_l2ebe84*>(reg->vtable)->exists(reg, &key);
-            fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&key));
-        }
-        if (exists) {
-            u32 version = static_cast<UnkGameInfo_l2ebe84*>(g_unk_71726ad550)->version;
+        if (SaveExists_l2ebe84(path)) {
+            const u64 saved = (*it)->version;
+            const u32 current = static_cast<UnkGameInfo_l2ebe84*>(g_unk_71726ad550)->version;
             (*it)->status = 1;
-            if ((*it)->version == version) {
+            if (saved == current) {
                 (*it)->result = 1;
             } else {
                 (*it)->error = -97;
@@ -187,9 +192,9 @@ bool fn_71002ebe84(UnkPlaythrough_l2ebe84* self) {
         }
     }
 
-    for (it = map.records; it != map.End();) {
+    for (it = self->records.records; it != self->records.End();) {
         if ((*it)->error == -99)
-            it = map.Erase(it);
+            it = self->records.Erase(it);
         else
             ++it;
     }

@@ -9,6 +9,7 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 
+struct UnkSonarBounds_la0fbd8;
 struct WeakHandle;
 struct UnkCollisionRecord;
 struct UnkPowerBombCollider_ovb0127;
@@ -52,3 +53,4 @@ UnkCollisionObject* CCollisionComponent_AddFlagsToFirstObjectWithId(UnkCollision
 void fn_71008639a8(UnkCollisionContainer* self, const base::global::CStrId* id, const u32* __attribute__((noescape)) extra);
 char* fn_7100861048(char* p0);
 void fn_7100864cec(base::global::CRntVector<WeakHandle*>* self, u32 capacity);
+UnkSonarBounds_la0fbd8 fn_71008653c0(void* object, s32 mask, u32 flags);

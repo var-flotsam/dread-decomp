@@ -3,6 +3,7 @@
 // while the class plays the first or the second of the animations named by the object at +0x38
 // (fn_71006dac28, fn_71006dac34: each a slot holding a record whose +0x30 is the animation id;
 // fn_710117ae38), else 7. Names and layouts are placeholders.
+#include "game/CCharClassVulkranAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
@@ -13,8 +14,6 @@ struct UnkVulkranAnim_b65a4 {
 };
 
 struct UnkVulkranAnims_b65a4;
-UnkVulkranAnim_b65a4** fn_71006dac28(UnkVulkranAnims_b65a4* anims);
-UnkVulkranAnim_b65a4** fn_71006dac34(UnkVulkranAnims_b65a4* anims);
 
 struct UnkVulkranChase_b65a4 {
     u8 pad_0x0[0x18];

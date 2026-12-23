@@ -919,7 +919,7 @@ address,size,name,name_source,subsystem,status
 0x710021eed0,664,fn_710021eed0,unknown,media?,O
 0x710021f168,144,fn_710021f168,unknown,media?,m
 0x710021f1f8,176,fn_710021f1f8,unknown,media?,O
-0x710021f2a8,1116,fn_710021f2a8,unknown,media?,U
+0x710021f2a8,1116,fn_710021f2a8,unknown,media?,O
 0x710021f704,340,fn_710021f704,unknown,media?,U
 0x710021f858,248,fn_710021f858,unknown,media?,O
 0x710021f950,208,fn_710021f950,unknown,media?,O
@@ -3225,7 +3225,7 @@ address,size,name,name_source,subsystem,status
 0x710026cd30,156,fn_710026cd30,unknown,ai/navmesh?,O
 0x710026cdcc,164,fn_710026cdcc,unknown,ai/navmesh?,O
 0x710026ce70,8,fn_710026ce70,unknown,ai/navmesh?,O
-0x710026ce78,1132,fn_710026ce78,unknown,ai/navmesh?,U
+0x710026ce78,1132,fn_710026ce78,unknown,ai/navmesh?,O
 0x710026d2e4,448,fn_710026d2e4,unknown,ai/navmesh?,O
 0x710026d4a4,148,fn_710026d4a4,unknown,ai/navmesh?,O
 0x710026d538,28,navmesh::CDynamicSmartLinkRules::refl_GetDynamicClass,reflection,ai/navmesh,O

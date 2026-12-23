@@ -650,7 +650,7 @@ address,size,name,name_source,subsystem,status
 0x71000171a0,476,fn_71000171a0,unknown,engine/base?,O
 0x710001737c,20,fn_710001737c,unknown,engine/base?,O
 0x7100017390,80,fn_7100017390,unknown,engine/base?,O
-0x71000173e0,1176,fn_71000173e0,unknown,engine/base?,U
+0x71000173e0,1176,fn_71000173e0,unknown,engine/base?,O
 0x7100017878,180,fn_7100017878,unknown,engine/base?,O
 0x710001792c,28,base::core::CAsset::refl_GetDynamicClass,reflection,engine/base,O
 0x7100017948,600,fn_7100017948,unknown,engine/base?,O

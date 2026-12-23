@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710082ac54,1112,drafts/game/CMovableGrapplePointComponent/fn_710082ac54.cpp,calls,20.1,221,lean-r2ki,one extra call (likely hit-list destructor release loop laid out with 3 releases) and the block layout after i
+0x710082ac54,1112,drafts/game/CMovableGrapplePointComponent/CMovableGrapplePointComponent_IsPathClear_l82ac54.cpp,registers or order,95.0,14,anyu1222p,order only (14 insns; same size and frame): dir computation vs owner y/z loads and start/sweep stores; fmul re

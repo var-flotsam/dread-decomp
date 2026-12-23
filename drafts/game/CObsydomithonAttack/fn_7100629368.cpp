@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
+#include "game/CCharClassObsydomithonAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1134.h"
@@ -13,7 +14,6 @@
 
 using base::global::CStrId;
 
-extern UnkTunable g_unk_71726f8988;
 extern f32 g_unk_7101a57428;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f8e00;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f8e08;

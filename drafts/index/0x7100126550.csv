@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100126550,1116,drafts/game/malloc/malloc_SegmentDistance_l126550.cpp,operations,62.2,103,lean-y,general case 4 instructions longer (283 vs 279) and scheduled differently; registers differ throughout
+0x7100126550,1116,drafts/game/malloc/malloc_SegmentDistance_l126550.cpp,operations,65.2,95,anyu1222p,277 vs 279 insns; 95.7% opcodes in order; 2 instructions missing in general case; d1y/ry registers differ
