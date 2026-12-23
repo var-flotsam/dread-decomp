@@ -91,22 +91,6 @@ f32 fn_7100831454() {
     return r1_100;
 }
 
-namespace callee { char* fn_710082ff24(); }
-namespace h { extern HIDDEN char g_unk_7172725528[]; }
-char* fn_7100831464() {
-    char* r0_0 = callee::fn_710082ff24();
-    char* r1_0 = (char*)h::g_unk_7172725528;
-    return r1_0;
-}
-
-namespace callee { char* fn_71008301a4(); }
-namespace h { extern HIDDEN char g_unk_7172725660[]; }
-char* fn_7100831480() {
-    char* r0_0 = callee::fn_71008301a4();
-    char* r1_0 = (char*)h::g_unk_7172725660;
-    return r1_0;
-}
-
 extern char g_unk_7101a775c0[];
 namespace callee { char* fn_7100075104(char*); }
 namespace callee { char* fn_710007ecd4(char*); }
@@ -685,14 +669,6 @@ L_7100833ea0:;
     return;
 }
 
-namespace callee { char* fn_7100832034(); }
-namespace h { extern HIDDEN char g_unk_7172725c30[]; }
-char* fn_7100834028() {
-    char* r0_0 = callee::fn_7100832034();
-    char* r1_0 = (char*)h::g_unk_7172725c30;
-    return r1_0;
-}
-
 bool fn_7100834044(char* p0) {
     u64 X0 = (u64)p0;
     u64 X8;
@@ -753,14 +729,6 @@ char* fn_71008340d4(char* p0, char* p1) {
     u32 r0_8 = (u32)*(u32*)((char*)(p1) + 0);
     *(u32*)((char*)(p0) + 0) = (u32)(u64)(r0_8);
     return p0;
-}
-
-namespace callee { char* fn_71008329cc(); }
-namespace h { extern HIDDEN char g_unk_7172725d68[]; }
-char* fn_71008340e0() {
-    char* r0_0 = callee::fn_71008329cc();
-    char* r1_0 = (char*)h::g_unk_7172725d68;
-    return r1_0;
 }
 
 namespace callee { char* fn_7100075104(char*); }
@@ -1180,22 +1148,6 @@ char* fn_710083684c(char* p0) {
     }
     *(u32*)((char*)(r1_19) + 192) = (u32)(u64)(0);
     return m2;
-}
-
-namespace callee { char* fn_71008351ac(); }
-namespace h { extern HIDDEN char g_unk_71727260c8[]; }
-char* fn_7100836bb0() {
-    char* r0_0 = callee::fn_71008351ac();
-    char* r1_0 = (char*)h::g_unk_71727260c8;
-    return r1_0;
-}
-
-namespace callee { char* fn_7100834640(); }
-namespace h { extern HIDDEN char g_unk_7172725f90[]; }
-char* fn_7100836bcc() {
-    char* r0_0 = callee::fn_7100834640();
-    char* r1_0 = (char*)h::g_unk_7172725f90;
-    return r1_0;
 }
 
 namespace callee { char* fn_7100075104(char*); }

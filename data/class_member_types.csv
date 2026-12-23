@@ -316,3 +316,7 @@ base::DeferredCallback<const GUI::MissionLogEntry&>,0x18,0x8,game/GUI/MissionLog
 VignetteCallbacks,0x28,0x8,game/PickableItemMembers.h,"The breakable vignettes in front of an item, each with a callback (CPickableItemComponent's `vignettes`); game/PickableItemMembers.h says what they are."
 base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>>,0x80,0x8,game/PickableItemMembers.h,The callbacks told when an item is picked up (CPickableItemComponent's `on_item_picked`).
 BreakableTile*,0x8,0x8,struct BreakableTile;,"A tile of a CBreakableTileGroup (CPickableItemComponent's `breakable_tile`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
+"std::array<u32, 3>",0xc,0x4,game/GunBillboards.h,CGun's `billboard_counts`: one number for each of the gun's three billboards.
+"std::array<BillboardNode*, 3>",0x18,0x8,game/GunBillboards.h,CGun's `billboards`; game/GunBillboards.h says what they are.
+"std::array<BillboardInstance, 150>",0x1770,0x4,game/GunBillboards.h,CGun's `billboard_instances`; game/GunBillboards.h lays an instance out.
+base::DeferredSet<base::DeferredCallback<f32>>,0x80,0x8,base/DeferredSet.h,The callbacks told a missile gun's ammunition when it changes (CMissileBaseGun's `on_ammo_changed`).

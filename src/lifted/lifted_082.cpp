@@ -2673,14 +2673,6 @@ char* fn_710082faa8(char* p0) {
     return callee::fn_710085733c(p0);
 }
 
-namespace callee { char* fn_710082f814(); }
-namespace h { extern HIDDEN char g_unk_7172725348[]; }
-char* fn_710082fcfc() {
-    char* r0_0 = callee::fn_710082f814();
-    char* r1_0 = (char*)h::g_unk_7172725348;
-    return r1_0;
-}
-
 u64 fn_710082fd18() {
     u64 r0_0 = 0;
     return r0_0;
