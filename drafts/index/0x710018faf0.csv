@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710018faf0,1200,drafts/game/UnkTU210/UnkTU210_Billboards_l18faf0.cpp,operations,37.2,188,anyu1222g,301 vs 300 insns; frame matches; opcodes 91.5%; ours scales the count early (lsl) and keeps it in another regi

@@ -7,7 +7,6 @@
 #include "game/UnkTU107.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2509.h"
-#include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/UnkColliderResult.h"
@@ -20,18 +19,10 @@ struct UnkLocalQuery;
 struct UnkEntry;
 struct UnkCapsule2D;
 
-struct UnkVisitResult_b0040;
-extern "C" int __cxa_guard_acquire(u64*);
-extern "C" void __cxa_guard_release(u64*);
-
-static inline const UnkColliderResult& NoContact() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4780), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_71726a4780)) {
-            reinterpret_cast<UnkColliderResult&>(g_unk_71726a4778).bits = 0;
-            __cxa_guard_release(&g_unk_71726a4780);
-        }
-    }
-    return reinterpret_cast<UnkColliderResult&>(g_unk_71726a4778);
+// The empty result: a function-local static the original shares between units.
+inline const UnkColliderResult& NoContact() {
+    static UnkColliderResult s_none;
+    return s_none;
 }
 
 static inline UnkColliderResult MakeContact(u32 value) {
@@ -123,29 +114,30 @@ inline bool CircleHolds_d5283c(const UnkCircle2D* circle, const UnkPoint2D_d52bd
 
 UnkColliderResult fn_7100d64088(UnkShape10* self, const UnkCircle2D* circle, UnkLocalQuery* query, bool flag);
 
+// CLEANUP(steering): barrier: keeps the option test apart from the result's
 UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6) {
     UnkCollectionShape_d5283c* collection = reinterpret_cast<UnkCollectionShape_d5283c*>(a);
-    const UnkCircleShape_d5283c* shape = reinterpret_cast<const UnkCircleShape_d5283c*>(b);
     const Transform* xa = static_cast<const Transform*>(ta);
     const Transform* xb = static_cast<const Transform*>(tb);
     UnkColliderResult result = NoContact();
-    const u16 options = x6;
+    // The option bits (bit 0: only what the tree finds is wanted). The original seems to receive them
+    // as a small type of their own; the shared declaration of this function passes a u32.
+    u16 options = x6;
+    // keeps the option bits a 16-bit value, so their test stays apart from the result's
+    asm("" : "+r"(options));
 
     // The circle sits at its shape's origin: move it to where the collection sees it.
-    const base::math::Vector3 pa = xa->GetTranslation();
-    const base::math::Vector3 pb = xb->GetTranslation();
-    const f32 dx = pb.x - pa.x, dy = pb.y - pa.y;
-    UnkCircle2D circle = {dx + 0.0f, dy + 0.0f, shape->radius};
+    const f32 ax = xa->m[0][3], ay = xa->m[1][3];
+    const f32 dx = xb->m[0][3] - ax, dy = xb->m[1][3] - ay;
+    UnkCircle2D circle = {dx + 0.0f, dy + 0.0f, reinterpret_cast<const UnkCircleShape_d5283c*>(b)->radius};
 
     // Contacts are reported around the collection's position, halfway between the two in depth.
-    base::math::Vector3 origin(pa.x, pa.y, (pa.z + pb.z) * 0.5f);
+    base::math::Vector3 origin = xa->GetTranslation();
+    origin.z = (origin.z + xb->GetTranslation().z) * 0.5f;
     UnkLocalQuery_d5283c query(origin, options, &collection->polygons, static_cast<UnkContactSink*>(sink));
     result = fn_7100d64088(reinterpret_cast<UnkShape10*>(collection), &circle, reinterpret_cast<UnkLocalQuery*>(&query),
                            false);
-    // Bit 0 of the options: only what the tree finds is wanted.
-    if (options & 1)
-        return result;
-    if (!(result.bits & 3)) {
+    if (!(options & 1) && !(result.bits & 3)) {
         u32 index = 0;
         for (UnkPolygon_d5283c* poly = collection->polygons.begin(); poly != collection->polygons.end();
              ++poly, ++index) {

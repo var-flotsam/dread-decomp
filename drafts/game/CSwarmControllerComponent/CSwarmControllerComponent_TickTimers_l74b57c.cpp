@@ -67,7 +67,7 @@ void fn_710074b57c(UnkSwarmController_l74b57c* self, f32 dt, s32 index) {
         return;
     for (u64 i = 0; i < group->memberCount; ++i) {
         UnkSwarmMember_l74b57c* member = group->members[i];
-        if (!fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)))
+        if (!fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)))
             continue;
         f32 before = member->timer;
         member->timer = before - dt;

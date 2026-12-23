@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710018ec78,1232,drafts/game/UnkTU210/UnkTU210_Billboards_l18ec78.cpp,operations,39.6,183,anyu1222g,305 vs 308 insns; frame and count register match; opcodes 90%; two spill slots and two corner registers swappe
+0x710018ec78,1232,drafts/game/UnkTU210/UnkTU210_Billboards_l18ec78.cpp,operations,65.0,107,cloud5,309 vs 308 instructions: spill slots of the first size and order of its x and y sums; the size order of 710018

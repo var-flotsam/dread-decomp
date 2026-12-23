@@ -122,7 +122,7 @@ static inline f32 Sign(f32 value) {
 }
 
 static inline bool IsAlive(UnkFingMember* member) {
-    return fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member));
+    return fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member));
 }
 
 void fn_71005796a0(UnkFingSwarm* self, s32 index, f32 dt) {
@@ -212,7 +212,7 @@ void fn_71005796a0(UnkFingSwarm* self, s32 index, f32 dt) {
                     g_unk_71726da048 = manager;
                 }
                 u64 key = billboard->field_0xd0->field_0x30;
-                fn_7100745440(reinterpret_cast<UnkTarget*>(member), fn_7100e1cb50(manager, &key, g_unk_7101649f58), 0);
+                fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(member), fn_7100e1cb50(manager, &key, g_unk_7101649f58), 0);
                 member->field_0x64 = 1.0f;
                 member->field_0x180 = 1;
             }

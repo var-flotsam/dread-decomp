@@ -37,7 +37,7 @@ void fn_7100faa3d8(UnkSubAreaRecord_0x188* self_) {
     self->name = CStrId::Empty();
     self->field_0x8 = 0;
     self->field_0x10.count = 0;
-    fn_7100fa64bc(self->field_0x38);
+    fn_7100fa64bc(reinterpret_cast<UnkObject_lfa64bc*>(self->field_0x38));
     for (CStrId& id : self->ids)
         id = CStrId::Empty();
     self->field_0x150.Clear();

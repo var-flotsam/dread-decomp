@@ -1065,7 +1065,7 @@ address,size,name,name_source,subsystem,status
 0x710082fa78,48,fn_710082fa78,unknown,game?,O
 0x710082faa8,4,fn_710082faa8,unknown,game?,O
 0x710082faac,4,fn_710082faac,unknown,linker,L
-0x710082fab0,588,fn_710082fab0,unknown,game?,U
+0x710082fab0,588,fn_710082fab0,unknown,game?,O
 0x710082fcfc,28,CBeamGun::refl_GetDynamicClass,reflection,game,O
 0x710082fd18,8,fn_710082fd18,unknown,game?,O
 0x710082fd20,36,fn_710082fd20,unknown,game?,O
@@ -1113,7 +1113,7 @@ address,size,name,name_source,subsystem,status
 0x7100830d10,4,fn_7100830d10,unknown,game?,O
 0x7100830d14,36,fn_7100830d14,unknown,game?,O
 0x7100830d38,576,fn_7100830d38,unknown,game?,O
-0x7100830f78,992,fn_7100830f78,unknown,game?,U
+0x7100830f78,992,fn_7100830f78,unknown,game?,O
 0x7100831358,220,fn_7100831358,unknown,game?,O
 0x7100831434,16,fn_7100831434,unknown,game?,O
 0x7100831444,16,fn_7100831444,unknown,game?,O
@@ -1468,7 +1468,7 @@ address,size,name,name_source,subsystem,status
 0x71008449ec,2036,fn_71008449ec,unknown,game?,m
 0x71008451e0,92,fn_71008451e0,unknown,game?,O
 0x710084523c,1724,fn_710084523c,unknown,game?,U
-0x71008458f8,1716,fn_71008458f8,unknown,game?,U
+0x71008458f8,1716,fn_71008458f8,unknown,game?,O
 0x7100845fac,12,fn_7100845fac,unknown,game?,O
 0x7100845fb8,140,fn_7100845fb8,unknown,game?,O
 0x7100846044,8,fn_7100846044,unknown,game?,O
@@ -1566,7 +1566,7 @@ address,size,name,name_source,subsystem,status
 0x710084b050,4,fn_710084b050,unknown,game?,O
 0x710084b054,36,fn_710084b054,unknown,game?,O
 0x710084b078,564,fn_710084b078,unknown,game?,O
-0x710084b2ac,996,fn_710084b2ac,unknown,game?,U
+0x710084b2ac,996,fn_710084b2ac,unknown,game?,O
 0x710084b690,220,fn_710084b690,unknown,game?,O
 0x710084b76c,4,fn_710084b76c,unknown,game?,O
 0x710084b770,16,fn_710084b770,unknown,game?,O
@@ -1846,7 +1846,7 @@ address,size,name,name_source,subsystem,status
 0x710085654c,92,fn_710085654c,unknown,game?,O
 0x71008565a8,336,fn_71008565a8,unknown,game?,O
 0x71008566f8,244,CPowerBombGun_TriggerBombEmptyPulseWhenEmpty,inferred,game?,O
-0x71008567ec,940,fn_71008567ec,unknown,game?,U
+0x71008567ec,940,fn_71008567ec,unknown,game?,O
 0x7100856b98,220,fn_7100856b98,unknown,game?,O
 0x7100856c74,32,fn_7100856c74,unknown,game?,O
 0x7100856c94,104,fn_7100856c94,unknown,game?,O
@@ -2644,7 +2644,7 @@ address,size,name,name_source,subsystem,status
 0x710087aa40,36,fn_710087aa40,unknown,game?,O
 0x710087aa64,12,fn_710087aa64,unknown,game?,O
 0x710087aa70,4,fn_710087aa70,unknown,game?,O
-0x710087aa74,1368,fn_710087aa74,unknown,game?,U
+0x710087aa74,1368,fn_710087aa74,unknown,game?,O
 0x710087afcc,2068,fn_710087afcc,unknown,game?,U
 0x710087b7e0,152,fn_710087b7e0,unknown,game?,O
 0x710087b878,152,fn_710087b878,unknown,game?,O
@@ -3396,7 +3396,7 @@ address,size,name,name_source,subsystem,status
 0x710089a1b0,220,fn_710089a1b0,unknown,game?,O
 0x710089a28c,884,fn_710089a28c,unknown,game?,U
 0x710089a600,448,fn_710089a600,unknown,game?,O
-0x710089a7c0,384,fn_710089a7c0,unknown,game?,U
+0x710089a7c0,384,fn_710089a7c0,unknown,game?,O
 0x710089a940,332,fn_710089a940,unknown,game?,O
 0x710089aa8c,1172,fn_710089aa8c,unknown,game?,U
 0x710089af20,28,CSpbSprActivator::refl_GetDynamicClass,reflection,game,O

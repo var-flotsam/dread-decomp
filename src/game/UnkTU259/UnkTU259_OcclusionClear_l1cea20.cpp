@@ -15,8 +15,6 @@
 #include "game/UnkTU180.h"
 
 extern UnkRegistry_710014c790* g_unk_710b372d68;
-void fn_710015aa80(u32 value);
-void fn_710015ab00(u32 value);
 
 struct UnkParamEntry_l1cea20 {
     u8 pad_0x0[0x8];

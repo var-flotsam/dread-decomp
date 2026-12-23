@@ -206,7 +206,7 @@ UnkSwarmEntry_A5_b67 fn_7100650158(UnkRedenkiEntryCtrl_ovb0084* self, s32 index)
 // (fn_7100655280); then fn_710073f888. ----
 
 struct UnkSwarmList_A5_b65;
-struct UnkSwarmMember_ovb6;
+struct UnkUnit2560Element;
 struct UnkRedenkiController_b55;
 struct UnkTarget;
 void fn_710074c304(UnkSwarmList_A5_b65* self);
@@ -259,7 +259,7 @@ void fn_71006503ac(UnkRedenkiCtrl_Members_ovb0084* self) {
         UnkRedenkiGroup_Members_ovb0084* group = &list->groups[i];
         for (u64 j = 0; j < group->memberCount; j++) {
             UnkRedenkiMember_ovb0084* member = group->members[j];
-            if (fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)))
+            if (fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)))
                 fn_7100655280(reinterpret_cast<UnkRedenkiController_b55*>(self), reinterpret_cast<UnkTarget*>(member));
         }
     }
@@ -840,7 +840,7 @@ void fn_710065a37c(UnkRedenkiFxCtrl_ovb0084* self, UnkRedenkiDart_ovb0084* membe
     UnkRedenkiEffect_ovb0084* effect =
         static_cast<UnkRedenkiEffect_ovb0084*>(fn_7100e1cb50(manager, &key, g_unk_710164a428));
     f32 duration = (f32)effect->frames / (effect->speed * g_unk_7101a5aed0 * 30.0f);
-    fn_7100745440(reinterpret_cast<UnkTarget*>(member), effect, 0);
+    fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(member), effect, 0);
     member->duration = duration;
     member->field_0x181 = false;
     // Copied as raw words: the x and y together, then the z.
@@ -1012,7 +1012,7 @@ f32 CRedenkiSwarmControllerComponent_GetSpeedForState(UnkRedenkiCtrl_Speed_ovb00
 struct UnkSelf_7100579d08;
 struct UnkTarget;
 struct UnkMessage_579d08;
-struct UnkSwarmMember_ovb6;
+struct UnkUnit2560Element;
 struct UnkRedenkiController_b55;
 extern char g_unk_710164a438[];
 
@@ -1044,7 +1044,7 @@ bool fn_710065ab50(UnkRedenkiHandler_ovb0084* self, UnkRedenkiMemberFx_ovb0084* 
     UnkTarget* target = reinterpret_cast<UnkTarget*>(member);
     if (fn_710074ddd8(reinterpret_cast<UnkSelf_7100579d08*>(self), target, reinterpret_cast<UnkMessage_579d08*>(message)))
         return true;
-    if (message->type->id == 0xfab221522cf4e099ull && fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)))
+    if (message->type->id == 0xfab221522cf4e099ull && fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)))
         fn_7100655280(reinterpret_cast<UnkRedenkiController_b55*>(self), target);
     if (self->state != 1)
         return false;
@@ -1066,7 +1066,7 @@ bool fn_710065ab50(UnkRedenkiHandler_ovb0084* self, UnkRedenkiMemberFx_ovb0084* 
         g_unk_71726da048 = manager;
     }
     u64 key = billboard->field_0xd0->field_0x30;
-    fn_7100745440(target, fn_7100e1cb50(manager, &key, g_unk_710164a438), 0);
+    fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(target), fn_7100e1cb50(manager, &key, g_unk_710164a438), 0);
     member->field_0x64 = 1.0f;
     member->field_0x160 = 0.0f;
     return true;

@@ -5920,7 +5920,6 @@ generated:0x71012040c8,unresolved,3,
 0x71007a5b3c,unresolved,4,
 0x71007a6e18,unresolved,4,"classes: inline-static-dtor 4; by: var-flotsam; on: 2026-12-20; why: PR #1287 (batch nodraft1220): byte matches whose only unchecked references are their own local static and guard (0x71004db05c) or header inline-helper statics and guards (EnsureStringPool with a destructor registration, UnkMaskOf<UnkMusicMaskTag>::All/None); standing classes own-static, inline-static-dtor, inline-static"
 0x71007a8eec,unresolved,3,
-0x71007a9e60,unresolved,2,
 0x71007aa1d0,unresolved,4,
 0x71007abba4,unresolved,3,
 0x71007b7190,unresolved,5,
@@ -5984,6 +5983,7 @@ generated:0x71012040c8,unresolved,3,
 0x71009ba9f0,unresolved,5,
 0x71009bafdc,unresolved,7,
 0x71009c4e10,unresolved,5,
+0x71009cb530,section,1,"classes: own-table 1; own-table compared: 0x71009cb530: all 8 one-byte entries of the switch's jump table equal the original's at 0x710164b440, from the same base, and each leads inside the function; by: Claude; on: 2026-12-23; why: cloud5: a byte match whose only unchecked reference is its own switch jump table"
 0x71009cd654,unresolved,12,
 0x71009cf11c,unresolved,11,
 0x71009e76f4,unresolved,3,
@@ -6066,9 +6066,8 @@ generated:0x71012040c8,unresolved,3,
 0x7100b8a428,unresolved,4,
 0x7100b8b964,unresolved,4,
 0x7100b8be4c,unresolved,4,
+0x7100b8c420,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: cloud5: byte matches whose only unchecked references are the string pool helper's and the music mask's inline statics and their guards, or the function's own local statics"
 0x7100ba8f08,unresolved,15,"classes: inline-static-dtor 12, own-static 3; by: var-flotsam; on: 2026-12-20; why: standing classes: own local statics s_path/s_name and guards (own-static 3); EnsureStringPool s_holder and UnkMaskOf<UnkMusicMaskTag> All/None statics and guards in a destructor-registering function (inline-static-dtor 12); 0 differing instructions"
-0x7100badbf0,unresolved,6,
-0x7100baedc0,unresolved,6,
 0x7100bb2894,unresolved,7,
 0x7100bc7fe8,unresolved,25,
 0x7100bca2a0,unresolved,13,
@@ -6171,12 +6170,12 @@ generated:0x71012040c8,unresolved,3,
 0x7100e98228,unresolved,4,
 0x7100e9cd0c,unresolved,9,
 0x7100eb0058,unresolved,3,
+0x7100eb39f0,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: cloud5: byte matches whose only unchecked references are the string pool helper's and the music mask's inline statics and their guards, or the function's own local statics"
 0x7100ec4240,unresolved,8,
 0x7100ec489c,unresolved,7,
 0x7100ec536c,unresolved,7,
 0x7100ec9780,unresolved,3,
 0x7100ee1840,unresolved,19,"classes: inline-static-dtor 16, own-static 3; by: var-flotsam; on: 2026-12-22; why: anyu1222j: byte matches whose only unchecked references are the function's own static locals, inline statics and their guards, or its own jump table"
-0x7100eeaed0,unresolved,8,
 0x7100eecca0,unresolved,2,
 0x7100ef1970,unresolved,8,
 0x7100ef2780,unresolved,56,
@@ -6197,8 +6196,8 @@ generated:0x71012040c8,unresolved,3,
 0x7100f97270,unresolved,2,
 0x7100f97328,unresolved,2,
 0x7100fa45a4,unresolved,28,
-0x7100fa99bc,unresolved,34,"classes: inline-static-dtor 34; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
-0x7100faa3d8,unresolved,6,"classes: inline-static 6; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
+0x7100fa4eb8,unresolved,28,"classes: inline-static-dtor 28; by: Claude; on: 2026-12-23; why: cloud5: byte matches whose only unchecked references are the string pool helper's and the music mask's inline statics and their guards, or the function's own local statics"
+0x7100fa99bc,unresolved,28,"classes: inline-static-dtor 28; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7100faa9ec,unresolved,32,
 0x7100fadb10,unresolved,33,"classes: inline-static-dtor 33; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7100fb1334,unresolved,30,
@@ -6235,8 +6234,7 @@ generated:0x71012040c8,unresolved,3,
 0x710107f540,unresolved,6,
 0x710107f640,unresolved,6,
 0x710107f820,unresolved,8,"classes: own-static 8; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
-0x7101083c30,unresolved,6,
-0x7101083e40,unresolved,6,
+0x7101087bd0,section,1,"classes: own-table 1; own-table compared: 0x7101087bd0: all 18 one-byte entries of the switch's jump table equal the original's at 0x710164c80b, from the same base, and each leads inside the function; by: Claude; on: 2026-12-23; why: cloud5: a byte match whose only unchecked reference is its own switch jump table"
 0x710108af30,unresolved,8,
 0x710108b410,unresolved,10,"classes: own-static 10; by: Claude; on: 2026-12-23; why: cloud2-20261223: byte match whose only unchecked references are the function's own registered static s_params and its guard, as in 0x710108b820 and 0x710108bdd0"
 0x710108b820,unresolved,9,"classes: own-static 9; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
@@ -6251,6 +6249,7 @@ generated:0x71012040c8,unresolved,3,
 0x7101095fb0,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: the shared string pool's inline static and its guard, compared in the approved classes"
 0x7101096d68,unresolved,3,
 0x710109a560,unresolved,4,
+0x710109a920,unresolved,11,"classes: inline-static-dtor 8, own-static 3; by: Claude; on: 2026-12-23; why: cloud5: byte matches whose only unchecked references are the string pool helper's and the music mask's inline statics and their guards, or the function's own local statics"
 0x71010a6440,unresolved,1,
 0x71010bf250,section,1,
 0x71010dd1d0,unresolved,5,
@@ -6258,8 +6257,6 @@ generated:0x71012040c8,unresolved,3,
 0x71010de950,unresolved,3,
 0x71010e2278,unresolved,20,
 0x71010e81e8,unresolved,12,"classes: inline-static-dtor 12; by: coordinator; on: 2026-12-22; why: Function-local statics of the original: the guard, the object and its exit registration, compared with the original's own"
-0x71010e8ff8,unresolved,10,
-0x71010e917c,unresolved,10,
 0x71010ed044,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: the shared string pool's inline static and its guard, compared in the approved classes"
 0x71010f41a0,unresolved,37,"classes: inline-static-dtor 37; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7101100544,unresolved,7,classes: own-static 7; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static
@@ -6291,6 +6288,7 @@ generated:0x71012040c8,unresolved,3,
 0x710118cdfc,unresolved,16,
 0x710118d308,unresolved,16,"classes: inline-static 16; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222d: the string pools' inline statics, the guarded mask statics and each function's own sound description"
 0x7101193774,unresolved,2,
+0x7101196284,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: cloud5: byte matches whose only unchecked references are the string pool helper's and the music mask's inline statics and their guards, or the function's own local statics"
 0x7101197290,unresolved,16,
 0x710119ca8c,unresolved,1,
 0x710119d040,string,3,

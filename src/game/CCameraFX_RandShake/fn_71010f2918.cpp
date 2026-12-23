@@ -46,9 +46,8 @@ static inline void Roll(CCameraFX_RandShake* self, f32 strength) {
     self->field_0x74 = strength * RandRange(b, -b);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-void fn_71010f2918(CCameraFX_RandShake* self, void* camera, CVector3D* pos, CVector3D* target, void* arg4,
-                   f32* roll, f32 dt) {
+void fn_71010f2918(CCameraFX_RandShake* self, f32 dt, void* camera, CVector3D* pos, CVector3D* target, void* arg4,
+                   f32* roll) {
     if (!self->stopped && (self->fTime <= 0.0f || self->elapsed <= self->fTime)) {
         f32 strength = CurveStrength(self);
         f32 scale = fn_71010f3f20(reinterpret_cast<UnkCameraShake_ovb0108*>(self),
@@ -59,5 +58,5 @@ void fn_71010f2918(CCameraFX_RandShake* self, void* camera, CVector3D* pos, CVec
         pos->z = self->field_0x68.z + pos->z;
         *roll = self->field_0x74 + *roll;
     }
-    fn_71010f3eb0(reinterpret_cast<UnkMotionShake_l0f1e24*>(self), camera, pos, target, arg4, roll, dt);
+    fn_71010f3eb0(reinterpret_cast<UnkMotionShake_l0f1e24*>(self), dt, camera, pos, target, arg4, roll);
 }

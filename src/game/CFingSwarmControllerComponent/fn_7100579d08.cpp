@@ -71,7 +71,7 @@ bool fn_7100579d08(UnkSelf_7100579d08* self, UnkTarget* target, UnkMessage_579d0
         g_unk_71726da048 = manager;
     }
     u64 key = billboard->field_0xd0->field_0x30;
-    fn_7100745440(target, fn_7100e1cb50(manager, &key, g_unk_7101649f60), 0);
+    fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(target), fn_7100e1cb50(manager, &key, g_unk_7101649f60), 0);
     target->field_0x64 = 1.0f;
     return true;
 }

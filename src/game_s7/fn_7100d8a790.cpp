@@ -148,7 +148,9 @@ extern TypeConverter g_unk_71727b6ba0;
 struct UnkHandleSet_ld8a39c;
 UnkHandleSet_ld8a39c* fn_7100d8a39c(UnkHandleSet_ld8a39c* self, const UnkHandleSet_ld8a39c* other);
 extern TypeConverter g_unk_71727b6bc0;
-void fn_7100d8a538(void* dst, const void* src);
+struct UnkHandleSet_ld8a538;
+struct WeakHandle;
+UnkHandleSet_ld8a538* fn_7100d8a538(UnkHandleSet_ld8a538* self, WeakHandle* const* other);
 extern UnkNamedValue g_unk_71727b6be0;
 
 void InitStatics_CEntityCollectionTypes() {
@@ -298,9 +300,10 @@ void InitStatics_CEntityCollectionTypes() {
     }
     __cxa_atexit(fn_710009891c, &g_unk_71727b6a28, g_unk_7101a19000);
     fn_710009ec00(g_unk_71727b6b98, &g_unk_71727b6a28);
-    // The converter table keeps the assignment (which returns its destination) as a type-erased converter.
+    // The converter table keeps the assignments (which return their destination) as type-erased converters.
     InitConversion(&g_unk_71727b6ba0, TypeOf<base::reflection::ValueType<base::global::CStrId>>, &g_unk_71727b6270,
                    reinterpret_cast<TypeConverter::Function>(fn_7100d8a39c));
-    InitConversion(&g_unk_71727b6bc0, fn_7100231c1c, &g_unk_71727b6270, fn_7100d8a538);
+    InitConversion(&g_unk_71727b6bc0, fn_7100231c1c, &g_unk_71727b6270,
+                   reinterpret_cast<TypeConverter::Function>(fn_7100d8a538));
     InitNamedValue(&g_unk_71727b6be0, "oBBox", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
 }

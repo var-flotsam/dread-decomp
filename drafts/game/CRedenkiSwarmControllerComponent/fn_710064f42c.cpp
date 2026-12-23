@@ -205,7 +205,7 @@ void fn_710064f42c(UnkDaivoFade_b0012* fade, UnkFadeGroup_b0012* fadeGroup) {
         member->position.y = p.y;
         member->position.z = p.z;
         member->field_0x6c = member->field_0x70 = self->tuning->field_0x468;
-        fn_71007456fc(reinterpret_cast<UnkTarget*>(member), sector);
+        fn_71007456fc(reinterpret_cast<UnkUnit2560Element*>(member), sector);
         base += half + half;
         member->sector = member->field_0x171 = sector;
         member->sectorValue = sector;
