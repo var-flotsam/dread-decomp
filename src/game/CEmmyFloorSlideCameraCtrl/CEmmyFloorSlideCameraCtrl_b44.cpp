@@ -28,9 +28,9 @@ struct UnkSlideArg_b44a2 {
 struct UnkSlideCamera_b44a2 {
     void** vtable;
     u8 pad_0x8[0x20];
-    u32 field_0x28;
+    u32 priority;
     u8 pad_0x2c[0x9];
-    bool field_0x35;
+    bool remove_when_replaced;
     u8 pad_0x36[0x2];
     base::math::Vector3 start_pos;  // 0x38
     base::math::Vector3 start_dir;  // 0x44
@@ -51,8 +51,8 @@ void CEmmyFloorSlideCameraCtrl_Construct(UnkSlideCamera_b44a2* self) {
     self->field_0x1d8 = false;
     self->vtable = g_unk_7101a72188 + 2;
     __builtin_memset(&self->slide_pos, 0, 0x18);
-    self->field_0x28 = 3;
-    self->field_0x35 = true;
+    self->priority = 3;
+    self->remove_when_replaced = true;
     self->field_0x1f4 = 0;
     self->field_0x1f8 = 0.3f;
 }
