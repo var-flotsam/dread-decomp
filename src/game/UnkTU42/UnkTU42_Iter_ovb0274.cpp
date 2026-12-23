@@ -2,36 +2,8 @@
 // (+0x18) steps through the slice, objects whose flags pass the iterator's mask/filter get their
 // vf_0x18 called with a {token, context} pair, and the walk stops once the call bumped the token
 // (+0x8). Names and layouts are placeholders.
-#include "game/UnkWalkList.h"
+#include "game/UnkWalkVisit.h"
 #include "types.h"
-
-struct UnkWalkCallArgs_ovb0274 {
-    u64 token;
-    u64 context;
-};
-
-struct UnkWalkObjectVtable_ovb0274 {
-    void* slots[3];
-    void (*visit)(UnkWalkObject_ovb0274* self, UnkWalkCallArgs_ovb0274* args);  // 0x18
-};
-
-struct UnkWalkObject_ovb0274 {
-    UnkWalkObjectVtable_ovb0274* vtable;
-    u32 flags;  // 0x8
-};
-
-struct UnkWalk_ovb0274 {
-    UnkWalkList_ovb0274* list;  // 0x0
-    u64 token;                  // 0x8
-    u64 context;                // 0x10
-    UnkWalkObject_ovb0274** cursor;  // 0x18
-    u32 filter;                 // 0x20
-    u8 mask;                    // 0x24
-    u8 pad_0x25[3];
-    u8 active;                  // 0x28
-};
-
-bool fn_71000687d8(UnkWalk_ovb0274* self, UnkWalkObject_ovb0274** begin, UnkWalkObject_ovb0274** end, bool skipFlagged);
 
 bool fn_7100068950(UnkWalk_ovb0274* self, f32 key, bool fromStart, bool toEnd, bool skipFlagged) {
     if (!self->list || !self->list->keys.count)

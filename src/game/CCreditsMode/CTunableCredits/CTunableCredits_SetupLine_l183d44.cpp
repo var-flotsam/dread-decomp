@@ -60,11 +60,11 @@ void fn_7101183d44(UnkCreditsLine* self, const UnkLayoutText* text, u32 index, c
         base::math::CVector2D pos;
         pos.x = style->x;
         pos.y = y;
-        CLabel_SetFont(label, base::global::CStrId(style->font, true));
-        fn_71011ed018(self->label, 0);
+        CLabel_SetFont(static_cast<UnkGuiLabel*>(label), base::global::CStrId(style->font, true));
+        fn_71011ed018(static_cast<UnkGuiLabel*>(self->label), 0);
         fn_71011cde64(self->label, &pos, 2, 0);
         bool has_text = style != &g_unk_7101cb4e60;
-        fn_71011ec468(self->label,
+        fn_71011ec468(static_cast<UnkGuiLabel*>(self->label),
                       has_text ? UnkCreditsText(text)
                                : UnkCreditsText(reinterpret_cast<const char32_t*>(g_unk_7101648434)),
                       false);

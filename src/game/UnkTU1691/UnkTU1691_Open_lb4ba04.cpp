@@ -164,7 +164,7 @@ void fn_7100b4ba04(UnkBossRushScreen_lb4ba04* self, UnkBossRushMenu_lb4ba04* men
         fn_7101053850(effects,
                       reinterpret_cast<UnkVec_710048a194*>(const_cast<base::math::CVector3D*>(&g_unk_710164779c)), 1,
                       0.0f, 1.0f);
-        fn_7101053c14(effects, &g_unk_710164779c, 0.1f, 0.3f, 1.0f);
+        fn_7101053c14(effects, 0.1f, 0.3f, &g_unk_710164779c, 1.0f);
     }
     default:
         fn_710120164c(reinterpret_cast<char*>(self->list), g_unk_7172763fc4);

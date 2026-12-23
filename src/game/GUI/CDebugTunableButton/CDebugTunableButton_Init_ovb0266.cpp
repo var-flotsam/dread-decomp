@@ -53,12 +53,12 @@ void fn_7100b00398(UnkDebugTunableButton_b0266* self) {
     {
         UnkGuiDisplayObject* label = self->label;
         CStrId font("digital_medium", true);
-        CLabel_SetFont(label, font);
+        CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
     }
     fn_71011d0088(self->label, false);
-    fn_71011ed018(self->label, 2);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(self->label), 2);
     fn_71011ed084(Sub(self), 1);
     fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(self), self->label);
-    fn_71011ed018(Sub(self), 0);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(Sub(self)), 0);
     fn_71011ed084(Sub(self), 1);
 }

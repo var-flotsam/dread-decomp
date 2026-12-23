@@ -149,7 +149,7 @@ static inline UnkGuiDisplayObject*& Create_lb4190c(UnkMapMenuController_lb4190c*
     fn_71011cde44(label, 2);
     {
         CStrId font("digital_big", true);
-        CLabel_SetFont(label, font);
+        CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
     }
     const StrIdBase& name = MarkerName_lb4190c(*kind);
     ++name.data->reads;

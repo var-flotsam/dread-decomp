@@ -86,7 +86,7 @@ static inline void UpdateSize_spr(UnkSprite_spr* self) {
     f32 w = self->cell_w * count_x;
     f32 h = self->cell_h * count_y;
     base::math::CVector2D size = {w, h};
-    fn_71011cf8d0(self, &size);
+    fn_71011cf8d0(reinterpret_cast<UnkGuiDisplayObject*>(self), &size);
     self->vf_0x88();
 }
 
@@ -101,7 +101,7 @@ static inline void SetCell_spr(UnkSprite_spr* self, f32 w, f32 h) {
     f32 size_x = cell_w * count_x;
     f32 size_y = cell_h * count_y;
     base::math::CVector2D size = {size_x, size_y};
-    fn_71011cf8d0(self, &size);
+    fn_71011cf8d0(reinterpret_cast<UnkGuiDisplayObject*>(self), &size);
     self->vf_0x88();
 }
 

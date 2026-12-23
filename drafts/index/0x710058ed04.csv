@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710058ed04,1220,drafts/game/CGoliathAttack/CGoliathAttack_Shockwave_l58ed04.cpp,calls,67.7,87,nodraft1220b,calls 27 vs 26 (one extra release/call); self/object register swap; fn_71009f51f8 returns a pointer but header

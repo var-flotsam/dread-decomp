@@ -8,3 +8,5 @@
 extern char g_unk_7101a3e068[];
 extern void* g_unk_7101a3e090[];
 extern base::reflection::CType g_unk_71726d3d30;
+struct UnkLavaDropsAttackDef_l4ae6f4;
+void fn_71004ae6f4(UnkLavaDropsAttackDef_l4ae6f4* self);  // The lava drops attack definition's constructor.

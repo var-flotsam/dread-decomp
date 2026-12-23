@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001ab9e4,508,drafts/game/msapi/res/CGlyphTableResource/CGlyphTableResource_BuildIndex_l1ab9e4.cpp,operations,66.9,42,anyu1222g,127 vs 127 insns; opcodes 99.2% in order: x8/x9/x10/x11 swapped from entry; count not reused from w8 for the k

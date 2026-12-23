@@ -118,7 +118,7 @@ void fn_7100b2788c(UnkGlobalMapTravel_lb2788c* self, const UnkVec2Result& from, 
             fn_71011b5598(root, line);
     }
     self->line = line;
-    fn_71011f8bdc(self->line, CStrId("transport/WhiteArrow", true));
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->line), CStrId("transport/WhiteArrow", true));
     line = static_cast<UnkTravelLine_lb2788c*>(self->line);
     line->field_0x1c0 = 1;
     if (!line->field_0x184) {
@@ -158,7 +158,7 @@ void fn_7100b2788c(UnkGlobalMapTravel_lb2788c* self, const UnkVec2Result& from, 
     fn_71011cf9e0(self->line, angle);
 
     base::math::CVector2D size = {sqrtf(length_sq), 0.02f};
-    fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(self->line), &size);
+    fn_71011cf8d0(self->line, &size);
     base::math::CVector2D origin = {6.0f, 1.0f};
     fn_71011f92b4(self->line, &origin);
     fn_71011f9314(self->line, true);
