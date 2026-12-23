@@ -56,7 +56,7 @@ void fn_7100dd686c(UnkCounterPanel_b0232* self) {
             UnkCountText_b0232 text(buf);
             fn_71011cdce8(self->field_0x140, false);
             fn_71011cdc30(self->field_0x140, false);
-            fn_71011ec468(self->field_0x140, text.text, false);
+            fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x140), text.text, false);
             fn_71011cdce8(self->field_0x140, true);
             fn_71011cdc30(self->field_0x140, true);
             if (self->count) {

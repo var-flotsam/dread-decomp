@@ -45,7 +45,7 @@ UnkReflValue fn_71011efde0(void*, char* obj, UnkReflValue* const* args) {
     auto* target = *reinterpret_cast<UnkGuiDisplayObject**>(obj + 8);
     UnkGuiText text;
     fn_7100066c00(&text, ArgPtr_b40a3(args[0]));
-    fn_71011ec468(target, text, false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(target), text, false);
     fn_7100066e44(&text);
     return base::reflection::refl_EmptyValue();
 }

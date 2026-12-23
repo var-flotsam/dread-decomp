@@ -2180,7 +2180,7 @@ address,size,name,name_source,subsystem,status
 0x7100e7241c,252,fn_7100e7241c,unknown,engine/reflection?,O
 0x7100e72518,352,fn_7100e72518,unknown,engine/reflection?,O
 0x7100e72680,16944,InitMinimapDefStatics,inferred,engine/reflection?,O
-0x7100e768b0,428,fn_7100e768b0,unknown,engine/reflection?,U
+0x7100e768b0,428,fn_7100e768b0,unknown,engine/reflection?,O
 0x7100e76a5c,60,fn_7100e76a5c,unknown,engine/reflection?,O
 0x7100e76a98,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<minimapGrid::TMinimapVisMap>::TElementIterator>,reflection,engine/reflection,O
 0x7100e76b74,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<minimapGrid::TMinimapVisMap>::TElementConstIterator>,reflection,engine/reflection,O

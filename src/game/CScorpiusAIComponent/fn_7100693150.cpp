@@ -154,6 +154,6 @@ void fn_7100693150(UnkScorpiusAI_l693150* self, const UnkScorpiusEvent_l693150* 
         if (UnkAmiiboMessages_laf0d38* messages = CutsceneMessages())
             fn_7100b5fd9c(messages, CStrId("#CUT_SCORPIUS_STAGE_3", true),
                           UnkAmiiboCallback_laf0d38(AsCallbackObject(self), fn_71006986f8), true, false);
-        fn_7100692c8c(self, 1, true);
+        fn_7100692c8c(reinterpret_cast<CScorpiusAIComponent*>(self), true, true);
     }
 }

@@ -4005,7 +4005,7 @@ address,size,name,name_source,subsystem,status
 0x71004add20,244,CCharClassCooldownXBossLavaDropsAttack::refl_GetClass,reflection,game/characters,O
 0x71004ade14,1920,CCharClassCooldownXBossLavaDropsAttack::refl_AddFields,reflection,game/characters,O
 0x71004ae594,352,CCharClassCooldownXBossLavaDropsAttack::refl_InitClass,reflection,game/characters,O
-0x71004ae6f4,204,fn_71004ae6f4,unknown,game/characters?,U
+0x71004ae6f4,204,fn_71004ae6f4,unknown,game/characters?,O
 0x71004ae7c0,308,fn_71004ae7c0,unknown,game/characters?,O
 0x71004ae8f4,36,fn_71004ae8f4,unknown,unknown,O
 0x71004ae918,32,fn_71004ae918,unknown,game/ai?,O
@@ -5947,7 +5947,7 @@ address,size,name,name_source,subsystem,status
 0x71004f7060,120,fn_71004f7060,unknown,game/ai?,O
 0x71004f70d8,52,fn_71004f70d8,unknown,game/ai?,O
 0x71004f710c,1124,fn_71004f710c,unknown,game/ai?,U
-0x71004f7570,1212,fn_71004f7570,unknown,game/ai?,U
+0x71004f7570,1212,fn_71004f7570,unknown,game/ai?,O
 0x71004f7a2c,4,fn_71004f7a2c,unknown,game/ai?,O
 0x71004f7a30,472,CEmmyLabAIComponent_SendDefeatedMessageAndCallOnEmmyBaseLabDead,inferred,game/ai?,O
 0x71004f7c08,156,fn_71004f7c08,unknown,game/ai?,O
@@ -6055,7 +6055,7 @@ address,size,name,name_source,subsystem,status
 0x71004fb1d0,752,fn_71004fb1d0,unknown,game/ai?,U
 0x71004fb4c0,4,fn_71004fb4c0,unknown,game/ai?,O
 0x71004fb4c4,40,fn_71004fb4c4,unknown,game/ai?,O
-0x71004fb4ec,1968,fn_71004fb4ec,unknown,game/ai?,U
+0x71004fb4ec,1968,fn_71004fb4ec,unknown,game/ai?,O
 0x71004fbc9c,100,fn_71004fbc9c,unknown,game/ai?,O
 0x71004fbd00,1956,fn_71004fbd00,unknown,game/ai?,U
 0x71004fc4a4,4,fn_71004fc4a4,unknown,game/ai?,O

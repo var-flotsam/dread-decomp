@@ -204,7 +204,7 @@ void fn_71008de71c(UnkDoorShieldLife5_ovb0001* self, f32 time) {
                 colour.w = 1.0f;
                 fn_71001c287c(slots->mesh, i, 0, &colour, 1);
                 colour.w = 0.0f;
-                fn_71001c2ec0(slots->mesh, i, 0, &colour, 1, time);
+                fn_71001c2ec0(slots->mesh, i, 0, &colour, time, 1);
             }
         }
     } else if (void* fade = self->actor->fade) {

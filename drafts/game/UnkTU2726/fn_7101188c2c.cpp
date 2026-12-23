@@ -307,7 +307,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         }
         if (self->field_0x2b0) {
             UnkColorValue_l188c2c white(1.0f, 1.0f, 1.0f, 1.0f);
-            fn_71001c2ec0(self->field_0x2b0->field_0x160, 0, 0, reinterpret_cast<CVector4D*>(&white), 1, 0.2f);
+            fn_71001c2ec0(self->field_0x2b0->field_0x160, 0, 0, reinterpret_cast<CVector4D*>(&white), 0.2f, 1);
         }
         break;
     case 3:
@@ -318,7 +318,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             white.x = 1.0f;
             white.y = 1.0f;
             white.z = 1.0f;
-            fn_7101053c14(g_unk_7101d47310->field_0x1040, &white, 0.1f, 0.2f, 1.0f);
+            fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.1f, 0.2f, &white, 1.0f);
         }
         fn_710118c7a0(self);
         break;
@@ -356,7 +356,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             self->timer -= dt;
         if (self->timer <= 0.0f) {
             base::math::Vector3 black(0.0f, 0.0f, 0.0f);
-            fn_7101053c14(g_unk_7101d47310->field_0x1040, reinterpret_cast<const CVector3D*>(&black), 0.01f, 0.0f,
+            fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.01f, 0.0f, reinterpret_cast<const CVector3D*>(&black),
                           1.0f);
             if (g_unk_7101d47310->field_0x608)
                 fn_71011a2d94(g_unk_7101d47310->field_0x608);
@@ -400,7 +400,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             break;
         {
             base::math::Vector3 black(0.0f, 0.0f, 0.0f);
-            fn_7101053c14(g_unk_7101d47310->field_0x1040, reinterpret_cast<const CVector3D*>(&black), 0.75f, 1.0f,
+            fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.75f, 1.0f, reinterpret_cast<const CVector3D*>(&black),
                           1.0f);
         }
         if (g_unk_7101d47310->field_0x608)

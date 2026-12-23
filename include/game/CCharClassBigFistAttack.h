@@ -3,7 +3,8 @@
 // CCharClassBigFistAttack: functions and globals of this translation unit that other files use (tools/tu_map.py unit 586,
 // 0x71003e1af0-0x71003e2be8). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "reflected/CCharClassBigFistAttack/CTunableCharClassBigFistAttack.h"
 #include "types.h"
 
-struct UnkTunable;
-extern UnkTunable g_unk_71726c06a8;
+// Its whole type: fn_71003e28d0 matches only when the compiler knows how large the object is.
+extern CCharClassBigFistAttack::CTunableCharClassBigFistAttack g_unk_71726c06a8;

@@ -86,7 +86,7 @@ void fn_7100eece10(UnkMaskMgr_leece10* self) {
         black.x = 0.0f;
         black.y = 0.0f;
         black.z = 0.0f;
-        fn_7101053c14(effects, &black, 0.033f, 1.0f, 1.0f);
+        fn_7101053c14(effects, 0.033f, 1.0f, &black, 1.0f);
     }
     fn_7100eed068(self);
 }

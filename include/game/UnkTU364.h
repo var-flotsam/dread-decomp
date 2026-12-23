@@ -7,6 +7,9 @@
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
+struct UnkNavMesh;
+struct UnkSideTable_l2879ec;
+void fn_71002879ec(UnkSideTable_l2879ec* self, UnkNavMesh* mesh);  // Constructs a mesh's table of side flags.
 UnkOwnedList* GetOrGrowOwnedListAt(base::global::CRntVector<UnkOwnedList>* self, u32 index);
 void fn_7100288320(void* self, u16 a, u8 b);
 void fn_7100288634(void* self, u16 a, u8 b);

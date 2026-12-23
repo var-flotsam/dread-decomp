@@ -205,9 +205,9 @@ __attribute__((always_inline)) static inline void AddLabel(UnkGuiDisplayObject*&
         font = fn_710119c9f4(Language()) == 0xb ? "digital_occhefty" : "digital_medium";
     {
         CStrId f(font, true);
-        CLabel_SetFont(label, f);
+        CLabel_SetFont(static_cast<UnkGuiLabel*>(label), f);
     }
-    fn_71011ed018(label, align);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(label), align);
     fn_71011ed084(label, 1);
     View(label)->color = 0xfff85ee0;
     View(label)->field_0x186 = true;

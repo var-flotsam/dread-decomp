@@ -61,7 +61,7 @@ void fn_71011c0158(UnkGuiDisplayObject* button) {
         }
         fn_71011cdce8(self->sprite, true);
         fn_71011d0088(self->sprite, false);
-        fn_71011f8bdc(self->sprite, CStrId("global/WhiteSquare", true));
+        fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->sprite), CStrId("global/WhiteSquare", true));
         UnkGuiDisplayObject* background = self->sprite;
         UnkButtonColor_l1c0158 color(0.4f, 0.4f, 0.4f, 1.0f);
         unk_gui::fn_71011cfc24(background, reinterpret_cast<const unk_gui::UnkColor&>(color), true);
@@ -83,10 +83,10 @@ void fn_71011c0158(UnkGuiDisplayObject* button) {
         {
             UnkGuiDisplayObject* label = self->label;
             CStrId font("digital_medium", true);
-            CLabel_SetFont(label, font);
+            CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
         }
         fn_71011d0088(self->label, false);
-        fn_71011ed018(self->label, 0);
+        fn_71011ed018(static_cast<UnkGuiLabel*>(self->label), 0);
         fn_71011d968c(self, self->label);
     }
     if (!self->owner || !self->owner->target) {

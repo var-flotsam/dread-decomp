@@ -39,7 +39,6 @@ using base::global::CStrId;
 struct UnkLayoutText;
 struct UnkLabelLayout;
 
-struct UnkSprite_spr;
 struct UnkLabelFontView_b52;
 s32 CLabel_GetVisibleLineCount(UnkLabelFontView_b52* self);
 
@@ -54,7 +53,7 @@ void unk_gui::fn_71011ed0f0(UnkGuiObj* label, s32 value) {
     swprintf(buf, 16, L"%d", value);
     UnkGuiText text;
     fn_7100066a50(&text, reinterpret_cast<const char32_t*>(buf));
-    fn_71011ec468(label, text, false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(label), text, false);
     fn_7100066e44(&text);
 }
 
@@ -347,7 +346,7 @@ void fn_71011ef2e8(UnkLabelLines_b0035* self) {
     size.y = line.height;
     if (!self->keep_width)
         size.x = line.width;
-    fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(self), &size);
+    fn_71011cf8d0(reinterpret_cast<UnkGuiDisplayObject*>(self), &size);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -530,7 +529,7 @@ void fn_71011ef164(UnkLabelUpdate_b0035* self) {
         self->language = language;
         auto lookup = reinterpret_cast<void* (*)(UnkGuiRoot*, const base::UnkStrIdMember*)>(CGUIManager_GetOrLoadCachedByPath);
         self->font = lookup(g_unk_717271e8f8, &self->font_path);
-        fn_71011ec468(object, self->source_text, true);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(object), self->source_text, true);
     }
     Relayout(self);
     self->count = reinterpret_cast<s32 (*)(UnkLabelUpdate_b0035*)>(self->vtable[0x230 / 8])(self);

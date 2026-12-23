@@ -84,7 +84,7 @@ bool fn_7100b01e60(void* target, const UnkDialogText* text, void* arg2, const CS
     fn_71011cdce8(reinterpret_cast<UnkGuiObj*>(self), true);
     fn_71011cdc30(reinterpret_cast<UnkGuiObj*>(self), true);
     fn_71011eec60(label, 4);
-    fn_71011ec468(label, *reinterpret_cast<const UnkGuiText*>(text), false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(label), *reinterpret_cast<const UnkGuiText*>(text), false);
     fn_71011ef574(reinterpret_cast<UnkLabelScroller_b0035*>(label));
     fn_71011cfba8(label, 1.0f);
 

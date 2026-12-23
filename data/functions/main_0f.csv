@@ -221,7 +221,7 @@ address,size,name,name_source,subsystem,status
 0x7100f0ed58,44,CPlayerInfo::refl_Construct,reflection,game/player,O
 0x7100f0ed84,12,CPlayerInfo::refl_Destroy,reflection,game/player,O
 0x7100f0ed90,108,fn_7100f0ed90,unknown,game/player?,O
-0x7100f0edfc,284,fn_7100f0edfc,unknown,game/player?,U
+0x7100f0edfc,284,fn_7100f0edfc,unknown,game/player?,O
 0x7100f0ef18,12,fn_7100f0ef18,unknown,game/player?,O
 0x7100f0ef24,112,fn_7100f0ef24,unknown,game/player?,O
 0x7100f0ef94,76,fn_7100f0ef94,unknown,game/player?,O
@@ -342,7 +342,7 @@ address,size,name,name_source,subsystem,status
 0x7100f14050,200,fn_7100f14050,unknown,engine/reflection?,O
 0x7100f14118,580,fn_7100f14118,unknown,engine/reflection?,O
 0x7100f1435c,376,fn_7100f1435c,unknown,engine/reflection?,O
-0x7100f144d4,168,fn_7100f144d4,unknown,engine/reflection?,U
+0x7100f144d4,168,fn_7100f144d4,unknown,engine/reflection?,O
 0x7100f1457c,12,fn_7100f1457c,unknown,engine/reflection?,O
 0x7100f14588,12,fn_7100f14588,unknown,engine/reflection?,O
 0x7100f14594,20,base::reflection::ValueOps<CPrologueMode::SState>::Equals,reflection,engine/reflection,O
@@ -390,7 +390,7 @@ address,size,name,name_source,subsystem,status
 0x7100f14e80,252,fn_7100f14e80,unknown,unknown,O
 0x7100f14f80,212,fn_7100f14f80,unknown,unknown,O
 0x7100f15054,1236,fn_7100f15054,unknown,unknown,O
-0x7100f15530,1064,fn_7100f15530,unknown,gui?,U
+0x7100f15530,1064,fn_7100f15530,unknown,gui?,O
 0x7100f15960,124,fn_7100f15960,unknown,game?,O
 0x7100f159e0,304,fn_7100f159e0,unknown,game?,O
 0x7100f15b10,456,fn_7100f15b10,unknown,game?,O
@@ -405,7 +405,7 @@ address,size,name,name_source,subsystem,status
 0x7100f16e10,596,fn_7100f16e10,unknown,gui?,U
 0x7100f17064,436,fn_7100f17064,unknown,audio?,O
 0x7100f17218,440,fn_7100f17218,unknown,game?,O
-0x7100f173d0,836,fn_7100f173d0,unknown,gui?,U
+0x7100f173d0,836,fn_7100f173d0,unknown,gui?,O
 0x7100f17714,180,fn_7100f17714,unknown,unknown,O
 0x7100f177c8,236,fn_7100f177c8,unknown,unknown,O
 0x7100f178b4,424,fn_7100f178b4,unknown,audio?,O

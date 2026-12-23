@@ -24,6 +24,7 @@
 #include "game/UnkTU2568.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU357.h"
+#include "game/UnkTU364.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU373.h"
 #include "game/UnkTU39.h"
@@ -48,8 +49,6 @@ struct UnkNavGroupRegistry_a1278 {
     u32 count;
 };
 
-void fn_71002879ec(void* object, UnkNavMesh* mesh);
-
 void* fn_7100ec1278(UnkNavMeshManager* self, const CStrId* name) {
     UnkNavGroupRegistry_a1278* r = reinterpret_cast<UnkNavGroupRegistry_a1278*>(self);
     UnkNavGroupEntry_a1278* slot = UnkParallelFindSlot(r, *name);
@@ -57,7 +56,7 @@ void* fn_7100ec1278(UnkNavMeshManager* self, const CStrId* name) {
         return nullptr;
     if (slot->first == nullptr) {
         void* obj = AllocateObject(0x128, 0x57);
-        fn_71002879ec(obj, r->navmesh);
+        fn_71002879ec(static_cast<UnkSideTable_l2879ec*>(obj), r->navmesh);
         slot->first = obj;
     }
     return slot->first;

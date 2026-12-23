@@ -91,7 +91,7 @@ static_assert(__builtin_offsetof(UnkResultsPanel_ldd7ca8, field_0x190) == 0x190,
 static inline void SetLabel(UnkGuiDisplayObject*& label, const UnkGuiText& text) {
     fn_71011cdce8(label, false);
     fn_71011cdc30(label, false);
-    fn_71011ec468(label, text, false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(label), text, false);
     fn_71011cdce8(label, true);
     fn_71011cdc30(label, true);
 }
@@ -120,13 +120,13 @@ void fn_7100dd7ca8(UnkResultsPanel_ldd7ca8* self) {
         UnkDialogText title = fn_710119d040(Language(), key);
         Assign(title, fn_71000670d0(g_unk_7101648724, title));
         Assign(title, fn_71000670a0(title, time.text));
-        fn_71011ec468(self->field_0x190, AsGuiText(title), false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x190), AsGuiText(title), false);
         fn_71011cdce8(self->field_0x190, true);
         fn_71011cdc30(self->field_0x190, true);
         fn_71011cdce8(self->field_0x188, false);
         fn_71011cdc30(self->field_0x188, false);
-        fn_71011ec468(self->field_0x188, UnkText_ldd7ca8(reinterpret_cast<const char32_t*>(g_unk_7101648434)).text,
-                      false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x188),
+                      UnkText_ldd7ca8(reinterpret_cast<const char32_t*>(g_unk_7101648434)).text, false);
         fn_71011cdce8(self->field_0x188, true);
         fn_71011cdc30(self->field_0x188, true);
         break;

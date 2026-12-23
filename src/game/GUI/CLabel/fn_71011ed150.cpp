@@ -2,7 +2,7 @@
 // +0x260); on a change it clears +0x298 and has the label lay itself out again (vf_0x88). Names and
 // layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "game/UnkGuiDisplayObject.h"
+#include "game/GUI/CLabel.h"
 
 using base::global::CStrId;
 
@@ -13,7 +13,7 @@ struct UnkGuiLabelFont {
     u64 field_0x298;
 };
 
-void CLabel_SetFont(UnkGuiDisplayObject* label, const CStrId& font) {
+void CLabel_SetFont(UnkGuiLabel* label, const CStrId& font) {
     UnkGuiLabelFont* self = reinterpret_cast<UnkGuiLabelFont*>(label);
     if (font.data != self->font.data) {
         self->font = font;
