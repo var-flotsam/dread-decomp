@@ -2,14 +2,15 @@
 // player's turn, the effect fades, the death and the game-over prompt. Names and layouts are placeholders.
 #include <algorithm>
 
-#include "../../../src/game_s7/UnkIter.h"
-#include "../../../src/game_s7/PropertyBagS7.h"
-#include "../../../src/game_s7/UnkGuiS7.h"
+#include "../../game_s7/UnkIter.h"
+#include "../../game_s7/PropertyBagS7.h"
+#include "../../game_s7/UnkGuiS7.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
+#include "base/input/UnkRumbleChannels.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
@@ -28,6 +29,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2578.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkTU2726.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTU56.h"
@@ -37,6 +39,7 @@
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 
+using base::global::CRntString;
 using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::CVector4D;
@@ -53,17 +56,21 @@ struct UnkAnimTreeNode_ovb0097;
 struct UnkIngameMenu_l18cdfc;
 void fn_710118cdfc(UnkIngameMenu_l18cdfc* self);
 // As src/game/UnkTU2726/UnkTU2726_Ingame_ovb0168.cpp defines it.
-struct UnkIngameMenu_ovb0168b;
-void fn_710118a4c0(UnkIngameMenu_ovb0168b* self);
+struct UnkIngameMenu_ovb0168;
+void fn_710118a4c0(UnkIngameMenu_ovb0168* self);
+void fn_71011898b4(UnkMenu_l18a284* self);
+char* fn_710118fd20(char* p0);
+char* fn_710118fd24(char* p0);
 struct UnkMapCallback_ovb0090;
 struct UnkGuiComposition_ovb0090;
 
+// As src/game/UnkTU2726/UnkTU2726_DressActors_l18c7a0.cpp defines it.
+struct UnkIngameMenu_l18c7a0;
+void fn_710118c7a0(UnkIngameMenu_l18c7a0* self);
+
+struct UnkIngameMenu_l188b18;
 struct UnkIngameMenu_l188c2c;
 void fn_710118bf50(UnkIngameMenu_l188c2c* self);
-void fn_710118c7a0(UnkIngameMenu_l188c2c* self);
-void fn_71011898b4(UnkIngameMenu_l188c2c* self);
-void fn_710118fd20(void* self);
-void fn_710118fd24(void* self);
 void fn_71011a2d94(UnkGameManagerSub_0x608* points);
 
 // A counted reference to a GUI object.
@@ -174,17 +181,22 @@ struct UnkGameOverGui_l188c2c {
     UnkGuiItem_l188c2c* field_0x88;
 };
 extern UnkGameOverGui_l188c2c g_unk_7172a0b870 __attribute__((visibility("hidden")));
-extern const base::global::CRntString g_unk_7172a0b978 __attribute__((visibility("hidden")));
-extern unk_gui::UnkColor g_unk_7172a0b7f8;
-extern const unk_gui::UnkColor g_unk_710164d1cc;
+extern CRntString g_unk_7172a0b978 __attribute__((visibility("hidden")));
+struct UnkColorStore_l1898b4 {
+    f32 r, g, b, a;
+};
+extern UnkColorStore_l1898b4 g_unk_710164d1cc;
 
 struct UnkSceneState_l188c2c {
     u8 pad_0x0[0x11c];
     u32 field_0x11c;
 };
 
-struct UnkMusicMode_l188c2c {
-    u32 kind;
+// The kind of a sound group or of a piece of music, passed by value.
+struct UnkKind_l188c2c {
+    u32 value;
+    UnkKind_l188c2c(u32 v) : value(v) {}
+    UnkKind_l188c2c(const UnkKind_l188c2c& other) : value(other.value) {}
 };
 
 struct UnkColorValue_l188c2c {
@@ -194,7 +206,9 @@ struct UnkColorValue_l188c2c {
 
 struct UnkPromptCallback_l188c2c {
     void* owner;
-    void (*fn)(void*);
+    char* (*fn)(char*);
+    UnkPromptCallback_l188c2c(void* o, char* (*f)(char*)) : owner(o), fn(f) {}
+    UnkPromptCallback_l188c2c(const UnkPromptCallback_l188c2c& other) : owner(other.owner), fn(other.fn) {}
 };
 
 // A value a script call returned: where it is in the bag's stream, the hash of its name and its type.
@@ -203,23 +217,6 @@ struct UnkScriptValue_l188c2c {
     u64 key;
     s32 type;  // 'b' for a bool
 };
-
-// A zero whose constructor isn't constexpr, so the static is guarded.
-struct UnkRumbleZero_l188c2c {
-    u32 value;
-    UnkRumbleZero_l188c2c() : value(0) {}
-};
-
-inline const UnkRumbleZero_l188c2c& RumbleChannelsNone_l188c2c() {
-    static UnkRumbleZero_l188c2c s_value asm("g_unk_7101d58738");
-    return s_value;
-}
-
-// Every rumble channel: the complement of that zero, limited to five bits.
-inline u32 RumbleChannelsAll_l188c2c() {
-    static u32 s_mask asm("g_unk_7101d58748") = ~RumbleChannelsNone_l188c2c().value & 0x1f;
-    return s_mask;
-}
 
 static inline UnkScriptValue_l188c2c* Values_l188c2c(PropertyBag& results) {
     return reinterpret_cast<UnkScriptValue_l188c2c*>(results.records.data);
@@ -248,6 +245,51 @@ static inline UnkStruct_0x128* Scene() {
     return reinterpret_cast<UnkStruct_0x128*>(SceneState());
 }
 
+static inline base::input::UnkRumbleManager* RumbleManager() {
+    base::input::UnkRumbleManager* rumble = g_unk_7101d47348;
+    if (!rumble) {
+        rumble = static_cast<base::input::UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
+        fn_71000733e4(rumble);
+        g_unk_7101d47348 = rumble;
+    }
+    return rumble;
+}
+
+static inline void* MusicManager() {
+    void* music = g_unk_71726bc560;
+    if (!music) {
+        music = AllocateObject(0xf18, 0x3f);
+        fn_7100fd3804(music);
+        g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(music);
+    }
+    return music;
+}
+
+// Fades the screen to the colour, and back from it.
+inline void FadeIn(void* effects, const base::math::Vector3& color, f32 time) {
+    fn_7101053850(effects, reinterpret_cast<const UnkVec_710048a194*>(&color), true, time, 1.0f);
+}
+inline void FadeOut(void* effects, f32 delay, f32 duration, const base::math::Vector3& color) {
+    fn_7101053c14(effects, delay, duration, reinterpret_cast<const CVector3D*>(&color), 1.0f);
+}
+
+// The calls below take a class by value, which travels as the address of the caller's copy.
+inline void FadeSounds(UnkSoundMgr* manager, UnkKind_l188c2c group, f32 time) {
+    fn_710010825c(manager, &group.value, time);
+}
+inline void StopRumble(base::input::UnkRumbleManager* manager, UnkRumbleChannels channels) {
+    fn_7100074f94(manager, &channels.bits);
+}
+inline void PlayMusic(void* manager, const CRntString* name, u32 layer, UnkKind_l188c2c mode) {
+    fn_7100fd90d8(-1.0f, -1.0f, manager, name, layer, reinterpret_cast<const UnkMusicMode*>(&mode), 0, 0, nullptr);
+}
+inline void ShowPrompt(UnkGuiDisplayObjectContainer* prompt, const UnkGameOverGui_l188c2c& gui,
+                       UnkPromptCallback_l188c2c on_accept, UnkPromptCallback_l188c2c on_back) {
+    CPopUpComposition_ShowAcceptBackPrompt(reinterpret_cast<UnkGuiComposition_ovb0090*>(prompt), &gui.text, &gui.accept,
+                                           &gui.back, reinterpret_cast<const UnkMapCallback_ovb0090*>(&on_accept),
+                                           reinterpret_cast<const UnkMapCallback_ovb0090*>(&on_back), 0, 0.0f);
+}
+
 static inline UnkEntityUpd_b0220* Entity(void* entity) {
     return static_cast<UnkEntityUpd_b0220*>(entity);
 }
@@ -266,7 +308,8 @@ static inline void StopEntity(UnkMenuEntity_l188c2c* entity) {
     fn_71002df844(entity->animation->field_0x40);
 }
 
-void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
+void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
+    UnkIngameMenu_l188c2c* self = reinterpret_cast<UnkIngameMenu_l188c2c*>(menu);
     UnkMenuPlayer_l188c2c* player = reinterpret_cast<UnkMenuPlayer_l188c2c*>(fn_7100dec788(g_unk_7101d47310));
     UnkGameManagerView_l188c2c* view = reinterpret_cast<UnkGameManagerView_l188c2c*>(g_unk_7101d47310);
     UnkMenuEntity_l188c2c* left = view->field_0x29a8 ? view->field_0x29a8->target : nullptr;
@@ -298,13 +341,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             break;
         self->state = 3;
         self->timer = 1.0f;
-        {
-            CVector3D white;
-            white.x = 1.0f;
-            white.y = 1.0f;
-            white.z = 1.0f;
-            fn_7101053850(g_unk_7101d47310->field_0x1040, reinterpret_cast<UnkVec_710048a194*>(&white), 1, 0.2f, 1.0f);
-        }
+        FadeIn(g_unk_7101d47310->field_0x1040, base::math::Vector3(1.0f, 1.0f, 1.0f), 0.2f);
         if (self->field_0x2b0) {
             UnkColorValue_l188c2c white(1.0f, 1.0f, 1.0f, 1.0f);
             fn_71001c2ec0(self->field_0x2b0->field_0x160, 0, 0, reinterpret_cast<CVector4D*>(&white), 0.2f, 1);
@@ -313,14 +350,8 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
     case 3:
         if (fn_7101053a98(g_unk_7101d47310->field_0x1040))
             break;
-        {
-            CVector3D white;
-            white.x = 1.0f;
-            white.y = 1.0f;
-            white.z = 1.0f;
-            fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.1f, 0.2f, &white, 1.0f);
-        }
-        fn_710118c7a0(self);
+        FadeOut(g_unk_7101d47310->field_0x1040, 0.1f, 0.2f, base::math::Vector3(1.0f, 1.0f, 1.0f));
+        fn_710118c7a0(reinterpret_cast<UnkIngameMenu_l18c7a0*>(self));
         break;
     case 4:
         fn_7100d7b068(dt, Entity(left), false);
@@ -355,9 +386,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         if (self->timer > 0.0f)
             self->timer -= dt;
         if (self->timer <= 0.0f) {
-            base::math::Vector3 black(0.0f, 0.0f, 0.0f);
-            fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.01f, 0.0f, reinterpret_cast<const CVector3D*>(&black),
-                          1.0f);
+            FadeOut(g_unk_7101d47310->field_0x1040, 0.01f, 0.0f, base::math::Vector3(0.0f, 0.0f, 0.0f));
             if (g_unk_7101d47310->field_0x608)
                 fn_71011a2d94(g_unk_7101d47310->field_0x608);
             fn_710118cdfc(reinterpret_cast<UnkIngameMenu_l18cdfc*>(self));
@@ -377,9 +406,9 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             self->timer -= dt;
         } else {
             if (overrides) {
-                fn_710118a4c0(reinterpret_cast<UnkIngameMenu_ovb0168b*>(self));
+                fn_710118a4c0(reinterpret_cast<UnkIngameMenu_ovb0168*>(self));
             } else {
-                fn_71011898b4(self);
+                fn_71011898b4(reinterpret_cast<UnkMenu_l18a284*>(self));
                 StopEntity(left);
                 StopEntity(right);
             }
@@ -398,11 +427,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
     case 9: {
         if (Wait(self, dt))
             break;
-        {
-            base::math::Vector3 black(0.0f, 0.0f, 0.0f);
-            fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.75f, 1.0f, reinterpret_cast<const CVector3D*>(&black),
-                          1.0f);
-        }
+        FadeOut(g_unk_7101d47310->field_0x1040, 0.75f, 1.0f, base::math::Vector3(0.0f, 0.0f, 0.0f));
         if (g_unk_7101d47310->field_0x608)
             fn_71011a2d94(g_unk_7101d47310->field_0x608);
         UnkPromptHolder_l188c2c* holder = static_cast<UnkPromptHolder_l188c2c*>(g_unk_7101d47310->field_0x2258);
@@ -418,36 +443,14 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
                 SceneState()->field_0x11c = 0;
             }
             self->field_0x2b8 = 1.5f;
-            u32 sound = 0xef;
-            fn_710010825c(g_unk_7101d4d820, &sound, 0.2f);
-
-            base::input::UnkRumbleManager* rumble = g_unk_7101d47348;
-            if (!rumble) {
-                rumble = static_cast<base::input::UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
-                fn_71000733e4(rumble);
-                g_unk_7101d47348 = rumble;
-            }
-            alignas(8) u32 channels = RumbleChannelsAll_l188c2c();
-            fn_7100074f94(rumble, &channels);
-
-            void* music = g_unk_71726bc560;
-            if (!music) {
-                music = AllocateObject(0xf18, 0x3f);
-                fn_7100fd3804(music);
-                g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(music);
-            }
-            UnkMusicMode_l188c2c mode;
-            mode.kind = 6;
-            fn_7100fd90d8(-1.0f, -1.0f, music, &g_unk_7172a0b978, 6, reinterpret_cast<const UnkMusicMode*>(&mode), 0,
-                          0, nullptr);
+            FadeSounds(g_unk_7101d4d820, 0xef, 0.2f);
+            StopRumble(RumbleManager(), UnkRumbleChannelsAll());
+            PlayMusic(MusicManager(), &g_unk_7172a0b978, 6, 6);
         }
         fn_71011cdce8(prompt, true);
         UnkGameOverGui_l188c2c* gui = &g_unk_7172a0b870;
-        UnkPromptCallback_l188c2c yes = {self, fn_710118fd20};
-        UnkPromptCallback_l188c2c no = {self, fn_710118fd24};
-        CPopUpComposition_ShowAcceptBackPrompt(reinterpret_cast<UnkGuiComposition_ovb0090*>(prompt), &gui->text, &gui->accept, &gui->back,
-                      reinterpret_cast<const UnkMapCallback_ovb0090*>(&yes),
-                      reinterpret_cast<const UnkMapCallback_ovb0090*>(&no), 0, 0.0f);
+        ShowPrompt(prompt, *gui, UnkPromptCallback_l188c2c(self, fn_710118fd20),
+                   UnkPromptCallback_l188c2c(self, fn_710118fd24));
         fn_710020ac34(reinterpret_cast<UnkToggle*>(gui->field_0x80->toggle), false);
         fn_710020ac34(reinterpret_cast<UnkToggle*>(gui->field_0x88->toggle), true);
         fn_71011cdce8(gui->field_0x70, true);
@@ -459,7 +462,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         if (g_unk_7172a0b7f8.a == g_unk_710164d1cc.a) {
             UnkGuiDisplayObject* fade = fn_71011d98ec(prompt, CStrId("FadeScreen", true).data->Key());
             if (fade && fn_710009d50c(fade->GetClass(), fn_71011f6890())) {
-                g_unk_7172a0b7f8 = *reinterpret_cast<const unk_gui::UnkColor*>(reinterpret_cast<u8*>(fade) + 0xa0);
+                g_unk_7172a0b7f8 = *reinterpret_cast<const UnkColorStore_l1898b4*>(reinterpret_cast<u8*>(fade) + 0xa0);
                 UnkColorValue_l188c2c clear(0.0f, 0.0f, 0.0f, 1.0f);
                 unk_gui::fn_71011cfc24(fade, reinterpret_cast<const unk_gui::UnkColor&>(clear), 1);
             }

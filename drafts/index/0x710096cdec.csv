@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710096cdec,2460,drafts/game/UnkTU1442/fn_710096cdec.cpp,calls,6.0,574,lean-r6kb,path search inside the steps loop is unswitched on the walk direction (two copies of the search and append; or
+0x710096cdec,2460,drafts/game/UnkTU1442/UnkTU1442_GatherLinkSteps_l96cdec.cpp,calls,55.1,268,lanec4,near: opcodes 98.6%; frame and slots equal; draft is attempt 8 (55.1%; structurally the closest; the 59.3% one

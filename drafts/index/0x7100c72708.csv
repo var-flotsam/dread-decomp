@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100c72708,10052,drafts/game/UnkTU2177/UnkTU2177_JoinEvents_lc72708.cpp,control flow,15.3,2128,lanec4,control flow; same calls and frame; opcodes 95.3% in order (draft is attempt 5; 15.3%; the 15.4% attempt has f

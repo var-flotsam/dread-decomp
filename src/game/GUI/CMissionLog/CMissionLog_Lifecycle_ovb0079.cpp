@@ -1,8 +1,7 @@
 // GUI::CMissionLog's unit (tools/tu_map.py): the mission log's destructor (fn_7100b55bdc: its
 // callback slot at 0x308, six counted references, the two record arrays, then the display object's
 // base destructor), the step that sends event 0x12 and points the record list's id and callback at
-// the list object (fn_7100b59f20), the "Button<n>" naming of a button with its text (fn_7100b599f0),
-// and the copy constructor of a pooled list of 0x10-byte nodes (fn_7100b59c4c; a source without a
+// the list object (fn_7100b59f20), and the copy constructor of a pooled list of 0x10-byte nodes (fn_7100b59c4c; a source without a
 // pool only gives its allocator). Names and layouts are placeholders.
 #include "base/BlockFreeList.h"
 #include "base/UnkDestructors.h"
@@ -89,38 +88,6 @@ void fn_7100b59f20(UnkMissionLogEvent_ovb0079* self) {
     *slot = next;
     fn_7100a58e80(next, slot);
     fn_7101202488(&event);
-}
-
-struct UnkMissionLogName_ovb0079;
-
-struct UnkMissionLogButton_ovb0079 {
-    u8 unk_0x0[0x130];
-    CStrId field_0x130;
-};
-
-struct UnkMissionLogName_ovb0079 {
-    const char* data;
-    u8 unk_0x8[0x28];
-};
-
-struct UnkMissionLogButtonText_ovb0079 {
-    u64 field_0x0;
-    char32_t text[1];
-};
-
-void fn_7100b599f0(void* self, u32 index, const UnkMissionLogButtonText_ovb0079* text,
-                   UnkMissionLogButton_ovb0079* button) {
-    if (!button)
-        return;
-    UnkMissionLogName_ovb0079 name;
-    CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&name), "Button");
-    fn_710007f688(&name, index);
-    {
-        CStrId id(name.data ? name.data : g_empty_text, true);
-        button->field_0x130 = id;
-    }
-    fn_71011ecfbc(static_cast<UnkGuiLabel*>(fn_71011c08dc(button)), text->text);
-    CRntString_Destroy(reinterpret_cast<CRntString*>(&name));
 }
 
 struct UnkMissionLogPool_ovb0079 {

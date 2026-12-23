@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e3f62c,4384,drafts/game/UnkTU2563/UnkTU2563_Outlines_le3f62c.cpp,operations,4.3,1049,lanec4,near: 97.8% of opcodes in order; same frame; 1100 vs 1096 instructions; the container list's growth keeps one

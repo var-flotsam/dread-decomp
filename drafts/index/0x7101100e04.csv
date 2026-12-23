@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101100e04,3648,drafts/game/UnkTU2702/UnkTU2702_HitEffect_l100e04.cpp,control flow,15.2,767,lanec4,Draft is attempt 6 (96.6% of opcodes in order; equal frame 0x470; its own score is 15.2; attempt 2 scored 31.9

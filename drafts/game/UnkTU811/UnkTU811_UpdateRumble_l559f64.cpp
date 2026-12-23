@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkHyperBeamEffectHandle.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU50.h"
@@ -16,12 +17,6 @@ using base::global::CFilePathStrId;
 
 struct UnkUnit50Value_b65a1;
 void fn_7100072428(UnkUnit50Value_b65a1* self, bool scaled, f32 target, f32 time);
-
-struct UnkHyperBeamEffectRef;
-struct UnkHyperBeamEffectHandle {
-    UnkHyperBeamEffectRef* ref;
-    s64 serial;
-};
 
 // The vibration files.
 extern CFilePathStrId g_unk_71726e2060 __attribute__((visibility("hidden")));
@@ -156,9 +151,10 @@ static inline UnkRumble_l559f64* Playing(const UnkHyperBeamEffectHandle& handle)
     return nullptr;
 }
 
-// Whether the rumble plays `path` (never the empty path).
-static inline bool Plays(const UnkRumble_l559f64* rumble, const CFilePathStrId& path) {
-    return path.data != &g_file_path_pool->empty && rumble->path == path;
+// Whether the rumble plays another file than `path` (the empty path is never playing).
+static inline bool PlaysOther(const UnkRumble_l559f64* rumble, const CFilePathStrId& path) {
+    const base::global::StringPoolEntry* entry = path.data;
+    return entry == &g_file_path_pool->empty || rumble->path.data != entry;
 }
 
 static inline void Stop(UnkHyperBeamEffectHandle& handle, UnkRumble_l559f64* rumble, f32 time, f32 value) {
@@ -169,7 +165,10 @@ static inline void Stop(UnkHyperBeamEffectHandle& handle, UnkRumble_l559f64* rum
 // Stops the rumble unless it plays `path`.
 static inline void StopUnless(UnkHyperBeamEffectHandle& handle, const CFilePathStrId& path) {
     if (UnkRumble_l559f64* rumble = Playing(handle)) {
-        if (!Plays(rumble, path))
+        const base::global::StringPoolEntry* entry = path.data;
+        if (entry == &g_file_path_pool->empty)
+            Stop(handle, rumble, 0.2f, 0.0f);
+        else if (rumble->path.data != entry)
             Stop(handle, rumble, 0.2f, 0.0f);
     }
 }
@@ -200,24 +199,19 @@ static inline bool StateAllows(UnkEmmyAI_l559f64* self) {
     return true;
 }
 
-// Starts `path`: a pulse fades between 2500 and 500 units; otherwise the rumble follows the intensity.
+// Starts `path` at the intensity: as a pulse from 2500 to 500, or with a speed that follows the intensity.
 static inline void Start(UnkEmmyAI_l559f64* self, const CFilePathStrId& path, f32 intensity, bool pulse) {
     UnkRumbleDesc_l559f64 desc;
-    desc.field_0x10 = 3;
     desc.path = path;
     desc.field_0x41 = false;
-    if (pulse) {
-        desc.field_0x20 = 2500.0f;
-        desc.field_0x24 = 500.0f;
-    } else {
-        desc.field_0x20 = 0.0f;
-        desc.field_0x24 = 1.0f;
-    }
-    desc.field_0x28 = intensity * self->rumble.scale;
-    desc.field_0x2c = 1.0f;
     desc.field_0x30 = 0.5f;
+    desc.field_0x28 = intensity * self->rumble.scale;
+    desc.field_0x10 = 3;
     desc.field_0x3c = pulse ? 1.0f : intensity + 1.0f;
+    desc.field_0x2c = 1.0f;
     desc.field_0x40 = true;
+    desc.field_0x20 = pulse ? 2500.0f : 0.0f;
+    desc.field_0x24 = pulse ? 500.0f : 1.0f;
     self->handle = fn_7100d7c614(reinterpret_cast<UnkActor*>(self->owner),
                                  reinterpret_cast<const UnkHyperBeamEffectDesc*>(&desc), &g_empty_str_id, 0, 1, 1);
 }
@@ -246,7 +240,7 @@ bool fn_7100559f64(UnkEmmyAI_l559f64* self, bool force, u32 value) {
     switch (Tunable(self)->rumble_kind) {
     case 0:
         if (UnkRumble_l559f64* playing = Playing(self->handle)) {
-            if (!Plays(playing, g_unk_71726e2068))
+            if (PlaysOther(playing, g_unk_71726e2068))
                 Stop(self->handle, playing, 0.2f, 0.0f);
             return true;
         }
@@ -254,7 +248,7 @@ bool fn_7100559f64(UnkEmmyAI_l559f64* self, bool force, u32 value) {
         return true;
     case 1:
         if (UnkRumble_l559f64* playing = Playing(self->handle)) {
-            if (!Plays(playing, g_unk_71726e2060))
+            if (PlaysOther(playing, g_unk_71726e2060))
                 Stop(self->handle, playing, 0.2f, 0.0f);
             return true;
         }
@@ -262,35 +256,29 @@ bool fn_7100559f64(UnkEmmyAI_l559f64* self, bool force, u32 value) {
         return true;
     case 2: {
         StopUnless(self->handle, g_unk_71726e2078);
-        bool keep;
-        u32 state = Tunable(self)->state;
-        if ((state == 7 || Tunable(self)->state == 3 || Tunable(self)->state == 5 || Tunable(self)->state == 6) &&
+        bool keep = false;
+        if ((Tunable(self)->state == 7 || Tunable(self)->state == 3 || Tunable(self)->state == 5 ||
+             Tunable(self)->state == 6) &&
             fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(self))) {
             rumble->on = false;
             keep = true;
         } else if ((force || rumble->value == value) && rumble->field_0x32) {
-            UnkRumble_l559f64* other = Playing(self->other);
-            if (UnkRumble_l559f64* playing = Playing(self->handle)) {
-                if (!rumble->on)
-                    Stop(self->handle, playing, 0.0f, 0.0f);
-            }
-            keep = other != nullptr;
-        } else {
-            keep = false;
+            keep = Playing(self->other) != nullptr;
+            UnkRumble_l559f64* playing = Playing(self->handle);
+            if (playing && !rumble->on)
+                Stop(self->handle, playing, 0.0f, 0.0f);
         }
         if (keep) {
-            if (rumble->on || Playing(self->handle))
-                return true;
-            rumble->on = true;
-            Start(self, g_unk_71726e2078, intensity, true);
-            return true;
-        }
-        if (!rumble->field_0x30 && rumble->on) {
+            if (!rumble->on && !Playing(self->handle)) {
+                rumble->on = true;
+                Start(self, g_unk_71726e2078, intensity, true);
+            }
+        } else if (!rumble->field_0x30 && rumble->on) {
             if (UnkRumble_l559f64* playing = Playing(self->handle))
                 Stop(self->handle, playing, 0.2f, 0.0f);
             rumble->on = false;
         }
-        return false;
+        return keep;
     }
     case 3:
         StopUnless(self->handle, g_unk_71726e2080);

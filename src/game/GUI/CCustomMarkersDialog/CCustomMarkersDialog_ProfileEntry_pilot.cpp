@@ -8,6 +8,8 @@
 
 using base::global::CStrId;
 
+struct UnkGuiDisplayObject;
+
 struct UnkProfile {
     u8 pad_0x0[0x4a8];
     CStrId field_0x4a8;
@@ -32,7 +34,8 @@ static inline UnkProfileStore* GetProfileStore(UnkGameManager* manager) {
     return static_cast<UnkProfileStore*>(manager->field_0x2228);
 }
 
-void* fn_7100afd628() {
+// Callers pass a display object, which is not read.
+void* fn_7100afd628(UnkGuiDisplayObject*) {
     UnkProfileStore* store = GetProfileStore(g_unk_7101d47310);
     UnkProfileSlot* slot = store->field_0xd63f40;
     UnkProfile* profile = slot ? slot->field_0x10 : nullptr;

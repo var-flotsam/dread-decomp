@@ -31,7 +31,8 @@ struct UnkPopUpEvent_ovb0085;
 void fn_7100e01978(UnkGameManager* self);
 void fn_71011a4050(UnkGameManagerSub_0x608* scenario);
 void fn_7100e06220(void* self, void* source);
-void fn_7100e99ff8(void* world);
+struct UnkMinimapManager_le99ff8;
+void fn_7100e99ff8(UnkMinimapManager_le99ff8* self);
 void fn_7100d46c58(UnkManager_7100863a8c* self);
 void fn_7100daa2a8(UnkManager_71726af468* self);
 void fn_7100eee1f4(void* self);
@@ -119,7 +120,7 @@ void fn_7100e0203c(UnkGameManager* manager) {
             fn_7100b8903c(static_cast<UnkTutorialComposition*>(flag->composition), nullptr);
     fn_71011a4050(self->field_0x608);
     fn_7100d46c58(Instance(g_unk_71726a4788, 0x6b0, fn_7100d46804));
-    fn_7100e99ff8(self->field_0x2228);
+    fn_7100e99ff8(static_cast<UnkMinimapManager_le99ff8*>(self->field_0x2228));
     fn_7100e01978(reinterpret_cast<UnkGameManager*>(self));
     fn_7100daa2a8(Instance(g_unk_71726af468, 0x2610, fn_7100da7e2c));
     fn_7100eee1f4(Instance(reinterpret_cast<void*&>(g_unk_7101d47360), 0xae8, fn_7100ee1f34));
