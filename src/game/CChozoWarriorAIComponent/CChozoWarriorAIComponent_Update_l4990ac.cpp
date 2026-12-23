@@ -97,7 +97,6 @@ static_assert(__builtin_offsetof(UnkChozoWarriorAI_l4990ac, attack) == 0x14a30, 
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l4990ac, current) == 0x14b30, "layout");
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l4990ac, timer) == 0x14b48, "layout");
 
-void fn_7100499838(UnkChozoWarriorAI_l4990ac* self);
 struct UnkAIAttackAI_l13430c;
 struct UnkAIAttack_l13430c;
 void fn_7101105990(UnkAIAttackAI_l13430c* ai, UnkAIAttack_l13430c* attack, bool flag);
@@ -195,7 +194,7 @@ void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt) {
                 }
             }
             fn_7100498db8(reinterpret_cast<UnkSelf*>(self));
-            fn_7100499838(self);
+            fn_7100499838(reinterpret_cast<UnkChozoWarriorAI_l499838*>(self));
             void* attack = self->owner->attack;
             if (attack && !fn_7101136308(attack)) {
                 UnkChozoWarriorAttack_l4990ac* state = self->state;

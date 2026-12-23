@@ -1,94 +1,56 @@
 // Unit 99 (CTunableSoundSystemATK): updates every sound of the id map by the frame time, collects the
 // ones that are done (each sound and id once), releases them and tells the sound thread their ids.
 // Names and layouts are placeholders.
-#include <new>
-
 #include <nn/os.h>
 
-#include "base/UnkAtExit.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "game/UnkTU98.h"
 #include "types.h"
 
 struct UnkSoundUpdate98;
 void fn_71000f38bc(UnkSoundUpdate98* self, f32 dt, bool rising);
-void fn_71000f3768(char* p0);
 bool fn_71000f3ba8(char* p0);
 char* fn_71000f3eb4(char* p0);
-void fn_7100100dfc(char* p0);
-void fn_7100100e38(char* p0);
 
-// A node of the system's map of ids to sounds.
-struct UnkSoundNode_lfb040 {
-    u32 id;
-    char* sound;
-    UnkSoundNode_lfb040* next;
+// The sound system's maps of ids to sounds (and of keys to their records).
+template <class K>
+using UnkSndMap_b0185 = base::global::CRntDictionary<K, void*>;
+template <class K>
+using UnkSndNode_b0185 = typename base::global::CRntDictionary<K, void*>::TNode;
+static_assert(sizeof(UnkSndMap_b0185<u32>) == 0x48, "layout");
+
+struct UnkSndSys_b0185 {
+    u8 pad_0x0[0x400788];
+    UnkSndMap_b0185<u32> sounds_a;  // 0x400788
+    UnkSndMap_b0185<u32> sounds_b;  // 0x4007d0
+    u8 pad_0x400818[0x400878 - 0x400818];
+    UnkSndMap_b0185<u64>* map_d;  // 0x400878
 };
+static_assert(__builtin_offsetof(UnkSndSys_b0185, sounds_b) == 0x4007d0, "layout");
+static_assert(__builtin_offsetof(UnkSndSys_b0185, map_d) == 0x400878, "layout");
 
-// What the hash map of sounds keeps per key: a use count at +0x14.
-struct UnkSoundUse_lfb040 {
-    u8 pad_0x0[0x14];
-    u32 uses;
-};
-
-struct UnkUseNode_lfb040 {
-    u64 key;
-    UnkSoundUse_lfb040* value;
-    u8 pad_0x10[0x10];
-    UnkUseNode_lfb040* next;  // 0x20
-};
-
-struct UnkUseMap_lfb040 {
-    u8 pad_0x0[0x10];
-    UnkUseNode_lfb040** buckets;  // 0x10
-    u32 size;                     // 0x18
-    u32 bucket_count;             // 0x1c
-};
-
-static inline UnkUseNode_lfb040** Bucket(UnkUseMap_lfb040* map, u64 key) {
-    return &map->buckets[(u32)key % map->bucket_count];
-}
-
-static inline bool Contains(UnkUseMap_lfb040* map, u64 key) {
-    if (map->size == 0)
-        return false;
-    UnkUseNode_lfb040** bucket = Bucket(map, key);
-    if (!bucket)
-        return false;
-    for (UnkUseNode_lfb040* node = *bucket; node; node = node->next)
-        if (node->key == key)
-            return true;
-    return false;
-}
-
-static inline UnkSoundUse_lfb040* At(UnkUseMap_lfb040* map, u64 key) {
-    UnkUseNode_lfb040* node = *Bucket(map, key);
-    while (node->key != key)
-        node = node->next;
-    return node->value;
-}
-
-struct UnkSoundList_lfb040 {
-    UnkSoundNode_lfb040* nodes;  // 0x0
-    u8 pad_0x8[0xa8];
-    UnkUseMap_lfb040* uses;  // 0xb0
-};
-
-struct UnkSoundSys_lfb040 {
-    u8 pad_0x0[0x4007c8];
-    UnkSoundList_lfb040 list;  // 0x4007c8
-};
-
-// A sound as this reads it.
-struct UnkSoundState_lfb040 {
+// A sound as the removal reads it: its key at +0x48.
+struct UnkSndSound_b0185 {
     u8 pad_0x0[0x48];
-    u64 key;  // 0x48
-    u8 pad_0x50[0x29];
-    bool done;  // 0x79
+    u64 key;
 };
 
-static inline UnkSoundState_lfb040* State(char* sound) {
-    return reinterpret_cast<UnkSoundState_lfb040*>(sound);
+// The record a key maps to: how many sounds use it, at +0x14.
+struct UnkSndKeyUse_b0185 {
+    u8 pad_0x0[0x14];
+    u32 users;
+};
+
+// A sound as the update reads it: whether it is done, at +0x79.
+struct UnkSoundState_lfb040 {
+    u8 pad_0x0[0x79];
+    bool done;
+};
+
+static inline bool IsDone(void* sound) {
+    return static_cast<UnkSoundState_lfb040*>(sound)->done;
 }
 
 struct UnkIdPayload_lfb040 {
@@ -98,88 +60,103 @@ struct UnkIdPayload_lfb040 {
 };
 
 template <class T>
-static inline void PushUnique(base::global::CRntVector<T>& v, T value) {
+static inline void PushUnique(base::global::CRntVector<T>& v, const T& value) {
     for (u32 i = 0; i < v.count; ++i)
         if (v.data[i] == value)
             return;
     v.PushBack(value);
 }
 
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-
-// The function-local statics (the finished sounds and their ids) and their guards.
-struct UnkFinishedStatics_lfb040 {
-    u64 sounds_guard;
-    u64 ids_guard;
-    u8 pad_0x10[0xb8];
-    base::global::CRntVector<char*> sounds;  // 0xc8
-    base::global::CRntVector<u32> ids;       // 0xf0
+// The finished sounds, and their ids: arrays that free their storage at exit.
+struct UnkSoundVector_lfb040 : base::global::CRntVector<void*> {
+    explicit UnkSoundVector_lfb040(u32 flags) : base::global::CRntVector<void*>(flags) {}
+    ~UnkSoundVector_lfb040();  // fn_7100100e38
 };
-static_assert(__builtin_offsetof(UnkFinishedStatics_lfb040, sounds) == 0xc8, "sounds");
-static_assert(__builtin_offsetof(UnkFinishedStatics_lfb040, ids) == 0xf0, "ids");
-extern UnkFinishedStatics_lfb040 g_unk_7108b6abb8 __attribute__((visibility("hidden")));
 
-void fn_71000fb040(UnkSoundSys_lfb040* self, f32 dt, bool flag) {
+struct UnkIdVector_lfb040 : base::global::CRntVector<u32> {
+    explicit UnkIdVector_lfb040(u32 flags) : base::global::CRntVector<u32>(flags) {}
+    ~UnkIdVector_lfb040();  // fn_7100100dfc
+};
+
+// Statics of this unit that aren't reconstructed: padding that puts the two arrays at their original offsets
+// from their guards.
+namespace {
+alignas(8) char unk_statics_0[0x18];
+alignas(8) char unk_statics_1[0x20];
+alignas(8) char unk_statics_2[0x20];
+alignas(8) char unk_statics_3[0x20];
+alignas(8) char unk_statics_4[0x20];
+alignas(8) char unk_statics_5[0x20];
+char unk_statics_anchor;
+}  // namespace
+// CLEANUP(steering): padding: the unit's unwritten 184 bytes of statics between the arrays' guards and the arrays
+void refl_UnkStaticsUse_71000fb040(void** out) {
+    out[0] = unk_statics_0;
+    out[1] = unk_statics_1;
+    out[2] = unk_statics_2;
+    out[3] = unk_statics_3;
+    out[4] = unk_statics_4;
+    out[5] = unk_statics_5;
+    out[6] = &unk_statics_anchor;
+}
+
+// CLEANUP(steering): padding: the unit's unwritten 184 bytes of statics between the arrays' guards and the arrays
+void fn_71000fb040(UnkSndSys_b0185* self, f32 dt, bool flag) {
     base::snd::UnkSoundSystemATK* atk = reinterpret_cast<base::snd::UnkSoundSystemATK*>(self);
     nn::os::GetCurrentThread();
-    UnkFinishedStatics_lfb040* state = &g_unk_7108b6abb8;
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&state->sounds_guard), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&state->sounds_guard)) {
-            new (&state->sounds) base::global::CRntVector<char*>(0xf);
-            fn_7100000250(reinterpret_cast<void (*)(void*)>(fn_7100100e38), &state->sounds, g_unk_7101a19000);
-            __cxa_guard_release(&state->sounds_guard);
-        }
-    }
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&state->ids_guard), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&state->ids_guard)) {
-            new (&state->ids) base::global::CRntVector<u32>(0xf);
-            fn_7100000250(reinterpret_cast<void (*)(void*)>(fn_7100100dfc), &state->ids, g_unk_7101a19000);
-            __cxa_guard_release(&state->ids_guard);
-        }
-    }
-    base::global::CRntVector<char*>& sounds = state->sounds;
-    base::global::CRntVector<u32>& ids = state->ids;
+    static UnkSoundVector_lfb040 sounds(0xf);
+    static UnkIdVector_lfb040 ids(0xf);
     sounds.Clear();
     ids.Clear();
 
-    UnkSoundNode_lfb040* node = self->list.nodes;
-    if (!node)
-        return;
+    UnkSndNode_b0185<u32>* node = self->sounds_a.first;
     while (node) {
-        u32 id = node->id;
-        if (!node->sound) {
+        u32 id = node->key;
+        if (!node->value) {
             nn::os::GetCurrentThread();
             UnkIdPayload_lfb040 payload = {id, 0, 1};
             CSoundSystemATK_PushCommandToSecondQueue(atk, 0, &payload);
             node = node->next;
             continue;
         }
-        fn_71000f38bc(reinterpret_cast<UnkSoundUpdate98*>(node->sound), dt, flag);
-        bool finished = State(node->sound)->done || !fn_71000f3ba8(node->sound);
-        UnkSoundNode_lfb040* next = node->next;
+        fn_71000f38bc(static_cast<UnkSoundUpdate98*>(node->value), dt, flag);
+        bool finished = IsDone(node->value) || !fn_71000f3ba8(static_cast<char*>(node->value));
+        UnkSndNode_b0185<u32>* next = node->next;
         if (finished) {
-            fn_71000f3eb4(node->sound);
-            PushUnique(sounds, node->sound);
+            fn_71000f3eb4(static_cast<char*>(node->value));
+            PushUnique(sounds, node->value);
             PushUnique(ids, id);
-            node->sound = nullptr;
+            node->value = nullptr;
         }
         node = next;
     }
 
-    for (char* sound : sounds) {
+    for (void* value : sounds) {
+        UnkSndSound_b0185* sound = static_cast<UnkSndSound_b0185*>(value);
         nn::os::GetCurrentThread();
-        if (!sound)
-            continue;
-        UnkUseMap_lfb040* uses = self->list.uses;
-        u64 key = State(sound)->key;
-        UnkSoundUse_lfb040* use = nullptr;
-        if (Contains(uses, key))
-            use = At(uses, key);
-        fn_71000f3768(sound);
-        nn::os::GetCurrentThread();
-        if (use && use->uses >= 2)
-            use->uses--;
+        if (sound) {
+            UnkSndMap_b0185<u64>& uses = *self->map_d;
+            u64 sound_key = sound->key;
+            UnkSndKeyUse_b0185* use = nullptr;
+            if (uses.buckets.count) {
+                UnkSndNode_b0185<u64>** bucket = static_cast<u32>(sound_key) % uses.buckets.capacity + uses.buckets.data;
+                if (bucket) {
+                    for (UnkSndNode_b0185<u64>* p = *bucket; p; p = p->bucket_next) {
+                        if (p->key == sound_key) {
+                            UnkSndNode_b0185<u64>* q = *bucket;
+                            while (q->key != sound_key)
+                                q = q->bucket_next;
+                            use = static_cast<UnkSndKeyUse_b0185*>(q->value);
+                            break;
+                        }
+                    }
+                }
+            }
+            fn_71000f3768(sound);
+            nn::os::GetCurrentThread();
+            if (use && use->users >= 2)
+                --use->users;
+        }
     }
     for (u32 id : ids) {
         UnkIdPayload_lfb040 payload = {id, 0, 1};

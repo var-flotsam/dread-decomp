@@ -171,7 +171,6 @@ struct UnkSmallFunction_b205 {
             target->DestroyDeallocate();
     }
 };
-void fn_7100dec38c(UnkGameManager* self, UnkSmallFunction_b205* f, bool a, u32 b, u32 c);
 void fn_7100d8be38(void* self, f32 t);
 
 void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag) {
@@ -181,7 +180,7 @@ void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag) {
         f.buf.a = 0xa0;
         f.buf.b = 1;
         f.target = reinterpret_cast<UnkCallableBase_b205*>(&f);
-        fn_7100dec38c(self, &f, flag, 1, 1);
+        fn_7100dec38c(self, &f, value, flag, 1, 1);
     }
     fn_7100d8be38(self->field_0x2848, value);
 }

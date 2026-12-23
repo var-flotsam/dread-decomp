@@ -42,9 +42,9 @@ void fn_7101104d58(UnkSoundSelf_t* self) {
     alignas(8) u32 mask_if;
     if (!(gm->field_0xc8 || gm->field_0x10c)) {
         mask_else = AllChannels_t();
-        fn_710071a398(target, &mask_else, 0.1f, 0.0f);
+        fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(target), &mask_else, 0.1f, 0.0f);
     } else {
         mask_if = AllChannels_t();
-        fn_710071a398(target, &mask_if, 1.0f, 0.0f);
+        fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(target), &mask_if, 1.0f, 0.0f);
     }
 }

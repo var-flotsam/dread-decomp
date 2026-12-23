@@ -98,7 +98,7 @@ void fn_71004f7570(UnkEmmyLabAI_l4f7570* self, bool on) {
         self->field_0x2a710 = 0;
         if (void* audio = owner->audio) {
             mask = AllChannels_l4f7570();
-            fn_710071a398(audio, &mask, on ? g_unk_71726dbfa0.field_0x284 : 1.0f, 1.0f);
+            fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(audio), &mask, on ? g_unk_71726dbfa0.field_0x284 : 1.0f, 1.0f);
         }
         if (self->active)
             playTimeline(&g_unk_7101649ce8);

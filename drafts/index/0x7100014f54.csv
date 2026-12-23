@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100014f54,320,drafts/game/UnkTU23/UnkTU23_KeyedAssign_l014f54.cpp,operations,52.5,38,ready-20261215e,value copy loop strength-reduced with biased offset and ldur/stur; original uses separate offset and index reg

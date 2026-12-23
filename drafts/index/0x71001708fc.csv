@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001708fc,1424,drafts/game/UnkTU210/UnkTU210_Billboards_l1708fc.cpp,operations,74.4,87,anyu1222c,4 instructions short (356 vs 352); position.values load is hoisted earlier than original

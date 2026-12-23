@@ -21,7 +21,7 @@ bool CChozoRobotSoldierDashSlashAttack_CanStart(UnkDashSlashAttack_b49* self, vo
                 return false;
             if (!fn_7101136308(self->actor->field_0x258) && !fn_7100471278(ai))
                 return false;
-            if (fn_71004744a4(ai) || fn_710110a0a4(ai))
+            if (fn_71004744a4(ai) || fn_710110a0a4(reinterpret_cast<UnkSlotSelf_l10a0a4*>(ai)))
                 return false;
         }
     }

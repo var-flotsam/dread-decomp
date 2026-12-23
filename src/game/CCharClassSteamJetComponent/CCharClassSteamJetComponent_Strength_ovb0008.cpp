@@ -195,7 +195,7 @@ void fn_710089f238(UnkSteamJet_ovb0008* self, f32 strength) {
     else
         volume = value > 200.0f && value < 400.0f ? 0.7f : 1.0f;
     alignas(8) u32 mask = AllChannels_ovb0008();
-    fn_710071a398(target, &mask, volume, 0.0f);
+    fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(target), &mask, volume, 0.0f);
 }
 
 void fn_710089eed0(UnkSteamJet_ovb0008* self) {
@@ -216,5 +216,5 @@ void fn_710089eed0(UnkSteamJet_ovb0008* self) {
     else
         volume = value > 200.0f && value < 400.0f ? 0.5f : 0.7f;
     alignas(8) u32 mask = AllChannels_ovb0008();
-    fn_710071a398(target, &mask, volume, 0.0f);
+    fn_710071a398(static_cast<UnkAudioVolumes_l71a398*>(target), &mask, volume, 0.0f);
 }

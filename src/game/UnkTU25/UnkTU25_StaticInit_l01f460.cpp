@@ -86,7 +86,7 @@ const base::reflection::CType* fn_7100019cf0();
 struct UnkPair_l01ef24;
 struct UnkInlineString;
 UnkPair_l01ef24* AssignAssetIdFromString(UnkPair_l01ef24* self, const UnkInlineString* other);
-void fn_710001f1c8(void* dst, const void* src);
+void* fn_710001f1c8(void* dst, const void* src);
 void fn_710001ca14(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 static inline UnkReflType* AsUnk(char* t) { return reinterpret_cast<UnkReflType*>(t); }
@@ -126,7 +126,8 @@ void InitAssetNameAndAssetIdStatics() {
 
     InitConverterFrom(g_unk_7101d4e010, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>,
                       reinterpret_cast<base::reflection::TypeConverter::Function>(AssignAssetIdFromString));
-    InitConverterFrom(g_unk_7101d4e030, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710001f1c8);
+    InitConverterFrom(g_unk_7101d4e030, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>,
+                      reinterpret_cast<base::reflection::TypeConverter::Function>(fn_710001f1c8));
     InitConverterTo(g_unk_7101d4e050, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>, fn_710001ca14);
 
     new (&g_unk_7101d4e070) UnkResRegistry_l01f460();

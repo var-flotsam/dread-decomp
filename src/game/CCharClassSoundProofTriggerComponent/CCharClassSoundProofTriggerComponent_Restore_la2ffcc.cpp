@@ -162,7 +162,7 @@ void fn_7100a2ffcc(UnkSoundProofTrigger_la2ffcc* self) {
             continue;
         if (muffle) {
             u32 mask = AllChannels_ovb0008();
-            fn_710071a398(audio, &mask, 0.001f, self->field_0xaec);
+            fn_710071a398(reinterpret_cast<UnkAudioVolumes_l71a398*>(audio), &mask, 0.001f, self->field_0xaec);
         } else {
             u32 groups = restored;
             fn_710071f634(audio, &groups, level, self->field_0xaec);
