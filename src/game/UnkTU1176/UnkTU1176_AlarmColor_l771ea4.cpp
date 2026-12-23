@@ -132,7 +132,7 @@ void fn_7100771ea4(UnkSmOwner_A5_b62<0x30>* owner, f32 dt) {
     ReflectedObject* ai_object = emmy->actor->ai;
     if (!ai_object)
         return;
-    const UnkAlarmTunable_l771ea4& tunable = reinterpret_cast<const UnkAlarmTunable_l771ea4&>(g_unk_71726e0aa8);
+    const UnkAlarmTunable_l771ea4& tunable = reinterpret_cast<const UnkAlarmTunable_l771ea4&>(g_tunable_emmy_ai_component);
     f32 interval = tunable.interval;
     f32 speed = tunable.speed;
     if (!fn_710009d50c(ai_object->refl_GetDynamicClass(), fn_710053b934()))

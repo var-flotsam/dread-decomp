@@ -9,7 +9,7 @@ struct UnkPlayerLife_ovb0049;
 struct UnkGrabLife_A2_b71;
 struct UnkGrabRequest_A2_b71;
 struct UnkPlayerLifeTunable;
-extern UnkPlayerLifeTunable g_unk_7172a0a0a8;  // CTunablePlayerLifeComponent (game/UnkPlayerLifeTunable.h)
+extern UnkPlayerLifeTunable g_tunable_player_life_component;  // CTunablePlayerLifeComponent (game/UnkPlayerLifeTunable.h)
 u32 fn_7101166c6c(UnkGrabLife_A2_b71* self, UnkGrabRequest_A2_b71* request);
 void fn_7101164cc0(UnkPlayerLife_ovb0049* self);
 void fn_710116a168(void* target, void* key);

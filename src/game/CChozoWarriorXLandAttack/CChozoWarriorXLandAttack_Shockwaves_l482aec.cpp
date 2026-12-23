@@ -30,7 +30,7 @@ struct UnkLandTunables_l482aec {
 };
 
 static inline const UnkLandTunables_l482aec& LandTunables() {
-    return reinterpret_cast<const UnkLandTunables_l482aec&>(g_unk_71726ce200);
+    return reinterpret_cast<const UnkLandTunables_l482aec&>(g_tunable_char_class_chozo_warrior_x_land_attack);
 }
 
 // The shock wave description fn_71009f35b0 builds and fn_71003cc474 destroys (0x210 bytes).

@@ -21,7 +21,7 @@ struct UnkStruct_71729cf280 {
     u8 pad_0x0[0x22b8];
     f32 field_0x22b8;
 };
-extern UnkStruct_71729cf280 g_unk_71729cf280;
+extern UnkStruct_71729cf280 g_tunable_shot_manager;
 
 // A counted reference released on destruction.
 struct UnkShotRef_lecc424 {
@@ -133,7 +133,7 @@ static inline void AssignWeak(WeakHandle** slot, WeakHandle* const* other) {
 
 void fn_7100ecc424(UnkShot_lecc424* self, const UnkShotParams_lecc424* params, UnkWeakTarget* shooter,
                    UnkShotSource_lecc424* source, void* arg, bool flag) {
-    self->speed = g_unk_71729cf280.field_0x22b8;
+    self->speed = g_tunable_shot_manager.field_0x22b8;
     self->field_0xf8.Clear();
     self->field_0x120.Clear();
 

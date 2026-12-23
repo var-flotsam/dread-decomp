@@ -19,16 +19,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CProgressStatsManager::CTunableProgressStatManager
-extern bool refl_fields_added asm("g_unk_71729ce170");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71729ce138");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ec60f4");
+extern CProgressStatsManager::CTunableProgressStatManager g_tunable_progress_stat_manager;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CProgressStatsManager::CTunableProgressStatManager::refl_AddAttributes(CClass*) {}
 void CProgressStatsManager::CTunableProgressStatManager::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bDebugEnabled", offsetof(CTunableProgressStatManager, bDebugEnabled), (DefaultValue, false));
@@ -37,7 +35,7 @@ void CProgressStatsManager::CTunableProgressStatManager::refl_AddFields(CClass* 
     DREAD_REFLECTED_FIELD(s32, "iDebugExtraPlayerDeaths", offsetof(CTunableProgressStatManager, iDebugExtraPlayerDeaths), (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(s32, "iDebugExtraDamageReceived", offsetof(CTunableProgressStatManager, iDebugExtraDamageReceived), (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(s32, "iDebugExtraSaveCount", offsetof(CTunableProgressStatManager, iDebugExtraSaveCount), (DefaultValue, 0));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_progress_stat_manager, "");
 }
 bool CProgressStatsManager::CTunableProgressStatManager::refl_Equals(const void*, const void*) { return false; }
 s32 CProgressStatsManager::CTunableProgressStatManager::refl_Hash() { return -1; }

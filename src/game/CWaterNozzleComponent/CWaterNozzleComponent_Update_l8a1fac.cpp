@@ -31,7 +31,7 @@ struct UnkNozzleTunable_l8a1fac {
     u8 pad_0x0[0x24];
     f32 duration;  // 0x24
 };
-extern UnkNozzleTunable_l8a1fac g_unk_717272dba8;
+extern UnkNozzleTunable_l8a1fac g_tunable_water_nozzle;
 
 struct UnkNozzleTarget_l8a1fac {
     u8 pad_0x0[0x54];
@@ -154,7 +154,7 @@ static inline void Follow(UnkWaterNozzle_l8a1fac* self, void* water) {
 
 void fn_71008a1fac(UnkWaterNozzle_l8a1fac* self, f32 dt) {
     if (self->active) {
-        if (!(self->timer >= g_unk_717272dba8.duration)) {
+        if (!(self->timer >= g_tunable_water_nozzle.duration)) {
             if (Target(self)) {
                 if (void* water = fn_71008a1ed0(Target(self)))
                     Follow(self, water);

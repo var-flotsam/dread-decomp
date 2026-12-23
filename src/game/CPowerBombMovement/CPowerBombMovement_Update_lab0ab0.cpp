@@ -110,7 +110,7 @@ struct UnkPbTunables_lab0ab0 {
     f32 field_0x2c;  // the growth speed
     f32 field_0x30;  // the shrink speed
 };
-extern UnkPbTunables_lab0ab0 g_unk_7172754138;
+extern UnkPbTunables_lab0ab0 g_tunable_power_bomb_movement;
 
 struct UnkPbPos_lab0ab0 {
     u8 pad_0x0[0x44];
@@ -189,7 +189,7 @@ static inline UnkPbParasite_lab0ab0* Parasite(UnkTgmRef_b205* ref) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
-    const UnkPbTunables_lab0ab0& tunables = g_unk_7172754138;
+    const UnkPbTunables_lab0ab0& tunables = g_tunable_power_bomb_movement;
     if (self->field_0x4c8) {
         fn_7100e2f030(HitManager(), self->owner);
         if (self->field_0x4cc >= tunables.field_0x24)

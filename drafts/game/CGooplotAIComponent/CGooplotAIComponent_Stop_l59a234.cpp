@@ -65,7 +65,7 @@ struct UnkGooplotList_l59a234 {
     }
 };
 
-// The unit's tunable (g_unk_71726e72b8).
+// The unit's tunable (g_tunable_char_class_gooplot_ai_component).
 struct UnkGooplotTunable_l59a234 {
     u8 pad_0x0[0x48];
     s32 step;  // 0x48
@@ -133,5 +133,5 @@ void fn_710059a234(UnkGooplotAI_l59a234* self, void* arg) {
     UnkGooplotState_l59a234& state = self->state;
     const f32 yaw = self->owner->GetAngle().y;
     self->owner->SetAngle(base::math::Vector3(0.0f, yaw, 0.0f));
-    state.Restart(reinterpret_cast<const UnkGooplotTunable_l59a234&>(g_unk_71726e72b8));
+    state.Restart(reinterpret_cast<const UnkGooplotTunable_l59a234&>(g_tunable_char_class_gooplot_ai_component));
 }

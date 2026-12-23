@@ -46,22 +46,20 @@ DREAD_REFLECTED_DECLARED_CLASS(CReserveTankInfo, CGameObject);
 const base::reflection::CClass* CReserveTankInfo::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CReserveTankInfo::CTunableReserveTanks
-extern bool refl_fields_added asm("g_unk_71729dbbf0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71729dbbc0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100f105b8");
+extern CReserveTankInfo::CTunableReserveTanks g_tunable_reserve_tanks;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CReserveTankInfo::CTunableReserveTanks::refl_AddAttributes(CClass*) {}
 void CReserveTankInfo::CTunableReserveTanks::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fLifeTankSize", offsetof(CTunableReserveTanks, fLifeTankSize), (DefaultValue, 99.0f), (Description, "Size of the life tank"));
     DREAD_REFLECTED_FIELD(f32, "fSETankSize", offsetof(CTunableReserveTanks, fSETankSize), (DefaultValue, 500.0f), (Description, "Size of the special energy tank"));
     DREAD_REFLECTED_FIELD(f32, "fMissileTankSize", offsetof(CTunableReserveTanks, fMissileTankSize), (DefaultValue, 30.0f), (Description, "Size of the missile tank"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Amiibo");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_reserve_tanks, "Amiibo");
 }
 bool CReserveTankInfo::CTunableReserveTanks::refl_Equals(const void*, const void*) { return false; }
 s32 CReserveTankInfo::CTunableReserveTanks::refl_Hash() { return -1; }

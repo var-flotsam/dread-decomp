@@ -1028,14 +1028,6 @@ char* fn_71008a8788() {
     return callee::fn_71008e2310();
 }
 
-namespace callee { char* fn_71008a5a9c(); }
-namespace h { extern HIDDEN char g_unk_717272eb78[]; }
-char* fn_71008a878c() {
-    char* r0_0 = callee::fn_71008a5a9c();
-    char* r1_0 = (char*)h::g_unk_717272eb78;
-    return r1_0;
-}
-
 u32 fn_71008a88ac() {
     u32 r0_0 = 0x1;
     return r0_0;

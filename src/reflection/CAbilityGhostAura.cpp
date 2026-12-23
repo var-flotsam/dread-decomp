@@ -40,15 +40,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CAbilityGhostAura, CAbility);
 
 // CAbilityGhostAura::CTunableAbilityGhostAura
-namespace CAbilityGhostAura::CTunableAbilityGhostAura { extern bool refl_fields_added asm("g_unk_71726af450"); }
-namespace CAbilityGhostAura::CTunableAbilityGhostAura { extern base::tunable::CTunable refl_tunable asm("g_unk_71726af3a0"); }
-namespace CAbilityGhostAura::CTunableAbilityGhostAura { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100308690"); }
+namespace CAbilityGhostAura::CTunableAbilityGhostAura { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_ability_ghost_aura;
+namespace CAbilityGhostAura::CTunableAbilityGhostAura { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CAbilityGhostAura::CTunableAbilityGhostAura {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinDistance", 0x24, (DefaultValue, 100.0f));
@@ -89,7 +89,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bChainWithDirectionTrigger", 0xa8, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bChainWithButtonTrigger", 0xa7, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bCloseAnimationWithoutInput", 0xa9, (DefaultValue, false));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_ability_ghost_aura, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

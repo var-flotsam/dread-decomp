@@ -70,7 +70,7 @@ void fn_710032f35c(UnkSmShinespark_A1_b64* ability, const base::math::CVector3D&
     f32 current = self->targetAngle;
     f32 elapsed = self->elapsed;
     const UnkShinesparkTunable_l32f35c* tunable =
-        reinterpret_cast<const UnkShinesparkTunable_l32f35c*>(&g_unk_71726b0378);
+        reinterpret_cast<const UnkShinesparkTunable_l32f35c*>(&g_tunable_ability_shinespark);
     f32 duration = tunable->turnTime;
     f32 angle;
     if (elapsed < duration) {

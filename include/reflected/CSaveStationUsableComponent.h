@@ -32,7 +32,7 @@ public:
     ~CSaveStationUsableComponent() override;
     base::snd::SoundHandle save_sound;  // 0x540: the save sound while it plays (the name is inferred)
     bool game_saved = false;  // 0x550: whether the save asked for has been written (the name is inferred)
-    f32 level_music_wait_time = 0.0f;  // 0x554: the time spent waiting to start the level music (the name is inferred, after that function)
+    f32 level_music_wait_time = 0.0f;  // 0x554: the time spent waiting to start the level music (the name is inferred)
     f32 save_time = 0.0f;  // 0x558: the time since the save began (the name is inferred)
     // Documented unknown: a time or factor of 0.5 only the constructor sets (data/documented_unknowns.csv)
     f32 field_0x55c = 0.5f;  // 0x55c

@@ -49,7 +49,7 @@ bool fn_7100eb2eac(UnkMinimapManager_leb2eac* self, const CStrId* id) {
     UnkMinimapView_leb2eac* current = fn_710002fb70(self->timer) ? &self->views[1] : &self->views[0];
     UnkMinimapView_leb2eac* other = fn_710002fb70(self->timer) ? &self->views[0] : &self->views[1];
     const UnkMinimapTunableView_leb2eac& tunable =
-        reinterpret_cast<const UnkMinimapTunableView_leb2eac&>(g_unk_71727ca410);
+        reinterpret_cast<const UnkMinimapTunableView_leb2eac&>(g_tunable_minimap_manager);
     current->field_0x20 = tunable.field_0x294;
     current->field_0x24 = tunable.field_0x298;
     current->field_0x34 = tunable.field_0x2b8;

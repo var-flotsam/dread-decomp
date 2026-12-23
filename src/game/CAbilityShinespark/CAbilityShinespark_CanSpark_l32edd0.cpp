@@ -99,7 +99,7 @@ bool fn_710032edd0(UnkShinespark_l32ec84* ability, f32* dir_mask, f32* kind_mask
     if (!((*dirs >> dir) & 1))
         return false;
 
-    const UnkSparkTunable_l32edd0* tunable = reinterpret_cast<const UnkSparkTunable_l32edd0*>(&g_unk_71726b0378);
+    const UnkSparkTunable_l32edd0* tunable = reinterpret_cast<const UnkSparkTunable_l32edd0*>(&g_tunable_ability_shinespark);
     if (tunable->cool_sparks_once && self->name.data != base::global::CStrId::Empty().data) {
         UnkGameManager* manager = g_unk_7101d47310;
         CBlackboard* blackboard = &manager->field_0x968;

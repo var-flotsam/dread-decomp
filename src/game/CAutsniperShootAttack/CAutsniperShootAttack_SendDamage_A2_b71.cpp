@@ -1,7 +1,7 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): sends the owner's (+0x8, fn_7100d7c990)
 // component at +0x1c0 a damage request (fn_71008c0c74, virtual 0x188) with the unit's static string id at
 // +0xb8, the weak handle of the owner (fn_7100d78378) at +0x8, the tunable's value (+0x54 of
-// g_unk_7172716160, fn_71008c1538), flags 0x400000 (+0xb4), the attack's point (+0x70) at +0x6c and bit 3
+// g_tunable_char_class_attack_component, fn_71008c1538), flags 0x400000 (+0xb4), the attack's point (+0x70) at +0x6c and bit 3
 // of +0x94 set. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -65,7 +65,7 @@ void CAutsniperShootAttack_SendLaserDamageRequest(UnkSniperShoot_A2_b71* self) {
     request.Id() = g_unk_71726bf858;
     AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner)));
     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + 0x54));
+                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) + 0x54));
     request.flags = 0x400000;
     request.field_0x21 = false;
     request.field_0x2a = false;

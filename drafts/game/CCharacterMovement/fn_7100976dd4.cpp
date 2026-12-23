@@ -15,7 +15,7 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-extern base::reflection::UnkTunable g_unk_717273a7a0;
+extern base::reflection::UnkTunable g_tunable_character_movement;
 
 struct UnkMatrix44_7100078c9c {
     f32 m[16];
@@ -175,7 +175,7 @@ bool fn_7100976dd4(UnkMovement_l976dd4* self, base::math::Vector3* pos, base::ma
                 if (hits.begin() == hits.end()) {
                     ok = true;
                 } else {
-                    f32 best = reinterpret_cast<UnkMovementTunable_l976dd4&>(g_unk_717273a7a0).max_push;
+                    f32 best = reinterpret_cast<UnkMovementTunable_l976dd4&>(g_tunable_character_movement).max_push;
                     base::math::Vector3 push(0.0f, 0.0f, 0.0f);
                     for (UnkPushHit_l976dd4* it = hits.begin(); it != hits.end(); ++it) {
                         f32 dy = it->point.y - p.y;

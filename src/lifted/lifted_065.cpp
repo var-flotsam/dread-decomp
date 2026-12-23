@@ -781,14 +781,6 @@ L_710065e200:;
     return;
 }
 
-namespace callee { char* fn_710065da4c(); }
-namespace h { extern HIDDEN char g_unk_71726fccf0[]; }
-char* fn_710065e5fc() {
-    char* r0_0 = callee::fn_710065da4c();
-    char* r1_0 = (char*)h::g_unk_71726fccf0;
-    return r1_0;
-}
-
 extern char g_unk_7101a5b418[];
 namespace callee { char* fn_7100023854(char*); }
 namespace callee { char* fn_71010f813c(char*); }

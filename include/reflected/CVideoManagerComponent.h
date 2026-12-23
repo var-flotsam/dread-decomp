@@ -29,8 +29,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CVideoManagerComponent() override;
-    base::global::CStrId video_1;  // 0x40: the first video to play (the name is inferred)
-    base::global::CStrId video_2;  // 0x48: the second video to play (the name is inferred)
+    base::global::CStrId video_1;  // 0x40: the video opened on the player's channel 0x19 (the name is inferred)
+    base::global::CStrId video_2;  // 0x48: the video opened on the player's channel 0x1a, along with video_1 (the name is inferred)
     base::global::CFilePathStrId sVideoAux_1_Path;  // 0x50: the property sVideoAux_1_Path of its reflection, which the getter finds here (the name is the property's)
     base::global::CFilePathStrId sVideoAux_2_Path;  // 0x58: the property sVideoAux_2_Path of its reflection, which the getter finds here (the name is the property's)
 };

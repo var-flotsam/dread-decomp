@@ -1,0 +1,28 @@
+#pragma once
+
+// What CGun's header needs beyond the reflected types: the billboards a gun draws. No RTTI, reflected type or
+// string names either type; the names are inferred from use.
+#include <array>
+
+#include "base/color/CColor4F.h"
+#include "base/math/CVector.h"
+#include "types.h"
+
+// The scene node a gun adds to the render manager for a billboard, with the billboard at +0x128 (created by
+// fn_71008366fc). Only pointers to it are used here.
+struct BillboardNode;
+
+// One quad of a billboard, as the billboard's drawing reads it (fn_71001b5348): its corners lie around
+// `position`, off it by the billboard's size times the scales. A quad with a zero scale is not drawn; a negative
+// scale mirrors the texture's cell.
+struct BillboardInstance {
+    base::math::CVector3D position;
+    base::color::CColor4F color;
+    f32 field_0x1c;   // the constructor leaves it unset and the drawing does not read it
+    u8 cell_column;   // 0x20: the cell of the texture's grid it shows
+    u8 cell_row;      // 0x21
+    s8 width_scale;   // 0x22
+    s8 height_scale;  // 0x23
+    bool field_0x24;  // cleared by the constructor; the drawing does not read it
+};
+static_assert(sizeof(BillboardInstance) == 0x28, "BillboardInstance layout");

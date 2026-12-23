@@ -305,7 +305,7 @@ void fn_71005fc028(UnkKraidAI_l5fc028* self) {
     self->field_0x149a8 = -1.0f;
     Refresh(&self->first_link, &self->first);
     Refresh(&self->second_link, &self->second);
-    UnkKraidTunable_l5fc028* tunable = reinterpret_cast<UnkKraidTunable_l5fc028*>(&g_unk_71726f3440);
+    UnkKraidTunable_l5fc028* tunable = reinterpret_cast<UnkKraidTunable_l5fc028*>(&g_tunable_char_class_kraid_ai_component);
     if (tunable->mode == 1)
         self->vf_0x208(true, true);
     if (UnkKraidSceneObject_l5fc028* object = self->owner->scene->object)

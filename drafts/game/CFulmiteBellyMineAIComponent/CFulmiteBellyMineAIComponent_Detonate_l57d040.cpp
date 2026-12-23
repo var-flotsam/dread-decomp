@@ -52,7 +52,7 @@ struct UnkBellyMineTunable_l57d040 {
     f32 field_0x518;
 };
 
-// The attack component's tunables (g_unk_7172716160).
+// The attack component's tunables (g_tunable_char_class_attack_component).
 struct UnkAttackTunables_l57d040 {
     u8 pad_0x0[0x438];
     f32 explosion_damage;  // 0x438
@@ -153,7 +153,7 @@ static inline bool IsInCurrentSubArea_l57d040(UnkBellyMineAI_b60* self) {
 // Sets the explosion's effect and returns the damage that goes with it.
 static inline f32 SetEffect_l57d040(UnkShockWaveDesc_l57d040* desc) {
     desc->Effect() = g_unk_71726e4740;
-    return reinterpret_cast<const UnkAttackTunables_l57d040&>(g_unk_7172716160).explosion_damage;
+    return reinterpret_cast<const UnkAttackTunables_l57d040&>(g_tunable_char_class_attack_component).explosion_damage;
 }
 
 static inline void SetAll_l57d040(UnkTimelineComponent* timeline, UnkBellyMineKey_b60* key) {

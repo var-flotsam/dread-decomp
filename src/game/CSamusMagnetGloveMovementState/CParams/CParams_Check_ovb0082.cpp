@@ -13,7 +13,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 static inline f32 TunableAt(u32 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_717273c650) + offset);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_samus_magnet_glove_movement_state) + offset);
 }
 
 struct UnkMagnetRef_ovb0082_ovb0082 {

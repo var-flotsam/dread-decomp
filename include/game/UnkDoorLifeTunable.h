@@ -1,6 +1,6 @@
 #pragma once
 
-// CDoorLifeComponent::CTunableDoorLifeComponent's data (0x38 bytes), the tunable g_unk_7172731368. Members and
+// CDoorLifeComponent::CTunableDoorLifeComponent's data (0x38 bytes), the tunable g_tunable_door_life_component. Members and
 // offsets are reflection's (tools/gen_fields.py); bForceAllDoorsOpened is reflected without an offset and sits in
 // the gap at 0x2c, where the door's update (src/game/UnkTU1376) reads it. The type keeps a placeholder name
 // because the generated reflection uses the class's name as a namespace. Its static initialiser is
@@ -21,4 +21,4 @@ static_assert(__builtin_offsetof(UnkDoorLifeTunable, bForceAllDoorsOpened) == 0x
 static_assert(__builtin_offsetof(UnkDoorLifeTunable, fIceBlockOffSet) == 0x30, "layout");
 static_assert(sizeof(UnkDoorLifeTunable) == 0x38, "layout");
 
-extern UnkDoorLifeTunable g_unk_7172731368;
+extern UnkDoorLifeTunable g_tunable_door_life_component;

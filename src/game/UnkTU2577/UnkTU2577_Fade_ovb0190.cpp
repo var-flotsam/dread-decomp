@@ -12,7 +12,7 @@ struct CSubAreaManager;
 struct UnkSubArea;
 
 
-// The fade durations of the sub-area change (g_unk_71729da878's tunable, as far as read here).
+// The fade durations of the sub-area change (g_tunable_sub_area_manager's tunable, as far as read here).
 struct UnkTunable {
     u8 pad_0x0[0x24];
     f32 field_0x24;
@@ -99,8 +99,8 @@ void fn_7100ee4d34(UnkSubAreaMgr_b190_ee4d34* self, f32 dt) {
         }
         self->field_0x988 = self->field_0x988 + dt;
         f32 elapsed = self->field_0x988;
-        f32 out_alpha = LerpClamped(1.0f, 0.0f, elapsed / g_unk_71729da878.field_0x28);
-        f32 in_alpha = LerpClamped(0.0f, 1.0f, elapsed / g_unk_71729da878.field_0x24);
+        f32 out_alpha = LerpClamped(1.0f, 0.0f, elapsed / g_tunable_sub_area_manager.field_0x28);
+        f32 in_alpha = LerpClamped(0.0f, 1.0f, elapsed / g_tunable_sub_area_manager.field_0x24);
         ApplyAll(&self->field_0x960, out_alpha);
         ApplyAll(&self->field_0x938, in_alpha);
         break;

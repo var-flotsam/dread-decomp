@@ -40,15 +40,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CMetroidCameraCtrl, CCameraBoundaryCtrl);
 
 // CMetroidCameraCtrl::CTunableMetroidCameraCtrl
-namespace CMetroidCameraCtrl::CTunableMetroidCameraCtrl { extern bool refl_fields_added asm("g_unk_7172738cb8"); }
-namespace CMetroidCameraCtrl::CTunableMetroidCameraCtrl { extern base::tunable::CTunable refl_tunable asm("g_unk_7172738c28"); }
-namespace CMetroidCameraCtrl::CTunableMetroidCameraCtrl { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710093446c"); }
+namespace CMetroidCameraCtrl::CTunableMetroidCameraCtrl { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_metroid_camera_ctrl;
+namespace CMetroidCameraCtrl::CTunableMetroidCameraCtrl { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CMetroidCameraCtrl::CTunableMetroidCameraCtrl {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fZoomMinDistCamZ", 0x28, (DefaultValue, 1000.0f));
@@ -75,7 +75,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fEmmyDistanceZoomWalkOCStoppedCamMaxOffsetX", 0x7c, (DefaultValue, 100.0f), (Description, "Obsolete"));
     DREAD_REFLECTED_FIELD(f32, "fEmmyDistanceZoomWalkDisableAutoFocusEmmyExtraDistance", 0x80, (DefaultValue, 300.0f));
     DREAD_REFLECTED_FIELD(f32, "fEmmyDistanceZoomWalkAutoFocusDistCamZ", 0x84, (DefaultValue, 1600.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MetroidCameraCtrl");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_metroid_camera_ctrl, "MetroidCameraCtrl");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

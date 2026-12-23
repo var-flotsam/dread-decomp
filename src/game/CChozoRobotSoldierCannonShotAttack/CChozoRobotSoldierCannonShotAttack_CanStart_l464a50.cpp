@@ -84,7 +84,7 @@ bool fn_7100464a50(UnkCannonShot_l464a50* self, void* arg, u32 mode) {
     ReflectedObject* ai = self->owner->ai;
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710046ea2c())) {
         if (fn_71004718fc(reinterpret_cast<UnkRobotSoldierAI_b49*>(ai)) &&
-            !(fn_71004738b8(AsAI(ai)) >= reinterpret_cast<const UnkCannonShotTunable_l464a50*>(&g_unk_71726ca688)->field_0x30))
+            !(fn_71004738b8(AsAI(ai)) >= reinterpret_cast<const UnkCannonShotTunable_l464a50*>(&g_tunable_char_class_chozo_robot_soldier_cannon_shot_attack)->field_0x30))
             return false;
         const bool held = fn_7100474b20(AsAI(ai));
         u32 free = !held;

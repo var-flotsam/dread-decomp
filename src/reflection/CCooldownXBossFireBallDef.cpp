@@ -2,14 +2,12 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (4 types):
-// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
-// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
-// in a namespace of its name
-// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
-// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
-// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
-// byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedFields.h"
@@ -20,12 +18,13 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassCooldownXBossWindTunnelAttack.h"
+#include "reflected/CCharClassCooldownXBossWindTunnelAttack/CTunableCharClassCooldownXBossWindTunnelAttack.h"
 #include "reflected/CCooldownXBossFireBallDef.h"
+#include "reflected/CCooldownXBossFireWallDef.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
@@ -63,27 +62,23 @@ const base::reflection::CClass* CCooldownXBossFireBallDef::refl_GetDynamicClass(
 #pragma GCC diagnostic pop
 
 // CCooldownXBossFireWallDef
-namespace CCooldownXBossFireWallDef {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CCooldownXBossFireBallDef>", "tFireBalls", 0x8);
-    DREAD_REFLECTED_FIELD(f32, "fDelay", 0x30, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHorizontalOffset", 0x34, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(bool, "bSpawnWallDamage", 0x38, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bStartWind", 0x39, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bStartStun", 0x3a, (DefaultValue, false));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCooldownXBossFireWallDef::refl_AddAttributes(CClass*) {}
+void CCooldownXBossFireWallDef::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CCooldownXBossFireBallDef>", "tFireBalls", offsetof(CCooldownXBossFireWallDef, tFireBalls));
+    DREAD_REFLECTED_FIELD(f32, "fDelay", offsetof(CCooldownXBossFireWallDef, fDelay), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHorizontalOffset", offsetof(CCooldownXBossFireWallDef, fHorizontalOffset), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(bool, "bSpawnWallDamage", offsetof(CCooldownXBossFireWallDef, bSpawnWallDamage), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bStartWind", offsetof(CCooldownXBossFireWallDef, bStartWind), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bStartStun", offsetof(CCooldownXBossFireWallDef, bStartStun), (DefaultValue, false));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x40;
+bool CCooldownXBossFireWallDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCooldownXBossFireWallDef::refl_Hash() { return -1; }
+const base::reflection::CType& CCooldownXBossFireWallDef::refl_TypeOf(const void* obj) { return *static_cast<const CCooldownXBossFireWallDef*>(obj)->refl_GetDynamicClass(); }
+void CCooldownXBossFireWallDef::refl_Destroy(void* obj) { static_cast<CCooldownXBossFireWallDef*>(obj)->~CCooldownXBossFireWallDef(); }
+struct CCooldownXBossFireWallDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCooldownXBossFireWallDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -94,37 +89,35 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCooldownXBossFireWallDef
-DREAD_REFLECTED_ROOT_CLASS(CCooldownXBossFireWallDef);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CCooldownXBossFireWallDef);
+#pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack
-namespace CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack { extern bool refl_fields_added asm("g_unk_71726d6468"); }
-namespace CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726d6438"); }
-namespace CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004b92c8"); }
-namespace CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+extern CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack g_tunable_char_class_cooldown_x_boss_wind_tunnel_attack;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_AddFields(CClass* cls) {
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(s32, "iForcedPattern", 0x24, (DefaultValue, -1));
-    DREAD_REFLECTED_FIELD(f32, "fShinesparkChargeExtensionWindTunnelPlayRate", 0x28, (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossWindTunnelAttack, bEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iForcedPattern", offsetof(CTunableCharClassCooldownXBossWindTunnelAttack, iForcedPattern), (DefaultValue, -1));
+    DREAD_REFLECTED_FIELD(f32, "fShinesparkChargeExtensionWindTunnelPlayRate", offsetof(CTunableCharClassCooldownXBossWindTunnelAttack, fShinesparkChargeExtensionWindTunnelPlayRate), (DefaultValue, 1.0f));
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_cooldown_x_boss_wind_tunnel_attack, "CooldownXBoss");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassCooldownXBossWindTunnelAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassCooldownXBossWindTunnelAttack*>(obj)->~CTunableCharClassCooldownXBossWindTunnelAttack(); }
+void* CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassCooldownXBossWindTunnelAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -135,50 +128,43 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossWindTunnelAttack
-namespace CCharClassCooldownXBossWindTunnelAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sEndAttackAnim", 0x100, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sShotAttackAnim", 0x108, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sStunAttackAnim", 0x110, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(s32, "iNumShots", 0x118, (DefaultValue, 8));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToEndAttack", 0x11c, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>>", "tLaunchPatterns", 0x120);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossWindTunnelAttack::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossWindTunnelAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sEndAttackAnim", offsetof(CCharClassCooldownXBossWindTunnelAttack, sEndAttackAnim), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sShotAttackAnim", offsetof(CCharClassCooldownXBossWindTunnelAttack, sShotAttackAnim), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sStunAttackAnim", offsetof(CCharClassCooldownXBossWindTunnelAttack, sStunAttackAnim), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(s32, "iNumShots", offsetof(CCharClassCooldownXBossWindTunnelAttack, iNumShots), (DefaultValue, 8));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToEndAttack", offsetof(CCharClassCooldownXBossWindTunnelAttack, fTimeToEndAttack), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>>", "tLaunchPatterns", offsetof(CCharClassCooldownXBossWindTunnelAttack, tLaunchPatterns));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x148;
+bool CCharClassCooldownXBossWindTunnelAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassCooldownXBossWindTunnelAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossWindTunnelAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCooldownXBossWindTunnelAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossWindTunnelAttack::refl_Destroy(void* obj) { static_cast<CCharClassCooldownXBossWindTunnelAttack*>(obj)->~CCharClassCooldownXBossWindTunnelAttack(); }
+struct CCharClassCooldownXBossWindTunnelAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCooldownXBossWindTunnelAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCooldownXBossWindTunnelAttack
-DREAD_REFLECTED_CLASS(CCharClassCooldownXBossWindTunnelAttack, CCharClassCooldownXBossAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossWindTunnelAttack, CCharClassCooldownXBossAttack);
+const base::reflection::CClass* CCharClassCooldownXBossWindTunnelAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 const base::reflection::CType* fn_71004b7e3c();
 const base::reflection::CType* fn_71004b8508();
 void fn_71004ba55c();
 void fn_71004ba5c4();
 void fn_71004ba5d0();
-void fn_71004ba5e0();
-void fn_71004ba5f4();
-void fn_71004ba5fc();
-void fn_71004ba610();
-void fn_71004ba618();
-void fn_71004ba624();
-void fn_71004ba630();
-void fn_71004ba634();
-void fn_71004ba648();
 void fn_71004ba7bc();
 void fn_71004ba824();
 void fn_71004ba848();
@@ -278,33 +264,20 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_71004b8bd4> {
     static constexpr SlotFn const_end = &fn_71004c0c54;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_71004b8bd4*, void*);
-struct UnkRefl_fn_71004ba3ec;
-struct UnkRefl_fn_71004b5dc0;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71004ba3ec> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CCooldownXBossFireWallDef*>::TypeOf(const void*) { return *base::reflection::PointerType<CCooldownXBossFireWallDef*>::Get(); }
+template struct base::reflection::ValueOps<CCooldownXBossFireWallDef*>;
+template <>
+struct base::reflection::PointerTypeDescription<CCooldownXBossFireWallDef*> : base::reflection::ValueOpsDescription<CCooldownXBossFireWallDef*> {
+    static constexpr const char* name = "CCooldownXBossFireWallDef*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71004ba610;
-    static constexpr SlotFn copy_construct = &fn_71004ba618;
-    static constexpr SlotFn move_construct = &fn_71004ba624;
-    static constexpr SlotFn destroy = &fn_71004ba630;
-    static constexpr SlotFn copy_assign = &fn_71004ba634;
-    static constexpr SlotFn move_assign = &fn_71004ba648;
-    static constexpr SlotFn equals = &fn_71004ba5e0;
-    static constexpr SlotFn hash = &fn_71004ba5f4;
-    static constexpr SlotFn type_of = &fn_71004ba5fc;
     static constexpr SlotFn get = &fn_71004ba55c;
     static constexpr SlotFn set = &fn_71004ba5c4;
     static constexpr SlotFn increment = &fn_71004ba5d0;
     static const CType* pointee() { return CCooldownXBossFireWallDef::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71004b5dc0> {
-    static constexpr const char* name = "CCooldownXBossFireWallDef*";
-    using Init = UnkRefl_fn_71004ba3ec;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71004ba3ec*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71004b5dc0>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CCooldownXBossFireWallDef**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CCooldownXBossFireWallDef*>::Get();
 struct UnkRefl_fn_71004ba65c;
 struct UnkRefl_fn_71004b5e9c;
 template <>

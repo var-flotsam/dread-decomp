@@ -196,7 +196,7 @@ static inline UnkManager* SubAreaManager() {
 // Whether the ghost aura may start: it is ready, its tunable lets the button start it and the sub-area allows it.
 static inline bool CanStartGhostAura(CAbility* ghost) {
     bool ready = fn_71003091a0(reinterpret_cast<UnkGhostAura_b66a2*>(ghost));
-    return reinterpret_cast<const UnkGhostAuraTunable_l2fe9c0&>(g_unk_71726af3a0).field_0xa7 && ready &&
+    return reinterpret_cast<const UnkGhostAuraTunable_l2fe9c0&>(g_tunable_ability_ghost_aura).field_0xa7 && ready &&
            (SubAreaManager()->ready == 1 || SubAreaManager()->ready == 0);
 }
 
@@ -228,7 +228,7 @@ static inline void SetTimelineKey(UnkActor* owner, const u64* key) {
 static inline const u64* ChargeKey() { return reinterpret_cast<const u64*>(&g_unk_7101648cf8); }
 
 static inline const UnkLockonTunable_l2fe9c0& LockonTunable() {
-    return reinterpret_cast<const UnkLockonTunable_l2fe9c0&>(g_unk_71726af8b0);
+    return reinterpret_cast<const UnkLockonTunable_l2fe9c0&>(g_tunable_ability_multi_lockon);
 }
 
 static inline UnkManagerTimes_l2fe9c0* Manager() {
@@ -260,7 +260,7 @@ static inline bool IsShinesparkBlocked(const CAbilityComponent* self) {
     auto* stick = static_cast<UnkInputStick_l2fe9c0*>(owner->field_0x1d8);
     f32 length = stick->length;
     f32 angle = atan2f(stick->y, fabsf(stick->x));
-    const auto& limits = reinterpret_cast<const UnkAimLimits_l2fe9c0&>(g_unk_71726b1438);
+    const auto& limits = reinterpret_cast<const UnkAimLimits_l2fe9c0&>(g_tunable_aim);
     return length > 0.0f && angle > limits.min_angle && angle < limits.max_angle;
 }
 
@@ -311,7 +311,7 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
     void* grab = Owner(self)->field_0x260;
     if (!(grab && fn_710113d83c(grab)) && self->field_0xd1) {
         CAbility* optic = fn_7100300380(self, &fn_7100323590());
-        const auto& optic_tunable = reinterpret_cast<const UnkOpticTunable_l2fe9c0&>(g_unk_71726affc0);
+        const auto& optic_tunable = reinterpret_cast<const UnkOpticTunable_l2fe9c0&>(g_tunable_ability_optic_camouflage);
         s32 hold_mode = optic_tunable.hold_mode;
         s32 button_mode = optic_tunable.button_mode;
         bool optic_on = hold_mode == 0 && optic->State() == 6;

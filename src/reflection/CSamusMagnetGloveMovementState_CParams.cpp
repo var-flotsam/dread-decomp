@@ -42,16 +42,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CSamusMagnetGloveMovementState::CParams, CSamusMo
 const base::reflection::CClass* CSamusMagnetGloveMovementState::CParams::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState
-extern bool refl_fields_added asm("g_unk_717273c6b0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717273c650");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71009a5de4");
+extern CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState g_tunable_samus_magnet_glove_movement_state;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_AddAttributes(CClass*) {}
 void CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bAnalogAimLimitAngles", offsetof(CTunableSamusMagnetGloveMovementState, bAnalogAimLimitAngles), (DefaultValue, false), (Description, "Whether to apply limits to analog aim while in magnet"));
@@ -71,7 +69,7 @@ void CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl
     DREAD_REFLECTED_FIELD(bool, "bSpiderPoseRequiresRetap", offsetof(CTunableSamusMagnetGloveMovementState, bSpiderPoseRequiresRetap), (DefaultValue, false), (Description, "Whether player must retap input to allow spider pose or use configured time instead"));
     DREAD_REFLECTED_FIELD(f32, "fMagnetWallJumpIgnoreMovementTime", offsetof(CTunableSamusMagnetGloveMovementState, fMagnetWallJumpIgnoreMovementTime), (DefaultValue, 0.2f), (Description, "After jumping from a magnet wall, time while movement input towards that wall is ignored"));
     DREAD_REFLECTED_FIELD(f32, "fOpticalCamouflageMagnetWallJumpIgnoreMovementTime", offsetof(CTunableSamusMagnetGloveMovementState, fOpticalCamouflageMagnetWallJumpIgnoreMovementTime), (DefaultValue, 0.4f), (Description, "After jumping from a magnet wall with Optical Camouflage enabled, time while movement input towards that wall is ignored"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MagnetGlove");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_samus_magnet_glove_movement_state, "MagnetGlove");
 }
 bool CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_Equals(const void*, const void*) { return false; }
 s32 CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_Hash() { return -1; }

@@ -1,7 +1,7 @@
 // CChozoCommanderKiGrabAttack's unit (tools/tu_map.py): sends the owner's (+0x8) character class (+0x220)
 // the hash for a kind: kinds 3 and 4 hash one of the Samus sequence names (aura with the flag at +0x13d
 // set, else counter), the rest come from a table; -1 sends nothing and returns false. The request carries
-// the value, or the default block (g_unk_7172769740) for -1, with first descriptor g_unk_710164b968.
+// the value, or the default block (g_anim_time_ref_start) for -1, with first descriptor g_action_blend_time_zero.
 // Returns whether it applied. fn_710043251c is the same with its own table, sending to the player's
 // character class (fn_7100dec788 of the game manager). Names are placeholders.
 #include "base/global/CStrId.h"

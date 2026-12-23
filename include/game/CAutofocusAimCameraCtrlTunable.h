@@ -3,4 +3,4 @@
 // as the hand-written readers name it. Each reader views it through its own layout.
 #include "base/reflection/ReflectedAttributes.h"
 
-extern base::reflection::UnkTunable g_unk_717270f910;
+extern base::reflection::UnkTunable g_tunable_autofocus_aim_camera_ctrl;

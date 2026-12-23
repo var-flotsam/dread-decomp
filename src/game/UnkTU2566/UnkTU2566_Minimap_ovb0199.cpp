@@ -190,7 +190,7 @@ static_assert(__builtin_offsetof(UnkMmWorld_b0199, field_0xd64750) == 0xd64750, 
 
 void fn_7100e9b4b0(void* self_) {
     UnkMmWorld_b0199* self = (UnkMmWorld_b0199*)self_;
-    self->field_0xd64750 = *(u32*)((u8*)&g_unk_71727ca410 + 0x2b0);
+    self->field_0xd64750 = *(u32*)((u8*)&g_tunable_minimap_manager + 0x2b0);
     for (u64 i = 0; i < self->ids.count; ++i)
         self->ids.data[i].Reset();
     self->ids.count = 0;

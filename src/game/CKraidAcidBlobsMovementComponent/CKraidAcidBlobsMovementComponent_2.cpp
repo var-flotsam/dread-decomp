@@ -1,6 +1,6 @@
 // CKraidAcidBlobsMovementComponent: fn_710060467c runs the base step (fn_7100ac3108), keeps the
 // object at +0x10 cast to its CCharClassKraidAcidBlobsMovementComponent class at +0x5d0, sets up the
-// request at +0x248 with the damage tunable's value at +0x274 of g_unk_7172716160 (fn_71008c1538) and
+// request at +0x248 with the damage tunable's value at +0x274 of g_tunable_char_class_attack_component (fn_71008c1538) and
 // copies a unit-static id into +0x300, like fn_71006051ec (CKraidBouncingCreaturesMovementComponent_2.cpp).
 // It sets the word at +0x2fc only when the argument's object is a CCharClass whose record at +0x98
 // holds a given hash at +0x30. Names and layouts are placeholders.
@@ -59,7 +59,7 @@ bool CKraidAcidBlobsMovementComponent_InitCharClassAndDamageId(UnkKraidAcidBlobs
     ReflectedObject* obj = self->field_0x10;
     self->field_0x5d0 = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_71006023c0()) ? obj : nullptr;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self->field_0x248),
-                  reinterpret_cast<const UnkKraidAcidBlobsTunables_710060467c*>(&g_unk_7172716160)->field_0x274);
+                  reinterpret_cast<const UnkKraidAcidBlobsTunables_710060467c*>(&g_tunable_char_class_attack_component)->field_0x274);
     self->field_0x300 = g_unk_71726f4068;
     ReflectedObject* other = arg->object;
     if (other && fn_710009d50c(other->refl_GetDynamicClass(), fn_71011abbd4()) &&

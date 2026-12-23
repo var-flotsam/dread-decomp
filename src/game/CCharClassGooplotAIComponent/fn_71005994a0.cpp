@@ -33,7 +33,7 @@ void CCharClassGooplotAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726e7480.ids);
     fn_71005972bc();
     fn_710009ec00(g_unk_71726e72b0, g_unk_71726e7480.field_0x28);
-    InitTunable(&g_unk_71726e72b8, fn_7100136ecc, g_unk_7101a4d090, fn_7100075104);
+    InitTunable(&g_tunable_char_class_gooplot_ai_component, fn_7100136ecc, g_unk_7101a4d090, fn_7100075104);
     InitEnum(&base::reflection::TypeObject<CCharClassGooplotAIComponent::ESubspecies, UnkEnumType>::object, "CCharClassGooplotAIComponent::ESubspecies", fn_7100598b1c, fn_71005989d0,
              g_unk_71726e7430, &g_unk_71726e7438, fn_71005992e0, &g_unk_71726e7458, fn_71005992ec);
     fn_7100598ca0();

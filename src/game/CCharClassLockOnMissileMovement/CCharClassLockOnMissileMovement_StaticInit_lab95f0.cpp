@@ -52,7 +52,7 @@ void CCharClassLockOnMissileMovement_InitStatics() {
     fn_7100ab4e40();
     fn_710009ec00(g_unk_7172754861, g_unk_7172754a38.field_0x180);
     {
-        UnkLockOnMissileTunable* tunable = static_cast<UnkLockOnMissileTunable*>(&g_unk_7172754868);
+        UnkLockOnMissileTunable* tunable = static_cast<UnkLockOnMissileTunable*>(&g_tunable_lock_on_missile_movement);
         fn_7100136ecc(tunable);
         tunable->vtable = g_unk_7101a95e50 + 2;
         tunable->field_0x24 = 0;

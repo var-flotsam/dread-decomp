@@ -190,7 +190,7 @@ void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
     fn_7100546674(ai);
     fn_710051270c(reinterpret_cast<UnkEmmyChaseAction3_ovb0001*>(self), 0.0f);
 
-    if (reinterpret_cast<UnkEmmyDoorTunable_l511be4*>(&g_unk_71726e0aa8)->doors_fx) {
+    if (reinterpret_cast<UnkEmmyDoorTunable_l511be4*>(&g_tunable_emmy_ai_component)->doors_fx) {
         UnkDoorList_l511be4* doors = reinterpret_cast<UnkDoorList_l511be4*>(fn_71007b5d90());
         for (u64 i = 0; i < doors->count; ++i) {
             UnkDoor_l511be4* door = doors->items[i];

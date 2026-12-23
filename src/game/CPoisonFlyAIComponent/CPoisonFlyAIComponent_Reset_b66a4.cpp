@@ -1,7 +1,7 @@
 // Unit 958 of tools/tu_map.py (CPoisonFlyAIComponent's neighbourhood, no name hint): a reset. Frees
 // every node of the list at +0x40 (each node's reference dropped first) through the allocator at
 // +0x50 and clears the list and its count (+0x38), drops the reference at +0xa0, and takes the
-// tunable's word at +0x4c (CTunableCharClassPoisonFlyAIComponent, g_unk_71726fa0f8) into +0xb4.
+// tunable's word at +0x4c (CTunableCharClassPoisonFlyAIComponent, g_tunable_char_class_poison_fly_ai_component) into +0xb4.
 // Names and layouts are placeholders.
 #include "game/CCharClassPoisonFlyAIComponent.h"
 #include "game/UnkTUProperty.h"
@@ -64,6 +64,6 @@ bool fn_7100639ec0(UnkPoisonFlyReset_b66a4* self) {
         Release_b66a4p(self->ref);
         self->ref = nullptr;
     }
-    self->field_0xb4 = reinterpret_cast<const UnkTunablePoisonFly_b66a4*>(&g_unk_71726fa0f8)->field_0x4c;
+    self->field_0xb4 = reinterpret_cast<const UnkTunablePoisonFly_b66a4*>(&g_tunable_char_class_poison_fly_ai_component)->field_0x4c;
     return true;
 }

@@ -7,16 +7,19 @@
 // component's list at +0x438 (fn_710117b3e8); the destructor (fn_71003149a8) takes it off that list
 // (fn_710117b3f0) while the component is alive and drops the handle's count. The component calls the callback
 // with each message about the actions it plays (kind 1 when an action ends).
+#include "game/WeakHandleRef.h"
 #include "types.h"
 
-struct WeakHandle;
 struct AnimationMessage;  // the message's kind, then the action it is about; not laid out here
 
 class AnimationListener {
 public:
+    AnimationListener() = default;
+    // A copy counts the handle too. Defined in game/AnimationListenerCopy.h, for the sources that copy one.
+    AnimationListener(const AnimationListener& other);
     virtual ~AnimationListener();
     void* context;                                               // 0x8: the owner, untyped by design
     u32 (*callback)(void* context, AnimationMessage* message);  // 0x10
-    WeakHandle* component;                                       // 0x18: the animation component listened to
+    WeakHandleRef component;                                     // 0x18: the animation component listened to
 };
 static_assert(sizeof(AnimationListener) == 0x20, "AnimationListener layout");

@@ -90,7 +90,7 @@ struct UnkGunGameManager_l83eeec {
 };
 
 static inline UnkGunTunable_l83eeec* GunTunable() {
-    return reinterpret_cast<UnkGunTunable_l83eeec*>(&g_unk_7172790a08);
+    return reinterpret_cast<UnkGunTunable_l83eeec*>(&g_tunable_char_class_tweak_play_rate_track);
 }
 
 static inline void Equip(UnkGunWeapon_l83eeec* weapon) {

@@ -20,16 +20,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CDropComponent::CTunableDropComponent
-extern bool refl_fields_added asm("g_unk_717271b6b0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717271b668");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007c1420");
+extern CDropComponent::CTunableDropComponent g_tunable_drop_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CDropComponent::CTunableDropComponent::refl_AddAttributes(CClass*) {}
 void CDropComponent::CTunableDropComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fTimeToFade", offsetof(CTunableDropComponent, fTimeToFade), (DefaultValue, 1.5f));
@@ -44,7 +42,7 @@ void CDropComponent::CTunableDropComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bApplyLowHealthRuleCountingPreviousDrops", offsetof(CTunableDropComponent, bApplyLowHealthRuleCountingPreviousDrops), (DefaultValue, true), (Description, "When under critical health, whether to force low health drops when current life plus current drops would make player leave low health zone"));
     DREAD_REFLECTED_FIELD(f32, "fXParasiteOrangeReductionOnFullPowerBombAmmo", offsetof(CTunableDropComponent, fXParasiteOrangeReductionOnFullPowerBombAmmo), (DefaultValue, 0.5f), (Description, "When dropping X-Parasites, if Power Bomb ammo is full, reduce base orange parasite probability by this factor"));
     DREAD_REFLECTED_FIELD(f32, "fXParasiteOrangeRelativeProbabilityOnOtherResourcesFull", offsetof(CTunableDropComponent, fXParasiteOrangeRelativeProbabilityOnOtherResourcesFull), (DefaultValue, 0.5f), (Description, "When dropping X-Parasite, if Power Bomb ammo is empty and other resources are full (life, missiles), alter orange parasite probability to be this relative value within the total parasite probabilities"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Drop");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_drop_component, "Drop");
 }
 bool CDropComponent::CTunableDropComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CDropComponent::CTunableDropComponent::refl_Hash() { return -1; }

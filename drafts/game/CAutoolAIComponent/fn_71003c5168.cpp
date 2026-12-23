@@ -13,7 +13,7 @@
 #include "types.h"
 
 // CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent
-extern base::reflection::UnkTunable g_unk_71726beb18;
+extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 
 struct UnkAutoolTunable_l3c5168 {
     u8 pad_0x0[0x30];
@@ -175,7 +175,7 @@ void fn_71003c5168(UnkAutoolAI_l3c5168* self, f32 dt) {
             }
         }
         f32 distance = self->goal_distance;
-        const UnkAutoolTunable_l3c5168* tunable = reinterpret_cast<const UnkAutoolTunable_l3c5168*>(&g_unk_71726beb18);
+        const UnkAutoolTunable_l3c5168* tunable = reinterpret_cast<const UnkAutoolTunable_l3c5168*>(&g_tunable_char_class_autool_ai_component);
         f32 approach = Clamp_l3c5168(distance / tunable->far_distance, 0.0f, 1.0f);
         self->approach = approach;
         self->approach_min = Clamp_l3c5168(approach, tunable->min_approach, 1.0f);

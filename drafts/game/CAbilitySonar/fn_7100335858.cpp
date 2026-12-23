@@ -29,8 +29,8 @@ struct UnkSonarEffectOwner_ovb0085;
 void fn_71003356ac(UnkAbilitySonar_ovb0085* self, UnkSonarEffect_ovb0085* effect, UnkSonarEffectOwner_ovb0085* owner);
 void fn_7100145ef4(UnkSwitchObject* self);
 
-extern base::reflection::UnkTunable g_unk_7172745770;  // CTunableSpecialEnergyComponent
-extern base::reflection::UnkTunable g_unk_71726b0c48;  // CTunableAbilitySonar
+extern base::reflection::UnkTunable g_tunable_special_energy_component;  // CTunableSpecialEnergyComponent
+extern base::reflection::UnkTunable g_tunable_ability_sonar;  // CTunableAbilitySonar
 extern const u64 g_unk_7101648fc0;
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_7101648fe0;  // The pulse effect's angle.
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_7101648fec;  // The wave model's scale.
@@ -133,7 +133,7 @@ void fn_7100335858(UnkAbilitySonar_l335858* self, s32 mode) {
     fn_71002f9f18(reinterpret_cast<UnkSmLockon_A1_b64*>(self), mode);
     if (UnkSonarEnergyLink_l335858* link = self->holder->energy) {
         if (UnkSonarEnergy_l335858* energy = link->energy) {
-            f32 drain = reinterpret_cast<const UnkSpecialEnergyTunable_l335858*>(&g_unk_7172745770)->sonar_drain;
+            f32 drain = reinterpret_cast<const UnkSpecialEnergyTunable_l335858*>(&g_tunable_special_energy_component)->sonar_drain;
             energy->drain = CVector2D{drain, drain};
         }
     }
@@ -157,7 +157,7 @@ void fn_7100335858(UnkAbilitySonar_l335858* self, s32 mode) {
             }
         }
         fn_7100d7c828(reinterpret_cast<UnkActor*>(owner), &g_unk_7101648fc0, false);
-        self->field_0x3d0 = reinterpret_cast<const UnkSonarTunable_l335858*>(&g_unk_71726b0c48)->field_0x28;
+        self->field_0x3d0 = reinterpret_cast<const UnkSonarTunable_l335858*>(&g_tunable_ability_sonar)->field_0x28;
         CVector2D origin;
         fn_710007b430(&origin, &pos);
         self->origin.x = origin.x;

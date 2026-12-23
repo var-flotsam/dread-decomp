@@ -289,7 +289,7 @@ void fn_7100e96c60(UnkMinimapOwner_le96c60* self, const CStrId* scenario) {
     fn_7100e93e04(reinterpret_cast<UnkMinimapOwner*>(self));
 
     self->field_0xd641bb = true;
-    self->field_0xd64750 = static_cast<const UnkMinimapTunable_le96c60&>(g_unk_71727ca410).field_0x2b0;
+    self->field_0xd64750 = static_cast<const UnkMinimapTunable_le96c60&>(g_tunable_minimap_manager).field_0x2b0;
     if (fn_710002fb70(self->timer))
         self->zoom = self->field_0xd64750;
     if (self->entry && self->entry->object)

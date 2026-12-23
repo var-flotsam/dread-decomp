@@ -143,7 +143,7 @@ void fn_71004d2258(UnkCooldownXBoss_l4d2258* self, f32 dt) {
 
     f32 timer = self->field_0x1581c;
     f32 limit = self->field_0x149a0->field_0xc70;
-    if (attached != 0 && (self->field_0x15650 += dt) >= g_unk_71726d8260.duration) {
+    if (attached != 0 && (self->field_0x15650 += dt) >= g_tunable_char_class_cooldown_x_boss_ai_component.duration) {
         if (self->field_0x151a8 == self->field_0x153a0 || self->field_0x151a8 == self->field_0x15330)
             return;
         if (AnyLockOnMissile())

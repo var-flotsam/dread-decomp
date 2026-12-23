@@ -67,7 +67,7 @@ static inline void* DialogManager() {
 }
 
 static inline const UnkApTunable_la6fe44& Tunable() {
-    return reinterpret_cast<const UnkApTunable_la6fe44&>(g_unk_717274ec40);
+    return reinterpret_cast<const UnkApTunable_la6fe44&>(g_tunable_access_point_component);
 }
 
 // How far the dialogue's voice has played.

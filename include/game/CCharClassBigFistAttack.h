@@ -7,4 +7,4 @@
 #include "types.h"
 
 // Its whole type: fn_71003e28d0 matches only when the compiler knows how large the object is.
-extern CCharClassBigFistAttack::CTunableCharClassBigFistAttack g_unk_71726c06a8;
+extern CCharClassBigFistAttack::CTunableCharClassBigFistAttack g_tunable_char_class_big_fist_attack;

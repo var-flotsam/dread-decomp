@@ -303,7 +303,7 @@ void fn_710032b448(UnkShinesparkSelf_l32b448* self, UnkHits_l32b448* hits) {
     if (__builtin_fabsf(facing) == 1.0f) {
         f32 up = best->normal.x * 0.0f + best->normal.y + best->normal.z * 0.0f;
         f32 angle = acosf(up);
-        auto& range = reinterpret_cast<const UnkTunableView_l32b448&>(g_unk_71726b0378);
+        auto& range = reinterpret_cast<const UnkTunableView_l32b448&>(g_tunable_ability_shinespark);
         if (angle >= range.min_angle - 0.001f && angle <= range.max_angle + 0.001f) {
             Vector3 input = actor->stats->input;
             if (actor->movement) {

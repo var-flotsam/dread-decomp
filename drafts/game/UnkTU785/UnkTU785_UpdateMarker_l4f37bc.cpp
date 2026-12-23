@@ -88,7 +88,7 @@ void fn_71004f37bc(UnkMarkerUpdater_4f37bc* self, f32 dt) {
     UnkEmmyOwner_4f37bc* owner = self->owner;
     UnkMarker_4f37bc* marker = &owner->field_0x14880;
     const UnkMarkerTunable_4f37bc* tunable =
-        reinterpret_cast<const UnkMarkerTunable_4f37bc*>(&g_unk_71726e0aa8);
+        reinterpret_cast<const UnkMarkerTunable_4f37bc*>(&g_tunable_emmy_ai_component);
 
     bool active = owner->vtable->vf_0x7d8(owner);
     if (active && !tunable->field_0xc5)

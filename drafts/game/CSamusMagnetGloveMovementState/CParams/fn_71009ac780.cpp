@@ -12,7 +12,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern UnkTunable g_unk_717273c650;
+extern UnkTunable g_tunable_samus_magnet_glove_movement_state;
 
 struct UnkMagnetSnapTunables_l9ac780 {
     u8 pad_0x0[0x22];
@@ -84,7 +84,7 @@ void fn_71009ac780(UnkMagnetAngles_l9ac780* self) {
     const base::math::Matrix44& m = self->actor->xform;
     CVector3D pos = {m.m[3], m.m[7], 0.0f};
     fn_710007b430(&center, &pos);
-    const UnkMagnetSnapTunables_l9ac780& tun = reinterpret_cast<const UnkMagnetSnapTunables_l9ac780&>(g_unk_717273c650);
+    const UnkMagnetSnapTunables_l9ac780& tun = reinterpret_cast<const UnkMagnetSnapTunables_l9ac780&>(g_tunable_samus_magnet_glove_movement_state);
     switch (self->kind) {
     case 1:
     case 2: {

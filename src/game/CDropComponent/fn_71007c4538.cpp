@@ -55,5 +55,5 @@ void fn_71007c4538(UnkDrop_71007c4538* self) {
         return;
     }
     if (current >= max)
-        self->field_0x14734 = self->field_0x14734 * g_unk_717271b668.fXParasiteOrangeReductionOnFullPowerBombAmmo;
+        self->field_0x14734 = self->field_0x14734 * g_tunable_drop_component.fXParasiteOrangeReductionOnFullPowerBombAmmo;
 }

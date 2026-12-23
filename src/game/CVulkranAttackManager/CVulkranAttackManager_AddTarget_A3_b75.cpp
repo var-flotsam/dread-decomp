@@ -10,7 +10,7 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-extern UnkTunable g_unk_717270a770;
+extern UnkTunable g_tunable_vulkran_attack_manager;
 
 struct UnkVulkranAttackTargets_A3_b75 {
     u8 pad_0x0[0x8];
@@ -38,5 +38,5 @@ void fn_71006ded20(UnkVulkranAttackTargets_A3_b75* self, UnkWeakTarget* target) 
     if ((held ? held->target : nullptr) != target)
         return;
     ResetRef(&self->field_0x8);
-    self->field_0x10 = *reinterpret_cast<u32*>(reinterpret_cast<char*>(&g_unk_717270a770) + 0x24);
+    self->field_0x10 = *reinterpret_cast<u32*>(reinterpret_cast<char*>(&g_tunable_vulkran_attack_manager) + 0x24);
 }

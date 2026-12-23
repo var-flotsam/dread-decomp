@@ -44,16 +44,14 @@ const base::reflection::CClass* CCharClassScorpiusPoisonousGasAttack::refl_GetDy
 #pragma GCC diagnostic pop
 
 // CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGasAttack
-extern bool refl_fields_added asm("g_unk_7172702070");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172702030");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006817b4");
+extern CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGasAttack g_tunable_char_class_scorpius_poisonous_gas_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGasAttack::refl_AddAttributes(CClass*) {}
 void CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGasAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusPoisonousGasAttack, bEnabled), (DefaultValue, true));
@@ -64,7 +62,7 @@ void CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGas
     DREAD_REFLECTED_FIELD(f32, "fShockWaveTimeGrowing", offsetof(CTunableCharClassScorpiusPoisonousGasAttack, fShockWaveTimeGrowing), (DefaultValue, 0.5f));
     DREAD_REFLECTED_FIELD(f32, "fShockWaveTimeAtMaxRadius", offsetof(CTunableCharClassScorpiusPoisonousGasAttack, fShockWaveTimeAtMaxRadius), (DefaultValue, 6.0f));
     DREAD_REFLECTED_FIELD(f32, "fMinChargingTime", offsetof(CTunableCharClassScorpiusPoisonousGasAttack, fMinChargingTime), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_scorpius_poisonous_gas_attack, "Scorpius");
 }
 bool CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGasAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassScorpiusPoisonousGasAttack::CTunableCharClassScorpiusPoisonousGasAttack::refl_Hash() { return -1; }

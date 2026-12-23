@@ -2,7 +2,7 @@
 // `dt`; while it is under the tunables' (+0x118) limit (+0x110), builds a shape (fn_7100d6169c) from the
 // attack's +0x2f0 with the tunables' size (+0x114), and when the owner's (+0x8, fn_7100d7c990) movement
 // cache (+0x200, fn_71010d7a6c) object meets it (fn_7100d57ca0) sends the owner's component at +0x258 a
-// damage request (fn_71008c0c74, virtual 0x190) with the tunable's value (+0x1a4 of g_unk_7172716160) and
+// damage request (fn_71008c0c74, virtual 0x190) with the tunable's value (+0x1a4 of g_tunable_char_class_attack_component) and
 // the unit's static string id at +0xb8. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -76,7 +76,7 @@ void fn_71004c8428(UnkLavaDropsAttack_A2_b71* self, f32 dt) {
     if (fn_7100d57ca0(&shape, shape.body, body, nullptr, 0)) {
         UnkLavaDropsRequest_A2_b71 request;
         fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                      *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + 0x1a4));
+                      *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) + 0x1a4));
         request.Id() = g_unk_71726d7cc8;
         auto* receiver = static_cast<UnkLavaDropsReceiver_A2_b71*>(self->owner->field_0x258);
         receiver->vf_0x190(actor, &request, nullptr, nullptr);

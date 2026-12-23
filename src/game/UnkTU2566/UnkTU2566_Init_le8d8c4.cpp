@@ -235,7 +235,7 @@ void fn_7100e8d8c4(UnkMinimapManager_le8d8c4* self, const UnkMinimapSettings_lde
 
     fn_7100075f78(1.0f, 1.0f, 0.0f, &self->fade, &g_empty_rnt_string);
 
-    const UnkMinimapTunable_le8d8c4& tunable = reinterpret_cast<const UnkMinimapTunable_le8d8c4&>(g_unk_71727ca410);
+    const UnkMinimapTunable_le8d8c4& tunable = reinterpret_cast<const UnkMinimapTunable_le8d8c4&>(g_tunable_minimap_manager);
     self->callbacks[17].Register(fn_710013c218(
         reinterpret_cast<UnkTunableRegistry_A1b71*>(base::tunable::TunableManager()), &tunable.group));
 

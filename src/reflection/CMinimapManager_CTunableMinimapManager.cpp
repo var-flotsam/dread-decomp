@@ -24,7 +24,6 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CMinimapManager::CTunableMinimapManager
-extern bool refl_fields_added asm("g_unk_71727ca6d0");
 base::reflection::CTypedValue fn_7100eaa764(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e83c40(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100eaa8f8(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -61,15 +60,14 @@ base::reflection::CTypedValue fn_7100eac044(void* data, void* object, base::refl
 void fn_7100e85400(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100eac1cc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e8557c(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_71727ca410");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e856f8");
+extern CMinimapManager::CTunableMinimapManager g_tunable_minimap_manager;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CMinimapManager::CTunableMinimapManager::refl_AddAttributes(CClass*) {}
 void CMinimapManager::CTunableMinimapManager::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FUNCTION_OF("_vOccluderColor_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100eaa764);
@@ -188,7 +186,7 @@ void CMinimapManager::CTunableMinimapManager::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_bAutoFadeEnabled_SetterFunction")
         fn_7100e8557c(fn, "_bAutoFadeEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAutoFadeEnabled", (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MinimapManager");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_minimap_manager, "MinimapManager");
 }
 bool CMinimapManager::CTunableMinimapManager::refl_Equals(const void*, const void*) { return false; }
 s32 CMinimapManager::CTunableMinimapManager::refl_Hash() { return -1; }

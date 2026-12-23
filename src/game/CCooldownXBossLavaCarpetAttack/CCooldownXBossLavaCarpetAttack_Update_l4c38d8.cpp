@@ -121,7 +121,7 @@ struct UnkCarpetSelf_l4c38d8 {
     // Spreads the newest stretch as the current step says.
     bool SpreadLast() {
         UnkCarpetStep_l4c38d8* now = current;
-        g_unk_7172790a08.field_0x80 = now->play_rate;
+        g_tunable_char_class_tweak_play_rate_track.field_0x80 = now->play_rate;
         return Probe(stretches.Last(), now->min_distance, now->time);
     }
 
@@ -193,7 +193,7 @@ void fn_71004c38d8(UnkCarpetSelf_l4c38d8* self, f32 dt) {
         }
         break;
     case kCarpetHold: {
-        g_unk_7172790a08.field_0x80 = self->current->play_rate;
+        g_tunable_char_class_tweak_play_rate_track.field_0x80 = self->current->play_rate;
         UnkCarpetStretch_l4c38d8& held = self->stretches.Last();
         held.start_time += dt;
         self->progress += dt * 60.0f * self->def->hold_speed;

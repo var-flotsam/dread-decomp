@@ -225,14 +225,14 @@ u32 fn_7100696f04(UnkScorpiusAI_l696f04* self, UnkScorpiusEvent_l696f04* event) 
             UnkCollisionObject* body = fn_7100864194(self->owner->collision, &g_unk_71727041f0);
             CVector3D center = Translation(fn_7100d36a2c(reinterpret_cast<UnkShape*>(body)));
             if (!(DistanceSq(event->position, center) <= 19600.0f)) {
-                const auto* tunables = reinterpret_cast<const UnkScorpiusTunables_l696f04*>(&g_unk_7172703e88);
+                const auto* tunables = reinterpret_cast<const UnkScorpiusTunables_l696f04*>(&g_tunable_char_class_scorpius_ai_component);
                 fn_71008c1538(request, event->damage * tunables->field_0x54);
                 return 2;
             }
             mode = self->mode;
         }
         self->health -= event->damage;
-        const auto* health = reinterpret_cast<const UnkScorpiusHealthTunables_l696f04*>(&g_unk_717272fd38);
+        const auto* health = reinterpret_cast<const UnkScorpiusHealthTunables_l696f04*>(&g_tunable_char_class_life_component);
         const f32* max_health = mode == 1 ? &health->max_health_a : &health->max_health_b;
         CScorpiusAIComponent_SetPartColorFromCubedAmount(reinterpret_cast<UnkScorpiusAI_l692a98*>(self),
                                                          self->health / *max_health);

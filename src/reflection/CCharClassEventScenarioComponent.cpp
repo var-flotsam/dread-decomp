@@ -10,8 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "reflected/CEventScenarioComponent.h"
 #include "reflected/CCharClassEventScenarioComponent.h"
+#include "reflected/CEventScenarioComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;

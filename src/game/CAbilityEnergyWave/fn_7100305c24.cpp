@@ -80,7 +80,7 @@ f32 CAbilityEnergyWave_GetWeaponBoostDamageMult(void* object) {
         sprintf(buf, "fWeaponBoostDamageMult_%s", stats->name.Text());
         u64 key;
         fn_710006663c(&key, buf);
-        UnkBoostObject_l305c24* tunable = reinterpret_cast<UnkBoostObject_l305c24*>(&g_unk_71726af060);
+        UnkBoostObject_l305c24* tunable = reinterpret_cast<UnkBoostObject_l305c24*>(&g_tunable_ability_energy_wave);
         if (Get(tunable, key, &v))
             return v;
     }

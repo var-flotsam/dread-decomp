@@ -44,7 +44,7 @@ u8* fn_710046840c(UnkDashSlashAttack_b0237* self) {
         if (fn_710117b348(animation, fn_7100bf7db8()))
             return g_unk_71726cbb98;
     }
-    f32 limit = *reinterpret_cast<f32*>(g_unk_71726cb118 + 0x2c);
+    f32 limit = *reinterpret_cast<f32*>(g_tunable_char_class_chozo_robot_soldier_dash_slash_attack + 0x2c);
     if (UnkGoliathAI_b58a3* ai = self->owner->field_0x240) {
         f32 value = 0.0f;
         fn_71010fc68c(ai, &value);
@@ -130,7 +130,7 @@ void fn_7100468638(UnkDashSlashStart_b0237* self) {
     }
     {
         self->field_0x44 = false;
-        f32 limit = *reinterpret_cast<f32*>(g_unk_71726cb118 + 0x2c);
+        f32 limit = *reinterpret_cast<f32*>(g_tunable_char_class_chozo_robot_soldier_dash_slash_attack + 0x2c);
         if (UnkGoliathAI_b58a3* ai = static_cast<UnkGoliathAI_b58a3*>(self->owner->field_0x240)) {
             f32 value = 0.0f;
             fn_71010fc68c(ai, &value);

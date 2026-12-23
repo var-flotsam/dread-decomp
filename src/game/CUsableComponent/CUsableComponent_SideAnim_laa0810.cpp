@@ -82,7 +82,7 @@ void fn_7100aa0810(UnkUsable_laa0810* self, const CStrId* prefix, CStrId* side, 
         return;
     f32 x = self->owner->x;
     f32 distance = fabsf(x - player->field_0x44);
-    auto& sides = reinterpret_cast<UnkUsableSides_laa0810&>(g_unk_71727531f0);
+    auto& sides = reinterpret_cast<UnkUsableSides_laa0810&>(g_tunable_usable_component);
     if (distance > sides.min_distance) {
         f32 offset = x - player->field_0x44;
         const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->field_0x38));

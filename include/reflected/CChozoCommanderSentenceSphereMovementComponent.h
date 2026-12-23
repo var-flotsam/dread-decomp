@@ -27,7 +27,7 @@ public:
     ~CChozoCommanderSentenceSphereMovementComponent() override;
     CCharClassChozoCommanderSentenceSphereMovementComponent* chozo_commander_sentence_sphere_movement_def;  // 0x5d0: the component's definition as a CCharClassChozoCommanderSentenceSphereMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     u32 state;  // 0x5d8: 0 while the sphere is held, 1 once it flies (the name is inferred)
-    f32 radius = 30.0f;  // 0x5dc: the sphere's radius now (the name is inferred, after that function)
+    f32 radius = 30.0f;  // 0x5dc: the sphere's radius now (the name is inferred)
     f32 collider_radius = 0.0f;  // 0x5e0: the radius the collider was made with (the name is inferred)
     f32 flight_time = 0.0f;  // 0x5e4: the time the sphere has flown (the name is inferred)
     bool destroyed = false;  // 0x5e8: whether the end of the sphere has been started (the name is inferred)

@@ -92,7 +92,7 @@ void CKraidBouncingCreaturesAttack_StartAndPickPattern(UnkKraidBouncingAttack_b6
     ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
     ReflectedObject* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr;
     self->field_0x44 = fn_7100600c90(kraid);
-    s32 index = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_unk_71726ef3f0) + 0x24);
+    s32 index = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_tunable_char_class_kraid_bouncing_creatures_attack) + 0x24);
     if (index == -1) {
         u32 count = self->set->count;
         index = count != 0 ? (fn_71012395a0() & 0x7fff) % count : 0;

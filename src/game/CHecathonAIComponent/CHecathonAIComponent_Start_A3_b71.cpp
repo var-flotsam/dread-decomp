@@ -1,6 +1,6 @@
 // CHecathonAIComponent's unit (tools/tu_map.py unit 865): after the base step (fn_71010ff2b8) the owner is
 // removed from the AI manager's set at +0x2b8 (fn_71005ac994), the flag at +0x147cc is cleared and the two
-// delays are drawn again from the tunable g_unk_71726e8d00's ranges (as fn_71005a9eac in
+// delays are drawn again from the tunable g_tunable_char_class_hecatho_ai_component's ranges (as fn_71005a9eac in
 // CHecathonAIComponent_Timeline_b60.cpp); the HECATHONPLANKTONFX child gets the tunable's value at +0x28
 // (fn_710080c5d4), then the type id is sent (fn_71005aa108, tail call). Names are placeholders.
 #include <stdlib.h>
@@ -50,7 +50,7 @@ static inline f32 RandomRange_A3_b71(f32 lo, f32 hi) {
 
 template <class T>
 static inline T Tunable_A3_b71(u32 offset) {
-    return *reinterpret_cast<T*>(reinterpret_cast<char*>(&g_unk_71726e8d00) + offset);
+    return *reinterpret_cast<T*>(reinterpret_cast<char*>(&g_tunable_char_class_hecatho_ai_component) + offset);
 }
 
 void fn_71005a9fd8(UnkHecathonAI_A3_b71* self) {

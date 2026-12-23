@@ -43,6 +43,6 @@ void fn_7100489ea0(UnkSelf_7100489ea0* self) {
             fn_710048fc80(nullptr);
         }
     } else if (self->owner->field_0x1d0) {
-        fn_7101160348(self->owner->field_0x1d0, g_unk_71726ce7d0.field_0x2c);
+        fn_7101160348(self->owner->field_0x1d0, g_tunable_char_class_chozo_warrior_x_ultimate_grab_attack.field_0x2c);
     }
 }

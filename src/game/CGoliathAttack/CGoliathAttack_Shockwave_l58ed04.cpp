@@ -160,7 +160,7 @@ void fn_710058ed04(CGoliathAttack* self) {
         return;
 
     const UnkGoliathShockTunables_l58ed04& tunables =
-        reinterpret_cast<const UnkGoliathShockTunables_l58ed04&>(g_unk_71726e5e70);
+        reinterpret_cast<const UnkGoliathShockTunables_l58ed04&>(g_tunable_char_class_goliath_attack);
     UnkShockWaveDesc_l58ed04 desc;
     AssignRef(&desc.owner, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(OwnerActor(self))));
     desc.Name() = g_unk_71726e62f0;

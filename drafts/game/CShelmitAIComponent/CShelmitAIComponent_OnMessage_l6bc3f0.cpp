@@ -141,7 +141,7 @@ u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
     CVector3D here = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
     CVector3D there = {other->field_0x44, other->field_0x54, other->field_0x64};
     f32 distance_sq = DistanceSq(here, there);
-    f32 limit = reinterpret_cast<const UnkShelmitTunable_l6bc3f0*>(&g_unk_71727bc558)->distance;
+    f32 limit = reinterpret_cast<const UnkShelmitTunable_l6bc3f0*>(&g_tunable_ai_manager)->distance;
     if (distance_sq > limit * limit)
         fn_7100232c68(owner);
     return 0;

@@ -69,7 +69,7 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704208[2];  // the
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704200;
 
 static inline const UnkScorpiusTunables_l6943c0* Tunables() {
-    return reinterpret_cast<const UnkScorpiusTunables_l6943c0*>(&g_unk_7172703e88);
+    return reinterpret_cast<const UnkScorpiusTunables_l6943c0*>(&g_tunable_char_class_scorpius_ai_component);
 }
 
 // The manager's object of this name.

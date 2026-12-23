@@ -1,7 +1,7 @@
 // CScorpiusAIComponent unit (tools/tu_map.py, the name from reflection). fn_71006984cc updates the
 // horizontal range at +0x14cf0 from the first and the last point of the path at +0x68 (12-byte points,
 // count at +0x70; the last one is left out while the flag at +0x94 is clear), widened by the tunables
-// at +0x50 and +0x4c of g_unk_7172703e88, in the order the owner's transform (+0x30, +0x38) faces (the
+// at +0x50 and +0x4c of g_tunable_char_class_scorpius_ai_component, in the order the owner's transform (+0x30, +0x38) faces (the
 // sign of its matrix element 2); always false. fn_7100696c54 hands the owner's collision object
 // g_unk_71727041b0 to the sound player (fn_7100ed77b8), sets the weight of the anim tree's layer node
 // g_unk_7172704218 to 0 (fn_71002e465c) and clears +0x14cc8. fn_7100696d68 (unless the owner's state
@@ -49,7 +49,7 @@ struct UnkScorpiusAI_ovb0093 {
 };
 
 static inline const UnkScorpiusTunables_ovb0093* Tunables() {
-    return reinterpret_cast<const UnkScorpiusTunables_ovb0093*>(&g_unk_7172703e88);
+    return reinterpret_cast<const UnkScorpiusTunables_ovb0093*>(&g_tunable_char_class_scorpius_ai_component);
 }
 
 bool CScorpiusAIComponent_SetXRangeFromFirstAndLastPoints(UnkScorpiusAI_ovb0093* self) {

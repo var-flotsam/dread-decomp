@@ -1,7 +1,7 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py unit 665): the component's start. After the base start,
 // sets and clears the owner's six model flags, copies the arena range (four values at +0x40 of the target
 // fn_710110c438 reports, refreshed through its vf_0x98 when its +0x60 flag is set) to +0x15d1c, clears
-// +0x15ec8, enters the mode the tunable asks for (+0x2c of g_unk_71726c91d0) and hooks the callback
+// +0x15ec8, enters the mode the tunable asks for (+0x2c of g_tunable_char_class_chozo_commander_ai_component) and hooks the callback
 // fn_710045696c (link at +0x15f08) up to the owner's animation (+0x220).
 // Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
@@ -136,7 +136,7 @@ void fn_7100450084(UnkChozoCommanderAI_l450084* self) {
     }
     state->field_0x1ac = 0;
     state->field_0x1b0 = 0;
-    switch (reinterpret_cast<const UnkChozoTunable_l450084*>(&g_unk_71726c91d0)->field_0x2c) {
+    switch (reinterpret_cast<const UnkChozoTunable_l450084*>(&g_tunable_char_class_chozo_commander_ai_component)->field_0x2c) {
     case 1:
         self->vf_0x208(1, true);
         break;

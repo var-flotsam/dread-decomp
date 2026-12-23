@@ -344,7 +344,7 @@ void fn_7100631650(UnkPoisonFlyDive_l6325d0* self) {
     CVector3D step = toTarget;
     u8* registry = DiveRegistry();
     const f32 radius = self->owner->field_0x37c;
-    const UnkPoisonFlyTunable_l631650& tunable = static_cast<const UnkPoisonFlyTunable_l631650&>(g_unk_71726fa0f8);
+    const UnkPoisonFlyTunable_l631650& tunable = static_cast<const UnkPoisonFlyTunable_l631650&>(g_tunable_char_class_poison_fly_ai_component);
     const f32 distanceSq = LengthSq(toTarget);
     const f32 back = tunable.back_distance;
     const f32 near = tunable.near_distance;

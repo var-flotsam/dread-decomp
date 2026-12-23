@@ -75,22 +75,22 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CScenario, CGameObject);
 
 // CScenario::CTunableScenario
-namespace CScenario::CTunableScenario { extern bool refl_fields_added asm("g_unk_7172a0bee0"); }
-namespace CScenario::CTunableScenario { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0bea8"); }
-namespace CScenario::CTunableScenario { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710119fb40"); }
+namespace CScenario::CTunableScenario { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_scenario;
+namespace CScenario::CTunableScenario { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CScenario::CTunableScenario {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fAreaTextLabelX", 0x24, (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fAreaTextLabelY", 0x28, (DefaultValue, -0.28f));
     DREAD_REFLECTED_FIELD(f32, "fAreaTextSpriteX", 0x2c, (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fAreaTextSpriteY", 0x30, (DefaultValue, -0.36f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_scenario, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

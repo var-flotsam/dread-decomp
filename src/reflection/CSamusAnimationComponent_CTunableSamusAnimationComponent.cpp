@@ -20,16 +20,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CSamusAnimationComponent::CTunableSamusAnimationComponent
-extern bool refl_fields_added asm("g_unk_717270e908");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717270e8d0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007138f4");
+extern CSamusAnimationComponent::CTunableSamusAnimationComponent g_tunable_samus_animation_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_AddAttributes(CClass*) {}
 void CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fToRecoilBlendTime", offsetof(CTunableSamusAnimationComponent, fToRecoilBlendTime), (DefaultValue, 0.03f));
@@ -37,7 +35,7 @@ void CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_AddFields(C
     DREAD_REFLECTED_FIELD(f32, "fToAimBlendTime", offsetof(CTunableSamusAnimationComponent, fToAimBlendTime), (DefaultValue, 0.12f));
     DREAD_REFLECTED_FIELD(f32, "fToDefaultBlendTime", offsetof(CTunableSamusAnimationComponent, fToDefaultBlendTime), (DefaultValue, 0.12f));
     DREAD_REFLECTED_FIELD(f32, "fRecoilTime", offsetof(CTunableSamusAnimationComponent, fRecoilTime), (DefaultValue, 0.12f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "SamusAnimationComponent");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_samus_animation_component, "SamusAnimationComponent");
 }
 bool CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_Hash() { return -1; }

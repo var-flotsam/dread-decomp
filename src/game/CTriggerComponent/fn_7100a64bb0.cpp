@@ -116,5 +116,5 @@ void CTriggerComponent_InitStatics() {
     fn_710009ec00(g_unk_717274ddd0, g_unk_717274e4b8.field_0x48);
     fn_7100a5d274();
     fn_710009ec00(g_unk_717274ddd1, g_unk_717274e4b8.field_0x180);
-    InitTunable(&g_unk_717274ddd8, fn_7100136ecc, g_unk_7101a8f830, fn_7100075104);
+    InitTunable(&g_tunable_trigger_component, fn_7100136ecc, g_unk_7101a8f830, fn_7100075104);
 }

@@ -1,6 +1,6 @@
 // CChozoCommanderEnergyShardsFragmentMovementComponent's unit (tools/tu_map.py unit 670): with the movement
 // component as second argument, sets its state (+0xc8) to 1, gives its damage request the tunable's value
-// (+0xa0 of g_unk_7172716160, fn_71008c1538), copies the unit's static string id into +0xb8, sets bit 26 of
+// (+0xa0 of g_tunable_char_class_attack_component, fn_71008c1538), copies the unit's static string id into +0xb8, sets bit 26 of
 // the flags at +0xb4, then gives the request the direction (+-1, 1, 0) by the sign of the fragment's +0x40
 // (+0x4c, fn_710007b444) and flags it (+0x49). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
@@ -40,7 +40,7 @@ struct UnkShardsFragmentMover_A2_b71 {
     u32 state;  // 0xc8
 };
 
-// The part of the tunables (g_unk_7172716160) this function reads: the value given to the damage request.
+// The part of the tunables (g_tunable_char_class_attack_component) this function reads: the value given to the damage request.
 struct UnkShardsTunables_710045984c {
     u8 pad_0x0[0xa0];
     f32 field_0xa0;  // 0xa0
@@ -49,7 +49,7 @@ struct UnkShardsTunables_710045984c {
 void CChozoCommanderEnergyShardsFragmentMovementComponent_FillDamageParams(UnkShardsFragment_A2_b71* fragment, UnkShardsFragmentMover_A2_b71* self) {
     self->state = 1;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self),
-                  reinterpret_cast<const UnkShardsTunables_710045984c&>(g_unk_7172716160).field_0xa0);
+                  reinterpret_cast<const UnkShardsTunables_710045984c&>(g_tunable_char_class_attack_component).field_0xa0);
     self->id = g_unk_71726c9c80;
     self->flags |= 0x4000000;
     if (fragment->field_0x40 > 0.0f) {

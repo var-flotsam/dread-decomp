@@ -1,7 +1,7 @@
 // CShootActivatorComponent (unit of CCharClassShootActivatorComponent, tools/tu_map.py): fn_71008923cc sets
 // the activator's sound (+0x468) from a charge amount: while it plays, the flag at +0x570 is cleared and its
 // pitch and volume go from the tunables' minimums (CTunableShootActivatorComponent's fPitchMin and fVolumeMin,
-// g_unk_717272c450) up by the amount times the maximums at +0x4c8 and +0x4cc, clamped to the maximums, over
+// g_tunable_shoot_activator_component) up by the amount times the maximums at +0x4c8 and +0x4cc, clamped to the maximums, over
 // 0.2 (fn_7100105da8, fn_7100105d34); otherwise a positive amount has the owner (+0x30) play the sound named at
 // +0x450 (fn_7100d7c45c). Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
@@ -33,7 +33,7 @@ static inline f32 Clamp(f32 v, f32 min, f32 max) {
 }
 
 static inline UnkShootTunable_ovb0126& Tunable() {
-    return *reinterpret_cast<UnkShootTunable_ovb0126*>(&g_unk_717272c450);
+    return *reinterpret_cast<UnkShootTunable_ovb0126*>(&g_tunable_shoot_activator_component);
 }
 
 static inline f32 Ramp(f32 min, f32 max, f32 amount) {
@@ -43,7 +43,7 @@ static inline f32 Ramp(f32 min, f32 max, f32 amount) {
 void fn_71008923cc(UnkShootActivator_ovb0126* self, f32 amount) {
     if (self->sound.Playing()) {
         self->field_0x570 = false;
-        auto* tunable = reinterpret_cast<UnkShootTunable_ovb0126*>(&g_unk_717272c450);
+        auto* tunable = reinterpret_cast<UnkShootTunable_ovb0126*>(&g_tunable_shoot_activator_component);
         f32 pitch = Ramp(tunable->pitch_min, self->pitch_max, amount);
         f32 volume = Ramp(tunable->volume_min, self->volume_max, amount);
         fn_7100105da8(self->sound.Get(), pitch, 0.2f);

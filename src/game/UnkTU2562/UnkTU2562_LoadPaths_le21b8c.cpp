@@ -31,7 +31,7 @@ static inline void SetPath(base::core::CAssetLink* resource, const CRntString& p
 }
 
 void fn_7100e21b8c(UnkDropManager_e21b8c* self) {
-    UnkDroppableTunable& tunable = g_unk_71727c10c8;
+    UnkDroppableTunable& tunable = g_tunable_droppable_billboard;
     if (!IsEmpty(tunable.sMiniXAbsorbSmallGroupPresetName))
         SetPath(&self->paths[0], g_unk_71727c13c8[0] + tunable.sMiniXAbsorbSmallGroupPresetName);
     if (!IsEmpty(tunable.sMiniXAbsorbMediumGroupPresetName))

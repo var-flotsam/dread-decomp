@@ -2,10 +2,12 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (3 types):
-// each class's functions are in a namespace of its name (base/reflection/ReflectedClass.h): its
-// getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass), the functions the
-// descriptor points to (those of a known uniform shape defined, the others declared) and the
-// attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -14,12 +16,14 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "reflected/CCutsceneComponent.h"
+#include "reflected/CCutsceneComponent/SActorInfo.h"
+#include "reflected/CCutsceneComponent/SSamusActorInfo.h"
+#include "base/reflection/ValueOps.h"
+#include "base/global/CRntVector.h"
+#include "base/reflection/CollectionTypeMapper.h"
 namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<bool>>::object asm("g_unk_7101d60e78");
 class CompleteInfo;
@@ -36,31 +40,27 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<u
 // CCutsceneComponent::SActorInfo
 base::reflection::CTypedValue fn_71007ad0ec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007a2ac8(CFunction* fn, const char* name);
-namespace CCutsceneComponent::SActorInfo {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sId", 0x30);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCutsceneComponent::SActorInfo::refl_AddAttributes(CClass*) {}
+void CCutsceneComponent::SActorInfo::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sId", offsetof(SActorInfo, sId));
     DREAD_REFLECTED_FUNCTION_OF("_m_lnkActor_GetterFunction", &base::reflection::TypeObject<CGameLink<CActor>>::object, ByConstReference, fn_71007ad0ec);
     DREAD_REFLECTED_FUNCTION("_m_lnkActor_SetterFunction")
         fn_71007a2ac8(fn, "_m_lnkActor_SetterFunction");
     CVariable* field1 = AddReflectedField(cls, CStrId("lnkActor", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
     field1->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &base::reflection::TypeObject<CompleteInfo>::object, base::reflection::UnkReflStringList(0x1, base::reflection::UnkReflList<base::global::CRntString>({"sId"}, 0xa, nullptr, 0xf)));
-    DREAD_REFLECTED_FIELD(bool, "bStartingVisibleState", 0x81, (EditorVisible, false), (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bReceiveLogicUpdate", 0x82, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bStartingVisibleState", offsetof(SActorInfo, bStartingVisibleState), (EditorVisible, false), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bReceiveLogicUpdate", offsetof(SActorInfo, bReceiveLogicUpdate), (DefaultValue, true));
     CVariable* field4 = AddReflectedField(cls, CStrId("vctVisibilityPerTake", true), &base::reflection::TypeObject<base::global::CRntVector<bool>>::object, 0x8, -1, -1);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x88;
+bool CCutsceneComponent::SActorInfo::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCutsceneComponent::SActorInfo::refl_Hash() { return -1; }
+const base::reflection::CType& CCutsceneComponent::SActorInfo::refl_TypeOf(const void* obj) { return *static_cast<const SActorInfo*>(obj)->refl_GetDynamicClass(); }
+void CCutsceneComponent::SActorInfo::refl_Destroy(void* obj) { static_cast<SActorInfo*>(obj)->~SActorInfo(); }
+struct CCutsceneComponent::SActorInfo::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SActorInfo);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -71,24 +71,18 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCutsceneComponent::SActorInfo
-DREAD_REFLECTED_ROOT_CLASS(CCutsceneComponent::SActorInfo);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CCutsceneComponent::SActorInfo);
+#pragma GCC diagnostic pop
 
 // CCutsceneComponent::SSamusActorInfo
-namespace CCutsceneComponent::SSamusActorInfo {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x90;
+void CCutsceneComponent::SSamusActorInfo::refl_AddAttributes(CClass*) {}
+void CCutsceneComponent::SSamusActorInfo::refl_AddFields(CClass*) {}
+bool CCutsceneComponent::SSamusActorInfo::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCutsceneComponent::SSamusActorInfo::refl_Hash() { return -1; }
+const base::reflection::CType& CCutsceneComponent::SSamusActorInfo::refl_TypeOf(const void* obj) { return *static_cast<const SSamusActorInfo*>(obj)->refl_GetDynamicClass(); }
+void CCutsceneComponent::SSamusActorInfo::refl_Destroy(void* obj) { static_cast<SSamusActorInfo*>(obj)->~SSamusActorInfo(); }
+struct CCutsceneComponent::SSamusActorInfo::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SSamusActorInfo);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -99,67 +93,37 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCutsceneComponent::SSamusActorInfo
-DREAD_REFLECTED_CLASS(CCutsceneComponent::SSamusActorInfo, CCutsceneComponent::SActorInfo);
+DREAD_REFLECTED_DECLARED_CLASS(CCutsceneComponent::SSamusActorInfo, CCutsceneComponent::SActorInfo);
+const base::reflection::CClass* CCutsceneComponent::SSamusActorInfo::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCutsceneComponent
-namespace CCutsceneComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls);
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x220;
+void CCutsceneComponent::refl_AddAttributes(CClass*) {}
+bool CCutsceneComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCutsceneComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCutsceneComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCutsceneComponent*>(obj)->refl_GetDynamicClass(); }
+void CCutsceneComponent::refl_Destroy(void* obj) { static_cast<CCutsceneComponent*>(obj)->~CCutsceneComponent(); }
+struct CCutsceneComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCutsceneComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCutsceneComponent
-DREAD_REFLECTED_CLASS(CCutsceneComponent, CActorComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCutsceneComponent, CActorComponent);
+const base::reflection::CClass* CCutsceneComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 const base::reflection::CType* fn_71007a11ec();
 const base::reflection::CType* fn_71007a18b8();
 void fn_71007aaa08();
 void fn_71007aaa70();
 void fn_71007aaa7c();
-void fn_71007aaa8c();
-void fn_71007aaaa0();
-void fn_71007aaaa8();
-void fn_71007aaabc();
-void fn_71007aaac4();
-void fn_71007aaad0();
-void fn_71007aaadc();
-void fn_71007aaae0();
-void fn_71007aaaf4();
 void fn_71007aac78();
 void fn_71007aace0();
 void fn_71007aacec();
-void fn_71007aacfc();
-void fn_71007aad10();
-void fn_71007aad18();
-void fn_71007aad2c();
-void fn_71007aad34();
-void fn_71007aad40();
-void fn_71007aad4c();
-void fn_71007aad50();
-void fn_71007aad64();
 void fn_71007ab6d8();
 void fn_71007ab740();
 void fn_71007ab74c();
-void fn_71007ab75c();
-void fn_71007ab770();
-void fn_71007ab778();
-void fn_71007ab78c();
-void fn_71007ab794();
-void fn_71007ab7a0();
-void fn_71007ab7ac();
-void fn_71007ab7b0();
-void fn_71007ab7c4();
 void fn_71007ac0c0();
 void fn_71007ac0c8();
 void fn_71007ac128();
@@ -182,87 +146,48 @@ void fn_71007ace40();
 void fn_71007ace4c();
 void fn_71007ace64();
 void fn_71007acf3c();
-struct UnkRefl_fn_71007aa898;
-struct UnkRefl_fn_71007a11ec;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71007aa898> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71007aaabc;
-    static constexpr SlotFn copy_construct = &fn_71007aaac4;
-    static constexpr SlotFn move_construct = &fn_71007aaad0;
-    static constexpr SlotFn destroy = &fn_71007aaadc;
-    static constexpr SlotFn copy_assign = &fn_71007aaae0;
-    static constexpr SlotFn move_assign = &fn_71007aaaf4;
-    static constexpr SlotFn equals = &fn_71007aaa8c;
-    static constexpr SlotFn hash = &fn_71007aaaa0;
-    static constexpr SlotFn type_of = &fn_71007aaaa8;
     static constexpr SlotFn get = &fn_71007aaa08;
     static constexpr SlotFn set = &fn_71007aaa70;
     static constexpr SlotFn increment = &fn_71007aaa7c;
     static const CType* pointee() { return CCutsceneComponent::SActorInfo::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71007a11ec> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementIterator";
-    using Init = UnkRefl_fn_71007aa898;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71007aa898*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71007a11ec>();
-struct UnkRefl_fn_71007aab08;
-struct UnkRefl_fn_71007a12c8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71007aab08> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71007aad2c;
-    static constexpr SlotFn copy_construct = &fn_71007aad34;
-    static constexpr SlotFn move_construct = &fn_71007aad40;
-    static constexpr SlotFn destroy = &fn_71007aad4c;
-    static constexpr SlotFn copy_assign = &fn_71007aad50;
-    static constexpr SlotFn move_assign = &fn_71007aad64;
-    static constexpr SlotFn equals = &fn_71007aacfc;
-    static constexpr SlotFn hash = &fn_71007aad10;
-    static constexpr SlotFn type_of = &fn_71007aad18;
     static constexpr SlotFn get = &fn_71007aac78;
     static constexpr SlotFn set = &fn_71007aace0;
     static constexpr SlotFn increment = &fn_71007aacec;
     static const CType* pointee() { return CCutsceneComponent::SActorInfo::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementConstIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71007a12c8> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCutsceneComponent::SActorInfo>>::TElementConstIterator";
-    using Init = UnkRefl_fn_71007aab08;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71007aab08*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71007a12c8>();
-struct UnkRefl_fn_71007ab568;
-struct UnkRefl_fn_71007a217c;
+const base::reflection::CType& base::reflection::ValueOps<CCutsceneComponent::SActorInfo*>::TypeOf(const void*) { return *base::reflection::PointerType<CCutsceneComponent::SActorInfo*>::Get(); }
+template struct base::reflection::ValueOps<CCutsceneComponent::SActorInfo*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71007ab568> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<CCutsceneComponent::SActorInfo*> : base::reflection::ValueOpsDescription<CCutsceneComponent::SActorInfo*> {
+    static constexpr const char* name = "CCutsceneComponent::SActorInfo*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71007ab78c;
-    static constexpr SlotFn copy_construct = &fn_71007ab794;
-    static constexpr SlotFn move_construct = &fn_71007ab7a0;
-    static constexpr SlotFn destroy = &fn_71007ab7ac;
-    static constexpr SlotFn copy_assign = &fn_71007ab7b0;
-    static constexpr SlotFn move_assign = &fn_71007ab7c4;
-    static constexpr SlotFn equals = &fn_71007ab75c;
-    static constexpr SlotFn hash = &fn_71007ab770;
-    static constexpr SlotFn type_of = &fn_71007ab778;
     static constexpr SlotFn get = &fn_71007ab6d8;
     static constexpr SlotFn set = &fn_71007ab740;
     static constexpr SlotFn increment = &fn_71007ab74c;
     static const CType* pointee() { return CCutsceneComponent::SActorInfo::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71007a217c> {
-    static constexpr const char* name = "CCutsceneComponent::SActorInfo*";
-    using Init = UnkRefl_fn_71007ab568;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71007ab568*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71007a217c>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CCutsceneComponent::SActorInfo**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CCutsceneComponent::SActorInfo*>::Get();
 struct UnkRefl_fn_71007a1f84;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_71007a1f84> {

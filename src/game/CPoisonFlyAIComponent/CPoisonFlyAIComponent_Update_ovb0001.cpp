@@ -33,7 +33,7 @@ struct UnkPoisonFlyAI_ovb0001 {
 };
 
 f32 fn_71006396dc(UnkPoisonFlyAI_ovb0001* self) {
-    return self->charClass->field_0x608 == 0 ? g_unk_71726c4890.field_0x30.value : g_unk_71726c4890.field_0x44;
+    return self->charClass->field_0x608 == 0 ? g_tunable_char_class_blockable_warning_radius.field_0x30.value : g_tunable_char_class_blockable_warning_radius.field_0x44;
 }
 
 // As src/game/CAbilityEnergyWave/fn_71002ffea8.cpp declares it.

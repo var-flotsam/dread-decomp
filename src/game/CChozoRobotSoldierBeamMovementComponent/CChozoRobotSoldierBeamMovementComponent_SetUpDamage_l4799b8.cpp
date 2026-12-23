@@ -29,7 +29,7 @@ struct UnkBeamMovement_l4799b8 {
 static_assert(__builtin_offsetof(UnkBeamMovement_l4799b8, field_0x5d8) == 0x5d8, "");
 
 inline f32 TunableValue_l4799b8(u32 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + offset);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) + offset);
 }
 
 inline void SetDamage_l4799b8(DamageRequest* request, f32 value, const CStrId& id) {

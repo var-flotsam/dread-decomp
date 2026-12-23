@@ -101,7 +101,7 @@ void fn_7100350da0(UnkSelf_710035131c* component) {
     auto* self = reinterpret_cast<UnkAimComponent_l350da0*>(component);
     UnkInventory* inventory = self->owner->inventory;
     if (!(inventory && fn_71011428bc(inventory, QualifiedId(g_unk_717275ac18))) &&
-        !reinterpret_cast<UnkAimTunable_l350da0&>(g_unk_717270f910).field_0x21)
+        !reinterpret_cast<UnkAimTunable_l350da0&>(g_tunable_autofocus_aim_camera_ctrl).field_0x21)
         return;
     void* animation = self->owner->animation;
     if (!animation || !self->owner->gun ||

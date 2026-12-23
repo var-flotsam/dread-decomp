@@ -43,14 +43,6 @@ typedef f64 __attribute__((may_alias)) a_f64;
 
 struct lift_at_t {}; inline void* operator new(decltype(sizeof 0), void* p, lift_at_t) noexcept { return p; }
 
-namespace callee { char* fn_7100a4ffb4(); }
-namespace h { extern HIDDEN char g_unk_717274be60[]; }
-char* fn_7100a50784() {
-    char* r0_0 = callee::fn_7100a4ffb4();
-    char* r1_0 = (char*)h::g_unk_717274be60;
-    return r1_0;
-}
-
 extern char g_unk_7101a8f358[];
 namespace callee { char* fn_710007e704(char*, char*); }
 namespace callee { char* fn_7100a55aa4(char*); }
@@ -365,14 +357,6 @@ L_7100a53ff4:;
 L_7100a54018:;
     X0 = (u64)(0x1);
     return ((u32)X0);
-}
-
-namespace callee { char* fn_7100a52fa4(); }
-namespace h { extern HIDDEN char g_unk_717274c580[]; }
-char* fn_7100a54030() {
-    char* r0_0 = callee::fn_7100a52fa4();
-    char* r1_0 = (char*)h::g_unk_717274c580;
-    return r1_0;
 }
 
 namespace callee { char* fn_7100a53f68(char*); }

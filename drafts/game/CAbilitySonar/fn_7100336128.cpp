@@ -8,7 +8,7 @@
 #include "game/UnkTU101.h"
 #include "types.h"
 
-extern base::reflection::UnkTunable g_unk_71726b0c48;
+extern base::reflection::UnkTunable g_tunable_ability_sonar;
 
 struct UnkSonarTunable_l336128 {
     u8 pad_0x0[0x64];
@@ -118,7 +118,7 @@ void fn_7100336128(UnkAbilitySonar_l336128* self, UnkSonarTargetSet_l336128* tra
     for (u32 k = tracked->count; k < found->count; ++k)
         found->items()[k]->vf_0x28();
 
-    f32 fade = reinterpret_cast<const UnkSonarTunable_l336128*>(&g_unk_71726b0c48)->fade_time;
+    f32 fade = reinterpret_cast<const UnkSonarTunable_l336128*>(&g_tunable_ability_sonar)->fade_time;
     if (tracked->count == 0) {
         if (UnkPlayingSound_ovb0074* s = self->sound_a.Get())
             fn_7100105c9c(s, fade);

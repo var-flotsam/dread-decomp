@@ -49,7 +49,7 @@ struct UnkEmmyLabTunable_l4f7ca4 {
 };
 static_assert(__builtin_offsetof(UnkEmmyLabTunable_l4f7ca4, slow_factor) == 0x280, "layout");
 
-extern UnkEmmyLabTunable_l4f7ca4 g_unk_71726dbfa0;
+extern UnkEmmyLabTunable_l4f7ca4 g_tunable_emmy_lab_ai_component;
 
 struct UnkEmmyLabParams_l4f7ca4 {
     u8 pad_0x0[0x9c];
@@ -162,7 +162,7 @@ f32 fn_71004f7ca4(UnkEmmyLabAI_l4f7ca4* self) {
                 near = __builtin_fabsf(self->owner->field_0x44 - fn_7100d7c990(self->owner)->field_0x44) <
                        self->param_source->Params()->near_distance;
         }
-        UnkEmmyLabTunable_l4f7ca4& tunable = g_unk_71726dbfa0;
+        UnkEmmyLabTunable_l4f7ca4& tunable = g_tunable_emmy_lab_ai_component;
         if (self->vf_0x840()) {
             if (flag)
                 speed = tunable.forced_speed;
@@ -222,6 +222,6 @@ f32 fn_71004f7ca4(UnkEmmyLabAI_l4f7ca4* self) {
         speed *= g_unk_7101649ddc;
     }
     if (self->state == 0 && self->field_0x29ef8 < self->param_source->Params()->slow_limit)
-        speed *= g_unk_71726dbfa0.slow_factor;
+        speed *= g_tunable_emmy_lab_ai_component.slow_factor;
     return speed;
 }

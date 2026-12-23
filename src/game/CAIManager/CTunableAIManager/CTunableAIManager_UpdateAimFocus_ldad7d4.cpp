@@ -90,7 +90,7 @@ static bool ShouldFocus(UnkAimFocus_ldad7d4* self) {
         return false;
 
     const auto& tunable =
-        reinterpret_cast<const CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl&>(g_unk_717270f910);
+        reinterpret_cast<const CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl&>(g_tunable_autofocus_aim_camera_ctrl);
     if (tunable.bForceActivation) {
         UnkAimHelper_ldad7d4* helper = player->helper;
         if (!helper || helper->field_0xf9 || helper->vf_0x3b8() || fn_71009e12d0(helper))

@@ -39,19 +39,19 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CFrozenComponent, CComponent);
 
 // CFrozenComponent::CTunableFrozenComponent
-namespace CFrozenComponent::CTunableFrozenComponent { extern bool refl_fields_added asm("g_unk_71727210f0"); }
-namespace CFrozenComponent::CTunableFrozenComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71727210c8"); }
-namespace CFrozenComponent::CTunableFrozenComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007f8908"); }
+namespace CFrozenComponent::CTunableFrozenComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_frozen_component;
+namespace CFrozenComponent::CTunableFrozenComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CFrozenComponent::CTunableFrozenComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bInfiniteFrozenTime", 0x21, (DefaultValue, false));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_frozen_component, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

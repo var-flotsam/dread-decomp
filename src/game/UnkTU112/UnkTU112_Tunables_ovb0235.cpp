@@ -1,8 +1,8 @@
 // The tunables' registry unit (tools/tu_map.py unit 112; src/base/UnkTunableRegistry.cpp): groups of
-// tunables kept in two parallel arrays, a group's creation (fn_710013c2ac appends one under a name;
-// fn_710013ef1c builds one by taking another's members over), a tunable's value as text
-// (fn_710013ab54), setting a named tunable's field from a value (fn_710013c4b4) and the second tunables
-// file's read into the registry (fn_710013af08). Names and layouts are placeholders.
+// the callbacks to call when a tunable changes, kept in two parallel arrays, a group's creation
+// (fn_710013c2ac appends one under a name; fn_710013ef1c builds one by taking another's members over), a
+// tunable's value as text (fn_710013ab54), setting a named tunable's field from a value (fn_710013c4b4) and
+// the second tunables file's read into the registry (fn_710013af08). Names and layouts are placeholders.
 #include <new>
 #include <string.h>
 
@@ -45,7 +45,8 @@ using base::reflection::UnkReflTypedPtr;
 
 struct UnkTunableGroup;
 
-// A group of tunables (0x80 bytes): three lists, each with flags 0xf.
+// A group (0x80 bytes): three lists, each with flags 0xf. It is a base::DeferredSet of callbacks
+// (base/tunable/CTunableManager.h, change_callbacks).
 struct UnkTunableGroup {
     CRntVector<UnkTunableMember*> members{0xf};
     CRntVector<void*> field_0x28{0xf};

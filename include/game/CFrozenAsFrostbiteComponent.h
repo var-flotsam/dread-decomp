@@ -10,7 +10,7 @@
 
 struct UnkSwitchObject;
 
-extern UnkTunable g_unk_7172720dc0;
+extern UnkTunable g_tunable_frozen_as_frostbite_component;
 // The names of the two marks on the actor that get an effect.
 extern base::global::CStrId g_unk_7172720e40 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_7172720e48 __attribute__((visibility("hidden")));

@@ -35,7 +35,7 @@ struct UnkScorpiusAI_l697834 {
 };
 
 static inline const UnkScorpiusTunables_l697834* Tunables() {
-    return reinterpret_cast<const UnkScorpiusTunables_l697834*>(&g_unk_7172703e88);
+    return reinterpret_cast<const UnkScorpiusTunables_l697834*>(&g_tunable_char_class_scorpius_ai_component);
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.

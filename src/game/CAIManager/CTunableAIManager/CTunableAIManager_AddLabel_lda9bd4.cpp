@@ -140,7 +140,7 @@ static inline UnkAITarget_lda9bd4* Target(WeakHandle* handle) {
 void fn_7100da9bd4(UnkAIManager_da92b0* manager, UnkAITarget_da92b0* target) {
     UnkAIManager_lda9bd4* self = reinterpret_cast<UnkAIManager_lda9bd4*>(manager);
     UnkAITarget_lda9bd4* object = reinterpret_cast<UnkAITarget_lda9bd4*>(target);
-    if (!object || !reinterpret_cast<UnkAITunables_lda9bd4*>(&g_unk_71727bc558)->show_labels)
+    if (!object || !reinterpret_cast<UnkAITunables_lda9bd4*>(&g_tunable_ai_manager)->show_labels)
         return;
     for (UnkAILabelNode_lda9bd4* node = self->labels.head; node; node = node->next) {
         if ((node->handle ? Target(node->handle) : nullptr) == object)

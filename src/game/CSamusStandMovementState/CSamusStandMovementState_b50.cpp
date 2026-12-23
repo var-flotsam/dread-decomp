@@ -27,7 +27,7 @@ bool fn_71009b5460(UnkSamusStandState_b50a5* self, UnkHashWord_b50a5* id) {
     if (speed > 0.0f) {
         *id = 0xbca4fe615b9507aeull;
         // fn_71009ea3e4 takes the movement in its unit's view.
-        if (!reinterpret_cast<const bool*>(&g_unk_7172740de0)[0x79] ||
+        if (!reinterpret_cast<const bool*>(&g_tunable_samus_movement)[0x79] ||
             !fn_71009ea3e4(reinterpret_cast<UnkSamusMovement*>(self->movement)) ||
             IsCapsuleSweepAheadInFacingDirectionClear(self->movement))
             return true;

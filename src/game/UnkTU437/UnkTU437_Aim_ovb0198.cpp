@@ -30,10 +30,10 @@ using base::math::CVector3D;
 
 // Unit 437: whether an aim angle (atan2f of the second value over the absolute first) lies inside
 // the tunable limit band of the given region (0..6). Limits are read at +0xa4..+0xb8 of the aim
-// tunables (g_unk_71726b1438). Names are placeholders.
+// tunables (g_tunable_aim). Names are placeholders.
 struct UnkAimTunable;
 static inline f32 AimLimit(u64 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_unk_71726b1438) + offset);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_aim) + offset);
 }
 
 bool fn_7100342ee4(u32 region, f32 x, f32 y) {

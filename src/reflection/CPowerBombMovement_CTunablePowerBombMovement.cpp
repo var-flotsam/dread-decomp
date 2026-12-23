@@ -20,23 +20,21 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CPowerBombMovement::CTunablePowerBombMovement
-extern bool refl_fields_added asm("g_unk_7172754170");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172754138");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ab005c");
+extern CPowerBombMovement::CTunablePowerBombMovement g_tunable_power_bomb_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPowerBombMovement::CTunablePowerBombMovement::refl_AddAttributes(CClass*) {}
 void CPowerBombMovement::CTunablePowerBombMovement::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fColdDownPowerBombMinTime", offsetof(CTunablePowerBombMovement, fColdDownPowerBombMinTime), (DefaultValue, 0.0f), (Description, "Min time between Power Bombs"));
     DREAD_REFLECTED_FIELD(f32, "fPowerBombExplosionMaxRadius", offsetof(CTunablePowerBombMovement, fPowerBombExplosionMaxRadius), (DefaultValue, 3000.0f), (Description, "Radius at maximum extension"));
     DREAD_REFLECTED_FIELD(f32, "fPowerBombExplosionSpeed", offsetof(CTunablePowerBombMovement, fPowerBombExplosionSpeed), (DefaultValue, 3800.0f), (Description, "Radius growth speed"));
     DREAD_REFLECTED_FIELD(f32, "fPowerBombImplosionSpeed", offsetof(CTunablePowerBombMovement, fPowerBombImplosionSpeed), (DefaultValue, 3800.0f), (Description, "Radius decreasing speed"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "PowerBombMovement");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_power_bomb_movement, "PowerBombMovement");
 }
 bool CPowerBombMovement::CTunablePowerBombMovement::refl_Equals(const void*, const void*) { return false; }
 s32 CPowerBombMovement::CTunablePowerBombMovement::refl_Hash() { return -1; }

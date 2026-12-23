@@ -106,7 +106,7 @@ void fn_710099db00(UnkSamusGroundState* self, bool skip) {
 
         UnkAbility* booster = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
         if (booster && fn_710033cf20(booster))
-            request.speed.x = reinterpret_cast<const UnkSpeedBoosterTunable_l99db00&>(g_unk_71726b0fc0).field_0x30 *
+            request.speed.x = reinterpret_cast<const UnkSpeedBoosterTunable_l99db00&>(g_tunable_ability_speed_booster).field_0x30 *
                             request.speed.x;
         else if (fixed)
             request.speed.x = Sign(request.speed.x) * 700.0f;

@@ -16,7 +16,7 @@ namespace base {
 // one of its own, GetParent. Each slot function is declared below, in table order, under its address. No
 // other table derives from it, so the class is final: its owners destroy it directly
 // (`pool->~BlockPool()`), never through the table.
-struct BlockPool final : IAllocator {  // vtable g_unk_7101a1a4c8
+struct BlockPool final : IAllocator {  // vtable g_block_pool_vtable
     // Every owner builds the pool in this order: the free list is cleared by a call, and the count and
     // flag are stored after it.
     BlockPool() : parent(nullptr) {

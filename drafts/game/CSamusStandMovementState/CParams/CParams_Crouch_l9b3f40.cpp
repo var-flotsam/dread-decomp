@@ -162,7 +162,7 @@ void fn_71009b3f40(UnkCrouchState_l9b3f40* self) {
     if (self->field_0x18c)
         return;
     if (!(StickAngle_l9b3f40(movement->stick_x, movement->stick_y, movement->stick_length) <=
-          g_unk_71726b1438.field_0xb8))
+          g_tunable_aim.field_0xb8))
         return;
     UnkMode_l9b3f40* mode = self->owner->mode;
     if (!mode || !mode->state || mode->state->mode != 1) {

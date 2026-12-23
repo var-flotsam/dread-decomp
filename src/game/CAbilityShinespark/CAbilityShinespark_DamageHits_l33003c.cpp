@@ -262,7 +262,7 @@ void fn_710033003c(UnkShinesparkUpdate_l332338* update) {
     UnkHitQuery_l33003c query;
 
     const UnkShinesparkTunable_l33003c* tunable =
-        reinterpret_cast<const UnkShinesparkTunable_l33003c*>(&g_unk_71726b0378);
+        reinterpret_cast<const UnkShinesparkTunable_l33003c*>(&g_tunable_ability_shinespark);
     f32 scale = Choose(self->owner->actor->field_0x208 != nullptr, tunable->scale, tunable->scale_grounded);
     f32 ox = self->offset_x * scale;
     f32 oy = self->offset_y * scale;

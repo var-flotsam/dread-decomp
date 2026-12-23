@@ -368,8 +368,8 @@ struct CVariable {
     // The property's accessors: first the index of each among the class's functions (CClass::m_functions; a u64,
     // set by fn_71000e8118 and fn_71000e8180 when AddReflectedField is given one), then, once the class is set
     // up, a `const CFunction*` to it (fn_71000e7e54; null for index -1). Reading a property calls its getter's
-    // Invoke; a field is writable when it has a setter, an offset, or a getter that returns a mutable reference
-    // (fn_71000e7354).
+    // Invoke; a field is writable, and so is a property with a setter, with a getter that returns a mutable
+    // reference, or with a getter and a type that is a pointer to something not const (fn_71000e7354).
     InlineValue getter;
     InlineValue setter;
     // The field's attributes: their default type is the field's type.

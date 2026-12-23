@@ -996,14 +996,6 @@ u32 fn_71003cce50(char* p0, char* p1) {
     return r48_0;
 }
 
-namespace callee { char* fn_71003c8a7c(); }
-namespace h { extern HIDDEN char g_unk_71726bee58[]; }
-char* fn_71003ccf34() {
-    char* r0_0 = callee::fn_71003c8a7c();
-    char* r1_0 = (char*)h::g_unk_71726bee58;
-    return r1_0;
-}
-
 u32 fn_71003ccfd4() {
     u32 r0_0 = (u32)(u64)(0);
     return r0_0;

@@ -2,10 +2,12 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (1 type):
-// each class's functions are in a namespace of its name (base/reflection/ReflectedClass.h): its
-// getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass), the functions the
-// descriptor points to (those of a known uniform shape defined, the others declared) and the
-// attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -14,36 +16,30 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CTentacle.h"
+#include "base/reflection/ValueOps.h"
 namespace base::global { class CStrId; }
 namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // CTentacle
-namespace CTentacle {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sName", 0x8, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(f32, "fExtraNodeLengthFactor", 0x38, (DefaultValue, -1.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CTentacle::refl_AddAttributes(CClass*) {}
+void CTentacle::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(CTentacle, sName), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(f32, "fExtraNodeLengthFactor", offsetof(CTentacle, fExtraNodeLengthFactor), (DefaultValue, -1.0f));
     CVariable* field2 = AddReflectedField(cls, CStrId("tTentacleNodes", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x10, -1, -1);
     field2->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
-    DREAD_REFLECTED_FIELD(bool, "bAllowTrail", 0x3c, (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bAllowTrail", offsetof(CTentacle, bAllowTrail), (DefaultValue, false));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x40;
+bool CTentacle::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CTentacle::refl_Hash() { return -1; }
+const base::reflection::CType& CTentacle::refl_TypeOf(const void* obj) { return *static_cast<const CTentacle*>(obj)->refl_GetDynamicClass(); }
+void CTentacle::refl_Destroy(void* obj) { static_cast<CTentacle*>(obj)->~CTentacle(); }
+struct CTentacle::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTentacle);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -54,21 +50,12 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CTentacle
-DREAD_REFLECTED_ROOT_CLASS(CTentacle);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CTentacle);
+#pragma GCC diagnostic pop
 
 void fn_710070a920();
 void fn_710070a988();
 void fn_710070a994();
-void fn_710070a9a4();
-void fn_710070a9b8();
-void fn_710070a9c0();
-void fn_710070a9d4();
-void fn_710070a9dc();
-void fn_710070a9e8();
-void fn_710070a9f4();
-void fn_710070a9f8();
-void fn_710070aa0c();
 void fn_710070ab80();
 void fn_710070abe8();
 void fn_710070ac0c();
@@ -79,33 +66,20 @@ void fn_710070ac40();
 void fn_710070ac48();
 void fn_710070ac58();
 void fn_710070ac78();
-struct UnkRefl_fn_710070a7b0;
-struct UnkRefl_fn_7100708b74;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710070a7b0> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CTentacle*>::TypeOf(const void*) { return *base::reflection::PointerType<CTentacle*>::Get(); }
+template struct base::reflection::ValueOps<CTentacle*>;
+template <>
+struct base::reflection::PointerTypeDescription<CTentacle*> : base::reflection::ValueOpsDescription<CTentacle*> {
+    static constexpr const char* name = "CTentacle*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710070a9d4;
-    static constexpr SlotFn copy_construct = &fn_710070a9dc;
-    static constexpr SlotFn move_construct = &fn_710070a9e8;
-    static constexpr SlotFn destroy = &fn_710070a9f4;
-    static constexpr SlotFn copy_assign = &fn_710070a9f8;
-    static constexpr SlotFn move_assign = &fn_710070aa0c;
-    static constexpr SlotFn equals = &fn_710070a9a4;
-    static constexpr SlotFn hash = &fn_710070a9b8;
-    static constexpr SlotFn type_of = &fn_710070a9c0;
     static constexpr SlotFn get = &fn_710070a920;
     static constexpr SlotFn set = &fn_710070a988;
     static constexpr SlotFn increment = &fn_710070a994;
     static const CType* pointee() { return CTentacle::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100708b74> {
-    static constexpr const char* name = "CTentacle*";
-    using Init = UnkRefl_fn_710070a7b0;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710070a7b0*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100708b74>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CTentacle**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CTentacle*>::Get();
 struct UnkRefl_fn_710070aa20;
 struct UnkRefl_fn_7100708c50;
 template <>

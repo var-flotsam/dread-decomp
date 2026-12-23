@@ -252,7 +252,7 @@ static inline Vector3 FacingSide(UnkPoisonFlyDiveAttack_l631c90* self, f32 dir_x
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100631c90(void* attack) {
     auto* self = static_cast<UnkPoisonFlyDiveAttack_l631c90*>(attack);
-    const auto& tunable = static_cast<const UnkPoisonFlyTunable_l631c90&>(g_unk_71726fa0f8);
+    const auto& tunable = static_cast<const UnkPoisonFlyTunable_l631c90&>(g_tunable_char_class_poison_fly_ai_component);
     CVector3D dir = -self->dir;
     f32 length = tunable.length;
     f32 min_angle = tunable.min_angle * 0.017453292f;

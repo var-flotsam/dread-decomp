@@ -336,7 +336,7 @@ bool fn_710094cad8(UnkMorphMovement_l94cad8* self, UnkMorphContact_l94cad8* cont
                     request.field_0xb0 = 0;
                     request.field_0xc8 = 4;
                     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                                  reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172a0a0a8) + 0x34)[0]);
+                                  reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_player_life_component) + 0x34)[0]);
                     request.source = contact->link ? contact->link->node : nullptr;
                     if (target->vf_0x188(&request) == 1) {
                         params->hit = UnkMorphHit_l94cad8();

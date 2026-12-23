@@ -1,5 +1,5 @@
 // CNailongThornMovementComponent: fn_71006238ec sets up a damage request (fn_71008c1538) with one of
-// two tunable values of g_unk_7172716160 and copies the matching unit-static id into the request's
+// two tunable values of g_tunable_char_class_attack_component and copies the matching unit-static id into the request's
 // id at +0xb8, picked by the word at +0x5dc. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -25,7 +25,7 @@ extern CStrId g_unk_71726f8138 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f8140 __attribute__((visibility("hidden")));
 
 static inline f32 TunableValue(u32 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + offset);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) + offset);
 }
 
 void CNailongThornMovementComponent_SetUpDamage(UnkNailongThornMovement2* self, UnkNailongThornRequest* request) {

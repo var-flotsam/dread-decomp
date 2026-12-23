@@ -32,7 +32,7 @@ struct UnkTunable_l073af8 {
     u8 pad_0x0[0x24];
     f32 value;  // 0x24
 };
-extern UnkTunable_l073af8 g_unk_7101d586e8;
+extern UnkTunable_l073af8 g_tunable_rumble_manager;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -57,8 +57,8 @@ static inline bool Has(const base::global::CRntVector<T>& v, T value) {
 void fn_7100073af8(UnkRumbleManager* manager, f32 dt) {
     UnkRumbleManagerState_l073af8* self = reinterpret_cast<UnkRumbleManagerState_l073af8*>(manager);
     UnkRumbleTable_ovb0219* table = reinterpret_cast<UnkRumbleTable_ovb0219*>(self);
-    if (self->scale != g_unk_7101d586e8.value)
-        fn_710006fa8c(table, g_unk_7101d586e8.value);
+    if (self->scale != g_tunable_rumble_manager.value)
+        fn_710006fa8c(table, g_tunable_rumble_manager.value);
     if (self->scale_pending) {
         fn_710006fa8c(table, self->scale);
         self->scale_pending = false;

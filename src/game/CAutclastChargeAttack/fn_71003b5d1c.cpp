@@ -18,7 +18,7 @@ enum ChargeDirection_l3b5d1c {
 
 f32 fn_71003b5d1c(const f32* dir) {
     const UnkAutclastTunable_l3b5d1c* tunable =
-        reinterpret_cast<const UnkAutclastTunable_l3b5d1c*>(&g_unk_71726bd2c8);
+        reinterpret_cast<const UnkAutclastTunable_l3b5d1c*>(&g_tunable_char_class_autclast_ai_component);
 
     ChargeDirection_l3b5d1c direction;
     if (__builtin_fabsf(dir[0]) > 0.9f)

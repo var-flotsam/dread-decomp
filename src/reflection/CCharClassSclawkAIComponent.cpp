@@ -46,22 +46,20 @@ const base::reflection::CClass* CCharClassSclawkAIComponent::refl_GetDynamicClas
 #pragma GCC diagnostic pop
 
 // CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent
-extern bool refl_fields_added asm("g_unk_7172700f50");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172700f20");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710067b5a8");
+extern CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent g_tunable_char_class_sclawk_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinHiddenTime", offsetof(CTunableCharClassSclawkAIComponent, fMinHiddenTime), (DefaultValue, 1.5f));
     DREAD_REFLECTED_FIELD(f32, "fMaxHiddenTime", offsetof(CTunableCharClassSclawkAIComponent, fMaxHiddenTime), (DefaultValue, 2.5f));
     DREAD_REFLECTED_FIELD(f32, "fJumpPreparationTime", offsetof(CTunableCharClassSclawkAIComponent, fJumpPreparationTime), (DefaultValue, 0.5f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Sclawk");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_sclawk_ai_component, "Sclawk");
 }
 bool CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent::refl_Hash() { return -1; }

@@ -29,7 +29,7 @@ struct UnkScorpiusPathAI_ovb0125 : ReflectedObject {
 
 extern "C" int rand();
 struct UnkTunable;
-extern UnkTunable g_unk_7172702608;
+extern UnkTunable g_tunable_char_class_scorpius_spike_ball_prick_attack;
 
 // The attack's tunables as this file reads them.
 struct UnkSpikeBallTunables_ovb0125 {
@@ -127,7 +127,7 @@ void fn_710068bad4(UnkScorpiusSpikeBallPrickAttack_ovb0125* self) {
         auto* value = static_cast<char*>(
             fn_7101177d2c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0xf4061ff25a2163d6));
         fn_7100686960(reinterpret_cast<UnkGasAttack*>(self), value + 0x38, 1, 0.06f,
-                      reinterpret_cast<UnkSpikeBallTunables_ovb0125&>(g_unk_7172702608).field_0x30);
+                      reinterpret_cast<UnkSpikeBallTunables_ovb0125&>(g_tunable_char_class_scorpius_spike_ball_prick_attack).field_0x30);
         break;
     }
     default:

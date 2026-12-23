@@ -96,7 +96,7 @@ struct UnkShockWaveDesc_l4697e8;
 // Sets the explosion's effect and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_l473b24* desc, bool elite) {
     const UnkRobotSoldierAttackTunables_l473b24& attack =
-        reinterpret_cast<const UnkRobotSoldierAttackTunables_l473b24&>(g_unk_7172716160);
+        reinterpret_cast<const UnkRobotSoldierAttackTunables_l473b24&>(g_tunable_char_class_attack_component);
     if (elite) {
         desc->Effect() = g_unk_71726cca18;
         return attack.damage_elite;
@@ -111,7 +111,7 @@ void fn_7100473b24(UnkRobotSoldierAI_l473b24* self) {
         if (fn_7100a2c13c(timeline, &g_unk_71016497f0))
             fn_7100a2b7b8(timeline, &g_unk_71016497f0);
     }
-    UnkShockWaveSize_l473b24 size = reinterpret_cast<const UnkRobotSoldierTuning_l473b24&>(g_unk_71726cc6d8).size;
+    UnkShockWaveSize_l473b24 size = reinterpret_cast<const UnkRobotSoldierTuning_l473b24&>(g_tunable_char_class_chozo_robot_soldier_ai_component).size;
 
     UnkShockWaveDesc_l473b24 desc;
     UnkActor* owner = self->owner;

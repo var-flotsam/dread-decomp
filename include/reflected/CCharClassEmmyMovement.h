@@ -28,14 +28,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassEmmyMovement() override;
-    CEnemyMovementWalkingAnims oWalkingWallUpAnims;  // 0x1d0: the animations of walking up a wall (the name is inferred, after those properties and CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
-    CEnemyMovementWalkingAnims oWalkingWallDownAnims;  // 0x210: the animations of walking down a wall (the name is inferred, after those properties and CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
-    CEnemyMovementWalkingAnims oWalkingCeilAnims;  // 0x250: the animations of walking on the ceiling (the name is inferred, after those properties and CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
-    CEnemyMovementWalkingAnims oWalkingPatrolAnims;  // 0x290: the animations of walking on patrol (the name is inferred, after those properties and CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
-    CEnemyMovementWalkingAnims oWalkingWallUpPatrolAnims;  // 0x2d0: the animations of walking up a wall on patrol (the name is inferred, after those properties and CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
-    CEnemyMovementWalkingAnims oWalkingWallDownPatrolAnims;  // 0x310: the animations of walking down a wall on patrol (the name is inferred, after those properties and CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
-    CEnemyMovementWalkingAnims oWalkingCeilPatrolAnims;  // 0x350: the animations of walking on the ceiling on patrol (the name is inferred, after those properties and CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
-    CEnemyMovementWalkingAnims oWalkingTunnelAnims;  // 0x390: the animations of walking in a tunnel (the name is inferred, after those properties and CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingWallUpAnims;  // 0x1d0: the animations of walking up a wall (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingWallDownAnims;  // 0x210: the animations of walking down a wall (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingCeilAnims;  // 0x250: the animations of walking on the ceiling (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingPatrolAnims;  // 0x290: the animations of walking on patrol (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingWallUpPatrolAnims;  // 0x2d0: the animations of walking up a wall on patrol (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingWallDownPatrolAnims;  // 0x310: the animations of walking down a wall on patrol (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingCeilPatrolAnims;  // 0x350: the animations of walking on the ceiling on patrol (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingTunnelAnims;  // 0x390: the animations of walking in a tunnel (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
 };
 static_assert(sizeof(CCharClassEmmyMovement) == 0x3d0, "CCharClassEmmyMovement size");
 #pragma GCC diagnostic push

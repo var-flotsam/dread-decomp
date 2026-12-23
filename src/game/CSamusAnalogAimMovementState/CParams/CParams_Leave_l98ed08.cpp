@@ -110,7 +110,7 @@ struct UnkAimTunable_l98ed08 {
     f32 speed_scale;  // 0x2c
 };
 static inline f32 AimSpeedScale() {
-    return reinterpret_cast<const UnkAimTunable_l98ed08&>(g_unk_7172a03d80).speed_scale;
+    return reinterpret_cast<const UnkAimTunable_l98ed08&>(g_tunable_player_movement).speed_scale;
 }
 
 // A mode-0 request to the animation under the two ids (as UnkSpitSend does). The mode is a 4-byte value.

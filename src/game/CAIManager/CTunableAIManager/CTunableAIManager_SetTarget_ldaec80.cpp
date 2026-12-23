@@ -56,7 +56,7 @@ void fn_7100daec80(UnkEmmyRegistry_b55* registry, void* actor, bool start) {
     }
     WeakHandle* current = self->target;
     if ((current ? current->target : nullptr) != target &&
-        self->time < g_unk_71726e0aa8.field_0xfc)
+        self->time < g_tunable_emmy_ai_component.field_0xfc)
         self->changed_early = true;
     CopyWeakRef(&self->previous_target, current);
     AssignRef(&self->final_target, target ? GetWeakHandle(target) : nullptr);

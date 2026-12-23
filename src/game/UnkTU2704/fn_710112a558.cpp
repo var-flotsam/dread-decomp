@@ -46,7 +46,7 @@ bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor);
 ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
 void fn_710112ab08(CSpawnPointComponent* self, base::math::Vector3* pos, base::math::Vector3* angle);
 
-// The Autector's tunable, g_unk_71726bdb98.
+// The Autector's tunable, g_tunable_char_class_autector_ai_component.
 struct UnkAutectorTunable_l12a558 : UnkTunable {
     u8 pad_0x8[0x28];
     bool field_0x30;
@@ -174,7 +174,7 @@ bool fn_710112a558(CSpawnPointComponent* self, f32 time) {
         return false;
 
     bool autector = SpawnsClass(self, "autector");
-    if (!static_cast<UnkAutectorTunable_l12a558&>(g_unk_71726bdb98).field_0x30 && autector)
+    if (!static_cast<UnkAutectorTunable_l12a558&>(g_tunable_char_class_autector_ai_component).field_0x30 && autector)
         return false;
 
     if (self->bCheckCollisions) {

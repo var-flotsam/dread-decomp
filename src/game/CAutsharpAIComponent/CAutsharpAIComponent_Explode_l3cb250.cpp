@@ -23,7 +23,7 @@ struct UnkAutsharpTunable_l3cb250 {
     f32 field_0x528;
 };
 
-// The attack component's tunables (g_unk_7172716160).
+// The attack component's tunables (g_tunable_char_class_attack_component).
 struct UnkAttackTunables_l3cb250 {
     u8 pad_0x0[0x4c];
     f32 explosion_damage;  // 0x4c
@@ -84,7 +84,7 @@ struct UnkAutsharp_l3cb250 {
 // Sets the explosion's effect and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_l3cb250* desc) {
     desc->Effect() = g_unk_71726bee40;
-    return reinterpret_cast<const UnkAttackTunables_l3cb250&>(g_unk_7172716160).explosion_damage;
+    return reinterpret_cast<const UnkAttackTunables_l3cb250&>(g_tunable_char_class_attack_component).explosion_damage;
 }
 
 void fn_71003cb250(UnkAutsharp_l3cb250* self) {

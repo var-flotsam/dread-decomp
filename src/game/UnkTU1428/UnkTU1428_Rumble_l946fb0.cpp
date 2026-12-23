@@ -13,7 +13,7 @@
 
 using base::global::CStrId;
 
-// The two angle limits in the aim tunables (g_unk_71726b1438).
+// The two angle limits in the aim tunables (g_tunable_aim).
 struct UnkAimAngles_l946fb0 {
     u8 pad_0x0[0xa8];
     f32 upper;  // +0xa8
@@ -60,7 +60,7 @@ void fn_7100946fb0(UnkBallMovement_l946fb0* self) {
         return;
 
     if (self->kind == 0 && self->flags.armed && self->speed_y >= 0.65f) {
-        const UnkAimAngles_l946fb0* angles = reinterpret_cast<const UnkAimAngles_l946fb0*>(&g_unk_71726b1438);
+        const UnkAimAngles_l946fb0* angles = reinterpret_cast<const UnkAimAngles_l946fb0*>(&g_tunable_aim);
         f32 angle = atan2f(self->speed_y, fabsf(self->speed_x));
         if (angle > angles->lower)
             self->kind = angle < angles->upper ? 3 : 1;

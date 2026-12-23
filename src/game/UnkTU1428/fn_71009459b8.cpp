@@ -61,12 +61,12 @@ struct UnkBallActor_l9459b8 {
 void fn_7100d7c558(UnkBallActor_l9459b8* actor, base::snd::SoundHandle* handle, f32 fade, f32 delay);
 // Moves a playing sound to a position.
 
-// The speed from which the loop's pitch drops, in the morph ball tunables (g_unk_71727393d8).
+// The speed from which the loop's pitch drops, in the morph ball tunables (g_tunable_morph_ball_movement).
 struct UnkBallTunable_l9459b8 {
     u8 pad_0x0[0x58];
     f32 pitch_speed;  // +0x58
 };
-extern UnkBallTunable_l9459b8 g_unk_71727393d8;
+extern UnkBallTunable_l9459b8 g_tunable_morph_ball_movement;
 
 // The loops' sound names.
 __attribute__((visibility("hidden"))) extern const CFilePathStrId g_unk_7172739478;
@@ -126,7 +126,7 @@ void fn_71009459b8(UnkBallMovement_l9459b8* self, f32 dt) {
         UnkLoopSound_l9459b8* sound = Ref(loop)->sound;
         if (!sound->fading)
             fn_7100105c9c(reinterpret_cast<UnkPlayingSound_ovb0074*>(sound), 0.1f);
-        if (self->speed >= g_unk_71727393d8.pitch_speed) {
+        if (self->speed >= g_tunable_morph_ball_movement.pitch_speed) {
             f32 pitch = Clamp(Ref(loop)->sound->pitch - dt * 12.0f, 0.3f, 1.1f);
             fn_7100105da8(reinterpret_cast<UnkInterp_7100105d34*>(Get(loop)), pitch, 0.2f);
         }

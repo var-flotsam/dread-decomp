@@ -35,7 +35,7 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_717275d430;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_717275d458;
 
 static inline const CMinimapManager::CTunableMinimapManager& MinimapTunable() {
-    return reinterpret_cast<const CMinimapManager::CTunableMinimapManager&>(g_unk_71727ca410);
+    return reinterpret_cast<const CMinimapManager::CTunableMinimapManager&>(g_tunable_minimap_manager);
 }
 
 // A counted reference to a weak handle.

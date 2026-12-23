@@ -1,6 +1,6 @@
 // CScorpiusPoisonousSpitMovementComponent: fn_7100698ff4 runs the base step (fn_7100ac3108), keeps the
 // object at +0x10 cast to its CCharClassScorpiusPoisonousSpitMovementComponent class at +0x5d0, sets up
-// the request at +0x248 with the damage tunable's value at +0x328 of g_unk_7172716160 (fn_71008c1538),
+// the request at +0x248 with the damage tunable's value at +0x328 of g_tunable_char_class_attack_component (fn_71008c1538),
 // copies a unit-static id into +0x300 and sets the word at +0x2fc, like fn_71006051ec
 // (CKraidBouncingCreaturesMovementComponent_2.cpp). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
@@ -43,7 +43,7 @@ bool fn_7100698ff4(UnkScorpiusSpitMovement* self, UnkKraidCreatureArg* arg) {
     ReflectedObject* obj = self->field_0x10;
     self->field_0x5d0 = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100698988()) ? obj : nullptr;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self->field_0x248),
-                  reinterpret_cast<const UnkTunables_7100698ff4*>(&g_unk_7172716160)->field_0x328);
+                  reinterpret_cast<const UnkTunables_7100698ff4*>(&g_tunable_char_class_attack_component)->field_0x328);
     self->field_0x300 = g_unk_7172704510;
     self->field_0x2fc = 0x4000000;
     return result;

@@ -119,7 +119,7 @@ static inline bool PushesAlong(const CVector3D& direction, const CVector2D& stic
     CVector2D flat;
     fn_710007b430(&flat, &unit);
     return base::math::Dot(flat, stick) >=
-           reinterpret_cast<const UnkGloveTunable_l9aea30&>(g_unk_717273c650).min_push;
+           reinterpret_cast<const UnkGloveTunable_l9aea30&>(g_tunable_samus_magnet_glove_movement_state).min_push;
 }
 
 // Lets go of the force-default track and fills the request in from the track of class `getter`.
@@ -146,7 +146,7 @@ static inline ActionInsertRequest MoveOnRequest(UnkGloveState_l9aea30* self) {
             IsNear(self->direction.z, 0.0f, 0.001f))
             return request;
         const f32 angle = atan2f(self->stick.y, fabsf(self->stick.x));
-        const auto& limits = reinterpret_cast<const UnkAimLimits_l9aea30&>(g_unk_71726b1438);
+        const auto& limits = reinterpret_cast<const UnkAimLimits_l9aea30&>(g_tunable_aim);
         switch (self->surface) {
         case 0:
             if (!(angle >= limits.high_angle || angle <= limits.low_angle))

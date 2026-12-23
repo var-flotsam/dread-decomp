@@ -204,9 +204,9 @@ struct UnkScenarioTunableView {
     UnkVec2f_CScenario label_pos;
     UnkVec2f_CScenario sprite_pos;
 };
-extern UnkTunable g_unk_7172a0bea8;
+extern UnkTunable g_tunable_scenario;
 static inline const UnkScenarioTunableView& ScenarioTunable() {
-    return reinterpret_cast<const UnkScenarioTunableView&>(g_unk_7172a0bea8);
+    return reinterpret_cast<const UnkScenarioTunableView&>(g_tunable_scenario);
 }
 
 // The label texts and the sprite images by scenario (string ids by string id).

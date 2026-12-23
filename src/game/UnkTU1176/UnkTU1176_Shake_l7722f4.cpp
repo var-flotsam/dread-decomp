@@ -83,7 +83,7 @@ void fn_71007722f4(UnkCentralUnit_b46a2* unit, f32 dt) {
     self->strength.SetTarget(strength);
     self->strength.Update(dt);
     const f32 shown =
-        reinterpret_cast<const UnkEffectTunable_l7722f4&>(g_unk_71726e0aa8).enabled ? self->strength.current : 0.0f;
+        reinterpret_cast<const UnkEffectTunable_l7722f4&>(g_tunable_emmy_ai_component).enabled ? self->strength.current : 0.0f;
     fn_7100219294(g_unk_7101d47300, 0x0b3b14aea1e3e17f, &shown, 0);
     fn_7100219294(g_unk_7101d47300, 0x9ad56a86fea3f8d7, &scale, 0);
 }

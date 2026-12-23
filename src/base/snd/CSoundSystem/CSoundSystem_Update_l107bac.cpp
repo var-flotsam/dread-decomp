@@ -1,5 +1,5 @@
 // base::snd::CSoundSystem's unit (tools/tu_map.py): updates the member at +0x8 (fn_71000fa028), then
-// takes each group flag from the global settings (g_unk_7108b6c5f0 from +0x21) as fn_7100107eb8 sets
+// takes each group flag from the global settings (g_tunable_sound_system from +0x21) as fn_7100107eb8 sets
 // one: a flag turned off also clears its group in the member. Names and layouts are placeholders.
 #include "base/UnkSoundSettings_ovb0074.h"
 #include "base/snd/CSoundSystem.h"
@@ -17,7 +17,7 @@ struct UnkSoundSystemUpdate_l107bac {
 // Takes group `index`'s flag from the global settings.
 static inline void SyncGroup(UnkSoundSystemUpdate_l107bac* self, s32 index) {
     bool current = self->flags[index];
-    bool on = g_unk_7108b6c5f0.flags[index];
+    bool on = g_tunable_sound_system.flags[index];
     if (current == on)
         return;
     self->flags[index] = on;
@@ -28,7 +28,7 @@ static inline void SyncGroup(UnkSoundSystemUpdate_l107bac* self, s32 index) {
         alignas(8) u32 bits = mask;
         fn_71000fd1d4(member, 0.0f, &bits);
     }
-    g_unk_7108b6c5f0.flags[index] = on;
+    g_tunable_sound_system.flags[index] = on;
 }
 
 void fn_7100107bac(UnkSoundSystemUpdate_l107bac* self, f32 dt) {

@@ -27,7 +27,7 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71726cbd28;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726cbd30;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726cbd38;
 
-// The disruption field's tunables (g_unk_71726cb3f8).
+// The disruption field's tunables (g_tunable_char_class_chozo_robot_soldier_disruption_field_attack).
 struct UnkFieldTunables_l4697e8 {
     u8 pad_0x0[0x2c];
     f32 radius;    // 0x2c
@@ -36,7 +36,7 @@ struct UnkFieldTunables_l4697e8 {
     f32 field_0x38;
 };
 
-// The attack component's tunables (g_unk_7172716160): the damage of the field in each mode.
+// The attack component's tunables (g_tunable_char_class_attack_component): the damage of the field in each mode.
 struct UnkAttackTunables_l4697e8 {
     u8 pad_0x0[0xdc];
     f32 damage;  // 0xdc
@@ -100,7 +100,7 @@ static_assert(__builtin_offsetof(UnkShockWaveDesc_l4697e8, name) == 0x1b0, "");
 
 // Picks the field's effect for the AI component's mode and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_l4697e8* desc, bool boosted) {
-    const UnkAttackTunables_l4697e8& attack = reinterpret_cast<const UnkAttackTunables_l4697e8&>(g_unk_7172716160);
+    const UnkAttackTunables_l4697e8& attack = reinterpret_cast<const UnkAttackTunables_l4697e8&>(g_tunable_char_class_attack_component);
     if (boosted) {
         desc->Effect() = g_unk_71726cbd38;
         return attack.boosted_damage;
@@ -111,7 +111,7 @@ static inline f32 SetEffect(UnkShockWaveDesc_l4697e8* desc, bool boosted) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71004697e8(CAttack* self) {
-    const UnkFieldTunables_l4697e8& field = reinterpret_cast<const UnkFieldTunables_l4697e8&>(g_unk_71726cb3f8);
+    const UnkFieldTunables_l4697e8& field = reinterpret_cast<const UnkFieldTunables_l4697e8&>(g_tunable_char_class_chozo_robot_soldier_disruption_field_attack);
     f32 radius = field.radius;
     f32 field_0x30 = field.field_0x30;
     f32 field_0x34 = field.field_0x34;

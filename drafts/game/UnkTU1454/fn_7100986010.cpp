@@ -76,7 +76,7 @@ struct UnkTurnRequest_l986010 : UnkTurnParamsBase_l986010 {
 };
 static_assert(sizeof(UnkTurnRequest_l986010) == 0x48, "request");
 
-// The grapple movement tunable (g_unk_717273ba88): the push's horizontal range and least height.
+// The grapple movement tunable (g_tunable_samus_grapple_movement_state): the push's horizontal range and least height.
 struct UnkTurnTunable_l986010 {
     u8 pad_0x0[0x90];
     f32 min_x;     // 0x90
@@ -85,7 +85,7 @@ struct UnkTurnTunable_l986010 {
 };
 
 static inline const UnkTurnTunable_l986010& TurnTunable() {
-    return reinterpret_cast<const UnkTurnTunable_l986010&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkTurnTunable_l986010&>(g_tunable_samus_grapple_movement_state);
 }
 
 struct UnkTurnFacing_l986010 {

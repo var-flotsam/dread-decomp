@@ -176,7 +176,7 @@ struct UnkGrabAttack_l5068c8 {
 };
 static_assert(__builtin_offsetof(UnkGrabAttack_l5068c8, always_glitch) == 0x7b0, "layout");
 
-// The grab tunables (g_unk_71726e0aa8) as far as read here.
+// The grab tunables (g_tunable_emmy_ai_component) as far as read here.
 struct UnkGrabTunable_l5068c8 {
     u8 pad_0x0[0x5c];
     f32 glitch_chance;  // 0x5c
@@ -225,7 +225,7 @@ static inline Transform TransformOf_l5068c8(const Matrix44& matrix) {
 }
 
 static inline f32 GlitchChance_l5068c8() {
-    return reinterpret_cast<const UnkGrabTunable_l5068c8*>(&g_unk_71726e0aa8)->glitch_chance;
+    return reinterpret_cast<const UnkGrabTunable_l5068c8*>(&g_tunable_emmy_ai_component)->glitch_chance;
 }
 
 // Whether the point is inside one of the scenario's liquid pools.

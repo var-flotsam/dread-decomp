@@ -6,4 +6,4 @@
 #include "types.h"
 
 struct UnkAITunables_ovb0001;
-extern UnkAITunables_ovb0001 g_unk_71726c4890;
+extern UnkAITunables_ovb0001 g_tunable_char_class_blockable_warning_radius;

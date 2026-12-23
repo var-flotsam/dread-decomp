@@ -203,7 +203,7 @@ bool fn_71009ad794(UnkMagnetState_l9ad794* self, bool down, bool up, const UnkSe
         if (!*turned) {
             const UnkMagnetStick_l9ad794* stick = self->owner->stick;
             if (atan2f(stick->y, fabsf(stick->x)) <
-                reinterpret_cast<const UnkMagnetAimTunable_l9ad794&>(g_unk_71726b1438).min_angle) {
+                reinterpret_cast<const UnkMagnetAimTunable_l9ad794&>(g_tunable_aim).min_angle) {
                 fn_71009a9434(reinterpret_cast<UnkMagnetFallState_ovb0082*>(self));
                 return false;
             }

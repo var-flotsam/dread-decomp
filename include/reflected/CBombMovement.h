@@ -39,8 +39,8 @@ public:
     f32 time_to_explode = 0.0f;  // 0x494: the time the bomb has lain (the name is inferred, after fTimeToExplode)
     f32 explosion_time = 0.0f;  // 0x498: the time since the bomb went off (the name is inferred)
     f32 spin = 0.0f;  // 0x49c: how fast the bomb spins (the name is inferred)
-    WeakHandle* target = nullptr;  // 0x4a0: what the bomb is stuck to (the name is inferred, after that function)
-    f32 target_angle = 0.0f;  // 0x4a8: target's angle at the last update (the name is inferred, after that function)
+    WeakHandle* target = nullptr;  // 0x4a0: what the bomb is stuck to (the name is inferred)
+    f32 target_angle = 0.0f;  // 0x4a8: target's angle at the last update (the name is inferred)
     WeakHandle* sucked_by = nullptr;  // 0x4b0: the Rodotuk that sucks the bomb in (the name is inferred, after CRodotukSuckAttack)
 };
 static_assert(sizeof(CBombMovement) == 0x4b8, "CBombMovement size");

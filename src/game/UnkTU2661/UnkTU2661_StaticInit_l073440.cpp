@@ -82,7 +82,7 @@ extern char g_unk_7172a007d9[];
 extern base::reflection::CType g_unk_7172a007e0;
 extern char g_unk_7172a00950[];
 extern char g_unk_7172a00951[];
-extern UnkTunable g_unk_7172a00958;
+extern UnkTunable g_tunable_cutscene;
 extern char g_unk_7172a00990[];
 extern char g_unk_7172a00ac8[];
 extern base::reflection::CType g_unk_7172a00ad0;
@@ -158,7 +158,7 @@ void fn_7101073440() {
     fn_710009ec00(g_unk_7172a00950, &g_unk_7172a007e0);
     fn_71010645d8();  // builds the class type in s.type
     fn_710009ec00(g_unk_7172a00951, s.type);
-    InitTunable(&g_unk_7172a00958, fn_7100136ecc, g_unk_7101cac9d8, fn_7100075104);
+    InitTunable(&g_tunable_cutscene, fn_7100136ecc, g_unk_7101cac9d8, fn_7100075104);
     {
         CStrId n("CCutscene::CActor", true);
         fn_7101064c6c(g_unk_7172a00990, n, nullptr, nullptr, fn_7101064c68, nullptr);

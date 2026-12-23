@@ -152,7 +152,7 @@ void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* stick_x, f32* 
         fn_7100e910fc(reinterpret_cast<UnkMapData*>(world), &self->target_position);
         g_unk_7172763d58 = false;
     } else {
-        const f32 pull = reinterpret_cast<const UnkMapTunable_lb444ec&>(g_unk_71727ca410).pull;
+        const f32 pull = reinterpret_cast<const UnkMapTunable_lb444ec&>(g_tunable_minimap_manager).pull;
         const f32 ease = EaseInOut_lb444ec(1.0f - distance * 0.5f);
         const f32 x = Sign_lb444ec(offset.x) * 0.1f + offset.x / range;
         const f32 y = Sign_lb444ec(offset.y) * 0.1f + offset.y / range;

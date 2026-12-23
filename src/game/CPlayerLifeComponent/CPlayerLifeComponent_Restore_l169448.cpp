@@ -177,7 +177,7 @@ void fn_7101169448(UnkPlayerLife_l169448* self) {
     if (UnkInventory* inventory = self->owner->inventory)
         fn_71011697a0(reinterpret_cast<UnkPlayerLife_ovb0049*>(self),
                       fn_7101142988(inventory, ItemId(g_unk_717275a098), 0.0f));
-    f32 max_life = g_unk_7172a0a0a8.fPlayerMaxLifeOverride;
+    f32 max_life = g_tunable_player_life_component.fPlayerMaxLifeOverride;
     if (max_life > 0.0f) {
         self->vf_0x170(max_life);
         self->vf_0x168(true, self->max_life);

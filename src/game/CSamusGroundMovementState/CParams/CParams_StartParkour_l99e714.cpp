@@ -121,7 +121,7 @@ struct UnkPlayerMovementTunable_l99e714 {
 };
 
 static inline const UnkPlayerMovementTunable_l99e714& PlayerMovementTunable() {
-    return reinterpret_cast<const UnkPlayerMovementTunable_l99e714&>(g_unk_7172a03d80);
+    return reinterpret_cast<const UnkPlayerMovementTunable_l99e714&>(g_tunable_player_movement);
 }
 
 // Whether a request still without an action may take one that reaches as far as `reach`.

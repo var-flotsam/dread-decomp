@@ -220,7 +220,7 @@ struct UnkSndTracked_b0185 {
 // ---- fn_71000f9450: the tunable values mirrored into the sound system ----
 
 struct UnkTunable;
-extern UnkTunable g_unk_7101d68580;
+extern UnkTunable g_tunable_sound_system_atk;
 extern f32 g_unk_7101a1bd10 __attribute__((visibility("hidden")));
 extern f32 g_unk_7101a1bd14 __attribute__((visibility("hidden")));
 extern f32 g_unk_7101a1bd18 __attribute__((visibility("hidden")));
@@ -230,7 +230,7 @@ extern f32 g_unk_7101a1bd24 __attribute__((visibility("hidden")));
 extern f32 g_unk_7101a1bd28 __attribute__((visibility("hidden")));
 
 static inline const f32* Tunables_b0185() {
-    return reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_unk_7101d68580) + 0x24);
+    return reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_sound_system_atk) + 0x24);
 }
 
 // A member of the sound system addressed through an integer: the original reloads the compared values

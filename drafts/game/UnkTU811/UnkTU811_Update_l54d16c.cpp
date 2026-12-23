@@ -320,7 +320,7 @@ struct UnkContext_l54d16c {
     }
 };
 
-// The E.M.M.I.s' tunables (g_unk_71726e0aa8), as far as they are read here.
+// The E.M.M.I.s' tunables (g_tunable_emmy_ai_component), as far as they are read here.
 struct UnkEmmyTunables_l54d16c {
     u8 pad_0x0[0x68];
     f32 tunnel_rate_alerted;  // 0x68
@@ -576,7 +576,7 @@ inline UnkCollider_l54d16c* FindCollider(UnkCollisionContainer* collision, const
 }
 
 inline const UnkEmmyTunables_l54d16c& EmmyTunables() {
-    return reinterpret_cast<const UnkEmmyTunables_l54d16c&>(g_unk_71726e0aa8);
+    return reinterpret_cast<const UnkEmmyTunables_l54d16c&>(g_tunable_emmy_ai_component);
 }
 
 // Marks or clears the group's marks and hands each to the mesh's group.
@@ -791,7 +791,7 @@ static inline void UpdateLookDistance(UnkEmmyAI_l54d16c* self, UnkAnimationCompo
         fn_710033187c(ParametersOf(animation), g_unk_71726e2008, 200.0f);
         play_rate = 1.54f;
     }
-    reinterpret_cast<UnkPlayRates_l54d16c&>(g_unk_7172790a08).field_0x94 = play_rate;
+    reinterpret_cast<UnkPlayRates_l54d16c&>(g_tunable_char_class_tweak_play_rate_track).field_0x94 = play_rate;
 }
 
 // The rate the E.M.M.I. passes a tunnel at.

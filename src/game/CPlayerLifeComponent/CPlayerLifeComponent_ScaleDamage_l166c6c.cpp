@@ -131,7 +131,7 @@ static inline const CGameBBPropID& ItemId(UnkPropertyEx<>& item) {
 u32 fn_7101166c6c(UnkGrabLife_A2_b71* life, UnkGrabRequest_A2_b71* damage_request) {
     auto* self = reinterpret_cast<UnkPlayerLife_l166c6c*>(life);
     auto* request = reinterpret_cast<UnkDamageRequest_l166c6c*>(damage_request);
-    const UnkPlayerLifeTunable& tunable = g_unk_7172a0a0a8;
+    const UnkPlayerLifeTunable& tunable = g_tunable_player_life_component;
 
     f32 mult = 1.0f;
     switch (fn_7100dffc58(g_unk_7101d47310)) {

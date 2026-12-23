@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInventoryComponent() override;
-    base::global::CRntDictionary<base::global::CStrId, f32*> item_amounts;  // 0x40: how much of each item the owner has (the name is that function's)
+    base::global::CRntDictionary<base::global::CStrId, f32*> item_amounts;  // 0x40: how much of each item the owner has (the name is inferred)
     base::global::CStrId blackboard_section;  // 0x88: the section of the blackboard that keeps the items (the name is inferred)
     base::global::CRntSmallDictionary<base::global::CStrId, bool> reported_items;  // 0x90: the items whose changes are reported (the name is inferred)
 };

@@ -235,6 +235,6 @@ void fn_7100540430(UnkEmmyAI_l540430* self) {
         self->field_0x2a370 = 200.0f;
         fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->animation + 0x80),
                                     *reinterpret_cast<const CStrId*>(g_unk_71726e2008), 200.0f);
-        reinterpret_cast<UnkEmmyTweak_l540430*>(&g_unk_7172790a08)->field_0x94 = 1.54f;
+        reinterpret_cast<UnkEmmyTweak_l540430*>(&g_tunable_char_class_tweak_play_rate_track)->field_0x94 = 1.54f;
     }
 }

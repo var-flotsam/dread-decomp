@@ -104,7 +104,7 @@ bool fn_71003525a4(UnkAimTurn_l3525a4* self, ActionInsertRequest* request) {
     UnkAimCtrl_l3525a4* ctrl = self->ctrl;
     UnkInventory* inventory = ctrl->owner->inventory;
     if (!inventory || !fn_71011428bc(inventory, GetQualifiedId_l3525a4(g_unk_717275ac18))) {
-        if (!reinterpret_cast<const UnkAimTunable_l3525a4*>(&g_unk_717270f910)->field_0x21)
+        if (!reinterpret_cast<const UnkAimTunable_l3525a4*>(&g_tunable_autofocus_aim_camera_ctrl)->field_0x21)
             return false;
     }
 

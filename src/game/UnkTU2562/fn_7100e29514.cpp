@@ -30,7 +30,7 @@ static_assert(__builtin_offsetof(UnkDroppedItems_e29514, drops[4]) == 0x8c50, "l
 
 void fn_7100e29514(UnkDroppedItems_e29514* self) {
     UnkDropTable table;
-    const UnkDroppableTunable* tunable = &g_unk_71727c10c8;
+    const UnkDroppableTunable* tunable = &g_tunable_droppable_billboard;
     const CStrId* ids = g_unk_71727c1088;
 
     UnkDropTableEntry& second = table.entries[1];

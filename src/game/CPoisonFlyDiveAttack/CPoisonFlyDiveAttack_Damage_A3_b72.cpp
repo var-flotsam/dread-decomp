@@ -47,7 +47,7 @@ struct UnkPoisonFlyRequest_A3_b72 {
 };
 
 static inline const f32* TunableValue_A3_b72(u32 offset) {
-    return reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + offset);
+    return reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) + offset);
 }
 
 void fn_71006331ec(UnkPoisonFlyDive_A3_b72* self, void* unused, UnkPoisonFlyRequest_A3_b72* request) {

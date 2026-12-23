@@ -201,7 +201,7 @@ void fn_71006920f8(CScorpiusAIComponent* component, s32 phase, s32* current, u8*
         }
         u64 key = g_unk_7172704238.name->key;
         f32 value = fn_7100690754(self->field_0x149a0);
-        SetTunable(reinterpret_cast<UnkScorpiusObject_l6920f8*>(&g_unk_7172790a08), key, &value);
+        SetTunable(reinterpret_cast<UnkScorpiusObject_l6920f8*>(&g_tunable_char_class_tweak_play_rate_track), key, &value);
     }
     if (history->count == history->Capacity())
         history->RemoveAt(history->count - 1);

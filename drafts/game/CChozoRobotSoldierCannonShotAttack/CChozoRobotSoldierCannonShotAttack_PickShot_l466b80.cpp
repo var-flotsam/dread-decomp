@@ -48,7 +48,7 @@ struct UnkCannonShotAttack {
 static_assert(__builtin_offsetof(UnkCannonShotAttack, field_0x6c) == 0x6c, "layout");
 
 bool fn_71009e8524(void* component);
-extern UnkShotDefaults g_unk_71726ca688;
+extern UnkShotDefaults g_tunable_char_class_chozo_robot_soldier_cannon_shot_attack;
 
 void fn_7100466b80(UnkCannonShotAttack* self) {
     if (self->field_0x5c) {
@@ -82,6 +82,6 @@ void fn_7100466b80(UnkCannonShotAttack* self) {
         return;
     }
 fallback:
-    self->field_0x48 = g_unk_71726ca688.field_0x2c;
+    self->field_0x48 = g_tunable_char_class_chozo_robot_soldier_cannon_shot_attack.field_0x2c;
     self->field_0x5d = false;
 }

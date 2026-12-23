@@ -47,21 +47,19 @@ const base::reflection::CClass* CDroppableComponent::refl_GetDynamicClass() cons
 #pragma GCC diagnostic pop
 
 // CDroppableComponent::CTunableDroppable
-extern bool refl_fields_added asm("g_unk_717271ab40");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717271ab10");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007b9e20");
+extern CDroppableComponent::CTunableDroppable g_tunable_droppable;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CDroppableComponent::CTunableDroppable::refl_AddAttributes(CClass*) {}
 void CDroppableComponent::CTunableDroppable::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fSpawnSpeedFactor", offsetof(CTunableDroppable, fSpawnSpeedFactor), (DefaultValue, 2.0f), (Description, "Speed factor related with the distance"));
     DREAD_REFLECTED_FIELD(f32, "fMaxSpawnVelocity", offsetof(CTunableDroppable, fMaxSpawnVelocity), (DefaultValue, 300.0f), (Description, "Max velocity in the dispersion"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_droppable, "");
 }
 bool CDroppableComponent::CTunableDroppable::refl_Equals(const void*, const void*) { return false; }
 s32 CDroppableComponent::CTunableDroppable::refl_Hash() { return -1; }

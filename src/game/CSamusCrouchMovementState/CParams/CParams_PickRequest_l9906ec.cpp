@@ -134,11 +134,11 @@ void fn_71009906ec(UnkCrouchState_l9906ec* self) {
                 Take(&request, &second);
             } else {
                 request.params.action = 0x93c0fb74bf1f5e37;
-                if (g_unk_7172740de0.field_0x74 > 0.0f) {
+                if (g_tunable_samus_movement.field_0x74 > 0.0f) {
                     UnkMsg_b152 msg;
                     fn_71002878dc(&msg);
                     self->movement->vf_0x2e8(&msg, 0, 0, 0);
-                    if (msg.id != -1 && msg.field_0x2 != 0xff && msg.field_0xc < g_unk_7172740de0.field_0x74)
+                    if (msg.id != -1 && msg.field_0x2 != 0xff && msg.field_0xc < g_tunable_samus_movement.field_0x74)
                         request.params.action = 0x7817b903293b3ace;
                     fn_7100287954(&msg);
                 }

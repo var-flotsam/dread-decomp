@@ -5,9 +5,11 @@
 // wpBossSpawnPoint, wpCentralUnitAI and wpBossAlive at 0x3f8, 0x438 and 0x478), and the reflected collections
 // base::global::CRntVector<CGameLink<CActor>> and base::global::CRntVector<CGameLink<CEntity>> (arrays of links,
 // 0x28 bytes, CRntVector's size: CCentralUnitComponent's tEmmyForbiddenShapes and tEmmyPhase2DeactivatedActors,
-// for example). A member of either needs no more of CActor or CEntity than the name.
+// for example), and base::global::CRntVector<CGameLink<CSpawnPointComponent>> (CSpawnGroupComponent's
+// vectSpawnPoints). A member of any needs no more of the linked class than its name.
 #include "base/global/CRntVector.h"
 #include "game/CGameLink.h"
 
 class CActor;
 class CEntity;
+class CSpawnPointComponent;

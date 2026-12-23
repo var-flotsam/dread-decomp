@@ -48,11 +48,11 @@ static inline void Resolve(UnkFloatCondition_ovb0121c* self, UnkFloatOperand_ovb
     base::global::CStrId* property = &operand.property;
     if (operand.group != reinterpret_cast<UnkTunableName_ovb0121*>(&g_string_pool->empty) &&
         operand.name != reinterpret_cast<UnkTunableName_ovb0121*>(&g_string_pool->empty)) {
-        UnkTunableRegistry* registry = g_unk_7101d47350;
+        UnkTunableRegistry* registry = g_tunable_manager;
         if (!registry) {
             registry = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
             CTunableManager_Construct(registry);
-            g_unk_7101d47350 = registry;
+            g_tunable_manager = registry;
         }
         ++operand.group->uses;
         const char* group = operand.group->text;

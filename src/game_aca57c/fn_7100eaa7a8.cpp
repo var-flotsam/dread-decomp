@@ -54,11 +54,11 @@ static inline void SetProperty(UnkMinimapSettings* self, const T* value,
     if (ValueType<T>()->m_equals(&(self->*Field), value))
         return;
     Assign(self->*Field, *value);
-    UnkTunableRegistry* notifier = g_unk_7101d47350;
+    UnkTunableRegistry* notifier = g_tunable_manager;
     if (!notifier) {
         notifier = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(notifier);
-        g_unk_7101d47350 = notifier;
+        g_tunable_manager = notifier;
     }
     void* object = self->field_0x18;
     CStrId id(name, true);

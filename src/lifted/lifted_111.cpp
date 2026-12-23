@@ -170,14 +170,6 @@ char* fn_7101111d7c(char* p0, char* p1) {
     return ((char* (*)(char*, char*))(r1_2))(p0, p1);
 }
 
-namespace callee { char* fn_71010f6b50(); }
-namespace h { extern HIDDEN char g_unk_7172a064a0[]; }
-char* fn_7101112150() {
-    char* r0_0 = callee::fn_71010f6b50();
-    char* r1_0 = (char*)h::g_unk_7172a064a0;
-    return r1_0;
-}
-
 char* fn_71011121f0(char* p0, char* p1) {
     u32 r0_8 = (u32)*(u32*)((char*)(p1) + 0);
     *(u32*)((char*)(p0) + 0) = (u32)(u64)(r0_8);

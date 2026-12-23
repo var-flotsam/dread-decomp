@@ -20,16 +20,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CGunComponent::CTunableGunComponent
-extern bool refl_fields_added asm("g_unk_7172726270");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172726228");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100837e98");
+extern CGunComponent::CTunableGunComponent g_tunable_gun_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CGunComponent::CTunableGunComponent::refl_AddAttributes(CClass*) {}
 void CGunComponent::CTunableGunComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fPowerBombMinTimeToStartCharge", offsetof(CTunableGunComponent, fPowerBombMinTimeToStartCharge), (DefaultValue, 0.1f), (Description, "Min time to Start Recharge"));
@@ -40,7 +38,7 @@ void CGunComponent::CTunableGunComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fDiffusionFireChargeMinTime", offsetof(CTunableGunComponent, fDiffusionFireChargeMinTime), (DefaultValue, 0.0f), (Description, "Min time to Start Charge Diffusion Beams"));
     DREAD_REFLECTED_FIELD(f32, "fDiffusionFireChargeMaxTime", offsetof(CTunableGunComponent, fDiffusionFireChargeMaxTime), (DefaultValue, 0.0f), (Description, "Max time to End Charge Diffusion Beams"));
     DREAD_REFLECTED_FIELD(f32, "fIgnoreFireAfterChargeReleasedTime", offsetof(CTunableGunComponent, fIgnoreFireAfterChargeReleasedTime), (DefaultValue, 0.2f), (Description, "Time after firing a charged beam that the fire input is ignored"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Gun");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_gun_component, "Gun");
 }
 bool CGunComponent::CTunableGunComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CGunComponent::CTunableGunComponent::refl_Hash() { return -1; }

@@ -65,7 +65,7 @@ inline base::math::CVector3D Position_l42e8bc(const UnkActor* actor) {
 }
 
 bool fn_710042e8bc(UnkKiCounterAttack_l42e8bc* self) {
-    if (!reinterpret_cast<const UnkKiTunableFlags_l42e8bc*>(&g_unk_71726c91d0)->field_0x29 || !(self->cooldown < 0.0f))
+    if (!reinterpret_cast<const UnkKiTunableFlags_l42e8bc*>(&g_tunable_char_class_chozo_commander_ai_component)->field_0x29 || !(self->cooldown < 0.0f))
         return false;
     UnkKiCommanderAI_l42e8bc* ai = AsCommander(self->owner->field_0x240);
     bool isCommander = HasCommanderClass(ai);
@@ -76,7 +76,7 @@ bool fn_710042e8bc(UnkKiCounterAttack_l42e8bc* self) {
     if (!isCommander || !player)
         return false;
     // Only while the player is within the counter range of the owner.
-    f32 range = reinterpret_cast<const UnkKiRange_l42e8bc*>(&g_unk_71726c4890)->field_0x28;
+    f32 range = reinterpret_cast<const UnkKiRange_l42e8bc*>(&g_tunable_char_class_blockable_warning_radius)->field_0x28;
     if (DistanceSq(Position_l42e8bc(player), Position_l42e8bc(self->owner)) <= range * range) {
         self->cooldown = self->settings->cooldown;
         if (void* holder = fn_7100defcec(g_unk_7101d47310)) {

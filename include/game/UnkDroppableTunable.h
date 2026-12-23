@@ -1,6 +1,6 @@
 #pragma once
 
-// CLogicDroppedItemManager::CTunableDroppableBillboard's data (0x258 bytes), the tunable g_unk_71727c10c8
+// CLogicDroppedItemManager::CTunableDroppableBillboard's data (0x258 bytes), the tunable g_tunable_droppable_billboard
 // (game/CLogicDroppedItemManager/CTunableDroppableBillboard.h). Members and offsets are reflection's
 // (tools/gen_fields.py); the type keeps a placeholder name because the generated reflection uses the class's name
 // as a namespace. Its constructor and destructors are in src/game/UnkTU2562/UnkTU2562_Billboard_ovb0208.cpp, its

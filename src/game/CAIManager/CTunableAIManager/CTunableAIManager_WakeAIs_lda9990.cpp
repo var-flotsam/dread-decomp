@@ -132,7 +132,7 @@ void fn_7100da9990(UnkAIManager_da92b0* self_, bool visible_only, bool skip_spec
         }
         if (visible_only) {
             if (auto* view = static_cast<UnkView_lda9990*>(fn_7100defcec(g_unk_7101d47310))) {
-                const f32 radius = reinterpret_cast<const UnkViewTunable_lda9990&>(g_unk_71726e0aa8).view_radius;
+                const f32 radius = reinterpret_cast<const UnkViewTunable_lda9990&>(g_tunable_emmy_ai_component).view_radius;
                 if (TestSphere(view, radius, actor->GetPosition()) != 1)
                     continue;
             }

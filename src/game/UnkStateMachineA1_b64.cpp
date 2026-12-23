@@ -341,7 +341,7 @@ void fn_710032f810(UnkSmShinespark_A1_b64* self, f32 dt) {
     CVector3D dir = {facing.x, facing.y, facing.z};
     f32 angle = atan2f(dir.y, fabsf(dir.x));
     if (self->flag) {
-        f32 limit = g_unk_71726b1438.field_0xb8;
+        f32 limit = g_tunable_aim.field_0xb8;
         if (dir.z <= 0.2f || angle > limit)
             self->flag = false;
     }
@@ -425,7 +425,7 @@ void fn_71003fd76c(UnkSmCannon2_A1_b64* self, f32 dt) {
     f32 timer = self->timer;
     if (self->object)
         fn_710009d50c(self->object->vf_0x0(), fn_71003feb44());
-    if (timer < *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_unk_71726c32a0) + 0x30)) {
+    if (timer < *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_char_class_central_unit_cannon_ai_component) + 0x30)) {
         self->timer += dt;
         return;
     }
@@ -777,7 +777,7 @@ static inline void WarriorStep_A1_b64(UnkSmGrab_A1_b64<0x80>* self) {
         }
     } else if ((*owner)->field_0x1d0) {
         fn_7101160348((*owner)->field_0x1d0,
-                      *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_unk_71726ce7d0) + 0x2c));
+                      *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_char_class_chozo_warrior_x_ultimate_grab_attack) + 0x2c));
     }
 }
 

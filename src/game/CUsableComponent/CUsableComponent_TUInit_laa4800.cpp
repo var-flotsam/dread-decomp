@@ -55,8 +55,8 @@ void fn_7100aa4800() {
     fn_710009ec00(&g_unk_71727531e8, &tu.component_type);
     fn_7100a9c7f4();
     fn_710009ec00(&g_unk_71727531e9, &tu.tunable_type);
-    fn_7100a9d3a8(reinterpret_cast<UnkUsableTunable_la9d3a8*>(&g_unk_71727531f0));
-    fn_7100000250(fn_7100a9d710, &g_unk_71727531f0, &g_unk_7101a19000);
+    fn_7100a9d3a8(reinterpret_cast<UnkUsableTunable_la9d3a8*>(&g_tunable_usable_component));
+    fn_7100000250(fn_7100a9d710, &g_tunable_usable_component, &g_unk_7101a19000);
     fn_7100a9dbac(&g_unk_7172753260);
     fn_7100000250(reinterpret_cast<void (*)(void*)>(fn_7100a9dd78), &g_unk_7172753260, &g_unk_7101a19000);
 }

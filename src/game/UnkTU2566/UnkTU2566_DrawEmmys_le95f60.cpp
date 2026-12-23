@@ -172,7 +172,7 @@ void fn_7100e95f60(UnkMinimapManager_e9336c* self) {
     UnkMinimapNodeItem* ring = node->Item(2);
     ring->icon = self->data->icons.FindOrNull(g_unk_71727c8068);
     ring->box = icon->box;
-    ring->color = reinterpret_cast<const UnkMinimapColors_le95f60&>(g_unk_71727ca410).emmy_ring;
+    ring->color = reinterpret_cast<const UnkMinimapColors_le95f60&>(g_tunable_minimap_manager).emmy_ring;
     fn_7100eb7700(ring, shown, true, false);
     fn_7100eb7ff0(ring, 10, true, false);
     DrawNodeItem(self, ring);

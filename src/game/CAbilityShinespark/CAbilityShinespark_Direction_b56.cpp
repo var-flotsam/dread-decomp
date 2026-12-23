@@ -64,7 +64,7 @@ void CAbilityShinespark_SnapDirectionToTunableAngle(UnkShinespark_b56* self, Unk
     if (it == map->values + map->count) {
         return;
     }
-    const UnkShinesparkAngles_b56* t = reinterpret_cast<const UnkShinesparkAngles_b56*>(&g_unk_71726b0378);
+    const UnkShinesparkAngles_b56* t = reinterpret_cast<const UnkShinesparkAngles_b56*>(&g_tunable_ability_shinespark);
     switch (*it) {
     case 1:
         SetDir(out, t->angle_0x58 + 0.001f);

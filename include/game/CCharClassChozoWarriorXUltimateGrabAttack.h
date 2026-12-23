@@ -9,4 +9,4 @@ struct UnkTunable;
 struct UnkTunable_7100489ea0;
 
 void fn_710047f4d4(void* self);
-extern UnkTunable_7100489ea0 g_unk_71726ce7d0;
+extern UnkTunable_7100489ea0 g_tunable_char_class_chozo_warrior_x_ultimate_grab_attack;

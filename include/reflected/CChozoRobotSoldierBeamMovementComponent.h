@@ -28,7 +28,7 @@ public:
     CCharClassChozoRobotSoldierBeamMovementComponent* chozo_robot_soldier_beam_movement_def;  // 0x5d0: the component's definition as a CCharClassChozoRobotSoldierBeamMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     bool charged = false;  // 0x5d8: whether the shot is a charged one (the name is the timeline's)
     bool elite = false;  // 0x5d9: whether an elite robot soldier fired the shot (the name is the tunables')
-    bool impact_triggered = false;  // 0x5da: whether the impact has been triggered (the name is inferred, after that function)
+    bool impact_triggered = false;  // 0x5da: whether the impact has been triggered (the name is inferred)
 };
 static_assert(sizeof(CChozoRobotSoldierBeamMovementComponent) == 0x5e0, "CChozoRobotSoldierBeamMovementComponent size");
 #pragma GCC diagnostic push

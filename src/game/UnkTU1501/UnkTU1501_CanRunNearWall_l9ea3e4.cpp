@@ -12,7 +12,7 @@
 #include "game/logic/collision/CCapsuleShape2D.h"
 #include "types.h"
 
-extern base::reflection::UnkTunable g_unk_7172a03d80;
+extern base::reflection::UnkTunable g_tunable_player_movement;
 
 // The settings tunable as read here.
 struct UnkSamusTunable_l9ea3e4 {
@@ -138,7 +138,7 @@ bool fn_71009ed53c(UnkSamusMovement_l9ea3e4* self, const base::math::Vector3* fr
 
 bool fn_71009ea3e4(UnkSamusMovement* move) {
     UnkSamusMovement_l9ea3e4* self = reinterpret_cast<UnkSamusMovement_l9ea3e4*>(move);
-    if (!reinterpret_cast<const UnkSamusTunable_l9ea3e4*>(&g_unk_7172a03d80)->field_0x54)
+    if (!reinterpret_cast<const UnkSamusTunable_l9ea3e4*>(&g_tunable_player_movement)->field_0x54)
         return false;
     f32 side = self->field_0x40;
     if (side + 0.1f >= 0.0f && side - 0.1f <= 0.0f)

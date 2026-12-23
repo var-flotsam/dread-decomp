@@ -645,7 +645,7 @@ void fn_7100df0544(UnkGameManager* manager, const CFilePathStrId* resources) {
     EnableSounds(g_unk_7101d4d820, false, UnkChannels_ldf0544(1));
     fn_7100108b34(g_unk_7101d4d820, 0, false, 0.2f);
     fn_7100108064(reinterpret_cast<char*>(g_unk_7101d4d820));
-    auto* volumes = reinterpret_cast<UnkSoundTunable_ldf0544*>(&g_unk_7101d68580);
+    auto* volumes = reinterpret_cast<UnkSoundTunable_ldf0544*>(&g_tunable_sound_system_atk);
     SetVolume(g_unk_7101d4d820, 5, volumes->field_0x3c, 0.3f);
     SetVolume(g_unk_7101d4d820, 1, volumes->field_0x2c, 0.3f);
     SetVolume(g_unk_7101d4d820, 0, volumes->field_0x28, 0.3f);

@@ -244,7 +244,7 @@ s32 fn_710032d684(UnkShinespark_l32d684* self, UnkDamageData_l32d684* hit) {
     AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
     AssignRef(&request.target, fn_7100d78378(Target(hit->source)));
     const UnkShinesparkTunable_l32d684* tunable =
-        reinterpret_cast<const UnkShinesparkTunable_l32d684*>(&g_unk_71726b0378);
+        reinterpret_cast<const UnkShinesparkTunable_l32d684*>(&g_tunable_ability_shinespark);
     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), tunable->damage);
     request.flags = 0x8000;
 

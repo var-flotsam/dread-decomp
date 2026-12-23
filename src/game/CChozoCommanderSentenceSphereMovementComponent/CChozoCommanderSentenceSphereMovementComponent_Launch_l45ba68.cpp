@@ -11,7 +11,7 @@
 #include "game/UnkTU0.h"
 #include "types.h"
 
-// The commander's tunable (g_unk_71726c91d0) as this unit reads it.
+// The commander's tunable (g_tunable_char_class_chozo_commander_ai_component) as this unit reads it.
 struct UnkSphereTunable673 {
     u8 pad_0x0[0x30];
     f32 speed;  // 0x30
@@ -104,7 +104,7 @@ void fn_710045ba68(UnkSphereData_l45b078* data) {
     }
 
     const base::math::CVector3D direction = base::math::Normalized(base::math::CVector3D{x, y, 0.0f});
-    const f32 speed = reinterpret_cast<const UnkSphereTunable673&>(g_unk_71726c91d0).speed;
+    const f32 speed = reinterpret_cast<const UnkSphereTunable673&>(g_tunable_char_class_chozo_commander_ai_component).speed;
     self->velocity = base::math::Vector3(speed * direction.x, speed * direction.y, speed * direction.z);
 
     UnkActor* owner = self->owner;

@@ -20,22 +20,20 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack
-extern bool refl_fields_added asm("g_unk_71726fb268");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726fb238");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710064346c");
+extern CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack g_tunable_char_class_quetzoa_energy_wave_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack::refl_AddAttributes(CClass*) {}
 void CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMaxProjectileDistance", offsetof(CTunableCharClassQuetzoaEnergyWaveAttack, fMaxProjectileDistance), (DefaultValue, 2500.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeBeforeElectrify", offsetof(CTunableCharClassQuetzoaEnergyWaveAttack, fTimeBeforeElectrify), (DefaultValue, 1.1f));
     DREAD_REFLECTED_FIELD(f32, "fElectrifyTime", offsetof(CTunableCharClassQuetzoaEnergyWaveAttack, fElectrifyTime), (DefaultValue, 0.5f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "QuetzoaEnergyWaveAttack");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_quetzoa_energy_wave_attack, "QuetzoaEnergyWaveAttack");
 }
 bool CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassQuetzoaEnergyWaveAttack::CTunableCharClassQuetzoaEnergyWaveAttack::refl_Hash() { return -1; }

@@ -14,7 +14,7 @@
 #include "base/math/Vector3.h"
 #include "types.h"
 
-// The grapple movement tunable (g_unk_717273ba88).
+// The grapple movement tunable (g_tunable_samus_grapple_movement_state).
 struct UnkGrappleTunable_l9e29ec {
     u8 pad_0x0[0xa8];
     f32 gravity_factor;
@@ -53,7 +53,7 @@ void fn_71009e29ec(UnkSamusMovement_l9e13b4* self, const base::math::Vector3* no
     f32 gravity = self->air_time < min_air_time ? kGravity : tweak;
 
     if (InGrappleTrack(self))
-        gravity = reinterpret_cast<const UnkGrappleTunable_l9e29ec&>(g_unk_717273ba88).gravity_factor * kGravity;
+        gravity = reinterpret_cast<const UnkGrappleTunable_l9e29ec&>(g_tunable_samus_grapple_movement_state).gravity_factor * kGravity;
 
     anim = self->owner->animation;
     if (anim && fn_710117b348(anim, CCharClassApplyNoJumpingGravityFactorTrack::refl_GetClass())) {

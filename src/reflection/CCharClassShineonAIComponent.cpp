@@ -47,20 +47,18 @@ const base::reflection::CClass* CCharClassShineonAIComponent::refl_GetDynamicCla
 #pragma GCC diagnostic pop
 
 // CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent
-extern bool refl_fields_added asm("g_unk_71727074c8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71727074a0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006be730");
+extern CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent g_tunable_char_class_shineon_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassShineonAIComponent, fMotionSpeed), (DefaultValue, 400.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Shineon");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_shineon_ai_component, "Shineon");
 }
 bool CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_Hash() { return -1; }

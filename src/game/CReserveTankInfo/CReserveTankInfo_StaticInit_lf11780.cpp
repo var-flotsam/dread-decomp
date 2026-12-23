@@ -24,7 +24,7 @@ static_assert(__builtin_offsetof(UnkReserveTankInfoTU, tunables_class) == 0x160,
 extern UnkReserveTankInfoTU g_unk_71729dbe00 __attribute__((visibility("hidden")));
 extern char g_unk_71729dbbb8[];
 extern char g_unk_71729dbbb9[];
-extern UnkTunable g_unk_71729dbbc0;
+extern UnkTunable g_tunable_reserve_tanks;
 extern CStrId g_unk_71729dbbf8;
 extern void* g_unk_7101caa610[];  // the reserve tanks' tunable vtable
 extern void* g_unk_7101caa640[];  // the flag properties' vtable
@@ -52,7 +52,7 @@ void CReserveTankInfo_InitStatics() {
     fn_710009ec00(g_unk_71729dbbb8, tu.info_class);
     fn_7100f1003c();
     fn_710009ec00(g_unk_71729dbbb9, tu.tunables_class);
-    InitTunable(&g_unk_71729dbbc0, fn_7100136ecc, g_unk_7101caa610, fn_7100075104);
+    InitTunable(&g_tunable_reserve_tanks, fn_7100136ecc, g_unk_7101caa610, fn_7100075104);
     new (&g_unk_71729dbbf8) CStrId("AMIIBO", true);
     fn_7100000250(CStrId_Destroy, &g_unk_71729dbbf8, &g_unk_7101a19000);
     InitFlag<true>(g_unk_71729dbc00, "MENU_UNLOCKED");

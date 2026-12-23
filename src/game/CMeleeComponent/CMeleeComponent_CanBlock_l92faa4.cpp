@@ -47,7 +47,7 @@ struct UnkTuning_l92faa4 {
     f32 field_0x28;  // the block window when the track has none (-1: no window)
 };
 static inline const UnkTuning_l92faa4& Tuning() {
-    return reinterpret_cast<const UnkTuning_l92faa4&>(g_unk_71726aeb90);
+    return reinterpret_cast<const UnkTuning_l92faa4&>(g_tunable_ability_component);
 }
 
 // A piece of the split string: a string with inline storage, and the next piece.

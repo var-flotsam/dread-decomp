@@ -10,5 +10,5 @@ struct UnkMultiLockOnLists;
 struct UnkProperty;
 extern UnkProperty g_unk_717272b638;
 extern char g_unk_7101a7b9c8[];
-extern UnkTunable g_unk_717272b600;
+extern UnkTunable g_tunable_multi_lock_on_block_component;
 extern UnkMultiLockOnLists g_unk_717272b660;

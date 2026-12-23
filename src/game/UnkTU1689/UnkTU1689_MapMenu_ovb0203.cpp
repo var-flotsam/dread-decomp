@@ -172,7 +172,7 @@ struct UnkMapMenuControllerClose;
 // ---- fn_7100b37b80
 
 static inline const base::math::CVector3D* Colors_ovb0203() {
-    return reinterpret_cast<const base::math::CVector3D*>(&g_unk_71727ca410);
+    return reinterpret_cast<const base::math::CVector3D*>(&g_tunable_minimap_manager);
 }
 
 // The colour of a minimap marker's kind: one of nine class pointers picks its entry of the table.

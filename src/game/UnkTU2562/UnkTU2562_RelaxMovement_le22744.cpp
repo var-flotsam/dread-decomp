@@ -56,14 +56,14 @@ static inline base::math::Vector3 Scaled(const base::math::Vector3& v, f32 k) {
 
 void fn_7100e22744() {
     UnkRecord_e22744 record;
-    u32 frames = g_unk_71727c10c8.iDropsRelaxMovementAnimationFrames;
+    u32 frames = g_tunable_droppable_billboard.iDropsRelaxMovementAnimationFrames;
     record.offsets.Reserve(frames);
     record.id = g_unk_71727c1080;
     record.field_0x8 = true;
     for (u32 i = 0; i < frames; ++i) {
         f32 wave = sinf((f32)i / (f32)frames * 6.2831855f);
         *reinterpret_cast<base::math::Vector3*>(fn_71000cc374(&record.offsets, i)) =
-            Scaled(Scaled(base::math::Vector3(0.0f, 1.0f, 0.0f), wave), g_unk_71727c10c8.fDropsRelaxMovementSize);
+            Scaled(Scaled(base::math::Vector3(0.0f, 1.0f, 0.0f), wave), g_tunable_droppable_billboard.fDropsRelaxMovementSize);
     }
     fn_7100e1cfec(Singleton(), &g_unk_71727c1088[1], reinterpret_cast<UnkRecord_b218*>(&record));
 }

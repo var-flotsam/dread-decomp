@@ -206,7 +206,7 @@ struct UnkWideBeamTuning {
     f32 back;   // 0x30
     f32 front;  // 0x34
 };
-extern UnkWideBeamTuning g_unk_7172729020;
+extern UnkWideBeamTuning g_tunable_wide_beam;
 
 struct UnkWideBeamOwner {
     u8 pad_0x0[0x44];
@@ -328,7 +328,7 @@ bool fn_7100868f00(UnkWideBeamGun* self, UnkWideBeamShot* shot) {
     }
     CVector3D side = {-dir.y, dir.x, dir.z};
 
-    const UnkWideBeamTuning& t = g_unk_7172729020;
+    const UnkWideBeamTuning& t = g_tunable_wide_beam;
     CVector3D back = {pos.x - dir.x * t.back, pos.y - dir.y * t.back, pos.z - dir.z * t.back};
     CVector3D front = {pos.x + dir.x * t.front, pos.y + dir.y * t.front, pos.z + dir.z * t.front};
     CVector3D left = {pos.x + side.x * t.side, pos.y + side.y * t.side, pos.z + side.z * t.side};

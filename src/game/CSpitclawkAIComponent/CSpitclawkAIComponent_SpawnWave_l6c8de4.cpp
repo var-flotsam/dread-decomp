@@ -41,7 +41,7 @@ ReflectedObject* fn_71009f81d8(UnkShockWavePool_l9f81d8* self, UnkPoolActor_l9f8
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172708648;
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_7172708640;
 
-// The attack component's tunables (g_unk_7172716160).
+// The attack component's tunables (g_tunable_char_class_attack_component).
 struct UnkAttackTunables_l6c8de4 {
     u8 pad_0x0[0x368];
     f32 pool_damage;  // 0x368
@@ -223,7 +223,7 @@ void fn_71006c8de4(UnkSpitclawkAI_l6c8de4* self) {
     desc.field_0x12c = 2.0f;
     UnkRequest* request = desc.Request();
     desc.Effect() = g_unk_7172708648;
-    fn_71008c1538(request, reinterpret_cast<const UnkAttackTunables_l6c8de4&>(g_unk_7172716160).pool_damage);
+    fn_71008c1538(request, reinterpret_cast<const UnkAttackTunables_l6c8de4&>(g_tunable_char_class_attack_component).pool_damage);
     desc.field_0xbc = 0x10000000;
     desc.field_0x29 = true;
     desc.field_0x204 = true;

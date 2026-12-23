@@ -30,7 +30,9 @@ tables that this merges in (a header is never edited by hand), and a third file 
       class not known yet" (tools/refl_families.py reads these; UNTYPED_BY_DESIGN), and the second kind's note goes
       above it too, where a `pointee` row of data/documented_unknowns.csv is checked against it. A row at a
       reflected member's offset, with its name, adds only `init`: the member's
-      default initializer, as the class's constructor sets it. `source` says where the knowledge comes
+      default initializer, as the class's constructor sets it. A member that only subclasses register is the
+      base's row (its bytes are the base's): a subclass that registers it, by that name, offset and type, does
+      not declare it again. `source` says where the knowledge comes
       from (the matched function that uses it, RTTI, a string).
   data/class_methods.csv  class,kind,declaration,address,definition,source
       kind `vtable`: the class's virtual table is the original's object at `address` (written as
@@ -67,7 +69,8 @@ gap either; a derived class with a member the generator cannot spell is not decl
 
 A root class's virtual table is declared as the reflection sources call it: the class getter in slot 0
 and the destructor after it (base/reflection/ReflectedClass.h, ClassOf and Destroy). The getter has no
-known name and is called by what it returns, refl_GetDynamicClass (base/reflection/CClass.h, ReflectedObject).
+known name and is called by what it returns, refl_GetDynamicClass (base/reflection/CClass.h, ReflectedObject). A
+root that registers a member where the table's pointer would be has no virtual table, and is declared with none.
 A class data/functions/ names a T::refl_GetDynamicClass for (tools/gen_reflection.py, dynamic_class_names)
 declares its override; its reflection source defines it beside the getter.
 Every other class declares its destructor out of line
@@ -80,13 +83,14 @@ src/reflection/ names no type nested in it other than a reflected enum or class)
 converts (src/reflection/ writes its block in the declared form, or tools/gen_reflection.py's pass would), and
 then every unit compiles: a source of src/reflection/ that would both see a declared class (through a class it
 converts, its bases or the classes it is nested in) and open a namespace of that class's name (a block it keeps
-in the namespace form, the getter of a parent that is not declared, the statics `refl_fields_added`,
-`refl_tunable` and `refl_RegisterTunable` of a class that keeps the namespace form) leaves that class, its
+in the namespace form, the getter of a parent that is not declared, the guard and the registration of a tunable
+class that keeps the namespace form, `fields_added` and `refl_RegisterTunable`) leaves that class, its
 subclasses and the classes nested in it out. A namespace-form block under a declared parent opens no namespace
 of the parent's name: it takes the getter from the class (DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT). A
-declared class's statics are declared at the unit's scope, by their labels (tools/gen_reflection.py,
-class_statics_by_name). A reflected class nested in another (a CTunable* class in its host, say) is declared in
-its host's body and defined in a header of its own, `class X::Y`, which includes the host's.
+declared tunable class has its guard, which data/global_names.csv names, and its registration as members
+(tools/gen_reflection.py, class_statics_by_name). A reflected class nested in another (a CTunable* class in its
+host, say) is declared in its host's body and defined in a header of its own, `class X::Y`, which includes the
+host's.
 data/class_scope.csv (`class,reason`) limits the output: `*` for every class, or the classes by name (the
 classes the two tables name are in scope too); a row with a reason leaves that class (and its subclasses)
 out, for a reason the rule cannot see. A class in scope that fails the rule is an error.
@@ -110,6 +114,7 @@ from pathlib import Path
 
 # Tracked files and the standard library only: CI's policy job runs --check without game data or capstone.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dread import global_names  # noqa: E402
 from dread.declared_class import CLASS_BLOCK, declared_class_block  # noqa: E402
 
 ROOT =Path(__file__).resolve().parent.parent
@@ -204,6 +209,8 @@ class Extra:
     """The hand-kept knowledge of data/class_members.csv and data/class_methods.csv, by class."""
     members: dict[str, list[dict]] = field(default_factory=dict)
     methods: dict[str, list[dict]] = field(default_factory=dict)
+    # The reflected members a class registers although a base holds them (base_members).
+    inherited: dict[str, dict[int, str]] = field(default_factory=dict)
 
     def classes(self) -> set[str]:
         return set(self.members) | set(self.methods)
@@ -291,7 +298,30 @@ def extra_from_rows(member_rows: list[dict], method_rows: list[dict],
 
 
 def extra_tables() -> Extra:
-    return extra_from_rows(read_rows(MEMBERS), read_rows(METHODS))
+    extra = extra_from_rows(read_rows(MEMBERS), read_rows(METHODS))
+    extra.inherited = base_members(*tables(), extra)
+    return extra
+
+
+def base_members(types: dict[str, dict], fields: dict, extra: Extra) -> dict[str, dict[int, str]]:
+    """{class: {offset: name}} of the reflected members a class registers that a data/class_members.csv row of one of
+    its bases declares, by the same name at the same offset: the base's member, which the class does not declare
+    again. Another type there is an error."""
+    out: dict[str, dict[int, str]] = {}
+    for cls, own in fields.items():
+        if cls not in types:
+            continue
+        rows = {(int(r["offset"], 16), r["name"]): r for b in chain(cls, types)[1:] for r in extra.members.get(b, [])}
+        for off, name, typ in own:
+            row = rows.get((off, name))
+            if row is None:
+                continue
+            spelled = member_type(typ, cls)
+            if spelled is None or spelled[0] != row["type"]:
+                raise LayoutError(f"{row['_where']}: {row['class']}::{name} is registered by {cls} as {typ}, "
+                                  f"not {row['type']}")
+            out.setdefault(cls, {})[off] = name
+    return out
 
 
 def untyped_kind(note: str) -> str | None:
@@ -316,9 +346,9 @@ def member_type(typ: str, owner: str | None = None) -> tuple[str, int, int, str 
     """(spelling, size, alignment, header) of a member type; `owner` is the class whose member it is: an enum nested
     in it (reflected_enums) is spelled by its own name, which its class declares (nested_enums); an enum at namespace
     scope with its values recorded (top_level_enums) by its name, from its own header (enum_header)."""
+    if owner and typ.rpartition("::")[0] == owner and typ in reflected_enums():
+        return typ.rpartition("::")[2], 4, 4, None  # s32 or u32 underneath
     t = MEMBER_TYPES.get(typ) or SPELLINGS.get(typ)
-    if t is None and owner and typ.rpartition("::")[0] == owner and typ in reflected_enums():
-        t = (typ.rpartition("::")[2], 4, 4, None)  # s32 or u32 underneath
     if t is None and typ in top_level_enums():
         t = (typ, 4, 4, include_of(typ))
     return t
@@ -335,8 +365,10 @@ class Member:
 
 
 def members(name: str, fields: dict, extra: Extra) -> list[Member]:
-    """The reflected members of `name` and its extra ones (data/class_members.csv), by offset."""
-    out = [Member(off, n, t, True) for off, n, t in fields.get(name, [])]
+    """The reflected members of `name` and its extra ones (data/class_members.csv), by offset; not those a base
+    holds (base_members)."""
+    base = extra.inherited.get(name, {})
+    out = [Member(off, n, t, True) for off, n, t in fields.get(name, []) if base.get(off) != n]
     for row in extra.members.get(name, []):
         off = int(row["offset"], 16)
         same = [m for m in out if m.reflected and m.offset == off]
@@ -407,11 +439,20 @@ def children(types: dict[str, dict]) -> dict[str, list[str]]:
     return _CHILDREN[1]
 
 
+def is_plain(name: str, types: dict[str, dict], fields: dict) -> bool:
+    """Whether class `name` is a root with no virtual table: it registers a member where the table's pointer would
+    be."""
+    return not types[name]["parent"] and any(off < 8 for off, _, _ in fields.get(name, []))
+
+
 def data_size(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA) -> int:
     """Where a derived class may place its first member: the class's size, or earlier when a subclass's
-    first member starts inside the base's tail padding."""
+    first member starts inside the base's tail padding (a subclass with no members of its own passes the question
+    to its own subclasses)."""
     size = int(types[name]["size"], 16)
-    starts = [ms[0].offset for k in children(types).get(name, []) for ms in [members(k, fields, extra)] if ms]
+    starts = [ms[0].offset if ms else data_size(k, types, fields, extra)
+              for k in children(types).get(name, []) for ms in [members(k, fields, extra)]
+              if ms or int(types[k]["size"], 16) >= size]
     return min([size, *[s for s in starts if s < size]])
 
 
@@ -491,6 +532,22 @@ REFL_MEMBERS = [
     ("refl_CopyAssign", "static void* refl_CopyAssign(void* dst, const void* src)"),
     ("refl_MoveAssign", "static void* refl_MoveAssign(void* dst, const void* src)"),
 ]
+# A tunable class's other two statics: the function that registers its tunable with the manager, which data/functions/
+# names its refl_RegisterTunable, and the run-once guard of its refl_AddFields, which data/global_names.csv names.
+REGISTER_MEMBER = [
+    "    // Files the class's tunable with the manager, under \"<category>|<short class name>\" (the short name alone when",
+    "    // the category is empty), and returns it. Each class has a function of its own, all alike.",
+    "    static base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager,",
+    "                                                         base::tunable::CTunable* tunable, const char* category);"]
+REGISTER_FORWARD = "namespace base::tunable { struct CTunableManager; }"
+GUARD_MEMBER = "    static bool fields_added;  // set by refl_AddFields' first call; a later call returns at once"
+
+
+def guarded_classes() -> set[str]:
+    """The classes data/global_names.csv names a guard of refl_AddFields for (`T::fields_added`)."""
+    return {n.removesuffix("::fields_added") for n in global_names.mapped().by_name if n.endswith("::fields_added")}
+
+
 REFL_NAME = re.compile(r"\brefl_(?!Description\b)\w+")
 
 
@@ -502,13 +559,17 @@ def layout(name: str, types: dict[str, dict], fields: dict,
     parent = row["parent"]
     size = int(row["size"], 16)
     end = data_size(name, types, fields, extra)
-    at = data_size(parent, types, fields, extra) if parent else 8  # a root starts after its virtual table pointer
+    plain = is_plain(name, types, fields)
+    if parent and is_plain(chain(name, types)[-1], types, fields):
+        raise LayoutError(f"{name}: based on {chain(name, types)[-1]}, which has no virtual table")
+    # a root starts after its virtual table pointer, when it has one
+    at = data_size(parent, types, fields, extra) if parent else 0 if plain else 8
     start = at
     # A padding array at `start` when the base leaves its tail to the compiler: aligned, so that it does not
     # move into that tail.
     lead = lead_alignment(parent, start, types, fields, extra) if parent else 0
     leaf = not children(types).get(name)
-    align = 8  # the virtual table pointer's
+    align = 1 if plain else 8  # the virtual table pointer's
     includes: set[str] = set()
     body: list[str] = []
 
@@ -640,7 +701,14 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
     lines += ["    // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.",
               *[f"    {decl};" for fn, decl in REFL_MEMBERS if refl is None or fn in refl.get(name, ())],
               "    struct refl_Description;"]
-    if not parent:
+    if refl is not None and "refl_RegisterTunable" in refl.get(name, ()):
+        lines += REGISTER_MEMBER
+        includes.add(REGISTER_FORWARD)
+    if name in guarded_classes():
+        lines.append(GUARD_MEMBER)
+    if is_plain(name, types, fields):
+        lines.append("    // It has no virtual table: its first registered member is at its start.")
+    elif not parent:
         lines += ["    // The object's class (the getter's own name is not known) and the destructor, as the reflection",
                   "    // functions call them.",
                   "    virtual const base::reflection::CClass* refl_GetDynamicClass() const;"]
@@ -658,8 +726,11 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
     if outer:
         lines.append(f"}}  // namespace {'::'.join(outer)}")
     lines.append(f'static_assert(sizeof({name}) == {size:#x}, "{name} size");')
-    if own:
+    held = extra.inherited.get(name, {})  # its registrations of a base's members: their offsets are asserted here too
+    if own or held:
         lines += OFFSETOF_ALLOWED
+        for off, n in held.items():
+            lines.append(f'static_assert(offsetof({name}, {n}) == {off:#x}, "{name}::{n}");')
         for m in own:
             if m.note.lower().startswith(DOCUMENTED_UNKNOWN):
                 # Its neighbours' asserts hold its place; outside the class's block, its name would read as a
@@ -902,8 +973,8 @@ class Unit:
     # (scope, enum) of its forward declarations of enums (ENUM_FORWARD): where the unit sees a class of the scope's
     # name that declares the enum, tools/gen_reflection.py drops the line (without_nested_declarations)
     enums: set[tuple[str, str]] = field(default_factory=set)
-    # classes whose statics (STATICS_LINE) it declares in a namespace of the class's name: tools/gen_reflection.py
-    # declares them at the unit's scope instead once the class is declared (class_statics_by_name)
+    # classes whose statics (STATICS_LINE) it declares in a namespace of the class's name: they are the class's
+    # members once it is declared (tools/gen_reflection.py, class_statics_by_name)
     statics: set[str] = field(default_factory=set)
     # the classes its reflected fields have as their type (CLASS_FIELD): tools/gen_reflection.py declares such a
     # class's getter in a namespace of its name (FIELD_GETTER) while the class is not declared, and includes the
@@ -918,10 +989,9 @@ CLASS_FIELD = re.compile(r"\bDREAD_REFLECTED_CLASS_FIELD\(([\w:]+),")
 FIELD_GETTER = re.compile(r"^namespace ([\w:]+) \{ const base::reflection::CClass\* refl_GetClass\(\); \}$", re.M)
 
 
-# A class's statics as tools/gen_reflection.py declares them while the class keeps the namespace form
-# (class_statics_by_name): `namespace X { extern bool refl_fields_added asm("g_unk_<addr>"); }`.
-STATICS_LINE = re.compile(r'^namespace ([\w:]+) \{ [^{}\n]*\b(?:refl_fields_added|refl_tunable|refl_RegisterTunable)\b'
-                          r'[^{}\n]* asm\("\w+"\); \}$', re.M)
+# A tunable class's statics as tools/gen_reflection.py declares them while the class keeps the namespace form
+# (class_statics_by_name): `namespace X { extern bool fields_added; }`.
+STATICS_LINE = re.compile(r"^namespace ([\w:]+) \{ [^{}\n]*\b(?:fields_added|refl_RegisterTunable\([^{}\n]*\)); \}$", re.M)
 
 
 def prefixes(name: str) -> set[str]:
@@ -1078,14 +1148,14 @@ def clashes(classes: set[str], types: dict[str, dict], units: list[Unit],
     """{declared class: the source that would also open a namespace of its name}. A unit includes the header of
     every class it writes in the declared form (and so its bases'); a block it keeps in the namespace form opens
     its class's namespace and declares its parent's getter in the parent's (DREAD_REFLECTED_CLASS), and the
-    lines outside the blocks open theirs (the CTunable* statics, `refl_fields_added` and `refl_tunable`). A
+    lines outside the blocks open theirs (the CTunable* statics, `fields_added` and `refl_RegisterTunable`). A
     namespace-form block whose parent is declared opens the namespaces around the parent, not the parent's:
     where its unit sees the parent's class, tools/gen_reflection.py has it take the getter from the class
     (DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT). A forward declaration of an enum nested in a class (`namespace X {
     enum class E : u32; }`) opens X's namespace unless X's header declares E (`nested`: class -> its nested enums):
     a unit that sees the class drops that line (tools/gen_reflection.py, without_nested_declarations). A class's
-    statics open its namespace only while it keeps the namespace form: a declared class's are declared at the
-    unit's scope (tools/gen_reflection.py, class_statics_by_name). The getter of a field's class opens the class's
+    statics open its namespace only while it keeps the namespace form: a declared class's are its members
+    (tools/gen_reflection.py, class_statics_by_name). The getter of a field's class opens the class's
     namespace while the class is not declared; a declared one's header is included instead (tools/gen_reflection.py,
     with_declared_field_classes). A unit that includes a class's header sees the classes it is nested in too (deps)."""
     out: dict[str, str] = {}
@@ -1275,7 +1345,8 @@ def selected(types: dict[str, dict], fields: dict, extra: Extra, limit: set[str]
     # A root's virtual table is declared as the getter in slot 0 and the destructor after it: a root whose
     # src/reflection/ functions do not show that (or show otherwise) is left out, with every class under it.
     units = refl[3] if len(refl) > 3 else []
-    unpinned = unpinned_roots({c for c in declared(types, out) if not types[c]["parent"]}, types,
+    unpinned = unpinned_roots({c for c in declared(types, out)
+                               if not types[c]["parent"] and not is_plain(c, types, fields)}, types,
                               slot_evidence(refl[1], units), reflected_destroys() if destroys is None else destroys)
     if unpinned:
         kept = []

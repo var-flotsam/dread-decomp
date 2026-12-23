@@ -208,7 +208,7 @@ void fn_71006a89b4(UnkPiercingLaserAttack_l6a89b4* self) {
             request.DamageId() = g_unk_7172705cd0;
             AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner)));
             fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                          reinterpret_cast<const UnkLaserTunables_l6a89b4*>(&g_unk_7172716160)->damage);
+                          reinterpret_cast<const UnkLaserTunables_l6a89b4*>(&g_tunable_char_class_attack_component)->damage);
             request.field_0xb4 = 0x400000;
             request.field_0x21 = false;
             request.field_0x2a = false;

@@ -1,6 +1,6 @@
 // CCooldownXBossFireBallMovementComponent's unit (tools/tu_map.py): with the movement component as second
 // argument, sets its state (+0xc8) to 0, gives its damage request the tunable's value (+0x194 of
-// g_unk_7172716160, fn_71008c1538), copies the unit's static string id into +0xb8 and sets bit 26 of the
+// g_tunable_char_class_attack_component, fn_71008c1538), copies the unit's static string id into +0xb8 and sets bit 26 of the
 // flags at +0xb4 (as CSentenceSphereMovement_Launch_A2_b70.cpp). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -29,7 +29,7 @@ struct UnkTunables_71004d78dc {
 void CCooldownXBossFireBallMovementComponent_FillDamageParams(void*, UnkFireBallMover_A2_b70* self) {
     self->state = 0;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self),
-                  reinterpret_cast<const UnkTunables_71004d78dc*>(&g_unk_7172716160)->field_0x194);
+                  reinterpret_cast<const UnkTunables_71004d78dc*>(&g_tunable_char_class_attack_component)->field_0x194);
     self->id = g_unk_71726d8c78;
     self->flags |= 0x4000000;
 }

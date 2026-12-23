@@ -1,7 +1,7 @@
 // CAIManager's unit (tools/tu_map.py, unit 2540): the manager's per-frame update. It updates its seven
 // subsystems with the frame time, counts down two timers, stops when an EMMI component is in the state
 // fn_71005436e8 tests (fn_7100da9990), and keeps two lists of screen labels: with the AI debug display
-// on (the tunable g_unk_71727bc558, +0x30), each AI's label follows it and shows two of its values;
+// on (the tunable g_tunable_ai_manager, +0x30), each AI's label follows it and shows two of its values;
 // and the floating labels rise, fade out over their last half second and are removed when their time
 // is up. Names and layouts are placeholders.
 #include <wchar.h>
@@ -206,7 +206,7 @@ void FreeLabel(Node* node) {
 }
 
 bool DebugLabelsShown() {
-    return reinterpret_cast<const u8*>(&g_unk_71727bc558)[0x30] != 0;
+    return reinterpret_cast<const u8*>(&g_tunable_ai_manager)[0x30] != 0;
 }
 
 }  // namespace
