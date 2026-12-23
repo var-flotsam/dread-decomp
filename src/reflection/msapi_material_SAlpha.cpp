@@ -21,15 +21,15 @@ using base::reflection::ClassOf;
 using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
-#include "reflected/msapi/material/CMaterial.h"
 #include "reflected/msapi/material/SAlpha.h"
+#include "reflected/msapi/material/SDepth.h"
+#include "reflected/msapi/material/STexture.h"
 #include "reflected/msapi/material/SBlend.h"
 #include "reflected/msapi/material/SCull.h"
-#include "reflected/msapi/material/SDepth.h"
-#include "reflected/msapi/material/SFill.h"
-#include "reflected/msapi/material/SStage.h"
 #include "reflected/msapi/material/SStencil.h"
-#include "reflected/msapi/material/STexture.h"
+#include "reflected/msapi/material/CMaterial.h"
+#include "reflected/msapi/material/SStage.h"
+#include "reflected/msapi/material/SFill.h"
 namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<char>::Get();

@@ -15,8 +15,8 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/TypeObject.h"
-#include "reflected/CCharClassSoundTriggerComponent.h"
 #include "reflected/CSoundTrigger.h"
+#include "reflected/CCharClassSoundTriggerComponent.h"
 namespace base::snd { enum class EReverbIntensity : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EReverbIntensity>::object asm("g_unk_7108b6cc88");
 namespace base::snd { enum class ELowPassFilter : s32; }

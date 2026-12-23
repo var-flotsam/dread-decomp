@@ -15,8 +15,8 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
-#include "reflected/CCharClassDoorEmmyFXComponent.h"
 #include "reflected/CDoorEmmyFXComponent.h"
+#include "reflected/CCharClassDoorEmmyFXComponent.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassDoorEmmyFXComponent

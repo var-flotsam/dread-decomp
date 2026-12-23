@@ -33,7 +33,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWeaponMovement() override;
-    WeakHandle* target;  // 0x230: the object the weapon is aimed at, through its weak handle (the name is inferred)
+    WeakHandle* shooter;  // 0x230: the actor that fired the weapon, through its weak handle (the name is inferred)
     base::math::CVector3D drift = {};  // 0x238: a velocity added to the movement's own (the name is inferred)
     DamageRequest damage;  // 0x248: the damage the weapon deals, as its class and subclass set it up (the name is inferred)
     DamageRequest hit_damage;  // 0x348: the request a hit sends, copied from damage (the name is inferred)
@@ -44,7 +44,7 @@ public:
 static_assert(sizeof(CWeaponMovement) == 0x480, "CWeaponMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CWeaponMovement, target) == 0x230, "CWeaponMovement::target");
+static_assert(offsetof(CWeaponMovement, shooter) == 0x230, "CWeaponMovement::shooter");
 static_assert(offsetof(CWeaponMovement, drift) == 0x238, "CWeaponMovement::drift");
 static_assert(offsetof(CWeaponMovement, damage) == 0x248, "CWeaponMovement::damage");
 static_assert(offsetof(CWeaponMovement, hit_damage) == 0x348, "CWeaponMovement::hit_damage");
