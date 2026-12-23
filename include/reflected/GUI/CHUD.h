@@ -10,6 +10,7 @@
 #include "base/core/CAssetLink.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/GUI/EventCallbacks.h"
 #include "game/HudMembers.h"
 #include "game/LifeCallbacks.h"
 #include "game/SpecialEnergyCallback.h"
@@ -62,7 +63,7 @@ public:
     bool in_cutscene = false;  // 0x237: whether the HUD is kept out by a cutscene (the name is inferred)
     // Documented unknown: set to -1 by the constructor and touched by nothing else (data/documented_unknowns.csv)
     s32 field_0x238 = -1;  // 0x238
-    base::DeferredCallback<bool> optical_camo_pop_up_closed;  // 0x240: told when the pop-up for the optical camouflage has closed (the name is inferred, after that pop-up)
+    base::DeferredCallback<GUI::Event*> optical_camo_pop_up_closed;  // 0x240: told when the pop-up for the optical camouflage has closed (the name is inferred, after that pop-up)
     bool filling_aeion = false;  // 0x258: whether the Aeion gauge is being filled after the pop-up (the name is inferred)
     WeakHandle* life_label = nullptr;  // 0x260: the layout's life label (the name is the child's)
     WeakHandle* missile_label = nullptr;  // 0x268: the layout's missile label (the name is the child's)

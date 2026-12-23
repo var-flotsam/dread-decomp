@@ -66,7 +66,7 @@ struct UnkPhotoModeCameraCtrl_l9cb05c {
     f32 field_0x78;
     f32 field_0x7c;
     u8 pad_0x80[0x1c];
-    s32 field_0x9c;
+    s32 update_mode;
     u8 pad_0xa0[0x10];
     UnkPhotoHolder_l9cb05c* holder;  // 0xb0
     u8 pad_0xb8[0x158];
@@ -110,5 +110,5 @@ void fn_71009cb05c(UnkPhotoModeCameraCtrl_l9cb05c* self, UnkArg_fc* arg) {
     }
     fn_710119ba7c(static_cast<UnkItemList*>(g_unk_7172729910),
                   reinterpret_cast<UnkListedItem_710119ba7c*>(self->field_0x210));
-    self->field_0x9c = 2;
+    self->update_mode = 2;
 }
