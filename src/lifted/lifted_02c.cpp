@@ -1962,14 +1962,6 @@ char* fn_71002c6df0(char* p0) {
     return callee::fn_7100083c00(r2_0);
 }
 
-namespace callee { char* fn_71002c6910(); }
-namespace h { extern HIDDEN char g_unk_71726a74c0[]; }
-char* fn_71002c6e14() {
-    char* r0_0 = callee::fn_71002c6910();
-    char* r1_0 = (char*)h::g_unk_71726a74c0;
-    return r1_0;
-}
-
 extern char g_unk_7101a21518[];
 namespace callee { char* fn_7100083990(); }
 char* fn_71002c6e60(char* p0) {

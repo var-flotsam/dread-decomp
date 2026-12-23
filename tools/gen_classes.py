@@ -30,7 +30,9 @@ tables that this merges in (a header is never edited by hand), and a third file 
       class not known yet" (tools/refl_families.py reads these; UNTYPED_BY_DESIGN), and the second kind's note goes
       above it too, where a `pointee` row of data/documented_unknowns.csv is checked against it. A row at a
       reflected member's offset, with its name, adds only `init`: the member's
-      default initializer, as the class's constructor sets it. `source` says where the knowledge comes
+      default initializer, as the class's constructor sets it. A member that only subclasses register is the
+      base's row (its bytes are the base's): a subclass that registers it, by that name, offset and type, does
+      not declare it again. `source` says where the knowledge comes
       from (the matched function that uses it, RTTI, a string).
   data/class_methods.csv  class,kind,declaration,address,definition,source
       kind `vtable`: the class's virtual table is the original's object at `address` (written as
@@ -67,7 +69,8 @@ gap either; a derived class with a member the generator cannot spell is not decl
 
 A root class's virtual table is declared as the reflection sources call it: the class getter in slot 0
 and the destructor after it (base/reflection/ReflectedClass.h, ClassOf and Destroy). The getter has no
-known name and is called by what it returns, refl_GetDynamicClass (base/reflection/CClass.h, ReflectedObject).
+known name and is called by what it returns, refl_GetDynamicClass (base/reflection/CClass.h, ReflectedObject). A
+root that registers a member where the table's pointer would be has no virtual table, and is declared with none.
 A class data/functions/ names a T::refl_GetDynamicClass for (tools/gen_reflection.py, dynamic_class_names)
 declares its override; its reflection source defines it beside the getter.
 Every other class declares its destructor out of line
@@ -206,6 +209,8 @@ class Extra:
     """The hand-kept knowledge of data/class_members.csv and data/class_methods.csv, by class."""
     members: dict[str, list[dict]] = field(default_factory=dict)
     methods: dict[str, list[dict]] = field(default_factory=dict)
+    # The reflected members a class registers although a base holds them (base_members).
+    inherited: dict[str, dict[int, str]] = field(default_factory=dict)
 
     def classes(self) -> set[str]:
         return set(self.members) | set(self.methods)
@@ -293,7 +298,30 @@ def extra_from_rows(member_rows: list[dict], method_rows: list[dict],
 
 
 def extra_tables() -> Extra:
-    return extra_from_rows(read_rows(MEMBERS), read_rows(METHODS))
+    extra = extra_from_rows(read_rows(MEMBERS), read_rows(METHODS))
+    extra.inherited = base_members(*tables(), extra)
+    return extra
+
+
+def base_members(types: dict[str, dict], fields: dict, extra: Extra) -> dict[str, dict[int, str]]:
+    """{class: {offset: name}} of the reflected members a class registers that a data/class_members.csv row of one of
+    its bases declares, by the same name at the same offset: the base's member, which the class does not declare
+    again. Another type there is an error."""
+    out: dict[str, dict[int, str]] = {}
+    for cls, own in fields.items():
+        if cls not in types:
+            continue
+        rows = {(int(r["offset"], 16), r["name"]): r for b in chain(cls, types)[1:] for r in extra.members.get(b, [])}
+        for off, name, typ in own:
+            row = rows.get((off, name))
+            if row is None:
+                continue
+            spelled = member_type(typ, cls)
+            if spelled is None or spelled[0] != row["type"]:
+                raise LayoutError(f"{row['_where']}: {row['class']}::{name} is registered by {cls} as {typ}, "
+                                  f"not {row['type']}")
+            out.setdefault(cls, {})[off] = name
+    return out
 
 
 def untyped_kind(note: str) -> str | None:
@@ -318,9 +346,9 @@ def member_type(typ: str, owner: str | None = None) -> tuple[str, int, int, str 
     """(spelling, size, alignment, header) of a member type; `owner` is the class whose member it is: an enum nested
     in it (reflected_enums) is spelled by its own name, which its class declares (nested_enums); an enum at namespace
     scope with its values recorded (top_level_enums) by its name, from its own header (enum_header)."""
+    if owner and typ.rpartition("::")[0] == owner and typ in reflected_enums():
+        return typ.rpartition("::")[2], 4, 4, None  # s32 or u32 underneath
     t = MEMBER_TYPES.get(typ) or SPELLINGS.get(typ)
-    if t is None and owner and typ.rpartition("::")[0] == owner and typ in reflected_enums():
-        t = (typ.rpartition("::")[2], 4, 4, None)  # s32 or u32 underneath
     if t is None and typ in top_level_enums():
         t = (typ, 4, 4, include_of(typ))
     return t
@@ -337,8 +365,10 @@ class Member:
 
 
 def members(name: str, fields: dict, extra: Extra) -> list[Member]:
-    """The reflected members of `name` and its extra ones (data/class_members.csv), by offset."""
-    out = [Member(off, n, t, True) for off, n, t in fields.get(name, [])]
+    """The reflected members of `name` and its extra ones (data/class_members.csv), by offset; not those a base
+    holds (base_members)."""
+    base = extra.inherited.get(name, {})
+    out = [Member(off, n, t, True) for off, n, t in fields.get(name, []) if base.get(off) != n]
     for row in extra.members.get(name, []):
         off = int(row["offset"], 16)
         same = [m for m in out if m.reflected and m.offset == off]
@@ -409,11 +439,20 @@ def children(types: dict[str, dict]) -> dict[str, list[str]]:
     return _CHILDREN[1]
 
 
+def is_plain(name: str, types: dict[str, dict], fields: dict) -> bool:
+    """Whether class `name` is a root with no virtual table: it registers a member where the table's pointer would
+    be."""
+    return not types[name]["parent"] and any(off < 8 for off, _, _ in fields.get(name, []))
+
+
 def data_size(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA) -> int:
     """Where a derived class may place its first member: the class's size, or earlier when a subclass's
-    first member starts inside the base's tail padding."""
+    first member starts inside the base's tail padding (a subclass with no members of its own passes the question
+    to its own subclasses)."""
     size = int(types[name]["size"], 16)
-    starts = [ms[0].offset for k in children(types).get(name, []) for ms in [members(k, fields, extra)] if ms]
+    starts = [ms[0].offset if ms else data_size(k, types, fields, extra)
+              for k in children(types).get(name, []) for ms in [members(k, fields, extra)]
+              if ms or int(types[k]["size"], 16) >= size]
     return min([size, *[s for s in starts if s < size]])
 
 
@@ -520,13 +559,17 @@ def layout(name: str, types: dict[str, dict], fields: dict,
     parent = row["parent"]
     size = int(row["size"], 16)
     end = data_size(name, types, fields, extra)
-    at = data_size(parent, types, fields, extra) if parent else 8  # a root starts after its virtual table pointer
+    plain = is_plain(name, types, fields)
+    if parent and is_plain(chain(name, types)[-1], types, fields):
+        raise LayoutError(f"{name}: based on {chain(name, types)[-1]}, which has no virtual table")
+    # a root starts after its virtual table pointer, when it has one
+    at = data_size(parent, types, fields, extra) if parent else 0 if plain else 8
     start = at
     # A padding array at `start` when the base leaves its tail to the compiler: aligned, so that it does not
     # move into that tail.
     lead = lead_alignment(parent, start, types, fields, extra) if parent else 0
     leaf = not children(types).get(name)
-    align = 8  # the virtual table pointer's
+    align = 1 if plain else 8  # the virtual table pointer's
     includes: set[str] = set()
     body: list[str] = []
 
@@ -663,7 +706,9 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
         includes.add(REGISTER_FORWARD)
     if name in guarded_classes():
         lines.append(GUARD_MEMBER)
-    if not parent:
+    if is_plain(name, types, fields):
+        lines.append("    // It has no virtual table: its first registered member is at its start.")
+    elif not parent:
         lines += ["    // The object's class (the getter's own name is not known) and the destructor, as the reflection",
                   "    // functions call them.",
                   "    virtual const base::reflection::CClass* refl_GetDynamicClass() const;"]
@@ -681,8 +726,11 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
     if outer:
         lines.append(f"}}  // namespace {'::'.join(outer)}")
     lines.append(f'static_assert(sizeof({name}) == {size:#x}, "{name} size");')
-    if own:
+    held = extra.inherited.get(name, {})  # its registrations of a base's members: their offsets are asserted here too
+    if own or held:
         lines += OFFSETOF_ALLOWED
+        for off, n in held.items():
+            lines.append(f'static_assert(offsetof({name}, {n}) == {off:#x}, "{name}::{n}");')
         for m in own:
             if m.note.lower().startswith(DOCUMENTED_UNKNOWN):
                 # Its neighbours' asserts hold its place; outside the class's block, its name would read as a
@@ -1297,7 +1345,8 @@ def selected(types: dict[str, dict], fields: dict, extra: Extra, limit: set[str]
     # A root's virtual table is declared as the getter in slot 0 and the destructor after it: a root whose
     # src/reflection/ functions do not show that (or show otherwise) is left out, with every class under it.
     units = refl[3] if len(refl) > 3 else []
-    unpinned = unpinned_roots({c for c in declared(types, out) if not types[c]["parent"]}, types,
+    unpinned = unpinned_roots({c for c in declared(types, out)
+                               if not types[c]["parent"] and not is_plain(c, types, fields)}, types,
                               slot_evidence(refl[1], units), reflected_destroys() if destroys is None else destroys)
     if unpinned:
         kept = []

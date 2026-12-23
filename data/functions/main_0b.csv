@@ -140,7 +140,7 @@ address,size,name,name_source,subsystem,status
 0x7100b05094,388,GUI::CDisplayObjectDef::refl_InitClass,reflection,gui,O
 0x7100b05218,380,fn_7100b05218,unknown,gui?,O
 0x7100b05394,220,base::reflection::refl_GetType<GUI::CDisplayObjectDef*>,reflection,engine/reflection,O
-0x7100b05470,220,fn_7100b05470,unknown,engine/reflection?,O
+0x7100b05470,220,base::reflection::refl_GetType<GUI::CDisplayObjectDef const*>,reflection,engine/reflection,O
 0x7100b0554c,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<GUI::CDisplayObjectDef*>>::TElementIterator>,reflection,engine/reflection,O
 0x7100b05628,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<GUI::CDisplayObjectDef*>>::TElementConstIterator>,reflection,engine/reflection,O
 0x7100b05704,900,fn_7100b05704,unknown,engine/reflection?,O
@@ -166,28 +166,28 @@ address,size,name,name_source,subsystem,status
 0x7100b0730c,104,fn_7100b0730c,unknown,unknown,O
 0x7100b07374,12,fn_7100b07374,unknown,unknown,O
 0x7100b07380,16,fn_7100b07380,unknown,unknown,O
-0x7100b07390,20,fn_7100b07390,unknown,unknown,O
-0x7100b073a4,8,fn_7100b073a4,unknown,unknown,O
-0x7100b073ac,20,fn_7100b073ac,unknown,engine/reflection?,O
-0x7100b073c0,8,fn_7100b073c0,unknown,unknown,O
-0x7100b073c8,12,fn_7100b073c8,unknown,unknown,O
-0x7100b073d4,12,fn_7100b073d4,unknown,unknown,O
-0x7100b073e0,4,fn_7100b073e0,unknown,unknown,O
-0x7100b073e4,20,fn_7100b073e4,unknown,unknown,O
-0x7100b073f8,20,fn_7100b073f8,unknown,unknown,O
-0x7100b0740c,368,fn_7100b0740c,unknown,engine/reflection?,O
+0x7100b07390,20,base::reflection::ValueOps<GUI::CDisplayObjectDef*>::Equals,reflection,engine/reflection,O
+0x7100b073a4,8,base::reflection::ValueOps<GUI::CDisplayObjectDef*>::Hash,reflection,engine/reflection,O
+0x7100b073ac,20,base::reflection::ValueOps<GUI::CDisplayObjectDef*>::TypeOf,reflection,engine/reflection,O
+0x7100b073c0,8,base::reflection::ValueOps<GUI::CDisplayObjectDef*>::Construct,reflection,engine/reflection,O
+0x7100b073c8,12,base::reflection::ValueOps<GUI::CDisplayObjectDef*>::CopyConstruct,reflection,engine/reflection,O
+0x7100b073d4,12,base::reflection::ValueOps<GUI::CDisplayObjectDef*>::MoveConstruct,reflection,engine/reflection,O
+0x7100b073e0,4,base::reflection::ValueOps<GUI::CDisplayObjectDef*>::Destroy,reflection,engine/reflection,O
+0x7100b073e4,20,base::reflection::ValueOps<GUI::CDisplayObjectDef*>::CopyAssign,reflection,engine/reflection,O
+0x7100b073f8,20,base::reflection::ValueOps<GUI::CDisplayObjectDef*>::MoveAssign,reflection,engine/reflection,O
+0x7100b0740c,368,base::reflection::refl_InitType<GUI::CDisplayObjectDef const*>,reflection,engine/reflection,O
 0x7100b0757c,104,fn_7100b0757c,unknown,unknown,O
 0x7100b075e4,12,fn_7100b075e4,unknown,unknown,O
 0x7100b075f0,16,fn_7100b075f0,unknown,unknown,O
-0x7100b07600,20,fn_7100b07600,unknown,unknown,O
-0x7100b07614,8,fn_7100b07614,unknown,unknown,O
-0x7100b0761c,20,fn_7100b0761c,unknown,engine/reflection?,O
-0x7100b07630,8,fn_7100b07630,unknown,unknown,O
-0x7100b07638,12,fn_7100b07638,unknown,unknown,O
-0x7100b07644,12,fn_7100b07644,unknown,unknown,O
-0x7100b07650,4,fn_7100b07650,unknown,unknown,O
-0x7100b07654,20,fn_7100b07654,unknown,unknown,O
-0x7100b07668,20,fn_7100b07668,unknown,unknown,O
+0x7100b07600,20,base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::Equals,reflection,engine/reflection,O
+0x7100b07614,8,base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::Hash,reflection,engine/reflection,O
+0x7100b0761c,20,base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::TypeOf,reflection,engine/reflection,O
+0x7100b07630,8,base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::Construct,reflection,engine/reflection,O
+0x7100b07638,12,base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::CopyConstruct,reflection,engine/reflection,O
+0x7100b07644,12,base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::MoveConstruct,reflection,engine/reflection,O
+0x7100b07650,4,base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::Destroy,reflection,engine/reflection,O
+0x7100b07654,20,base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::CopyAssign,reflection,engine/reflection,O
+0x7100b07668,20,base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::MoveAssign,reflection,engine/reflection,O
 0x7100b0767c,360,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<GUI::CDisplayObjectDef*>>::TElementIterator>,reflection,engine/reflection,O
 0x7100b077e4,88,fn_7100b077e4,unknown,engine/reflection?,O
 0x7100b0783c,12,fn_7100b0783c,unknown,unknown,O

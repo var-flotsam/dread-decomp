@@ -23,6 +23,7 @@ using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "reflected/COffset.h"
+#include "reflected/CPattern.h"
 #include "reflected/CCharClassNailongThornsAttack.h"
 #include "reflected/CCharClassNailuggerAcidBallsAttack.h"
 #include "base/reflection/ValueOps.h"
@@ -97,24 +98,20 @@ const base::reflection::CClass* COffset::refl_GetDynamicClass() const { return r
 #pragma GCC diagnostic pop
 
 // CPattern
-namespace CPattern {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPatternName", 0x8, (DefaultValue, CStrId(CStrId::Empty())));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPattern::refl_AddAttributes(CClass*) {}
+void CPattern::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPatternName", offsetof(CPattern, sPatternName), (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field1 = AddReflectedField(cls, CStrId("tOffsets", true), &base::reflection::TypeObject<TPatterns>::object, 0x10, -1, -1);
     field1->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CPattern::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CPattern::refl_Hash() { return -1; }
+const base::reflection::CType& CPattern::refl_TypeOf(const void* obj) { return *static_cast<const CPattern*>(obj)->refl_GetDynamicClass(); }
+void CPattern::refl_Destroy(void* obj) { static_cast<CPattern*>(obj)->~CPattern(); }
+struct CPattern::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CPattern);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -125,8 +122,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CPattern
-DREAD_REFLECTED_ROOT_CLASS(CPattern);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CPattern);
+#pragma GCC diagnostic pop
 
 // CCharClassNailongAIComponent
 extern base::reflection::CType g_unk_71726f5280;
@@ -246,15 +243,6 @@ void fn_7100617bc4();
 void fn_7100618638();
 void fn_71006186a0();
 void fn_71006186ac();
-void fn_71006186bc();
-void fn_71006186d0();
-void fn_71006186d8();
-void fn_71006186ec();
-void fn_71006186f4();
-void fn_7100618700();
-void fn_710061870c();
-void fn_7100618710();
-void fn_7100618724();
 void fn_7100618898();
 void fn_7100618900();
 void fn_7100618924();
@@ -469,33 +457,20 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100612820> {
     static constexpr SlotFn const_end = &fn_710061d634;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100612820*, void*);
-struct UnkRefl_fn_71006184c8;
-struct UnkRefl_fn_7100613068;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71006184c8> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CPattern*>::TypeOf(const void*) { return *base::reflection::PointerType<CPattern*>::Get(); }
+template struct base::reflection::ValueOps<CPattern*>;
+template <>
+struct base::reflection::PointerTypeDescription<CPattern*> : base::reflection::ValueOpsDescription<CPattern*> {
+    static constexpr const char* name = "CPattern*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71006186ec;
-    static constexpr SlotFn copy_construct = &fn_71006186f4;
-    static constexpr SlotFn move_construct = &fn_7100618700;
-    static constexpr SlotFn destroy = &fn_710061870c;
-    static constexpr SlotFn copy_assign = &fn_7100618710;
-    static constexpr SlotFn move_assign = &fn_7100618724;
-    static constexpr SlotFn equals = &fn_71006186bc;
-    static constexpr SlotFn hash = &fn_71006186d0;
-    static constexpr SlotFn type_of = &fn_71006186d8;
     static constexpr SlotFn get = &fn_7100618638;
     static constexpr SlotFn set = &fn_71006186a0;
     static constexpr SlotFn increment = &fn_71006186ac;
     static const CType* pointee() { return CPattern::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100613068> {
-    static constexpr const char* name = "CPattern*";
-    using Init = UnkRefl_fn_71006184c8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71006184c8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100613068>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CPattern**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CPattern*>::Get();
 struct UnkRefl_fn_7100618738;
 struct UnkRefl_fn_7100613144;
 template <>

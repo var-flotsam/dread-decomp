@@ -424,7 +424,7 @@ address,size,name,name_source,subsystem,status
 0x7100612e6c,224,fn_7100612e6c,unknown,unknown,O
 0x7100612f4c,248,fn_7100612f4c,unknown,unknown,O
 0x7100613044,36,fn_7100613044,unknown,unknown,O
-0x7100613068,220,fn_7100613068,unknown,unknown,O
+0x7100613068,220,base::reflection::refl_GetType<CPattern*>,reflection,engine/reflection,O
 0x7100613144,220,base::reflection::refl_GetType<std::unique_ptr<CPattern>>,reflection,engine/reflection,O
 0x7100613220,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CPattern, std::__1::default_delete<CPattern>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71006132fc,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CPattern, std::__1::default_delete<CPattern>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -658,19 +658,19 @@ address,size,name,name_source,subsystem,status
 0x7100618318,64,fn_7100618318,unknown,unknown,O
 0x7100618358,64,fn_7100618358,unknown,unknown,O
 0x7100618398,304,fn_7100618398,unknown,unknown,O
-0x71006184c8,368,fn_71006184c8,unknown,game?,O
+0x71006184c8,368,base::reflection::refl_InitType<CPattern*>,reflection,engine/reflection,O
 0x7100618638,104,fn_7100618638,unknown,unknown,O
 0x71006186a0,12,fn_71006186a0,unknown,unknown,O
 0x71006186ac,16,fn_71006186ac,unknown,unknown,O
-0x71006186bc,20,fn_71006186bc,unknown,unknown,O
-0x71006186d0,8,fn_71006186d0,unknown,unknown,O
-0x71006186d8,20,fn_71006186d8,unknown,unknown,O
-0x71006186ec,8,fn_71006186ec,unknown,unknown,O
-0x71006186f4,12,fn_71006186f4,unknown,unknown,O
-0x7100618700,12,fn_7100618700,unknown,unknown,O
-0x710061870c,4,fn_710061870c,unknown,unknown,O
-0x7100618710,20,fn_7100618710,unknown,unknown,O
-0x7100618724,20,fn_7100618724,unknown,unknown,O
+0x71006186bc,20,base::reflection::ValueOps<CPattern*>::Equals,reflection,engine/reflection,O
+0x71006186d0,8,base::reflection::ValueOps<CPattern*>::Hash,reflection,engine/reflection,O
+0x71006186d8,20,base::reflection::ValueOps<CPattern*>::TypeOf,reflection,engine/reflection,O
+0x71006186ec,8,base::reflection::ValueOps<CPattern*>::Construct,reflection,engine/reflection,O
+0x71006186f4,12,base::reflection::ValueOps<CPattern*>::CopyConstruct,reflection,engine/reflection,O
+0x7100618700,12,base::reflection::ValueOps<CPattern*>::MoveConstruct,reflection,engine/reflection,O
+0x710061870c,4,base::reflection::ValueOps<CPattern*>::Destroy,reflection,engine/reflection,O
+0x7100618710,20,base::reflection::ValueOps<CPattern*>::CopyAssign,reflection,engine/reflection,O
+0x7100618724,20,base::reflection::ValueOps<CPattern*>::MoveAssign,reflection,engine/reflection,O
 0x7100618738,352,base::reflection::refl_InitType<std::unique_ptr<CPattern>>,reflection,engine/reflection,O
 0x7100618898,104,fn_7100618898,unknown,unknown,O
 0x7100618900,36,fn_7100618900,unknown,unknown,O

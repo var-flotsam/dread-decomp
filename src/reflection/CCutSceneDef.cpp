@@ -22,6 +22,7 @@ using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "reflected/CFXPoolPack.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
@@ -35,7 +36,6 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<u
 base::reflection::CTypedValue fn_7100c8d374(void* data, void* object, base::reflection::FunctionArguments* args);
 extern base::reflection::CType g_unk_7172793b40;
 extern base::reflection::CType g_unk_7172793350;
-namespace CFXPoolPack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCutSceneDef {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x80203u);

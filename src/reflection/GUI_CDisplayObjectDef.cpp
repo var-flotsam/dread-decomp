@@ -2,22 +2,22 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (1 type):
-// each class's functions are in a namespace of its name (base/reflection/ReflectedClass.h): its
-// getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass), the functions the
-// descriptor points to (those of a known uniform shape defined, the others declared) and the
-// attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/GUI/CDisplayObjectDef.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 namespace GUI { class CDisplayObjectStateDef; }
 extern template const base::reflection::CType* base::reflection::PointerType<GUI::CDisplayObjectStateDef*>::Get();
 
@@ -28,10 +28,11 @@ void fn_7100b05218(CFunction* fn, const char* name);
 extern base::reflection::CType g_unk_717275e480;
 const base::reflection::CType* fn_7100b05394();
 base::reflection::CTypedValue fn_7100b087d4(void* data, void* object, base::reflection::FunctionArguments* args);
-namespace GUI::CDisplayObjectDef {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sID", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CDisplayObjectDef::refl_AddAttributes(CClass*) {}
+void GUI::CDisplayObjectDef::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sID", offsetof(CDisplayObjectDef, sID));
     CVariable* field1 = AddReflectedField(cls, CStrId("lstpStates", true), &g_unk_717275f310, 0x38, -1, -1);
     field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewDOStateDef", true));
     field1->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterStateDeserialization", true));
@@ -42,17 +43,16 @@ void refl_AddFields(CClass* cls) {
     field2->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewChild", true));
     DREAD_REFLECTED_FUNCTION_OF("AddNewChild", fn_7100b05394(), ByValue, fn_7100b087d4);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x90;
+bool GUI::CDisplayObjectDef::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CDisplayObjectDef::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CDisplayObjectDef::refl_TypeOf(const void* obj) { return *static_cast<const CDisplayObjectDef*>(obj)->refl_GetDynamicClass(); }
+void GUI::CDisplayObjectDef::refl_CopyConstruct(void*, const void*) {}
+void GUI::CDisplayObjectDef::refl_MoveConstruct(void*, const void*) {}
+void GUI::CDisplayObjectDef::refl_Destroy(void* obj) { static_cast<CDisplayObjectDef*>(obj)->~CDisplayObjectDef(); }
+void* GUI::CDisplayObjectDef::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* GUI::CDisplayObjectDef::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct GUI::CDisplayObjectDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDisplayObjectDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -63,8 +63,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace GUI::CDisplayObjectDef
-DREAD_REFLECTED_CLASS(GUI::CDisplayObjectDef, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CDisplayObjectDef, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
@@ -80,78 +80,34 @@ void refl_UnkStaticsUse_7100b04a5c(void** out) {
 void fn_7100b0730c();
 void fn_7100b07374();
 void fn_7100b07380();
-void fn_7100b07390();
-void fn_7100b073a4();
-void fn_7100b073ac();
-void fn_7100b073c0();
-void fn_7100b073c8();
-void fn_7100b073d4();
-void fn_7100b073e0();
-void fn_7100b073e4();
-void fn_7100b073f8();
 void fn_7100b0757c();
 void fn_7100b075e4();
 void fn_7100b075f0();
-void fn_7100b07600();
-void fn_7100b07614();
-void fn_7100b0761c();
-void fn_7100b07630();
-void fn_7100b07638();
-void fn_7100b07644();
-void fn_7100b07650();
-void fn_7100b07654();
-void fn_7100b07668();
-struct UnkRefl_fn_7100b0719c;
-struct UnkRefl_fn_7100b05394;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100b0719c> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<GUI::CDisplayObjectDef*>::TypeOf(const void*) { return *base::reflection::PointerType<GUI::CDisplayObjectDef*>::Get(); }
+template struct base::reflection::ValueOps<GUI::CDisplayObjectDef*>;
+template <>
+struct base::reflection::PointerTypeDescription<GUI::CDisplayObjectDef*> : base::reflection::ValueOpsDescription<GUI::CDisplayObjectDef*> {
+    static constexpr const char* name = "GUI::CDisplayObjectDef*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100b073c0;
-    static constexpr SlotFn copy_construct = &fn_7100b073c8;
-    static constexpr SlotFn move_construct = &fn_7100b073d4;
-    static constexpr SlotFn destroy = &fn_7100b073e0;
-    static constexpr SlotFn copy_assign = &fn_7100b073e4;
-    static constexpr SlotFn move_assign = &fn_7100b073f8;
-    static constexpr SlotFn equals = &fn_7100b07390;
-    static constexpr SlotFn hash = &fn_7100b073a4;
-    static constexpr SlotFn type_of = &fn_7100b073ac;
     static constexpr SlotFn get = &fn_7100b0730c;
     static constexpr SlotFn set = &fn_7100b07374;
     static constexpr SlotFn increment = &fn_7100b07380;
     static const CType* pointee() { return GUI::CDisplayObjectDef::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, GUI::CDisplayObjectDef**, void*);
+template const base::reflection::CType* base::reflection::PointerType<GUI::CDisplayObjectDef*>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100b05394> {
-    static constexpr const char* name = "GUI::CDisplayObjectDef*";
-    using Init = UnkRefl_fn_7100b0719c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100b0719c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100b05394>();
-struct UnkRefl_fn_7100b0740c;
-struct UnkRefl_fn_7100b05470;
+const base::reflection::CType& base::reflection::ValueOps<GUI::CDisplayObjectDef const*>::TypeOf(const void*) { return *base::reflection::PointerType<GUI::CDisplayObjectDef const*>::Get(); }
+template struct base::reflection::ValueOps<GUI::CDisplayObjectDef const*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100b0740c> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<GUI::CDisplayObjectDef const*> : base::reflection::ValueOpsDescription<GUI::CDisplayObjectDef const*> {
+    static constexpr const char* name = "const GUI::CDisplayObjectDef*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100b07630;
-    static constexpr SlotFn copy_construct = &fn_7100b07638;
-    static constexpr SlotFn move_construct = &fn_7100b07644;
-    static constexpr SlotFn destroy = &fn_7100b07650;
-    static constexpr SlotFn copy_assign = &fn_7100b07654;
-    static constexpr SlotFn move_assign = &fn_7100b07668;
-    static constexpr SlotFn equals = &fn_7100b07600;
-    static constexpr SlotFn hash = &fn_7100b07614;
-    static constexpr SlotFn type_of = &fn_7100b0761c;
     static constexpr SlotFn get = &fn_7100b0757c;
     static constexpr SlotFn set = &fn_7100b075e4;
     static constexpr SlotFn increment = &fn_7100b075f0;
     static const CType* pointee() { return GUI::CDisplayObjectDef::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100b05470> {
-    static constexpr const char* name = "const GUI::CDisplayObjectDef*";
-    using Init = UnkRefl_fn_7100b0740c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100b0740c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100b05470>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, GUI::CDisplayObjectDef const**, void*);
+template const base::reflection::CType* base::reflection::PointerType<GUI::CDisplayObjectDef const*>::Get();

@@ -2,14 +2,12 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (3 types):
-// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
-// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
-// in a namespace of its name
-// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
-// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
-// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
-// byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedFields.h"
@@ -17,14 +15,14 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CAcidBlobsLaunchPattern.h"
+#include "reflected/CCharClassKraidAcidBlobsAttack.h"
+#include "reflected/CCharClassKraidAcidBlobsAttack/CTunableCharClassKraidAcidBlobsAttack.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CAcidBlobsLaunchPattern
 #pragma GCC diagnostic push
@@ -56,31 +54,31 @@ const base::reflection::CClass* CAcidBlobsLaunchPattern::refl_GetDynamicClass() 
 #pragma GCC diagnostic pop
 
 // CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack
-namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack { extern bool fields_added; }
-extern base::tunable::CTunable g_tunable_char_class_kraid_acid_blobs_attack;
-namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
-namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    if (fields_added)
+extern bool refl_fields_added asm("g_unk_71726ed920");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726ed8f8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005d5fcc");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_AddFields(CClass* cls) {
+    if (refl_fields_added)
         return;
-    fields_added = true;
+    refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_kraid_acid_blobs_attack, "Kraid");
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassKraidAcidBlobsAttack, bEnabled), (DefaultValue, true));
+    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassKraidAcidBlobsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassKraidAcidBlobsAttack*>(obj)->~CTunableCharClassKraidAcidBlobsAttack(); }
+void* CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassKraidAcidBlobsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -91,36 +89,38 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassKraidAcidBlobsAttack::CTunableCharClassKraidAcidBlobsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 // CCharClassKraidAcidBlobsAttack
-namespace CCharClassKraidAcidBlobsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sEndAttackAnim", 0xf0, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(f32, "fDuration", 0xf8, (DefaultValue, 6.0f));
-    DREAD_REFLECTED_FIELD(f32, "fUnbreakableGravity", 0xfc, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBreakableGravity", 0x100, (DefaultValue, 2000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAngle", 0x104, (DefaultValue, 45.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinAngle", 0x108, (DefaultValue, 25.0f));
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>>", "tLaunchPatterns", 0x110);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidAcidBlobsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidAcidBlobsAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sEndAttackAnim", offsetof(CCharClassKraidAcidBlobsAttack, sEndAttackAnim), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(f32, "fDuration", offsetof(CCharClassKraidAcidBlobsAttack, fDuration), (DefaultValue, 6.0f));
+    DREAD_REFLECTED_FIELD(f32, "fUnbreakableGravity", offsetof(CCharClassKraidAcidBlobsAttack, fUnbreakableGravity), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBreakableGravity", offsetof(CCharClassKraidAcidBlobsAttack, fBreakableGravity), (DefaultValue, 2000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAngle", offsetof(CCharClassKraidAcidBlobsAttack, fMaxAngle), (DefaultValue, 45.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAngle", offsetof(CCharClassKraidAcidBlobsAttack, fMinAngle), (DefaultValue, 25.0f));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>>", "tLaunchPatterns", offsetof(CCharClassKraidAcidBlobsAttack, tLaunchPatterns));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x138;
+bool CCharClassKraidAcidBlobsAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassKraidAcidBlobsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidAcidBlobsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassKraidAcidBlobsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidAcidBlobsAttack::refl_Destroy(void* obj) { static_cast<CCharClassKraidAcidBlobsAttack*>(obj)->~CCharClassKraidAcidBlobsAttack(); }
+struct CCharClassKraidAcidBlobsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassKraidAcidBlobsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassKraidAcidBlobsAttack
-DREAD_REFLECTED_CLASS(CCharClassKraidAcidBlobsAttack, CCharClassKraidAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidAcidBlobsAttack, CCharClassKraidAttack);
+const base::reflection::CClass* CCharClassKraidAcidBlobsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 void fn_71005d706c();
 void fn_71005d70d4();

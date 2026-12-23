@@ -2,14 +2,12 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (3 types):
-// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a
-// header under include/reflected/, its functions members of it (static, but for a virtual refl_GetDynamicClass,
-// the class getter in slot 0 of the virtual table its root class declares); each other class has its functions
-// in a namespace of its name
-// (base/reflection/ReflectedClass.h). Either way a class has its getter (T::refl_GetClass) and descriptor
-// constructor, the functions the descriptor points to (those of a known uniform shape defined, the others
-// declared) and the attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them
-// byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
@@ -17,42 +15,42 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CKraidSpinningNailsDef.h"
+#include "reflected/CCharClassKraidSpinningNailsAttack.h"
+#include "reflected/CCharClassKraidSpinningNailsAttack/CTunableCharClassKraidSpinningNailsAttack.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack
-namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack { extern bool fields_added; }
-extern base::tunable::CTunable g_tunable_char_class_kraid_spinning_nails_attack;
-namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
-namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    if (fields_added)
+extern bool refl_fields_added asm("g_unk_71726f0b38");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726f0b10");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005e7880");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_AddFields(CClass* cls) {
+    if (refl_fields_added)
         return;
-    fields_added = true;
+    refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(s32, "iPattern", 0x24, (DefaultValue, -1));
-    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_kraid_spinning_nails_attack, "Kraid");
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassKraidSpinningNailsAttack, bEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iPattern", offsetof(CTunableCharClassKraidSpinningNailsAttack, iPattern), (DefaultValue, -1));
+    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassKraidSpinningNailsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassKraidSpinningNailsAttack*>(obj)->~CTunableCharClassKraidSpinningNailsAttack(); }
+void* CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassKraidSpinningNailsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -63,8 +61,9 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 // CKraidSpinningNailsDef
 #pragma GCC diagnostic push
@@ -96,27 +95,28 @@ const base::reflection::CClass* CKraidSpinningNailsDef::refl_GetDynamicClass() c
 #pragma GCC diagnostic pop
 
 // CCharClassKraidSpinningNailsAttack
-namespace CCharClassKraidSpinningNailsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>", "tPatternsPhase1", 0xf0);
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>", "tPatternsPhase2", 0x118);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidSpinningNailsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidSpinningNailsAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>", "tPatternsPhase1", offsetof(CCharClassKraidSpinningNailsAttack, tPatternsPhase1));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>", "tPatternsPhase2", offsetof(CCharClassKraidSpinningNailsAttack, tPatternsPhase2));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x140;
+bool CCharClassKraidSpinningNailsAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassKraidSpinningNailsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidSpinningNailsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassKraidSpinningNailsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidSpinningNailsAttack::refl_Destroy(void* obj) { static_cast<CCharClassKraidSpinningNailsAttack*>(obj)->~CCharClassKraidSpinningNailsAttack(); }
+struct CCharClassKraidSpinningNailsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassKraidSpinningNailsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassKraidSpinningNailsAttack
-DREAD_REFLECTED_CLASS(CCharClassKraidSpinningNailsAttack, CCharClassKraidAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidSpinningNailsAttack, CCharClassKraidAttack);
+const base::reflection::CClass* CCharClassKraidSpinningNailsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
+#pragma GCC diagnostic pop
 
 void fn_71005eafb8();
 void fn_71005eb020();

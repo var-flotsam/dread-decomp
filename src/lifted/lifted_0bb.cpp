@@ -48,6 +48,7 @@ namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
+namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace callee { char* fn_7100083c00(char*); }
 namespace callee { char* fn_7100ba0ef4(char*); }
 char* fn_7100bb0000(char* p0) {
@@ -1738,14 +1739,6 @@ void fn_7100bb7990(char* p0) {
     u32 r7_9 = 0x1;
     *(u8*)((char*)(r4_8) + 1188) = (u8)(u64)(r7_9);
     return;
-}
-
-namespace callee { char* fn_7100bb7648(); }
-namespace h { extern HIDDEN char g_unk_717276f720[]; }
-char* fn_7100bb79d0() {
-    char* r0_0 = callee::fn_7100bb7648();
-    char* r1_0 = (char*)h::g_unk_717276f720;
-    return r1_0;
 }
 
 namespace callee { char* fn_7100067ed4(); }

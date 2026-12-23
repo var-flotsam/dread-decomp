@@ -2,10 +2,12 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (12 types):
-// each class's functions are in a namespace of its name (base/reflection/ReflectedClass.h): its
-// getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass), the functions the
-// descriptor points to (those of a known uniform shape defined, the others declared) and the
-// attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
+// each class is declared in a header under include/reflected/ (base/reflection/ReflectedClass.h). Its getter
+// (T::refl_GetClass), the functions its descriptor points to (those of a known uniform shape defined, the
+// others declared) and its attribute/member-field functions, defined when tools/refl_attrs.py reconstructs
+// them byte-identically, are static members of it; refl_GetDynamicClass, where the source defines it, is a
+// virtual member, the class getter in slot 0 of the virtual table its root class declares. Its descriptor
+// constructor is CClass's (CClass::CClass<T::refl_Description>).
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -14,12 +16,23 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "reflected/CEnvironmentData/SHemisphericalLightTransition.h"
+#include "reflected/CEnvironmentData/SSSAOTransition.h"
+#include "reflected/CEnvironmentData/SAmbientTransition.h"
+#include "reflected/CEnvironmentData/SVerticalFogTransition.h"
+#include "reflected/CEnvironmentData/SToneMappingTransition.h"
+#include "reflected/CEnvironmentData/SBloomTransition.h"
+#include "reflected/CEnvironmentData/SDepthTintTransition.h"
+#include "reflected/CEnvironmentData/SPlayerLightTransition.h"
+#include "reflected/CEnvironmentData/SMaterialTintTransition.h"
+#include "reflected/CEnvironmentData/SCubeMapTransition.h"
+#include "reflected/CEnvironmentData/SIBLAttenuationTransition.h"
+#include "reflected/CEnvironmentData/SFogTransition.h"
+#include "base/reflection/ValueOps.h"
+#include "base/global/CRntVector.h"
+#include "base/reflection/CollectionTypeMapper.h"
 namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
@@ -32,10 +45,11 @@ base::reflection::CTypedValue fn_7100f5c88c(void* data, void* object, base::refl
 void fn_7100f1b870(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100f5c96c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f1b9ec(CFunction* fn, const char* name);
-namespace CEnvironmentData::SFogTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SFogTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SFogTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SFogTransition, sPreset));
     DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f5c7ac);
     DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
         fn_7100f1b6f4(fn, "_fColorInterp_SetterFunction");
@@ -48,19 +62,14 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_fRangeInterp_SetterFunction")
         fn_7100f1b9ec(fn, "_fRangeInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fRangeInterp");
-    DREAD_REFLECTED_FIELD(f32, "fWaveInterp", 0x1c, (DefaultValue, 1.0f), (MinValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaveInterp", offsetof(SFogTransition, fWaveInterp), (DefaultValue, 1.0f), (MinValue, 0.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x20;
+bool CEnvironmentData::SFogTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SFogTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SFogTransition::refl_TypeOf(const void* obj) { return *static_cast<const SFogTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SFogTransition::refl_Destroy(void* obj) { static_cast<SFogTransition*>(obj)->~SFogTransition(); }
+struct CEnvironmentData::SFogTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SFogTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -71,16 +80,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SFogTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SFogTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SFogTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SAmbientTransition
 base::reflection::CTypedValue fn_7100f5ed10(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f1dc40(CFunction* fn, const char* name);
-namespace CEnvironmentData::SAmbientTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SAmbientTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SAmbientTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SAmbientTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f5ed10);
         DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
@@ -88,17 +98,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fColorInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SAmbientTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SAmbientTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SAmbientTransition::refl_TypeOf(const void* obj) { return *static_cast<const SAmbientTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SAmbientTransition::refl_Destroy(void* obj) { static_cast<SAmbientTransition*>(obj)->~SAmbientTransition(); }
+struct CEnvironmentData::SAmbientTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SAmbientTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -109,16 +114,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SAmbientTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SAmbientTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SAmbientTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SDepthTintTransition
 base::reflection::CTypedValue fn_7100f613ec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f21598(CFunction* fn, const char* name);
-namespace CEnvironmentData::SDepthTintTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SDepthTintTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SDepthTintTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SDepthTintTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fTintInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f613ec);
         DREAD_REFLECTED_FUNCTION("_fTintInterp_SetterFunction")
@@ -126,17 +132,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fTintInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SDepthTintTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SDepthTintTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SDepthTintTransition::refl_TypeOf(const void* obj) { return *static_cast<const SDepthTintTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SDepthTintTransition::refl_Destroy(void* obj) { static_cast<SDepthTintTransition*>(obj)->~SDepthTintTransition(); }
+struct CEnvironmentData::SDepthTintTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SDepthTintTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -147,18 +148,19 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SDepthTintTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SDepthTintTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SDepthTintTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SMaterialTintTransition
 base::reflection::CTypedValue fn_7100f636dc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f240f0(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100f637bc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f2426c(CFunction* fn, const char* name);
-namespace CEnvironmentData::SMaterialTintTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SMaterialTintTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SMaterialTintTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SMaterialTintTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f636dc);
         DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
@@ -172,17 +174,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fBlendInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SMaterialTintTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SMaterialTintTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SMaterialTintTransition::refl_TypeOf(const void* obj) { return *static_cast<const SMaterialTintTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SMaterialTintTransition::refl_Destroy(void* obj) { static_cast<SMaterialTintTransition*>(obj)->~SMaterialTintTransition(); }
+struct CEnvironmentData::SMaterialTintTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SMaterialTintTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -193,18 +190,19 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SMaterialTintTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SMaterialTintTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SMaterialTintTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SPlayerLightTransition
 base::reflection::CTypedValue fn_7100f65e18(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f274cc(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100f65ef8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f27648(CFunction* fn, const char* name);
-namespace CEnvironmentData::SPlayerLightTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SPlayerLightTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SPlayerLightTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SPlayerLightTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f65e18);
         DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
@@ -218,17 +216,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fAttenuationInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SPlayerLightTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SPlayerLightTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SPlayerLightTransition::refl_TypeOf(const void* obj) { return *static_cast<const SPlayerLightTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SPlayerLightTransition::refl_Destroy(void* obj) { static_cast<SPlayerLightTransition*>(obj)->~SPlayerLightTransition(); }
+struct CEnvironmentData::SPlayerLightTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SPlayerLightTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -239,18 +232,19 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SPlayerLightTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SPlayerLightTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SPlayerLightTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SHemisphericalLightTransition
 base::reflection::CTypedValue fn_7100f68298(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f2a1a4(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100f68378(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f2a320(CFunction* fn, const char* name);
-namespace CEnvironmentData::SHemisphericalLightTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SHemisphericalLightTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SHemisphericalLightTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SHemisphericalLightTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fColorUpInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f68298);
         DREAD_REFLECTED_FUNCTION("_fColorUpInterp_SetterFunction")
@@ -264,17 +258,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fColorDownInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SHemisphericalLightTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SHemisphericalLightTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SHemisphericalLightTransition::refl_TypeOf(const void* obj) { return *static_cast<const SHemisphericalLightTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SHemisphericalLightTransition::refl_Destroy(void* obj) { static_cast<SHemisphericalLightTransition*>(obj)->~SHemisphericalLightTransition(); }
+struct CEnvironmentData::SHemisphericalLightTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SHemisphericalLightTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -285,16 +274,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SHemisphericalLightTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SHemisphericalLightTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SHemisphericalLightTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SBloomTransition
 base::reflection::CTypedValue fn_7100f6a4b4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f2c58c(CFunction* fn, const char* name);
-namespace CEnvironmentData::SBloomTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SBloomTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SBloomTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SBloomTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fBloomInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6a4b4);
         DREAD_REFLECTED_FUNCTION("_fBloomInterp_SetterFunction")
@@ -302,17 +292,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fBloomInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SBloomTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SBloomTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SBloomTransition::refl_TypeOf(const void* obj) { return *static_cast<const SBloomTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SBloomTransition::refl_Destroy(void* obj) { static_cast<SBloomTransition*>(obj)->~SBloomTransition(); }
+struct CEnvironmentData::SBloomTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SBloomTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -323,8 +308,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SBloomTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SBloomTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SBloomTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SVerticalFogTransition
 base::reflection::CTypedValue fn_7100f6d1dc(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -337,10 +322,11 @@ base::reflection::CTypedValue fn_7100f6d47c(void* data, void* object, base::refl
 void fn_7100f32044(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100f6d55c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f321c0(CFunction* fn, const char* name);
-namespace CEnvironmentData::SVerticalFogTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SVerticalFogTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SVerticalFogTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SVerticalFogTransition, sPreset));
     DREAD_REFLECTED_FUNCTION_OF("_fColorInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6d1dc);
     DREAD_REFLECTED_FUNCTION("_fColorInterp_SetterFunction")
         fn_7100f31bd0(fn, "_fColorInterp_SetterFunction");
@@ -361,19 +347,14 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_fAttInterp_SetterFunction")
         fn_7100f321c0(fn, "_fAttInterp_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAttInterp");
-    DREAD_REFLECTED_FIELD(f32, "fWaveInterp", 0x1c, (DefaultValue, 1.0f), (MinValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaveInterp", offsetof(SVerticalFogTransition, fWaveInterp), (DefaultValue, 1.0f), (MinValue, 0.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CEnvironmentData::SVerticalFogTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SVerticalFogTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SVerticalFogTransition::refl_TypeOf(const void* obj) { return *static_cast<const SVerticalFogTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SVerticalFogTransition::refl_Destroy(void* obj) { static_cast<SVerticalFogTransition*>(obj)->~SVerticalFogTransition(); }
+struct CEnvironmentData::SVerticalFogTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SVerticalFogTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -384,16 +365,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SVerticalFogTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SVerticalFogTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SVerticalFogTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SCubeMapTransition
 base::reflection::CTypedValue fn_7100f6fda0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f34874(CFunction* fn, const char* name);
-namespace CEnvironmentData::SCubeMapTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SCubeMapTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SCubeMapTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SCubeMapTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fCubeMapInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f6fda0);
         DREAD_REFLECTED_FUNCTION("_fCubeMapInterp_SetterFunction")
@@ -401,17 +383,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fCubeMapInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SCubeMapTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SCubeMapTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SCubeMapTransition::refl_TypeOf(const void* obj) { return *static_cast<const SCubeMapTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SCubeMapTransition::refl_Destroy(void* obj) { static_cast<SCubeMapTransition*>(obj)->~SCubeMapTransition(); }
+struct CEnvironmentData::SCubeMapTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SCubeMapTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -422,16 +399,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SCubeMapTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SCubeMapTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SCubeMapTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SSSAOTransition
 base::reflection::CTypedValue fn_7100f71f0c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f37520(CFunction* fn, const char* name);
-namespace CEnvironmentData::SSSAOTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SSSAOTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SSSAOTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SSSAOTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f71f0c);
         DREAD_REFLECTED_FUNCTION("_fInterp_SetterFunction")
@@ -439,17 +417,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SSSAOTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SSSAOTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SSSAOTransition::refl_TypeOf(const void* obj) { return *static_cast<const SSSAOTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SSSAOTransition::refl_Destroy(void* obj) { static_cast<SSSAOTransition*>(obj)->~SSSAOTransition(); }
+struct CEnvironmentData::SSSAOTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SSSAOTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -460,16 +433,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SSSAOTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SSSAOTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SSSAOTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SToneMappingTransition
 base::reflection::CTypedValue fn_7100f746cc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f3b1ec(CFunction* fn, const char* name);
-namespace CEnvironmentData::SToneMappingTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SToneMappingTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SToneMappingTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SToneMappingTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f746cc);
         DREAD_REFLECTED_FUNCTION("_fInterp_SetterFunction")
@@ -477,17 +451,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SToneMappingTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SToneMappingTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SToneMappingTransition::refl_TypeOf(const void* obj) { return *static_cast<const SToneMappingTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SToneMappingTransition::refl_Destroy(void* obj) { static_cast<SToneMappingTransition*>(obj)->~SToneMappingTransition(); }
+struct CEnvironmentData::SToneMappingTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SToneMappingTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -498,16 +467,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SToneMappingTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SToneMappingTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SToneMappingTransition, STransition);
+#pragma GCC diagnostic pop
 
 // CEnvironmentData::SIBLAttenuationTransition
 base::reflection::CTypedValue fn_7100f768ec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f3dc00(CFunction* fn, const char* name);
-namespace CEnvironmentData::SIBLAttenuationTransition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sPreset", 0x8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnvironmentData::SIBLAttenuationTransition::refl_AddAttributes(CClass*) {}
+void CEnvironmentData::SIBLAttenuationTransition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sPreset", offsetof(SIBLAttenuationTransition, sPreset));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_fInterp_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100f768ec);
         DREAD_REFLECTED_FUNCTION("_fInterp_SetterFunction")
@@ -515,17 +485,12 @@ void refl_AddFields(CClass* cls) {
     }();
     DREAD_REFLECTED_PROPERTY(f32, "fInterp");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CEnvironmentData::SIBLAttenuationTransition::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEnvironmentData::SIBLAttenuationTransition::refl_Hash() { return -1; }
+const base::reflection::CType& CEnvironmentData::SIBLAttenuationTransition::refl_TypeOf(const void* obj) { return *static_cast<const SIBLAttenuationTransition*>(obj)->refl_GetDynamicClass(); }
+void CEnvironmentData::SIBLAttenuationTransition::refl_Destroy(void* obj) { static_cast<SIBLAttenuationTransition*>(obj)->~SIBLAttenuationTransition(); }
+struct CEnvironmentData::SIBLAttenuationTransition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SIBLAttenuationTransition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -536,8 +501,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnvironmentData::SIBLAttenuationTransition
-DREAD_REFLECTED_CLASS(CEnvironmentData::SIBLAttenuationTransition, STransition);
+DREAD_REFLECTED_DECLARED_CLASS(CEnvironmentData::SIBLAttenuationTransition, STransition);
+#pragma GCC diagnostic pop
 
 const base::reflection::CType* fn_7100f1bb68();
 const base::reflection::CType* fn_7100f1c234();
@@ -566,291 +531,75 @@ const base::reflection::CType* fn_7100f3e448();
 void fn_7100f4906c();
 void fn_7100f490d4();
 void fn_7100f490e0();
-void fn_7100f490f0();
-void fn_7100f49104();
-void fn_7100f4910c();
-void fn_7100f49120();
-void fn_7100f49128();
-void fn_7100f49134();
-void fn_7100f49140();
-void fn_7100f49144();
-void fn_7100f49158();
 void fn_7100f492dc();
 void fn_7100f49344();
 void fn_7100f49350();
-void fn_7100f49360();
-void fn_7100f49374();
-void fn_7100f4937c();
-void fn_7100f49390();
-void fn_7100f49398();
-void fn_7100f493a4();
-void fn_7100f493b0();
-void fn_7100f493b4();
-void fn_7100f493c8();
 void fn_7100f4a850();
 void fn_7100f4a8b8();
 void fn_7100f4a8c4();
-void fn_7100f4a8d4();
-void fn_7100f4a8e8();
-void fn_7100f4a8f0();
-void fn_7100f4a904();
-void fn_7100f4a90c();
-void fn_7100f4a918();
-void fn_7100f4a924();
-void fn_7100f4a928();
-void fn_7100f4a93c();
 void fn_7100f4aac0();
 void fn_7100f4ab28();
 void fn_7100f4ab34();
-void fn_7100f4ab44();
-void fn_7100f4ab58();
-void fn_7100f4ab60();
-void fn_7100f4ab74();
-void fn_7100f4ab7c();
-void fn_7100f4ab88();
-void fn_7100f4ab94();
-void fn_7100f4ab98();
-void fn_7100f4abac();
 void fn_7100f4bfb0();
 void fn_7100f4c018();
 void fn_7100f4c024();
-void fn_7100f4c034();
-void fn_7100f4c048();
-void fn_7100f4c050();
-void fn_7100f4c064();
-void fn_7100f4c06c();
-void fn_7100f4c078();
-void fn_7100f4c084();
-void fn_7100f4c088();
-void fn_7100f4c09c();
 void fn_7100f4c220();
 void fn_7100f4c288();
 void fn_7100f4c294();
-void fn_7100f4c2a4();
-void fn_7100f4c2b8();
-void fn_7100f4c2c0();
-void fn_7100f4c2d4();
-void fn_7100f4c2dc();
-void fn_7100f4c2e8();
-void fn_7100f4c2f4();
-void fn_7100f4c2f8();
-void fn_7100f4c30c();
 void fn_7100f4d710();
 void fn_7100f4d778();
 void fn_7100f4d784();
-void fn_7100f4d794();
-void fn_7100f4d7a8();
-void fn_7100f4d7b0();
-void fn_7100f4d7c4();
-void fn_7100f4d7cc();
-void fn_7100f4d7d8();
-void fn_7100f4d7e4();
-void fn_7100f4d7e8();
-void fn_7100f4d7fc();
 void fn_7100f4d980();
 void fn_7100f4d9e8();
 void fn_7100f4d9f4();
-void fn_7100f4da04();
-void fn_7100f4da18();
-void fn_7100f4da20();
-void fn_7100f4da34();
-void fn_7100f4da3c();
-void fn_7100f4da48();
-void fn_7100f4da54();
-void fn_7100f4da58();
-void fn_7100f4da6c();
 void fn_7100f4ee70();
 void fn_7100f4eed8();
 void fn_7100f4eee4();
-void fn_7100f4eef4();
-void fn_7100f4ef08();
-void fn_7100f4ef10();
-void fn_7100f4ef24();
-void fn_7100f4ef2c();
-void fn_7100f4ef38();
-void fn_7100f4ef44();
-void fn_7100f4ef48();
-void fn_7100f4ef5c();
 void fn_7100f4f0e0();
 void fn_7100f4f148();
 void fn_7100f4f154();
-void fn_7100f4f164();
-void fn_7100f4f178();
-void fn_7100f4f180();
-void fn_7100f4f194();
-void fn_7100f4f19c();
-void fn_7100f4f1a8();
-void fn_7100f4f1b4();
-void fn_7100f4f1b8();
-void fn_7100f4f1cc();
 void fn_7100f505d0();
 void fn_7100f50638();
 void fn_7100f50644();
-void fn_7100f50654();
-void fn_7100f50668();
-void fn_7100f50670();
-void fn_7100f50684();
-void fn_7100f5068c();
-void fn_7100f50698();
-void fn_7100f506a4();
-void fn_7100f506a8();
-void fn_7100f506bc();
 void fn_7100f50840();
 void fn_7100f508a8();
 void fn_7100f508b4();
-void fn_7100f508c4();
-void fn_7100f508d8();
-void fn_7100f508e0();
-void fn_7100f508f4();
-void fn_7100f508fc();
-void fn_7100f50908();
-void fn_7100f50914();
-void fn_7100f50918();
-void fn_7100f5092c();
 void fn_7100f51da8();
 void fn_7100f51e10();
 void fn_7100f51e1c();
-void fn_7100f51e2c();
-void fn_7100f51e40();
-void fn_7100f51e48();
-void fn_7100f51e5c();
-void fn_7100f51e64();
-void fn_7100f51e70();
-void fn_7100f51e7c();
-void fn_7100f51e80();
-void fn_7100f51e94();
 void fn_7100f52018();
 void fn_7100f52080();
 void fn_7100f5208c();
-void fn_7100f5209c();
-void fn_7100f520b0();
-void fn_7100f520b8();
-void fn_7100f520cc();
-void fn_7100f520d4();
-void fn_7100f520e0();
-void fn_7100f520ec();
-void fn_7100f520f0();
-void fn_7100f52104();
 void fn_7100f534f8();
 void fn_7100f53560();
 void fn_7100f5356c();
-void fn_7100f5357c();
-void fn_7100f53590();
-void fn_7100f53598();
-void fn_7100f535ac();
-void fn_7100f535b4();
-void fn_7100f535c0();
-void fn_7100f535cc();
-void fn_7100f535d0();
-void fn_7100f535e4();
 void fn_7100f53768();
 void fn_7100f537d0();
 void fn_7100f537dc();
-void fn_7100f537ec();
-void fn_7100f53800();
-void fn_7100f53808();
-void fn_7100f5381c();
-void fn_7100f53824();
-void fn_7100f53830();
-void fn_7100f5383c();
-void fn_7100f53840();
-void fn_7100f53854();
 void fn_7100f54c58();
 void fn_7100f54cc0();
 void fn_7100f54ccc();
-void fn_7100f54cdc();
-void fn_7100f54cf0();
-void fn_7100f54cf8();
-void fn_7100f54d0c();
-void fn_7100f54d14();
-void fn_7100f54d20();
-void fn_7100f54d2c();
-void fn_7100f54d30();
-void fn_7100f54d44();
 void fn_7100f54ec8();
 void fn_7100f54f30();
 void fn_7100f54f3c();
-void fn_7100f54f4c();
-void fn_7100f54f60();
-void fn_7100f54f68();
-void fn_7100f54f7c();
-void fn_7100f54f84();
-void fn_7100f54f90();
-void fn_7100f54f9c();
-void fn_7100f54fa0();
-void fn_7100f54fb4();
 void fn_7100f563b8();
 void fn_7100f56420();
 void fn_7100f5642c();
-void fn_7100f5643c();
-void fn_7100f56450();
-void fn_7100f56458();
-void fn_7100f5646c();
-void fn_7100f56474();
-void fn_7100f56480();
-void fn_7100f5648c();
-void fn_7100f56490();
-void fn_7100f564a4();
 void fn_7100f56628();
 void fn_7100f56690();
 void fn_7100f5669c();
-void fn_7100f566ac();
-void fn_7100f566c0();
-void fn_7100f566c8();
-void fn_7100f566dc();
-void fn_7100f566e4();
-void fn_7100f566f0();
-void fn_7100f566fc();
-void fn_7100f56700();
-void fn_7100f56714();
 void fn_7100f57b18();
 void fn_7100f57b80();
 void fn_7100f57b8c();
-void fn_7100f57b9c();
-void fn_7100f57bb0();
-void fn_7100f57bb8();
-void fn_7100f57bcc();
-void fn_7100f57bd4();
-void fn_7100f57be0();
-void fn_7100f57bec();
-void fn_7100f57bf0();
-void fn_7100f57c04();
 void fn_7100f57d88();
 void fn_7100f57df0();
 void fn_7100f57dfc();
-void fn_7100f57e0c();
-void fn_7100f57e20();
-void fn_7100f57e28();
-void fn_7100f57e3c();
-void fn_7100f57e44();
-void fn_7100f57e50();
-void fn_7100f57e5c();
-void fn_7100f57e60();
-void fn_7100f57e74();
 void fn_7100f59278();
 void fn_7100f592e0();
 void fn_7100f592ec();
-void fn_7100f592fc();
-void fn_7100f59310();
-void fn_7100f59318();
-void fn_7100f5932c();
-void fn_7100f59334();
-void fn_7100f59340();
-void fn_7100f5934c();
-void fn_7100f59350();
-void fn_7100f59364();
 void fn_7100f594e8();
 void fn_7100f59550();
 void fn_7100f5955c();
-void fn_7100f5956c();
-void fn_7100f59580();
-void fn_7100f59588();
-void fn_7100f5959c();
-void fn_7100f595a4();
-void fn_7100f595b0();
-void fn_7100f595bc();
-void fn_7100f595c0();
-void fn_7100f595d4();
 void fn_7100f5d1e8();
 void fn_7100f5d1f0();
 void fn_7100f5d250();
@@ -1115,60 +864,34 @@ void fn_7100f78188();
 void fn_7100f78194();
 void fn_7100f781ac();
 void fn_7100f78294();
-struct UnkRefl_fn_7100f48efc;
-struct UnkRefl_fn_7100f1bb68;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f48efc> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f49120;
-    static constexpr SlotFn copy_construct = &fn_7100f49128;
-    static constexpr SlotFn move_construct = &fn_7100f49134;
-    static constexpr SlotFn destroy = &fn_7100f49140;
-    static constexpr SlotFn copy_assign = &fn_7100f49144;
-    static constexpr SlotFn move_assign = &fn_7100f49158;
-    static constexpr SlotFn equals = &fn_7100f490f0;
-    static constexpr SlotFn hash = &fn_7100f49104;
-    static constexpr SlotFn type_of = &fn_7100f4910c;
     static constexpr SlotFn get = &fn_7100f4906c;
     static constexpr SlotFn set = &fn_7100f490d4;
     static constexpr SlotFn increment = &fn_7100f490e0;
     static const CType* pointee() { return CEnvironmentData::SFogTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f1bb68> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f48efc;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f48efc*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f1bb68>();
-struct UnkRefl_fn_7100f4916c;
-struct UnkRefl_fn_7100f1bc44;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f4916c> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f49390;
-    static constexpr SlotFn copy_construct = &fn_7100f49398;
-    static constexpr SlotFn move_construct = &fn_7100f493a4;
-    static constexpr SlotFn destroy = &fn_7100f493b0;
-    static constexpr SlotFn copy_assign = &fn_7100f493b4;
-    static constexpr SlotFn move_assign = &fn_7100f493c8;
-    static constexpr SlotFn equals = &fn_7100f49360;
-    static constexpr SlotFn hash = &fn_7100f49374;
-    static constexpr SlotFn type_of = &fn_7100f4937c;
     static constexpr SlotFn get = &fn_7100f492dc;
     static constexpr SlotFn set = &fn_7100f49344;
     static constexpr SlotFn increment = &fn_7100f49350;
     static const CType* pointee() { return CEnvironmentData::SFogTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f1bc44> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f4916c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f4916c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f1bc44>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SFogTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f1c900;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f1c900> {
@@ -1202,60 +925,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f1c900> {
     static constexpr SlotFn const_end = &fn_7100f5e5b8;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f1c900*, void*);
-struct UnkRefl_fn_7100f4a6e0;
-struct UnkRefl_fn_7100f1ddbc;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f4a6e0> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f4a904;
-    static constexpr SlotFn copy_construct = &fn_7100f4a90c;
-    static constexpr SlotFn move_construct = &fn_7100f4a918;
-    static constexpr SlotFn destroy = &fn_7100f4a924;
-    static constexpr SlotFn copy_assign = &fn_7100f4a928;
-    static constexpr SlotFn move_assign = &fn_7100f4a93c;
-    static constexpr SlotFn equals = &fn_7100f4a8d4;
-    static constexpr SlotFn hash = &fn_7100f4a8e8;
-    static constexpr SlotFn type_of = &fn_7100f4a8f0;
     static constexpr SlotFn get = &fn_7100f4a850;
     static constexpr SlotFn set = &fn_7100f4a8b8;
     static constexpr SlotFn increment = &fn_7100f4a8c4;
     static const CType* pointee() { return CEnvironmentData::SAmbientTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f1ddbc> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f4a6e0;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f4a6e0*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f1ddbc>();
-struct UnkRefl_fn_7100f4a950;
-struct UnkRefl_fn_7100f1de98;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f4a950> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f4ab74;
-    static constexpr SlotFn copy_construct = &fn_7100f4ab7c;
-    static constexpr SlotFn move_construct = &fn_7100f4ab88;
-    static constexpr SlotFn destroy = &fn_7100f4ab94;
-    static constexpr SlotFn copy_assign = &fn_7100f4ab98;
-    static constexpr SlotFn move_assign = &fn_7100f4abac;
-    static constexpr SlotFn equals = &fn_7100f4ab44;
-    static constexpr SlotFn hash = &fn_7100f4ab58;
-    static constexpr SlotFn type_of = &fn_7100f4ab60;
     static constexpr SlotFn get = &fn_7100f4aac0;
     static constexpr SlotFn set = &fn_7100f4ab28;
     static constexpr SlotFn increment = &fn_7100f4ab34;
     static const CType* pointee() { return CEnvironmentData::SAmbientTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f1de98> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f4a950;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f4a950*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f1de98>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SAmbientTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f1eb54;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f1eb54> {
@@ -1289,60 +986,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f1eb54> {
     static constexpr SlotFn const_end = &fn_7100f606b8;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f1eb54*, void*);
-struct UnkRefl_fn_7100f4be40;
-struct UnkRefl_fn_7100f21714;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f4be40> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f4c064;
-    static constexpr SlotFn copy_construct = &fn_7100f4c06c;
-    static constexpr SlotFn move_construct = &fn_7100f4c078;
-    static constexpr SlotFn destroy = &fn_7100f4c084;
-    static constexpr SlotFn copy_assign = &fn_7100f4c088;
-    static constexpr SlotFn move_assign = &fn_7100f4c09c;
-    static constexpr SlotFn equals = &fn_7100f4c034;
-    static constexpr SlotFn hash = &fn_7100f4c048;
-    static constexpr SlotFn type_of = &fn_7100f4c050;
     static constexpr SlotFn get = &fn_7100f4bfb0;
     static constexpr SlotFn set = &fn_7100f4c018;
     static constexpr SlotFn increment = &fn_7100f4c024;
     static const CType* pointee() { return CEnvironmentData::SDepthTintTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f21714> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f4be40;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f4be40*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f21714>();
-struct UnkRefl_fn_7100f4c0b0;
-struct UnkRefl_fn_7100f217f0;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f4c0b0> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f4c2d4;
-    static constexpr SlotFn copy_construct = &fn_7100f4c2dc;
-    static constexpr SlotFn move_construct = &fn_7100f4c2e8;
-    static constexpr SlotFn destroy = &fn_7100f4c2f4;
-    static constexpr SlotFn copy_assign = &fn_7100f4c2f8;
-    static constexpr SlotFn move_assign = &fn_7100f4c30c;
-    static constexpr SlotFn equals = &fn_7100f4c2a4;
-    static constexpr SlotFn hash = &fn_7100f4c2b8;
-    static constexpr SlotFn type_of = &fn_7100f4c2c0;
     static constexpr SlotFn get = &fn_7100f4c220;
     static constexpr SlotFn set = &fn_7100f4c288;
     static constexpr SlotFn increment = &fn_7100f4c294;
     static const CType* pointee() { return CEnvironmentData::SDepthTintTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f217f0> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f4c0b0;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f4c0b0*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f217f0>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SDepthTintTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f224ac;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f224ac> {
@@ -1376,60 +1047,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f224ac> {
     static constexpr SlotFn const_end = &fn_7100f62d94;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f224ac*, void*);
-struct UnkRefl_fn_7100f4d5a0;
-struct UnkRefl_fn_7100f243e8;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f4d5a0> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f4d7c4;
-    static constexpr SlotFn copy_construct = &fn_7100f4d7cc;
-    static constexpr SlotFn move_construct = &fn_7100f4d7d8;
-    static constexpr SlotFn destroy = &fn_7100f4d7e4;
-    static constexpr SlotFn copy_assign = &fn_7100f4d7e8;
-    static constexpr SlotFn move_assign = &fn_7100f4d7fc;
-    static constexpr SlotFn equals = &fn_7100f4d794;
-    static constexpr SlotFn hash = &fn_7100f4d7a8;
-    static constexpr SlotFn type_of = &fn_7100f4d7b0;
     static constexpr SlotFn get = &fn_7100f4d710;
     static constexpr SlotFn set = &fn_7100f4d778;
     static constexpr SlotFn increment = &fn_7100f4d784;
     static const CType* pointee() { return CEnvironmentData::SMaterialTintTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f243e8> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f4d5a0;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f4d5a0*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f243e8>();
-struct UnkRefl_fn_7100f4d810;
-struct UnkRefl_fn_7100f244c4;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f4d810> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f4da34;
-    static constexpr SlotFn copy_construct = &fn_7100f4da3c;
-    static constexpr SlotFn move_construct = &fn_7100f4da48;
-    static constexpr SlotFn destroy = &fn_7100f4da54;
-    static constexpr SlotFn copy_assign = &fn_7100f4da58;
-    static constexpr SlotFn move_assign = &fn_7100f4da6c;
-    static constexpr SlotFn equals = &fn_7100f4da04;
-    static constexpr SlotFn hash = &fn_7100f4da18;
-    static constexpr SlotFn type_of = &fn_7100f4da20;
     static constexpr SlotFn get = &fn_7100f4d980;
     static constexpr SlotFn set = &fn_7100f4d9e8;
     static constexpr SlotFn increment = &fn_7100f4d9f4;
     static const CType* pointee() { return CEnvironmentData::SMaterialTintTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f244c4> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f4d810;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f4d810*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f244c4>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SMaterialTintTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f25180;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f25180> {
@@ -1463,60 +1108,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f25180> {
     static constexpr SlotFn const_end = &fn_7100f651cc;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f25180*, void*);
-struct UnkRefl_fn_7100f4ed00;
-struct UnkRefl_fn_7100f277c4;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f4ed00> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f4ef24;
-    static constexpr SlotFn copy_construct = &fn_7100f4ef2c;
-    static constexpr SlotFn move_construct = &fn_7100f4ef38;
-    static constexpr SlotFn destroy = &fn_7100f4ef44;
-    static constexpr SlotFn copy_assign = &fn_7100f4ef48;
-    static constexpr SlotFn move_assign = &fn_7100f4ef5c;
-    static constexpr SlotFn equals = &fn_7100f4eef4;
-    static constexpr SlotFn hash = &fn_7100f4ef08;
-    static constexpr SlotFn type_of = &fn_7100f4ef10;
     static constexpr SlotFn get = &fn_7100f4ee70;
     static constexpr SlotFn set = &fn_7100f4eed8;
     static constexpr SlotFn increment = &fn_7100f4eee4;
     static const CType* pointee() { return CEnvironmentData::SPlayerLightTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f277c4> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f4ed00;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f4ed00*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f277c4>();
-struct UnkRefl_fn_7100f4ef70;
-struct UnkRefl_fn_7100f278a0;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f4ef70> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f4f194;
-    static constexpr SlotFn copy_construct = &fn_7100f4f19c;
-    static constexpr SlotFn move_construct = &fn_7100f4f1a8;
-    static constexpr SlotFn destroy = &fn_7100f4f1b4;
-    static constexpr SlotFn copy_assign = &fn_7100f4f1b8;
-    static constexpr SlotFn move_assign = &fn_7100f4f1cc;
-    static constexpr SlotFn equals = &fn_7100f4f164;
-    static constexpr SlotFn hash = &fn_7100f4f178;
-    static constexpr SlotFn type_of = &fn_7100f4f180;
     static constexpr SlotFn get = &fn_7100f4f0e0;
     static constexpr SlotFn set = &fn_7100f4f148;
     static constexpr SlotFn increment = &fn_7100f4f154;
     static const CType* pointee() { return CEnvironmentData::SPlayerLightTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f278a0> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f4ef70;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f4ef70*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f278a0>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SPlayerLightTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f2855c;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f2855c> {
@@ -1550,60 +1169,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f2855c> {
     static constexpr SlotFn const_end = &fn_7100f67908;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f2855c*, void*);
-struct UnkRefl_fn_7100f50460;
-struct UnkRefl_fn_7100f2a49c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f50460> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f50684;
-    static constexpr SlotFn copy_construct = &fn_7100f5068c;
-    static constexpr SlotFn move_construct = &fn_7100f50698;
-    static constexpr SlotFn destroy = &fn_7100f506a4;
-    static constexpr SlotFn copy_assign = &fn_7100f506a8;
-    static constexpr SlotFn move_assign = &fn_7100f506bc;
-    static constexpr SlotFn equals = &fn_7100f50654;
-    static constexpr SlotFn hash = &fn_7100f50668;
-    static constexpr SlotFn type_of = &fn_7100f50670;
     static constexpr SlotFn get = &fn_7100f505d0;
     static constexpr SlotFn set = &fn_7100f50638;
     static constexpr SlotFn increment = &fn_7100f50644;
     static const CType* pointee() { return CEnvironmentData::SHemisphericalLightTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f2a49c> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f50460;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f50460*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f2a49c>();
-struct UnkRefl_fn_7100f506d0;
-struct UnkRefl_fn_7100f2a578;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f506d0> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f508f4;
-    static constexpr SlotFn copy_construct = &fn_7100f508fc;
-    static constexpr SlotFn move_construct = &fn_7100f50908;
-    static constexpr SlotFn destroy = &fn_7100f50914;
-    static constexpr SlotFn copy_assign = &fn_7100f50918;
-    static constexpr SlotFn move_assign = &fn_7100f5092c;
-    static constexpr SlotFn equals = &fn_7100f508c4;
-    static constexpr SlotFn hash = &fn_7100f508d8;
-    static constexpr SlotFn type_of = &fn_7100f508e0;
     static constexpr SlotFn get = &fn_7100f50840;
     static constexpr SlotFn set = &fn_7100f508a8;
     static constexpr SlotFn increment = &fn_7100f508b4;
     static const CType* pointee() { return CEnvironmentData::SHemisphericalLightTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f2a578> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f506d0;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f506d0*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f2a578>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SHemisphericalLightTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f2b234;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f2b234> {
@@ -1637,60 +1230,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f2b234> {
     static constexpr SlotFn const_end = &fn_7100f69d88;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f2b234*, void*);
-struct UnkRefl_fn_7100f51c38;
-struct UnkRefl_fn_7100f2c708;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f51c38> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f51e5c;
-    static constexpr SlotFn copy_construct = &fn_7100f51e64;
-    static constexpr SlotFn move_construct = &fn_7100f51e70;
-    static constexpr SlotFn destroy = &fn_7100f51e7c;
-    static constexpr SlotFn copy_assign = &fn_7100f51e80;
-    static constexpr SlotFn move_assign = &fn_7100f51e94;
-    static constexpr SlotFn equals = &fn_7100f51e2c;
-    static constexpr SlotFn hash = &fn_7100f51e40;
-    static constexpr SlotFn type_of = &fn_7100f51e48;
     static constexpr SlotFn get = &fn_7100f51da8;
     static constexpr SlotFn set = &fn_7100f51e10;
     static constexpr SlotFn increment = &fn_7100f51e1c;
     static const CType* pointee() { return CEnvironmentData::SBloomTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f2c708> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f51c38;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f51c38*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f2c708>();
-struct UnkRefl_fn_7100f51ea8;
-struct UnkRefl_fn_7100f2c7e4;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f51ea8> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f520cc;
-    static constexpr SlotFn copy_construct = &fn_7100f520d4;
-    static constexpr SlotFn move_construct = &fn_7100f520e0;
-    static constexpr SlotFn destroy = &fn_7100f520ec;
-    static constexpr SlotFn copy_assign = &fn_7100f520f0;
-    static constexpr SlotFn move_assign = &fn_7100f52104;
-    static constexpr SlotFn equals = &fn_7100f5209c;
-    static constexpr SlotFn hash = &fn_7100f520b0;
-    static constexpr SlotFn type_of = &fn_7100f520b8;
     static constexpr SlotFn get = &fn_7100f52018;
     static constexpr SlotFn set = &fn_7100f52080;
     static constexpr SlotFn increment = &fn_7100f5208c;
     static const CType* pointee() { return CEnvironmentData::SBloomTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f2c7e4> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f51ea8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f51ea8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f2c7e4>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SBloomTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f2d4a0;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f2d4a0> {
@@ -1724,60 +1291,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f2d4a0> {
     static constexpr SlotFn const_end = &fn_7100f6be5c;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f2d4a0*, void*);
-struct UnkRefl_fn_7100f53388;
-struct UnkRefl_fn_7100f3233c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f53388> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f535ac;
-    static constexpr SlotFn copy_construct = &fn_7100f535b4;
-    static constexpr SlotFn move_construct = &fn_7100f535c0;
-    static constexpr SlotFn destroy = &fn_7100f535cc;
-    static constexpr SlotFn copy_assign = &fn_7100f535d0;
-    static constexpr SlotFn move_assign = &fn_7100f535e4;
-    static constexpr SlotFn equals = &fn_7100f5357c;
-    static constexpr SlotFn hash = &fn_7100f53590;
-    static constexpr SlotFn type_of = &fn_7100f53598;
     static constexpr SlotFn get = &fn_7100f534f8;
     static constexpr SlotFn set = &fn_7100f53560;
     static constexpr SlotFn increment = &fn_7100f5356c;
     static const CType* pointee() { return CEnvironmentData::SVerticalFogTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f3233c> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f53388;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f53388*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f3233c>();
-struct UnkRefl_fn_7100f535f8;
-struct UnkRefl_fn_7100f32418;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f535f8> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f5381c;
-    static constexpr SlotFn copy_construct = &fn_7100f53824;
-    static constexpr SlotFn move_construct = &fn_7100f53830;
-    static constexpr SlotFn destroy = &fn_7100f5383c;
-    static constexpr SlotFn copy_assign = &fn_7100f53840;
-    static constexpr SlotFn move_assign = &fn_7100f53854;
-    static constexpr SlotFn equals = &fn_7100f537ec;
-    static constexpr SlotFn hash = &fn_7100f53800;
-    static constexpr SlotFn type_of = &fn_7100f53808;
     static constexpr SlotFn get = &fn_7100f53768;
     static constexpr SlotFn set = &fn_7100f537d0;
     static constexpr SlotFn increment = &fn_7100f537dc;
     static const CType* pointee() { return CEnvironmentData::SVerticalFogTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f32418> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f535f8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f535f8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f32418>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SVerticalFogTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f330d4;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f330d4> {
@@ -1811,60 +1352,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f330d4> {
     static constexpr SlotFn const_end = &fn_7100f6f2e0;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f330d4*, void*);
-struct UnkRefl_fn_7100f54ae8;
-struct UnkRefl_fn_7100f349f0;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f54ae8> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f54d0c;
-    static constexpr SlotFn copy_construct = &fn_7100f54d14;
-    static constexpr SlotFn move_construct = &fn_7100f54d20;
-    static constexpr SlotFn destroy = &fn_7100f54d2c;
-    static constexpr SlotFn copy_assign = &fn_7100f54d30;
-    static constexpr SlotFn move_assign = &fn_7100f54d44;
-    static constexpr SlotFn equals = &fn_7100f54cdc;
-    static constexpr SlotFn hash = &fn_7100f54cf0;
-    static constexpr SlotFn type_of = &fn_7100f54cf8;
     static constexpr SlotFn get = &fn_7100f54c58;
     static constexpr SlotFn set = &fn_7100f54cc0;
     static constexpr SlotFn increment = &fn_7100f54ccc;
     static const CType* pointee() { return CEnvironmentData::SCubeMapTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f349f0> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f54ae8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f54ae8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f349f0>();
-struct UnkRefl_fn_7100f54d58;
-struct UnkRefl_fn_7100f34acc;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f54d58> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f54f7c;
-    static constexpr SlotFn copy_construct = &fn_7100f54f84;
-    static constexpr SlotFn move_construct = &fn_7100f54f90;
-    static constexpr SlotFn destroy = &fn_7100f54f9c;
-    static constexpr SlotFn copy_assign = &fn_7100f54fa0;
-    static constexpr SlotFn move_assign = &fn_7100f54fb4;
-    static constexpr SlotFn equals = &fn_7100f54f4c;
-    static constexpr SlotFn hash = &fn_7100f54f60;
-    static constexpr SlotFn type_of = &fn_7100f54f68;
     static constexpr SlotFn get = &fn_7100f54ec8;
     static constexpr SlotFn set = &fn_7100f54f30;
     static constexpr SlotFn increment = &fn_7100f54f3c;
     static const CType* pointee() { return CEnvironmentData::SCubeMapTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f34acc> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f54d58;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f54d58*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f34acc>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SCubeMapTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f35788;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f35788> {
@@ -1898,60 +1413,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f35788> {
     static constexpr SlotFn const_end = &fn_7100f71748;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f35788*, void*);
-struct UnkRefl_fn_7100f56248;
-struct UnkRefl_fn_7100f3769c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f56248> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f5646c;
-    static constexpr SlotFn copy_construct = &fn_7100f56474;
-    static constexpr SlotFn move_construct = &fn_7100f56480;
-    static constexpr SlotFn destroy = &fn_7100f5648c;
-    static constexpr SlotFn copy_assign = &fn_7100f56490;
-    static constexpr SlotFn move_assign = &fn_7100f564a4;
-    static constexpr SlotFn equals = &fn_7100f5643c;
-    static constexpr SlotFn hash = &fn_7100f56450;
-    static constexpr SlotFn type_of = &fn_7100f56458;
     static constexpr SlotFn get = &fn_7100f563b8;
     static constexpr SlotFn set = &fn_7100f56420;
     static constexpr SlotFn increment = &fn_7100f5642c;
     static const CType* pointee() { return CEnvironmentData::SSSAOTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f3769c> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f56248;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f56248*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f3769c>();
-struct UnkRefl_fn_7100f564b8;
-struct UnkRefl_fn_7100f37778;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f564b8> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f566dc;
-    static constexpr SlotFn copy_construct = &fn_7100f566e4;
-    static constexpr SlotFn move_construct = &fn_7100f566f0;
-    static constexpr SlotFn destroy = &fn_7100f566fc;
-    static constexpr SlotFn copy_assign = &fn_7100f56700;
-    static constexpr SlotFn move_assign = &fn_7100f56714;
-    static constexpr SlotFn equals = &fn_7100f566ac;
-    static constexpr SlotFn hash = &fn_7100f566c0;
-    static constexpr SlotFn type_of = &fn_7100f566c8;
     static constexpr SlotFn get = &fn_7100f56628;
     static constexpr SlotFn set = &fn_7100f56690;
     static constexpr SlotFn increment = &fn_7100f5669c;
     static const CType* pointee() { return CEnvironmentData::SSSAOTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f37778> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f564b8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f564b8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f37778>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SSSAOTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f38434;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f38434> {
@@ -1985,60 +1474,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f38434> {
     static constexpr SlotFn const_end = &fn_7100f738b4;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f38434*, void*);
-struct UnkRefl_fn_7100f579a8;
-struct UnkRefl_fn_7100f3b368;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f579a8> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f57bcc;
-    static constexpr SlotFn copy_construct = &fn_7100f57bd4;
-    static constexpr SlotFn move_construct = &fn_7100f57be0;
-    static constexpr SlotFn destroy = &fn_7100f57bec;
-    static constexpr SlotFn copy_assign = &fn_7100f57bf0;
-    static constexpr SlotFn move_assign = &fn_7100f57c04;
-    static constexpr SlotFn equals = &fn_7100f57b9c;
-    static constexpr SlotFn hash = &fn_7100f57bb0;
-    static constexpr SlotFn type_of = &fn_7100f57bb8;
     static constexpr SlotFn get = &fn_7100f57b18;
     static constexpr SlotFn set = &fn_7100f57b80;
     static constexpr SlotFn increment = &fn_7100f57b8c;
     static const CType* pointee() { return CEnvironmentData::SToneMappingTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f3b368> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f579a8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f579a8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f3b368>();
-struct UnkRefl_fn_7100f57c18;
-struct UnkRefl_fn_7100f3b444;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f57c18> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f57e3c;
-    static constexpr SlotFn copy_construct = &fn_7100f57e44;
-    static constexpr SlotFn move_construct = &fn_7100f57e50;
-    static constexpr SlotFn destroy = &fn_7100f57e5c;
-    static constexpr SlotFn copy_assign = &fn_7100f57e60;
-    static constexpr SlotFn move_assign = &fn_7100f57e74;
-    static constexpr SlotFn equals = &fn_7100f57e0c;
-    static constexpr SlotFn hash = &fn_7100f57e20;
-    static constexpr SlotFn type_of = &fn_7100f57e28;
     static constexpr SlotFn get = &fn_7100f57d88;
     static constexpr SlotFn set = &fn_7100f57df0;
     static constexpr SlotFn increment = &fn_7100f57dfc;
     static const CType* pointee() { return CEnvironmentData::SToneMappingTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f3b444> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f57c18;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f57c18*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f3b444>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SToneMappingTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f3c100;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f3c100> {
@@ -2072,60 +1535,34 @@ struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f3c100> {
     static constexpr SlotFn const_end = &fn_7100f76074;
 };
 template base::reflection::CCollectionType::CCollectionType(const base::global::CStrId&, UnkRefl_fn_7100f3c100*, void*);
-struct UnkRefl_fn_7100f59108;
-struct UnkRefl_fn_7100f3dd7c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f59108> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f5932c;
-    static constexpr SlotFn copy_construct = &fn_7100f59334;
-    static constexpr SlotFn move_construct = &fn_7100f59340;
-    static constexpr SlotFn destroy = &fn_7100f5934c;
-    static constexpr SlotFn copy_assign = &fn_7100f59350;
-    static constexpr SlotFn move_assign = &fn_7100f59364;
-    static constexpr SlotFn equals = &fn_7100f592fc;
-    static constexpr SlotFn hash = &fn_7100f59310;
-    static constexpr SlotFn type_of = &fn_7100f59318;
     static constexpr SlotFn get = &fn_7100f59278;
     static constexpr SlotFn set = &fn_7100f592e0;
     static constexpr SlotFn increment = &fn_7100f592ec;
     static const CType* pointee() { return CEnvironmentData::SIBLAttenuationTransition::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f3dd7c> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementIterator";
-    using Init = UnkRefl_fn_7100f59108;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f59108*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f3dd7c>();
-struct UnkRefl_fn_7100f59378;
-struct UnkRefl_fn_7100f3de58;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100f59378> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100f5959c;
-    static constexpr SlotFn copy_construct = &fn_7100f595a4;
-    static constexpr SlotFn move_construct = &fn_7100f595b0;
-    static constexpr SlotFn destroy = &fn_7100f595bc;
-    static constexpr SlotFn copy_assign = &fn_7100f595c0;
-    static constexpr SlotFn move_assign = &fn_7100f595d4;
-    static constexpr SlotFn equals = &fn_7100f5956c;
-    static constexpr SlotFn hash = &fn_7100f59580;
-    static constexpr SlotFn type_of = &fn_7100f59588;
     static constexpr SlotFn get = &fn_7100f594e8;
     static constexpr SlotFn set = &fn_7100f59550;
     static constexpr SlotFn increment = &fn_7100f5955c;
     static const CType* pointee() { return CEnvironmentData::SIBLAttenuationTransition::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100f3de58> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100f59378;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100f59378*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100f3de58>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CEnvironmentData::SIBLAttenuationTransition>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100f3eb14;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100f3eb14> {

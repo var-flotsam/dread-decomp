@@ -8,8 +8,9 @@
 #include "reflected/base/global/timeline/CTrack.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
-#include "game/CLiquidPoolBaseComponent.h"
 #include "types.h"
+
+namespace CLiquidPoolBaseComponent { enum class ELiquidType : s32; }
 
 class CCharClassPlayTimelineTrack : public base::global::timeline::CTrack {
 public:

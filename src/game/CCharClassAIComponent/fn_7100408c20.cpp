@@ -11,9 +11,9 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CEnemyPreset.h"
 #include "game/SDeathImpactDisplacement.h"
-#include "game/SDeathImpactDisplacementLayout.h"
 #include "game/UnkTU1112.h"
 #include "game/UnkTU2702.h"
+#include "reflected/SDeathImpactDisplacement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
