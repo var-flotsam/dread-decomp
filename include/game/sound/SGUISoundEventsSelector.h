@@ -32,6 +32,7 @@ extern unk_static_init::UnkEnumType g_unk_71729f01f8;  // A profile button's sou
 extern unk_static_init::UnkEnumType g_unk_71729f0200;  // The map menu's zoom sound event.
 extern unk_static_init::UnkEnumType g_unk_71729f0208;  // The map menu's scroll sound event.
 extern unk_static_init::UnkEnumType g_unk_71729f0228;
+extern unk_static_init::UnkEnumType g_unk_71729f0240;
 extern unk_static_init::UnkEnumType g_unk_71729f0278;
 extern unk_static_init::UnkEnumType g_unk_71729f0248;  // The global map's open sound event.
 extern unk_static_init::UnkEnumType g_unk_71729f0298;  // The gamma slider's sound event.

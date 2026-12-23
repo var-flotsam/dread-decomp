@@ -25,6 +25,8 @@ extern base::global::StrIdBase g_unk_71727bd280;
 extern base::global::StrIdBase g_unk_71727bd298;
 template <u32 MemberSize>
 struct UnkPropertyEx;  // game/UnkTUProperty.h (MemberSize defaults to 0x18)
+extern UnkPropertyEx<0x18> g_unk_71727bca40;  // The "BossRushRecord" property.
+extern UnkPropertyEx<0x18> g_unk_71727bca80;  // The "DreadRushRecord" property.
 extern UnkPropertyEx<0x18> g_unk_71727bcac0;  // The "SurvivalRushRecord" property.
 extern UnkPropertyEx<0x18> g_unk_71727bcb00;
 namespace unk_static_init {

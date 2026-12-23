@@ -1,6 +1,7 @@
 // Unit 1115 (tools/tu_map.py, no class name): the registry deletes the object filed under an id, takes it
 // out of its id index and files the remaining objects again. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/UnkTU1115.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -9,7 +10,6 @@ using base::global::CRntVector;
 struct UnkQueryEntry_b50;
 struct UnkQueryList_b50;
 void RefreshRegistryObjectGraphNodeIndices(UnkQueryEntry_b50* entry);
-u64* AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEntry_b50* const* entry);
 
 // An object of the registry, deleted through its virtual destructor.
 struct UnkRegObj_l6f9980 {
