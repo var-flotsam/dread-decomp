@@ -39,7 +39,7 @@ struct UnkSyncBlockCameraCtrlCtor_b0129 {
     u32 update_period;
     u8 unk_0xa8[0xc0 - 0xa8];
     f32 interp_speed;
-    f32 current_interp_speed;
+    f32 target_interp_speed;
     u8 unk_0xc8[0x2a0 - 0xc8];
     u64 field_0x2a0;
     u64 field_0x2a8;
@@ -82,7 +82,7 @@ void fn_7100a20b10(UnkSyncBlockCameraCtrlCtor_b0129* self) {
     self->update_period = 0;
     self->update_mode = 0;
     self->interp_speed = 1000.0f;
-    self->current_interp_speed = 1000.0f;
+    self->target_interp_speed = 1000.0f;
 }
 
 struct UnkFixedCamera_fc;

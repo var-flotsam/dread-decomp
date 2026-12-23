@@ -39,7 +39,7 @@ public:
     s32 clear_path_test = 0;  // 0x58: which clear-path test between the owner and the target must pass (0: none; the name is inferred)
     u32 clear_path_steps = 3;  // 0x5c: the number of segments clear_path_test's mode 3 casts (the name is inferred)
     base::math::CVector2D clear_path_owner_offset = {};  // 0x60: where on the owner the clear-path test starts, in the owner's facing (the name is inferred)
-    base::math::CVector2D clear_path_target_offset = {};  // 0x68: where on the target the clear-path test ends (the name is inferred)
+    base::math::CVector2D clear_path_target_offset = {};  // 0x68: where on the target the clear-path test ends, for clear_path_test's modes 1 and 3; mode 2 ends at the target's position (the name is inferred)
     // Documented unknown: a time the AI component's timer at +0x1110 must reach, gated by its list at +0x1168; neither has a name (data/documented_unknowns.csv)
     f32 field_0x70 = -1.0f;  // 0x70
     // Documented unknown: bit flags refusing the attack on target states none of which has a name (data/documented_unknowns.csv)

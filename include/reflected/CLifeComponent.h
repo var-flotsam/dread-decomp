@@ -47,7 +47,7 @@ public:
     base::global::CRntString on_damaged_callback;  // 0xb0: the script function called when the owner is hurt (the name is inferred)
     bool bWantsCameraFXPreset;  // 0xe0
     base::math::CVector3D damage_fx_offset;  // 0xe4: how far from the hit its effect shows (the name is SetDamageFXOffset's)
-    f32 last_player_damage_time = 0.0f;  // 0xf0: when the player was last hurt that way (the name is inferred)
+    f32 last_player_damage_time = 0.0f;  // 0xf0: when the player was last hurt by EDamageType::FIRE damage, renewed at most once a second (the name is inferred)
     base::math::CVector3D last_damage_position;  // 0xf4: where the last hit struck (the name is inferred)
     base::math::CVector3D last_damage_direction;  // 0x100: which way the last hit came (the name is inferred)
     bool spawn_point_told = false;  // 0x10c: whether spawn_point knows of the death (the name is inferred)

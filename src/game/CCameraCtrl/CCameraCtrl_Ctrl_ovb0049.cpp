@@ -81,7 +81,7 @@ struct UnkCameraCtrl_ovb0049 {
     u8 pad_0x36[0x2];
     UnkCameraPose_ovb0049 previous;  // 0x38
     UnkCameraPose_ovb0049 current;   // 0x68
-    bool never_possessed;
+    bool interp_on_possess;
     u8 pad_0x99[0x3];
     s32 mode;  // 0x9c
     f32 blend;  // 0xa0
@@ -92,7 +92,7 @@ struct UnkCameraCtrl_ovb0049 {
     WeakHandle* handle;  // 0xb0
     WeakHandle* follow;  // 0xb8
     f32 interp_speed;
-    f32 current_interp_speed;
+    f32 target_interp_speed;
     CStrId sLuaCallbackOnPossess;
     CStrId on_reset;  // 0xd0, the script function called with the controller
     UnkCameraLists_ovb0049 field_0xd8;
