@@ -60,7 +60,7 @@ struct UnkFreezeRoom_ovb0106 {
 
 // Sets the room's state on every water pool whose owner's position is inside the room.
 void fn_7100a238f4(UnkFreezeRoom_ovb0106* self) {
-    UnkFreezeList_ovb0106* list = fn_71009088a0(self);
+    UnkFreezeList_ovb0106* list = fn_71009088a0();
     for (UnkFreezeHandle_ovb0106 **it = list->data, **end = list->data + list->count; it != end; ++it) {
         UnkFreezeHandle_ovb0106* handle = *it;
         if (!handle)

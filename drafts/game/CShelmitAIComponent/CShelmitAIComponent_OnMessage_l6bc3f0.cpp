@@ -1,8 +1,6 @@
-// CShelmitAIComponent's unit (tools/tu_map.py unit 1054): a message handler override. While the attack runs
-// (mode 1 at +0x14780) a flagged message either stops the owner (fn_7100232c68) when its attack component is
-// done, or, once the abort track has played out (sub-mode 1), sends the owner's track again and puts the owner
-// back at its saved position and angles (+0x14748); otherwise the owner stops when it is too far from its
-// target. Other modes go to the base handler (fn_7101111dc8). Names and layouts are placeholders.
+// CShelmitAIComponent's unit (tools/tu_map.py unit 1054): a message handler override. While it attacks, a
+// flagged message stops the owner, or plays its attack track again and puts it back where the attack began;
+// other modes go to the base handler (fn_7101111dc8). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
@@ -76,6 +74,13 @@ struct UnkShelmitAI_l6bc3f0 {
     CStrId AttackTrack() {
         return reinterpret_cast<CStrId (*)(UnkShelmitAI_l6bc3f0*)>(vtable[0x6b0 / 8])(this);
     }
+
+    // Whether the attack is still to be stopped: there is one, it has not got to its last part and it is not
+    // done.
+    bool MustStop(UnkShelmitAttack_l6bc3f0* attack) const {
+        return attack && sub_mode != 1 && !fn_7101136308(attack);
+    }
+
 };
 static_assert(__builtin_offsetof(UnkShelmitAI_l6bc3f0, sub_mode) == 0x14784, "layout");
 
@@ -87,7 +92,7 @@ u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
     UnkActor* other = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     UnkAnimationComponent* animation = self->owner->animation;
     UnkShelmitAttack_l6bc3f0* attack = self->owner->attack;
-    if (msg->field_0x20 && self->mode == 1 && attack && self->sub_mode != 1 && !fn_7101136308(attack)) {
+    if (msg->field_0x20 && self->mode == 1 && self->MustStop(attack)) {
         fn_7100232c68(self->owner);
         return 0;
     }

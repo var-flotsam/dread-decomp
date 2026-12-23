@@ -3696,7 +3696,7 @@ address,size,name,name_source,subsystem,status
 0x71001b3ebc,136,fn_71001b3ebc,unknown,unknown,O
 0x71001b3f44,108,fn_71001b3f44,unknown,unknown,O
 0x71001b3fb0,8,fn_71001b3fb0,unknown,unknown,O
-0x71001b3fb8,1508,fn_71001b3fb8,unknown,gui?,U
+0x71001b3fb8,1508,fn_71001b3fb8,unknown,gui?,O
 0x71001b459c,336,fn_71001b459c,unknown,unknown,O
 0x71001b46ec,200,fn_71001b46ec,unknown,unknown,O
 0x71001b47b4,400,fn_71001b47b4,unknown,game?,O

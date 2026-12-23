@@ -1136,8 +1136,8 @@ address,size,name,name_source,subsystem,status
 0x7100b259c8,2348,fn_7100b259c8,unknown,gui?,U
 0x7100b262f4,380,fn_7100b262f4,unknown,gui?,O
 0x7100b26470,612,fn_7100b26470,unknown,gui?,O
-0x7100b266d4,1236,fn_7100b266d4,unknown,gui?,U
-0x7100b26ba8,1464,fn_7100b26ba8,unknown,gui?,U
+0x7100b266d4,1236,fn_7100b266d4,unknown,gui?,O
+0x7100b26ba8,1464,fn_7100b26ba8,unknown,gui?,O
 0x7100b27160,1836,fn_7100b27160,unknown,gui?,U
 0x7100b2788c,1120,fn_7100b2788c,unknown,gui?,O
 0x7100b27cec,292,fn_7100b27cec,unknown,gui?,O
@@ -1147,7 +1147,7 @@ address,size,name,name_source,subsystem,status
 0x7100b289f4,336,fn_7100b289f4,unknown,gui?,O
 0x7100b28b44,2540,fn_7100b28b44,unknown,gui?,U
 0x7100b29530,596,fn_7100b29530,unknown,gui?,O
-0x7100b29784,1560,fn_7100b29784,unknown,gui?,U
+0x7100b29784,1560,fn_7100b29784,unknown,gui?,O
 0x7100b29d9c,308,fn_7100b29d9c,unknown,gui?,O
 0x7100b29ed0,236,fn_7100b29ed0,unknown,gui?,O
 0x7100b29fbc,616,fn_7100b29fbc,unknown,gui?,O
@@ -1455,7 +1455,7 @@ address,size,name,name_source,subsystem,status
 0x7100b378f4,384,base::reflection::refl_InitType<GUI::CMapMenuController::SState>,reflection,engine/reflection,O
 0x7100b37a80,256,fn_7100b37a80,unknown,game/core?,O
 0x7100b37b80,272,GetMinimapMarkerColorForKind,inferred,unknown,O
-0x7100b37c90,2432,fn_7100b37c90,unknown,gui?,U
+0x7100b37c90,2432,fn_7100b37c90,unknown,gui?,O
 0x7100b38610,316,fn_7100b38610,unknown,unknown,O
 0x7100b3874c,328,fn_7100b3874c,unknown,unknown,O
 0x7100b38894,484,fn_7100b38894,unknown,unknown,O
@@ -1501,7 +1501,7 @@ address,size,name,name_source,subsystem,status
 0x7100b41fe8,208,fn_7100b41fe8,unknown,game/components?,O
 0x7100b420b8,144,fn_7100b420b8,unknown,gui?,O
 0x7100b42148,352,fn_7100b42148,unknown,unknown,O
-0x7100b422a8,2360,fn_7100b422a8,unknown,gui?,U
+0x7100b422a8,2360,fn_7100b422a8,unknown,gui?,O
 0x7100b42be0,264,fn_7100b42be0,unknown,unknown,O
 0x7100b42cf0,616,fn_7100b42cf0,unknown,unknown,O
 0x7100b42f58,76,fn_7100b42f58,unknown,gui?,O
@@ -1799,7 +1799,7 @@ address,size,name,name_source,subsystem,status
 0x7100b55bdc,368,fn_7100b55bdc,unknown,unknown,O
 0x7100b55d4c,396,fn_7100b55d4c,unknown,unknown,O
 0x7100b55ed8,36,fn_7100b55ed8,unknown,unknown,O
-0x7100b55efc,2692,fn_7100b55efc,unknown,gui?,U
+0x7100b55efc,2692,fn_7100b55efc,unknown,gui?,m
 0x7100b56980,5736,fn_7100b56980,unknown,unknown,O
 0x7100b57fe8,108,fn_7100b57fe8,unknown,gui?,O
 0x7100b58054,980,fn_7100b58054,unknown,gui?,O
@@ -2825,7 +2825,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8932c,352,CAction::refl_InitClass,reflection,game/ai,O
 0x7100b8948c,640,fn_7100b8948c,unknown,game/ai?,O
 0x7100b8970c,328,fn_7100b8970c,unknown,game/ai?,O
-0x7100b89854,1840,fn_7100b89854,unknown,game/ai?,U
+0x7100b89854,1840,fn_7100b89854,unknown,game/ai?,O
 0x7100b89f84,432,fn_7100b89f84,unknown,game/ai?,O
 0x7100b8a134,756,fn_7100b8a134,unknown,game/ai?,O
 0x7100b8a428,432,ReadLengthPrefixedStrIdFromFile,inferred,game/ai?,O
@@ -5168,7 +5168,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd3bd8,244,CCharClassSetDoorStateEvent::refl_GetClass,reflection,game/characters,O
 0x7100bd3ccc,876,CCharClassSetDoorStateEvent::refl_AddFields,reflection,game/characters,O
 0x7100bd4038,388,CCharClassSetDoorStateEvent::refl_InitClass,reflection,game/characters,O
-0x7100bd41bc,1264,fn_7100bd41bc,unknown,game/characters?,U
+0x7100bd41bc,1264,fn_7100bd41bc,unknown,game/characters?,O
 0x7100bd46ac,220,fn_7100bd46ac,unknown,game/characters?,O
 0x7100bd4788,336,base::global::CRntVector<CEntity*>::GrowAt,reflection,engine/base,O
 0x7100bd48d8,28,CCharClassSetDoorStateEvent::refl_GetDynamicClass,reflection,game/characters,O
@@ -5277,7 +5277,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd7d30,388,CCharClassSetMaterialPropertyBonePositionEvent::refl_InitClass,reflection,game/characters,O
 0x7100bd7eb4,340,fn_7100bd7eb4,unknown,game/characters?,O
 0x7100bd8008,36,fn_7100bd8008,unknown,game/characters?,O
-0x7100bd802c,1388,fn_7100bd802c,unknown,game/characters?,U
+0x7100bd802c,1388,fn_7100bd802c,unknown,game/characters?,O
 0x7100bd8598,28,CCharClassSetMaterialPropertyBonePositionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd85b4,12,CCharClassSetMaterialPropertyBonePositionEvent::refl_Equals,reflection,game/characters,O
 0x7100bd85c0,8,CCharClassSetMaterialPropertyBonePositionEvent::refl_Hash,reflection,game/characters,O

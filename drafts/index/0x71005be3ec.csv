@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005be3ec,2540,drafts/game/UnkTU883/UnkTU883_Update_l5be3ec.cpp,registers or order,96.1,25,laneb4,only x25 and x26 swapped (the component's state at +0x149a0 against the loop's found state and the idle action

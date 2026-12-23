@@ -7,6 +7,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "game/CChozoWarriorAIComponent.h"
@@ -18,24 +19,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_7100481424();
-// Returned in memory (it has a copy constructor).
-struct UnkStrIdOut_b0266 {
-    UnkAttackStrIdRaw raw;
-    UnkStrIdOut_b0266(const UnkStrIdOut_b0266&);
-
-    void Release() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (raw.data && raw.data != &pool->empty) {
-                --raw.data->ref_count;
-                if (raw.data->ref_count == 0) {
-                    StringPool_Release(pool, raw.data);
-                    pool = g_string_pool;
-                }
-            }
-            raw.data = &pool->empty;
-        }
-    }
-};
 
 struct UnkChangeWallLink_b0266 {
     u8 pad_0x0[0x8];
@@ -53,6 +36,8 @@ struct UnkChangeWallStart_b0266 {
 
 static inline ReflectedObject* Ai_b0266(char* owner) { return *reinterpret_cast<ReflectedObject**>(owner + 0x240); }
 
+// CLEANUP(steering): barrier: keeps self, not the link's address, live across the calls; the owner's members are
+// read at their offsets
 void fn_71004806fc(UnkChangeWallStart_b0266* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     ReflectedObject* ai = Ai_b0266(self->owner);
@@ -60,14 +45,8 @@ void fn_71004806fc(UnkChangeWallStart_b0266* self) {
     char* owner = self->owner;
     if (is_wx) {
         if (void* target = *reinterpret_cast<void**>(owner + 0x220)) {
-            UnkStrIdOut_b0266 id = fn_710049c59c(ai);
-            u64 hash = id.raw.data->Key();
-            id.Release();
-            base::reflection::UnkReflTypeIdArg mode;
-            mode.id = 2;
-            base::reflection::UnkReflTypeIdArg mask;
-            mask.id = base::global::timeline::AllLayers().bits;
-            CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
+            u64 hash = fn_710049c59c(reinterpret_cast<UnkWarriorAI_l49c59c*>(ai)).data->Key();
+            UnkSendAction(target, hash, 0xf4061ff25a2163d6ull, 2, base::global::timeline::AllLayers().bits);
             owner = self->owner;
         }
     }

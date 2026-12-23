@@ -16,25 +16,6 @@
 
 using base::reflection::ReflectedObject;
 
-// Returned in memory (it has a copy constructor).
-struct UnkStrIdOut_b0266 {
-    UnkAttackStrIdRaw raw;
-    UnkStrIdOut_b0266(const UnkStrIdOut_b0266&);
-
-    void Release() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (raw.data && raw.data != &pool->empty) {
-                --raw.data->ref_count;
-                if (raw.data->ref_count == 0) {
-                    StringPool_Release(pool, raw.data);
-                    pool = g_string_pool;
-                }
-            }
-            raw.data = &pool->empty;
-        }
-    }
-};
-
 struct UnkWallParams_l480aa8 {
     void** vtable;
     u8 pad_0x8[4];
@@ -113,9 +94,7 @@ bool fn_7100480aa8(UnkChangeWallAttack_l480aa8* self, const UnkEvent_l480aa8* ev
             UnkWeakTarget* animation = self->owner->animation;
             if (warrior && animation) {
                 {
-                    UnkStrIdOut_b0266 id = fn_710049c59c(warrior);
-                    u64 hash = id.raw.data->Key();
-                    id.Release();
+                    u64 hash = fn_710049c59c(reinterpret_cast<UnkWarriorAI_l49c59c*>(warrior)).data->Key();
                     SendAction_l480aa8(animation, hash, 2, base::global::timeline::AllLayers().bits);
                 }
                 if (WeakHandle* handle = self->handle) {

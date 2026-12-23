@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004e5448,1164,drafts/game/CDredhedDiveAttack/fn_71004e5448.cpp,operations,49.8,146,sib-cloud-b,block layout in state 4 (set-0x58 return and dredhed continuation placed differently); facing-check fadd/compa
+0x71004e5448,1164,drafts/game/CDredhedDiveAttack/CDredhedDiveAttack_Update_l4e5448.cpp,operations,77.1,66,laneb4,one spot; state 3's end (1 extra instruction; every other difference is a shifted branch target): the original

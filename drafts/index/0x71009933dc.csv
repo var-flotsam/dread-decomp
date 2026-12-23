@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009933dc,3444,drafts/game/CSamusFloorSlideMovementState/CParams/fn_71009933dc.cpp,calls,2.9,750,lean-r6kb,frame 0x90 smaller: original gives every inlined refl_EmitU32 its own value/mask slots (no sharing); so two id
+0x71009933dc,3444,drafts/game/CSamusFloorSlideMovementState/CParams/CParams_ProbeSlope_l9933dc.cpp,registers or order,98.6,12,laneb3,one block (the second segment; floor beyond the edge): the original interleaves the +-300 constants with the b

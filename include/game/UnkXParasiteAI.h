@@ -76,7 +76,8 @@ static inline UnkXParasiteHolder* ModelHolder(UnkActor* owner) {
 // What each state shows: an effect (the file path id at +0x10 that fn_71003b7db0 loads) and two colours for
 // the shape's slots, in the table at +0x14768, keyed by the value at +0x14724.
 struct UnkXParasiteBinding {
-    u8 pad_0x0[0x10];
+    u64 timeline;       // 0x0: the id of the timeline the owner plays (fn_71006e77b8)
+    u64 prey_timeline;  // 0x8: the same for the actor it goes into
     base::UnkStrIdMemberOf<g_file_path_pool> effect;  // 0x10
     base::math::CVector4D first;   // 0x18
     base::math::CVector4D second;  // 0x28

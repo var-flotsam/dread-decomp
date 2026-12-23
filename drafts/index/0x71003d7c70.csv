@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003d7c70,1168,drafts/game/CAutsniperShootAttack/fn_71003d7c70.cpp,control flow,34.9,183,lean-r2ki,std::find loop shape on the packed body list; query origin read through self vs the start pointer; fmul operan
+0x71003d7c70,1168,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_FindAimPoint_l3d7c70.cpp,operations,50.2,145,laneb4,close: opcodes 98.5%; the draft is attempt 7's text. Known fix; seen in attempt 8 (which spoiled another spot)

@@ -52,12 +52,6 @@ f32 fn_7100977c88(void*, char* owner);
 void fn_7100da9990(UnkAIManager_da92b0* self, bool a, bool b, bool c);
 extern base::global::CStrId g_unk_71726e1fa0 __attribute__((visibility("hidden")));
 
-// The spot on this function's stack.
-struct UnkSpot_l557ae4 : UnkGrabSpot {
-    f32 field_0x88[2];  // not set here; the stack frame shows that the spot is larger than what is
-};
-static_assert(sizeof(UnkSpot_l557ae4) == 0x90, "UnkSpot_l557ae4 layout");
-
 // A place the fight can end at: where the actor goes, and the door whose shape the E.M.M.I. must stand in.
 struct UnkDoor_l557ae4 {
     u8 pad_0x0[0x1b4];
@@ -292,7 +286,7 @@ void fn_7100557ae4(UnkEmmyAI_l557ae4* self) {
     if (player_movement && body) {
         const f32 player_speed = fn_7100977c88(player_movement, player_movement->GetBody());
         const f32 speed = fn_7100977c88(movement, body);
-        UnkSpot_l557ae4 spot;
+        UnkGrabSpot spot;
         spot.head.point = Position_l557ae4(self->owner);
         for (UnkPlace_l557ae4*& place : self->places) {
             if (!Resolve_l557ae4(place->door) || !Resolve_l557ae4(place->spot) ||

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004c19d0,1032,drafts/game/CCooldownXBossAttack/CCooldownXBossAttack_PlaceCollider_l4c19d0.cpp,match,100.0,0,laneb1,byte match; held: needs a ceiling; inline-static-dtor; 0 to 4

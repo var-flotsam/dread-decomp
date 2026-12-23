@@ -332,7 +332,8 @@ UnkLabelledItem_le41f80* fn_7100e455c8(void* actor);
 void* fn_71002a597c(void* actor);
 void* fn_7100e456a4(void* actor);
 void* fn_7100e45780(void* actor);
-void* fn_7100bd46ac(void* actor);
+struct UnkEmmyValve_A5_b64;
+UnkEmmyValve_A5_b64* fn_7100bd46ac(void* actor);
 void* fn_7100e4585c(void* actor);
 void* fn_7100e45938(void* actor);
 

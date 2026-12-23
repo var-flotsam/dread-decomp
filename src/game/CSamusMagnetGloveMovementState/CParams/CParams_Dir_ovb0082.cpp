@@ -2,6 +2,7 @@
 // (fn_71009ecf34's sample), the reversed direction, its rotation (fn_710007a7f0) and the id of the animation to
 // use (from the game manager's id table while the flag at +0x7e4 is set). Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "game/ActionInsertRequest.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSamusInputMovement.h"
 #include "game/UnkTU54.h"
@@ -24,7 +25,7 @@ struct UnkGameManagerIdTableEntry_ovb0082 {
 };
 
 void fn_71009a9628(UnkMagnetDirState_ovb0082* self, const base::math::Vector3* dir, UnkMagnetDirOut_ovb0082* out_2d,
-                   base::math::CVector3D* out_back, base::math::Vector3* out_rot, u64* out_id) {
+                   base::math::CVector3D* out_back, base::math::Vector3* out_rot, ActionInsertRequest* request) {
     UnkSamusInputSample sample;
     sample = {};
     fn_71009ecf34(self->samus, &sample, false);
@@ -33,7 +34,7 @@ void fn_71009a9628(UnkMagnetDirState_ovb0082* self, const base::math::Vector3* d
     *out_back = {-dir->x, -dir->y, -dir->z};
     *out_rot = fn_710007a7f0(base::math::Vector3(-dir->x, -dir->y, -dir->z));
     if (self->samus->field_0x7e4)
-        *out_id = reinterpret_cast<UnkGameManagerIdTableEntry_ovb0082*>(GameManagerIdTable().field_0x1570.data)->hash;
+        request->action = reinterpret_cast<UnkGameManagerIdTableEntry_ovb0082*>(GameManagerIdTable().field_0x1570.data)->hash;
     else
-        *out_id = 0xe89744df5df60463;
+        request->action = 0xe89744df5df60463;
 }

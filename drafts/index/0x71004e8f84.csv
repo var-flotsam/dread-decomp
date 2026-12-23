@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004e8f84,1468,drafts/game/CDropterDiveAttack/fn_71004e8f84.cpp,calls,10.4,302,lean-r2ki,owner position kept in registers across the body lookup where the original reloads it from the stack; one call
+0x71004e8f84,1468,drafts/game/CDropterDiveAttack/CDropterDiveAttack_IsPathClear_l4e8f84.cpp,registers or order,97.0,11,laneb4,the draft is attempt 6 (97.0%; KIND order; 11 instructions); the last attempt was another version; 91.0% with

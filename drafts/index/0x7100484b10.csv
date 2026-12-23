@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100484b10,1464,drafts/game/CChozoWarriorXSpitAttack/fn_7100484b10.cpp,calls,11.9,321,lean-r2ki,block layout: the cast block lands after the aim setup instead of after the create path; string-pool check bra
+0x7100484b10,1464,drafts/game/CChozoWarriorXSpitAttack/CChozoWarriorXSpitAttack_Aim_l484b10.cpp,operations,15.4,309,laneb3,98.8% of opcodes in order (the draft is the last attempt; 15.4%): three stp of two f32 (dir at +0x68; the box'

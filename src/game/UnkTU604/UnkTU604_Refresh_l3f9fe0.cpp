@@ -2,6 +2,7 @@
 // of each one that holds a value (fn_71003f6cfc); the first one's slot is pointed at `target` through its weak
 // handle (src/game_s2/WeakHandle.h) and flagged. The lists are those of UnkTU604_Lists_ovb0256.cpp.
 // Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "game/UnkListEntry_b256.h"
 #include "game/UnkListGroup_b256.h"
 #include "game/UnkTU604.h"
@@ -27,7 +28,7 @@ static inline UnkListEntry_b256* NthEntry(UnkListEntry_b256* e, u32 i) {
     return e;
 }
 
-void fn_71003f9fe0(void* self, UnkListGroup_b256* list, u32 start, UnkWeakTarget* target) {
+void fn_71003f9fe0(UnkNoArg, UnkListGroup_b256* list, u32 start, UnkWeakTarget* target) {
     u32 count = list->count;
     for (u32 i = start; i < count; ++i) {
         if (!NthEntry(list->head, i)->value)

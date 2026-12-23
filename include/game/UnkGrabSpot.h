@@ -24,8 +24,9 @@ struct UnkGrabSpot {
     UnkGrabSpotHead head = UnkGrabSpotHead();
     f32 field_0x68 = 1.0f;
     f32 field_0x6c[7] = {};
+    u64 field_0x88;  // unset in the original when the search returns
 };
-static_assert(sizeof(UnkGrabSpot) == 0x88, "UnkGrabSpot layout");
+static_assert(sizeof(UnkGrabSpot) == 0x90, "UnkGrabSpot layout");
 
 // Looks for a spot for the two bodies, starting at the spot's point.
 void fn_71005084dc(UnkActor* owner, UnkGrabSpot* spot, UnkGrabSide* first, UnkGrabSide* second, f32 first_speed,

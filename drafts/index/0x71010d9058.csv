@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010d9058,1180,drafts/game/UnkTU2689/UnkTU2689_LedgeCheck_l0d9058.cpp,control flow,20.3,225,anyu1222p,two branches short (33 vs 31: peeled/empty-list paths); frame 0x10 smaller; early float order (owner y before
+0x71010d9058,1180,drafts/game/UnkTU2689/UnkTU2689_FindFooting_l0d9058.cpp,control flow,65.1,97,laneb3,same calls; frame and loop; what is left: the two return-true exits share one tail in ours (the original keeps
