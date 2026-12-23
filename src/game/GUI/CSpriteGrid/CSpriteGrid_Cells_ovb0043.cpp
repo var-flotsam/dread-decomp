@@ -157,7 +157,6 @@ struct UnkGridSize_ovb0043 {
 // The size of one cell (not matched here).
 UnkGridSize_ovb0043 fn_71011fd160(UnkSpriteGrid_ovb0043* self);
 
-struct UnkSprite_spr;
 
 // Sizes the grid to its columns (+0x1d4) and rows (+0x1d8) of cells (fn_71011fd160).
 void fn_71011fdc78(UnkSpriteGrid_ovb0043* self) {
@@ -168,5 +167,5 @@ void fn_71011fdc78(UnkSpriteGrid_ovb0043* self) {
     f32 columns = (f32)self->columns;
     f32 rows = (f32)self->rows;
     size = {cell.x * columns, cell.y * rows};
-    fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(self), &size);
+    fn_71011cf8d0(reinterpret_cast<UnkGuiDisplayObject*>(self), &size);
 }

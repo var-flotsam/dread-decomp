@@ -251,9 +251,9 @@ static inline void SetUp(UnkGuiDisplayObject* label, const char* font, u32 align
     fn_71011eec50(label, 0.9f);
     {
         CStrId f(font, true);
-        CLabel_SetFont(label, f);
+        CLabel_SetFont(static_cast<UnkGuiLabel*>(label), f);
     }
-    fn_71011ed018(label, 0);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(label), 0);
     fn_71011ed084(label, align);
     fn_71011cde44(label, 3);
     base::math::CVector2D pos;

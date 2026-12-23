@@ -134,7 +134,7 @@ s32 FadeIn(lua_State* L) {
         color.x = 0.0f;
         color.y = 0.0f;
         color.z = 0.0f;
-        fn_7101053c14(fx, &color, a, b, 1.0f);
+        fn_7101053c14(fx, a, b, &color, 1.0f);
     }
     return 0;
 }

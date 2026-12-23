@@ -318,7 +318,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             white.x = 1.0f;
             white.y = 1.0f;
             white.z = 1.0f;
-            fn_7101053c14(g_unk_7101d47310->field_0x1040, &white, 0.1f, 0.2f, 1.0f);
+            fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.1f, 0.2f, &white, 1.0f);
         }
         fn_710118c7a0(self);
         break;
@@ -356,7 +356,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             self->timer -= dt;
         if (self->timer <= 0.0f) {
             base::math::Vector3 black(0.0f, 0.0f, 0.0f);
-            fn_7101053c14(g_unk_7101d47310->field_0x1040, reinterpret_cast<const CVector3D*>(&black), 0.01f, 0.0f,
+            fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.01f, 0.0f, reinterpret_cast<const CVector3D*>(&black),
                           1.0f);
             if (g_unk_7101d47310->field_0x608)
                 fn_71011a2d94(g_unk_7101d47310->field_0x608);
@@ -400,7 +400,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             break;
         {
             base::math::Vector3 black(0.0f, 0.0f, 0.0f);
-            fn_7101053c14(g_unk_7101d47310->field_0x1040, reinterpret_cast<const CVector3D*>(&black), 0.75f, 1.0f,
+            fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.75f, 1.0f, reinterpret_cast<const CVector3D*>(&black),
                           1.0f);
         }
         if (g_unk_7101d47310->field_0x608)

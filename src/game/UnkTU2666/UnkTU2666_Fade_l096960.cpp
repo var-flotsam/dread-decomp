@@ -31,7 +31,7 @@ s32 fn_7101096960(lua_State* L) {
             white.x = 1.0f;
             white.y = 1.0f;
             white.z = 1.0f;
-            fn_7101053c14(effects, &white, fadeOut + hold, fadeIn, 1.0f);
+            fn_7101053c14(effects, fadeOut + hold, fadeIn, &white, 1.0f);
         }
     }
     return 0;

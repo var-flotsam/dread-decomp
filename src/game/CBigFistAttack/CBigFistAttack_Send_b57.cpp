@@ -34,19 +34,12 @@ void fn_71003e0d50(UnkBigFistSend_b57* self) {
     self->field_0x30 = 0;
 }
 
-struct UnkBigFistTunable_b57 {
-    u8 pad_0x0[0x2c];
-    u32 field_0x2c;
-};
-// The BigFist tunable (registered in src/reflection/CCharClassBigFistAttack.cpp).
-struct UnkTunable;
-
 struct UnkBigFistState_b57 {
     u8 pad_0x0[0x8];
     UnkBigFistSendOwner_b57* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
-    u32 field_0x34;
+    f32 loop_time;  // 0x34
 };
 
 // Sends a zero under a fixed hash; on success sets the state to 3, otherwise falls back to fn_71003e0d50.
@@ -59,13 +52,13 @@ void fn_71003e0e70(UnkBigFistState_b57* self) {
     }
 }
 
-// The same with another hash; on success sets the state to 2 and copies a tunable word.
+// The same with another hash; on success sets the state to 2 and takes the post-attack loop's duration.
 void fn_71003e1134(UnkBigFistState_b57* self) {
     if (base::reflection::refl_EmitU32(self->owner->field_0x220, 0x8d045f916fcc75ad, 0xf4061ff25a2163d6, 0,
                                        &g_action_blend_time_default, &g_anim_time_ref_start)) {
-        u32 value = reinterpret_cast<UnkBigFistTunable_b57*>(&g_unk_71726c06a8)->field_0x2c;
+        f32 duration = g_unk_71726c06a8.fPostAttackLoopDuration;
         self->field_0x30 = 2;
-        self->field_0x34 = value;
+        self->loop_time = duration;
     } else {
         fn_71003e0d50(reinterpret_cast<UnkBigFistSend_b57*>(self));
     }

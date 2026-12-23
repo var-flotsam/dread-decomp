@@ -113,7 +113,7 @@ void fn_7100b400cc(UnkMapMenu_lb400cc* self) {
             {
                 UnkGuiDisplayObject* label = self->CounterLabel();
                 CStrId id(text.data ? text.data : g_empty_text, true);
-                fn_71011ecfbc(label, reinterpret_cast<const char32_t*>(&id));
+                fn_71011ecfbc(static_cast<UnkGuiLabel*>(label), reinterpret_cast<const char32_t*>(&id));
             }
             fn_71011cd5a0(self->CounterLabel());
         }

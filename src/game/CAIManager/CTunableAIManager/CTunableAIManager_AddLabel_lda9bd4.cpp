@@ -112,12 +112,12 @@ struct UnkCharClassAIComponent_lda9bd4 {
     f32 label_scale;
 };
 
-struct UnkAITarget_da92b0 {
+struct UnkAITarget_lda9bd4 {
     u8 pad_0x0[0x240];
     UnkAIComponentRef_lda9bd4* ai;  // 0x240
 };
 
-struct UnkAIManager_da92b0 {
+struct UnkAIManager_lda9bd4 {
     u8 pad_0x0[0x2530];
     base::UnkLinkedList<UnkAILabelNode_lda9bd4> labels;  // 0x2530
     u8 pad_0x2558[0x10];
@@ -131,13 +131,15 @@ struct UnkAIManager_da92b0 {
         return labels.tail;
     }
 };
-static_assert(__builtin_offsetof(UnkAIManager_da92b0, label_pool_size) == 0x2568, "UnkAIManager_da92b0 layout");
+static_assert(__builtin_offsetof(UnkAIManager_lda9bd4, label_pool_size) == 0x2568, "UnkAIManager_lda9bd4 layout");
 
-static inline UnkAITarget_da92b0* Target(WeakHandle* handle) {
-    return reinterpret_cast<UnkAITarget_da92b0*>(handle->target);
+static inline UnkAITarget_lda9bd4* Target(WeakHandle* handle) {
+    return reinterpret_cast<UnkAITarget_lda9bd4*>(handle->target);
 }
 
-void fn_7100da9bd4(UnkAIManager_da92b0* self, UnkAITarget_da92b0* object) {
+void fn_7100da9bd4(UnkAIManager_da92b0* manager, UnkAITarget_da92b0* target) {
+    UnkAIManager_lda9bd4* self = reinterpret_cast<UnkAIManager_lda9bd4*>(manager);
+    UnkAITarget_lda9bd4* object = reinterpret_cast<UnkAITarget_lda9bd4*>(target);
     if (!object || !reinterpret_cast<UnkAITunables_lda9bd4*>(&g_unk_71727bc558)->show_labels)
         return;
     for (UnkAILabelNode_lda9bd4* node = self->labels.head; node; node = node->next) {

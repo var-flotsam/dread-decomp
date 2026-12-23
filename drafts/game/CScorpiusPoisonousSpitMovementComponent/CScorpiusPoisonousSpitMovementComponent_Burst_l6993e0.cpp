@@ -74,19 +74,31 @@ struct UnkShockWaveDesc_l6993e0 {
 };
 static_assert(sizeof(UnkShockWaveDesc_l6993e0) == 0x210, "");
 
-// The hit record: a block of 0x28 bytes, starting with the point of the hit, that is copied unaligned.
-struct __attribute__((packed, aligned(4))) UnkHitBlock_l6993e0 {
-    u64 a;
-    u64 b;
-    u64 c;
-    u64 d;
-    u32 e;
-    u32 f;
-};
-
+// What the hit test hands over; the first three values are the point of the hit.
 struct UnkHit_l6993e0 {
     u8 pad_0x0[0x14];
-    UnkHitBlock_l6993e0 block;  // 0x14
+    UnkPoint_l6993e0 point;  // 0x14
+    u32 value_3;
+    u32 value_4;
+    u32 value_5;
+    u32 value_6;
+    u32 value_7;
+    u32 value_8;
+    u32 extra;  // 0x38
+};
+
+// The hit as the movement keeps it.
+struct UnkHitRecord_l6993e0 {
+    s32 id;
+    UnkPoint_l6993e0 point;
+    u32 value_3;
+    u32 value_4;
+    u32 value_5;
+    u32 value_6;
+    u32 value_7;
+    u32 value_8;
+    u32 extra;
+    u32 kind;
 };
 
 struct UnkSpitTarget_l6993e0 {
@@ -101,9 +113,7 @@ struct UnkSpit_l6993e0 {
     UnkSpitTarget_l6993e0* target;  // 0x230
     u8 pad_0x238[0x348 - 0x238];
     u8 damage[0x3b0 - 0x348];  // 0x348
-    s32 field_0x3b0;
-    UnkHitBlock_l6993e0 hit;  // 0x3b4
-    u32 field_0x3dc;
+    UnkHitRecord_l6993e0 hit;  // 0x3b0
     u8 pad_0x3e0[0x4b8 - 0x3e0];
     u64 field_0x4b8;
     u32 field_0x4c0;
@@ -112,15 +122,10 @@ struct UnkSpit_l6993e0 {
     u8 pad_0x5d9[3];
     f32 field_0x5dc;
 };
-static_assert(__builtin_offsetof(UnkSpit_l6993e0, hit) == 0x3b4, "");
-static_assert(__builtin_offsetof(UnkSpit_l6993e0, field_0x3dc) == 0x3dc, "");
+static_assert(__builtin_offsetof(UnkSpit_l6993e0, hit) == 0x3b0, "");
+static_assert(__builtin_offsetof(UnkSpit_l6993e0, field_0x4b8) == 0x4b8, "");
 
 struct UnkSplash_b59a4;
-
-static inline UnkPoint_l6993e0 Position(const UnkActor* actor) {
-    UnkPoint_l6993e0 position = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
-    return position;
-}
 
 // Sets the burst's effect and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_l6993e0* desc, const UnkSpitTunable_l6993e0& tunable) {
@@ -135,9 +140,21 @@ void fn_71006993e0(UnkSpit_l6993e0* self, UnkSplash_b59a4* source, UnkHit_l6993e
     UnkShockWaveDesc_l6993e0 desc;
     AssignRef(&desc.owner, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(self->owner)));
     desc.Name() = reinterpret_cast<const UnkIdTableView_l6993e0&>(GameManagerIdTable()).field_0x2090;
-    UnkPoint_l6993e0 position =
-        source ? Position(self->owner) : reinterpret_cast<const UnkPoint_l6993e0&>(hit->block);
-    desc.position = position;
+    f32 z;
+    f32 y;
+    f32 x;
+    if (source) {
+        x = self->owner->field_0x44;
+        y = self->owner->field_0x54;
+        z = self->owner->field_0x64;
+    } else {
+        x = hit->point.x;
+        y = hit->point.y;
+        z = hit->point.z;
+    }
+    desc.position.x = x;
+    desc.position.y = y;
+    desc.position.z = z;
     desc.kind = 1;
     desc.radius = tunable.radius;
     desc.field_0x130 = tunable.field_0x30;
@@ -151,14 +168,28 @@ void fn_71006993e0(UnkSpit_l6993e0* self, UnkSplash_b59a4* source, UnkHit_l6993e
     desc.tinted = false;
     fn_71009f51f8(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(&desc), self->target ? self->target->actor : nullptr);
     if (source) {
-        self->field_0x3b0 = -1;
-        self->hit.a = hit->block.a;
-        self->hit.b = hit->block.b;
-        self->hit.c = hit->block.c;
-        self->hit.d = hit->block.d;
-        self->hit.e = hit->block.e;
-        self->hit.f = hit->block.f;
-        self->field_0x3dc = 0x238;
+        f32 v0 = hit->point.x;
+        f32 v1 = hit->point.y;
+        f32 v2 = hit->point.z;
+        u32 v3 = hit->value_3;
+        u32 v4 = hit->value_4;
+        u32 v5 = hit->value_5;
+        u32 v6 = hit->value_6;
+        u32 v7 = hit->value_7;
+        u32 v8 = hit->value_8;
+        u32 extra = hit->extra;
+        self->hit.id = -1;
+        self->hit.point.x = v0;
+        self->hit.point.y = v1;
+        self->hit.point.z = v2;
+        self->hit.value_3 = v3;
+        self->hit.value_4 = v4;
+        self->hit.value_5 = v5;
+        self->hit.value_6 = v6;
+        self->hit.value_7 = v7;
+        self->hit.value_8 = v8;
+        self->hit.extra = extra;
+        self->hit.kind = 0x238;
         fn_71008c1538(reinterpret_cast<UnkRequest*>(self->damage), tunable.hit_damage);
         fn_7100ac82c0(reinterpret_cast<UnkSplash_b59a4*>(self), source);
     }

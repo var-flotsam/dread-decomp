@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100079de0,136,drafts/game/UnkTU54/fn_7100079de0.cpp,operations,2.9,32,v6-gate,back from src/ (V6; equiv_test RULES 10): verdict fail: its result differs from the original's on tested inputs (the fourth float; w in s3); not to be promoted unchanged

@@ -6,25 +6,12 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
+#include "game/logic/collision/COBoxShape2D.h"
 #include "types.h"
 #include <math.h>
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// What the rotated shape is built from: its centre, its rotation, its two extents and its angle.
-struct UnkRotatedShapeDesc_a48fe0 {
-    CVector2D center;  // 0x0
-    CVector2D axis_x;  // 0x8
-    CVector2D axis_y;  // 0x10
-    CVector2D size;    // 0x18
-    f32 angle;         // 0x20
-    u32 field_0x24;    // 0x24
-};
-
-struct UnkRotatedShape_a48fe0;
-void fn_7100d68324(UnkRotatedShape_a48fe0* self, const UnkRotatedShapeDesc_a48fe0* desc);
-void fn_7100d6845c(UnkRotatedShape_a48fe0* self);
 
 struct UnkAutsniperTunables_l3d4864 {
     u8 pad_0x0[0x120];

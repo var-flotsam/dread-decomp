@@ -63,7 +63,7 @@ void fn_7100f16e10(UnkScreenReset_lf16e10* self) {
         name = self->names[self->index];
     if (name) {
         UnkGuiDisplayObject* obj = self->objs[3];
-        fn_71011f8bdc(obj, CStrId(name, true));
+        fn_71011f8bdc(static_cast<UnkGuiSprite*>(obj), CStrId(name, true));
         self->index = self->index + 1;
         fn_71011cdc30(obj, true);
         UnkColorF_lf16e10 color = {1.0f, 1.0f, 1.0f, 1.0f};

@@ -104,7 +104,6 @@ struct UnkScorpiusAI_b59a4;
 void fn_7100695f64(UnkScorpiusAI_b59a4* self);
 void fn_7100695900(UnkScorpiusAI_l69554c* self);
 void fn_7100695d78(UnkScorpiusAI_l69554c* self, f32 dt);
-void fn_7100692c8c(UnkScorpiusAI_l69554c* self, s32 value, bool flag);
 bool fn_7100696088(UnkScorpiusAI_l69554c* self);
 extern base::global::CStrId g_unk_71727041f0 __attribute__((visibility("hidden")));
 
@@ -172,7 +171,7 @@ void fn_710069554c(UnkScorpiusAI_l69554c* self, f32 dt) {
     fn_7100695d78(self, dt);
     switch (reinterpret_cast<const UnkScorpiusTunables_l69554c*>(&g_unk_7172703e88)->mode) {
     case 2:
-        fn_7100692c8c(self, 0, true);
+        fn_7100692c8c(reinterpret_cast<CScorpiusAIComponent*>(self), false, true);
         break;
     case 1:
         // This file keeps its own view of the component until it moves onto the shared layout.
@@ -183,7 +182,7 @@ void fn_710069554c(UnkScorpiusAI_l69554c* self, f32 dt) {
             // As above: this file's own view of the component.
             fn_71006935a4(reinterpret_cast<CScorpiusAIComponent*>(self), false, true);
         else
-            fn_7100692c8c(self, 0, true);
+            fn_7100692c8c(reinterpret_cast<CScorpiusAIComponent*>(self), false, true);
         break;
     }
 

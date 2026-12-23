@@ -2180,7 +2180,7 @@ address,size,name,name_source,subsystem,status
 0x7100e7241c,252,fn_7100e7241c,unknown,engine/reflection?,O
 0x7100e72518,352,fn_7100e72518,unknown,engine/reflection?,O
 0x7100e72680,16944,InitMinimapDefStatics,inferred,engine/reflection?,O
-0x7100e768b0,428,fn_7100e768b0,unknown,engine/reflection?,U
+0x7100e768b0,428,fn_7100e768b0,unknown,engine/reflection?,O
 0x7100e76a5c,60,fn_7100e76a5c,unknown,engine/reflection?,O
 0x7100e76a98,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<minimapGrid::TMinimapVisMap>::TElementIterator>,reflection,engine/reflection,O
 0x7100e76b74,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<minimapGrid::TMinimapVisMap>::TElementConstIterator>,reflection,engine/reflection,O
@@ -2504,7 +2504,7 @@ address,size,name,name_source,subsystem,status
 0x7100e99ff8,3292,fn_7100e99ff8,unknown,unknown,U
 0x7100e9acd4,684,fn_7100e9acd4,unknown,unknown,O
 0x7100e9af80,632,fn_7100e9af80,unknown,unknown,U
-0x7100e9b1f8,620,fn_7100e9b1f8,unknown,gui?,U
+0x7100e9b1f8,620,fn_7100e9b1f8,unknown,gui?,O
 0x7100e9b464,76,fn_7100e9b464,unknown,gui?,O
 0x7100e9b4b0,288,fn_7100e9b4b0,unknown,gui?,O
 0x7100e9b5d0,180,fn_7100e9b5d0,unknown,unknown,O
@@ -2546,7 +2546,7 @@ address,size,name,name_source,subsystem,status
 0x7100ea4ee0,664,fn_7100ea4ee0,unknown,engine/reflection?,U
 0x7100ea5178,632,fn_7100ea5178,unknown,unknown,O
 0x7100ea53f0,24,fn_7100ea53f0,unknown,gui?,O
-0x7100ea5408,380,fn_7100ea5408,unknown,gui?,U
+0x7100ea5408,380,fn_7100ea5408,unknown,gui?,O
 0x7100ea5584,364,fn_7100ea5584,unknown,engine/reflection?,O
 0x7100ea56f0,364,fn_7100ea56f0,unknown,game/world?,M
 0x7100ea585c,260,fn_7100ea585c,unknown,game/core?,O

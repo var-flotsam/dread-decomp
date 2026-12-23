@@ -68,7 +68,7 @@ bool fn_7100b88f10(UnkTutorialComposition_ovb0125* self, const char32_t* text) {
     fn_71011cdc30(obj, true);
     fn_71011cf2a4(obj, false);
     fn_71011eec60(label, 3);
-    fn_71011ecfbc(label, text);
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(label), text);
     fn_71011ef0c8(label, true);
     fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0178, self);
     self->SendEvent("OnEnter", false);

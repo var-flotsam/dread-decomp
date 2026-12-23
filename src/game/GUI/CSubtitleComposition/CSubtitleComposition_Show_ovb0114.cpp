@@ -61,7 +61,7 @@ bool fn_7100b8524c(UnkGuiObj* self, const UnkGuiText& text) {
     fn_71011cdc30(self, true);
     fn_71011cf2a4(self, false);
     fn_71011eec60(label, 3);
-    fn_71011ec468(label, text, false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(label), text, false);
     reinterpret_cast<UnkSubtitleLabel_ovb0114*>(label)->mode = 3;
     fn_71011ef0c8(label, true);
     return true;

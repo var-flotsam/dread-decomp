@@ -119,7 +119,7 @@ void fn_7100b599f0(void* self, u32 index, const UnkMissionLogButtonText_ovb0079*
         CStrId id(name.data ? name.data : g_empty_text, true);
         button->field_0x130 = id;
     }
-    fn_71011ecfbc(fn_71011c08dc(button), text->text);
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(fn_71011c08dc(button)), text->text);
     CRntString_Destroy(reinterpret_cast<CRntString*>(&name));
 }
 

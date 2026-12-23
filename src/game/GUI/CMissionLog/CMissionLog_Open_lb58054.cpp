@@ -27,7 +27,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkList_ovb0059;
-struct UnkSprite_spr;
 
 extern __attribute__((visibility("hidden"))) CStrId g_unk_7172765050;  // the dialog composition's name
 extern __attribute__((visibility("hidden"))) CStrId g_unk_7172765058;  // the entries label's font
@@ -142,12 +141,12 @@ void fn_7100b58054(UnkMissionLog_lb58054* self, UnkMissionLogEvent_lb58054* even
         fn_71012004ac(reinterpret_cast<UnkList_ovb0059*>(self->objectives));
         self->objectives->field_0x264 = true;
         fn_71011d0088(self->entries, false);
-        CLabel_SetFont(self->entries, g_unk_7172765058);
-        fn_71011ed018(self->entries, 0);
+        CLabel_SetFont(static_cast<UnkGuiLabel*>(self->entries), g_unk_7172765058);
+        fn_71011ed018(static_cast<UnkGuiLabel*>(self->entries), 0);
         fn_71011ed084(self->entries, 0);
-        UnkSprite_spr* sprite = reinterpret_cast<UnkSprite_spr*>(self->entries);
+        UnkGuiDisplayObject* entries = self->entries;
         base::math::CVector2D size = {0.7f, 0.55f};
-        fn_71011cf8d0(sprite, &size);
+        fn_71011cf8d0(entries, &size);
         fn_71011cdc30(self->objectives, true);
         fn_71011cdc30(self->entries, false);
         self->vf_0x1e8("EventsSelected", false);

@@ -120,12 +120,12 @@ void fn_7101187000(char* self, const CRntString* mode) {
         {
             UnkGuiDisplayObject* label = g_unk_7172a0b8e0;
             CStrId font("digital_medium", true);
-            CLabel_SetFont(label, font);
+            CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
         }
-        fn_71011ed018(g_unk_7172a0b8e0, 1);
+        fn_71011ed018(static_cast<UnkGuiLabel*>(g_unk_7172a0b8e0), 1);
         fn_71011ed084(g_unk_7172a0b8e0, 1);
         fn_71011d968c(g_unk_717271e8f8->menu, g_unk_7172a0b8e0);
-        fn_71011ecfbc(g_unk_7172a0b8e0, g_unk_7172a0b880);
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(g_unk_7172a0b8e0), g_unk_7172a0b880);
         fn_71011cdce8(g_unk_7172a0b8e0, false);
         fn_71011cdc30(g_unk_7172a0b8e0, false);
         auto* view = reinterpret_cast<UnkMenuLabelView_l187000*>(g_unk_7172a0b8e0);
@@ -155,12 +155,12 @@ void fn_7101187000(char* self, const CRntString* mode) {
         {
             UnkGuiDisplayObject* label = g_unk_7172a0b8e8;
             CStrId font("digital_medium", true);
-            CLabel_SetFont(label, font);
+            CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
         }
-        fn_71011ed018(g_unk_7172a0b8e8, 1);
+        fn_71011ed018(static_cast<UnkGuiLabel*>(g_unk_7172a0b8e8), 1);
         fn_71011ed084(g_unk_7172a0b8e8, 1);
         fn_71011d968c(g_unk_717271e8f8->menu, g_unk_7172a0b8e8);
-        fn_71011ecfbc(g_unk_7172a0b8e8, g_unk_7172a0b878);
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(g_unk_7172a0b8e8), g_unk_7172a0b878);
         fn_71011cdce8(g_unk_7172a0b8e8, false);
         fn_71011cdc30(g_unk_7172a0b8e8, false);
         auto* view = reinterpret_cast<UnkMenuLabelView_l187000*>(g_unk_7172a0b8e8);

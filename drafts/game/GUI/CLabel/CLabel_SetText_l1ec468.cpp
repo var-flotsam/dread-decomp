@@ -109,7 +109,7 @@ inline bool StartsKey(const UnkLabelTexts& label, char32_t c) {
     return (c == '#') & (label.replace_keys != 0);
 }
 
-void fn_71011ec468(UnkGuiDisplayObject* self, const UnkGuiText& newText, bool force) {
+void fn_71011ec468(UnkGuiLabel* self, const UnkGuiText& newText, bool force) {
     UnkLabelTexts* label = reinterpret_cast<UnkLabelTexts*>(self);
     const UnkLayoutText& text = reinterpret_cast<const UnkLayoutText&>(newText);
     if (fn_7100067130(reinterpret_cast<const UnkWideTextCmp*>(&label->text),

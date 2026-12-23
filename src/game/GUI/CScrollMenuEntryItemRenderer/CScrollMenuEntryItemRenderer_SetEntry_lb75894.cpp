@@ -94,7 +94,7 @@ struct UnkScrollMenuData_lb75894 {
 };
 
 struct UnkScrollLabelNode_lb75894 {
-    UnkGuiDisplayObject* label;
+    UnkGuiLabel* label;
     UnkScrollLabelNode_lb75894* next;
 };
 

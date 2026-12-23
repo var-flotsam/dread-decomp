@@ -13,7 +13,6 @@
 using base::math::CVector2D;
 
 struct UnkList_ovb0059;
-struct UnkSprite_spr;
 UnkGuiDisplayObject* fn_71011c0150(UnkMissionLogButton_ovb0079* self);
 
 struct UnkListEntry_l2004ac {
@@ -30,7 +29,6 @@ struct UnkListEntry_l2004ac {
 
     UnkGuiDisplayObject* Object() { return reinterpret_cast<UnkGuiDisplayObject*>(this); }
     UnkMissionLogButton_ovb0079* Button() { return reinterpret_cast<UnkMissionLogButton_ovb0079*>(this); }
-    UnkSprite_spr* Sprite() { return reinterpret_cast<UnkSprite_spr*>(this); }
 };
 
 struct UnkListNode_l2004ac {
@@ -113,11 +111,11 @@ void fn_71012004ac(UnkList_ovb0059* self_) {
                 Place(label, {0.0f, 0.0f}, 0, 0);
             if (self->stretch) {
                 if (UnkGuiDisplayObject* label = fn_71011c08dc(entry->Button())) {
-                    fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(label), &size);
+                    fn_71011cf8d0(label, &size);
                     Place(label, {0.0f, 0.0f}, 1, 1);
                 }
-                fn_71011cf8d0(entry->Sprite(), &size);
-                fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(fn_71011c0150(entry->Button())), &size);
+                fn_71011cf8d0(entry->Object(), &size);
+                fn_71011cf8d0(fn_71011c0150(entry->Button()), &size);
                 entry->vf_0x260();
             }
         }

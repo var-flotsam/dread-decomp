@@ -112,7 +112,7 @@ bool fn_7100a782e8(UnkCapsuleUsableComponent_la782e8* self, UnkWeakTarget* user,
         color.x = 0.0f;
         color.y = 0.0f;
         color.z = 0.0f;
-        fn_7101053c14(g_unk_7101d47310->field_0x1040, &color, a, b, 1.0f);
+        fn_7101053c14(g_unk_7101d47310->field_0x1040, a, b, &color, 1.0f);
         void* track_a = self->list_a.Owner()->actor->field_0x220;
         u64 hash_a = self->def->anim_a.data->Key();
         mode_a.id = 0;

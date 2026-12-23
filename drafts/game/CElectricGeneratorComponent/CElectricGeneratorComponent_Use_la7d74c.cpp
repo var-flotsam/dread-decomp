@@ -141,7 +141,7 @@ bool fn_7100a7d74c(UnkElectricGenerator_la7d74c* self, UnkUser_la7d74c* user, co
         }
     }
     base::math::CVector3D color = {0.0f, 0.0f, 0.0f};
-    fn_7101053c14(g_unk_7101d47310->field_0x1040, &color, 0.033f, 1.0f, 1.0f);
+    fn_7101053c14(g_unk_7101d47310->field_0x1040, 0.033f, 1.0f, &color, 1.0f);
     UnkShipRecharge_A5_b73* usable = reinterpret_cast<UnkShipRecharge_A5_b73*>(self);
     u64 a = fn_7100aa1f50(usable, 1);
     u64 b = fn_7100aa1888(usable, 1);
