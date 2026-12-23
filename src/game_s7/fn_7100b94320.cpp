@@ -85,18 +85,19 @@ void fn_7100b94320(UnkResults_7100b94320* self) {
     fn_71011ec424(self->stat_label_2, CRntString("#GUI_BOSSRUSH_ETERNAL_RUSH_TIME_RESULT"));
     fn_71011cdce8(self->stat_label_2, 1);
     fn_71011cfba8(self->stat_label_2, alpha);
-    fn_71011ec468(self->stat_value_2, fn_7100af45b0((s32)(survival ? Trunc((f32)stats->field_0xa38) : stats->field_0xc64), 0), false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(self->stat_value_2),
+                  fn_7100af45b0((s32)(survival ? Trunc((f32)stats->field_0xa38) : stats->field_0xc64), 0), false);
     fn_71011cdce8(self->stat_value_2, 1);
     fn_71011cfba8(self->stat_value_2, alpha);
     bool is_record = survival ? stats->field_0xc68 : false;
     self->is_record = is_record;
     fn_71011cdc30(self->new_record, is_record);
-    fn_71011ed018(self->new_record, 0);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(self->new_record), 0);
     fn_71011ccb28(self->new_record, 0.322f);
     fn_71011cc844(self->new_record, count > 99 ? 0.49f : count > 9 ? 0.51f : 0.53f);
     fn_71011cfba8(self->new_record, alpha);
     fn_7100eb7358(self->field_0xa0, 0, 0);
-    fn_71011f8bdc(self->Find("Background", fn_71011f6890), g_unk_7172769ca0[0]);
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->Find("Background", fn_71011f6890)), g_unk_7172769ca0[0]);
 
     if (survival) {
         self->field_0x94 = 0;

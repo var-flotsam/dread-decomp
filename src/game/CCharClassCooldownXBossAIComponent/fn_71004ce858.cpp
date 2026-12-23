@@ -6,6 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CCharClassCooldownXBossAIComponent.h"
+#include "game/CCooldownXBossLavaDropsMovementDef.h"
 #include "game/CDamageSourceFactor.h"
 #include "game/UnkBossAIComponent.h"
 #include "types.h"
@@ -15,7 +16,6 @@ typedef void** UnkVtable;
 struct UnkNode_4ce858 : UnkBossAIComponent {};
 
 void CCharClassCooldownXBossLavaCarpetAttack_Construct(void*);
-void fn_71004ae6f4(void*);
 void fn_71004b42b8(void*);
 void fn_71004b4ee8(void*);
 struct UnkFireBallAttackDef_l4b9cc4;
@@ -33,7 +33,7 @@ void fn_71004ce858(UnkNode_4ce858* self) {
     fn_710041a198(self);
     self->vtable = g_unk_7101a3ebe8 + 2;
     CCharClassCooldownXBossLavaCarpetAttack_Construct(At(self, 0x528));
-    fn_71004ae6f4(At(self, 0x658));
+    fn_71004ae6f4(reinterpret_cast<UnkLavaDropsAttackDef_l4ae6f4*>(At(self, 0x658)));
     fn_71004b42b8(At(self, 0x7e8));
     fn_71004b4ee8(At(self, 0x8e8));
     fn_71004b9cc4(reinterpret_cast<UnkFireBallAttackDef_l4b9cc4*>(At(self, 0x9f0)));

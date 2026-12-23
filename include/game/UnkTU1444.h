@@ -11,4 +11,6 @@ bool fn_7100971ee8(UnkUnit1444_Event* self);
 struct UnkUnit1444_l973f30;
 // Switches off the broadphase entries whose time the animation has passed.
 void fn_7100973f30(UnkUnit1444_l973f30* self);
+struct UnkCtorObject_l9714bc;
+void fn_71009714bc(UnkCtorObject_l9714bc* self, u32 kind);  // The class's constructor.
 extern void* g_unk_7101a853b8[];  // The class's vtable.

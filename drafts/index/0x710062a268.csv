@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710062a268,384,drafts/game/CObsydomithonAttack/CObsydomithonAttack_Charge_l62a268.cpp,operations,21.9,72,lean-h,csel of the cast AI pointer (isa ? ai : null) folds away after the combined charClass/isa check; original keep
+0x710062a268,384,drafts/game/CObsydomithonAttack/CObsydomithonAttack_Charge_l62a268.cpp,operations,36.5,60,cloud4,one instruction from a match (opcodes 94%): the csel of the AI pointer comes after the id-table guard instead

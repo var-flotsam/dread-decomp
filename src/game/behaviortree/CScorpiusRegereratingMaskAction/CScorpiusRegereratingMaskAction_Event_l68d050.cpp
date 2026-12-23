@@ -99,7 +99,7 @@ bool fn_710068d050(UnkMaskAction_l68d050* self, UnkMaskEvent_l68d050* event) {
             if (base::reflection::refl_EmitU32(animation, 0x853e6bd05d46ce98, hash, 0x102, &g_action_blend_time_default,
                                                &g_anim_time_ref_start)) {
                 self->field_0x34 = 0;
-                fn_7100692c8c(reinterpret_cast<UnkScorpiusAI_l693150*>(AsScorpiusAI(self->owner->ai)), 1, true);
+                fn_7100692c8c(reinterpret_cast<CScorpiusAIComponent*>(AsScorpiusAI(self->owner->ai)), true, true);
             }
         }
     }

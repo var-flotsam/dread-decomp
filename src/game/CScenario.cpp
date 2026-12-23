@@ -300,19 +300,19 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
                 {
                     UnkGuiDisplayObject* l = self->level_label;
                     CStrId font("digital_big", true);
-                    CLabel_SetFont(l, font);
+                    CLabel_SetFont(static_cast<UnkGuiLabel*>(l), font);
                 }
                 {
                     UnkGuiDisplayObject* l = self->level_label;
                     UnkLanguage* language = Language();
                     UnkDialogText text = fn_710119d040(language, *labels->Find(self->sScenarioID));
-                    fn_71011ec468(l, text, false);
+                    fn_71011ec468(static_cast<UnkGuiLabel*>(l), text, false);
                 }
                 fn_71011cde64(self->level_label, Addr(UnkVec2f_CScenario(ScenarioTunable().label_pos)), 1, 1);
                 fn_71011cde44(self->level_label, 2);
                 Vf78(self->level_label, -2000, 0);
                 fn_71011d0088(self->level_label, 0);
-                fn_71011ed018(self->level_label, 1);
+                fn_71011ed018(static_cast<UnkGuiLabel*>(self->level_label), 1);
                 View(self->level_label)->field_0x2f8 = 3;
                 fn_71011ef0c8(self->level_label, true);
                 fn_71011cdce8(self->level_label, false);
@@ -333,7 +333,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
                     fn_71011d968c(menu, sprite);
                     fn_71011cde44(self->level_sprite, 2);
                     Vf78(self->level_sprite, -2000, 0);
-                    fn_71011f8bdc(self->level_sprite, *sprites->Find(self->sScenarioID));
+                    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->level_sprite), *sprites->Find(self->sScenarioID));
                     fn_71011cdc30(self->level_sprite, true);
                     fn_71011cde64(self->level_sprite, Addr(UnkVec2f_CScenario(ScenarioTunable().sprite_pos)), 1, 1);
                     fn_71011f9878(self->level_sprite);

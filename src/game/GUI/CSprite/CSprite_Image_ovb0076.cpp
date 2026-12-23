@@ -204,7 +204,7 @@ static inline void UseSheet_l1f8bdc(UnkGuiRoot* root, CRntString name) {
 
 // Sets the image from an id of the form "sheet/image" (no slash: both are the whole text): lets the
 // image it has go when either part changed, then looks the new one up. "WhiteSquare" is in no sheet.
-void fn_71011f8bdc(UnkGuiDisplayObject* self, CStrId id) {
+void fn_71011f8bdc(UnkGuiSprite* self, CStrId id) {
     UnkSprite_ovb0076* sprite = reinterpret_cast<UnkSprite_ovb0076*>(self);
     if (id.data == &g_string_pool->empty)
         return;
@@ -310,7 +310,7 @@ void fn_71011f9338(UnkSprite_ovb0076* self) {
     if (!self->image) {
         if (self->name.data == &g_string_pool->empty)
             return;
-        fn_71011f8bdc(reinterpret_cast<UnkGuiDisplayObject*>(self), self->name);
+        fn_71011f8bdc(reinterpret_cast<UnkGuiSprite*>(self), self->name);
     }
     s32 frame = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self))->frame;
     if (frame == 0x7fffffff)
@@ -339,7 +339,6 @@ void fn_71011f9338(UnkSprite_ovb0076* self) {
 // The image's size in a frame, and the sprite's size setter (as src/game/GUI/CLabel.cpp and
 // src/game/GUI/CSprite/CSprite_PropSetters.cpp declare them).
 struct UnkLabelSource;
-struct UnkSprite_spr;
 
 struct UnkSpriteView2_ovb0076 {
     u8 pad_0x0[0x80];
@@ -402,7 +401,7 @@ void fn_71011fa190(UnkSprite2_ovb0076* self, s32 frame) {
         size.x *= (f32)fn_7100132f80() / 1600.0f;
     if (fn_7100132f90() > 900)
         size.y *= (f32)fn_7100132f90() / 900.0f;
-    fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(self), &size);
+    fn_71011cf8d0(reinterpret_cast<UnkGuiDisplayObject*>(self), &size);
 }
 
 struct UnkSpriteHolder_l1fa9d4 {
@@ -413,7 +412,7 @@ struct UnkSpriteHolder_l1fa9d4 {
 // The reflected setter: hands the string id argument to the sprite as its image.
 UnkSetStatus fn_71011fa9d4(void* self, UnkSpriteHolder_l1fa9d4* holder, UnkValueArg* const* arg) {
     UnkGuiDisplayObject* sprite = holder->sprite;
-    fn_71011f8bdc(sprite, (*arg)->Get<CStrId>());
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(sprite), (*arg)->Get<CStrId>());
     UnkSetStatus status;
     status.field_0x0 = 0;
     status.field_0x8 = 0;

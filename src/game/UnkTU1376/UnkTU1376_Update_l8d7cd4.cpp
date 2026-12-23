@@ -124,7 +124,7 @@ static inline void SetSlotColour(UnkDoorGfx_l8d7cd4* gfx, u32 slot, u32 kind, co
 }
 
 static inline void FadeSlotColour(UnkDoorGfx_l8d7cd4* gfx, u32 slot, u32 kind, CColor4F& colour) {
-    fn_71001c2ec0(gfx->slots, slot, kind, reinterpret_cast<base::math::CVector4D*>(&colour), 1, 0.37800002f);
+    fn_71001c2ec0(gfx->slots, slot, kind, reinterpret_cast<base::math::CVector4D*>(&colour), 0.37800002f, 1);
 }
 
 void fn_71008d7cd4(UnkDoorLife_l8d7cd4* self, f32 dt) {

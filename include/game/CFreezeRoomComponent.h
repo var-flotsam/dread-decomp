@@ -6,5 +6,5 @@
 #include "types.h"
 
 struct CFreezeRoomComponent;
-f32 fn_7100a232d4(CFreezeRoomComponent* self);
+void fn_7100a232d4(CFreezeRoomComponent* self);
 void fn_7100a238f4(CFreezeRoomComponent* self);

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006c66e4,916,drafts/game/CSluggerAIComponent/fn_71006c66e4.cpp,operations,27.1,166,lean-fam0a,frozen test: original keeps !fn_71007f9f20 as a value (eor) and tests the animation first; ours branches on it

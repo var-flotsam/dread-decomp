@@ -95,7 +95,7 @@ static inline void SetColor_l1c08e4(UnkGuiDisplayObject* object, const UnkButton
 }
 
 static inline void SetSize_l1c08e4(UnkGuiDisplayObject* object, const base::math::CVector2D& size) {
-    fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(object), &size);
+    fn_71011cf8d0(object, &size);
 }
 
 UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* text, s32 mode, bool flag) {
@@ -133,7 +133,7 @@ UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* text, 
         SetSize_l1c08e4(button->sprite, size);
         SetColor_l1c08e4(button->label, UnkButtonColor_l1c08e4(1.0f, 1.0f, 1.0f, 1.0f));
         SetSize_l1c08e4(button->label, size);
-        fn_71011ed018(button->label, 0);
+        fn_71011ed018(static_cast<UnkGuiLabel*>(button->label), 0);
         fn_71011ed084(button->label, 1);
         {
             UnkGuiRoot* line_root = g_unk_717271e8f8;
@@ -153,7 +153,7 @@ UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* text, 
                 base::math::CVector2D line_size = {size.x, 0.003f};
                 SetSize_l1c08e4(line, line_size);
             }
-            fn_71011f8bdc(line, CStrId("WhiteSquare", true));
+            fn_71011f8bdc(static_cast<UnkGuiSprite*>(line), CStrId("WhiteSquare", true));
             fn_71011f88e8(line, 0);
             SetColor_l1c08e4(line, UnkButtonColor_l1c08e4(0.9198113f, 0.990566f, 1.0f, 1.0f));
             fn_71011d0088(line, false);
@@ -177,7 +177,7 @@ UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* text, 
                 base::math::CVector2D line_size = {size.x, 0.003f};
                 SetSize_l1c08e4(line, line_size);
             }
-            fn_71011f8bdc(line, CStrId("WhiteSquare", true));
+            fn_71011f8bdc(static_cast<UnkGuiSprite*>(line), CStrId("WhiteSquare", true));
             fn_71011f88e8(line, 0);
             SetColor_l1c08e4(line, UnkButtonColor_l1c08e4(0.9198113f, 0.990566f, 1.0f, 1.0f));
             fn_71011d0088(line, false);
@@ -206,6 +206,6 @@ UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* text, 
             fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(list), button);
     }
     fn_71011cdce8(button, true);
-    fn_71011ecfbc(button->label, reinterpret_cast<const char32_t*>(text));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(button->label), reinterpret_cast<const char32_t*>(text));
     return reinterpret_cast<UnkMissionLogEntry_b59574*>(button);
 }

@@ -82,7 +82,7 @@ void CScrollMenuEntryItemRenderer_BindChildrenAndValueLabels(UnkGuiDisplayObject
         ++i;
         {
             UnkValueText_b7544c text(U" ");
-            fn_71011ec468(label, text, false);
+            fn_71011ec468(static_cast<UnkGuiLabel*>(label), text, false);
         }
         auto& list = fields->value_labels;
         auto* node = static_cast<UnkValueLabelNode_b7544c*>(list.allocator->Allocate(0x10, 8, list.flags));

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71007df9a4,312,drafts/game/CQuarentineDoorComponent/CQuarentineDoorComponent_Ctor_l7df9a4.cpp,registers or order,53.8,36,lean-nt400-b,store order of member/times/holders stores and GOT load placement; draft is the last (3rd) variant; the 2nd sc
+0x71007df9a4,312,drafts/game/CQuarentineDoorComponent/CQuarentineDoorComponent_Construct_l7df9a4.cpp,registers or order,91.0,7,cloud4,proved by tools/equiv_test.py; held: 2 declaration problems: src/game/CQuarentineDoorComponent/CQuarentineDoorComponent_Construct_l7df9a4.cpp:12 g_unk_7101a73188: void* g_unk_7101a73188[] -> signature differs from every existing one; ...

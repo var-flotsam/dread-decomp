@@ -35,8 +35,7 @@ static inline f32 NonNegative(f32 v) {
     return v <= 0.0f ? 0.0f : v;
 }
 
-// NON_MATCHING(minor): only the order of the three argument copies into callee-saved registers differs.
-void fn_7101053c14(void* fx, const base::math::CVector3D* color, f32 delay, f32 duration, f32 alpha) {
+void fn_7101053c14(void* fx, f32 delay, f32 duration, const base::math::CVector3D* color, f32 alpha) {
     UnkScreenFade_l053c14* self = static_cast<UnkScreenFade_l053c14*>(fx);
     if (fn_7101198688(g_unk_7101d47330))
         return;

@@ -17,14 +17,6 @@
 using base::reflection::ReflectedObject;
 
 struct UnkBigFistAI_gla;
-// The BigFist tunable (registered in src/reflection/CCharClassBigFistAttack.cpp); its +0x30 is a
-// distance.
-struct UnkTunable;
-
-static inline f32 TunableDistance() {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_71726c06a8) + 0x30);
-}
-
 // The actor's AI component (+0x240) as the class `getter` gives, or null.
 template <const base::reflection::CClass* (*Getter)()>
 static inline UnkBigFistAI_gla* CastAI(UnkActor* actor) {
@@ -41,7 +33,7 @@ bool CBigFistAttack_CanStart(CAttack* self, void* arg, u32 mode) {
     if (ok && target) {
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
         if (sub && sub->field_0x820) {
-            f32 distance = TunableDistance();
+            f32 distance = g_unk_71726c06a8.fFrontSpaceToForbidAttack;
             result = !fn_71003e6c04(CastAI<fn_71003e70dc>(OwnerActor(self)), distance);
         }
     }

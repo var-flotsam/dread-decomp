@@ -76,16 +76,16 @@ void CFloatTunableButton_CreateTunableLabel(UnkFloatTunableButton_lb1f960* self)
     {
         UnkGuiDisplayObject* label = self->label;
         CStrId font("digital_medium", true);
-        CLabel_SetFont(label, font);
+        CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
     }
     fn_71011d0088(self->label, false);
-    fn_71011ed018(self->label, 2);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(self->label), 2);
     fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(self), self->label);
     CRntString text(g_empty_text);
     CRntString_AppendFloat(&text, self->value);
     fn_71011ec424(self->label, text);
     fn_71011cd5a0(self->label);
-    fn_71011ed018(Sub(self), 0);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(Sub(self)), 0);
     UnkFloatScriptName_lb1f960* script = self->script;
     if (script != reinterpret_cast<UnkFloatScriptName_lb1f960*>(&g_string_pool->empty)) {
         ++script->use_count;
