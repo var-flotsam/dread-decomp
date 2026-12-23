@@ -34,8 +34,7 @@ public:
     SceneSprite* scene_sprite = nullptr;  // 0x190: the scene object that shows the image, when the sprite has one of its own (the name is inferred, and so is its class's)
     SceneSpriteBatch* batch = nullptr;  // 0x198: the scene object that draws the sprite with others, in place of scene_sprite (the name is inferred, and so is its class's)
     s32 batch_entry = -1;  // 0x1a0: the sprite's entry in batch, -1 when it has none (the name is inferred)
-    // Documented unknown: it reaches the scene sprite's layer, where nothing found reads it (data/documented_unknowns.csv)
-    bool field_0x1a4 = false;  // 0x1a4
+    bool repeat_texture = false;  // 0x1a4: the image is repeated where the texture rectangle goes past its edges, not held at its edge (the name is inferred)
     base::math::CVector2D texture_scale = {1.0f, 1.0f};  // 0x1a8: what the size of the part of the texture shown is multiplied by (the name is inferred)
     base::math::CVector2D texture_offset = {0.0f, 0.0f};  // 0x1b0: what is added to the place of the part of the texture shown (the name is inferred)
     GUI::SpriteBlendMode blend_mode = GUI::SpriteBlendMode::AlphaBlend;  // 0x1b8: the value of the reflected property BlendMode (the name is inferred, after the property)
@@ -59,6 +58,7 @@ static_assert(sizeof(GUI::CSprite) == 0x1f0, "GUI::CSprite size");
 static_assert(offsetof(GUI::CSprite, scene_sprite) == 0x190, "GUI::CSprite::scene_sprite");
 static_assert(offsetof(GUI::CSprite, batch) == 0x198, "GUI::CSprite::batch");
 static_assert(offsetof(GUI::CSprite, batch_entry) == 0x1a0, "GUI::CSprite::batch_entry");
+static_assert(offsetof(GUI::CSprite, repeat_texture) == 0x1a4, "GUI::CSprite::repeat_texture");
 static_assert(offsetof(GUI::CSprite, texture_scale) == 0x1a8, "GUI::CSprite::texture_scale");
 static_assert(offsetof(GUI::CSprite, texture_offset) == 0x1b0, "GUI::CSprite::texture_offset");
 static_assert(offsetof(GUI::CSprite, blend_mode) == 0x1b8, "GUI::CSprite::blend_mode");

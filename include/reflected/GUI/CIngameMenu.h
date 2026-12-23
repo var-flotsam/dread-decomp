@@ -51,8 +51,7 @@ public:
     GUI::CDisplayObject* boss_rush_config_menu = nullptr;  // 0x2c8: the composition ConfigMenuBossRush (the name is inferred)
     GUI::CDisplayObject* icons_hud = nullptr;  // 0x2d0: the composition IconsHudComposition (the name is inferred)
     f32 input_hold_time = -1.0f;  // 0x2d8: how much longer the input is held, -1 for not at all (the name is inferred)
-    // Documented unknown: while it is set leaving two menus sends no event, but nothing found sets it (data/documented_unknowns.csv)
-    bool field_0x2dc = false;  // 0x2dc
+    bool mute_closing_sounds = false;  // 0x2dc: the menus are left without their sounds (the name is inferred)
     bool hid_pop_up;  // 0x2dd: the menu hid the pop-up and is to show it again (the name is inferred)
     bool hid_tutorial;  // 0x2de: the menu hid the tutorial message and is to show it again (the name is inferred)
     s32 state;  // 0x2e0: the index of the state the menu is in (the name is inferred)
@@ -94,6 +93,7 @@ static_assert(offsetof(GUI::CIngameMenu, samus_menu) == 0x2c0, "GUI::CIngameMenu
 static_assert(offsetof(GUI::CIngameMenu, boss_rush_config_menu) == 0x2c8, "GUI::CIngameMenu::boss_rush_config_menu");
 static_assert(offsetof(GUI::CIngameMenu, icons_hud) == 0x2d0, "GUI::CIngameMenu::icons_hud");
 static_assert(offsetof(GUI::CIngameMenu, input_hold_time) == 0x2d8, "GUI::CIngameMenu::input_hold_time");
+static_assert(offsetof(GUI::CIngameMenu, mute_closing_sounds) == 0x2dc, "GUI::CIngameMenu::mute_closing_sounds");
 static_assert(offsetof(GUI::CIngameMenu, hid_pop_up) == 0x2dd, "GUI::CIngameMenu::hid_pop_up");
 static_assert(offsetof(GUI::CIngameMenu, hid_tutorial) == 0x2de, "GUI::CIngameMenu::hid_tutorial");
 static_assert(offsetof(GUI::CIngameMenu, state) == 0x2e0, "GUI::CIngameMenu::state");

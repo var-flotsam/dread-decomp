@@ -51,7 +51,7 @@ public:
     bool touched = false;  // 0x160: the player has touched the item (the name is inferred)
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x168: the blackboard ids of PickedUp and Unveiled for this item (the name is inferred)
     CGameBBPropID picked_count_id;  // 0x1a0: the blackboard property that counts the items of its kind picked up (the name is inferred)
-    bool in_breakable_tile = false;  // 0x1b0: a breakable tile may hide the item though it is announced (the name is inferred)
+    bool look_for_breakable_tile = false;  // 0x1b0: a breakable tile is looked for at the item's place even if the item is announced (the name is inferred)
     // Documented unknown: a flag from the file that nothing found reads (data/documented_unknowns.csv)
     bool field_0x1b1 = true;  // 0x1b1
     bool picked_up = false;  // 0x1b2: the item has been picked up (the name is that of the blackboard property PickedUp)
@@ -59,8 +59,7 @@ public:
     f32 elapsed_time;  // 0x1b4: how long the item has been there (the name is inferred)
     base::DeferredCallback<bool> update_hidden_count;  // 0x1b8: has the scenario's number of hidden items brought up to date (the name is inferred)
     base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> on_item_picked;  // 0x1d0: the callbacks told when this item is picked up (the name is inferred)
-    // Documented unknown: a set of callbacks that nothing found adds to or calls (data/documented_unknowns.csv)
-    base::DeferredSet<void> field_0x250;  // 0x250
+    base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>> on_unveiled;  // 0x250: the callbacks told when this item can be seen (the name is inferred, after the blackboard property Unveiled)
 };
 static_assert(sizeof(CPickableItemComponent) == 0x2d0, "CPickableItemComponent size");
 #pragma GCC diagnostic push
@@ -83,10 +82,11 @@ static_assert(offsetof(CPickableItemComponent, vignettes) == 0x138, "CPickableIt
 static_assert(offsetof(CPickableItemComponent, touched) == 0x160, "CPickableItemComponent::touched");
 static_assert(offsetof(CPickableItemComponent, blackboard_ids) == 0x168, "CPickableItemComponent::blackboard_ids");
 static_assert(offsetof(CPickableItemComponent, picked_count_id) == 0x1a0, "CPickableItemComponent::picked_count_id");
-static_assert(offsetof(CPickableItemComponent, in_breakable_tile) == 0x1b0, "CPickableItemComponent::in_breakable_tile");
+static_assert(offsetof(CPickableItemComponent, look_for_breakable_tile) == 0x1b0, "CPickableItemComponent::look_for_breakable_tile");
 static_assert(offsetof(CPickableItemComponent, picked_up) == 0x1b2, "CPickableItemComponent::picked_up");
 static_assert(offsetof(CPickableItemComponent, listed_as_hidden) == 0x1b3, "CPickableItemComponent::listed_as_hidden");
 static_assert(offsetof(CPickableItemComponent, elapsed_time) == 0x1b4, "CPickableItemComponent::elapsed_time");
 static_assert(offsetof(CPickableItemComponent, update_hidden_count) == 0x1b8, "CPickableItemComponent::update_hidden_count");
 static_assert(offsetof(CPickableItemComponent, on_item_picked) == 0x1d0, "CPickableItemComponent::on_item_picked");
+static_assert(offsetof(CPickableItemComponent, on_unveiled) == 0x250, "CPickableItemComponent::on_unveiled");
 #pragma GCC diagnostic pop

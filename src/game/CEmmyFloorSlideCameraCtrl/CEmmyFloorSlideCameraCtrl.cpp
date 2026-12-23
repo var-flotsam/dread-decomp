@@ -15,7 +15,7 @@ struct UnkEmmyFloorSlideCameraCtrl {
     u8 pad_0x8[0x20];
     u32 priority;
     u8 pad_0x2c[9];
-    bool field_0x35;
+    bool remove_when_replaced;
     u8 pad_0x36[0x1a2];
     bool field_0x1d8;
     u8 pad_0x1d9[3];
@@ -30,7 +30,7 @@ void fn_71007d3700(UnkEmmyFloorSlideCameraCtrl* self) {
     self->field_0x1d8 = false;
     __builtin_memset(self->field_0x1dc, 0, sizeof(self->field_0x1dc));
     self->priority = 3;
-    self->field_0x35 = true;
+    self->remove_when_replaced = true;
     self->field_0x1f4 = 0.0f;
     self->field_0x1f8 = 0.3f;
     CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));

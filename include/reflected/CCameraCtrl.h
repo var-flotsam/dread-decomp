@@ -36,8 +36,7 @@ public:
     f32 elapsed_time = 0.0f;  // 0x2c: the time since the controller was possessed or last reset (the name is inferred)
     f32 setup_fov = 0.0f;  // 0x30: the field of view the controller was set up with (the name is inferred)
     bool possessed = false;  // 0x34: whether the controller is possessed (the name is inferred: fn_71010ed98c calls the script function sLuaCallbackOnPossess names, fn_71010edd64 the one sLuaCallbackOnUnPossess names)
-    // Documented unknown: three controllers set it and nothing found reads it (data/documented_unknowns.csv)
-    bool field_0x35 = false;  // 0x35
+    bool remove_when_replaced = false;  // 0x35: the controller leaves its component's list when another takes its place (the name is inferred)
     CameraView view;  // 0x38: the view the controller shows (the name is inferred; game/CameraView.h)
     CameraView dest_view;  // 0x68: the view the controller moves towards (the name is inferred, from "DestPos" and "DestDir")
     bool never_possessed = true;  // 0x98: the controller has not been possessed yet (the name is inferred)
@@ -65,6 +64,7 @@ static_assert(offsetof(CCameraCtrl, priority) == 0x28, "CCameraCtrl::priority");
 static_assert(offsetof(CCameraCtrl, elapsed_time) == 0x2c, "CCameraCtrl::elapsed_time");
 static_assert(offsetof(CCameraCtrl, setup_fov) == 0x30, "CCameraCtrl::setup_fov");
 static_assert(offsetof(CCameraCtrl, possessed) == 0x34, "CCameraCtrl::possessed");
+static_assert(offsetof(CCameraCtrl, remove_when_replaced) == 0x35, "CCameraCtrl::remove_when_replaced");
 static_assert(offsetof(CCameraCtrl, view) == 0x38, "CCameraCtrl::view");
 static_assert(offsetof(CCameraCtrl, dest_view) == 0x68, "CCameraCtrl::dest_view");
 static_assert(offsetof(CCameraCtrl, never_possessed) == 0x98, "CCameraCtrl::never_possessed");

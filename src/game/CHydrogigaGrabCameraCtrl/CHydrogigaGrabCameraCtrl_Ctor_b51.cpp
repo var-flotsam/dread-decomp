@@ -14,7 +14,7 @@ struct UnkGrabCameraCtrlCtor {
     u8 pad_0x8[0x20];
     u32 priority;
     u8 pad_0x2c[0x9];
-    bool field_0x35;
+    bool remove_when_replaced;
     u8 pad_0x36[0x66];
     u32 update_mode;
     u8 pad_0xa0[0x4];
@@ -48,7 +48,7 @@ void fn_710086e7c8(UnkGrabCameraCtrlCtor* self) {
     InitEmpty_hg(&self->field_0x1f8);
     self->field_0x200 = 0;
     self->priority = 3;
-    self->field_0x35 = true;
+    self->remove_when_replaced = true;
     self->update_period = 0;
     self->update_mode = 0;
     self->interp_speed = 1000.0f;

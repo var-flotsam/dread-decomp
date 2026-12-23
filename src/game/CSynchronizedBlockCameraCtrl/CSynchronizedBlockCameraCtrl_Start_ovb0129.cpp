@@ -32,7 +32,7 @@ struct UnkSyncBlockCameraCtrlCtor_b0129 {
     u8 unk_0x8[0x20];
     u32 priority;  // 0x28
     u8 unk_0x2c[0x35 - 0x2c];
-    bool field_0x35;
+    bool remove_when_replaced;
     u8 unk_0x36[0x9c - 0x36];
     u32 update_mode;
     u8 unk_0xa0[4];
@@ -78,7 +78,7 @@ void fn_7100a20b10(UnkSyncBlockCameraCtrlCtor_b0129* self) {
     self->field_0x310 = 0.96f;
     self->field_0x314 = {};
     self->priority = 3;
-    self->field_0x35 = true;
+    self->remove_when_replaced = true;
     self->update_period = 0;
     self->update_mode = 0;
     self->interp_speed = 1000.0f;

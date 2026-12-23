@@ -58,12 +58,12 @@ static inline void ResetView(CameraView* view) {
     view->direction.x = 0.0f;
     view->direction.y = 0.0f;
     view->direction.z = 0.0f;
-    view->field_0x18.x = 0.0f;
-    view->field_0x18.y = 1.0f;
-    view->field_0x18.z = 0.0f;
+    view->up.x = 0.0f;
+    view->up.y = 1.0f;
+    view->up.z = 0.0f;
     view->fov = 45.0f;
-    view->field_0x28 = 0.0f;
-    view->field_0x2c = 0.0f;
+    view->roll = 0.0f;
+    view->target_distance = 0.0f;
 }
 
 static inline void InitSet(base::DeferredSet<void>* set) {

@@ -34,7 +34,7 @@ SamusMovementOffsetMode,0x4,0x4,game/SamusMovementOffsetMode.h,"How CSamusMoveme
 DamageRequest,0x100,0x8,game/DamageRequest.h,"The record of one hit's damage (CWeaponMovement's damage and hit_damage), laid out by hand in game/DamageRequest.h: not reflected, built in tools/tu_map.py unit 1370."
 base::global::CRntVector<WeaponHit>,0x28,0x8,game/WeaponHit.h,"The actors a weapon has hit (CWeaponMovement's hits); game/WeaponHit.h lays the element out and brings the array."
 CCharClassWeaponMovement*,0x8,0x8,class CCharClassWeaponMovement;,"A weapon movement's character class (CWeaponMovement's char_class); the movement's header needs only the name."
-CameraView,0x30,0x4,game/CameraView.h,"A camera controller's view: position, direction, a third vector, field of view and two scalars (CCameraCtrl's view and dest_view), laid out by hand in game/CameraView.h."
+CameraView,0x30,0x4,game/CameraView.h,"A camera controller's view: position, direction, up vector, field of view, roll and distance to what it looks at (CCameraCtrl's view and dest_view), laid out by hand in game/CameraView.h."
 base::DeferredSet<base::DeferredCallback<CCameraCtrl*>>,0x80,0x8,game/CameraCtrlCallbacks.h,"The callbacks a camera controller calls when it is possessed or unpossessed (CCameraCtrl's on_possess and on_unpossess); game/CameraCtrlCallbacks.h brings what spells it."
 Transform,0x5c,0x4,game/UnkXformNode.h,"A transform: matrix, cached angles and scale, and their flags (CMovementComponent's last_owner_xform, a copy of its owner's at +0x38), laid out in game/UnkXformNode.h; fn_7100025624 constructs one in place."
 CollisionHit,0x48,0x8,game/CollisionHit.h,"The record of one collision query's hit (CMovementComponent's floor and field_0x178), laid out by hand in game/CollisionHit.h."
@@ -296,7 +296,7 @@ GUI::CList*,0x8,0x8,namespace GUI { class CList; },A list of display objects (GU
 GUI::CHUD*,0x8,0x8,namespace GUI { class CHUD; },The HUD (GUI::CHUD::SResourceAnimation's `hud`); the header needs only the name.
 GUI::CGlobalMapArea*,0x8,0x8,namespace GUI { class CGlobalMapArea; },An area of the global map (GUI::CGlobalMapArea's four neighbours); the header needs only the name.
 GUI::CArchivesInspectorComposition*,0x8,0x8,namespace GUI { class CArchivesInspectorComposition; },The view of one archive (GUI::CChozoGalleryBase's `inspector`); the header needs only the name.
-base::DeferredCallback<GUI::Event*>,0x18,0x8,game/GUI/EventCallbacks.h,"A callback called with the event that closed a composition, or with none (GUI::CNewGameButton's `pop_up_closed`)."
+base::DeferredCallback<GUI::Event*>,0x18,0x8,game/GUI/EventCallbacks.h,"A callback called with the event that closed a composition, or with none (GUI::CNewGameButton's `pop_up_closed`, GUI::CHUD's `optical_camo_pop_up_closed`)."
 base::DeferredSet<base::DeferredCallback<GUI::Event*>>,0x80,0x8,game/GUI/EventCallbacks.h,The callbacks of those who wait for a composition to close (GUI::CPopUpComposition's `on_closed`).
 GUI::ObjectCallback,0x10,0x8,game/GUI/CompositionMembers.h,A function and the object to call it with (GUI::CPopUpComposition's `on_accept`); game/GUI/CompositionMembers.h lays it out.
 base::global::CRntVector<GUI::MenuEntry*>,0x28,0x8,game/GUI/CompositionMembers.h,"The entries of a menu, owned (GUI::CMenuEntryDataSet's `entries`); game/GUI/CompositionMembers.h lays one out."
@@ -314,5 +314,5 @@ base::DeferredSet<void>,0x80,0x8,base/DeferredSet.h,"A set of callbacks that not
 base::global::CRntVector<WeakHandle*>,0x28,0x8,game/GUI/HandleVector.h,"Weak handles to display objects, counted (GUI::CCustomMarkersDialog's `marker_buttons`)."
 base::DeferredCallback<const GUI::MissionLogEntry&>,0x18,0x8,game/GUI/MissionLogEntry.h,A callback called with an entry for the mission log (GUI::CIngameMenu's `mission_log_entry_added`); game/GUI/MissionLogEntry.h lays the entry out.
 VignetteCallbacks,0x28,0x8,game/PickableItemMembers.h,"The breakable vignettes in front of an item, each with a callback (CPickableItemComponent's `vignettes`); game/PickableItemMembers.h says what they are."
-base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>>,0x80,0x8,game/PickableItemMembers.h,The callbacks told when an item is picked up (CPickableItemComponent's `on_item_picked`).
+base::DeferredSet<base::DeferredCallback<CPickableItemComponent*>>,0x80,0x8,game/PickableItemMembers.h,The callbacks told when an item is picked up or can be seen (CPickableItemComponent's `on_item_picked` and `on_unveiled`).
 BreakableTile*,0x8,0x8,struct BreakableTile;,"A tile of a CBreakableTileGroup (CPickableItemComponent's `breakable_tile`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."

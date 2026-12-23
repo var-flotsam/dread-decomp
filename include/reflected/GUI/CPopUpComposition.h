@@ -37,7 +37,7 @@ public:
     bool paused_game = false;  // 0x2e0: the pop-up paused the game and is to let it go on (the name is inferred)
     bool input_blocked = true;  // 0x2e1: the pop-up does not answer to the buttons (the name is inferred)
     bool showing_queued;  // 0x2e2: the pop-up being shown comes from queue (the name is inferred)
-    bool use_mode_enter_state;  // 0x2e3: the panel enters as it does while a game runs (the name is inferred)
+    bool use_full_enter_state;  // 0x2e3: the panel enters with OnEnter, not OnEnter_reduced (the name is inferred)
     bool keep_fade_screen_hidden = false;  // 0x2e4: fade_screen is not shown for the next pop-up (the name is inferred)
     s32 kind;  // 0x2e8: 0 for a message, 1 for a question to accept or go back (the name is inferred)
     base::global::CRntVector<GUI::QueuedPopUp> queue;  // 0x2f0: the pop-ups that wait for the one shown to close (the name is inferred)
@@ -67,7 +67,7 @@ static_assert(offsetof(GUI::CPopUpComposition, on_closed) == 0x260, "GUI::CPopUp
 static_assert(offsetof(GUI::CPopUpComposition, paused_game) == 0x2e0, "GUI::CPopUpComposition::paused_game");
 static_assert(offsetof(GUI::CPopUpComposition, input_blocked) == 0x2e1, "GUI::CPopUpComposition::input_blocked");
 static_assert(offsetof(GUI::CPopUpComposition, showing_queued) == 0x2e2, "GUI::CPopUpComposition::showing_queued");
-static_assert(offsetof(GUI::CPopUpComposition, use_mode_enter_state) == 0x2e3, "GUI::CPopUpComposition::use_mode_enter_state");
+static_assert(offsetof(GUI::CPopUpComposition, use_full_enter_state) == 0x2e3, "GUI::CPopUpComposition::use_full_enter_state");
 static_assert(offsetof(GUI::CPopUpComposition, keep_fade_screen_hidden) == 0x2e4, "GUI::CPopUpComposition::keep_fade_screen_hidden");
 static_assert(offsetof(GUI::CPopUpComposition, kind) == 0x2e8, "GUI::CPopUpComposition::kind");
 static_assert(offsetof(GUI::CPopUpComposition, queue) == 0x2f0, "GUI::CPopUpComposition::queue");

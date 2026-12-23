@@ -35,12 +35,12 @@ public:
     s32 selected_item = -1;  // 0x244: the index of the item selected, -1 for none (the name is inferred)
     s32 previous_item = -1;  // 0x248: the index of the item selected before, -1 for none (the name is inferred)
     base::global::CStrId item_to_select;  // 0x250: the name of the item to select when the list gets the focus (the name is inferred)
-    GUI::CDisplayObjectContainer* selection_marker_container = nullptr;  // 0x258: holds a child that is moved to show which item is selected (the name is inferred)
+    GUI::CDisplayObjectContainer* list_bar_container = nullptr;  // 0x258: holds the child ListBar, which is moved to the item selected (the name is inferred, after that child)
     bool bDebugBehaviour;  // 0x260
     bool bVerticalLayout;  // 0x261
     bool keep_selection = false;  // 0x262: the selection outlives hiding the list (the name is inferred)
     bool finish_item_states = false;  // 0x263: slot 0x1e0 of the items is called when the selection changes (the name is inferred)
-    bool accept_unselected_events = false;  // 0x264: the direction events of every phase move the selection (the name is inferred)
+    bool accept_child_events = false;  // 0x264: the direction events sent to the list's children move the selection too (the name is inferred)
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CList) == 0x268, "GUI::CList size");
@@ -54,10 +54,10 @@ static_assert(offsetof(GUI::CList, last_visible_item) == 0x240, "GUI::CList::las
 static_assert(offsetof(GUI::CList, selected_item) == 0x244, "GUI::CList::selected_item");
 static_assert(offsetof(GUI::CList, previous_item) == 0x248, "GUI::CList::previous_item");
 static_assert(offsetof(GUI::CList, item_to_select) == 0x250, "GUI::CList::item_to_select");
-static_assert(offsetof(GUI::CList, selection_marker_container) == 0x258, "GUI::CList::selection_marker_container");
+static_assert(offsetof(GUI::CList, list_bar_container) == 0x258, "GUI::CList::list_bar_container");
 static_assert(offsetof(GUI::CList, bDebugBehaviour) == 0x260, "GUI::CList::bDebugBehaviour");
 static_assert(offsetof(GUI::CList, bVerticalLayout) == 0x261, "GUI::CList::bVerticalLayout");
 static_assert(offsetof(GUI::CList, keep_selection) == 0x262, "GUI::CList::keep_selection");
 static_assert(offsetof(GUI::CList, finish_item_states) == 0x263, "GUI::CList::finish_item_states");
-static_assert(offsetof(GUI::CList, accept_unselected_events) == 0x264, "GUI::CList::accept_unselected_events");
+static_assert(offsetof(GUI::CList, accept_child_events) == 0x264, "GUI::CList::accept_child_events");
 #pragma GCC diagnostic pop

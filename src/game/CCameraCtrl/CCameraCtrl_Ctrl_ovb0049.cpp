@@ -77,7 +77,7 @@ struct UnkCameraCtrl_ovb0049 {
     f32 field_0x2c;
     f32 setup_fov;
     bool field_0x34;
-    bool field_0x35;
+    bool remove_when_replaced;
     u8 pad_0x36[0x2];
     UnkCameraPose_ovb0049 previous;  // 0x38
     UnkCameraPose_ovb0049 current;   // 0x68
