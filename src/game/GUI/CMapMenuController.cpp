@@ -186,7 +186,7 @@ void fn_7100b414f8(UnkMapMenuController* self) {
         } else {
             anchor = 0;
         }
-        fn_71011ed018(widget, anchor);
+        fn_71011ed018(static_cast<UnkGuiLabel*>(widget), anchor);
         w = v == 2 ? 1.0f - w : w;
         fn_71011ed084(widget, (v != 2) << 1);
         UnkVec2f pos = {u, w};

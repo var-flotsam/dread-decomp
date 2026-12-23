@@ -50,7 +50,6 @@ struct UnkClone_fn_7100affc6c;
 using UnkMenuEntrySlot_ovb0112 = UnkCloneElem<UnkClone_fn_7100affc6c, 8>;
 extern template UnkMenuEntrySlot_ovb0112& base::global::CRntVector<UnkMenuEntrySlot_ovb0112>::GrowAt(u32);
 
-struct UnkSprite_spr;
 
 struct UnkMenuEntry_ovb0112 {
     u8 pad_0x0[0x30];
@@ -84,7 +83,7 @@ static inline void Place(UnkGuiDisplayObject* o, CVector2D& v, u32 h_mode) {
 
 static inline void Resize(UnkGuiDisplayObject* o, CVector2D& v, f32 x, f32 y) {
     v = {x, y};
-    fn_71011cf8d0(reinterpret_cast<UnkSprite_spr*>(o), &v);
+    fn_71011cf8d0(o, &v);
 }
 
 // The label on 70% of the row and the submenu marker on the rest.

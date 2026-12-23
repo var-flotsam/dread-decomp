@@ -287,12 +287,13 @@ void fn_7101187000(char* self, const CRntString* mode) {
         {
             UnkGuiDisplayObject* label = s_continue_label;
             CStrId font("digital_medium", true);
-            CLabel_SetFont(label, font);
+            CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
         }
-        fn_71011ed018(s_continue_label, 1);
+        fn_71011ed018(static_cast<UnkGuiLabel*>(s_continue_label), 1);
         fn_71011ed084(s_continue_label, 1);
         fn_71011d968c(g_unk_717271e8f8->menu, s_continue_label);
-        fn_71011ecfbc(s_continue_label, reinterpret_cast<const char32_t*>(&s_accept_death_text));
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(s_continue_label),
+                      reinterpret_cast<const char32_t*>(&s_accept_death_text));
         fn_71011cdce8(s_continue_label, false);
         fn_71011cdc30(s_continue_label, false);
         auto* view = reinterpret_cast<UnkMenuLabelView_l187000*>(s_continue_label);
@@ -322,12 +323,12 @@ void fn_7101187000(char* self, const CRntString* mode) {
         {
             UnkGuiDisplayObject* label = s_quit_label;
             CStrId font("digital_medium", true);
-            CLabel_SetFont(label, font);
+            CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
         }
-        fn_71011ed018(s_quit_label, 1);
+        fn_71011ed018(static_cast<UnkGuiLabel*>(s_quit_label), 1);
         fn_71011ed084(s_quit_label, 1);
         fn_71011d968c(g_unk_717271e8f8->menu, s_quit_label);
-        fn_71011ecfbc(s_quit_label, reinterpret_cast<const char32_t*>(&s_back_death_text));
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(s_quit_label), reinterpret_cast<const char32_t*>(&s_back_death_text));
         fn_71011cdce8(s_quit_label, false);
         fn_71011cdc30(s_quit_label, false);
         auto* view = reinterpret_cast<UnkMenuLabelView_l187000*>(s_quit_label);
@@ -634,7 +635,7 @@ void fn_71011898b4(UnkMenu_l18a284* self) {
         else if (fn_7100dcc0c8(reinterpret_cast<char*>(modes), static_cast<u32>(-1)))
             text = &s_restart_text;
     }
-    fn_71011ecfbc(s_continue_label, reinterpret_cast<const char32_t*>(text));
+    fn_71011ecfbc(static_cast<UnkGuiLabel*>(s_continue_label), reinterpret_cast<const char32_t*>(text));
     DarkenFadeScreen(prompt);
 }
 

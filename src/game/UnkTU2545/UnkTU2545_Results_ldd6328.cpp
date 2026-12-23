@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkAudioGroupMasks.h"
 #include "game/UnkGameManager.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -59,14 +60,6 @@ inline const UnkMask& UnkMaskAll4() {
     static UnkMask s asm("g_unk_71727bdf60")(~UnkMaskNone4().bits & 0xf);
     return s;
 }
-inline const UnkMask& UnkMutedNone_ldd6328() {
-    static UnkMask s asm("g_unk_7108b6ab30");
-    return s;
-}
-inline const UnkMask& UnkMutedAll_ldd6328() {
-    static UnkMask s asm("g_unk_7108b6ab50")(~UnkMutedNone_ldd6328().bits & 0xff);
-    return s;
-}
 
 static const u32 kMaxSeconds = 359999;  // 99:59:59
 
@@ -85,7 +78,7 @@ static inline void FadeToBlack(UnkGameManager* manager, f32 delay, f32 duration,
     color.x = 0.0f;
     color.y = 0.0f;
     color.z = 0.0f;
-    fn_7101053c14(manager->field_0x1040, &color, delay, duration, alpha);
+    fn_7101053c14(manager->field_0x1040, delay, duration, &color, alpha);
 }
 
 void fn_7100dd6328(UnkResultsPanel_ldd6328* self) {
@@ -134,7 +127,7 @@ void fn_7100dd6328(UnkResultsPanel_ldd6328* self) {
         UnkResultsText_ldd6328 text(buf);
         fn_71011cdce8(self->field_0x148, false);
         fn_71011cdc30(self->field_0x148, false);
-        fn_71011ec468(self->field_0x148, text.text, false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x148), text.text, false);
         fn_71011cdce8(self->field_0x148, true);
         fn_71011cdc30(self->field_0x148, true);
     }
@@ -145,7 +138,7 @@ void fn_7100dd6328(UnkResultsPanel_ldd6328* self) {
         UnkResultsText_ldd6328 text(buf);
         fn_71011cdce8(self->field_0x140, false);
         fn_71011cdc30(self->field_0x140, false);
-        fn_71011ec468(self->field_0x140, text.text, false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x140), text.text, false);
         fn_71011cdce8(self->field_0x140, true);
         fn_71011cdc30(self->field_0x140, true);
     }
@@ -153,7 +146,7 @@ void fn_7100dd6328(UnkResultsPanel_ldd6328* self) {
     if (self->field_0x130) {
         fn_71011cdce8(self->field_0x130, false);
         fn_71011cdc30(self->field_0x130, false);
-        fn_71011ecfbc(self->field_0x130,
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->field_0x130),
                       reinterpret_cast<const char32_t*>(fn_7100ddb6b0(self->field_0xd0, false)));
         fn_71011cdce8(self->field_0x130, true);
         fn_71011cdc30(self->field_0x130, true);

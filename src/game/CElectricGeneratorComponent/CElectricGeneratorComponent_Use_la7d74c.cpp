@@ -45,7 +45,7 @@ static inline void FadeToBlack() {
     color.x = 0.0f;
     color.y = 0.0f;
     color.z = 0.0f;
-    fn_7101053c14(fade, &color, 0.033f, 1.0f, 1.0f);
+    fn_7101053c14(fade, 0.033f, 1.0f, &color, 1.0f);
 }
 
 bool fn_7100a7d74c(UnkElectricGenerator_la7d74c* self, UnkGeneratorUser_la7d74c* user, const char* const* level) {

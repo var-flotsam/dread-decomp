@@ -3,6 +3,7 @@
 // are placeholders.
 #include "base/UnkTunableLine.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkMapData.h"
@@ -13,6 +14,7 @@
 #include "types.h"
 
 using base::global::CStrId;
+using base::reflection::refl_RntStringOf;
 
 struct UnkMapComposition_ovb0109;
 struct UnkMapTarget_ovb0109 {
@@ -85,6 +87,23 @@ struct UnkAreaRefresh_lb46a4c {
     s32 state;  // 0x104
 };
 
+// The object and the function the map composition calls back with.
+struct UnkMapCallback_lb46a4c : UnkMapTarget_ovb0109 {
+    UnkMapCallback_lb46a4c(void* object, char* (*function)(char*, u32)) {
+        field_0x0 = reinterpret_cast<u64>(object);
+        field_0x8 = reinterpret_cast<u64>(function);
+    }
+    UnkMapCallback_lb46a4c(const UnkMapCallback_lb46a4c& other) {
+        field_0x0 = other.field_0x0;
+        field_0x8 = other.field_0x8;
+    }
+};
+
+static inline void ShowArea(UnkMapComposition_ovb0109* composition, const CStrId& scenario, const CStrId& area,
+                            const CStrId& room, UnkMapCallback_lb46a4c callback) {
+    fn_7100b2a898(composition, scenario, area, room, area, callback);
+}
+
 void fn_7100b46a4c(UnkAreaRefresh_lb46a4c* self) {
     self->field_0xe8 = static_cast<UnkWorld_lb46a4c*>(g_unk_7101d47310->field_0x2228)->field_0xbc;
     if (self->field_0xec) {
@@ -99,23 +118,23 @@ void fn_7100b46a4c(UnkAreaRefresh_lb46a4c* self) {
     UnkMapMenuScreen_lb46a4c* menu = entry ? entry->controller : nullptr;
     CStrId platform(self->holder->target->area_ref->field_0x30);
     {
-        ++self->holder->target->second.data->reads;
-        UnkTunableLine name = ReplaceAllSubstrings(&self->holder->target->second.data->string, "_platform", g_empty_text);
-        self->field_0xf8.ReleaseAndTake(CStrId(*name.Str(), true));
+        UnkTunableLine name =
+            ReplaceAllSubstrings(&refl_RntStringOf(self->holder->target->second), "_platform", g_empty_text);
+        CStrId id(*name.Str(), true);
+        self->field_0xf8.ReleaseAndTake(id);
     }
-    if (self->field_0xf8.data == self->holder->target->second.data) {
-        ++self->holder->target->second.data->reads;
-        UnkTunableLine name = ReplaceAllSubstrings(&self->holder->target->second.data->string, "_Platform", g_empty_text);
-        self->field_0xf8.ReleaseAndTake(CStrId(*name.Str(), true));
+    if (self->holder->target->second == self->field_0xf8) {
+        UnkTunableLine name =
+            ReplaceAllSubstrings(&refl_RntStringOf(self->holder->target->second), "_Platform", g_empty_text);
+        CStrId id(*name.Str(), true);
+        self->field_0xf8.ReleaseAndTake(id);
     }
     if (platform.data != &g_string_pool->empty) {
         CStrId area(*reinterpret_cast<const CStrId*>(fn_7100e68f20(self->holder->target->field_0x588)));
         UnkMapComposition_ovb0109* composition = menu->field_0x238 ? menu->field_0x238[2] : nullptr;
-        UnkMapTarget_ovb0109 target;
-        target.field_0x0 = reinterpret_cast<u64>(self);
-        target.field_0x8 = reinterpret_cast<u64>(&fn_7100b48c3c);
-        UnkAreaTarget_lb46a4c* room_target = self->holder ? self->holder->target : nullptr;
-        fn_7100b2a898(composition, *fn_7100de9bf8(g_unk_7101d47310), area, room_target->first, area, target);
+        ShowArea(composition, *fn_7100de9bf8(g_unk_7101d47310), area,
+                 (self->holder ? self->holder->target : nullptr)->first,
+                 UnkMapCallback_lb46a4c(self, &fn_7100b48c3c));
         menu->field_0x8b0 = 0.5f;
         fn_7100b3feb8(reinterpret_cast<UnkMapTimersController_b43a3*>(menu), 2, 1);
         self->state = 1;

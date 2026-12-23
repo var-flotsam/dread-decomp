@@ -81,22 +81,22 @@ void fn_7100b32578(UnkIntTunableButton_lb32578* self) {
     {
         UnkGuiDisplayObject* label = self->label;
         CStrId font("digital_medium", true);
-        CLabel_SetFont(label, font);
+        CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
     }
     fn_71011d0088(self->label, false);
-    fn_71011ed018(self->label, 2);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(self->label), 2);
     fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(self), self->label);
     if (self->options) {
         u32 index = self->value;
         const UnkIntTunableOptionText_lb32578* text = &self->options->texts[index];
-        fn_71011ecfbc(self->label, reinterpret_cast<const char32_t*>(text));
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(self->label), reinterpret_cast<const char32_t*>(text));
     } else {
         CRntString text(g_empty_text);
         fn_710007f634(&text, self->value);
         fn_71011ec424(self->label, text);
     }
     fn_71011cd5a0(self->label);
-    fn_71011ed018(Sub(self), 0);
+    fn_71011ed018(static_cast<UnkGuiLabel*>(Sub(self)), 0);
     if (self->script.data != &g_string_pool->empty)
         fn_7100000790(self->script.Text(), "i", self->value);
 }

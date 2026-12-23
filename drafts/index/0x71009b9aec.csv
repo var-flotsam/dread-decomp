@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009b9aec,1020,drafts/game/CChangeStageNavMeshItemComponent/CChangeStageNavMeshItemComponent_Collect_l9b9aec.cpp,operations,94.1,15,lean-m,map Add: key store indexes with uxtw (u32 count) where original reuses the 64-bit index from Find; rest is reg

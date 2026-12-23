@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009f85fc,232,drafts/game/CShockWavePoolComponent/CShockWavePoolComponent_Ctor_l9f85fc.cpp,registers or order,81.0,11,lean-e,zero stores to 0x2a8/0x2b0 (array data/count) scheduled after the 0x298 memset instead of before; source order
+0x71009f85fc,232,drafts/game/CShockWavePoolComponent/CShockWavePoolComponent_Construct_l9f85fc.cpp,registers or order,87.9,7,cloud4,only the zero store of the array's count and capacity (+0x2b0) is scheduled after the +0x298 clear instead of

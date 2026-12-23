@@ -846,7 +846,7 @@ address,size,name,name_source,subsystem,status
 0x7100a231cc,60,fn_7100a231cc,unknown,game/components?,O
 0x7100a23208,24,fn_7100a23208,unknown,game/components?,O
 0x7100a23220,180,fn_7100a23220,unknown,game/components?,O
-0x7100a232d4,1568,fn_7100a232d4,unknown,game/components?,U
+0x7100a232d4,1568,fn_7100a232d4,unknown,game/components?,O
 0x7100a238f4,232,fn_7100a238f4,unknown,game/components?,O
 0x7100a239dc,68,fn_7100a239dc,unknown,game/components?,O
 0x7100a23a20,160,fn_7100a23a20,unknown,game/components?,O
@@ -916,7 +916,7 @@ address,size,name,name_source,subsystem,status
 0x7100a26704,60,fn_7100a26704,unknown,game/components?,O
 0x7100a26740,24,fn_7100a26740,unknown,game/components?,O
 0x7100a26758,208,CHeatRoomComponent_ApplyConfigAndPassEnterZoneSound,inferred,game/components?,O
-0x7100a26828,1576,fn_7100a26828,unknown,game/components?,U
+0x7100a26828,1576,fn_7100a26828,unknown,game/components?,O
 0x7100a26e50,676,CHeatRoomComponent_LoadHeatRoomEnabledFromBlackboard,inferred,game/components?,O
 0x7100a270f4,236,fn_7100a270f4,unknown,game/components?,O
 0x7100a271e0,416,CHeatRoomComponent_SetEnabledAndSaveToBlackboard,inferred,game/components?,O
@@ -1046,7 +1046,7 @@ address,size,name,name_source,subsystem,status
 0x7100a2b108,4,fn_7100a2b108,unknown,game/components?,O
 0x7100a2b10c,4,fn_7100a2b10c,unknown,game/components?,O
 0x7100a2b110,684,fn_7100a2b110,unknown,game/components?,O
-0x7100a2b3bc,424,fn_7100a2b3bc,unknown,game/components?,U
+0x7100a2b3bc,424,fn_7100a2b3bc,unknown,game/components?,O
 0x7100a2b564,596,fn_7100a2b564,unknown,game/components?,O
 0x7100a2b7b8,496,fn_7100a2b7b8,unknown,game/components?,m
 0x7100a2b9a8,276,fn_7100a2b9a8,unknown,game/components?,O
@@ -2374,7 +2374,7 @@ address,size,name,name_source,subsystem,status
 0x7100a585a8,440,fn_7100a585a8,unknown,game/ai?,O
 0x7100a58760,496,fn_7100a58760,unknown,game/ai?,O
 0x7100a58950,36,fn_7100a58950,unknown,game/ai?,O
-0x7100a58974,824,fn_7100a58974,unknown,game/ai?,U
+0x7100a58974,824,fn_7100a58974,unknown,game/ai?,O
 0x7100a58cac,220,fn_7100a58cac,unknown,game/ai?,O
 0x7100a58d88,220,fn_7100a58d88,unknown,game/ai?,O
 0x7100a58e64,28,CTutoEnterLogicAction::refl_GetDynamicClass,reflection,game/ai,O
@@ -3624,7 +3624,7 @@ address,size,name,name_source,subsystem,status
 0x7100a928c4,40,CThermalDeviceComponent_GetUseEndAction,inferred,game/components?,O
 0x7100a928ec,576,fn_7100a928ec,unknown,unknown,O
 0x7100a92b2c,120,CThermalDeviceComponent_RunOnEnterUseLuaCallback,inferred,unknown,O
-0x7100a92ba4,692,fn_7100a92ba4,unknown,unknown,U
+0x7100a92ba4,692,fn_7100a92ba4,unknown,unknown,O
 0x7100a92e58,648,fn_7100a92e58,unknown,game/components?,O
 0x7100a930e0,20,fn_7100a930e0,unknown,game/components?,O
 0x7100a930f4,56,fn_7100a930f4,unknown,unknown,O
@@ -4396,7 +4396,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab5e78,356,CLockOnMissileMovement::refl_InitClass,reflection,game,O
 0x7100ab5fdc,428,fn_7100ab5fdc,unknown,game?,O
 0x7100ab6188,384,base::reflection::refl_InitType<CLockOnMissileMovement::SSubState>,reflection,engine/reflection,O
-0x7100ab6308,916,fn_7100ab6308,unknown,game?,U
+0x7100ab6308,916,fn_7100ab6308,unknown,game?,O
 0x7100ab669c,288,fn_7100ab669c,unknown,game?,O
 0x7100ab67bc,28,fn_7100ab67bc,unknown,game?,O
 0x7100ab67d8,44,fn_7100ab67d8,unknown,game?,O
@@ -4661,7 +4661,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac63a0,36,fn_7100ac63a0,unknown,game?,O
 0x7100ac63c4,264,fn_7100ac63c4,unknown,game?,O
 0x7100ac64cc,116,fn_7100ac64cc,unknown,game?,O
-0x7100ac6540,452,fn_7100ac6540,unknown,game?,U
+0x7100ac6540,452,fn_7100ac6540,unknown,game?,O
 0x7100ac6704,332,fn_7100ac6704,unknown,game?,M
 0x7100ac6850,240,fn_7100ac6850,unknown,game?,O
 0x7100ac6940,28,CProjectileMovement::refl_GetDynamicClass,reflection,game,O
@@ -4820,7 +4820,7 @@ address,size,name,name_source,subsystem,status
 0x7100acca50,4,fn_7100acca50,unknown,game/world?,O
 0x7100acca54,48,CWorldGraph_GetNodeAt,inferred,game/world?,O
 0x7100acca84,68,CWorldGraph_GetNodeIndex,inferred,game/world?,O
-0x7100accac8,492,fn_7100accac8,unknown,game/world?,U
+0x7100accac8,492,fn_7100accac8,unknown,game/world?,O
 0x7100acccb4,4,fn_7100acccb4,unknown,game/world?,O
 0x7100acccb8,28,CWorldGraph::refl_GetDynamicClass,reflection,game/world,O
 0x7100acccd4,132,fn_7100acccd4,unknown,game/world?,O

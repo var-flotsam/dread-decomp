@@ -111,7 +111,7 @@ void fn_7100b75894(UnkScrollMenuEntryItemRenderer_lb75894* self, UnkScrollMenuDa
         for (UnkScrollLabelNode_lb75894* node = self->labels; node; node = node->next) {
             UnkGuiDisplayObject* label = node->label;
             UnkScrollText_lb75894 blank(U" ");
-            fn_71011ec468(label, blank.text, false);
+            fn_71011ec468(static_cast<UnkGuiLabel*>(label), blank.text, false);
         }
         return;
     }
@@ -128,7 +128,7 @@ void fn_7100b75894(UnkScrollMenuEntryItemRenderer_lb75894* self, UnkScrollMenuDa
     if (self->mode == 1) {
         UnkGuiDisplayObject* first = self->labels->label;
         UnkScrollText_lb75894 text(&name);
-        fn_71011ec468(first, text.text, false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(first), text.text, false);
         return;
     }
     UnkScrollStrList_lb75894 parts;
@@ -138,7 +138,7 @@ void fn_7100b75894(UnkScrollMenuEntryItemRenderer_lb75894* self, UnkScrollMenuDa
         UnkGuiDisplayObject* label = node->label;
         UnkScrollText_lb75894 text = part ? UnkScrollText_lb75894(reinterpret_cast<const CRntString*>(part))
                                           : UnkScrollText_lb75894(U" ");
-        fn_71011ec468(label, text.text, false);
+        fn_71011ec468(static_cast<UnkGuiLabel*>(label), text.text, false);
         if (part)
             part = part->next;
     }

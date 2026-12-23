@@ -435,10 +435,10 @@ void fn_7100b2d868(UnkStateOwner* self) {
             fn_71011cdc30(AsDisplayObject(label), false);
             if (g_unk_71726bc570->field_0xb8) {
                 UnkText text(U"#GUI_BOSSRUSH_CONTROLS_LABEL_PLUS");
-                fn_71011ec468(AsDisplayObject(label), text, false);
+                fn_71011ec468(static_cast<UnkGuiLabel*>(AsDisplayObject(label)), text, false);
             } else {
                 UnkText text(U"#GUI_CONTROLS_LABEL_PLUS");
-                fn_71011ec468(AsDisplayObject(label), text, false);
+                fn_71011ec468(static_cast<UnkGuiLabel*>(AsDisplayObject(label)), text, false);
             }
             fn_71011cdc30(AsDisplayObject(label), true);
             fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(label), true);

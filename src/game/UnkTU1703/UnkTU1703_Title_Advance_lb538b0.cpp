@@ -97,7 +97,7 @@ void fn_7100b538b0(UnkTitleScreenA* screen, UnkTitleTarget* target) {
         v.x = 1.0f;
         v.y = 1.0f;
         v.z = 1.0f;
-        fn_7101053c14(fx, &v, 0.5f, 0.5f, 1.0f);
+        fn_7101053c14(fx, 0.5f, 0.5f, &v, 1.0f);
     }
     fn_710002ffb4(&g_unk_717271e8f8->field_0xca8, &g_unk_7172764740);
     self->state = 3;

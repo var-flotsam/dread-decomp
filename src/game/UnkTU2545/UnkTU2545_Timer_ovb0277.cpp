@@ -84,7 +84,7 @@ void fn_7100dd7750(UnkTimerPanel_b0277* self) {
     UnkTimeText_b0277 text(buf);
     fn_71011cdce8(self->field_0x148, false);
     fn_71011cdc30(self->field_0x148, false);
-    fn_71011ec468(self->field_0x148, text.text, false);
+    fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x148), text.text, false);
     fn_71011cdce8(self->field_0x148, true);
     fn_71011cdc30(self->field_0x148, true);
     HIDE(field_0x1a0);

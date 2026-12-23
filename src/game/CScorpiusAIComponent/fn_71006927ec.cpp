@@ -84,7 +84,6 @@ inline u64 KeyOf(const CStrId& id) { return reinterpret_cast<const UnkStringKey_
 struct UnkMissilePart;
 struct UnkMagnetSurfaceHusk_b48;
 // As src/game/CScorpiusAIComponent/fn_7100693150.cpp declares it.
-struct UnkScorpiusAI_l693150;
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704208[2];  // the two husks' names
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704220;
@@ -118,7 +117,7 @@ void fn_71006927ec(UnkScorpiusAI_l6927ec* self) {
     fn_71003aff64(reinterpret_cast<UnkCoreXAI_A2_b73*>(self), 0, 1);
     MakeUnbreakable(g_unk_7172704208[0]);
     MakeUnbreakable(g_unk_7172704208[1]);
-    fn_7100692c8c(reinterpret_cast<UnkScorpiusAI_l693150*>(self), 1, true);
+    fn_7100692c8c(reinterpret_cast<CScorpiusAIComponent*>(self), true, true);
     switch (reinterpret_cast<const UnkScorpiusTunables_l6927ec&>(g_unk_7172703e88).mode) {
     case 1:
         self->vtable->vf_0x208(self, 1, true);

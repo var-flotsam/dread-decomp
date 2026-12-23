@@ -124,7 +124,7 @@ bool fn_7100aa1b08(UnkUsable_laa1b08* self, UnkUser_laa1b08* user, const char* c
             black.x = 0.0f;
             black.y = 0.0f;
             black.z = 0.0f;
-            fn_7101053c14(fx, &black, 0.033f, 1.0f, 1.0f);
+            fn_7101053c14(fx, 0.033f, 1.0f, &black, 1.0f);
         }
     }
     NotifyListeners_laa1b08(self);

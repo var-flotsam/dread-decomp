@@ -32,7 +32,6 @@ struct UnkMissionLogSelf {
 };
 
 UnkMissionLogEntry_b59574* fn_71011c08e4(UnkMissionLogList* list, CStrId* id, s32 mode, bool flag);
-struct UnkSprite_spr;
 
 void fn_7100b59574(UnkMissionLogSelf* self, UnkMissionLogRequest* request, bool flag) {
     if (request->kind == 2)
@@ -56,10 +55,10 @@ void fn_7100b59574(UnkMissionLogSelf* self, UnkMissionLogRequest* request, bool 
     (*reinterpret_cast<void (***)(UnkMissionLogEntry_b59574*, UnkGuiEvent*)>(entry))[0xd8 / 8](entry, &event);
     base::math::CVector2D size;
     f32 height = entry->height;
-    UnkSprite_spr* sprite = reinterpret_cast<UnkSprite_spr*>(self->list);
+    UnkGuiDisplayObject* object = reinterpret_cast<UnkGuiDisplayObject*>(self->list);
     height *= static_cast<f32>(next);
     size.x = entry->width;
     size.y = height;
-    fn_71011cf8d0(sprite, &size);
+    fn_71011cf8d0(object, &size);
     fn_7101202488(&event);
 }
