@@ -81,13 +81,13 @@ struct UnkEmmyActor_l54a3a8 {
 };
 static_assert(__builtin_offsetof(UnkEmmyActor_l54a3a8, movement) == 0x218, "UnkEmmyActor_l54a3a8 layout");
 
-struct UnkEmmyAI_l549ed8 {
+struct UnkEmmyAI_l54a3a8 {
     u8 pad_0x0[0x30];
     UnkEmmyActor_l54a3a8* actor;  // 0x30
     u8 pad_0x38[0x29ee0 - 0x38];
     UnkSource_7100286798* nav_source;  // 0x29ee0
 };
-static_assert(__builtin_offsetof(UnkEmmyAI_l549ed8, nav_source) == 0x29ee0, "UnkEmmyAI_l549ed8 layout");
+static_assert(__builtin_offsetof(UnkEmmyAI_l54a3a8, nav_source) == 0x29ee0, "UnkEmmyAI_l54a3a8 layout");
 
 struct UnkFloor_l54a3a8 {
     u8 pad_0x0[0x10];
@@ -110,6 +110,7 @@ struct UnkTarget_l54a3a8 {
     UnkTargetMovement_l54a3a8* movement;  // 0x200
 };
 
+struct UnkEmmyAI_l549ed8;
 bool fn_7100549ed8(UnkEmmyAI_l549ed8* self);
 UnkMeshPlace_l54a3a8 fn_7100ec1e38(UnkNavMeshManager* self, u16 cell, u8 side, UnkPoint_l54a3a8 from,
                                    UnkPoint_l54a3a8 dir, f32 width, f32 distance);
@@ -129,7 +130,7 @@ static inline bool Near(const CVector3D& a, const CVector3D& b, f32 tolerance) {
            a.z + tolerance >= b.z && a.z - tolerance <= b.z;
 }
 
-static inline bool Sweep(UnkEmmyAI_l549ed8* self, const UnkSweep_l54a3a8& sweep, UnkSweepHit_l54a3a8* hit, f32 width) {
+static inline bool Sweep(UnkEmmyAI_l54a3a8* self, const UnkSweep_l54a3a8& sweep, UnkSweepHit_l54a3a8* hit, f32 width) {
     return fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&sweep),
                          reinterpret_cast<Result*>(hit), width, fn_7100413fd0(self->nav_source), -1.0f);
 }
@@ -139,13 +140,13 @@ static inline CVector3D Forward(UnkEmmyActor_l54a3a8* actor) {
     return CVector3D{m.m[2], m.m[6], m.m[10]};
 }
 
-UnkPoint_l54a3a8 fn_710054a3a8(UnkEmmyAI_l549ed8* self, UnkTarget_l54a3a8* target, const CVector3D* pos,
+UnkPoint_l54a3a8 fn_710054a3a8(UnkEmmyAI_l54a3a8* self, UnkTarget_l54a3a8* target, const CVector3D* pos,
                                bool* unchanged) {
     const f32 kDown = 900.0f;
     const f32 kUp = 100.0f;
 
     UnkPoint_l54a3a8 point(*pos);
-    if (!fn_7100549ed8(self))
+    if (!fn_7100549ed8(reinterpret_cast<UnkEmmyAI_l549ed8*>(self)))
         return point;
 
     f32 width = self->actor->movement ? fn_7100977b20(self->actor->movement) : -1.0f;
