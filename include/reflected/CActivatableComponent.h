@@ -30,7 +30,7 @@ public:
     ~CActivatableComponent() override;
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x40: the blackboard ids of the unit's registered properties, under the owner's name (the name is inferred)
     bool loaded;  // 0x78: set once the component has read its state from the blackboard (the name is inferred)
-    f32 activation;  // 0x7c: how far the component is activated, 1.0 when fully (the name is inferred)
+    f32 activation;  // 0x7c: 1.0 when the component is stored as enabled and 0 when it is stored as disabled, but 1.0 also after any stored state is loaded, a disabled one included (the name is inferred)
 };
 static_assert(sizeof(CActivatableComponent) == 0x80, "CActivatableComponent size");
 #pragma GCC diagnostic push

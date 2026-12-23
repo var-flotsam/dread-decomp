@@ -24,7 +24,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharacterLifeComponent() override;
-    WeakHandle* revive_target = nullptr;  // 0x240: where the owner comes back to life (the name is inferred)
+    WeakHandle* revive_target = nullptr;  // 0x240: where the owner comes back to life; nothing was found that sets it (the name is inferred)
 };
 static_assert(sizeof(CCharacterLifeComponent) == 0x248, "CCharacterLifeComponent size");
 #pragma GCC diagnostic push
