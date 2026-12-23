@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003139c0,1868,drafts/game/CAbilityGhostAura/fn_71003139c0.cpp,calls,3.0,412,lean-r2kh,loop cursor store is promoted out of the loop (the original stores it each pass); the two interpolation paths
+0x71003139c0,1868,drafts/game/CAbilityGhostAura/CAbilityGhostAura_PositionOnTrail_l3139c0.cpp,calls,11.3,360,cloud6,2 spots left (opcodes 93%): the last point's growth path is optimised away (the compiler proves count != 0; th

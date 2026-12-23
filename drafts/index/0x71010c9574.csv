@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010c9574,888,drafts/game/CEnemyMovement/CEnemyMovement_LimitMove_l0c9574.cpp,operations,88.3,26,anyu1222o,two spots; 222 vs 222 insns: query constructor store order (-1 in w8 not w11; id stored after the zeros); the
+0x71010c9574,888,drafts/game/CEnemyMovement/CEnemyMovement_LimitMove_l0c9574.cpp,registers or order,91.4,19,cloud6,only the stores of the segment query's constructor: origin.y/z is stored before the hit's id (-1) is made; so

@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
+#include "base/UnkNoArg.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CAISmartObjectComponent.h"
@@ -153,7 +154,7 @@ static char* FindObject(UnkDropEntity_b0105* entity) {
     return reinterpret_cast<char*>(fn_7100360044(found));
 }
 
-void* fn_71007c01a0(void*, UnkDropEntity_b0105* entity) {
+void* fn_71007c01a0(UnkNoArg, UnkDropEntity_b0105* entity) {
     char* object = FindObject(entity);
     if (!object)
         return nullptr;

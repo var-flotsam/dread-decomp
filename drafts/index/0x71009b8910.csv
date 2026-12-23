@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009b8910,872,drafts/game/CAnimationNavMeshItemStage/CAnimationNavMeshItemStage_EndPoint_l9b8910.cpp,control flow,58.0,91,anyu1222o,876 vs 872 B; one extra branch (not-found tail apparently placed after the name release); orig keeps &self->ob
+0x71009b8910,872,drafts/game/CAnimationNavMeshItemStage/CAnimationNavMeshItemStage_EndPoint_l9b8910.cpp,operations,92.2,17,cloud6,Only the address of self->object is left: the original keeps x21 = self + 8 (ldr x8;[x21;#8]!) and loads throu

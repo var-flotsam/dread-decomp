@@ -115,7 +115,7 @@ void fn_710002af50() {
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (!nn::os::TryWaitEvent(UnkUnit36RequestEvent(request)))
         return;
-    u32 result = fn_710002d320(fn_710002cc34());
+    u32 result = fn_710002d320(fn_710002cc34()).GetInnerValueForDebug();
     UnkUnit36Machine& machine = UnkUnit36GetMachine();
     if (result == 0) {
         machine.state = 9;
@@ -135,7 +135,7 @@ void fn_710002ac00() {
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (!nn::os::TryWaitEvent(UnkUnit36RequestEvent(request)))
         return;
-    u32 result = fn_710002d320(fn_710002cc34());
+    u32 result = fn_710002d320(fn_710002cc34()).GetInnerValueForDebug();
     UnkUnit36Machine& machine = UnkUnit36GetMachine();
     if (result == 0) {
         char* raw = Raw(request);
@@ -287,7 +287,7 @@ void fn_710002b710() {
     UnkUnit36Request& request = g_unk_7101d4f508;
     if (!nn::os::TryWaitEvent(UnkUnit36RequestEvent(request)))
         return;
-    u32 result = fn_710002d320(fn_710002cc34());
+    u32 result = fn_710002d320(fn_710002cc34()).GetInnerValueForDebug();
     UnkUnit36Machine& machine = UnkUnit36GetMachine();
     char* raw = reinterpret_cast<char*>(&request);
     char* mach = reinterpret_cast<char*>(&machine);

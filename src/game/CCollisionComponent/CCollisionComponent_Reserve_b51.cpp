@@ -2,19 +2,8 @@
 // eight 8-byte items) and their 4-byte keys. Names and layouts are placeholders.
 #include <cstring>
 
-#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
-
-struct UnkCollisionEntry_b51 {
-    u32 count;
-    u8 items[0x40];
-};
-
-// count: 0x10
-// capacity: 0x14
-// flags: 0x1c
-// allocator: 0x20
-using UnkCollisionPairArray = base::global::CRntSmallDictionary<u32, UnkCollisionEntry_b51>;
+#include "game/UnkCollisionPairArray.h"
 
 void fn_7100866c74(UnkCollisionPairArray* self, u32 capacity) {
     if (self->capacity >= capacity)
@@ -25,9 +14,9 @@ void fn_7100866c74(UnkCollisionPairArray* self, u32 capacity) {
     if (UnkCollisionEntry_b51* old = self->values) {
         UnkCollisionEntry_b51* dst = entries;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-            memcpy(dst->items, old->items, (u64)old->count * 8);
-            dst->count = old->count;
-            old->count = 0;
+            memcpy(dst->items.storage, old->items.storage, (u64)old->items.count * 8);
+            dst->items.count = old->items.count;
+            old->items.count = 0;
         }
         self->allocator->Free(self->values);
     }

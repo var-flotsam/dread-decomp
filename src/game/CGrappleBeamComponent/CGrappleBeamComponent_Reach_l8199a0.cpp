@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
+#include "game/CGrappleBeamComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
@@ -96,9 +97,6 @@ struct UnkGrappleBeam_l8199a0 {
     u8 pad_0x4c[0x230 - 0x4c];
     UnkGrappleLink_l8199a0* link;  // 0x230
 };
-
-void fn_7100819e90(UnkGrappleBeam_l8199a0* self, const Vector3* end, const Vector3* origin, bool flag, f32 sx, f32 sy,
-                   f32 sz);
 
 inline Vector3 operator*(f32 s, const Vector3& v) {
     return Vector3(s * v.x, s * v.y, s * v.z);

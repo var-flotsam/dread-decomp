@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009c5ca0,204,drafts/game/CNavMeshItemStage/CNavMeshItemStage_HasCellLink_l9c5ca0.cpp,control flow,17.3,42,lean-nt400-b,alloc-on-first-use block placed after the early exits (cold layout) instead of inline before the key check; lo

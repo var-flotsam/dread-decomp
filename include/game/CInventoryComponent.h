@@ -4,8 +4,11 @@
 // 0x710113f978-0x7101149edc). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/global/CRntVector.h"
+#include "game/UnkRecord_7101147868.h"
 #include "types.h"
 
+struct UnkInventory_7101147868;
 struct UnkInventory;
 class CGameBBPropID;
 struct UnkObject_7101141558;
@@ -45,3 +48,4 @@ extern base::global::CStrId g_unk_7172a09380 __attribute__((visibility("hidden")
 s32 fn_71011442a0(UnkInventory* inventory, const CGameBBPropID& item, s32 flag);
 f32 fn_7101142988(UnkInventory* inventory, const CGameBBPropID& item, f32 fallback);
 void fn_71011406b4(UnkInventory* inventory, const CGameBBPropID& item, s32 amount, bool a, bool b, bool c, f32 extra);
+void fn_7101148b6c(UnkInventory_7101147868* self, base::global::CRntVector<UnkRecord_7101147868>* records);

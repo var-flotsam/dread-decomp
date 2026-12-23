@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710081bf14,528,drafts/game/CGrappleBeamComponent/CGrappleBeamComponent_ShouldRelease_l81bf14.cpp,registers or order,95.5,6,anyu1222m,6 insns: zero-velocity movs (s12 before v9); velocity dot fadd operand order; final and/orr/cset order; draft
+0x710081bf14,528,drafts/game/CGrappleBeamComponent/CGrappleBeamComponent_ShouldRelease_l81bf14.cpp,registers or order,99.2,1,lanea1-proof,equiv_test.py --prove-only: proved (symbolic); not recorded: its cross-check needs P-code from Ghidra; absent here

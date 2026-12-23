@@ -3,6 +3,7 @@
 // UnkTU2562_Billboard_ovb0208.cpp), and picking up an item (fn_7100e2e8a4): unless the player's smart object
 // (fn_71006eb114) holds an object that is busy, the item's amount goes to the actor's life (fn_7101160348)
 // and, with bit 0 of flags, the player is told (fn_7101023f04). Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -13,6 +14,7 @@
 #include "game/UnkTU1102.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2560.h"
+#include "game/UnkTU2562.h"
 #include "game/UnkTU39.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"
@@ -74,7 +76,7 @@ static_assert(sizeof(UnkDropRequest2_ovb0208) == 0x50, "request size");
 
 int fn_7100e1c014(void* self, UnkDropTarget_ovb0208* target, UnkDropRequest2_ovb0208* request);
 
-int fn_7100e225e4(void* self, u32 a, UnkDropTarget_ovb0208* target, u32 b, u32 c, u32 d) {
+int fn_7100e225e4(UnkNoArg, u32 a, UnkDropTarget_ovb0208* target, u32 b, u32 c, u32 d) {
     UnkDropRequest2_ovb0208 request;
     request.field_0x48 = 0;
     request.field_0x44 = true;

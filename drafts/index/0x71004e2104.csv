@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004e2104,468,drafts/game/CDaivoSwarmControllerComponent/fn_71004e2104.cpp,registers or order,96.6,4,lean-fam0a,branch order of vf_0x300 test vs null parent; one fmul register
+0x71004e2104,468,drafts/game/CDaivoSwarmControllerComponent/CDaivoSwarmControllerComponent_Update_l4e2104.cpp,registers or order,98.3,2,lanea1,one register: the squared near range is in s1 in the original; s2 in ours (fmul + fcmp); every instruction is

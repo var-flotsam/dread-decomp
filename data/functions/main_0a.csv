@@ -555,7 +555,7 @@ address,size,name,name_source,subsystem,status
 0x7100a16010,352,CCaterzillaSpawnPointComponent::refl_InitClass,reflection,game/components,O
 0x7100a16170,364,fn_7100a16170,unknown,game/components?,O
 0x7100a162dc,36,fn_7100a162dc,unknown,game/components?,O
-0x7100a16300,336,fn_7100a16300,unknown,game/components?,U
+0x7100a16300,336,fn_7100a16300,unknown,game/components?,O
 0x7100a16450,224,fn_7100a16450,unknown,game/components?,O
 0x7100a16530,36,fn_7100a16530,unknown,game/components?,O
 0x7100a16554,384,CCaterzillaSpawnPointComponent_UpdateWaveTimers,inferred,game/components?,O
@@ -812,7 +812,7 @@ address,size,name,name_source,subsystem,status
 0x7100a20e00,356,fn_7100a20e00,unknown,game?,O
 0x7100a20f64,356,fn_7100a20f64,unknown,game?,O
 0x7100a210c8,120,fn_7100a210c8,unknown,game?,O
-0x7100a21140,876,fn_7100a21140,unknown,game?,U
+0x7100a21140,876,fn_7100a21140,unknown,game?,O
 0x7100a214ac,8,fn_7100a214ac,unknown,game?,O
 0x7100a214b4,8,fn_7100a214b4,unknown,game?,O
 0x7100a214bc,8,fn_7100a214bc,unknown,game?,O
@@ -1998,7 +1998,7 @@ address,size,name,name_source,subsystem,status
 0x7100a4c5a4,252,fn_7100a4c5a4,unknown,game/components?,O
 0x7100a4c6a0,224,CColliderTriggerComponent_ReadShapeLink,inferred,game/components?,O
 0x7100a4c780,132,fn_7100a4c780,unknown,game/components?,O
-0x7100a4c804,476,fn_7100a4c804,unknown,game/components?,U
+0x7100a4c804,476,fn_7100a4c804,unknown,game/components?,O
 0x7100a4c9e0,4,fn_7100a4c9e0,unknown,game/components?,O
 0x7100a4c9e4,4,fn_7100a4c9e4,unknown,game/components?,O
 0x7100a4c9e8,28,CColliderTriggerComponent::refl_GetDynamicClass,reflection,game/components,O
@@ -2667,7 +2667,7 @@ address,size,name,name_source,subsystem,status
 0x7100a6777c,56,fn_7100a6777c,unknown,game/components?,O
 0x7100a677b4,3056,fn_7100a677b4,unknown,game/components?,U
 0x7100a683a4,220,fn_7100a683a4,unknown,game/components?,O
-0x7100a68480,1012,fn_7100a68480,unknown,game/components?,U
+0x7100a68480,1012,fn_7100a68480,unknown,game/components?,O
 0x7100a68874,108,fn_7100a68874,unknown,game/components?,O
 0x7100a688e0,28,CWaterTriggerChangeComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100a688fc,132,fn_7100a688fc,unknown,game/components?,O
@@ -3024,7 +3024,7 @@ address,size,name,name_source,subsystem,status
 0x7100a78254,36,fn_7100a78254,unknown,game/components?,O
 0x7100a78278,112,fn_7100a78278,unknown,game/components?,O
 0x7100a782e8,1252,fn_7100a782e8,unknown,game/components?,U
-0x7100a787cc,944,fn_7100a787cc,unknown,game/components?,U
+0x7100a787cc,944,fn_7100a787cc,unknown,game/components?,O
 0x7100a78b7c,76,fn_7100a78b7c,unknown,game/components?,O
 0x7100a78bc8,28,CCapsuleUsableComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100a78be4,132,fn_7100a78be4,unknown,game/components?,O
@@ -3094,7 +3094,7 @@ address,size,name,name_source,subsystem,status
 0x7100a7d540,80,fn_7100a7d540,unknown,game/components?,O
 0x7100a7d590,4,fn_7100a7d590,unknown,game/components?,O
 0x7100a7d594,440,CElectricGeneratorComponent_SetBlackOutLevelAndPlayerOffset,inferred,game/components?,O
-0x7100a7d74c,1016,fn_7100a7d74c,unknown,game/components?,U
+0x7100a7d74c,1016,fn_7100a7d74c,unknown,game/components?,O
 0x7100a7db44,28,CElectricGeneratorComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100a7db60,132,fn_7100a7db60,unknown,game/components?,O
 0x7100a7dbe4,12,fn_7100a7dbe4,unknown,game/components?,O
@@ -3329,7 +3329,7 @@ address,size,name,name_source,subsystem,status
 0x7100a85e6c,512,fn_7100a85e6c,unknown,game/components?,O
 0x7100a8606c,204,fn_7100a8606c,unknown,game/components?,O
 0x7100a86138,376,fn_7100a86138,unknown,game/components?,O
-0x7100a862b0,416,fn_7100a862b0,unknown,game/components?,U
+0x7100a862b0,416,fn_7100a862b0,unknown,game/components?,O
 0x7100a86450,64,fn_7100a86450,unknown,game/components?,O
 0x7100a86490,556,fn_7100a86490,unknown,game/components?,O
 0x7100a866bc,340,fn_7100a866bc,unknown,game/components?,O
@@ -4508,7 +4508,7 @@ address,size,name,name_source,subsystem,status
 0x7100aba68c,68,fn_7100aba68c,unknown,game?,O
 0x7100aba6d0,4,fn_7100aba6d0,unknown,game?,O
 0x7100aba6d4,464,fn_7100aba6d4,unknown,game?,O
-0x7100aba8a4,996,fn_7100aba8a4,unknown,game?,U
+0x7100aba8a4,996,fn_7100aba8a4,unknown,game?,O
 0x7100abac88,56,fn_7100abac88,unknown,game?,O
 0x7100abacc0,4,fn_7100abacc0,unknown,game?,O
 0x7100abacc4,92,fn_7100abacc4,unknown,game?,O
@@ -4638,7 +4638,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac3a60,12,fn_7100ac3a60,unknown,game?,O
 0x7100ac3a6c,12,fn_7100ac3a6c,unknown,game?,O
 0x7100ac3a78,764,fn_7100ac3a78,unknown,game?,O
-0x7100ac3d74,292,fn_7100ac3d74,unknown,game?,U
+0x7100ac3d74,292,fn_7100ac3d74,unknown,game?,m
 0x7100ac3e98,100,fn_7100ac3e98,unknown,game?,O
 0x7100ac3efc,248,fn_7100ac3efc,unknown,game?,O
 0x7100ac3ff4,264,CProjectileMovement_CheckDestroyOnImpactSpeedBooster,inferred,game?,O

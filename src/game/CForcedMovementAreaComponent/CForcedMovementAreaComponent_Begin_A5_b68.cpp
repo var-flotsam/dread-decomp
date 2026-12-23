@@ -4,6 +4,7 @@
 // 0x717271fdc8 (fn_7100872858). Names are placeholders.
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/CVector.h"
+#include "game/CForcedMovementAreaComponent.h"
 #include "game/CInputComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayer.h"
@@ -15,8 +16,6 @@
 struct UnkForcedMovementTarget_A5_b68;
 void* fn_71007ec92c(void* p);
 void fn_71010dae74(UnkForcedMovementTarget_A5_b68* p);
-extern u8 g_unk_717271fdc8[] __attribute__((visibility("hidden")));
-extern u8 g_unk_717271fdd0[] __attribute__((visibility("hidden")));
 
 struct UnkForcedMovementArea_A5_b68 {
     u8 pad_0x0[0x18];

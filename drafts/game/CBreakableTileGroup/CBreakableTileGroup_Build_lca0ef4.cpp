@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "base/global/CRntVector.h"
+#include "base/math/UnkSegment2D.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkQueryObj.h"
 #include "types.h"
@@ -14,11 +15,18 @@ struct UnkTilePoint {
     f32 y;
 };
 
-// One side of the group's rectangle.
+// One side of the group's rectangle, with its length cached on first use (-1 until then).
 struct UnkTileEdge {
     UnkTilePoint from;
     UnkTilePoint to;
-    f32 field_0x10;
+    f32 length;
+
+    void Set(f32 x0, f32 y0, f32 x1, f32 y1) {
+        from.x = x0;
+        from.y = y0;
+        to.x = x1;
+        to.y = y1;
+    }
 };
 
 struct UnkTileBox {
@@ -50,11 +58,10 @@ struct UnkTileGroupBounds {
     f32 originZ;
     u32 cellsX;
     u32 cellsY;
-    f32 minX;
-    f32 minY;
-    f32 maxX;
-    f32 maxY;
-    u32 tileCount;
+    UnkVec2Result min;  // 0x2c
+    UnkVec2Result max;  // 0x34
+    u8 pad_0x3c[0x4];
+    u32 tileCount;  // 0x40
     u8 pad_0x44[0x4];
     UnkQueryObj* tiles;
     UnkTilePoint* tilePositions;
@@ -72,44 +79,35 @@ static inline f32 SnapToCell(f32 v) {
 }
 
 void fn_7100ca0ef4(UnkTileGroupBounds* group) {
-    const f32 snappedMaxX = SnapToCell(group->maxX);
-    const f32 snappedMaxY = SnapToCell(group->maxY);
-    const f32 minX = SnapToCell(group->minX);
-    const f32 minY = SnapToCell(group->minY);
-    const f32 lowZ = group->originZ - 50.0f;
-    const f32 highZ = lowZ + 50.0f;
-
-    group->edges[3].field_0x10 = -1.0f;
-    group->edges[2].field_0x10 = -1.0f;
-    group->edges[1].field_0x10 = -1.0f;
-    group->edges[0].field_0x10 = -1.0f;
-    group->maxX = snappedMaxX;
-    group->maxY = snappedMaxY;
-
-    const u32 cellsX = (u32)((snappedMaxX - minX) / 100.0f) + 1;
-    const u32 cellsY = (u32)((snappedMaxY - minY) / 100.0f) + 1;
-    const f32 maxX = (f32)cellsX * 100.0f + minX;
-    const f32 maxY = (f32)cellsY * 100.0f + minY;
-
-    group->minX = minX;
-    group->minY = minY;
+    const f32 maxX = SnapToCell(group->max.x);
+    const f32 maxY = SnapToCell(group->max.y);
+    group->max.x = maxX;
+    group->max.y = maxY;
+    const f32 minX = SnapToCell(group->min.x);
+    const f32 minY = SnapToCell(group->min.y);
+    group->min.x = minX;
+    group->min.y = minY;
     group->originX = minX;
     group->originY = minY;
+
+    const u32 cellsX = (u32)((maxX - minX) / 100.0f) + 1;
+    const u32 cellsY = (u32)((maxY - minY) / 100.0f) + 1;
     group->cellsX = cellsX;
     group->cellsY = cellsY;
 
-    group->box.Reset();
-    group->box.Add(minX, minY, lowZ);
-    group->box.Add(maxX, maxY, highZ);
+    group->edges[0].length = group->edges[1].length = group->edges[2].length = group->edges[3].length = -1.0f;
 
-    group->edges[0].from = {minX, maxY};
-    group->edges[0].to = {maxX, maxY};
-    group->edges[1].from = {maxX, maxY};
-    group->edges[1].to = {maxX, minY};
-    group->edges[2].from = {maxX, minY};
-    group->edges[2].to = {minX, minY};
-    group->edges[3].from = {minX, minY};
-    group->edges[3].to = {minX, maxY};
+    group->box.Reset();
+    const UnkVec2Result lower = group->min;
+    const f32 lowZ = group->originZ - 50.0f;
+    group->box.Add(lower.x, lower.y, lowZ);
+    const UnkVec2Result upper((f32)cellsX * 100.0f + lower.x, (f32)cellsY * 100.0f + lower.y);
+    group->box.Add(upper.x, upper.y, lowZ + 50.0f);
+
+    group->edges[0].Set(lower.x, upper.y, upper.x, upper.y);
+    group->edges[1].Set(upper.x, upper.y, upper.x, lower.y);
+    group->edges[2].Set(upper.x, lower.y, lower.x, lower.y);
+    group->edges[3].Set(lower.x, lower.y, lower.x, upper.y);
 
     const u32 cellCount = cellsX * cellsY;
     if (cellCount != 0) {
@@ -118,14 +116,16 @@ void fn_7100ca0ef4(UnkTileGroupBounds* group) {
         memset(group->cells, 0xff, (u64)cellCount * sizeof(u32));
 
         for (u32 i = 0; i < group->tileCount; i++) {
-            const UnkTilePoint& pos = group->tilePositions[i];
             UnkQueryObj* tile = &group->tiles[i];
+            const UnkTilePoint& pos = group->tilePositions[i];
             const u32 cx = (u32)((pos.x - group->originX) / 100.0f + 0.5f);
             const u32 cy = (u32)((pos.y - group->originY) / 100.0f + 0.5f);
             tile->field_0x8 = cx;
             tile->field_0xc = cy;
-            tile->field_0x28 = group->originX + (f32)cx * 100.0f;
-            tile->field_0x2c = group->originY + (f32)cy * 100.0f;
+            const f32 x = group->originX + (f32)cx * 100.0f;
+            const f32 y = group->originY + (f32)cy * 100.0f;
+            tile->field_0x28 = x;
+            tile->field_0x2c = y;
             fn_7100c9e968(tile);
             group->cells[group->cellsX * cy + cx] = i;
         }

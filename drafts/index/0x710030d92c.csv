@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710030d92c,1144,drafts/game/CAbilityGhostAura/CAbilityGhostAura_CastAgainstActors_l30d92c.cpp,control flow,74.5,71,cloud6,one spot left (opcodes 98%): the final near-zero and nearer test; the original computes both into one cset/orr

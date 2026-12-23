@@ -13,6 +13,7 @@
 #include "game/CActorComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CInventoryComponent.h"
 #include "game/CProgressStatsManager/CTunableProgressStatManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRecord_7101147868.h"
@@ -37,7 +38,6 @@ struct UnkCounters_b0166;
 struct UnkRenderItemPair_b64a2;
 void fn_71008ca284(UnkCentralUnitDoor_b46a2* door);
 struct UnkInventory_7101147868;
-void fn_7101148b6c(UnkInventory_7101147868* self, CRntVector<UnkRecord_7101147868>* records);
 void CInventoryComponent_AppendSamusInventoryRecord(UnkInventory_7101147868* self,
                                                     CRntVector<UnkRecord_7101147868>* records);
 

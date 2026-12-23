@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710082cb24,452,drafts/game/CPullableGrapplePointComponent/fn_710082cb24.cpp,control flow,69.3,34,lean-fam0a,state-list search: original tests count*8 (lsl+cbz) before the loop; only the barrier form reproduces it; x/y
+0x710082cb24,452,drafts/game/CPullableGrapplePointComponent/CPullableGrapplePointComponent_CanPull_l82cb24.cpp,registers or order,94.7,6,lanea1-proof,equiv_test.py --prove-only: proved (walk); not recorded: its cross-check needs P-code from Ghidra; absent here

@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "base/math/UnkSegment2D.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2509.h"
@@ -16,25 +17,18 @@
 
 extern void* g_unk_7101a5b258[];
 
+// A vector copied component by component.
 struct UnkHitVec_l94c51c {
     f32 x, y, z;
+
     UnkHitVec_l94c51c(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkCollisionHit_l94c51c {
-    UnkRefPtr object;
-    UnkRefPtr field_0x8;
-    s32 id;
-    UnkHitVec_l94c51c point;       // 0x14
-    UnkHitVec_l94c51c field_0x20;  // 0x20
-    UnkHitVec_l94c51c normal;      // 0x2c
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l94c51c()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
+    UnkHitVec_l94c51c(const UnkHitVec_l94c51c& o) : x(o.x), y(o.y), z(o.z) {}
+    UnkHitVec_l94c51c& operator=(const UnkHitVec_l94c51c& o) {
+        x = o.x;
+        y = o.y;
+        z = o.z;
+        return *this;
+    }
 };
 
 // The shape test's hit, without the objects.
@@ -54,6 +48,36 @@ struct UnkShapeQuery_l94c51c {
         vtable = g_unk_7101a5b258 + 2;
         field_0x38 = false;
     }
+};
+
+// A counted reference to the weak handle of the object hit.
+struct UnkHitObject_l94c51c {
+    WeakHandle* ptr = nullptr;
+
+    UnkHitObject_l94c51c() = default;
+    explicit UnkHitObject_l94c51c(WeakHandle* handle) { AssignRef(&ptr, handle); }
+    ~UnkHitObject_l94c51c() {
+        if (WeakHandle* p = ptr) {
+            if (--p->ref_count == 0)
+                p->vf_0x10();
+        }
+    }
+};
+
+struct UnkCollisionHit_l94c51c {
+    UnkHitObject_l94c51c object;
+    UnkRefPtr field_0x8;
+    s32 id;
+    UnkHitVec_l94c51c point;       // 0x14
+    UnkHitVec_l94c51c field_0x20;  // 0x20
+    UnkHitVec_l94c51c normal;      // 0x2c
+    u32 field_0x38;
+    u32 flags;
+    u32 field_0x40;
+
+    UnkCollisionHit_l94c51c(WeakHandle* handle, const UnkShapeQuery_l94c51c& query)
+        : object(handle), id(query.id), point(query.point), field_0x20(query.field_0x18), normal(query.normal),
+          field_0x38(query.field_0x30), flags(query.flags), field_0x40(0) {}
 };
 
 // The ball's own shape.
@@ -101,16 +125,25 @@ static_assert(__builtin_offsetof(UnkMorphBall_l94c51c, state) == 0x2288, "");
 static_assert(__builtin_offsetof(UnkMorphBall_l94c51c, last_floor) == 0x24d0, "");
 static_assert(__builtin_offsetof(UnkMorphBall_l94c51c, landed) == 0x2538, "");
 
-void fn_7100948718(UnkMorphBall_l94c51c* self, base::math::Vector3* position);
-void fn_7100947f64(UnkMorphBall_l94c51c* self, UnkCollisionHit_l94c51c* floor);
+struct UnkProbeSelf_l9488d8;
+struct UnkProbePos_l9488d8;
+struct UnkContactMovement_l947f64;
+struct UnkContactHit_l947f64;
+void fn_7100948718(UnkProbeSelf_l9488d8* self, UnkProbePos_l9488d8* pos);
+void fn_7100947f64(UnkContactMovement_l947f64* self, UnkContactHit_l947f64* hit);
 
 static inline UnkWeakTarget* Target(const UnkCollisionHit_l94c51c* hit) {
-    WeakHandle* handle = static_cast<WeakHandle*>(hit->object.ptr);
+    WeakHandle* handle = hit->object.ptr;
     return handle ? handle->target : nullptr;
 }
 
-static inline bool NotNearZero(f32 v) {
-    return !(v + 0.001f >= 0.0f) || v - 0.001f > 0.0f;
+static inline bool IsNear(f32 a, f32 b) {
+    const f32 eps = 0.001f;
+    return a - eps <= b && a + eps >= b;
+}
+
+inline bool IsNear(const base::math::CVector2D& a, const base::math::CVector2D& b) {
+    return IsNear(a.x, b.x) && IsNear(a.y, b.y);
 }
 
 static inline UnkShapeTester_A5_b68* Tester() {
@@ -123,12 +156,21 @@ static inline UnkShapeTester_A5_b68* Tester() {
     return tester;
 }
 
-static inline UnkShape* ShapeOf(const void* collider) {
-    return static_cast<const UnkCollider_l94c51c*>(collider)->shape;
+static inline UnkShape* ShapeOf(const UnkShape* collider) {
+    return reinterpret_cast<const UnkCollider_l94c51c*>(collider)->shape;
 }
 
-static inline UnkShape* AsCollider(UnkWeakTarget* target) {
-    return reinterpret_cast<UnkShape*>(target);
+// The handle block of a hit object, as the collision code sees it.
+struct UnkColliderHandle_l94c51c {
+    void** vtable;
+    s32 ref_count;
+    UnkShape* collider;  // 0x10
+};
+
+// The collider that `hit` refers to, or null.
+static inline UnkShape* ColliderOf(const UnkCollisionHit_l94c51c* hit) {
+    UnkColliderHandle_l94c51c* handle = reinterpret_cast<UnkColliderHandle_l94c51c*>(hit->object.ptr);
+    return handle ? handle->collider : nullptr;
 }
 
 // The address of a value that lives to the end of the calling expression.
@@ -137,16 +179,29 @@ static inline void* TempPtr(const T& value) {
     return const_cast<T*>(&value);
 }
 
-static inline bool IsHit(const UnkColliderResult& result) {
-    return result.bits & 1;
+static inline f32 Square(f32 v) {
+    return v * v;
 }
 
-// Whether two points are within 30 units of each other.
-static inline bool IsClose(const UnkHitVec_l94c51c& a, const UnkHitVec_l94c51c& b) {
-    f32 dx = a.x - b.x;
-    f32 dy = a.y - b.y;
-    f32 dz = a.z - b.z;
-    return dx * dx + dy * dy + dz * dz < 900.0f;
+// The squared distance between two points.
+static inline f32 DistanceSq(UnkHitVec_l94c51c a, const UnkHitVec_l94c51c& b) {
+    return Square(b.x - a.x) + Square(b.y - a.y) + Square(b.z - a.z);
+}
+
+static inline UnkHitVec_l94c51c operator*(f32 s, const UnkHitVec_l94c51c& v) {
+    return UnkHitVec_l94c51c(s * v.x, s * v.y, s * v.z);
+}
+static inline UnkHitVec_l94c51c operator-(const UnkHitVec_l94c51c& a, const UnkHitVec_l94c51c& b) {
+    return UnkHitVec_l94c51c(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+
+// The point one radius off the surface at `point`, against its reversed normal.
+static inline void SetPosition(base::math::Vector3* position, const UnkHitVec_l94c51c& point,
+                               const UnkHitVec_l94c51c& into, f32 radius) {
+    UnkHitVec_l94c51c centre = point - radius * into;
+    position->x = centre.x;
+    position->y = centre.y;
+    position->z = centre.z;
 }
 
 static inline void CopyHit(UnkCollisionHit_l94c51c* dst, const UnkCollisionHit_l94c51c* src) {
@@ -177,43 +232,34 @@ void fn_710094c51c(UnkMorphBall_l94c51c* self, UnkCollisionHit_l94c51c* hit, bas
     fn_710007b430(&step, &self->velocity);
     UnkShapeQuery_l94c51c query;
     UnkFlagged* flagged = reinterpret_cast<UnkFlagged*>(self);
+    bool close = false;
     // While moving, the ball's shape is swept along `step` against the shape of what `hit` refers to.
-    if ((NotNearZero(step.x) || NotNearZero(step.y)) &&
-        IsHit(fn_7100d541c0(Tester(), ShapeOf(fn_7100976588(flagged)),
-                            TempPtr(fn_7100d36a2c(fn_7100976588(flagged))), ShapeOf(Target(hit)),
-                            TempPtr(fn_7100d36a2c(AsCollider(Target(hit)))),
-                            TempPtr(base::math::CVector2D(step)), &query, false)) &&
-        IsClose(hit->point, query.point)) {
-        f32 radius = shape->radius;
-        position->x = query.point.x - radius * query.field_0x18.x;
-        position->y = query.point.y - radius * query.field_0x18.y;
-        position->z = query.point.z - radius * query.field_0x18.z;
+    if (!IsNear(step, base::math::CVector2D{0.0f, 0.0f})) {
+        UnkCollider_l94c51c* other;
+        u32 result =
+            fn_7100d541c0(Tester(), ShapeOf(fn_7100976588(flagged)), TempPtr(fn_7100d36a2c(fn_7100976588(flagged))),
+                          (other = reinterpret_cast<UnkCollider_l94c51c*>(ColliderOf(hit)))->shape, TempPtr(fn_7100d36a2c(reinterpret_cast<UnkShape*>(other))),
+                          TempPtr(UnkVec2Result(step.x, step.y)), &query, false)
+                .bits;
+        close = (result & 1) && DistanceSq(query.point, hit->point) < 900.0f;
+    }
+    // Within 30 units of the hit's own point.
+    if (close) {
+        SetPosition(position, query.point, query.field_0x18, shape->radius);
 
         UnkWeakTarget* target = Target(hit);
         WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
-        UnkCollisionHit_l94c51c found;
-        found.id = query.id;
-        found.point = query.point;
-        found.field_0x20 = query.field_0x18;
-        found.normal = query.normal;
-        found.field_0x38 = query.field_0x30;
-        found.flags = query.flags;
-        if (handle) {
-            ++handle->ref_count;
-            found.object.ptr = handle;
-        }
+        UnkCollisionHit_l94c51c found(handle, query);
         self->SetHit(&found);
     } else {
-        f32 radius = shape->radius;
-        position->x = hit->point.x - radius * hit->field_0x20.x;
-        position->y = hit->point.y - radius * hit->field_0x20.y;
-        position->z = hit->point.z - radius * hit->field_0x20.z;
+        SetPosition(position, hit->point, hit->field_0x20, shape->radius);
         self->SetHit(hit);
     }
 
-    fn_7100948718(self, position);
+    fn_7100948718(reinterpret_cast<UnkProbeSelf_l9488d8*>(self), reinterpret_cast<UnkProbePos_l9488d8*>(position));
     if (Target(&self->floor)) {
-        fn_7100947f64(self, &self->floor);
+        fn_7100947f64(reinterpret_cast<UnkContactMovement_l947f64*>(self),
+                      reinterpret_cast<UnkContactHit_l947f64*>(&self->floor));
         CopyHit(&self->last_floor, &self->floor);
     }
 }

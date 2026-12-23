@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009c5d6c,1204,drafts/game/CNavMeshItemStage/CNavMeshItemStage_Unregister_l9c5d6c.cpp,calls,15.6,218,lean-y,calls 21 vs 18 (original tail-duplicates manager create + ec1344 and the slot-loop head); key address loaded b
+0x71009c5d6c,1204,drafts/game/CNavMeshItemStage/CNavMeshItemStage_SwitchOff_l9c5d6c.cpp,control flow,31.2,206,cloud6,98.8% of opcodes in order; right frame and calls. Left: the inner walk first test; where the original keeps ls
