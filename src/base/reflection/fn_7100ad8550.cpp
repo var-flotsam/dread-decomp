@@ -53,7 +53,7 @@ static inline void MakeEmpty(StringPoolEntry** id) {
     *id = &g_string_pool->empty;
 }
 
-// As its caller (src/game/UnkTU2553/UnkTU2553_LoadScenario_ldf28d0.cpp) declares it.
+// As its caller (fn_7100df28d0 in src/game/CGameManager.cpp) declares it.
 struct UnkReflRecord_ovb0106;
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.

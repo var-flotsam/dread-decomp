@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100270448,888,drafts/game/navmesh/CFixedDynamicSmartLinkRule/CFixedDynamicSmartLinkRule_Apply_l270448.cpp,operations,7.7,202,anyu1222o,operations; 222 vs 219 insns; opcodes 73% in order: from/to tests' load and compare form (start copy) differ.
+0x7100270448,888,drafts/game/navmesh/CFixedDynamicSmartLinkRule/CFixedDynamicSmartLinkRule_Apply_l270448.cpp,operations,52.7,105,lanec2,same size and instruction count; two orders left: the side and cell checks are swapped (merged by the compiler

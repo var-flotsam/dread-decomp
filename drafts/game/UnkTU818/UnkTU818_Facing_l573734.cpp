@@ -14,6 +14,8 @@
 #include "reflected/CCharClassEmmyVisionConeOnTrack.h"
 #include "types.h"
 
+struct UnkAim_b0258y;
+
 // A navigation path: the cells it starts and ends in (0xffff for none).
 struct UnkFacingPath_l573734 {
     u8 pad_0x0[2];
@@ -56,13 +58,12 @@ struct UnkFacing_l573734 {
 };
 
 inline UnkNavMeshManager* NavMeshManager_l573734() {
-    UnkNavMeshManager* manager = g_unk_71726a4510;
-    if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
+    if (!g_unk_71726a4510) {
+        UnkNavMeshManager* manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }
-    return manager;
+    return g_unk_71726a4510;
 }
 
 static inline bool Walkable(UnkNavMesh* mesh, u16 cell) {
@@ -86,7 +87,8 @@ static inline bool EntersWalkable(UnkFacing_l573734* self) {
     return !Walkable(mesh, path.from) & Walkable(mesh, path.to);
 }
 
-bool fn_7100573734(UnkFacing_l573734* self, bool on_path) {
+bool fn_7100573734(UnkAim_b0258y* aim, bool on_path) {
+    UnkFacing_l573734* self = reinterpret_cast<UnkFacing_l573734*>(aim);
     UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->actor->field_0x220);
     if (fn_710002fb70(self->owner->timer))
         return false;
@@ -107,8 +109,7 @@ bool fn_7100573734(UnkFacing_l573734* self, bool on_path) {
         fn_710007b430(&flat, &forward);
     }
     f32 dot = self->direction.x * flat.x + self->direction.y * flat.y;
-    f32 limit = 0.6f;
-    if (on_path && !EntersWalkable(self))
-        limit = -0.05f;
-    return dot > limit;
+    if (!on_path || EntersWalkable(self))
+        return dot > 0.6f;
+    return dot > -0.05f;
 }

@@ -16,9 +16,6 @@ struct UnkPassOwner_l1e8824;
 struct UnkRect_l1e8824;
 
 void fn_71001d2ea4(UnkRenderTargetA1* target, u32 a, u32* b, CVector4D* color);
-void fn_71001d09a8(UnkRenderTargetA1* target, const CVector4D& v);
-void fn_71001d09b8(UnkRenderTargetA1* target, f32 a, f32 b);
-void fn_71001d09d0(UnkRenderTargetA1* target, f32 a);
 void fn_71001e8a20(UnkPassOwner_l1e8824* self, UnkRect_l1e8824* viewport);
 
 struct UnkViewport_l1e8670 {

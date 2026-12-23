@@ -39,7 +39,8 @@ void fn_7100e907e4(UnkMinimapManager_le907e4* self, f32 dt);
 void fn_7100e90c28(UnkMinimapScene_le90c28* self);
 void fn_7100e911c8(UnkMmOwner_b0199* self);
 void fn_7100e9128c(UnkMinimapTunable_b0200* self);
-void fn_7100e91414(UnkMinimapManager_e9336c* self);
+struct UnkMinimapOwner_le91414;  // the manager, as UnkTU2566_LoadTiles_le91414.cpp spells it
+void fn_7100e91414(UnkMinimapOwner_le91414* self);
 void fn_7100e91d68(UnkMinimapOwner* self);
 void fn_7100e91f18(UnkMinimapManager_e9336c* self);
 void fn_7100e931b0(UnkMinimapOwner_u* self);
@@ -114,7 +115,7 @@ void fn_7100e8fe8c(UnkMinimapManager_e9336c* self, f32 dt) {
         fn_7100e911c8(reinterpret_cast<UnkMmOwner_b0199*>(self));
         fn_7100e9128c(reinterpret_cast<UnkMinimapTunable_b0200*>(self));
         if (self->area_changed) {
-            fn_7100e91414(self);
+            fn_7100e91414(reinterpret_cast<UnkMinimapOwner_le91414*>(self));
             self->area_changed = false;
         }
         inside = true;

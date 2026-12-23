@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710097d3f8,804,drafts/game/ConstructStrIdVectorFromIdArray/ConstructStrIdVectorFromIdArray_Sidestep_l97d3f8.cpp,operations,52.0,96,anyu1222n,one extra instruction (202 vs 201); at-vector stores paired x;y not y;z (and reloads follow); fmul operand ord
+0x710097d3f8,804,drafts/game/ConstructStrIdVectorFromIdArray/ConstructStrIdVectorFromIdArray_Sidestep_l97d3f8.cpp,registers or order,99.0,2,lanec2,one value (the x of the scaled step) is in s2 in the original; s5 in ours; everything else is equal

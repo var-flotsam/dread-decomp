@@ -7,6 +7,7 @@
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/tunable/CTunable.h"
+#include "game/SetGraphicsSlotPointer.h"
 #include "game/UnkGfxJ_b0154.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU177.h"
@@ -33,7 +34,6 @@ char* fn_71001a07fc(char* p0);
 void CreateBlockArrayPoolOf0x3d0ByteBlocks(void* sub, u64, u32 b, void* c);
 void fn_7100159530();
 void fn_7100159810(s32 value);
-void fn_7100160cf0(u32 index, u32 value, u32 slot);
 
 struct UnkGfxD_b0154;
 struct UnkFilterEntry_b0154;
@@ -645,8 +645,6 @@ struct __attribute__((packed)) UnkTargetInfo_b0154t {
     u8 pad_0xc[0x7c];
     u64 field_0x88;
 };
-
-extern UnkTargetInfo_b0154t g_unk_716e595ef8;
 
 
 

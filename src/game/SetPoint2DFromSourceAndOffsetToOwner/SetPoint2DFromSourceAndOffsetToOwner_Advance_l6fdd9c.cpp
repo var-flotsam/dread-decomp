@@ -5,6 +5,7 @@
 #include <algorithm>
 
 #include "base/math/CVector.h"
+#include "game/SetPoint2DFromSourceAndOffsetToOwner.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -13,8 +14,6 @@ using base::math::CVector3D;
 
 struct UnkTU1119_l6ff9c4;
 struct UnkTU1118Stepper;
-bool fn_71006ff330(UnkTU1118Stepper* self);
-bool fn_71006fda48(UnkTU1119_l6ff9c4* self);
 
 struct UnkParams_l6fdd9c {
     u8 pad_0x0[0x68];

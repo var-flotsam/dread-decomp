@@ -5,7 +5,9 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/snd/SoundHandle.h"
+#include "game/CAreaSoundComponent.h"
 #include "game/CAudioComponent.h"
+#include "game/CPositionalSoundComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -37,8 +39,6 @@ struct UnkPositionalSound_l14bfac {
     u8 unk_0x80[8];
     base::snd::SoundHandle handles[2];  // 0x88
 };
-
-void fn_710114bfac(UnkPositionalSound_l14bfac* self, f32 volume, f32 time);
 
 // The volumes a sound object is set to.
 struct UnkVolumes_l199ac4 {
@@ -83,9 +83,6 @@ struct UnkVolumeOwner_l199ac4 {
 };
 
 UnkSoundCtl_l199ac4* fn_7101199e2c(UnkSoundActor_l199ac4* actor);
-void fn_71011814dc(UnkSoundCtl_l199ac4* self, f32 volume, f32 time);
-void fn_7101181520(UnkSoundCtl_l199ac4* self, f32 volume, f32 time);
-void fn_7101181564(UnkSoundCtl_l199ac4* self, f32 volume, f32 time);
 
 void fn_7101196ccc(void* self) {
     UnkVolumeOwner_l199ac4* owner = static_cast<UnkVolumeOwner_l199ac4*>(self);

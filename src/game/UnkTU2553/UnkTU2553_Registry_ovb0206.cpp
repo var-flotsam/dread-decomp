@@ -818,7 +818,6 @@ using base::global::CRntString;
 struct UnkUserDataOwner;
 struct UnkLoadCheckPointSingleton_ovb0118;
 struct UnkMgr_0xf18;
-void fn_7100dfe560(UnkGameManager* self, bool flag);
 void fn_7100ec7364(u8* self);
 
 // The members of the game manager this step touches that the shared layout leaves as padding.
@@ -873,7 +872,7 @@ void fn_7100dfe36c(UnkGameManager* manager) {
         if (Singleton_dfe36c<u8, 0x10, fn_7100ec65fc>(g_unk_71726bc558)[8])
             fn_7100ec7364(Singleton_dfe36c<u8, 0x10, fn_7100ec65fc>(g_unk_71726bc558));
     }
-    fn_7100dfe560(manager, false);
+    fn_7100dfe560(reinterpret_cast<UnkResetManager_ldfe560*>(manager), 0);
     fn_7100e19954(Singleton_dfe36c<UnkLoadCheckPointSingleton_ovb0118, 0x28, fn_7100e17cc8>(g_unk_7172763578), false);
     if (u8* a = self->field_0x29b8) {
         if (u8* b = *reinterpret_cast<u8**>(a + 0x10)) {

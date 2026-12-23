@@ -613,13 +613,12 @@ void fn_7100dee270(UnkGameManager* manager) {
 }
 
 // ---- the handle walk shared by fn_7100dffd48 and fn_7100dfff10
-struct UnkTgmEntity_b205;
-void fn_7100d7b238(UnkTgmEntity_b205* entity, CBlackboard* blackboard);
+#include "game/UnkTU2523.h"
 struct UnkPlayerInfo_lf0bf10;
 void fn_7100f0bf10(UnkPlayerInfo_lf0bf10* self);
 struct UnkTgmHandleTarget_b205 {
     u8 pad_0x0[0x10];
-    UnkTgmEntity_b205* target;
+    UnkEntityGuarded* target;
 };
 struct UnkTgmHandles_b205 {
     u8 pad_0x0[0x38];
@@ -635,12 +634,12 @@ struct UnkTgmHandles_b205 {
     UnkTgmHandleTarget_b205* field_0x29b0;
     UnkTgmHandleTarget_b205* field_0x29b8;
 };
-static inline UnkTgmEntity_b205* TargetOf(UnkTgmHandleTarget_b205* h) { return h ? h->target : nullptr; }
+static inline UnkEntityGuarded* TargetOf(UnkTgmHandleTarget_b205* h) { return h ? h->target : nullptr; }
 
 static inline void ResetHandles(UnkTgmHandles_b205* self) {
     CBlackboard* blackboard = &self->field_0x968;
-    UnkTgmEntity_b205* a = TargetOf(self->field_0x29b8);
-    UnkTgmEntity_b205* c =
+    UnkEntityGuarded* a = TargetOf(self->field_0x29b8);
+    UnkEntityGuarded* c =
         a == TargetOf(self->field_0x2998) ? TargetOf(self->field_0x29a0) : TargetOf(self->field_0x2998);
     if (a)
         fn_7100d7b238(a, blackboard);

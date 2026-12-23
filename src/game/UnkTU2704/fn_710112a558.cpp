@@ -43,7 +43,6 @@ struct UnkActorDefEntry_A1b71;
 struct UnkActor;
 
 bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor);
-bool fn_710119daa0(UnkObjectSet* self, UnkSetObject* const* object);
 ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
 void fn_710112ab08(CSpawnPointComponent* self, base::math::Vector3* pos, base::math::Vector3* angle);
 

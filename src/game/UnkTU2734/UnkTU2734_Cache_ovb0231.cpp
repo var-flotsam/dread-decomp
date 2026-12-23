@@ -126,7 +126,6 @@ struct UnkSweepEntry_b49;
 struct UnkSweepList_b49;
 struct UnkSweepNode_b49;
 void fn_710119e83c(UnkGuiNode_b0231* node);
-void fn_710119dff8(UnkSubAreaGuiCache* self, base::core::CAsset* def, bool flag);
 
 // Whether the actor's definition class matches.
 static inline UnkGuiOwned_b0231* CastOwned(UnkGuiOwned_b0231* o) {

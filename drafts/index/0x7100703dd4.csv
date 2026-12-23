@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100703dd4,536,drafts/game/UnkTU1125/UnkTU1125_Steer_l703dd4.cpp,registers or order,90.3,13,lanec1-held,proved by equiv_test.py --prove-only (symbolic); held: the recorded verdict's cross-check needs Ghidra for its instruction words

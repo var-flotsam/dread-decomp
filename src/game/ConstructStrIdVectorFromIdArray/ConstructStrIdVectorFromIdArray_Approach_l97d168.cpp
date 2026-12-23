@@ -14,6 +14,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1450.h"
+#include "game/UnkTU1461.h"
 #include "types.h"
 
 #include <cmath>
@@ -105,7 +106,6 @@ typedef base::math::Vector3 (*UnkPointFn_l97d168)(UnkPositionSource_b0249* self)
 void fn_710099c184(UnkGrappleState_l97d168* self, UnkMoveData_l97d168* data);
 struct UnkTurnTarget_l983970;
 struct UnkParams_l983e00;
-void fn_710099c364(void* object, UnkTurnTarget_l983970* target, const UnkParams_l983e00& params, bool flag);
 void fn_710097d3f8(UnkApproach_l97d168* self, UnkMoveData_l97d168* data);
 UnkGun_l97e088* fn_710097f1f8(UnkHandler_l97e088* self);
 UnkOwner_l97e088* fn_710097f1a8(UnkHandler_l97e088* self);

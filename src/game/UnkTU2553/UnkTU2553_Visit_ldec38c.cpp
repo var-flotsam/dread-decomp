@@ -5,6 +5,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CMovablePlatformComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
@@ -15,7 +16,6 @@
 struct UnkEntityState;
 bool fn_7100d7b1f8(const UnkEntityState* self);
 struct UnkList_kr;
-UnkList_kr* fn_71009526a4();
 [[noreturn]] void fn_7100e06200();  // throws bad_function_call
 
 struct UnkEntity_dec38c : base::reflection::ReflectedObject {

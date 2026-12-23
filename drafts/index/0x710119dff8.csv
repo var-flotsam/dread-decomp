@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710119dff8,1268,drafts/game/UnkTU2734/fn_710119dff8.cpp,control flow,7.3,269,lean-r2kg,structure and calls line up (inlined node insert; slot vector growth); scheduling and register choice differ f
+0x710119dff8,1268,drafts/game/UnkTU2734/UnkTU2734_AddDef_l19dff8.cpp,control flow,65.0,111,lanec2,one missing check: the original tests the inserted node for null after the insert (cbz x23; twice in the layou

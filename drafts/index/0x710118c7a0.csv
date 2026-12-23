@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710118c7a0,1628,drafts/game/UnkTU2726/fn_710118c7a0.cpp,calls,17.4,333,lean-r2ke,42.5% before the id table fold; 17.4% after: the table is now the full GameManagerIdTable() struct in place of the empty UnkReflSingleton; the same offset read through the old cast form grades the same 17.4%; trymatch reports 42.5% with strict aliasing; the main difference starts earlier: player+0x38 xform address kept in x22 (original rematerializes it); varia/power branch folds to csel

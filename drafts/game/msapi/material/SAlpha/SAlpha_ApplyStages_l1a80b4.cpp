@@ -7,6 +7,7 @@
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
 #include "engine/UnkGraphicsSystem.h"
+#include "game/SetGraphicsSlotPointer.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU211.h"
@@ -15,7 +16,6 @@
 using base::global::CStrId;
 
 void* fn_71001d086c(UnkGraphicsSystem* self, const base::global::CStrId* key);
-void fn_7100160cf0(u32 index, u32 value, u32 slot);
 void fn_7100160b30(u32 a, u32 color, u32 c);
 void fn_7100160c90(u32 a, f32 value, u32 c);
 void fn_7100160bd0(u32 a, f32 value, u32 c);

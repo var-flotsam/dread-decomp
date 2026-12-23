@@ -71,13 +71,6 @@ inline f32 Clamp01(f32 v) {
     return !(v >= 1.0f) ? v : 1.0f;
 }
 
-// How much of the rumble reaches a listener: all of it inside the inner radius, none past the outer.
-inline f32 Falloff(f32 distSq, f32 innerSq, f32 outerSq) {
-    if (innerSq > outerSq)
-        return 1.0f;
-    return Clamp01(1.0f - (distSq - innerSq) / (outerSq - innerSq));
-}
-
 void fn_7100070c40(UnkRumblePlayer* self, void* arg, f32 scale) {
     if (!self->field_0x1a8 || !self->field_0x1a4)
         return;
@@ -94,11 +87,19 @@ void fn_7100070c40(UnkRumblePlayer* self, void* arg, f32 scale) {
 
     f32 innerSq = self->inner_radius * self->inner_radius;
     f32 outerSq = self->outer_radius * self->outer_radius;
-    f32 falloff = Falloff(distSq, innerSq, outerSq);
+    // All of the rumble reaches a listener inside the inner radius, none of it one past the outer.
+    f32 falloff = 1.0f;
+    if (!(innerSq > outerSq)) {
+        f32 part = 1.0f - (distSq - innerSq) / (outerSq - innerSq);
+        f32 capped = !(part >= 1.0f) ? part : 1.0f;
+        falloff = part <= 0.0f ? 0.0f : capped;
+    }
 
+    f32 height = dy * inv * 0.5f + self->frequency * 0.5f;
+    f32 side = dx * inv * 0.5f + self->balance;
     f32 amount = falloff * (self->current * (self->gain * scale * 2.0f));
-    f32 side = Clamp01(dx * inv * 0.5f + self->balance);
-    f32 height = Clamp01(dy * inv * 0.5f + self->frequency * 0.5f);
+    side = Clamp01(side);
+    height = Clamp01(height);
 
     f32 high = amount * 1.5f;
     f32 low = amount * 1.15f;
