@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710099e714,876,drafts/game/CSamusGroundMovementState/CParams/fn_710099e714.cpp,operations,86.3,30,lean-r2ke,request copy keeps &req.params in x20 and stores 3 early; one jump threaded after the close track
+0x710099e714,876,drafts/game/CSamusGroundMovementState/CParams/CParams_StartParkour_l99e714.cpp,operations,90.0,22,laneb1,the original does not jump-thread the three action == -1 tests; and it copies the request's start value and in

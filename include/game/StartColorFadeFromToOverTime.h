@@ -5,7 +5,6 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkStruct_71007455dc;
-struct UnkTarget;
-void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
-void fn_71007456fc(UnkTarget* target, u8 value);
+struct UnkUnit2560Element;
+void fn_710074566c(UnkUnit2560Element* element, const f32* pos);
+void fn_71007456fc(UnkUnit2560Element* element, u8 value);

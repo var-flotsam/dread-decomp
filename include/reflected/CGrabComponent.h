@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassGrabComponent;
+
 class CGrabComponent : public CComponent {
 public:
     // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
@@ -35,10 +37,13 @@ public:
     ~CGrabComponent() override;
     u8 pad_0x3d[0x87];
     ELinkMode eLinkModeAsGrabber;  // 0xc4
-    u8 pad_0xc8[0x130];
+    u8 pad_0xc8[0x100];
+    CCharClassGrabComponent* grab_def;  // 0x1c8: the component's definition as a CCharClassGrabComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x1d0[0x28];
 };
 static_assert(sizeof(CGrabComponent) == 0x1f8, "CGrabComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CGrabComponent, eLinkModeAsGrabber) == 0xc4, "CGrabComponent::eLinkModeAsGrabber");
+static_assert(offsetof(CGrabComponent, grab_def) == 0x1c8, "CGrabComponent::grab_def");
 #pragma GCC diagnostic pop

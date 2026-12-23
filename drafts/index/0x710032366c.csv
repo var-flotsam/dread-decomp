@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710032366c,884,drafts/game/CAbilityOpticCamouflage/fn_710032366c.cpp,operations,5.0,207,lean-r2kg,original saves one more callee-saved reg (x25; hoisted 0.1f bits in the EMMY loop); everything after the prolo
+0x710032366c,884,drafts/game/CAbilityOpticCamouflage/CAbilityOpticCamouflage_CanUse_l32366c.cpp,operations,7.2,205,cloud5,the low score is a shift from the top: instructions 95.7% in the same order. The original tests the 'allowed'

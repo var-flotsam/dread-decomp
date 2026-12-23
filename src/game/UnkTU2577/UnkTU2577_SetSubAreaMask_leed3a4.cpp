@@ -4,7 +4,6 @@
 
 #include "../../game_s7/UnkIter.h"
 #include "base/global/CStrId.h"
-#include "game/UnkCamMask_b0101.h"
 #include "game/UnkMask.h"
 #include "game/UnkSubArea.h"
 #include "game/UnkTU2577.h"
@@ -33,7 +32,7 @@ struct UnkSubAreaNamed_leed3a4 {
     }
 };
 
-void fn_7100eed3a4(void* manager, const base::global::CStrId* id, UnkCamMask_b0101 mask, bool flag) {
+void fn_7100eed3a4(void* manager, const base::global::CStrId* id, UnkMask mask, bool flag) {
     UnkSubAreaMgr_leed3a4* self = static_cast<UnkSubAreaMgr_leed3a4*>(manager);
     if (self->field_0x110 != 0)
         return;

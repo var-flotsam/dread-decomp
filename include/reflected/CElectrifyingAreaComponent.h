@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassElectrifyingAreaComponent;
+
 class CElectrifyingAreaComponent : public CComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -29,10 +31,12 @@ public:
     ~CElectrifyingAreaComponent() override;
     u8 pad_0x3d[0x1];
     bool bShouldUpdateAreaOnStart;  // 0x3e
-    u8 pad_0x3f[0xe9];
+    u8 pad_0x3f[0xe1];
+    CCharClassElectrifyingAreaComponent* electrifying_area_def;  // 0x120: the component's definition as a CCharClassElectrifyingAreaComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CElectrifyingAreaComponent) == 0x128, "CElectrifyingAreaComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CElectrifyingAreaComponent, bShouldUpdateAreaOnStart) == 0x3e, "CElectrifyingAreaComponent::bShouldUpdateAreaOnStart");
+static_assert(offsetof(CElectrifyingAreaComponent, electrifying_area_def) == 0x120, "CElectrifyingAreaComponent::electrifying_area_def");
 #pragma GCC diagnostic pop

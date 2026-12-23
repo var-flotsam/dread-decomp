@@ -1,0 +1,161 @@
+// CPowerBombMovement's unit (tools/tu_map.py unit 1612): queries the collision tree with a circle around the
+// bomb's actor and keeps every breakable tile group it touches, once per id, in the movement's dictionary (a weak
+// handle for each). Names and layouts are placeholders.
+#include "base/global/CRntDictionary.h"
+#include "base/global/CRntVector.h"
+#include "base/math/Matrix44.h"
+#include "base/math/Vector3.h"
+#include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
+#include "game/UnkGameManager.h"
+#include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkTU2510.h"
+#include "game/UnkTU437.h"
+#include "game_s2/WeakHandle.h"
+#include "types.h"
+
+using base::reflection::ReflectedObject;
+
+extern void* g_unk_7101a95690[];
+
+struct UnkPbMovement_lab0ab0;
+
+static inline void ReleaseRef_lab0fdc(UnkRefObject* p) {
+    if (p && --p->ref_count == 0)
+        p->vf_0x10();
+}
+
+// A breakable tile group as this unit reads it.
+struct UnkPbTileGroup_lab0fdc : ReflectedObject {
+    u8 pad_0x8[0x8];
+    u32 id;  // 0x10
+};
+
+struct UnkPbHitShape_lab0fdc {
+    u8 pad_0x0[0x10];
+    ReflectedObject* object;  // 0x10
+};
+
+struct UnkPbHitEntry_lab0fdc : UnkRefObject {
+    u8 pad_0xc[0x4];
+    UnkPbHitShape_lab0fdc* shape;  // 0x10
+};
+
+#pragma pack(push, 4)
+struct UnkPbHitRecord_lab0fdc {
+    UnkPbHitEntry_lab0fdc* first;
+    UnkRefObject* second;
+    u8 pad_0x10[0x38];
+};
+
+// The hits of one query (vtable g_unk_7101a23c80): the records and the collision components among them.
+struct UnkPbHitList_lab0fdc {
+    void** vtable;
+    u32 count;
+    u8 storage[128 * sizeof(UnkPbHitRecord_lab0fdc)];  // 0xc
+    u32 pad_0x240c;
+    u32 componentCount;  // 0x2410
+    u8 componentStorage[128 * sizeof(void*)];
+
+    UnkPbHitRecord_lab0fdc* items() { return reinterpret_cast<UnkPbHitRecord_lab0fdc*>(storage); }
+
+    UnkPbHitList_lab0fdc() {
+        vtable = g_unk_7101a23c80 + 2;
+        count = 0;
+        componentCount = 0;
+    }
+    ~UnkPbHitList_lab0fdc() {
+        componentCount = 0;
+        vtable = g_unk_7101a23c80 + 2;
+        for (u64 i = 0; i < count; i++) {
+            ReleaseRef_lab0fdc(items()[i].second);
+            ReleaseRef_lab0fdc(items()[i].first);
+        }
+        count = 0;
+    }
+};
+#pragma pack(pop)
+static_assert(sizeof(UnkPbHitRecord_lab0fdc) == 0x48, "record");
+static_assert(__builtin_offsetof(UnkPbHitList_lab0fdc, componentCount) == 0x2410, "list");
+
+// The query's visitor (vtable g_unk_7101a95690).
+struct UnkPbHitVisitor_lab0fdc : UnkPbHitList_lab0fdc {
+    UnkPbHitVisitor_lab0fdc() { vtable = g_unk_7101a95690 + 2; }
+};
+
+// A counted reference to a weak handle; a copy is an assignment into an empty reference.
+struct UnkPbTileRef_lab0fdc {
+    WeakHandle* handle = nullptr;
+
+    explicit UnkPbTileRef_lab0fdc(WeakHandle* p) : handle(p) {
+        if (handle)
+            ++handle->ref_count;
+    }
+    UnkPbTileRef_lab0fdc(const UnkPbTileRef_lab0fdc& other) { AssignRef(&handle, other.handle); }
+    ~UnkPbTileRef_lab0fdc() {
+        if (handle && --handle->ref_count == 0)
+            handle->vf_0x10();
+    }
+};
+
+using UnkPbTileMap_lab0fdc = base::global::CRntDictionary<u32, UnkPbTileRef_lab0fdc>;
+
+struct UnkPowerBombMovement_lab0fdc {
+    u8 pad_0x0[0x30];
+    UnkActor* actor;  // 0x30
+    u8 pad_0x38[0x4f0 - 0x38];
+    UnkPbTileMap_lab0fdc tiles;  // 0x4f0
+};
+static_assert(__builtin_offsetof(UnkPowerBombMovement_lab0fdc, tiles.first) == 0x530, "movement");
+
+static inline UnkPbTileMap_lab0fdc::TNode** Bucket(UnkPbTileMap_lab0fdc& tiles, u32 id) {
+    if (tiles.buckets.count == 0)
+        return nullptr;
+    u32 index = id % tiles.buckets.capacity;
+    return tiles.buckets.data + index;
+}
+
+static inline bool Contains(UnkPbTileMap_lab0fdc& tiles, u32 id) {
+    if (UnkPbTileMap_lab0fdc::TNode** bucket = Bucket(tiles, id)) {
+        for (UnkPbTileMap_lab0fdc::TNode* node = *bucket; node; node = node->bucket_next)
+            if (node->key == id)
+                return true;
+    }
+    return false;
+}
+
+static inline base::math::Vector3 Position(const UnkActor* actor) {
+    return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+}
+
+// The shape is built around a point (a temporary that lives while the shape is built).
+static inline const void* Around(const base::math::Vector3& position) {
+    return &position;
+}
+
+void fn_7100ab0fdc(UnkPbMovement_lab0ab0* movement, f32 radius) {
+    auto* self = reinterpret_cast<UnkPowerBombMovement_lab0fdc*>(movement);
+    UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
+    if (!tree)
+        return;
+    UnkPbHitVisitor_lab0fdc hits;
+    bool hit;
+    {
+        UnkLavaDropsShape_A2_b71 shape(Around(Position(self->actor)), radius);
+        hit = QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x80000, reinterpret_cast<UnkShape*>(&shape),
+                                                            reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &hits,
+                                                            0);
+    }
+    if (!hit)
+        return;
+    for (UnkPbHitRecord_lab0fdc *it = hits.items(), *end = it + hits.count; it != end; ++it) {
+        ReflectedObject* object = it->first->shape->object;
+        if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ca0484()))
+            continue;
+        u32 id = static_cast<UnkPbTileGroup_lab0fdc*>(object)->id;
+        if (Contains(self->tiles, id))
+            continue;
+        self->tiles.Insert(id, UnkPbTileRef_lab0fdc(GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object))));
+    }
+}

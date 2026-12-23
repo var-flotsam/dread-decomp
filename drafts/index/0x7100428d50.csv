@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100428d50,1588,drafts/game/CChozoCommanderBeamBurstAttack/CChozoCommanderBeamBurstAttack_Update_l428d50.cpp,registers or order,99.2,3,lean-w2,case 1: mov v2;v1 scheduled after x0/w1 setup before fn_7100426de4

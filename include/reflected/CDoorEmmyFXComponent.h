@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassDoorEmmyFXComponent;
+
 class CDoorEmmyFXComponent : public CComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -23,6 +25,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDoorEmmyFXComponent() override;
-    u8 pad_0x3d[0xfb];
+    u8 pad_0x3d[0xf3];
+    CCharClassDoorEmmyFXComponent* door_emmy_fx_def;  // 0x130: the component's definition as a CCharClassDoorEmmyFXComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CDoorEmmyFXComponent) == 0x138, "CDoorEmmyFXComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CDoorEmmyFXComponent, door_emmy_fx_def) == 0x130, "CDoorEmmyFXComponent::door_emmy_fx_def");
+#pragma GCC diagnostic pop

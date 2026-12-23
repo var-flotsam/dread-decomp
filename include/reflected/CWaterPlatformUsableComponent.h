@@ -25,7 +25,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWaterPlatformUsableComponent() override;
-    u8 pad_0x53c[0x10];
+    alignas(4) u8 pad_0x53c[0x10];
     f32 fTotalMetersToFill;  // 0x54c
     f32 fMetersToBreakValve;  // 0x550
     f32 fSnapToMeters;  // 0x554

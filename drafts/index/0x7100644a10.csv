@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100644a10,636,drafts/game/CQuetzoaChargeAttack/CQuetzoaChargeAttack_CanStart_l644a10.cpp,control flow,69.8,46,anyu1222m,handle-held test: original puts the release call out of line with its own copy of the held test (ours 8 B shor

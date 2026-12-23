@@ -1,5 +1,6 @@
 // Unit 231 (msapi::res::CCameraAnimationResource): moves the pointers of one list entry's data, and
 // of the blocks it refers to, from one base address to another. Names and layouts are placeholders.
+#include "game/UnkTU231.h"
 #include "types.h"
 
 struct Unk0_71001aa9dc;
@@ -31,8 +32,6 @@ struct UnkOwner_71001aa480 {
     UnkBlock_71001aa480* block;  // 0x10
 };
 
-void fn_71001aa8c8(UnkOwner_71001aa9dc* self, UnkNode_71001aa8c8* node, u64 from, u64 to);
-void fn_71001aa9dc(UnkOwner_71001aa9dc* self, Unk0_71001aa9dc* refs, u64 from, u64 to);
 
 // Makes the pointer stored at a location usable while the block is still at `current`.
 static inline void Resolve(u64 location, u8* from, u8* current) {

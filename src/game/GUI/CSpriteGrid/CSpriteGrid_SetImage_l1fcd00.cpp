@@ -80,7 +80,8 @@ void fn_71011b97bc(UnkRecordOwner_b0210* self, const CRntString* name);
 void fn_71011b9a1c(UnkGuiRoot* root, const CRntString* sheet);
 void fn_71011bab90(UnkGuiRoot* root, void* p, u32 frame);
 void fn_71011fd9c8(UnkSpriteGrid_l1fcd00* self);
-void fn_71011fd234(UnkSpriteGrid_l1fcd00* self);
+struct UnkSpriteGrid;
+void fn_71011fd234(UnkSpriteGrid* self);
 
 // Counts one more use of a sheet, by its name.
 static inline void UseSheet_l1fcd00(UnkGuiRoot* root, CRntString name) {
@@ -123,6 +124,6 @@ void fn_71011fcd00(UnkSpriteGrid_l1fcd00* self, const CStrId& id) {
         fn_71011b9a1c(g_unk_717271e8f8, &base::reflection::refl_RntStringOf(sheet));
     }
     fn_71011fd9c8(self);
-    fn_71011fd234(self);
+    fn_71011fd234(reinterpret_cast<UnkSpriteGrid*>(self));
     self->field_0x189 = false;
 }

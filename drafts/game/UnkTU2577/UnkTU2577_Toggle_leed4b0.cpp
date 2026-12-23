@@ -4,7 +4,7 @@
 #include <algorithm>
 
 #include "base/global/CStrId.h"
-#include "game/UnkCamMask_b0101.h"
+#include "game/UnkMask.h"
 #include "../../../src/game_s7/UnkIter.h"
 #include "types.h"
 
@@ -30,9 +30,9 @@ struct UnkSubAreaMgr_leed4b0 {
 };
 static_assert(__builtin_offsetof(UnkSubAreaMgr_leed4b0, entries) == 0x860, "layout");
 
-void fn_7100eed550(void* manager, UnkSubAreaEntry_leed4b0* entry, UnkCamMask_b0101 mask, bool enable, bool instant);
+void fn_7100eed550(void* manager, UnkSubAreaEntry_leed4b0* entry, UnkMask mask, bool enable, bool instant);
 
-void fn_7100eed4b0(void* manager, const CStrId* id, UnkCamMask_b0101 mask, bool enable, bool instant) {
+void fn_7100eed4b0(void* manager, const CStrId* id, UnkMask mask, bool enable, bool instant) {
     auto* self = static_cast<UnkSubAreaMgr_leed4b0*>(manager);
     UnkIter<UnkSubAreaEntry_leed4b0> first{self->entries};
     UnkIter<UnkSubAreaEntry_leed4b0> last{self->entries + self->count};

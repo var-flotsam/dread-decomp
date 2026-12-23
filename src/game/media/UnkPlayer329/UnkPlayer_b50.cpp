@@ -27,7 +27,8 @@ struct UnkPlayerRequest_b50 {
     void* field_0x30;
 };
 
-void fn_7100225314(void* item);
+struct UnkMoviePlayer_l225314;
+bool fn_7100225314(UnkMoviePlayer_l225314* self);
 
 // The worker: while the player runs, takes requests (waiting up to 10 ms each) and runs them.
 void fn_7100223b8c(UnkPlayerThread_b50* thread) {
@@ -36,6 +37,7 @@ void fn_7100223b8c(UnkPlayerThread_b50* thread) {
         u64 message = 0;
         if (nn::os::TimedReceiveMessageQueue(&message, &self->field_0x11e0, nn::TimeSpan::FromMilliSeconds(10)) &&
             message != 0)
-            fn_7100225314(reinterpret_cast<UnkPlayerRequest_b50*>(message)->field_0x30);
+            fn_7100225314(
+                static_cast<UnkMoviePlayer_l225314*>(reinterpret_cast<UnkPlayerRequest_b50*>(message)->field_0x30));
     }
 }

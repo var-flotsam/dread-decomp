@@ -5,7 +5,6 @@
 #include "../../game_s7/UnkIter.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
-#include "game/UnkCamMask_b0101.h"
 #include "game/UnkMask.h"
 #include "game/UnkTU2611.h"
 #include "game/UnkSubArea.h"
@@ -28,7 +27,7 @@ struct UnkSubAreaNamed_leed7b0 {
     }
 };
 
-void fn_7100eed7b0(void* manager, const base::UnkStrIdMember* name, UnkCamMask_b0101 mask, bool enable, bool a,
+void fn_7100eed7b0(void* manager, const base::UnkStrIdMember* name, UnkMask mask, bool enable, bool a,
                    bool b) {
     UnkSubAreaMgr_leed7b0* self = static_cast<UnkSubAreaMgr_leed7b0*>(manager);
     UnkIter<UnkSubArea> first = {self->areas};

@@ -156,7 +156,7 @@ bool fn_710074ddd8(UnkSelf_7100579d08* base_self, UnkTarget* target, UnkMessage_
                 }
                 u64 key = obj->field_0xd0->field_0x30;
                 if (void* effect = fn_7100e1cb50(manager, &key, g_unk_710164aa18))
-                    fn_7100745440(target, effect, 0);
+                    fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(target), effect, 0);
             }
         }
         return true;

@@ -64,9 +64,9 @@ bool fn_71006a0024(UnkScourgeAI_l6a0024* self, s32 mode, f32 angle, f32 length, 
     if (!(a > -1.0f && b > -1.0f))
         return false;
 
-    f32 dx = dir->x, dy = dir->y;
-    f32 rx = ref->x, ry = ref->y;
-    f32 cross = dx * ry - dy * rx;
+    // Positive when `ref` is to the left of `dir`.
+    f32 dir_y = dir->y;
+    f32 cross = ref->y * dir->x - dir_y * ref->x;
     UnkVec2Result r = Turned_l6a0024(dir, cross, angle);
     f32 far = cross < 0.0f ? a : b;
     f32 near = cross < 0.0f ? b : a;
@@ -74,14 +74,17 @@ bool fn_71006a0024(UnkScourgeAI_l6a0024* self, s32 mode, f32 angle, f32 length, 
     fn_710007b430(&p, origin);
     CVector3D point;
 
-    f32 nx = -r.y;
-    f32 ny = r.x;
-    f32 tx = r.x * length + p.x;
-    f32 ty = r.y * length + p.y;
-    f32 x0 = p.x + near * nx, y0 = near * ny + p.y;
-    f32 x1 = p.x - far * nx, y1 = p.y - far * ny;
-    f32 x2 = tx - far * nx, y2 = ty - far * ny;
-    f32 x3 = near * nx + tx, y3 = near * ny + ty;
+    CVector2D forward = {r.x * length, r.y * length};
+    CVector2D normal = {-r.y, r.x};
+    CVector2D end = {forward.x + p.x, forward.y + p.y};
+    f32 x0 = p.x + near * normal.x;
+    f32 x1 = p.x - far * normal.x;
+    f32 y0 = p.y + near * normal.y;
+    f32 y1 = p.y - far * normal.y;
+    f32 x3 = end.x + near * normal.x;
+    f32 y3 = end.y + near * normal.y;
+    f32 x2 = end.x - far * normal.x;
+    f32 y2 = end.y - far * normal.y;
     AddPoint_l6a0024(outline, point, x0, y0);
     AddPoint_l6a0024(outline, point, x1, y1);
     AddPoint_l6a0024(outline, point, x2, y2);

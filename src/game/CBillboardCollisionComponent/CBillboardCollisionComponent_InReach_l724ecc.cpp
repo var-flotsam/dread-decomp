@@ -50,7 +50,7 @@ struct UnkBillboardDef_l724ecc {
 
 struct UnkBillboardItem_l724ecc {
     u8 pad_0x0[0xb8];
-    UnkSwarmMember_ovb6** keys;  // 0xb8
+    UnkUnit2560Element** keys;  // 0xb8
     u32 keyCount;                // 0xc0
     u8 pad_0xc4[0x84];
 };
@@ -89,8 +89,8 @@ struct UnkTransform_l724ecc {
 
 struct UnkTarget_l724ecc {
     void** vtable;
-    bool Accepts(UnkSwarmMember_ovb6* key) {
-        return reinterpret_cast<bool (*)(UnkTarget_l724ecc*, UnkSwarmMember_ovb6*)>(vtable[0x1c8 / 8])(this, key);
+    bool Accepts(UnkUnit2560Element* key) {
+        return reinterpret_cast<bool (*)(UnkTarget_l724ecc*, UnkUnit2560Element*)>(vtable[0x1c8 / 8])(this, key);
     }
 };
 
@@ -140,7 +140,7 @@ UnkQueryResult_l724ecc fn_7100724ecc(UnkBillboardCollision_l724ecc* self, UnkQue
     f32 reach = size + margin;
     f32 reachSq = reach * reach;
     for (u64 i = 0; i < item->keyCount; ++i) {
-        UnkSwarmMember_ovb6* key = item->keys[i];
+        UnkUnit2560Element* key = item->keys[i];
         if (key && !fn_7100744e1c(key))
             continue;
         UnkVec3Result at(transform->m[0][3], transform->m[1][3], transform->m[2][3]);

@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassTimelineComponent;
+
 class CTimelineComponent : public CComponent {
 public:
     // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
@@ -33,6 +35,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTimelineComponent() override;
-    u8 pad_0x3d[0x173];
+    u8 pad_0x3d[0x16b];
+    CCharClassTimelineComponent* timeline_def;  // 0x1a8: the component's definition as a CCharClassTimelineComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CTimelineComponent) == 0x1b0, "CTimelineComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CTimelineComponent, timeline_def) == 0x1a8, "CTimelineComponent::timeline_def");
+#pragma GCC diagnostic pop

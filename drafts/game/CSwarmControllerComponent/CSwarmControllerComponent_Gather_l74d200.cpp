@@ -146,7 +146,7 @@ void fn_710074d200(UnkSwarmController_l74d200* self, UnkMemberList_l74d200* list
             near = !Contains(*taken, member);
         if (!near)
             continue;
-        if (!fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)))
+        if (!fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)))
             continue;
         if (member->target == nullptr || member->target->type->id == 0x7531238cb72381d8ull)
             continue;

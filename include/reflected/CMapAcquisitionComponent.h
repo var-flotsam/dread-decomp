@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassMapAcquisitionComponent;
+
 class CMapAcquisitionComponent : public CUsableComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -29,10 +31,13 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMapAcquisitionComponent() override;
     base::global::CStrId sLiteralID;  // 0x540
-    u8 pad_0x548[0x2f8];
+    u8 pad_0x548[0x2b0];
+    CCharClassMapAcquisitionComponent* map_acquisition_def;  // 0x7f8: the component's definition as a CCharClassMapAcquisitionComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x800[0x40];
 };
 static_assert(sizeof(CMapAcquisitionComponent) == 0x840, "CMapAcquisitionComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CMapAcquisitionComponent, sLiteralID) == 0x540, "CMapAcquisitionComponent::sLiteralID");
+static_assert(offsetof(CMapAcquisitionComponent, map_acquisition_def) == 0x7f8, "CMapAcquisitionComponent::map_acquisition_def");
 #pragma GCC diagnostic pop

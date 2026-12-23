@@ -37,6 +37,11 @@ struct UnkGhostAura_l30c1c0 {
 };
 static_assert(__builtin_offsetof(UnkGhostAura_l30c1c0, dir_x) == 0x3f0, "layout");
 
+// Whether three conditions, all worked out beforehand, hold.
+static inline bool AllOf(bool a, bool b, bool c) {
+    return a && b && c;
+}
+
 void fn_710030c1c0(UnkGhostAura_l30c1c0* self, s32* side, base::math::Vector3* out) {
     *side = 0;
     if (!self->link || !self->link->actor || !self->link->actor->movement)
@@ -47,22 +52,23 @@ void fn_710030c1c0(UnkGhostAura_l30c1c0* self, s32* side, base::math::Vector3* o
     if (!IsNear(speed.z, 0.0f))
         angle = atan2f(speed.y, fabsf(speed.x));
 
-    const UnkAimAngles_l30c1c0* angles = reinterpret_cast<const UnkAimAngles_l30c1c0*>(&g_unk_71726b1438);
-    const bool x_near = IsNear(speed.x, 0.0f);
-    const f32 lower = angles->lower;
-    const f32 upper = angles->upper;
-    if (angle >= lower && !x_near && angle <= upper) {
+    const auto& angles = reinterpret_cast<const UnkAimAngles_l30c1c0&>(g_unk_71726b1438);
+    if (AllOf(angle >= angles.lower, !IsNear(speed.x, 0.0f), angle <= angles.upper)) {
         s32 kind = 1;
         if (!(speed.x > 0.0f && self->dir_x > 0.0f))
             kind = self->dir_x < 0.0f && speed.x < 0.0f ? 1 : 2;
         *side = kind;
     }
 
-    if (*side == 0) {
-        *out = base::math::Vector3(0.0f, 0.0f, 0.0f);
-    } else if (*side == 1) {
-        *out = base::math::Vector3((self->dir_x > 0.0f) - (self->dir_x < 0.0f), 0.0f, 0.0f);
-    } else if (*side == 2) {
+    switch (*side) {
+    case 2:
         *out = base::math::Vector3((self->dir_x < 0.0f) - (self->dir_x > 0.0f), 0.0f, 0.0f);
+        break;
+    case 1:
+        *out = base::math::Vector3((self->dir_x > 0.0f) - (self->dir_x < 0.0f), 0.0f, 0.0f);
+        break;
+    case 0:
+        *out = base::math::Vector3(0.0f, 0.0f, 0.0f);
+        break;
     }
 }

@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassMushroomPlatformComponent;
+
 class CMushroomPlatformComponent : public CLifeComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -27,11 +29,14 @@ public:
     f32 fAlertTimeToRetract;  // 0x3f4
     u8 pad_0x3f8[0x74];
     f32 fRetractedTimeToRelax;  // 0x46c
-    u8 pad_0x470[0xc0];
+    u8 pad_0x470[0xb0];
+    CCharClassMushroomPlatformComponent* mushroom_platform_def;  // 0x520: the component's definition as a CCharClassMushroomPlatformComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x528[0x8];
 };
 static_assert(sizeof(CMushroomPlatformComponent) == 0x530, "CMushroomPlatformComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CMushroomPlatformComponent, fAlertTimeToRetract) == 0x3f4, "CMushroomPlatformComponent::fAlertTimeToRetract");
 static_assert(offsetof(CMushroomPlatformComponent, fRetractedTimeToRelax) == 0x46c, "CMushroomPlatformComponent::fRetractedTimeToRelax");
+static_assert(offsetof(CMushroomPlatformComponent, mushroom_platform_def) == 0x520, "CMushroomPlatformComponent::mushroom_platform_def");
 #pragma GCC diagnostic pop

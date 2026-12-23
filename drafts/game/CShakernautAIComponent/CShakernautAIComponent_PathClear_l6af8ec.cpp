@@ -1,6 +1,6 @@
 // CShakernautAIComponent's unit: aims from a position towards a target and sweeps a shape from behind the
-// aimed pose to the target; the way is clear unless something other than the owner is in it.
-// Names and layouts are placeholders.
+// aimed pose to the target; the way is clear unless no aim reaches it or something other than the actor the
+// component follows is in it. Names and layouts are placeholders.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -132,51 +132,46 @@ inline base::math::Vector3 Cross_l6af8ec(const base::math::Vector3& a, const bas
     return base::math::Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
-// Whether the sweep from behind the aimed pose to the target hits something that is not the owner, or no
-// aim reaches it.
-static bool IsBlocked_l6af8ec(UnkShakernaut_l6af8ec* self, UnkTree* tree, UnkActor* actor, const CVector3D* from,
-                              const CVector3D* to, UnkShape* shape, bool* reachable) {
-    base::math::Vector3 forward = to->x > from->x ? g_unk_710164a698 : g_unk_710164a6a4;
-    base::math::Vector3 up(0.0f, 1.0f, 0.0f);
-    base::math::Vector3 side = Cross_l6af8ec(up, forward);
-    UnkAimMatrix frame;
-    fn_71000769f0(reinterpret_cast<base::math::Matrix44*>(&frame), &side, &up, &forward, from);
-
-    f32 angle;
-    UnkAimMatrix pose;
-    SetIdentity_l6af8ec(pose);
-    fn_71006afc28(self, &frame, to, &angle, &pose, reachable);
-    if (!*reachable)
-        return true;
-
-    CVector3D start = CVector3D{pose.m[3], pose.m[7], pose.m[11]} -
-                      CVector3D{pose.m[0], pose.m[4], pose.m[8]} * 50.0f;
-    CVector2D delta;
-    {
-        CVector3D offset = *to - start;
-        fn_710007b430(&delta, &offset);
-    }
-    UnkAimMatrix xf;
-    SetIdentity_l6af8ec(xf);
-    xf.m[3] = start.x;
-    xf.m[7] = start.y;
-    xf.m[11] = start.z;
-
-    u32 mask = static_cast<UnkPlasmaCollider_l6b5c00*>(self->actor->field_0x1f8)->mask;
-    UnkPlasmaQuery_l6b5c00 query;
-    bool blocked = false;
-    if (SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xf),
-                                       reinterpret_cast<const Vec2*>(&delta), &query, false))
-        blocked = HitActor_l6af8ec(query.hit) != actor;
-    return blocked;
-}
-
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71006af8ec(UnkShakernaut_l6af8ec* self, const CVector3D* from, const CVector3D* to, UnkShape* shape,
                    bool* reachable) {
     UnkActor* actor = fn_7100d7c990(self->actor);
     UnkGameManagerSub_0x608* collision = g_unk_7101d47310->field_0x608;
     UnkTree* tree = collision ? static_cast<UnkTree*>(collision->field_0x820) : nullptr;
-    if (tree && IsBlocked_l6af8ec(self, tree, actor, from, to, shape, reachable))
-        return false;
+    if (tree) {
+        base::math::Vector3 forward = to->x > from->x ? g_unk_710164a698 : g_unk_710164a6a4;
+        base::math::Vector3 up(0.0f, 1.0f, 0.0f);
+        base::math::Vector3 side = Cross_l6af8ec(up, forward);
+        UnkAimMatrix frame;
+        fn_71000769f0(reinterpret_cast<base::math::Matrix44*>(&frame), &side, &up, &forward, from);
+
+        f32 angle;
+        UnkAimMatrix pose;
+        SetIdentity_l6af8ec(pose);
+        fn_71006afc28(self, &frame, to, &angle, &pose, reachable);
+        if (!*reachable)
+            return false;
+
+        CVector3D start = CVector3D{pose.m[3], pose.m[7], pose.m[11]} -
+                          CVector3D{pose.m[0], pose.m[4], pose.m[8]} * 50.0f;
+        CVector2D delta;
+        {
+            CVector3D offset = *to - start;
+            fn_710007b430(&delta, &offset);
+        }
+        UnkAimMatrix xf;
+        SetIdentity_l6af8ec(xf);
+        xf.m[3] = start.x;
+        xf.m[7] = start.y;
+        xf.m[11] = start.z;
+
+        u32 mask = static_cast<UnkPlasmaCollider_l6b5c00*>(self->actor->field_0x1f8)->mask;
+        UnkPlasmaQuery_l6b5c00 query;
+        if (SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xf),
+                                           reinterpret_cast<const Vec2*>(&delta), &query, false)) {
+            if (HitActor_l6af8ec(query.hit) != actor)
+                return false;
+        }
+    }
     return true;
 }

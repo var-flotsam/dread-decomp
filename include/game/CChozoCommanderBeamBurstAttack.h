@@ -9,4 +9,4 @@ extern void* g_unk_7101a35498[];
 struct UnkBurstStart_ovb0135;
 // The commander attack's turn towards its target angle (src/game/CChozoCommanderAttack/fn_7100426de4.cpp);
 // `flag` is handed to the attack's angle query.
-void fn_7100426de4(UnkBurstStart_ovb0135* self, bool flag, f32 speed, f32 min_rate, f32 max_rate);
+void fn_7100426de4(UnkBurstStart_ovb0135* self, f32 speed, f32 min_rate, f32 max_rate, bool flag);

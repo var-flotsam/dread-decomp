@@ -6,11 +6,10 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CQuarentineDoorComponent.h"
 #include "types.h"
 
-extern char g_unk_7101a73188[];
 extern char g_unk_7101a73370[];
-extern char g_unk_7101a733c8[];
 
 template <u32 IdOffset>
 struct UnkActivatable_b44a2;

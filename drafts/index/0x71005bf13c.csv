@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005bf13c,656,drafts/game/UnkTU883/fn_71005bf13c.cpp,registers or order,94.5,9,lean-retry-a,scheduling of the first lookup: original hoists both GOT loads (manager; kind) above the key load
+0x71005bf13c,656,drafts/game/UnkTU883/UnkTU883_Ziplines_l5bf13c.cpp,match,100.0,0,laneb1,byte match; held: needs a ceiling; own-static; 0 to 3

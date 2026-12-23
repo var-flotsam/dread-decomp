@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassPlayerMovement;
+
 class CPlayerMovement : public CCharacterMovement {
 public:
     // The reflected classes nested in it, each defined in a header of its own.
@@ -24,7 +26,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPlayerMovement() override;
-    u8 pad_0x6e8[0xe4];
+    u8 pad_0x6e8[0x28];
+    bool bForcedAnalogInput;  // 0x710: the property bForcedAnalogInput of its reflection, which the getter reads here (the name is the property's)
+    u8 pad_0x711[0xaf];
+    CCharClassPlayerMovement* player_movement_def;  // 0x7c0: the component's definition as a CCharClassPlayerMovement, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x7c8[0x4];
     f32 fImpactImpulseX;  // 0x7cc
     f32 fImpactImpulseY;  // 0x7d0
     f32 fImpactAirImpulseY;  // 0x7d4
@@ -36,6 +42,8 @@ public:
 static_assert(sizeof(CPlayerMovement) == 0x2278, "CPlayerMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CPlayerMovement, bForcedAnalogInput) == 0x710, "CPlayerMovement::bForcedAnalogInput");
+static_assert(offsetof(CPlayerMovement, player_movement_def) == 0x7c0, "CPlayerMovement::player_movement_def");
 static_assert(offsetof(CPlayerMovement, fImpactImpulseX) == 0x7cc, "CPlayerMovement::fImpactImpulseX");
 static_assert(offsetof(CPlayerMovement, fImpactImpulseY) == 0x7d0, "CPlayerMovement::fImpactImpulseY");
 static_assert(offsetof(CPlayerMovement, fImpactAirImpulseY) == 0x7d4, "CPlayerMovement::fImpactAirImpulseY");
