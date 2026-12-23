@@ -202,8 +202,8 @@ void fn_71005f131c(UnkAcidBlobsAttack_l5f131c* self, f32 dt) {
                         Radians(Between(self->def->near_angle, self->def->far_angle, steps / 13.0f));
                     if (entry->big) {
                         gravity += gravity * (1.0f - steps / 13.0f) * 0.7f;
-                        // Keeps the branch: without it the compiler turns the sum into a conditional select.
 #if defined(__aarch64__)
+                        // Keeps the branch: without it the compiler turns the sum into a conditional select.
                         asm volatile("" : "+w"(gravity));
 #endif
                     }
