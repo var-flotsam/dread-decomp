@@ -58,7 +58,7 @@ public:
     f32 cast_back_dist = 0.0f;  // 0x51c: how far back the hit check is started; nothing was found that sets it (the name is inferred)
     f32 life_time_left = -1.0f;  // 0x520: the time left of fMaxLifeTime (the name is inferred)
     bool end_timeline_started = false;  // 0x524: whether the timeline of the projectile's end has been started (the name is inferred)
-    bool hit_stopped = false;  // 0x525: whether a hit has stopped the projectile (the name is inferred)
+    bool hit_blocked = false;  // 0x525: whether the projectile's hit was blocked, doing no damage (the name is inferred)
     CollisionHit last_hit;  // 0x528: the hit the projectile went by last (the name is inferred; game/CollisionHit.h)
     bool follow_shooter = true;  // 0x570: whether the drift is kept up with the shooter's velocity (the name is inferred)
     bool update_angles = true;  // 0x571: whether the update turns the owner (the name is inferred)
@@ -100,7 +100,7 @@ static_assert(offsetof(CProjectileMovement, cast_back_limit_pos) == 0x510, "CPro
 static_assert(offsetof(CProjectileMovement, cast_back_dist) == 0x51c, "CProjectileMovement::cast_back_dist");
 static_assert(offsetof(CProjectileMovement, life_time_left) == 0x520, "CProjectileMovement::life_time_left");
 static_assert(offsetof(CProjectileMovement, end_timeline_started) == 0x524, "CProjectileMovement::end_timeline_started");
-static_assert(offsetof(CProjectileMovement, hit_stopped) == 0x525, "CProjectileMovement::hit_stopped");
+static_assert(offsetof(CProjectileMovement, hit_blocked) == 0x525, "CProjectileMovement::hit_blocked");
 static_assert(offsetof(CProjectileMovement, last_hit) == 0x528, "CProjectileMovement::last_hit");
 static_assert(offsetof(CProjectileMovement, follow_shooter) == 0x570, "CProjectileMovement::follow_shooter");
 static_assert(offsetof(CProjectileMovement, update_angles) == 0x571, "CProjectileMovement::update_angles");
