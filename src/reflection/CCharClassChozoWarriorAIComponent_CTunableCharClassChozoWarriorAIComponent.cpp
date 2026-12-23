@@ -23,15 +23,15 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent
-namespace CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent { extern bool refl_fields_added asm("g_unk_71726d0e40"); }
-namespace CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726d0e00"); }
-namespace CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100496d00"); }
+namespace CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_chozo_warrior_ai_component;
+namespace CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fGrappleTime", 0x24, (DefaultValue, 3.0f));
@@ -40,7 +40,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fShieldDamagePerMelee", 0x30, (DefaultValue, 100.0f));
     DREAD_REFLECTED_FIELD(bool, "bAllowShieldImpactAnim", 0x34, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(f32, "fMinTimeBetweenShieldImpactAnim", 0x38, (DefaultValue, 1.5f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoWarrior");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_warrior_ai_component, "ChozoWarrior");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

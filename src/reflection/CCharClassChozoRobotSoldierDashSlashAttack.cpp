@@ -38,23 +38,21 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierDashSlashAttack, CChar
 const base::reflection::CClass* CCharClassChozoRobotSoldierDashSlashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack
-extern bool refl_fields_added asm("g_unk_71726cb150");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726cb118");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100462138");
+extern CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack g_tunable_char_class_chozo_robot_soldier_dash_slash_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack::refl_AddAttributes(CClass*) {}
 void CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoRobotSoldierDashSlashAttack, fMinAttackDistance), (DefaultValue, -1.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoRobotSoldierDashSlashAttack, fMaxAttackDistance), (DefaultValue, 700.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxTraveledDistance", offsetof(CTunableCharClassChozoRobotSoldierDashSlashAttack, fMaxTraveledDistance), (DefaultValue, 800.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToDisableAttackAfterMeleeSuccess", offsetof(CTunableCharClassChozoRobotSoldierDashSlashAttack, fTimeToDisableAttackAfterMeleeSuccess), (DefaultValue, 15.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoRobotSoldier");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_robot_soldier_dash_slash_attack, "ChozoRobotSoldier");
 }
 bool CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack::refl_Hash() { return -1; }

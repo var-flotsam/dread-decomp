@@ -732,16 +732,16 @@ class NestedClasses(unittest.TestCase):
                                                                set(), {}, {}, {}))
 
     def test_statics_open_the_namespace_only_in_the_namespace_form(self):
-        text = ('namespace CLeaf::CTunableLeaf { extern bool refl_fields_added asm("g_unk_7100000010"); }\n'
+        text = ('namespace CLeaf::CTunableLeaf { extern bool fields_added; }\n'
                 'namespace CLeaf::CTunableLeaf { base::tunable::CTunable* refl_RegisterTunable'
-                + gr.TUNABLE_REGISTER_ARGS + ' asm("fn_7100000030"); }\nnamespace CLeaf::CTunableLeaf {\n')
+                + gr.TUNABLE_REGISTER_ARGS + '; }\nnamespace CLeaf::CTunableLeaf {\n')
         self.assertEqual(gc.STATICS_LINE.findall(text), ["CLeaf::CTunableLeaf"] * 2)
         unit = gc.Unit("CLeaf.cpp", {"CLeaf"}, {}, set(), statics={"CLeaf::CTunableLeaf"})
         everyone = {"CLeaf", "CLeaf::CTunableLeaf", "CMid", "base::core::CRoot"}
         self.assertEqual(gc.clashes(everyone, self.TYPES, [unit]), {})
         self.assertEqual(gc.clashes(everyone - {"CLeaf::CTunableLeaf"}, self.TYPES, [unit]), {"CLeaf": "CLeaf.cpp"})
 
-    def test_statics_of_a_declared_class_at_the_unit_scope(self):
+    def test_statics_of_a_declared_class_are_its_members(self):
         text = "\n".join([
             "extern bool g_unk_7100000010;",
             "extern bool g_unk_7100000020;",
@@ -759,13 +759,12 @@ class NestedClasses(unittest.TestCase):
             "    g_unk_7100000020 = true;",
             "}",
             "}  // namespace B"])
-        out = gr.class_statics_by_name(text, {"A::CTunableA"}).split("\n")
-        self.assertEqual(out[0], 'extern bool refl_fields_added asm("g_unk_7100000010");')
-        self.assertEqual(out[1], 'namespace B { extern bool refl_fields_added asm("g_unk_7100000020"); }')
-        self.assertEqual(out[4], "    if (refl_fields_added)")
-        # two declared classes' statics of one name in one unit: both keep their addresses
-        out = gr.class_statics_by_name(text, {"A::CTunableA", "B"})
-        self.assertEqual(out, text)
+        names = {0x7100000010: "A::CTunableA::fields_added", 0x7100000020: "B::fields_added"}
+        out = gr.class_statics_by_name(text, {"A::CTunableA"}, names).split("\n")
+        self.assertEqual(out[0], "namespace B { extern bool fields_added; }")   # A::CTunableA's is in its header
+        self.assertEqual(out[3], "    if (fields_added)")
+        out = gr.class_statics_by_name(text, {"A::CTunableA", "B"}, names)
+        self.assertNotIn("extern", out)
 
 
 if __name__ == "__main__":

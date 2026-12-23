@@ -20,20 +20,18 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack
-extern bool refl_fields_added asm("g_unk_71726d1ca0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726d1c78");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004a1100");
+extern CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack g_tunable_char_class_cooldown_x_boss_laser_bite_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_AddAttributes(CClass*) {}
 void CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossLaserBiteAttack, bEnabled), (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_cooldown_x_boss_laser_bite_attack, "CooldownXBoss");
 }
 bool CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_Hash() { return -1; }

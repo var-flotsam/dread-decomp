@@ -202,7 +202,7 @@ address,size,name,name_source,subsystem,status
 0x7100407b54,244,CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_GetClass,reflection,game/characters,O
 0x7100407c48,432,CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_AddFields,reflection,game/characters,O
 0x7100407df8,388,CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_InitClass,reflection,game/characters,O
-0x7100407f7c,696,fn_7100407f7c,unknown,game/characters?,O
+0x7100407f7c,696,CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x7100408234,4,CCharClassCentralUnitAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x7100408238,244,CCharClassCentralUnitAIComponent::refl_GetClass,reflection,game/characters,O
 0x710040832c,472,CCharClassCentralUnitAIComponent::refl_AddFields,reflection,game/characters,O
@@ -358,7 +358,7 @@ address,size,name,name_source,subsystem,status
 0x71004171f4,244,CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_GetClass,reflection,game/characters,O
 0x71004172e8,2728,CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_AddFields,reflection,game/characters,O
 0x7100417d90,388,CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_InitClass,reflection,game/characters,O
-0x7100417f14,696,fn_7100417f14,unknown,game/characters?,O
+0x7100417f14,696,CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_RegisterTunable,reflection,game/characters?,O
 0x71004181cc,4,CCharClassBlockableWarningRadius::refl_AddAttributes,reflection,game/characters,O
 0x71004181d0,244,CCharClassBlockableWarningRadius::refl_GetClass,reflection,game/characters,O
 0x71004182c4,4,CCharClassBlockableWarningRadius::refl_AddFields,reflection,game/characters,O
@@ -471,7 +471,7 @@ address,size,name,name_source,subsystem,status
 0x710041bbf0,244,CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_GetClass,reflection,game/characters,O
 0x710041bce4,800,CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_AddFields,reflection,game/characters,O
 0x710041c004,388,CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_InitClass,reflection,game/characters,O
-0x710041c188,696,fn_710041c188,unknown,game/characters?,O
+0x710041c188,696,CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x710041c440,48,fn_710041c440,unknown,game/characters?,O
 0x710041c470,4,fn_710041c470,unknown,game/characters?,O
 0x710041c474,36,fn_710041c474,unknown,game/characters?,O
@@ -531,7 +531,7 @@ address,size,name,name_source,subsystem,status
 0x710041d460,244,CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack::refl_GetClass,reflection,game/characters,O
 0x710041d554,2432,CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack::refl_AddFields,reflection,game/characters,O
 0x710041ded4,388,CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack::refl_InitClass,reflection,game/characters,O
-0x710041e058,696,fn_710041e058,unknown,game/characters?,O
+0x710041e058,696,CCharClassChozoCommanderBeamBurstAttack::CTunableCharClassChozoCommanderBeamBurstAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x710041e310,48,fn_710041e310,unknown,game/characters?,O
 0x710041e340,4,fn_710041e340,unknown,game/characters?,O
 0x710041e344,36,fn_710041e344,unknown,game/characters?,O
@@ -1288,7 +1288,7 @@ address,size,name,name_source,subsystem,status
 0x710043d868,244,CChozoCommanderUltimateGrabAttack::CTunableCommanderUltimateGrab::refl_GetClass,reflection,game/ai,O
 0x710043d95c,124,CChozoCommanderUltimateGrabAttack::CTunableCommanderUltimateGrab::refl_AddFields,reflection,game/ai,O
 0x710043d9d8,388,CChozoCommanderUltimateGrabAttack::CTunableCommanderUltimateGrab::refl_InitClass,reflection,game/ai,O
-0x710043db5c,696,fn_710043db5c,unknown,game/ai?,O
+0x710043db5c,696,CChozoCommanderUltimateGrabAttack::CTunableCommanderUltimateGrab::refl_RegisterTunable,reflection,game/ai?,O
 0x710043de14,976,fn_710043de14,unknown,game/ai?,U
 0x710043e1e4,100,fn_710043e1e4,unknown,game/ai?,O
 0x710043e248,1556,fn_710043e248,unknown,game/ai?,O
@@ -1536,7 +1536,7 @@ address,size,name,name_source,subsystem,status
 0x710044bd24,244,CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent::refl_GetClass,reflection,game/characters,O
 0x710044be18,3688,CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent::refl_AddFields,reflection,game/characters,O
 0x710044cc80,388,CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent::refl_InitClass,reflection,game/characters,O
-0x710044ce04,696,fn_710044ce04,unknown,game/characters?,O
+0x710044ce04,696,CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x710044d0bc,4,CCharClassChozoCommanderAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x710044d0c0,244,CCharClassChozoCommanderAIComponent::refl_GetClass,reflection,game/characters,O
 0x710044d1b4,3380,CCharClassChozoCommanderAIComponent::refl_AddFields,reflection,game/characters,O
@@ -1840,7 +1840,7 @@ address,size,name,name_source,subsystem,status
 0x710045e2dc,244,CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack::refl_GetClass,reflection,game/characters,O
 0x710045e3d0,796,CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack::refl_AddFields,reflection,game/characters,O
 0x710045e6ec,388,CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack::refl_InitClass,reflection,game/characters,O
-0x710045e870,696,fn_710045e870,unknown,game/characters?,O
+0x710045e870,696,CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x710045eb28,4,CCharClassChozoRobotSoldierCannonShotAttack::refl_AddAttributes,reflection,game/characters,O
 0x710045eb2c,244,CCharClassChozoRobotSoldierCannonShotAttack::refl_GetClass,reflection,game/characters,O
 0x710045ec20,148,CCharClassChozoRobotSoldierCannonShotAttack::refl_AddFields,reflection,game/characters,O
@@ -2008,7 +2008,7 @@ address,size,name,name_source,subsystem,status
 0x7100461ba0,244,CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack::refl_GetClass,reflection,game/characters,O
 0x7100461c94,800,CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack::refl_AddFields,reflection,game/characters,O
 0x7100461fb4,388,CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack::refl_InitClass,reflection,game/characters,O
-0x7100462138,696,fn_7100462138,unknown,game/characters?,O
+0x7100462138,696,CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x71004623f0,52,fn_71004623f0,unknown,game/characters?,O
 0x7100462424,4,fn_7100462424,unknown,game/characters?,O
 0x7100462428,36,fn_7100462428,unknown,game/characters?,O
@@ -2040,7 +2040,7 @@ address,size,name,name_source,subsystem,status
 0x7100462918,244,CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_GetClass,reflection,game/characters,O
 0x7100462a0c,1124,CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_AddFields,reflection,game/characters,O
 0x7100462e70,388,CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_InitClass,reflection,game/characters,O
-0x7100462ff4,696,fn_7100462ff4,unknown,game/characters?,O
+0x7100462ff4,696,CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x71004632ac,52,fn_71004632ac,unknown,game/characters?,O
 0x71004632e0,4,fn_71004632e0,unknown,game/characters?,O
 0x71004632e4,36,fn_71004632e4,unknown,game/characters?,O
@@ -2068,7 +2068,7 @@ address,size,name,name_source,subsystem,status
 0x710046357c,244,CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_GetClass,reflection,game/characters,O
 0x7100463670,476,CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_AddFields,reflection,game/characters,O
 0x710046384c,388,CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_InitClass,reflection,game/characters,O
-0x71004639d0,696,fn_71004639d0,unknown,game/characters?,O
+0x71004639d0,696,CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x7100463c88,4,CCharClassChozoRobotSoldierUppercutAttack::refl_AddAttributes,reflection,game/characters,O
 0x7100463c8c,244,CCharClassChozoRobotSoldierUppercutAttack::refl_GetClass,reflection,game/characters,O
 0x7100463d80,876,CCharClassChozoRobotSoldierUppercutAttack::refl_AddFields,reflection,game/characters,O
@@ -2316,7 +2316,7 @@ address,size,name,name_source,subsystem,status
 0x710046cbd4,244,CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent::refl_GetClass,reflection,game/characters,O
 0x710046ccc8,2264,CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent::refl_AddFields,reflection,game/characters,O
 0x710046d5a0,388,CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent::refl_InitClass,reflection,game/characters,O
-0x710046d724,696,fn_710046d724,unknown,game/characters?,O
+0x710046d724,696,CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x710046d9dc,4,CCharClassChozoRobotSoldierAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x710046d9e0,244,CCharClassChozoRobotSoldierAIComponent::refl_GetClass,reflection,game/characters,O
 0x710046dad4,1276,CCharClassChozoRobotSoldierAIComponent::refl_AddFields,reflection,game/characters,O
@@ -2649,7 +2649,7 @@ address,size,name,name_source,subsystem,status
 0x710047b124,244,CCharClassChozoWarriorXChangeWallAttack::CTunableCharClassChozoWarriorXChangeWallAttack::refl_GetClass,reflection,game/characters,O
 0x710047b218,472,CCharClassChozoWarriorXChangeWallAttack::CTunableCharClassChozoWarriorXChangeWallAttack::refl_AddFields,reflection,game/characters,O
 0x710047b3f0,388,CCharClassChozoWarriorXChangeWallAttack::CTunableCharClassChozoWarriorXChangeWallAttack::refl_InitClass,reflection,game/characters,O
-0x710047b574,696,fn_710047b574,unknown,game/characters?,O
+0x710047b574,696,CCharClassChozoWarriorXChangeWallAttack::CTunableCharClassChozoWarriorXChangeWallAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x710047b82c,4,CCharClassChozoWarriorXChangeWallAttack::refl_AddAttributes,reflection,game/characters,O
 0x710047b830,244,CCharClassChozoWarriorXChangeWallAttack::refl_GetClass,reflection,game/characters,O
 0x710047b924,4,CCharClassChozoWarriorXChangeWallAttack::refl_AddFields,reflection,game/characters,O
@@ -2681,7 +2681,7 @@ address,size,name,name_source,subsystem,status
 0x710047bd4c,244,CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_GetClass,reflection,game/characters,O
 0x710047be40,476,CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_AddFields,reflection,game/characters,O
 0x710047c01c,388,CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_InitClass,reflection,game/characters,O
-0x710047c1a0,696,fn_710047c1a0,unknown,game/characters?,O
+0x710047c1a0,696,CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x710047c458,4,CCharClassChozoWarriorXGlaiveSpinAttack::refl_AddAttributes,reflection,game/characters,O
 0x710047c45c,244,CCharClassChozoWarriorXGlaiveSpinAttack::refl_GetClass,reflection,game/characters,O
 0x710047c550,4,CCharClassChozoWarriorXGlaiveSpinAttack::refl_AddFields,reflection,game/characters,O
@@ -2714,7 +2714,7 @@ address,size,name,name_source,subsystem,status
 0x710047ca70,1708,CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_AddFields,reflection,game/characters,O
 0x710047d11c,388,CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_InitClass,reflection,game/characters,O
 0x710047d2a0,124,fn_710047d2a0,unknown,game/characters?,O
-0x710047d31c,696,fn_710047d31c,unknown,game/characters?,O
+0x710047d31c,696,CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x710047d5d4,4,CCharClassChozoWarriorXLandAttack::refl_AddAttributes,reflection,game/characters,O
 0x710047d5d8,244,CCharClassChozoWarriorXLandAttack::refl_GetClass,reflection,game/characters,O
 0x710047d6cc,4,CCharClassChozoWarriorXLandAttack::refl_AddFields,reflection,game/characters,O
@@ -2746,7 +2746,7 @@ address,size,name,name_source,subsystem,status
 0x710047dc90,244,CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_GetClass,reflection,game/characters,O
 0x710047dd84,636,CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_AddFields,reflection,game/characters,O
 0x710047e000,388,CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_InitClass,reflection,game/characters,O
-0x710047e184,696,fn_710047e184,unknown,game/characters?,O
+0x710047e184,696,CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x710047e43c,4,CCharClassChozoWarriorXSpitAttack::refl_AddAttributes,reflection,game/characters,O
 0x710047e440,244,CCharClassChozoWarriorXSpitAttack::refl_GetClass,reflection,game/characters,O
 0x710047e534,4,CCharClassChozoWarriorXSpitAttack::refl_AddFields,reflection,game/characters,O
@@ -2778,7 +2778,7 @@ address,size,name,name_source,subsystem,status
 0x710047e95c,244,CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack::refl_GetClass,reflection,game/characters,O
 0x710047ea50,800,CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack::refl_AddFields,reflection,game/characters,O
 0x710047ed70,388,CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack::refl_InitClass,reflection,game/characters,O
-0x710047eef4,696,fn_710047eef4,unknown,game/characters?,O
+0x710047eef4,696,CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x710047f1ac,4,CCharClassChozoWarriorXUltimateGrabAttack::refl_AddAttributes,reflection,game/characters,O
 0x710047f1b0,244,CCharClassChozoWarriorXUltimateGrabAttack::refl_GetClass,reflection,game/characters,O
 0x710047f2a4,208,CCharClassChozoWarriorXUltimateGrabAttack::refl_AddFields,reflection,game/characters,O
@@ -2810,7 +2810,7 @@ address,size,name,name_source,subsystem,status
 0x710047f7ac,244,CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_GetClass,reflection,game/characters,O
 0x710047f8a0,476,CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_AddFields,reflection,game/characters,O
 0x710047fa7c,388,CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_InitClass,reflection,game/characters,O
-0x710047fc00,696,fn_710047fc00,unknown,game/characters?,O
+0x710047fc00,696,CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x710047feb8,4,CCharClassChozoWarriorXWallClimbAttack::refl_AddAttributes,reflection,game/characters,O
 0x710047febc,244,CCharClassChozoWarriorXWallClimbAttack::refl_GetClass,reflection,game/characters,O
 0x710047ffb0,4,CCharClassChozoWarriorXWallClimbAttack::refl_AddFields,reflection,game/characters,O
@@ -2961,7 +2961,7 @@ address,size,name,name_source,subsystem,status
 0x7100486408,244,CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_GetClass,reflection,game/ai,O
 0x71004864fc,124,CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_AddFields,reflection,game/ai,O
 0x7100486578,388,CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_InitClass,reflection,game/ai,O
-0x71004866fc,696,fn_71004866fc,unknown,game/ai?,O
+0x71004866fc,696,CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_RegisterTunable,reflection,game/ai?,O
 0x71004869b4,976,fn_71004869b4,unknown,game/ai?,M
 0x7100486d84,100,fn_7100486d84,unknown,game/ai?,O
 0x7100486de8,1568,fn_7100486de8,unknown,game/ai?,O
@@ -3217,7 +3217,7 @@ address,size,name,name_source,subsystem,status
 0x7100490e64,244,CCharClassChozoWarriorDeflectorShieldAttack::CTunableCharClassChozoWarriorShieldAttack::refl_GetClass,reflection,game/characters,O
 0x7100490f58,480,CCharClassChozoWarriorDeflectorShieldAttack::CTunableCharClassChozoWarriorShieldAttack::refl_AddFields,reflection,game/characters,O
 0x7100491138,388,CCharClassChozoWarriorDeflectorShieldAttack::CTunableCharClassChozoWarriorShieldAttack::refl_InitClass,reflection,game/characters,O
-0x71004912bc,696,fn_71004912bc,unknown,game/characters?,O
+0x71004912bc,696,CCharClassChozoWarriorDeflectorShieldAttack::CTunableCharClassChozoWarriorShieldAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x7100491574,4,CCharClassChozoWarriorDeflectorShieldAttack::refl_AddAttributes,reflection,game/characters,O
 0x7100491578,244,CCharClassChozoWarriorDeflectorShieldAttack::refl_GetClass,reflection,game/characters,O
 0x710049166c,4,CCharClassChozoWarriorDeflectorShieldAttack::refl_AddFields,reflection,game/characters,O
@@ -3249,7 +3249,7 @@ address,size,name,name_source,subsystem,status
 0x7100491a8c,244,CCharClassChozoWarriorGlaiveSpinAttack::CTunableCharClassChozoWarriorGlaiveSpinAttack::refl_GetClass,reflection,game/characters,O
 0x7100491b80,476,CCharClassChozoWarriorGlaiveSpinAttack::CTunableCharClassChozoWarriorGlaiveSpinAttack::refl_AddFields,reflection,game/characters,O
 0x7100491d5c,388,CCharClassChozoWarriorGlaiveSpinAttack::CTunableCharClassChozoWarriorGlaiveSpinAttack::refl_InitClass,reflection,game/characters,O
-0x7100491ee0,696,fn_7100491ee0,unknown,game/characters?,O
+0x7100491ee0,696,CCharClassChozoWarriorGlaiveSpinAttack::CTunableCharClassChozoWarriorGlaiveSpinAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x7100492198,4,CCharClassChozoWarriorGlaiveSpinAttack::refl_AddAttributes,reflection,game/characters,O
 0x710049219c,244,CCharClassChozoWarriorGlaiveSpinAttack::refl_GetClass,reflection,game/characters,O
 0x7100492290,4,CCharClassChozoWarriorGlaiveSpinAttack::refl_AddFields,reflection,game/characters,O
@@ -3281,7 +3281,7 @@ address,size,name,name_source,subsystem,status
 0x71004926bc,244,CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack::refl_GetClass,reflection,game/characters,O
 0x71004927b0,640,CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack::refl_AddFields,reflection,game/characters,O
 0x7100492a30,388,CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack::refl_InitClass,reflection,game/characters,O
-0x7100492bb4,696,fn_7100492bb4,unknown,game/characters?,O
+0x7100492bb4,696,CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x7100492e6c,4,CCharClassChozoWarriorGlaiveWalljumpAttack::refl_AddAttributes,reflection,game/characters,O
 0x7100492e70,244,CCharClassChozoWarriorGlaiveWalljumpAttack::refl_GetClass,reflection,game/characters,O
 0x7100492f64,4,CCharClassChozoWarriorGlaiveWalljumpAttack::refl_AddFields,reflection,game/characters,O
@@ -3414,7 +3414,7 @@ address,size,name,name_source,subsystem,status
 0x7100496624,244,CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent::refl_GetClass,reflection,game/characters,O
 0x7100496718,1124,CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent::refl_AddFields,reflection,game/characters,O
 0x7100496b7c,388,CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent::refl_InitClass,reflection,game/characters,O
-0x7100496d00,696,fn_7100496d00,unknown,game/characters?,O
+0x7100496d00,696,CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x7100496fb8,4,CCharClassChozoWarriorAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x7100496fbc,244,CCharClassChozoWarriorAIComponent::refl_GetClass,reflection,game/characters,O
 0x71004970b0,884,CCharClassChozoWarriorAIComponent::refl_AddFields,reflection,game/characters,O
@@ -3631,7 +3631,7 @@ address,size,name,name_source,subsystem,status
 0x71004a0d54,244,CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_GetClass,reflection,game/characters,O
 0x71004a0e48,308,CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_AddFields,reflection,game/characters,O
 0x71004a0f7c,388,CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_InitClass,reflection,game/characters,O
-0x71004a1100,696,fn_71004a1100,unknown,game/characters?,O
+0x71004a1100,696,CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x71004a13b8,4,CCharClassCooldownXBossLaserBiteAttack::refl_AddAttributes,reflection,game/characters,O
 0x71004a13bc,244,CCharClassCooldownXBossLaserBiteAttack::refl_GetClass,reflection,game/characters,O
 0x71004a14b0,384,CCharClassCooldownXBossLaserBiteAttack::refl_AddFields,reflection,game/characters,O
@@ -3661,7 +3661,7 @@ address,size,name,name_source,subsystem,status
 0x71004a1a2c,244,CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_GetClass,reflection,game/characters,O
 0x71004a1b20,476,CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_AddFields,reflection,game/characters,O
 0x71004a1cfc,388,CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_InitClass,reflection,game/characters,O
-0x71004a1e80,696,fn_71004a1e80,unknown,game/characters?,O
+0x71004a1e80,696,CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x71004a2138,716,fn_71004a2138,unknown,unknown,O
 0x71004a2404,384,base::reflection::refl_InitType<ELavaCarpetState>,reflection,engine/reflection,O
 0x71004a2584,4,CCooldownXBossLavaCarpetDef::refl_AddAttributes,reflection,game,O
@@ -3964,7 +3964,7 @@ address,size,name,name_source,subsystem,status
 0x71004aa3a8,244,CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_GetClass,reflection,game/characters,O
 0x71004aa49c,476,CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_AddFields,reflection,game/characters,O
 0x71004aa678,388,CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_InitClass,reflection,game/characters,O
-0x71004aa7fc,696,fn_71004aa7fc,unknown,game/characters?,O
+0x71004aa7fc,696,CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x71004aaab4,524,fn_71004aaab4,unknown,unknown,O
 0x71004aacc0,384,base::reflection::refl_InitType<ELavaDropArm>,reflection,engine/reflection,O
 0x71004aae40,332,fn_71004aae40,unknown,unknown,O
@@ -4295,7 +4295,7 @@ address,size,name,name_source,subsystem,status
 0x71004b39f8,244,CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_GetClass,reflection,game/characters,O
 0x71004b3aec,308,CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_AddFields,reflection,game/characters,O
 0x71004b3c20,388,CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_InitClass,reflection,game/characters,O
-0x71004b3da4,696,fn_71004b3da4,unknown,game/characters?,O
+0x71004b3da4,696,CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x71004b405c,4,CCharClassCooldownXBossReaperAttack::refl_AddAttributes,reflection,game/characters,O
 0x71004b4060,244,CCharClassCooldownXBossReaperAttack::refl_GetClass,reflection,game/characters,O
 0x71004b4154,4,CCharClassCooldownXBossReaperAttack::refl_AddFields,reflection,game/characters,O
@@ -4325,7 +4325,7 @@ address,size,name,name_source,subsystem,status
 0x71004b455c,244,CCharClassCooldownXBossStrongWhipAttack::CTunableCharClassCooldownXBossStrongWhipAttack::refl_GetClass,reflection,game/characters,O
 0x71004b4650,308,CCharClassCooldownXBossStrongWhipAttack::CTunableCharClassCooldownXBossStrongWhipAttack::refl_AddFields,reflection,game/characters,O
 0x71004b4784,388,CCharClassCooldownXBossStrongWhipAttack::CTunableCharClassCooldownXBossStrongWhipAttack::refl_InitClass,reflection,game/characters,O
-0x71004b4908,696,fn_71004b4908,unknown,game/characters?,O
+0x71004b4908,696,CCharClassCooldownXBossStrongWhipAttack::CTunableCharClassCooldownXBossStrongWhipAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x71004b4bc0,4,CCharClassCooldownXBossStrongWhipAttack::refl_AddAttributes,reflection,game/characters,O
 0x71004b4bc4,244,CCharClassCooldownXBossStrongWhipAttack::refl_GetClass,reflection,game/characters,O
 0x71004b4cb8,208,CCharClassCooldownXBossStrongWhipAttack::refl_AddFields,reflection,game/characters,O
@@ -4396,7 +4396,7 @@ address,size,name,name_source,subsystem,status
 0x71004b8dd0,244,CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_GetClass,reflection,game/characters,O
 0x71004b8ec4,640,CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_AddFields,reflection,game/characters,O
 0x71004b9144,388,CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_InitClass,reflection,game/characters,O
-0x71004b92c8,696,fn_71004b92c8,unknown,game/characters?,O
+0x71004b92c8,696,CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_RegisterTunable,reflection,game/characters?,O
 0x71004b9580,4,CCharClassCooldownXBossWindTunnelAttack::refl_AddAttributes,reflection,game/characters,O
 0x71004b9584,244,CCharClassCooldownXBossWindTunnelAttack::refl_GetClass,reflection,game/characters,O
 0x71004b9678,1260,CCharClassCooldownXBossWindTunnelAttack::refl_AddFields,reflection,game/characters,O
@@ -5010,7 +5010,7 @@ address,size,name,name_source,subsystem,status
 0x71004cce04,244,CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent::refl_GetClass,reflection,game/characters,O
 0x71004ccef8,2760,CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent::refl_AddFields,reflection,game/characters,O
 0x71004cd9c0,388,CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent::refl_InitClass,reflection,game/characters,O
-0x71004cdb44,696,fn_71004cdb44,unknown,game/characters?,O
+0x71004cdb44,696,CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71004cddfc,4,CCharClassCooldownXBossAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x71004cde00,244,CCharClassCooldownXBossAIComponent::refl_GetClass,reflection,game/characters,O
 0x71004cdef4,1496,CCharClassCooldownXBossAIComponent::refl_AddFields,reflection,game/characters,O
@@ -5189,7 +5189,7 @@ address,size,name,name_source,subsystem,status
 0x71004d7ee4,244,CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_GetClass,reflection,game/characters,O
 0x71004d7fd8,124,CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_AddFields,reflection,game/characters,O
 0x71004d8054,388,CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_InitClass,reflection,game/characters,O
-0x71004d81d8,696,fn_71004d81d8,unknown,game/characters?,O
+0x71004d81d8,696,CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71004d8490,4,CCharClassCoreXAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x71004d8494,244,CCharClassCoreXAIComponent::refl_GetClass,reflection,game/characters,O
 0x71004d8588,2348,CCharClassCoreXAIComponent::refl_AddFields,reflection,game/characters,O
@@ -5768,7 +5768,7 @@ address,size,name,name_source,subsystem,status
 0x71004ef65c,752,CCharClassEmmyCaveAIComponent::CTunableEmmyCaveAIComponent::refl_AddFields,reflection,game/characters,O
 0x71004ef94c,388,CCharClassEmmyCaveAIComponent::CTunableEmmyCaveAIComponent::refl_InitClass,reflection,game/characters,O
 0x71004efad0,4,fn_71004efad0,unknown,game/characters?,O
-0x71004efad4,696,fn_71004efad4,unknown,game/characters?,O
+0x71004efad4,696,CCharClassEmmyCaveAIComponent::CTunableEmmyCaveAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71004efd8c,4,fn_71004efd8c,unknown,game/characters?,O
 0x71004efd90,36,fn_71004efd90,unknown,game/characters?,O
 0x71004efdb4,16,fn_71004efdb4,unknown,game/characters?,O
@@ -5847,7 +5847,7 @@ address,size,name,name_source,subsystem,status
 0x71004f1ce0,924,CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent::refl_AddFields,reflection,game/characters,O
 0x71004f207c,388,CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent::refl_InitClass,reflection,game/characters,O
 0x71004f2200,4,fn_71004f2200,unknown,game/characters?,O
-0x71004f2204,696,fn_71004f2204,unknown,game/characters?,O
+0x71004f2204,696,CCharClassEmmyForestAIComponent::CTunableEmmyForestAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71004f24bc,4,fn_71004f24bc,unknown,game/characters?,O
 0x71004f24c0,36,fn_71004f24c0,unknown,game/characters?,O
 0x71004f24e4,16,fn_71004f24e4,unknown,game/characters?,O
@@ -5916,7 +5916,7 @@ address,size,name,name_source,subsystem,status
 0x71004f444c,8872,CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_AddFields,reflection,game/characters,O
 0x71004f66f4,388,CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_InitClass,reflection,game/characters,O
 0x71004f6878,4,fn_71004f6878,unknown,game/characters?,O
-0x71004f687c,696,fn_71004f687c,unknown,game/characters?,O
+0x71004f687c,696,CCharClassEmmyLabAIComponent::CTunableEmmyLabAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71004f6b34,4,fn_71004f6b34,unknown,game/characters?,O
 0x71004f6b38,36,fn_71004f6b38,unknown,game/characters?,O
 0x71004f6b5c,16,fn_71004f6b5c,unknown,game/characters?,O
@@ -5969,7 +5969,7 @@ address,size,name,name_source,subsystem,status
 0x71004f8674,752,CCharClassEmmyMagmaAIComponent::CTunableEmmyMagmaAIComponent::refl_AddFields,reflection,game/characters,O
 0x71004f8964,388,CCharClassEmmyMagmaAIComponent::CTunableEmmyMagmaAIComponent::refl_InitClass,reflection,game/characters,O
 0x71004f8ae8,4,fn_71004f8ae8,unknown,game/characters?,O
-0x71004f8aec,696,fn_71004f8aec,unknown,game/characters?,O
+0x71004f8aec,696,CCharClassEmmyMagmaAIComponent::CTunableEmmyMagmaAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71004f8da4,4,fn_71004f8da4,unknown,game/characters?,O
 0x71004f8da8,36,fn_71004f8da8,unknown,game/characters?,O
 0x71004f8dcc,16,fn_71004f8dcc,unknown,game/characters?,O
@@ -6017,7 +6017,7 @@ address,size,name,name_source,subsystem,status
 0x71004f9a34,668,CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_AddFields,reflection,game/characters,O
 0x71004f9cd0,388,CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_InitClass,reflection,game/characters,O
 0x71004f9e54,4,fn_71004f9e54,unknown,game/characters?,O
-0x71004f9e58,696,fn_71004f9e58,unknown,game/characters?,O
+0x71004f9e58,696,CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71004fa110,4,fn_71004fa110,unknown,game/characters?,O
 0x71004fa114,36,fn_71004fa114,unknown,game/characters?,O
 0x71004fa138,16,fn_71004fa138,unknown,game/characters?,O
@@ -6104,7 +6104,7 @@ address,size,name,name_source,subsystem,status
 0x71004fde6c,916,CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent::refl_AddFields,reflection,game/characters,O
 0x71004fe200,388,CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent::refl_InitClass,reflection,game/characters,O
 0x71004fe384,4,fn_71004fe384,unknown,game/characters?,O
-0x71004fe388,696,fn_71004fe388,unknown,game/characters?,O
+0x71004fe388,696,CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent::refl_RegisterTunable,reflection,game/characters?,O
 0x71004fe640,4,fn_71004fe640,unknown,game/characters?,O
 0x71004fe644,36,fn_71004fe644,unknown,game/characters?,O
 0x71004fe668,16,fn_71004fe668,unknown,game/characters?,O

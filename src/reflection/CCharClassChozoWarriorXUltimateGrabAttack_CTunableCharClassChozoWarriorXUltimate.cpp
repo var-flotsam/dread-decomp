@@ -20,23 +20,21 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack
-extern bool refl_fields_added asm("g_unk_71726ce808");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726ce7d0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047eef4");
+extern CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack g_tunable_char_class_chozo_warrior_x_ultimate_grab_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack::refl_AddAttributes(CClass*) {}
 void CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoWarriorXUltimateGrabAttack, fMinAttackDistance), (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoWarriorXUltimateGrabAttack, fMaxAttackDistance), (DefaultValue, 2000.0f));
     DREAD_REFLECTED_FIELD(f32, "fLifeRecoveredOnGrab", offsetof(CTunableCharClassChozoWarriorXUltimateGrabAttack, fLifeRecoveredOnGrab), (DefaultValue, 100.0f));
     DREAD_REFLECTED_FIELD(f32, "fDistanceFromWallToGrab", offsetof(CTunableCharClassChozoWarriorXUltimateGrabAttack, fDistanceFromWallToGrab), (DefaultValue, 700.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoWarriorXUltimateGrabAttack");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_warrior_x_ultimate_grab_attack, "ChozoWarriorXUltimateGrabAttack");
 }
 bool CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassChozoWarriorXUltimateGrabAttack::CTunableCharClassChozoWarriorXUltimateGrabAttack::refl_Hash() { return -1; }

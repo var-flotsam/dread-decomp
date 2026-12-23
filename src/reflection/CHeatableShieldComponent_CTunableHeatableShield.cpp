@@ -22,16 +22,14 @@ using base::reflection::ClassDescription;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CHeatableShieldComponent::CTunableHeatableShield
-extern bool refl_fields_added asm("g_unk_7172729370");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172729300");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710086a398");
+extern CHeatableShieldComponent::CTunableHeatableShield g_tunable_heatable_shield;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CHeatableShieldComponent::CTunableHeatableShield::refl_AddAttributes(CClass*) {}
 void CHeatableShieldComponent::CTunableHeatableShield::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sFunction", offsetof(CTunableHeatableShield, sFunction), (DefaultValue, "S"), (Description, "Function for the heat"));
@@ -41,7 +39,7 @@ void CHeatableShieldComponent::CTunableHeatableShield::refl_AddFields(CClass* cl
     DREAD_REFLECTED_FIELD(f32, "fMaxRGBColor", offsetof(CTunableHeatableShield, fMaxRGBColor), (DefaultValue, 1.0f), (Description, "Maximum value of red, green or blue [0..1]"));
     DREAD_REFLECTED_FIELD(f32, "fStartEmmitingParticlesOnHeat", offsetof(CTunableHeatableShield, fStartEmmitingParticlesOnHeat), (DefaultValue, 0.0f), (Description, "Heat value that when reached causes the heat particles to be spawned."));
     DREAD_REFLECTED_FIELD(f32, "fStopEmmitingParticlesOnCooldown", offsetof(CTunableHeatableShield, fStopEmmitingParticlesOnCooldown), (DefaultValue, 0.1f), (Description, "Heat value that when reduced to from a higher point causes the heat particles to be despawned."));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_heatable_shield, "");
 }
 bool CHeatableShieldComponent::CTunableHeatableShield::refl_Equals(const void*, const void*) { return false; }
 s32 CHeatableShieldComponent::CTunableHeatableShield::refl_Hash() { return -1; }

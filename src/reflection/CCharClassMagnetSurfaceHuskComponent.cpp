@@ -52,21 +52,19 @@ const base::reflection::CClass* CCharClassMagnetSurfaceHuskComponent::refl_GetDy
 #pragma GCC diagnostic pop
 
 // CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent
-extern bool refl_fields_added asm("g_unk_7172737a30");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172737a00");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100923aa8");
+extern CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent g_tunable_char_class_magnet_surface_husk_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_AddAttributes(CClass*) {}
 void CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fTimeToRespawn", offsetof(CTunableCharClassMagnetSurfaceHuskComponent, fTimeToRespawn), (DefaultValue, 5.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToRespawnAfterMagnet", offsetof(CTunableCharClassMagnetSurfaceHuskComponent, fTimeToRespawnAfterMagnet), (DefaultValue, 0.5f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MagnetSurfaceHusk");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_magnet_surface_husk_component, "MagnetSurfaceHusk");
 }
 bool CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_Hash() { return -1; }

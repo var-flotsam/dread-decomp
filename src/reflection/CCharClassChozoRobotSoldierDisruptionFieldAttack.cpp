@@ -38,16 +38,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierDisruptionFieldAttack,
 const base::reflection::CClass* CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack
-extern bool refl_fields_added asm("g_unk_71726cb438");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726cb3f8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100462ff4");
+extern CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack g_tunable_char_class_chozo_robot_soldier_disruption_field_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_AddAttributes(CClass*) {}
 void CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fMinAttackDistance), (DefaultValue, -1.0f));
@@ -56,7 +54,7 @@ void CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRob
     DREAD_REFLECTED_FIELD(f32, "fExplosionTimeToReachRadius", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fExplosionTimeToReachRadius), (DefaultValue, 0.7f));
     DREAD_REFLECTED_FIELD(f32, "fExplosionTimeAtMaxRadius", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fExplosionTimeAtMaxRadius), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fSpecialEnergyConsume", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fSpecialEnergyConsume), (DefaultValue, 1000.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoRobotSoldier");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_robot_soldier_disruption_field_attack, "ChozoRobotSoldier");
 }
 bool CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Hash() { return -1; }

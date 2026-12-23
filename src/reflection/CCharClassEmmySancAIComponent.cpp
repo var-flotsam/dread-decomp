@@ -39,16 +39,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmySancAIComponent, CCharClassEmmyAICo
 const base::reflection::CClass* CCharClassEmmySancAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent
-extern bool refl_fields_added asm("g_unk_71726dd628");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726dd3f0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004fe388");
+extern CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent g_tunable_emmy_sanc_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", offsetof(CTunableEmmySancAIComponent, rConfig));
@@ -56,7 +54,7 @@ void CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent::refl_AddFields(
     DREAD_REFLECTED_FIELD(f32, "fHeadHeatIncrementFactorDuringPursuit", offsetof(CTunableEmmySancAIComponent, fHeadHeatIncrementFactorDuringPursuit), (DefaultValue, 0.15f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToStartHeatRecover", offsetof(CTunableEmmySancAIComponent, fTimeToStartHeatRecover), (DefaultValue, 0.5f));
     DREAD_REFLECTED_FIELD(f32, "fHeadHeatRecoveredPerSecond", offsetof(CTunableEmmySancAIComponent, fHeadHeatRecoveredPerSecond), (DefaultValue, 0.15f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_emmy_sanc_ai_component, "Emmy");
 }
 bool CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassEmmySancAIComponent::CTunableEmmySancAIComponent::refl_Hash() { return -1; }

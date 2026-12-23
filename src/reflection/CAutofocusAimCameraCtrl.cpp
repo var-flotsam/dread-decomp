@@ -41,20 +41,18 @@ DREAD_REFLECTED_DECLARED_CLASS(CAutofocusAimCameraCtrl, CCameraCtrl);
 const base::reflection::CClass* CAutofocusAimCameraCtrl::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl
-extern bool refl_fields_added asm("g_unk_717270f988");
 base::reflection::CTypedValue fn_71007236e4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100721b74(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710072378c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100721cf0(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_717270f910");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100721e6c");
+extern CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl g_tunable_autofocus_aim_camera_ctrl;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_AddAttributes(CClass*) {}
 void CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bForceActivation", offsetof(CTunableAutofocusAimCameraCtrl, bForceActivation), (DefaultValue, false));
@@ -79,7 +77,7 @@ void CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_AddFields(CCl
     DREAD_REFLECTED_FUNCTION("_iAimNewCameraInputMode_SetterFunction")
         fn_7100721cf0(fn, "_iAimNewCameraInputMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iAimNewCameraInputMode", (DefaultValue, 1));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "AutofocusAimCameraCtrl");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_autofocus_aim_camera_ctrl, "AutofocusAimCameraCtrl");
 }
 bool CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_Equals(const void*, const void*) { return false; }
 s32 CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_Hash() { return -1; }

@@ -37,15 +37,15 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent
-namespace CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent { extern bool refl_fields_added asm("g_unk_71726c9218"); }
-namespace CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726c91d0"); }
-namespace CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710044ce04"); }
+namespace CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_chozo_commander_ai_component;
+namespace CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", 0x24, (DefaultValue, 800.0f));
@@ -70,7 +70,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "HYPER_DASH", 0x41, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "ULTIMATE_GRAB", 0x42, (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "KI_GRAB", 0x43, (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoCommander");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_commander_ai_component, "ChozoCommander");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

@@ -46,21 +46,19 @@ DREAD_REFLECTED_DECLARED_CLASS(CUnlockAreaSmartObjectComponent, CSmartObjectComp
 const base::reflection::CClass* CUnlockAreaSmartObjectComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent
-extern bool refl_fields_added asm("g_unk_71727430d0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172743078");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a0701c");
+extern CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent g_tunable_unlock_area_smart_object_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent::refl_AddAttributes(CClass*) {}
 void CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fIgnoreInputTime", offsetof(CTunableUnlockAreaSmartObjectComponent, fIgnoreInputTime), (DefaultValue, 0.333f), (Description, "Time input is ignored when action is aborted"));
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sDialogID", offsetof(CTunableUnlockAreaSmartObjectComponent, sDialogID), (DefaultValue, ""), (Description, "Message asking whether player wants to travel to the next area"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "UnlockArea");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_unlock_area_smart_object_component, "UnlockArea");
 }
 bool CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent::refl_Hash() { return -1; }

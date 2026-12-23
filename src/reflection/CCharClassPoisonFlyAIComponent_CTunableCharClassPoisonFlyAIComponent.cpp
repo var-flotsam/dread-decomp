@@ -22,15 +22,15 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent
-namespace CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent { extern bool refl_fields_added asm("g_unk_71726fa158"); }
-namespace CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726fa0f8"); }
-namespace CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100637c8c"); }
+namespace CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_poison_fly_ai_component;
+namespace CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fHorizontalMoveDist", 0x24, (DefaultValue, 150.0f), (ShowInDevConfig, true), (Description, "Horizontal move dist"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|PoisonFly"));
@@ -48,7 +48,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fWaitTimeToReturnPatrol", 0x58, (DefaultValue, 2.0f), (ShowInDevConfig, true), (Description, "Wait time before going back to patrol"), (MinValue, 0.0f), (MaxValue, 5.0f), (ControlFloatStep, 0.25f), (InternalDevTag, "RegularEnemies|PoisonFly"));
     DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", 0x5c, (DefaultValue, 2350.0f), (ShowInDevConfig, true), (Description, "Motion speed"), (MinValue, 0.0f), (MaxValue, 5000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "RegularEnemies|PoisonFly"));
     DREAD_REFLECTED_FIELD(f32, "fMinAnticipationRelocationDistance", 0x38, (DefaultValue, 150.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "PoisonFly");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_poison_fly_ai_component, "PoisonFly");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

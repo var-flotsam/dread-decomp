@@ -130,17 +130,17 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CDoorLifeComponent, CItemLifeComponent);
 
 // CDoorLifeComponent::CTunableDoorLifeComponent
-namespace CDoorLifeComponent::CTunableDoorLifeComponent { extern bool refl_fields_added asm("g_unk_71727313a0"); }
+namespace CDoorLifeComponent::CTunableDoorLifeComponent { extern bool fields_added; }
 base::reflection::CTypedValue fn_71008dccec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008cda44(CFunction* fn, const char* name);
-namespace CDoorLifeComponent::CTunableDoorLifeComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172731368"); }
-namespace CDoorLifeComponent::CTunableDoorLifeComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008cdbc0"); }
+extern base::tunable::CTunable g_tunable_door_life_component;
+namespace CDoorLifeComponent::CTunableDoorLifeComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CDoorLifeComponent::CTunableDoorLifeComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fPhaseDisplacementFactorOverride", 0x24, (DefaultValue, 0.4f), (Description, "Phase Displacement Factor Override"));
@@ -150,7 +150,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_bForceAllDoorsOpened_SetterFunction")
         fn_71008cda44(fn, "_bForceAllDoorsOpened_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bForceAllDoorsOpened");
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_door_life_component, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

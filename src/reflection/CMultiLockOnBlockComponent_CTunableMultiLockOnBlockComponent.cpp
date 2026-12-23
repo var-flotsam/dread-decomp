@@ -21,20 +21,18 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent
-extern bool refl_fields_added asm("g_unk_717272b628");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717272b600");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100881e44");
+extern CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent g_tunable_multi_lock_on_block_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_AddAttributes(CClass*) {}
 void CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMaxTimeActivate", offsetof(CTunableMultiLockOnBlockComponent, fMaxTimeActivate), (DefaultValue, 0.9f), (Description, "Max time to activated multi lock on points"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Multi lock on block");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_multi_lock_on_block_component, "Multi lock on block");
 }
 bool CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_Hash() { return -1; }

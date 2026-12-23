@@ -3882,7 +3882,7 @@ address,size,name,name_source,subsystem,status
 0x7100c5eb84,244,CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_GetClass,reflection,game/characters,O
 0x7100c5ec78,9152,CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_AddFields,reflection,game/characters,O
 0x7100c61038,388,CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_InitClass,reflection,game/characters,O
-0x7100c611bc,696,fn_7100c611bc,unknown,game/characters?,O
+0x7100c611bc,696,CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_RegisterTunable,reflection,game/characters?,O
 0x7100c61474,232,fn_7100c61474,unknown,game/characters?,O
 0x7100c6155c,232,CCharClassTweakPlayRateTrack::refl_AddAttributes,reflection,game/characters,O
 0x7100c61644,244,CCharClassTweakPlayRateTrack::refl_GetClass,reflection,game/characters,O
@@ -4940,7 +4940,7 @@ address,size,name,name_source,subsystem,status
 0x7100ca42f4,244,CBreakableTileManager::CTunableBreakableTileManager::refl_GetClass,reflection,game,O
 0x7100ca43e8,1760,CBreakableTileManager::CTunableBreakableTileManager::refl_AddFields,reflection,game,O
 0x7100ca4ac8,388,CBreakableTileManager::CTunableBreakableTileManager::refl_InitClass,reflection,game,O
-0x7100ca4c4c,696,fn_7100ca4c4c,unknown,game?,O
+0x7100ca4c4c,696,CBreakableTileManager::CTunableBreakableTileManager::refl_RegisterTunable,reflection,game?,O
 0x7100ca4f04,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntPooledDictionary<base::global::CStrId, CBreakableTileManager::STileGroupGroup>>::TElementIterator>",reflection,engine/reflection,O
 0x7100ca4fe0,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntPooledDictionary<base::global::CStrId, CBreakableTileManager::STileGroupGroup>>::TElementConstIterator>",reflection,engine/reflection,O
 0x7100ca50bc,900,fn_7100ca50bc,unknown,engine/reflection?,O

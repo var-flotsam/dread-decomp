@@ -48,15 +48,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CWideBeamGun, CPowerBeamGun);
 
 // CWideBeamGun::CTunableWideBeam
-namespace CWideBeamGun::CTunableWideBeam { extern bool refl_fields_added asm("g_unk_7172729058"); }
-namespace CWideBeamGun::CTunableWideBeam { extern base::tunable::CTunable refl_tunable asm("g_unk_7172729020"); }
-namespace CWideBeamGun::CTunableWideBeam { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100868be8"); }
+namespace CWideBeamGun::CTunableWideBeam { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_wide_beam;
+namespace CWideBeamGun::CTunableWideBeam { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CWideBeamGun::CTunableWideBeam {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", 0x24, (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -64,7 +64,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fPerpendicularOffsetSize", 0x2c, (DefaultValue, 50.0f), (Description, "Perpendicular offset"));
     DREAD_REFLECTED_FIELD(f32, "fBackwardCheckLenght", 0x30, (DefaultValue, 100.0f), (Description, "Perpendicular offset"));
     DREAD_REFLECTED_FIELD(f32, "fForwardCheckLenght", 0x34, (DefaultValue, 120.0f), (Description, "Perpendicular offset"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_wide_beam, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

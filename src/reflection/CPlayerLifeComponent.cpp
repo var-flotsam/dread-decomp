@@ -57,16 +57,14 @@ const base::reflection::CClass* CPlayerLifeComponent::refl_GetDynamicClass() con
 #pragma GCC diagnostic pop
 
 // CPlayerLifeComponent::CTunablePlayerLifeComponent
-extern bool refl_fields_added asm("g_unk_7172a0a178");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0a0a8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011644f8");
+extern CPlayerLifeComponent::CTunablePlayerLifeComponent g_tunable_player_life_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_AddAttributes(CClass*) {}
 void CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fVariaSuitDamageMult", offsetof(CTunablePlayerLifeComponent, fVariaSuitDamageMult), (DefaultValue, 0.75f), (Description, "Total damage factor when wearing the varia suit"));
@@ -112,7 +110,7 @@ void CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_AddFields(CClass* c
     DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XOrangePowerBomb", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_XOrangePowerBomb), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(bool, "bEasyModeEnemyProjectileOneHit", offsetof(CTunablePlayerLifeComponent, bEasyModeEnemyProjectileOneHit), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fEasyModeKraidBouncingCreatureLifeFactor", offsetof(CTunablePlayerLifeComponent, fEasyModeKraidBouncingCreatureLifeFactor), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_player_life_component, "Player");
 }
 bool CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_Hash() { return -1; }

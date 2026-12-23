@@ -26,20 +26,18 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CWaterNozzleComponent::CTunableWaterNozzle
-extern bool refl_fields_added asm("g_unk_717272dbd0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717272dba8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008a0b3c");
+extern CWaterNozzleComponent::CTunableWaterNozzle g_tunable_water_nozzle;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CWaterNozzleComponent::CTunableWaterNozzle::refl_AddAttributes(CClass*) {}
 void CWaterNozzleComponent::CTunableWaterNozzle::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fStopWaterJetDelayTime", offsetof(CTunableWaterNozzle, fStopWaterJetDelayTime), (DefaultValue, 1.0f), (Description, "Delay time to stop water jet "));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "WaterNozzle");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_water_nozzle, "WaterNozzle");
 }
 bool CWaterNozzleComponent::CTunableWaterNozzle::refl_Equals(const void*, const void*) { return false; }
 s32 CWaterNozzleComponent::CTunableWaterNozzle::refl_Hash() { return -1; }

@@ -40,15 +40,15 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CAbilityEnergyWave, CAbility);
 
 // CAbilityEnergyWave::CTunableAbilityEnergyWave
-namespace CAbilityEnergyWave::CTunableAbilityEnergyWave { extern bool refl_fields_added asm("g_unk_71726af0a0"); }
-namespace CAbilityEnergyWave::CTunableAbilityEnergyWave { extern base::tunable::CTunable refl_tunable asm("g_unk_71726af060"); }
-namespace CAbilityEnergyWave::CTunableAbilityEnergyWave { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100303a94"); }
+namespace CAbilityEnergyWave::CTunableAbilityEnergyWave { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_ability_energy_wave;
+namespace CAbilityEnergyWave::CTunableAbilityEnergyWave { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CAbilityEnergyWave::CTunableAbilityEnergyWave {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fWeaponBoostDamageMult_emmy", 0x24, (DefaultValue, 1.0f));
@@ -57,7 +57,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fSpecialRocketTimeActivate", 0x30, (DefaultValue, 2.0f));
     DREAD_REFLECTED_FIELD(f32, "fSpecialRocketSpeed", 0x34, (DefaultValue, 10000.0f));
     DREAD_REFLECTED_FIELD(bool, "bSpecialRocketUseInitialAcceleration", 0x38, (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_ability_energy_wave, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

@@ -22,20 +22,18 @@ namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 
 // CCreditsMode::CTunableCredits
-extern bool refl_fields_added asm("g_unk_7172a0b678");
 base::reflection::CTypedValue fn_7101186130(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101183378(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71011862f0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011834f4(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71011864b0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101183670(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0b630");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011837ec");
+extern CCreditsMode::CTunableCredits g_tunable_credits;
 void CCreditsMode::CTunableCredits::refl_AddAttributes(CClass*) {}
 void CCreditsMode::CTunableCredits::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FUNCTION_OF("_m_vColorTitle_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByValue, fn_7101186130);
@@ -50,7 +48,7 @@ void CCreditsMode::CTunableCredits::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_vColorEntry_SetterFunction")
         fn_7101183670(fn, "_m_vColorEntry_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vColorEntry", (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}), (Description, base::global::CRntString("Entry color")));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CREDITS");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_credits, "CREDITS");
 }
 bool CCreditsMode::CTunableCredits::refl_Equals(const void*, const void*) { return false; }
 s32 CCreditsMode::CTunableCredits::refl_Hash() { return -1; }

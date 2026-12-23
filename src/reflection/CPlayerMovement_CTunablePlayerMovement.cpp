@@ -21,18 +21,16 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CPlayerMovement::CTunablePlayerMovement
-extern bool refl_fields_added asm("g_unk_7172a03df0");
 base::reflection::CTypedValue fn_71010dce08(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010d6424(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172a03d80");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71010d65a0");
+extern CPlayerMovement::CTunablePlayerMovement g_tunable_player_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPlayerMovement::CTunablePlayerMovement::refl_AddAttributes(CClass*) {}
 void CPlayerMovement::CTunablePlayerMovement::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fSlowDownFactor", offsetof(CTunablePlayerMovement, fSlowDownFactor), (DefaultValue, 0.6f), (Description, "Slow down factor"));
@@ -64,7 +62,7 @@ void CPlayerMovement::CTunablePlayerMovement::refl_AddFields(CClass* cls) {
         fn_71010d6424(fn, "_iFocusMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iFocusMode", (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(f32, "fParkourMinAdaptiveAnticipationFactor", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_player_movement, "Player");
 }
 bool CPlayerMovement::CTunablePlayerMovement::refl_Equals(const void*, const void*) { return false; }
 s32 CPlayerMovement::CTunablePlayerMovement::refl_Hash() { return -1; }

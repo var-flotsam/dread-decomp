@@ -20,16 +20,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack
-extern bool refl_fields_added asm("g_unk_7172790ab8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172790a08");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100c611bc");
+extern CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack g_tunable_char_class_tweak_play_rate_track;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_AddAttributes(CClass*) {}
 void CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fCommanderUltimateGrabSpeed1", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -71,7 +69,7 @@ void CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_Add
     DREAD_REFLECTED_FIELD(f32, "fCantFireBufferedInput", offsetof(CTunableCharClassTweakPlayRateTrack, fCantFireBufferedInput), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fScorpiusRegereratingMaskAction", offsetof(CTunableCharClassTweakPlayRateTrack, fScorpiusRegereratingMaskAction), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fScorpiusHeadBlendSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fScorpiusHeadBlendSpeed), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_tweak_play_rate_track, "");
 }
 bool CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_Hash() { return -1; }

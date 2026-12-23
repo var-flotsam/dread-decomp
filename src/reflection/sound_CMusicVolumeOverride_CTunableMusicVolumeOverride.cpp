@@ -21,7 +21,6 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // sound::CMusicVolumeOverride::CTunableMusicVolumeOverride
-extern bool refl_fields_added asm("g_unk_71729f8298");
 base::reflection::CTypedValue fn_710101a4b8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010113e8(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710101a59c(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -168,13 +167,12 @@ base::reflection::CTypedValue fn_710101e3f4(void* data, void* object, base::refl
 void fn_7101017d4c(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710101e4d8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101017ec8(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_71729f8150");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7101018044");
+extern sound::CMusicVolumeOverride::CTunableMusicVolumeOverride g_tunable_music_volume_override;
 void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_AddAttributes(CClass*) {}
 void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FUNCTION_OF("_fTitleScreen_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710101a4b8);
@@ -469,7 +467,7 @@ void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_AddFields(CC
     DREAD_REFLECTED_FUNCTION("_fJinglePowerUpGet_SetterFunction")
         fn_7101017ec8(fn, "_fJinglePowerUpGet_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fJinglePowerUpGet", (DefaultValue, -1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MUSIC");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_music_volume_override, "MUSIC");
 }
 bool sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Equals(const void*, const void*) { return false; }
 s32 sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Hash() { return -1; }

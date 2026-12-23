@@ -20,16 +20,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent
-extern bool refl_fields_added asm("g_unk_71726beb68");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726beb18");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003c82a0");
+extern CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent g_tunable_char_class_autool_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bRepairEnabled", offsetof(CTunableCharClassAutoolAIComponent, bRepairEnabled), (DefaultValue, true), (ShowInDevConfig, true), (Description, "Repair points"), (InternalDevTag, "RegularEnemies|Autool"));
@@ -43,7 +41,7 @@ void CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_AddFi
     DREAD_REFLECTED_FIELD(f32, "fMaxAcceleration", offsetof(CTunableCharClassAutoolAIComponent, fMaxAcceleration), (DefaultValue, 1.5f));
     DREAD_REFLECTED_FIELD(f32, "fMinAcceleration", offsetof(CTunableCharClassAutoolAIComponent, fMinAcceleration), (DefaultValue, 0.8f));
     DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassAutoolAIComponent, fMotionSpeed), (DefaultValue, 800.0f), (ShowInDevConfig, true), (Description, "Motion speed"), (MinValue, 0.0f), (MaxValue, 5000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "RegularEnemies|Autool"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Autool");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_autool_ai_component, "Autool");
 }
 bool CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_Hash() { return -1; }

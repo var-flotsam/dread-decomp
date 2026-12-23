@@ -19,20 +19,18 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // sound::CMusicManager::CTunableMusicManager
-extern bool refl_fields_added asm("g_unk_71729f0880");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71729f0858");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100fd352c");
+extern sound::CMusicManager::CTunableMusicManager g_tunable_music_manager;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void sound::CMusicManager::CTunableMusicManager::refl_AddAttributes(CClass*) {}
 void sound::CMusicManager::CTunableMusicManager::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bNCLCurrentMusicDebugEnable", offsetof(CTunableMusicManager, bNCLCurrentMusicDebugEnable), (DefaultValue, false));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MUSIC");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_music_manager, "MUSIC");
 }
 bool sound::CMusicManager::CTunableMusicManager::refl_Equals(const void*, const void*) { return false; }
 s32 sound::CMusicManager::CTunableMusicManager::refl_Hash() { return -1; }

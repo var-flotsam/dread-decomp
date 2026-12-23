@@ -22,23 +22,21 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CInventoryComponent::CTunableInventoryComponent
-extern bool refl_fields_added asm("g_unk_7172a09290");
 base::reflection::CTypedValue fn_7101149248(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710113ff7c(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172a09268");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011400f8");
+extern CInventoryComponent::CTunableInventoryComponent g_tunable_inventory_component;
 void CInventoryComponent::CTunableInventoryComponent::refl_AddAttributes(CClass*) {}
 void CInventoryComponent::CTunableInventoryComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FUNCTION_OF("_iMaxNumMissiles_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7101149248);
     DREAD_REFLECTED_FUNCTION("_iMaxNumMissiles_SetterFunction")
         fn_710113ff7c(fn, "_iMaxNumMissiles_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iMaxNumMissiles", (DefaultValue, 100), (ShowInConfig, true), (Description, "Max missiles"), (MinValueI, 0), (MaxValueI, 500), (ControlIntStep, 1), (InternalTag, "General"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_inventory_component, "");
 }
 bool CInventoryComponent::CTunableInventoryComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CInventoryComponent::CTunableInventoryComponent::refl_Hash() { return -1; }

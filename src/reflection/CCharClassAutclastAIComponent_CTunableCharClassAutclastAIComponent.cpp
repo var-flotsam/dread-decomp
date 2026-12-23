@@ -21,15 +21,15 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent
-namespace CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent { extern bool refl_fields_added asm("g_unk_71726bd328"); }
-namespace CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726bd2c8"); }
-namespace CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003b9d4c"); }
+namespace CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_autclast_ai_component;
+namespace CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(s32, "iMaxExplosions", 0x24, (DefaultValue, 10), (ShowInDevConfig, true), (Description, "Max explosions"), (MinValueI, 0), (MaxValueI, 100), (ControlIntStep, 1), (InternalDevTag, "RegularEnemies|Autclast"));
@@ -47,7 +47,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fMaxPropagationHeight", 0x54, (DefaultValue, 210.0f));
     DREAD_REFLECTED_FIELD(f32, "fMinDistToSlope", 0x58, (DefaultValue, 150.0f));
     DREAD_REFLECTED_FIELD(f32, "fBaseRotationEffectFactor", 0x5c, (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Autclast");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_autclast_ai_component, "Autclast");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

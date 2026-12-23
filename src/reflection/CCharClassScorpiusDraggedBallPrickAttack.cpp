@@ -38,22 +38,20 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusDraggedBallPrickAttack, CCharCl
 const base::reflection::CClass* CCharClassScorpiusDraggedBallPrickAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack
-extern bool refl_fields_added asm("g_unk_7172701ab0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172701a80");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710067f6f0");
+extern CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack g_tunable_char_class_scorpius_dragged_ball_prick_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_AddAttributes(CClass*) {}
 void CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusDraggedBallPrickAttack, bEnabled), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassScorpiusDraggedBallPrickAttack, fMinAttackDistance), (DefaultValue, -1.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassScorpiusDraggedBallPrickAttack, fMaxAttackDistance), (DefaultValue, 500.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_scorpius_dragged_ball_prick_attack, "Scorpius");
 }
 bool CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_Hash() { return -1; }

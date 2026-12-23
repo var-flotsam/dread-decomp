@@ -51,17 +51,17 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CBombGun, CPrimaryGun);
 
 // CBombGun::CTunableBomb
-namespace CBombGun::CTunableBomb { extern bool refl_fields_added asm("g_unk_71727254f0"); }
+namespace CBombGun::CTunableBomb { extern bool fields_added; }
 base::reflection::CTypedValue fn_7100831618(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008308dc(CFunction* fn, const char* name);
-namespace CBombGun::CTunableBomb { extern base::tunable::CTunable refl_tunable asm("g_unk_7172725488"); }
-namespace CBombGun::CTunableBomb { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100830a58"); }
+extern base::tunable::CTunable g_tunable_bomb;
+namespace CBombGun::CTunableBomb { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CBombGun::CTunableBomb {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", 0x24, (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -70,7 +70,7 @@ void refl_AddFields(CClass* cls) {
         fn_71008308dc(fn, "_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "sDamageSource", (DefaultValue, base::global::CRntString(base::global::CRntString::Empty())), (Description, base::global::CRntString("Source of the damage to be dealt")));
     DREAD_REFLECTED_FIELD(f32, "fHeat", 0x60, (DefaultValue, 0.4f), (Description, "Maximun damage to the shield"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_bomb, "");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

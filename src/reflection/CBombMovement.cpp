@@ -51,16 +51,14 @@ const base::reflection::CClass* CBombMovement::refl_GetDynamicClass() const { re
 #pragma GCC diagnostic pop
 
 // CBombMovement::CTunableBombMovement
-extern bool refl_fields_added asm("g_unk_7172753b08");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172753ad0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100aa9c14");
+extern CBombMovement::CTunableBombMovement g_tunable_bomb_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CBombMovement::CTunableBombMovement::refl_AddAttributes(CClass*) {}
 void CBombMovement::CTunableBombMovement::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fTimeToExplode", offsetof(CTunableBombMovement, fTimeToExplode), (DefaultValue, 0.81f), (Description, "Time it takes for the bomb to explode after it's been placed"));
@@ -68,7 +66,7 @@ void CBombMovement::CTunableBombMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fExplosionRadiusPlayer", offsetof(CTunableBombMovement, fExplosionRadiusPlayer), (DefaultValue, 100.0f), (Description, "Final explosion radius to hit player"));
     DREAD_REFLECTED_FIELD(f32, "fExplosionExpansionTime", offsetof(CTunableBombMovement, fExplosionExpansionTime), (DefaultValue, 0.35f), (Description, "Time it takes for the explosion radius to get to the final one"));
     DREAD_REFLECTED_FIELD(f32, "fExplosionLifeTime", offsetof(CTunableBombMovement, fExplosionLifeTime), (DefaultValue, 0.5f), (Description, "Time after bomb explodes until it can be deployed again (includes the time it takes for the bomb to expand)"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_bomb_movement, "");
 }
 bool CBombMovement::CTunableBombMovement::refl_Equals(const void*, const void*) { return false; }
 s32 CBombMovement::CTunableBombMovement::refl_Hash() { return -1; }

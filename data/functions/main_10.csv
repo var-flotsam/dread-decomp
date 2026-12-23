@@ -325,7 +325,7 @@ address,size,name,name_source,subsystem,status
 0x7101017bd0,380,fn_7101017bd0,unknown,audio?,O
 0x7101017d4c,380,fn_7101017d4c,unknown,audio?,O
 0x7101017ec8,380,fn_7101017ec8,unknown,audio?,O
-0x7101018044,696,fn_7101018044,unknown,audio?,O
+0x7101018044,696,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_RegisterTunable,reflection,audio?,O
 0x71010182fc,3676,fn_71010182fc,unknown,audio?,m
 0x7101019158,4548,SetMusicStreamVolumeOverrideIfUnset,inferred,audio?,O
 0x710101a31c,28,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_GetDynamicClass,reflection,audio,O
@@ -2360,7 +2360,7 @@ address,size,name,name_source,subsystem,status
 0x71010645d8,244,CCutscene::CTunableCutscene::refl_GetClass,reflection,game/cutscene,O
 0x71010646cc,352,CCutscene::CTunableCutscene::refl_AddFields,reflection,game/cutscene,O
 0x710106482c,388,CCutscene::CTunableCutscene::refl_InitClass,reflection,game/cutscene,O
-0x71010649b0,696,fn_71010649b0,unknown,game/cutscene?,O
+0x71010649b0,696,CCutscene::CTunableCutscene::refl_RegisterTunable,reflection,game/cutscene?,O
 0x7101064c68,4,fn_7101064c68,unknown,game/cutscene?,O
 0x7101064c6c,388,CCutscene::CActor::refl_InitClass,reflection,game/cutscene,O
 0x7101064df0,880,fn_7101064df0,unknown,game/cutscene?,O
@@ -4321,7 +4321,7 @@ address,size,name,name_source,subsystem,status
 0x71010d4bb8,5864,CPlayerMovement::CTunablePlayerMovement::refl_AddFields,reflection,game/player,O
 0x71010d62a0,388,CPlayerMovement::CTunablePlayerMovement::refl_InitClass,reflection,game/player,O
 0x71010d6424,380,fn_71010d6424,unknown,game/player?,O
-0x71010d65a0,696,fn_71010d65a0,unknown,game/player?,O
+0x71010d65a0,696,CPlayerMovement::CTunablePlayerMovement::refl_RegisterTunable,reflection,game/player?,O
 0x71010d6858,16,fn_71010d6858,unknown,game/player?,O
 0x71010d6868,16,fn_71010d6868,unknown,game/player?,O
 0x71010d6878,64,fn_71010d6878,unknown,game/player?,O

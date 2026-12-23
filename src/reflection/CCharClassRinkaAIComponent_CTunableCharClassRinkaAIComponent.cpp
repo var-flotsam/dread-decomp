@@ -20,16 +20,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent
-extern bool refl_fields_added asm("g_unk_71726fc750");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726fc718");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710065c5ac");
+extern CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent g_tunable_char_class_rinka_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fInitialScale", offsetof(CTunableCharClassRinkaAIComponent, fInitialScale), (DefaultValue, 0.1f), (ShowInDevConfig, true), (Description, "Rinka initial scale"), (MinValue, 0.0f), (MaxValue, 1.0f), (ControlFloatStep, 0.05f), (InternalDevTag, "MidBosses"));
@@ -37,7 +35,7 @@ void CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_AddFiel
     DREAD_REFLECTED_FIELD(f32, "fATypeMotionSpeed", offsetof(CTunableCharClassRinkaAIComponent, fATypeMotionSpeed), (DefaultValue, 400.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Rinka Type A speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"), (InternalDevTag, "MidBosses"));
     DREAD_REFLECTED_FIELD(f32, "fBTypeMotionSpeed", offsetof(CTunableCharClassRinkaAIComponent, fBTypeMotionSpeed), (DefaultValue, 800.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Rinka Type B speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"), (InternalDevTag, "MidBosses"));
     DREAD_REFLECTED_FIELD(f32, "fCTypeMotionSpeed", offsetof(CTunableCharClassRinkaAIComponent, fCTypeMotionSpeed), (DefaultValue, 400.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Rinka Type C speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"), (InternalDevTag, "MidBosses"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Rinka");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_rinka_ai_component, "Rinka");
 }
 bool CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_Hash() { return -1; }

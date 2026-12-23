@@ -20,16 +20,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius
-extern bool refl_fields_added asm("g_unk_71726c48f8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726c4890");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100417f14");
+extern CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius g_tunable_char_class_blockable_warning_radius;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_AddAttributes(CClass*) {}
 void CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusGooplot", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusGooplot), (DefaultValue, 800.0f));
@@ -48,7 +46,7 @@ void CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::
     DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusSakai", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusSakai), (DefaultValue, 1000.0f));
     DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusSharpaw", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusSharpaw), (DefaultValue, 700.0f));
     DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusQuetshockerX", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusQuetshockerX), (DefaultValue, 1200.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "BlockableWarningRadius");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_blockable_warning_radius, "BlockableWarningRadius");
 }
 bool CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_Hash() { return -1; }

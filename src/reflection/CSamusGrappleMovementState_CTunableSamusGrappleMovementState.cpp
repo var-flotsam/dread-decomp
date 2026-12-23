@@ -19,16 +19,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CSamusGrappleMovementState::CTunableSamusGrappleMovementState
-extern bool refl_fields_added asm("g_unk_717273bb38");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717273ba88");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100999924");
+extern CSamusGrappleMovementState::CTunableSamusGrappleMovementState g_tunable_samus_grapple_movement_state;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_AddAttributes(CClass*) {}
 void CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fGrappleInitHangDistance", offsetof(CTunableSamusGrappleMovementState, fGrappleInitHangDistance), (DefaultValue, 250.0f), (Description, "grapple init hang distance"));
@@ -66,7 +64,7 @@ void CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_AddFiel
     DREAD_REFLECTED_FIELD(f32, "fGrappleDirMaxSpeedInterpSpeed", offsetof(CTunableSamusGrappleMovementState, fGrappleDirMaxSpeedInterpSpeed), (DefaultValue, 5000.0f));
     DREAD_REFLECTED_FIELD(f32, "fGravityMultiplier", offsetof(CTunableSamusGrappleMovementState, fGravityMultiplier), (DefaultValue, 1.25f));
     DREAD_REFLECTED_FIELD(f32, "fMaxHeightRatioToStartBreakImpulse", offsetof(CTunableSamusGrappleMovementState, fMaxHeightRatioToStartBreakImpulse), (DefaultValue, 0.7f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Grapple");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_samus_grapple_movement_state, "Grapple");
 }
 bool CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_Equals(const void*, const void*) { return false; }
 s32 CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_Hash() { return -1; }

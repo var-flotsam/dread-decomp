@@ -74,18 +74,16 @@ const base::reflection::CClass* CMorphBallMovement::refl_GetDynamicClass() const
 #pragma GCC diagnostic pop
 
 // CMorphBallMovement::CTunableMorphBallMovement
-extern bool refl_fields_added asm("g_unk_7172739438");
 base::reflection::CTypedValue fn_710094ff98(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710093d6cc(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_71727393d8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710093d848");
+extern CMorphBallMovement::CTunableMorphBallMovement g_tunable_morph_ball_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CMorphBallMovement::CTunableMorphBallMovement::refl_AddAttributes(CClass*) {}
 void CMorphBallMovement::CTunableMorphBallMovement::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fWaterBombFirstImpactFactor", offsetof(CTunableMorphBallMovement, fWaterBombFirstImpactFactor), (DefaultValue, 1.0f));
@@ -106,7 +104,7 @@ void CMorphBallMovement::CTunableMorphBallMovement::refl_AddFields(CClass* cls) 
     DREAD_REFLECTED_FIELD(f32, "fCornerAssistHorizontalVelocityToConsiderMoving", offsetof(CTunableMorphBallMovement, fCornerAssistHorizontalVelocityToConsiderMoving), (DefaultValue, 0.0f), (Description, "Minimum horizontal physics velocity to decide whether it's stationary or moving"));
     DREAD_REFLECTED_FIELD(f32, "fCornerAssistMovingAwayFromCornerThresholdFactor", offsetof(CTunableMorphBallMovement, fCornerAssistMovingAwayFromCornerThresholdFactor), (DefaultValue, 0.0f), (Description, "When jumping against a corner, but hitting past the corner, this is the multiplier to MorphBall's radius to consider we're still close enough to the corner to apply assistance"));
     DREAD_REFLECTED_FIELD(f32, "fAirTimeBeforeSoundRelauch", offsetof(CTunableMorphBallMovement, fAirTimeBeforeSoundRelauch), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MorphBall");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_morph_ball_movement, "MorphBall");
 }
 bool CMorphBallMovement::CTunableMorphBallMovement::refl_Equals(const void*, const void*) { return false; }
 s32 CMorphBallMovement::CTunableMorphBallMovement::refl_Hash() { return -1; }

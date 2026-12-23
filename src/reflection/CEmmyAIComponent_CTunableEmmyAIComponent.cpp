@@ -35,17 +35,17 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CEmmyAIComponent::CTunableEmmyAIComponent
-namespace CEmmyAIComponent::CTunableEmmyAIComponent { extern bool refl_fields_added asm("g_unk_71726e0bb0"); }
+namespace CEmmyAIComponent::CTunableEmmyAIComponent { extern bool fields_added; }
 base::reflection::CTypedValue fn_7100564f50(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053b4fc(CFunction* fn, const char* name);
-namespace CEmmyAIComponent::CTunableEmmyAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726e0aa8"); }
-namespace CEmmyAIComponent::CTunableEmmyAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710053b678"); }
+extern base::tunable::CTunable g_tunable_emmy_ai_component;
+namespace CEmmyAIComponent::CTunableEmmyAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CEmmyAIComponent::CTunableEmmyAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD_OF("base::snd::ELowPassFilter", "eEmmyOutsideRoomLPF", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -117,7 +117,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bAlwaysWinQTE1", 0xf5, (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fCentralUnitAlarmVolumeOnGrab", 0xf8, (DefaultValue, 0.5f));
     DREAD_REFLECTED_FIELD(f32, "fTimeInFrustumToMarkEmmySeen", 0xfc, (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_emmy_ai_component, "Emmy");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

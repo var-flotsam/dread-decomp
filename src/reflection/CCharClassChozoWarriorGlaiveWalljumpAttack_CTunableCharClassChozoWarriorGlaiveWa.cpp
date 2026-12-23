@@ -20,22 +20,20 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack
-extern bool refl_fields_added asm("g_unk_71726d05d0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726d05a0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100492bb4");
+extern CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack g_tunable_char_class_chozo_warrior_glaive_walljump_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack::refl_AddAttributes(CClass*) {}
 void CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoWarriorGlaiveWalljumpAttack, fMinAttackDistance), (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoWarriorGlaiveWalljumpAttack, fMaxAttackDistance), (DefaultValue, 2000.0f));
     DREAD_REFLECTED_FIELD(f32, "fSkipAttackProb", offsetof(CTunableCharClassChozoWarriorGlaiveWalljumpAttack, fSkipAttackProb), (DefaultValue, 0.5f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoWarriorGlaiveWalljumpAttack");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_warrior_glaive_walljump_attack, "ChozoWarriorGlaiveWalljumpAttack");
 }
 bool CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassChozoWarriorGlaiveWalljumpAttack::CTunableCharClassChozoWarriorGlaiveWalljumpAttack::refl_Hash() { return -1; }

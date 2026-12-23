@@ -44,16 +44,14 @@ const base::reflection::CClass* CCharClassHecathonAIComponent::refl_GetDynamicCl
 #pragma GCC diagnostic pop
 
 // CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent
-extern bool refl_fields_added asm("g_unk_71726e8d68");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726e8d00");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005a7384");
+extern CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent g_tunable_char_class_hecatho_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fTimeToGoPatrol", offsetof(CTunableCharClassHecathoAIComponent, fTimeToGoPatrol), (DefaultValue, 10.0f));
@@ -73,7 +71,7 @@ void CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_Ad
     DREAD_REFLECTED_FIELD(f32, "fTimeToChangeSpeed", offsetof(CTunableCharClassHecathoAIComponent, fTimeToChangeSpeed), (DefaultValue, 0.4f));
     DREAD_REFLECTED_FIELD(f32, "fSpeedFactor", offsetof(CTunableCharClassHecathoAIComponent, fSpeedFactor), (DefaultValue, 2.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToEat", offsetof(CTunableCharClassHecathoAIComponent, fTimeToEat), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "HecathonAI");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_hecatho_ai_component, "HecathonAI");
 }
 bool CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_Hash() { return -1; }

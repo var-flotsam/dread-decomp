@@ -43,21 +43,21 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CCharClassBigFistAIComponent, CCharClassBaseBigFistAIComponent);
 
 // CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent
-namespace CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent { extern bool refl_fields_added asm("g_unk_71726c13f8"); }
-namespace CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726c13c8"); }
-namespace CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003e9950"); }
+namespace CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent { extern bool fields_added; }
+extern base::tunable::CTunable g_tunable_char_class_big_fist_ai_component;
+namespace CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category); }
 namespace CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fFleeTimeToReturnToPatrol", 0x24, (DefaultValue, 5.0f));
     DREAD_REFLECTED_FIELD(f32, "fChaseMinDist", 0x28, (DefaultValue, 275.0f));
     DREAD_REFLECTED_FIELD(f32, "fChaseMaxDist", 0x2c, (DefaultValue, 375.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "BigFist");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_big_fist_ai_component, "BigFist");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

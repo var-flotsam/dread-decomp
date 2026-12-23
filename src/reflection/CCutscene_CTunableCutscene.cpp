@@ -19,20 +19,18 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCutscene::CTunableCutscene
-extern bool refl_fields_added asm("g_unk_7172a00988");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172a00958");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71010649b0");
+extern CCutscene::CTunableCutscene g_tunable_cutscene;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCutscene::CTunableCutscene::refl_AddAttributes(CClass*) {}
 void CCutscene::CTunableCutscene::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDistanceListenerToTarget", offsetof(CTunableCutscene, fDistanceListenerToTarget), (DefaultValue, 50.0f), (Description, "the distance at the listener target is set"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_cutscene, "");
 }
 bool CCutscene::CTunableCutscene::refl_Equals(const void*, const void*) { return false; }
 s32 CCutscene::CTunableCutscene::refl_Hash() { return -1; }

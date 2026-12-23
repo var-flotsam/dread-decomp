@@ -128,7 +128,7 @@ address,size,name,name_source,subsystem,status
 0x7100a06c28,572,CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent::refl_AddFields,reflection,game/components,O
 0x7100a06e64,388,CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent::refl_InitClass,reflection,game/components,O
 0x7100a06fe8,52,fn_7100a06fe8,unknown,game/components?,O
-0x7100a0701c,696,fn_7100a0701c,unknown,game/components?,O
+0x7100a0701c,696,CUnlockAreaSmartObjectComponent::CTunableUnlockAreaSmartObjectComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100a072d4,124,fn_7100a072d4,unknown,game/components?,O
 0x7100a07350,132,fn_7100a07350,unknown,game/components?,O
 0x7100a073d4,4,fn_7100a073d4,unknown,game/components?,O
@@ -751,7 +751,7 @@ address,size,name,name_source,subsystem,status
 0x7100a1db44,244,CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_GetClass,reflection,game/components,O
 0x7100a1dc38,1120,CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_AddFields,reflection,game/components,O
 0x7100a1e098,388,CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_InitClass,reflection,game/components,O
-0x7100a1e21c,696,fn_7100a1e21c,unknown,game/components?,O
+0x7100a1e21c,696,CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100a1e4d4,4,CSpecialEnergyComponent::refl_AddAttributes,reflection,game/components,O
 0x7100a1e4d8,244,CSpecialEnergyComponent::refl_GetClass,reflection,game/components,O
 0x7100a1e5cc,2252,CSpecialEnergyComponent::refl_AddFields,reflection,game/components,O
@@ -2430,7 +2430,7 @@ address,size,name,name_source,subsystem,status
 0x7100a5d274,244,CTriggerComponent::CTunableTriggerComponent::refl_GetClass,reflection,game/components,O
 0x7100a5d368,796,CTriggerComponent::CTunableTriggerComponent::refl_AddFields,reflection,game/components,O
 0x7100a5d684,388,CTriggerComponent::CTunableTriggerComponent::refl_InitClass,reflection,game/components,O
-0x7100a5d808,696,fn_7100a5d808,unknown,game/components?,O
+0x7100a5d808,696,CTriggerComponent::CTunableTriggerComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100a5dac0,792,CTriggerComponent_Construct,inferred,game/components?,O
 0x7100a5ddd8,1000,fn_7100a5ddd8,unknown,game/components?,O
 0x7100a5e1c0,4,fn_7100a5e1c0,unknown,linker,L
@@ -2744,7 +2744,7 @@ address,size,name,name_source,subsystem,status
 0x7100a6bcfc,244,CAccessPointComponent::CTunableAccessPointComponent::refl_GetClass,reflection,game/components,O
 0x7100a6bdf0,1992,CAccessPointComponent::CTunableAccessPointComponent::refl_AddFields,reflection,game/components,O
 0x7100a6c5b8,388,CAccessPointComponent::CTunableAccessPointComponent::refl_InitClass,reflection,game/components,O
-0x7100a6c73c,696,fn_7100a6c73c,unknown,game/components?,O
+0x7100a6c73c,696,CAccessPointComponent::CTunableAccessPointComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100a6c9f4,1108,fn_7100a6c9f4,unknown,game/components?,O
 0x7100a6ce48,1380,fn_7100a6ce48,unknown,unknown,O
 0x7100a6d3ac,44,fn_7100a6d3ac,unknown,engine/reflection?,O
@@ -3435,7 +3435,7 @@ address,size,name,name_source,subsystem,status
 0x7100a89034,244,CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_GetClass,reflection,game/components,O
 0x7100a89128,352,CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_AddFields,reflection,game/components,O
 0x7100a89288,388,CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_InitClass,reflection,game/components,O
-0x7100a8940c,696,fn_7100a8940c,unknown,game/components?,O
+0x7100a8940c,696,CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100a896c4,4,CSaveStationUsableComponent::refl_AddAttributes,reflection,game/components,O
 0x7100a896c8,244,CSaveStationUsableComponent::refl_GetClass,reflection,game/components,O
 0x7100a897bc,4,CSaveStationUsableComponent::refl_AddFields,reflection,game/components,O
@@ -3922,7 +3922,7 @@ address,size,name,name_source,subsystem,status
 0x7100a9d224,388,CUsableComponent::CTunableUsableComponent::refl_InitClass,reflection,game/components,O
 0x7100a9d3a8,872,fn_7100a9d3a8,unknown,game/components?,O
 0x7100a9d710,484,fn_7100a9d710,unknown,game/components?,O
-0x7100a9d8f4,696,fn_7100a9d8f4,unknown,game/components?,O
+0x7100a9d8f4,696,CUsableComponent::CTunableUsableComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100a9dbac,460,fn_7100a9dbac,unknown,game/components?,O
 0x7100a9dd78,1228,fn_7100a9dd78,unknown,game/components?,O
 0x7100a9e244,1144,fn_7100a9e244,unknown,game/components?,m
@@ -4174,7 +4174,7 @@ address,size,name,name_source,subsystem,status
 0x7100aa94f8,244,CBombMovement::CTunableBombMovement::refl_GetClass,reflection,game,O
 0x7100aa95ec,1188,CBombMovement::CTunableBombMovement::refl_AddFields,reflection,game,O
 0x7100aa9a90,388,CBombMovement::CTunableBombMovement::refl_InitClass,reflection,game,O
-0x7100aa9c14,696,fn_7100aa9c14,unknown,game?,O
+0x7100aa9c14,696,CBombMovement::CTunableBombMovement::refl_RegisterTunable,reflection,game?,O
 0x7100aa9ecc,24,fn_7100aa9ecc,unknown,game?,O
 0x7100aa9ee4,88,CBombMovement_Construct,inferred,game?,O
 0x7100aa9f3c,196,fn_7100aa9f3c,unknown,game?,O
@@ -4229,7 +4229,7 @@ address,size,name,name_source,subsystem,status
 0x7100aacb4c,244,CLineBombMovement::CTunableLineBombMovement::refl_GetClass,reflection,game,O
 0x7100aacc40,1536,CLineBombMovement::CTunableLineBombMovement::refl_AddFields,reflection,game,O
 0x7100aad240,388,CLineBombMovement::CTunableLineBombMovement::refl_InitClass,reflection,game,O
-0x7100aad3c4,696,fn_7100aad3c4,unknown,game?,O
+0x7100aad3c4,696,CLineBombMovement::CTunableLineBombMovement::refl_RegisterTunable,reflection,game?,O
 0x7100aad680,932,fn_7100aad680,unknown,game?,O
 0x7100aada30,572,fn_7100aada30,unknown,game?,O
 0x7100aadc6c,80,fn_7100aadc6c,unknown,game?,O
@@ -4272,7 +4272,7 @@ address,size,name,name_source,subsystem,status
 0x7100aafa14,244,CPowerBombMovement::CTunablePowerBombMovement::refl_GetClass,reflection,game,O
 0x7100aafb08,976,CPowerBombMovement::CTunablePowerBombMovement::refl_AddFields,reflection,game,O
 0x7100aafed8,388,CPowerBombMovement::CTunablePowerBombMovement::refl_InitClass,reflection,game,O
-0x7100ab005c,696,fn_7100ab005c,unknown,game?,O
+0x7100ab005c,696,CPowerBombMovement::CTunablePowerBombMovement::refl_RegisterTunable,reflection,game?,O
 0x7100ab0314,4,CPowerBombMovement::refl_AddAttributes,reflection,game,O
 0x7100ab0318,244,CPowerBombMovement::refl_GetClass,reflection,game,O
 0x7100ab040c,260,CPowerBombMovement::refl_AddFields,reflection,game,O
@@ -4389,7 +4389,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab4e40,244,CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_GetClass,reflection,game,O
 0x7100ab4f34,2572,CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_AddFields,reflection,game,O
 0x7100ab5940,388,CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_InitClass,reflection,game,O
-0x7100ab5ac4,696,fn_7100ab5ac4,unknown,game?,O
+0x7100ab5ac4,696,CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_RegisterTunable,reflection,game?,O
 0x7100ab5d7c,4,CLockOnMissileMovement::refl_AddAttributes,reflection,game,O
 0x7100ab5d80,244,CLockOnMissileMovement::refl_GetClass,reflection,game,O
 0x7100ab5e74,4,CLockOnMissileMovement::refl_AddFields,reflection,game,O
