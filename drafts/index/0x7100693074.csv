@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100693074,220,drafts/game/CScorpiusAIComponent/fn_7100693074.cpp,control flow,26.8,40,lean-b5,vector erase shape: original reloads count in shift loop and keeps memset call; ours folds it

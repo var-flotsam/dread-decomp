@@ -11,7 +11,6 @@ struct UnkRecB_b189;
 struct UnkObjB_b189;
 struct UnkObjMgrB_b189;
 
-void fn_710007b430(base::math::CVector2D* out, const base::math::CVector3D* v);
 bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
                    u32 mask, UnkObjB_b189* skip);
 
@@ -55,34 +54,39 @@ static inline UnkSubAreaMgr_l6328c0* SubAreaManager() {
     return reinterpret_cast<UnkSubAreaMgr_l6328c0*>(manager);
 }
 
-bool fn_71006328c0(UnkDiveAttack_l6328c0* self) {
-    f32 distance = fn_7100977b20(self->owner->movement) + 100.0f;
-    UnkOwner_l6328c0* owner = self->owner;
-    bool right = self->direction > 0.0f;
-    f32 dir_x = right ? 1.0f : -1.0f;
-    f32 dir_yz = right ? 0.0f : -0.0f;
-    f32 x = owner->pos_x + distance * dir_x;
-    f32 y = owner->pos_y + distance * dir_yz;
-    f32 z = distance * dir_yz + owner->pos_z;
-    base::math::CVector3D point = {x, y, z};
+// Whether none of the sub-areas is the current one.
+static inline bool NoneIsCurrent(const base::global::CRntVector<UnkRecB_b189*>& areas) {
+    bool none = true;
+    bool same = false;
+    for (UnkRecB_b189 **it = areas.data, **end = it + areas.count; it != end && !same; ++it) {
+        same = reinterpret_cast<UnkSubAreaRec_l6328c0*>(*it)->id == SubAreaManager()->current->id;
+        if (same)
+            none = false;
+    }
+    return none;
+}
 
+bool fn_71006328c0(UnkDiveAttack_l6328c0* self) {
+    f32 distance = fn_7100977b20(self->owner->movement);
+    bool right = self->direction > 0.0f;
+    UnkOwner_l6328c0* owner = self->owner;
+    base::math::CVector3D pos = {owner->pos_x, owner->pos_y, owner->pos_z};
+    distance += 100.0f;
+    // The x axis or its negative, `distance` long.
+    base::math::CVector3D ahead = {distance * (right ? 1.0f : -1.0f), distance * (right ? 0.0f : -0.0f),
+                                   distance * (right ? 0.0f : -0.0f)};
+    base::math::CVector3D point = {pos.x + ahead.x, pos.y + ahead.y, pos.z + ahead.z};
     if (!SubAreaManager()->current)
         return true;
 
+    // Outside when none of the sub-areas around the point is the current one.
     base::global::CRntVector<UnkRecB_b189*> found(0xf);
     UnkSubAreaMgr_l6328c0* manager = SubAreaManager();
     base::math::CVector2D point2d;
     fn_710007b430(&point2d, &point);
-    bool outside = true;
-    if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &found, &point2d, 4, nullptr)) {
-        for (UnkRecB_b189 **it = found.data, **end = it + found.count; it != end; ++it) {
-            UnkSubAreaRec_l6328c0* rec = reinterpret_cast<UnkSubAreaRec_l6328c0*>(*it);
-            if (rec->id == SubAreaManager()->current->id) {
-                outside = false;
-                break;
-            }
-        }
-    }
+    u32 outside = 1;
+    if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &found, &point2d, 4, nullptr))
+        outside = NoneIsCurrent(found);
     found.Free();
-    return outside;
+    return outside != 0;
 }

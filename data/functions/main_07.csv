@@ -925,7 +925,7 @@ address,size,name,name_source,subsystem,status
 0x710072f844,780,CCharClassBillboardComponent_FillPoolFromPaths,inferred,game/characters?,O
 0x710072fb50,580,fn_710072fb50,unknown,game/characters?,O
 0x710072fd94,204,fn_710072fd94,unknown,game/characters?,O
-0x710072fe60,820,fn_710072fe60,unknown,game/characters?,U
+0x710072fe60,820,fn_710072fe60,unknown,game/characters?,O
 0x7100730194,336,fn_7100730194,unknown,game/characters?,O
 0x71007302e4,344,CCharClassBillboardComponent_ReturnItemToPool,inferred,game/characters?,O
 0x710073043c,2028,CCharClassBillboardComponent_ReadFromFile,inferred,game/characters?,O
@@ -1029,7 +1029,7 @@ address,size,name,name_source,subsystem,status
 0x7100736b6c,736,fn_7100736b6c,unknown,game/characters?,M
 0x7100736e4c,604,fn_7100736e4c,unknown,game/characters?,O
 0x71007370a8,36,fn_71007370a8,unknown,game/characters?,O
-0x71007370cc,900,fn_71007370cc,unknown,game/characters?,U
+0x71007370cc,900,fn_71007370cc,unknown,game/characters?,O
 0x7100737450,648,fn_7100737450,unknown,game/characters?,O
 0x71007376d8,8,fn_71007376d8,unknown,game/characters?,O
 0x71007376e0,28,CCharClassSwarmControllerComponent::refl_GetDynamicClass,reflection,game/characters,O
