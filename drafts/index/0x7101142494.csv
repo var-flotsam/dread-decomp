@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101142494,1064,drafts/game/CInventoryComponent/fn_7101142494.cpp,calls,1.9,230,sib-cloud-1,22 calls vs 20 (two string-id release calls and an init slow path missing); property key guard/table registers
+0x7101142494,1064,drafts/game/CInventoryComponent/CInventoryComponent_Property_l142494.cpp,control flow,41.7,147,anyu1222p,control flow: jumps 9 vs 7; 32 B short (release tail duplication); self/prop registers x19/x20 swapped; opcode

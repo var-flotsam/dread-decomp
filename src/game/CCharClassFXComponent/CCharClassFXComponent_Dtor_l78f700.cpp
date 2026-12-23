@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"
+#include "game/CCharClassFXComponent.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 #include "types.h"
@@ -22,7 +23,6 @@ struct UnkFxEntry_l78f700 {
 };
 
 // Grows the paths' array to hold `capacity` entries.
-void fn_710078fe5c(base::global::CRntVector<UnkFxEntry_l78f700>* paths, u32 capacity);
 
 struct UnkFXComponent_l78f700 {
     void** vtable;

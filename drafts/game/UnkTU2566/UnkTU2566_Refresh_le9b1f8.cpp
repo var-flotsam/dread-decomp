@@ -24,7 +24,6 @@ void fn_7100e9405c(UnkMinimapOwner* self, const void* v);
 void fn_7100e9748c(UnkMinimapOwner* self);
 void fn_7100e9336c(UnkMapData* self);
 void fn_7100e9867c(void* world, const CStrId& area);
-void fn_7100e90e6c(UnkMinimapOwner* self);
 void fn_7100b44e88(UnkMapMenuController_ovb0203* self, bool keep);
 extern u8 g_unk_71729cdb08[] HIDDEN;
 

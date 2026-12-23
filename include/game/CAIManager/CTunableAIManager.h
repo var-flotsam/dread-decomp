@@ -9,6 +9,8 @@
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 
+struct UnkSlotOwner_b0025;
+struct UnkSwitchObject;
 struct UnkWeakTarget;
 struct UnkDoorKeyOwner_dae8a4;
 struct UnkManager_71726af468;
@@ -57,3 +59,4 @@ extern void* g_unk_7101aa9328[];
 void fn_7100dae8a4(UnkDoorKeyOwner_dae8a4* self, bool add, base::global::CStrId* key);
 bool fn_7100da9018(UnkTimedRef* self, UnkWeakTarget* target, f32 time);
 f32 fn_7100da9260(UnkManager_71726af468* self);
+void fn_7100da8f00(UnkSlotOwner_b0025* self, UnkSwitchObject* object);

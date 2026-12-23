@@ -33,3 +33,4 @@ extern base::global::StrIdBase g_unk_7172763cf8;
 extern base::global::StrIdBase g_unk_7172763d00;
 extern base::global::StrIdBase g_unk_7172763d08;
 void fn_7100b45cf8(UnkMapMenuController_ovb0203* self, f32 a, f32 b, f32 c);
+extern base::global::CStrId g_unk_7172763d90[2] __attribute__((visibility("hidden")));

@@ -1195,7 +1195,7 @@ address,size,name,name_source,subsystem,status
 0x71006298d4,272,fn_71006298d4,unknown,game/ai?,O
 0x71006299e4,304,fn_71006299e4,unknown,game/ai?,M
 0x7100629b14,308,fn_7100629b14,unknown,game/ai?,O
-0x7100629c48,1152,fn_7100629c48,unknown,game/ai?,U
+0x7100629c48,1152,fn_7100629c48,unknown,game/ai?,O
 0x710062a0c8,88,fn_710062a0c8,unknown,game/ai?,O
 0x710062a120,328,fn_710062a120,unknown,game/ai?,O
 0x710062a268,384,fn_710062a268,unknown,game/ai?,U
@@ -5264,7 +5264,7 @@ address,size,name,name_source,subsystem,status
 0x71006d75dc,548,fn_71006d75dc,unknown,ai/behaviortree?,U
 0x71006d7800,132,fn_71006d7800,unknown,ai/behaviortree?,O
 0x71006d7884,92,fn_71006d7884,unknown,ai/behaviortree?,O
-0x71006d78e0,1184,fn_71006d78e0,unknown,ai/behaviortree?,U
+0x71006d78e0,1184,fn_71006d78e0,unknown,ai/behaviortree?,O
 0x71006d7d80,504,fn_71006d7d80,unknown,ai/behaviortree?,O
 0x71006d7f78,276,fn_71006d7f78,unknown,ai/behaviortree?,U
 0x71006d808c,328,fn_71006d808c,unknown,ai/behaviortree?,O

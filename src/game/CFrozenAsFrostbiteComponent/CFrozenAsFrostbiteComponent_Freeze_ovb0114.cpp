@@ -7,6 +7,7 @@
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAIManager/CTunableAIManager.h"
 #include "game/CComponent.h"
 #include "game/CFrozenAsFrostbiteComponent.h"
 #include "game/CFrozenComponent.h"
@@ -27,7 +28,6 @@ struct UnkStruct_71001436f4;
 extern const base::math::CVector4D g_unk_710164ab98 __attribute__((visibility("hidden")));
 
 struct UnkSlotOwner_b0025;
-void fn_7100da8f00(UnkSlotOwner_b0025* self, UnkSwitchObject* object);
 
 using base::reflection::ReflectedObject;
 
@@ -190,7 +190,6 @@ void CFrozenAsFrostbiteComponent_UpdateBarelyIceObjects(UnkFrozenAsFrostbite_ovb
 }
 
 struct UnkEntity;
-UnkSwitchObject*& fn_71007f4d8c(base::global::CRntVector<UnkSwitchObject*>* self, u32 index);
 
 struct UnkFrostbitePartName_ovb0114 {
     u8 pad_0x0[0x30];

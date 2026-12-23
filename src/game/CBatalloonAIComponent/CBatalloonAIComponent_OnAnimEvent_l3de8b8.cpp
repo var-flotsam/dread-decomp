@@ -85,8 +85,6 @@ struct UnkBatalloonMemberHandle_l3de8b8 {
     UnkBatalloonMemberActor_l3de8b8* actor;  // +0x10
 };
 
-__attribute__((visibility("hidden"))) extern char g_unk_71726c0118[];
-
 static inline bool IsBatalloonAI(UnkBatalloonAI_l3de8b8* ai) {
     const CType* type = reinterpret_cast<base::reflection::ReflectedObject*>(ai)->refl_GetDynamicClass();
     fn_71003dd3e4();

@@ -15,7 +15,7 @@
 
 struct UnkBreakableTile;
 void fn_7100c9fe00(UnkBreakableTile* self, s32 kind, s32 mode, bool flag, bool force);
-extern void* g_unk_7101a6ba70[];
+extern char g_unk_7101a6ba70[];
 
 static inline void Release(UnkRefObject* p) {
     if (p && --p->ref_count == 0)
@@ -27,9 +27,7 @@ struct __attribute__((packed)) UnkSweepHit_l0d9058 {
     UnkRefObject* field_0x0;
     UnkRefObject* field_0x8;
     u8 pad_0x10[0x4];
-    f32 point_x;  // 0x14
-    f32 point_y;  // 0x18
-    f32 point_z;  // 0x1c
+    base::math::Vector3 point;  // 0x14
     u8 pad_0x20[0xc];
     f32 normal_x;  // 0x2c
     f32 normal_y;  // 0x30
@@ -39,16 +37,16 @@ static_assert(sizeof(UnkSweepHit_l0d9058) == 0x48, "UnkSweepHit_l0d9058 size");
 
 // The sweep's contact list: up to ten contacts.
 struct __attribute__((packed)) UnkSweepHits_l0d9058 {
-    void** vtable;
+    char* vtable;
     u32 count;
     UnkSweepHit_l0d9058 hits[10];
 
     UnkSweepHits_l0d9058() {
-        vtable = g_unk_7101a6ba70 + 2;
+        vtable = g_unk_7101a6ba70 + 0x10;
         count = 0;
     }
     ~UnkSweepHits_l0d9058() {
-        vtable = g_unk_7101a6ba70 + 2;
+        vtable = g_unk_7101a6ba70 + 0x10;
         for (u64 i = 0; i < count; i++) {
             Release(hits[i].field_0x8);
             Release(hits[i].field_0x0);
@@ -147,6 +145,12 @@ static inline const UnkMtx44* AsMtx(const UnkMatrix44_7100078c9c& m) {
     return reinterpret_cast<const UnkMtx44*>(&m);
 }
 
+// Half the width of the shape's bounds.
+static inline f32 HalfWidth_l0d9058(UnkSweepShape_l0d9058* shape) {
+    UnkBox_l0d9058 box = shape->Bounds();
+    return (box.max_x - box.min_x) * 0.5f;
+}
+
 bool fn_71010d9058(UnkLedge_l0d9058* self) {
     if (!self->CanHold())
         return false;
@@ -154,8 +158,9 @@ bool fn_71010d9058(UnkLedge_l0d9058* self) {
     if (!body)
         return false;
 
-    f32 dy = (self->field_0x110 + -10.0f) * 0.25f;
+    f32 fall = self->field_0x110 + -10.0f;
     f32 dx = self->field_0x10c * 0.25f;
+    f32 dy = fall * 0.25f;
     base::math::CVector2D delta;
     delta.x = dx;
     delta.y = dy;
@@ -163,8 +168,8 @@ bool fn_71010d9058(UnkLedge_l0d9058* self) {
     if (!(length_sq > FLT_EPSILON))
         return false;
     f32 inv = 1.0f / sqrtf(length_sq);
-    f32 dir_x = dx * inv;
-    f32 dir_y = dy * inv;
+    f32 dir_x = inv * dx;
+    f32 dir_y = inv * dy;
     f32 back_x = dir_x * 15.0f;
     f32 back_y = dir_y * 15.0f;
     UnkLedgeOwner_l0d9058* owner = self->owner;
@@ -175,14 +180,14 @@ bool fn_71010d9058(UnkLedge_l0d9058* self) {
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
     UnkSweepHits_l0d9058 hits;
-    bool result = false;
+    s32 result = 0;
     if (SweepShapeAgainstCollisionTree(tree, self->collision_mask, reinterpret_cast<UnkShape*>(body->shape),
                                        AsMtx(BuildTranslationMatrixFromVec3(start)),
                                        reinterpret_cast<const Vec2*>(&delta), &hits, false)) {
-        f32 side = dir_x < 0.0f ? 1.0f : -1.0f;
         for (UnkSweepHit_l0d9058* it = hits.begin(); it != hits.end(); ++it) {
             if (!(it->normal_y > -FLT_EPSILON))
                 continue;
+            f32 side = dir_x < 0.0f ? 1.0f : -1.0f;
             u64 tile;
             if (!self->hanging && self->FindHold(&tile) && self->field_0x19c <= FLT_EPSILON && !self->vf_0x3b8()) {
                 if (self->field_0x3a8) {
@@ -190,20 +195,19 @@ bool fn_71010d9058(UnkLedge_l0d9058* self) {
                     self->vf_0x2b8();
                 }
                 self->SetHanging(true);
-                self->hold_time = 0x1.9999bap-4f;
+                self->hold_time = 0.1f + FLT_EPSILON;
                 fn_7100c9fe00(reinterpret_cast<UnkBreakableTile*>(tile), 0, 0, false, false);
-                result = true;
+                result = 1;
                 break;
             }
-            f32 dist_x = fabsf(self->field_0x18c - it->point_x);
-            if (dist_x > 60.0f && dist_x < 140.0f && fabsf(self->field_0x190 - it->point_y) < 5.0f) {
-                base::math::Vector3 stand(it->point_x, it->point_y, it->point_z);
-                UnkBox_l0d9058 box = body->shape->Bounds();
-                stand.x += side * ((box.max_x - box.min_x) * 0.5f + 5.0f);
+            f32 dist_x = fabsf(self->field_0x18c - it->point.x);
+            if (dist_x > 60.0f && dist_x < 140.0f && fabsf(self->field_0x190 - it->point.y) < 5.0f) {
+                base::math::Vector3 stand = it->point;
+                stand.x += side * (HalfWidth_l0d9058(body->shape) + 5.0f);
                 if (!QueryCollisionTreeForTransformedShapeOverlaps(
                         tree, self->collision_mask, reinterpret_cast<UnkShape*>(body->shape),
                         AsMtx(BuildTranslationMatrixFromVec3(stand)), nullptr, 0)) {
-                    result = true;
+                    result = 1;
                     break;
                 }
             }

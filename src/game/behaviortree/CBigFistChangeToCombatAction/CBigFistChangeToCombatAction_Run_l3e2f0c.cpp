@@ -13,6 +13,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkVec3fOps.h"
+#include "game/behaviortree/CBigFistChangeToCombatAction.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassCombatTrack.h"
 #include "reflected/CCharClassFleeTrack.h"
@@ -33,7 +34,6 @@ struct UnkAnimKey_l38ce9c;
 struct UnkAnimFlags_l38ce9c;
 
 // The turn animations' ids.
-extern u64 g_unk_71726c09a8[6] __attribute__((visibility("hidden")));
 
 struct UnkBigFistCombatLink_l3e2f0c {
     u8 pad_0x0[0x8];

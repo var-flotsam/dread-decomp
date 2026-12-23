@@ -5,6 +5,7 @@
 // for the set's two animations (fn_71006dac40, fn_71006dac4c), else 0.002. Names and layouts are
 // placeholders.
 #include "base/global/CStrId.h"
+#include "game/CCharClassVulkranAIComponent.h"
 #include "game/behaviortree/CVulkranChaseAction.h"
 #include "types.h"
 
@@ -20,8 +21,6 @@ using base::global::StringPoolEntry;
 extern "C" int rand();
 struct UnkVulkranAnims_ovb0120;
 void fn_71006dcdc8(UnkVulkranTarget_ovb0120* target);
-StringPoolEntry** fn_71006dac40(UnkVulkranAnims_ovb0120* anims);
-StringPoolEntry** fn_71006dac4c(UnkVulkranAnims_ovb0120* anims);
 
 struct UnkVulkranAnimsRange_ovb0120 {
     u8 pad_0x0[0x6b8];

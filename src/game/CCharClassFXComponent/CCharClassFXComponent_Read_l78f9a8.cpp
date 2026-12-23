@@ -8,7 +8,9 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"
+#include "game/CCharClassFXComponent.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkTU2739.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
@@ -22,9 +24,6 @@ struct UnkFxEntry_l78f700 {
 };
 
 // Grows the paths' array to hold `capacity` entries.
-void fn_710078fe5c(base::global::CRntVector<UnkFxEntry_l78f700>* paths, u32 capacity);
-
-void fn_71011aa0d4(void* unused, u32 kind, const CFilePathStrId* path, u32 count, bool flag);
 
 // A list of effect paths, each at +8 of its 16-byte entry.
 struct UnkFxListEntry_l78f9a8 {

@@ -17,6 +17,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkMinimapStatics.h"
+#include "game/minimap/CAnimatedValue/SAnimConfig.h"
 #include "types.h"
 
 namespace unk_static_init {
@@ -32,8 +33,6 @@ extern UnkEnumType g_unk_7172735f58;      // its value type
 
 struct UnkMinimapMarkerColor;
 struct UnkMinimapMarkerArg;
-void fn_7100eb8a20(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
-                   const void* shape, const UnkMinimapMarkerColor& color, const UnkMinimapMarkerArg& arg);
 ReflectedObject* CBreakableVignetteComponent_FindByKey(void* key);
 char* fn_7100762b74();
 

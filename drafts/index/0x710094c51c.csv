@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710094c51c,1168,drafts/game/UnkTU1428/fn_710094c51c.cpp,control flow,11.8,256,pilot14o,stack layout and slot sharing (found hit vs own transform); an extra branch around the sweep and its fallback;
+0x710094c51c,1168,drafts/game/UnkTU1428/UnkTU1428_SettleOnHit_l94c51c.cpp,control flow,25.1,214,anyu1222p,control flow: jumps 4 vs 3; frame 0x150 vs 0x140 (26 vs 23 slots); b.gt where original has b.hi (try !(v - 0.0

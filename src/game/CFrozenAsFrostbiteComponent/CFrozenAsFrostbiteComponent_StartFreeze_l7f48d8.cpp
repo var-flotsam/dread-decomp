@@ -3,7 +3,9 @@
 // placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
+#include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAutclastChargeAttack.h"
+#include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CFrozenAsFrostbiteComponent.h"
 #include "game/UnkActor.h"
@@ -33,11 +35,9 @@ extern const u8 g_unk_7172720e48[] __attribute__((visibility("hidden")));
 
 void fn_71007f5db4(void* object, void* slot);
 void fn_71007f5f44(void* object, void* slot);
-void fn_7100da8f00(UnkSlotOwner_b0025* self, UnkSwitchObject* object);
 UnkSwitchObject* fn_7100daaf3c(UnkManager_71726af468* self, const u64* key, bool flag);
 void fn_7100146380(UnkSwitchObject* self);
 void fn_71001463b0(UnkSwitchObject* self);
-UnkSwitchObject*& fn_71007f4d8c(base::global::CRntVector<UnkSwitchObject*>* self, u32 index);
 void CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(UnkFrozenAsFrostbite_ovb0114* self);
 void fn_71007f6100(UnkSwitchObject** first, UnkSwitchObject** last);
 void fn_71007f6b90(UnkSwitchObject** first, UnkSwitchObject** last);
@@ -51,7 +51,6 @@ struct UnkSonarBounds_la0fbd8 {
     UnkSonarBounds_la0fbd8(const UnkSonarBounds_la0fbd8& o)
         : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
 };
-UnkSonarBounds_la0fbd8 fn_71008653c0(void* object, s32 mask, u32 flags);
 
 struct UnkFrostbitePartName_l7f48d8 {
     u8 pad_0x0[0x30];

@@ -73,3 +73,4 @@ void fn_7100e910fc(UnkMapData* map, const void* name);
 extern UnkSetFlagDef_b0200 g_unk_71727c9968;
 extern UnkNamedId_b0200 g_unk_71727ca210;
 void fn_7100ea9dcc(void* sub);
+void fn_7100e90e6c(UnkMinimapOwner* self);

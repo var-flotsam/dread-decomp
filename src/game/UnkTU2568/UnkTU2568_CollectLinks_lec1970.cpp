@@ -16,9 +16,6 @@ struct UnkCellData_ec1710;
 struct UnkCandidates_ec1710;
 struct UnkNavCellData_a1644;
 
-bool fn_71002b361c(UnkNavCellData_a1644* data, u32 flags);
-bool fn_71002b497c(UnkNavMeshReach_0x5038* tester, UnkNavCellData_a1644* from, UnkNavCellData_a1644* to, u32 flags,
-                   u32 extra);
 char* fn_7100287904(char* p0, char* p1);
 
 // One link of a cell: the cell it leads to and the point data a candidate is built from.

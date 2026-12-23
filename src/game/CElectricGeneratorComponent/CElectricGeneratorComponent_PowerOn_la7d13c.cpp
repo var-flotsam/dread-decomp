@@ -37,7 +37,6 @@ struct UnkSwitchable_la7d13c {
         reinterpret_cast<void (*)(UnkSwitchable_la7d13c*, bool)>(vtable[0x168 / 8])(this, on);
     }
 };
-UnkSwitchable_la7d13c* fn_7100a7cee8(void* object);
 
 // A record as this function reads it: its sub-area id first.
 struct UnkGeneratorRecordView_la7d13c {

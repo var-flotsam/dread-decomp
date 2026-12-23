@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710075012c,1156,drafts/game/CBossCameraCtrl/CBossCameraCtrl_Update_l75012c.cpp,control flow,39.1,173,anyu1222p,opcodes 89% in order; original keeps the x-clamp flag (cbz w22) where ours threads it (branches 22 vs 20); ext

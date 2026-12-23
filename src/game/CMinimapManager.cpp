@@ -38,6 +38,7 @@
 #include "game/UnkMinimapVec3.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
+#include "game/minimap/CAnimatedValue/SAnimConfig.h"
 #include "types.h"
 
 #define HIDDEN __attribute__((visibility("hidden")))
@@ -593,8 +594,6 @@ struct UnkMinimapMarkerArg {
     u32 field_0x8;
     UnkMinimapMarkerArg(u32 value) : field_0x0(0), field_0x8(value) {}
 };
-void fn_7100eb8a20(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
-                   const void* shape, const UnkMinimapMarkerColor& color, const UnkMinimapMarkerArg& arg);
 
 // Draws the markers whose box overlaps the view, at 30% of their kind's colour, unless the in-game
 // menu's HUD object (game/UnkGameManager.h, fn_7100deac84) pauses the map.

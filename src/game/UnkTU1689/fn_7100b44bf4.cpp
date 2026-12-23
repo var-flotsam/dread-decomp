@@ -17,7 +17,6 @@
 using base::global::CStrId;
 
 // The unit's two keys in the GUI root's list, side by side (the second is g_unk_7172763d98).
-extern CStrId g_unk_7172763d90[2] __attribute__((visibility("hidden")));
 
 struct UnkMapMessage_lb44bf4 {
     UnkGuiHandleObj* sender;  // 0x0

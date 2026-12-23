@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/CCharClassObsydomithonAttack.h"
 #include "game/CObsydomithonAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkPolygonEdgeQuery.h"
@@ -24,8 +25,6 @@ struct UnkActorPosition {
     f32 x, y, z, w;
     UnkActorPosition(const UnkActorPosition& other);
 };
-
-extern UnkTunable g_unk_71726f8988;
 
 // The Obsydomithon tunable's value this file reads.
 struct UnkObsydomithonTunable_l629600 {

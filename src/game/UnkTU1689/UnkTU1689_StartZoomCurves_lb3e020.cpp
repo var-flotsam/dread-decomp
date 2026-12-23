@@ -10,16 +10,15 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkTU1689.h"
+#include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
 #include "types.h"
 
 using base::global::CStrId;
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
-extern CStrId g_unk_7172763d90[2] __attribute__((visibility("hidden")));
-
 struct UnkMinimapOwner;
-void fn_7100e90e6c(UnkMinimapOwner* self);
 
 // The values a curve runs between and how long it takes.
 struct UnkCurveRange_lb3e020 {

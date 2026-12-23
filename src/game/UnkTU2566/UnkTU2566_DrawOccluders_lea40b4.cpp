@@ -17,6 +17,7 @@
 #include "game/UnkTU2566.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTUProperty.h"
+#include "game/minimap/CAnimatedValue/SAnimConfig.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,14 +29,10 @@ struct UnkMushroomTimer_ov110;
 struct UnkMinimapMarkerColor;
 struct UnkMinimapMarkerArg;
 
-extern UnkPropertyEx<> g_unk_717273e210;  // "NAVMESH_OCCLUDERS"
-
 bool fn_71008ac458(char* self, const base::UnkStrIdMember* key, void* out);
 UnkInnerEntry_e45a14* fn_7100e45a14(UnkMapOwner_e45a14* self, const u64* outer_key, u64 inner_key);
 void* fn_71007fe6b8(void* object);
 void fn_710088c47c(UnkMushroomTimer_ov110* self);
-void fn_7100eb8a20(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
-                   const void* shape, const UnkMinimapMarkerColor& color, const UnkMinimapMarkerArg& arg);
 
 // A property value: inline when small, else on the heap.
 struct UnkAnyValue_ea40b4 {

@@ -282,7 +282,6 @@ void fn_7100e9b6ac(void* world, void* item) {
 
 // ---- fn_7100e910fc ----
 // Moves the map to a position: the camera offset from the view centre, then the new view rectangle.
-void fn_7100e90e6c(UnkMinimapOwner* self);
 
 void fn_7100e910fc(UnkMmOwner_b0199* self, const f32* pos) {
     u8* base = (u8*)self + 0xd63d30;

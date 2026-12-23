@@ -2312,7 +2312,7 @@ address,size,name,name_source,subsystem,status
 0x71003845a8,588,fn_71003845a8,unknown,ai/behaviortree?,U
 0x71003847f4,384,fn_71003847f4,unknown,ai/behaviortree?,U
 0x7100384974,120,fn_7100384974,unknown,ai/behaviortree?,O
-0x71003849ec,1068,fn_71003849ec,unknown,ai/behaviortree?,U
+0x71003849ec,1068,fn_71003849ec,unknown,ai/behaviortree?,O
 0x7100384e18,8,fn_7100384e18,unknown,ai/behaviortree?,O
 0x7100384e20,28,behaviortree::CFleeFromTargetAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x7100384e3c,124,fn_7100384e3c,unknown,ai/behaviortree?,O
@@ -2409,7 +2409,7 @@ address,size,name,name_source,subsystem,status
 0x7100388928,884,behaviortree::CInFuryPatrolAction::refl_AddFields,reflection,ai/behaviortree,O
 0x7100388c9c,388,behaviortree::CInFuryPatrolAction::refl_InitClass,reflection,ai/behaviortree,O
 0x7100388e20,396,fn_7100388e20,unknown,ai/behaviortree?,O
-0x7100388fac,1072,fn_7100388fac,unknown,ai/behaviortree?,U
+0x7100388fac,1072,fn_7100388fac,unknown,ai/behaviortree?,O
 0x71003893dc,1160,fn_71003893dc,unknown,ai/behaviortree?,U
 0x7100389864,544,CInFuryPatrolAction_ClearFlagsAndReleaseListener,inferred,ai/behaviortree?,O
 0x7100389a84,584,fn_7100389a84,unknown,ai/behaviortree?,O
@@ -4726,7 +4726,7 @@ address,size,name,name_source,subsystem,status
 0x71003de5f4,448,fn_71003de5f4,unknown,game/ai?,O
 0x71003de7b4,144,fn_71003de7b4,unknown,game/ai?,O
 0x71003de844,116,fn_71003de844,unknown,game/ai?,O
-0x71003de8b8,1164,fn_71003de8b8,unknown,game/ai?,U
+0x71003de8b8,1164,fn_71003de8b8,unknown,game/ai?,O
 0x71003ded44,8,fn_71003ded44,unknown,game/ai?,O
 0x71003ded4c,4,fn_71003ded4c,unknown,game/ai?,O
 0x71003ded50,1088,fn_71003ded50,unknown,game/ai?,m
@@ -4836,7 +4836,7 @@ address,size,name,name_source,subsystem,status
 0x71003e2ce4,388,behaviortree::CBigFistChangeToCombatAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71003e2e68,64,fn_71003e2e68,unknown,ai/behaviortree?,O
 0x71003e2ea8,100,fn_71003e2ea8,unknown,ai/behaviortree?,O
-0x71003e2f0c,1212,fn_71003e2f0c,unknown,ai/behaviortree?,U
+0x71003e2f0c,1212,fn_71003e2f0c,unknown,ai/behaviortree?,O
 0x71003e33c8,8,fn_71003e33c8,unknown,ai/behaviortree?,O
 0x71003e33d0,28,behaviortree::CBigFistChangeToCombatAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x71003e33ec,144,fn_71003e33ec,unknown,ai/behaviortree?,O

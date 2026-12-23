@@ -8,6 +8,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CAIManager/CTunableAIManager.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU1110.h"
@@ -48,7 +49,6 @@ struct UnkSlotArray_da8a10 {
 static_assert(sizeof(UnkSlotArray_da8a10) == 0x404, "UnkSlotArray_da8a10 layout");
 
 struct UnkSlotOwner_b0025;
-void fn_7100da8f00(UnkSlotOwner_b0025* self, UnkSwitchObject* object);
 
 // The paths of the models of each kind, two per kind.
 extern base::UnkStaticPathId g_unk_71727bc5e0[3] __attribute__((visibility("hidden")));

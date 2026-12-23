@@ -1955,10 +1955,10 @@ address,size,name,name_source,subsystem,status
 0x710057c778,264,fn_710057c778,unknown,game/ai?,O
 0x710057c880,4,fn_710057c880,unknown,game/ai?,O
 0x710057c884,144,fn_710057c884,unknown,game/ai?,O
-0x710057c914,1076,fn_710057c914,unknown,game/ai?,U
+0x710057c914,1076,fn_710057c914,unknown,game/ai?,O
 0x710057cd48,760,fn_710057cd48,unknown,game/ai?,U
 0x710057d040,1240,fn_710057d040,unknown,game/ai?,U
-0x710057d518,472,fn_710057d518,unknown,game/ai?,U
+0x710057d518,472,fn_710057d518,unknown,game/ai?,O
 0x710057d6f0,360,fn_710057d6f0,unknown,game/ai?,O
 0x710057d858,644,fn_710057d858,unknown,game/ai?,O
 0x710057dadc,496,CFulmiteBellyMineAIComponent_PlayOrUpdateSoundVolumeAndPitch,inferred,game/ai?,O

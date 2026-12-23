@@ -807,7 +807,7 @@ address,size,name,name_source,subsystem,status
 0x7100723cb8,56,fn_7100723cb8,unknown,game/components?,O
 0x7100723cf0,304,fn_7100723cf0,unknown,game/components?,O
 0x7100723e20,304,fn_7100723e20,unknown,game/components?,O
-0x7100723f50,1156,fn_7100723f50,unknown,game/components?,U
+0x7100723f50,1156,fn_7100723f50,unknown,game/components?,O
 0x71007243d4,52,fn_71007243d4,unknown,game/components?,O
 0x7100724408,608,fn_7100724408,unknown,game/components?,m
 0x7100724668,1088,fn_7100724668,unknown,game/components?,U
@@ -2658,7 +2658,7 @@ address,size,name,name_source,subsystem,status
 0x710078f57c,388,CCharClassFXComponent::refl_InitClass,reflection,game/characters,O
 0x710078f700,644,fn_710078f700,unknown,game/characters?,O
 0x710078f984,36,fn_710078f984,unknown,game/characters?,O
-0x710078f9a8,1204,fn_710078f9a8,unknown,game/characters?,U
+0x710078f9a8,1204,fn_710078f9a8,unknown,game/characters?,O
 0x710078fe5c,296,fn_710078fe5c,unknown,game/characters?,O
 0x710078ff84,28,CCharClassFXComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x710078ffa0,8,CCharClassFXComponent::refl_Equals,reflection,game/characters,O
@@ -5244,7 +5244,7 @@ address,size,name,name_source,subsystem,status
 0x71007f46a0,72,fn_71007f46a0,unknown,game/components?,O
 0x71007f46e8,376,CFrozenAsFrostbiteComponent_UpdateFrostbiteLevel,inferred,game/components?,O
 0x71007f4860,120,fn_71007f4860,unknown,game/components?,O
-0x71007f48d8,1204,fn_71007f48d8,unknown,game/components?,U
+0x71007f48d8,1204,fn_71007f48d8,unknown,game/components?,O
 0x71007f4d8c,336,fn_71007f4d8c,unknown,game/components?,O
 0x71007f4edc,4,fn_71007f4edc,unknown,game/components?,O
 0x71007f4ee0,132,fn_71007f4ee0,unknown,game/components?,O

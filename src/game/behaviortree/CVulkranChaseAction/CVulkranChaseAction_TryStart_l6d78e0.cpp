@@ -5,7 +5,9 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAnimationComponent.h"
+#include "game/CCharClassVulkranAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/CVulkranAttackManager/CTunableVulkranAttackManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
@@ -24,13 +26,6 @@ struct UnkVulkranAnims_b65a4;
 struct UnkVulkranAnim_b65a4;
 struct UnkVulkranAnims_ovb0120;
 struct UnkVulkranOwner_ovb0121;
-
-bool fn_7101178394(UnkAnimComponent_ovb0009* self, u64 key, void* id, const u32* flags);
-UnkVulkranAnim_b65a4** fn_71006dac28(UnkVulkranAnims_b65a4* anims);
-UnkVulkranAnim_b65a4** fn_71006dac34(UnkVulkranAnims_b65a4* anims);
-StringPoolEntry** fn_71006dac40(UnkVulkranAnims_ovb0120* anims);
-StringPoolEntry** fn_71006dac4c(UnkVulkranAnims_ovb0120* anims);
-bool fn_71006de9f8(void* list, UnkVulkranOwner_ovb0121* owner);
 
 struct UnkVulkranAI_l6d78e0 {
     u8 pad_0x0[0x70];

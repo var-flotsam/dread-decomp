@@ -34,7 +34,6 @@ struct UnkNavMeshItemTU_l9c4e10 {
 };
 
 extern UnkNavMeshItemTU_l9c4e10 g_unk_717273ede8 __attribute__((visibility("hidden")));
-extern UnkPropertyEx<> g_unk_717273e210;  // "NAVMESH_OCCLUDERS"
 extern base::global::CStrId g_unk_717273e250;
 void fn_71009c26f4(void* item);  // base::reflection::refl_Register<..>, instantiated in src/reflection_statics
 extern char g_unk_717273e568;

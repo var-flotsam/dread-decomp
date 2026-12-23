@@ -4,6 +4,7 @@
 #include <functional>
 
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -15,7 +16,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::CType;
 using base::reflection::ReflectedObject;
 
 // The movement's path state (at +0x8e8 of the movement, kind 1).
@@ -47,7 +47,7 @@ struct UnkInfesterShootOwner_l5c6458 {
     ReflectedObject* ai;  // 0x240
 };
 
-struct UnkInfesterShootSelf_l5c6458 {
+struct UnkInfesterShoot_A3_b73 {
     u8 pad_0x0[0x8];
     UnkInfesterShootOwner_l5c6458* owner;  // 0x8
 };
@@ -69,19 +69,20 @@ static inline CVector3D UnkAxisZ(const base::math::Matrix44& m) {
     return v;
 }
 
-static inline bool IsNear(f32 value, f32 target, f32 tolerance) {
-    return value + tolerance >= target && value - tolerance <= target;
+inline bool IsWithin_l5c6458(f32 value, f32 target, f32 tolerance) {
+    return target - tolerance <= value && target + tolerance >= value;
 }
 
 // Whether a 2D point lies within one unit of a 3D point seen from above.
-static inline bool IsAt(const CVector2D& p, const CVector3D& v) {
+inline bool IsAt_l5c6458(const CVector2D& p, const CVector3D& v) {
     CVector2D q;
     fn_710007b430(&q, &v);
-    return IsNear(p.x, q.x, 1.0f) && IsNear(p.y, q.y, 1.0f);
+    return IsWithin_l5c6458(q.x, p.x, 1.0f) && IsWithin_l5c6458(q.y, p.y, 1.0f);
 }
 
 // On level ground: run the side search toward the target and see which of the AI's limits it ends at.
-static inline bool CanShootLevel(UnkInfesterShootSelf_l5c6458* self) {
+// False when there is no side to shoot to; otherwise the side is in `side`.
+static inline bool FindShootSide(UnkInfesterShoot_A3_b73* self, bool* side) {
     CVector3D lo;
     lo.x = 0.0f;
     lo.y = 0.0f;
@@ -108,7 +109,7 @@ static inline bool CanShootLevel(UnkInfesterShootSelf_l5c6458* self) {
             return false;
     }
 
-    bool flag = state->flag;
+    const bool flag = state->flag;
     CVector2D point;
     point.x = 0.0f;
     point.y = 0.0f;
@@ -139,29 +140,33 @@ static inline bool CanShootLevel(UnkInfesterShootSelf_l5c6458* self) {
                   reinterpret_cast<f32*>(&edge_to), reinterpret_cast<u32*>(&distance), &out,
                   std::function<void()>());
 
-    if (IsAt(point, hi) && IsAt(state->pos, hi))
-        return flag;
-    if (IsAt(point, lo) && IsAt(state->pos, lo))
-        return !flag;
-    if (reached && flag)
-        return true;
-    return !flag && !reached;
+    s32 failed = 0;
+    if (IsAt_l5c6458(point, hi) && IsAt_l5c6458(state->pos, hi)) {
+        *side = flag;
+    } else if (IsAt_l5c6458(point, lo) && IsAt_l5c6458(state->pos, lo)) {
+        *side = !flag;
+    } else if (reached && flag) {
+        *side = true;
+    } else {
+        failed = flag || reached;
+        *side = true;
+    }
+    return failed == 0;
 }
 
-bool fn_71005c6458(UnkInfesterShootSelf_l5c6458* self) {
-    if (IsNear(fn_710002614c(&self->owner->transform).m[5], 0.0f, 0.3f))
-        return CanShootLevel(self);
+bool fn_71005c6458(UnkInfesterShoot_A3_b73* self) {
+    if (IsWithin_l5c6458(0.0f, fn_710002614c(&self->owner->transform).m[5], 0.3f)) {
+        bool side;
+        if (!FindShootSide(self, &side))
+            return false;
+        return side;
+    }
 
     // Otherwise: whether the target lies in front.
-    CVector3D forward = UnkAxisZ(fn_710002614c(&self->owner->transform));
+    const CVector3D forward = UnkAxisZ(fn_710002614c(&self->owner->transform));
     UnkActor* owner = reinterpret_cast<UnkActor*>(self->owner);
     UnkActor* target = fn_7100d7c990(owner);
-    f32 dx = target->field_0x44 - owner->field_0x44;
-    f32 dy = target->field_0x54 - owner->field_0x54;
-    f32 dz = target->field_0x64 - owner->field_0x64;
-    f32 inv = 1.0f / (sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-    dx *= inv;
-    dy *= inv;
-    dz *= inv;
-    return forward.x * dx + forward.y * dy + forward.z * dz > 0.0f;
+    const CVector3D to_target =
+        base::math::Normalized(UnkTranslation(target) - UnkTranslation(owner));
+    return base::math::Dot(forward, to_target) > 0.0f;
 }

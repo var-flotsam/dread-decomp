@@ -11,6 +11,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/MakeResourceFromRegistryFactory.h"
 #include "game/UnkTU27.h"
 #include "types.h"
 
@@ -19,8 +20,6 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkRegistry_7100d92158;
-
-void fn_7100020468(UnkRegistry_7100d92158* registry, base::core::CAsset* resource);
 
 // A counted reference to a resource, as the registry returns it; as base/UnkAssetResRef.h, with
 // fn_710001737c inlined: this unit holds it.
