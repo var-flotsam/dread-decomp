@@ -76,7 +76,7 @@ void fn_710074d654(UnkSwarmController_l74d654* self, f32 extra, UnkSearcher_l74d
     f32 best = -3.4028235e+38f;
     for (u64 i = 0; i < list->count; ++i) {
         UnkMember_l74d654* member = list->members[i];
-        if (!fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)))
+        if (!fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)))
             continue;
         if (member->target == nullptr || member->target->type->id == 0x7531238cb72381d8ull)
             continue;

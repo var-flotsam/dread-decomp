@@ -156,7 +156,7 @@ void fn_7100650d74(UnkRedenkiController_l650d74* self, f32 dt) {
             UnkRedenkiGroup_l650d74* group = self->data->list->At(i);
             for (u64 j = 0; j < group->memberCount; j++) {
                 UnkRedenkiMember_l650d74* member = group->members[j];
-                if (fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)) && member->field_0x180)
+                if (fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)) && member->field_0x180)
                     fn_7100655280(reinterpret_cast<UnkRedenkiController_b55*>(self), reinterpret_cast<UnkTarget*>(member));
             }
         }

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005c6b28,632,drafts/game/CInfesterShootAttack/CInfesterShootAttack_CanStart_l5c6b28.cpp,operations,94.9,8,lean-r,in-reach flag phi kept inverted (mov 0/orr of le;ne vs mov 1/and of gt;eq; tbnz vs cbz); invariant across if/e
+0x71005c6b28,632,drafts/game/CInfesterShootAttack/CInfesterShootAttack_CanStart_l5c6b28.cpp,registers or order,96.2,6,laneb1,symbolic proofs agree (equiv_test.py --prove-only); not recorded: the cross-check needs P-code of instruction words the cloud cache lacks

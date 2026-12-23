@@ -185,7 +185,7 @@ static inline void MarkMembers(UnkPathGroup_l4e11c0* group, UnkPathKey_l4e11c0 k
         return;
     for (u64 m = 0; m < group->memberCount; m++) {
         UnkSwarmMember_l4e11c0* member = group->members[m];
-        if (fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)))
+        if (fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)))
             member->marked = 1;
     }
 }

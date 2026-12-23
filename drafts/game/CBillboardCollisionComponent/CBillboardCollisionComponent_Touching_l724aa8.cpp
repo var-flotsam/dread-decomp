@@ -47,7 +47,7 @@ struct UnkBillboardDef_l724aa8 {
 
 struct UnkBillboardItem_l724aa8 {
     u8 pad_0x0[0xb8];
-    UnkSwarmMember_ovb6** keys;  // 0xb8
+    UnkUnit2560Element** keys;  // 0xb8
     u32 keyCount;                // 0xc0
 };
 
@@ -80,11 +80,11 @@ struct UnkContacts_l724aa8 {
     UnkContact_l724aa8 points[2];
 };
 
-base::global::CRntVector<UnkSwarmMember_ovb6*> fn_7100724aa8(UnkBillboardCollision_l724aa8* self,
+base::global::CRntVector<UnkUnit2560Element*> fn_7100724aa8(UnkBillboardCollision_l724aa8* self,
                                                              UnkBillboardItem_l724aa8* item,
                                                              UnkShape_l724aa8* shape,
                                                              UnkTransform_l724aa8* transform, void* arg) {
-    base::global::CRntVector<UnkSwarmMember_ovb6*> touching(0xf);
+    base::global::CRntVector<UnkUnit2560Element*> touching(0xf);
     if (!item)
         return touching;
 
@@ -123,7 +123,7 @@ base::global::CRntVector<UnkSwarmMember_ovb6*> fn_7100724aa8(UnkBillboardCollisi
     keyCircle.radius = billboard->margin;
 
     for (u64 i = 0; i < item->keyCount; ++i) {
-        UnkSwarmMember_ovb6* key = item->keys[i];
+        UnkUnit2560Element* key = item->keys[i];
         if (key && !fn_7100744e1c(key))
             continue;
         {

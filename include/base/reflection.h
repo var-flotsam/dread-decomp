@@ -175,7 +175,8 @@ void fn_7100204460(UnkRectEntries_ovb0061* self, const UnkRectEntry_ovb0061* val
 void fn_710009abf8(void* attrs);
 void fn_710025b068(char* self);
 char* fn_710025b7f4(char* self, char* other);
-void fn_7100fa64bc(void* self);
+struct UnkObject_lfa64bc;
+void fn_7100fa64bc(UnkObject_lfa64bc* self);
 bool fn_7100ad0294(UnkRecord_b257g* self, bool a, u32 b, UnkChild_b257g* child);
 void fn_71000937a8(base::reflection::Attributes* self, const base::reflection::Attributes* other);
 void fn_71000ee3d8(UnkEntryList_b0236* list, const UnkListEntry_b0236* source);

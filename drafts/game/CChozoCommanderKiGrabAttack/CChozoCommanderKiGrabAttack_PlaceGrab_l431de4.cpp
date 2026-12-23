@@ -13,21 +13,29 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkVec3fOps.h"
 #include "types.h"
 
 using base::global::CStrId;
+using base::math::Vector3;
 
 // What the function fills: whether it is set, then eight points and directions.
 struct UnkGrabPoints_l431de4 {
     bool valid;
-    base::math::Vector3 origin;       // 0x4
-    base::math::Vector3 start;        // 0x10
-    base::math::Vector3 ground;       // 0x1c
-    base::math::Vector3 base;         // 0x28
-    base::math::Vector3 target_hold;  // 0x34
-    base::math::Vector3 back;         // 0x40
-    base::math::Vector3 owner_hold;   // 0x4c
-    base::math::Vector3 forward;      // 0x58
+    Vector3 origin;       // 0x4
+    Vector3 start;        // 0x10
+    Vector3 ground;       // 0x1c
+    Vector3 base;         // 0x28
+    Vector3 target_hold;  // 0x34
+    Vector3 back;         // 0x40
+    Vector3 owner_hold;   // 0x4c
+    Vector3 forward;      // 0x58
+
+    void SetForward(f32 x) {
+        const Vector3 direction(x, 0.0f, 0.0f);
+        back = -direction;
+        forward = direction;
+    }
 };
 static_assert(__builtin_offsetof(UnkGrabPoints_l431de4, forward) == 0x58, "UnkGrabPoints_l431de4 layout");
 
@@ -106,7 +114,7 @@ struct UnkGrabSegment_l431de4 {
 struct UnkGrabHit_l431de4 {
     u16 cell;
     u8 side;
-    base::math::Vector3 point;  // 0x4
+    Vector3 point;  // 0x4
     f32 field_0x10[8];
     UnkGrabHit_l431de4() : cell(0xffff), side(0xff), point(0.0f, 0.0f, 0.0f), field_0x10{} {}
 };
@@ -136,11 +144,14 @@ static inline f32 HalfSize(UnkGrabActor_l431de4* actor, const CStrId& name) {
     return sqrtf(dx * dx + dy * dy) * 0.5f;
 }
 
-static inline void SetFacing(UnkGrabPoints_l431de4* out, const base::math::Vector3& forward) {
-    out->forward = forward;
-    out->back = base::math::Vector3(-forward.x, -forward.y, -forward.z);
+// The point an actor is held at: `half` above the ground point, sunk by 20.
+static inline Vector3 HoldPoint(const Vector3& base, f32 half) {
+    Vector3 hold = base;
+    hold.y += half;
+    return hold + Vector3(0.0f, -20.0f, 0.0f);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100431de4(UnkGrabAttack_l431de4* self, UnkGrabPoints_l431de4* out) {
     UnkGrabActor_l431de4* target =
         reinterpret_cast<UnkGrabActor_l431de4*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)));
@@ -152,10 +163,9 @@ void fn_7100431de4(UnkGrabAttack_l431de4* self, UnkGrabPoints_l431de4* out) {
             fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->transform));
         f32 facing = m.m[2];
         s32 sign = (facing > 0.0f) - (facing < 0.0f);
-        base::math::Vector3 forward(1.0f, 0.0f, 0.0f);
-        out->back = base::math::Vector3(-forward.x, -forward.y, -forward.z);
-        out->forward = forward;
-        out->origin.x = sign * -600.0f * 0.5f + out->origin.x;
+        f32 middle = out->origin.x;
+        out->SetForward(1.0f);
+        out->origin.x = middle + sign * -600.0f * 0.5f;
         out->start = out->origin;
         out->base = out->origin;
         out->target_hold = out->origin;
@@ -175,13 +185,10 @@ void fn_7100431de4(UnkGrabAttack_l431de4* self, UnkGrabPoints_l431de4* out) {
         f32 owner_half = HalfSize(self->owner, s_character);
         f32 target_half = HalfSize(target, s_character);
 
-        out->target_hold =
-            base::math::Vector3(out->base.x + 0.0f, target_half + out->base.y - 20.0f, out->base.z + 0.0f);
-        out->owner_hold =
-            base::math::Vector3(out->base.x + 0.0f, owner_half + out->base.y - 20.0f, out->base.z + 0.0f);
+        out->target_hold = HoldPoint(out->base, target_half);
+        out->owner_hold = HoldPoint(out->base, owner_half);
 
-        f32 dir = self->owner->x - target->x >= 0.0f ? -1.0f : 1.0f;
-        SetFacing(out, base::math::Vector3(dir, 0.0f, 0.0f));
+        out->SetForward(self->owner->x - target->x >= 0.0f ? -1.0f : 1.0f);
         out->valid = true;
     }
 }

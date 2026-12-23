@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710018cef0,1248,drafts/game/UnkTU210/UnkTU210_Billboards_l18cef0.cpp,operations,36.1,198,anyu1222g,312 vs 316 insns; frame matches; count in other register; size math scheduled differently; uses game/UnkPartic
+0x710018cef0,1248,drafts/game/UnkTU210/UnkTU210_Billboards_l18cef0.cpp,registers or order,63.8,113,cloud5,same 312 instructions; order of the x and y size sums and products before the loop; and the two size spill slo

@@ -111,7 +111,7 @@ inline void StartEffect(UnkSwarmController_l74d95c* self, UnkMember_l74d95c* mem
         g_unk_71726da048 = manager;
     }
     u64 key = billboard->field_0xd0->key;
-    fn_7100745440(reinterpret_cast<UnkTarget*>(member),
+    fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(member),
                   fn_7100e1cb50(manager, &key, dir.x > 0.0f ? g_unk_710164a9f8 : g_unk_710164aa00), 0);
 }
 
@@ -124,7 +124,7 @@ s32 fn_710074d95c(UnkSwarmController_l74d95c* self, UnkMemberList_l74d95c* list,
     const f32 radius_sq = radius * radius;
     for (u64 i = 0; i < list->count && list->active; ++i) {
         UnkMember_l74d95c* member = list->members[i];
-        if (!fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)))
+        if (!fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)))
             continue;
         const bool eligible = member->level > level || member->level == 0;
         if (!eligible)
