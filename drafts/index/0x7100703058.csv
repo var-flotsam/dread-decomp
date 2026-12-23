@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100703058,268,drafts/game/UnkTU1122/UnkTU1122_AtPathEnd_l703058.cpp,operations,53.6,30,laneb1,opcodes 95.6% in order; only the squared distance differs: the original moves each integer-held position word

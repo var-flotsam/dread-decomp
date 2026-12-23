@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71003d415c,420,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_UpdateAim_l3d415c.cpp,operations,98.1,1,laneb1,one instruction: on the at-target path the original stores the flag from w20 in the store it shares with the o

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009a2060,1784,drafts/game/CSamusHangMovementState/CParams/fn_71009a2060.cpp,calls,33.4,253,sib-cloud-c,original has 3 copies of the id-table guard init (one per id branch); ours 1; sx==sy check orn vs and; zero-in
+0x71009a2060,1784,drafts/game/CSamusHangMovementState/CParams/CParams_JumpOff_l9a2060.cpp,operations,99.3,3,laneb4,one spot; 3 of 446 instructions: the test 'can_jump && hold != 0' is emitted inverted (cset eq; orn; tbnz) whe

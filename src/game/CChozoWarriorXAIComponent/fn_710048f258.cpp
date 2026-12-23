@@ -26,11 +26,12 @@ struct UnkChecker {
     UnkOwnerObject_48f258* field_0x30;
 };
 
-u32 fn_7100499a88(UnkChecker* self, UnkRequest* request);
+struct UnkChozoWarriorAI_l499a88;
+u32 fn_7100499a88(UnkChozoWarriorAI_l499a88* self, UnkRequest* request);
 void fn_7100499a60(UnkChecker* self);
 
 u32 fn_710048f258(UnkChecker* self, UnkRequest* request) {
-    u32 result = fn_7100499a88(self, request);
+    u32 result = fn_7100499a88(reinterpret_cast<UnkChozoWarriorAI_l499a88*>(self), request);
     if (result)
         return result;
     if (UnkAnimationComponent* target = self->field_0x30->field_0x220) {

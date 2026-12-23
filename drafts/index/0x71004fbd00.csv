@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004fbd00,1956,drafts/game/CEmmyProtoAIComponent/CEmmyProtoAIComponent_TutorialStep_l4fbd00.cpp,match,100.0,0,laneb3,byte match; held: needs a ceiling; own-static; 0 to 2; refused: its static carries an address label; so check.py refuses the raise (a guard without its static); a plain static is accepted at 0 to 9. It also defines fn_71004fc568: CEmmyProtoAIComponent_SlideTuto_l4fc568.cpp goes when it lands
