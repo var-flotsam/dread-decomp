@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100c6e8c4,8380,drafts/game/UnkTU2177/UnkTU2177_CollectArc_lc6e8c4.cpp,control flow,5.4,1965,lanec4,control flow; same calls; opcodes 91% in order: the original keeps no store of the walk's cut_short flag (a pl

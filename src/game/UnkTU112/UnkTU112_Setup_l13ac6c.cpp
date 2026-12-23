@@ -1,7 +1,6 @@
 // Unit 112 (the tunables' registry): registers the tunables' descriptor (when the registry of
 // descriptors exists), marks every tunable (reading the second tunables file too when asked), then
 // reads the tunables file when asked. Names and layouts are placeholders.
-#include "base/UnkNoArg.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -38,7 +37,7 @@ struct UnkRegistration_l13ac6c {
           callback_0x30(fn_71000204c4), field_0x38(nullptr), callback_0x40(fn_71000204cc) {}
 };
 
-void fn_710013ac6c(UnkTunableObjects_b0235* self, bool read_file, UnkNoArg, bool read_second_file) {
+void fn_710013ac6c(UnkTunableObjects_b0235* self, bool read_file, bool, bool read_second_file) {
     if (UnkRegistry_7100d92158* registry = g_unk_7101d4bbc0) {
         UnkRegistration_l13ac6c entry(&g_unk_710b372808);
         fn_710002002c(registry, reinterpret_cast<const UnkEntry_7100d92158&>(entry));

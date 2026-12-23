@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ea1d78,7212,drafts/game/UnkTU2566/fn_7100ea1d78.cpp,calls,18.1,1476,lanec4,whole body decoded; same frame; opcodes 89-95% in order; the copies of the door's open flag (left side: an i8

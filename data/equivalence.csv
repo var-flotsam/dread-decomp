@@ -752,6 +752,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71010edeb4,a3:cf1ed9cf74f40dbf1c23908ec608394f,tested,13,tested (symbolic proof refused: indirect jump: +0x138 br),,
 0x71010fa290,a3:0652dd1918cf34245578c8bfaa136747,behaves,13,8 of 8 mutants rejected; similarity 90.5%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71010fa790,a3:4419dc0bad975da609b411d8ed84c4e0,behaves,13,8 of 8 mutants rejected; similarity 5.3%; operations; mutants 30 made; 8 tried; 8 rejected; 0 unjudged; 0 same,,
+0x71010fb43c,a3:ac361a0a6c9f47b0f8559faada260397,proved,14,walk: cross-check not completed (time limit; 300 s); the same instructions under a consistent register renamin,walk,not completed (time limit; 300 s)
 0x71010fc154,a3:90371c8e8c85b6f65429200b8c1d6c00,behaves,13,8 of 8 mutants rejected; similarity 17.5%; conditions; mutants 32 made; 8 tried; 8 rejected; 0 unjudged; 1 sam,,
 0x7101101c44,a3:e215923e4fc2b99dd4c97f04395ef3fe,behaves,13,8 of 8 mutants rejected; similarity 48.6%; control; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
 0x7101105990,a3:b24f2019bea119d7b6675f80de0a0188,behaves,13,8 of 9 mutants rejected; similarity 68.7%; operations; mutants 21 made; 9 tried; 8 rejected; 1 unjudged; 0 sam,,

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100559f64,2800,drafts/game/UnkTU811/fn_7100559f64.cpp,control flow,41.3,398,lean-r6k,first 130 instructions match; ours is 13 instructions shorter somewhere after (likely a block the original kee
+0x7100559f64,2800,drafts/game/UnkTU811/UnkTU811_UpdateRumble_l559f64.cpp,operations,82.0,125,lanec4,one instruction short: the pulse file's adrp is hoisted once in case 2 where the original repeats it; and five

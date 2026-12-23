@@ -6,21 +6,13 @@
 #include "base/UnkPathIdsFromText.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkTU2212.h"
 #include "game/UnkTU25.h"
 
 using namespace unk_static_init;
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using PathId = base::global::FilePathStrIdBase;
-
-struct UnkStatics_7100c9d380 {
-    HeaderIds ids;
-    u8 pad_0x18[0x40];
-    f32 field_0x58;
-    f32 field_0x5c;
-    bool field_0x60;
-};
-extern UnkStatics_7100c9d380 g_unk_7172795e88 __attribute__((visibility("hidden")));
 
 // A path pair built from a sound preset's text (fn_710001f074).
 struct UnkPresetPaths {
