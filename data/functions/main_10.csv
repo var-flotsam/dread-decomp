@@ -4289,7 +4289,7 @@ address,size,name,name_source,subsystem,status
 0x71010d2b08,148,fn_71010d2b08,unknown,game/components?,O
 0x71010d2b9c,192,fn_71010d2b9c,unknown,game/components?,O
 0x71010d2c5c,152,fn_71010d2c5c,unknown,game/components?,O
-0x71010d2cf4,548,fn_71010d2cf4,unknown,game/components?,U
+0x71010d2cf4,548,fn_71010d2cf4,unknown,game/components?,O
 0x71010d2f18,108,fn_71010d2f18,unknown,game/components?,O
 0x71010d2f84,368,fn_71010d2f84,unknown,game/components?,O
 0x71010d30f4,72,fn_71010d30f4,unknown,game/components?,O

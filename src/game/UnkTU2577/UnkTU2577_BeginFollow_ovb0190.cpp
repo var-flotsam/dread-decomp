@@ -20,7 +20,6 @@ using base::reflection::CClass;
 struct UnkPlayer;
 
 struct UnkAbilitySet;
-bool fn_710030a7b8(UnkAbility* ability);
 
 struct UnkForcedMovementTarget_A5_b68;
 extern CStrId g_unk_71729daee8 __attribute__((visibility("hidden")));

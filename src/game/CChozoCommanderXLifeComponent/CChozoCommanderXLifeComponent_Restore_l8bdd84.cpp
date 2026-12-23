@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CGunComponent.h"
+#include "game/CHyperBeamGun.h"
 #include "game/CInputComponent.h"
 #include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkGameManager.h"
@@ -17,10 +18,7 @@
 struct UnkAimKeyListOwner;
 struct UnkSelf_343f7c;
 struct UnkWeakTarget;
-void fn_71003448d4(UnkAimKeyListOwner* self, bool on, base::global::CStrId* key);
-void fn_71003448ec(UnkAimKeyListOwner* self, bool on, base::global::CStrId* key);
 void fn_7100343f7c(UnkSelf_343f7c* self, UnkWeakTarget* other, void* const* name);
-char* fn_7100846e7c(char* p0, u32 p1);
 void fn_71011e4ac8(char* p0);
 __attribute__((visibility("hidden"))) extern char g_unk_71727302a0[];
 __attribute__((visibility("hidden"))) extern char g_unk_7172730298[];

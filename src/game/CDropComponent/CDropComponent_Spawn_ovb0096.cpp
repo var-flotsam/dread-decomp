@@ -108,8 +108,6 @@ struct UnkDropSpawnComp_ovb0096 {
     UnkDropSpawnSource_ovb0096* source;
 };
 
-bool fn_71007c1d50(UnkDropSpawnComp_ovb0096* self);
-
 void fn_71007c1ab0(UnkDropSpawnComp_ovb0096* self) {
     self->normal = self->source->normal;
     self->alternate = self->source->alternate;

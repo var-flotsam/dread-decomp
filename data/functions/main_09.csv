@@ -1294,7 +1294,7 @@ address,size,name,name_source,subsystem,status
 0x710092ef94,288,SetWeakRefAt0ToObjectHandle,inferred,game/components?,O
 0x710092f0b4,336,fn_710092f0b4,unknown,game/components?,O
 0x710092f204,2208,fn_710092f204,unknown,game/components?,m
-0x710092faa4,488,fn_710092faa4,unknown,game/components?,U
+0x710092faa4,488,fn_710092faa4,unknown,game/components?,O
 0x710092fc8c,872,fn_710092fc8c,unknown,game/components?,U
 0x710092fff4,1220,fn_710092fff4,unknown,game/components?,O
 0x71009304b8,532,fn_71009304b8,unknown,game/components?,O
@@ -2173,7 +2173,7 @@ address,size,name,name_source,subsystem,status
 0x710097176c,628,fn_710097176c,unknown,unknown,O
 0x71009719e0,1288,fn_71009719e0,unknown,unknown,U
 0x7100971ee8,4336,fn_7100971ee8,unknown,unknown,U
-0x7100972fd8,1592,fn_7100972fd8,unknown,game/components?,U
+0x7100972fd8,1592,fn_7100972fd8,unknown,game/components?,O
 0x7100973610,72,fn_7100973610,unknown,unknown,O
 0x7100973658,400,fn_7100973658,unknown,unknown,O
 0x71009737e8,260,fn_71009737e8,unknown,game/components?,O

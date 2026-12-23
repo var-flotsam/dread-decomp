@@ -22,7 +22,7 @@ struct UnkRecord_2ad4f4 {
     WeakHandle* field_0x11968;
 };
 
-void fn_71002ae2f0(void* self, const void* other);
+void* fn_71002ae2f0(void* self, const void* other);
 
 UnkRecord_2ad4f4* fn_71002ad4f4(UnkRecord_2ad4f4* self, const UnkRecord_2ad4f4* other) {
     fn_71002ae2f0(self->field_0x8, other->field_0x8);

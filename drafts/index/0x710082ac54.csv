@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710082ac54,1112,drafts/game/CMovableGrapplePointComponent/CMovableGrapplePointComponent_IsPathClear_l82ac54.cpp,registers or order,95.0,14,anyu1222p,order only (14 insns; same size and frame): dir computation vs owner y/z loads and start/sweep stores; fmul re
+0x710082ac54,1112,drafts/game/CMovableGrapplePointComponent/CMovableGrapplePointComponent_IsPathClear_l82ac54.cpp,registers or order,98.6,4,lanea1,two fmul results in other registers (s0/s3 and s7/s2: FP load balancing colours)

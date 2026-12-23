@@ -15,3 +15,5 @@ extern u64 g_unk_717271fdd8 __attribute__((visibility("hidden")));
 
 struct UnkDoorLifeShield_b56;
 void fn_71007e9ea0(UnkDoorLifeShield_b56* shield, bool flag);
+extern u8 g_unk_717271fdc8[] __attribute__((visibility("hidden")));
+extern u8 g_unk_717271fdd0[] __attribute__((visibility("hidden")));

@@ -5,3 +5,4 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern char g_unk_7101a264d0[];
+extern char g_unk_7101a264a8[];

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710089754c,1472,drafts/game/CCharClassShootActivatorHidrogigaComponent/CCharClassShootActivatorHidrogigaComponent_Update_l89754c.cpp,control flow,7.3,335,anyu1222i,class check: original keeps flag (mov w21;w0) and csel x20 before tbz; ours threads it (no csel); then all shi
+0x710089754c,1472,drafts/game/CCharClassShootActivatorHidrogigaComponent/CCharClassShootActivatorHidrogigaComponent_Update_l89754c.cpp,registers or order,98.9,4,lanea1-proof,equiv_test.py --prove-only: proved (walk); not recorded: its cross-check needs P-code from Ghidra; absent here

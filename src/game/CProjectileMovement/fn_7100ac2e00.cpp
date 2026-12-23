@@ -5,6 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CProjectileMovement.h"
+#include "game/CWeaponMovement.h"
 #include "game/UnkTU883.h"
 #include "types.h"
 
@@ -42,8 +43,6 @@ struct UnkComponent_0x5b8_ac2e00 {
     void* field_0x5a8;
     void* field_0x5b0;
 };
-
-void fn_7100ac72a4(UnkComponent_0x5b8_ac2e00* self);
 
 // A string id's destructor on the given pool: decrement, then test the reloaded count.
 static inline void ReleaseId(StringPoolEntry** id, StringPool** global_pool) {

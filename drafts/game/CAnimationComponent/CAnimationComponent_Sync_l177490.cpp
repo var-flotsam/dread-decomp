@@ -14,15 +14,15 @@ inline namespace __1 {
 #include <utility>
 
 #include "base/UnkSharedFn.h"
+#include "base/UnkAssetResRef.h"
 #include "base/animation/CAnimationResource.h"
+#include "base/animation/UnkAnimInstanceMaker.h"
 #include "base/core/CAsset.h"
-#include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 struct UnkTrackAction;
@@ -47,19 +47,9 @@ struct UnkSharedFnPointee2 : UnkSharedFnPointee {};
 struct UnkBlendTransformer_b66a1;
 void fn_7100003a40(UnkBlendTransformer_b66a1* self, const std::shared_ptr<void>& shared);
 
-struct UnkAssetResRef {
-    base::core::CAsset* ptr;
-    ~UnkAssetResRef() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
-};
-
 using UnkMadeUnique_l013484 = std::unique_ptr<UnkSharedFnPointee, std::function<void(UnkSharedFnPointee*)>>;
-using UnkMadeUnique_lc965a0 = std::unique_ptr<UnkSharedFnPointee2, std::function<void(UnkSharedFnPointee2*)>>;
 
 UnkMadeUnique_l013484 fn_7100006560(ReflectedObject* blend_space);
-UnkMadeUnique_lc965a0 fn_7100013734(UnkAssetResRef asset);
 // The constructor takes libc++'s unused nullptr_t, as fn_7100008ea4 does.
 void fn_7100008bbc(UnkSharedFnPtr<UnkSharedFnPointee>* self, UnkMadeUnique_l013484* r, decltype(nullptr));
 
@@ -71,7 +61,7 @@ struct UnkMadeShared_l177490 {
     explicit UnkMadeShared_l177490(UnkMadeUnique_l013484&& made) {
         fn_7100008bbc(reinterpret_cast<UnkSharedFnPtr<UnkSharedFnPointee>*>(this), &made, nullptr);
     }
-    explicit UnkMadeShared_l177490(UnkMadeUnique_lc965a0&& made) {
+    explicit UnkMadeShared_l177490(UnkAnimInstancePtr&& made) {
         fn_7100008ea4(reinterpret_cast<UnkSharedFnPtr<UnkSharedFnPointee2>*>(this), &made, nullptr);
     }
     ~UnkMadeShared_l177490() {
@@ -108,11 +98,15 @@ struct UnkTrack_l177490 {
     ReflectedObject* transformer;  // 0x18
 };
 
-// A counted reference to the resource when it is an animation, else null.
-static inline UnkAssetResRef AsAnimation(ReflectedObject* res) {
-    UnkAssetResRef ref{nullptr};
-    if (res && fn_710009d50c(res->refl_GetDynamicClass(), fn_710000430c())) {
-        base::core::CAsset* asset = reinterpret_cast<base::core::CAsset*>(res);
+// The resource as an animation, null when it is something else.
+static inline base::core::CAsset* AsAnimation(ReflectedObject* res) {
+    return fn_710009d50c(res->refl_GetDynamicClass(), fn_710000430c()) ? reinterpret_cast<base::core::CAsset*>(res) : nullptr;
+}
+
+// A counted reference to the asset, empty for a null one.
+static inline UnkAssetResRef RefTo(base::core::CAsset* asset) {
+    UnkAssetResRef ref;
+    if (asset) {
         ++asset->ref_count;
         ref.ptr = asset;
     }
@@ -120,9 +114,12 @@ static inline UnkAssetResRef AsAnimation(ReflectedObject* res) {
 }
 
 static inline ReflectedObject* AsBlendSpace(ReflectedObject* res) {
-    if (res && fn_710009d50c(res->refl_GetDynamicClass(), fn_71000092e4()))
-        return res;
-    return nullptr;
+    return fn_710009d50c(res->refl_GetDynamicClass(), fn_71000092e4()) ? res : nullptr;
+}
+
+// Hands the transformer what it plays.
+static inline void Play(ReflectedObject* transformer, std::shared_ptr<void> played) {
+    fn_7100003a40(reinterpret_cast<UnkBlendTransformer_b66a1*>(transformer), played);
 }
 
 void fn_7101177490(UnkTrackAction* action, UnkSyncTag tag, UnkTrack* other, void* data, f32 time) {
@@ -136,10 +133,10 @@ void fn_7101177490(UnkTrackAction* action, UnkSyncTag tag, UnkTrack* other, void
     if (!fn_710009d50c(transformer->refl_GetDynamicClass(), fn_7100003520()))
         return;
     std::shared_ptr<UnkSharedFnPointee> shared;
-    if (source->type != *reinterpret_cast<const void* const*>(g_unk_7101d4b418))
-        AssignShared(shared, fn_7100006560(AsBlendSpace(reinterpret_cast<ReflectedObject*>(source))));
+    if (source->type == *reinterpret_cast<const void* const*>(g_unk_7101d4b418))
+        AssignShared(shared, fn_7100013734(RefTo(AsAnimation(reinterpret_cast<ReflectedObject*>(source)))));
     else
-        AssignShared(shared, fn_7100013734(AsAnimation(reinterpret_cast<ReflectedObject*>(source))));
-    fn_7100003a40(reinterpret_cast<UnkBlendTransformer_b66a1*>(transformer), shared);
+        AssignShared(shared, fn_7100006560(AsBlendSpace(reinterpret_cast<ReflectedObject*>(source))));
+    Play(transformer, shared);
     shared->SetTime(time);
 }

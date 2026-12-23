@@ -160,20 +160,22 @@ struct UnkGoToParams_l381e60 {
         has_callback = false;
         field_0x20[0] = 0;
         field_0x20[1] = 0;
-        field_0x3e = false;
         vtable = g_unk_7101a25b38 + 2;
-        value = base::reflection::refl_EmptyValue();
-        field_0x18 = 1.0f;
         field_0x3c = false;
-        field_0x48[0] = 0;
-        field_0x48[1] = 0;
+        field_0x3e = false;
+        field_0x40 = false;
+        value = base::reflection::refl_EmptyValue();
         field_0x68 = false;
         field_0x6a = false;
         field_0x58 = false;
+        field_0x88 = false;
+        field_0x18 = 1.0f;
         field_0x1c = true;
         field_0x34 = 1;
         field_0x3f = true;
         field_0x40 = true;
+        field_0x48[0] = 0;
+        field_0x48[1] = 0;
     }
     ~UnkGoToParams_l381e60() {
         vtable = g_unk_7101a25b38 + 2;
@@ -219,6 +221,7 @@ struct UnkGoToWallFrontPathAction_l381e60 {
     UnkGoToActor_l381e60* actor;  // 0x18
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100381e60(UnkGoToWallFrontPathAction_l381e60* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     auto* link = reinterpret_cast<UnkGoToLink_l381e60*>(

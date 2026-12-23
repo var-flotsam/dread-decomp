@@ -9,7 +9,6 @@
 struct UnkTU1118Object;
 
 extern char g_unk_7101a6b9c0[];
-extern char g_unk_7101a264a8[];
 
 struct UnkTU1119Slot {
     u32 field_0x0;

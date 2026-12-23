@@ -19,6 +19,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionFileReader.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkComponent.h"
 #include "game/UnkGameManager.h"
@@ -236,39 +237,7 @@ void fn_7100860524(UnkCollisionComponent_Clear_ovb0107* self) {
 
 // Adding flags to the object registered under an id and passing them on to it and its groups.
 
-struct UnkCollisionNode_ovb0107;
-
-// The groups a collider is in: a count followed directly by the pointers.
-struct UnkNodeList_ovb0107 {
-    u32 count;
-
-    UnkCollisionNode_ovb0107** begin() {
-        return reinterpret_cast<UnkCollisionNode_ovb0107**>(reinterpret_cast<char*>(this) + 4);
-    }
-    UnkCollisionNode_ovb0107** end() { return begin() + count; }
-};
-
-struct UnkCollisionNode_ovb0107 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 vf_0x58();
-    virtual void vf_0x60(u32 flags);
-    u8 unk_0x8[0x15c];
-    UnkNodeList_ovb0107 parents;  // 0x164
-};
-
 typedef void (*UnkCollisionRefresh_Flags_ovb0107)(UnkCollisionContainer* self, UnkCollisionRecord* record, s32 mode);
-
-void fn_71008633e0(UnkCollisionContainer* self, UnkCollisionNode_ovb0107* node, u32 flags);
 
 static inline UnkCollisionNode_ovb0107* Node(UnkCollisionContainer* self, u32 i) {
     return reinterpret_cast<UnkCollisionNode_ovb0107*>(fn_71007253b8(&self->records, i).field_0x28);
@@ -308,7 +277,6 @@ UnkCollisionObject* CCollisionComponent_AddFlagsToFirstObjectWithId(UnkCollision
 struct UnkManager_7100863a8c;
 
 struct UnkCollisionNode_ovb0107;
-void fn_7100d35b14(UnkCollisionNode_ovb0107* node, u32 mask, void* filter);
 
 // The collision manager's flag table as fn_71008633e0 reads it: two parallel word arrays.
 struct UnkCollisionManagerMasks_ovb0107 {

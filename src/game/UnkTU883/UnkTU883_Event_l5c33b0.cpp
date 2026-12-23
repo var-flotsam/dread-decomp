@@ -26,9 +26,6 @@
 using base::global::CStrId;
 using base::math::CVector3D;
 
-bool fn_7101177258(UnkAnimationComponent* self, void* id, u64 variant, u64 key, const u32& flags, const ActionBlendTime& time,
-                   const AnimTimeRef& start, const u32& c);
-
 extern u64 g_unk_710164a0f0;
 extern u64 g_unk_710164a0f8;
 
