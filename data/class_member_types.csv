@@ -320,3 +320,22 @@ BreakableTile*,0x8,0x8,struct BreakableTile;,"A tile of a CBreakableTileGroup (C
 "std::array<BillboardNode*, 3>",0x18,0x8,game/GunBillboards.h,CGun's `billboards`; game/GunBillboards.h says what they are.
 "std::array<BillboardInstance, 150>",0x1770,0x4,game/GunBillboards.h,CGun's `billboard_instances`; game/GunBillboards.h lays an instance out.
 base::DeferredSet<base::DeferredCallback<f32>>,0x80,0x8,base/DeferredSet.h,The callbacks told a missile gun's ammunition when it changes (CMissileBaseGun's `on_ammo_changed`).
+WeakHandleRef,0x8,0x8,game/WeakHandleRef.h,A counted reference to an object's weak handle that a class copies with itself (CScorpiusPoisonousGasAttack's `shock_wave`); game/WeakHandleRef.h says how.
+CCharClassKraidAttack*,0x8,0x8,class CCharClassKraidAttack;,"The character class of a CKraidAttack, kept under its own type (its `kraid_char_class`)."
+CCharClassKraidFlyingSpikesAttack*,0x8,0x8,class CCharClassKraidFlyingSpikesAttack;,"The character class of a CKraidFlyingSpikesAttack, kept under its own type (its `kraid_flying_spikes_char_class`)."
+CCharClassKraidTripleFlyingSpikesAttack*,0x8,0x8,class CCharClassKraidTripleFlyingSpikesAttack;,"The character class of a CKraidTripleFlyingSpikesAttack, kept under its own type (its `kraid_triple_flying_spikes_char_class`)."
+CCharClassKraidAcidBlobsAttack*,0x8,0x8,class CCharClassKraidAcidBlobsAttack;,"The character class of a CKraidAcidBlobsAttack, kept under its own type (its `kraid_acid_blobs_char_class`)."
+CKraidSpinningNailsDef*,0x8,0x8,class CKraidSpinningNailsDef;,"One nail of a pattern (CKraidSpinningNailsAttack's `nail`), an element of CCharClassKraidSpinningNailsAttack's tPatternsPhase1 or tPatternsPhase2."
+CScorpiusFXComponent*,0x8,0x8,class CScorpiusFXComponent;,The component that draws Scorpius's gas (CScorpiusPoisonousGasAttack's `fx`).
+CCharClassKraidSpinningNailsAttack*,0x8,0x8,class CCharClassKraidSpinningNailsAttack;,"The character class of a CKraidSpinningNailsAttack, kept under its own type (its `kraid_spinning_nails_char_class`)."
+CCharClassKraidBouncingCreaturesAttack*,0x8,0x8,class CCharClassKraidBouncingCreaturesAttack;,"The character class of a CKraidBouncingCreaturesAttack, kept under its own type (its `kraid_bouncing_creatures_char_class`)."
+CCharClassScorpiusAttack*,0x8,0x8,class CCharClassScorpiusAttack;,"The character class of a CScorpiusAttack, kept under its own type (its `scorpius_char_class`)."
+CCharClassScorpiusDraggedBallPrickAttack*,0x8,0x8,class CCharClassScorpiusDraggedBallPrickAttack;,"The character class of a CScorpiusDraggedBallPrickAttack, kept under its own type (its `scorpius_dragged_ball_prick_char_class`)."
+CCharClassScorpiusPoisonousSpitAttack*,0x8,0x8,class CCharClassScorpiusPoisonousSpitAttack;,"The character class of a CScorpiusPoisonousSpitAttack, kept under its own type (its `scorpius_poisonous_spit_char_class`)."
+CCharClassScorpiusTailSmashAttack*,0x8,0x8,class CCharClassScorpiusTailSmashAttack;,"The character class of a CScorpiusTailSmashAttack, kept under its own type (its `scorpius_tail_smash_char_class`)."
+CCharClassScorpiusWhiplashAttack*,0x8,0x8,class CCharClassScorpiusWhiplashAttack;,"The character class of a CScorpiusWhiplashAttack, kept under its own type (its `scorpius_whiplash_char_class`)."
+CCharClassScorpiusDefensiveSpikeBallPrickAttack*,0x8,0x8,class CCharClassScorpiusDefensiveSpikeBallPrickAttack;,"The character class of a CScorpiusDefensiveSpikeBallPrickAttack, kept under its own type (its `scorpius_defensive_spike_ball_prick_char_class`)."
+CCharClassScorpiusSpikeBallPrickAttack*,0x8,0x8,class CCharClassScorpiusSpikeBallPrickAttack;,"The character class of a CScorpiusSpikeBallPrickAttack, kept under its own type (its `scorpius_spike_ball_prick_char_class`)."
+CCharClassScorpiusPoisonousGasAttack*,0x8,0x8,class CCharClassScorpiusPoisonousGasAttack;,"The character class of a CScorpiusPoisonousGasAttack, kept under its own type (its `scorpius_poisonous_gas_char_class`)."
+CCharClassScorpiusMovingPoisonousGasAttack*,0x8,0x8,class CCharClassScorpiusMovingPoisonousGasAttack;,"The character class of a CScorpiusMovingPoisonousGasAttack, kept under its own type (its `scorpius_moving_poisonous_gas_char_class`)."
+base::math::Vector3,0xc,0x4,base/math/Vector3.h,"Three floats copied word by word, unlike base::math::CVector3D (CScorpiusPoisonousGasAttack's `gas_position`, whose class's copy, fn_7100688f90, copies it so); base/math/Vector3.h says how the two differ."
