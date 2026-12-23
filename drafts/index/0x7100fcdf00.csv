@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100fcdf00,652,drafts/game/UnkTU2626/fn_7100fcdf00.cpp,match,100.0,0,anyu1222j-held,byte match; held: declares 0x7100d8ef0c as destructor; CAbilitySonar/fn_7100333544.cpp has a free function
+0x7100fcdf00,652,drafts/game/UnkTU2626/fn_7100fcdf00.cpp,match,100.0,0,declland,matches; its declarations agree with src/; check.py cannot verify 6 references: own-static 4 and other 2 (a local static and its guard)

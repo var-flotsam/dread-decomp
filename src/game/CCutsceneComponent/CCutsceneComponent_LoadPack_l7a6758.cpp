@@ -29,7 +29,8 @@ struct UnkPlaceFlags_l7a6758 {
 
 struct UnkCutscene_l7a6758 {
     u8 pad_0x0[0x58];
-    u8 places[0x78];  // 0x58
+    CRntVector<UnkRec12_l738164> places;  // 0x58
+    u8 pad_0x80[0x50];
     CRntVector<UnkElem_0x88> entries;  // 0xd0
     u8 pad_0xf8[0x58];
     CFilePathStrId path;  // 0x150
@@ -119,7 +120,7 @@ void fn_71007a6758(UnkCutsceneComponent_b49a3* object) {
         return;
     self->path = pack->path;
     u32 n = self->pack->count;
-    fn_7100738164(self->places, n);
+    fn_7100738164(&self->places, n);
 
     for (u32 i = 0; i < self->entries.count; ++i) {
         UnkPlaceFlags_l7a6758* e = reinterpret_cast<UnkPlaceFlags_l7a6758*>(&fn_71007a6b58(&self->entries, i));

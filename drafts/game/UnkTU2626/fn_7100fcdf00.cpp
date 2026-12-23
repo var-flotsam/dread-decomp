@@ -4,12 +4,11 @@
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"
 #include "game/UnkTU2626.h"
+#include "game/sound/UnkVoiceDesc.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::CRntString;
 using base::global::CStrId;
-using base::global::FilePathStrIdBase;
 
 struct UnkStream_lfcd380;
 
@@ -25,39 +24,6 @@ struct UnkPathHolder_lfcdf00 {
     UnkPathId_lfcd380 path;
     ~UnkPathHolder_lfcdf00() { Id().~CFilePathStrId(); }
     CFilePathStrId& Id() { return reinterpret_cast<CFilePathStrId&>(path.id); }
-};
-
-// A file-path id built from a string.
-struct UnkPathId_lfcdf00 : FilePathStrIdBase {
-    explicit UnkPathId_lfcdf00(const CRntString& str) { fn_710001a270(this, str, true); }
-    CFilePathStrId& Id() { return static_cast<CFilePathStrId&>(static_cast<FilePathStrIdBase&>(*this)); }
-};
-
-// The text of a string id, counting the read.
-static inline const CRntString& Text(const CStrId& id) {
-    ++id.data->reads;
-    return id.data->String();
-}
-
-// The description of a voice to play.
-struct UnkVoiceDesc_lfcdf00 {
-    u32 kind;
-    UnkPathId_lfcdf00 path;  // 0x8
-    CStrId name;             // 0x10
-    u32 field_0x18;
-    u32 field_0x1c;
-    s32 field_0x20;
-    u32 field_0x24;
-    u32 field_0x28;  // left unset by the constructor
-    f32 volume;      // 0x2c
-    f32 field_0x30;
-    f32 field_0x34;
-    f32 field_0x38;
-
-    UnkVoiceDesc_lfcdf00()
-        : kind(0), path(Text(CStrId::Empty())), name(CStrId::Empty()), field_0x18(1), field_0x1c(0), field_0x20(-1),
-          field_0x24(0), volume(1.0f), field_0x30(0.0f), field_0x34(0.0f), field_0x38(-1.0f) {}
-    ~UnkVoiceDesc_lfcdf00() asm("fn_7100d8ef0c");
 };
 
 // Statics of this unit that are not reconstructed: padding that puts the description at its original

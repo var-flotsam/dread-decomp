@@ -894,7 +894,7 @@ address,size,name,name_source,subsystem,status
 0x7100342a38,812,fn_7100342a38,unknown,game/components?,O
 0x7100342d64,384,base::reflection::refl_InitType<EInputAimDir>,reflection,engine/reflection,O
 0x7100342ee4,368,fn_7100342ee4,unknown,game/components?,O
-0x7100343054,1872,fn_7100343054,unknown,game/components?,U
+0x7100343054,1872,fn_7100343054,unknown,game/components?,m
 0x71003437a4,1032,fn_71003437a4,unknown,game/components?,O
 0x7100343bac,44,fn_7100343bac,unknown,game/components?,O
 0x7100343bd8,28,fn_7100343bd8,unknown,game/components?,O

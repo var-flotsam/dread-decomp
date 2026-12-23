@@ -20,6 +20,7 @@
 #include "game/UnkTU23.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2645.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU50.h"
 #include "game/UnkTU604.h"
@@ -140,7 +141,6 @@ UnkHandle fn_7100d7c770(UnkEntityWithSound* self, void* a, void* b, u32 c) {
 base::snd::SoundHandle fn_710071bae8(UnkEntitySoundComponent* self, const u32* params, bool a, bool b, bool c);
 struct UnkStateSink;
 base::snd::SoundHandle fn_7100fca8cc(void* player, const u32* params);
-base::snd::SoundHandle fn_710101f154(void* player, const u32* params);
 
 base::snd::SoundHandle fn_710071b550(UnkEntitySoundComponent* self, const u32* params, bool a, bool b, bool c);
 

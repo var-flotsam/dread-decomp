@@ -9,7 +9,9 @@
 
 struct UnkVec;
 struct UnkVec_710048a194;
-void fn_7101053850(void* effects, UnkVec_710048a194* position, u32 flag, f32 duration, f32 scale);
+// Fades the screen from a colour (three floats) at `alpha` over `time`; with `request` the player's input
+// component is asked for an input request meanwhile.
+void fn_7101053850(void* effects, const UnkVec_710048a194* color, bool request, f32 time, f32 alpha);
 bool fn_7101053a0c(void* effects);
 bool fn_7101053a7c(void* effects);
 bool fn_7101053a98(void* state);

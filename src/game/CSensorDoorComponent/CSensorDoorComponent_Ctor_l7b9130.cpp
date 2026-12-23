@@ -2,6 +2,7 @@
 // value holders, then the default values. Names and layouts are placeholders.
 #include "base/core/CBaseObject.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkZeroVector3.h"
 #include "game/CComponent.h"
 #include "game/CSensorDoorComponent.h"
 #include "types.h"
@@ -9,7 +10,6 @@
 using base::math::CVector2D;
 
 extern void* g_unk_7101a70c00[];
-extern const CVector2D g_unk_7101647778;
 
 struct UnkSensorDoorDelegate_l7b9130 {
     void* object;

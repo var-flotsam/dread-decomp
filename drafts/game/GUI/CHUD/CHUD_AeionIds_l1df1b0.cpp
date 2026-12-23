@@ -1,11 +1,11 @@
 // GUI::CHUD (unit 2751): the ids the Aeion gauge reacts to (ITEM_OPTIC_CAMOUFLAGE, ITEM_GHOST_AURA,
 // ITEM_SONAR), built on first use. Names and layouts are placeholders.
-// Needs in include/game/GUI/CHUD.h: `UnkAeionIdList_ovb0017& fn_71011df1b0();` (now declared void).
 #include <initializer_list>
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CHUD.h"
+#include "game/GUI/UnkAeionIdStorage.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "types.h"
@@ -30,15 +30,9 @@ using UnkHudIdValueVector_ovb0017 = base::global::CRntVector<UnkHudIdValue_ovb00
 void fn_71011df420(UnkHudIdValueVector_ovb0017* self, std::initializer_list<UnkHudIdValue_ovb0017> items,
                    u32 step, base::IAllocator* allocator, u32 flags);
 
-// The list's storage: an array built by fn_71011df420 and released by fn_71011df574.
-struct UnkAeionIdStorage_l1df1b0 {
-    alignas(UnkHudIdValueVector_ovb0017) u8 array[sizeof(UnkHudIdValueVector_ovb0017)];
-
-    UnkAeionIdStorage_l1df1b0(std::initializer_list<UnkHudIdValue_ovb0017> items) {
-        fn_71011df420(reinterpret_cast<UnkHudIdValueVector_ovb0017*>(array), items, 10, nullptr, 0xf);
-    }
-    ~UnkAeionIdStorage_l1df1b0() asm("fn_71011df574");
-};
+inline UnkAeionIdStorage_l1df1b0::UnkAeionIdStorage_l1df1b0(std::initializer_list<UnkHudIdValue_ovb0017> items) {
+    fn_71011df420(reinterpret_cast<UnkHudIdValueVector_ovb0017*>(array), items, 10, nullptr, 0xf);
+}
 
 // The item's qualified id (built on first use), read as a list element: the id and its source.
 static inline const UnkHudIdValue_ovb0017& ItemId(UnkPropertyEx<>& item) {

@@ -117,7 +117,7 @@ static inline UnkPathText_l072c00 WithSlashes_l072c00(const CRntString* str) {
 }
 
 // CLEANUP(steering): padding: the unit's two header ids and its class getter's guard
-bool fn_7100072c00(const void* name, CFilePathStrId* out) {
+bool fn_7100072c00(const void* name, CFilePathStrId* out __attribute__((noescape))) {
     UnkEmptyString_l072c00 unused;
     const char* text = static_cast<const char*>(name);
     if (!text || !*text)

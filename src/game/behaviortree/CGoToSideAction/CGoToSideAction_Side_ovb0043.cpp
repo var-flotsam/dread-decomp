@@ -3,6 +3,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -35,19 +36,20 @@ struct UnkGoToSideAction_ovb0043 {
     u8 pad_0x0[0x18];
     UnkGoToSideActor_ovb0043* actor;  // 0x18
     u8 pad_0x20[0x10];
-    u8 field_0x30[8];
+    u8 field_0x30[8];  // the name of the side's property
     bool side;  // 0x38
     bool found;  // 0x39
 };
 
-bool fn_7100394bdc(UnkGoToSideAction_ovb0043* self, void* out, bool* side, const base::global::CStrId& id, bool flag);
 void fn_7100381224();
 
 // Picks the side (fn_7100394bdc, kept at +0x39); unless the actor is already in a CCharClassTurnTrack
 // track, asks its navigation (+0x298) to go there, called back through fn_7100381224.
 bool fn_7100380e48(UnkGoToSideAction_ovb0043* self) {
     void* navigation = self->actor->navigation;
-    bool found = fn_7100394bdc(self, self->field_0x30, &self->side, base::global::CStrId::Empty(), false);
+    bool found = fn_7100394bdc(reinterpret_cast<UnkSelf*>(self),
+                               reinterpret_cast<UnkBehaviorName_ovb0265*>(self->field_0x30), &self->side,
+                               &base::global::CStrId::Empty(), false);
     self->found = found;
     if (!found || !navigation)
         return false;

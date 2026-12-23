@@ -167,11 +167,7 @@ void fn_710088c47c(UnkMushroomTimer_ov110* self) {
     }
 }
 
-extern void* g_unk_7101a7c210[];
 extern char g_unk_7101a7c450[];
-extern void* g_unk_7101a7c4a8[];
-
-struct UnkMushroomLinkTarget_ov110;
 
 struct UnkMushroomHolderTag_ov110;
 using UnkMushroomHolder_ov110 = base::UnkValueHolder<UnkMushroomHolderTag_ov110>;

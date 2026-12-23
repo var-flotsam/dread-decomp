@@ -1062,7 +1062,7 @@ address,size,name,name_source,subsystem,status
 0x7100737f34,292,fn_7100737f34,unknown,game/components?,O
 0x7100738058,36,fn_7100738058,unknown,game/components?,O
 0x710073807c,232,CFlockingSwarmControllerComponent_ResetAndResizeMemberLists,inferred,game/components?,O
-0x7100738164,272,fn_7100738164,unknown,game/components?,U
+0x7100738164,272,fn_7100738164,unknown,game/components?,m
 0x7100738274,112,fn_7100738274,unknown,game/components?,O
 0x71007382e4,4,fn_71007382e4,unknown,game/components?,O
 0x71007382e8,4,fn_71007382e8,unknown,game/components?,O

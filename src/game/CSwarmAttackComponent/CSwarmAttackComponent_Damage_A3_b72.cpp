@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAttackComponent.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
@@ -58,14 +59,14 @@ struct UnkSwarmAttack_A3_b72 {
 };
 
 u32 fn_710074b41c(UnkSwarmController_A3_b72* controller, const CVector3D* point, f32 radius);
-void fn_7101136bb4(UnkSwarmAttack_A3_b72* self, void* a1, UnkSwarmRequest_A3_b72* request, void* a3, void* a4);
 
 static inline UnkSwarmController_A3_b72* Controller_A3_b72(
     UnkSwarmAttack_A3_b72* self) {
     return self->holder ? self->holder->controller : nullptr;
 }
 
-void fn_7100746460(UnkSwarmAttack_A3_b72* self, void* a1, UnkSwarmRequest_A3_b72* request, void* a3, void* a4) {
+s32 fn_7100746460(UnkSwarmAttack_A3_b72* self, UnkHitActor_l136bb4* actor, UnkSwarmRequest_A3_b72* request, void* a3,
+                  UnkWeakTarget* source) {
     if (request->field_0x98 && self->holder && self->holder->controller) {
         UnkSwarmClass_A3_b72* klass = self->holder->controller->klass;
         UnkSwarmClass_A3_b72* cast =
@@ -82,5 +83,6 @@ void fn_7100746460(UnkSwarmAttack_A3_b72* self, void* a1, UnkSwarmRequest_A3_b72
         fn_710007b430(&point, &request->point);
         target->vf_0x198(&point);
     }
-    fn_7101136bb4(self, a1, request, a3, a4);
+    return fn_7101136bb4(reinterpret_cast<UnkAttackComponent_l136bb4*>(self), actor,
+                         reinterpret_cast<UnkHitInfo_l136bb4*>(request), a3, source);
 }

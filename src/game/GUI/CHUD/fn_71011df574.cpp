@@ -3,6 +3,7 @@
 // Equality of two iterator values over 0x80-byte records keyed by a word (base::UnkIterValue's
 // layout, the state at 0x88): the keys are compared, then the records by their word at 8.
 #include "base/UnkCollectionIter.h"
+#include "game/GUI/UnkAeionIdStorage.h"
 #include "game/UnkIdWordPair.h"
 #include "game/UnkRecord80.h"
 #include "types.h"
@@ -41,7 +42,17 @@ static inline void Clear(base::global::CRntVector<T>* self) {
     }
 }
 
-void fn_71011df574(base::global::CRntVector<UnkIdWordPair>* self) { Clear(self); }
+// Clang 9, the matching compiler, ignores the asm label on the destructor and emits its mangled
+// symbol, so this alias gives the definition the address's name; a newer Clang (the port's) names
+// the definition by its label.
+#if defined(__clang__) && __clang_major__ <= 9
+void fn_71011df574(UnkAeionIdStorage_l1df1b0*) __attribute__((alias("_ZN25UnkAeionIdStorage_l1df1b0D2Ev")));
+#endif
+
+UnkAeionIdStorage_l1df1b0::~UnkAeionIdStorage_l1df1b0() {
+    Clear(reinterpret_cast<base::global::CRntVector<UnkIdWordPair>*>(array));
+}
+
 // The same for an array of 0x18-byte records led by a path id, after a word, in another unit.
 struct UnkPathIdRecord_0x18 {
     UnkPathIdTwoStep path;

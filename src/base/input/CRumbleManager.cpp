@@ -1,6 +1,7 @@
 // The constructor of the object of unit 51, whose reflected class base::input::CRumbleManager::
 // CTunableRumbleManager names the file (the object's own type is unverified; base/input/UnkRumbleManager.h).
 #include "base/BlockFreeList.h"
+#include "base/input/CRumbleManager/CTunableRumbleManager.h"  // fn_7100072c00
 #include "base/input/UnkRumbleChannels.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/math/UnkZeroVector3.h"
@@ -175,10 +176,6 @@ struct UnkRumbleFile {
 // The cache: the rumble files by path.
 using UnkRumbleFileMap = base::global::CRntDictionary<CFilePathStrId, UnkRumbleFile*>;
 using UnkRumbleFileNode = UnkRumbleFileMap::TNode;
-
-// Builds the rumble file's path for `name` (defined in this unit, which lets the compiler see that
-// it keeps no pointer to `out`).
-bool fn_7100072c00(const void* name, CFilePathStrId* out __attribute__((noescape)));
 
 // The cached rumble file for `name`, loaded and cached on first use (a reference to its resource is
 // taken for a cached one); null when it can't be loaded.

@@ -1797,7 +1797,7 @@ address,size,name,name_source,subsystem,status
 0x710045b77c,4,fn_710045b77c,unknown,game/components?,O
 0x710045b780,352,fn_710045b780,unknown,game/components?,O
 0x710045b8e0,392,CChozoCommanderSentenceSphereMovementComponent_ApplyRadius,inferred,game/components?,O
-0x710045ba68,556,fn_710045ba68,unknown,game/components?,U
+0x710045ba68,556,fn_710045ba68,unknown,game/components?,m
 0x710045bc94,24,fn_710045bc94,unknown,game/components?,O
 0x710045bcac,92,fn_710045bcac,unknown,game/components?,O
 0x710045bd08,8,fn_710045bd08,unknown,game/components?,O
@@ -2396,7 +2396,7 @@ address,size,name,name_source,subsystem,status
 0x71004739f8,16,fn_71004739f8,unknown,game/ai?,O
 0x7100473a08,280,fn_7100473a08,unknown,game/ai?,O
 0x7100473b20,4,fn_7100473b20,unknown,game/ai?,O
-0x7100473b24,900,fn_7100473b24,unknown,game/ai?,U
+0x7100473b24,900,fn_7100473b24,unknown,game/ai?,m
 0x7100473ea8,308,fn_7100473ea8,unknown,game/ai?,O
 0x7100473fdc,108,fn_7100473fdc,unknown,game/ai?,O
 0x7100474048,932,fn_7100474048,unknown,game/ai?,U
@@ -5431,7 +5431,7 @@ address,size,name,name_source,subsystem,status
 0x71004e11c0,2748,fn_71004e11c0,unknown,game/components?,U
 0x71004e1c7c,20,fn_71004e1c7c,unknown,game/components?,O
 0x71004e1c90,132,fn_71004e1c90,unknown,game/components?,O
-0x71004e1d14,564,fn_71004e1d14,unknown,game/components?,U
+0x71004e1d14,564,fn_71004e1d14,unknown,game/components?,m
 0x71004e1f48,80,CDaivoSwarmControllerComponent_GetSpeedForMode,inferred,game/components?,O
 0x71004e1f98,104,fn_71004e1f98,unknown,game/components?,O
 0x71004e2000,260,fn_71004e2000,unknown,game/components?,m

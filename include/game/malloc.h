@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+namespace base { namespace spatial { struct COBox2D; } }
 struct UnkBoundsRec_b0223;
 struct UnkContact_710012be70;
 struct UnkShape8Geometry;
@@ -34,6 +35,10 @@ UnkSegment2D* fn_7100125b44(UnkSegment2D* self, const UnkSegment2D* other);
 
 // An aligned box moving by `step` against a segment (the contact's param is where along the step).
 bool fn_710012ce70(const UnkBox2D* box, const UnkVec2Result& step, const UnkSegment2D* seg, UnkContact2D* out);
+
+// An oriented box moving by `delta` against a segment.
+bool fn_710012d770(const base::spatial::COBox2D* box, const base::math::CVector2D* delta, const UnkSegment2D* segment,
+                   UnkContact2D* out);
 
 bool fn_7100127bb0(const UnkOrientedBox2D* box, const UnkSegment2D* seg, UnkContactList2D* list, bool inside);
 bool fn_710012deb0(const UnkCircle2D* circle, const UnkVec2Result* delta, const UnkBox2D* box, UnkContact2D* out);

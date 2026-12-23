@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderSentenceSphereAttack.h"
+#include "game/CChozoCommanderSentenceSphereMovementComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
@@ -28,9 +29,6 @@ using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
-
-struct UnkSphereData_l45b078;
-void fn_710045ba68(UnkSphereData_l45b078* data);
 
 // The sphere actor's definition and the name of its collider.
 extern CStrId g_unk_71726c83b0 __attribute__((visibility("hidden")));

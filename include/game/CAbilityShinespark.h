@@ -14,7 +14,9 @@ struct UnkTypedValue;
 struct UnkTunable;
 struct UnkDirOut_b56;
 struct UnkShinespark_b56;
+struct UnkAbility_2f8da8;
 const base::global::CStrId& fn_7100327d14();  // The ability's id.
+bool fn_710032d650(const UnkAbility_2f8da8* self);  // Whether the ability is in state 6.
 void fn_7100331c7c(void* self, const void* other);
 u32 fn_710032f678(UnkShinespark_b56* self, const UnkDirOut_b56* dir);  // The state for the direction.
 extern UnkTunable g_unk_71726b0378;
