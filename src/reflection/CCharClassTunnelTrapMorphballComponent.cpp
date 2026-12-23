@@ -16,8 +16,8 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/TypeObject.h"
-#include "reflected/CTunnelTrapMorphballComponent.h"
 #include "reflected/CCharClassTunnelTrapMorphballComponent.h"
+#include "reflected/CTunnelTrapMorphballComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCharClassTunnelTrapMorphballComponent

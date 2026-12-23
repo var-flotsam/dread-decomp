@@ -53,16 +53,14 @@ const base::reflection::CClass* CSwarmControllerComponent::refl_GetDynamicClass(
 #pragma GCC diagnostic pop
 
 // CSwarmControllerComponent::CTunableSwarmDamage
-extern bool refl_fields_added asm("g_unk_7172710c78");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172710c40");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100747540");
+extern CSwarmControllerComponent::CTunableSwarmDamage g_tunable_swarm_damage;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSwarmControllerComponent::CTunableSwarmDamage::refl_AddAttributes(CClass*) {}
 void CSwarmControllerComponent::CTunableSwarmDamage::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fChargedImpactExtraRadius", offsetof(CTunableSwarmDamage, fChargedImpactExtraRadius), (DefaultValue, 10.0f), (Description, "Extra radius of the charged weapon impact [10]"));
@@ -70,7 +68,7 @@ void CSwarmControllerComponent::CTunableSwarmDamage::refl_AddFields(CClass* cls)
     DREAD_REFLECTED_FIELD(f32, "fMissileSplashDamageRadius", offsetof(CTunableSwarmDamage, fMissileSplashDamageRadius), (DefaultValue, 30.0f), (Description, "Radius of the splash damage of the missile [30]"));
     DREAD_REFLECTED_FIELD(f32, "fSuperMissileSplashDamageRadius", offsetof(CTunableSwarmDamage, fSuperMissileSplashDamageRadius), (DefaultValue, 60.0f), (Description, "Radius of the splash damage of the super missile [60]"));
     DREAD_REFLECTED_FIELD(f32, "fBeamRadius", offsetof(CTunableSwarmDamage, fBeamRadius), (DefaultValue, 25.0f), (Description, "Radius of the beam shots when calculating impacts [25]"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Swarms damage");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_swarm_damage, "Swarms damage");
 }
 bool CSwarmControllerComponent::CTunableSwarmDamage::refl_Equals(const void*, const void*) { return false; }
 s32 CSwarmControllerComponent::CTunableSwarmDamage::refl_Hash() { return -1; }

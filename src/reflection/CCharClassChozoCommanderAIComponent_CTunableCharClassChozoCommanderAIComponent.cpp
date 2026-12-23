@@ -37,16 +37,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent
-extern bool refl_fields_added asm("g_unk_71726c9218");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726c91d0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710044ce04");
+extern CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent g_tunable_char_class_chozo_commander_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassChozoCommanderAIComponent, fMotionSpeed), (DefaultValue, 800.0f));
@@ -71,7 +69,7 @@ void CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAICompo
     DREAD_REFLECTED_FIELD(bool, "HYPER_DASH", offsetof(CTunableCharClassChozoCommanderAIComponent, HYPER_DASH), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "ULTIMATE_GRAB", offsetof(CTunableCharClassChozoCommanderAIComponent, ULTIMATE_GRAB), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "KI_GRAB", offsetof(CTunableCharClassChozoCommanderAIComponent, KI_GRAB), (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoCommander");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_commander_ai_component, "ChozoCommander");
 }
 bool CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent::refl_Hash() { return -1; }

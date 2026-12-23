@@ -31,7 +31,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderAuraScratchAttack() override;
     CCharClassChozoCommanderAuraScratchAttack* chozo_commander_aura_scratch_char_class;  // 0x50: char_class as the attack's own type (the name is inferred)
-    SceneEffect* effect;  // 0x58: an effect of the attack (the name is inferred)
+    SceneEffect* effect;  // 0x58: something drawn, which the attack takes off the render manager's layer; nothing was found that sets it (the name is inferred)
 };
 static_assert(sizeof(CChozoCommanderAuraScratchAttack) == 0x60, "CChozoCommanderAuraScratchAttack size");
 #pragma GCC diagnostic push

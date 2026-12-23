@@ -49,18 +49,16 @@ DREAD_REFLECTED_DECLARED_CLASS(CPowerBombGun, CSecondaryGun);
 const base::reflection::CClass* CPowerBombGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CPowerBombGun::CTunablePowerBomb
-extern bool refl_fields_added asm("g_unk_7172727d48");
 base::reflection::CTypedValue fn_7100856ee4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008560b4(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172727ce0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100856230");
+extern CPowerBombGun::CTunablePowerBomb g_tunable_power_bomb;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPowerBombGun::CTunablePowerBomb::refl_AddAttributes(CClass*) {}
 void CPowerBombGun::CTunablePowerBomb::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunablePowerBomb, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -69,7 +67,7 @@ void CPowerBombGun::CTunablePowerBomb::refl_AddFields(CClass* cls) {
         fn_71008560b4(fn, "_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "sDamageSource", (DefaultValue, base::global::CRntString(base::global::CRntString::Empty())), (Description, base::global::CRntString("Source of the damage to be dealt")));
     DREAD_REFLECTED_FIELD(f32, "fHeat", offsetof(CTunablePowerBomb, fHeat), (DefaultValue, 0.7f), (Description, "Maximun damage to the shield"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_power_bomb, "");
 }
 bool CPowerBombGun::CTunablePowerBomb::refl_Equals(const void*, const void*) { return false; }
 s32 CPowerBombGun::CTunablePowerBomb::refl_Hash() { return -1; }

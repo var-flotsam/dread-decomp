@@ -12,8 +12,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "reflected/CCharClassFrozenAsFrostbiteComponent.h"
 #include "reflected/CBarelyFrozenIceInfo.h"
+#include "reflected/CCharClassFrozenAsFrostbiteComponent.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;

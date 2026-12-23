@@ -20,16 +20,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CGun::CTunableGun
-extern bool refl_fields_added asm("g_unk_7172725ee8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172725ea8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100834e28");
+extern CGun::CTunableGun g_tunable_gun;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CGun::CTunableGun::refl_AddAttributes(CClass*) {}
 void CGun::CTunableGun::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fCheckBackDefaultDistance", offsetof(CTunableGun, fCheckBackDefaultDistance), (DefaultValue, 90.0f), (Description, "Fire check back distance (default)"));
@@ -38,7 +36,7 @@ void CGun::CTunableGun::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fCheckBackHangDistance", offsetof(CTunableGun, fCheckBackHangDistance), (DefaultValue, 120.0f), (Description, "Fire check back distance (hang)"));
     DREAD_REFLECTED_FIELD(f32, "fTimeHitMissedModifierDuration", offsetof(CTunableGun, fTimeHitMissedModifierDuration), (DefaultValue, 0.7f), (Description, "Time to not modify volume of missed hits"));
     DREAD_REFLECTED_FIELD(f32, "fVolumeHitMissedModifier", offsetof(CTunableGun, fVolumeHitMissedModifier), (DefaultValue, 0.2f), (Description, "Volume multiplier for missed hits after a hit"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Gun");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_gun, "Gun");
 }
 bool CGun::CTunableGun::refl_Equals(const void*, const void*) { return false; }
 s32 CGun::CTunableGun::refl_Hash() { return -1; }

@@ -31,16 +31,14 @@ namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object asm("g_unk_717270d668");
 
 // CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent
-extern bool refl_fields_added asm("g_unk_71726eb130");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726eb108");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005b87f0");
+extern CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent g_tunable_char_class_hydrogiga_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "HYDROGIGA_BRAID_ATTACK", offsetof(CTunableCharClassHydrogigaAIComponent, HYDROGIGA_BRAID_ATTACK), (DefaultValue, true));
@@ -48,7 +46,7 @@ void CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent::refl
     DREAD_REFLECTED_FIELD(bool, "HYDROGIGA_POLYPS_ATTACK", offsetof(CTunableCharClassHydrogigaAIComponent, HYDROGIGA_POLYPS_ATTACK), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "HYDROGIGA_TENTACLE_BASH_ATTACK", offsetof(CTunableCharClassHydrogigaAIComponent, HYDROGIGA_TENTACLE_BASH_ATTACK), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "HYDROGIGA_TONGUE_SWIRL_ATTACK", offsetof(CTunableCharClassHydrogigaAIComponent, HYDROGIGA_TONGUE_SWIRL_ATTACK), (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Hydrogiga");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_hydrogiga_ai_component, "Hydrogiga");
 }
 bool CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent::refl_Hash() { return -1; }

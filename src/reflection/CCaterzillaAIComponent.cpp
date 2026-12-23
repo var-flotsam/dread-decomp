@@ -27,4 +27,3 @@ struct CCaterzillaAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCaterzillaAIComponent, CBehaviorTreeAIComponent);
-const base::reflection::CClass* CCaterzillaAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -8,9 +8,8 @@
 #include "reflected/base/global/timeline/CEvent.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/CLiquidPoolBaseComponent.h"
 #include "types.h"
-
-namespace CLiquidPoolBaseComponent { enum class ELiquidType : s32; }
 
 class CCharClassPlayRandomTimelineEvent : public base::global::timeline::CEvent {
 public:

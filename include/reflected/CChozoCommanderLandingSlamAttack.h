@@ -33,7 +33,7 @@ public:
     CCharClassChozoCommanderLandingSlamAttack* chozo_commander_landing_slam_char_class;  // 0x50: char_class as the attack's own type (the name is inferred)
     s32 stage;  // 0x58: how far the attack has come, from 0 to 2 (the name is inferred)
     f32 tracking_time;  // 0x5c: how long stage 0 has lasted (the name is inferred from fTimeTracking)
-    AnimationListener animation_listener;  // 0x60: listens to the owner's animation component while the attack runs (the name is inferred)
+    AnimationListener animation_listener;  // 0x60: listens to the owner's animation component from stage 2 on (the name is inferred)
 };
 static_assert(sizeof(CChozoCommanderLandingSlamAttack) == 0x80, "CChozoCommanderLandingSlamAttack size");
 #pragma GCC diagnostic push

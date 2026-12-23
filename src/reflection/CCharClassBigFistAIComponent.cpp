@@ -44,22 +44,20 @@ const base::reflection::CClass* CCharClassBigFistAIComponent::refl_GetDynamicCla
 #pragma GCC diagnostic pop
 
 // CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent
-extern bool refl_fields_added asm("g_unk_71726c13f8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726c13c8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003e9950");
+extern CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent g_tunable_char_class_big_fist_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fFleeTimeToReturnToPatrol", offsetof(CTunableCharClassBigFistAIComponent, fFleeTimeToReturnToPatrol), (DefaultValue, 5.0f));
     DREAD_REFLECTED_FIELD(f32, "fChaseMinDist", offsetof(CTunableCharClassBigFistAIComponent, fChaseMinDist), (DefaultValue, 275.0f));
     DREAD_REFLECTED_FIELD(f32, "fChaseMaxDist", offsetof(CTunableCharClassBigFistAIComponent, fChaseMaxDist), (DefaultValue, 375.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "BigFist");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_big_fist_ai_component, "BigFist");
 }
 bool CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassBigFistAIComponent::CTunableCharClassBigFistAIComponent::refl_Hash() { return -1; }

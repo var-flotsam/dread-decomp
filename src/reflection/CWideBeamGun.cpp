@@ -46,16 +46,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CWideBeamGun, CPowerBeamGun);
 const base::reflection::CClass* CWideBeamGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CWideBeamGun::CTunableWideBeam
-extern bool refl_fields_added asm("g_unk_7172729058");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172729020");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100868be8");
+extern CWideBeamGun::CTunableWideBeam g_tunable_wide_beam;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CWideBeamGun::CTunableWideBeam::refl_AddAttributes(CClass*) {}
 void CWideBeamGun::CTunableWideBeam::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableWideBeam, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -63,7 +61,7 @@ void CWideBeamGun::CTunableWideBeam::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fPerpendicularOffsetSize", offsetof(CTunableWideBeam, fPerpendicularOffsetSize), (DefaultValue, 50.0f), (Description, "Perpendicular offset"));
     DREAD_REFLECTED_FIELD(f32, "fBackwardCheckLenght", offsetof(CTunableWideBeam, fBackwardCheckLenght), (DefaultValue, 100.0f), (Description, "Perpendicular offset"));
     DREAD_REFLECTED_FIELD(f32, "fForwardCheckLenght", offsetof(CTunableWideBeam, fForwardCheckLenght), (DefaultValue, 120.0f), (Description, "Perpendicular offset"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_wide_beam, "");
 }
 bool CWideBeamGun::CTunableWideBeam::refl_Equals(const void*, const void*) { return false; }
 s32 CWideBeamGun::CTunableWideBeam::refl_Hash() { return -1; }

@@ -11,8 +11,8 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
-#include "reflected/CSamusHangMovementState/CTunableSamusHangMovementState.h"
 #include "reflected/CSamusHangMovementState/CParams.h"
+#include "reflected/CSamusHangMovementState/CTunableSamusHangMovementState.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;

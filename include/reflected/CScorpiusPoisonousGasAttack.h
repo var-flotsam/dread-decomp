@@ -32,19 +32,19 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScorpiusPoisonousGasAttack() override;
-    bool grow_during_attack;  // 0x30: whether the update itself ends the gas after its time (the name is inferred)
-    f32 state_time;  // 0x34: the time since the state last changed (the name is inferred)
+    bool ends_after_attack_time;  // 0x30: whether the update itself ends the gas after its time (the name is inferred)
+    f32 state_time;  // 0x34: the time since the start, the end of the charge or the gas came out, whichever was last (the name is inferred)
     WeakHandleRef shock_wave;  // 0x38: the gas cloud's shock wave (the name is inferred)
     bool gas_out;  // 0x40: whether the gas is out (the name is inferred)
     CScorpiusFXComponent* fx;  // 0x48: the component that draws the gas (the name is inferred)
     base::math::Vector3 gas_position;  // 0x50: where the gas came out (the name is inferred)
-    s32 state;  // 0x5c: 0 before the gas is let out, 1 after (the name is inferred)
+    s32 state;  // 0x5c: 0 while the attack charges, 1 after (the name is inferred)
     CCharClassScorpiusPoisonousGasAttack* scorpius_poisonous_gas_char_class;  // 0x60: char_class as the attack's own type (the name is inferred)
 };
 static_assert(sizeof(CScorpiusPoisonousGasAttack) == 0x68, "CScorpiusPoisonousGasAttack size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CScorpiusPoisonousGasAttack, grow_during_attack) == 0x30, "CScorpiusPoisonousGasAttack::grow_during_attack");
+static_assert(offsetof(CScorpiusPoisonousGasAttack, ends_after_attack_time) == 0x30, "CScorpiusPoisonousGasAttack::ends_after_attack_time");
 static_assert(offsetof(CScorpiusPoisonousGasAttack, state_time) == 0x34, "CScorpiusPoisonousGasAttack::state_time");
 static_assert(offsetof(CScorpiusPoisonousGasAttack, shock_wave) == 0x38, "CScorpiusPoisonousGasAttack::shock_wave");
 static_assert(offsetof(CScorpiusPoisonousGasAttack, gas_out) == 0x40, "CScorpiusPoisonousGasAttack::gas_out");

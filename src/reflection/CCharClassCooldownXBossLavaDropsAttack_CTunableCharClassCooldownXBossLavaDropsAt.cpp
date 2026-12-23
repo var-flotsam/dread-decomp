@@ -22,9 +22,9 @@ using base::reflection::ClassDescription;
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCharClassCooldownXBossLavaDropsAttack.h"
+#include "reflected/CCharClassCooldownXBossLavaDropsAttack/CTunableCharClassCooldownXBossLavaDropsAttack.h"
 #include "reflected/CCooldownXBossLavaDropsDef.h"
 #include "reflected/CCooldownXBossLavaDropsMovementDef.h"
-#include "reflected/CCharClassCooldownXBossLavaDropsAttack/CTunableCharClassCooldownXBossLavaDropsAttack.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
@@ -33,21 +33,19 @@ template <> base::reflection::CType base::reflection::TypeObject<base::serializa
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack
-extern bool refl_fields_added asm("g_unk_71726d37e0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726d37b8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004aa7fc");
+extern CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack g_tunable_char_class_cooldown_x_boss_lava_drops_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_AddAttributes(CClass*) {}
 void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossLavaDropsAttack, bEnabled), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(s32, "iForcedPattern", offsetof(CTunableCharClassCooldownXBossLavaDropsAttack, iForcedPattern), (DefaultValue, -1));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_cooldown_x_boss_lava_drops_attack, "CooldownXBoss");
 }
 bool CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Hash() { return -1; }

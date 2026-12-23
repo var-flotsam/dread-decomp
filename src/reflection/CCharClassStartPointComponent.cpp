@@ -9,8 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "reflected/CStartPointComponent.h"
 #include "reflected/CCharClassStartPointComponent.h"
+#include "reflected/CStartPointComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;

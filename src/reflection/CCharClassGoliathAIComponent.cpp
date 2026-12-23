@@ -45,22 +45,20 @@ const base::reflection::CClass* CCharClassGoliathAIComponent::refl_GetDynamicCla
 #pragma GCC diagnostic pop
 
 // CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent
-extern bool refl_fields_added asm("g_unk_71726e6468");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726e6438");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710059015c");
+extern CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent g_tunable_char_class_goliath_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fFleeTimeToReturnToPatrol", offsetof(CTunableCharClassGoliathAIComponent, fFleeTimeToReturnToPatrol), (DefaultValue, 5.0f));
     DREAD_REFLECTED_FIELD(f32, "fChaseMinDistance", offsetof(CTunableCharClassGoliathAIComponent, fChaseMinDistance), (DefaultValue, 550.0f));
     DREAD_REFLECTED_FIELD(f32, "fChaseMaxDistance", offsetof(CTunableCharClassGoliathAIComponent, fChaseMaxDistance), (DefaultValue, 550.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Goliath");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_goliath_ai_component, "Goliath");
 }
 bool CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent::refl_Hash() { return -1; }

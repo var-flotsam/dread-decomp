@@ -31,16 +31,14 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent
-extern bool refl_fields_added asm("g_unk_71726f3480");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726f3440");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005f9478");
+extern CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent g_tunable_char_class_kraid_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fFlyingSpikeMotionSpeed", offsetof(CTunableCharClassKraidAIComponent, fFlyingSpikeMotionSpeed), (DefaultValue, 1400.0f), (ShowInConfig, true), (Description, "Kraid flying spike motion speed"), (MinValue, 1.0f), (MaxValue, 100000.0f), (ControlFloatStep, 50.0f), (InternalTag, "Bosses"));
@@ -56,7 +54,7 @@ void CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent::refl_AddFiel
     DREAD_REFLECTED_FIELD(bool, "BOUNCING_CREATURES", offsetof(CTunableCharClassKraidAIComponent, BOUNCING_CREATURES), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "SHOCKER_SPLASH", offsetof(CTunableCharClassKraidAIComponent, SHOCKER_SPLASH), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "FIERCE_SWIPE", offsetof(CTunableCharClassKraidAIComponent, FIERCE_SWIPE), (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_kraid_ai_component, "Kraid");
 }
 bool CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent::refl_Hash() { return -1; }

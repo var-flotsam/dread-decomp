@@ -33,19 +33,16 @@ struct CHyperBeamGun::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CHyperBeamGun, CBeamGun);
-const base::reflection::CClass* CHyperBeamGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CHyperBeamGun::CTunableHyperBeam
-extern bool refl_fields_added asm("g_unk_7172726568");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172726520");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100843194");
+extern CHyperBeamGun::CTunableHyperBeam g_tunable_hyper_beam;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CHyperBeamGun::CTunableHyperBeam::refl_AddAttributes(CClass*) {}
 void CHyperBeamGun::CTunableHyperBeam::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableHyperBeam, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -57,7 +54,7 @@ void CHyperBeamGun::CTunableHyperBeam::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fSingleFireChargeTime", offsetof(CTunableHyperBeam, fSingleFireChargeTime), (DefaultValue, 0.5f), (Description, "Time to charge when you fire after releasing the button for a period of time"));
     DREAD_REFLECTED_FIELD(f32, "fRepeatedlyFireChargeTime", offsetof(CTunableHyperBeam, fRepeatedlyFireChargeTime), (DefaultValue, 0.3f), (Description, "Time to charge if you trigger the fire button multiple times"));
     DREAD_REFLECTED_FIELD(f32, "fInterruptFireChargeTime", offsetof(CTunableHyperBeam, fInterruptFireChargeTime), (DefaultValue, 0.07f), (Description, "Time to charge if the beam was interrupted without releasing the fire button"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_hyper_beam, "");
 }
 bool CHyperBeamGun::CTunableHyperBeam::refl_Equals(const void*, const void*) { return false; }
 s32 CHyperBeamGun::CTunableHyperBeam::refl_Hash() { return -1; }

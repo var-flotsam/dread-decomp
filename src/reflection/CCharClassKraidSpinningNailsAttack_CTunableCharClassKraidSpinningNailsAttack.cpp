@@ -14,9 +14,9 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
-#include "reflected/CKraidSpinningNailsDef.h"
 #include "reflected/CCharClassKraidSpinningNailsAttack.h"
 #include "reflected/CCharClassKraidSpinningNailsAttack/CTunableCharClassKraidSpinningNailsAttack.h"
+#include "reflected/CKraidSpinningNailsDef.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -25,21 +25,19 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack
-extern bool refl_fields_added asm("g_unk_71726f0b38");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726f0b10");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005e7880");
+extern CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack g_tunable_char_class_kraid_spinning_nails_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_AddAttributes(CClass*) {}
 void CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassKraidSpinningNailsAttack, bEnabled), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(s32, "iPattern", offsetof(CTunableCharClassKraidSpinningNailsAttack, iPattern), (DefaultValue, -1));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_kraid_spinning_nails_attack, "Kraid");
 }
 bool CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack::refl_Hash() { return -1; }

@@ -38,21 +38,19 @@ DREAD_REFLECTED_DECLARED_CLASS(CIceMissileGun, CMissileGun);
 const base::reflection::CClass* CIceMissileGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CIceMissileGun::CTunableIceMissile
-extern bool refl_fields_added asm("g_unk_7172726898");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172726868");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100849cac");
+extern CIceMissileGun::CTunableIceMissile g_tunable_ice_missile;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CIceMissileGun::CTunableIceMissile::refl_AddAttributes(CClass*) {}
 void CIceMissileGun::CTunableIceMissile::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableIceMissile, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
     DREAD_REFLECTED_FIELD(f32, "fHeat", offsetof(CTunableIceMissile, fHeat), (DefaultValue, 0.75f), (Description, "Maximun damage to the shield"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_ice_missile, "");
 }
 bool CIceMissileGun::CTunableIceMissile::refl_Equals(const void*, const void*) { return false; }
 s32 CIceMissileGun::CTunableIceMissile::refl_Hash() { return -1; }

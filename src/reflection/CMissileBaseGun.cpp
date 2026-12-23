@@ -38,21 +38,19 @@ DREAD_REFLECTED_DECLARED_CLASS(CMissileBaseGun, CSecondaryGun);
 const base::reflection::CClass* CMissileBaseGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CMissileBaseGun::CTunableSPR
-extern bool refl_fields_added asm("g_unk_7172727178");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172727148");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710084e590");
+extern CMissileBaseGun::CTunableSPR g_tunable_spr;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CMissileBaseGun::CTunableSPR::refl_AddAttributes(CClass*) {}
 void CMissileBaseGun::CTunableSPR::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fHeat", offsetof(CTunableSPR, fHeat), (DefaultValue, 0.99f), (Description, "Maximun damage to the shield"));
     DREAD_REFLECTED_FIELD(f32, "fFractionOfHeatAddedPerShot", offsetof(CTunableSPR, fFractionOfHeatAddedPerShot), (DefaultValue, 0.4f), (Description, "fraction of heat incremented per shot"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_spr, "");
 }
 bool CMissileBaseGun::CTunableSPR::refl_Equals(const void*, const void*) { return false; }
 s32 CMissileBaseGun::CTunableSPR::refl_Hash() { return -1; }

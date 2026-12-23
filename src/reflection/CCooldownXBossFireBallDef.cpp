@@ -21,10 +21,10 @@ using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
-#include "reflected/CCooldownXBossFireWallDef.h"
-#include "reflected/CCooldownXBossFireBallDef.h"
 #include "reflected/CCharClassCooldownXBossWindTunnelAttack.h"
 #include "reflected/CCharClassCooldownXBossWindTunnelAttack/CTunableCharClassCooldownXBossWindTunnelAttack.h"
+#include "reflected/CCooldownXBossFireBallDef.h"
+#include "reflected/CCooldownXBossFireWallDef.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
@@ -93,22 +93,20 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(CCooldownXBossFireWallDef);
 #pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack
-extern bool refl_fields_added asm("g_unk_71726d6468");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726d6438");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004b92c8");
+extern CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack g_tunable_char_class_cooldown_x_boss_wind_tunnel_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_AddAttributes(CClass*) {}
 void CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossWindTunnelAttack, bEnabled), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(s32, "iForcedPattern", offsetof(CTunableCharClassCooldownXBossWindTunnelAttack, iForcedPattern), (DefaultValue, -1));
     DREAD_REFLECTED_FIELD(f32, "fShinesparkChargeExtensionWindTunnelPlayRate", offsetof(CTunableCharClassCooldownXBossWindTunnelAttack, fShinesparkChargeExtensionWindTunnelPlayRate), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_cooldown_x_boss_wind_tunnel_attack, "CooldownXBoss");
 }
 bool CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassCooldownXBossWindTunnelAttack::CTunableCharClassCooldownXBossWindTunnelAttack::refl_Hash() { return -1; }

@@ -19,8 +19,8 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
-#include "reflected/CFXPoolPack.h"
 #include "reflected/CFXPool/CDefinition.h"
+#include "reflected/CFXPoolPack.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"

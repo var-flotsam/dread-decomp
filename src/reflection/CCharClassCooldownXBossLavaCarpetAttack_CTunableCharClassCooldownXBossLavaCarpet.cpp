@@ -14,8 +14,8 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
-#include "reflected/CCooldownXBossLavaCarpetDef.h"
 #include "reflected/CCharClassCooldownXBossLavaCarpetAttack/CTunableCharClassCooldownXBossLavaCarpetAttack.h"
+#include "reflected/CCooldownXBossLavaCarpetDef.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -24,21 +24,19 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack
-extern bool refl_fields_added asm("g_unk_71726d1f70");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726d1f48");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004a1e80");
+extern CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack g_tunable_char_class_cooldown_x_boss_lava_carpet_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_AddAttributes(CClass*) {}
 void CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossLavaCarpetAttack, bEnabled), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(s32, "iPattern", offsetof(CTunableCharClassCooldownXBossLavaCarpetAttack, iPattern), (DefaultValue, -1));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_cooldown_x_boss_lava_carpet_attack, "CooldownXBoss");
 }
 bool CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack::refl_Hash() { return -1; }

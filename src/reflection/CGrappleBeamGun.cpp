@@ -51,16 +51,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CGrappleBeamGun, CPrimaryGun);
 const base::reflection::CClass* CGrappleBeamGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CGrappleBeamGun::CTunableGrappleBeamGun
-extern bool refl_fields_added asm("g_unk_7172725c00");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172725bc8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100833190");
+extern CGrappleBeamGun::CTunableGrappleBeamGun g_tunable_grapple_beam_gun;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CGrappleBeamGun::CTunableGrappleBeamGun::refl_AddAttributes(CClass*) {}
 void CGrappleBeamGun::CTunableGrappleBeamGun::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableGrappleBeamGun, fDamageAmount), (DefaultValue, 25.0f), (Description, "Single shot damage amount"));
@@ -81,7 +79,7 @@ void CGrappleBeamGun::CTunableGrappleBeamGun::refl_AddFields(CClass* cls) {
     field3->attrs.Add<s32>(base::reflection::attr::MaxValueI(), 2);
     field3->attrs.Add<s32>(base::reflection::attr::ControlIntStep(), 1);
     field3->attrs.Add<const char*>(base::reflection::attr::InternalTag(), "General");
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_grapple_beam_gun, "");
 }
 bool CGrappleBeamGun::CTunableGrappleBeamGun::refl_Equals(const void*, const void*) { return false; }
 s32 CGrappleBeamGun::CTunableGrappleBeamGun::refl_Hash() { return -1; }

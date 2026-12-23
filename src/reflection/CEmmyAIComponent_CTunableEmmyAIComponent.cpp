@@ -35,18 +35,16 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CEmmyAIComponent::CTunableEmmyAIComponent
-extern bool refl_fields_added asm("g_unk_71726e0bb0");
 base::reflection::CTypedValue fn_7100564f50(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053b4fc(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726e0aa8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710053b678");
+extern CEmmyAIComponent::CTunableEmmyAIComponent g_tunable_emmy_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEmmyAIComponent::CTunableEmmyAIComponent::refl_AddAttributes(CClass*) {}
 void CEmmyAIComponent::CTunableEmmyAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD_OF("base::snd::ELowPassFilter", "eEmmyOutsideRoomLPF", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -118,7 +116,7 @@ void CEmmyAIComponent::CTunableEmmyAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bAlwaysWinQTE1", offsetof(CTunableEmmyAIComponent, bAlwaysWinQTE1), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fCentralUnitAlarmVolumeOnGrab", offsetof(CTunableEmmyAIComponent, fCentralUnitAlarmVolumeOnGrab), (DefaultValue, 0.5f));
     DREAD_REFLECTED_FIELD(f32, "fTimeInFrustumToMarkEmmySeen", offsetof(CTunableEmmyAIComponent, fTimeInFrustumToMarkEmmySeen), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_emmy_ai_component, "Emmy");
 }
 bool CEmmyAIComponent::CTunableEmmyAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEmmyAIComponent::CTunableEmmyAIComponent::refl_Hash() { return -1; }

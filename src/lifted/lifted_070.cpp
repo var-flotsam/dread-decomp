@@ -1537,6 +1537,14 @@ char* fn_710070a75c(char* p0, char* p1) {
     return m1;
 }
 
+namespace callee { char* fn_7100708410(); }
+namespace h { extern HIDDEN char g_unk_717270de80[]; }
+char* fn_710070a794() {
+    char* r0_0 = callee::fn_7100708410();
+    char* r1_0 = (char*)h::g_unk_717270de80;
+    return r1_0;
+}
+
 char* fn_710070a988(char* p0, char* p1) {
     u64 r0_8 = (u64)*(u64*)((char*)(p1) + 8);
     *(u64*)((char*)(p0) + 0) = (u64)(u64)(r0_8);

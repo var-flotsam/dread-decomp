@@ -15,8 +15,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCharClassChozoRobotSoldierCannonShotAttack.h"
-#include "reflected/CChozoRobotSoldierCannonShotPattern.h"
 #include "reflected/CCharClassChozoRobotSoldierCannonShotAttack/CTunableCharClassChozoRobotSoldierCannonShotAttack.h"
+#include "reflected/CChozoRobotSoldierCannonShotPattern.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -54,23 +54,21 @@ const base::reflection::CClass* CChozoRobotSoldierCannonShotPattern::refl_GetDyn
 #pragma GCC diagnostic pop
 
 // CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack
-extern bool refl_fields_added asm("g_unk_71726ca6c0");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726ca688");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710045e870");
+extern CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack g_tunable_char_class_chozo_robot_soldier_cannon_shot_attack;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack::refl_AddAttributes(CClass*) {}
 void CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoRobotSoldierCannonShotAttack, fMinAttackDistance), (DefaultValue, -1.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoRobotSoldierCannonShotAttack, fMaxAttackDistance), (DefaultValue, -1.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToFinishAttack", offsetof(CTunableCharClassChozoRobotSoldierCannonShotAttack, fTimeToFinishAttack), (DefaultValue, 0.25f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToWaitAfterBeamCharged", offsetof(CTunableCharClassChozoRobotSoldierCannonShotAttack, fTimeToWaitAfterBeamCharged), (DefaultValue, 0.75f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoRobotSoldier");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_chozo_robot_soldier_cannon_shot_attack, "ChozoRobotSoldier");
 }
 bool CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassChozoRobotSoldierCannonShotAttack::CTunableCharClassChozoRobotSoldierCannonShotAttack::refl_Hash() { return -1; }

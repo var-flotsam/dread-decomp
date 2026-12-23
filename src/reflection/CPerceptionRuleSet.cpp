@@ -10,9 +10,9 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "reflected/CPerceptionRuleSet.h"
 #include "reflected/CActivationPerceptionRuleSet.h"
 #include "reflected/CExtendDetectionPerceptionRuleSet.h"
+#include "reflected/CPerceptionRuleSet.h"
 #include "reflected/CStartDetectionPerceptionRuleSet.h"
 using base::global::CStrId;
 using base::reflection::CClass;

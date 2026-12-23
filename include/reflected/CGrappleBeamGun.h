@@ -51,7 +51,7 @@ public:
     ~CGrappleBeamGun() override;
     WeakHandle* beam;  // 0x1880: the beam's entity (the name is inferred)
     WeakHandle* beam_component;  // 0x1888: the beam entity's component that moves it (the name is inferred)
-    bool swinging;  // 0x1890: whether the beam holds a point Samus swings from (the name is inferred)
+    bool swinging;  // 0x1890: never set: fn_7100833e18 asks whether the beam component itself, not the point it holds, is a CSwingableGrapplePointComponent (the name is inferred from that class)
 };
 static_assert(sizeof(CGrappleBeamGun) == 0x1898, "CGrappleBeamGun size");
 #pragma GCC diagnostic push

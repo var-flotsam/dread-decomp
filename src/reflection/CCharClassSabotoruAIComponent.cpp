@@ -47,21 +47,19 @@ const base::reflection::CClass* CCharClassSabotoruAIComponent::refl_GetDynamicCl
 #pragma GCC diagnostic pop
 
 // CCharClassSabotoruAIComponent::CTunableCharClassSabotoruAIComponent
-extern bool refl_fields_added asm("g_unk_7172700858");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172700828");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100677068");
+extern CCharClassSabotoruAIComponent::CTunableCharClassSabotoruAIComponent g_tunable_char_class_sabotoru_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassSabotoruAIComponent::CTunableCharClassSabotoruAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassSabotoruAIComponent::CTunableCharClassSabotoruAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDoorLife", offsetof(CTunableCharClassSabotoruAIComponent, fDoorLife), (DefaultValue, 2500.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToStopPanic", offsetof(CTunableCharClassSabotoruAIComponent, fTimeToStopPanic), (DefaultValue, 10.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Sabotoru");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_sabotoru_ai_component, "Sabotoru");
 }
 bool CCharClassSabotoruAIComponent::CTunableCharClassSabotoruAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassSabotoruAIComponent::CTunableCharClassSabotoruAIComponent::refl_Hash() { return -1; }

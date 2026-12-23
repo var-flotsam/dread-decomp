@@ -46,16 +46,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CWaveBeamGun, CPlasmaBeamGun);
 const base::reflection::CClass* CWaveBeamGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CWaveBeamGun::CTunableWaveBeam
-extern bool refl_fields_added asm("g_unk_7172728d68");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172728d30");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008677e8");
+extern CWaveBeamGun::CTunableWaveBeam g_tunable_wave_beam;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CWaveBeamGun::CTunableWaveBeam::refl_AddAttributes(CClass*) {}
 void CWaveBeamGun::CTunableWaveBeam::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableWaveBeam, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -63,7 +61,7 @@ void CWaveBeamGun::CTunableWaveBeam::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fMaximumHeat", offsetof(CTunableWaveBeam, fMaximumHeat), (DefaultValue, 0.75f), (Description, "Maximun damage to the shield"));
     DREAD_REFLECTED_FIELD(f32, "fFractionOfHeatAddedPerShot", offsetof(CTunableWaveBeam, fFractionOfHeatAddedPerShot), (DefaultValue, 0.0f), (Description, "fraction of heat incremented per shot"));
     DREAD_REFLECTED_FIELD(f32, "fDiffusionRadius", offsetof(CTunableWaveBeam, fDiffusionRadius), (DefaultValue, 200.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_wave_beam, "");
 }
 bool CWaveBeamGun::CTunableWaveBeam::refl_Equals(const void*, const void*) { return false; }
 s32 CWaveBeamGun::CTunableWaveBeam::refl_Hash() { return -1; }

@@ -12,13 +12,17 @@
 // fn_71008366fc). Only pointers to it are used here.
 struct BillboardNode;
 
-// One quad of a billboard, as the billboard's drawing reads it (fn_71001b5348): its corners are placed around
-// `position`.
+// One quad of a billboard, as the billboard's drawing reads it (fn_71001b5348): its corners lie around
+// `position`, off it by the billboard's size times the scales. A quad with a zero scale is not drawn; a negative
+// scale mirrors the texture's cell.
 struct BillboardInstance {
     base::math::CVector3D position;
     base::color::CColor4F color;
-    f32 field_0x1c;
-    u8 field_0x20[4];  // four flags or small numbers; the drawing tests the last two
-    bool field_0x24;
+    f32 field_0x1c;   // the constructor leaves it unset and the drawing does not read it
+    u8 cell_column;   // 0x20: the cell of the texture's grid it shows
+    u8 cell_row;      // 0x21
+    s8 width_scale;   // 0x22
+    s8 height_scale;  // 0x23
+    bool field_0x24;  // cleared by the constructor; the drawing does not read it
 };
 static_assert(sizeof(BillboardInstance) == 0x28, "BillboardInstance layout");

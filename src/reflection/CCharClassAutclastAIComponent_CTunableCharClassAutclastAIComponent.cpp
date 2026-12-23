@@ -21,16 +21,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent
-extern bool refl_fields_added asm("g_unk_71726bd328");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726bd2c8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003b9d4c");
+extern CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent g_tunable_char_class_autclast_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(s32, "iMaxExplosions", offsetof(CTunableCharClassAutclastAIComponent, iMaxExplosions), (DefaultValue, 10), (ShowInDevConfig, true), (Description, "Max explosions"), (MinValueI, 0), (MaxValueI, 100), (ControlIntStep, 1), (InternalDevTag, "RegularEnemies|Autclast"));
@@ -48,7 +46,7 @@ void CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent::refl_A
     DREAD_REFLECTED_FIELD(f32, "fMaxPropagationHeight", offsetof(CTunableCharClassAutclastAIComponent, fMaxPropagationHeight), (DefaultValue, 210.0f));
     DREAD_REFLECTED_FIELD(f32, "fMinDistToSlope", offsetof(CTunableCharClassAutclastAIComponent, fMinDistToSlope), (DefaultValue, 150.0f));
     DREAD_REFLECTED_FIELD(f32, "fBaseRotationEffectFactor", offsetof(CTunableCharClassAutclastAIComponent, fBaseRotationEffectFactor), (DefaultValue, 1.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Autclast");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_autclast_ai_component, "Autclast");
 }
 bool CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent::refl_Hash() { return -1; }

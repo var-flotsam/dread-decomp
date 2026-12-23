@@ -33,8 +33,8 @@ public:
     CCharClassKraidBouncingCreaturesAttack* kraid_bouncing_creatures_char_class;  // 0x30: char_class as the attack's own type (the name is inferred)
     s32 pattern;  // 0x38: the index of the pattern in use (the name is inferred)
     s32 next_creature;  // 0x3c: the index of the next creature in that pattern (the name is inferred)
-    f32 launch_delay;  // 0x40: the time until the next launch (the name is inferred)
-    bool unbreakable;  // 0x44: whether the creatures launched are the kraidbouncingcreaturesunb (the name is inferred: the character classes tell unbreakable and breakable blobs apart too)
+    f32 launch_delay;  // 0x40: the time until the update sends the animation of the next launch (the name is inferred)
+    bool unbreakable;  // 0x44: whether the creatures launched are the kraidbouncingcreaturesunb, which the start never asks for (the name is inferred: the character classes tell unbreakable and breakable blobs apart too)
     AnimationListener animation_listener;  // 0x48: listens to the owner's animation component while the attack runs (the name is inferred)
 };
 static_assert(sizeof(CKraidBouncingCreaturesAttack) == 0x68, "CKraidBouncingCreaturesAttack size");

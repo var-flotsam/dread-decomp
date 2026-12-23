@@ -46,23 +46,21 @@ DREAD_REFLECTED_DECLARED_CLASS(CSPBGun, CBeamGun);
 const base::reflection::CClass* CSPBGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CSPBGun::CTunableSPB
-extern bool refl_fields_added asm("g_unk_71727285e8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71727285b0");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710085d78c");
+extern CSPBGun::CTunableSPB g_tunable_spb;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSPBGun::CTunableSPB::refl_AddAttributes(CClass*) {}
 void CSPBGun::CTunableSPB::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableSPB, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
     DREAD_REFLECTED_FIELD(f32, "fChargeDamageMult", offsetof(CTunableSPB, fChargeDamageMult), (DefaultValue, 0.0f), (Description, "Single charged shot damage multiplier"));
     DREAD_REFLECTED_FIELD(f32, "fMaximumHeat", offsetof(CTunableSPB, fMaximumHeat), (DefaultValue, 0.75f), (Description, "Maximun damage to the shield"));
     DREAD_REFLECTED_FIELD(f32, "fFractionOfHeatAddedPerShot", offsetof(CTunableSPB, fFractionOfHeatAddedPerShot), (DefaultValue, 0.0f), (Description, "fraction of heat incremented per shot"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_spb, "");
 }
 bool CSPBGun::CTunableSPB::refl_Equals(const void*, const void*) { return false; }
 s32 CSPBGun::CTunableSPB::refl_Hash() { return -1; }

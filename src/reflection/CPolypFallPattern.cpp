@@ -11,8 +11,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "reflected/CPolypFallPattern.h"
 #include "reflected/CCharClassHydrogigaPolypsAttack.h"
+#include "reflected/CPolypFallPattern.h"
 #include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;

@@ -22,16 +22,14 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent
-extern bool refl_fields_added asm("g_unk_71726fa158");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726fa0f8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100637c8c");
+extern CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent g_tunable_char_class_poison_fly_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fHorizontalMoveDist", offsetof(CTunableCharClassPoisonFlyAIComponent, fHorizontalMoveDist), (DefaultValue, 150.0f), (ShowInDevConfig, true), (Description, "Horizontal move dist"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|PoisonFly"));
@@ -49,7 +47,7 @@ void CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent::refl
     DREAD_REFLECTED_FIELD(f32, "fWaitTimeToReturnPatrol", offsetof(CTunableCharClassPoisonFlyAIComponent, fWaitTimeToReturnPatrol), (DefaultValue, 2.0f), (ShowInDevConfig, true), (Description, "Wait time before going back to patrol"), (MinValue, 0.0f), (MaxValue, 5.0f), (ControlFloatStep, 0.25f), (InternalDevTag, "RegularEnemies|PoisonFly"));
     DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassPoisonFlyAIComponent, fMotionSpeed), (DefaultValue, 2350.0f), (ShowInDevConfig, true), (Description, "Motion speed"), (MinValue, 0.0f), (MaxValue, 5000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "RegularEnemies|PoisonFly"));
     DREAD_REFLECTED_FIELD(f32, "fMinAnticipationRelocationDistance", offsetof(CTunableCharClassPoisonFlyAIComponent, fMinAnticipationRelocationDistance), (DefaultValue, 150.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "PoisonFly");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_poison_fly_ai_component, "PoisonFly");
 }
 bool CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent::refl_Hash() { return -1; }

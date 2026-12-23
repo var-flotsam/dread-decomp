@@ -19,9 +19,9 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
-#include "reflected/SCameraSubRail.h"
 #include "reflected/SCameraRail.h"
 #include "reflected/SCameraRailNode.h"
+#include "reflected/SCameraSubRail.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"

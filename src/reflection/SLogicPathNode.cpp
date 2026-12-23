@@ -19,9 +19,9 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
-#include "reflected/SLogicSubPath.h"
 #include "reflected/SLogicPath.h"
 #include "reflected/SLogicPathNode.h"
+#include "reflected/SLogicSubPath.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"

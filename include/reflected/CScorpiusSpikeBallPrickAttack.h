@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScorpiusSpikeBallPrickAttack() override;
-    s32 countdown;  // 0x30: what fn_710068bad4 counts down to the next prick; -1 to pick a new number (the name is inferred)
+    s32 countdown;  // 0x30: what fn_710068bad4 counts down before it acts, at 0; -1 to pick a new number (the name is inferred)
     f32 target_distance;  // 0x34: how far the target was along x at the last update (the name is inferred)
     bool track_target;  // 0x38: whether the update keeps target_distance current (the name is inferred)
     CCharClassScorpiusSpikeBallPrickAttack* scorpius_spike_ball_prick_char_class;  // 0x40: char_class as the attack's own type (the name is inferred)

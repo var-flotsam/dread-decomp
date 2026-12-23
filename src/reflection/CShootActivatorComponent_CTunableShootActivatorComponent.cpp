@@ -32,22 +32,20 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CShootActivatorComponent::CTunableShootActivatorComponent
-extern bool refl_fields_added asm("g_unk_717272c480");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717272c450");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710088d830");
+extern CShootActivatorComponent::CTunableShootActivatorComponent g_tunable_shoot_activator_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CShootActivatorComponent::CTunableShootActivatorComponent::refl_AddAttributes(CClass*) {}
 void CShootActivatorComponent::CTunableShootActivatorComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fVolumeMin", offsetof(CTunableShootActivatorComponent, fVolumeMin), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fDecreaseVolumeFactor", offsetof(CTunableShootActivatorComponent, fDecreaseVolumeFactor), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fPitchMin", offsetof(CTunableShootActivatorComponent, fPitchMin), (DefaultValue, 0.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ShootActivator");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_shoot_activator_component, "ShootActivator");
 }
 bool CShootActivatorComponent::CTunableShootActivatorComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CShootActivatorComponent::CTunableShootActivatorComponent::refl_Hash() { return -1; }

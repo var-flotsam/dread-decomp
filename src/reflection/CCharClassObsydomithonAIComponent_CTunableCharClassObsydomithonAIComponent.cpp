@@ -21,20 +21,18 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassObsydomithonAIComponent::CTunableCharClassObsydomithonAIComponent
-extern bool refl_fields_added asm("g_unk_71726f9150");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726f9128");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710062ba18");
+extern CCharClassObsydomithonAIComponent::CTunableCharClassObsydomithonAIComponent g_tunable_char_class_obsydomithon_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassObsydomithonAIComponent::CTunableCharClassObsydomithonAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassObsydomithonAIComponent::CTunableCharClassObsydomithonAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fHeadAngleInterpolationSpeed", offsetof(CTunableCharClassObsydomithonAIComponent, fHeadAngleInterpolationSpeed), (DefaultValue, 90.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Obsydomithon");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_obsydomithon_ai_component, "Obsydomithon");
 }
 bool CCharClassObsydomithonAIComponent::CTunableCharClassObsydomithonAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassObsydomithonAIComponent::CTunableCharClassObsydomithonAIComponent::refl_Hash() { return -1; }

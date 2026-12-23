@@ -41,18 +41,16 @@ DREAD_REFLECTED_DECLARED_CLASS(CLockOnMissileGun, CMissileBaseGun);
 const base::reflection::CClass* CLockOnMissileGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CLockOnMissileGun::CTunableLockOnMissile
-extern bool refl_fields_added asm("g_unk_7172726e98");
 base::reflection::CTypedValue fn_710084db80(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710084c724(CFunction* fn, const char* name);
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172726e58");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710084c8a0");
+extern CLockOnMissileGun::CTunableLockOnMissile g_tunable_lock_on_missile;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CLockOnMissileGun::CTunableLockOnMissile::refl_AddAttributes(CClass*) {}
 void CLockOnMissileGun::CTunableLockOnMissile::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableLockOnMissile, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -64,7 +62,7 @@ void CLockOnMissileGun::CTunableLockOnMissile::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fHeat", offsetof(CTunableLockOnMissile, fHeat), (DefaultValue, 0.75f), (Description, "Maximun damage to the shield"));
     DREAD_REFLECTED_FIELD(bool, "bSwarmMode", offsetof(CTunableLockOnMissile, bSwarmMode), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bMachineGunMode", offsetof(CTunableLockOnMissile, bMachineGunMode), (DefaultValue, true));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_lock_on_missile, "");
 }
 bool CLockOnMissileGun::CTunableLockOnMissile::refl_Equals(const void*, const void*) { return false; }
 s32 CLockOnMissileGun::CTunableLockOnMissile::refl_Hash() { return -1; }

@@ -31,16 +31,14 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassAttackComponent::CTunableCharClassAttackComponent
-extern bool refl_fields_added asm("g_unk_71727165a8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172716160");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100789ca4");
+extern CCharClassAttackComponent::CTunableCharClassAttackComponent g_tunable_char_class_attack_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_AddAttributes(CClass*) {}
 void CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageArmadiggerDefault", offsetof(CTunableCharClassAttackComponent, fDamageArmadiggerDefault), (DefaultValue, 20.0f));
@@ -306,7 +304,7 @@ void CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_AddFields
     DREAD_REFLECTED_FIELD(f32, "fDamageFulmiteBellyMineExplosionDefault", offsetof(CTunableCharClassAttackComponent, fDamageFulmiteBellyMineExplosionDefault), (DefaultValue, 100.0f));
     DREAD_REFLECTED_FIELD(f32, "fDamageInfesterBallExplosionDefault", offsetof(CTunableCharClassAttackComponent, fDamageInfesterBallExplosionDefault), (DefaultValue, 100.0f));
     DREAD_REFLECTED_FIELD(f32, "fDamageCooldownXBossLaser", offsetof(CTunableCharClassAttackComponent, fDamageCooldownXBossLaser), (DefaultValue, 50.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Damage");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_attack_component, "Damage");
 }
 bool CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassAttackComponent::CTunableCharClassAttackComponent::refl_Hash() { return -1; }

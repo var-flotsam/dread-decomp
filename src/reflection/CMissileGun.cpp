@@ -38,16 +38,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CMissileGun, CMissileBaseGun);
 const base::reflection::CClass* CMissileGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CMissileGun::CTunableMissile
-extern bool refl_fields_added asm("g_unk_7172727458");
-extern base::tunable::CTunable refl_tunable asm("g_unk_7172727420");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100850680");
+extern CMissileGun::CTunableMissile g_tunable_missile;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CMissileGun::CTunableMissile::refl_AddAttributes(CClass*) {}
 void CMissileGun::CTunableMissile::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunableMissile, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -55,7 +53,7 @@ void CMissileGun::CTunableMissile::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTimeInInitialSpeedInGrab", offsetof(CTunableMissile, fTimeInInitialSpeedInGrab), (DefaultValue, 0.1f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToReachSpeedInGrab", offsetof(CTunableMissile, fTimeToReachSpeedInGrab), (DefaultValue, 0.1f));
     DREAD_REFLECTED_FIELD(f32, "fRateOfFireInGrab", offsetof(CTunableMissile, fRateOfFireInGrab), (DefaultValue, 0.2f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_missile, "");
 }
 bool CMissileGun::CTunableMissile::refl_Equals(const void*, const void*) { return false; }
 s32 CMissileGun::CTunableMissile::refl_Hash() { return -1; }

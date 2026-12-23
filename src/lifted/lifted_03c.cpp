@@ -532,6 +532,14 @@ bool fn_71003c6c1c(char* p0, f32 f0) {
     return r5_0;
 }
 
+namespace callee { char* fn_71003c2a94(); }
+namespace h { extern HIDDEN char g_unk_71726be9d8[]; }
+char* fn_71003c6d18() {
+    char* r0_0 = callee::fn_71003c2a94();
+    char* r1_0 = (char*)h::g_unk_71726be9d8;
+    return r1_0;
+}
+
 char* fn_71003c6db8(char* p0, char* p1) {
     u32 r0_8 = (u32)*(u32*)((char*)(p1) + 0);
     *(u32*)((char*)(p0) + 0) = (u32)(u64)(r0_8);

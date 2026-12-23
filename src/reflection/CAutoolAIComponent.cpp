@@ -43,4 +43,3 @@ struct CAutoolAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAutoolAIComponent, CRobotAIComponent);
-const base::reflection::CClass* CAutoolAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

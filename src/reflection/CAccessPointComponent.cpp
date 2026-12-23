@@ -60,16 +60,14 @@ const base::reflection::CClass* CAccessPointComponent::refl_GetDynamicClass() co
 #pragma GCC diagnostic pop
 
 // CAccessPointComponent::CTunableAccessPointComponent
-extern bool refl_fields_added asm("g_unk_717274ec88");
-extern base::tunable::CTunable refl_tunable asm("g_unk_717274ec40");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a6c73c");
+extern CAccessPointComponent::CTunableAccessPointComponent g_tunable_access_point_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CAccessPointComponent::CTunableAccessPointComponent::refl_AddAttributes(CClass*) {}
 void CAccessPointComponent::CTunableAccessPointComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fLoopGainMax", offsetof(CTunableAccessPointComponent, fLoopGainMax), (DefaultValue, 0.2f), (Description, "Loop Gain"));
@@ -81,7 +79,7 @@ void CAccessPointComponent::CTunableAccessPointComponent::refl_AddFields(CClass*
     DREAD_REFLECTED_FIELD(f32, "fVoiceFadeOutTime", offsetof(CTunableAccessPointComponent, fVoiceFadeOutTime), (DefaultValue, 0.2f), (Description, "Voice Fade Out Time"));
     DREAD_REFLECTED_FIELD(f32, "fVoiceReverb", offsetof(CTunableAccessPointComponent, fVoiceReverb), (DefaultValue, 0.5f), (Description, "Voice Reverb Intensity"));
     DREAD_REFLECTED_FIELD(f32, "fAdamSpeechVolume", offsetof(CTunableAccessPointComponent, fAdamSpeechVolume), (DefaultValue, 1.0f), (Description, "Adam Speech Volume"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Logic");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_access_point_component, "Logic");
 }
 bool CAccessPointComponent::CTunableAccessPointComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CAccessPointComponent::CTunableAccessPointComponent::refl_Hash() { return -1; }

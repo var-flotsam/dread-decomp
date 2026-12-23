@@ -46,16 +46,14 @@ DREAD_REFLECTED_DECLARED_CLASS(CPowerBeamGun, CBeamGun);
 const base::reflection::CClass* CPowerBeamGun::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CPowerBeamGun::CTunablePowerBeam
-extern bool refl_fields_added asm("g_unk_7172727a38");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71727279f8");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710085332c");
+extern CPowerBeamGun::CTunablePowerBeam g_tunable_power_beam;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPowerBeamGun::CTunablePowerBeam::refl_AddAttributes(CClass*) {}
 void CPowerBeamGun::CTunablePowerBeam::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fDamageAmount", offsetof(CTunablePowerBeam, fDamageAmount), (DefaultValue, 0.0f), (Description, "Single shot damage amount"));
@@ -64,7 +62,7 @@ void CPowerBeamGun::CTunablePowerBeam::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fFractionOfHeatAddedPerShot", offsetof(CTunablePowerBeam, fFractionOfHeatAddedPerShot), (DefaultValue, 0.0f), (Description, "fraction of heat incremented per shot"));
     DREAD_REFLECTED_FIELD(f32, "fDiffusionRadius", offsetof(CTunablePowerBeam, fDiffusionRadius), (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(f32, "fWideTime", offsetof(CTunablePowerBeam, fWideTime), (DefaultValue, 0.1f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_power_beam, "");
 }
 bool CPowerBeamGun::CTunablePowerBeam::refl_Equals(const void*, const void*) { return false; }
 s32 CPowerBeamGun::CTunablePowerBeam::refl_Hash() { return -1; }

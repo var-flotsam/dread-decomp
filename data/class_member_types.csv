@@ -333,6 +333,7 @@ base::global::CRntVector<base::global::CRntVector<std::unique_ptr<CKraidSpinning
 base::global::CRntVector<std::unique_ptr<CChozoRobotSoldierCannonShotPattern>>,0x28,0x8,game/AttackPatternVectors.h,An array of owned objects: CCharClassChozoRobotSoldierCannonShotAttack's `tPatterns`.
 base::global::CRntVector<std::unique_ptr<CPattern>>,0x28,0x8,game/AttackPatternVectors.h,An array of owned objects: CCharClassNailongAIComponent's `tLaunchConfig`.
 base::global::CRntVector<std::unique_ptr<CPolypFallPattern>>,0x28,0x8,game/AttackPatternVectors.h,An array of owned objects: CCharClassHydrogigaPolypsAttack's `tUnbreakableFarPatterns`; CCharClassHydrogigaPolypsAttack's `tUnbreakableMiddlePatterns`; CCharClassHydrogigaPolypsAttack's `tUnbreakableClosePatterns`.
+base::global::CRntVector<std::unique_ptr<CShootDCBones>>,0x28,0x8,game/AttackPatternVectors.h,An array of owned objects: CCharClassNailongAIComponent's `tShootDCBones`.
 base::global::CRntVector<std::unique_ptr<CTentacle>>,0x28,0x8,game/AttackPatternVectors.h,An array of owned objects: CCharClassCooldownXBossAIComponent's `tTentacles`; CCharClassHydrogigaAIComponent's `tTentacles`.
 base::global::CRntVector<CCooldownXBossFireBallDef>,0x28,0x8,game/AttackPatternVectors.h,An array that holds its elements in place: CCooldownXBossFireWallDef's `tFireBalls`.
 base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>,0x28,0x8,game/AttackPatternVectors.h,An array that holds its elements in place: CCooldownXBossLavaDropsDef's `tActions`.
@@ -514,3 +515,4 @@ CCharClassChozoCommanderAuraScratchAttack*,0x8,0x8,class CCharClassChozoCommande
 CCharClassChozoCommanderEnergyShardsAttack*,0x8,0x8,class CCharClassChozoCommanderEnergyShardsAttack;,"The character class of a CChozoCommanderEnergyShardsAttack, kept under its own type (its `chozo_commander_energy_shards_char_class`)."
 CCharClassChozoCommanderSentenceSphereAttack*,0x8,0x8,class CCharClassChozoCommanderSentenceSphereAttack;,"The character class of a CChozoCommanderSentenceSphereAttack, kept under its own type (its `chozo_commander_sentence_sphere_char_class`)."
 CCharClassChozoCommanderLandingSlamAttack*,0x8,0x8,class CCharClassChozoCommanderLandingSlamAttack;,"The character class of a CChozoCommanderLandingSlamAttack, kept under its own type (its `chozo_commander_landing_slam_char_class`)."
+CTentacle,0x40,0x8,reflected/CTentacle.h,A reflected class held by value: CCharClassScourgeAIComponent's `oTongue`.

@@ -32,16 +32,14 @@ namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object asm("g_unk_717270d668");
 
 // CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent
-extern bool refl_fields_added asm("g_unk_71726d82b8");
-extern base::tunable::CTunable refl_tunable asm("g_unk_71726d8260");
-base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004cdb44");
+extern CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent g_tunable_char_class_cooldown_x_boss_ai_component;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent::refl_AddAttributes(CClass*) {}
 void CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent::refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+    if (fields_added)
         return;
-    refl_fields_added = true;
+    fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(s32, "iInitialStage", offsetof(CTunableCharClassCooldownXBossAIComponent, iInitialStage), (DefaultValue, 0));
@@ -60,7 +58,7 @@ void CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAICompone
     DREAD_REFLECTED_FIELD(f32, "fMinLifeRestored1Arms", offsetof(CTunableCharClassCooldownXBossAIComponent, fMinLifeRestored1Arms), (DefaultValue, 4000.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxLifeRestored1Arms", offsetof(CTunableCharClassCooldownXBossAIComponent, fMaxLifeRestored1Arms), (DefaultValue, 6000.0f));
     DREAD_REFLECTED_FIELD(f32, "fPhase2Timeout", offsetof(CTunableCharClassCooldownXBossAIComponent, fPhase2Timeout), (DefaultValue, 20.0f));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
+    refl_RegisterTunable(base::tunable::TunableManager(), &g_tunable_char_class_cooldown_x_boss_ai_component, "CooldownXBoss");
 }
 bool CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent::refl_Hash() { return -1; }
