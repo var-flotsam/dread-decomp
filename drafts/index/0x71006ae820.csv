@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006ae820,296,drafts/game/CShakernautAIComponent/CShakernautAIComponent_Fade_l6ae820.cpp,conditions,48.7,37,anyu1222i,only the combined done test: original and;tbz #0; ours cmp #1;b.ne (one extra insn shifts the tail); opcodes 9

@@ -26,5 +26,5 @@ void CSabotoruTurnInDoorAttack_UnhookLinkAndNotifyAI(UnkSabotoruTurnInDoor* self
     }
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100677dd4()))
-        fn_7100679410(ai, 1);
+        fn_7100679410(ai, true);
 }

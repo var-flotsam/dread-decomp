@@ -54,10 +54,11 @@ struct UnkGooshockerAI2_ovb0125 {
 };
 static_assert(__builtin_offsetof(UnkGooshockerAI2_ovb0125, field_0x148e9) == 0x148e9, "layout");
 
-void fn_710059ab2c(UnkGooshockerAI2_ovb0125* self, f32 dt);
+struct UnkGooplotSelf_l59ab2c;
+void fn_710059ab2c(UnkGooplotSelf_l59ab2c* self, f32 dt);
 
 void fn_710059e384(UnkGooshockerAI2_ovb0125* self, f32 dt) {
-    fn_710059ab2c(self, dt);
+    fn_710059ab2c(reinterpret_cast<UnkGooplotSelf_l59ab2c*>(self), dt);
     if (self->field_0x148c8 > 0.0f) {
         self->field_0x148c8 -= dt;
         if (self->field_0x148c8 <= 0.0f) {

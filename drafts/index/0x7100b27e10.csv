@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b27e10,820,drafts/game/GUI/CGlobalMapComposition/CGlobalMapComposition_UpdateOpen_lb27e10.cpp,calls,0.5,180,anyu1222i,calls 23 vs 18: ours merges the two map-name lookup branches (0x700 / 0x790) into one; original keeps both; sh

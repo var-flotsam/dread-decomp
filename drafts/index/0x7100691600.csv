@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100691600,1708,drafts/game/CScorpiusAIComponent/fn_7100691600.cpp,operations,1.4,417,lean-w4-20261205,builds now (cast to UnkBossAI_l3ac388*); 86% opcodes in order; large-offset anchor register choice differs (0x

@@ -31,12 +31,13 @@ struct UnkSelf_71003c716c {
     WeakHandle* field_0x147b0;
 };
 
-void fn_71003c5b10(UnkSelf_71003c716c* self, u32 flag);
+struct UnkAutoolAI_l3c5b10;
+void fn_71003c5b10(UnkAutoolAI_l3c5b10* self, bool add_delay);
 
 bool fn_71003c716c(UnkSelf_71003c716c* self, UnkEvent_3c716c* event) {
     if (event->field_0x0 == 3 && event->field_0x8->field_0x10->field_0x38->field_0x30 == 0xe3d785cc963782a5ull) {
         fn_71003c4e64(self, 0);
-        fn_71003c5b10(self, 0);
+        fn_71003c5b10(reinterpret_cast<UnkAutoolAI_l3c5b10*>(self), false);
         if (WeakHandle* handle = self->field_0x147b0) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, self->field_0x14798);

@@ -2,6 +2,7 @@
 // its parameters and the given target, unless the GUI (g_unk_7101d47330) answers fn_7101198688. Names
 // and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/snd/SoundHandle.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
 #include "types.h"
@@ -24,13 +25,13 @@ struct UnkCharClassSoundEvent_b0080 {
     f32 fRadiusMaxAttenuation;
     f32 fPitch;
     f32 fPitchMax;
-    u8 bStopOnChangeAnim;
+    bool bStopOnChangeAnim;
     f32 fFadeInTime;
     f32 fFadeOutTime;
     f32 fStopInTime;
     f32 fRumbleGainOverride;
-    u8 bStopOnEntityDead;
-    u8 bRumbleSync;
+    bool bStopOnEntityDead;
+    bool bRumbleSync;
     u8 pad_0x82[6];
     u8 sSoundGroupId[8];
     u8 sType[8];
@@ -38,10 +39,11 @@ struct UnkCharClassSoundEvent_b0080 {
 };
 static_assert(__builtin_offsetof(UnkCharClassSoundEvent_b0080, eSoundType) == 0x98, "layout");
 
-void fn_7100cdc2f0(UnkCharClassSoundEvent_b0080* self, const void* a10, const void* a18, const void* a20,
-                   const void* a28, const void* a30, const void* a38, const void* a40, f32 f58, f32 f5c,
-                   f32 f60, f32 f64, f32 f68, f32 f70, f32 f74, f32 f7c, const void* a48, const void* a90,
-                   const CStrId* id, const void* a88, u8 b6c, u32 u98, u8 b80, u8 b81, f32 f78, void* arg);
+base::snd::SoundHandle fn_7100cdc2f0(UnkCharClassSoundEvent_b0080* self, const void* a10, const void* a18, const void* a20,
+                                    const void* a28, const void* a30, const void* a38, const void* a40, f32 f58,
+                                    f32 f5c, f32 f60, f32 f64, f32 f68, f32 f70, f32 f74, f32 f7c, const void* a48,
+                                    const void* a90, const CStrId* id, const void* a88, bool b6c, u32 u98, bool b80,
+                                    bool b81, f32 f78, void* arg);
 
 void fn_7100cdebcc(UnkCharClassSoundEvent_b0080* self, void* arg) {
     if (fn_7101198688(g_unk_7101d47330))

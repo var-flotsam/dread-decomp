@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006328c0,492,drafts/game/CPoisonFlyDiveAttack/CPoisonFlyDiveAttack_OutsideSubArea_l6328c0.cpp,operations,52.8,58,lean-f,float setup scheduling; early return 1 shares w19 with the loop result instead of going straight to w0 (origin
+0x71006328c0,492,drafts/game/CPoisonFlyDiveAttack/CPoisonFlyDiveAttack_OutsideSubArea_l6328c0.cpp,operations,61.0,47,laneb2,the early return's 1 shares a register with the final result: original keeps the result as an int through the
