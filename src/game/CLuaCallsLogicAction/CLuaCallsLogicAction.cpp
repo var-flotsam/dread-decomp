@@ -1,35 +1,19 @@
 // CLuaCallsLogicAction's destructors (complete and deleting): restore the vtable, destroy the two
-// strings at +0x48 and +0x18 (fn_710007ecd4) and run the base destructor (fn_7100a55ab8). Names
-// and the layout are placeholders.
-#include "base/global/CRntString.h"
+// strings (fn_710007ecd4), the last one first, and run the base destructor (fn_7100a55ab8).
 #include "game/CTriggerLogicAction.h"
+#include "reflected/CLuaCallsLogicAction.h"
 #include "types.h"
-
-struct UnkLogicActionBase {
-    void** vtable;
-    u8 unk_0x8[0x10];
-    ~UnkLogicActionBase();
-};
-
-inline UnkLogicActionBase::~UnkLogicActionBase() { fn_7100a55ab8(this); }
-
-struct UnkLogicActionString {
-    u64 unk_0x0[0x30 / 8];
-    ~UnkLogicActionString() { CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this)); }
-};
 
 extern void* g_unk_7101a8f358[];
 
-struct CLuaCallsLogicAction : UnkLogicActionBase {
-    UnkLogicActionString field_0x18;
-    UnkLogicActionString field_0x48;
-
-    ~CLuaCallsLogicAction() { vtable = g_unk_7101a8f358 + 2; }
-};
-
-void CLuaCallsLogicAction_Destroy(CLuaCallsLogicAction* self) { self->~CLuaCallsLogicAction(); }
+void CLuaCallsLogicAction_Destroy(CLuaCallsLogicAction* self) {
+    *reinterpret_cast<void***>(self) = g_unk_7101a8f358 + 2;
+    self->sCallback.~CRntString();
+    self->sCallbackEntityName.~CRntString();
+    fn_7100a55ab8(reinterpret_cast<UnkLogicActionBase*>(self));
+}
 
 void CLuaCallsLogicAction_DestroyAndDelete(CLuaCallsLogicAction* self) {
-    self->~CLuaCallsLogicAction();
+    CLuaCallsLogicAction_Destroy(self);
     operator delete(self);
 }

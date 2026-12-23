@@ -379,7 +379,7 @@ address,size,name,name_source,subsystem,status
 0x710060eda0,388,CShootDCBones::refl_InitClass,reflection,game,O
 0x710060ef24,280,fn_710060ef24,unknown,unknown,O
 0x710060f03c,36,fn_710060f03c,unknown,unknown,O
-0x710060f060,220,fn_710060f060,unknown,unknown,O
+0x710060f060,220,base::reflection::refl_GetType<CShootDCBones*>,reflection,engine/reflection,O
 0x710060f13c,220,base::reflection::refl_GetType<std::unique_ptr<CShootDCBones>>,reflection,engine/reflection,O
 0x710060f218,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CShootDCBones, std::__1::default_delete<CShootDCBones>>>>::TElementIterator>",reflection,engine/reflection,O
 0x710060f2f4,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CShootDCBones, std::__1::default_delete<CShootDCBones>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -450,19 +450,19 @@ address,size,name,name_source,subsystem,status
 0x71006151ac,28,COffset::refl_GetDynamicClass,reflection,game,O
 0x71006151c8,28,CPattern::refl_GetDynamicClass,reflection,game,O
 0x71006151e4,28,CCharClassNailongAIComponent::refl_GetDynamicClass,reflection,game/characters,O
-0x7100615200,368,fn_7100615200,unknown,game?,O
+0x7100615200,368,base::reflection::refl_InitType<CShootDCBones*>,reflection,engine/reflection,O
 0x7100615370,104,fn_7100615370,unknown,unknown,O
 0x71006153d8,12,fn_71006153d8,unknown,unknown,O
 0x71006153e4,16,fn_71006153e4,unknown,unknown,O
-0x71006153f4,20,fn_71006153f4,unknown,unknown,O
-0x7100615408,8,fn_7100615408,unknown,unknown,O
-0x7100615410,20,fn_7100615410,unknown,unknown,O
-0x7100615424,8,fn_7100615424,unknown,unknown,O
-0x710061542c,12,fn_710061542c,unknown,unknown,O
-0x7100615438,12,fn_7100615438,unknown,unknown,O
-0x7100615444,4,fn_7100615444,unknown,unknown,O
-0x7100615448,20,fn_7100615448,unknown,unknown,O
-0x710061545c,20,fn_710061545c,unknown,unknown,O
+0x71006153f4,20,base::reflection::ValueOps<CShootDCBones*>::Equals,reflection,engine/reflection,O
+0x7100615408,8,base::reflection::ValueOps<CShootDCBones*>::Hash,reflection,engine/reflection,O
+0x7100615410,20,base::reflection::ValueOps<CShootDCBones*>::TypeOf,reflection,engine/reflection,O
+0x7100615424,8,base::reflection::ValueOps<CShootDCBones*>::Construct,reflection,engine/reflection,O
+0x710061542c,12,base::reflection::ValueOps<CShootDCBones*>::CopyConstruct,reflection,engine/reflection,O
+0x7100615438,12,base::reflection::ValueOps<CShootDCBones*>::MoveConstruct,reflection,engine/reflection,O
+0x7100615444,4,base::reflection::ValueOps<CShootDCBones*>::Destroy,reflection,engine/reflection,O
+0x7100615448,20,base::reflection::ValueOps<CShootDCBones*>::CopyAssign,reflection,engine/reflection,O
+0x710061545c,20,base::reflection::ValueOps<CShootDCBones*>::MoveAssign,reflection,engine/reflection,O
 0x7100615470,352,base::reflection::refl_InitType<std::unique_ptr<CShootDCBones>>,reflection,engine/reflection,O
 0x71006155d0,104,fn_71006155d0,unknown,unknown,O
 0x7100615638,36,fn_7100615638,unknown,unknown,O
