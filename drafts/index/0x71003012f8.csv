@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003012f8,244,drafts/game/CAbilityEnergyWave/fn_71003012f8.cpp,control flow,45.3,32,lean-b2,search loop shape and end/result register layout differ from FindByName
+0x71003012f8,244,drafts/game/CAbilityEnergyWave/CAbilityEnergyWave_FindById_l3012f8.cpp,control flow,57.4,26,lanec1,search loop exits: original keeps end in x20 and joins the three found edges in one block; same lookup as 7100

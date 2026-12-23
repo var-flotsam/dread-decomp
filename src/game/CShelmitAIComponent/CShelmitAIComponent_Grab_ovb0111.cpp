@@ -29,8 +29,7 @@
 
 struct UnkSclawkAI_b44a2;
 struct UnkSclawkMessage_b44a2;
-struct UnkShelmitAI_ovb0111;
-void fn_71006ba61c(UnkShelmitAI_ovb0111* self);
+void fn_71006ba61c(void* self);
 
 struct UnkShelmitTarget_ovb0111 {
     u8 pad_0x0[0x208];
@@ -137,7 +136,7 @@ void CShelmitAIComponent_UpdateGrappledTimeAndCooldown(UnkShelmitGrabAI_ovb0111*
     if (self->state.handle && self->state.handle->target && state->target) {
         state->value += dt;
         if (state->value >= state->target->limit) {
-            fn_71006baa5c(reinterpret_cast<UnkShelmitAI_b49a3*>(self), 0, 0);
+            fn_71006baa5c(reinterpret_cast<UnkShelmitAI_b49a3*>(self), false, false);
         } else if (UnkActor* owner = self->owner) {
             auto* animation = static_cast<UnkAnimationComponent*>(owner->field_0x220);
             UnkActor* other = fn_7100d7c990(owner);

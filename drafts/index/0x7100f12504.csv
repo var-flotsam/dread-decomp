@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100f12504,1280,drafts/game/UnkTU2594/fn_7100f12504.cpp,operations,66.9,106,lean-r2kf,context/user register swap (x19/x20); state lookup loops compare count*8 bytes in the original; mid-function d

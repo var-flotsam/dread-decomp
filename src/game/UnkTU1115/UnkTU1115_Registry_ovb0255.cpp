@@ -3,13 +3,16 @@
 // table of records (+0x18), each an array of arrays. This file holds the id index append
 // (fn_71006fb514), an object refresh from the registry graph (fn_71006facbc), the registry move
 // constructor (fn_71006f8ca0), an object constructor (fn_71006f84a8), the same over copies of the
-// arrays it is given (fn_71006f8120), and the count of entries over copies of the records (fn_71006fa894). Names and layouts are placeholders.
+// arrays it is given (fn_71006f8120), the function that creates an object and adds it (fn_71006f9524), and
+// the count of entries over copies of the records (fn_71006fa894). Names and layouts are placeholders.
+#include "UnkLeftoverReg.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CWorldGraph.h"
 #include "game/UnkIngameMenuMsg.h"
+#include "game/UnkQueryTag_b50.h"
 #include "game/UnkTU1115.h"
 #include "types.h"
 
@@ -211,11 +214,26 @@ struct UnkIdsCopy_l6f8120 : base::global::CRntVector<u32> {
 
 // Constructs an object through the constructor above, over copies of the given names and ids and with the default word.
 void fn_71006f8120(UnkRegObj_b0255* self, UnkRegistry_b0255* registry, const base::global::CStrId* name, u32 id,
-                   const UnkIdList_lb30fa0& names, const base::global::CRntVector<u32>& ids) {
+                   UnkIdList_lb30fa0 names, UnkIdsCopy_l6f8120 ids) {
     UnkIdList_lb30fa0 names_copy(names);
     UnkIdsCopy_l6f8120 ids_copy(ids);
     fn_71006f84a8(self, registry, name, id, reinterpret_cast<const base::UnkStrIdVec*>(&names_copy), &ids_copy,
                   g_unk_7101a6b7f0);
+}
+
+struct UnkQueryHolder_b50;
+
+// Creates an object over copies of the given names and ids and adds it to the registry.
+void fn_71006f9524(UnkQueryHolder_b50* holder, UnkQueryTag_b50 tag, void* data, const UnkIdList_lb30fa0& names,
+                   u32 id, const base::global::CRntVector<u32>& ids) {
+    auto* self = reinterpret_cast<UnkRegistry_b0255*>(holder);
+    const auto* name = static_cast<const base::global::CStrId*>(data);
+    UnkRegObj_b0255* obj;
+    auto* created = static_cast<UnkRegObj_b0255*>(AllocateObject(sizeof(UnkRegObj_b0255), 4));
+    fn_71006f8120(created, self, name, id, names, UnkIdsCopy_l6f8120(ids));
+    obj = created;
+    self->objects.PushBack(obj);
+    AppendU32KeyU64ValueToSmallDictionary(&self->index, &id, reinterpret_cast<UnkQueryEntry_b50* const*>(&obj));
 }
 
 // The number of entries in all the records, counted over copies of them (the records are arrays of arrays).

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710042e6d0,492,drafts/game/CChozoCommanderKiCounterAttack/CChozoCommanderKiCounterAttack_CanStart_l42e6d0.cpp,calls,12.2,100,anyu1222j,one extra fn_7100d7c990 call copy (cls-null path tail-duplicated separately) and frame 0x40 vs 0x50 (w23 bool
+0x710042e6d0,492,drafts/game/CChozoCommanderKiCounterAttack/CChozoCommanderKiCounterAttack_CanStart_l42e6d0.cpp,conditions,86.2,17,laneb2,draft is attempt 4: two register zeroings swapped (fixed in a later attempt by declaring cls before commander;

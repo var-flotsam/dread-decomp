@@ -70,5 +70,5 @@ void CSabotoruAIComponent_UpdateBlackboardPlayerPos(UnkSabotoruUpdAI_A3_b75* sel
             }
         }
     }
-    fn_7100679410(reinterpret_cast<ReflectedObject*>(self), 0);
+    fn_7100679410(reinterpret_cast<ReflectedObject*>(self), false);
 }

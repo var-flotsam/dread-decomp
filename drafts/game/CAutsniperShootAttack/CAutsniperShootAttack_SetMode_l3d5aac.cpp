@@ -1,8 +1,6 @@
 // CAutsniperShootAttack's unit (tools/tu_map.py unit 576): switches the aiming mode (+0x54). Mode 2 locks the
 // shot (animation key set, aim sound stopped), mode 1 tells the navigation and stops the aim sound, mode 0
 // clears the key or aims at the target. Names and layouts are placeholders.
-// Best graded version (attempt 2, 49.1%): the two inlined sound checks are not merged and the handle of the
-// mode-2 path gets its own stack slot; the original shares one check and one slot with the params block.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/snd/SoundHandle.h"
@@ -84,11 +82,28 @@ struct UnkAutsniperShootAttack_ovb0122 {
 };
 static_assert(__builtin_offsetof(UnkAutsniperShootAttack_ovb0122, active) == 0xcc, "layout");
 
-// Stops the aim sound if it is still playing.
-static inline void StopAimSound_l3d5aac(UnkAutsniperShootAttack_ovb0122* self) {
-    base::snd::SoundHandle h =fn_7100d7c590(reinterpret_cast<UnkEntityWithSound*>(self->owner), &g_unk_71726bf838);
-    if (h.ref && h.serial != -1 && h.ref->serial == h.serial && h.ref->object)
-        fn_7100d7c510(reinterpret_cast<UnkShipRechargeEntity_b49a4*>(self->owner), &h, 0.0f, 0.0f);
+static inline base::snd::SoundHandle AimSound_l3d5aac(UnkAutsniperShootAttack_ovb0122* self) {
+    return fn_7100d7c590(reinterpret_cast<UnkEntityWithSound*>(self->owner), &g_unk_71726bf838);
+}
+
+// Hands the owner's navigation, if its AI is a CAutsniperAIComponent, an empty request.
+static inline void TellNavigation_l3d5aac(UnkAutsniperOwner_ovb0122* owner) {
+    ReflectedObject* ai = owner ? owner->ai : nullptr;
+    ReflectedObject* autsniper = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0()) ? ai : nullptr;
+    UnkNavigation* navigation = autsniper ? fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(autsniper)) : nullptr;
+    if (navigation) {
+        UnkParams params;
+        params.field_0x1c = 0;
+        __builtin_memset(params.field_0x20, 0, 16);
+        params.field_0x30 = 0;
+        params.vtable = g_unk_7101a25b10 + 2;
+        __builtin_memset(params.field_0x8, 0, 13);
+        params.field_0x39 = 0;
+        params.field_0x3b = 0;
+        params.field_0x3d = 0;
+        params.field_0x34 = 5;
+        fn_71006f4b0c(navigation, &params, 1);
+    }
 }
 
 void fn_71003d5aac(UnkAutsniperShootAttack_ovb0122* self, u32 mode) {
@@ -101,38 +116,27 @@ void fn_71003d5aac(UnkAutsniperShootAttack_ovb0122* self, u32 mode) {
         UnkAutsniperVec3_ovb0122 v;
         if (previous == 2) {
             fn_710117abfc(self->owner->anim, 0, g_unk_71726bf850, 0xf4061ff25a2163d6);
-            return;
+        } else {
+            v.x = self->target.x;
+            v.y = self->target.y;
+            v.z = self->target.z;
+            fn_71003d5450(reinterpret_cast<UnkSelf_71003d5a14*>(self),
+                          reinterpret_cast<const UnkVec3_71003d5a14*>(&v), 0);
         }
-        v.x = self->target.x;
-        v.y = self->target.y;
-        v.z = self->target.z;
-        fn_71003d5450(reinterpret_cast<UnkSelf_71003d5a14*>(self), reinterpret_cast<const UnkVec3_71003d5a14*>(&v), 0);
         break;
-    case 1:
-        if (self->owner) {
-            if (ReflectedObject* ai = self->owner->ai) {
-                if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0())) {
-                    if (UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(ai))) {
-                        UnkParams params;
-                        params.field_0x1c = 0;
-                        __builtin_memset(params.field_0x20, 0, 16);
-                        params.field_0x30 = 0;
-                        params.vtable = g_unk_7101a25b10 + 2;
-                        params.field_0x39 = 0;
-                        __builtin_memset(params.field_0x8, 0, 13);
-                        params.field_0x3b = 0;
-                        params.field_0x3d = 0;
-                        params.field_0x34 = 5;
-                        fn_71006f4b0c(navigation, &params, 1);
-                    }
-                }
-            }
-        }
-        StopAimSound_l3d5aac(self);
+    case 1: {
+        TellNavigation_l3d5aac(self->owner);
+        base::snd::SoundHandle h = AimSound_l3d5aac(self);
+        if (h.ref && h.serial != -1 && h.ref->serial == h.serial && h.ref->object)
+            fn_7100d7c510(reinterpret_cast<UnkShipRechargeEntity_b49a4*>(self->owner), &h, 0.0f, 0.0f);
         break;
-    case 2:
+    }
+    case 2: {
         fn_710117abfc(self->owner->anim, 1, g_unk_71726bf838.anim, 0xf4061ff25a2163d6);
-        StopAimSound_l3d5aac(self);
+        base::snd::SoundHandle h = AimSound_l3d5aac(self);
+        if (h.ref && h.serial != -1 && h.ref->serial == h.serial && h.ref->object)
+            fn_7100d7c510(reinterpret_cast<UnkShipRechargeEntity_b49a4*>(self->owner), &h, 0.0f, 0.0f);
         break;
+    }
     }
 }

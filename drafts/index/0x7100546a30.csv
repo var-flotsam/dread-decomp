@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100546a30,744,drafts/game/UnkTU811/UnkTU811_Retarget_l546a30.cpp,control flow,7.5,171,anyu1222g,control flow 27 vs 28 branches; slot address self+0x14b40 not kept in a register from entry (shifts all after)
+0x7100546a30,744,drafts/game/UnkTU811/UnkTU811_Retarget_l546a30.cpp,registers or order,96.8,6,lanec1,s0 and s1 swapped in the x half of the closeness test (6 instructions); everything else equal

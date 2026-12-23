@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004ea344,580,drafts/game/CDropterDiveAttack/CDropterDiveAttack_Aim_l4ea344.cpp,operations,50.3,71,lean-s,one instruction short: original carries the chosen x in a GPR (fmov w21;s0 / ldr w21 of +0x4c) across the dupl

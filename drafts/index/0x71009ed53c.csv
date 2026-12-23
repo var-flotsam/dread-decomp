@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009ed53c,1152,drafts/game/UnkTU1501/UnkTU1501_FindWall_l9ed53c.cpp,control flow,52.9,135,anyu1222p,control flow (jumps 4 vs 5; 4 B long): query constructor loads pos x;y/z after the hit zeroing; original loads
+0x71009ed53c,1152,drafts/game/UnkTU1501/UnkTU1501_FindWall_l9ed53c.cpp,registers or order,91.0,26,laneb2,the two reject tests (normal.y against 0 / -0.001; facing against +-0.7) are emitted facing first; the origina

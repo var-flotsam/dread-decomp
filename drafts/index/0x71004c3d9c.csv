@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004c3d9c,1016,drafts/game/CCooldownXBossLavaCarpetAttack/CCooldownXBossLavaCarpetAttack_Probe_l4c3d9c.cpp,operations,46.9,134,anyu1222o,operations: 254 vs 253 insns; opcodes 95.1% in order; frame and stack slots equal; self/target registers swapp

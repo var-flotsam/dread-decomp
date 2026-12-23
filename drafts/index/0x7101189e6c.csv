@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7101189e6c,1048,drafts/game/UnkTU2726/UnkTU2726_Pause_l189e6c.cpp,operations,90.1,26,lean-w5-20261205,stack slots: original keeps the FadeScreen id and the muted-groups word in separate slots (frame 0x60 vs 0x50)
+0x7101189e6c,1048,drafts/game/UnkTU2726/UnkTU2726_Open_l189e6c.cpp,match,100.0,0,lanec1-held,matches; held: 8 unresolved over the ceiling of 0; class inline-static (UnkMaskOf<UnkMusicMaskTag>'s All and None statics and guards); as the row of its sibling fn_710118a5c4

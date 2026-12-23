@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006002e0,500,drafts/game/CKraidAIComponent/fn_71006002e0.cpp,build fails,,,lean-sib2,self/message swap x19/x20; link slot address folded as pre-index ldr [x20;#0xc8]! instead of computed once bef | B3 (2026-12-01): still does not build: fn_71003ad45c now has two declarations

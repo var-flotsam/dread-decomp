@@ -36,7 +36,7 @@ struct UnkListItem;
 struct UnkListOwner;
 int fn_71012395a0();
 u32 fn_71012069f8(UnkAtkArchive* archive, u32 id);
-void* fn_7101211d30(UnkAtkLoader* self, u32 file_id, void* heap, void* arg, u32 unk);
+void* fn_7101211d30(UnkAtkLoader* self, u32 file_id, void* heap, void* arg, bool flag);
 void fn_7101206678(UnkAtkPlayer98* player, bool on, s32 frames);
 bool fn_7101206ad8(UnkAtkArchive_b0148* archive, UnkAtkEntryIndex_b0148* out, s32 key);
 bool fn_7101206b4c(UnkAtkArchive* archive, UnkAtkItemRefs* refs, u32 id);

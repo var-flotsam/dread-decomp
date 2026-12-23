@@ -9,7 +9,8 @@ extern void* g_unk_7101a326c0[];  // CCentralUnitCannonAIComponent's vtable
 extern char g_unk_7101a32f38[];   // the state machine's vtable
 extern char g_unk_7101a32ee0[];   // the states' base vtable
 
-void fn_71010f8b98(void* self);
+struct UnkAIComponentD_l0f8b98;
+void fn_71010f8b98(UnkAIComponentD_l0f8b98* self);
 
 struct UnkCannonState_l3fb6a8;
 template <>
@@ -50,5 +51,5 @@ void fn_71003fb6a8(UnkCannonAI_l3fb6a8* self) {
     self->machine.~UnkCannonMachine_l3fb6a8();
     for (int i = 5; i >= 0; --i)
         base::refl_ValueHolderDtor(&self->states[i]);
-    fn_71010f8b98(self);
+    fn_71010f8b98(reinterpret_cast<UnkAIComponentD_l0f8b98*>(self));
 }

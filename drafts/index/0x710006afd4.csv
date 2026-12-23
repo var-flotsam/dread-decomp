@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710006afd4,1544,drafts/base/global/timeline/CTrack/CTrack_ReadFields_l06afd4.cpp,operations,70.2,113,anyu1222j,11 vs 9 stack slots (ours a value slot at sp+0; args sp+0x18 vs sp+0x20); 389 vs 386 insns; values and TypedVa
+0x710006afd4,1544,drafts/base/global/timeline/CTrack/CTrack_ReadFields_l06afd4.cpp,registers or order,98.4,6,lanec1-held,proved by equiv_test.py --prove-only (symbolic); held: the recorded verdict's cross-check needs Ghidra for its instruction words

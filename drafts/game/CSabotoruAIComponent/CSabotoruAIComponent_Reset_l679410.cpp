@@ -1,8 +1,7 @@
-// CSabotoruAIComponent's unit (1001): fn_7100679410 returns the component to idle, unless the player's sub-area
+// CSabotoruAIComponent's unit (1001): fn_7100679410 returns the component to idle, unless the current sub-area
 // holds it: unlocks the spawn point's door, stops the movement and restarts the animation. Names and layouts
 // are placeholders.
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -27,9 +26,9 @@ struct UnkRecB_b189;
 struct UnkObjB_b189;
 struct UnkNode_710023307c;
 struct UnkXformRecord_710023307c;
-struct UnkSabotoruSelf_l679410;
+struct UnkSabotoruUpdAI_A3_b75;
 
-void fn_71006786ec(UnkSabotoruSelf_l679410* self);
+void fn_71006786ec(UnkSabotoruUpdAI_A3_b75* self);
 void fn_710023307c(UnkNode_710023307c* self, const UnkXformRecord_710023307c* src, bool notify);
 bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
                    u32 mask, UnkObjB_b189* skip);
@@ -42,8 +41,9 @@ struct UnkZiplineLinkTarget_b49 {
     void* object;
 };
 
+// A sub-area record: its id comes first.
 struct UnkSabSubArea_l679410 {
-    base::global::CStrId id;
+    u64 id;
 };
 
 // The sub-area manager, seen through the member this function reads.
@@ -103,8 +103,8 @@ struct UnkSabOwner_l679410 {
     u8 pad_0x1c0[0x30];
     UnkSabMovement_l679410* movement;  // 0x1f0
     u8 pad_0x1f8[0x28];
-    void* animation;          // 0x220
-    UnkFlagTarget* flags;     // 0x228
+    void* animation;       // 0x220
+    UnkFlagTarget* flags;  // 0x228
     u8 pad_0x230[0x10];
     void* field_0x240;
     u8 pad_0x248[0x150];
@@ -149,37 +149,43 @@ static inline UnkSabManager_l679410* GetSubAreaManager() {
     return reinterpret_cast<UnkSabManager_l679410*>(manager);
 }
 
+static inline bool SameArea(const UnkSabSubArea_l679410& a, const UnkSabSubArea_l679410& b) {
+    return a.id == b.id;
+}
+
+// Whether none of the sub-areas is the current one.
+static inline bool NoneIsCurrent(const base::global::CRntVector<UnkRecB_b189*>& areas) {
+    bool none = true;
+    for (UnkRecB_b189 **it = areas.data, **end = it + areas.count; it != end; ++it) {
+        bool same = SameArea(*reinterpret_cast<UnkSabSubArea_l679410*>(*it), *GetSubAreaManager()->current);
+        none = same ? false : none;
+        if (same)
+            break;
+    }
+    return none;
+}
+
 // Whether the current sub-area is none of those at the position.
 static inline bool IsOutsideCurrentSubArea(base::math::CVector3D position) {
     if (!GetSubAreaManager()->current)
         return true;
 
-    bool outside = true;
     base::global::CRntVector<UnkRecB_b189*> records(0xf);
     UnkSabManager_l679410* manager = GetSubAreaManager();
     base::math::CVector2D point;
     fn_710007b430(&point, &position);
-    if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &records, &point, 4, nullptr)) {
-        for (UnkRecB_b189* record : records) {
-            const UnkSabSubArea_l679410* found = reinterpret_cast<const UnkSabSubArea_l679410*>(record);
-            if (GetSubAreaManager()->current->id == found->id) {
-                outside = false;
-                break;
-            }
-        }
-    }
+    bool outside = true;
+    if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &records, &point, 4, nullptr))
+        outside = NoneIsCurrent(records);
     records.Free();
     return outside;
 }
 
-
-void fn_7100679410(base::reflection::ReflectedObject* ai, u32 value) {
+void fn_7100679410(base::reflection::ReflectedObject* ai, bool force) {
     UnkSabotoruSelf_l679410* self = reinterpret_cast<UnkSabotoruSelf_l679410*>(ai);
-    if (self->state != 1 && (value & 1) == 0)
+    if (self->state != 1 && !force)
         return;
-
-    base::math::CVector3D position = self->owner->Position();
-    if (!IsOutsideCurrentSubArea(position))
+    if (!IsOutsideCurrentSubArea(self->owner->Position()))
         return;
 
     self->state = 0;
@@ -188,7 +194,7 @@ void fn_7100679410(base::reflection::ReflectedObject* ai, u32 value) {
     self->owner->playback->vf_0x170(rate);
     self->owner->playback->vf_0x168(reinterpret_cast<UnkSabTunables_l679410&>(g_unk_717272fd38).field_0x1bc, true);
     self->field_0x3e = false;
-    fn_71006786ec(self);
+    fn_71006786ec(reinterpret_cast<UnkSabotoruUpdAI_A3_b75*>(self));
 
     if (UnkSabSpawn_l679410* spawn = self->owner->spawn) {
         if (UnkSabSpawnPoint_l679410* point = spawn->component) {

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100985390,508,drafts/game/UnkTU1454/fn_7100985390.cpp,registers or order,99.2,1,bigprobe,99.2%; registers: one float add in the shared timer step takes its operands in the other registers
