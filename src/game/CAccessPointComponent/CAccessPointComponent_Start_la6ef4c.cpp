@@ -275,6 +275,7 @@ static inline bool NameIs_la6ef4c(const CStrId& id, const CRntString& name) {
     return id.data->String().key == name.key;
 }
 
+// CLEANUP(steering): padding: the unit's unwritten 0xc bytes of statics between the sounds' guards and their settings
 void fn_7100a6ef4c(UnkAccessPointPair_A6_b62* pair) {
     UnkAccessPoint_la6ef4c* self = reinterpret_cast<UnkAccessPoint_la6ef4c*>(pair);
     UnkGuiRef_la6ef4c* gui = static_cast<UnkGuiRef_la6ef4c*>(g_unk_7101d47310->field_0x2258);

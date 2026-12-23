@@ -5702,6 +5702,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100161410,section,1,
 0x7100161654,unresolved,3,
 0x710016e75c,unresolved,4,"classes: inline-static 4; by: coordinator; on: 2026-12-22; why: Function-local statics of the original: the guard, the object and its exit registration, compared with the original's own"
+0x7100190bb0,unresolved,10,"classes: inline-static-dtor 10; by: Claude; on: 2026-12-23; why: claude/lanec4-20261223: every instruction matches; the function's own statics and guards, as 0x71006619f8 (0x7100e68f44), 0x71006b1228 (0x7100a6ef4c) and 0x71008d07f8 (0x7100e3ec2c); rumble channel statics (0x7100074e3c); EnsureStringPool's s_holder (0x7100197ef0)"
 0x7100194a9c,unresolved,4,
 0x7100194ba4,unresolved,4,
 0x7100197ef0,unresolved,10,"classes: inline-static-dtor 10; by: Claude; on: 2026-12-23; why: claude/lanec3-20261223: every instruction matches; the function's own statics and guards (0x7100551588, 0x7100fc8dec, 0x71001087a8, 0x7100daa2ac), UnkMaskOf and rumble channel statics (0x7100fd0998, 0x7101197290, 0x7100eeaed0, 0x710118a5c4), EnsureStringPool's s_holder (0x7100fbff50, 0x710054b5f4, 0x7100f8dca0), refl_GetEnumZero (0x710032a3b4), NoFlags (0x7100d570cc), GetDefault (0x710016e75c), a filter's default (0x710037b7b4)"
@@ -6018,6 +6019,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100a6c9f4,unresolved,4,
 0x7100a6ebc0,unresolved,4,"classes: inline-static 4; by: var-flotsam; on: 2026-12-15; why: the guard and static of the shared inline helper refl_GetEnumZero (the empty music mode, shared with fn_7100a8756c), under the 2026-12-04 standing approval, raised by the coordinator in the free-matches PR"
 0x7100a6ed50,unresolved,8,
+0x7100a6ef4c,unresolved,14,"classes: own-static 14; by: Claude; on: 2026-12-23; why: claude/lanec4-20261223: every instruction matches; the function's own statics and guards, as 0x71006619f8 (0x7100e68f44), 0x71006b1228 (0x7100a6ef4c) and 0x71008d07f8 (0x7100e3ec2c); rumble channel statics (0x7100074e3c); EnsureStringPool's s_holder (0x7100197ef0)"
 0x7100a773e0,unresolved,10,
 0x7100a77790,unresolved,12,
 0x7100a7b494,unresolved,4,
@@ -6175,11 +6177,12 @@ generated:0x71012040c8,unresolved,3,
 0x7100e14908,unresolved,4,"classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: the shared string pool's inline static and its guard, compared in the approved classes"
 0x7100e1b2e0,unresolved,4,
 0x7100e3e25c,unresolved,4,
+0x7100e3ec2c,unresolved,6,"classes: own-static 6; by: Claude; on: 2026-12-23; why: claude/lanec4-20261223: every instruction matches; the function's own statics and guards, as 0x71006619f8 (0x7100e68f44), 0x71006b1228 (0x7100a6ef4c) and 0x71008d07f8 (0x7100e3ec2c); rumble channel statics (0x7100074e3c); EnsureStringPool's s_holder (0x7100197ef0)"
 0x7100e45270,unresolved,4,
 0x7100e453f8,unresolved,4,
 0x7100e4f6c4,unresolved,4,
 0x7100e4fba4,unresolved,7,
-0x7100e68cac,unresolved,4,
+0x7100e68f44,unresolved,28,"classes: inline-static-dtor 4, own-static 24; by: Claude; on: 2026-12-23; why: claude/lanec4-20261223: every instruction matches; the function's own statics and guards, as 0x71006619f8 (0x7100e68f44), 0x71006b1228 (0x7100a6ef4c) and 0x71008d07f8 (0x7100e3ec2c); rumble channel statics (0x7100074e3c); EnsureStringPool's s_holder (0x7100197ef0)"
 0x7100e6dfbc,unresolved,11,
 0x7100e6e4a0,unresolved,4,
 0x7100e6fb64,unresolved,2,
@@ -6305,6 +6308,7 @@ generated:0x71012040c8,unresolved,3,
 0x7101184028,unresolved,10,
 0x7101184708,unresolved,10,"classes: inline-static 10; by: var-flotsam; on: 2026-12-20; why: PR #1287 (batch nodraft1220): byte matches whose only unchecked references are their own local static and guard (0x71004db05c) or header inline-helper statics and guards (EnsureStringPool with a destructor registration, UnkMaskOf<UnkMusicMaskTag>::All/None); standing classes own-static, inline-static-dtor, inline-static"
 0x7101187f44,unresolved,8,
+0x7101188c2c,unresolved,6,"classes: inline-static-dtor 6; by: Claude; on: 2026-12-23; why: claude/lanec4-20261223: every instruction matches; the function's own statics and guards, as 0x71006619f8 (0x7100e68f44), 0x71006b1228 (0x7100a6ef4c) and 0x71008d07f8 (0x7100e3ec2c); rumble channel statics (0x7100074e3c); EnsureStringPool's s_holder (0x7100197ef0)"
 0x7101189e6c,unresolved,8,"classes: inline-static 8; by: Claude; on: 2026-12-23; why: claude/lanec3-20261223: every instruction matches; the function's own statics and guards (0x7100551588, 0x7100fc8dec, 0x71001087a8, 0x7100daa2ac), UnkMaskOf and rumble channel statics (0x7100fd0998, 0x7101197290, 0x7100eeaed0, 0x710118a5c4), EnsureStringPool's s_holder (0x7100fbff50, 0x710054b5f4, 0x7100f8dca0), refl_GetEnumZero (0x710032a3b4), NoFlags (0x7100d570cc), GetDefault (0x710016e75c), a filter's default (0x710037b7b4)"
 0x710118a5c4,unresolved,8,"classes: inline-static 8; by: var-flotsam; on: 2026-12-20; why: PR #1287 (batch nodraft1220): byte matches whose only unchecked references are their own local static and guard (0x71004db05c) or header inline-helper statics and guards (EnsureStringPool with a destructor registration, UnkMaskOf<UnkMusicMaskTag>::All/None); standing classes own-static, inline-static-dtor, inline-static"
 0x710118ba9c,unresolved,20,

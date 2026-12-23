@@ -4888,7 +4888,7 @@ address,size,name,name_source,subsystem,status
 0x71010fb200,136,fn_71010fb200,unknown,game/characters?,O
 0x71010fb288,272,fn_71010fb288,unknown,unknown,O
 0x71010fb398,164,fn_71010fb398,unknown,game/ai?,O
-0x71010fb43c,3132,fn_71010fb43c,unknown,unknown,U
+0x71010fb43c,3132,fn_71010fb43c,unknown,unknown,m
 0x71010fc078,24,fn_71010fc078,unknown,unknown,O
 0x71010fc090,196,fn_71010fc090,unknown,game/components?,O
 0x71010fc154,160,fn_71010fc154,unknown,game?,M

@@ -29,8 +29,8 @@ struct UnkStaticPath2212 {
     }
 };
 
-// The unit's statics: its header ids, the four sound paths of fn_7100c9eb08, then the effects' and models' paths, by tile type or by
-// state.
+// The unit's statics: its header ids, the four sound paths of fn_7100c9eb08, then the effects' and models' paths, by
+// tile type or by state.
 struct UnkStatics_7100c9d380 {
     unk_static_init::HeaderIds ids;
     UnkStaticPath2212 kaerb[4];  // 0x18: "generic/kaerb_elit_01.wav" to 04
