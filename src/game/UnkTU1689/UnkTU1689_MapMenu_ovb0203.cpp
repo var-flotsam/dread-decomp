@@ -444,7 +444,7 @@ void fn_7100b46e10(UnkMapMenuStage_ovb0203* self, bool enter) {
 }
 
 // ---- fn_7100b3c9f4
-void fn_7100b3cf40(UnkMapMenuController_ovb0203* self, u32 flag);
+void fn_7100b3cf40(UnkMapMenuController_ovb0203* self, bool backwards);
 
 void fn_7100b3c9f4(UnkMapMenuController_ovb0203* self) {
     if (self->items_count) {
@@ -463,7 +463,7 @@ void fn_7100b3c9f4(UnkMapMenuController_ovb0203* self) {
     self->index = 0;
     if (self->field_0x8e9) {
         fn_7100b3cb50(self);
-        fn_7100b3cf40(self, 0);
+        fn_7100b3cf40(self, false);
     }
     if (self->field_0x11a8)
         self->field_0x11a8->vf_0x38();

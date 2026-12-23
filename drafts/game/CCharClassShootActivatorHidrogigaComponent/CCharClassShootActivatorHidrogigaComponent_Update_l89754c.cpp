@@ -1,6 +1,8 @@
 // CCharClassShootActivatorHidrogigaComponent unit (tools/tu_map.py unit 1347): the update. It ends a hit once the
 // cooldown has passed, fades a value, tints the model by the charge and, for a pending shot, restarts the owner's
 // AI and sends the linked part to state 2. Names and layouts are placeholders.
+#include <atomic>
+
 #include "../../../src/game/UnkSmRequest_A5_b73.h"
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
@@ -24,24 +26,28 @@ struct UnkHydrogigaAI_b57a3;
 s32 fn_71005c0f2c(UnkHydrogigaAI_b57a3* self);
 f32 fn_71005befec(char* p0);
 char* fn_71005befd8(char* p0);
-void fn_7100a68480(char* object, bool flag);
+struct UnkWaterTriggerChange_la68480;
+void fn_7100a68480(UnkWaterTriggerChange_la68480* self, bool flag);
 char* fn_7100a6777c(char* p0);
 
 struct UnkSteamJetParts_b49;
 struct UnkSteamJetPart_b49;
 
-struct UnkCounted_l89754c : base::RefCounted {
-    void* object;  // 0x10
+// The object a link refers to, while it lives; other threads may clear it.
+struct UnkLinked_l89754c : base::RefCounted {
+    std::atomic<u64> object;  // 0x10
+
+    u64 Object() const { return object.load(std::memory_order_relaxed); }
 };
 
-// A lazily resolved reference: while the state is 1 the source is looked up into the handle.
-struct UnkLazyRef_l89754c {
+// A lazily resolved link: while the state is 1 the source is looked up into the handle.
+struct UnkLazyLink_l89754c {
     u8 source[0x28];
     u32 state;
     u32 pad_0x2c;
     base::CountedRef handle;
 
-    void* Object() {
+    void Resolve() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fresh = fn_7100353be8(source);
@@ -49,15 +55,17 @@ struct UnkLazyRef_l89754c {
             }
             state = 2;
         }
-        auto* counted = static_cast<UnkCounted_l89754c*>(handle.ptr);
-        return counted && counted->object ? counted->object : nullptr;
+    }
+    const UnkLinked_l89754c* Linked() {
+        Resolve();
+        return static_cast<const UnkLinked_l89754c*>(handle.ptr);
     }
 };
 
 // The owner's AI as this component drives it.
 struct UnkShooterAI_l89754c {
     u8 pad_0x0[0xb0];
-    UnkLazyRef_l89754c target;  // 0xb0
+    UnkLazyLink_l89754c target;  // 0xb0
     u8 pad_0xe8[0x168 - 0xe8];
     f32 field_0x168;
 };
@@ -67,21 +75,17 @@ struct UnkHydrogigaState_l89754c {
     u32 id;
 };
 
-struct UnkHydrogigaAI_l89754c {
-    void** vtable;
+struct UnkHydrogigaAI_l89754c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x149c4 - 0x8];
-    u32 field_0x149c4;
+    f32 field_0x149c4;
     u8 pad_0x149c8[0x14cb8 - 0x149c8];
-    UnkHydrogigaState_l89754c* field_0x14cb8;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkHydrogigaAI_l89754c*)>(vtable[0])(this);
-    }
+    UnkHydrogigaState_l89754c* state;  // 0x14cb8
 };
+static_assert(__builtin_offsetof(UnkHydrogigaAI_l89754c, state) == 0x14cb8, "layout");
 
 struct UnkHydrogigaActor_l89754c {
     u8 pad_0x0[0x240];
-    UnkHydrogigaAI_l89754c* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 struct UnkHydrogigaHolder_l89754c {
@@ -125,9 +129,9 @@ struct UnkHydrogigaShooter_l89754c {
     u8 pad_0x4b4[0x8];
     f32 field_0x4bc;
     u8 pad_0x4c0[0x588 - 0x4c0];
-    UnkLazyRef_l89754c target;  // 0x588
+    UnkLazyLink_l89754c target;  // 0x588
     u8 pad_0x5c0[0x8];
-    UnkLazyRef_l89754c part;  // 0x5c8
+    UnkLazyLink_l89754c part;  // 0x5c8
     bool shot_pending;        // 0x600
     bool hit;                 // 0x601
     u8 pad_0x602[0x1];
@@ -142,17 +146,27 @@ static_assert(__builtin_offsetof(UnkHydrogigaShooter_l89754c, part) == 0x5c8, "l
 static_assert(__builtin_offsetof(UnkHydrogigaShooter_l89754c, time) == 0x614, "layout");
 
 static inline UnkHydrogigaRegistry_l89754c* Registry() {
-    if (!g_unk_71726b2398) {
-        char* instance = static_cast<char*>(AllocateObject(0x108, 0x3f));
-        fn_71011a664c(instance);
-        g_unk_71726b2398 = instance;
+    char* registry = g_unk_71726b2398;
+    if (!registry) {
+        registry = static_cast<char*>(AllocateObject(0x108, 0x3f));
+        fn_71011a664c(registry);
+        g_unk_71726b2398 = registry;
     }
-    return reinterpret_cast<UnkHydrogigaRegistry_l89754c*>(g_unk_71726b2398);
+    return reinterpret_cast<UnkHydrogigaRegistry_l89754c*>(registry);
 }
 
-static inline UnkHydrogigaAI_l89754c* Component() {
+// Whether the current boss is the Hydrogiga; `out` takes its AI then, null otherwise.
+static inline bool GetHydrogiga(UnkHydrogigaAI_l89754c*& out) {
     UnkHydrogigaHolder_l89754c* holder = Registry()->hydrogiga;
-    return holder && holder->actor ? holder->actor->ai : nullptr;
+    if (holder && holder->actor) {
+        if (base::reflection::ReflectedObject* ai = holder->actor->ai) {
+            const bool found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ba098());
+            out = found ? static_cast<UnkHydrogigaAI_l89754c*>(ai) : nullptr;
+            return found;
+        }
+    }
+    out = nullptr;
+    return false;
 }
 
 static inline UnkShooterAI_l89754c* OwnerAI(UnkHydrogigaShooter_l89754c* self) {
@@ -163,10 +177,17 @@ static inline f32 RecoveryTime(UnkHydrogigaAI_l89754c* ai) {
     return fn_71005befec(reinterpret_cast<char*>(ai)) < 0.5f ? 6.0f : 3.0f;
 }
 
+// Restarts the owner's timer, with the attack on or off.
+static inline void Restart(UnkShooterAI_l89754c* owner_ai, UnkHydrogigaAI_l89754c* ai, bool attack) {
+    owner_ai->field_0x168 = RecoveryTime(ai);
+    fn_7100a68480(reinterpret_cast<UnkWaterTriggerChange_la68480*>(owner_ai), attack);
+}
+
 static inline void StopTargetAttack(UnkHydrogigaShooter_l89754c* self) {
-    if (self->target.Object()) {
-        if (char* target = fn_71005c1008(reinterpret_cast<u64>(self->target.Object())))
-            fn_7100a6777c(target);
+    const UnkLinked_l89754c* target = self->target.Linked();
+    if (target && target->Object()) {
+        if (char* target_ai = fn_71005c1008(target->Object()))
+            fn_7100a6777c(target_ai);
     }
 }
 
@@ -181,49 +202,52 @@ static inline void Fade(UnkHydrogigaShooter_l89754c* self, f32 dt) {
     }
 }
 
+static inline void ClampTo(f32& value, f32 max) {
+    if (value >= max)
+        value = max;
+}
+
+// Tints the model green to yellow over the first half of the charge and yellow to red over the second, faded
+// by the value's fourth power.
 static inline void Tint(UnkHydrogigaShooter_l89754c* self) {
     f32 charge = self->field_0x4bc / self->field_0x4b0;
-    f32 red, green;
-    f32 blue = 0.0f;
-    if (charge > 0.0f) {
-        f32 c = !(charge >= 1.0f) ? charge : 1.0f;
-        if (c <= 0.5f) {
-            red = c * 2.0f;
-            green = 1.0f;
-        } else {
-            red = 1.0f;
-            green = 1.0f - (c - 0.5f) * 2.0f;
-        }
-    } else {
-        red = blue;
+    f32 red;
+    f32 green;
+    if (charge <= 0.0f) {
+        red = 0.0f;
         green = 1.0f;
+    } else {
+        ClampTo(charge, 1.0f);
+        if (charge > 0.5f) {
+            red = 1.0f;
+            green = 1.0f - (charge - 0.5f) * 2.0f;
+        } else {
+            red = charge * 2.0f;
+            green = 1.0f;
+        }
     }
-    f32 value = self->value;
-    f32 k = value * (value * (value * value));
+    const f32 value = self->value;
+    const f32 scale = value * (value * (value * value));
     UnkHydrogigaModel_l89754c* model = self->model;
-    CVector4D color = {red * k, green * k, k * blue, 1.0f};
+    const CVector4D color = {red * scale, green * scale, 0.0f * scale, 1.0f};
     fn_710007b518(&model->color, &color);
     if (model->tint)
         *model->tint->color = color;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710089754c(UnkHydrogigaShooter_l89754c* self, f32 dt) {
     fn_7100891690(reinterpret_cast<UnkShootActivator_ovb0126*>(self), dt);
 
-    bool is_hydrogiga = false;
-    UnkHydrogigaAI_l89754c* ai = nullptr;
-    if (UnkHydrogigaAI_l89754c* component = Component()) {
-        is_hydrogiga = fn_710009d50c(component->vf_0x0(), fn_71005ba098());
-        ai = is_hydrogiga ? component : nullptr;
-    }
-    if (is_hydrogiga && self->hit) {
+    UnkHydrogigaAI_l89754c* ai;
+    const bool is_hydrogiga = GetHydrogiga(ai);
+    if (self->hit && ai) {
         f32 elapsed = self->field_0x4b0 - self->field_0x4bc;
         f32 limit = fn_71005befec(reinterpret_cast<char*>(ai)) < 0.5f ? 0.3f : 1.0f;
         if (elapsed >= limit || self->field_0x4bc <= 0.0f) {
             self->hit = false;
             if (UnkShooterAI_l89754c* owner_ai = OwnerAI(self)) {
-                owner_ai->field_0x168 = RecoveryTime(ai);
-                fn_7100a68480(reinterpret_cast<char*>(owner_ai), false);
+                Restart(owner_ai, ai, false);
                 StopTargetAttack(self);
             }
         }
@@ -235,17 +259,16 @@ void fn_710089754c(UnkHydrogigaShooter_l89754c* self, f32 dt) {
         Tint(self);
 
     if (UnkShooterAI_l89754c* owner_ai = OwnerAI(self))
-        owner_ai->target.Object();
+        owner_ai->target.Resolve();
 
     if (!is_hydrogiga || !self->shot_pending)
         return;
     if (!(reinterpret_cast<u64>(fn_71005befd8(reinterpret_cast<char*>(ai))) & 1) ||
         static_cast<u32>(fn_71005c0f2c(reinterpret_cast<UnkHydrogigaAI_b57a3*>(ai))) <= 1) {
-        if (ai->field_0x14cb8 && ai->field_0x14cb8->id == 2)
-            ai->field_0x149c4 = 0;
+        if (ai->state && ai->state->id == 2)
+            ai->field_0x149c4 = 0.0f;
         if (UnkShooterAI_l89754c* owner_ai = OwnerAI(self)) {
-            owner_ai->field_0x168 = RecoveryTime(ai);
-            fn_7100a68480(reinterpret_cast<char*>(owner_ai), true);
+            Restart(owner_ai, ai, true);
             self->shot_pending = false;
             for (u32 i = 0; i < self->shot_count; ++i) {
                 auto* shot = reinterpret_cast<UnkShot_l89754c*>(
@@ -255,8 +278,10 @@ void fn_710089754c(UnkHydrogigaShooter_l89754c* self, f32 dt) {
             StopTargetAttack(self);
         }
     }
-    if (self->part.Object()) {
-        if (auto* part = reinterpret_cast<UnkSmOwner_A5_b73<0x40>*>(fn_7100897b0c(self->part.Object())))
+    const UnkLinked_l89754c* linked = self->part.Linked();
+    if (linked && linked->Object()) {
+        if (auto* part = reinterpret_cast<UnkSmOwner_A5_b73<0x40>*>(
+                fn_7100897b0c(reinterpret_cast<void*>(linked->Object()))))
             RequestState_A5_b73<4, 5>(&part->machine, 2);
     }
 }

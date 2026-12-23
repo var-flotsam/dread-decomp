@@ -5975,6 +5975,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100938ba0,unresolved,4,
 0x7100939804,unresolved,4,
 0x710093a130,unresolved,4,
+0x7100945d00,unresolved,13,"classes: own-static 13; by: Claude; on: 2026-12-23; why: the function's own sound description static and its guard, at the addresses its matched code encodes"
 0x7100947780,unresolved,11,"classes: own-static 11; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
 0x710094ac7c,unresolved,11,"classes: own-static 11; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
 0x710094b16c,unresolved,11,"classes: own-static 11; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"

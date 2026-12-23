@@ -10,6 +10,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapStatics.h"
 #include "game/UnkSceneObject.h"
 #include "game/UnkTU2553.h"
@@ -22,41 +23,6 @@
 using namespace base::global;
 using base::reflection::CType;
 
-// A string id whose destructor decrements and tests in two steps (the original reloads the id
-// after the decrement).
-struct UnkReleasedStrId_eb1824 {
-    StringPoolEntry* data;
-
-    UnkReleasedStrId_eb1824(const UnkReleasedStrId_eb1824& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkReleasedStrId_eb1824(UnkReleasedStrId_eb1824&& other) : data(other.data) { other.data = &g_string_pool->empty; }
-
-    ~UnkReleasedStrId_eb1824() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
-struct UnkIdValues_eb1824 {
-    UnkReleasedStrId_eb1824 id;
-    u32 field_0x8;
-    u32 field_0xc;
-};
-
-using UnkMovedIdValuesVector = base::global::CRntVector<UnkIdValues_eb1824>;
-
-using UnkIdValuesArrays = base::global::CRntSmallDictionary<UnkReleasedStrId_eb1824, base::global::CRntVector<UnkIdValues_eb1824>>;
-
 struct UnkMinimapCamera;
 
 struct UnkMinimapSpan : UnkSceneSpan {
@@ -65,17 +31,11 @@ struct UnkMinimapSpan : UnkSceneSpan {
 
 void fn_7100148160(UnkMinimapCamera* object, u32 layer, const UnkMinimapSpan& a, const UnkMinimapSpan& b,
                    const UnkMinimapSpan& c);
+struct UnkIdValuesArrays;
 void fn_7100b48944(UnkIdValuesArrays* self, u32 n);
 
 extern UnkPropertyEx<> g_unk_71727ca1d0;
 extern CType g_unk_71727cb7f0;
-
-// The object the minimap draws into and the layer it draws this time.
-struct UnkMinimapPass_e9336c {
-    UnkSceneObject* object;
-    u8 pad_0x8[0x2c];
-    u32 layer;  // 0x34
-};
 
 struct UnkMinimapLayers_e9336c {
     u8 pad_0x0[0x6168];
@@ -87,30 +47,6 @@ struct UnkMinimapLayers_e9336c {
     u8 field_0x6230[0x28];
 };
 
-struct UnkMinimapManager_e9336c {
-    u8 pad_0x0[0x68];
-    UnkMinimapLayers_e9336c* map;  // 0x68
-    u8 pad_0x70[0x4c];
-    f32 zoom;  // 0xbc
-    u8 pad_0xc0[0x50];
-    CStrId scenario;  // 0x110
-    u8 pad_0x118[0xd63d28];
-    u8 timer[0x158];                 // 0xd63e40
-    UnkMinimapPass_e9336c pass;      // 0xd63f98
-    u8 pad_0xd63fd0[0x2d0];
-    UnkIdValuesArrays history;       // 0xd642a0
-    u8 pad_0xd642c8[0x50];
-    CRntVector<void*> pass_items[2];  // 0xd64318
-    u8 pad_0xd64368[0x7c];
-    f32 alpha;   // 0xd643e4
-    f32 scale;   // 0xd643e8
-};
-static_assert(__builtin_offsetof(UnkMinimapManager_e9336c, timer) == 0xd63e40, "layout");
-static_assert(__builtin_offsetof(UnkMinimapManager_e9336c, pass) == 0xd63f98, "layout");
-static_assert(__builtin_offsetof(UnkMinimapManager_e9336c, history) == 0xd642a0, "layout");
-static_assert(__builtin_offsetof(UnkMinimapManager_e9336c, pass_items) == 0xd64318, "layout");
-static_assert(__builtin_offsetof(UnkMinimapManager_e9336c, alpha) == 0xd643e4, "layout");
-
 void fn_7100e9e164(UnkMinimapManager_e9336c* self, void* layer, u32 kind);
 void fn_7100ea1d78(UnkMinimapManager_e9336c* self);
 void fn_7100ea10f0(UnkMinimapManager_e9336c* self);
@@ -118,20 +54,17 @@ void fn_7100ea03d0(UnkMinimapManager_e9336c* self);
 void fn_7100e95f60(UnkMinimapManager_e9336c* self);
 void fn_7100e95904(UnkMinimapManager_e9336c* self);
 
-static inline UnkMovedIdValuesVector* FindHistory_le9336c(UnkIdValuesArrays& history, const CStrId& key) {
-    for (u64 i = 0; i < history.count; ++i) {
-        if (history.keys[i].data == key.data)
-            return &history.values[i];
-    }
-    return &history.values[history.count];
+static inline UnkMinimapLayers_e9336c* Layers(UnkMinimapManager_e9336c* self) {
+    return static_cast<UnkMinimapLayers_e9336c*>(self->map);
 }
 
-static inline void AddHistory_le9336c(UnkIdValuesArrays& history, const CStrId& key, UnkMovedIdValuesVector&& value) {
+using UnkMinimapVisitVector = CRntVector<UnkMinimapVisit>;
+
+static inline void AddHistory_le9336c(UnkMinimapHistory& history, const CStrId& key, UnkMinimapVisitVector&& value) {
     if (history.count == history.capacity)
-        fn_7100b48944(&history, history.step + history.count);
-    new (&history.keys[history.count])
-        UnkReleasedStrId_eb1824(reinterpret_cast<const UnkReleasedStrId_eb1824&>(key));
-    new (&history.values[history.count]) UnkMovedIdValuesVector(static_cast<UnkMovedIdValuesVector&&>(value));
+        fn_7100b48944(reinterpret_cast<UnkIdValuesArrays*>(&history), history.step + history.count);
+    new (&history.keys[history.count]) UnkMinimapVisitId(key);
+    new (&history.values[history.count]) UnkMinimapVisitVector(static_cast<UnkMinimapVisitVector&&>(value));
     ++history.count;
 }
 
@@ -164,11 +97,11 @@ void fn_7100e9336c(UnkMinimapManager_e9336c* self) {
     lists[2].count = 0;
     lists[3].count = 0;
 
-    UnkMovedIdValuesVector* visits = FindHistory_le9336c(self->history, self->scenario);
-    if (visits != &self->history.values[self->history.count])
+    UnkMinimapVisits* visits = self->history.Find(self->scenario);
+    if (visits != self->history.End())
         visits->Clear();
     else
-        AddHistory_le9336c(self->history, self->scenario, UnkMovedIdValuesVector(0xf));
+        AddHistory_le9336c(self->history, self->scenario, UnkMinimapVisitVector(0xf));
 
     const f32 zoom = self->zoom;
     self->alpha = zoom * (fn_710002fb70(self->timer) ? 0.8f : 0.3f);
@@ -178,13 +111,13 @@ void fn_7100e9336c(UnkMinimapManager_e9336c* self) {
     self->scale = alpha;
     self->alpha = !(alpha <= 0.5f) ? (!(alpha >= 3.3f) ? alpha : 3.3f) : 0.5f;
 
-    fn_7100e9e164(self, self->map->field_0x61e0, 8);
+    fn_7100e9e164(self, Layers(self)->field_0x61e0, 8);
     fn_7100ea1d78(self);
-    fn_7100e9e164(self, self->map->field_0x6168, 5);
-    fn_7100e9e164(self, self->map->field_0x6190, 6);
-    fn_7100e9e164(self, self->map->field_0x61b8, 7);
-    fn_7100e9e164(self, self->map->field_0x6208, 2);
-    fn_7100e9e164(self, self->map->field_0x6230, 3);
+    fn_7100e9e164(self, Layers(self)->field_0x6168, 5);
+    fn_7100e9e164(self, Layers(self)->field_0x6190, 6);
+    fn_7100e9e164(self, Layers(self)->field_0x61b8, 7);
+    fn_7100e9e164(self, Layers(self)->field_0x6208, 2);
+    fn_7100e9e164(self, Layers(self)->field_0x6230, 3);
     fn_7100ea10f0(self);
     fn_7100ea03d0(self);
 

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710058c040,1148,drafts/game/CGoliathXBurstProjectionBombMovement/fn_710058c040.cpp,control flow,44.6,151,lean-sib3,block layout: the motion-cast normal shares the pointer join with the contact path in the original; the box ca
+0x710058c040,1148,drafts/game/CGoliathXBurstProjectionBombMovement/CGoliathXBurstProjectionBombMovement_Place_l58c040.cpp,control flow,53.0,127,cloud6,one spot (8 instructions; the draft is attempt 5): the motion cast's normal and the contact's normal are loade

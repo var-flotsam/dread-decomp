@@ -11,6 +11,7 @@
 #include "game/UnkAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
@@ -91,60 +92,27 @@ struct UnkMoveRuleSlot_l0c9574 {
     UnkMoveRule_l0c9574* rule;  // 0x10
 };
 
-struct UnkHitRef_l0c9574 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l0c9574() : ptr(nullptr) {}
-    ~UnkHitRef_l0c9574() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l0c9574 {
-    f32 x, y, z;
-
-    UnkHitVec_l0c9574(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-// A collision hit: the object hit and a second reference, an id, the point, two vectors and flags.
-struct UnkHit_l0c9574 {
-    UnkHitRef_l0c9574 object;
-    UnkHitRef_l0c9574 field_0x8;
-    s32 id;
-    UnkHitVec_l0c9574 point;
-    UnkHitVec_l0c9574 field_0x20;
-    UnkHitVec_l0c9574 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkHit_l0c9574()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
-// The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentQuery_l0c9574 {
+// What the collision queries call back into: the closest hit so far, and whether there is one.
+struct UnkHitQuery_l0c9574 {
     void** vtable;
-    UnkHit_l0c9574 hit;
-    bool found;
+    UnkHit_ld5b268 hit;
+    bool found;       // 0x50
     u32 field_0x54;
-    CVector3D origin;
+
+    UnkHitQuery_l0c9574() : vtable(g_unk_7101a20ed8 + 2), found(false) {}
+    ~UnkHitQuery_l0c9574() { vtable = g_unk_7101a20ed8 + 2; }
+};
+
+// The segment query's: with the segment's origin.
+struct UnkSegmentQuery_l0c9574 : UnkHitQuery_l0c9574 {
+    base::math::Vector3 origin;  // 0x58
     u64 field_0x68;
 
-    explicit UnkSegmentQuery_l0c9574(const CVector3D& o) {
+    explicit UnkSegmentQuery_l0c9574(const base::math::Vector3& o) : origin(o), field_0x68(0) {
         vtable = g_unk_7101a20fa8 + 2;
-        found = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
     }
-    ~UnkSegmentQuery_l0c9574() { vtable = g_unk_7101a20ed8 + 2; }
 };
+static_assert(sizeof(UnkSegmentQuery_l0c9574) == 0x70, "layout");
 
 // The segment probed: its two ends and the vector between them.
 struct UnkHitSegment_l0c9574 {
@@ -235,18 +203,13 @@ bool fn_71010c9574(UnkEnemyMovement_l0c9574* self, const CVector3D* from, const 
                 fn_710007b430(&end, &target);
                 UnkSegment2D line(start, end);
                 UnkHitSegment_l0c9574 segment(start, end);
-                UnkSegmentQuery_l0c9574 query(CVector3D{start.x, start.y, 0.0f});
+                UnkSegmentQuery_l0c9574 query(base::math::Vector3(start.x, start.y, 0.0f));
                 if (fn_7100d58e24(static_cast<UnkLayered_58e24*>(body),
                                   reinterpret_cast<const UnkBox_58e24*>(&segment), &query, 2)) {
-                    if (query.found) {
-                        const CVector2D reached = {query.hit.point.x, query.hit.point.y};
-                        target.x = reached.x;
-                        target.y = reached.y;
-                    } else {
-                        target.x = wanted.x;
-                        target.y = wanted.y;
-                    }
-                    target.z = from->z;
+                    if (query.found)
+                        Assign(target, CVector3D{query.hit.point.x, query.hit.point.y, from->z});
+                    else
+                        Assign(target, CVector3D{wanted.x, wanted.y, from->z});
                 }
             }
         }

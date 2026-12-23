@@ -133,7 +133,7 @@ struct UnkColliderList_l82ac54 : UnkOut_71008651c8 {
     ~UnkColliderList_l82ac54() { Free(); }
 };
 
-inline f32 SignOf_l82ac54(f32 v) {
+inline s32 SideOf_l82ac54(f32 v) {
     return (v > 0.0f) - (v < 0.0f);
 }
 
@@ -164,11 +164,10 @@ bool fn_710082ac54(UnkMovableGrapplePoint_l82ac54* self, UnkActor* other) {
                         continue;
 
                     UnkGrappleOwner_l82ac54* owner = self->owner;
-                    const f32 x = owner->x;
-                    f32 dir = SignOf_l82ac54(other->field_0x44 - x);
-                    base::math::Vector3 start(x, owner->y, owner->z);
-                    start.x += dir * -5.0f;
-                    CVector2D sweep = {dir * 100.0f, 0.0f};
+                    const base::math::Vector3 position(owner->x, owner->y, owner->z);
+                    const s32 side = SideOf_l82ac54(other->field_0x44 - position.x);
+                    base::math::Vector3 start(position.x + side * -5.0f, position.y, position.z);
+                    CVector2D sweep = {side * 100.0f, 0.0f};
 
                     UnkShape_l82ac54* source = collider->shape;
                     UnkShape_l82ac54* box_shape = source->vf_0x18() == 4 ? source : nullptr;

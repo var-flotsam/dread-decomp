@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710002b420,744,drafts/base/reflection/reflection_ReadTagAnswer_l02b420.cpp,operations,34.8,121,anyu1222n,draft is attempt 2 (34.8%; opcodes 99.2%; 187 vs 186 insns): 'mov x20;x0' for result (ours w20); valid/kind re

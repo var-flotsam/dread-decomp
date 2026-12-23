@@ -4,6 +4,7 @@
 // 0x71010d02f0-0x71010d4ac0). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "base/reflection/CClass.h"
 #include "types.h"
 
 struct UnkMovement3_ovb0048;
@@ -16,8 +17,18 @@ struct UnkProbeResult;
 struct UnkCharacterMovementFull_ovb0021;
 struct UnkMovementVec_71010d08d4;
 struct UnkMovement_71010d08d4;
-struct UnkMovement_71010d0e38;
 void fn_71010d08d4(UnkMovement_71010d08d4*, const UnkMovementVec_71010d08d4*, bool);
+
+struct UnkMovementOwner;
+struct UnkMovement_71010d0e38 : base::reflection::ReflectedObject {
+    u8 pad_0x8[0x10 - 0x8];
+    base::reflection::ReflectedObject* field_0x10;  // the char class
+    u8 pad_0x18[0x30 - 0x18];
+    UnkMovementOwner* owner;  // 0x30
+    u8 pad_0x38[0x70 - 0x38];
+    f32 field_0x70;
+};
+static_assert(__builtin_offsetof(UnkMovement_71010d0e38, field_0x70) == 0x70, "layout");
 bool fn_71010d0e38(UnkMovement_71010d0e38* self);
 void fn_71010d0754(UnkCharacterMovementFull_ovb0021* self);
 void fn_71010d092c(UnkCharacterMovementFull_ovb0021* self);

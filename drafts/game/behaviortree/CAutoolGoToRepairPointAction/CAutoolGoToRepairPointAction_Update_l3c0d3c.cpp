@@ -1,10 +1,11 @@
 // behaviortree::CAutoolGoToRepairPointAction: updates the action's state machine and, unless state 5 is
 // current, sends the owner's navigation the repair point to go to. Names and layouts are placeholders.
+#include "base/UnkUpdatedStateMachine.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
-#include "game/UnkStateMachineFind.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -12,107 +13,12 @@ using base::reflection::UnkReflValue;
 
 extern base::reflection::UnkTunable g_unk_71726beb18;
 
-struct UnkRepairState_l3c0d3c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10(s32 previous);  // entered
-    virtual void vf_0x18(s32 next);      // left
-    virtual void vf_0x20(f32 dt);        // updated
-    u64 field_0x8;
-    u32 id;
-};
-
-typedef UnkRepairState_l3c0d3c* __attribute__((aligned(4))) UnkRepairStatePtr_l3c0d3c;
-
-enum : u32 { kLastState_l3c0d3c = 6, kNoState_l3c0d3c = 7 };
-
-struct UnkRepairMachine_l3c0d3c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkRepairState_l3c0d3c* previous, UnkRepairState_l3c0d3c* next);
-    virtual void vf_0x28(UnkRepairState_l3c0d3c* current, UnkRepairState_l3c0d3c* next);
-
-    u64 field_0x8;
-    UnkRepairState_l3c0d3c* current;
-    UnkRepairState_l3c0d3c* previous;
-    u32 count;
-    UnkRepairStatePtr_l3c0d3c states[16];
-    u32 pending;
-    bool busy;
-};
-
-static inline bool FindState_l3c0d3c(UnkRepairMachine_l3c0d3c* self, u32 id, UnkRepairState_l3c0d3c*& out) {
-    out = FindStateById(self->states, self->count, id);
-    return out != nullptr;
-}
-
-// Switches to state `id` and clears the pending id.
-static inline void SwitchState_l3c0d3c(UnkRepairMachine_l3c0d3c* self, u32 id, UnkRepairState_l3c0d3c* from) {
-    if (!from || from->id != id) {
-        UnkRepairState_l3c0d3c* found;
-        UnkRepairState_l3c0d3c* next;
-        u32 enter;
-        if (FindState_l3c0d3c(self, id, found)) {
-            next = found;
-            enter = true;
-        } else {
-            if (id != 0)
-                goto done;  // an unknown id only clears the pending one
-            enter = false;
-            next = nullptr;
-        }
-        if (from) {
-            from->vf_0x18(id);
-            self->vf_0x28(self->current, next);
-        }
-        self->previous = self->current;
-        self->current = found;
-        if (enter) {
-            typedef void (*EnteredFn)(UnkRepairState_l3c0d3c*, s32);
-            s32 previous_id = self->previous ? self->previous->id : kNoState_l3c0d3c;
-            EnteredFn entered = (*reinterpret_cast<EnteredFn**>(found))[2];
-            entered(next, previous_id);
-            self->vf_0x20(self->previous, next);
-        }
-    }
-done:
-    self->pending = kNoState_l3c0d3c;
-}
-
-static inline void ApplyPending_l3c0d3c(UnkRepairMachine_l3c0d3c* self) {
-    u32 id = self->pending;
-    if (id > kLastState_l3c0d3c)
-        return;
-    SwitchState_l3c0d3c(self, id, self->current);
-}
-
-// Applies the pending state, then updates the current one and applies what it asked for, at most ten
-// times, while marked busy.
-static inline void UpdateMachine_l3c0d3c(UnkRepairMachine_l3c0d3c* self, f32 dt) {
-    self->busy = true;
-    ApplyPending_l3c0d3c(self);
-    u32 i = 0;
-    while (UnkRepairState_l3c0d3c* state = self->current) {
-        state->vf_0x20(dt);
-        if (self->pending == kNoState_l3c0d3c)
-            break;
-        ApplyPending_l3c0d3c(self);
-        if (++i == 10)
-            break;
-    }
-    self->busy = false;
-}
-
-struct UnkPoint_l3c0d3c {
-    f32 x, y, z;
-};
+typedef base::UnkUpdatedStateMachine<base::UnkUpdatedState, 6, 7> UnkRepairMachine_l3c0d3c;
 
 // The parameter block handed to the navigation (the vtable-0x7101a25b38 kind).
 struct UnkGoToParams_l3c0d3c {
     void** vtable;
-    UnkPoint_l3c0d3c target;  // 0x8
+    base::math::Vector3 target;  // 0x8
     bool has_target;          // 0x14
     f32 speed;                // 0x18
     bool has_speed;           // 0x1c
@@ -139,18 +45,18 @@ struct UnkGoToParams_l3c0d3c {
     bool field_0x88;
 
     UnkGoToParams_l3c0d3c() {
+        has_callback = false;
         context = nullptr;
         callback = nullptr;
-        has_callback = false;
         vtable = g_unk_7101a25b38 + 2;
-        field_0x3c = false;
         value = base::reflection::refl_EmptyValue();
-        field_0x48[0] = 0;
-        field_0x48[1] = 0;
+        field_0x3c = false;
         field_0x3e = false;
         field_0x40 = false;
         field_0x68 = false;
         field_0x6a = false;
+        field_0x48[0] = 0;
+        field_0x48[1] = 0;
         field_0x58 = false;
         field_0x88 = false;
         field_0x34 = 1;
@@ -160,7 +66,7 @@ struct UnkGoToParams_l3c0d3c {
         fn_71000a1c60(&value);
     }
 
-    void SetTarget(const UnkPoint_l3c0d3c& point) {
+    void SetTarget(const base::math::Vector3& point) {
         target = point;
         has_target = true;
     }
@@ -182,7 +88,7 @@ struct UnkRepairPoint_l3c0d3c {
     u8 pad_0x4[0x4];
     f32 speed;  // 0x8
     u8 pad_0xc[0x4];
-    UnkPoint_l3c0d3c position;  // 0x10
+    base::math::Vector3 position;  // 0x10
 };
 
 struct UnkObject_l3c0d3c {
@@ -231,35 +137,42 @@ struct UnkGoToRepairPoint_l3c0d3c {
 static_assert(__builtin_offsetof(UnkGoToRepairPoint_l3c0d3c, machine) == 0x2d0, "layout");
 static_assert(__builtin_offsetof(UnkGoToRepairPoint_l3c0d3c, machine.busy) == 0x378, "layout");
 
-// CLEANUP(steering): barrier: FindStateById's (game/UnkStateMachineFind.h) byte count tested after the shift
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 s32 fn_71003c0d3c(UnkGoToRepairPoint_l3c0d3c* self, f32 dt) {
-    UpdateMachine_l3c0d3c(&self->machine, dt);
+    self->machine.busy = true;
+    self->machine.ApplyPending();
+    for (u32 repeats = 0; repeats < 10 && self->machine.current; ++repeats) {
+        self->machine.current->Update(dt);
+        if (self->machine.pending == 7)
+            break;
+        self->machine.ApplyPending();
+    }
+    self->machine.busy = false;
     if (self->machine.current && self->machine.current->id == 5)
         return 5;
 
     UnkObject_l3c0d3c* object = self->actor->ai;
     if (!object)
         return 6;
-    UnkAutoolAI_l3c0d3c* ai = fn_710009d50c(object->GetClass(), fn_71003c2a94())
-                                  ? static_cast<UnkAutoolAI_l3c0d3c*>(object)
-                                  : nullptr;
-    if (!ai)
-        return 6;
+    bool is_autool = fn_710009d50c(object->GetClass(), fn_71003c2a94());
+    UnkAutoolAI_l3c0d3c* ai = is_autool ? static_cast<UnkAutoolAI_l3c0d3c*>(object) : nullptr;
     UnkNavigation_l3c0d3c* navigation = self->actor->navigation;
-    if (!navigation)
+    if (!is_autool || !navigation)
         return 6;
+    // The character class is checked but not used.
     if (UnkObject_l3c0d3c* char_class = ai->char_class)
         fn_710009d50c(char_class->GetClass(), fn_71003c855c());
 
     UnkNavTargets_l3c0d3c* targets = navigation->targets;
     if (targets->field_0x0 && targets->field_0x0->field_0x10 && targets->field_0x0->field_0x10->kind == 1 &&
         targets->field_0x8) {
-        const UnkAutoolTunable_l3c0d3c* tunable = reinterpret_cast<const UnkAutoolTunable_l3c0d3c*>(&g_unk_71726beb18);
-        const UnkRepairPoint_l3c0d3c& point = ai->repair_point;
+        const UnkRepairPoint_l3c0d3c* point = &ai->repair_point;
         UnkGoToParams_l3c0d3c params;
-        params.SetTarget(point.position);
-        params.SetSpeed(point.speed);
-        if (!(point.distance > tunable->near_distance))
+        const base::math::Vector3 position = point->position;
+        params.SetTarget(position);
+        params.SetSpeed(point->speed);
+        f32 near_distance = reinterpret_cast<const UnkAutoolTunable_l3c0d3c*>(&g_unk_71726beb18)->near_distance;
+        if (point->distance <= near_distance)
             params.SetSpeed(0.0f);
         fn_71006f4b0c(self->actor->navigation, &params, 0);
     }

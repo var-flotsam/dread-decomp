@@ -37,8 +37,6 @@ struct UnkAimUpdate_b49 {
 };
 
 void fn_710034f934(UnkAimUpdate_b49* self, u32 flag, f32 clock);
-void fn_710034a7b4(UnkAimUpdate_b49* self, f32 value);
-f32 fn_71003460ec(UnkAimUpdate_b49* self, void* aim, u32 mode, f32 dt);
 void TurnAimAngleTowardTargetWithBandSpeed(UnkAimUpdate_b49* self, f32 dt, f32 value);
 
 void fn_7100350c5c(UnkAimUpdate_b49* self, f32 dt) {

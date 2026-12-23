@@ -68,15 +68,9 @@ struct UnkFrameVector : base::global::CRntVector<T> {
     }
 };
 
-// A per-frame pair of floats. The fields are union members (no type-based alias info): the
-// original reloads the array's count and data pointer after storing one.
+// A per-frame pair of floats.
 struct UnkFramePair {
-    union {
-        f32 x;
-    };
-    union {
-        f32 y;
-    };
+    f32 x, y;
 
     UnkFramePair() : x(0.0f), y(0.0f) {}
     UnkFramePair(f32 x_, f32 y_) : x(x_), y(y_) {}

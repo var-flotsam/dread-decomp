@@ -1,8 +1,10 @@
 // CCharClassFanComponent's unit (tools/tu_map.py unit 1336): pushing the caught bombs. Each bomb in the fan's
 // list is moved along the fan's direction by its time in the fan; a bomb that has exploded or left the area
 // is taken out of the list and its node freed. Names and layouts are placeholders.
-#include "base/global/CRntVector.h"
+#include "base/UnkVtableList.h"
 #include "base/math/CVector.h"
+#include "game/UnkVec3fOps.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
 
 // As src/game/CCharClassFanComponent/CFanComponent_Update_A4_b74.cpp declares it.
@@ -27,15 +29,20 @@ struct UnkFanShape_l87eba4 {
     UnkFanArea_l87eba4* area;  // 0x158
 };
 
+using base::math::CVector2D;
+using base::math::CVector3D;
+using base::math::Vector3;
+
 struct UnkFanBombOwner_l87eba4 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x348];
+    u8 pad_0x0[0x38];
+    Transform transform;  // 0x38
+    u8 pad_0x94[0x31c];
     bool moved;  // 0x3b0
+
+    void SetPosition(const Vector3& position) {
+        transform.SetTranslation(position);
+        moved = true;
+    }
 };
 static_assert(__builtin_offsetof(UnkFanBombOwner_l87eba4, moved) == 0x3b0, "layout");
 
@@ -53,52 +60,60 @@ struct UnkFanBombNode_l87eba4 {
     UnkFanBombNode_l87eba4* next;  // 0x10
 };
 
+struct UnkFanBombs_l87eba4 : base::UnkVtableList<UnkFanBombNode_l87eba4> {
+    // Unlinks and frees `node`, whose neighbours are `prev` and `next`.
+    void Erase(UnkFanBombNode_l87eba4* prev, UnkFanBombNode_l87eba4* node, UnkFanBombNode_l87eba4* next) {
+        if (prev) {
+            prev->next = next;
+            if (tail == node)
+                tail = prev;
+        } else {
+            head = next;
+        }
+        if (--count == 0) {
+            head = nullptr;
+            tail = nullptr;
+        }
+        allocator->Free(node);
+    }
+};
+
 struct UnkFan_l87eba4 {
     u8 pad_0x0[0x88];
     UnkFanShape_l87eba4* shape;  // 0x88
     u8 pad_0x90[0xa40];
-    f32 dir_x;  // 0xad0
-    f32 dir_y;  // 0xad4
-    f32 dir_z;  // 0xad8
-    u8 pad_0xadc[0xa4];
-    u32 count;                     // 0xb80
-    UnkFanBombNode_l87eba4* head;  // 0xb88
-    UnkFanBombNode_l87eba4* tail;  // 0xb90
-    base::IAllocator* allocator;   // 0xb98
+    Vector3 direction;  // 0xad0
+    u8 pad_0xadc[0x9c];
+    UnkFanBombs_l87eba4 bombs;  // 0xb78
 };
-static_assert(__builtin_offsetof(UnkFan_l87eba4, count) == 0xb80, "layout");
+static_assert(__builtin_offsetof(UnkFan_l87eba4, direction) == 0xad0, "layout");
+static_assert(__builtin_offsetof(UnkFan_l87eba4, bombs) == 0xb78, "layout");
 
 void fn_710087eba4(UnkFan_A4_b74* fan, f32 dt) {
     UnkFan_l87eba4* self = reinterpret_cast<UnkFan_l87eba4*>(fan);
-    if (!self->count || !self->shape)
+    if (!self->bombs.count || !self->shape)
         return;
     UnkFanArea_l87eba4* area = self->shape->area;
     if (!area)
         return;
-    UnkFanBombNode_l87eba4* node = self->head;
+    UnkFanBombNode_l87eba4* node = self->bombs.head;
     while (node) {
-        node->time += dt;
-        f32 t = node->time;
+        const f32 time = node->time += dt;
+        const Vector3 velocity = self->direction * 1000.0f * time;
         UnkFanBombOwner_l87eba4* owner = node->bomb->owner;
-        base::math::CVector3D pos;
-        pos.x = t * (self->dir_x * 1000.0f) * dt + owner->x;
-        pos.y = t * (self->dir_y * 1000.0f) * dt + owner->y;
-        pos.z = t * (self->dir_z * 1000.0f) * dt + owner->z;
-        owner->x = pos.x;
-        owner->y = pos.y;
-        owner->z = pos.z;
-        owner->moved = true;
+        const Vector3 position = owner->transform.GetTranslation() + velocity * dt;
+        owner->SetPosition(position);
         if (!node->bomb->exploded) {
-            base::math::CVector2D point;
-            fn_710007b430(&point, &pos);
+            CVector2D point;
+            fn_710007b430(&point, reinterpret_cast<const CVector3D*>(&position));
             if (area->vf_0x50(&point)) {
                 node = node->next;
                 continue;
             }
         }
-        UnkFanBombNode_l87eba4* prev = nullptr;
-        UnkFanBombNode_l87eba4* cur = self->head;
+        UnkFanBombNode_l87eba4* prev;
         UnkFanBombNode_l87eba4* next;
+        UnkFanBombNode_l87eba4* cur = self->bombs.head;
         UnkFanBombNode_l87eba4* last = nullptr;
         for (;;) {
             if (!cur)
@@ -110,18 +125,7 @@ void fn_710087eba4(UnkFan_A4_b74* fan, f32 dt) {
             last = cur;
             cur = next;
         }
-        if (prev) {
-            prev->next = next;
-            if (self->tail == node)
-                self->tail = prev;
-        } else {
-            self->head = next;
-        }
-        if (--self->count == 0) {
-            self->head = nullptr;
-            self->tail = nullptr;
-        }
-        self->allocator->Free(node);
+        self->bombs.Erase(prev, node, next);
         node = next;
     }
 }

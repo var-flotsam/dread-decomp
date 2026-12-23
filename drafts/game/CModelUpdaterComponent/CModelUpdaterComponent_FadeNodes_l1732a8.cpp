@@ -13,9 +13,7 @@ struct UnkBoneOwner;
 bool fn_71001c1514(UnkBoneOwner* self, const u64* id, const base::math::Matrix44* m);
 
 struct UnkFadeNode_l1732a8 {
-    f32 target_x;               // 0x0
-    f32 target_y;               // 0x4
-    f32 target_z;               // 0x8
+    base::math::Vector3 target;  // 0x0
     f32 fade_in;                // 0xc
     f32 hold;                   // 0x10
     f32 fade_out;               // 0x14
@@ -92,9 +90,7 @@ static inline void SetIdentity(base::math::Matrix44& m) {
     m.m[0] = m.m[5] = m.m[10] = m.m[15] = 1;
 }
 
-static inline base::math::Vector3 GetBonePosition(UnkModelUpdater_l1732a8* self, const base::global::CStrId& name,
-                                                  base::math::Matrix44& bone) {
-    u64 id = name.data->string.key;
+static inline base::math::Vector3 GetBonePosition(UnkModelUpdater_l1732a8* self, u64 id, base::math::Matrix44& bone) {
     if (self->model) {
         fn_71001c1694(self->model->bones, &id, bone.m);
         return base::math::Vector3(bone.m[3], bone.m[7], bone.m[11]);
@@ -102,42 +98,47 @@ static inline base::math::Vector3 GetBonePosition(UnkModelUpdater_l1732a8* self,
     return base::math::Vector3(0.0f, 0.0f, 0.0f);
 }
 
-static inline void SetBoneTransform(UnkModelUpdater_l1732a8* self, const base::global::CStrId& name,
-                                    const base::math::Matrix44& m) {
-    u64 id = name.data->string.key;
+static inline void SetBoneTransform(UnkModelUpdater_l1732a8* self, u64 id, const base::math::Matrix44& m) {
     if (self->model)
         fn_71001c1514(reinterpret_cast<UnkBoneOwner*>(self->model->bones), &id, &m);
+}
+
+// The point `t` of the way from `a` to `b`.
+static inline base::math::Vector3 Lerp(const base::math::Vector3& a, const base::math::Vector3& b, f32 t) {
+    return base::math::Vector3(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y), a.z + t * (b.z - a.z));
 }
 
 void fn_71011732a8(UnkModelUpdater_l1732a8* self, f32 dt) {
     UnkFadeIterator_l1732a8 it = {self->fades.head};
     while (it.node) {
+        f32 fade_in = it->fade_in;
+        f32 hold = it->hold;
+        f32 fade_end = fade_in + hold;
         f32 old_time = it->time;
-        f32 fade_end = it->fade_in + it->hold;
-        it->time = old_time + dt;
-        f32 time = it->time;
-        if (time > fade_end + it->fade_out) {
+        f32 fade_out = it->fade_out;
+        f32 time = old_time + dt;
+        it->time = time;
+        if (time > fade_end + fade_out) {
             it = self->fades.Erase(it);
-            continue;
+        } else {
+            // Up to one while it fades in, one while it holds, back to zero while it fades out.
+            f32 weight = 1.0f;
+            if (time > fade_end) {
+                if (!(old_time <= fade_in))
+                    weight = 1.0f - (time - fade_in - hold) / fade_out;
+            } else if (!(time > fade_in)) {
+                weight = time / fade_in;
+            }
+
+            base::math::Matrix44 bone;
+            SetIdentity(bone);
+            base::math::Vector3 pos = GetBonePosition(self, it->name.data->string.key, bone);
+            pos = Lerp(pos, it->target, weight);
+
+            base::math::Vector3 angle = fn_7100076acc(reinterpret_cast<const Transform*>(&bone));
+            base::math::Matrix44 m = fn_71000791a8(pos, angle, base::math::Vector3(1.0f, 1.0f, 1.0f));
+            SetBoneTransform(self, it->name.data->string.key, m);
+            ++it;
         }
-
-        f32 weight = 1.0f;
-        if (time > fade_end) {
-            if (old_time > it->fade_in)
-                weight = 1.0f - (time - it->fade_in - it->hold) / it->fade_out;
-        } else if (!(time > it->fade_in)) {
-            weight = time / it->fade_in;
-        }
-
-        base::math::Matrix44 bone;
-        SetIdentity(bone);
-        base::math::Vector3 pos = GetBonePosition(self, it->name, bone);
-        pos = base::math::Vector3(weight * (it->target_x - pos.x) + pos.x, pos.y + weight * (it->target_y - pos.y),
-                                  pos.z + weight * (it->target_z - pos.z));
-
-        base::math::Vector3 angle = fn_7100076acc(reinterpret_cast<const Transform*>(&bone));
-        base::math::Matrix44 m = fn_71000791a8(pos, angle, base::math::Vector3(1.0f, 1.0f, 1.0f));
-        SetBoneTransform(self, it->name, m);
-        ++it;
     }
 }

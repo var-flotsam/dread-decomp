@@ -12,6 +12,9 @@ void fn_7100e211cc(void* self);
 struct UnkEntry_le2fa5c;
 struct UnkDropTarget_ovb0208;
 struct UnkDroppableTunable;
+// Hands the billboard singleton a default drop request for `target`. The first argument register is never read
+// (an UnkNoArg: the callers leave it unloaded).
+int fn_7100e225e4(UnkNoArg, u32 a, UnkDropTarget_ovb0208* target, u32 b, u32 c, u32 d);
 // Hands the billboard singleton a drop request for `target`. The second argument register is never read
 // (an UnkNoArg: the callers leave it unloaded).
 void fn_7100e2c124(f32 value, UnkNoArg, UnkDropTarget_ovb0208* target, const base::global::CStrId* id, u32 a, u32 b,

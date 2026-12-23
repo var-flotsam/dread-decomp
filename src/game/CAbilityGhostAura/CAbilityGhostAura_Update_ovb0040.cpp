@@ -132,8 +132,8 @@ struct UnkGhostAuraPos_b0040 {
 bool fn_71002f927c(UnkAbility_b66a2* self);
 void fn_71002f8de4(UnkSmAbility_A2_b63* self, f32 dt);
 void fn_71003096fc(UnkGhostAura_b0040* self, f32 dt);
-void fn_710030b448(UnkGhostAura_b0040* self, s32 state, bool flag);
-void fn_71003139c0(UnkGhostAura_b0040* self, UnkGhostAuraPos_b0040* pos, void* a2, void* a3, f32 value);
+bool fn_710030b448(UnkGhostAura_b0040* self, s32 state, bool flag);
+bool fn_71003139c0(UnkGhostAura_b0040* self, UnkGhostAuraPos_b0040* pos, void* a2, void* a3, f32 value);
 
 void fn_710030d260(UnkGhostAura_b0040* self) {
     if (!self->link)

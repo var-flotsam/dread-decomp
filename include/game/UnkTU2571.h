@@ -14,3 +14,13 @@ extern base::global::CStrId g_unk_71729ce198 __attribute__((visibility("hidden")
 extern base::global::CStrId g_unk_71729ce1a0[3] __attribute__((visibility("hidden")));
 f32 fn_7100ec73b4(u8* self);
 UnkMusicEntry_b0166* fn_7100ec9780(UnkMusicList_b0166* self, u32 index);
+
+// The progress statistics' three counters.
+struct UnkCounters2571 {
+    u32* values;   // three
+    bool enabled;  // 0x8
+
+    u32 Get(s32 index) const { return values[index]; }
+};
+// Stores one counter under its name in the blackboard.
+void fn_7100ec6a6c(UnkCounters2571* self, u32 index);

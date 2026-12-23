@@ -26,8 +26,9 @@ struct ModelInfo;
 struct RegisterInfo;
 struct AmiiboSettingsStartParam;
 struct ApplicationAreaCreateInfo;
-enum ModelType : s32 {};
-enum MountTarget : s32 {};
+// The values src/ names.
+enum ModelType : s32 { ModelType_Amiibo = 0 };
+enum MountTarget : s32 { MountTarget_Rom = 1 };
 // What GetState and GetDeviceState return (the values the port reports are named below).
 enum State : s32 { State_None = 0, State_NonInitialized = 0, State_Initialized = 1 };
 enum DeviceState : s32 {};
@@ -49,9 +50,7 @@ Result Mount(const DeviceHandle& device, ModelType model, MountTarget target);
 Result Unmount(const DeviceHandle& device);
 Result Flush(const DeviceHandle& device);
 Result Restore(const DeviceHandle& device);
-// The game's build takes the handle by value and its caller reads the whole 64-bit result
-// (src/game/UnkTU36/fn_710002c660.cpp).
-u64 CreateApplicationArea(DeviceHandle device, const ApplicationAreaCreateInfo& info);
+Result CreateApplicationArea(const DeviceHandle& device, const ApplicationAreaCreateInfo& info);
 Result OpenApplicationArea(const DeviceHandle& device, u32 access_id);
 Result GetApplicationArea(void* buffer, u64* size, const DeviceHandle& device, u64 buffer_size);
 Result SetApplicationArea(const DeviceHandle& device, const void* data, u64 size);

@@ -8,3 +8,4 @@
 struct UnkProperty;
 extern UnkProperty g_unk_7172730210;  // "Dead".
 extern void* g_unk_7101a7df38[];
+void fn_71008bdd84(void* life, bool flag);

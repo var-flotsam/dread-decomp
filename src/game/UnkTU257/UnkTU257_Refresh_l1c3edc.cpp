@@ -14,7 +14,7 @@ struct UnkUnit289Target_b50;
 
 void fn_710019c90c(UnkScreenObject_710019c90c* self, const UnkPos_710019c90c* pos);
 void fn_710019c9f4(UnkScreenObject_710019c9f4* self, const base::math::Vector3* scale);
-void fn_710019cab0(UnkScreenObject_710019c9f4* self, u32 count, bool apply);
+void fn_710019cab0(UnkScreenObject_710019c9f4* self, u32 columns, u32 rows);
 char* fn_710019d7e4(char* p0);
 char* fn_71001bd618(char* p0);
 void fn_71001c4070(UnkLabelTextNode* node);
@@ -101,7 +101,7 @@ void fn_71001c3edc(UnkUnit289Target_b50* target) {
             control = 0;
             ++count;
         }
-        fn_710019cab0(reinterpret_cast<UnkScreenObject_710019c9f4*>(self->screen), count, true);
+        fn_710019cab0(reinterpret_cast<UnkScreenObject_710019c9f4*>(self->screen), count, 1);
         fn_71001c4070(reinterpret_cast<UnkLabelTextNode*>(self));
         self->text_changed = false;
     } else if (self->font_changed) {
