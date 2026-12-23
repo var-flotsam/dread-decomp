@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710059a234,436,drafts/game/CGooplotAIComponent/CGooplotAIComponent_Stop_l59a234.cpp,registers or order,92.7,8,anyu1222l,only the tunable's address load (GOT) and the timer block are ordered differently around the list-clear stores
+0x710059a234,436,drafts/game/CGooplotAIComponent/CGooplotAIComponent_Stop_l59a234.cpp,registers or order,96.3,4,laneb1,4 instructions: the tunable's GOT load comes before the list's two clearing stores in the original; between an

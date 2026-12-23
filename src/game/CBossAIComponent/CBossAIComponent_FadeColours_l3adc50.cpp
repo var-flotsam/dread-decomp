@@ -1,0 +1,114 @@
+// CBossAIComponent unit: tints the boss's colour slots by the given value (their stored colours when it
+// is about zero), over `time` when that is positive. Names and layouts are placeholders.
+#include "base/UnkAtExit.h"
+#include "base/global/CStrId.h"
+#include "base/math/CVector4D.h"
+#include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkReflCast.h"
+#include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSlots.h"
+#include "game/UnkTU253.h"
+#include "game/UnkTU53.h"
+#include "types.h"
+
+using base::global::CStrId;
+using base::math::CVector4D;
+
+struct UnkCharClassObj_l3adc50 :base::reflection::ReflectedObject {
+    u8 pad_0x8[0x90];
+    CStrId name;  // +0x98
+};
+
+struct UnkBossOwner_l3adc50 {
+    u8 pad_0x0[0x28];
+    UnkCharClassObj_l3adc50* char_class;  // +0x28
+};
+
+struct UnkColourTarget_l3adc50 {
+    u8 pad_0x0[0x138];
+    UnkSlots* slots;  // +0x138
+};
+
+struct UnkColourLinkSub_l3adc50 {
+    u8 pad_0x0[0x50];
+    UnkColourTarget_l3adc50* target;  // +0x50
+};
+
+struct UnkColourLink_l3adc50 {
+    u8 pad_0x0[0x228];
+    UnkColourLinkSub_l3adc50* field_0x228;
+};
+
+struct UnkColourEntry_l3adc50 {
+    u32 field_0x0;
+    u32 id;
+    CVector4D colour;
+};
+
+struct UnkBossColour_l3adc50 {
+    void** vtable;
+    u8 pad_0x8[0x28];
+    UnkBossOwner_l3adc50* owner;  // +0x30
+    u8 pad_0x38[0x147dc];
+    u32 entry_count;                    // +0x14814
+    UnkColourEntry_l3adc50 entries[8];  // +0x14818
+};
+static_assert(__builtin_offsetof(UnkBossColour_l3adc50, entries) == 0x14818, "layout");
+
+static inline f32 Positive(f32 v) { return v <= 0.0f ? 0.0f : v; }
+
+static inline f32 Lerp(f32 from, f32 to, f32 t) { return from + (to - from) * t; }
+
+// Sets slot `id` to `colour`, blending over `time` when it is positive.
+static inline void SetColour(UnkColourTarget_l3adc50* target, u32 id, CVector4D* colour, f32 time) {
+    if (time > 0.0f)
+        fn_71001c2ec0(target->slots, id, 2, colour, time, 1);
+    else
+        fn_71001c2764(target->slots, id, 2, colour, 1, true);
+}
+
+struct UnkBossColorAI_ovb0102;
+struct UnkBossColorLink_ovb0102;
+
+void fn_71003adc50(UnkBossColorAI_ovb0102* ai, UnkBossColorLink_ovb0102* link_arg, f32 value, f32 time) {
+    UnkBossColour_l3adc50* self = reinterpret_cast<UnkBossColour_l3adc50*>(ai);
+    UnkColourLink_l3adc50* link = reinterpret_cast<UnkColourLink_l3adc50*>(link_arg);
+    UnkColourTarget_l3adc50* target = link->field_0x228->target;
+    if (!target)
+        return;
+
+    if (value + 0.001f >= 0.0f && value - 0.001f <= 0.0f) {
+        for (u32 i = 0; i < self->entry_count; i++)
+            SetColour(target, self->entries[i].id, &self->entries[i].colour, time);
+        return;
+    }
+
+    UnkCharClassObj_l3adc50* obj = self->owner->char_class;
+    UnkCharClassObj_l3adc50* cls =
+        obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4()) ? obj : nullptr;
+    // The character class whose colours fade differently.
+    if (cls->name == GameManagerIdTable().field_0x6f0) {
+        f32 t = value < 0.5f ? fn_7100076020(value * 2.0f, "i2") : 0.0f;
+        for (u32 i = 0; i < self->entry_count; i++) {
+            const CVector4D& stored = self->entries[i].colour;
+            f32 y = Lerp(stored.y, 0.1f, value);
+            f32 x = stored.x;
+            if (value > 0.5f)
+                x += (value - 0.5f) * (0.4f - x) * 2.0f;
+            f32 z = t * (stored.z - 0.1f) + 0.1f;
+            f32 w = stored.w;
+            CVector4D colour = {Positive(x), Positive(y), Positive(z), Positive(w)};
+            SetColour(target, self->entries[i].id, &colour, time);
+        }
+    } else {
+        f32 t = fn_7100076020(value, "i2");
+        for (u32 i = 0; i < self->entry_count; i++) {
+            const CVector4D& stored = self->entries[i].colour;
+            f32 y = stored.y - stored.y * value;
+            f32 z = t * stored.z;
+            f32 w = stored.w;
+            CVector4D colour = {Positive((1.0f - t) * 0.6f), Positive(y), Positive(z), Positive(w)};
+            SetColour(target, self->entries[i].id, &colour, time);
+        }
+    }
+}

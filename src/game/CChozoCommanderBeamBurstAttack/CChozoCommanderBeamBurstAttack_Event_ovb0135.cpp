@@ -178,6 +178,7 @@ struct UnkTunableView_7100428af4 {
 // Starts the burst: sends the owner's animation the burst request (mode 0), sets its state (+0x58) to 1,
 // hands the owner's navigation (+0x298) a parameter block and starts the aim (fn_7100426de4) over the
 // tunable's time (+0x2c).
+// CLEANUP(steering): fixed-store: the parameter block's constructor zeroes three groups of members in one run each
 void fn_7100428af4(UnkBurstStart_ovb0135* self) {
     void* animation = self->owner->animation;
     base::reflection::UnkReflTypeIdArg mode;
@@ -191,7 +192,7 @@ void fn_7100428af4(UnkBurstStart_ovb0135* self) {
     UnkBurstParams_ovb0135 params;
     fn_71006f4b0c(self->owner->navigation, &params, 0);
     f32 time = reinterpret_cast<const UnkTunableView_7100428af4*>(&g_unk_71726c56e8)->field_0x2c;
-    fn_7100426de4(self, false, 1.0f, time, time);
+    fn_7100426de4(self, 1.0f, time, time, false);
     self->field_0x6c = 0;
 }
 
@@ -229,6 +230,7 @@ struct UnkBurstAimPoint_ovb0135 {
 // Places the beam effect (fn_7101152b90, switched on when off) at the point's x and y and the beam node's
 // depth, turned a quarter turn past the node's x axis (its transform from fn_71011735e8 with the id
 // table's id at +0xd58).
+// CLEANUP(steering): fixed-store: the node's depth is copied through an integer, twice
 void fn_710042995c(UnkBurstAim_ovb0135* self, const UnkBurstAimPoint_ovb0135* point) {
     UnkObject* model = self->owner->model;
     UnkEntity* entity = self->owner->entity;

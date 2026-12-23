@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710035f248,696,drafts/game/UnkTU442/UnkTU442_FindCrossing_l35f248.cpp,control flow,29.9,118,anyu1222d,control flow (14 vs 13 branches; 2 vs 4 jumps): original spills the edge count after the zero test; ours one s
+0x710035f248,696,drafts/game/GetPathSegmentEntryOrFallback/GetPathSegmentEntryOrFallback_FindCrossing_l35f248.cpp,operations,81.6,31,laneb1,one instruction: the result's two stores are str s1 / str s0 in the original; one stp in ours; also s2/s3/s4 r
