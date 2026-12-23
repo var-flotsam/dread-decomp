@@ -40,7 +40,8 @@ using UnkRecord120Table = CRntSmallDictionary<void*, UnkRecord120>;
 void fn_7100b8a134(UnkRecord120Table* self, u32 n);
 void fn_7100b8a5d8(CRntVector<u8>* vector, u32 capacity);
 void fn_7100b8b964(UnkUnit1728Record_b43a3* self);                          // A track's constructor.
-void fn_7100c95230(UnkRecord120* self, const CStrId* name, CRntFile* file);  // Reads a track.
+struct UnkTimeline_lc95230;
+void fn_7100c95230(UnkTimeline_lc95230* self, const CStrId& name, CRntFile* file);  // Reads a track.
 void fn_710006b6e4(UnkTrackArray* self, CRntFile* file);
 void fn_7100068f5c(UnkTimelineEvents* self, CRntFile* file);
 char* fn_7100c7aaec(char* p0);  // A curve's constructor.
@@ -221,7 +222,7 @@ void fn_7100b89854(UnkActionDef_lb89854* self, const CStrId* name, const u64* id
         CStrId track_name;
         ReadLengthPrefixedStrIdFromFile(file, &track_name);
         UnkNamedTrack_lb89854& track = self->named_tracks.Add(track_name.data->Key());
-        fn_7100c95230(reinterpret_cast<UnkRecord120*>(&track), &track_name, file);
+        fn_7100c95230(reinterpret_cast<UnkTimeline_lc95230*>(&track), track_name, file);
     }
 
     fn_710006b6e4(reinterpret_cast<UnkTrackArray*>(self->tracks), file);
