@@ -15,7 +15,6 @@
 
 struct UnkAnimMaskHolder_b47a3;
 struct UnkGrappleMoveState_B71a6;
-bool fn_7101179cbc(UnkAnimMaskHolder_b47a3* self, const u32* bits);
 
 struct UnkSettings_l9e4204 {
     u8 pad_0x0[0x7a];

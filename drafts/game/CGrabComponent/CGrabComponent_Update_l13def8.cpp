@@ -2,6 +2,7 @@
 // animations and drops the grab when a side leaves its grab track. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
+#include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -34,7 +35,6 @@ static_assert(__builtin_offsetof(UnkGrabComponent_l13def8, field_0xe8) == 0xe8, 
 static_assert(__builtin_offsetof(UnkGrabComponent_l13def8, field_0xf8) == 0xf8, "layout");
 static_assert(__builtin_offsetof(UnkGrabComponent_l13def8, field_0x1d8) == 0x1d8, "layout");
 
-void fn_710113b8cc(UnkGrabComponent_ovb0057* self);
 void CGrabComponent_AdvanceGrabAnimations(UnkGrabComponent_l13dbb4* self, UnkGrabActor_l13dbb4* grabber,
                                           UnkGrabActor_l13dbb4* grabbed, f32 time);
 void fn_710113e080(UnkGrabComponent_l13def8* self, UnkGrabActor_l13dbb4* grabber, f32 time);

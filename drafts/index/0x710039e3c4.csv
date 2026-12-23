@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710039e3c4,720,drafts/game/behaviortree/CIsTargetInPathCondition/fn_710039e3c4.cpp,operations,30.0,121,lean-fam0a,target position x;y copied as integers in the original (stp w9;w8 to segment and query origin); facing-check t
+0x710039e3c4,720,drafts/game/behaviortree/CIsTargetInPathCondition/CIsTargetInPathCondition_Evaluate_l39e3c4.cpp,operations,40.6,106,anyu1222n,segment x/y load and store order (orig loads target y before x; stores start before end math); extra cbz on ta

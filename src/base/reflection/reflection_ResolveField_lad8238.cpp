@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/IsLinkAttributeSet.h"
 #include "game/UnkTU85.h"
 #include "game/UnkTunableFieldHandle.h"
 #include "game/UnkTunableReflValue.h"
@@ -20,8 +21,6 @@ using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
 struct UnkReflField_ovb0221;
-UnkReflTypedPtr fn_71000e7614(UnkReflField_ovb0221* self, const UnkReflTypedPtr* obj);
-bool fn_71000e750c(UnkTunableFieldHandle* field);  // whether the field can be read
 
 UnkResolvedValue fn_7100ad7db8(const UnkTypedRef* ref, void* a, u32 b);
 

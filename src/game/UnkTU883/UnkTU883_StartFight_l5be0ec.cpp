@@ -5,9 +5,12 @@
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CCharClassShootActivatorHidrogigaComponent.h"
+#include "game/CCutsceneComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
@@ -35,16 +38,9 @@ struct UnkCallback_kr {
     void (*fn)();
 };
 
-void fn_71010ff6f4(UnkAIJ_b0144* self, u32 mode);
 void fn_71003aff64(UnkCoreXAI_A2_b73* self, u32 a, u32 b);
-UnkCoreXQuery_A2_b73* fn_710110c438(UnkCoreXAI_A2_b73* self);
 UnkCollisionObject* fn_7100709c8c(UnkTentacleCollider_ovb0132* self, UnkTentacleOwner_ovb0132* owner,
                                   const CStrId* group, u32 flags);
-void fn_7100898434(UnkHidrogigaActivator_ovb0036* self, bool enabled);
-void fn_7100897458(UnkHidrogigaActivator_b44a2* self);
-void fn_7100898498(UnkShootActivatorHidrogiga_b47* self, bool value);
-bool fn_71007aa610(void* self);
-char* fn_71005c4824(char* p0, char* p1, char* p2);
 
 // A part's collider definition: the group name its collider is made under.
 struct UnkHydrogigaPartDef_l5be0ec {

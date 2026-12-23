@@ -2760,7 +2760,7 @@ address,size,name,name_source,subsystem,status
 0x7100a6dcc4,512,fn_7100a6dcc4,unknown,unknown,O
 0x7100a6dec4,344,fn_7100a6dec4,unknown,game/components?,U
 0x7100a6e01c,64,fn_7100a6e01c,unknown,game/ai?,O
-0x7100a6e05c,760,fn_7100a6e05c,unknown,game/components?,U
+0x7100a6e05c,760,fn_7100a6e05c,unknown,game/components?,O
 0x7100a6e354,1076,fn_7100a6e354,unknown,unknown,O
 0x7100a6e788,88,CAccessPointComponent_GetUsePrepareRightAction,inferred,game/components?,O
 0x7100a6e7e0,88,CAccessPointComponent_GetUsePrepareLeftAction,inferred,game/components?,O
@@ -2782,7 +2782,7 @@ address,size,name,name_source,subsystem,status
 0x7100a70710,492,fn_7100a70710,unknown,gui?,O
 0x7100a708fc,312,fn_7100a708fc,unknown,game/components?,O
 0x7100a70a34,320,fn_7100a70a34,unknown,unknown,O
-0x7100a70b74,724,fn_7100a70b74,unknown,unknown,U
+0x7100a70b74,724,fn_7100a70b74,unknown,unknown,O
 0x7100a70e48,476,fn_7100a70e48,unknown,unknown,O
 0x7100a71024,28,fn_7100a71024,unknown,unknown,O
 0x7100a71040,580,fn_7100a71040,unknown,game/components?,O
@@ -2881,7 +2881,7 @@ address,size,name,name_source,subsystem,status
 0x7100a73c58,12,CAccessPointComponent::CTunableAccessPointComponent::refl_Destroy,reflection,game/components,O
 0x7100a73c64,8,CAccessPointComponent::CTunableAccessPointComponent::refl_CopyAssign,reflection,game/components,O
 0x7100a73c6c,8,CAccessPointComponent::CTunableAccessPointComponent::refl_MoveAssign,reflection,game/components,O
-0x7100a73c74,148,fn_7100a73c74,unknown,unknown,U
+0x7100a73c74,148,fn_7100a73c74,unknown,unknown,O
 0x7100a73d08,72,fn_7100a73d08,unknown,engine/reflection?,O
 0x7100a73d50,20,fn_7100a73d50,unknown,unknown,O
 0x7100a73d64,20,fn_7100a73d64,unknown,unknown,O
@@ -5073,7 +5073,7 @@ address,size,name,name_source,subsystem,status
 0x7100ad7cc0,248,fn_7100ad7cc0,unknown,engine/reflection?,O
 0x7100ad7db8,872,fn_7100ad7db8,unknown,engine/reflection?,O
 0x7100ad8120,280,fn_7100ad8120,unknown,engine/reflection?,O
-0x7100ad8238,792,fn_7100ad8238,unknown,engine/reflection?,U
+0x7100ad8238,792,fn_7100ad8238,unknown,engine/reflection?,O
 0x7100ad8550,788,fn_7100ad8550,unknown,engine/reflection?,M
 0x7100ad8864,396,fn_7100ad8864,unknown,engine/reflection?,O
 0x7100ad89f0,364,base::reflection::refl_InitType<gameeditor::CGameModelRoot*>,reflection,engine/reflection,O

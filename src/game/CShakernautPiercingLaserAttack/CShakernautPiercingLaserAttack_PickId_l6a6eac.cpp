@@ -21,8 +21,6 @@ using base::global::CStrId;
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
-extern CStrId g_unk_7172705ce8 __attribute__((visibility("hidden")));
-
 struct UnkShakernautFacing_l6a6eac {
     f32 x;
     f32 y;

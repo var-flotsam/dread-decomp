@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbility.h"
+#include "game/CAbilityGhostAura.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -16,9 +17,6 @@ struct UnkTunable;
 struct UnkGhostAura_b66a2;
 
 // CAbilityGhostAura::CTunableAbilityGhostAura (src/reflection/CAbilityGhostAura.cpp).
-extern UnkTunable g_unk_71726af3a0;
-
-bool fn_710030bf8c(UnkGhostAura_b66a2* self);
 
 struct UnkManager {
     u8 unk_0x0[0x110];

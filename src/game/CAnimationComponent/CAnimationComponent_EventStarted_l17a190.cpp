@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkTU127.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -14,7 +15,6 @@ struct UnkAnimEventData_a190;
 void fn_7100d7c5c0(void* owner, UnkAnimEventData_a190* data);
 
 struct UnkAnimEffect;
-void fn_7100143618(UnkAnimEffect* self, bool flag, f32 value);
 
 __attribute__((visibility("hidden"))) extern u32 g_unk_7172a0ae60;  // flag bits a new matrix clears
 

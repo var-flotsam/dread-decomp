@@ -5,6 +5,12 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkHidrogigaActivator_b44a2;
+struct UnkHidrogigaActivator_ovb0036;
+struct UnkShootActivatorHidrogiga_b47;
 struct UnkHidrogigaPart_b44a2;
 UnkHidrogigaPart_b44a2* fn_7100897b0c(void* object);
 extern void* g_unk_7101a7c850[];  // fn_7100897040's class.
+void fn_7100897458(UnkHidrogigaActivator_b44a2* self);
+void fn_7100898434(UnkHidrogigaActivator_ovb0036* self, bool enabled);
+void fn_7100898498(UnkShootActivatorHidrogiga_b47* self, bool value);

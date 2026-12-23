@@ -8,8 +8,6 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-extern f32 g_unk_7101a38b20;  // reached through the GOT
-
 // The chances this function reads from the tuning block.
 struct UnkRobotSoldierChances_l4730dc {
     u8 pad_0x0[0x48];

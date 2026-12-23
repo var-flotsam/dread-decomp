@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005d13f8,704,drafts/game/CInfesterBallAIComponent/CInfesterBallAIComponent_FindGround_l5d13f8.cpp,operations,27.8,126,lean-nt1k,stack slot order of start/segment/projected points (segment should sit right below start) and one-instruction
+0x71005d13f8,704,drafts/game/CInfesterBallAIComponent/CInfesterBallAIComponent_FindGround_l5d13f8.cpp,operations,46.9,93,anyu1222n,segment's stack slot sits below the start/ahead/pos temporaries (orig has it above; x29-0x48); direction fcsel

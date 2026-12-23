@@ -9,6 +9,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1141.h"
+#include "game/UnkTU127.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
 
@@ -28,7 +29,6 @@ struct UnkFlags_7101176ea8 {
 
 struct UnkStruct_71007142e8;
 struct UnkAnimEffect;
-void fn_7100143618(UnkAnimEffect* self, bool flag, f32 value);
 
 // The main track's name hash.
 static const u64 kMainTrack_l176784 = 0xf4061ff25a2163d6;

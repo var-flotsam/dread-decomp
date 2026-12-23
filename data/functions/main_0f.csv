@@ -5022,7 +5022,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc39b0,336,fn_7100fc39b0,unknown,unknown,m
 0x7100fc3b00,448,fn_7100fc3b00,unknown,unknown,O
 0x7100fc3cc0,1316,fn_7100fc3cc0,unknown,unknown,U
-0x7100fc41e4,720,fn_7100fc41e4,unknown,unknown,U
+0x7100fc41e4,720,fn_7100fc41e4,unknown,unknown,O
 0x7100fc44b4,396,fn_7100fc44b4,unknown,unknown,O
 0x7100fc4640,1268,fn_7100fc4640,unknown,unknown,U
 0x7100fc4b34,8408,fn_7100fc4b34,unknown,unknown,O

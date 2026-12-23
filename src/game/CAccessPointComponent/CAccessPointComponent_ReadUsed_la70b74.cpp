@@ -27,8 +27,6 @@
 
 using base::global::CStrId;
 
-bool fn_71008d5e28(UnkDoorLock* door);
-bool fn_71008d1e10(UnkDoorLock* door);
 u32 fn_7100a74590(char* p0, char* p1);
 
 struct UnkAccessPointOwner_la70b74 {

@@ -33,8 +33,6 @@ struct UnkStorePosInBlc_l375e84 {
     CStrId source;  // 0x38
 };
 
-void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
-
 // An id built from a string out of line, released like CStrId.
 struct UnkBuiltId_l375e84 {
     union {

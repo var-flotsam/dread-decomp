@@ -23,7 +23,6 @@ bool fn_71006a07e0(UnkScourgeAI_sca* self);
 bool fn_71006a0884(CScourgeAIComponent* self);
 bool fn_71006a1238(void* state, UnkActor* actor, bool* moving, Vector3* pos, bool* mode);
 bool fn_71006a249c(void* list, UnkActor* actor, bool flag);
-void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
 
 struct UnkScourgeAI_l69d8c4 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x14750 - 0x8];

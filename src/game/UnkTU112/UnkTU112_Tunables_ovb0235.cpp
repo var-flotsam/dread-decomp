@@ -23,6 +23,7 @@
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/IsLinkAttributeSet.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU85.h"
@@ -108,7 +109,6 @@ UnkTunableGroup_A1b71* AppendEmptyTunableGroupWithId(UnkTunableGroupArrays_A1b71
 
 static_assert(sizeof(UnkTunableField) == 0xb0, "");
 
-bool fn_71000e750c(UnkTunableFieldHandle* field);  // whether the field can be read
 UnkTunableLine fn_710013a828(const UnkTunableReflValue* value);  // the value as text
 
 static inline UnkTunableLine EmptyLine() {

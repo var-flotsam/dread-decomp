@@ -1,7 +1,6 @@
-// CAbilityShinespark's unit (tools/tu_map.py unit 433): probes the ground below the actor, switches the actor's
-// timeline ids as the height (+0x398) crosses the tunable's threshold, and aims the bone control at the hit point.
+// CAbilityShinespark's unit: probes the ground below the actor, switches the actor's timeline ids as the
+// height (+0x398) crosses the tunable's threshold, and aims the bone control at the hit point.
 // Names and layouts are placeholders.
-#include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -14,6 +13,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU399.h"
+#include "game/UnkTU54.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkXformNode.h"
 #include "game/animtree/CAnimTreeControl.h"
@@ -22,8 +22,6 @@
 #include "reflected/CCharClassApplyDC_ShinesparkLogicTrack.h"
 #include "types.h"
 
-using base::math::CVector2D;
-using base::math::CVector3D;
 using base::math::Vector3;
 
 extern const u64 g_unk_7101648f48;
@@ -31,9 +29,6 @@ extern const u64 g_unk_7101648f50;
 extern const u64 g_unk_7101648f58;
 extern const u64 g_unk_7101648f60;
 __attribute__((visibility("hidden"))) extern const u64 g_unk_71726b09b0;
-
-// Builds a transform matrix from a position and rotation angles.
-base::math::Matrix44 fn_71000793c0(const UnkActorPosition* point, Vector3 angle);
 
 struct UnkShinesparkTunable_l329114 {
     u8 pad_0x0[0x50];
@@ -113,20 +108,21 @@ struct UnkGroundQuery_l329114 {
     ~UnkGroundQuery_l329114() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkHitSegment_l329114 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
+struct UnkPoint_l329114 {
+    f32 x;
+    f32 y;
 
-    // From the transform's position straight down, `length` long.
-    UnkHitSegment_l329114(const Transform& from, f32 length) {
-        start.x = from.m[0][3];
-        start.y = from.m[1][3];
-        end.x = length * 0.0f + start.x;
-        end.y = start.y - length;
-        delta.x = end.x - start.x;
-        delta.y = end.y - start.y;
-    }
+    UnkPoint_l329114(const f32& x_, const f32& y_) : x(x_), y(y_) {}
+    UnkPoint_l329114(const UnkPoint_l329114& o) : x(o.x), y(o.y) {}
+};
+
+struct UnkHitSegment_l329114 {
+    UnkPoint_l329114 start;
+    UnkPoint_l329114 end;
+    UnkPoint_l329114 delta;
+
+    UnkHitSegment_l329114(const UnkPoint_l329114& s, const UnkPoint_l329114& e)
+        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
 };
 
 static inline void PlayTimeline_l329114(UnkShinesparkActor_l329114* actor, const u64* id) {
@@ -139,11 +135,14 @@ void fn_7100329114(UnkShinespark_l329114* self) {
     UnkActorPosition point = fn_7100d7b7a8(reinterpret_cast<UnkActor*>(actor));
 
     const UnkShinesparkTunable_l329114* tunable = reinterpret_cast<const UnkShinesparkTunable_l329114*>(&g_unk_71726b0378);
-    f32 length = tunable->probe_length;
-    UnkHitSegment_l329114 segment(actor->transform, length);
-    UnkGroundQuery_l329114 query;
+    UnkShinesparkMask_l329114* move = actor->field_0x1f8;
+    const f32 length = tunable->probe_length;
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-    fn_7100d5c518(tree, actor->field_0x1f8->mask, reinterpret_cast<const UnkBox*>(&segment), &query, 1);
+    const UnkPoint_l329114 start(actor->transform.m[0][3], actor->transform.m[1][3]);
+    const UnkPoint_l329114 end(length * 0.0f + start.x, start.y - length);
+    UnkHitSegment_l329114 segment(start, end);
+    UnkGroundQuery_l329114 query;
+    fn_7100d5c518(tree, move->mask, reinterpret_cast<const UnkBox*>(&segment), &query, 1);
 
     if (!query.found) {
         if (self->height >= tunable->height_threshold)
@@ -152,9 +151,7 @@ void fn_7100329114(UnkShinespark_l329114* self) {
             PlayTimeline_l329114(actor, &g_unk_7101648f48);
         self->height = -1.0f;
     } else {
-        point.x = query.hit.point.x;
-        point.y = query.hit.point.y;
-        point.z = query.hit.point.z;
+        reinterpret_cast<UnkHitVec_l329114&>(point) = query.hit.point;
         f32 fraction = query.hit.fraction;
         f32 height;
         if (fn_710117b348(animation, CCharClassApplyDC_ShinesparkLogicTrack::refl_GetClass())) {
@@ -188,7 +185,7 @@ void fn_7100329114(UnkShinespark_l329114* self) {
     if (entry && !fn_710009d50c(entry->refl_GetDynamicClass(), fn_71002e2544()))
         entry = nullptr;
     fn_71002d60c4(reinterpret_cast<UnkLegNode*>(entry), 1.0f);
-    Vector3 angle = actor->transform.GetAngle();
-    base::math::Matrix44 target = fn_71000793c0(&point, angle);
+    base::math::Matrix44 target =
+        fn_71000793c0(reinterpret_cast<const Vector3&>(point), actor->transform.GetAngle());
     fn_71002e28d0(reinterpret_cast<char*>(entry), reinterpret_cast<char*>(&target));
 }

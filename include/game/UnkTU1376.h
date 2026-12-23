@@ -55,3 +55,5 @@ extern UnkProperty g_unk_71727311d8;
 void fn_71008d0740(UnkDoorLife_b44a2* self, bool add, base::global::CStrId* key);
 bool fn_71008d4e14(UnkDoorLife_b44a2* self);
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_7172731778[2];
+bool fn_71008d1e10(UnkDoorLock* door);
+bool fn_71008d5e28(UnkDoorLock* door);

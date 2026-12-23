@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -32,7 +33,6 @@ struct UnkCoreXQuery_A2_b73 {
     WeakHandle** field_0x8;
     u32 field_0x10;
 };
-UnkCoreXQuery_A2_b73* fn_710110c438(UnkCoreXAI_A2_b73* self);
 
 struct UnkCoreXFlags_A2_b73 {
     u8 pad_0x0[0x114];

@@ -6,7 +6,9 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
+#include "base/reflection.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/CType.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTU85.h"
 #include "types.h"
@@ -29,8 +31,6 @@ struct UnkReflFunctionData;
 using refl_function_insert_b62a1::UnkKeyedArray;
 using refl_function_insert_b62a1::UnkReflFunctionData;
 
-u64 fn_710009dd04(char* p0);
-void fn_71000937a8(Attributes* self, const Attributes* other);
 char* fn_71000e7f74(char* p0, char* p1);
 void fn_7100097e4c(UnkKeyedArray_71000dc190* self, u32 capacity);
 void fn_7100097f80(UnkKeyedArray<UnkReflFunctionData>*, u32);

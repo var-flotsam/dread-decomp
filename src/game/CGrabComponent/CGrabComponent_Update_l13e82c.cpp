@@ -5,10 +5,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBombGun.h"
+#include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU2689.h"
+#include "game/UnkTU2734.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassAllowSlowDownDutingGrabTrack.h"
 #include "types.h"
@@ -19,10 +21,8 @@ struct UnkGrabActor_ovb0057;
 struct UnkGrabRequest_ovb0057;
 UnkGrabRequest_ovb0057* CGrabComponent_FindRequestAcceptingActor(UnkGrabComponent_ovb0057* self, UnkGrabActor_ovb0057* other);
 void CGrabComponent_RequestAnimAndClearTarget(UnkGrabComponent_ovb0057* self);
-void fn_710113b8cc(UnkGrabComponent_ovb0057* self);
 void fn_710113c304(UnkGrabComponent_ovb0057* self);
 void fn_710113def8(UnkGrabComponent_ovb0057* self, f32 dt);
-bool fn_710119dc88(UnkSubAreaGuiCache* self, void* actor, bool flag);
 
 // The slow-motion flags as bytes of the game manager's word at +0xc4.
 struct UnkSlomoFlags_l13e82c {

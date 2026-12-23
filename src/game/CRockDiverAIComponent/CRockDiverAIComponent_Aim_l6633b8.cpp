@@ -6,6 +6,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/CRockDiverAIComponent.h"
 #include "game/PropertyBag.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -19,7 +20,6 @@
 using base::math::CVector3D;
 
 // The two value keys the dive track fills: the aim and the dive ratio.
-extern const base::global::CStrId g_unk_71726fd810[2] __attribute__((visibility("hidden")));
 
 struct UnkRockDiverTunable_l6633b8 {
     u8 pad_0x0[0x50c];

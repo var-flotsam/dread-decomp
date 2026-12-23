@@ -2853,7 +2853,7 @@ address,size,name,name_source,subsystem,status
 0x710107dbc0,320,lua_bind::EnableEntityComponent,string,script/bindings,O
 0x710107dd00,320,lua_bind::DisableEntityComponent,string,script/bindings,O
 0x710107de40,368,lua_bind::TeleportEntityToStartPoint,string,script/bindings,O
-0x710107dfb0,676,lua_bind::TeleportEntityToLandmark,string,script/bindings,U
+0x710107dfb0,676,lua_bind::TeleportEntityToLandmark,string,script/bindings,O
 0x710107e260,392,lua_bind::TeleportEntityToRawPos,string,script/bindings,O
 0x710107e3f0,1092,lua_bind::Teleport,string,script/bindings,O
 0x710107e840,244,lua_bind::SetLandmarkTransform,string,script/bindings,O
@@ -4904,7 +4904,7 @@ address,size,name,name_source,subsystem,status
 0x71010fc864,1172,fn_71010fc864,unknown,unknown,U
 0x71010fccf8,12,fn_71010fccf8,unknown,unknown,O
 0x71010fcd04,5680,fn_71010fcd04,unknown,ai/behaviortree?,U
-0x71010fe334,820,fn_71010fe334,unknown,unknown,U
+0x71010fe334,820,fn_71010fe334,unknown,unknown,O
 0x71010fe668,108,fn_71010fe668,unknown,unknown,O
 0x71010fe6d4,84,fn_71010fe6d4,unknown,unknown,O
 0x71010fe728,24,fn_71010fe728,unknown,game/ai?,O

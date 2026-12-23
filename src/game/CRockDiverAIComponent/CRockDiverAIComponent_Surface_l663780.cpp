@@ -10,6 +10,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CAutclastChargeAttack.h"
+#include "game/CRockDiverAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkModelManager.h"
@@ -19,7 +20,6 @@
 #include "types.h"
 
 // The two value keys the dive track fills: the aim and the dive ratio.
-extern const base::global::CStrId g_unk_71726fd810[2] __attribute__((visibility("hidden")));
 extern const u8 g_unk_71726fd7e0[];  // the dive effect's path id
 
 // The effect object the model manager hands out.

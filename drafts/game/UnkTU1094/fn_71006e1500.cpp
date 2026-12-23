@@ -27,7 +27,6 @@ struct UnkBehaviorName_ovb0265;
 
 bool fn_7100394bdc(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, bool* out, const base::global::CStrId* section,
                    bool global);
-void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
 
 struct UnkAngles4 {
     float v[4];

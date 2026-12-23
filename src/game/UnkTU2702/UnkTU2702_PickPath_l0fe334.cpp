@@ -19,8 +19,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-f32 fn_71002aca24(void* result);
-
 // A route's geometry: a tree of parts that ends in points.
 struct UnkRouteShape_l0fe334 {
     virtual void vf_0x0();

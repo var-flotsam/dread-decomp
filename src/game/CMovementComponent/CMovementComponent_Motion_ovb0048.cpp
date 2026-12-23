@@ -235,7 +235,6 @@ void fn_71010d2c5c(UnkMovement2_ovb0048* self, base::math::Vector3* out) {
 }
 
 struct UnkAnimMaskHolder_b47a3;
-bool fn_7101179cbc(UnkAnimMaskHolder_b47a3* self, const u32* bits);
 
 bool fn_71010d2b9c(UnkMovement2_ovb0048* self, base::math::Vector3* out) {
     UnkAnimationComponent* animation = self->owner->animation;

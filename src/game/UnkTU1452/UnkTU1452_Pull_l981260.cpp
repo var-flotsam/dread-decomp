@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1450.h"
+#include "game/UnkTU1452.h"
 #include "types.h"
 
 const base::reflection::CClass* fn_7100d0c298();  // CCharClassIgnoreGrapplePullTrack::refl_GetClass
@@ -15,9 +16,6 @@ const base::reflection::CClass* fn_7100d0c298();  // CCharClassIgnoreGrapplePull
 struct UnkStep_b0249;
 struct UnkActor_l981160;
 void fn_7100981514(UnkStep_b0249* self, void* arg);
-void fn_7100981048(UnkUnit1452_b56* self);
-void fn_7100981160(UnkUnit1452_b56* self, UnkActor_l981160* actor, const f32* point, f32 speed, bool turn,
-                   bool flag);
 
 struct UnkDirection_l981260 {
     u8 pad_0x0[0x9ec];

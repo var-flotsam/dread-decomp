@@ -25,3 +25,4 @@ bool fn_710009d760(const base::reflection::ReflectedObject* obj, const base::ref
 // The value a typed reference holds, as a reflected value.
 bool CType_AreValuesEqual(const char* type, base::reflection::UnkTypedRef* dst, const base::reflection::UnkTypedRef* src);
 void CType_AppendParentType(const base::reflection::CType* self, base::global::CRntVector<const base::reflection::CType*>* out);
+u64 fn_710009dd04(char* p0);
