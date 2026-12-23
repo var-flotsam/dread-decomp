@@ -30,6 +30,11 @@ class LabelledInline(unittest.TestCase):
         text = "struct T {\n    T(const T& other) asm(\"fn_7100fddf18\");\n};\n"
         self.assertEqual(gen_lift.labelled_inline(text), set())
 
+    def test_libcxx_inline_function_counts_with_its_header(self):
+        text = "[[noreturn]] void __throw_bad_function_call() asm(\"fn_7100014160\");\n"
+        self.assertEqual(gen_lift.labelled_inline(text), set())
+        self.assertEqual(gen_lift.labelled_inline(text + "#include <functional>\n"), {0x7100014160})
+
 
 if __name__ == "__main__":
     unittest.main()
