@@ -15,7 +15,8 @@
 
 struct UnkItemLife_l8e1ea4;
 void fn_71008e1ea4(UnkItemLife_l8e1ea4* self);
-void fn_7100a68480(char* object, bool flag);
+struct UnkWaterTriggerChange_la68480;
+void fn_7100a68480(UnkWaterTriggerChange_la68480* self, bool flag);
 u32 fn_71008e2a74(char* p0, char* p1);
 
 // What the owner's object is given (+0x30).
@@ -65,7 +66,7 @@ static_assert(__builtin_offsetof(UnkItemLife_l8e1cbc, info) == 0x338, "layout");
 
 void fn_71008e1cbc(UnkItemLife_l8e1cbc* self, u32 kind, UnkHitInfo_A5_b63* info) {
     if (char* object = fn_71005c1008(reinterpret_cast<u64>(self->owner)))
-        fn_7100a68480(object, true);
+        fn_7100a68480(reinterpret_cast<UnkWaterTriggerChange_la68480*>(object), true);
     if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, g_unk_7172732460->id);
     if (UnkWeakTarget* animation = self->owner->animation) {

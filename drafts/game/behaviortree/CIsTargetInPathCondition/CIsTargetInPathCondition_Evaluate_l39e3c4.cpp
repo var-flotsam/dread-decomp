@@ -103,10 +103,6 @@ struct UnkIsTargetInPath_l39e3c4 {
     bool check_facing;  // 0x40
 };
 
-static inline CVector3D Position(const UnkActor* actor) {
-    return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
-}
-
 static inline const Matrix44& Transform(const UnkActor* actor) {
     return fn_710002614c(reinterpret_cast<const Matrix44*>(actor->field_0x38));
 }
@@ -116,16 +112,24 @@ bool fn_710039e3c4(UnkIsTargetInPath_l39e3c4* self) {
     UnkActor* target = fn_7100d7c990(self->actor);
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
+    const bool has_target = target != nullptr;
 
     bool result = false;
-    if (ai && target && tree) {
+    if (ai && has_target && tree) {
         f32 distance;
-        CVector2D from = {target->field_0x44, target->field_0x54};
+        CVector2D from;
+        from.y = target->field_0x54;
+        from.x = target->field_0x44;
         CVector2D up = {0.0f, 1.0f};
         UnkSegment_l39e3c4 segment(from, from - up * self->depth);
-        UnkSegmentQuery_l39e3c4 query(Position(target));
+        const CVector3D origin = {from.x, from.y, target->field_0x64};
+        UnkSegmentQuery_l39e3c4 query(origin);
         if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
-            CVector3D above = query.hit.point + CVector3D{0.0f, 5.0f, 0.0f};
+            const CVector3D offset = {0.0f, 5.0f, 0.0f};
+            CVector3D above;
+            above.x = query.hit.point.x + offset.x;
+            above.z = query.hit.point.z + offset.z;
+            above.y = query.hit.point.y + offset.y;
             f32 fallback = ai->GetRadius();
             f32 radius = self->radius > -0.001f ? self->radius : fallback;
             CVector2D at;
@@ -136,7 +140,7 @@ bool fn_710039e3c4(UnkIsTargetInPath_l39e3c4* self) {
         }
     }
 
-    if (self->check_facing && target && target->field_0x208 && fn_71009e12d0(target->field_0x208) &&
+    if (self->check_facing && has_target && target->field_0x208 && fn_71009e12d0(target->field_0x208) &&
         self->actor->field_0x54 < target->field_0x54) {
         const Matrix44& own = Transform(self->actor);
         CVector3D forward = {own.m[2], own.m[6], own.m[10]};

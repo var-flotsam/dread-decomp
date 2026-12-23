@@ -13,7 +13,6 @@
 #include "types.h"
 
 extern void* g_unk_7101a6d218[];
-void fn_7100e1c9d8(void* manager, u32 id);
 
 struct UnkBillboard_bbd : UnkBaseComponent {
     u32 field_0x40;

@@ -248,7 +248,7 @@ address,size,name,name_source,subsystem,status
 0x7100608bb4,288,CKraidSpikeMovablePlatformComponent_StickToWall,inferred,game/components?,O
 0x7100608cd4,404,CKraidSpikeMovablePlatformComponent_TryDamagePlayer,inferred,game/components?,O
 0x7100608e68,128,fn_7100608e68,unknown,game/components?,O
-0x7100608ee8,92,fn_7100608ee8,unknown,game/components?,U
+0x7100608ee8,92,fn_7100608ee8,unknown,game/components?,O
 0x7100608f44,28,CKraidSpikeMovablePlatformComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100608f60,132,fn_7100608f60,unknown,game/components?,O
 0x7100608fe4,8,CKraidSpikeMovablePlatformComponent::refl_Equals,reflection,game/components,O
@@ -357,7 +357,7 @@ address,size,name,name_source,subsystem,status
 0x710060e08c,244,behaviortree::CNailongFollowPathAction::refl_GetClass,reflection,ai/behaviortree,O
 0x710060e180,4,behaviortree::CNailongFollowPathAction::refl_AddFields,reflection,ai/behaviortree,O
 0x710060e184,388,behaviortree::CNailongFollowPathAction::refl_InitClass,reflection,ai/behaviortree,O
-0x710060e308,1336,fn_710060e308,unknown,ai/behaviortree?,U
+0x710060e308,1336,fn_710060e308,unknown,ai/behaviortree?,O
 0x710060e840,4,fn_710060e840,unknown,ai/behaviortree?,O
 0x710060e844,68,fn_710060e844,unknown,ai/behaviortree?,O
 0x710060e888,224,fn_710060e888,unknown,ai/behaviortree?,O
@@ -1582,7 +1582,7 @@ address,size,name,name_source,subsystem,status
 0x710063ab04,448,fn_710063ab04,unknown,unknown,O
 0x710063acc4,352,fn_710063acc4,unknown,game/components?,U
 0x710063ae24,432,fn_710063ae24,unknown,unknown,U
-0x710063afd4,476,fn_710063afd4,unknown,ai/navmesh?,U
+0x710063afd4,476,fn_710063afd4,unknown,ai/navmesh?,O
 0x710063b1b0,1472,fn_710063b1b0,unknown,unknown,U
 0x710063b770,60,fn_710063b770,unknown,game/ai?,O
 0x710063b7ac,1136,fn_710063b7ac,unknown,unknown,O
@@ -2974,7 +2974,7 @@ address,size,name,name_source,subsystem,status
 0x7100675a00,4,fn_7100675a00,unknown,ai/behaviortree?,O
 0x7100675a04,36,fn_7100675a04,unknown,ai/behaviortree?,O
 0x7100675a28,812,fn_7100675a28,unknown,ai/behaviortree?,U
-0x7100675d54,420,fn_7100675d54,unknown,ai/behaviortree?,U
+0x7100675d54,420,fn_7100675d54,unknown,ai/behaviortree?,O
 0x7100675ef8,28,behaviortree::CSabotoruIsFarFromCornerCondition::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x7100675f14,8,behaviortree::CSabotoruIsFarFromCornerCondition::refl_Equals,reflection,ai/behaviortree,O
 0x7100675f1c,8,behaviortree::CSabotoruIsFarFromCornerCondition::refl_Hash,reflection,ai/behaviortree,O
@@ -5261,7 +5261,7 @@ address,size,name,name_source,subsystem,status
 0x71006d7268,4,behaviortree::CVulkranChaseAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71006d726c,388,behaviortree::CVulkranChaseAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71006d73f0,492,fn_71006d73f0,unknown,ai/behaviortree?,O
-0x71006d75dc,548,fn_71006d75dc,unknown,ai/behaviortree?,U
+0x71006d75dc,548,fn_71006d75dc,unknown,ai/behaviortree?,O
 0x71006d7800,132,fn_71006d7800,unknown,ai/behaviortree?,O
 0x71006d7884,92,fn_71006d7884,unknown,ai/behaviortree?,O
 0x71006d78e0,1184,fn_71006d78e0,unknown,ai/behaviortree?,O

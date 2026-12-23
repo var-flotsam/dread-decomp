@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkBossRush_dccd90;
 struct UnkRushRecord_b0195;
 struct UnkPropertyName;
 struct UnkTunable_71727bd078;
@@ -44,3 +45,4 @@ extern void* g_unk_7101aa94b8[];
 extern void* g_unk_7101aa9608[];
 void fn_7100dcf890(void* self, u32 a, u32 flags);
 extern void* g_unk_7101aa9660[];
+void fn_7100dccd90(UnkBossRush_dccd90* self);

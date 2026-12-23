@@ -117,7 +117,6 @@ struct UnkRushTunable_ldca36c {
 struct UnkRush_dcca90;
 struct UnkBossRush_dccd90;
 void fn_7100dcca90(UnkRush_dcca90* self);
-void fn_7100dccd90(UnkBossRush_dccd90* self);
 
 struct UnkSurvivalConfiguration_b46a3;
 struct UnkSurvivalObject_b46a3;

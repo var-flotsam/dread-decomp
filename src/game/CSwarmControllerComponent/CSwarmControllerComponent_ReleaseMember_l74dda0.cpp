@@ -1,5 +1,6 @@
 // CSwarmControllerComponent's unit: clears a member's flags and counts down its group's pending count;
 // at zero, removes the group if it is active. Names and layouts are placeholders.
+#include "game/CSwarmControllerComponent.h"
 #include "types.h"
 
 struct UnkDaivoSwarm_b0012;
@@ -27,8 +28,6 @@ struct UnkSwarmPendingMember_l74dda0 {
     u8 pad_0x18[0xc];
     u16 flags;  // 0x24
 };
-
-void fn_7100748234(UnkSwarmController_ovb6* self, UnkSwarmGroup_ovb6* group);
 
 // CLEANUP(steering): barrier: keeps the test of the release result apart from the count's own test
 void fn_710074dda0(UnkDaivoSwarm_b0012* self, UnkSwarmMember_b0012* member) {

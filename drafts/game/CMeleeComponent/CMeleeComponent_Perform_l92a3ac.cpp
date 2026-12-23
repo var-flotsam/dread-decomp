@@ -5,10 +5,10 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflStatics.h"
 #include "game/AnimTime.h"
 #include "game/CFXComponent.h"
 #include "base/global/timeline/TLayers.h"
-#include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -25,6 +25,8 @@
 #include "reflected/CCharClassMeleeSuccessActionTrack.h"
 #include "reflected/CCharClassMeleeSuccessBigAIActionTrack.h"
 #include "types.h"
+
+using base::reflection::UnkReflTypeIdArg;
 
 struct UnkGrabComponent_ovb0057;
 struct UnkGrabActor_ovb0057;
@@ -79,6 +81,10 @@ struct UnkIdSlots_l92a3ac {
     base::global::CStrId field_0x968;
 };
 
+static inline const UnkIdSlots_l92a3ac& TableIds() {
+    return reinterpret_cast<const UnkIdSlots_l92a3ac&>(GameManagerIdTable());
+}
+
 struct UnkOwnerPart_l92a3ac {
     u8 pad_0x0[0xf9];
     u8 field_0xf9;
@@ -99,12 +105,13 @@ struct UnkLife_l92a3ac {
     f32 field_0x68;
 };
 
-// Where a success track's action starts: from the player's frame when the track keeps it.
-template <class Track>
-static inline AnimTimeRef StartFor(const Track* track) {
-    if (track && track->bMaintainFrame)
-        return g_anim_time_ref_from_player_frames;
-    return g_anim_time_ref_start;
+// Sends the action `key` to the main track with mode 1 from `start`, through the caller's slots.
+static inline void Send(UnkAnimationComponent* animation, u64 key, const AnimTimeRef& start, UnkReflTypeIdArg* mode,
+                        UnkReflTypeIdArg* mask) {
+    mode->id = 1;
+    mask->id = base::global::timeline::AllLayers().bits;
+    CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, mode, &g_action_blend_time_default, &start,
+                                          mask);
 }
 
 bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
@@ -143,28 +150,24 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
             static_cast<const CCharClassMeleeSuccessBigAIActionTrack*>(bigQuery.result);
         const CCharClassMeleeSuccessActionTrack* melee =
             static_cast<const CCharClassMeleeSuccessActionTrack*>(meleeQuery.result);
-        const AnimTimeRef start = (flag && big) ? StartFor(big) : StartFor(melee);
+        // The action starts from the player's frame when the track keeps it.
+        const bool maintain = (flag && big) ? big->bMaintainFrame : (melee && melee->bMaintainFrame);
+        const AnimTimeRef start = maintain ? g_anim_time_ref_from_player_frames : g_anim_time_ref_start;
+        // Jumped over: the modes and masks get no lifetime markers, so each keeps a slot of its own
+        // (as fn_7100404c24, src/game/CCentralUnitAIComponent/CCentralUnitAIComponent_Defeat_l404c24.cpp).
+        goto send;
+        UnkReflTypeIdArg bigMode, bigMask, meleeMode, meleeMask, shieldMode, shieldMask, plainMode, plainMask;
+    send:
         if (big && flag) {
-            const u64 key = big->sAction.data->Key();
-            UnkSendAction(animation, key, 0xf4061ff25a2163d6, 1, g_action_blend_time_default, start,
-                          base::global::timeline::AllLayers().bits);
+            Send(animation, big->sAction.data->Key(), start, &bigMode, &bigMask);
         } else if (melee) {
-            const u64 key = melee->sAction.data->Key();
-            UnkSendAction(animation, key, 0xf4061ff25a2163d6, 1, g_action_blend_time_default, start,
-                          base::global::timeline::AllLayers().bits);
+            Send(animation, melee->sAction.data->Key(), start, &meleeMode, &meleeMask);
         } else {
             UnkOwnerPart_l92a3ac* shield = static_cast<UnkOwnerPart_l92a3ac*>(self->owner->field_0x208);
-            if (shield && fn_71009e12d0(shield)) {
-                const u64 key =
-                    reinterpret_cast<UnkIdSlots_l92a3ac&>(GameManagerIdTable()).field_0x968.data->Key();
-                UnkSendAction(animation, key, 0xf4061ff25a2163d6, 1, g_action_blend_time_default, start,
-                          base::global::timeline::AllLayers().bits);
-            } else if (!shield->field_0xf9) {
-                const u64 key =
-                    reinterpret_cast<UnkIdSlots_l92a3ac&>(GameManagerIdTable()).field_0x948.data->Key();
-                UnkSendAction(animation, key, 0xf4061ff25a2163d6, 1, g_action_blend_time_default, start,
-                          base::global::timeline::AllLayers().bits);
-            }
+            if (shield && fn_71009e12d0(shield))
+                Send(animation, TableIds().field_0x968.data->Key(), start, &shieldMode, &shieldMask);
+            else if (!shield->field_0xf9)
+                Send(animation, TableIds().field_0x948.data->Key(), start, &plainMode, &plainMask);
         }
     }
 

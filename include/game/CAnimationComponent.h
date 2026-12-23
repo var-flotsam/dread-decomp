@@ -93,3 +93,4 @@ void fn_710117ab48(UnkAnimationComponent* self, bool flag);
 bool fn_7101179808(UnkAnimationComponent* self);
 bool fn_7101179cbc(UnkAnimMaskHolder_b47a3* self, const u32* bits);
 bool fn_7101178394(UnkAnimComponent_ovb0009* self, u64 key, void* id, const u32* flags);
+bool fn_7101177258(UnkAnimationComponent* self, void* id, u64 variant, u64 key, const u32& flags, const ActionBlendTime& time, const AnimTimeRef& start, const u32& c);

@@ -21,3 +21,4 @@ UnkBillboardEntry_bbc* fn_7100e1caf0(void* manager, u32 id);
 void fn_7100e1ceb0(void* manager, const u64* key);
 void fn_7100e1cd34(void* self, UnkDropTarget_ovb0208* target, UnkDropRequest_ovb0208* request);
 void fn_7100e1d538(UnkUnit2560Record* self);
+void fn_7100e1c9d8(void* manager, u32 id);

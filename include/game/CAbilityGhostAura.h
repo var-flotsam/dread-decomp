@@ -41,3 +41,4 @@ extern void* g_unk_7101a22c60[];
 UnkDoorLifeShield_b56* fn_710030a820(UnkDoorLifeOwner_b56* owner);
 bool fn_710030bf8c(UnkGhostAura_b66a2* self);
 extern UnkTunable g_unk_71726af3a0;
+bool fn_710030a7b8(UnkAbility* ability);

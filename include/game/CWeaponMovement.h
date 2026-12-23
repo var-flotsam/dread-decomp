@@ -6,6 +6,7 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 
+struct UnkComponent_0x5b8_ac2e00;
 struct UnkGrappleBeamHit_ovb0047;
 struct UnkGrappleHitData_ovb0047;
 struct UnkSphereList;
@@ -22,3 +23,4 @@ bool fn_7100ac79d8(void* self, void* actor, void* info);
 char* fn_7100ac77c0();
 s32 fn_7100ac7f08(UnkGrappleBeamHit_ovb0047* self, void* object, UnkGrappleHitData_ovb0047* hit, void* extra);
 bool fn_7100ac7db8(UnkGrappleBeamHit_ovb0047* self, base::reflection::ReflectedObject* tiles, void* a, void* b, UnkGrappleHitData_ovb0047* hit);
+void fn_7100ac72a4(UnkComponent_0x5b8_ac2e00* self);

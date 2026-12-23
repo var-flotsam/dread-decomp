@@ -5,9 +5,11 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkSecondaryGun_l83b83c;
 struct UnkSPBGun;
 struct UnkPrimaryGun_A4_b76;
 bool fn_7100835a14(UnkPrimaryGun_A4_b76* self);
 extern char g_unk_7101a77980[];
 void fn_710083593c(UnkSPBGun* self);
 void fn_7100835940(UnkSPBGun* self);
+void fn_71008359f4(UnkSecondaryGun_l83b83c* gun, f32 value);
