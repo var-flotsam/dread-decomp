@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/IsLinkAttributeSet.h"
 #include "game/UnkListEntry_b0236.h"
 #include "game/UnkListOwner_b0236.h"
 #include "game/UnkTU85.h"
@@ -26,11 +27,8 @@ using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
 struct UnkReadArg_b0026;
-struct UnkReflField_ovb0221;
 
-bool fn_71000e750c(UnkTunableFieldHandle* field);  // whether the field can be read
 void fn_71000a1a24(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 kind);
-UnkReflTypedPtr fn_71000e7614(UnkReflField_ovb0221* self, const UnkReflTypedPtr* obj);
 UnkReflTypedPtr fn_71000ee8f0(const UnkReflTypedPtr* self, const u64* key);
 void fn_71000edfc0(UnkListEntry_b0236* out, const UnkReflValue* value, void* arg);
 void fn_71000ee3d8(UnkEntryList_b0236* list, const UnkListEntry_b0236* source);
