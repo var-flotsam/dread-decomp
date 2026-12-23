@@ -1,7 +1,15 @@
 // nn::atk unit 2772: takes an audio voice slot for a sound voice by its sample mode, routes it to the owner's
 // mix and keeps the voice's node id. Answers whether a slot was available. Names and layouts are placeholders.
-#include <nn/audio/audio_SampleFormat.h>
 #include <stddef.h>
+
+#ifdef NNSDK
+#include <nn/audio/audio_SampleFormat.h>
+#else
+// The port's runtime has no audio_SampleFormat.h; the three formats used here.
+namespace nn::audio {
+enum SampleFormat : int { SampleFormat_PcmInt8 = 1, SampleFormat_PcmInt16 = 2, SampleFormat_Adpcm = 6 };
+}  // namespace nn::audio
+#endif
 
 #include "base/global/CStrId.h"
 #include "game/UnkTU99.h"
