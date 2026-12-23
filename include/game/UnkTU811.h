@@ -103,3 +103,14 @@ void fn_7100558bcc(UnkFarAI_l558bcc* self, UnkFarEntity_l558bcc* entity);
 struct UnkEmmyLabAI_A2_b70;
 // Writes the distance to the target, where one can be measured.
 bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool flag);
+// A set of the two sides (a bit each) the E.M.M.I. reaches, returned in memory.
+struct UnkSides_l54efb0 {
+    u32 value;
+    UnkSides_l54efb0() { value = 0; }
+    explicit UnkSides_l54efb0(u32 v) { value = v; }
+    UnkSides_l54efb0(const UnkSides_l54efb0& other) : value(other.value) {}
+    UnkSides_l54efb0& operator=(const UnkSides_l54efb0&) = default;
+    void Remove(u32 side) { value = value & ~(1u << side); }
+};
+struct UnkStaggerAI_l54efb0;  // the E.M.M.I. AI component as its stagger reads it
+UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* self);  // the sides no wall blocks

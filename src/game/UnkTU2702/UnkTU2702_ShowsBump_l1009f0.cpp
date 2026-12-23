@@ -76,14 +76,17 @@ static inline bool Lists_l1009f0(const UnkTrackIds_l1009f0* track, const CStrId&
 static inline bool Holds_l1009f0(const UnkTrackIds_l1009f0* track, const CStrId& id) {
     if (IsEmpty_l1009f0(id))
         return false;
-    bool found = false;
+    u8 state = 0;  // bit 0: found
     for (const CStrId& entry : track->ids) {
-        if (reinterpret_cast<u64>(entry.data) == reinterpret_cast<u64>(id.data)) {
-            found = true;
+        const bool same = reinterpret_cast<u64>(entry.data) == reinterpret_cast<u64>(id.data);
+        u8 next = state;
+        if (same)
+            next = 1;
+        state = next;
+        if (same)
             break;
-        }
     }
-    return found;
+    return state & 1;
 }
 
 // The record the query found, as a track that lists ids.

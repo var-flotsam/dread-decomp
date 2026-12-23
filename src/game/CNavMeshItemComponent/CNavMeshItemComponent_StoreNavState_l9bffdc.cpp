@@ -214,12 +214,6 @@ static inline void WriteNodeMap(UnkGameManager* manager, const CStrId& scenario,
     }
 }
 
-// Whether two points differ by more than the shared tolerance on either axis.
-static inline bool IsApart(const UnkNavPoint_l9bffdc& a, const base::math::CVector2D& b) {
-    return a.x - g_unk_7101647774 > b.x || a.x + g_unk_7101647774 < b.x || a.y - g_unk_7101647774 > b.y ||
-           a.y + g_unk_7101647774 < b.y;
-}
-
 // Appends the field_0x18 of each of the source's nodes whose kind is one of the navigable ones.
 static inline void CollectNodes(UnkNavSource_l9bffdc* const& source, CRntVector<u64>& nodes) {
     for (u32 i = 0; i < source->count; ++i) {
@@ -250,7 +244,10 @@ void fn_71009bffdc(UnkOwner* owner, bool force) {
         if (self->field_0x20 && actor->field_0x1b4 && self->current && self->field_0x1b8) {
             CRntVector<u64> nodes(0xf);
             UnkNavPoint_l9bffdc pos = self->current->vf_0x28();
-            if (IsApart(pos, g_unk_7101647780)) {
+            // Only a position away from zero, on either axis.
+            const base::math::CVector2D& zero = g_unk_7101647780;
+            if (pos.x - g_unk_7101647774 > zero.x || pos.x + g_unk_7101647774 < zero.x ||
+                pos.y - g_unk_7101647774 > zero.y || pos.y + g_unk_7101647774 < zero.y) {
                 UnkTypedValue v;
                 UnkSubId_7100fc4b34 key = PositionKey(self->actor->name);
                 CBlackboard::CSection* section = fn_71010472e0(blackboard, scenario);

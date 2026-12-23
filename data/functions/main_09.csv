@@ -3573,7 +3573,7 @@ address,size,name,name_source,subsystem,status
 0x71009bfd4c,92,fn_71009bfd4c,unknown,game?,O
 0x71009bfda8,556,fn_71009bfda8,unknown,unknown,m
 0x71009bffd4,8,fn_71009bffd4,unknown,unknown,O
-0x71009bffdc,2416,fn_71009bffdc,unknown,unknown,U
+0x71009bffdc,2416,fn_71009bffdc,unknown,unknown,O
 0x71009c094c,8,fn_71009c094c,unknown,game/components?,O
 0x71009c0954,8,fn_71009c0954,unknown,unknown,O
 0x71009c095c,8,fn_71009c095c,unknown,unknown,O

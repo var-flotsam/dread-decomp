@@ -103,11 +103,11 @@ struct UnkRushTunables_ldcb178 {
     u8 pad_0x1dc[0x4];
     s32 first_loop;  // 0x1e0
 
-    // The stage a survival run starts at.
-    s32 FirstStage() const {
+    // Whether a survival run starts at `stage`.
+    bool StartsAt(s32 stage) const {
         if (first_level > 1 || first_loop >= 1)
-            return first_loop * 12 + first_level - 1;
-        return 0;
+            return first_loop * 12 + first_level - 1 == stage;
+        return stage == 0;
     }
 };
 
@@ -170,7 +170,7 @@ void fn_7100dcb178(UnkRush_b0195* rush, u32 level, bool flag) {
     f32 max_missiles = 0.0f;
     const bool keep_missiles =
         self->survival && self->stage != 0 &&
-        self->stage != reinterpret_cast<const UnkRushTunables_ldcb178*>(&g_unk_71727bd078)->FirstStage();
+        !reinterpret_cast<const UnkRushTunables_ldcb178*>(&g_unk_71727bd078)->StartsAt(self->stage);
     if (keep_missiles) {
         Load(data, g_unk_71727bdb90, Qid(g_unk_717275a1d8).id, &missiles);
         Load(data, g_unk_71727bdb90, Qid(g_unk_717275a218).id, &max_missiles);

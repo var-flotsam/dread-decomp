@@ -5,7 +5,7 @@ address,size,name,name_source,subsystem,status
 0x7101100498,172,fn_7101100498,unknown,game/components?,O
 0x7101100544,868,fn_7101100544,unknown,unknown,O
 0x71011008a8,328,fn_71011008a8,unknown,unknown,O
-0x71011009f0,796,fn_71011009f0,unknown,unknown,U
+0x71011009f0,796,fn_71011009f0,unknown,unknown,O
 0x7101100d0c,248,fn_7101100d0c,unknown,game/player?,O
 0x7101100e04,3648,fn_7101100e04,unknown,unknown,U
 0x7101101c44,424,fn_7101101c44,unknown,game/ai?,M

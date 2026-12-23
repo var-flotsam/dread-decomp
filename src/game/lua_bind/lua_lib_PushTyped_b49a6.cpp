@@ -6,6 +6,7 @@
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/CEnumType.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -98,7 +99,7 @@ bool fn_7100fbf55c(UnkLuaPusher_b49a6* self, UnkTypedValue_b49a6* value) {
 // Pushes an enum value as its name (fn_71000999cc on the enum type, CEnumType fn_710009921c); counts it.
 using base::global::CStrId;
 
-CStrId CEnumType_GetNameOfValue(ReflectedObject* enum_type, u32 value);
+CStrId CEnumType_GetNameOfValue(const base::reflection::CEnumType* self, s32 value);
 
 struct UnkCountedStrData_b49a6 {
     u8 pad_0x0[0x10];
@@ -119,9 +120,10 @@ static inline const char* CStr(const CStrId& id) {
 bool fn_7100fbf690(UnkLuaPusher_b49a6* self, UnkTypedValue_b49a6* value) {
     lua_State* L = self->L;
     ReflectedObject* type = value->type;
-    ReflectedObject* enum_type = type && fn_710009d50c(type->refl_GetDynamicClass(), fn_710009921c()) ? type : nullptr;
+    ReflectedObject* as_enum = type && fn_710009d50c(type->refl_GetDynamicClass(), fn_710009921c()) ? type : nullptr;
+    auto* enum_type = reinterpret_cast<const base::reflection::CEnumType*>(as_enum);
     {
-        CStrId name = CEnumType_GetNameOfValue(enum_type, *static_cast<u32*>(value->ptr));
+        CStrId name = CEnumType_GetNameOfValue(enum_type, *static_cast<s32*>(value->ptr));
         lua_pushstring(L, CStr(name));
     }
     ++self->pushed;

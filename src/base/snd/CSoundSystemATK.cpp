@@ -1081,7 +1081,7 @@ void fn_71000f36f8(void* block);
 void CSoundSystemATK_CreateBlockPool0x128(void* list, u64 count, u32 flags, base::UnkSubAllocator* allocator);  // base/UnkBlockArrayPool.h
 void fn_71000f88b8(UnkSoundSystemATK* self);
 void fn_71000f8b30(UnkSoundSystemATK* self);
-void fn_71000f9450(UnkSoundSystemATK* self);
+bool fn_71000f9450(UnkSoundSystemATK* self);
 void fn_7100104600(void* self);
 void fn_71000f95b0(void* arg);
 
