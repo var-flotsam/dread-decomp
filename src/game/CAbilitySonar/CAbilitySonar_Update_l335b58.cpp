@@ -76,7 +76,7 @@ struct UnkAbilitySonar_l335b58;
 struct UnkSonarNearer_l335b58 {
     const UnkSonarPos_l335b58* target;
 };
-void fn_7100335eb8(UnkAbilitySonar_l335b58* self, UnkSonarPulses_l335b58* pulses, UnkSonarHits_l335b58* hits);
+void fn_7100335eb8(UnkAbilitySonar_l335b58* self, UnkSonarPulses_l335b58* pulses, UnkSonarHits_l335b58& hits);
 void fn_7100336128(UnkAbilitySonar_l335b58* self, UnkSonarPulses_l335b58* pulses, UnkSonarHits_l335b58* hits);
 // std::sort of the hit list (defined as an alias in fn_7100338620.cpp).
 extern "C" void fn_7100338620();
@@ -173,7 +173,7 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
     }
 
     self->hits.count = 0;
-    fn_7100335eb8(self, &self->pulses, &self->hits);
+    fn_7100335eb8(self, &self->pulses, self->hits);
     SortHits(self->hits.begin(), self->hits.end(), UnkSonarNearer_l335b58{&self->position});
     fn_7100336128(self, &self->pulses, &self->hits);
 

@@ -69,18 +69,6 @@ struct UnkStruct_71007e44b8;
 struct UnkObj_71007e44b8;
 struct UnkTriggerCollider_b0058;
 
-// What the rotated shape is built from: its centre, its rotation, its two extents and its angle.
-struct UnkRotatedShapeDesc_a48fe0 {
-    base::math::CVector2D center;  // 0x0
-    base::math::CVector2D axis_x;  // 0x8
-    base::math::CVector2D axis_y;  // 0x10
-    base::math::CVector2D size;    // 0x18
-    f32 angle;                     // 0x20
-    u32 field_0x24;                // 0x24
-};
-
-struct UnkRotatedShape_a48fe0;
-
 static inline UnkManager_7100863a8c* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {

@@ -7,6 +7,8 @@
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/tunable/CTunable.h"
+#include "game/SetGraphicsSlotPointer.h"
+#include "game/UnkGfxJ_b0154.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU179.h"
@@ -32,13 +34,11 @@ char* fn_71001a07fc(char* p0);
 void CreateBlockArrayPoolOf0x3d0ByteBlocks(void* sub, u64, u32 b, void* c);
 void fn_7100159530();
 void fn_7100159810(s32 value);
-void fn_7100160cf0(u32 index, u32 value, u32 slot);
 
 struct UnkGfxD_b0154;
 struct UnkFilterEntry_b0154;
 struct UnkOwner_b0154e;
 struct UnkEntry_b0154e;
-struct UnkGfxJ_b0154;
 struct UnkGfxO_b0154;
 struct UnkGfxN_b0154;
 struct UnkVec4_b0154r;
@@ -381,43 +381,25 @@ struct UnkDrawObject_b0154 {
     void (*callback)(UnkDrawObject_b0154* self);  // 0x40
 };
 
-struct UnkGfxJ_b0154 {
-    u8 pad_0x0[0xb0130];
-    u32 field_0xb0130;
-    u8 pad_0xb0134[0xc0140 - 0xb0134];
-    UnkDrawObject_b0154* objects[0x2000];  // 0xc0140
-    u32 object_count;                      // 0xd0140
-    u8 pad_0xd0144[0x1948168 - 0xd0144];
-    u32 field_0x1948168;
-    u8 pad_0x194816c[0x317a998 - 0x194816c];
-    u32 field_0x317a998;
-    u32 mode;  // 0x317a99c
-    u8 pad_0x317a9a0[0x317acb8 - 0x317a9a0];
-    u64 field_0x317acb8;
-    u64 field_0x317acc0;
-    u64 field_0x317acc8;
-};
-
-
 void fn_71001ce704(UnkGfxJ_b0154* self, u32 value) {
     if (g_unk_716e554910 == g_unk_7101d58e48)
         return;
-    if (self->field_0xb0130 == 0 && self->field_0x1948168 == 0)
+    if (self->field_0xb0130 == 0 && self->special_list.count == 0)
         return;
-    self->field_0x317a998 = value;
-    self->field_0x317acc0 = 0;
+    self->kind = value;
+    self->bound_item = nullptr;
     g_unk_716e554938 = 0;
     fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 0, 0, 0);
     fn_71001ce86c(self, 1);
     self->field_0x317acb8 = 0;
-    self->field_0x317acc0 = 0;
+    self->bound_item = nullptr;
     u32 mode = self->mode;
     if (__builtin_expect(mode <= 10 && ((1u << mode) & 0x4b8), 1))
         fn_71001cfe44(self);
     else
         fn_71001cf9ec(self);
     self->field_0x317acb8 = 0;
-    self->field_0x317acc0 = 0;
+    self->bound_item = nullptr;
     UnkDrawObject_b0154** p = self->objects;
     for (u32 n = self->object_count; n != 0; n--) {
         UnkDrawObject_b0154* object = *p++;
@@ -664,8 +646,6 @@ struct __attribute__((packed)) UnkTargetInfo_b0154t {
     u8 pad_0xc[0x7c];
     u64 field_0x88;
 };
-
-extern UnkTargetInfo_b0154t g_unk_716e595ef8;
 
 
 

@@ -31,7 +31,7 @@ using base::global::CStrId;
 
 void fn_71006e8a18(UnkXParasiteAI* self);
 void fn_71006e8bd4(UnkXParasiteAI* self);
-void fn_71006e9798(UnkXParasiteAI* self, void* target);
+bool fn_71006e9798(UnkXParasiteAI* self, void* target);
 void fn_71006e8e8c(UnkXParasiteAI* self);
 void fn_71006e9aa8(UnkXParasiteAI* self);
 

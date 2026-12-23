@@ -19,11 +19,11 @@ struct UnkMetroidCameraMember_b52 {
 struct UnkMetroidCameraBase_b52 {
     void* vtable;
     u8 unk_0x8[0x20];
-    u32 field_0x28;
+    u32 priority;
     u8 unk_0x2c[0x9c - 0x2c];
-    u32 field_0x9c;
+    u32 update_mode;
     u8 unk_0xa0[4];
-    u32 field_0xa4;
+    u32 update_period;
     u8 unk_0xa8[0x2a0 - 0xa8];
     UnkMetroidCameraBase_b52() { fn_7100763ed4(reinterpret_cast<UnkStruct_7100763ed4*>(this)); }
 };
@@ -60,9 +60,9 @@ struct UnkMetroidCameraCtrl_b52 : UnkMetroidCameraBase_b52 {
 // The vtable is stored before the members are set (the comma in the first initialiser).
 inline UnkMetroidCameraCtrl_b52::UnkMetroidCameraCtrl_b52()
     : field_0x2a0((vtable = g_unk_7101a83ad0 + 0x10, 0)) {
-    field_0x28 = 1;
-    field_0xa4 = 0;
-    field_0x9c = 1;
+    priority = 1;
+    update_period = 0;
+    update_mode = 1;
 }
 
 void fn_7100934724(UnkMetroidCameraCtrl_b52* self) { new (self) UnkMetroidCameraCtrl_b52; }

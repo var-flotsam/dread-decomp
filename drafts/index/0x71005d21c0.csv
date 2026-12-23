@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71005d21c0,372,drafts/game/CInfesterBallAIComponent/CInfesterBallAIComponent_CanCross_l5d21c0.cpp,control flow,20.2,74,anyu1222k,ours keeps constant 1 (handled store) in callee-saved w20 and reuses it for the return value; original uses w9

@@ -51,7 +51,8 @@ static_assert(__builtin_offsetof(UnkAutclastOwner_l3b6338, frozen) == 0x2c8, "la
 struct UnkChargeEntry_l3b6338 {
     u8 raw[0x28];
 };
-void fn_71003b6584(UnkChargeEntry_l3b6338* entry, f32 dt);
+struct UnkAutclastCharge_l3b6584;
+void fn_71003b6584(UnkAutclastCharge_l3b6584* self, f32 dt);
 
 struct UnkAutclastChargeAttack_l3b6338 {
     void** vtable;
@@ -77,7 +78,7 @@ inline CVector3D UpAxis(UnkAutclastOwner_l3b6338* owner) {
 void fn_71003b6338(UnkAutclastChargeAttack_l3b6338* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     for (UnkChargeEntry_l3b6338 *it = self->entries, *end = it + self->count; it != end; ++it)
-        fn_71003b6584(it, dt);
+        fn_71003b6584(reinterpret_cast<UnkAutclastCharge_l3b6584*>(it), dt);
 
     switch (self->state) {
     case 2: {

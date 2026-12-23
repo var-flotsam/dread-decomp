@@ -17,7 +17,8 @@ struct UnkNode_71004c3590;
 struct UnkWindTunnelNode;
 
 void CCooldownXBossLavaCarpetAttack_Construct(UnkNode_71004c3590* self);
-char* fn_71004c6168(char* p0);
+struct UnkDropsAttack_l4c6168;
+void fn_71004c6168(UnkDropsAttack_l4c6168* self);
 char* fn_71004c9834(char* p0);
 void fn_71004cb480(UnkWindTunnelNode* self);
 void fn_71004c2698(char* p0);
@@ -110,7 +111,7 @@ void fn_71004cf918(UnkCooldownXBossAIComponent_l4cf918* self) {
     self->vtable = g_unk_7101a3ed58 + 2;
     self->field_0x149a0 = 0;
     CCooldownXBossLavaCarpetAttack_Construct(reinterpret_cast<UnkNode_71004c3590*>(self->part_a));
-    fn_71004c6168(reinterpret_cast<char*>(self->part_b));
+    fn_71004c6168(reinterpret_cast<UnkDropsAttack_l4c6168*>(self->part_b));
     fn_71004c9834(reinterpret_cast<char*>(self->part_c));
     fn_71004cb480(reinterpret_cast<UnkWindTunnelNode*>(self->part_d));
     fn_71004c2698(reinterpret_cast<char*>(self->part_e));

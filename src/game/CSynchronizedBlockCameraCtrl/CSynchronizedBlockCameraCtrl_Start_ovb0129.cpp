@@ -30,16 +30,16 @@ struct UnkSyncSpan_b0129 {
 struct UnkSyncBlockCameraCtrlCtor_b0129 {
     void* vtable;
     u8 unk_0x8[0x20];
-    u32 field_0x28;  // 0x28
+    u32 priority;  // 0x28
     u8 unk_0x2c[0x35 - 0x2c];
-    bool field_0x35;
+    bool remove_when_replaced;
     u8 unk_0x36[0x9c - 0x36];
-    u32 field_0x9c;
+    u32 update_mode;
     u8 unk_0xa0[4];
-    u32 field_0xa4;
+    u32 update_period;
     u8 unk_0xa8[0xc0 - 0xa8];
-    f32 field_0xc0;
-    f32 field_0xc4;
+    f32 interp_speed;
+    f32 current_interp_speed;
     u8 unk_0xc8[0x2a0 - 0xc8];
     u64 field_0x2a0;
     u64 field_0x2a8;
@@ -77,12 +77,12 @@ void fn_7100a20b10(UnkSyncBlockCameraCtrlCtor_b0129* self) {
     self->field_0x30c = 0.0f;
     self->field_0x310 = 0.96f;
     self->field_0x314 = {};
-    self->field_0x28 = 3;
-    self->field_0x35 = true;
-    self->field_0xa4 = 0;
-    self->field_0x9c = 0;
-    self->field_0xc0 = 1000.0f;
-    self->field_0xc4 = 1000.0f;
+    self->priority = 3;
+    self->remove_when_replaced = true;
+    self->update_period = 0;
+    self->update_mode = 0;
+    self->interp_speed = 1000.0f;
+    self->current_interp_speed = 1000.0f;
 }
 
 struct UnkFixedCamera_fc;

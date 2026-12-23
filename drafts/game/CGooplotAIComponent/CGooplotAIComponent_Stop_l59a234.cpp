@@ -60,10 +60,15 @@ struct UnkGooplotList_l59a234 {
             allocator->Free(node);
             node = next;
         }
+        head = tail = nullptr;
         count = 0;
-        head = nullptr;
-        tail = nullptr;
     }
+};
+
+// The unit's tunable (g_unk_71726e72b8).
+struct UnkGooplotTunable_l59a234 {
+    u8 pad_0x0[0x48];
+    s32 step;  // 0x48
 };
 
 struct UnkGooplotState_l59a234 {
@@ -73,6 +78,16 @@ struct UnkGooplotState_l59a234 {
     u8 pad_0x30[0x49];
     bool field_0x79;
     bool field_0x7a;
+
+    // Empties the list and takes a step off the timer, which stops at 1.
+    void Restart(const UnkGooplotTunable_l59a234& tunable) {
+        list.Clear();
+        s32 left = timer;
+        left -= tunable.step;
+        field_0x7a = false;
+        field_0x79 = left > 1;
+        timer = left > 1 ? left : 1;
+    }
 };
 
 struct UnkGooplotOwner_l59a234 {
@@ -118,10 +133,5 @@ void fn_710059a234(UnkGooplotAI_l59a234* self, void* arg) {
     UnkGooplotState_l59a234& state = self->state;
     const f32 yaw = self->owner->GetAngle().y;
     self->owner->SetAngle(base::math::Vector3(0.0f, yaw, 0.0f));
-    state.list.Clear();
-    state.field_0x7a = false;
-    const s32 timer =
-        state.timer - *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(&g_unk_71726e72b8) + 0x48);
-    state.field_0x79 = timer > 1;
-    state.timer = timer > 1 ? timer : 1;
+    state.Restart(reinterpret_cast<const UnkGooplotTunable_l59a234&>(g_unk_71726e72b8));
 }

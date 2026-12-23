@@ -53,7 +53,7 @@ struct UnkDiveSegment_l4ea104 {
     }
 };
 
-bool fn_71004ea344(UnkDropterDive_ovb0132* self, u32 kind, f32* dir, f32* reach);
+bool fn_71004ea344(UnkDropterDive_ovb0132* self, bool aim, f32* dir, f32* reach);
 bool fn_71004ea588(UnkDropterDive_ovb0132* self);
 bool fn_71004ea7b0(UnkDropterDive_ovb0132* self);
 bool fn_71004ea914(UnkDropterDive_ovb0132* self);
@@ -61,11 +61,12 @@ bool fn_71004ea914(UnkDropterDive_ovb0132* self);
 static inline f32 Sign(f32 v) { return (s32)((v > 0.0f) - (v < 0.0f)); }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// CLEANUP(steering): fixed-store: two words of the dive parameters are cleared in one run
 void fn_71004ea104(UnkDropterDive_ovb0132* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     switch (self->state) {
     case 0:
-        if (fn_71004ea344(self, 1, self->dive_dir, &self->reach)) {
+        if (fn_71004ea344(self, true, self->dive_dir, &self->reach)) {
             f32 x = self->dive_dir[0];
             f32 y = self->dive_dir[1];
             f32 a = fabsf(y);

@@ -1,7 +1,10 @@
 // CAnimationComponent's unit: with a char class, fills the component's list of entries with those of the class
-// whose required flags the component allows, and gives the owner its tracks when the animation class names a
-// file for them. Names and layouts are placeholders.
+// whose required flags the component allows, and builds the animation tree when the animation class names a
+// resource for it. Names and layouts are placeholders.
+#include <memory>
+
 #include "base/core/CAsset.h"
+#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -10,8 +13,10 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkCountedRef_l2a6d38.h"
 #include "game/UnkTU1643.h"
+#include "game/UnkTU2542.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU399.h"
+#include "game/animtree/AnimTreeInstance.h"
 #include "types.h"
 
 // A counted reference whose move constructor starts empty and takes a new reference to the other's
@@ -91,39 +96,8 @@ struct UnkAnimOwner_l175df4 {
 // The owner's CCharClassAnimationComponent.
 struct UnkAnimClass_l175df4 {
     u8 pad_0x0[0x68];
-    base::global::StringPoolEntry* tracks_path;  // 0x68, a file path id's entry
+    base::global::StringPoolEntry* tree_path;  // 0x68, a file path id's entry
 };
-
-struct UnkAnimTracks_617c {
-    virtual void vf_0x0();
-    virtual ~UnkAnimTracks_617c();
-};
-
-template <class T>
-struct UnkOwnedPtr {
-    T* ptr;
-
-    UnkOwnedPtr() : ptr(nullptr) {}
-    ~UnkOwnedPtr() { Reset(nullptr); }
-    void Reset(T* p) {
-        T* old = ptr;
-        ptr = p;
-        if (old)
-            delete old;
-    }
-    T* Release() {
-        T* p = ptr;
-        ptr = nullptr;
-        return p;
-    }
-    UnkOwnedPtr& operator=(UnkOwnedPtr&& o) {
-        Reset(o.Release());
-        return *this;
-    }
-};
-
-// Creates the tracks the file with the path id `path` describes.
-UnkOwnedPtr<UnkAnimTracks_617c> fn_7100db27a8(void* factory, base::global::StringPoolEntry* const& path);
 
 struct UnkAnimTreeNode_ovb0097;
 
@@ -133,7 +107,7 @@ struct UnkAnimComponent_l175df4 {
     u8 pad_0x18[0x18];
     UnkAnimOwner_l175df4* owner;  // 0x30
     u8 pad_0x38[0x8];
-    UnkOwnedPtr<UnkAnimTracks_617c> tracks;               // 0x40
+    std::unique_ptr<animtree::AnimTreeInstance> tree;     // 0x40
     base::global::CRntVector<UnkAnimResRef_b52> entries;  // 0x48
     u32 allowed_flags;                                    // 0x70
 };
@@ -192,10 +166,11 @@ bool fn_7101175df4(UnkAnimComponent_l175df4* self) {
     }
 
     UnkAnimClass_l175df4* anim_class = AsAnimClass(self->anim_class);
-    if (anim_class->tracks_path != &g_file_path_pool->empty) {
-        if (!self->tracks.ptr)
-            self->tracks = fn_7100db27a8(g_unk_7172758b18, anim_class->tracks_path);
-        fn_71002d589c(reinterpret_cast<UnkAnimTreeNode_ovb0097*>(self->tracks.ptr), self->owner);
+    if (anim_class->tree_path != &g_file_path_pool->empty) {
+        if (!self->tree)
+            self->tree = fn_7100db27a8(
+                g_unk_7172758b18, reinterpret_cast<const base::global::CFilePathStrId&>(anim_class->tree_path));
+        fn_71002d589c(reinterpret_cast<UnkAnimTreeNode_ovb0097*>(self->tree.get()), self->owner);
     }
     return true;
 }

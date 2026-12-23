@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006f9524,1116,drafts/game/UnkTU1115/UnkTU1115_AddObject_l6f9524.cpp,control flow,8.6,247,lean-band4k-20261214,original keeps list fields and count in registers across fn_71006f8120 (same-TU readonly callee); ours spills;

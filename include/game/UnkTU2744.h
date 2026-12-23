@@ -37,3 +37,7 @@ UnkUnit2754Item* fn_71011ba1d4(UnkGuiRoot* root, const base::global::CStrId& nam
 void* fn_71011b8470(UnkGuiPathCache* self, const base::global::CFilePathStrId* key);
 bool fn_71011b3838(UnkGuiRoot* root);
 void fn_71011baa38(UnkGuiRoot* root, char* source, UnkLabelViewport** out, s32 frame);
+struct UnkRefPtr;
+struct UnkRefList_l1b77e8;
+// Removes the entry for the object `key` points at from a list of counted weak references.
+void fn_71011b77e8(UnkRefList_l1b77e8* self, const UnkRefPtr& key);

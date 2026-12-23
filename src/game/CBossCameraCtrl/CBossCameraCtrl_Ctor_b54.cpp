@@ -14,11 +14,11 @@ struct UnkStruct_7100763ed4;
 struct UnkBossCameraBase_b54 {
     void** vtable;
     u8 unk_0x8[0x20];
-    u32 field_0x28;
+    u32 priority;
     u8 unk_0x2c[0x9c - 0x2c];
-    u32 field_0x9c;
+    u32 update_mode;
     u8 unk_0xa0[4];
-    u32 field_0xa4;
+    u32 update_period;
     u8 unk_0xa8[0x2a0 - 0xa8];
     UnkBossCameraBase_b54() {
         fn_7100763ed4(reinterpret_cast<UnkStruct_7100763ed4*>(this));
@@ -38,9 +38,9 @@ struct UnkBossCameraCtrl_b54 : UnkBossCameraBase_b54 {
 };
 
 inline UnkBossCameraCtrl_b54::UnkBossCameraCtrl_b54() : list(0xf) {
-    field_0x28 = 2;
-    field_0xa4 = 0;
-    field_0x9c = 1;
+    priority = 2;
+    update_period = 0;
+    update_mode = 1;
 }
 
 void CBossCameraCtrl_Construct(UnkBossCameraCtrl_b54* self) {

@@ -42,6 +42,8 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkSetStatus.h"
+#include "game/UnkValueArg.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -747,4 +749,25 @@ void fn_710077afa4(UnkPairArray_b0230* self, base::UnkCollectionIter<UnkSetPair_
 
 void fn_710077b1e8(UnkPairArray_b0230* self, base::UnkCollectionIter<UnkSetPair_b0230>* out) {
     *out = base::UnkCollectionIter<UnkSetPair_b0230>(self->count, self->data + self->count);
+}
+
+// The reflected wrapper of fn_7100772cf8: hands a copy of the string id argument to the central unit.
+struct UnkCentralHolder_l77b638 {
+    u8 pad_0x0[0x8];
+    UnkCentral_b0230* central;  // 0x8
+};
+
+static inline void CallByName(UnkCentral_b0230* central, CStrId name) {
+    fn_7100772cf8(central, &name);
+}
+
+UnkSetStatus fn_710077b638(void* self, UnkCentralHolder_l77b638* holder, UnkValueArg* const* arg) {
+    UnkCentral_b0230* central = holder->central;
+    CallByName(central, (*arg)->Get<CStrId>());
+    UnkSetStatus status;
+    status.field_0x0 = 0;
+    status.field_0x8 = 0;
+    status.field_0x10 = 2;
+    status.field_0x14 = 1;
+    return status;
 }

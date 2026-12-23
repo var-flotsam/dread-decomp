@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009f1f60,1376,drafts/game/CCharClassSceneModelAnimationComponent/fn_71009f1f60.cpp,operations,46.2,177,lean-fam0a,8 bytes short: the original saves/restores x19/x24 around the file-path id's inline constructor (strlen path);
+0x71009f1f60,1376,drafts/game/CCharClassSceneModelAnimationComponent/CCharClassSceneModelAnimationComponent_Read_l9f1f60.cpp,match,100.0,0,laneb2,byte match; held: it also emits 0x71009f2970; which src/lifted/lifted_09f.cpp defines: needs that generated file rerun

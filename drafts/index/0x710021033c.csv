@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710021033c,1048,drafts/game/UnkTU299/UnkTU299_Construct_l21033c.cpp,operations,68.3,81,anyu1222o,sixth array only: original addresses it through x22=self+0xf0 (mov; two str xzr; pre-index); ours through x19
+0x710021033c,1048,drafts/game/UnkTU299/UnkTU299_Construct_l21033c.cpp,operations,68.7,80,lanec1,only the sixth array's setup differs (two instructions): the original addresses it through self+0xf0 in x22 (p

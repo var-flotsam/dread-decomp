@@ -62,9 +62,9 @@ void fn_7100655280(UnkRedenkiController_b55* self, UnkTarget* target) {
         g_unk_71726da048 = manager;
     }
     u64 key = billboard->field_0xd0->field_0x30;
-    fn_7100745440(target, fn_7100e1cb50(manager, &key, g_unk_710164a430), 0);
+    fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(target), fn_7100e1cb50(manager, &key, g_unk_710164a430), 0);
     u8 value = fn_71007452a4(target) + 128;
-    fn_71007456fc(target, value);
+    fn_71007456fc(reinterpret_cast<UnkUnit2560Element*>(target), value);
     target->field_0x168 = value;
     if (target->field_0x160 < 0.0f)
         target->field_0x160 = -target->field_0x160;

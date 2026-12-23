@@ -9,7 +9,7 @@ struct UnkGroup_l74b41c {
     u8 pad_0x0[0x24];
     bool active;  // 0x24
     u8 pad_0x25[0x93];
-    UnkSwarmMember_ovb6** members;  // 0xb8
+    UnkUnit2560Element** members;  // 0xb8
     u32 count;                      // 0xc0
     u8 pad_0xc4[0x84];
 };
@@ -42,7 +42,7 @@ static inline f32 SquaredStep(f32 from, f32 to) {
 }
 
 // The squared distance from a member to a point.
-static inline f32 MemberDistSq(UnkSwarmMember_ovb6* member, const base::math::CVector3D* point) {
+static inline f32 MemberDistSq(UnkUnit2560Element* member, const base::math::CVector3D* point) {
     UnkVec3Result position = GetPositionFromParentAndOffset(reinterpret_cast<UnkStruct_71007455dc*>(member));
     return SquaredStep(position.x, point->x) + SquaredStep(position.y, point->y) +
            SquaredStep(position.z, point->z);
@@ -59,7 +59,7 @@ u32 fn_710074b41c(UnkSwarmController_A3_b72* controller, const base::math::CVect
         if (groups->Has(i) && groups->groups[i].active) {
             UnkGroup_l74b41c* group = &groups->groups[i];
             for (u64 j = 0; j < group->count; ++j) {
-                UnkSwarmMember_ovb6* member = group->members[j];
+                UnkUnit2560Element* member = group->members[j];
                 if (member && fn_7100744e1c(member) && MemberDistSq(member, point) < distance_sq)
                     ++total;
             }

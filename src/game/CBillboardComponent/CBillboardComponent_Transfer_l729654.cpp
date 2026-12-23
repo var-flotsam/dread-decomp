@@ -71,7 +71,7 @@ s32 fn_7100729654(UnkSwarmGroups_ovb6* groups, UnkSwarmGroup_ovb6* source, UnkSw
     u32 moved = 0;
     for (s32 i = count - 1; moved < wanted && i >= 0; --i) {
         UnkBillboard_l729654* billboard = from->Get(i);
-        if (fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(billboard))) {
+        if (fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(billboard))) {
             if (collision)
                 CBillboardCollisionComponent_MoveMappedKeyCountToId(
                     collision, reinterpret_cast<UnkBillboardKey_b66a4*>(billboard), into->id);

@@ -5,6 +5,7 @@
 #include "types.h"
 
 struct UnkParent_71007455dc;
+struct UnkUnit2560Element;
 
 struct UnkStruct_71007455dc {
     u8 unk_0x0[0x10];
@@ -24,7 +25,8 @@ UnkVec3Result GetPositionFromParentAndOffset(UnkStruct_71007455dc* self) {
 }
 
 // The other way round: stores `pos` as the offset from the parent's position (or as it is, as above).
-void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos) {
+void fn_710074566c(UnkUnit2560Element* element, const f32* pos) {
+    UnkStruct_71007455dc* self = reinterpret_cast<UnkStruct_71007455dc*>(element);
     if (self->parent && self->mode != 1) {
         UnkVec3Result p = fn_7100745e24(self->parent);
         self->offset = UnkVec3Result(pos[0] - p.x, pos[1] - p.y, pos[2] - p.z);

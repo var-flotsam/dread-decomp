@@ -168,7 +168,7 @@ void fn_710074c390(UnkSwarmController_74c390* self, f32 dt) {
                     pos.x = dx + pos.x;
                     pos.y = pos.y + dy;
                     pos.z = pos.z + dz;
-                    fn_710074566c(reinterpret_cast<UnkStruct_71007455dc*>(member), &pos.x);
+                    fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(member), &pos.x);
                 }
             }
         }

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001931dc,256,drafts/game/UnkTU211/UnkTU211_Update_l1931dc.cpp,control flow,25.0,42,lean-j,original keeps the any-active flag as a cset bool tested with tbnz and folds the empty-parts path into it; our
+0x71001931dc,256,drafts/game/UnkTU211/UnkTU211_Update_l1931dc.cpp,control flow,40.6,38,lanec2,same size and frame; opcodes 90.6% in order; first loop matches with a local count; the second loop's latch st

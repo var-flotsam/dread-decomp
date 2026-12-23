@@ -315,7 +315,6 @@ struct UnkAssignedRecord_f78e68;
 
 // The original returns `self`; src/game_d63c74/fn_7100f78e68.cpp declares it void, with `other` const
 // (it is moved from).
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkAssignedRecord_f78e68* fn_7100f477a0(UnkAssignedRecord_f78e68* dst, const UnkAssignedRecord_f78e68* src) {
     using namespace env_move_assign;
     CEnvironmentData* self = reinterpret_cast<CEnvironmentData*>(dst);

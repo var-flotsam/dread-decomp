@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001e2acc,856,drafts/game/UnkTU263/UnkTU263_SetParam_l1e2acc.cpp,operations,59.9,81,anyu1222o,operations: ours 888 B vs 856 B; region-upload case 6 insns short inline and extra code after the shared colou
+0x71001e2acc,856,drafts/game/UnkTU263/UnkTU263_SetParam_l1e2acc.cpp,conditions,93.5,14,lanec2,856 B; same size: the pending flag tested with cbz where the original has tbz #0; and the order of the screen

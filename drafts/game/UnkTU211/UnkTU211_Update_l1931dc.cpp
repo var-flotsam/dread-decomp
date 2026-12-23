@@ -26,20 +26,6 @@ struct Unk_71001931dc {
     u8 pad_0x80[0x1d8];
     bool parts_enabled;  // 0x258
     bool forward_enabled;  // 0x259
-
-    bool AnyPartActive() const {
-        u8 found = 0;
-        for (u64 i = 0; i < part_count && !found; ++i)
-            found = parts[i]->active;
-        return found != 0;
-    }
-
-    bool AnyChildBusy() const {
-        bool found = false;
-        for (u64 i = 0; i < child_count && !found; ++i)
-            found = children[i]->state != 0;
-        return found;
-    }
 };
 
 char* fn_710016f79c(char* p0);
@@ -47,10 +33,14 @@ void fn_710016fd48(UnkChild_71001931dc* child, UnkArg_71001931dc* arg);
 
 void fn_71001931dc(Unk_71001931dc* self, UnkArg_71001931dc* arg) {
     bool busy = false;
-    if (self->parts_enabled)
-        busy = self->AnyPartActive();
-    if (!busy)
-        busy = self->AnyChildBusy();
+    if (self->parts_enabled) {
+        u32 count = self->part_count;
+        for (u64 i = 0; i < count && !busy; ++i)
+            busy = self->parts[i]->active;
+    }
+    u32 count = self->child_count;
+    for (u64 i = 0; i < count && !busy; ++i)
+        busy = self->children[i]->state != 0;
     if (busy && self->forward_enabled) {
         for (u64 i = 0; i < self->child_count; ++i)
             fn_710016fd48(self->children[i], arg);

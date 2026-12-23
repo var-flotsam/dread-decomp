@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004c6b44,1504,drafts/game/CCooldownXBossLavaDropsAttack/fn_71004c6b44.cpp,registers or order,84.6,58,sib-cloud-c,instruction scheduling in the 4 switch cases (tunable store vs hash constants)
+0x71004c6b44,1504,drafts/game/CCooldownXBossLavaDropsAttack/CCooldownXBossLavaDropsAttack_Update_l4c6b44.cpp,match,100.0,0,laneb1,byte match; held: needs a ceiling; own-table; 0 to 1

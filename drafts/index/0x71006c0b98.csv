@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006c0b98,672,drafts/game/CSluggerSpitAttack/CSluggerSpitAttack_Start_l6c0b98.cpp,registers or order,82.7,29,anyu1222h,ours reloads self->owner (x21) after fn_7100079b18 in the angle compute path (load PRE) and reuses it for GetM
+0x71006c0b98,672,drafts/game/CSluggerSpitAttack/CSluggerSpitAttack_Start_l6c0b98.cpp,registers or order,90.5,16,laneb1,only the reload of self->owner after GetAngle: ours loads it on the compute path (load PRE); the original in t

@@ -1,6 +1,7 @@
 // CIngameMenu (unit 1681): whether an item is still the best of its line, that is, the inventory holds
 // none of the items that supersede it (beams, missiles, suits, jumps); true without an inventory.
 // Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/GUI/CIngameMenu.h"
@@ -25,7 +26,7 @@ static inline bool Has(UnkInventory* inventory, UnkPropertyEx<>& item) {
 }
 
 // NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-bool fn_7100b30928(UnkIngameMenu* self, const CStrId& item) {
+bool fn_7100b30928(UnkNoArg, const CStrId& item) {
     UnkInventory* inventory = static_cast<UnkInventory*>(fn_7100df55e4(g_unk_7101d47310));
     if (!inventory)
         return true;

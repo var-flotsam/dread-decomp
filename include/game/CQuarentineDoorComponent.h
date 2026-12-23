@@ -7,3 +7,5 @@
 
 struct UnkQuarentineDoor_b54;
 void ApplyDoorOpenState(UnkQuarentineDoor_b54* self, bool flag);
+extern char g_unk_7101a73188[];  // the component's vtable
+extern char g_unk_7101a733c8[];  // its state machine's vtable

@@ -61,7 +61,7 @@ struct UnkBillboardDef_l724668 {
 
 struct UnkBillboardItem_l724668 {
     u8 pad_0x0[0xb8];
-    UnkSwarmMember_ovb6** keys;  // 0xb8
+    UnkUnit2560Element** keys;  // 0xb8
     u32 keyCount;                // 0xc0
     u8 pad_0xc4[0x84];
 };
@@ -169,7 +169,7 @@ UnkQueryResult_l724668 fn_7100724668(UnkBillboardCollision_l724668* self, UnkQue
     UnkContactPoint best = {Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), Vector3(0.0f, 0.0f, 0.0f), 0, 0};
     f32 bestDist = 3.4028235e38f;
     for (u64 i = 0; i < item->keyCount; ++i) {
-        UnkSwarmMember_ovb6* key = item->keys[i];
+        UnkUnit2560Element* key = item->keys[i];
         if (key && !fn_7100744e1c(key))
             continue;
         {

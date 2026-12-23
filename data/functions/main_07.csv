@@ -1,5 +1,5 @@
 address,size,name,name_source,subsystem,status
-0x71007003b4,480,fn_71007003b4,unknown,unknown,U
+0x71007003b4,480,fn_71007003b4,unknown,unknown,O
 0x7100700594,416,fn_7100700594,unknown,unknown,m
 0x7100700734,1572,fn_7100700734,unknown,game/components?,U
 0x7100700d58,192,fn_7100700d58,unknown,unknown,O
@@ -74,7 +74,7 @@ address,size,name,name_source,subsystem,status
 0x7100702e98,36,fn_7100702e98,unknown,game/ai?,O
 0x7100702ebc,4,fn_7100702ebc,unknown,game/ai?,O
 0x7100702ec0,4,fn_7100702ec0,unknown,game/ai?,O
-0x7100702ec4,404,fn_7100702ec4,unknown,game/ai?,U
+0x7100702ec4,404,fn_7100702ec4,unknown,game/ai?,O
 0x7100703058,268,fn_7100703058,unknown,game/ai?,U
 0x7100703164,212,fn_7100703164,unknown,game/ai?,O
 0x7100703240,140,fn_7100703240,unknown,game/ai?,O
@@ -115,7 +115,7 @@ address,size,name,name_source,subsystem,status
 0x7100703d64,36,fn_7100703d64,unknown,game/ai?,O
 0x7100703d88,72,fn_7100703d88,unknown,unknown,O
 0x7100703dd0,4,fn_7100703dd0,unknown,unknown,O
-0x7100703dd4,536,fn_7100703dd4,unknown,unknown,U
+0x7100703dd4,536,fn_7100703dd4,unknown,unknown,m
 0x7100703fec,432,fn_7100703fec,unknown,game/components?,M
 0x710070419c,1588,fn_710070419c,unknown,game/components?,U
 0x71007047d0,248,fn_71007047d0,unknown,game/ai?,O
@@ -350,12 +350,12 @@ address,size,name,name_source,subsystem,status
 0x710070d970,192,fn_710070d970,unknown,unknown,O
 0x710070da30,68,fn_710070da30,unknown,game?,O
 0x710070da74,536,fn_710070da74,unknown,game?,O
-0x710070dc8c,364,fn_710070dc8c,unknown,unknown,U
+0x710070dc8c,364,fn_710070dc8c,unknown,unknown,O
 0x710070ddf8,292,fn_710070ddf8,unknown,unknown,O
 0x710070df1c,32,fn_710070df1c,unknown,game/components?,O
 0x710070df3c,4,fn_710070df3c,unknown,unknown,O
 0x710070df40,188,CanAnimationTrackAcceptRequest,inferred,game/components?,O
-0x710070dffc,956,fn_710070dffc,unknown,unknown,U
+0x710070dffc,956,fn_710070dffc,unknown,unknown,O
 0x710070e3b8,16,fn_710070e3b8,unknown,animation?,O
 0x710070e3c8,36,fn_710070e3c8,unknown,animation?,O
 0x710070e3ec,648,fn_710070e3ec,unknown,unknown,U
@@ -925,7 +925,7 @@ address,size,name,name_source,subsystem,status
 0x710072f844,780,CCharClassBillboardComponent_FillPoolFromPaths,inferred,game/characters?,O
 0x710072fb50,580,fn_710072fb50,unknown,game/characters?,O
 0x710072fd94,204,fn_710072fd94,unknown,game/characters?,O
-0x710072fe60,820,fn_710072fe60,unknown,game/characters?,U
+0x710072fe60,820,fn_710072fe60,unknown,game/characters?,O
 0x7100730194,336,fn_7100730194,unknown,game/characters?,O
 0x71007302e4,344,CCharClassBillboardComponent_ReturnItemToPool,inferred,game/characters?,O
 0x710073043c,2028,CCharClassBillboardComponent_ReadFromFile,inferred,game/characters?,O
@@ -1029,7 +1029,7 @@ address,size,name,name_source,subsystem,status
 0x7100736b6c,736,fn_7100736b6c,unknown,game/characters?,M
 0x7100736e4c,604,fn_7100736e4c,unknown,game/characters?,O
 0x71007370a8,36,fn_71007370a8,unknown,game/characters?,O
-0x71007370cc,900,fn_71007370cc,unknown,game/characters?,U
+0x71007370cc,900,fn_71007370cc,unknown,game/characters?,O
 0x7100737450,648,fn_7100737450,unknown,game/characters?,O
 0x71007376d8,8,fn_71007376d8,unknown,game/characters?,O
 0x71007376e0,28,CCharClassSwarmControllerComponent::refl_GetDynamicClass,reflection,game/characters,O
@@ -1447,7 +1447,7 @@ address,size,name,name_source,subsystem,status
 0x71007593dc,20,fn_71007593dc,unknown,game?,O
 0x71007593f0,20,fn_71007593f0,unknown,game?,O
 0x7100759404,60,fn_7100759404,unknown,unknown,O
-0x7100759440,1780,fn_7100759440,unknown,unknown,U
+0x7100759440,1780,fn_7100759440,unknown,unknown,O
 0x7100759b34,556,CBreakableTileGroupComponent_ReadTileStatesAndWriteFakeHusks,inferred,unknown,O
 0x7100759d60,20,fn_7100759d60,unknown,unknown,O
 0x7100759d74,68,fn_7100759d74,unknown,game?,O
@@ -1894,7 +1894,7 @@ address,size,name,name_source,subsystem,status
 0x7100767950,124,fn_7100767950,unknown,game?,O
 0x71007679cc,132,fn_71007679cc,unknown,game?,O
 0x7100767a50,336,fn_7100767a50,unknown,game?,O
-0x7100767ba0,968,fn_7100767ba0,unknown,game?,U
+0x7100767ba0,968,fn_7100767ba0,unknown,game?,O
 0x7100767f68,8,fn_7100767f68,unknown,game?,O
 0x7100767f70,28,CCameraFX_OscillationShake::refl_GetDynamicClass,reflection,game,O
 0x7100767f8c,8,CCameraFX_OscillationShake::refl_Equals,reflection,game,O
@@ -2028,12 +2028,12 @@ address,size,name,name_source,subsystem,status
 0x710077040c,80,fn_710077040c,unknown,unknown,O
 0x710077045c,456,fn_710077045c,unknown,game/components?,O
 0x7100770624,2624,fn_7100770624,unknown,unknown,U
-0x7100771064,756,fn_7100771064,unknown,unknown,U
+0x7100771064,756,fn_7100771064,unknown,unknown,O
 0x7100771358,1128,fn_7100771358,unknown,unknown,O
 0x71007717c0,628,fn_71007717c0,unknown,unknown,O
 0x7100771a34,624,fn_7100771a34,unknown,unknown,O
 0x7100771ca4,512,fn_7100771ca4,unknown,unknown,O
-0x7100771ea4,1104,fn_7100771ea4,unknown,unknown,U
+0x7100771ea4,1104,fn_7100771ea4,unknown,unknown,O
 0x71007722f4,464,fn_71007722f4,unknown,unknown,U
 0x71007724c4,332,fn_71007724c4,unknown,game/components?,U
 0x7100772610,136,fn_7100772610,unknown,unknown,O
@@ -2059,7 +2059,7 @@ address,size,name,name_source,subsystem,status
 0x71007740f0,156,fn_71007740f0,unknown,unknown,O
 0x710077418c,396,fn_710077418c,unknown,unknown,O
 0x7100774318,440,fn_7100774318,unknown,unknown,O
-0x71007744d0,1284,fn_71007744d0,unknown,unknown,U
+0x71007744d0,1284,fn_71007744d0,unknown,unknown,O
 0x71007749d4,336,fn_71007749d4,unknown,unknown,O
 0x7100774b24,608,fn_7100774b24,unknown,unknown,O
 0x7100774d84,580,fn_7100774d84,unknown,unknown,O
@@ -2344,7 +2344,7 @@ address,size,name,name_source,subsystem,status
 0x710077b5e4,28,CCentralUnitComponent::refl_TypeOf,reflection,game/components,O
 0x710077b600,44,CCentralUnitComponent::refl_Construct,reflection,game/components,O
 0x710077b62c,12,CCentralUnitComponent::refl_Destroy,reflection,game/components,O
-0x710077b638,204,fn_710077b638,unknown,unknown,U
+0x710077b638,204,fn_710077b638,unknown,unknown,O
 0x710077b704,60,fn_710077b704,unknown,unknown,O
 0x710077b740,52,fn_710077b740,unknown,unknown,O
 0x710077b774,52,fn_710077b774,unknown,unknown,O
@@ -4413,7 +4413,7 @@ address,size,name,name_source,subsystem,status
 0x71007d3374,4,fn_71007d3374,unknown,game?,O
 0x71007d3378,4,fn_71007d3378,unknown,game?,O
 0x71007d337c,392,fn_71007d337c,unknown,game?,O
-0x71007d3504,404,fn_71007d3504,unknown,game?,U
+0x71007d3504,404,fn_71007d3504,unknown,game?,O
 0x71007d3698,32,fn_71007d3698,unknown,game?,O
 0x71007d36b8,28,CEmmyFloorSlideCameraCtrl::refl_GetDynamicClass,reflection,game,O
 0x71007d36d4,8,CEmmyFloorSlideCameraCtrl::refl_Equals,reflection,game,O
@@ -4622,7 +4622,7 @@ address,size,name,name_source,subsystem,status
 0x71007d9e34,220,fn_71007d9e34,unknown,game?,O
 0x71007d9f10,36,fn_71007d9f10,unknown,game?,O
 0x71007d9f34,36,fn_71007d9f34,unknown,game?,O
-0x71007d9f58,1052,fn_71007d9f58,unknown,game?,U
+0x71007d9f58,1052,fn_71007d9f58,unknown,game?,O
 0x71007da374,124,fn_71007da374,unknown,game?,O
 0x71007da3f0,76,fn_71007da3f0,unknown,game?,O
 0x71007da43c,316,fn_71007da43c,unknown,game?,O
@@ -4778,7 +4778,7 @@ address,size,name,name_source,subsystem,status
 0x71007df978,8,CQuarentineDoorComponent::refl_Equals,reflection,game/components,O
 0x71007df980,8,CQuarentineDoorComponent::refl_Hash,reflection,game/components,O
 0x71007df988,28,CQuarentineDoorComponent::refl_TypeOf,reflection,game/components,O
-0x71007df9a4,312,CQuarentineDoorComponent::refl_Construct,reflection,game/components,U
+0x71007df9a4,312,CQuarentineDoorComponent::refl_Construct,reflection,game/components,m
 0x71007dfadc,4,CQuarentineDoorComponent::refl_CopyConstruct,reflection,game/components,O
 0x71007dfae0,4,CQuarentineDoorComponent::refl_MoveConstruct,reflection,game/components,O
 0x71007dfae4,12,CQuarentineDoorComponent::refl_Destroy,reflection,game/components,O

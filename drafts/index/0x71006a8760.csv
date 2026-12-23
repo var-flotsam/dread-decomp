@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006a8760,596,drafts/game/CShakernautPiercingLaserAttack/CShakernautPiercingLaserAttack_Aim_l6a8760.cpp,registers or order,94.6,8,nearmiss85,segment start now int copy; left: fadd operand order and fmov/store order in the node-found branch

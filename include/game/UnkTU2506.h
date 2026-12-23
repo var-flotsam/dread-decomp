@@ -29,3 +29,10 @@ void fn_7100d4b0f4(UnkGroupArray_ovb0244* self, u32 capacity);
 char* fn_7100d4b2fc(char* p0, char* p1);
 // Detaches a collider group from the owner before its entry is released.
 void fn_7100d47038(UnkTU2506Owner_ld46ca0* self, UnkCollider_ld46ca0* collider);
+struct UnkBounds_ld47a40;
+struct UnkShape_ld47a40;
+struct UnkTracker_ld47a40;
+struct UnkWorld_ld47a40;
+// Runs the pair test of a shape against every other shape.
+void fn_7100d497b0(UnkWorld_ld47a40* self, UnkTracker_ld47a40* tracker, f32 time, UnkShape_ld47a40* shape, u16 flags,
+                   u32 layers, u32 value, const UnkBounds_ld47a40* bounds);

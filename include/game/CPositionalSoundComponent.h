@@ -4,4 +4,8 @@
 // 0x7101149edc-0x710114d604). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkPositionalSound_l14bfac;
+
 extern void* g_unk_7101cb3570[];
+void fn_710114bfac(UnkPositionalSound_l14bfac* self, f32 volume, f32 time);

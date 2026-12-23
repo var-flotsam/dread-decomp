@@ -4175,7 +4175,7 @@ address,size,name,name_source,subsystem,status
 0x7100c7a938,20,base::reflection::ValueOps<game::curves::EProcessorType>::MoveAssign,reflection,engine/reflection,O
 0x7100c7a950,412,fn_7100c7a950,unknown,engine/reflection?,O
 0x7100c7aaec,108,fn_7100c7aaec,unknown,game/ai?,O
-0x7100c7ab58,1876,fn_7100c7ab58,unknown,game/ai?,U
+0x7100c7ab58,1876,fn_7100c7ab58,unknown,game/ai?,O
 0x7100c7b2b0,140,fn_7100c7b2b0,unknown,unknown,O
 0x7100c7b33c,4,fn_7100c7b33c,unknown,engine/reflection?,O
 0x7100c7b340,140,fn_7100c7b340,unknown,unknown,O
@@ -4706,7 +4706,7 @@ address,size,name,name_source,subsystem,status
 0x7100c95128,12,CItemDestructionLogicAction::refl_Destroy,reflection,game/ai,O
 0x7100c95134,80,fn_7100c95134,unknown,game/ai?,O
 0x7100c95190,160,fn_7100c95190,unknown,game/ai?,O
-0x7100c95230,1632,fn_7100c95230,unknown,unknown,U
+0x7100c95230,1632,fn_7100c95230,unknown,unknown,O
 0x7100c95890,300,fn_7100c95890,unknown,unknown,O
 0x7100c959bc,172,fn_7100c959bc,unknown,unknown,U
 0x7100c95a68,32,fn_7100c95a68,unknown,game/ai?,O

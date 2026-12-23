@@ -1,5 +1,5 @@
 // CShelmitAIComponent unit (tools/tu_map.py unit 1054). fn_71006bbf5c: unless told to skip, calls
-// fn_71006baa5c(self, 0, 0) once the value at +0x14790 has reached the value at +0x620 of the target at
+// fn_71006baa5c(self, false, false) once the value at +0x14790 has reached the value at +0x620 of the target at
 // +0x146c8. Names and layouts are placeholders.
 #include "game/CShelmitAIComponent.h"
 #include "types.h"
@@ -15,15 +15,15 @@ struct UnkShelmitState_b49a3 {
     f32 value;  // 0xc8
 };
 
-struct UnkShelmitAI_b49a3 {
+struct UnkShelmitGrapple_b49a3 {
     u8 pad_0x0[0x146c8];
     UnkShelmitState_b49a3 state;  // 0x146c8
 };
 
-void CShelmitAIComponent_CheckMinGrapplePullTimeToBreak(UnkShelmitAI_b49a3* self, void* arg, u32 skip) {
+void CShelmitAIComponent_CheckMinGrapplePullTimeToBreak(UnkShelmitGrapple_b49a3* self, void* arg, u32 skip) {
     UnkShelmitTarget_b49a3* target;
     // Expected not to call: the original places the call after the return.
     bool reached = skip == 0 && (target = self->state.target) != nullptr && self->state.value >= target->limit;
     if (__builtin_expect(reached, 0))
-        fn_71006baa5c(self, 0, 0);
+        fn_71006baa5c(reinterpret_cast<UnkShelmitAI_b49a3*>(self), false, false);
 }

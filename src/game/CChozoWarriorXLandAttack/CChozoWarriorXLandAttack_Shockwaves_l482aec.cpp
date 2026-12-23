@@ -120,7 +120,8 @@ static inline UnkWeakTarget* SpawnWave(UnkLandWave_l482aec& wave, UnkLandOwner_l
                                                           reinterpret_cast<UnkActor*>(owner)));
 }
 
-void fn_710048f9d4(UnkWarriorXAI_l482aec* ai, UnkHandleRef_l482aec* left, UnkHandleRef_l482aec* right, f32 t);
+struct UnkSelf_48f9d4;  // the warrior's AI component, as its own unit lays it out
+void fn_710048f9d4(UnkSelf_48f9d4* self, UnkHandleRef_l482aec* left, UnkHandleRef_l482aec* right, f32 duration);
 
 struct UnkLandAttack_l482aec {
     u8 pad_0x0[0x8];
@@ -170,5 +171,5 @@ void fn_7100482aec(UnkLandAttack_l482aec* self) {
     f32 t = (left_x - self->owner->xform.m[0][3]) / LandTunables().wave_speed;
     UnkHandleRef_l482aec left_ref(fn_7100d78378(left));
     UnkHandleRef_l482aec right_ref(fn_7100d78378(right));
-    fn_710048f9d4(ai, &left_ref, &right_ref, t);
+    fn_710048f9d4(reinterpret_cast<UnkSelf_48f9d4*>(ai), &left_ref, &right_ref, t);
 }

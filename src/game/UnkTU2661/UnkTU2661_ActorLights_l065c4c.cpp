@@ -97,8 +97,8 @@ struct UnkCreateFlags_l065c4c {
     explicit UnkCreateFlags_l065c4c(u32 value) : bits(value) {}
     UnkCreateFlags_l065c4c(const UnkCreateFlags_l065c4c& other) : bits(other.bits) {}
 };
-bool fn_710117617c(UnkAnimComponent_617c* self, base::global::StringPoolEntry* const& path);
-extern base::global::StringPoolEntry* g_unk_7172a0ae48;
+bool fn_710117617c(UnkAnimComponent_617c* self, const CFilePathStrId& path);
+extern CFilePathStrId g_unk_7172a0ae48;  // the path of the animation tree
 // The actor factory's create call as made here: the flags go by value (a temporary).
 using CreateActor_l065c4c = ReflectedObject* (*)(UnkActorDefFactory*, const CRntString*, base::core::CAsset*,
                                                  UnkCreateFlags_l065c4c, void*);

@@ -89,7 +89,7 @@ s32 fn_7100df78cc(UnkGameManager* manager, const base::global::CRntString& name,
 base::global::CStrId fn_7100de9c30(UnkGameManager*);
 void fn_7100df31b8(UnkGameManager* self, bool a, bool keep, u32 value, base::global::CStrId id, bool c);
 void fn_7100df28d0(UnkGameManager* manager, const base::global::CRntString& a, const base::global::CRntString& b, const base::global::CRntString& c, const base::global::CStrId& id, u32 flag, const base::global::CRntString& d, const base::global::CStrId& e, u32 f, void* g, f32 h);
-void fn_7100dfd174(UnkGameManager* self, base::global::CRntString* name, base::global::CRntString* tag, bool flag, u32 kind, const UnkSaveGamePair_b54& extra);
+s32 fn_7100dfd174(UnkGameManager* self, base::global::CRntString* name, base::global::CRntString* tag, bool flag, bool e, const UnkSaveGamePair_b54& extra);
 UnkCamCtrl_ovb5* fn_7100df2404(UnkGameManager* manager, const base::global::CStrId& id);
 base::global::CRntString fn_7100dfb330(UnkGameManager* self);
 bool fn_7100dfc0c8(UnkGameManager* self, const base::UnkNamedEntry* a, const base::UnkNamedEntry* b, bool c, bool d, bool e, bool f, u32 slot, s32 mode);
@@ -139,5 +139,12 @@ struct UnkLoadResult;
 void fn_7100de8ac4(UnkLoadResult* self);
 // Runs a callback over the manager's entities.
 struct UnkSmallFunction_b205;
-void fn_7100dec38c(UnkGameManager* self, UnkSmallFunction_b205* f, f32 dt, bool flag, u32 a, u32 b);
 UnkEnergy_b0164* fn_7100df55c8(UnkGameManager* self);
+void fn_7100dec38c(UnkGameManager* self, UnkSmallFunction_b205* f, f32 dt, bool with_target, bool with_extra,
+                   bool in_viewer);
+void* fn_7100dec7a0(void* self);
+// Whether the in-game mode is running and one of four buttons is pressed.
+bool fn_7100de4a60();
+struct UnkResetManager_ldfe560;
+// Resets the scenario state and loads the scenario the blackboard at `index` names, if any.
+void fn_7100dfe560(UnkResetManager_ldfe560* self, u32 index);
