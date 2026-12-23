@@ -7,6 +7,7 @@
 
 #include "reflected/CComponent.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/game/logic/collision/EColMat.h"
 #include "types.h"
 
 class CCollisionMaterialCacheComponent : public CComponent {
@@ -27,8 +28,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCollisionMaterialCacheComponent() override;
-    u32 floor_material;  // 0x40: the material of the floor the owner is on (the name is inferred)
-    u32 last_floor_material;  // 0x44: the material before floor_material (the name is inferred)
+    game::logic::collision::EColMat floor_material;  // 0x40: the material of the last valid floor the owner was on, kept while it is in the air (the name is inferred)
+    game::logic::collision::EColMat last_floor_material;  // 0x44: the material before floor_material (the name is inferred)
 };
 static_assert(sizeof(CCollisionMaterialCacheComponent) == 0x48, "CCollisionMaterialCacheComponent size");
 #pragma GCC diagnostic push
