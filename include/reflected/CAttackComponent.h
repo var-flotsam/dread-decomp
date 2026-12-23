@@ -33,7 +33,7 @@ public:
     ~CAttackComponent() override;
     CollisionListener collision_listener;  // 0x40: its interface to a collision component (the name is inferred)
     bool attacking = false;  // 0x48: whether an attack is being made (the name is inferred)
-    bool any_entity_hit = false;  // 0x49: whether the combo has hit anything (the name is inferred, after that property key)
+    bool any_entity_hit = false;  // 0x49: whether the combo has hit anything, which the property AnyEntityHittedOnCurrentCombo answers with it; nothing was found that sets it (the name is inferred, after that property)
     bool keep_attack = false;  // 0x4a: whether the attack in progress goes on (the name is inferred)
     f32 last_attack_time;  // 0x4c: when the last attack ended (the name is inferred)
     HitPoint last_hit = {};  // 0x50: where the last hit struck (the name is inferred)
