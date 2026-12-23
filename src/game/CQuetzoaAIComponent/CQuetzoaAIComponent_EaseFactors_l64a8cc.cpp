@@ -73,12 +73,12 @@ struct UnkQuetzoaAI_l64a8cc {
 };
 static_assert(__builtin_offsetof(UnkQuetzoaAI_l64a8cc, up_down) == 0x14ad8, "layout");
 
-inline s32 Sign(f32 v) {
+inline s32 Sign_l64a8cc(f32 v) {
     return (v > 0.0f) - (v < 0.0f);
 }
 
 // Moves `value` towards `target` by at most `step`.
-inline void Approach(f32& value, const f32& target, f32 step) {
+inline void Approach_l64a8cc(f32& value, const f32& target, f32 step) {
     if (target > value) {
         const f32 high = value + step;
         value = target < high ? target : high;
@@ -109,7 +109,7 @@ void fn_710064a8cc(UnkQuetzoaAI_l64a8cc* self, f32 dt) {
     const f32 dir_x = velocity.x * inv;
     const f32 dir_y = velocity.y * inv;
     const f32 facing = fn_710002614c(&self->owner->transform).m[2];
-    f32 front_back = movement->scale * (dir_x * Sign(facing));
+    f32 front_back = movement->scale * (dir_x * Sign_l64a8cc(facing));
     const f32 up_down = dir_y * movement->scale;
     UnkQuetzoaMoveSlot_l64a8cc* slot = mover->slot;
     if (slot->entry && slot->entry->state && slot->entry->state->kind == 2 && slot->field_0x10)
@@ -122,10 +122,10 @@ void fn_710064a8cc(UnkQuetzoaAI_l64a8cc* self, f32 dt) {
     factor.speed = speed;
     const f32 previous = factor.value;
     const f32 step = speed * dt;
-    Approach(factor.value, front_back, step);
+    Approach_l64a8cc(factor.value, front_back, step);
     const f32 moved = (factor.value - previous) / step;
-    factor.speed = moved + settle * Sign(moved);
-    Approach(self->up_down, up_down, up_down_step);
+    factor.speed = moved + settle * Sign_l64a8cc(moved);
+    Approach_l64a8cc(self->up_down, up_down, up_down_step);
 
     fn_710033187c(&bag_owner->bag, CStrId("FrontBackFactor", true), self->front_back.value);
     fn_710033187c(&bag_owner->bag, CStrId("UpDownFactor", true), self->up_down);

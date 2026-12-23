@@ -100,7 +100,7 @@ static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
     return base::math::Vector3(m.m[3], m.m[7], m.m[11]);
 }
 
-inline bool IsNear(const CVector2D& a, const CVector2D& b) {
+inline bool IsNear_l32e678(const CVector2D& a, const CVector2D& b) {
     return IsNear(a.x, b.x) && IsNear(a.y, b.y);
 }
 
@@ -130,8 +130,8 @@ void fn_710032e678(void* owner, UnkShinesparkMotion* motion, UnkShinesparkInput*
     UnkEdgePoint_l32e678* points = polygon->points;
     UnkSegment2D segment(points[edge].pos,
                          polygon->count - 1 == edge ? points[0].pos : points[static_cast<u32>(edge + 1)].pos);
-    if (IsNear(UnkPlanePoint_l32e678(contact->pos), segment.start) ||
-        IsNear(UnkPlanePoint_l32e678(contact->pos), segment.end))
+    if (IsNear_l32e678(UnkPlanePoint_l32e678(contact->pos), segment.start) ||
+        IsNear_l32e678(UnkPlanePoint_l32e678(contact->pos), segment.end))
         return;
 
     UnkProbePoint_l9e6684 hit = fn_71001182bc(
