@@ -3,8 +3,8 @@
 // Names and layouts are placeholders.
 #include "base/RefCounted.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
-#include "base/math/UnkSegment2D.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -12,19 +12,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// A moving point: where it starts, where it ends and the step between them.
-struct UnkSweep2D {
-    UnkVec2Result start;
-    UnkVec2Result end;
-    UnkVec2Result delta;
-    UnkSweep2D() : start(0.0f, 0.0f), end(0.0f, 0.0f), delta(0.0f, 0.0f) {}
-    UnkSweep2D(UnkVec2Result s, UnkVec2Result d)
-        : start(s), end(d.x + s.x, d.y + s.y), delta(end.x - start.x, end.y - start.y) {}
-    UnkSweep2D(const CVector2D& s, const CVector2D& e)
-        : start(s.x, s.y), end(e.x, e.y), delta(end.x - start.x, end.y - start.y) {}
-    UnkSweep2D& operator=(const UnkSweep2D& other) asm("fn_71001259f4");
-};
 
 struct UnkInfesterBallShapeAI_ovb0128;
 bool CInfesterBallAIComponent_IsPointAheadInShape(UnkInfesterBallShapeAI_ovb0128* self);
@@ -89,6 +76,27 @@ struct UnkGroundQuery_l5d13f8 {
     ~UnkGroundQuery_l5d13f8() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
+// The segment fn_7100d5c518 tests: its two ends and the vector between them.
+struct UnkGroundAI_l5d13f8;
+
+struct UnkGroundSegment_l5d13f8 {
+    CVector2D start;
+    CVector2D end;
+    CVector2D delta;
+
+    UnkGroundSegment_l5d13f8(const CVector2D& s, const CVector2D& e) {
+        start.x = s.x;
+        start.y = s.y;
+        end.x = e.x;
+        end.y = e.y;
+        delta.x = e.x - s.x;
+        delta.y = e.y - s.y;
+    }
+    // The probe from the owner's position down to its facing side.
+    UnkGroundSegment_l5d13f8(const UnkGroundAI_l5d13f8* self, bool facing_right);
+    UnkGroundSegment_l5d13f8& operator=(const UnkGroundSegment_l5d13f8& other) asm("fn_71001259f4");
+};
+
 // The owner: its transform (translation in the last column) and a height.
 struct UnkGroundOwner_l5d13f8 {
     u8 pad_0x0[0x38];
@@ -106,35 +114,30 @@ struct UnkGroundAI_l5d13f8 {
     u8 pad_0x38[0x146d5];
     bool facing_right;  // 0x1470d
     u8 pad_0x1470e[0x6a];
-    f32 roll_dir_x;  // 0x14778
-    f32 roll_dir_y;  // 0x1477c
+    CVector2D roll_dir;  // 0x14778
 };
-static_assert(__builtin_offsetof(UnkGroundAI_l5d13f8, roll_dir_x) == 0x14778, "AI layout");
+static_assert(__builtin_offsetof(UnkGroundAI_l5d13f8, roll_dir) == 0x14778, "AI layout");
 
 // A point projected onto the plane.
 struct UnkGroundPoint2D_l5d13f8 : CVector2D {
     explicit UnkGroundPoint2D_l5d13f8(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
-bool fn_71005d13f8(UnkGroundAI_l5d13f8* self, bool* out) {
-    bool facing_right = self->facing_right;
-    UnkGroundPoint2D_l5d13f8 start(self->owner->Pos());
-    CVector3D pos = self->owner->Pos();
-    UnkGroundPoint2D_l5d13f8 ahead(pos);
-    f32 reach = self->owner->height + 10.0f;
-    f32 dir_x = !facing_right ? -1.0f : 1.0f;
-    f32 dir_y = !facing_right ? -0.0f : 0.0f;
-    CVector2D end;
-    end.x = ahead.x + dir_x * reach;
-    end.y = ahead.y + dir_y * reach;
-    UnkSweep2D segment(start, end);
 
-    f32 slope = fn_710002614c(&self->owner->transform).m[5];
-    if (slope > 0.7f && fn_710002614c(&self->owner->transform).m[5] < 1.0f) {
-        UnkGroundOwner_l5d13f8* owner = self->owner;
-        f32 roll_reach = owner->height + 30.0f;
-        segment = UnkSweep2D(UnkVec2Result(owner->transform.m[3], owner->transform.m[7]),
-                             UnkVec2Result(self->roll_dir_x * roll_reach, self->roll_dir_y * roll_reach));
+inline UnkGroundSegment_l5d13f8::UnkGroundSegment_l5d13f8(const UnkGroundAI_l5d13f8* self, bool facing_right)
+    : UnkGroundSegment_l5d13f8(
+          UnkGroundPoint2D_l5d13f8(self->owner->Pos()),
+          UnkGroundPoint2D_l5d13f8(self->owner->Pos()) +
+              (facing_right ? CVector2D{1.0f, 0.0f} : CVector2D{-1.0f, -0.0f}) * (self->owner->height + 10.0f)) {}
+
+bool fn_71005d13f8(UnkGroundAI_l5d13f8* self, bool* out) {
+    UnkGroundSegment_l5d13f8 segment(self, self->facing_right);
+
+    if (fn_710002614c(&self->owner->transform).m[5] > 0.7f && fn_710002614c(&self->owner->transform).m[5] < 1.0f) {
+        const f32 reach = self->owner->height + 30.0f;
+        const CVector2D offset = self->roll_dir * reach;
+        const CVector2D from{self->owner->transform.m[3], self->owner->transform.m[7]};
+        segment = UnkGroundSegment_l5d13f8(from, offset + from);
     }
 
     UnkGroundQuery_l5d13f8 query(self->owner->Pos());

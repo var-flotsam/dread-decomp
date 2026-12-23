@@ -11,6 +11,7 @@
 #include "base/math/Matrix44.h"
 #include "types.h"
 
+struct UnkAnimMaskHolder_b47a3;
 struct UnkReturnAreaEntries_la064c4;
 struct UnkCutsceneTimeline;
 struct UnkStruct_71007142e8;
@@ -89,3 +90,4 @@ bool fn_7101179e68(void* anim, UnkCutsceneTimeline* timeline, u64 key, base::mat
 bool fn_7101176ce8(UnkStruct_7101176ea8* self, UnkReturnAreaEntries_la064c4* out, void* key);
 void fn_710117ab48(UnkAnimationComponent* self, bool flag);
 bool fn_7101179808(UnkAnimationComponent* self);
+bool fn_7101179cbc(UnkAnimMaskHolder_b47a3* self, const u32* bits);

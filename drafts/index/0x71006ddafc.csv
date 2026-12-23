@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006ddafc,688,drafts/game/CVulkranAIComponent/fn_71006ddafc.cpp,operations,64.5,59,lean-r2ki,fn_710007a7f0 is declared by value (game/UnkTU54.h); the original passes the dir local's own address and rerea

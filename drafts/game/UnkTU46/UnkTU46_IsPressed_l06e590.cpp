@@ -1,4 +1,4 @@
-// UnkTU46: tells whether an input item is held on the controller's current pad (and not consumed).
+// UnkTU46: tells whether an input item is held on the controller's current pad and not consumed.
 // Names and layouts are placeholders.
 #include "types.h"
 
@@ -30,7 +30,7 @@ struct UnkController_710006e590 {
     u8 pad_0x780[0xd4];
     UnkTriggers_710006e590 field_0x854[4];  // 0x854
 
-    const UnkPadState_710006e590* GetPadState(u32 index) const {
+    const UnkPadState_710006e590* GetPadState(u64 index) const {
         u32 flags = field_0x45c[index];
         if (flags & 1)
             return &field_0x640[index];
@@ -43,49 +43,57 @@ struct UnkController_710006e590 {
 bool fn_710006e590(UnkController_710006e590* self, s32 item, u32 id) {
     if (id != 0xfd && id != 0)
         return false;
-    s32 index = self->field_0x40;
+    const s64 index = self->field_0x40;
     if (index < 0)
         return false;
 
-    bool held;
+    const u64 pad = static_cast<u32>(index);
+
     switch (item) {
     case 0x400000:
-        held = self->field_0x854[index].field_0x0 != 0;
+        if (!self->field_0x854[index].field_0x0)
+            return false;
         break;
     case 0x800000:
-        held = self->field_0x854[index].field_0x1 != 0;
+        if (!self->field_0x854[index].field_0x1)
+            return false;
         break;
     case 0x1000000:
-        held = self->field_0x854[index].field_0x2 != 0;
+        if (!self->field_0x854[index].field_0x2)
+            return false;
         break;
     case 0x2000000:
-        held = self->field_0x854[index].field_0x3 != 0;
-        break;
-    default: {
-        const UnkPadState_710006e590* state = self->GetPadState(index);
-        if (state == nullptr)
+        if (!self->field_0x854[index].field_0x3)
             return false;
-        switch (item) {
-        case -1:
-            held = state->words[0] != 0;
-            break;
-        case 0x4000000:
-            held = (state->words[0] & 0x5000) != 0;
-            break;
-        case 0x8000000:
-            held = (state->words[0] & 0xa000) != 0;
-            break;
-        default: {
-            s32 bit = fn_710006e7a4(reinterpret_cast<UnkPadButtons_b0232*>(self), item);
-            held = (state->words[bit / 64] & (1ull << (bit % 64))) != 0;
-            break;
-        }
-        }
+        break;
+    case -1: {
+        const UnkPadState_710006e590* state = self->GetPadState(pad);
+        if (!state || !state->words[0])
+            return false;
+        break;
+    }
+    case 0x4000000: {
+        const UnkPadState_710006e590* state = self->GetPadState(pad);
+        if (!state || !(state->words[0] & 0x5000))
+            return false;
+        break;
+    }
+    case 0x8000000: {
+        const UnkPadState_710006e590* state = self->GetPadState(pad);
+        if (!state || !(state->words[0] & 0xa000))
+            return false;
+        break;
+    }
+    default: {
+        const UnkPadState_710006e590* state = self->GetPadState(pad);
+        if (!state)
+            return false;
+        s32 bit = fn_710006e7a4(reinterpret_cast<UnkPadButtons_b0232*>(self), item);
+        if (!(state->words[bit / 64] & (1ull << (bit % 64))))
+            return false;
         break;
     }
     }
 
-    if (!held)
-        return false;
     return !fn_710006d7d8(reinterpret_cast<UnkInputOwner_b0232_ovb0232*>(self), item, id);
 }

@@ -2,6 +2,7 @@
 // own function of the same name, parameter by parameter, then marks the function inherited.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "types.h"
 
@@ -13,7 +14,6 @@ struct UnkReflParamAttrs_ovb0102;
 // Grows the parameter attribute array to `n` containers (src/base/reflection/reflection_FunctionAttrs_ovb0102.cpp).
 void fn_710009b6f0(base::global::CRntVector<UnkReflParamAttrs_ovb0102>* self, u32 n);
 // Adds the attributes of `other` to `self`.
-void fn_71000937a8(Attributes* self, const Attributes* other);
 
 // Grows the array by one container and returns the last one.
 inline Attributes* AddOne(base::global::CRntVector<Attributes>* v) {

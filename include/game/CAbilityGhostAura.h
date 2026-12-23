@@ -4,8 +4,10 @@
 // 0x7100306910-0x71003162a8). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/UnkTUProperty.h"
 #include "types.h"
 
+struct UnkGhostAura_b66a2;
 struct UnkDoorLifeOwner_b56;
 struct UnkDoorLifeShield_b56;
 struct UnkAccessTarget_la70e48;
@@ -36,3 +38,5 @@ extern f32 g_unk_7101a22a7c;
 void fn_710031433c(UnkAccessTarget_la70e48* target, void* params);
 extern void* g_unk_7101a22c60[];
 UnkDoorLifeShield_b56* fn_710030a820(UnkDoorLifeOwner_b56* owner);
+bool fn_710030bf8c(UnkGhostAura_b66a2* self);
+extern UnkTunable g_unk_71726af3a0;

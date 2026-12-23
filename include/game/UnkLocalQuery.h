@@ -11,7 +11,7 @@ struct UnkPolygonHit;
 struct UnkLocalQuery {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual UnkColliderResult vf_0x10(UnkPolygonHit hit);
+    virtual UnkColliderResult vf_0x10(const UnkPolygonHit& hit);
     base::math::CVector3D offset;
     u16 field_0x14;
     u8 pad_0x16[0x2];

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004e1d14,564,drafts/game/CDaivoSwarmControllerComponent/fn_71004e1d14.cpp,registers or order,90.8,13,lean-fam0a,float register choice (end point s8/s10); x21/x22 swap of target and flag
+0x71004e1d14,564,drafts/game/CDaivoSwarmControllerComponent/CDaivoSwarmControllerComponent_Advance_l4e1d14.cpp,registers or order,92.2,11,anyu1222m,proved by tools/equiv_test.py; held: 1 declaration problem: src/game/CDaivoSwarmControllerComponent/CDaivoSwarmControllerComponent_Advance_l4e1d14.cpp:94 fn_7100749e44: UnkSwarmNode_l4e1d14* fn_7100749e44(UnkDaivoSwarm_l4e1d14*; const...

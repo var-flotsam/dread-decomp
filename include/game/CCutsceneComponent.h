@@ -26,3 +26,4 @@ extern void* g_unk_7101a6ff40[];
 extern char g_unk_7101a70078[];
 void fn_71007aa604(void* component);
 void fn_71007a9268(UnkSideFound_b49* found, void* object);
+bool fn_71007aa610(void* self);

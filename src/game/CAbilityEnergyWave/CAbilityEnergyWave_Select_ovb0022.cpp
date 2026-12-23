@@ -14,6 +14,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbility.h"
+#include "game/CAbilityComponent.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"
 #include "game/CAbilityShinespark.h"
@@ -233,7 +234,6 @@ struct UnkEnergyWaveTunables_ovb22 {
     u8 pad_0x0[0x34];
     f32 field_0x34;
 };
-extern UnkEnergyWaveTunables_ovb22 g_unk_71726aeb90;
 bool fn_71002f8da8(CAbility* ability);
 void fn_710113f3fc(UnkEnergyWaveCompA_b49* comp);
 void fn_710113f378(UnkEnergyWaveCompA_b49* comp);

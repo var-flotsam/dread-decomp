@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e2be9c,648,drafts/game/UnkTU2562/UnkTU2562_PointAt_le2be9c.cpp,operations,1.2,156,lean-c,distance loop: original carries separate x/y/z field pointers of the previous sample (no ldp; 6 callee regs);
+0x7100e2be9c,648,drafts/game/UnkTU2562/UnkTU2562_PointAt_le2be9c.cpp,operations,15.1,137,anyu1222m,count/frame/prologue now agree; loop's current-sample pointer: original bases it on sample x (offset 0xc; writ

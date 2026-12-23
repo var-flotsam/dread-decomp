@@ -5,3 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern void* g_unk_7101a418d0[];
+
+struct UnkDredhedDiveAttack;
+// Whether the attack has room (src/game/CDredhedDiveAttack/CDredhedDiveAttack_HasRoom_l4e468c.cpp).
+bool fn_71004e468c(UnkDredhedDiveAttack* self);

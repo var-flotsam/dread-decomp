@@ -148,8 +148,6 @@ UnkShakernautPiercingLaserAttackAssign_ovb0037* fn_71006a977c(UnkShakernautPierc
     return self;
 }
 
-extern CStrId g_unk_7172705ce8 __attribute__((visibility("hidden")));
-
 struct UnkShakernautLaserState_ovb0037 {
     u8 pad_0x0[0x30];
     s32 state;  // 0x30

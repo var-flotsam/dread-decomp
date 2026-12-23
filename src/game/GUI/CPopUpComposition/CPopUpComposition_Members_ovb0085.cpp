@@ -245,7 +245,7 @@ void fn_7100b5e7c8(UnkPopUpComposition_ovb0085* self) {
     self->lists.Destroy();
     self->on_hide.Destroy();
     self->on_show.Destroy();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }
 
 void fn_7100b60190(UnkPopUpComposition_ovb0085* self);

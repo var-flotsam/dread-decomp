@@ -6,6 +6,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkTU2523.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -25,7 +26,6 @@ struct UnkBucketEntity {
 struct UnkBossOwner_b49;
 struct UnkFactorEntity;
 // As src/game/CBossAIComponent/CBossAIComponent_CanAct_b49.cpp declares it.
-bool fn_7100d7b184(UnkBossOwner_b49* owner);
 // As src/game/CEntity.cpp defines it: the entity's time factor.
 f32 fn_7100d7ce40(UnkFactorEntity* self);
 // As src/game/GUI/CModel3D/CModel3D_Entity_ovb0109.cpp declares it.

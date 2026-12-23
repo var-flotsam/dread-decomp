@@ -19,6 +19,13 @@ using base::math::Vector3;
 
 struct UnkDropEntity_b0105;
 
+// Copied member by member (the original loads and stores each component).
+struct UnkDropVec3_b44a2 {
+    f32 x, y, z;
+    UnkDropVec3_b44a2(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
+    UnkDropVec3_b44a2(const UnkDropVec3_b44a2& o) : x(o.x), y(o.y), z(o.z) {}
+};
+
 // The actor's drop component (CCharClassDropComponent): the turn applied to the drop's velocity.
 struct UnkDropComponent_7c02dc : base::reflection::ReflectedObject {
     u8 pad_0x8[0x54];
@@ -38,7 +45,7 @@ struct UnkDropOwner_7c02dc {
 
 f32 CDrop_GetEasyModeScaledAmount(CDrop* self);
 void* fn_71007c01a0(UnkNoArg, UnkDropEntity_b0105* entity);
-void* fn_7100e2dad4(void* manager, CStrId* item, Vector3* pos, void* d, UnkDropOwner_7c02dc owner,
+void* fn_7100e2dad4(void* manager, CStrId* item, UnkDropVec3_b44a2* pos, void* d, UnkDropOwner_7c02dc owner,
                     UnkDropTable* table, f32 g, f32 h, f32 field_0x490, f32 field_0x494, f32 amount,
                     f32 field_0x48c, void* linked, const void* tag, bool a, bool b, bool e, u8 mode,
                     bool field_0x4e8, u32 field_0x498, void* none, const CStrId* empty, bool f,
@@ -50,21 +57,24 @@ inline f32 AsFloat(const u32& bits) {
     return *reinterpret_cast<const f32*>(&bits);
 }
 
-void fn_71007c02dc(CDrop* self, UnkActor* actor, Vector3* pos, const Vector3* velocity, void* d, bool e, bool f,
-                   f32 g, f32 h) {
+void fn_71007c02dc(void* a, void* b, const UnkDropVec3_b44a2* pos, const UnkDropVec3_b44a2* velocity, void* d,
+                   f32 g, bool e, bool f, f32 h) {
+    CDrop* self = static_cast<CDrop*>(a);
+    UnkActor* actor = static_cast<UnkActor*>(b);
+    UnkDropVec3_b44a2* position = const_cast<UnkDropVec3_b44a2*>(pos);
     if (char* entry = fn_71004dad10(actor)) {
         auto* object = *reinterpret_cast<base::reflection::ReflectedObject**>(entry + 0x10);
         UnkDropComponent_7c02dc* component = nullptr;
         if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71007be344()))
             component = static_cast<UnkDropComponent_7c02dc*>(object);
         Vector3 turn = component->field_0x5c;
-        Vector3 offset = fn_710007a450(&turn, velocity);
-        f32 x = offset.x;
-        f32 y = offset.y;
-        f32 z = offset.z;
-        pos->x = x + pos->x;
-        pos->y = y + pos->y;
-        pos->z = z + pos->z;
+        const Vector3 offset = fn_710007a450(&turn, reinterpret_cast<const Vector3*>(velocity));
+        const f32 x = offset.x;
+        const f32 y = offset.y;
+        const f32 z = offset.z;
+        position->x = x + position->x;
+        position->y = y + position->y;
+        position->z = z + position->z;
     }
 
     void* manager = g_unk_71726eb3e8;
@@ -74,8 +84,10 @@ void fn_71007c02dc(CDrop* self, UnkActor* actor, Vector3* pos, const Vector3* ve
         g_unk_71726eb3e8 = manager;
     }
 
-    fn_7100e2dad4(manager, &self->item, pos, d, UnkDropOwner_7c02dc(*self), &self->table, g, h,
-                  AsFloat(self->field_0x490), AsFloat(self->field_0x494), CDrop_GetEasyModeScaledAmount(self),
+    const f32 low = AsFloat(self->field_0x490);
+    const f32 high = AsFloat(self->field_0x494);
+    fn_7100e2dad4(manager, &self->item, position, d, UnkDropOwner_7c02dc(*self), &self->table, g, h,
+                  low, high, CDrop_GetEasyModeScaledAmount(self),
                   AsFloat(self->field_0x48c),
                   fn_71007c01a0(UnkNoArg(), reinterpret_cast<UnkDropEntity_b0105*>(actor)), g_unk_710164aaec,
                   false, false, e, u8(self->mode | self->field_0x49c_2 << 2), self->field_0x4e8,

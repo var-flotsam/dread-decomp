@@ -4,10 +4,6 @@
 #include "base/snd/SoundSlot.h"
 #include "types.h"
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    return ref && (ref->serial == serial) & (serial != -1) ? ref->object : nullptr;
-}
-
 // Sound handles kept in one array and their keys in a parallel one.
 struct UnkKeyedSounds_lfce47c {
     u8 pad_0x0[0x8];

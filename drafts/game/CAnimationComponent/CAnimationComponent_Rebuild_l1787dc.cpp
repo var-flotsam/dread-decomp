@@ -1,115 +1,113 @@
-// CAnimationComponent unit: rebuilds the component's list of entries from the owner's char class,
+// CAnimationComponent's unit: rebuilds the component's list of entries from the owner's char class,
 // keeping those whose required flags the component allows, sorts it and optionally applies it.
 // Names and layouts are placeholders.
+#include <new>
 
 #include "base/core/CAsset.h"
-#include "base/UnkReleasedStrId.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
+#include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAnimationComponent.h"
+#include "game/UnkCountedRef_l2a6d38.h"
+#include "game/UnkTU365.h"
 #include "types.h"
 
 const base::reflection::CClass* fn_71011abbd4();  // CCharClass::refl_GetClass
 
-// A counted resource with the flags it requires.
-struct UnkAnimEntry : base::core::CAsset {
-    u8 pad_0x58[0x8];
-    u32 required_flags;
-};
-static_assert(__builtin_offsetof(UnkAnimEntry, required_flags) == 0x60, "UnkAnimEntry layout");
+// A counted reference whose move constructor starts empty and takes a new reference to the other's
+// resource (the other keeps its own until it is destroyed).
+struct UnkAnimResRef_b52 {
+    base::core::CAsset* ptr;
 
-// A counted reference to an entry.
-struct UnkAnimEntryRef {
-    UnkAnimEntry* ptr;
-
-    UnkAnimEntryRef(const UnkAnimEntryRef& other) {
+    UnkAnimResRef_b52(UnkAnimResRef_b52&& other) {
         ptr = nullptr;
-        *this = other;
-    }
-    UnkAnimEntryRef& operator=(const UnkAnimEntryRef& other) {
         if (ptr != other.ptr) {
-            UnkAnimEntry* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkAnimEntry* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
         }
-        return *this;
     }
-    ~UnkAnimEntryRef() {
-        UnkAnimEntry* p = ptr;
+    ~UnkAnimResRef_b52() {
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }
-    UnkAnimEntry* operator->() const { return ptr; }
 };
 
-// The entries under their names (a small dictionary: values and keys in parallel arrays).
-struct UnkAnimEntryDict {
-    UnkAnimEntryRef* values;
-    UnkReleasedStrId* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
+void fn_710117c2e4(base::global::CRntVector<UnkAnimResRef_b52>* self, u32 capacity);
+struct UnkAssetRef_117d4d0;
+struct UnkSortCmp {};
+void fn_710117c430(UnkAssetRef_117d4d0* first, UnkAssetRef_117d4d0* last, UnkSortCmp compare);
+void fn_7101178b00(UnkAnimationComponent* self, bool sync, f32 time);
 
-    explicit UnkAnimEntryDict(const UnkAnimEntryDict& other);
+// A counted resource with the flags it requires.
+struct UnkAnimEntry_l1787dc : base::core::CAsset {
+    u8 pad_0x58[0x8];
+    u32 required_flags;  // 0x60
+};
+static_assert(__builtin_offsetof(UnkAnimEntry_l1787dc, required_flags) == 0x60, "layout");
 
-    void Clear() {
-        if (keys) {
-            for (u64 i = 0; i < count; ++i)
-                keys[i].~UnkReleasedStrId();
-        }
-        if (values) {
-            for (u64 i = 0; i < count; ++i)
-                values[i].~UnkAnimEntryRef();
-        }
-        count = 0;
+struct UnkAnimEntryRef_l1787dc {
+    UnkAnimEntry_l1787dc* ptr;
+
+    UnkAnimEntryRef_l1787dc(const base::core::CAsset* const& other) {
+        ptr = static_cast<UnkAnimEntry_l1787dc*>(const_cast<base::core::CAsset*>(other));
+        if (ptr)
+            ++ptr->ref_count;
     }
-    ~UnkAnimEntryDict() {
-        Clear();
-        if (keys)
-            allocator->Free(keys);
-        if (values)
-            allocator->Free(values);
+    ~UnkAnimEntryRef_l1787dc() {
+        if (ptr && --ptr->ref_count == 0)
+            fn_710001737c(ptr);
     }
 };
 
-void fn_71002a6ab8(UnkAnimEntryDict* self, const UnkAnimEntryDict* other);
+void fn_71002a6ab8(UnkCountedRefArrays_l2a6d38* self, const UnkCountedRefArrays_l2a6d38* other);
 
-inline UnkAnimEntryDict::UnkAnimEntryDict(const UnkAnimEntryDict& other) {
-    fn_71002a6ab8(this, &other);
-}
+// A copy of the char class's dictionary of entries.
+struct UnkDictCopy_l1787dc {
+    alignas(8) u8 storage[sizeof(UnkCountedRefArrays_l2a6d38)];
 
-struct UnkCharClass {
+    UnkCountedRefArrays_l2a6d38* Get() { return reinterpret_cast<UnkCountedRefArrays_l2a6d38*>(storage); }
+    explicit UnkDictCopy_l1787dc(const UnkCountedRefArrays_l2a6d38* other) { fn_71002a6ab8(Get(), other); }
+    ~UnkDictCopy_l1787dc() {
+        UnkCountedRefArrays_l2a6d38* dict = Get();
+        dict->Clear();
+        if (dict->keys)
+            dict->allocator->Free(dict->keys);
+        if (dict->values)
+            dict->allocator->Free(dict->values);
+    }
+};
+
+
+struct UnkCharClass_l1787dc {
     u8 pad_0x0[0xd0];
-    UnkAnimEntryDict entries;
+    UnkCountedRefArrays_l2a6d38 entries;  // 0xd0
 };
 
-struct UnkAnimOwner {
+struct UnkAnimOwner_l1787dc {
     u8 pad_0x0[0x28];
-    base::reflection::ReflectedObject* char_class;
+    base::reflection::ReflectedObject* char_class;  // 0x28
 };
 
-using UnkAnimEntryVec = base::global::CRntVector<UnkAnimEntryRef>;
-
-struct UnkAnimComponent {
+struct UnkAnimComponent_l1787dc {
     u8 pad_0x0[0x30];
-    UnkAnimOwner* owner;
+    UnkAnimOwner_l1787dc* owner;  // 0x30
     u8 pad_0x38[0x10];
-    UnkAnimEntryVec entries;
-    u32 allowed_flags;
+    base::global::CRntVector<UnkAnimResRef_b52> entries;  // 0x48
+    u32 allowed_flags;                                    // 0x70
 };
-static_assert(__builtin_offsetof(UnkAnimComponent, entries) == 0x48, "UnkAnimComponent layout");
-static_assert(__builtin_offsetof(UnkAnimComponent, allowed_flags) == 0x70, "UnkAnimComponent layout");
+static_assert(__builtin_offsetof(UnkAnimComponent_l1787dc, entries) == 0x48, "layout");
+static_assert(__builtin_offsetof(UnkAnimComponent_l1787dc, allowed_flags) == 0x70, "layout");
 
-void fn_710117c2e4(UnkAnimEntryVec* vec, u32 capacity);  // reserve
-void fn_710117c430(UnkAnimEntryRef* begin, UnkAnimEntryRef* end);  // sort
-void fn_7101178b00(UnkAnimComponent* self, bool flag, f32 value);
-
-inline void PushEntry(UnkAnimEntryVec* vec, const UnkAnimEntryRef& entry) {
+// Appends a new reference to the entry.
+static inline void PushEntry(base::global::CRntVector<UnkAnimResRef_b52>* vec,
+                             const UnkAnimEntryRef_l1787dc& entry) {
     u32 n = vec->count;
     u32 new_capacity = vec->capacity;
     if (new_capacity <= n && vec->step != 0)
@@ -118,30 +116,42 @@ inline void PushEntry(UnkAnimEntryVec* vec, const UnkAnimEntryRef& entry) {
         for (;;) {
         }
     fn_710117c2e4(vec, new_capacity);
-    new (&vec->data[vec->count]) UnkAnimEntryRef(entry);
+    UnkAnimResRef_b52* slot = &vec->data[vec->count];
+    slot->ptr = nullptr;
+    base::core::CAsset* p = entry.ptr;
+    if (p)
+        ++p->ref_count;
+    base::core::CAsset* old = slot->ptr;
+    if (old && --old->ref_count == 0)
+        fn_710001737c(old);
+    slot->ptr = p;
     ++vec->count;
 }
 
-void fn_71011787dc(UnkAnimComponent* self, bool apply) {
-    self->entries.Clear();
-
-    base::reflection::ReflectedObject* obj = self->owner->char_class;
-    UnkCharClass* char_class = nullptr;
+static inline UnkCharClass_l1787dc* AsCharClass(base::reflection::ReflectedObject* obj) {
     if (obj)
-        char_class = fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4())
-                         ? reinterpret_cast<UnkCharClass*>(obj)
-                         : nullptr;
+        return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4())
+                   ? reinterpret_cast<UnkCharClass_l1787dc*>(obj)
+                   : nullptr;
+    return nullptr;
+}
 
-    UnkAnimEntryDict all(char_class->entries);
-    UnkAnimEntryRef* values = all.values;
-    if (u64 i = all.count) {
-        do {
-            UnkAnimEntryRef entry = values[i - 1];
-            if ((~self->allowed_flags & entry->required_flags) == 0)
-                PushEntry(&self->entries, entry);
-        } while (--i != 0);
+void fn_71011787dc(UnkAnimTags_ovb0010* tags, bool flag) {
+    UnkAnimComponent_l1787dc* self = reinterpret_cast<UnkAnimComponent_l1787dc*>(tags);
+    for (u64 i = 0; i < self->entries.count; ++i)
+        self->entries.data[i].~UnkAnimResRef_b52();
+    self->entries.count = 0;
+
+    UnkDictCopy_l1787dc all(&AsCharClass(self->owner->char_class)->entries);
+    UnkCountedRef_l2a6d38* values = all.Get()->values;
+    for (u64 i = all.Get()->count; i != 0; --i) {
+        UnkAnimEntryRef_l1787dc entry(values[i - 1].ptr);
+        // Nearly every entry is allowed.
+        if (__builtin_expect((~self->allowed_flags & entry.ptr->required_flags) == 0, true))
+            PushEntry(&self->entries, entry);
     }
-    fn_710117c430(self->entries.begin(), self->entries.end());
-    if (apply)
-        fn_7101178b00(self, true, -1.0f);
+    fn_710117c430(reinterpret_cast<UnkAssetRef_117d4d0*>(self->entries.begin()),
+                  reinterpret_cast<UnkAssetRef_117d4d0*>(self->entries.end()), UnkSortCmp());
+    if (flag)
+        fn_7101178b00(reinterpret_cast<UnkAnimationComponent*>(self), true, -1.0f);
 }

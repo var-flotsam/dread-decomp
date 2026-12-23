@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710083a034,632,drafts/game/CGunComponent/CGunComponent_Toggle_l83a034.cpp,control flow,63.9,57,anyu1222m,missile/ammo test block at +0xe0..0x104: original computes has_ammo right after fcmp; then orr(has_ammo; orn(e

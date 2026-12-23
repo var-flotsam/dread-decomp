@@ -226,9 +226,6 @@ struct UnkNavMeshCd40 {
     UnkNavMeshCellSlotCd40* cells;  // +0x290
 };
 
-bool fn_710027ce50(UnkNavMesh* self, u16 cell, u8 side, bool forward, UnkNavWidthsCd40 widths, u32 flags,
-                   f32 limit, u16* out_cell, u8* out_side, const u16& start_cell, const u8& start_side);
-
 bool fn_710027cd40(UnkNavMesh* self, u16 cell, u8 side, bool forward, const UnkNavWidthsCd40* widths, f32 limit,
                    u32 flags, u16* out_cell, u8* out_side, bool* out_forward) {
     u16 start_cell = cell;

@@ -22,8 +22,6 @@ void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg);
 
 void* fn_7100d8efc0(void* manager, const CStrId* id);
 
-inline UnkSound* base::snd::SoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
-
 // Statics of this unit that are not written yet: the 16 bytes between the sound description's guard and
 // the description.
 namespace {

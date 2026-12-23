@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100381e60,752,drafts/game/behaviortree/CGoToWallFronPathAction/fn_7100381e60.cpp,registers or order,84.0,30,lean-sib3,store scheduling of the go-to params block (field_0x30; the value pointers; field_0x88) and point registers; s
+0x7100381e60,752,drafts/game/behaviortree/CGoToWallFronPathAction/CGoToWallFronPathAction_Start_l381e60.cpp,registers or order,86.7,25,anyu1222n,store order of the go-to params block (25 insns; same instructions)

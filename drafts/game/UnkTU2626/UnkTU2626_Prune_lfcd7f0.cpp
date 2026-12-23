@@ -10,12 +10,6 @@
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
 
-inline UnkSound* base::snd::SoundHandle::Get() const {
-    if (ref && ref->serial == serial && serial != -1)
-        return ref->object;
-    return nullptr;
-}
-
 // Sound handles kept in one array and their keys in a parallel one.
 struct UnkSoundHandleTable_2626 {
     u8 pad_0x0[0x10];

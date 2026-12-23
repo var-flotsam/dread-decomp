@@ -93,7 +93,7 @@ address,size,name,name_source,subsystem,status
 0x7100304140,128,fn_7100304140,unknown,game?,O
 0x71003041c0,2580,fn_71003041c0,unknown,game?,U
 0x7100304bd4,176,fn_7100304bd4,unknown,game?,O
-0x7100304c84,1028,fn_7100304c84,unknown,game?,U
+0x7100304c84,1028,fn_7100304c84,unknown,game?,O
 0x7100305088,536,fn_7100305088,unknown,game?,O
 0x71003052a0,292,CAbilityEnergyWave_EndAndNotifyScript,inferred,game?,O
 0x71003053c4,252,fn_71003053c4,unknown,game?,O
@@ -161,7 +161,7 @@ address,size,name,name_source,subsystem,status
 0x710030ba78,4,fn_710030ba78,unknown,game?,O
 0x710030ba7c,12,fn_710030ba7c,unknown,game?,O
 0x710030ba88,596,fn_710030ba88,unknown,game?,O
-0x710030bcdc,688,fn_710030bcdc,unknown,game?,U
+0x710030bcdc,688,fn_710030bcdc,unknown,game?,O
 0x710030bf8c,308,fn_710030bf8c,unknown,game?,O
 0x710030c0c0,148,fn_710030c0c0,unknown,game?,O
 0x710030c154,108,fn_710030c154,unknown,game?,O
@@ -504,7 +504,7 @@ address,size,name,name_source,subsystem,status
 0x7100328c68,512,fn_7100328c68,unknown,unknown,O
 0x7100328e68,240,CAbilityShinespark_UpdateModelUpdaterPulse,inferred,unknown,O
 0x7100328f58,444,fn_7100328f58,unknown,game/components?,O
-0x7100329114,836,fn_7100329114,unknown,unknown,U
+0x7100329114,836,fn_7100329114,unknown,unknown,O
 0x7100329458,832,fn_7100329458,unknown,unknown,U
 0x7100329798,180,fn_7100329798,unknown,unknown,O
 0x710032984c,268,fn_710032984c,unknown,game?,O
@@ -519,7 +519,7 @@ address,size,name,name_source,subsystem,status
 0x710032b328,288,fn_710032b328,unknown,unknown,O
 0x710032b448,2120,fn_710032b448,unknown,unknown,U
 0x710032bc90,220,fn_710032bc90,unknown,unknown,O
-0x710032bd6c,660,fn_710032bd6c,unknown,engine/reflection?,U
+0x710032bd6c,660,fn_710032bd6c,unknown,engine/reflection?,O
 0x710032c000,4796,fn_710032c000,unknown,unknown,U
 0x710032d2bc,760,fn_710032d2bc,unknown,unknown,O
 0x710032d5b4,24,fn_710032d5b4,unknown,unknown,O
@@ -530,7 +530,7 @@ address,size,name,name_source,subsystem,status
 0x710032dfdc,580,fn_710032dfdc,unknown,unknown,O
 0x710032e220,264,fn_710032e220,unknown,unknown,O
 0x710032e328,848,fn_710032e328,unknown,engine/reflection?,m
-0x710032e678,772,fn_710032e678,unknown,engine/reflection?,U
+0x710032e678,772,fn_710032e678,unknown,engine/reflection?,m
 0x710032e97c,292,fn_710032e97c,unknown,unknown,O
 0x710032eaa0,484,fn_710032eaa0,unknown,unknown,O
 0x710032ec84,332,fn_710032ec84,unknown,unknown,O
@@ -538,7 +538,7 @@ address,size,name,name_source,subsystem,status
 0x710032f000,860,fn_710032f000,unknown,unknown,U
 0x710032f35c,368,fn_710032f35c,unknown,unknown,m
 0x710032f4cc,428,CAbilityShinespark_SnapDirectionToTunableAngle,inferred,unknown,O
-0x710032f678,408,fn_710032f678,unknown,game/player?,U
+0x710032f678,408,fn_710032f678,unknown,game/player?,O
 0x710032f810,416,fn_710032f810,unknown,unknown,O
 0x710032f9b0,424,fn_710032f9b0,unknown,game/components?,O
 0x710032fb58,1252,fn_710032fb58,unknown,unknown,U
@@ -2453,7 +2453,7 @@ address,size,name,name_source,subsystem,status
 0x710038a814,244,behaviortree::CInPathPatrolAction::refl_GetClass,reflection,ai/behaviortree,O
 0x710038a908,2532,behaviortree::CInPathPatrolAction::refl_AddFields,reflection,ai/behaviortree,O
 0x710038b2ec,388,behaviortree::CInPathPatrolAction::refl_InitClass,reflection,ai/behaviortree,O
-0x710038b470,636,fn_710038b470,unknown,ai/behaviortree?,U
+0x710038b470,636,fn_710038b470,unknown,ai/behaviortree?,O
 0x710038b6ec,872,fn_710038b6ec,unknown,ai/behaviortree?,U
 0x710038ba54,592,fn_710038ba54,unknown,ai/behaviortree?,O
 0x710038bca4,1512,fn_710038bca4,unknown,ai/behaviortree?,U
@@ -4219,7 +4219,7 @@ address,size,name,name_source,subsystem,status
 0x71003bf59c,388,behaviortree::CAutoolFollowPathAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71003bf720,1836,fn_71003bf720,unknown,ai/behaviortree?,U
 0x71003bfe4c,4,fn_71003bfe4c,unknown,ai/behaviortree?,O
-0x71003bfe50,536,fn_71003bfe50,unknown,ai/behaviortree?,U
+0x71003bfe50,536,fn_71003bfe50,unknown,ai/behaviortree?,O
 0x71003c0068,8,fn_71003c0068,unknown,ai/behaviortree?,O
 0x71003c0070,28,behaviortree::CAutoolFollowPathAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x71003c008c,36,fn_71003c008c,unknown,ai/behaviortree?,O
@@ -4393,7 +4393,7 @@ address,size,name,name_source,subsystem,status
 0x71003c9b7c,816,fn_71003c9b7c,unknown,game/ai?,U
 0x71003c9eac,300,fn_71003c9eac,unknown,game/ai?,O
 0x71003c9fd8,320,fn_71003c9fd8,unknown,game/ai?,O
-0x71003ca118,712,fn_71003ca118,unknown,game/ai?,U
+0x71003ca118,712,fn_71003ca118,unknown,game/ai?,O
 0x71003ca3e0,352,fn_71003ca3e0,unknown,game/ai?,O
 0x71003ca540,420,fn_71003ca540,unknown,game/ai?,O
 0x71003ca6e4,452,fn_71003ca6e4,unknown,game/ai?,O

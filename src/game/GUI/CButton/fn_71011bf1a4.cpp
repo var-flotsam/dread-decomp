@@ -10,7 +10,7 @@ struct UnkTag_71011bf1a4;
 template <>
 struct base::UnkDtorTraits<UnkTag_71011bf1a4> {
     static char* vtable() { return g_unk_7101cb5908; }
-    static void base(char* p) { fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(p)); }
+    static void base(char* p) { fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(p)); }
 };
 
 // A registration in a deferred set (the set pointer, then two cleared words).

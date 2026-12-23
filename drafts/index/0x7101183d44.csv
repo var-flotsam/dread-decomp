@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101183d44,576,drafts/game/CCreditsMode/CTunableCredits/CTunableCredits_SetupLine_l183d44.cpp,operations,69.4,43,lean-h,delay clamp fcmp/fccmp order (original compares -1 first then >0; gt) and second fn_71011f6240 result slot (sp

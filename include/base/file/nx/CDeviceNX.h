@@ -10,3 +10,4 @@ extern void* g_unk_7101a1a070[];  // Base part's vtable (fn_71000732d4).
 u32 fn_710002ed98(void* table, base::global::CRntString* path, void* a, u32 b, void* c, u32 d, u32 e);
 u32 fn_710002ec40(void* table, base::global::CRntString* path);
 base::global::CRntString fn_710002df80(void* table, base::global::CRntString path);
+u32 fn_710002e168(void* table, base::global::CRntString* path);

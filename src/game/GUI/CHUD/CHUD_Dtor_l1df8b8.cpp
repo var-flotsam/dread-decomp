@@ -139,5 +139,5 @@ void fn_71011df8b8(UnkHud* self) {
     for (s32 i = 17; i >= 0; --i)
         self->refs[i].~UnkHudRef();
     self->field_0x240.~UnkHudListener();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

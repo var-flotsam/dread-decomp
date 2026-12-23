@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassShootActivatorComponent.h"
+#include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTimelineComponent.h"
@@ -17,7 +18,6 @@
 using base::global::CStrId;
 
 struct UnkHidrogigaActivator_b44a2;
-void fn_7100897458(UnkHidrogigaActivator_b44a2* self);
 
 struct UnkHidrogigaValue_b48 {
     CStrId id;

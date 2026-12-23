@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100013484,688,drafts/base/animation/CSkeletalAnimation/CSkeletalAnimation_Create_l013484.cpp,operations,82.0,31,lean-n,original keeps the asset pointer in x20 across fn_7100013734 (no reload of the by-value arg); ours reloads; pl
+0x7100013484,688,drafts/base/animation/CSkeletalAnimation/CSkeletalAnimation_Create_l013484.cpp,match,100.0,0,anyu1222n-held,matches; held: its own __throw_bad_function_call duplicates the lifted 0x7100014160

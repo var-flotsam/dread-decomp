@@ -20,47 +20,39 @@ struct UnkBezierPath {
 };
 static_assert(__builtin_offsetof(UnkBezierPath, sample_count) == 0x38, "UnkBezierPath layout");
 
-// The distance from `from` to `to`, reading `from`'s components first.
-inline f32 Distance(const Vector3* from, const Vector3* to) {
-    f32 fx = from->x;
-    f32 dx = to->x - fx;
-    f32 fy = from->y;
-    f32 dy = to->y - fy;
-    f32 fz = from->z;
-    f32 dz = to->z - fz;
-    return sqrtf(dx * dx + dy * dy + dz * dz);
-}
-
 Vector3 fn_7100e2be9c(UnkBezierPath* path, f32 t) {
     u32 count = path->sample_count;
-    if (count == 1)
-        return path->points[path->point_count - 1];
-    if (count == 0)
-        return Vector3(0.0f, 0.0f, 0.0f);
-
-    {
+    if (count != 0) {
+        if (count != 1) {
         f32 target = path->length * t;
         f32 travelled = 0.0f;
         f32 span;
-        const Vector3* prev = &path->samples[0];
+        const f32* prevX = &path->samples[0].x;
+        const f32* prevY = &path->samples[0].y;
+        const f32* prevZ = &path->samples[0].z;
         u32 seg;
         for (seg = 1; seg < count; ++seg) {
             const Vector3* cur = &path->samples[seg];
-            span = Distance(prev, cur);
+            f32 dx = cur->x - *prevX;
+            f32 dy = cur->y - *prevY;
+            f32 dz = cur->z - *prevZ;
+            span = sqrtf(dx * dx + dy * dy + dz * dz);
             f32 next = travelled + span;
             if (next > target)
                 break;
             travelled = next;
-            prev = cur;
+            prevX = &cur->x;
+            prevY = &cur->y;
+            prevZ = &cur->z;
         }
 
         if (seg < path->sample_count) {
             u32 k = seg * 3;
-            const Vector3& p0 = path->points[k - 3];
             const Vector3& p1 = path->points[k - 2];
-            const Vector3& p2 = path->points[k - 1];
+            const Vector3& p0 = path->points[k - 3];
             const Vector3& p3 = path->points[k];
-            f32 u = span == 0.0f ? 0.0f : (target - travelled) / span;
+            const Vector3& p2 = path->points[k - 1];
+            f32 u = span != 0.0f ? (target - travelled) / span : 0.0f;
             f32 u2 = u * u;
             f32 u3 = u * u2;
             f32 x = p0.x + ((p1.x * 3.0f - p0.x * 3.0f) * u +
@@ -74,6 +66,8 @@ Vector3 fn_7100e2be9c(UnkBezierPath* path, f32 t) {
                              (((p1.z * 3.0f - p0.z) - p2.z * 3.0f) + p3.z) * u3));
             return Vector3(x, y, z);
         }
+        }
+        return path->points[path->point_count - 1];
     }
-    return path->points[path->point_count - 1];
+    return Vector3(0.0f, 0.0f, 0.0f);
 }

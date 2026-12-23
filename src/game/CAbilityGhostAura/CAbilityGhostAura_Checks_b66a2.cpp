@@ -2,6 +2,7 @@
 // +0x10 of the object at +0x20 in state 7), fn_710030bf8c's answer when the charge (+0x47c) and count
 // (+0x454) are positive or the meter at +0x10 of +0xe8 of +0xc0 is full (+0x44 >= +0x40), else false.
 // Names and layouts are placeholders.
+#include "game/CAbilityGhostAura.h"
 #include "types.h"
 
 struct UnkGhostAuraMeter_b66a2 {
@@ -37,8 +38,6 @@ struct UnkGhostAura_b66a2 {
     u8 pad_0x458[0x24];
     f32 charge;
 };
-
-bool fn_710030bf8c(UnkGhostAura_b66a2* self);
 
 bool fn_71003091a0(UnkGhostAura_b66a2* self) {
     s32 state = self->state;

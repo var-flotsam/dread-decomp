@@ -135,5 +135,5 @@ void fn_7100b245c0(UnkGlobalMapComposition_lb245c0* self) {
         base::refl_ValueHolderDtor(&self->holders[i]);
 
     self->states.~UnkMapStateMachine_lb245c0();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

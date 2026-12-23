@@ -25,7 +25,6 @@ struct UnkXParasiteKeyed_8208 {
     u8 pad_0x0[0x30];
     u64 key;  // 0x30
 };
-extern UnkXParasiteKeyed_8208* g_unk_717270b910[2] __attribute__((visibility("hidden")));
 
 struct UnkXParasitePartHandle_8208 {
     u8 pad_0x0[0xb];

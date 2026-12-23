@@ -12,6 +12,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU437.h"
@@ -45,7 +46,6 @@ struct UnkCoreXQuery_A2_b73 {
     WeakHandle** field_0x8;
     u32 field_0x10;
 };
-UnkCoreXQuery_A2_b73* fn_710110c438(UnkCoreXAI_A2_b73* self);
 
 void fn_71004d1b38(UnkCooldownXMsgAI_ovb0088* self, bool flag);
 UnkCollisionObject* fn_7100709c8c(UnkTentacleCollider_ovb0132* self, UnkTentacleOwner_ovb0132* owner,

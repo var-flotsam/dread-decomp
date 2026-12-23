@@ -34,11 +34,12 @@ struct UnkGlaiveSpinAttack_A2_b70 {
     UnkGlaiveOwner_A2_b70* owner;
 };
 
-bool fn_7100494c9c(UnkGlaiveSpinAttack_A2_b70* self, void* arg, u32 mode);
+struct UnkGlaiveSpinAttack;  // the same attack, as the base check's file lays it out
+u32 fn_7100494c9c(UnkGlaiveSpinAttack* self, void* arg, u32 mode);  // 0 or 1; the original tests bit 0
 
 // `arg` and `mode` (x1, w2) reach the base check untouched in the original (tools/forwarded_args.py).
 bool CChozoWarriorXGlaiveSpinAttack_CheckBaseOwnerAliveAndHeightLimit(UnkGlaiveSpinAttack_A2_b70* self, void* arg, u32 mode) {
-    if (!fn_7100494c9c(self, arg, mode))
+    if (!(fn_7100494c9c(reinterpret_cast<UnkGlaiveSpinAttack*>(self), arg, mode) & 1))
         return false;
     UnkGlaiveOwner_A2_b70* owner = self->owner;
     if (owner->life && !(owner->life->life > 0.0f))

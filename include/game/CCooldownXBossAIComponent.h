@@ -28,6 +28,10 @@ extern UnkStatics_71004d57f0 g_unk_71726d86d8 __attribute__((visibility("hidden"
 struct UnkIdList4_l4cee70;
 // Fills `self` with up to four ids.
 void fn_71004cee70(UnkIdList4_l4cee70* self, std::initializer_list<base::global::CStrId> list);
-void fn_71004d2258(UnkCooldownXMsgAI_ovb0088* self, f32 value);
+// Completes the list type, so a file that only takes the function's address still gives it its full type.
+static_assert(sizeof(std::initializer_list<base::global::CStrId>) == 0x10, "a pointer and a count");
+// Moves the attached actors and runs the timers, on the boss's AI as its definition lays it out.
+struct UnkCooldownXBoss_l4d2258;
+void fn_71004d2258(UnkCooldownXBoss_l4d2258* self, f32 dt);
 void fn_71004d24d0(UnkMover* self, base::math::CVector3D* position, f32 scale);
 void fn_71004d28cc(UnkCooldownXAI_l4d4a98* self);

@@ -19,8 +19,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
-void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
-
 struct UnkAttackAI_l37d2c4 {
     u8 pad_0x0[0x3f];
     bool wants_position;  // 0x3f

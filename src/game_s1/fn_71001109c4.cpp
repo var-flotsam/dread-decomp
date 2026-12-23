@@ -5,6 +5,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CActorComponent.h"
+#include "game/CCutsceneComponent.h"
 #include "game/CSamusModelUpdaterComponent.h"
 #include "game/CSmartObjectComponent.h"
 #include "game/UnkTU1376.h"
@@ -113,7 +114,6 @@ UnkReflValue fn_71008fa2f4(void*, char* obj) { return SubFlag<0x20>(obj); }
 // Calls on the object; the first returns a flag (always true) that this caller ignores.
 bool fn_71006004d4(void* self);
 bool fn_71008d5200(void* self);
-bool fn_71007aa610(void* self);
 
 UnkReflValue fn_71006020c0(void*, char* obj) {
     fn_71006004d4(Target(obj));

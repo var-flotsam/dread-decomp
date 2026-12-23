@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710051327c,556,drafts/game/behaviortree/CEmmyChaseAction/CEmmyChaseAction_GotoPoint_l51327c.cpp,operations,30.9,91,lean-f,original selects AI point address (+0x14ba8) in each branch of the navigation null check; ours computes it lat

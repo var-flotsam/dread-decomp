@@ -254,5 +254,5 @@ void fn_7100afc540(UnkMarkersDialogFull_ovb0124* self) {
     self->list.~UnkMarkersRefs_ovb0124();
     for (s32 i = 5; i >= 0; --i)
         self->refs_0x230[i].~UnkMarkersRef_ovb0124();
-    fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(self));
+    fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

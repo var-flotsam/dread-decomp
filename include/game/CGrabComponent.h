@@ -6,6 +6,7 @@
 #include "base/UnkSList.h"
 #include "types.h"
 
+struct UnkGrabComponent_ovb0057;
 struct UnkMatrix4_b0233;
 struct UnkTeleporterActor_b0233;
 struct UnkStatics_710113f730;
@@ -22,3 +23,4 @@ struct UnkGrabListTag_ovb0057;
 using UnkGrabList_ovb0057 = base::UnkSList<UnkGrabListTag_ovb0057>;
 extern UnkGrabList_ovb0057 g_unk_7172a090b8;
 void fn_710113cb74(void* component, UnkTeleporterActor_b0233* actor, void* unused, UnkMatrix4_b0233* matrix);
+void fn_710113b8cc(UnkGrabComponent_ovb0057* self);

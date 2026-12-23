@@ -509,7 +509,6 @@ struct UnkSelf_7100552d94;
 struct UnkEmmyGrabAttack_A3_b67;
 struct UnkPlayer;
 struct UnkOwner;
-bool fn_7100df34c8(UnkGameManager* self, void* a, void* b, void* c, void* d, bool e, bool f);
 struct UnkGrabAttack_b58a3;
 
 struct UnkGrabPart_ovb0014 {

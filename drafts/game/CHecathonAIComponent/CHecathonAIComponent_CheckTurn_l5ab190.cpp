@@ -2,6 +2,7 @@
 // the path's last two nodes project relative to the actor and which way the actor faces.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
@@ -54,23 +55,23 @@ struct UnkHecathonAI {
     f32 field_0x147a0;
     u8 pad_0x147a4[0x34];
     UnkHecathonPathHolder* field_0x147d8;
-
-    // Squared distance, after projection to 2D, from a point to the actor's position.
-    f32 ProjectedDistSq(const CVector3D* point) {
-        CVector2D projected;
-        CVector2D own;
-        fn_710007b430(&projected, point);
-        const base::math::Matrix44& m = field_0x30->field_0x38;
-        CVector3D pos;
-        pos.x = m.m[3];
-        pos.y = m.m[7];
-        pos.z = m.m[11];
-        fn_710007b430(&own, &pos);
-        f32 dx = projected.x - own.x;
-        f32 dy = projected.y - own.y;
-        return dx * dx + dy * dy;
-    }
 };
+
+inline CVector3D Position(const UnkHecathonActor* actor) {
+    const base::math::Matrix44& m = actor->field_0x38;
+    return CVector3D{m.m[3], m.m[7], m.m[11]};
+}
+
+// Squared distance, after projection to 2D, from a point to the actor's position.
+inline f32 ProjectedDistSq(const UnkHecathonAI* self, const CVector3D* point) {
+    CVector2D projected;
+    fn_710007b430(&projected, point);
+    CVector2D own;
+    const CVector3D position = Position(self->field_0x30);
+    fn_710007b430(&own, &position);
+    return (projected.x - own.x) * (projected.x - own.x) +
+           (projected.y - own.y) * (projected.y - own.y);
+}
 
 bool fn_71005ab190(UnkHecathonAI* self) {
     UnkAnimationComponent* anim = self->field_0x30->field_0x220;
@@ -87,26 +88,25 @@ bool fn_71005ab190(UnkHecathonAI* self) {
     s32 count = nodes->vf_0x30(0)->vf_0x28();
     UnkHecathonPathNode* last = list->vf_0x30(count - 1);
 
-    f32 firstDistSq = self->ProjectedDistSq(first->vf_0x18());
-    f32 lastDistSq = self->ProjectedDistSq(last->vf_0x18());
+    const f32 firstDistSq = ProjectedDistSq(self, first->vf_0x18());
+    const f32 lastDistSq = ProjectedDistSq(self, last->vf_0x18());
 
     const base::math::Matrix44& m = fn_710002614c(&self->field_0x30->field_0x38);
-    f32 facing = m.m[2] * 1.0f + m.m[6] * 0.0f + m.m[10] * 0.0f;
+    const CVector3D forward{m.m[2], m.m[6], m.m[10]};
+    const f32 facing = base::math::Dot(forward, CVector3D{1.0f, 0.0f, 0.0f});
 
-    bool passed;
     if (firstDistSq < lastDistSq) {
         if (!(facing < 0.0f))
             return true;
-        f32 x = self->field_0x30->field_0x38.m[3];
-        passed = x < last->vf_0x18()->x;
+        if (!(self->field_0x30->field_0x38.m[3] < last->vf_0x18()->x) &&
+            !(lastDistSq < self->field_0x147a0 * self->field_0x147a0))
+            return true;
     } else {
         if (!(facing > 0.0f))
             return true;
-        f32 x = self->field_0x30->field_0x38.m[3];
-        passed = x > last->vf_0x18()->x;
+        if (!(self->field_0x30->field_0x38.m[3] > last->vf_0x18()->x) &&
+            !(lastDistSq < self->field_0x147a0 * self->field_0x147a0))
+            return true;
     }
-    if (passed)
-        return false;
-    f32 radius = self->field_0x147a0;
-    return !(lastDistSq < radius * radius);
+    return false;
 }

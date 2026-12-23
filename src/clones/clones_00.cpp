@@ -1361,7 +1361,7 @@ template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_71000dd61c> {
 };
 template base::reflection::UnkReflValue base::reflection::refl_GetIterElementValue<UnkClone_fn_71000dd61c, UnkCloneBlock<UnkClone_fn_71000dd61c, 0xb8>>(void*, char*);
 struct UnkClone_fn_71000dd6a0;
-void fn_710009a6e0(void*, void*);
+void* fn_710009a6e0(void*, void*);
 template <> struct UnkCloneMoveTraits<UnkClone_fn_71000dd6a0> {
     static void move(void* dst, void* src) { fn_710009a6e0(dst, src); }
 };
@@ -1388,7 +1388,7 @@ struct UnkClone_fn_71000ddb8c;
 template void* base::refl_KeyedFind<UnkClone_fn_71000ddb8c, 0x0, 0xb8>(char*, const base::UnkStrIdMember*);
 struct UnkClone_fn_71000ddc54;
 void fn_7100097f80(void*, u32);
-void fn_710009a6e0(void*, const void*);
+void* fn_710009a6e0(void*, const void*);
 template <> struct base::UnkCallTraits<UnkClone_fn_71000ddc54> {
     static void reserve(void* s, u32 n) { fn_7100097f80(s, n); }
     static void copy(void* d, const void* s) { fn_710009a6e0(d, s); }
