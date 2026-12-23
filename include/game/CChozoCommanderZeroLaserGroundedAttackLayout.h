@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "game/CChozoCommanderGroundAttackLayout.h"
+#include "game/CChozoCommanderAttack.h"
+#include "reflected/CChozoCommanderGroundAttack.h"
 
 struct CChozoCommanderZeroLaserGroundedAttack : CChozoCommanderGroundAttack {
     CChozoCommanderZeroLaserGroundedAttack(const CChozoCommanderZeroLaserGroundedAttack& other);
