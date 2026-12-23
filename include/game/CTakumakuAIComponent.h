@@ -16,3 +16,10 @@ struct UnkTakumakuLayer_b0012;
 // Forwards the layer weight to the owner's anim-tree layer node.
 void fn_71006d6038(UnkTakumakuLayer_b0012* self, f32 value);
 const base::global::CStrId* fn_71006d40cc(UnkTakumakuAI_ovb0135* ai);
+
+// Builds a request: weak references to two objects and a copy of the settings.
+struct UnkTakumakuRequest;
+struct UnkTakumakuSettings;
+struct UnkWeakTarget;
+void fn_71006d4d4c(UnkTakumakuRequest* self, UnkWeakTarget* owner, const UnkTakumakuSettings* src,
+                   UnkWeakTarget* other);

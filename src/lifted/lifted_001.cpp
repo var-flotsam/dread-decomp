@@ -47,6 +47,7 @@ namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
 namespace lift_guard { using base::global::EnsureFilePathPool; }
+namespace lift_guard { using base::global::EnsureFilePathPool; }
 bool fn_71000101b0(char* p0, char* p1) {
     bool r0_0 = (u64)(u64)(p0) == (u64)(p1);
     return r0_0;
@@ -678,11 +679,6 @@ char* fn_7100013ee8(char* p0, char* p1) {
     }
     char* r29_0 = r0_19;
     return r29_0;
-}
-
-namespace noret { [[noreturn]] void fn_7101238e20(); }
-void fn_7100014160() {
-    noret::fn_7101238e20();
 }
 
 void fn_710001416c() {

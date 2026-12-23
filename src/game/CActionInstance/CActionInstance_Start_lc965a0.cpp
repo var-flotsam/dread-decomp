@@ -4,11 +4,14 @@
 
 // The original has two copies of libc++'s std::__throw_bad_function_call; this unit calls the one at
 // 0x7100c97ed0, so it is declared under that address before <functional> defines it.
+// Only the matching compiler needs the label: elsewhere one copy serves every unit.
+#if defined(__clang__) && __clang_major__ <= 9
 namespace std {
 inline namespace __1 {
 [[noreturn]] void __throw_bad_function_call() asm("fn_7100c97ed0");
 }  // namespace __1
 }  // namespace std
+#endif
 
 #include <functional>
 #include <memory>

@@ -70,6 +70,10 @@ extern base::reflection::CType g_unk_71727cb000;
 void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
 extern UnkNamedDef_b0199 g_unk_71727c9c78;
 void fn_7100e910fc(UnkMapData* map, const void* name);
+// Refreshes the map's flags, and whether a door's E.M.M.I. effect is active when `refresh_doors` is set. The
+// struct is this function's own view of the map (UnkMapData).
+struct UnkMinimapTunable_le91a28;
+void fn_7100e91a28(UnkMinimapTunable_le91a28* self, bool refresh_doors);
 extern UnkSetFlagDef_b0200 g_unk_71727c9968;
 extern UnkNamedId_b0200 g_unk_71727ca210;
 void fn_7100ea9dcc(void* sub);

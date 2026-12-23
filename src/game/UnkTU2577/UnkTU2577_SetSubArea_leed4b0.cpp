@@ -5,7 +5,9 @@
 #include "../../game_s7/UnkIter.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCamMask_b0101.h"
+#include "game/UnkMask.h"
 #include "game/UnkSubArea.h"
+#include "game/UnkTU2577.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -27,13 +29,11 @@ struct UnkSubAreaNamed_leed4b0 {
     }
 };
 
-void fn_7100eed550(void* manager, UnkSubArea* area, UnkCamMask_b0101 mask, bool enable, bool instant);
-
 void fn_7100eed4b0(void* manager, const CStrId* id, UnkCamMask_b0101 mask, bool enable, bool instant) {
     UnkSubAreaMgr_leed4b0* self = static_cast<UnkSubAreaMgr_leed4b0*>(manager);
     UnkIter<UnkSubArea> first = {self->areas};
     UnkIter<UnkSubArea> last = {self->areas + self->count};
     UnkIter<UnkSubArea> found = std::find_if(first, last, UnkSubAreaNamed_leed4b0{id});
     if (found != last)
-        fn_7100eed550(manager, found.p, mask, enable, instant);
+        fn_7100eed550(manager, found.p, UnkMask(mask.bits), enable, instant);
 }

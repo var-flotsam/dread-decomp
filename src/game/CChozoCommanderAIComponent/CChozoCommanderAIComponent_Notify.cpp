@@ -3,9 +3,8 @@
 // component's part at +0x14bf0 (through its +0x1a0), hands that part to fn_710042eb58. Names are
 // placeholders.
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/CCharClassChozoCommanderAIComponent.h"
 #include "types.h"
-
-extern base::reflection::UnkTunable g_unk_71726c91d0;
 
 struct UnkPart665;
 void fn_710042eb58(UnkPart665* part, void* arg);

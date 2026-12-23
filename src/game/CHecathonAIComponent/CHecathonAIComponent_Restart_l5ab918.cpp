@@ -18,7 +18,6 @@ struct UnkRefl_fn_71005aad7c;
 template <>
 base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(void*);
 void fn_710080c944(char* p0);
-bool fn_71005ab190(UnkHecathonAI_b60* self);
 
 static inline f32 Tunable_l5ab918(u32 offset) {
     return *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726e8d00) + offset);

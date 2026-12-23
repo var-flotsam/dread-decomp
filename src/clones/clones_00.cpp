@@ -3520,7 +3520,7 @@ template void base::refl_KeyedArrayCopy(base::UnkKeyedCopyArray<UnkClone_fn_7100
 struct UnkClone_fn_7100260b8c;
 template base::UnkPairCounts<UnkClone_fn_7100260b8c> base::refl_MakePairCounts<UnkClone_fn_7100260b8c>();
 struct UnkClone_fn_7100260c8c;
-void fn_710025b7f4(void*, const void*);
+void* fn_710025b7f4(void*, const void*);
 template <> struct UnkCloneAssignTraits<UnkClone_fn_7100260c8c> {
     static void assign(void* dst, const void* src) { fn_710025b7f4(dst, src); }
 };

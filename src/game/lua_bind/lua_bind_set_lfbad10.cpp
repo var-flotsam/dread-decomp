@@ -6,14 +6,13 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkLuaDoorTarget.h"
 #include "game/UnkLuaStrData.h"
+#include "game/UnkTU1115.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU811.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-void fn_71006fa570(UnkLuaDoorObj* object, s32 first, s32 second);
 
 static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 kind_value) {
     u64 hash;

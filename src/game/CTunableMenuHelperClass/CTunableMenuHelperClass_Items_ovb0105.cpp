@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CGameObject.h"
+#include "game/CTunableMenuHelperClass.h"
 #include "game/UnkTunableMenuTable.h"
 #include "types.h"
 
@@ -13,34 +14,6 @@ using base::global::CStrId;
 
 struct UnkCameraCtrl_ovb0049;
 extern char g_unk_7101a975f0[];  // the item's vtable
-
-// An item: the base object (fn_7101043904 / fn_7101043934), three ids, the child items and two flags.
-// The ids sit in a union so that the destructor below, which goes through the vtable, leaves them alone.
-struct UnkTunableMenuItem_b0105 {
-    void** vtable;
-    u64 field_0x8;
-    union {
-        CStrId field_0x10;
-    };
-    union {
-        CStrId field_0x18;
-    };
-    union {
-        CStrId field_0x20;
-    };
-    union {
-        base::global::CRntVector<UnkTunableMenuItem_b0105> children;  // 0x28
-    };
-    bool field_0x50;
-    bool field_0x51;
-
-    UnkTunableMenuItem_b0105(UnkTunableMenuItem_b0105&& o);
-    // Destroys the item through its vtable (slot 1).
-    ~UnkTunableMenuItem_b0105() {
-        reinterpret_cast<void (*)(UnkTunableMenuItem_b0105*)>(vtable[1])(this);
-    }
-};
-static_assert(sizeof(UnkTunableMenuItem_b0105) == 0x58, "UnkTunableMenuItem_b0105 layout");
 
 static inline void MoveId(CStrId& dst, CStrId& src) {
     dst.data = src.data;

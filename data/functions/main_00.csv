@@ -536,7 +536,7 @@ address,size,name,name_source,subsystem,status
 0x7100012170,4,base::animation::ISkeletonTransformer::refl_CopyAssign,reflection,engine/base,O
 0x7100012174,4,base::animation::ISkeletonTransformer::refl_MoveAssign,reflection,engine/base,O
 0x7100012180,36,fn_7100012180,unknown,engine/base?,O
-0x71000121b0,672,fn_71000121b0,unknown,engine/base?,U
+0x71000121b0,672,fn_71000121b0,unknown,engine/base?,m
 0x7100012450,888,fn_7100012450,unknown,engine/base?,U
 0x71000127c8,788,fn_71000127c8,unknown,engine/base?,M
 0x7100012ae0,128,fn_7100012ae0,unknown,engine/base?,O
@@ -548,7 +548,7 @@ address,size,name,name_source,subsystem,status
 0x710001329c,4,base::animation::CSkeletalAnimation::refl_AddFields,reflection,engine/base,O
 0x71000132a0,380,base::animation::CSkeletalAnimation::refl_InitClass,reflection,engine/base,O
 0x710001341c,104,fn_710001341c,unknown,engine/base?,O
-0x7100013484,688,fn_7100013484,unknown,engine/base?,U
+0x7100013484,688,fn_7100013484,unknown,engine/base?,O
 0x7100013734,652,fn_7100013734,unknown,engine/base?,U
 0x71000139c0,48,fn_71000139c0,unknown,engine/base?,O
 0x71000139f0,92,fn_71000139f0,unknown,engine/base?,O

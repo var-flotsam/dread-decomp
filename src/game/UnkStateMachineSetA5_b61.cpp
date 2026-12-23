@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCharClassEventPropComponent.h"
+#include "game/CCharClassMushroomPlatformComponent.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CLifeComponent.h"

@@ -3110,7 +3110,7 @@ address,size,name,name_source,subsystem,status
 0x710088ccac,8,CMushroomPlatformComponent::refl_Equals,reflection,game/components,O
 0x710088ccb4,8,CMushroomPlatformComponent::refl_Hash,reflection,game/components,O
 0x710088ccbc,28,CMushroomPlatformComponent::refl_TypeOf,reflection,game/components,O
-0x710088ccd8,460,CMushroomPlatformComponent::refl_Construct,reflection,game/components,U
+0x710088ccd8,460,CMushroomPlatformComponent::refl_Construct,reflection,game/components,m
 0x710088cea4,4,CMushroomPlatformComponent::refl_Destroy,reflection,game/components,O
 0x710088cea8,296,fn_710088cea8,unknown,game/components?,O
 0x710088cfd0,4,fn_710088cfd0,unknown,game/components?,O

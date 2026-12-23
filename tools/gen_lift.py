@@ -3677,11 +3677,19 @@ def defined_outside(out: Path, also: tuple[str, ...] = ()) -> set[int]:
 LABEL_RE = re.compile(r'(~?\w+)\s*\([^;{]*?\)\s*(?:const\s*)?asm\("fn_([0-9a-f]{10})"\)\s*;')
 
 
+# Inline functions a libc++ header defines: a source that declares one with an asm label before including the
+# header emits its unit's copy under that name.
+LIBCXX_INLINE = {"__throw_bad_function_call": "functional"}
+
+
 def labelled_inline(text: str) -> set[int]:
-    """Addresses of asm-labelled member functions that the same file also defines (`T::name(...) {`)."""
+    """Addresses of asm-labelled functions that the same file also defines: a member (`T::name(...) {`), or a
+    libc++ inline function whose header it includes (LIBCXX_INLINE)."""
     found = set()
     for name, addr in LABEL_RE.findall(text):
-        if re.search(r"::" + re.escape(name) + r"\s*\([^;{]*\)\s*(?:const\s*)?\{", text):
+        if name in LIBCXX_INLINE and re.search(rf"^#include <{LIBCXX_INLINE[name]}>", text, re.M):
+            found.add(int(addr, 16))
+        elif re.search(r"::" + re.escape(name) + r"\s*\([^;{]*\)\s*(?:const\s*)?\{", text):
             found.add(int(addr, 16))
     return found
 

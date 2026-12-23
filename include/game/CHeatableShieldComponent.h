@@ -5,3 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern void* g_unk_7101a7a260[];
+
+struct UnkDoorLifePart_b56;
+struct UnkDoorHit_l8ca3f8;
+// The owner's shield part (fn_71005012bc) answers a hit first; 0 when it leaves the hit to its caller.
+u32 fn_710086bf60(UnkDoorLifePart_b56* part, UnkDoorHit_l8ca3f8* hit);

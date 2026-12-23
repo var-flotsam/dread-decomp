@@ -34,6 +34,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
+#include "game/UnkTU2645.h"
 #include "game/UnkTU2666.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU2704.h"
@@ -477,9 +478,6 @@ s32 SetLandmarkTransform(lua_State* L) {
 }  // namespace lua_bind
 
 // ---- an effect at a position ----
-void fn_710101f3d4(void* fx, const CFilePathStrId* id, const f32* position, bool a, bool b, f32 c, f32 d, f32 e, f32 f,
-                   f32 g);
-
 namespace lua_bind {
 s32 PlayPosSound(lua_State* L) {
     const char* path;
@@ -491,7 +489,7 @@ s32 PlayPosSound(lua_State* L) {
     if (fn_71010c0270(L, "sfffffff", &path, &position.x, &position.y, &position.z, &a, &b, &c, &d)) {
         void* fx = g_unk_71727b85d0;
         CFilePathStrId id(path, true);
-        fn_710101f3d4(fx, &id, &position.x, false, false, a, b, c, d, 0.1f);
+        fn_710101f3d4(fx, &id, &position.x, false, 0, a, b, c, d, 0.1f);
     }
     return 0;
 }

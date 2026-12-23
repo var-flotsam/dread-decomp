@@ -43,10 +43,12 @@ struct UnkFlockingSwarm2_A3_b72 {
     u8 pad_0x31c[0x1c];
     UnkSwarmFlags_A3_b72 flags;  // 0x338
     u8 pad_0x33c[0x4];
-    u8 list_0x340[0x28];
-    u8 list_0x368[0x58];
+    base::global::CRntVector<UnkRec12_l738164> list_0x340;
+    base::global::CRntVector<UnkRec12_l738164> list_0x368;
+    u8 pad_0x390[0x30];
     u32 field_0x3c0;
 };
+static_assert(__builtin_offsetof(UnkFlockingSwarm2_A3_b72, field_0x3c0) == 0x3c0, "layout");
 
 void fn_7100748424(UnkFlockingSwarm2_A3_b72* self);
 
@@ -54,8 +56,8 @@ void CFlockingSwarmControllerComponent_ResetAndResizeMemberLists(UnkFlockingSwar
     fn_7100748424(self);
     self->current = -1;
     u32 count = self->klass->data->member_count;
-    fn_7100738164(self->list_0x340, count);
-    fn_7100738164(self->list_0x368, count);
+    fn_7100738164(&self->list_0x340, count);
+    fn_7100738164(&self->list_0x368, count);
     self->flags = SwarmFlagsAll_A3_b72();
     self->field_0x3c0 = 0;
     self->field_0x2bc = 0;
