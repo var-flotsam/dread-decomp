@@ -16,7 +16,10 @@ void fn_7101187e2c();
 struct UnkMenu_l18a284 {
     u8 pad_0x0[0x250];
     s32 field_0x250;
-    u8 pad_0x254[0x2b8 - 0x254];
+    u8 pad_0x254[0x260 - 0x254];
+    u32 field_0x260;  // cleared when the model below is given back (fn_7101189cdc)
+    u8 pad_0x264[0x2b0 - 0x264];
+    void* model;  // 0x2b0: the model manager's handle of the model shown
     f32 field_0x2b8;
 };
 void fn_7101189cdc(UnkMenu_l18a284* self);

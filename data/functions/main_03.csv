@@ -149,7 +149,7 @@ address,size,name,name_source,subsystem,status
 0x7100309570,284,fn_7100309570,unknown,game?,O
 0x710030968c,4,fn_710030968c,unknown,game?,O
 0x7100309690,108,fn_7100309690,unknown,game?,O
-0x71003096fc,436,fn_71003096fc,unknown,game?,U
+0x71003096fc,436,fn_71003096fc,unknown,game?,O
 0x71003098b0,1832,fn_71003098b0,unknown,game?,U
 0x7100309fd8,2016,fn_7100309fd8,unknown,game?,U
 0x710030a7b8,104,fn_710030a7b8,unknown,game?,O
@@ -166,7 +166,7 @@ address,size,name,name_source,subsystem,status
 0x710030c0c0,148,fn_710030c0c0,unknown,game?,O
 0x710030c154,108,fn_710030c154,unknown,game?,O
 0x710030c1c0,384,fn_710030c1c0,unknown,game?,U
-0x710030c340,700,fn_710030c340,unknown,game?,U
+0x710030c340,700,fn_710030c340,unknown,game?,O
 0x710030c5fc,428,fn_710030c5fc,unknown,game?,m
 0x710030c7a8,1860,fn_710030c7a8,unknown,game?,U
 0x710030ceec,4,fn_710030ceec,unknown,game?,O
@@ -194,7 +194,7 @@ address,size,name,name_source,subsystem,status
 0x7100312c08,716,fn_7100312c08,unknown,game?,U
 0x7100312ed4,416,fn_7100312ed4,unknown,game?,M
 0x7100313074,448,fn_7100313074,unknown,game?,m
-0x7100313234,1136,fn_7100313234,unknown,game?,U
+0x7100313234,1136,fn_7100313234,unknown,game?,O
 0x71003136a4,796,fn_71003136a4,unknown,game?,U
 0x71003139c0,1868,fn_71003139c0,unknown,game?,U
 0x710031410c,380,fn_710031410c,unknown,game?,O
@@ -287,7 +287,7 @@ address,size,name,name_source,subsystem,status
 0x7100319e94,4,fn_7100319e94,unknown,game?,O
 0x7100319e98,676,fn_7100319e98,unknown,game?,O
 0x710031a13c,352,fn_710031a13c,unknown,game?,O
-0x710031a29c,452,fn_710031a29c,unknown,game?,U
+0x710031a29c,452,fn_710031a29c,unknown,game?,O
 0x710031a460,952,fn_710031a460,unknown,game?,U
 0x710031a818,56,fn_710031a818,unknown,game?,O
 0x710031a850,264,fn_710031a850,unknown,game?,O
@@ -700,7 +700,7 @@ address,size,name,name_source,subsystem,status
 0x7100335858,648,fn_7100335858,unknown,game?,U
 0x7100335ae0,120,fn_7100335ae0,unknown,game?,O
 0x7100335b58,864,fn_7100335b58,unknown,game?,O
-0x7100335eb8,624,fn_7100335eb8,unknown,game?,U
+0x7100335eb8,624,fn_7100335eb8,unknown,game?,O
 0x7100336128,844,fn_7100336128,unknown,game?,U
 0x7100336474,84,fn_7100336474,unknown,game?,O
 0x71003364c8,100,fn_71003364c8,unknown,game?,O

@@ -25,6 +25,6 @@ void fn_7100f06034(UnkPickable* self, const f32* pos) {
         out[0] = spread + px;
         out[1] = spread + py;
         out[2] = step + pz;
-        fn_710074566c(part, out);
+        fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(part), out);
     }
 }

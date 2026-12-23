@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ee400c,1012,drafts/game/UnkTU2577/UnkTU2577_BuildAreas_lee400c.cpp,control flow,24.6,190,nodraft1220b,early stop; part-lookup loop is count-down pointer walk in original; order of guard/table loads differs

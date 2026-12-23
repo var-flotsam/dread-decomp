@@ -32,7 +32,8 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 void fn_7100fab0dc(char* p0);
-void fn_7100fa4eb8(void* dst, void* src);
+struct UnkObject_lfa4eb8;
+void fn_7100fa4eb8(UnkObject_lfa4eb8* self, UnkObject_lfa4eb8* other);
 void fn_7100fa5c40(void* self, void* arg);
 
 struct UnkIdNine_ovb0259 {
@@ -98,7 +99,7 @@ void fn_7100fab18c(UnkGeneratorRecord_ovb0120* self_, UnkGeneratorRecord_ovb0120
     other->data = nullptr;
     other->count = 0;
     other->capacity = 0;
-    fn_7100fa4eb8(self->sub, other->sub);
+    fn_7100fa4eb8(reinterpret_cast<UnkObject_lfa4eb8*>(self->sub), reinterpret_cast<UnkObject_lfa4eb8*>(other->sub));
     fn_7100fab330(&self->ids, &other->ids);
     new (&self->kinds) base::UnkStrIdVec(other->kinds);
     self->field_0x178 = other->field_0x178;
@@ -224,7 +225,7 @@ bool fn_7100fab880(UnkNameSet_ovb0259* self_, bool flag) {
         ++d->ref_count;
     ++self->count;
     void* sub = self->field_0x38;
-    fn_7100fa64bc(sub);
+    fn_7100fa64bc(static_cast<UnkObject_lfa64bc*>(sub));
     fn_7100fa5c40(sub, self->field_0x8);
     if (flag)
         fn_7100fac824(self_, &g_unk_7101d47310->field_0x968);

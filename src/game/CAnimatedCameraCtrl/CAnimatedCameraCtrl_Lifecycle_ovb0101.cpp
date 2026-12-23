@@ -16,7 +16,7 @@
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkCamMask_b0101.h"
+#include "game/UnkMask.h"
 #include "game/UnkCamVec3_b0101.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -117,19 +117,6 @@ void fn_71010ea3e4(UnkAnimatedCameraCtrl_b0101* self, bool reset) {
 
 struct UnkManager;
 
-template <class T>
-struct UnkCamMaskOf_b0101 {
-    static const UnkCamMask_b0101& None() {
-        static UnkCamMask_b0101 s;
-        return s;
-    }
-    static const UnkCamMask_b0101& All() {
-        static UnkCamMask_b0101 s(~None().bits & 0x1ff);
-        return s;
-    }
-};
-struct UnkCamMaskTag_b0101;
-
 static inline void* CameraManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
@@ -219,7 +206,7 @@ void fn_71010e917c(UnkAnimatedCameraEnd_b0101* self) {
         self->field_0x2a8 = nullptr;
     }
     if (self->field_0x5a0.data != &g_string_pool->empty)
-        fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkCamMaskOf_b0101<UnkCamMaskTag_b0101>::All(), false);
+        fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkMaskOf<UnkSubAreaMaskTag>::All(), false);
     self->field_0x598 = false;
     self->field_0x599 = false;
     self->field_0x59a = false;
@@ -236,7 +223,7 @@ void fn_71010e8ff8(UnkAnimatedCameraEnd_b0101* self) {
         return;
     self->state = 2;
     if (self->field_0x5a0.data != &g_string_pool->empty)
-        fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkCamMaskOf_b0101<UnkCamMaskTag_b0101>::All(), false);
+        fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkMaskOf<UnkSubAreaMaskTag>::All(), false);
     if (self->script.data && *self->script.data) {
         const char* args = g_empty_rnt_string.data;
         fn_7100000790(self->script.data, args ? args : g_empty_text);

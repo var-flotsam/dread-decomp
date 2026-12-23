@@ -40,7 +40,7 @@ struct UnkAttrHandler {
     void (*callback)();
 };
 
-void fn_710008ef70();
+void fn_710008ef70(void*, void*, base::reflection::CVariable* field, base::reflection::CClass* cls);
 void fn_710008f380();
 void fn_710008f390();
 
@@ -116,7 +116,7 @@ void fn_710008f3b0(UnkRecordOwner83* self) {
     RegisterKey(self, attr::ShowInDevConfig());
     RegisterKey(self, attr::DeprecatedVar());
 
-    fn_71000a525c(self, CStrId("CreateElement", true), UnkAttrHandler{nullptr, fn_710008ef70});
+    fn_71000a525c(self, CStrId("CreateElement", true), UnkAttrHandler{nullptr, reinterpret_cast<void (*)()>(fn_710008ef70)});
     fn_71000a525c(self, CStrId("XmlAttribute", true), UnkAttrHandler{nullptr, fn_710008f380});
     fn_71000a525c(self, CStrId("DefaultValue", true), UnkAttrHandler{nullptr, fn_710008f390});
 }

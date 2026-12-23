@@ -2050,7 +2050,7 @@ address,size,name,name_source,subsystem,status
 0x71011897c4,136,fn_71011897c4,unknown,unknown,O
 0x710118984c,104,fn_710118984c,unknown,unknown,O
 0x71011898b4,1064,fn_71011898b4,unknown,unknown,O
-0x7101189cdc,400,fn_7101189cdc,unknown,game?,U
+0x7101189cdc,400,fn_7101189cdc,unknown,game?,O
 0x7101189e6c,1048,fn_7101189e6c,unknown,unknown,U
 0x710118a284,572,fn_710118a284,unknown,unknown,O
 0x710118a4c0,260,fn_710118a4c0,unknown,gui?,O
@@ -2164,7 +2164,7 @@ address,size,name,name_source,subsystem,status
 0x7101195e7c,300,fn_7101195e7c,unknown,unknown,O
 0x7101195fa8,312,fn_7101195fa8,unknown,unknown,O
 0x71011960e0,420,fn_71011960e0,unknown,unknown,O
-0x7101196284,1096,fn_7101196284,unknown,game?,U
+0x7101196284,1096,fn_7101196284,unknown,game?,O
 0x71011966cc,1320,fn_71011966cc,unknown,unknown,O
 0x7101196bf4,180,fn_7101196bf4,unknown,unknown,O
 0x7101196ca8,36,fn_7101196ca8,unknown,unknown,O

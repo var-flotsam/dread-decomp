@@ -18,11 +18,11 @@ using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
 
-extern void* g_unk_7101cb5300[];
-extern void* g_unk_7172a0bca8;  // A singleton of 0x30 bytes, created on first use.
+extern char g_unk_7101cb5300[];
+extern char* g_unk_7172a0bca8;  // A singleton of 0x30 bytes, created on first use.
 extern bool g_unk_7172a0bcb0;   // Set once that singleton is gone.
 
-void* fn_7100ddbcec(void* self);
+char* fn_7100ddbcec(char* p0);
 void fn_7100ddbd14(void* self);
 void* fn_7100ddbf58(void* self);
 void fn_7101196ccc(void* self);
@@ -167,9 +167,9 @@ static_assert(__builtin_offsetof(UnkCutsceneManager_l1966cc, item) == 0x148, "la
 static_assert(__builtin_offsetof(UnkCutsceneManager_l1966cc, volumes) == 0xb20, "layout");
 
 static inline void* Visor() {
-    void* visor = g_unk_7172a0bca8;
+    char* visor = g_unk_7172a0bca8;
     if (!visor) {
-        visor = AllocateObject(0x30, 0x3f);
+        visor = static_cast<char*>(AllocateObject(0x30, 0x3f));
         fn_7100ddbcec(visor);
         g_unk_7172a0bca8 = visor;
     }
@@ -196,7 +196,7 @@ static inline void* ItemList() {
 }
 
 UnkCutsceneManager_l1966cc::~UnkCutsceneManager_l1966cc() {
-    vtable = &g_unk_7101cb5300[2];
+    vtable = reinterpret_cast<void**>(g_unk_7101cb5300 + 0x10);
     fn_7100ddbf58(Visor());
     DeleteVisor();
     if (current.scene)

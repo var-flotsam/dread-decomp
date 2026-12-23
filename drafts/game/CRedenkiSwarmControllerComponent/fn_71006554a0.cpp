@@ -198,7 +198,7 @@ bool fn_71006554a0(UnkSpreadSwarm_l6554a0* self, UnkSubAreaRef_l6554a0* ref) {
             UnkSpreadGroup_l6554a0* group = self->Groups()->Group(g);
             for (u32 j = 0; j < group->count; ++j) {
                 UnkSpreadMember_l6554a0* member = group->members[j];
-                if (fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(member)))
+                if (fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(member)))
                     member->inArea = found;
             }
         }

@@ -41,7 +41,7 @@ struct UnkBillboardMap_ovb0137 {
 };
 
 struct UnkStruct_71007455dc;
-struct UnkSwarmMember_ovb6;
+struct UnkUnit2560Element;
 
 // One billboard of the set (0x148 bytes): shown (+0x24), its position (+0xa0) and a word at +0xe0.
 struct UnkBillboardItem_ovb0137 {
@@ -149,7 +149,7 @@ void fn_71007251e0(UnkBillboardCollision_ovb0137* self) {
         if (!entry)
             continue;
         UnkBillboardKey_ovb0137* key = self->map.keys[n - 1];
-        if (!key || !fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(key))) {
+        if (!key || !fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(key))) {
             CBillboardCollisionComponent_RemoveEntry(self, entry);
             continue;
         }

@@ -67,32 +67,30 @@ void fn_710018cef0(UnkParticleEmitter* self, const base::math::Vector3& directio
 
     f32 s = sinf(angle);
     f32 c = cosf(angle);
-    const u32 count = self->count;
-    if (count == 0)
-        return;
 
-    // The texture's corners (+-0.5, +-0.5), turned by the angle about the pivot.
+    // The texture's corners (+-0.5, +-0.5), turned by the angle about the pivot, then scaled.
     const CVector2D& pivot = self->uvPivot.value;
+    const CVector2D& uvScale = self->uvScale.value;
     f32 cosHalf = c * 0.5f;
     f32 sinHalf = s * 0.5f;
+    f32 u0 = (cosHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
     f32 sinNegHalf = s * -0.5f;
     f32 cosNegHalf = c * -0.5f;
-    f32 u0 = cosHalf - sinHalf - pivot.x;
-    f32 v0 = sinNegHalf + cosNegHalf - pivot.y;
-    f32 u1 = cosNegHalf - sinHalf - pivot.x;
-    f32 v1 = sinHalf + cosNegHalf - pivot.y;
-    f32 u2 = cosHalf - sinNegHalf - pivot.x;
-    f32 v2 = sinNegHalf + cosHalf - pivot.y;
-    f32 u3 = cosNegHalf - sinNegHalf - pivot.x;
-    f32 v3 = sinHalf + cosHalf - pivot.y;
-    const CVector2D uvScale = self->uvScale.value;
+    f32 v0 = (sinNegHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u1 = (cosNegHalf - sinHalf - pivot.x) * uvScale.x + 0.5f;
+    f32 v1 = (sinHalf + cosNegHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u2 = (cosHalf - sinNegHalf - pivot.x) * uvScale.x + 0.5f;
+    f32 v2 = (sinNegHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
+    f32 u3 = (cosNegHalf - sinNegHalf - pivot.x) * uvScale.x + 0.5f;
+    f32 v3 = (sinHalf + cosHalf - pivot.y) * uvScale.y + 0.5f;
 
-    for (u32 i = 0; i < count; i++) {
+    for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
+        u32 particle = indices[i];
         UnkParticleQuad& q = quads[i];
 
         // The four corners: the particle's position moved by the shared offsets.
-        const CVector3D& p = self->position.values[indices[i]];
+        const CVector3D& p = self->position.values[particle];
         q.v[0].x = offset0.x + p.x;
         q.v[0].y = offset0.y + p.y;
         q.v[0].z = offset0.z + p.z;
@@ -113,13 +111,13 @@ void fn_710018cef0(UnkParticleEmitter* self, const base::math::Vector3& directio
         q.v[0].color[2] = q.v[1].color[2] = q.v[2].color[2] = q.v[3].color[2] = color.rgb[2];
         q.v[0].color[3] = q.v[1].color[3] = q.v[2].color[3] = q.v[3].color[3] = alpha;
 
-        q.v[0].u = u0 * uvScale.x + 0.5f;
-        q.v[0].v = v0 * uvScale.y + 0.5f;
-        q.v[1].u = u1 * uvScale.x + 0.5f;
-        q.v[1].v = v1 * uvScale.y + 0.5f;
-        q.v[2].u = u2 * uvScale.x + 0.5f;
-        q.v[2].v = v2 * uvScale.y + 0.5f;
-        q.v[3].u = u3 * uvScale.x + 0.5f;
-        q.v[3].v = v3 * uvScale.y + 0.5f;
+        q.v[0].u = u0;
+        q.v[0].v = v0;
+        q.v[1].u = u1;
+        q.v[1].v = v1;
+        q.v[2].u = u2;
+        q.v[2].v = v2;
+        q.v[3].u = u3;
+        q.v[3].v = v3;
     }
 }

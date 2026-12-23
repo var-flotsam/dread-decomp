@@ -49,7 +49,7 @@ static_assert(__builtin_offsetof(UnkReset1159, field_0xd8) == 0xd8);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100744d90(UnkUnit2560Element* element) {
-    // This unit's view of the element: the shared header has it as 0x190 opaque bytes.
+    // This unit's view of the element: the shared header names only the fields other units use.
     UnkReset1159* self = reinterpret_cast<UnkReset1159*>(element);
     self->field_0x20 = -1;
     self->field_0x2c = 0;

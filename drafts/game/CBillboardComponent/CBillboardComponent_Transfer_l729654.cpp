@@ -60,7 +60,7 @@ u32 fn_7100729654(UnkBillboardComponent_l729654* self, UnkBillboardGroup_l729654
     for (s32 i = count - 1; i >= 0 && moved < wanted; --i) {
         UnkBillboard_l729654* billboard =
             (u32)i < from->billboards.count ? from->billboards.data[i] : nullptr;
-        if (fn_7100744e1c(reinterpret_cast<UnkSwarmMember_ovb6*>(billboard))) {
+        if (fn_7100744e1c(reinterpret_cast<UnkUnit2560Element*>(billboard))) {
             if (collision)
                 CBillboardCollisionComponent_MoveMappedKeyCountToId(
                     reinterpret_cast<UnkBillboardCollision_b66a4*>(collision),
