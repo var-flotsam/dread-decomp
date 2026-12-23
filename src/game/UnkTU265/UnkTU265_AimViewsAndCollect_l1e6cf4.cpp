@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU244.h"
+#include "game/UnkTU265.h"
 #include "game/UnkTU308.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
