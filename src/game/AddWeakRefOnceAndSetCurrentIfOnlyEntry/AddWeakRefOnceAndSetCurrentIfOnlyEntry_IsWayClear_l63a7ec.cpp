@@ -29,22 +29,22 @@ struct UnkMatrix44_7100078c9c {
 };
 
 // A reference to a counted object (base::RefCounted), released when the count drops to zero.
-struct UnkHitRefA_ovb0198u {
+struct UnkHitRefA_l63a7ec {
     base::RefCounted* ptr;
 
-    UnkHitRefA_ovb0198u() : ptr(nullptr) {}
-    ~UnkHitRefA_ovb0198u() {
+    UnkHitRefA_l63a7ec() : ptr(nullptr) {}
+    ~UnkHitRefA_l63a7ec() {
         if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }
     }
 };
-struct UnkHitRefB_ovb0198u {
+struct UnkHitRefB_l63a7ec {
     base::RefCounted* ptr;
 
-    UnkHitRefB_ovb0198u() : ptr(nullptr) {}
-    ~UnkHitRefB_ovb0198u() {
+    UnkHitRefB_l63a7ec() : ptr(nullptr) {}
+    ~UnkHitRefB_l63a7ec() {
         if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
@@ -53,40 +53,40 @@ struct UnkHitRefB_ovb0198u {
 };
 
 // A vector copied component by component.
-struct UnkHitVec_ovb0198u {
+struct UnkHitVec_l63a7ec {
     f32 x, y, z;
 
-    UnkHitVec_ovb0198u(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
+    UnkHitVec_l63a7ec(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
 };
 
 // A collision hit (0x48 bytes).
-struct UnkCollisionHit_ovb0198u {
-    UnkHitRefA_ovb0198u object;
-    UnkHitRefB_ovb0198u field_0x8;
+struct UnkCollisionHit_l63a7ec {
+    UnkHitRefA_l63a7ec object;
+    UnkHitRefB_l63a7ec field_0x8;
     s32 id;
-    UnkHitVec_ovb0198u point;
-    UnkHitVec_ovb0198u field_0x20;
-    UnkHitVec_ovb0198u normal;
+    UnkHitVec_l63a7ec point;
+    UnkHitVec_l63a7ec field_0x20;
+    UnkHitVec_l63a7ec normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
 
-    UnkCollisionHit_ovb0198u()
+    UnkCollisionHit_l63a7ec()
         : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
           flags(0), field_0x40(0) {}
 };
-static_assert(sizeof(UnkCollisionHit_ovb0198u) == 0x48, "UnkCollisionHit_ovb0198u layout");
+static_assert(sizeof(UnkCollisionHit_l63a7ec) == 0x48, "UnkCollisionHit_l63a7ec layout");
 
 // The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentHitQuery_ovb0198u {
+struct UnkSegmentHitQuery_l63a7ec {
     void** vtable;
-    UnkCollisionHit_ovb0198u hit;
+    UnkCollisionHit_l63a7ec hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
     u64 field_0x68;
 
-    explicit UnkSegmentHitQuery_ovb0198u(const CVector3D& o) {
+    explicit UnkSegmentHitQuery_l63a7ec(const CVector3D& o) {
         vtable = g_unk_7101a20fa8 + 2;
         field_0x50 = false;
         origin.x = o.x;
@@ -94,16 +94,16 @@ struct UnkSegmentHitQuery_ovb0198u {
         origin.z = o.z;
         field_0x68 = 0;
     }
-    ~UnkSegmentHitQuery_ovb0198u() { vtable = g_unk_7101a20ed8 + 2; }
+    ~UnkSegmentHitQuery_l63a7ec() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkHitSegment_ovb0198u {
+struct UnkHitSegment_l63a7ec {
     CVector2D start;
     CVector2D end;
     CVector2D delta;
 
-    UnkHitSegment_ovb0198u(const CVector2D& s, const CVector2D& e) {
+    UnkHitSegment_l63a7ec(const CVector2D& s, const CVector2D& e) {
         start.x = s.x;
         start.y = s.y;
         end.x = e.x;
@@ -114,7 +114,7 @@ struct UnkHitSegment_ovb0198u {
 };
 
 // A point on the plane as a 3D point.
-static inline CVector3D OnPlane_ovb0198u(const CVector2D& p) {
+static inline CVector3D OnPlane_l63a7ec(const CVector2D& p) {
     return CVector3D{p.x, p.y, 0.0f};
 }
 
@@ -213,7 +213,7 @@ bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const b
     UnkShapeHolder_l63a7ec* holder = reinterpret_cast<UnkShapeHolder_l63a7ec*>(
         fn_7100976588(reinterpret_cast<UnkFlagged*>(self->owner->params->movement)));
     {
-        const UnkHitSegment_ovb0198u segment(to, start);
+        const UnkHitSegment_l63a7ec segment(to, start);
         if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), nullptr, 2))
             return false;
     }
@@ -223,7 +223,7 @@ bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const b
 
     u32 clear = 0;
     {
-        UnkSegmentHitQuery_ovb0198u query(OnPlane_ovb0198u(from));
+        UnkSegmentHitQuery_l63a7ec query(OnPlane_l63a7ec(from));
         UnkShape* shape = holder->shape;
         const CVector2D sweep = Scale_l63a7ec(dir, dist + margin);
         if (SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xf),

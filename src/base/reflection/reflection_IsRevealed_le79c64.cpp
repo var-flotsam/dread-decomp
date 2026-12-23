@@ -25,14 +25,17 @@ struct UnkMinimapView_le98768 {
 };
 static_assert(__builtin_offsetof(UnkMinimapView_le98768, originX) == 0xd63bc0, "UnkMinimapView_le98768 layout");
 
-struct UnkArea_le98768 {
+struct UnkArea_le98768;
+
+namespace {
+
+// The rectangle as this function reads it.
+struct UnkBox_le79c64 {
     f32 minX;
     f32 minY;
     f32 maxX;
     f32 maxY;
 };
-
-namespace {
 
 // The value kept between lo and hi.
 inline f32 Clamp(f32 v, f32 lo, f32 hi) {
@@ -46,7 +49,8 @@ inline u32 ToCell(f32 v, f32 lo, f32 hi) {
 }  // namespace
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-bool fn_7100e79c64(UnkMinimapView_le98768* self, const UnkArea_le98768* area, void* arg, f32 scale) {
+bool fn_7100e79c64(UnkMinimapView_le98768* self, const UnkArea_le98768* rect, void* arg, f32 scale) {
+    const UnkBox_le79c64* area = reinterpret_cast<const UnkBox_le79c64*>(rect);
     f32* outLargest = static_cast<f32*>(arg);
 
     u32 firstCol = ToCell(area->minX - self->originX + 1.0f, 0.0f, 649.0f);
