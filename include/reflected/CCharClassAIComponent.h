@@ -104,7 +104,7 @@ public:
     bool bWantsRotateOnMeleeCrazy = true;  // 0x198
     // Documented unknown: makes the melee component's fn_710092e4e8 true outright; what that result means is not known (data/documented_unknowns.csv)
     bool field_0x199 = false;  // 0x199
-    // Documented unknown: makes the melee component's fn_710092e4e8 true past its helper checks; neither the result nor the checks have a name (data/documented_unknowns.csv)
+    // Documented unknown: makes the melee component's fn_710092e4e8 true while the attacker hangs (CCharClassHangTrack) and a state of its movement is not 13; what the result is for is not known (data/documented_unknowns.csv)
     bool field_0x19a = false;  // 0x19a
     bool bMeleeBigAIReaction = false;  // 0x19b: the reflected property bMeleeBigAIReaction's storage (the name is the property's)
     bool bAllowMultipleMeleeHits;  // 0x19c: the reflected property bAllowMultipleMeleeHits's storage (the name is the property's)

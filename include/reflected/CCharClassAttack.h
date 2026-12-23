@@ -42,8 +42,7 @@ public:
     base::math::CVector2D clear_path_target_offset = {};  // 0x68: where on the target the clear-path test ends, for clear_path_test's modes 1 and 3; mode 2 ends at the target's position (the name is inferred)
     // Documented unknown: a time the AI component's timer at +0x1110 must reach, gated by its list at +0x1168; neither has a name (data/documented_unknowns.csv)
     f32 field_0x70 = -1.0f;  // 0x70
-    // Documented unknown: bit flags refusing the attack on target states none of which has a name (data/documented_unknowns.csv)
-    u32 field_0x74 = 0;  // 0x74
+    u32 refusing_target_states = 0;  // 0x74: the states of the target in which the attack does not start, a bit each: on the ground, in the air, crouching, as a morph ball, hanging; nothing was found that sets it (the name is inferred)
     // Documented unknown: requires the AI component's unnamed slot 0x230 (data/documented_unknowns.csv)
     bool field_0x78 = true;  // 0x78
     bool bCheckTargetReachable;  // 0x79
@@ -68,8 +67,7 @@ public:
     s32 iMaxWithoutLaunch;  // 0xa8
     bool bCheckViewDirection;  // 0xac
     bool bCheckNotViewDirection;  // 0xad
-    // Documented unknown: bit flags on target states that have no name (data/documented_unknowns.csv)
-    u32 field_0xb0 = 0;  // 0xb0
+    u32 required_player_states = 0;  // 0xb0: what the player's movement has to be for the attack to start, a bit each: on a level floor, in the air; nothing was found that sets it (the name is inferred)
     bool check_straight_line_distance = false;  // 0xb4: fMinDistance and fMaxDistance are also checked against the straight-line distance to the target (the name is inferred)
     f32 min_time_near_arena_limit = -1.0f;  // 0xb8: how long the boss must have been near the arena limit on its target's side (negative: no minimum; the name is inferred)
     f32 max_time_near_arena_limit = -1.0f;  // 0xbc: how long the boss may have been near the arena limit on its target's side (negative: no maximum; the name is inferred)
@@ -100,6 +98,7 @@ static_assert(offsetof(CCharClassAttack, clear_path_test) == 0x58, "CCharClassAt
 static_assert(offsetof(CCharClassAttack, clear_path_steps) == 0x5c, "CCharClassAttack::clear_path_steps");
 static_assert(offsetof(CCharClassAttack, clear_path_owner_offset) == 0x60, "CCharClassAttack::clear_path_owner_offset");
 static_assert(offsetof(CCharClassAttack, clear_path_target_offset) == 0x68, "CCharClassAttack::clear_path_target_offset");
+static_assert(offsetof(CCharClassAttack, refusing_target_states) == 0x74, "CCharClassAttack::refusing_target_states");
 static_assert(offsetof(CCharClassAttack, bCheckTargetReachable) == 0x79, "CCharClassAttack::bCheckTargetReachable");
 static_assert(offsetof(CCharClassAttack, bCheckTargetOnFloor) == 0x7a, "CCharClassAttack::bCheckTargetOnFloor");
 static_assert(offsetof(CCharClassAttack, bCheckTargetDetected) == 0x7b, "CCharClassAttack::bCheckTargetDetected");
@@ -114,6 +113,7 @@ static_assert(offsetof(CCharClassAttack, iMaxToRepeat) == 0xa4, "CCharClassAttac
 static_assert(offsetof(CCharClassAttack, iMaxWithoutLaunch) == 0xa8, "CCharClassAttack::iMaxWithoutLaunch");
 static_assert(offsetof(CCharClassAttack, bCheckViewDirection) == 0xac, "CCharClassAttack::bCheckViewDirection");
 static_assert(offsetof(CCharClassAttack, bCheckNotViewDirection) == 0xad, "CCharClassAttack::bCheckNotViewDirection");
+static_assert(offsetof(CCharClassAttack, required_player_states) == 0xb0, "CCharClassAttack::required_player_states");
 static_assert(offsetof(CCharClassAttack, check_straight_line_distance) == 0xb4, "CCharClassAttack::check_straight_line_distance");
 static_assert(offsetof(CCharClassAttack, min_time_near_arena_limit) == 0xb8, "CCharClassAttack::min_time_near_arena_limit");
 static_assert(offsetof(CCharClassAttack, max_time_near_arena_limit) == 0xbc, "CCharClassAttack::max_time_near_arena_limit");
