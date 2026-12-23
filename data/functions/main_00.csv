@@ -537,7 +537,7 @@ address,size,name,name_source,subsystem,status
 0x7100012174,4,base::animation::ISkeletonTransformer::refl_MoveAssign,reflection,engine/base,O
 0x7100012180,36,fn_7100012180,unknown,engine/base?,O
 0x71000121b0,672,fn_71000121b0,unknown,engine/base?,m
-0x7100012450,888,fn_7100012450,unknown,engine/base?,U
+0x7100012450,888,fn_7100012450,unknown,engine/base?,O
 0x71000127c8,788,fn_71000127c8,unknown,engine/base?,M
 0x7100012ae0,128,fn_7100012ae0,unknown,engine/base?,O
 0x7100012b60,524,EvaluateAnimTrackMatrixAtTime,inferred,engine/base?,O
@@ -1657,7 +1657,7 @@ address,size,name,name_source,subsystem,status
 0x7100071e9c,84,fn_7100071e9c,unknown,engine/base?,O
 0x7100071ef0,320,fn_7100071ef0,unknown,engine/base?,O
 0x7100072030,8,fn_7100072030,unknown,engine/base?,O
-0x7100072038,652,fn_7100072038,unknown,engine/base?,U
+0x7100072038,652,fn_7100072038,unknown,engine/base?,O
 0x71000722c4,100,fn_71000722c4,unknown,engine/base?,O
 0x7100072328,164,fn_7100072328,unknown,engine/base?,O
 0x71000723cc,92,fn_71000723cc,unknown,engine/base?,O
@@ -2196,7 +2196,7 @@ address,size,name,name_source,subsystem,status
 0x7100086eb4,12,fn_7100086eb4,unknown,engine/base?,O
 0x7100086ec0,8,fn_7100086ec0,unknown,engine/base?,O
 0x7100086ec8,216,fn_7100086ec8,unknown,engine/base?,M
-0x7100086fa0,332,fn_7100086fa0,unknown,engine/base?,U
+0x7100086fa0,332,fn_7100086fa0,unknown,engine/base?,O
 0x71000870ec,36,fn_71000870ec,unknown,engine/base?,O
 0x7100087110,20,fn_7100087110,unknown,engine/base?,O
 0x7100087124,208,CFileCacheDevice_LoadToc,inferred,engine/base?,O
@@ -5555,7 +5555,7 @@ address,size,name,name_source,subsystem,status
 0x71000eb96c,8,fn_71000eb96c,unknown,unknown,O
 0x71000eb974,8,fn_71000eb974,unknown,unknown,O
 0x71000eb97c,8,fn_71000eb97c,unknown,unknown,O
-0x71000eb984,324,fn_71000eb984,unknown,unknown,U
+0x71000eb984,324,fn_71000eb984,unknown,unknown,O
 0x71000ebac8,8,fn_71000ebac8,unknown,unknown,O
 0x71000ebad0,4,fn_71000ebad0,unknown,unknown,O
 0x71000ebad4,1020,fn_71000ebad4,unknown,unknown,O
