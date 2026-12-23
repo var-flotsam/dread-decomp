@@ -1447,17 +1447,48 @@ def enumerator_defaults() -> dict[tuple[str, str], tuple[str, dict[int, str]]]:
     return out
 
 
-def dynamic_classes() -> frozenset[str]:
+def shared_descriptors(orig: asmdiff.Original, functions: list[int]) -> set[int]:
+    """The refl_GetDynamicClass functions among `functions` whose descriptor other code of the tree names by address
+    (g_unk_<addr>), with no row of data/reloc_ceiling.csv. tools/check.py verifies the getter's static outside the
+    getter only while nothing else of the tree names its address (dread/inline_statics.py), and a definition written
+    `return refl_GetClass();` would be a new unchecked reference; the lifted copy, which names the descriptor by
+    address, is compared. src/reflection/ is this tool's own output and is not read."""
+    import gen_lift
+    from dread import reloc_ceiling
+    allowed = {scope for scope, _kind in reloc_ceiling.read()}
+    descriptor: dict[int, int] = {}
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    cs.detail = True
+    for a in functions:
+        ins = list(cs.disasm(orig.function(a), a))
+        if len(ins) == len(DYNAMIC_CLASS_CODE) and reloc_ceiling.scope_of(a, True) not in allowed:
+            descriptor[a] = ins[3].operands[1].imm + ins[4].operands[2].imm
+    own = {f"fn_{a:x}": d for a, d in descriptor.items()}
+    named: set[int] = set()
+    for f in sorted([*(ROOT / "src").rglob("*.cpp"), *(ROOT / "include").rglob("*.h")]):
+        if f.is_relative_to(OUT):
+            continue
+        # a lifted function and the declarations it needs are one paragraph: its own does not count
+        text = f.read_text(encoding="utf-8")
+        for part in text.split("\n\n") if f.is_relative_to(gen_lift.OUT) else [text]:
+            found = {int(m, 16) for m in re.findall(r"\bg_unk_([0-9a-f]+)\b", part)}
+            m = re.search(r"^[^\n;=]*\b(fn_[0-9a-f]+)\([^\n;]*\{", part, re.M) if found else None
+            named |= found - ({own[m.group(1)]} if m and m.group(1) in own else set())
+    return {a for a, d in descriptor.items() if d in named}
+
+
+def dynamic_classes(orig: asmdiff.Original) -> frozenset[str]:
     """The classes data/functions/ names a refl_GetDynamicClass for, but those whose one a hand-written source
-    defines (by its address)."""
+    defines (by its address) and those left to their lifted copy (shared_descriptors)."""
     import gen_lift
     by_hand = gen_lift.defined_outside(gen_lift.OUT, also=gen_lift.TAGGED_DIRS)
-    out = set()
+    out: dict[int, str] = {}
     for f in (ROOT / "data" / "functions").glob("main_*.csv"):
         with f.open(newline="", encoding="utf-8") as fh:
-            out |= {r["name"].removesuffix("::refl_GetDynamicClass") for r in csv.DictReader(fh)
+            out |= {int(r["address"], 16): r["name"].removesuffix("::refl_GetDynamicClass") for r in csv.DictReader(fh)
                     if r["name"].endswith("::refl_GetDynamicClass") and int(r["address"], 16) not in by_hand}
-    return frozenset(out)
+    shared = shared_descriptors(orig, sorted(out))
+    return frozenset(n for a, n in out.items() if a not in shared)
 
 
 # The getter of a class a reflected field has as its type, declared in a namespace of the class's name for
@@ -2223,7 +2254,7 @@ def main() -> int:
     typed_keys = typed_attribute_keys()
     # Classes tools/gen_classes.py declares: their blocks as the class's members.
     declared = declared_classes()
-    dynamic = dynamic_classes()
+    dynamic = dynamic_classes(orig)
     enum_defaults = enumerator_defaults()
     for f in sorted(OUT.glob("*.cpp")):
         old = f.read_text(encoding="utf-8")
