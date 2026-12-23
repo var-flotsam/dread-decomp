@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71008c5ad0,2836,drafts/game/CDemolitionBlockLifeComponent/fn_71008c5ad0.cpp,registers or order,99.0,7,sendslots-20261222,slots right; only the order of the length and data loads for the suffix's tail differs; not proved
+0x71008c5ad0,2836,drafts/game/CDemolitionBlockLifeComponent/fn_71008c5ad0.cpp,match,100.0,0,anyu1222o,bytes match; 1 unchecked reference of class other (the colour table's address); not raisable
