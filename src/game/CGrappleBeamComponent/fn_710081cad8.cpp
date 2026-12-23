@@ -5,11 +5,11 @@
 #include "game/CDroppableComponent.h"
 #include "game/CGrappleBeamComponent.h"
 #include "game/UnkRecord.h"
+#include "game/UnkTU1376.h"
 #include "game_s2/WeakHandle.h"
 
 extern void* g_unk_7101a86478[];
 extern void* g_unk_7101a85cd8[];
-extern void* g_unk_7101a7eae0[];
 extern void* g_unk_7101a6ba70[];
 
 struct __attribute__((packed)) UnkSelf_81cad8 {

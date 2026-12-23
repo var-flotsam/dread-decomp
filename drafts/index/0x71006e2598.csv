@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006e2598,1540,drafts/game/UnkTU1095/fn_71006e2598.cpp,calls,25.2,175,lean-fam0a,81% only with flatten (CRntVector<base::math::Vector3>::PushBackCopy x2 and EraseAt must inline); without it both pushes
+0x71006e2598,1540,drafts/game/UnkTU1095/UnkTU1095_StartZigzag_l6e2598.cpp,control flow,83.5,62,lanea2,both pushes now inline through an explicit inline helper (no flatten); left: one extra jump and instruction la

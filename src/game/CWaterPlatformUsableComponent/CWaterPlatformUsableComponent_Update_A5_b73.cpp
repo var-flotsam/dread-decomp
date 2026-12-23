@@ -17,7 +17,7 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 struct UnkPlatformSm_A5_b72;
 
 struct UnkWaterPlatform_A5_b73;
-void fn_7100aa5e84(UnkWaterPlatform_A5_b73* self, bool start, f32 dt);
+void fn_7100aa5e84(UnkWaterPlatform_A5_b73* self, f32 dt, bool start);
 
 struct UnkWaterPlatformLink_A5_b73 {
     u8 pad_0x0[0x10];
@@ -69,7 +69,7 @@ void fn_7100aa6558(UnkWaterPlatform_A5_b73* self, f32 dt) {
         start = false;
     else
         goto done;
-    fn_7100aa5e84(self, start, dt);
+    fn_7100aa5e84(self, dt, start);
 done:
     self->field_0x5c6 = false;
 }

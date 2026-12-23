@@ -12,6 +12,7 @@
 #include "game/CActorComponent.h"
 #include "game/CMultiModelUpdaterComponent.h"
 #include "game/CSceneComponent.h"
+#include "game/GetScaledBoneChainMatrixById.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU127.h"
@@ -33,7 +34,6 @@ extern template void base::refl_SetBool<UnkClone_fn_71001c3314, 0x360>(char*, bo
 void fn_71001434b8(UnkModel* model, base::core::CAsset* resource);
 void* fn_7100141f1c(UnkPoolMap_b0252* map, base::core::CAsset* resource, UnkResourceHolder_b0252** out,
                    UnkTaggedSubArg* name);
-bool fn_71001c1c70(UnkBoneOwner* self, u32 index, base::math::Matrix44* out);
 
 // The scale a model gets when the component has no settings object.
 __attribute__((visibility("hidden"))) extern const f32 g_unk_710164b290;

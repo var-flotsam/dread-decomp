@@ -40,3 +40,4 @@ char* fn_7100840884(char* p0);
 const base::global::CStrId& fn_7100840844(UnkSamusGunComponent_b50*);
 void fn_710083ec2c(void* gun);
 void fn_710085ab38(UnkSamusGunComponent_b50* gun);
+void fn_7100841270(void* target, void** slot);

@@ -4,53 +4,10 @@
 // libc++ 9.0.1, so its body is the adapted copy in lib/libcxx/sort.h.
 #include <algorithm>
 #include "../../../lib/libcxx/sort.h"
-#include "base/core/CAsset.h"
+#include "game/UnkAssetRef_117d4d0.h"
 #include "types.h"
 
-// The resource of base/core/CAsset.h with the sort key at +0x60. The references hold the
-// resource type itself (a conversion at the free call folds a known-null argument differently
-// and changes both non-matching sorts); the comparator casts for the key.
-struct UnkObj_0117d4d0 : base::core::CAsset {
-    u8 pad_0x58[8];
-    u32 field_0x60;
-};
-
-// The counted resource reference of base/UnkAssetResRef.h (same layout and members, plus the copy
-// constructor). It stays apart until that header has one definition: CAsset's own unit
-// (src/base/core/CAsset/UnkAssetResolve_b53.cpp) writes the release out inline, which needs
-// fn_710001737c hand-written in that unit and its lifted copy pruned.
-struct UnkAssetRef_117d4d0 {
-    base::core::CAsset* p;
-    UnkAssetRef_117d4d0(const UnkAssetRef_117d4d0& o) : p(o.p) {
-        if (p)
-            ++p->ref_count;
-    }
-    UnkAssetRef_117d4d0& operator=(const UnkAssetRef_117d4d0& o) {
-        base::core::CAsset* np = o.p;
-        if (p != np) {
-            if (np)
-                ++np->ref_count;
-            base::core::CAsset* old = p;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            p = np;
-        }
-        return *this;
-    }
-    ~UnkAssetRef_117d4d0() {
-        base::core::CAsset* old = p;
-        if (old && --old->ref_count == 0)
-            fn_710001737c(old);
-    }
-};
-
 using Ref = UnkAssetRef_117d4d0;
-
-struct UnkSortCmp {
-    bool operator()(Ref a, Ref b) const {
-        return static_cast<UnkObj_0117d4d0*>(b.p)->field_0x60 < static_cast<UnkObj_0117d4d0*>(a.p)->field_0x60;
-    }
-};
 
 template void libcxx_adapted::__sort<UnkSortCmp, Ref*>(Ref*, Ref*, UnkSortCmp);
 template unsigned std::__sort3<UnkSortCmp, Ref*>(Ref*, Ref*, Ref*, UnkSortCmp);

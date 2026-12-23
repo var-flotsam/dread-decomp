@@ -24,8 +24,6 @@ struct UnkCollisionRecord_l864374 {
 };
 
 struct UnkCollisionContainer_l864374;
-void fn_7100864374(UnkCollisionContainer_l864374* self, u32 mask,
-                   base::global::CRntVector<UnkCollisionRecord_l864374*>* out, bool all);
 void fn_7100d49144(UnkManager_7100863a8c* self, u32 mask, u32 key);
 
 // The sets by key.

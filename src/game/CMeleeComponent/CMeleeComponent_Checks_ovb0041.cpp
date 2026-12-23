@@ -19,6 +19,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutclastChargeAttack.h"
+#include "game/CMeleeComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
@@ -222,9 +223,6 @@ struct UnkMeleeHitMsg_ovb0041 {
 };
 
 using base::math::CVector3D;
-
-bool fn_710092e0a8(UnkMelee2_ovb0041* self, const CVector3D* pos, UnkMeleeVictim_ovb0041* victim, void* extra,
-                   bool meleeable, f32 scale);
 
 static inline bool OwnerHasTrack(UnkMelee2_ovb0041* self, const base::reflection::CClass* (*cls)()) {
     if (self->owner) {

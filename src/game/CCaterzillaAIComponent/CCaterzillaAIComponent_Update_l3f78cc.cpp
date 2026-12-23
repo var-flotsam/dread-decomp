@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "game/CCaterzillaSpawnPointComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGameLink.h"
 #include "game/UnkBehaviorTree.h"
@@ -27,27 +28,12 @@ struct UnkCaterzillaAI_l3f7034;
 struct UnkCaterzillaAI_l3f7488;
 struct UnkSlidleSend_b56;
 
-// A 3D vector projected on the plane; handed to functions by value.
-struct UnkPlanar_l3f78cc : CVector2D {
-    explicit UnkPlanar_l3f78cc(const CVector3D& v) { fn_710007b430(this, &v); }
-    UnkPlanar_l3f78cc(const UnkPlanar_l3f78cc& other) {
-        x = other.x;
-        y = other.y;
-    }
-};
-
-struct UnkCaterzillaSpawn_l3f78cc;
-
 void fn_7100246a94(void*, const void*);  // copy of a 0x28-byte array
 void fn_71003f7034(UnkCaterzillaAI_l3f7034* self, bool first, bool second);
 void fn_71003f7488(UnkCaterzillaAI_l3f7488* self, bool flag, f32 time);
 void fn_71003f7e80(char* p0);
 UnkCaterzillaMode_ovb0054* fn_71003f7fa0(UnkCaterzillaActor_ovb0054* actor);
 bool CCaterzillaSpawnPointComponent_IsHomeLandmarkNotInLineWithDir(UnkCaterzillaSpawn3_ovb0054* self, const CVector2D* pos, u32 index, const CVector2D* dir);
-bool fn_7100a16c50(UnkCaterzillaSpawn_l3f78cc* self, UnkPlanar_l3f78cc pos, UnkPlanar_l3f78cc front,
-                   UnkPlanar_l3f78cc up, f32* value);
-s32 fn_7100a17190(UnkCaterzillaSpawn_l3f78cc* self, UnkPlanar_l3f78cc offset, UnkPlanar_l3f78cc front,
-                  UnkPlanar_l3f78cc up, f32* value);
 void fn_7100a1d23c(UnkSlidleSend_b56* self);
 
 // A copy of a spawn point's links (fn_7100246a94), freed when it goes.

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710116ed2c,2280,drafts/game/CModelUpdaterComponent/fn_710116ed2c.cpp,control flow,70.0,167,lean-r6k,event field address (x19+off) computed before the type compares in the original; after in ours; one extra bran

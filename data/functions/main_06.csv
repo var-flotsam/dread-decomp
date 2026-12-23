@@ -220,7 +220,7 @@ address,size,name,name_source,subsystem,status
 0x7100607670,28,fn_7100607670,unknown,game/components?,O
 0x710060768c,276,fn_710060768c,unknown,game/components?,O
 0x71006077a0,52,fn_71006077a0,unknown,game/components?,O
-0x71006077d4,1876,fn_71006077d4,unknown,game/components?,U
+0x71006077d4,1876,fn_71006077d4,unknown,game/components?,O
 0x7100607f28,28,CKraidShockerSplashMovementComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100607f44,132,fn_7100607f44,unknown,game/components?,O
 0x7100607fc8,8,CKraidShockerSplashMovementComponent::refl_Equals,reflection,game/components,O
@@ -2263,7 +2263,7 @@ address,size,name,name_source,subsystem,status
 0x710066036c,316,fn_710066036c,unknown,game/components?,O
 0x71006604a8,548,fn_71006604a8,unknown,game/components?,O
 0x71006606cc,676,fn_71006606cc,unknown,game/components?,O
-0x7100660970,1008,fn_7100660970,unknown,game/components?,U
+0x7100660970,1008,fn_7100660970,unknown,game/components?,O
 0x7100660d60,28,CRinkaUnitComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100660d7c,132,fn_7100660d7c,unknown,game/components?,O
 0x7100660e00,12,fn_7100660e00,unknown,game/components?,O

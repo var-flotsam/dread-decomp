@@ -56,7 +56,6 @@ struct UnkTeleporterOwner_b0233 {
 
 struct UnkUsable_laa1b08;  // CUsableComponent's layout in CUsableComponent_LevelChangeUse_laa1b08.cpp
 struct UnkUser_laa1b08;
-bool fn_7100aa1b08(UnkUsable_laa1b08* self, UnkUser_laa1b08* user, const char* const* key);
 
 bool fn_7100a8f1d0(UnkTeleporterOwner_b0233* self, UnkTeleporterObject_b0233* object, void* arg) {
     if (!object)

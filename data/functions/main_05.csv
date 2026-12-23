@@ -3782,7 +3782,7 @@ address,size,name,name_source,subsystem,status
 0x71005c955c,388,behaviortree::CIsInHightPositionCondition::refl_InitClass,reflection,ai/behaviortree,O
 0x71005c96e0,4,fn_71005c96e0,unknown,ai/behaviortree?,O
 0x71005c96e4,36,fn_71005c96e4,unknown,ai/behaviortree?,O
-0x71005c9708,300,fn_71005c9708,unknown,ai/behaviortree?,U
+0x71005c9708,300,fn_71005c9708,unknown,ai/behaviortree?,O
 0x71005c9834,28,behaviortree::CIsInHightPositionCondition::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x71005c9850,8,behaviortree::CIsInHightPositionCondition::refl_Equals,reflection,ai/behaviortree,O
 0x71005c9858,8,behaviortree::CIsInHightPositionCondition::refl_Hash,reflection,ai/behaviortree,O

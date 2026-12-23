@@ -9,21 +9,29 @@
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2702.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-// The path-end getters as their definitions have them: each hands back the raw word of the leg's x.
-struct UnkAIPath_010fc31c;
-bool CAIComponent_GetPathFirstLegStartX(UnkAIPath_010fc31c* self, u32* out);
-bool fn_71010fc284(UnkAIPath_010fc31c* self, u32* out);
-
 struct UnkHyperDashAction_l44a790;
 bool fn_710044a790(UnkHyperDashAction_l44a790* self);
 
+// The dash's owner: the members of UnkActor (game/UnkActor.h) read here, with its transform typed.
+struct UnkDashOwner_l449944 {
+    u8 pad_0x0[0x38];
+    Transform xform;  // 0x38
+    u8 pad_0x94[0x220 - 0x94];
+    UnkAnimationComponent* animation;  // 0x220
+    u8 pad_0x228[0x18];
+    ReflectedObject* ai;  // 0x240
+};
+static_assert(__builtin_offsetof(UnkDashOwner_l449944, ai) == 0x240, "layout");
+
+struct UnkHyperDashAttackAction_l4496a8;
 struct UnkHyperDashAttack_l449944 {
     u8 pad_0x0[0x18];
-    UnkActor* owner;  // 0x18
+    UnkDashOwner_l449944* owner;  // 0x18
     u8 pad_0x20[0x74 - 0x20];
     f32 target_x;  // 0x74
 };
@@ -53,59 +61,56 @@ struct UnkTargetPath_l449944 {
     bool field_0xf9;
 };
 
-
 template <const base::reflection::CClass* (*Getter)()>
-static inline ReflectedObject* Cast(ReflectedObject* p) {
-    return fn_710009d50c(p->refl_GetDynamicClass(), Getter()) ? p : nullptr;
+static inline bool IsA(ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), Getter());
 }
 
 static inline f32 Sign(f32 x) {
     return static_cast<f32>((x > 0.0f) - (x < 0.0f));
 }
 
-static inline f32 Facing(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38)).m[2];
+
+static inline f32 Facing(UnkDashOwner_l449944* owner) {
+    return owner->xform.GetMatrix().m[2];
 }
 
-bool fn_7100449944(UnkHyperDashAttack_l449944* self, void* target) {
-    const u32 base_bits = reinterpret_cast<const u32&>(self->owner->field_0x44);
-    bool on_track = fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100c25518());
+bool fn_7100449944(UnkHyperDashAttackAction_l4496a8* action, void* target) {
+    UnkHyperDashAttack_l449944* self = reinterpret_cast<UnkHyperDashAttack_l449944*>(action);
+    base::math::Vector3 position = self->owner->xform.GetTranslation();
+    bool on_track = fn_710117b348(self->owner->animation, fn_7100c25518());
     if (!target || on_track)
         return false;
 
-    ReflectedObject* raw = static_cast<ReflectedObject*>(self->owner->field_0x240);
-    ReflectedObject* ai = raw ? Cast<fn_710044e708>(raw) : nullptr;
+    ReflectedObject* ai = nullptr;
     UnkCommanderTunable_l449944* tunable = nullptr;
-    if (ai) {
+    ReflectedObject* component = self->owner->ai;
+    if (component && IsA<fn_710044e708>(component)) {
+        ai = component;
         ReflectedObject* object = reinterpret_cast<UnkCommanderAI_l449944*>(ai)->tunable;
-        if (object)
-            tunable = reinterpret_cast<UnkCommanderTunable_l449944*>(Cast<fn_710044d0c0>(object));
+        if (object && IsA<fn_710044d0c0>(object))
+            tunable = reinterpret_cast<UnkCommanderTunable_l449944*>(object);
     }
 
-    UnkActor* other = fn_7100d7c990(self->owner);
+    UnkActor* other = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     if (!other)
         return false;
-    if (!tunable)
-        return false;
     UnkTargetPath_l449944* path = static_cast<UnkTargetPath_l449944*>(other->field_0x1f0);
-    if (!path)
+    if (!tunable || !path)
         return false;
 
+    // The dash's end, kept between the two ends of the AI's path.
     bool found = static_cast<UnkDashTarget_l449944*>(target)->vf_0xe8(&self->target_x);
-    u32 first_bits = base_bits;
-    CAIComponent_GetPathFirstLegStartX(reinterpret_cast<UnkAIPath_010fc31c*>(ai), &first_bits);
-    u32 last_bits = base_bits;
-    fn_71010fc284(reinterpret_cast<UnkAIPath_010fc31c*>(ai), &last_bits);
-    const f32 first = __builtin_bit_cast(f32, first_bits);
-    const f32 last = __builtin_bit_cast(f32, last_bits);
+    f32 first = position.x;
+    CAIComponent_GetPathFirstLegStartX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai), &first);
+    f32 last = position.x;
+    fn_71010fc284(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai), &last);
     self->target_x = self->target_x <= first ? first : (self->target_x >= last ? last : self->target_x);
-
-    if (!found || !(__builtin_fabsf(__builtin_bit_cast(f32, base_bits) - self->target_x) > tunable->field_0x15b8))
+    if (!found || !(__builtin_fabsf(position.x - self->target_x) > tunable->field_0x15b8))
         return false;
 
-    const f32 base = __builtin_bit_cast(f32, base_bits);
-    f32 to_target = self->target_x - base;
-    f32 to_other = other->field_0x44 - base;
+    f32 to_target = self->target_x - position.x;
+    f32 to_other = other->field_0x44 - position.x;
     f32 facing = Sign(Facing(self->owner));
     f32 side = Sign(to_target);
     if (!(side == Sign(to_other) && __builtin_fabsf(to_other) < __builtin_fabsf(to_target)))

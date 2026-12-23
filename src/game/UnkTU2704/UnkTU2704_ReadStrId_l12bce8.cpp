@@ -19,7 +19,7 @@ static inline PropertyRecord* FindRecord_l12bce8(PropertyBag& bag, u64 key) {
     return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
-bool fn_710112bce8(PropertyBag* bag, const CStrId& name, CStrId* out) {
+bool fn_710112bce8(PropertyBag* bag, const CStrId& name, CStrId* out, bool) {
     PropertyRecord* record = FindRecord_l12bce8(*bag, name.data->Key());
     if (record == &bag->records.data[bag->records.count] || record->kind != 's')
         return false;

@@ -11,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "types.h"
 
+struct UnkEnergy_b0164;
 struct UnkLuaVec3_b0164;
 struct UnkResourceCache_ca4ec;
 struct UnkSaveGamePair_b54;
@@ -138,6 +139,7 @@ struct UnkLoadResult;
 void fn_7100de8ac4(UnkLoadResult* self);
 // Runs a callback over the manager's entities.
 struct UnkSmallFunction_b205;
+UnkEnergy_b0164* fn_7100df55c8(UnkGameManager* self);
 void fn_7100dec38c(UnkGameManager* self, UnkSmallFunction_b205* f, f32 dt, bool with_target, bool with_extra,
                    bool in_viewer);
 void* fn_7100dec7a0(void* self);

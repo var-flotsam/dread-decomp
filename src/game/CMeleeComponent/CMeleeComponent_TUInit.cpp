@@ -3,6 +3,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CMeleeComponent.h"
 #include "game/UnkTUInit.h"
 #include "base/reflection/TypeObject.h"
 
@@ -24,7 +25,6 @@ struct UnkMeleeTU {
     UnkReflType type;              // 0x290
 };
 
-extern UnkMeleeTU g_unk_7172738588 __attribute__((visibility("hidden")));
 namespace CMeleeComponent { enum class EMeleeTrailFXType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CMeleeComponent::EMeleeTrailFXType>::object asm("g_unk_7172738458");
 void fn_710092872c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);

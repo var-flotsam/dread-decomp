@@ -4,6 +4,7 @@
 #include "game/GetPathSegmentEntryOrFallback.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEnemyMovement.h"
+#include "game/GetPathSegmentEntryOrFallback.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1122.h"
 #include "game/UnkTU1124.h"
