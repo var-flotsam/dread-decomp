@@ -260,3 +260,15 @@ base::global::CRntVector<std::unique_ptr<GUI::CHUD::SResourceAnimation>>,0x28,0x
 base::global::CRntVector<u64>,0x28,0x8,base/global/CRntVector.h,"An array whose element type is not known, of eight bytes for want of better evidence (GUI::CHUD's field_0x2f0, a documented unknown)."
 base::DeferredCallback<u32>,0x18,0x8,base/DeferredSet.h,"A callback in the game manager's set at +0x1f28, given a number: GUI::CHUD's `map_border_alert`."
 GUI::CDisplayObjectContainer*,0x8,0x8,namespace GUI { class CDisplayObjectContainer; },A container of a layout (GUI::CHUD's boss rush panel).
+"std::array<base::CallbackState, 2>",0xe0,0x8,base/StateMachine.h,"The states a component's state machine runs, each calling the component back (CWeightActivablePropComponent's and CSensorDoorComponent's `states`)."
+"std::array<base::CallbackState, 3>",0x150,0x8,base/StateMachine.h,"The states a component's state machine runs, each calling the component back (CEmmyValveComponent's, CQuarentineDoorComponent's and CRinkaUnitComponent's `states`)."
+base::TimedCurve,0x50,0x8,base/TimedCurve.h,"A value that runs to a target over a time, held by value (CFloatingPropActingComponent's `water_movement_curve`); base/TimedCurve.h lays it out."
+SoundListener,0x8,0x8,game/SoundListener.h,What a component gives a playing sound to hear that it is over (CPositionalSoundComponent's and CAreaSoundComponent's `sound_listener`); game/SoundListener.h declares it.
+ShotLaunch,0x98,0x8,game/ShotLaunch.h,What a launch configuration works out for a shot (CShotComponent's `last_launch`); game/ShotLaunch.h lays it out.
+ShotLaunchChooser,0x10,0x8,game/ShotLaunch.h,"The function asked which of two launches to keep, with its context (CShotComponent's `launch_chooser`)."
+base::global::CRntVector<base::global::CName>,0x28,0x8,base/global/NameVector.h,Names kept as their hashes (CScriptComponent's `missing_functions`).
+"base::FixedVector<SceneEffect*, 50>",0x194,0x4,game/ScorpiusGasEffects.h,"A list of up to fifty effects, its 32-bit count first and the pointers in place after it (CScorpiusFXComponent's `gas_effects`)."
+GunListener,0x20,0x8,game/GunListener.h,An object's registration with an actor's gun component (CMorphBallLauncherComponent's `gun_listener`); game/GunListener.h lays it out.
+CCharClassMorphBallLauncherComponent*,0x8,0x8,class CCharClassMorphBallLauncherComponent;,"CMorphBallLauncherComponent's definition, the character class the component is set up from (its `launcher_def`); the component's header needs only the name."
+base::global::CRntVector<CEntity*>,0x28,0x8,game/EntityVector.h,A vector of entities (CCharClassSetDoorStateEvent's `door_entities`); the header needs only the name of the element's class.
+"std::array<sound::CAudioMaterial, 16>",0x500,0x8,game/AudioMaterial.h,"sound::CAudioPreset's arrMatFiles: the files of each of the sixteen base::snd::EMaterial, as the CArray it is reflected as holds them."
