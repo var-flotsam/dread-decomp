@@ -45,7 +45,7 @@ struct UnkTuning_l92faa4 {
     u8 pad_0x0[0x28];
     f32 field_0x28;  // the block window when the track has none (-1: no window)
 };
-extern UnkTuning_l92faa4 g_unk_71726aeb90;
+extern UnkTuning_l92faa4 g_tunable_ability_component;
 
 // A piece of the split string: a string with inline storage, and the next piece.
 struct UnkPiece_l92faa4 {
@@ -94,7 +94,7 @@ bool fn_710092faa4(UnkMeleeBlocker_l92faa4* self, UnkActor* actor, void* object)
     if (!query.result)
         return false;
 
-    f32 window = g_unk_71726aeb90.field_0x28;
+    f32 window = g_tunable_ability_component.field_0x28;
     if (window != -1.0f) {
         f32 own = Track(query)->fSyncBlockWindowTime;
         f32 limit = own;

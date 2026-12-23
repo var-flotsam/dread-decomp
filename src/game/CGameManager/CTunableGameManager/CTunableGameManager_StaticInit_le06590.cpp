@@ -88,7 +88,7 @@ struct UnkRefPtrArray {
 void fn_7100de49cc(UnkRefPtrArray* self);
 
 extern char g_unk_71727be868[];
-extern UnkTunable g_unk_71727be870;
+extern UnkTunable g_tunable_game_manager;
 extern void* g_unk_7101aa99e0[];
 extern char g_unk_71727be8a1[];
 extern void* g_unk_7101aa9a10[];
@@ -118,7 +118,7 @@ void fn_7100e06590() {
 
     fn_7100de2780();
     fn_710009ec00(g_unk_71727be868, s.game_manager_entry);
-    InitTunable(&g_unk_71727be870, fn_7100136ecc, g_unk_7101aa99e0, fn_7100075104);
+    InitTunable(&g_tunable_game_manager, fn_7100136ecc, g_unk_7101aa99e0, fn_7100075104);
     fn_7100de30dc();
     fn_710009ec00(g_unk_71727be8a1, s.graphic_settings_entry);
     UnkGraphicSettingsTunable_le06590& graphics = *reinterpret_cast<UnkGraphicSettingsTunable_le06590*>(g_unk_71727be8a8);
@@ -128,7 +128,7 @@ void fn_7100e06590() {
     fn_7100000250(fn_7100075104, &graphics, g_unk_7101a19000);
     fn_7100de368c();
     fn_710009ec00(g_unk_71727be8d1, s.music_volume_entry);
-    InitTunable(&g_unk_71727be8d8, fn_7100136ecc, g_unk_7101aa9a40, fn_7100075104);
+    InitTunable(&g_tunable_music_volume, fn_7100136ecc, g_unk_7101aa9a40, fn_7100075104);
     fn_7100de3d24();
     fn_710009ec00(g_unk_71727be901, s.enemies_entry);
     InitTunable(&g_unk_71727be908, fn_7100136ecc, g_unk_7101aa9a70, fn_7100075104);

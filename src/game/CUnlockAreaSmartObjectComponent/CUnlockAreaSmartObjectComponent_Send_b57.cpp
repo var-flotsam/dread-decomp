@@ -22,7 +22,7 @@ struct UnkUnlockAreaTunable_b57 {
     f32 field_0x24;
 };
 // As src/reflection/CUnlockAreaSmartObjectComponent.cpp declares it (the unit's tunable).
-extern base::reflection::UnkTunable g_unk_7172743078;
+extern base::reflection::UnkTunable g_tunable_unlock_area_smart_object_component;
 extern __attribute__((visibility("hidden"))) char g_unk_71727430f0[];
 
 struct UnkUnlockAreaComp_b57 {
@@ -73,7 +73,7 @@ void fn_7100a0782c(UnkUnlockAreaSmartObject_b57* self) {
                           &g_anim_time_ref_start, &mask);
         }
         if (player->input) {
-            f32 time = reinterpret_cast<UnkUnlockAreaTunable_b57*>(&g_unk_7172743078)->field_0x24;
+            f32 time = reinterpret_cast<UnkUnlockAreaTunable_b57*>(&g_tunable_unlock_area_smart_object_component)->field_0x24;
             fn_71008724b4(time, player->input, g_unk_71727430f0, false);
             self->field_0x150 = false;
         }

@@ -93,7 +93,7 @@ void fn_71003b6da4(UnkAutclastChargeAttack_l3b6da4* self, s32 side, void* target
         point = offset + point;
     }
 
-    u32 index = self->state + reinterpret_cast<UnkAutclastTunable_l3b6da4*>(&g_unk_71726bd2c8)->charge_count * side - 1;
+    u32 index = self->state + reinterpret_cast<UnkAutclastTunable_l3b6da4*>(&g_tunable_char_class_autclast_ai_component)->charge_count * side - 1;
     base::global::CRntVector<UnkChargeEntry_l3b6da4>& entries = self->entries;
     if (entries.grow_on_access && entries.count <= index) {
         u32 cap = entries.capacity;

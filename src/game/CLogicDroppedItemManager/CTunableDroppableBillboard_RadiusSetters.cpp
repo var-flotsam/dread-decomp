@@ -58,7 +58,7 @@ static inline UnkResult_0x18_ddb SetDistance_ddb(UnkDroppableOwner_ddb* owner,
     else
         target->fMiniXAttractionDistanceCm = v;
     if (UnkDroppedItemManager_ddb* manager = static_cast<UnkDroppedItemManager_ddb*>(g_unk_71726eb3e8)) {
-        const UnkDroppableTunable& tunable = g_unk_71727c10c8;
+        const UnkDroppableTunable& tunable = g_tunable_droppable_billboard;
         f32 near = tunable.fDefaultAttractionDistanceCm * tunable.fDefaultAttractionDistanceCm;
         manager->billboards[0]->field_0x48c = near;
         manager->billboards[1]->field_0x48c = near;

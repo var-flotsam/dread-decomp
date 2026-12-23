@@ -149,7 +149,7 @@ struct UnkBurstParams_ovb0135 {
 };
 
 using base::reflection::UnkTunable;
-extern UnkTunable g_unk_71726c56e8;
+extern UnkTunable g_tunable_char_class_chozo_commander_beam_burst_attack;
 
 struct UnkBurstStartOwner_ovb0135 {
     u8 pad_0x0[0x220];
@@ -190,7 +190,7 @@ void fn_7100428af4(UnkBurstStart_ovb0135* self) {
     self->field_0x14 = false;
     UnkBurstParams_ovb0135 params;
     fn_71006f4b0c(self->owner->navigation, &params, 0);
-    f32 time = reinterpret_cast<const UnkTunableView_7100428af4*>(&g_unk_71726c56e8)->field_0x2c;
+    f32 time = reinterpret_cast<const UnkTunableView_7100428af4*>(&g_tunable_char_class_chozo_commander_beam_burst_attack)->field_0x2c;
     fn_7100426de4(self, false, 1.0f, time, time);
     self->field_0x6c = 0;
 }

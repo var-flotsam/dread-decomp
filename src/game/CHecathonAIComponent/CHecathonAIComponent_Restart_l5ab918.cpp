@@ -20,7 +20,7 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 void fn_710080c944(char* p0);
 
 static inline f32 Tunable_l5ab918(u32 offset) {
-    return *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726e8d00) + offset);
+    return *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_char_class_hecatho_ai_component) + offset);
 }
 
 static inline bool StopConePlaying(void* charClass) {

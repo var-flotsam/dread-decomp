@@ -52,7 +52,7 @@ bool fn_7100696570(UnkScorpiusAI_l696570* self) {
         owner = self->owner;
     }
     UnkScorpiusProgress_l696570* p = &self->progress;
-    const UnkScorpiusTunables_l696570* tunables = reinterpret_cast<const UnkScorpiusTunables_l696570*>(&g_unk_7172703e88);
+    const UnkScorpiusTunables_l696570* tunables = reinterpret_cast<const UnkScorpiusTunables_l696570*>(&g_tunable_char_class_scorpius_ai_component);
     if (!(p->elapsed >= tunables->field_0x40)) {
         UnkAnimationComponent* animation = owner->animation;
         if (!animation)

@@ -6,4 +6,4 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "types.h"
 
-extern base::reflection::UnkTunable g_unk_71726c91d0;  // CTunableCharClassChozoCommanderAIComponent
+extern base::reflection::UnkTunable g_tunable_char_class_chozo_commander_ai_component;  // CTunableCharClassChozoCommanderAIComponent

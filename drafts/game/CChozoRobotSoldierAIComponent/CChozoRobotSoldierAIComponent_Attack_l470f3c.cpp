@@ -161,7 +161,7 @@ static inline f32 RandomRange_l470f3c(f32 low, f32 high) {
 // Whether the target is out of the range the ranged attack keeps to.
 static inline bool OutOfRange_l470f3c(UnkRobotSoldierAI_l470f3c* self, UnkActor* actor) {
     const UnkRobotSoldierLimits_l470f3c& limits =
-        reinterpret_cast<const UnkRobotSoldierLimits_l470f3c&>(g_unk_71726cc6d8);
+        reinterpret_cast<const UnkRobotSoldierLimits_l470f3c&>(g_tunable_char_class_chozo_robot_soldier_ai_component);
     UnkTargetInfo_l470f3c* info = static_cast<UnkTargetInfo_l470f3c*>(actor->field_0x298);
     if (info) {
         UnkTargetSlots_l470f3c* slots = info->slots;

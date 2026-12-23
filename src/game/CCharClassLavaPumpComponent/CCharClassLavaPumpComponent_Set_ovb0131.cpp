@@ -15,7 +15,7 @@ struct UnkWeakTarget;
 struct UnkActionSwitcherAnimation_b48;
 
 // As src/reflection/CCharClassLavaPumpComponent.cpp declares it.
-extern base::reflection::UnkTunable g_unk_717272a728;
+extern base::reflection::UnkTunable g_tunable_lava_pump_component;
 
 extern u64 g_unk_710164adf0;
 extern u64 g_unk_710164adf8;
@@ -40,7 +40,7 @@ struct UnkLavaPump_ovb0131 {
 };
 
 void fn_7100879e54(UnkLavaPump_ovb0131* self, f32 level) {
-    UnkLavaPumpTunable_ovb0131* tunable = reinterpret_cast<UnkLavaPumpTunable_ovb0131*>(&g_unk_717272a728);
+    UnkLavaPumpTunable_ovb0131* tunable = reinterpret_cast<UnkLavaPumpTunable_ovb0131*>(&g_tunable_lava_pump_component);
     if (level > 0.0f) {
         if (!self->started)
             fn_7100d7c828(self->actor, &g_unk_710164adf0, false);

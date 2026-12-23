@@ -87,7 +87,7 @@ void fn_71009e4598(UnkSamusMovementUpdate* movement) {
             fn_710117b08c(animation, &query);
             if (HasSources_l9e4598(query)) {
                 const UnkStealthTunable_l9e4598* tunable =
-                    reinterpret_cast<const UnkStealthTunable_l9e4598*>(&g_unk_7172a03d80);
+                    reinterpret_cast<const UnkStealthTunable_l9e4598*>(&g_tunable_player_movement);
                 if (!fn_710117ae38(self->owner->animation, 0xc5528c327ce1413a, false) ||
                     (!tunable->field_0x38 && tunable->field_0x39))
                     Track_l9e4598(query)->vf_0x18(&request);

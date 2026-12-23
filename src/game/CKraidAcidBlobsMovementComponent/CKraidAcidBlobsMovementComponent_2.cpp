@@ -59,7 +59,7 @@ bool CKraidAcidBlobsMovementComponent_InitCharClassAndDamageId(UnkKraidAcidBlobs
     ReflectedObject* obj = self->field_0x10;
     self->field_0x5d0 = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_71006023c0()) ? obj : nullptr;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self->field_0x248),
-                  reinterpret_cast<const UnkKraidAcidBlobsTunables_710060467c*>(&g_unk_7172716160)->field_0x274);
+                  reinterpret_cast<const UnkKraidAcidBlobsTunables_710060467c*>(&g_tunable_char_class_attack_component)->field_0x274);
     self->field_0x300 = g_unk_71726f4068;
     ReflectedObject* other = arg->object;
     if (other && fn_710009d50c(other->refl_GetDynamicClass(), fn_71011abbd4()) &&

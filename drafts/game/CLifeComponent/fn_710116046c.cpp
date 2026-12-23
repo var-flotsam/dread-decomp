@@ -11,7 +11,7 @@
 
 using base::reflection::UnkTunable;
 
-extern UnkTunable g_unk_7172a09b68;
+extern UnkTunable g_tunable_enemy_life_component;
 
 struct UnkEnemyLifeComponent_ovb0043;
 struct UnkEnemyLifeRequest_ovb0043;
@@ -93,7 +93,7 @@ u32 fn_710116046c(UnkEnemyLifeComponent_ovb0043* component, UnkEnemyLifeRequest_
     } else {
         bool ignores_death = self->IgnoresDeath();
         if ((applied && old_life <= 0 && ignores_death) ||
-            (applied && reinterpret_cast<UnkLifeTunables_l16046c*>(&g_unk_7172a09b68)->field_0x21))
+            (applied && reinterpret_cast<UnkLifeTunables_l16046c*>(&g_tunable_enemy_life_component)->field_0x21))
             result = 1;
     }
     if ((self->field_0x5c || request->field_0x28) && !(self->life > 0))

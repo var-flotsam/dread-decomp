@@ -15,7 +15,7 @@
 using base::reflection::UnkTunable;
 
 // As src/reflection/CCharClassEmmySancAIComponent.cpp declares it.
-extern UnkTunable g_unk_71726dd3f0;
+extern UnkTunable g_tunable_emmy_sanc_ai_component;
 
 struct UnkRefl_fn_710028aca8;
 template <>
@@ -97,5 +97,5 @@ void CEmmySancAIComponent_WriteTunableIfOutsidePhase2HeatShape(UnkSancShapeComp_
         fn_710007b430(&pos, &v);
     }
     if (!shape->vf_0x50(&pos))
-        *out = reinterpret_cast<const UnkSancTunable_A3_b71*>(&g_unk_71726dd3f0)->field_0x22c;
+        *out = reinterpret_cast<const UnkSancTunable_A3_b71*>(&g_tunable_emmy_sanc_ai_component)->field_0x22c;
 }

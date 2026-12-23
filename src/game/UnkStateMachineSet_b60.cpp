@@ -291,7 +291,7 @@ struct UnkPauseState_b60 {
     u8 pad_0x0[0x21];
     bool field_0x21;
 };
-extern UnkPauseState_b60 g_unk_71727210c8;
+extern UnkPauseState_b60 g_tunable_frozen_component;
 
 struct UnkFrozenTimer_b60 {
     u8 pad_0x0[0x40];
@@ -301,7 +301,7 @@ struct UnkFrozenTimer_b60 {
 };
 
 void fn_71007fa48c(UnkFrozenTimer_b60* self, f32 dt) {
-    if (g_unk_71727210c8.field_0x21)
+    if (g_tunable_frozen_component.field_0x21)
         return;
     self->timer -= dt;
     if (!(self->timer <= 0.0f))
@@ -361,7 +361,7 @@ struct UnkSmTimerUp_b60 {
 
 void fn_7100918dbc(UnkSmTimerUp_b60* self, f32 dt) {
     self->timer += dt;
-    if (!(self->timer >= reinterpret_cast<const UnkSmTunable_b60*>(&g_unk_71726f3440)->field_0x2c)) {
+    if (!(self->timer >= reinterpret_cast<const UnkSmTunable_b60*>(&g_tunable_char_class_kraid_ai_component)->field_0x2c)) {
         UnkSmTarget_b60* target = fn_71005b6320(self->owner);
         if (!target || !target->field_0x30)
             return;

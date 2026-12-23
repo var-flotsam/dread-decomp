@@ -16,7 +16,7 @@
 using base::global::CStrId;
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704518;
-extern UnkTunable g_unk_7172702318;
+extern UnkTunable g_tunable_char_class_scorpius_poisonous_spit_attack;
 
 struct UnkSpitTunable_l6993e0 {
     u8 pad_0x0[0x2c];
@@ -130,7 +130,7 @@ static inline f32 SetEffect(UnkShockWaveDesc_l6993e0* desc, const UnkSpitTunable
 
 void fn_71006993e0(UnkSpit_l6993e0* self, UnkSplash_b59a4* source, UnkHit_l6993e0* hit) {
     fn_7100861148(reinterpret_cast<UnkStruct_7100861148*>(self->owner->field_0x2a0));
-    const UnkSpitTunable_l6993e0& tunable = reinterpret_cast<const UnkSpitTunable_l6993e0&>(g_unk_7172702318);
+    const UnkSpitTunable_l6993e0& tunable = reinterpret_cast<const UnkSpitTunable_l6993e0&>(g_tunable_char_class_scorpius_poisonous_spit_attack);
 
     UnkShockWaveDesc_l6993e0 desc;
     AssignRef(&desc.owner, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(self->owner)));

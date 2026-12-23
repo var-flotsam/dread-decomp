@@ -111,7 +111,7 @@ static inline void Project(base::math::CVector2D* out, const base::math::Vector3
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_710099ea80(UnkGroundState_l99ea80* self) {
-    const UnkGroundTunable_l99ea80& tunable = reinterpret_cast<const UnkGroundTunable_l99ea80&>(g_unk_7172a03d80);
+    const UnkGroundTunable_l99ea80& tunable = reinterpret_cast<const UnkGroundTunable_l99ea80&>(g_tunable_player_movement);
     if (!tunable.field_0x3f)
         return false;
 

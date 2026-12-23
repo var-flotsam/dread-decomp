@@ -161,7 +161,7 @@ void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
     if (self->damage > 0.0f) {
         if (self->damage_timer == 0.0f) {
             self->damage_timer =
-                reinterpret_cast<const UnkRecoverTunable_l0da978*>(&g_unk_7172a03d80)->damage_interval;
+                reinterpret_cast<const UnkRecoverTunable_l0da978*>(&g_tunable_player_movement)->damage_interval;
             UnkDamageRequest_l0da978 request;
             request.DamageId() = g_unk_7172a03e30;
             fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), self->damage);

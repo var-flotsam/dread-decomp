@@ -87,5 +87,5 @@ void fn_710068ce30(UnkMaskStart_A3_b73* self) {
     self->field_0x2c = kind;
     fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->field_0x220 + 0x80),
                                 *reinterpret_cast<const base::global::CStrId*>(g_unk_7172703bd8), 1.0f);
-    reinterpret_cast<UnkMaskTunable_A3_b73*>(&g_unk_7172790a08)->field_0xac = 1.0f;
+    reinterpret_cast<UnkMaskTunable_A3_b73*>(&g_tunable_char_class_tweak_play_rate_track)->field_0xac = 1.0f;
 }

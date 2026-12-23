@@ -13,7 +13,7 @@ struct UnkSlotArray;
 struct UnkTag_7100336b54;
 void fn_7100336b54(UnkSlotArray<UnkTag_7100336b54>* self, u32 capacity);
 
-extern base::reflection::UnkTunable g_unk_71726b0c48;
+extern base::reflection::UnkTunable g_tunable_ability_sonar;
 
 struct UnkSonarTunable_l335eb8 {
     u8 pad_0x0[0x2c];
@@ -156,7 +156,7 @@ void fn_7100335eb8(UnkAbilitySonar_l335eb8* self, void* arg, u32* found) {
     nearer.target = &target;
     fn_7100336ca0(self->targets.begin(), self->targets.end(), &nearer);
 
-    const UnkSonarTunable_l335eb8* tunable = reinterpret_cast<const UnkSonarTunable_l335eb8*>(&g_unk_71726b0c48);
+    const UnkSonarTunable_l335eb8* tunable = reinterpret_cast<const UnkSonarTunable_l335eb8*>(&g_tunable_ability_sonar);
     for (UnkSonarSlot_l335eb8* it = self->targets.begin(); it != self->targets.end() && *found < 64; ++it) {
         UnkSonarTarget_l335eb8* t = it->ptr;
         UnkSonarTargetComponent_l335eb8* c = nullptr;

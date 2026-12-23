@@ -31,7 +31,7 @@ void fn_71009e85f4(void* self, bool flag);
 bool fn_71009eaa88(void* movement);
 // A test on the movement while it moves (its callers leave s0 holding no argument).
 bool fn_71009ea3e4(UnkSamusMovement* self);
-extern UnkSamusSettings g_unk_7172740de0;
+extern UnkSamusSettings g_tunable_samus_movement;
 extern u8 g_unk_7172740ff0 __attribute__((visibility("hidden")));
 // Clears the movement's air state on landing, stops the gun and lets the spin jump reset the animation.
 void fn_71009ea070(UnkGroundMovement_ovb0138* movement);

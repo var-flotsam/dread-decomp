@@ -9,5 +9,5 @@
 
 struct UnkSwitchObject;
 
-extern UnkTunable g_unk_7172720dc0;
+extern UnkTunable g_tunable_frozen_as_frostbite_component;
 UnkSwitchObject*& fn_71007f4d8c(base::global::CRntVector<UnkSwitchObject*>* self, u32 index);

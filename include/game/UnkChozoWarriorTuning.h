@@ -13,4 +13,4 @@ struct UnkChozoWarriorTuning {
     f32 field_0x30;
 };
 
-extern UnkChozoWarriorTuning g_unk_71726d0e00;
+extern UnkChozoWarriorTuning g_tunable_char_class_chozo_warrior_ai_component;

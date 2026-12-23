@@ -60,7 +60,7 @@ void CAbilitySpeedBooster_TryActivate(UnkSpeedBooster_A2_b69* self) {
     if (actor && actor->character_class) {
         f32 threshold = self->thresholds.count != 0
                             ? fn_7100030dec(&self->thresholds)
-                            : reinterpret_cast<UnkTunableView_710033f6fc&>(g_unk_71726b0fc0).field_0x2c;
+                            : reinterpret_cast<UnkTunableView_710033f6fc&>(g_tunable_ability_speed_booster).field_0x2c;
         if (!(self->charge >= threshold))
             return;
     }

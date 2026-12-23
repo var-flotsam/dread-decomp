@@ -91,7 +91,7 @@ static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
 // paired differently, and it keeps the leg points' x and z in registers across fn_7100977bec where
 // ours stores them before the call; the same calls, loads, compares and stored values.
 void fn_71009e0160(UnkSamusMovement* self, bool flag, f32 dt) {
-    if (!g_unk_7172740de0.field_0x78) {
+    if (!g_tunable_samus_movement.field_0x78) {
         self->field_0x5324 = 0;
         fn_710002fa90(self->timer);
         self->legs[0]->vf_0x80();

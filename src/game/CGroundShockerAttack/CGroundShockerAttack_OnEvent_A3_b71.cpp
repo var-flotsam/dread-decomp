@@ -55,7 +55,7 @@ struct UnkGroundShockerAttack_A3_b71 {
 bool fn_71005a1010(UnkGroundShockerAttack_A3_b71* self, UnkGroundShockerMsg_A3_b71* msg) {
     if (msg->type == 3) {
         UnkGroundShockerEv_A3_b71* ev = msg->holder->event;
-        char* tunable = reinterpret_cast<char*>(&g_unk_71726e7be0);
+        char* tunable = reinterpret_cast<char*>(&g_tunable_char_class_ground_shocker_attack);
         if (self->phase == 2) {
             if (ev->name->hash == 0x71b966d985d3d7c4) {
                 if (self->target)

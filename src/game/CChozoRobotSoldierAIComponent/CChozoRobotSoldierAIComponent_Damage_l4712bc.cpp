@@ -80,7 +80,7 @@ void CChozoRobotSoldierAIComponent_ApplyChargedCannonShotDamageToRequest(UnkRobo
     if (!self->charged)
         return;
     const UnkRobotSoldierDamageTunable_l4712bc* tunable =
-        reinterpret_cast<const UnkRobotSoldierDamageTunable_l4712bc*>(&g_unk_7172716160);
+        reinterpret_cast<const UnkRobotSoldierDamageTunable_l4712bc*>(&g_tunable_char_class_attack_component);
     UnkRequest* damage = reinterpret_cast<UnkRequest*>(request);
     if (self->elite) {
         static CStrId s_id("fDamageChozoRobotSoldierCannonShotChargedElite", true);

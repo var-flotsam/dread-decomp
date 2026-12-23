@@ -39,4 +39,4 @@ void fn_710031433c(UnkAccessTarget_la70e48* target, void* params);
 extern void* g_unk_7101a22c60[];
 UnkDoorLifeShield_b56* fn_710030a820(UnkDoorLifeOwner_b56* owner);
 bool fn_710030bf8c(UnkGhostAura_b66a2* self);
-extern UnkTunable g_unk_71726af3a0;
+extern UnkTunable g_tunable_ability_ghost_aura;

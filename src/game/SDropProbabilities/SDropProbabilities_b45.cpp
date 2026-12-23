@@ -11,5 +11,5 @@ struct UnkDropOwner_b45a2 {
 };
 
 f32 fn_71007c7e4c(UnkDropOwner_b45a2* self) {
-    return self->state == 2 ? g_unk_71727c10c8.fTimeSpawningMelee : g_unk_71727c10c8.fTimeSpawning;
+    return self->state == 2 ? g_tunable_droppable_billboard.fTimeSpawningMelee : g_tunable_droppable_billboard.fTimeSpawning;
 }

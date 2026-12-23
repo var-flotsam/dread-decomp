@@ -139,7 +139,7 @@ static inline bool IsInCurrentSubArea_l57d040(UnkBellyMineAI_b60* self) {
 // Sets the explosion's effect and returns the damage that goes with it.
 static inline f32 SetEffect_l57d040(UnkShockWaveDesc_l57d040* desc) {
     desc->effect = g_unk_71726e4740;
-    return reinterpret_cast<const UnkAttackTunables_l57d040&>(g_unk_7172716160).explosion_damage;
+    return reinterpret_cast<const UnkAttackTunables_l57d040&>(g_tunable_char_class_attack_component).explosion_damage;
 }
 
 static inline void SetAll_l57d040(UnkTimelineComponent* timeline, UnkBellyMineKey_b60* key) {

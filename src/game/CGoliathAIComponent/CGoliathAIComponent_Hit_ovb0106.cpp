@@ -181,7 +181,7 @@ struct UnkGoliathAI4_ovb0106 {
 f32 CGoliathAIComponent_GetGlobalReflectedFloatByName(UnkGoliathAI4_ovb0106* self) {
     f32 v = 0.0f;
     u64 key = self->Named()->name->key;
-    UnkGoliathObject_ovb0106* tunable = reinterpret_cast<UnkGoliathObject_ovb0106*>(&g_unk_7172716160);
+    UnkGoliathObject_ovb0106* tunable = reinterpret_cast<UnkGoliathObject_ovb0106*>(&g_tunable_char_class_attack_component);
     if (!Get(tunable, key, &v))
         return 0.0f;
     return v;
@@ -207,6 +207,6 @@ void CGoliathAIComponent_WriteAnimSpeedMultiplierToTunable(UnkGoliathAI5_ovb0106
     if (UnkGoliathSource_ovb0106* source = self->field_0x14a30) {
         u64 key = g_unk_71726e6750.name->key;
         f32 v = source->field_0x620;
-        Set(reinterpret_cast<UnkGoliathObject_ovb0106*>(&g_unk_7172790a08), key, &v);
+        Set(reinterpret_cast<UnkGoliathObject_ovb0106*>(&g_tunable_char_class_tweak_play_rate_track), key, &v);
     }
 }

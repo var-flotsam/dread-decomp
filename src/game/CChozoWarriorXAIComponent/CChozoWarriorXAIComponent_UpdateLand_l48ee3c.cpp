@@ -85,7 +85,7 @@ static inline UnkSwitchObject* PartOf(UnkWorld* world, u64 hash) {
 static inline const UnkLandTunables_l48ee3c& Tunables(UnkLandState_l48ee3c& land) {
     if (land.attack)
         fn_710009d50c(land.attack->GetType(), fn_710047d5d8());
-    return reinterpret_cast<const UnkLandTunables_l48ee3c&>(g_unk_71726ce200);
+    return reinterpret_cast<const UnkLandTunables_l48ee3c&>(g_tunable_char_class_chozo_warrior_x_land_attack);
 }
 
 static inline bool IsPresent(UnkLandEnd_l48ee3c* end) { return end && end->actor; }

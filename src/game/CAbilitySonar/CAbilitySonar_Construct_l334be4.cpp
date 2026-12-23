@@ -109,7 +109,7 @@ void fn_7100334be4(UnkAbilitySonar_l334be4* self) {
     self->field_0x798 = -1;
     self->field_0x7a0 = 0;
     self->field_0x7a8 = -1;
-    self->field_0xd0 = g_unk_71726b0c48.field_0x24;
-    self->field_0xd4 = g_unk_71726b0c48.field_0x60;
+    self->field_0xd0 = g_tunable_ability_sonar.field_0x24;
+    self->field_0xd4 = g_tunable_ability_sonar.field_0x60;
     self->field_0xde = false;
 }

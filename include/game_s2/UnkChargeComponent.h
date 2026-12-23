@@ -63,4 +63,4 @@ struct UnkChargeComponent {
     f32 field_0x5f8;
 };
 
-extern UnkChargeTunable g_unk_71726e0aa8;
+extern UnkChargeTunable g_tunable_emmy_ai_component;

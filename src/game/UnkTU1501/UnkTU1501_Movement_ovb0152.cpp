@@ -307,7 +307,7 @@ f32 fn_71009e5114(UnkMove_b152* self) {
     f32 result = self->field_0x200 < b ? 3700.0f : a;
     void* cls = self->actor->field_0x220;
     if (cls && fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d001f8()))
-        result = reinterpret_cast<UnkTunable_71009e5114&>(g_unk_717273ba88).field_0xa8 * 3700.0f;
+        result = reinterpret_cast<UnkTunable_71009e5114&>(g_tunable_samus_grapple_movement_state).field_0xa8 * 3700.0f;
     return result;
 }
 
@@ -425,20 +425,20 @@ f32 fn_71009e754c(UnkMove_b152* self) {
         value = fn_71007965c0(self->info);
     if (UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310))) {
         if (fn_710033cf20(ability))
-            value *= reinterpret_cast<UnkTunableView_71009e754c&>(g_unk_71726b0fc0).field_0x30;
+            value *= reinterpret_cast<UnkTunableView_71009e754c&>(g_tunable_ability_speed_booster).field_0x30;
     }
     return value;
 }
 
 void fn_71009e7a5c(UnkMove_b152* self, UnkReq_b152* req) {
     fn_71009767f0(self);
-    if (g_unk_7172740de0.field_0x70 > 0.0f) {
+    if (g_tunable_samus_movement.field_0x70 > 0.0f) {
         if (req->key == 0xd77b18a12b71b1f8ull) {
             UnkMsg_b152 msg;
             fn_71002878dc(&msg);
             bool flag = false;
             CallVf<void>(self, 0x2e8, &msg, &flag, 0ull, 0ull);
-            if (msg.id != -1 && msg.field_0x2 != 0xff && !flag && msg.field_0xc < g_unk_7172740de0.field_0x70)
+            if (msg.id != -1 && msg.field_0x2 != 0xff && !flag && msg.field_0xc < g_tunable_samus_movement.field_0x70)
                 req->key = 0x19758dba5538d219ull;
             fn_7100287954(&msg);
         }
@@ -453,12 +453,12 @@ void fn_71009e7a5c(UnkMove_b152* self, UnkReq_b152* req) {
 
 void fn_71009e7b78(UnkMove_b152* self, UnkReq_b152* req) {
     fn_7100976940(self);
-    if (g_unk_7172740de0.field_0x74 > 0.0f && req->key == 0x58b21e9778e2956dull) {
+    if (g_tunable_samus_movement.field_0x74 > 0.0f && req->key == 0x58b21e9778e2956dull) {
         UnkMsg_b152 msg;
         fn_71002878dc(&msg);
         bool flag = false;
         CallVf<void>(self, 0x2e8, &msg, &flag, 0ull, 0ull);
-        if (msg.id != -1 && msg.field_0x2 != 0xff && !flag && msg.field_0xc < g_unk_7172740de0.field_0x74)
+        if (msg.id != -1 && msg.field_0x2 != 0xff && !flag && msg.field_0xc < g_tunable_samus_movement.field_0x74)
             req->key = 0xc5709d9896d698e0ull;
         fn_7100287954(&msg);
     }

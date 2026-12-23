@@ -174,7 +174,7 @@ void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt) {
                                                           &layers);
                 }
                 grab.time += dt;
-                if (grab.time >= g_unk_71726d0e00.grab_time) {
+                if (grab.time >= g_tunable_char_class_chozo_warrior_ai_component.grab_time) {
                     CChozoWarriorAIComponent_ReleaseHandleAndClearTimer(reinterpret_cast<UnkChozoWarriorAI733*>(self));
                 } else if (UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner))) {
                     if (UnkAnimationComponent* target_animation =

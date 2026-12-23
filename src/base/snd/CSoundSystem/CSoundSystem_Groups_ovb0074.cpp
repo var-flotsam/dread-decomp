@@ -38,28 +38,28 @@ void fn_7100107eb8(UnkSoundSystemFlags_ovb0074* self, bool on, s32 index) {
     }
     switch (index) {
     case 0:
-        g_unk_7108b6c5f0.flags[0] = on;
+        g_tunable_sound_system.flags[0] = on;
         break;
     case 1:
-        g_unk_7108b6c5f0.flags[1] = on;
+        g_tunable_sound_system.flags[1] = on;
         break;
     case 2:
-        g_unk_7108b6c5f0.flags[2] = on;
+        g_tunable_sound_system.flags[2] = on;
         break;
     case 3:
-        g_unk_7108b6c5f0.flags[3] = on;
+        g_tunable_sound_system.flags[3] = on;
         break;
     case 4:
-        g_unk_7108b6c5f0.flags[4] = on;
+        g_tunable_sound_system.flags[4] = on;
         break;
     case 5:
-        g_unk_7108b6c5f0.flags[5] = on;
+        g_tunable_sound_system.flags[5] = on;
         break;
     case 6:
-        g_unk_7108b6c5f0.flags[6] = on;
+        g_tunable_sound_system.flags[6] = on;
         break;
     case 7:
-        g_unk_7108b6c5f0.flags[7] = on;
+        g_tunable_sound_system.flags[7] = on;
         break;
     }
 }

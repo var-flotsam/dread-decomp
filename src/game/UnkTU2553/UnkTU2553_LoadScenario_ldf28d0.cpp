@@ -93,5 +93,5 @@ void fn_7100df28d0(UnkGameManager* manager, const CRntString& a, const CRntStrin
     fn_7100000790("guicallbacks.OnLoadScenarioRequest", "sssb", Text(self->scenario), Text(self->field_0x4e8),
                   "Samus", self->field_0x578);
     self->load_requested = true;
-    g_unk_717271b668.bForceXParasiteDrop = false;
+    g_tunable_drop_component.bForceXParasiteDrop = false;
 }

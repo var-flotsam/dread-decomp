@@ -30,7 +30,7 @@ struct UnkMissileBoost_laba8a4 {
     f32 start;  // 0x2c
     f32 end;  // 0x30
 };
-extern UnkMissileBoost_laba8a4 g_unk_7172727420;
+extern UnkMissileBoost_laba8a4 g_tunable_missile;
 
 // The speed override (the global tunable g_unk_71726af060 seen with more of its fields).
 struct UnkMissileSpeedOverride_laba8a4 {
@@ -201,15 +201,15 @@ void fn_7100aba8a4(UnkMissileMovement_laba8a4* self, f32 dt) {
     f32 boost_time = self->tunables->boost_time;
     UnkMissileComponents_laba8a4* components = self->Components();
     if (components && components->grab && fn_710113d83c(components->grab)) {
-        launch_time = g_unk_7172727420.start;
-        boost_time = g_unk_7172727420.end;
+        launch_time = g_tunable_missile.start;
+        boost_time = g_tunable_missile.end;
     }
     f32 speed = self->tunables->speed;
     f32 max_speed = self->tunables->max_speed;
     if (self->speed_override) {
         f32 ratio = max_speed > 0.0f ? speed / max_speed : 0.0f;
         const UnkMissileSpeedOverride_laba8a4& over =
-            reinterpret_cast<const UnkMissileSpeedOverride_laba8a4&>(g_unk_71726af060);
+            reinterpret_cast<const UnkMissileSpeedOverride_laba8a4&>(g_tunable_ability_energy_wave);
         max_speed = over.speed;
         if (!over.enabled) {
             self->SetVelocity(max_speed);

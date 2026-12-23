@@ -19,7 +19,7 @@ struct UnkAbilityTunables_l351830 {
     u8 pad_0x0[0x3c];
     f32 field_0x3c;
 };
-extern UnkAbilityTunables_l351830 g_unk_71726aeb90;
+extern UnkAbilityTunables_l351830 g_tunable_ability_component;
 
 struct UnkAimTurnTunable_l351830 {
     u8 pad_0x0[0x7c];
@@ -95,11 +95,11 @@ void fn_7100351830(UnkAimUpdate_l351830* self, f32 dt) {
     }
 
     if (UnkAimCamera_l351830* camera = self->actor->camera) {
-        if (self->clock >= g_unk_71726aeb90.field_0x3c)
+        if (self->clock >= g_tunable_ability_component.field_0x3c)
             camera->field_0x233c = 0;
     }
 
-    const f32 limit = ReleaseTime(g_unk_71726b1438.release_time, self->actor->gun);
+    const f32 limit = ReleaseTime(g_tunable_aim.release_time, self->actor->gun);
     UnkAimGun_l351830* gun = self->actor->gun;
     if (self->field_0x68c == 0 && gun && self->clock > limit && (gun->field_0x181 || gun->field_0x188))
         fn_710083ec2c(gun);

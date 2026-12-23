@@ -5,5 +5,5 @@
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
 #include "types.h"
-extern UnkTunable g_unk_7172754868;
+extern UnkTunable g_tunable_lock_on_missile_movement;
 extern const u64 g_unk_7172754a68[] __attribute__((visibility("hidden")));

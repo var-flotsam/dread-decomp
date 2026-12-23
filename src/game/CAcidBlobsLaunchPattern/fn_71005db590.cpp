@@ -64,7 +64,7 @@ extern char g_unk_71726ed8c8[];
 extern TypeConverter g_unk_71726ed8d0;
 void fn_71005d8fb4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726ed8f0[];
-extern UnkTunable g_unk_71726ed8f8;
+extern UnkTunable g_tunable_char_class_kraid_acid_blobs_attack;
 extern void* g_unk_7101a534a0[];
 extern char g_unk_71726ed921[];
 
@@ -121,7 +121,7 @@ void fn_71005db590() {
     InitConversion(&g_unk_71726ed8d0, fn_71005d3c7c, fn_71005d3ba0, fn_71005d8fb4);
     fn_71005d5c20();
     fn_710009ec00(g_unk_71726ed8f0, g_unk_71726ee3c8.field_0x168);
-    InitTunable(&g_unk_71726ed8f8, fn_7100136ecc, g_unk_7101a534a0, fn_7100075104);
+    InitTunable(&g_tunable_char_class_kraid_acid_blobs_attack, fn_7100136ecc, g_unk_7101a534a0, fn_7100075104);
     fn_71005d6288();
     fn_710009ec00(g_unk_71726ed921, g_unk_71726ee3c8.field_0x2a0);
 }

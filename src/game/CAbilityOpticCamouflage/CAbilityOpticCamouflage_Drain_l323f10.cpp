@@ -40,7 +40,7 @@ struct UnkEnergyTunable_l323f10 {
 };
 
 static inline const UnkOpticTunable_l323f10& OpticTunable() {
-    return reinterpret_cast<const UnkOpticTunable_l323f10&>(g_unk_71726affc0);
+    return reinterpret_cast<const UnkOpticTunable_l323f10&>(g_tunable_ability_optic_camouflage);
 }
 
 // The drain per second, the fast one while fast holds.
@@ -51,7 +51,7 @@ static inline f32 Drain(bool fast, const f32& rate_fast, const f32& rate) {
 }
 
 static inline const UnkEnergyTunable_l323f10& EnergyTunable() {
-    return reinterpret_cast<const UnkEnergyTunable_l323f10&>(g_unk_7172745770);
+    return reinterpret_cast<const UnkEnergyTunable_l323f10&>(g_tunable_special_energy_component);
 }
 
 struct UnkOpticLife_l323f10 {

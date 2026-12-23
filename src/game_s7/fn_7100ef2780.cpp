@@ -101,7 +101,7 @@ void InitSubAreaManagerStatics() {
     InitEnum(&g_unk_71729da710, "CSubAreaManager::ETransitionType", fn_7100edf860, fn_7100edf654, g_unk_71729da828, &g_unk_71729da830, fn_7100ef0060, &g_unk_71729da850, fn_7100ef006c);
     fn_7100edf9e4();
     fn_710009ec00(g_unk_71729da870, g_unk_71729daec0.field_0x150);
-    InitTunable(&g_unk_71729da878, fn_7100136ecc, g_unk_7101caa168, fn_7100075104);
+    InitTunable(&g_tunable_sub_area_manager, fn_7100136ecc, g_unk_7101caa168, fn_7100075104);
     {
         CStrId n("CSubAreaManager", true);
         fn_7100ee0df0(&g_unk_71729da8b0, n, nullptr, nullptr, fn_7100ee021c, nullptr);

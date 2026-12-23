@@ -222,7 +222,7 @@ void fn_71006c8de4(UnkSpitclawkAI_l6c8de4* self) {
     desc.field_0x12c = 2.0f;
     UnkRequest* request = desc.Request();
     desc.Effect() = g_unk_7172708648;
-    fn_71008c1538(request, reinterpret_cast<const UnkAttackTunables_l6c8de4&>(g_unk_7172716160).pool_damage);
+    fn_71008c1538(request, reinterpret_cast<const UnkAttackTunables_l6c8de4&>(g_tunable_char_class_attack_component).pool_damage);
     desc.field_0xbc = 0x10000000;
     desc.field_0x29 = true;
     desc.field_0x204 = true;

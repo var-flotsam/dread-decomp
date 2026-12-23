@@ -28,7 +28,7 @@ struct UnkPowerBombTuning_laae780 {
     u8 pad_0x0[0x35];
     bool field_0x35;
 };
-extern UnkPowerBombTuning_laae780 g_unk_7172753dc0;
+extern UnkPowerBombTuning_laae780 g_tunable_line_bomb_movement;
 
 struct UnkPowerBombGame_laae780 {
     u8 pad_0x0[0xc4];
@@ -105,7 +105,7 @@ void fn_7100aae780(UnkPowerBombMovement_laae780* self, UnkPowerBombActor_laae780
     scale.x = 1.0f;
     scale.y = 1.0f;
     bool push = !handled;
-    if (g_unk_7172753dc0.field_0x35) {
+    if (g_tunable_line_bomb_movement.field_0x35) {
         scale.x = 0.7f;
         scale.y = 0.8f;
         for (s32 i = 0; i < 12; ++i) {

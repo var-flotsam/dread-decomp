@@ -28,8 +28,8 @@ void fn_71004d3f44(UnkCooldownXBossTimeline_b60a2* self);
 
 extern CStrId g_unk_71726d82d0;
 extern CStrId g_unk_71726d82c8;
-extern UnkTunable g_unk_71726d37b8;
-extern UnkTunable g_unk_71726d8260;
+extern UnkTunable g_tunable_char_class_cooldown_x_boss_lava_drops_attack;
+extern UnkTunable g_tunable_char_class_cooldown_x_boss_ai_component;
 
 // What this function reads of the tunables.
 struct UnkCooldownXIndexTunable_l4d3aac {
@@ -113,7 +113,7 @@ static inline void Send_l4d3aac(void* cls, u64 hash, base::reflection::UnkReflTy
 static inline u32 RandBelow(u32 n) { return n == 0 ? 0 : (rand() & 0x7fff) % n; }
 
 static inline const UnkCooldownXBossTunable_l4d3aac& BossTunable() {
-    return reinterpret_cast<const UnkCooldownXBossTunable_l4d3aac&>(g_unk_71726d8260);
+    return reinterpret_cast<const UnkCooldownXBossTunable_l4d3aac&>(g_tunable_char_class_cooldown_x_boss_ai_component);
 }
 
 void fn_71004d3aac(UnkCooldownXAI_l4d3aac* self, const UnkCooldownXEvent_l4d3aac* event) {
@@ -139,9 +139,9 @@ void fn_71004d3aac(UnkCooldownXAI_l4d3aac* self, const UnkCooldownXEvent_l4d3aac
     UnkCooldownXLavaDrops_l4d3aac* attack = self->attack;
     UnkCooldownXLavaDrops_l4d3aac* lava = fn_710009d50c(attack->refl_GetDynamicClass(), fn_71004add20()) ? attack : nullptr;
     s32 count = lava->count;
-    s32 limit = reinterpret_cast<const UnkCooldownXIndexTunable_l4d3aac&>(g_unk_71726d37b8).index;
+    s32 limit = reinterpret_cast<const UnkCooldownXIndexTunable_l4d3aac&>(g_tunable_char_class_cooldown_x_boss_lava_drops_attack).index;
     if (limit >= 0 && limit < count)
-        self->drop_index = reinterpret_cast<const UnkCooldownXIndexTunable_l4d3aac&>(g_unk_71726d6438).index;
+        self->drop_index = reinterpret_cast<const UnkCooldownXIndexTunable_l4d3aac&>(g_tunable_char_class_cooldown_x_boss_wind_tunnel_attack).index;
     else
         self->drop_index = RandBelow(count);
 

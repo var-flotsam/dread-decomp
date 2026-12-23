@@ -13,7 +13,7 @@
 #include "reflected/CCharClassRinkaUnitComponent/CTunableCharClassRinkaUnitComponent.h"
 #include "types.h"
 
-extern CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent g_unk_71726fc9f8;
+extern CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent g_tunable_char_class_rinka_unit_component;
 
 struct UnkRinkaModel_l6604a8 {
     u8 pad_0x0[0x138];
@@ -85,7 +85,7 @@ void fn_71006604a8(UnkRinkaUnit_l6604a8* self, f32 dt) {
         fn_71001c2764(self->actor->render->model->slots, 0, 0, reinterpret_cast<base::math::CVector4D*>(&colour), 1,
                       true);
     }
-    if (self->timer >= g_unk_71726fc9f8.fPreparationTime) {
+    if (self->timer >= g_tunable_char_class_rinka_unit_component.fPreparationTime) {
         RequestState_l6604a8<4>(&self->machine, 3);
     }
 }

@@ -20,7 +20,7 @@ using base::reflection::CTypedValue;
 using base::reflection::ReflectedObject;
 
 namespace base::reflection { struct UnkTunable; }
-extern base::reflection::UnkTunable g_unk_71726beb18;
+extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 extern void* g_unk_7101a25b60[];
 char* fn_71003c29e4(char* p0);
 
@@ -31,7 +31,7 @@ struct UnkAutoolTunable_l3c2048 {
 };
 
 struct UnkAutoolCharClass_l3c2048 {
-    UnkAutoolTunable_l3c2048* Tunable() { return reinterpret_cast<UnkAutoolTunable_l3c2048*>(&g_unk_71726beb18); }
+    UnkAutoolTunable_l3c2048* Tunable() { return reinterpret_cast<UnkAutoolTunable_l3c2048*>(&g_tunable_char_class_autool_ai_component); }
 };
 
 // CAutoolAIComponent: its char class at +0x10.

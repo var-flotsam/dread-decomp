@@ -62,7 +62,7 @@ base::math::Matrix44 fn_7100983970(UnkTurnTarget_l983970* target, f32 sign, bool
             }
             if (clamp) {
                 const UnkGrappleTunable_l983970& tunable =
-                    reinterpret_cast<const UnkGrappleTunable_l983970&>(g_unk_717273ba88);
+                    reinterpret_cast<const UnkGrappleTunable_l983970&>(g_tunable_samus_grapple_movement_state);
                 f32 hi = target->field_0x0 * tunable.field_0x78;
                 f32 lo = -(target->field_0x0 * tunable.field_0x78);
                 angle = !(angle <= lo) ? (angle >= hi ? hi : angle) : lo;

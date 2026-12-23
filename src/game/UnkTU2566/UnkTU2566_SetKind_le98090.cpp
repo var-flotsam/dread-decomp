@@ -50,7 +50,7 @@ struct UnkTunableView_le98090 {
 };
 
 static inline const UnkValue_le98090& DefaultValue(u32 kind) {
-    const UnkTunableView_le98090& tunable = reinterpret_cast<const UnkTunableView_le98090&>(g_unk_71727ca410);
+    const UnkTunableView_le98090& tunable = reinterpret_cast<const UnkTunableView_le98090&>(g_tunable_minimap_manager);
     switch (kind) {
     case 1:
         return tunable.values[0];

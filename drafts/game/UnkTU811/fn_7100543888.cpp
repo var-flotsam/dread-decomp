@@ -143,7 +143,7 @@ void fn_7100543888(UnkEmmyAI_l543888* self, f32 dt) {
     color.y = 0.7f;
     color.z = 0.2f;
     color.w = 0.0f;
-    const UnkEmmyGlowTunable_l543888* tunable = reinterpret_cast<const UnkEmmyGlowTunable_l543888*>(&g_unk_71726e0aa8);
+    const UnkEmmyGlowTunable_l543888* tunable = reinterpret_cast<const UnkEmmyGlowTunable_l543888*>(&g_tunable_emmy_ai_component);
     bool glow = false;
     if (self->glowing) {
         f32 pause = tunable->pulsePause;

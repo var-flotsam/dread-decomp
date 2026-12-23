@@ -28,7 +28,7 @@ void fn_71009e307c(UnkMovement_l9e307c* self, const f32* amount);
 void ApplySamusForwardBackwardScaleOrReset(UnkMove_b152* self, f32* values);
 void fn_71010db084(void* unused, void* arg);
 void fn_7100301750(CAbilityComponent* self, void* arg);
-extern base::reflection::UnkTunable g_unk_7172a03d80;
+extern base::reflection::UnkTunable g_tunable_player_movement;
 
 // The slow motion bytes of the game manager (+0xc4).
 struct UnkSlomoFlags {
@@ -227,7 +227,7 @@ void fn_71009e2c34(UnkSamusMovement_l9e2c34* self, f32 dt) {
         UnkSlomoFlags* slomo = reinterpret_cast<UnkSlomoFlags*>(&manager->field_0xc4);
         if (slomo->enabled && !slomo->paused &&
             reinterpret_cast<UnkPlayer*>(self->owner) == fn_7100dec788(manager)) {
-            f32 scale = reinterpret_cast<UnkSlomoTunable_l9e2c34*>(&g_unk_7172a03d80)->scale;
+            f32 scale = reinterpret_cast<UnkSlomoTunable_l9e2c34*>(&g_tunable_player_movement)->scale;
             min_speed *= scale;
             max_speed *= scale;
         }

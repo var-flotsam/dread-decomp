@@ -123,7 +123,7 @@ struct UnkHyperBeamTunable_l843a50 {
     f32 field_0x40;
     f32 field_0x44;
 };
-extern UnkHyperBeamTunable_l843a50 g_unk_7172726520;
+extern UnkHyperBeamTunable_l843a50 g_tunable_hyper_beam;
 
 struct CHyperBeamGun_l843a50 {
     u8 pad_0x0[0x18];
@@ -228,14 +228,14 @@ void fn_7100843a50(char* raw, bool on) {
             f32 base;
             if (self->field_0x1900) {
                 if (self->field_0x18a4 != 0)
-                    time = g_unk_7172726520.field_0x44;
+                    time = g_tunable_hyper_beam.field_0x44;
                 else if (self->field_0x18fc > 0.4f)
-                    time = g_unk_7172726520.field_0x3c;
+                    time = g_tunable_hyper_beam.field_0x3c;
                 else
-                    time = g_unk_7172726520.field_0x40;
+                    time = g_tunable_hyper_beam.field_0x40;
                 base = 0.0f;
             } else {
-                time = g_unk_7172726520.field_0x38;
+                time = g_tunable_hyper_beam.field_0x38;
                 base = 0.2f;
             }
             self->field_0x1908 = time;

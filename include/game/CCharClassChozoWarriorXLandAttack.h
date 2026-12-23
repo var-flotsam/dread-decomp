@@ -6,4 +6,4 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 void fn_710047d830(void* self);
-extern UnkTunable g_unk_71726ce200;
+extern UnkTunable g_tunable_char_class_chozo_warrior_x_land_attack;

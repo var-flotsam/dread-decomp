@@ -53,7 +53,7 @@ inline base::math::CVector2D UnkUnit_l9ad610(const base::math::CVector2D& v) {
 }
 
 void fn_71009ad610(UnkMagnetState_l9ad610* self, UnkMagnetTrack_l9ad610* track) {
-    const UnkMagnetTunables_l9ad610& tunables = reinterpret_cast<const UnkMagnetTunables_l9ad610&>(g_unk_717273c650);
+    const UnkMagnetTunables_l9ad610& tunables = reinterpret_cast<const UnkMagnetTunables_l9ad610&>(g_tunable_samus_magnet_glove_movement_state);
     const base::math::CVector3D input = self->owner->input->dir;
     const base::math::CVector2D current{input.x, input.y};
     track->strength = input.z;
@@ -71,7 +71,7 @@ void fn_71009ad610(UnkMagnetState_l9ad610* self, UnkMagnetTrack_l9ad610* track) 
         track->last = current;
     }
     if (self->field_0x194 > 0.0f) {
-        const UnkAimLimits_l9ad610& limits = reinterpret_cast<const UnkAimLimits_l9ad610&>(g_unk_71726b1438);
+        const UnkAimLimits_l9ad610& limits = reinterpret_cast<const UnkAimLimits_l9ad610&>(g_tunable_aim);
         if (atan2f(current.y, fabsf(current.x)) < limits.low_angle)
             self->field_0x194 = 0.0f;
     }

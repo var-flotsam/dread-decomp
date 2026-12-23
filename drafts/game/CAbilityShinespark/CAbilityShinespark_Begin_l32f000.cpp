@@ -119,7 +119,7 @@ __attribute__((visibility("hidden"))) extern const UnkMovementVec_71010d08d4 g_u
 extern char g_unk_71726b09a0[];
 
 void fn_710032f000(UnkSparkAbility_l32f000* self) {
-    const UnkSparkTunable_l32f000* tunable = reinterpret_cast<const UnkSparkTunable_l32f000*>(&g_unk_71726b0378);
+    const UnkSparkTunable_l32f000* tunable = reinterpret_cast<const UnkSparkTunable_l32f000*>(&g_tunable_ability_shinespark);
     self->timer = tunable->field_0x2c;
     UnkSparkActor_l32f000* actor = self->link->actor;
     self->blocked = false;
@@ -144,7 +144,7 @@ void fn_710032f000(UnkSparkAbility_l32f000* self) {
     fn_710032f35c(self, dir, 0.0f);
     if (dir.z >= 0.2f) {
         f32 angle = atan2f(dir.y, __builtin_fabsf(dir.x));
-        if (angle < reinterpret_cast<const UnkSparkAim_l32f000*>(&g_unk_71726b1438)->limit &&
+        if (angle < reinterpret_cast<const UnkSparkAim_l32f000*>(&g_tunable_aim)->limit &&
             fn_710117b348(static_cast<UnkAnimationComponent*>(actor->field_0x220),
                           CCharClassForbidImmediateShinesparkDownTrack::refl_GetClass())) {
             self->blocked = true;

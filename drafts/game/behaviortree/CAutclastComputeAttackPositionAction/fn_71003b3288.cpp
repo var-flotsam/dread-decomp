@@ -146,7 +146,7 @@ bool fn_71003b3288(UnkAutclastAction_ovb0088* action) {
         f32 dir_x = g_unk_7101647de8[side].x;
         f32 dir_y = g_unk_7101647de8[side].y;
         f32 reach = ChargeReach({-dir_x, -dir_y}, char_class);
-        f32 spacing = reinterpret_cast<UnkAutclastTunable_l3b3288*>(&g_unk_71726bd2c8)->spot_spacing;
+        f32 spacing = reinterpret_cast<UnkAutclastTunable_l3b3288*>(&g_tunable_char_class_autclast_ai_component)->spot_spacing;
         const CVector2D& across = g_unk_7101647de8[(side + 1) % 4];
         f32 across_x = across.x;
         f32 across_y = across.y;

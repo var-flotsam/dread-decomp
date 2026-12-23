@@ -17,7 +17,7 @@ struct UnkSoundSystemUpdate_l107bac {
 // Takes group `index`'s flag from the global settings.
 static inline void SyncGroup(UnkSoundSystemUpdate_l107bac* self, s32 index) {
     bool current = self->flags[index];
-    bool on = g_unk_7108b6c5f0.flags[index];
+    bool on = g_tunable_sound_system.flags[index];
     if (current == on)
         return;
     self->flags[index] = on;
@@ -28,7 +28,7 @@ static inline void SyncGroup(UnkSoundSystemUpdate_l107bac* self, s32 index) {
         alignas(8) u32 bits = mask;
         fn_71000fd1d4(member, 0.0f, &bits);
     }
-    g_unk_7108b6c5f0.flags[index] = on;
+    g_tunable_sound_system.flags[index] = on;
 }
 
 void fn_7100107bac(UnkSoundSystemUpdate_l107bac* self, f32 dt) {

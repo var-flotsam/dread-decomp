@@ -6,4 +6,4 @@
 #include "types.h"
 
 struct UnkTunable;
-extern UnkTunable g_unk_7172725bc8;
+extern UnkTunable g_tunable_grapple_beam_gun;

@@ -40,7 +40,7 @@ struct UnkAimLimits_l34e490 {
 };
 
 static inline const UnkAimLimits_l34e490& AimLimits() {
-    return reinterpret_cast<const UnkAimLimits_l34e490&>(g_unk_71726b1438);
+    return reinterpret_cast<const UnkAimLimits_l34e490&>(g_tunable_aim);
 }
 
 struct UnkAimTrack_l34e490 {

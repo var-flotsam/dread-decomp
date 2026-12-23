@@ -56,7 +56,7 @@ void fn_710050802c(UnkGrabAttack_b58a3* attack) {
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934())) {
         UnkReflObject_l50802c* cc = ai->char_class;
         if (cc && fn_710009d50c(cc->vf_0x0(), fn_710051e010())) {
-            const UnkEmmyTunable_l50802c& tunable = reinterpret_cast<const UnkEmmyTunable_l50802c&>(g_unk_71726e0aa8);
+            const UnkEmmyTunable_l50802c& tunable = reinterpret_cast<const UnkEmmyTunable_l50802c&>(g_tunable_emmy_ai_component);
             f32 value = self->field_0x790 ? tunable.field_0xf0 : tunable.field_0xe8;
             fn_710054efb0(reinterpret_cast<UnkEmmyMsgAI_A3_b64*>(ai), self->field_0x702 ? 4 : 3, value);
             ai->vf_0x820(self->field_0x790);

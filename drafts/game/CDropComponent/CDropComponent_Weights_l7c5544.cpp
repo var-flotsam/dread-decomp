@@ -42,12 +42,12 @@ struct UnkLifeComponent_7c5544 {
 
 // The life the pending life drops give.
 static inline f32 PendingLife(f32 life, f32 lifeBig) {
-    return g_unk_71727c10c8.fLifeAmount * life + g_unk_71727c10c8.fLifeBigAmount * lifeBig;
+    return g_tunable_droppable_billboard.fLifeAmount * life + g_tunable_droppable_billboard.fLifeBigAmount * lifeBig;
 }
 
 // The most life that counts as critical.
 static inline f32 CriticalLife() {
-    return g_unk_717271b668.fCriticalHealthRuleMaxLife;
+    return g_tunable_drop_component.fCriticalHealthRuleMaxLife;
 }
 
 void fn_71007c5544(UnkDropKinds_7c5544* drops, UnkActor* actor, const UnkDropRequest_7c5544* request,
@@ -57,7 +57,7 @@ void fn_71007c5544(UnkDropKinds_7c5544* drops, UnkActor* actor, const UnkDropReq
     UnkLifeComponent_7c5544* lifeComp = static_cast<UnkLifeComponent_7c5544*>(actor->field_0x1b8);
     if (!lifeComp)
         return;
-    const CDropComponent::CTunableDropComponent& tunable = g_unk_717271b668;
+    const CDropComponent::CTunableDropComponent& tunable = g_tunable_drop_component;
     f32 life = lifeComp->life;
     f32 maxLife = tunable.fLowHealthRuleMaxLife;
     if (life > maxLife)

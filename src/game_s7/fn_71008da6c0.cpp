@@ -128,7 +128,7 @@ void fn_71008da6c0() {
     fn_710009ec00(g_unk_7172731360, g_unk_7172731708.field_0x3f0);
     fn_71008cd2c8();
     fn_710009ec00(g_unk_7172731361, g_unk_7172731708.field_0x528);
-    InitTunable(&g_unk_7172731368, fn_7100136ecc, g_unk_7101a7eab0, fn_7100075104);
+    InitTunable(&g_tunable_door_life_component, fn_7100136ecc, g_unk_7101a7eab0, fn_7100075104);
     g_unk_71727313a4.field_0x0 = 1.0f;
     g_unk_71727313a4.field_0x4 = 0.8f;
     g_unk_71727313a4.field_0x8 = 0.05f;

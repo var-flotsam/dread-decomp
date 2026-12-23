@@ -109,7 +109,7 @@ u32 fn_710068d3b8(UnkMaskUpdate_l68d3b8* self, f32 dt) {
     u32 timelineMask;
     f32 value;
     base::reflection::UnkReflTypeIdArg mode, mask;
-    UnkMaskTunable_l68d3b8* tunable = reinterpret_cast<UnkMaskTunable_l68d3b8*>(&g_unk_7172790a08);
+    UnkMaskTunable_l68d3b8* tunable = reinterpret_cast<UnkMaskTunable_l68d3b8*>(&g_tunable_char_class_tweak_play_rate_track);
     f32 speed = 1.0f;
     UnkScorpiusAI_l68d3b8* ai = self->owner->ai;
     UnkScorpiusCharClass_l68d3b8* charClass = nullptr;
@@ -154,7 +154,7 @@ u32 fn_710068d3b8(UnkMaskUpdate_l68d3b8* self, f32 dt) {
         value = 0.0f;
         if (!fn_71010fc68c(reinterpret_cast<UnkGoliathAI_b58a3*>(self->owner->ai), &value))
             return 2;
-        if (value > reinterpret_cast<UnkScorpiusTunable_l68d3b8*>(&g_unk_7172703e88)->field_0x38)
+        if (value > reinterpret_cast<UnkScorpiusTunable_l68d3b8*>(&g_tunable_char_class_scorpius_ai_component)->field_0x38)
             return 2;
         if (!fn_710069409c(reinterpret_cast<UnkScorpiusAI_b59a4*>(ai),
                            reinterpret_cast<const UnkScorpiusKey_b59a4*>(&g_unk_7172703bc0), false, -1.0f, -1.0f))

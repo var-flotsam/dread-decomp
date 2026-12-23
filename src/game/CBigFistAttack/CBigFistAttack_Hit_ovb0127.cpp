@@ -22,7 +22,7 @@ struct UnkBigFistAI_gla;
 struct UnkTunable;
 
 static inline f32 TunableDistance() {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_71726c06a8) + 0x30);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_big_fist_attack) + 0x30);
 }
 
 // The actor's AI component (+0x240) as the class `getter` gives, or null.

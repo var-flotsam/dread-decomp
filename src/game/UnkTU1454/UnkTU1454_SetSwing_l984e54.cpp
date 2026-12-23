@@ -39,7 +39,7 @@ struct UnkGrappleTunable_l984e54 {
 };
 
 static inline const UnkGrappleTunable_l984e54& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l984e54&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l984e54&>(g_tunable_samus_grapple_movement_state);
 }
 
 struct UnkTrackRecord_l984e54 {

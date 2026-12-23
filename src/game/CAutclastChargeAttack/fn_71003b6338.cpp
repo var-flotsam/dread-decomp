@@ -120,7 +120,7 @@ void fn_71003b6338(UnkAutclastChargeAttack_l3b6338* self, f32 dt) {
         self->cooldown -= dt;
         if (self->cooldown < 0.0f) {
             fn_71003b69b0(self);
-            self->cooldown = reinterpret_cast<UnkAutclastTunable_l3b6338*>(&g_unk_71726bd2c8)->cooldown;
+            self->cooldown = reinterpret_cast<UnkAutclastTunable_l3b6338*>(&g_tunable_char_class_autclast_ai_component)->cooldown;
         }
         break;
     }

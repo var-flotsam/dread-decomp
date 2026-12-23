@@ -92,7 +92,7 @@ void fn_71009401d8(UnkMorphBallMovement_01d8* self, f32 dt) {
         }
         UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
         if (ability && fn_710033cf20(ability)) {
-            const auto* tunable = reinterpret_cast<const UnkMorphBallTunable_01d8*>(&g_unk_71726b0fc0);
+            const auto* tunable = reinterpret_cast<const UnkMorphBallTunable_01d8*>(&g_tunable_ability_speed_booster);
             limit *= tunable->speed_booster_scale;
         }
         f32 excess = speed - fabsf(limit);

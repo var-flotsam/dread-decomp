@@ -33,7 +33,7 @@ using base::math::CVector3D;
 // tunables (g_unk_71726b1438). Names are placeholders.
 struct UnkAimTunable;
 static inline f32 AimLimit(u64 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_unk_71726b1438) + offset);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_aim) + offset);
 }
 
 bool fn_7100342ee4(u32 region, f32 x, f32 y) {

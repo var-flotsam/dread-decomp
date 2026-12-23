@@ -15,7 +15,7 @@ struct UnkBreakableTunables : UnkTunable {
 };
 
 f32 fn_7100ca6af8(u32 type) {
-    const UnkBreakableTunables& tunables = static_cast<const UnkBreakableTunables&>(g_unk_7172796920);
+    const UnkBreakableTunables& tunables = static_cast<const UnkBreakableTunables&>(g_tunable_breakable_tile_manager);
     switch (type) {
     case 1:
         return tunables.field_0x24;

@@ -24,7 +24,7 @@ struct UnkChozoWarriorTuning_l49b40c {
     f32 chance;  // 0x2c
 };
 
-extern UnkChozoWarriorTuning_l49b40c g_unk_71726d05a0;
+extern UnkChozoWarriorTuning_l49b40c g_tunable_char_class_chozo_warrior_glaive_walljump_attack;
 
 struct UnkChozoWarriorState_l49b40c {
     u8 pad_0x0[0x8];
@@ -161,7 +161,7 @@ void fn_710049b40c(UnkChozoWarriorAI_l49b40c* self, UnkChozoWarriorOther_l49b40c
         u64 entry = reinterpret_cast<u64>(self->entry_0x14a78);
         if (IndexOf(list, entry) >= 0) {
           f32 roll = Random01();
-          if (g_unk_71726d05a0.chance > roll) {
+          if (g_tunable_char_class_chozo_warrior_glaive_walljump_attack.chance > roll) {
             f32 x = self->owner->transform.m[3];
             f32 back = Back(self);
             f32 front = Front(self);

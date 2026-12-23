@@ -13,7 +13,7 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-extern u8 g_unk_717270f910[];
+extern u8 g_tunable_autofocus_aim_camera_ctrl[];
 extern u8 g_unk_71726b16d0[];
 const base::global::CStrId& fn_7100323590();
 
@@ -71,7 +71,7 @@ static inline bool Send(void* animation, u64 hash, UnkReflTypeIdArg* mode, UnkRe
 
 void fn_7100350da0(UnkAimComponent_l350da0* self) {
     UnkInventory* inventory = self->owner->inventory;
-    if (!(inventory && fn_71011428bc(inventory, GetQualifiedId_l350da0(g_unk_717275ac18))) && !g_unk_717270f910[0x21])
+    if (!(inventory && fn_71011428bc(inventory, GetQualifiedId_l350da0(g_unk_717275ac18))) && !g_tunable_autofocus_aim_camera_ctrl[0x21])
         return;
     void* animation = self->owner->animation;
     if (!animation)

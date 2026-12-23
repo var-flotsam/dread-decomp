@@ -63,7 +63,7 @@ void fn_7100a1f768(UnkSpecialEnergyComponent_b48* self, f32 dt) {
     fn_71010c4234(reinterpret_cast<char*>(self));
     if (!self->recovering)
         return;
-    if (self->delay < reinterpret_cast<const UnkSpecialEnergyTunable_b48*>(&g_unk_7172745770)->field_0x24) {
+    if (self->delay < reinterpret_cast<const UnkSpecialEnergyTunable_b48*>(&g_tunable_special_energy_component)->field_0x24) {
         self->delay += dt;
         return;
     }

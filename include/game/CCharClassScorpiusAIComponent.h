@@ -6,6 +6,6 @@
 #include "game/UnkTUProperty.h"
 #include "base/global/CStrId.h"
 #include "types.h"
-extern UnkTunable g_unk_7172703e88;
+extern UnkTunable g_tunable_char_class_scorpius_ai_component;
 extern base::global::StrIdBase g_unk_7172703ef8;
 extern base::global::StrIdBase g_unk_7172703f00;

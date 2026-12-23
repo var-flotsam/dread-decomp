@@ -20,7 +20,7 @@ using base::reflection::ReflectedObject;
 
 struct UnkTakumakuComponent;
 
-extern UnkTunable g_unk_71726c5150;
+extern UnkTunable g_tunable_char_class_chozo_commander_air_attack;
 
 struct UnkAirChargeAttack_A2_b75;
 void fn_7100425268(UnkAirChargeAttack_A2_b75* self);
@@ -64,7 +64,7 @@ void fn_7100425b98(UnkAirChargeAttack_A2_b75* self, f32 dt) {
     if (ai)
         commander = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()) ? ai : nullptr;
     const f32* range = reinterpret_cast<const f32*>(reinterpret_cast<char*>(commander) + 0x15d1c);
-    f32 margin = *reinterpret_cast<const f32*>(reinterpret_cast<char*>(&g_unk_71726c5150) + 0x2c);
+    f32 margin = *reinterpret_cast<const f32*>(reinterpret_cast<char*>(&g_tunable_char_class_chozo_commander_air_attack) + 0x2c);
     bool high = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(anim), 4);
     f32 x = *reinterpret_cast<const f32*>(self->owner + 0x44);
     if (high) {

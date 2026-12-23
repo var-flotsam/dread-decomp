@@ -19,5 +19,5 @@ namespace reflection {
 struct UnkTunable;
 }  // namespace reflection
 }  // namespace base
-extern base::reflection::UnkTunable g_unk_7172745770;  // CTunableSpecialEnergyComponent
+extern base::reflection::UnkTunable g_tunable_special_energy_component;  // CTunableSpecialEnergyComponent
 void fn_7100a20438(base::DeferredSet<base::DeferredCallback<UnkSpecialEnergyEvent_ovb0043>>* s, const UnkSpecialEnergyEvent_ovb0043* event);

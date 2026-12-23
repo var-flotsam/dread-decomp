@@ -105,7 +105,7 @@ struct UnkEnergyWaveTunable_l6457c4 {
     u8 pad_0x0[0x24];
     f32 sweep_length;  // 0x24
 };
-extern UnkEnergyWaveTunable_l6457c4 g_unk_71726fb238;
+extern UnkEnergyWaveTunable_l6457c4 g_tunable_char_class_quetzoa_energy_wave_attack;
 
 struct UnkWaveMask_l6457c4 {
     u8 pad_0x0[0x3cc];
@@ -141,7 +141,7 @@ bool fn_71006457c4(UnkEnergyWaveAttack_ovb0102* attack, const UnkVec3_ovb0102* p
         UnkWaveHitQuery_l6457c4 query;
         const UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(start);
         UnkWaveCircle_l6457c4 circle(50.0f);
-        const f32 length = g_unk_71726fb238.sweep_length;
+        const f32 length = g_tunable_char_class_quetzoa_energy_wave_attack.sweep_length;
         base::math::CVector2D delta;
         base::math::CVector2D aim;
         fn_710007b430(&aim, reinterpret_cast<const base::math::CVector3D*>(dir));

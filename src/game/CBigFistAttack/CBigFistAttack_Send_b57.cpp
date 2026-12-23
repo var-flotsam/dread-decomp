@@ -63,7 +63,7 @@ void fn_71003e0e70(UnkBigFistState_b57* self) {
 void fn_71003e1134(UnkBigFistState_b57* self) {
     if (base::reflection::refl_EmitU32(self->owner->field_0x220, 0x8d045f916fcc75ad, 0xf4061ff25a2163d6, 0,
                                        &g_action_blend_time_default, &g_anim_time_ref_start)) {
-        u32 value = reinterpret_cast<UnkBigFistTunable_b57*>(&g_unk_71726c06a8)->field_0x2c;
+        u32 value = reinterpret_cast<UnkBigFistTunable_b57*>(&g_tunable_char_class_big_fist_attack)->field_0x2c;
         self->field_0x30 = 2;
         self->field_0x34 = value;
     } else {

@@ -17,7 +17,7 @@
 struct UnkRinkaAimAI_ovb0069;
 void fn_710065e31c(UnkRinkaAimAI_ovb0069* self);
 
-extern CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent g_unk_71726fc9f8;
+extern CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent g_tunable_char_class_rinka_unit_component;
 __attribute__((visibility("hidden"))) extern const u8 g_unk_71726fd120[];  // the spawn effect's path id
 
 struct UnkRinkaBody_l660970;
@@ -142,7 +142,7 @@ void fn_7100660970(UnkRinkaUnit_l660970* self, f32 dt) {
         f32 x = to_x + length * m1.m[1];
         f32 y = to_y + length * m1.m[5];
         f32 z = to_z + length * m1.m[9];
-        f32 ratio = self->timer / g_unk_71726fc9f8.fSpawnTime;
+        f32 ratio = self->timer / g_tunable_char_class_rinka_unit_component.fSpawnTime;
         f32 t = !(ratio <= 0.0f) ? (!(ratio >= 1.0f) ? ratio : 1.0f) : 0.0f;
         if (!(t >= 1.0f)) {
             f32 s = 1.0f - t;
@@ -152,7 +152,7 @@ void fn_7100660970(UnkRinkaUnit_l660970* self, f32 dt) {
         }
         base::math::Vector3 position(x, y, z);
         body->vtable->set_position(body, &position, true);
-        if (!(self->timer >= g_unk_71726fc9f8.fSpawnTime))
+        if (!(self->timer >= g_tunable_char_class_rinka_unit_component.fSpawnTime))
             return;
 
         fn_710065e31c(reinterpret_cast<UnkRinkaAimAI_ovb0069*>(self->link ? self->link->ai : nullptr));

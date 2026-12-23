@@ -6,4 +6,4 @@
 #include "types.h"
 
 struct UnkTunable;
-extern UnkTunable g_unk_71726c06a8;
+extern UnkTunable g_tunable_char_class_big_fist_attack;

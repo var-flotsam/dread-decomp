@@ -105,7 +105,7 @@ void fn_7100b3d6b8(UnkMapMenuController_ovb0203* controller, f32 dt) {
     UnkMenuInput_lb3d6b8* input = *reinterpret_cast<UnkMenuInput_lb3d6b8**>(SoundHolder_lb3d6b8());
     if (!input)
         return;
-    const UnkPanTunables_lb3d6b8& tunables = reinterpret_cast<const UnkPanTunables_lb3d6b8&>(g_unk_71727ca410);
+    const UnkPanTunables_lb3d6b8& tunables = reinterpret_cast<const UnkPanTunables_lb3d6b8&>(g_tunable_minimap_manager);
     if (input->IsPressed(0x2000, 0xfd)) {
         fn_7100e9867c(world, *fn_7100de9bf8(g_unk_7101d47310));
         // the record's box sits at its +0x10

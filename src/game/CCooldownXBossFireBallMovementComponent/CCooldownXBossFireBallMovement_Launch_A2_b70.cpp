@@ -29,7 +29,7 @@ struct UnkTunables_71004d78dc {
 void CCooldownXBossFireBallMovementComponent_FillDamageParams(void*, UnkFireBallMover_A2_b70* self) {
     self->state = 0;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self),
-                  reinterpret_cast<const UnkTunables_71004d78dc*>(&g_unk_7172716160)->field_0x194);
+                  reinterpret_cast<const UnkTunables_71004d78dc*>(&g_tunable_char_class_attack_component)->field_0x194);
     self->id = g_unk_71726d8c78;
     self->flags |= 0x4000000;
 }

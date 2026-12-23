@@ -171,7 +171,7 @@ static inline bool Probe(UnkTree* tree, UnkAirState_l98d034* self, const UnkSegm
 }
 
 base::math::Vector3 fn_710098d034(UnkAirState_l98d034* self, const base::math::Vector3* in) {
-    const UnkAirSettings_l98d034* settings = reinterpret_cast<const UnkAirSettings_l98d034*>(&g_unk_7172740de0);
+    const UnkAirSettings_l98d034* settings = reinterpret_cast<const UnkAirSettings_l98d034*>(&g_tunable_samus_movement);
     if (settings->probe_margin <= 0.0f)
         return *in;
     if (!self->movement->vf_0x350())

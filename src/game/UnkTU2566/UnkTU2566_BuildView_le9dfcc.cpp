@@ -89,7 +89,7 @@ void fn_7100e9dfcc(UnkMmOwner_le9dfcc* self, UnkMmView_le9dfcc* out, const UnkMm
     out->min = Lowest(out->min, b->min);
     out->max = Highest(out->max, b->max);
 
-    const UnkMmTunable_le9dfcc* tunable = reinterpret_cast<const UnkMmTunable_le9dfcc*>(&g_unk_71727ca410);
+    const UnkMmTunable_le9dfcc* tunable = reinterpret_cast<const UnkMmTunable_le9dfcc*>(&g_tunable_minimap_manager);
     const CVector3D& color = other ? tunable->color_other : tunable->color;
     out->color.x = color.x;
     out->color.y = color.y;

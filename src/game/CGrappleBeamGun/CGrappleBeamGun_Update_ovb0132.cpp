@@ -78,7 +78,7 @@ void fn_7100833a58(UnkGrappleBeamGun_ovb0132* self) {
         UnkGrappleState_ovb0132* state = sub->field_0x50;
         if (state && state->state == 2)
             return;
-        u32 mode = reinterpret_cast<UnkGrappleTunableView_ovb0132*>(&g_unk_7172725bc8)->mode;
+        u32 mode = reinterpret_cast<UnkGrappleTunableView_ovb0132*>(&g_tunable_grapple_beam_gun)->mode;
         if (mode - 3 < 2)
             return;
     } else {

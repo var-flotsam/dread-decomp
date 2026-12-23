@@ -121,7 +121,7 @@ static inline bool ShowSpeedFx(UnkSpeedBall_l946804* self) {
     speed = fabsf(speed);
     UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
     if (ability && fn_710033cf20(ability)) {
-        const auto* tunable = reinterpret_cast<const UnkSpeedTunable_l946804*>(&g_unk_71726b0fc0);
+        const auto* tunable = reinterpret_cast<const UnkSpeedTunable_l946804*>(&g_tunable_ability_speed_booster);
         limit *= tunable->speed_booster_scale;
     }
     if (!(speed >= limit * 0.5f))

@@ -95,7 +95,7 @@ bool fn_71009299bc(UnkMelee3_ovb0041* component) {
     bool allowed = IsPlayerReady_l9299bc(player);
     if (allowed) {
         const UnkMovementTunable_l9299bc& tunable =
-            reinterpret_cast<const UnkMovementTunable_l9299bc&>(g_unk_7172a03d80);
+            reinterpret_cast<const UnkMovementTunable_l9299bc&>(g_tunable_player_movement);
         allowed = tunable.field_0x3b || !player->field_0x200->field_0x7e4;
     }
     UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
@@ -105,7 +105,7 @@ bool fn_71009299bc(UnkMelee3_ovb0041* component) {
         UnkMeleeMove_l9299bc* move = player->field_0x208;
         if (!move || !move->field_0x51b0 || !fn_71009e69c4(reinterpret_cast<UnkMove_b152*>(move))) {
             const f32 now = g_unk_7101d47310->field_0x2444;
-            return !(self->field_0x9c + reinterpret_cast<const UnkMeleeTunables_l9299bc&>(g_unk_71726aeb90).field_0x30 >
+            return !(self->field_0x9c + reinterpret_cast<const UnkMeleeTunables_l9299bc&>(g_tunable_ability_component).field_0x30 >
                      now);
         }
         self->field_0xa4 = 1;

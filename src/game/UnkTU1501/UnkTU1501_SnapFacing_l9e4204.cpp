@@ -67,7 +67,7 @@ static inline s32 Sign(f32 v) {
 static const f32 kHalfPi = 1.5707964f;
 
 void fn_71009e4204(UnkSamusMovement_l9e4204* self) {
-    if (!reinterpret_cast<const UnkSettings_l9e4204&>(g_unk_7172740de0).field_0x7a)
+    if (!reinterpret_cast<const UnkSettings_l9e4204&>(g_tunable_samus_movement).field_0x7a)
         return;
     if (UnkInputComponent* input = static_cast<UnkInputComponent*>(self->owner->field_0x1d8)) {
         if (fn_710087238c(input))

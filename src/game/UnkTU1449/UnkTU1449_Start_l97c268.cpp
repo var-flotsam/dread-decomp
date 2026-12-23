@@ -23,7 +23,7 @@ struct UnkGrappleTunable_l97c268 {
 };
 
 static inline const UnkGrappleTunable_l97c268& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l97c268&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l97c268&>(g_tunable_samus_grapple_movement_state);
 }
 
 // What fn_710099c920 copies into the grapple state.

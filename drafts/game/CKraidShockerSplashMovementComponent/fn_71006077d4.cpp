@@ -193,7 +193,7 @@ static inline void Splash(UnkShockerSplash_l6077d4* self) {
     desc->field_0x10c = 1;
     desc->name = g_unk_71726f44b8;
     f32 value = desc->field_0x100;
-    Get(reinterpret_cast<UnkShockerTunable_l6077d4*>(&g_unk_7172716160),
+    Get(reinterpret_cast<UnkShockerTunable_l6077d4*>(&g_tunable_char_class_attack_component),
         reinterpret_cast<UnkShockerStrData_l6077d4*>(g_unk_71726f44b8.data)->key, &value);
     fn_71008c1538(reinterpret_cast<UnkRequest*>(desc->request), value);
     desc->field_0x138 = true;

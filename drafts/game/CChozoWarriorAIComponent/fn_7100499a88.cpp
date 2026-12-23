@@ -27,7 +27,7 @@ struct UnkChozoWarriorTuning_l499a88 {
     f32 field_0x38;
 };
 
-extern UnkChozoWarriorTuning_l499a88 g_unk_71726d0e00;
+extern UnkChozoWarriorTuning_l499a88 g_tunable_char_class_chozo_warrior_ai_component;
 
 struct UnkChozoWarriorLife_l499a88 {
     u8 pad_0x0[0x54];
@@ -89,11 +89,11 @@ static inline u32 Hit(UnkChozoWarriorAI_l499a88* self, UnkChozoWarriorDamage_l49
         return (flags >> 17) & 2;
     if (!(flags & 0x0800040c))
         return 2;
-    if (!self->vf_0x838(g_unk_71726d0e00.field_0x2c))
+    if (!self->vf_0x838(g_tunable_char_class_chozo_warrior_ai_component.field_0x2c))
         return 2;
     if (!(damage->flags & 4))
         self->field_0x149a0 = false;
-    if (!self->field_0x14999 || !g_unk_71726d0e00.field_0x34)
+    if (!self->field_0x14999 || !g_tunable_char_class_chozo_warrior_ai_component.field_0x34)
         return 1;
     if (self->cooldown > 0.0f)
         return 1;
@@ -101,7 +101,7 @@ static inline u32 Hit(UnkChozoWarriorAI_l499a88* self, UnkChozoWarriorDamage_l49
     if (m.m[2] * damage->direction.x + m.m[6] * damage->direction.y + m.m[10] * damage->direction.z < 0.0f) {
         if (base::reflection::refl_EmitU32(self->owner->animation, 0x972422f600dd3f97, 0xf4061ff25a2163d6, 0,
                                            &g_action_blend_time_default, &g_anim_time_ref_start))
-            self->cooldown = g_unk_71726d0e00.field_0x38;
+            self->cooldown = g_tunable_char_class_chozo_warrior_ai_component.field_0x38;
     }
     return 1;
 }

@@ -168,7 +168,7 @@ bool fn_7100591198(UnkGoliathAI_l591198* self, UnkGoliathShape_l591198* shape) {
 
     UnkTileOutline box;
     UnkTilePoint corner;
-    UnkGoliathTunables_l591198* t = reinterpret_cast<UnkGoliathTunables_l591198*>(&g_unk_71726e5e70);
+    UnkGoliathTunables_l591198* t = reinterpret_cast<UnkGoliathTunables_l591198*>(&g_tunable_char_class_goliath_attack);
     f32 bottom = left.y;
     f32 x0 = left.x - (t->field_0x34 + 800.0f + 150.0f);
     AddPoint(&box, corner, x0, bottom);

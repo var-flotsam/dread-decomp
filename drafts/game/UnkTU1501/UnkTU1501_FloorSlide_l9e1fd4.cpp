@@ -199,7 +199,7 @@ bool fn_71009e1fd4(UnkSlideMovement_l9e1fd4* self) {
     }
 
     if (!fn_71010d1598(Ground_l9e1fd4(self)) &&
-        reinterpret_cast<const UnkSlideSettings_l9e1fd4*>(&g_unk_7172740de0)->field_0x79 &&
+        reinterpret_cast<const UnkSlideSettings_l9e1fd4*>(&g_tunable_samus_movement)->field_0x79 &&
         fn_71009ea3e4(reinterpret_cast<UnkSamusMovement*>(self)) &&
         !IsCapsuleSweepAheadInFacingDirectionClear(reinterpret_cast<UnkMove_b152*>(self))) {
         flags.Enable();

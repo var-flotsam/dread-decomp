@@ -33,7 +33,7 @@ static inline f32 Clamp(f32 v, f32 min, f32 max) {
 }
 
 static inline UnkShootTunable_ovb0126& Tunable() {
-    return *reinterpret_cast<UnkShootTunable_ovb0126*>(&g_unk_717272c450);
+    return *reinterpret_cast<UnkShootTunable_ovb0126*>(&g_tunable_shoot_activator_component);
 }
 
 static inline f32 Ramp(f32 min, f32 max, f32 amount) {
@@ -43,7 +43,7 @@ static inline f32 Ramp(f32 min, f32 max, f32 amount) {
 void fn_71008923cc(UnkShootActivator_ovb0126* self, f32 amount) {
     if (self->sound.Playing()) {
         self->field_0x570 = false;
-        auto* tunable = reinterpret_cast<UnkShootTunable_ovb0126*>(&g_unk_717272c450);
+        auto* tunable = reinterpret_cast<UnkShootTunable_ovb0126*>(&g_tunable_shoot_activator_component);
         f32 pitch = Ramp(tunable->pitch_min, self->pitch_max, amount);
         f32 volume = Ramp(tunable->volume_min, self->volume_max, amount);
         fn_7100105da8(self->sound.Get(), pitch, 0.2f);

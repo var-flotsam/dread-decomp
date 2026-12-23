@@ -11,7 +11,7 @@ namespace reflection {
 struct UnkTunable;
 }
 }  // namespace base
-extern base::reflection::UnkTunable g_unk_7172727148;
+extern base::reflection::UnkTunable g_tunable_spr;
 
 struct UnkMissileGunTunable_b49a4 {
     u8 pad_0x0[0x24];
@@ -38,7 +38,7 @@ struct UnkMissileGunState_b49a4 {
 };
 
 static inline UnkMissileGunTunable_b49a4& Tunable() {
-    return reinterpret_cast<UnkMissileGunTunable_b49a4&>(g_unk_7172727148);
+    return reinterpret_cast<UnkMissileGunTunable_b49a4&>(g_tunable_spr);
 }
 
 f32 fn_710084f768() {

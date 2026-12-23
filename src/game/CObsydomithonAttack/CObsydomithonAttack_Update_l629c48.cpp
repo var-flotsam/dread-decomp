@@ -33,7 +33,7 @@ struct UnkObsydomithonTunable_l629c48 {
 };
 
 static inline const UnkObsydomithonTunable_l629c48& Tunable_l629c48() {
-    return reinterpret_cast<const UnkObsydomithonTunable_l629c48&>(g_unk_71726f8988);
+    return reinterpret_cast<const UnkObsydomithonTunable_l629c48&>(g_tunable_char_class_obsydomithon_attack);
 }
 
 struct UnkObsydomithonCheck_l629c48 {

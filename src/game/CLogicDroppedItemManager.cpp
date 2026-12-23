@@ -69,8 +69,8 @@ void fn_7100e2d39c(UnkDroppedItemManager_71010247e4* self) {
     base::math::CVector3D& sum = self->field_0xa010;
     if (self->field_0xa01c != 0) {
         u64 tier;
-        if (self->field_0xa01c > g_unk_71727c10c8.uMiniXSmallGroupMaxSize)
-            tier = self->field_0xa01c > g_unk_71727c10c8.uMiniXMediumGroupMaxSize ? 2 : 1;
+        if (self->field_0xa01c > g_tunable_droppable_billboard.uMiniXSmallGroupMaxSize)
+            tier = self->field_0xa01c > g_tunable_droppable_billboard.uMiniXMediumGroupMaxSize ? 2 : 1;
         else
             tier = 0;
         UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);

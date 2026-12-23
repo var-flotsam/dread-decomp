@@ -75,7 +75,7 @@ u32 fn_710032f678(UnkShinespark_b56* shinespark, const UnkDirOut_b56* dir) {
 
     UnkShinespark_l32f678* self = reinterpret_cast<UnkShinespark_l32f678*>(shinespark);
     const UnkShinesparkTunable_l32f678& tunable =
-        *reinterpret_cast<const UnkShinesparkTunable_l32f678*>(&g_unk_71726b0378);
+        *reinterpret_cast<const UnkShinesparkTunable_l32f678*>(&g_tunable_ability_shinespark);
     const bool in_air = self->in_air;
     const f32 air_up = tunable.air_up;
     const f32 ground_up = tunable.ground_up;

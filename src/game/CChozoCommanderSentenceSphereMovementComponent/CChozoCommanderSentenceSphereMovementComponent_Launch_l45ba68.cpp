@@ -104,7 +104,7 @@ void fn_710045ba68(UnkSphereData_l45b078* data) {
     }
 
     const base::math::CVector3D direction = base::math::Normalized(base::math::CVector3D{x, y, 0.0f});
-    const f32 speed = reinterpret_cast<const UnkSphereTunable673&>(g_unk_71726c91d0).speed;
+    const f32 speed = reinterpret_cast<const UnkSphereTunable673&>(g_tunable_char_class_chozo_commander_ai_component).speed;
     self->velocity = base::math::Vector3(speed * direction.x, speed * direction.y, speed * direction.z);
 
     UnkActor* owner = self->owner;

@@ -90,7 +90,7 @@ struct UnkHangTunable_l9a02f4 {
     u8 pad_0x23;
     f32 ignore_fast_climb_time;  // 0x24
 };
-extern UnkHangTunable_l9a02f4 g_unk_717273bf50;
+extern UnkHangTunable_l9a02f4 g_tunable_samus_hang_movement_state;
 
 struct UnkHangAimLimits_l9a02f4 {
     u8 pad_0x0[0xbc];
@@ -244,7 +244,7 @@ static bool CanLeave(UnkHangState_l9a02f4* self) {
 static void JumpOffEarly(UnkHangState_l9a02f4* self, void* arg, UnkAnimationComponent* anim, f32 x, f32 y, f32 z) {
     if (fn_710117b348(anim, CCharClassAllowEarlyJumpOverHangTrack::refl_GetClass()))
         return;
-    f32 limit = reinterpret_cast<const UnkHangAimLimits_l9a02f4&>(g_unk_71726b1438).hang_angle;
+    f32 limit = reinterpret_cast<const UnkHangAimLimits_l9a02f4&>(g_tunable_aim).hang_angle;
     if (!(z > 0.2f))
         return;
     if (PointsAway(self, x, y, limit) && CanLeave(self))
@@ -309,9 +309,9 @@ void fn_71009a02f4(void* object, void* arg) {
                                    self->movement->field_0x3d0,
                                    UnkHangVec_l9a02f4{args->field_0x10, args->field_0x20, args->field_0x30},
                                    nullptr);
-        if (g_unk_717273bf50.allow_pre_input_climb || ready) {
+        if (g_tunable_samus_hang_movement_state.allow_pre_input_climb || ready) {
             f32 since = self->movement->field_0x5368;
-            if (since < 0.0f || since > g_unk_717273bf50.ignore_fast_climb_time)
+            if (since < 0.0f || since > g_tunable_samus_hang_movement_state.ignore_fast_climb_time)
                 JumpOffEarly(self, arg, anim, x, y, z);
         }
         if (z > 0.2f && fn_7100342ee4(6, x, y) && CanLeave(self))
@@ -322,7 +322,7 @@ void fn_71009a02f4(void* object, void* arg) {
         return;
     if (!CanLeave(self))
         return;
-    f32 limit = reinterpret_cast<const UnkHangAimLimits_l9a02f4&>(g_unk_71726b1438).hang_angle;
+    f32 limit = reinterpret_cast<const UnkHangAimLimits_l9a02f4&>(g_tunable_aim).hang_angle;
     if (!(z > 0.2f))
         return;
     if (PointsAway(self, x, y, limit)) {

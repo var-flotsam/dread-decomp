@@ -23,7 +23,7 @@
 
 using base::reflection::ReflectedObject;
 
-extern base::reflection::UnkTunable g_unk_71726f3440;
+extern base::reflection::UnkTunable g_tunable_char_class_kraid_ai_component;
 extern u64 g_unk_710164a210;
 extern __attribute__((visibility("hidden"))) u64 g_unk_71726f3798;  // the layer node's key
 void* fn_71005fc64c(UnkWeakTarget* target);
@@ -255,7 +255,7 @@ void fn_71005fc028(UnkKraidAI_l5fc028* self) {
     state->field_0x0 = -1.0f;
     Refresh(&self->first_link, &area->first);
     Refresh(&area->second_link, &area->second);
-    UnkKraidTunable_l5fc028* tunable = reinterpret_cast<UnkKraidTunable_l5fc028*>(&g_unk_71726f3440);
+    UnkKraidTunable_l5fc028* tunable = reinterpret_cast<UnkKraidTunable_l5fc028*>(&g_tunable_char_class_kraid_ai_component);
     if (tunable->mode == 1)
         self->vf_0x208(true, true);
     if (UnkKraidSceneObject_l5fc028* scene = self->owner->scene->object)

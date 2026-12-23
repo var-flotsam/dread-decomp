@@ -17,7 +17,7 @@ struct UnkInventory;
 struct UnkPlayer;
 
 // As src/lifted declares it; the byte at +0x23 is a flag.
-extern char g_unk_717273afe0[];
+extern char g_tunable_samus_air_movement_state[];
 
 struct UnkAirMovement_l98d5a0 {
     u8 pad_0x0[0x51ac];
@@ -55,7 +55,7 @@ bool fn_710098d5a0(UnkAirParams_l98d5a0* self) {
     if (self->movement->field_0x51ac > 0.0f)
         return false;
     bool allowed = IsUnblocked_l98d5a0(g_unk_7101d47310);
-    if (!allowed || g_unk_717273afe0[0x23])
+    if (!allowed || g_tunable_samus_air_movement_state[0x23])
         return allowed;
     if (Has_l98d5a0(self->owner->inventory, g_unk_717275a898) && !reinterpret_cast<const u8*>(g_unk_7101d47310)[0x430])
         return fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));

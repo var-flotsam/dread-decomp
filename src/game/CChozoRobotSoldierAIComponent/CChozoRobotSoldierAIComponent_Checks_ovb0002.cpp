@@ -48,7 +48,7 @@ static_assert(__builtin_offsetof(UnkRobotSoldierAI_ovb0002, field_0x14b84) == 0x
 
 bool fn_7100472fa4(UnkRobotSoldierAI_ovb0002* self) {
     f32 t = self->field_0x14b1c;
-    return (t >= 0.0f) & (t < g_unk_71726cc6d8.field_0x2c);
+    return (t >= 0.0f) & (t < g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c);
 }
 
 // As src/game/CChozoWarriorAIComponent/fn_710049cbd8.cpp declares it.
@@ -80,6 +80,6 @@ void fn_7100473378(UnkRobotSoldierAI_ovb0002* self) {
         }
     }
     f32 r = (f32)((rand() & 0x7fff) * (1.0 / 32767.0));
-    if (r <= g_unk_71726cc6d8.field_0x50)
+    if (r <= g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x50)
         self->field_0x14b84 = 1;
 }

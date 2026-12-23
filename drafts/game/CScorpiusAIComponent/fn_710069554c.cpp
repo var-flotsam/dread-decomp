@@ -170,7 +170,7 @@ void fn_710069554c(UnkScorpiusAI_l69554c* self, f32 dt) {
     fn_71003ae15c(reinterpret_cast<UnkBossAI_l3ae15c*>(self), dt);
     fn_7100695900(self);
     fn_7100695d78(self, dt);
-    switch (reinterpret_cast<const UnkScorpiusTunables_l69554c*>(&g_unk_7172703e88)->mode) {
+    switch (reinterpret_cast<const UnkScorpiusTunables_l69554c*>(&g_tunable_char_class_scorpius_ai_component)->mode) {
     case 2:
         fn_7100692c8c(self, 0, true);
         break;

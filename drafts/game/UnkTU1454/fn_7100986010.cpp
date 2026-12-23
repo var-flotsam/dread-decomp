@@ -85,7 +85,7 @@ struct UnkTurnTunable_l986010 {
 };
 
 static inline const UnkTurnTunable_l986010& TurnTunable() {
-    return reinterpret_cast<const UnkTurnTunable_l986010&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkTurnTunable_l986010&>(g_tunable_samus_grapple_movement_state);
 }
 
 struct UnkTurnFacing_l986010 {

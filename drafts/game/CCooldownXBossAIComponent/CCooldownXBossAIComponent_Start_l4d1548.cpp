@@ -52,7 +52,7 @@ UnkCollisionObject* fn_7100709c8c(UnkTentacleCollider_ovb0132* self, UnkTentacle
                                   const CStrId* group, u32 flags);
 void fn_71004d57d0();
 
-extern base::reflection::UnkTunable g_unk_71726d8260;
+extern base::reflection::UnkTunable g_tunable_char_class_cooldown_x_boss_ai_component;
 extern char g_unk_7101649b58[];     // the model flag the start sets
 extern const u64 g_unk_7101649b60;  // the timeline the camera starts
 extern const u64 g_unk_7101649b68;  // the timeline the owner starts
@@ -238,7 +238,7 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
     self->timer = min + (max - min) * static_cast<f32>((rand() & 0x7fff) * (1.0 / 32767.0));
     UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
     fn_7100030fc0(reinterpret_cast<u8*>(ability) + 0x5a8, &g_unk_71726d8708, 2.3f);
-    UnkCooldownXStartTunable_l4d1548* tunable = reinterpret_cast<UnkCooldownXStartTunable_l4d1548*>(&g_unk_71726d8260);
+    UnkCooldownXStartTunable_l4d1548* tunable = reinterpret_cast<UnkCooldownXStartTunable_l4d1548*>(&g_tunable_char_class_cooldown_x_boss_ai_component);
     if (tunable->start_state)
         self->SetState(tunable->start_state, true);
     UnkCooldownXOwner_l4d1548* camera = FindEntity(g_unk_7101d47310, g_unk_71726d8748, g_unk_71727bebb8);

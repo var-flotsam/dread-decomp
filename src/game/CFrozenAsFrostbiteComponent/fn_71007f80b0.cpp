@@ -38,5 +38,5 @@ void CFrozenAsFrostbiteComponent_InitStatics() {
     fn_710009ec00(g_unk_7172720db8, g_unk_7172720e00.field_0x50);
     fn_71007f3790();
     fn_710009ec00(g_unk_7172720db9, g_unk_7172720e00.field_0x188);
-    InitTunable(&g_unk_7172720dc0, fn_7100136ecc, g_unk_7101a740a0, fn_7100075104);
+    InitTunable(&g_tunable_frozen_as_frostbite_component, fn_7100136ecc, g_unk_7101a740a0, fn_7100075104);
 }

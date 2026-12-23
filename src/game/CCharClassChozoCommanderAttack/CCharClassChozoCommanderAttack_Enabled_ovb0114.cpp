@@ -77,7 +77,7 @@ struct UnkChozoAttack_ovb0114 {
 
 f32 CCharClassChozoCommanderAttack_GetNamedTunableFlagAsFloat(UnkChozoAttack_ovb0114* self) {
     bool enabled = true;
-    UnkChozoAttackObject_ovb0114* tunable = reinterpret_cast<UnkChozoAttackObject_ovb0114*>(&g_unk_71726c91d0);
+    UnkChozoAttackObject_ovb0114* tunable = reinterpret_cast<UnkChozoAttackObject_ovb0114*>(&g_tunable_char_class_chozo_commander_ai_component);
     Get(tunable, self->name->key, &enabled);
     return enabled;
 }

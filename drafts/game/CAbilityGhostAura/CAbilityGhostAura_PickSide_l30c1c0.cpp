@@ -47,7 +47,7 @@ void fn_710030c1c0(UnkGhostAura_l30c1c0* self, s32* side, base::math::Vector3* o
     if (!IsNear(speed.z, 0.0f))
         angle = atan2f(speed.y, fabsf(speed.x));
 
-    const UnkAimAngles_l30c1c0* angles = reinterpret_cast<const UnkAimAngles_l30c1c0*>(&g_unk_71726b1438);
+    const UnkAimAngles_l30c1c0* angles = reinterpret_cast<const UnkAimAngles_l30c1c0*>(&g_tunable_aim);
     const bool x_near = IsNear(speed.x, 0.0f);
     const f32 lower = angles->lower;
     const f32 upper = angles->upper;

@@ -66,7 +66,7 @@ struct UnkWaveTunable_l304c84 {
     u8 pad_0x0[0x28];
     u32 field_0x28;
 };
-extern UnkWaveTunable_l304c84 g_unk_7172728150;
+extern UnkWaveTunable_l304c84 g_tunable_samus_gun_component;
 
 extern base::global::CStrId g_unk_71726af0d0 __attribute__((visibility("hidden")));
 
@@ -130,5 +130,5 @@ void fn_7100304c84(CAbilityEnergyWave* self, s32 reason) {
             fn_710083f32c(gun,&g_unk_71726af0d0, false, true, false);
         }
     }
-    reinterpret_cast<UnkEnergyWaveTimer_l304c84*>(self)->field_0x3c8 = g_unk_7172728150.field_0x28;
+    reinterpret_cast<UnkEnergyWaveTimer_l304c84*>(self)->field_0x3c8 = g_tunable_samus_gun_component.field_0x28;
 }

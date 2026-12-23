@@ -65,7 +65,7 @@ void CAutsniperShootAttack_SendLaserDamageRequest(UnkSniperShoot_A2_b71* self) {
     request.Id() = g_unk_71726bf858;
     AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner)));
     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + 0x54));
+                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) + 0x54));
     request.flags = 0x400000;
     request.field_0x21 = false;
     request.field_0x2a = false;

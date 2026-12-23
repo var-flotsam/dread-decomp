@@ -35,7 +35,7 @@ static_assert(__builtin_offsetof(UnkChozoWarriorAI_l49a178, current) == 0x14b30,
 void fn_710049a178(UnkChozoWarriorAI_l49a178* self, void* arg0, void* arg1) {
     void* target = self->owner->field_0x220;
     if (target) {
-        f32 value = g_unk_71726d0e00.field_0x30;
+        f32 value = g_tunable_char_class_chozo_warrior_ai_component.field_0x30;
         reinterpret_cast<void (*)(UnkChozoWarriorAI_l49a178*, f32)>(self->vtable[0x838 / 8])(self, value);
         if (self->field_0x14999) {
             base::reflection::refl_EmitU32(target, 0x972422f600dd3f97, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,

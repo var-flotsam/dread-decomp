@@ -6,12 +6,12 @@
 #include "game_s2/UnkChargeComponent.h"
 
 void fn_71005028e4(UnkChargeComponent* self, f32 time) {
-    f32 rate = self->field_0x579 ? g_unk_71726e0aa8.field_0xac : g_unk_71726e0aa8.field_0xa8;
+    f32 rate = self->field_0x579 ? g_tunable_emmy_ai_component.field_0xac : g_tunable_emmy_ai_component.field_0xa8;
     self->field_0x7c = rate * self->field_0x5f8 / self->field_0x5d0->field_0xd4;
     fn_7100ac38fc(self);
     fn_7100ac40fc(self, time);
     f32 current = self->field_0x5dc;
-    f32 limit = g_unk_71726e0aa8.field_0xa0;
+    f32 limit = g_tunable_emmy_ai_component.field_0xa0;
     if (current != limit) {
         f32 next = time * 100.0f + current;
         CEmmyWaveMovementComponent_SetSizeAndRescaleShapeAndFX(self, 0, next > limit ? limit : next);

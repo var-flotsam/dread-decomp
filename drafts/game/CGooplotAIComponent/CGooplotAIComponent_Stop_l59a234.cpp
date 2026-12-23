@@ -121,7 +121,7 @@ void fn_710059a234(UnkGooplotAI_l59a234* self, void* arg) {
     state.list.Clear();
     state.field_0x7a = false;
     const s32 timer =
-        state.timer - *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(&g_unk_71726e72b8) + 0x48);
+        state.timer - *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(&g_tunable_char_class_gooplot_ai_component) + 0x48);
     state.field_0x79 = timer > 1;
     state.timer = timer > 1 ? timer : 1;
 }

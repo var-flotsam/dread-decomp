@@ -173,7 +173,7 @@ void fn_710046f6a0(UnkChozoRobotSoldierAI_l46f6a0* self) {
     if (self->field_0x27790) {
         if (UnkRobotSoldierPart_l46f6a0* part = self->owner->part) {
             const UnkRobotSoldierTunables_l46f6a0* tunables =
-                reinterpret_cast<const UnkRobotSoldierTunables_l46f6a0*>(&g_unk_717272fd38);
+                reinterpret_cast<const UnkRobotSoldierTunables_l46f6a0*>(&g_tunable_char_class_life_component);
             f32 value = tunables->field_0xa0;
             part->vtable->vf_0x170(part, value);
             part = self->owner->part;

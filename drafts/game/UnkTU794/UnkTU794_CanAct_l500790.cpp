@@ -44,7 +44,7 @@ struct UnkTunables_l500790 {
 };
 
 static inline const UnkTunables_l500790& Tunables() {
-    return reinterpret_cast<const UnkTunables_l500790&>(g_unk_71726e0aa8);
+    return reinterpret_cast<const UnkTunables_l500790&>(g_tunable_emmy_ai_component);
 }
 
 struct UnkOwner_l500790;

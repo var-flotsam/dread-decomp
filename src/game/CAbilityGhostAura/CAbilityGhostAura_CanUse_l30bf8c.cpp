@@ -11,7 +11,7 @@
 namespace base::reflection {
 struct UnkTunable;
 }
-extern base::reflection::UnkTunable g_unk_7172a03d80;  // CPlayerMovement's tunable.
+extern base::reflection::UnkTunable g_tunable_player_movement;  // CPlayerMovement's tunable.
 
 // CCharClassIgnoreGhostAuraTrack as read here: bCancelAbility tested as a byte.
 struct UnkAuraIgnoreTrack_l30bf8c {
@@ -107,7 +107,7 @@ bool fn_710030bf8c(UnkGhostAura_b66a2* aura) {
         return false;
     if (actor->grab != nullptr && fn_710113d83c(actor->grab))
         return false;
-    if (!reinterpret_cast<const UnkAuraTunable_l30bf8c&>(g_unk_7172a03d80).field_0x3d &&
+    if (!reinterpret_cast<const UnkAuraTunable_l30bf8c&>(g_tunable_player_movement).field_0x3d &&
         movement->field_0x7e4 && !fn_7100df5740(g_unk_7101d47310))
         return false;
     const UnkAuraMovementState_l30bf8c* state = movement->state;

@@ -20,7 +20,7 @@ using base::math::Vector3;
 
 struct UnkGun_b44a2;
 void fn_71008350e0(UnkGun_b44a2* self, UnkActor* actor, f32* distance, bool* found);
-extern UnkGun_b44a2 g_unk_7172725ea8;
+extern UnkGun_b44a2 g_tunable_gun;
 
 struct UnkHitObject_l8199a0 : base::RefCounted {};
 
@@ -155,7 +155,7 @@ bool fn_710084f30c(UnkMissileGun_l84f30c* self, const Vector3* pos, const Vector
                    UnkMissileOwner_l84f30c* owner, UnkCaster_l84f30c* caster) {
     f32 distance = 0.0f;
     bool found = false;
-    fn_71008350e0(&g_unk_7172725ea8, self->actor, &distance, &found);
+    fn_71008350e0(&g_tunable_gun, self->actor, &distance, &found);
     f32 length = distance + 15.0f;
     Vector3 to(pos->x - dir->x * length, pos->y - length * dir->y, pos->z - length * dir->z);
     Vector3 from(pos->x, pos->y, pos->z);

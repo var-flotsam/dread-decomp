@@ -180,7 +180,7 @@ void fn_71006ca5d4(UnkSpittailMagmaBallMovement* ball, void* hit_arg) {
     m->field_0x130 = self->def->field_0x144;
     m->field_0xc0 = g_unk_7172708910;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(m->request),
-                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + 0x3b4));
+                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) + 0x3b4));
     m->field_0xbc = 0x10000000;
     m->field_0x208 = 1.0f;
     m->field_0x29 = true;

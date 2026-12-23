@@ -27,7 +27,7 @@ extern UnkReflType g_unk_71729f0718;
 extern char g_unk_71729f0850;
 extern char g_unk_71729f0851;
 extern char g_unk_71729f0852;
-extern UnkTunable g_unk_71729f0858;
+extern UnkTunable g_tunable_music_manager;
 extern void* g_unk_7101cac220[];
 void fn_7100fd1c7c();
 void fn_7100fd2a50(UnkReflType* self, const CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
@@ -45,7 +45,7 @@ void fn_7100fde7f0() {
     fn_710009ec00(&g_unk_71729f0851, const_cast<base::reflection::CType*>(fn_7100ad6644()));
     fn_7100fd318c();
     fn_710009ec00(&g_unk_71729f0852, &tu.type);
-    InitTunable(&g_unk_71729f0858, fn_7100136ecc, g_unk_7101cac220, fn_7100075104);
+    InitTunable(&g_tunable_music_manager, fn_7100136ecc, g_unk_7101cac220, fn_7100075104);
     InitFilePath(&tu.music_defs, "system/snd/scenariomusicdefs.bmdefs");
     InitFilePath(&tu.test_music[0], "streams/music/test_music_01.wav");
     InitFilePath(&tu.test_music[1], "streams/music/test_music_02.wav");

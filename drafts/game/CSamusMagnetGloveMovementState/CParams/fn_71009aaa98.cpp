@@ -10,7 +10,7 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-extern UnkTunable g_unk_717273c650;
+extern UnkTunable g_tunable_samus_magnet_glove_movement_state;
 
 struct UnkMagnetFallState_ovb0082;
 struct UnkMagnetParams_l9aadf4;
@@ -162,7 +162,7 @@ void fn_71009aaa98(UnkMagnetState_l9aaa98* self, UnkMagnetUpdate_l9aaa98* update
         fn_710098ae04(self->target, reinterpret_cast<UnkAirRequest_B71a6*>(&request));
         return;
     }
-    const UnkMagnetTunable_l9aaa98& tunable = reinterpret_cast<const UnkMagnetTunable_l9aaa98&>(g_unk_717273c650);
+    const UnkMagnetTunable_l9aaa98& tunable = reinterpret_cast<const UnkMagnetTunable_l9aaa98&>(g_tunable_samus_magnet_glove_movement_state);
     if (self->cooldown > 0.0f && !tunable.frozen) {
         self->cooldown -= update->dt;
         if (self->cooldown <= 0.0f)

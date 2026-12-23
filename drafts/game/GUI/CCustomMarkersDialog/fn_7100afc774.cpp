@@ -43,7 +43,7 @@ struct UnkMinimapTunable_lafc774 {
 };
 
 static inline const UnkMinimapTunable_lafc774& MinimapTunable() {
-    return reinterpret_cast<const UnkMinimapTunable_lafc774&>(g_unk_71727ca410);
+    return reinterpret_cast<const UnkMinimapTunable_lafc774&>(g_tunable_minimap_manager);
 }
 
 // A counted reference to a weak handle.

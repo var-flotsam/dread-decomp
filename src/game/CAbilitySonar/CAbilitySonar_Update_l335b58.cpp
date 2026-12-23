@@ -139,7 +139,7 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
         fn_710007b444(&self->position, reinterpret_cast<const UnkVec3*>(&actor_position));
     }
 
-    UnkSonarTunable& tunable = g_unk_71726b0c48;
+    UnkSonarTunable& tunable = g_tunable_ability_sonar;
     f32 grow = self->grow + dt;
     f32 grow_time = tunable.grow_time;
     grow = grow < grow_time ? grow : grow_time;

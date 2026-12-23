@@ -482,7 +482,7 @@ void fn_7100ca6150() {
     fn_710009ec00(&g_unk_7172796919, fn_7100ca4214());
     fn_7100ca42f4();
     fn_710009ec00(&g_unk_717279691a, &g_unk_7172797480);
-    InitTunable(&g_unk_7172796920, fn_7100136ecc, g_unk_7101aa5328, fn_7100075104);
+    InitTunable(&g_tunable_breakable_tile_manager, fn_7100136ecc, g_unk_7101aa5328, fn_7100075104);
     fn_710009ec00(&g_unk_7172796971, fn_7100ca4f04());
     fn_710009ec00(&g_unk_7172796972, fn_7100ca4fe0());
     InitClass(&g_unk_7172796978, "base::reflection::CollectionTypeMapper<base::global::CRntPooledDictionary<base::global::CStrId, CBreakableTileManager::STileGroupGroup>>::TKeyElementIterator::value_type", fn_7100ca5440, fn_7100ca50bc, AsUnk(&g_unk_7101d5e2e0));
@@ -520,7 +520,7 @@ void fn_7100e16af0() {
                  fn_7100e140c0);
     fn_7100e1413c();
     fn_710009ec00(&g_unk_71727c09c0, TUType<0x30>(g_unk_71727c0a58));
-    InitTunable(&g_unk_71727c09c8, fn_7100136ecc, g_unk_7101aa9c90, fn_7100075104);
+    InitTunable(&g_tunable_arena_manager, fn_7100136ecc, g_unk_7101aa9c90, fn_7100075104);
     new (&g_unk_71727c0a58) CRntString("Intro");
     fn_7100000250(reinterpret_cast<void (*)(void*)>(CRntString_Destroy), &g_unk_71727c0a58, &g_unk_7101a19000);
 }
@@ -582,7 +582,7 @@ void fn_7100da7050() {
     fn_7100000250(CStrId_Destroy, TUAt<CStrId, 0x0>(g_unk_71727bc5b0), &g_unk_7101a19000);
     fn_7100da7408();
     fn_710009ec00(&g_unk_71727bc550, TUType<0xb8>(g_unk_71727bc5b0));
-    InitTunable(&g_unk_71727bc558, fn_7100136ecc, g_unk_7101aa9278, fn_7100075104);
+    InitTunable(&g_tunable_ai_manager, fn_7100136ecc, g_unk_7101aa9278, fn_7100075104);
 }
 
 

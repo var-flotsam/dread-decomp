@@ -94,7 +94,7 @@ void fn_71003b3188(UnkAutclastAction_ovb0088* self) {
     CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), self->from_key, &from);
     CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), self->to_key, &to);
     UnkAutclastBody_ovb0088* actor = self->actor;
-    f32 range = reinterpret_cast<UnkAutclastTunable_ovb0088*>(&g_unk_71726bd2c8)->attack_range;
+    f32 range = reinterpret_cast<UnkAutclastTunable_ovb0088*>(&g_tunable_char_class_autclast_ai_component)->attack_range;
     f32 range2 = range * range;
     if (DistSq(actor, target) < range2) {
         CVector2D from2;

@@ -35,7 +35,7 @@ struct UnkTriggerIdHash_ovb0067 {
 };
 
 static inline const UnkTriggerTunable_ovb0067* Tunable() {
-    return reinterpret_cast<const UnkTriggerTunable_ovb0067*>(&g_unk_717274ddd8);
+    return reinterpret_cast<const UnkTriggerTunable_ovb0067*>(&g_tunable_trigger_component);
 }
 
 static inline void SetRange(UnkTriggerRangeTarget_ovb0067* target, const UnkTriggerRange_ovb0067& range) {

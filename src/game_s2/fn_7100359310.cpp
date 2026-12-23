@@ -49,7 +49,7 @@ void EInputAimDir_InitStatics() {
     fn_71003412a0();
     fn_710009ec00(g_unk_71726b1431, g_unk_71726b16a0.field_0x300);
     {
-        UnkAimTunable* t = &g_unk_71726b1438;
+        UnkAimTunable* t = &g_tunable_aim;
         fn_7100136ecc(reinterpret_cast<UnkTunable*>(t));
         t->vtable = g_unk_7101a23c28 + 2;
         t->field_0x24 = 0;

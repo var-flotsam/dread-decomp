@@ -25,7 +25,7 @@ extern CStrId g_unk_71726f8138 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f8140 __attribute__((visibility("hidden")));
 
 static inline f32 TunableValue(u32 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + offset);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_char_class_attack_component) + offset);
 }
 
 void CNailongThornMovementComponent_SetUpDamage(UnkNailongThornMovement2* self, UnkNailongThornRequest* request) {

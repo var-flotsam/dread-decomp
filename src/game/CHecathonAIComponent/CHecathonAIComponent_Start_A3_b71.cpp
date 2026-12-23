@@ -50,7 +50,7 @@ static inline f32 RandomRange_A3_b71(f32 lo, f32 hi) {
 
 template <class T>
 static inline T Tunable_A3_b71(u32 offset) {
-    return *reinterpret_cast<T*>(reinterpret_cast<char*>(&g_unk_71726e8d00) + offset);
+    return *reinterpret_cast<T*>(reinterpret_cast<char*>(&g_tunable_char_class_hecatho_ai_component) + offset);
 }
 
 void fn_71005a9fd8(UnkHecathonAI_A3_b71* self) {

@@ -23,7 +23,7 @@ struct UnkGrappleTunable_l98558c {
 };
 
 static inline const UnkGrappleTunable_l98558c& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l98558c&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l98558c&>(g_tunable_samus_grapple_movement_state);
 }
 
 struct UnkGrappleOwner_l98558c {

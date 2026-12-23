@@ -32,7 +32,7 @@ bool fn_7100500790(UnkUnit794_A3_b70* self);
 void fn_7100500a50(UnkUnit794_A3_b70* self, f32 value);
 
 static inline f32 TunableAt_A3_b70(u32 offset) {
-    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_71726e0aa8) + offset);
+    return *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_tunable_emmy_ai_component) + offset);
 }
 
 void fn_71005006c0(UnkUnit794_A3_b70* self, f32 value) {

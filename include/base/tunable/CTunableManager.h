@@ -6,18 +6,20 @@
 // CTunableManager_Construct (data/names.csv), which every user calls as a plain function.
 //
 // The constructor builds the two dictionaries (the first with allocation flags 0x3e, the second with 5 and room
-// for ten groups) and leaves the word between them unset. What the second dictionary holds comes from the
-// functions that grow and search it (src/base/UnkTunableRegistry.cpp); nothing gives it or the word a name.
+// for ten entries) and leaves the word between them unset; nothing gives the word a name. The second one's name
+// and its value type are inferred from the functions that use it: fn_710013c218 finds or adds the set under a
+// tunable's key (CTunable::key), which the minimap adds its callback to for the minimap tunable (fn_7100e8d8c4),
+// and fn_710013c3c8 calls the set's callbacks with a property's name, as that tunable's property setters do once
+// they have stored a new value (src/game_aca57c/fn_7100eaa7a8.cpp).
 
 #include <cstddef>
 
+#include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"
-
-struct UnkTunableGroup;  // 0x80 bytes: a named group's members (src/base/UnkTunableRegistry.cpp)
 
 namespace base::tunable {
 
@@ -27,27 +29,28 @@ struct CTunableManager {
     // The registered tunables by "<category>|<short class name>".
     global::CRntSmallDictionary<global::CRntString, CTunable*> hashTunables;
     u64 field_0x28;  // unset by the constructor
-    // The groups of tunables by name.
-    global::CRntSmallDictionary<global::CStrId, UnkTunableGroup> field_0x30;
+    // The callbacks to call when a property of a tunable changes, by the tunable's key: each is given the
+    // property's name.
+    global::CRntSmallDictionary<global::CStrId, DeferredSet<DeferredCallback<global::CStrId>>> change_callbacks;
 };
 static_assert(sizeof(CTunableManager) == 0x58, "base::tunable::CTunableManager size");
-static_assert(offsetof(CTunableManager, field_0x30) == 0x30, "base::tunable::CTunableManager::field_0x30");
+static_assert(offsetof(CTunableManager, change_callbacks) == 0x30, "base::tunable::CTunableManager::change_callbacks");
 
 }  // namespace base::tunable
 
 void CTunableManager_Construct(base::tunable::CTunableManager* self);
 // The one manager, null until something needs it.
-extern base::tunable::CTunableManager* g_unk_7101d47350;
+extern base::tunable::CTunableManager* g_tunable_manager;
 
 namespace base::tunable {
 
 // The global manager, created (0x58 bytes) and constructed on first use.
 inline CTunableManager* TunableManager() {
-    CTunableManager* manager = g_unk_7101d47350;
+    CTunableManager* manager = g_tunable_manager;
     if (!manager) {
         manager = static_cast<CTunableManager*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(manager);
-        g_unk_7101d47350 = manager;
+        g_tunable_manager = manager;
     }
     return manager;
 }

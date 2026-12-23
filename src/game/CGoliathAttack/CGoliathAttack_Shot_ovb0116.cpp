@@ -38,7 +38,7 @@ bool fn_710058e488(CAttack* self, void* arg, u32 mode) {
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     if (!sub || !sub->field_0x820)
         return false;
-    f32 distance = g_unk_71726e5e70.distance;
+    f32 distance = g_tunable_char_class_goliath_attack.distance;
     if (fn_71003e6c04(BigFistAI_gla(OwnerActor(self)), distance))
         return false;
     s32 out = 0;

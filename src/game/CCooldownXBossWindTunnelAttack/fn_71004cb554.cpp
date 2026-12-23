@@ -77,7 +77,7 @@ void CCooldownXBossWindTunnelAttack_ResetAndPickEntryIndex(UnkSelf_71004cb554* s
     self->field_0x88 = 0;
     self->field_0x70 = 0;
     self->field_0x78 = 0;
-    s32 index = reinterpret_cast<UnkGlobal&>(g_unk_71726d6438).field_0x24;
+    s32 index = reinterpret_cast<UnkGlobal&>(g_tunable_char_class_cooldown_x_boss_wind_tunnel_attack).field_0x24;
     u32 count = self->field_0x68->count;
     u32 picked = 0;
     if (index >= 0 && index < (s32)count)
@@ -96,7 +96,7 @@ void CCooldownXBossWindTunnelAttack_ResetAndPickEntryIndex(UnkSelf_71004cb554* s
         if (fn_710009d50c(type, fn_71004cf318())) {
             fn_71004d1fe8(actor);
             actor->field_0x15834 = 1;
-            g_unk_7172790a08.field_0x40 = reinterpret_cast<UnkGlobal&>(g_unk_71726d6438).field_0x28;
+            g_tunable_char_class_tweak_play_rate_track.field_0x40 = reinterpret_cast<UnkGlobal&>(g_tunable_char_class_cooldown_x_boss_wind_tunnel_attack).field_0x28;
         }
     }
 }

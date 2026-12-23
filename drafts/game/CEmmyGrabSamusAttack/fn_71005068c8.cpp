@@ -48,7 +48,7 @@ struct UnkGrabTunable_l5068c8 {
     u8 pad_0x0[0x5c];
     f32 field_0x5c;
 };
-extern UnkGrabTunable_l5068c8 g_unk_71726e0aa8;
+extern UnkGrabTunable_l5068c8 g_tunable_emmy_ai_component;
 extern char g_unk_71726de5c0[];
 extern char g_unk_71726de700[];
 
@@ -258,14 +258,14 @@ void fn_71005068c8(UnkEmmyGrabAttack_A3_b67* attack, f32 a, f32 b, f32 c, bool d
                 played = true;
             }
         }
-        if (!played && g_unk_71726e0aa8.field_0x5c != 0.0f) {
+        if (!played && g_tunable_emmy_ai_component.field_0x5c != 0.0f) {
             bool play = self->field_0x7b0;
             if (!play) {
                 auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
                 play = ai && IsClass(ai, fn_71004fa488());
             }
             if (!play)
-                play = (f32)(rand() & 0x7fff) * 3.0517578125e-05 <= g_unk_71726e0aa8.field_0x5c;
+                play = (f32)(rand() & 0x7fff) * 3.0517578125e-05 <= g_tunable_emmy_ai_component.field_0x5c;
             if (play)
                 PlayCharAnim(self->owner, 0xe);
         }

@@ -35,7 +35,7 @@ void fn_71003fd0b0(UnkSelf_71003fd0b0* self, f32 scale) {
     UnkAim* aim = &self->aim;
     if (self->object)
         fn_710009d50c(self->object->vf_0x0(), fn_71003feb44());
-    f32 rate = g_unk_71726c32a0.field_0x24;
+    f32 rate = g_tunable_char_class_central_unit_cannon_ai_component.field_0x24;
     f32 current;
     if (UnkActor* target = fn_7100d7c990(self->field_0x30)) {
         UnkActor* me = self->field_0x30;

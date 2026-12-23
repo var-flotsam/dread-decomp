@@ -10,7 +10,7 @@
 
 using base::reflection::UnkReflValue;
 
-extern base::reflection::UnkTunable g_unk_71726beb18;
+extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 
 struct UnkRepairState_l3c0d3c {
     virtual void vf_0x0();
@@ -254,7 +254,7 @@ s32 fn_71003c0d3c(UnkGoToRepairPoint_l3c0d3c* self, f32 dt) {
     UnkNavTargets_l3c0d3c* targets = navigation->targets;
     if (targets->field_0x0 && targets->field_0x0->field_0x10 && targets->field_0x0->field_0x10->kind == 1 &&
         targets->field_0x8) {
-        const UnkAutoolTunable_l3c0d3c* tunable = reinterpret_cast<const UnkAutoolTunable_l3c0d3c*>(&g_unk_71726beb18);
+        const UnkAutoolTunable_l3c0d3c* tunable = reinterpret_cast<const UnkAutoolTunable_l3c0d3c*>(&g_tunable_char_class_autool_ai_component);
         const UnkRepairPoint_l3c0d3c& point = ai->repair_point;
         UnkGoToParams_l3c0d3c params;
         params.SetTarget(point.position);

@@ -199,5 +199,5 @@ void fn_7100506370(UnkEmmyGrabAttack_l506370* self) {
         if (player->field_0x1c0)
             fn_710116a150(player->field_0x1c0, &g_unk_71726de5c8);
     }
-    fn_7100ddbabc(Registry(), 0, reinterpret_cast<const UnkGrabTunable_l506370&>(g_unk_71726e0aa8).registry_time);
+    fn_7100ddbabc(Registry(), 0, reinterpret_cast<const UnkGrabTunable_l506370&>(g_tunable_emmy_ai_component).registry_time);
 }

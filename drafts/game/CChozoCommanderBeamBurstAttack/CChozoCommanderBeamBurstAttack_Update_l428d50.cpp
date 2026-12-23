@@ -19,7 +19,7 @@ using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypeIdArg;
 using base::reflection::UnkTunable;
 
-extern UnkTunable g_unk_71726c56e8;
+extern UnkTunable g_tunable_char_class_chozo_commander_beam_burst_attack;
 extern void* g_unk_7101a35478[];
 extern void* g_unk_7101a35488[];
 
@@ -149,7 +149,7 @@ inline void Notify(UnkTimelineComponent* timeline, const u64* key) {
 
 void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
     fn_7100424b5c(Base(self), dt);
-    const UnkBurstTunable_l428d50& tunable = reinterpret_cast<const UnkBurstTunable_l428d50&>(g_unk_71726c56e8);
+    const UnkBurstTunable_l428d50& tunable = reinterpret_cast<const UnkBurstTunable_l428d50&>(g_tunable_char_class_chozo_commander_beam_burst_attack);
     switch (self->state) {
     case 0: {
         f32 x = self->owner->field_0x44;

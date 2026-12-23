@@ -30,7 +30,7 @@ struct UnkTunableValues_A2_b71 {
 void fn_710045a8b4(void*, UnkShardsSphereMover_A2_b71* self) {
     self->state = 1;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self),
-                  reinterpret_cast<const UnkTunableValues_A2_b71*>(&g_unk_7172716160)->field_0xa4);
+                  reinterpret_cast<const UnkTunableValues_A2_b71*>(&g_tunable_char_class_attack_component)->field_0xa4);
     self->id = g_unk_71726c9e00;
     self->flags |= 0x4000000;
 }

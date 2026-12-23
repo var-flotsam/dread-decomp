@@ -156,7 +156,7 @@ u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
     UnkShelmitOwner_l6bc3f0* owner = self->owner;
     Pos3 delta = PosOf(owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]) -
                  PosOf(other->field_0x44, other->field_0x54, other->field_0x64);
-    f32 limit = reinterpret_cast<const UnkShelmitTunable_l6bc3f0*>(&g_unk_71727bc558)->distance;
+    f32 limit = reinterpret_cast<const UnkShelmitTunable_l6bc3f0*>(&g_tunable_ai_manager)->distance;
     if (delta.x * delta.x + delta.y * delta.y + delta.z * delta.z > limit * limit)
         fn_7100232c68(owner);
     return 0;

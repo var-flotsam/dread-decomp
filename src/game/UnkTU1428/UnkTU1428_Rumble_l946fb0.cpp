@@ -60,7 +60,7 @@ void fn_7100946fb0(UnkBallMovement_l946fb0* self) {
         return;
 
     if (self->kind == 0 && self->flags.armed && self->speed_y >= 0.65f) {
-        const UnkAimAngles_l946fb0* angles = reinterpret_cast<const UnkAimAngles_l946fb0*>(&g_unk_71726b1438);
+        const UnkAimAngles_l946fb0* angles = reinterpret_cast<const UnkAimAngles_l946fb0*>(&g_tunable_aim);
         f32 angle = atan2f(self->speed_y, fabsf(self->speed_x));
         if (angle > angles->lower)
             self->kind = angle < angles->upper ? 3 : 1;

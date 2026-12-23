@@ -57,7 +57,7 @@ static inline bool AnyPlaying(UnkMovement_l9e3320* self) {
 }
 
 void fn_71009e3320(UnkMovement_l9e3320* self, UnkVelocity_l9e3320* velocity) {
-    if (!(g_unk_7172740de0.field_0x74 > 38.5f))
+    if (!(g_tunable_samus_movement.field_0x74 > 38.5f))
         return;
     if (!self->owner->animation)
         return;

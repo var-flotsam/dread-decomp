@@ -210,7 +210,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
         }
     }
     fn_71004706d4(self, dt);
-    if (self->state.timer >= g_unk_71726cc6d8.field_0x2c) {
+    if (self->state.timer >= g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c) {
         UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         if (!animation || fn_710117b348(animation, fn_7100d272e8()))
             fn_71004738e4(reinterpret_cast<UnkRobotSoldierOnce_b60a2*>(self));

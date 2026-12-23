@@ -18,4 +18,4 @@ struct UnkGroupIds {
 
 void fn_71008bca30(void* self);
 void fn_71008bcb3c(char* self);
-extern UnkGroupIds g_unk_717272fd38;
+extern UnkGroupIds g_tunable_char_class_life_component;

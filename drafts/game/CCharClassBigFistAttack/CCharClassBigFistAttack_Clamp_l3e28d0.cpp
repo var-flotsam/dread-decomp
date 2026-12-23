@@ -42,7 +42,7 @@ f32 fn_71003e28d0(UnkBigFistSelf_l3e28d0* self, UnkBigFistOwner_l3e28d0* owner) 
     if (!fn_71010fc68c(ai, &out))
         return 0.0f;
     UnkBigFistValue_l3e28d0 fallback = self->field_0x44.value < 0.0f
-                                           ? reinterpret_cast<UnkBigFistTunable_l3e28d0*>(&g_unk_71726c06a8)->field_0x28
+                                           ? reinterpret_cast<UnkBigFistTunable_l3e28d0*>(&g_tunable_char_class_big_fist_attack)->field_0x28
                                            : self->field_0x44;
     if (!(out + 10.0f >= 0.0f) || !(out + -10.0f <= 0.0f))
         return fallback.value;

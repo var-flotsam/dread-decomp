@@ -21,7 +21,7 @@ struct UnkDropTunables_le2c5b0 {
     u8 pad_0x70[0x79 - 0x70];
     bool active;
 };
-extern UnkDropTunables_le2c5b0 g_unk_71727c10c8;
+extern UnkDropTunables_le2c5b0 g_tunable_droppable_billboard;
 extern const u64 g_unk_710164be20;
 
 struct UnkDropItem_le2c5b0 {
@@ -105,7 +105,7 @@ void fn_7100e2c5b0(UnkDropManager_le2c5b0* self, UnkDropItem_le2c5b0* d, f32 dt)
         fn_7100f06274(d);
         fn_7100f05fb4(d, true);
     }
-    if (g_unk_71727c10c8.active) {
+    if (g_tunable_droppable_billboard.active) {
         if (player == nullptr || player->state->mode == 2) {
             return;
         }

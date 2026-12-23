@@ -124,7 +124,7 @@ static inline f32 NonNegative(f32 v) {
 // Tints the actor's slots with the tunable's frost colour, its alpha at `ratio` between the two ends.
 static inline void Tint(UnkFrozenAsFrostbite_l7f48d8* self, f32 ratio) {
     UnkStruct_71001436f4* slots = self->actor->field_0x228->slots;
-    const UnkFrostbiteTunable_l7f48d8* tunable = reinterpret_cast<const UnkFrostbiteTunable_l7f48d8*>(&g_unk_7172720dc0);
+    const UnkFrostbiteTunable_l7f48d8* tunable = reinterpret_cast<const UnkFrostbiteTunable_l7f48d8*>(&g_tunable_frozen_as_frostbite_component);
     f32 alpha = tunable->alphaMin + ratio * (tunable->alphaMax - tunable->alphaMin);
     base::math::CVector4D colour = {NonNegative(tunable->r), NonNegative(tunable->g), NonNegative(tunable->b),
                                     NonNegative(alpha)};

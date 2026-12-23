@@ -6,4 +6,4 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 extern void* g_unk_7101a4cfa8[];
-extern UnkTunable g_unk_71726e72b8;
+extern UnkTunable g_tunable_char_class_gooplot_ai_component;

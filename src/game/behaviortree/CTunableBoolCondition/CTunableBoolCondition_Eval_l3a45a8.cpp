@@ -84,11 +84,11 @@ struct UnkTunableBoolCondition_l3a45a8 {
 };
 
 static inline UnkTunableRegistry* Registry() {
-    UnkTunableRegistry* registry = g_unk_7101d47350;
+    UnkTunableRegistry* registry = g_tunable_manager;
     if (!registry) {
         registry = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(registry);
-        g_unk_7101d47350 = registry;
+        g_tunable_manager = registry;
     }
     return registry;
 }

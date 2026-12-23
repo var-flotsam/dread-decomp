@@ -38,7 +38,7 @@ UnkWeakTarget* fn_7100303054(void* owner);  // Looks the component up in the own
 void fn_71002fd814(void* owner, WeakHandle** holder);
 // The ability's tunables (CAbilityEnergyWave::CTunableAbilityEnergyWave).
 struct UnkTunableValue_ovb0262g;
-extern UnkTunableValue_ovb0262g g_unk_71726af060;
+extern UnkTunableValue_ovb0262g g_tunable_ability_energy_wave;
 void fn_71002fe5f8(CAbilityComponent* self, f32 dt);
 void* fn_7100300bd0(void*, u32);
 // A name the ability passes to fn_71011738f8 when it starts and stops.

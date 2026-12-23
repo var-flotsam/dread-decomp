@@ -14,7 +14,7 @@ struct UnkGrappleTunable_l985390 {
 };
 
 static inline const UnkGrappleTunable_l985390& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l985390&>(g_unk_717273ba88);
+    return reinterpret_cast<const UnkGrappleTunable_l985390&>(g_tunable_samus_grapple_movement_state);
 }
 
 static inline bool NearRest(f32 v) {

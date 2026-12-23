@@ -17,13 +17,13 @@ struct UnkGunTunable_A5_b65 {
     f32 field_0x38[2];
 };
 
-extern base::reflection::UnkTunable g_unk_7172726228;
+extern base::reflection::UnkTunable g_tunable_gun_component;
 extern UnkGunParams_A5_b65 g_unk_7101a77b98 __attribute__((visibility("hidden")));
 extern UnkGunParams_A5_b65 g_unk_7101a77ba4 __attribute__((visibility("hidden")));
 extern UnkGunParams_A5_b65 g_unk_7101a77bb0 __attribute__((visibility("hidden")));
 
 UnkGunParams_A5_b65* GetGunModeParamsFromTunable(s32 kind) {
-    UnkGunTunable_A5_b65* tunable = reinterpret_cast<UnkGunTunable_A5_b65*>(&g_unk_7172726228);
+    UnkGunTunable_A5_b65* tunable = reinterpret_cast<UnkGunTunable_A5_b65*>(&g_tunable_gun_component);
     UnkGunParams_A5_b65* params;
     const f32* a;
     f32* da;

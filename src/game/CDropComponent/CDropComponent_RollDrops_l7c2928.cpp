@@ -67,13 +67,13 @@ void fn_71007c2928(UnkActor* actor, const UnkDropRange_7c2928* range, UnkDropCou
     UnkLifeComponent_7c2928* lifeComp = static_cast<UnkLifeComponent_7c2928*>(owner->field_0x1b8);
     if (!lifeComp)
         return;
-    const CDropComponent::CTunableDropComponent& tunable = g_unk_717271b668;
+    const CDropComponent::CTunableDropComponent& tunable = g_tunable_drop_component;
     f32 life = lifeComp->life;
     if (!(life <= tunable.fCriticalHealthRuleMaxLife))
         return;
     f32 missing = tunable.fLowHealthRuleMaxLife - life;
-    u32 lifeNeeded = RoundAway(missing / g_unk_71727c10c8.fLifeAmount);
-    u32 lifeBigNeeded = RoundAway(missing / g_unk_71727c10c8.fLifeBigAmount);
+    u32 lifeNeeded = RoundAway(missing / g_tunable_droppable_billboard.fLifeAmount);
+    u32 lifeBigNeeded = RoundAway(missing / g_tunable_droppable_billboard.fLifeBigAmount);
     counts->life = counts->life > lifeNeeded ? counts->life : lifeNeeded;
     counts->lifeBig = counts->lifeBig > lifeBigNeeded ? counts->lifeBig : lifeBigNeeded;
 }

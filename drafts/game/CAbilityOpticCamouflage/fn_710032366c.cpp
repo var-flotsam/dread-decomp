@@ -39,7 +39,7 @@ struct UnkOpticTunable_l32366c {
     u8 pad_0x0[0x3c];
     bool field_0x3c;
 };
-extern UnkOpticTunable_l32366c g_unk_71726affc0;
+extern UnkOpticTunable_l32366c g_tunable_ability_optic_camouflage;
 
 // A lava pool component: its class at vtable slot 0, a property query at slot 0x188.
 struct UnkLavaPool_l32366c {
@@ -131,7 +131,7 @@ static inline bool Allowed(UnkAbility_l32366c* self, UnkOwner_l32366c* owner) {
             return false;
     }
     bool ok = owner->grab ? !fn_710113d83c(owner->grab) : true;
-    if (ok && !g_unk_71726affc0.field_0x3c && EmmyNearby())
+    if (ok && !g_tunable_ability_optic_camouflage.field_0x3c && EmmyNearby())
         return false;
     if (ok)
         ok = !fn_7100df5a4c(g_unk_7101d47310);

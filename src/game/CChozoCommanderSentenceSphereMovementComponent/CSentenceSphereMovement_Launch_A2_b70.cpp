@@ -28,6 +28,6 @@ struct UnkTunableView_A2_b70 {
 void CChozoCommanderSentenceSphereMovementComponent_FillDamageParams(void*, UnkSentenceSphereMovement_A2_b70* self) {
     self->state = 1;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self),
-                  reinterpret_cast<const UnkTunableView_A2_b70*>(&g_unk_7172716160)->field_0xc0);
+                  reinterpret_cast<const UnkTunableView_A2_b70*>(&g_tunable_char_class_attack_component)->field_0xc0);
     self->id = g_unk_71726ca0f0;
 }

@@ -114,7 +114,7 @@ bool fn_710032ec84(UnkShinespark_l32ec84* self) {
 
     UnkShinesparkActor_l32ec84* actor = self->owner->actor;
     UnkShinesparkMove_l32ec84* move = actor->move;
-    f32 length = reinterpret_cast<const UnkShinesparkTunable_l32ec84*>(&g_unk_71726b0378)->probe_length;
+    f32 length = reinterpret_cast<const UnkShinesparkTunable_l32ec84*>(&g_tunable_ability_shinespark)->probe_length;
     CVector2D pos{actor->x, actor->y};
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     UnkSegment_l32ec84 segment(pos, CVector2D{length * move->dir.x + pos.x, length * move->dir.y + pos.y});

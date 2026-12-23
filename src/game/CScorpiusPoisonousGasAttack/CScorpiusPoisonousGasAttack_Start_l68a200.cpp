@@ -95,7 +95,7 @@ typedef base::math::Vector3 (*UnkAimFn_l68a200)(void* self, const void* from, f3
 // Sets the shock wave's effect and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_l68a200* desc) {
     desc->Effect() = g_unk_71727034c0;
-    return reinterpret_cast<const UnkAttackTunables_l68a200&>(g_unk_7172716160).gas_damage;
+    return reinterpret_cast<const UnkAttackTunables_l68a200&>(g_tunable_char_class_attack_component).gas_damage;
 }
 
 void fn_710068a200(UnkGasAttack_l68a200* self) {
@@ -129,9 +129,9 @@ void fn_710068a200(UnkGasAttack_l68a200* self) {
     desc.position.y = self->aim.y;
     desc.position.z = self->aim.z;
     desc.field_0x120 = true;
-    desc.radius = g_unk_7172702030.radius + 84.0f;
-    desc.field_0x130 = g_unk_7172702030.growing_time;
-    desc.field_0x134 = g_unk_7172702030.time_at_max;
+    desc.radius = g_tunable_char_class_scorpius_poisonous_gas_attack.radius + 84.0f;
+    desc.field_0x130 = g_tunable_char_class_scorpius_poisonous_gas_attack.growing_time;
+    desc.field_0x134 = g_tunable_char_class_scorpius_poisonous_gas_attack.time_at_max;
     const base::math::Matrix44& facing =
         fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
     desc.field_0x12c = facing.m[2] > -0.001f ? 1.5707964f : -1.5707964f;

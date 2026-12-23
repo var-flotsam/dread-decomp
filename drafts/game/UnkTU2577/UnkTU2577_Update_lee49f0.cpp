@@ -104,6 +104,6 @@ void fn_7100ee49f0(UnkMgr_lee49f0* self, f32 dt) {
                 fn_7100ee4704(manager, popped, request.flags.field_0x1 != 0, request.flags.field_0x2 != 0);
         }
     }
-    if (g_unk_71729da878.field_0x2c)
+    if (g_tunable_sub_area_manager.field_0x2c)
         fn_7100ee5588(manager);
 }

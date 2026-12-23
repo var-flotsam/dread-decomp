@@ -108,7 +108,7 @@ void fn_7100103ef0() {
 
     u8* data = g_unk_7108b6abc8;
     fn_710009ec00(g_unk_7101d68579, data + 0x4c8);
-    InitTunable(&g_unk_7101d68580, fn_7100136ecc, reinterpret_cast<void**>(g_unk_7101a1bb20), fn_7100075104);
+    InitTunable(&g_tunable_sound_system_atk, fn_7100136ecc, reinterpret_cast<void**>(g_unk_7101a1bb20), fn_7100075104);
 
     {
         UnkResFormat format;

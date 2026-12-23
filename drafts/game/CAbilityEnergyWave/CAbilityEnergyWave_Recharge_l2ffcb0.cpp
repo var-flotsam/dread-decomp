@@ -106,7 +106,7 @@ void fn_71002ffcb0(CAbilityComponent* self) {
         if (!lockon)
             done = false;
         else if (lockon->Virtual<bool>(0xa8))
-            done = self->timer >= reinterpret_cast<UnkTunableView_l2ffcb0*>(&g_unk_71726af8b0)->field_0x54;
+            done = self->timer >= reinterpret_cast<UnkTunableView_l2ffcb0*>(&g_tunable_ability_multi_lockon)->field_0x54;
         else
             done = lockon->State() == 6;
         if (!(full | done)) {

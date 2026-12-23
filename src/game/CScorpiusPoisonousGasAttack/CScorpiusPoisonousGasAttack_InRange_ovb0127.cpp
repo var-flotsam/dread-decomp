@@ -41,7 +41,7 @@ bool fn_7100689c0c(CAttack* self) {
     CVector2D end = {ai->points[last].x, ai->points[last].y};
     f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(OwnerActor(self)->field_0x38)).m[2];
     CVector2D here;
-    f32 radius = g_unk_7172702030.radius;
+    f32 radius = g_tunable_char_class_scorpius_poisonous_gas_attack.radius;
     UnkActor* actor = OwnerActor(self);
     f32 x = actor->field_0x44;
     f32 y = actor->field_0x54;

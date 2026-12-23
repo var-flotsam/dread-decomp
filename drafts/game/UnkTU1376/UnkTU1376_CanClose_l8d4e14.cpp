@@ -134,7 +134,7 @@ bool fn_71008d4e14(UnkDoorLife_b44a2* door) {
         if (!fn_71008da2e4(self, player))
             return false;
         if (!self->config->ignore_radius && (self->field_0x644 != 0) != (self->field_0x648 != 0)) {
-            f32 radius = g_unk_7172731368.fOneWayDoorCloseDistance;
+            f32 radius = g_tunable_door_life_component.fOneWayDoorCloseDistance;
             if (radius > 0.0f) {
                 f32 radius_sq = radius * radius;
                 if (DistanceSq(player, self->position) <= radius_sq)

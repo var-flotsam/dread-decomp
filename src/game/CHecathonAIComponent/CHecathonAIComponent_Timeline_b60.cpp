@@ -37,7 +37,7 @@ static inline f32 RandomRange_b60(f32 lo, f32 hi) {
 }
 
 static inline f32 Tunable_b60(u32 offset) {
-    return *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726e8d00) + offset);
+    return *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_char_class_hecatho_ai_component) + offset);
 }
 
 void fn_71005ab080(UnkHecathonAI_b60* self, bool) {

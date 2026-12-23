@@ -78,7 +78,7 @@ static inline bool SkipsTry(UnkDropComp_7c21e8* self, const UnkDropPart_7c21e8* 
                             const UnkDropCounts_7c21e8& counts, s32 i) {
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkDropLife_7c21e8* life = target ? static_cast<UnkDropLife_7c21e8*>(target->field_0x1b8) : nullptr;
-    if (life && life->life <= g_unk_717271b668.fLowHealthRuleMaxLife)
+    if (life && life->life <= g_tunable_drop_component.fLowHealthRuleMaxLife)
         return false;
     s32 left = part->total - part->count;
     for (s32 k = 0; k < 6; k++)
@@ -106,7 +106,7 @@ void fn_71007c21e8(char* self_, char* part_, void* extra) {
     UnkDropPart_7c21e8* part = reinterpret_cast<UnkDropPart_7c21e8*>(part_);
     auto* names = static_cast<base::global::CRntVector<base::global::CStrId>*>(extra);
 
-    if (g_unk_717271b668.bForceNoDrop)
+    if (g_tunable_drop_component.bForceNoDrop)
         return;
     UnkDropAI_7c21e8* ai = static_cast<UnkDropAI_7c21e8*>(self->owner->field_0x240);
     if (ai && ai->field_0x14698)

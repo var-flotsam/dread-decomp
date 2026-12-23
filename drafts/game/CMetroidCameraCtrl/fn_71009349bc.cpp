@@ -187,7 +187,7 @@ struct UnkCameraTunables_l9349bc {
     f32 emmyNear;
     f32 emmyFar;
 };
-extern UnkCameraTunables_l9349bc g_unk_7172738c28;
+extern UnkCameraTunables_l9349bc g_tunable_metroid_camera_ctrl;
 
 inline const CStrId& GrabTrackId_l9349bc() {
     static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
@@ -490,12 +490,12 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
     f32 distance = sqrtf(dx * dx + dy * dy + dz * dz);
     f32 value;
     if (fn_7100df5740(g_unk_7101d47310)) {
-        UnkCameraTunables_l9349bc& tune = g_unk_7172738c28;
+        UnkCameraTunables_l9349bc& tune = g_tunable_metroid_camera_ctrl;
         f32 t = Clamp_l9349bc((distance - tune.emmyNearDistance) / (tune.emmyFarDistance - tune.emmyNearDistance),
                               0.0f, 1.0f);
         value = tune.emmyNear + (tune.emmyFar - tune.emmyNear) * t;
     } else {
-        value = self->field_0x3c0 > 0.0f ? self->field_0x3c0 : g_unk_7172738c28.distance;
+        value = self->field_0x3c0 > 0.0f ? self->field_0x3c0 : g_tunable_metroid_camera_ctrl.distance;
     }
     self->field_0x258 = value;
 }

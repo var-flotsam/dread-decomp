@@ -156,7 +156,7 @@ void CAutofocusAimCameraCtrl_OnPossess(UnkAutofocusCtrl_afc* self, UnkAutofocusA
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), reinterpret_cast<UnkArg_fc*>(arg), 1);
     UnkPlayerAim_afc* player = reinterpret_cast<UnkPlayerAim_afc*>(fn_7100dec788(g_unk_7101d47310));
     if (player && player->aim) {
-        const UnkAimColours_afc* t = reinterpret_cast<const UnkAimColours_afc*>(&g_unk_71726b1438);
+        const UnkAimColours_afc* t = reinterpret_cast<const UnkAimColours_afc*>(&g_tunable_aim);
         UnkColour_afc lock_inner(t->lock_inner, 1.0f);
         UnkColour_afc lock_outer(t->lock_outer, 0.5f);
         UnkColour_afc aim_inner(t->aim_inner, 1.0f);
@@ -164,7 +164,7 @@ void CAutofocusAimCameraCtrl_OnPossess(UnkAutofocusCtrl_afc* self, UnkAutofocusA
         fn_71003440dc(player->aim, 1, reinterpret_cast<char*>(&lock_inner), reinterpret_cast<char*>(&lock_outer),
                       reinterpret_cast<char*>(&aim_inner), reinterpret_cast<char*>(&aim_outer));
     }
-    const UnkAutofocusTunable_afc* tunable = reinterpret_cast<const UnkAutofocusTunable_afc*>(&g_unk_717270f910);
+    const UnkAutofocusTunable_afc* tunable = reinterpret_cast<const UnkAutofocusTunable_afc*>(&g_tunable_autofocus_aim_camera_ctrl);
     fn_7100ddbabc(Registry_afc(), 1, tunable->field_0x48);
     NotifyEmmys_afc(true);
     fn_7100000790("CurrentScenario.OnAimCameraPossess", g_empty_text);

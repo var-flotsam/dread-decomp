@@ -86,7 +86,7 @@ void fn_71005a5488(UnkGroundShockerFaceAI_l5a5488* self, UnkActor* target) {
     UnkGroundShockerFaceState_l5a5488* st = &self->state;
     fn_7101108124(reinterpret_cast<UnkQuetzoaAIComponent*>(self), target);
     if (st->field_0xb8 && st->timer < 0.001f)
-        st->timer = reinterpret_cast<UnkGroundShockerTunable_l5a5488*>(&g_unk_71726e7be0)->field_0x38;
+        st->timer = reinterpret_cast<UnkGroundShockerTunable_l5a5488*>(&g_tunable_char_class_ground_shocker_attack)->field_0x38;
 
     f32 dir = target->field_0x44 - self->owner->field_0x44 > 0.0f ? 0.9999f : -0.9999f;
 

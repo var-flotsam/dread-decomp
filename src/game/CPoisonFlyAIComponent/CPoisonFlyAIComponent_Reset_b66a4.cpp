@@ -64,6 +64,6 @@ bool fn_7100639ec0(UnkPoisonFlyReset_b66a4* self) {
         Release_b66a4p(self->ref);
         self->ref = nullptr;
     }
-    self->field_0xb4 = reinterpret_cast<const UnkTunablePoisonFly_b66a4*>(&g_unk_71726fa0f8)->field_0x4c;
+    self->field_0xb4 = reinterpret_cast<const UnkTunablePoisonFly_b66a4*>(&g_tunable_char_class_poison_fly_ai_component)->field_0x4c;
     return true;
 }

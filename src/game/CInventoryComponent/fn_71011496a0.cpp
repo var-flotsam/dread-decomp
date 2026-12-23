@@ -64,7 +64,7 @@ inline const CStrId& StaticName_71727b85b0() {
     return s;
 }
 extern char g_unk_7172a09260[];
-extern UnkTunable g_unk_7172a09268;
+extern UnkTunable g_tunable_inventory_component;
 extern void* g_unk_7101cb3540[];
 extern char g_unk_7172a09291[];
 
@@ -116,7 +116,7 @@ void CInventoryComponent_InitStatics() {
     InitId(&g_unk_7172a09298.field_0x170, "PowerBombs");
     fn_710113f97c();
     fn_710009ec00(g_unk_7172a09260, g_unk_7172a09298.field_0x188);
-    InitTunable(&g_unk_7172a09268, fn_7100136ecc, g_unk_7101cb3540, fn_7100075104);
+    InitTunable(&g_tunable_inventory_component, fn_7100136ecc, g_unk_7101cb3540, fn_7100075104);
     fn_71011408c4();
     fn_710009ec00(g_unk_7172a09291, g_unk_7172a09298.field_0x2c0);
 }

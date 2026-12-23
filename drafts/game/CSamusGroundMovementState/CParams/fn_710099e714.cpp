@@ -109,7 +109,7 @@ void fn_71003529d4(UnkGroundAimHolder_l99* self, f32 value);
 namespace base::reflection {
 struct UnkTunable;
 }
-extern base::reflection::UnkTunable g_unk_7172a03d80;  // CTunablePlayerMovement's
+extern base::reflection::UnkTunable g_tunable_player_movement;  // CTunablePlayerMovement's
 
 struct UnkPlayerMovementTunable_l99e714 {
     u8 pad_0x0[0x4c];
@@ -118,7 +118,7 @@ struct UnkPlayerMovementTunable_l99e714 {
 };
 
 static inline const UnkPlayerMovementTunable_l99e714& PlayerMovementTunable() {
-    return reinterpret_cast<const UnkPlayerMovementTunable_l99e714&>(g_unk_7172a03d80);
+    return reinterpret_cast<const UnkPlayerMovementTunable_l99e714&>(g_tunable_player_movement);
 }
 
 inline UnkGroundTrackRecord_l99* FindTrack_l99e714(UnkGroundState_l99* self, const base::reflection::CClass* cls) {

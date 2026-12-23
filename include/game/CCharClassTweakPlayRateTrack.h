@@ -13,4 +13,4 @@ struct UnkGlobal2 {
     f32 field_0x7c;
     f32 field_0x80;
 };
-extern UnkGlobal2 g_unk_7172790a08;
+extern UnkGlobal2 g_tunable_char_class_tweak_play_rate_track;

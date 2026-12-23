@@ -70,7 +70,7 @@ u32 fn_7101111dc8(UnkNailongAI_b46a2* ai, UnkNailongMsg_b46a2* message) {
         return 0;
     base::math::CVector3D from = Pos_l111dc8(self->owner);
     base::math::CVector3D to = Pos_l111dc8(player);
-    const UnkAITunable_l111dc8& tunable = reinterpret_cast<const UnkAITunable_l111dc8&>(g_unk_71727bc558);
+    const UnkAITunable_l111dc8& tunable = reinterpret_cast<const UnkAITunable_l111dc8&>(g_tunable_ai_manager);
     if (!(base::math::DistanceSq(from, to) > tunable.distance * tunable.distance)) {
         UnkTrackQuery abort = {CCharClassAbortAttackOnSubareaChangeTrack::refl_GetClass(), nullptr, -1.0f};
         fn_710117b08c(animation, &abort);

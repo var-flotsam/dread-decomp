@@ -101,7 +101,7 @@ u32 fn_71005abb48(UnkHecathonMsg_ovb0131* self, UnkHecathonMessage_ovb0131* msg)
             fn_71005ab080(reinterpret_cast<UnkHecathonAI_b60*>(self), false);
             fn_710080c5d4(reinterpret_cast<UnkPlanktonFX_A3_b71*>(
                               base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(self->field_0x18)),
-                          reinterpret_cast<const UnkHecathonTunable_71005abb48*>(&g_unk_71726e8d00)->field_0x28);
+                          reinterpret_cast<const UnkHecathonTunable_71005abb48*>(&g_tunable_char_class_hecatho_ai_component)->field_0x28);
         }
         UnkWorld* fx = self->owner->fx;
         auto* effect = reinterpret_cast<UnkHecathonEffect_ovb0131*>(fn_7101152b90(fx, StringCrc64("airexpel", 8)));

@@ -120,7 +120,7 @@ struct UnkCountDown_ovb0259;
 
 void fn_71007daa8c(UnkCountDown_ovb0259* countdown) {
     auto* self = reinterpret_cast<UnkCountDown_l7daa8c*>(countdown);
-    UnkCountDownTunables_ovb0259* t = &g_unk_717271e848;
+    UnkCountDownTunables_ovb0259* t = &g_tunable_evacuation_count_down;
     f32 share = self->elapsed / t->total;
     share = !(share <= 0.0f) ? (!(share >= 1.0f) ? share : 1.0f) : 0.0f;
     f32 shaped = fn_7100076020(share, t->curve_0x30.Text());

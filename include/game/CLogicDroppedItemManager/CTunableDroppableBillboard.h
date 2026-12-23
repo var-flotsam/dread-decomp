@@ -7,4 +7,4 @@
 #include "types.h"
 
 struct UnkDroppableTunable;
-extern UnkDroppableTunable g_unk_71727c10c8;
+extern UnkDroppableTunable g_tunable_droppable_billboard;

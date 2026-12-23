@@ -272,5 +272,5 @@ bool fn_71009e9bb8(UnkSamusMovement_l9e13b4* movement) {
     if (item.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&item, ItemSource(g_unk_717275ac18), base::global::CStrId::Empty());
     bool has = fn_71011428bc(inventory, item);
-    return !(aiming & (has | (reinterpret_cast<const u8*>(&g_unk_717270f910)[0x21] != 0)));
+    return !(aiming & (has | (reinterpret_cast<const u8*>(&g_tunable_autofocus_aim_camera_ctrl)[0x21] != 0)));
 }

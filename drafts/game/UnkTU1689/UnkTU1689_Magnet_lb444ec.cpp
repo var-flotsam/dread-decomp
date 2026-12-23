@@ -138,7 +138,7 @@ void fn_7100b444ec(UnkMapMenuController_lb444ec* self, f32* stick_x, f32* stick_
     {
         if (push) {
             f32 u = 1.0f - clamped * 0.5f;
-            f32 pull = reinterpret_cast<UnkMapTunable_lb444ec*>(&g_unk_71727ca410)->pull;
+            f32 pull = reinterpret_cast<UnkMapTunable_lb444ec*>(&g_tunable_minimap_manager)->pull;
             f32 ease;
             if (u < 0.5f)
                 ease = u * (u + u);

@@ -137,7 +137,7 @@ void fn_7100817c94(UnkGrappleBeam_l817c94* self) {
     MakeEmpty(&self->ids[2]);
     self->scene_object = nullptr;
     self->lightning = nullptr;
-    const UnkGrappleTunable_l817c94* tunable = reinterpret_cast<const UnkGrappleTunable_l817c94*>(&g_unk_71727232d8);
+    const UnkGrappleTunable_l817c94* tunable = reinterpret_cast<const UnkGrappleTunable_l817c94*>(&g_tunable_grapple_beam_component);
     self->lightning_count = static_cast<u32>(tunable->max_length / 20.0f + 20.0f);
     CGrappleBeamComponent_LoadLightningModel(reinterpret_cast<UnkGrappleBeamLightning_ovb0047*>(self));
 }

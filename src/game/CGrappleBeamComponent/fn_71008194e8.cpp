@@ -101,7 +101,7 @@ void fn_71008194e8(UnkGrappleBeam_l8194e8* self) {
     f32 dy = start.y - end.y;
     f32 dz = start.z - end.z;
     f32 scale = sqrtf(dx * dx + dy * dy + dz * dz) /
-                reinterpret_cast<UnkGrappleTunable_l8194e8*>(&g_unk_71727232d8)->max_length;
+                reinterpret_cast<UnkGrappleTunable_l8194e8*>(&g_tunable_grapple_beam_component)->max_length;
 
     UnkGrapplePart_l8194e8* beam = SwitchPart(self->owner->world, self->beam_part);
     fn_7100145f28(reinterpret_cast<UnkSwitchObject*>(beam), &start);

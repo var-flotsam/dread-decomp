@@ -56,7 +56,7 @@ void CSamusMagnetGloveMovementState_InitStatics() {
     InitEnumConverters(AsUnk(&base::reflection::TypeObject<CSamusMagnetGloveMovementState::ESurfaceType>::object), g_unk_717273c608, fn_71009af32c, g_unk_717273c628, fn_71009af338);
     fn_71009a4d20();
     fn_710009ec00(&g_unk_717273c648, &tu.tunable_type);
-    InitTunable(&g_unk_717273c650, fn_7100136ecc, reinterpret_cast<void**>(g_unk_7101a87688), fn_7100075104);
+    InitTunable(&g_tunable_samus_magnet_glove_movement_state, fn_7100136ecc, reinterpret_cast<void**>(g_unk_7101a87688), fn_7100075104);
     new (&tu.melee_magnet_wall) CStrId("meleemagnetwall", true);
     fn_7100000250(CStrId_Destroy, &tu.melee_magnet_wall, &g_unk_7101a19000);
     new (&tu.melee_magnet_ceiling) CStrId("meleemagnetceiling", true);

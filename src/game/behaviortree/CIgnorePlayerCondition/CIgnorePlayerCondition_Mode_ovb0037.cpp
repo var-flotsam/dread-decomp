@@ -25,7 +25,7 @@ struct UnkIgnorePlayer_ovb0037 {
 };
 
 bool fn_710039cc98() {
-    switch (reinterpret_cast<UnkIgnorePlayerTunable_ovb0037*>(&g_unk_71727bc558)->mode) {
+    switch (reinterpret_cast<UnkIgnorePlayerTunable_ovb0037*>(&g_tunable_ai_manager)->mode) {
     case 0:
         return false;
     case 1:

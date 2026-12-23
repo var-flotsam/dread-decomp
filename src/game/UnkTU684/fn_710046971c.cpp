@@ -29,7 +29,7 @@ bool fn_710046971c(CAttack* self, void* arg, u32 mode) {
         f32 dy = t.y - p.y;
         f32 dz = t.z - p.z;
         f32 dist2 = dx * dx + dy * dy + dz * dz;
-        f32 radius = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726cb3f8) + 0x2c);
+        f32 radius = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_tunable_char_class_chozo_robot_soldier_disruption_field_attack) + 0x2c);
         radius *= radius;
         if (dist2 > radius)
             return false;

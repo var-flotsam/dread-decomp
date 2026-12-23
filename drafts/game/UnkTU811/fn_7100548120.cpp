@@ -241,7 +241,7 @@ void fn_7100548120(UnkEmmyAI_l548120* self) {
     AssignRef(&self->handle, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(self)));
     self->barrier.up = false;
     self->vf_0x858();
-    self->field_0x2a250 = reinterpret_cast<const UnkEmmyTunable_l548120*>(&g_unk_71726e0aa8)->field_0x78;
+    self->field_0x2a250 = reinterpret_cast<const UnkEmmyTunable_l548120*>(&g_tunable_emmy_ai_component)->field_0x78;
     self->set_a.Reregister();
     self->set_b.Reregister();
     self->state->vf_0xd8()->flag = true;

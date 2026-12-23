@@ -183,7 +183,7 @@ void fn_71009b3f40(UnkCrouchState_l9b3f40* self) {
         angle = atan2f(movement->field_0x6ec, fabsf(movement->field_0x6e8));
     else
         angle = -3.1415927f;
-    if (!(angle <= g_unk_71726b1438.field_0xb8))
+    if (!(angle <= g_tunable_aim.field_0xb8))
         return;
     UnkMode_l9b3f40* mode = self->owner->mode;
     if (!mode || !mode->state || mode->state->mode != 1) {

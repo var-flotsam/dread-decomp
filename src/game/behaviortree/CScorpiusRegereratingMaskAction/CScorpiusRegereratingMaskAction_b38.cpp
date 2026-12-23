@@ -86,5 +86,5 @@ void fn_710068cf4c(UnkMaskAction* self) {
             fn_710117b3f0(target, self->link);
         ResetRef(&self->handle);
     }
-    reinterpret_cast<UnkMaskTunable*>(&g_unk_7172790a08)->field_0xac = 1.0f;
+    reinterpret_cast<UnkMaskTunable*>(&g_tunable_char_class_tweak_play_rate_track)->field_0xac = 1.0f;
 }

@@ -161,7 +161,7 @@ static inline bool GlideTarget(UnkMinimapManager_le907e4* self, UnkPlayer* playe
         return false;
     f32 ease = len * len * (2.0f - len);
     const UnkMinimapTunableView_le907e4& tunable =
-        reinterpret_cast<const UnkMinimapTunableView_le907e4&>(g_unk_71727ca410);
+        reinterpret_cast<const UnkMinimapTunableView_le907e4&>(g_tunable_minimap_manager);
     f32 scale = tunable.glide_scale * self->glide_speed;
     target->x = ease * dir.x * scale + pan->velocity.x;
     target->y = ease * dir.y * scale + pan->velocity.y;

@@ -6,4 +6,4 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 extern void* g_unk_7101a38100[];
-extern UnkTunable g_unk_71726ca688;
+extern UnkTunable g_tunable_char_class_chozo_robot_soldier_cannon_shot_attack;

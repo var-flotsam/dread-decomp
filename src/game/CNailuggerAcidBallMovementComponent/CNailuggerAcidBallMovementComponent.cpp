@@ -25,6 +25,6 @@ struct UnkNailuggerAcidBallTunable_7100626c90 {
 
 void CNailuggerAcidBallMovementComponent_FillSpitDamageRequest(void* self, UnkNailuggerAcidBallRequest* request) {
     fn_71008c1538(reinterpret_cast<UnkRequest*>(request),
-                  reinterpret_cast<const UnkNailuggerAcidBallTunable_7100626c90&>(g_unk_7172716160).field_0x41c);
+                  reinterpret_cast<const UnkNailuggerAcidBallTunable_7100626c90&>(g_tunable_char_class_attack_component).field_0x41c);
     request->id = g_unk_71726f8838;
 }

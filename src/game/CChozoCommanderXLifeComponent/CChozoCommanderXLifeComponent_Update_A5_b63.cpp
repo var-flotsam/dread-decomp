@@ -47,7 +47,7 @@ struct UnkCommanderLife_A5_b63 {
 };
 
 static inline f32& Rate_A5_b63() {
-    return g_unk_7172790a08.field_0x7c;
+    return g_tunable_char_class_tweak_play_rate_track.field_0x7c;
 }
 
 struct UnkCommanderBagHolder_A5_b63 {

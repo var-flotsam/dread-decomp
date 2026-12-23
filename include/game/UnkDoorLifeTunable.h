@@ -21,4 +21,4 @@ static_assert(__builtin_offsetof(UnkDoorLifeTunable, bForceAllDoorsOpened) == 0x
 static_assert(__builtin_offsetof(UnkDoorLifeTunable, fIceBlockOffSet) == 0x30, "layout");
 static_assert(sizeof(UnkDoorLifeTunable) == 0x38, "layout");
 
-extern UnkDoorLifeTunable g_unk_7172731368;
+extern UnkDoorLifeTunable g_tunable_door_life_component;

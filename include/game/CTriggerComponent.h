@@ -29,7 +29,7 @@ void CTriggerComponent_ReplaceEntityInside(UnkTriggerComponent_la601cc* self, Un
 // which lets a caller's last call be a tail call.
 void fn_7100a5fdcc(UnkTrigger_b50a5* self, UnkTriggerEntry_b50a5** __attribute__((noescape)) entry);
 extern UnkProperty g_unk_717274d6c8;
-extern UnkTunable g_unk_717274ddd8;
+extern UnkTunable g_tunable_trigger_component;
 extern UnkProperty g_unk_717274d6f0;
 extern void* g_unk_7101a8f5c8[];
 void fn_7100a5e8a4(UnkTriggerUpdate_ovb0067* self);

@@ -9,7 +9,7 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-extern base::reflection::UnkTunable g_unk_7172a03d80;
+extern base::reflection::UnkTunable g_tunable_player_movement;
 
 struct UnkAuraIgnoreRecord_l30bf8c {
     u8 pad_0x0[0x18];
@@ -85,7 +85,7 @@ bool fn_710030bf8c(UnkAbility* self) {
         return false;
     if (actor->grab != nullptr && fn_710113d83c(actor->grab))
         return false;
-    if (!reinterpret_cast<const u8*>(&g_unk_7172a03d80)[0x3d]) {
+    if (!reinterpret_cast<const u8*>(&g_tunable_player_movement)[0x3d]) {
         if (world->field_0x7e4 != 0 && !fn_7100df5740(g_unk_7101d47310))
             return false;
     }

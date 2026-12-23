@@ -136,7 +136,7 @@ void fn_71005a9a04(UnkHecathonAI_l5a9a04* self) {
     self->field_0x147ce = false;
     self->field_0x147cf = false;
     self->field_0x147d0 = false;
-    const auto* tunable = reinterpret_cast<const UnkHecathonTunable_l5a9a04*>(&g_unk_71726e8d00);
+    const auto* tunable = reinterpret_cast<const UnkHecathonTunable_l5a9a04*>(&g_tunable_char_class_hecatho_ai_component);
     self->field_0x1477c = tunable->field_0x44;
     self->field_0x14798 = tunable->field_0x48;
     self->field_0x1479c = tunable->field_0x4c;

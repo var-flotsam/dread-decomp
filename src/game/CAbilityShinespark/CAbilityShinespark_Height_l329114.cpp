@@ -134,7 +134,7 @@ void fn_7100329114(UnkShinespark_l329114* self) {
     UnkAnimationComponent* animation = actor->animation;
     UnkActorPosition point = fn_7100d7b7a8(reinterpret_cast<UnkActor*>(actor));
 
-    const UnkShinesparkTunable_l329114* tunable = reinterpret_cast<const UnkShinesparkTunable_l329114*>(&g_unk_71726b0378);
+    const UnkShinesparkTunable_l329114* tunable = reinterpret_cast<const UnkShinesparkTunable_l329114*>(&g_tunable_ability_shinespark);
     UnkShinesparkMask_l329114* move = actor->field_0x1f8;
     const f32 length = tunable->probe_length;
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);

@@ -122,7 +122,7 @@ static inline UnkLanguage* Language() {
 }
 
 // As src/reflection/CUnlockAreaSmartObjectComponent.cpp declares it (the unit's tunable).
-extern base::reflection::UnkTunable g_unk_7172743078;
+extern base::reflection::UnkTunable g_tunable_unlock_area_smart_object_component;
 struct UnkUnlockAreaTunable_b0086 {
     u8 pad_0x0[0x28];
     base::global::CRntString text_key;  // 0x28
@@ -192,5 +192,5 @@ void fn_7100a0746c(UnkUnlockAreaSmartObject3_b0086* self, const CStrId* name) {
     self->field_0x150 = true;
     UnkLanguage* language = Language();
     UnkDialogText text = fn_710119d040(
-        language, UnkBuiltStrId_b0086(reinterpret_cast<UnkUnlockAreaTunable_b0086*>(&g_unk_7172743078)->text_key).id);
+        language, UnkBuiltStrId_b0086(reinterpret_cast<UnkUnlockAreaTunable_b0086*>(&g_tunable_unlock_area_smart_object_component)->text_key).id);
 }

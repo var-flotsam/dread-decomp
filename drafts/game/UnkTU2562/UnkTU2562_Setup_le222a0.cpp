@@ -143,7 +143,7 @@ void fn_7100e222a0(UnkDropManager_e222a0* self) {
     fn_7100e2a034(reinterpret_cast<UnkBillboardManager_e2a034*>(self));
     fn_7100e2a734(reinterpret_cast<UnkBillboardManager_e2a734*>(self));
 
-    const UnkDroppableTunable& tunable = g_unk_71727c10c8;
+    const UnkDroppableTunable& tunable = g_tunable_droppable_billboard;
     const f32 distance = tunable.fDefaultAttractionDistanceCm * tunable.fDefaultAttractionDistanceCm;
     for (int i = 0; i < 6; i++)
         self->drops[i]->sqrAttractionDistance = distance;

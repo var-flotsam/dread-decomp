@@ -128,7 +128,7 @@ struct UnkHyperBeamTunable_l8472d4 {
     u32 field_0x2c;
     u32 field_0x30;
 };
-extern UnkHyperBeamTunable_l8472d4 g_unk_7172726520;
+extern UnkHyperBeamTunable_l8472d4 g_tunable_hyper_beam;
 
 struct UnkGunOwner_l8472d4 {
     u8 pad_0x0[0x228];
@@ -211,9 +211,9 @@ void fn_71008472d4(UnkHyperBeamGun_l8472d4* self, UnkBeamHit_l8472d4* hit, void*
         if (!life)
             return;
         UnkDamageRequest_l8472d4 request;
-        fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), g_unk_7172726520.damage);
-        request.field_0xc0 = g_unk_7172726520.field_0x2c;
-        request.field_0xc4 = g_unk_7172726520.field_0x30;
+        fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), g_tunable_hyper_beam.damage);
+        request.field_0xc0 = g_tunable_hyper_beam.field_0x2c;
+        request.field_0xc4 = g_tunable_hyper_beam.field_0x30;
         request.flags = fn_7100867f38(self) | 0x10400;
         request.field_0x68 = hit->field_0x10;
         request.position = hit->position;

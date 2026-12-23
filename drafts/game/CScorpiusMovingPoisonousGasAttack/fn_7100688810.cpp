@@ -120,8 +120,8 @@ struct UnkGasSpeedTunable {
     f32 field_0x34;
 };
 
-extern UnkGasTunable g_unk_7172701d58;
-extern UnkGasSpeedTunable g_unk_7172702030;
+extern UnkGasTunable g_tunable_char_class_scorpius_moving_poisonous_gas_attack;
+extern UnkGasSpeedTunable g_tunable_char_class_scorpius_poisonous_gas_attack;
 extern const u64 g_unk_710164a520;
 extern __attribute__((visibility("hidden"))) char g_unk_71727032f0[];
 extern __attribute__((visibility("hidden"))) char g_unk_71727032f8[];
@@ -158,7 +158,7 @@ void fn_7100688810(UnkMovingGasAttack* self, f32 dt) {
         }
         break;
     case 1:
-        if (self->field_0x34 >= g_unk_7172701d58.field_0x24) {
+        if (self->field_0x34 >= g_tunable_char_class_scorpius_moving_poisonous_gas_attack.field_0x24) {
             fn_7100686960(AsGasAttack(self), g_unk_71727032f0, 0, -1.0f, -1.0f);
             self->state = 2;
         }
@@ -184,9 +184,9 @@ void fn_7100688810(UnkMovingGasAttack* self, f32 dt) {
         f32 dy = self->position.y - target.y;
         f32 dz = self->position.z - target.z;
         f32 distance = sqrtf(dx * dx + dy * dy + dz * dz);
-        f32 speed = self->field_0x34 * g_unk_7172702030.field_0x30 / g_unk_7172702030.field_0x34;
+        f32 speed = self->field_0x34 * g_tunable_char_class_scorpius_poisonous_gas_attack.field_0x30 / g_tunable_char_class_scorpius_poisonous_gas_attack.field_0x34;
         fn_710080f3c4(self->mover, distance, speed);
-        if (fn_7100688c18(self) <= g_unk_7172701d58.field_0x28 * g_unk_7172701d58.field_0x28) {
+        if (fn_7100688c18(self) <= g_tunable_char_class_scorpius_moving_poisonous_gas_attack.field_0x28 * g_tunable_char_class_scorpius_moving_poisonous_gas_attack.field_0x28) {
             fn_7100686960(AsGasAttack(self), g_unk_71727032f8, 0, -1.0f, -1.0f);
             self->field_0x34 = 0.0f;
             self->state = 3;
@@ -196,7 +196,7 @@ void fn_7100688810(UnkMovingGasAttack* self, f32 dt) {
         break;
     }
     case 3:
-        if (self->field_0x34 >= g_unk_7172701d58.field_0x2c) {
+        if (self->field_0x34 >= g_tunable_char_class_scorpius_moving_poisonous_gas_attack.field_0x2c) {
             fn_7100686960(AsGasAttack(self), g_unk_7172703300, 0, -1.0f, -1.0f);
             self->state = 4;
         }

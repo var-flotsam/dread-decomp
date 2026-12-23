@@ -54,7 +54,7 @@ static inline f32 Lerp(f32 from, f32 to, f32 t) {
 
 void fn_71007db054(UnkCountDown_ovb0259* countdown, f32 dt) {
     auto* self = reinterpret_cast<UnkPulseCountDown_l7db054*>(countdown);
-    auto* t = reinterpret_cast<UnkPulseTunables_l7db054*>(&g_unk_717271e848);
+    auto* t = reinterpret_cast<UnkPulseTunables_l7db054*>(&g_tunable_evacuation_count_down);
     CVector4D other;
     other.x = 2.0f;
     other.y = 0.0f;

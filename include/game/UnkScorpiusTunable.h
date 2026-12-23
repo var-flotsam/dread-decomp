@@ -12,4 +12,4 @@ struct UnkScorpiusTunable_ovb0127 {
     f32 time_at_max;    // 0x38, the shock wave's +0x134
     f32 charging_time;  // 0x3c
 };
-extern UnkScorpiusTunable_ovb0127 g_unk_7172702030;
+extern UnkScorpiusTunable_ovb0127 g_tunable_char_class_scorpius_poisonous_gas_attack;

@@ -157,7 +157,7 @@ void fn_71008d0250(UnkDoorLife_l8d0250* self) {
 
     self->field_0x7c4 = fn_71008d0db4(self);
 
-    if (g_unk_7172731368.bForceAllDoorsOpened || self->field_0x419 || (!self->field_0x41c && self->field_0x41a)) {
+    if (g_tunable_door_life_component.bForceAllDoorsOpened || self->field_0x419 || (!self->field_0x41c && self->field_0x41a)) {
         if (!self->field_0x41c) {
             void* animation = self->owner->animation;
             u64 hash = reinterpret_cast<UnkDoorIdHolder_l8d0250*>(GameManagerIdTable().field_0x1b40.data)->hash;

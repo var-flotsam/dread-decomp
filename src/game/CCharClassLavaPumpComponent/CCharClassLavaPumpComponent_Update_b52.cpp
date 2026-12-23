@@ -16,7 +16,7 @@ struct UnkWeakTarget;
 struct UnkActionSwitcherAnimation_b48;
 
 // As src/reflection/CCharClassLavaPumpComponent.cpp declares it.
-extern base::reflection::UnkTunable g_unk_717272a728;
+extern base::reflection::UnkTunable g_tunable_lava_pump_component;
 
 struct UnkLavaPumpTunable_b52 {
     u8 unk_0x0[0x28];
@@ -46,7 +46,7 @@ void fn_7100879d60(UnkLavaPump_b52* self, f32 dt) {
             return;
     }
     f32 time = self->time - dt;
-    f32 duration = reinterpret_cast<UnkLavaPumpTunable_b52*>(&g_unk_717272a728)->duration;
+    f32 duration = reinterpret_cast<UnkLavaPumpTunable_b52*>(&g_tunable_lava_pump_component)->duration;
     f32 clamped = time <= 0.0f ? 0.0f : (time >= duration ? duration : time);
     f32 share = clamped / duration;
     self->time = clamped;

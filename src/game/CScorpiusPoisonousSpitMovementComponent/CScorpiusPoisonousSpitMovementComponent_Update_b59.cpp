@@ -12,7 +12,7 @@
 
 struct UnkNailongThornMovement;
 
-extern UnkTunable g_unk_7172702318;
+extern UnkTunable g_tunable_char_class_scorpius_poisonous_spit_attack;
 
 struct UnkSpitTunable_b59a4 {
     u8 pad_0x0[0x30];
@@ -42,7 +42,7 @@ void CScorpiusPoisonousSpitMovementComponent_Update(UnkSpitMovement_b59a4* self,
     self->field_0x5dc = t;
     if (self->field_0x5d9)
         return;
-    const UnkSpitTunable_b59a4* tunable = reinterpret_cast<const UnkSpitTunable_b59a4*>(&g_unk_7172702318);
+    const UnkSpitTunable_b59a4* tunable = reinterpret_cast<const UnkSpitTunable_b59a4*>(&g_tunable_char_class_scorpius_poisonous_spit_attack);
     if (t > tunable->field_0x30 + tunable->field_0x34 - tunable->field_0x38) {
         if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             self->field_0x5d9 = true;

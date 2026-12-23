@@ -104,7 +104,7 @@ s32 fn_7101092690(lua_State* L) {
     if (fn_71010c0270(L, "f", &scale)) {
         UnkSoundMgr* sound = g_unk_7101d4d820;
         f32 factor = scale;
-        f32 volume = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_unk_7101d68580) + 0x3c);
+        f32 volume = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_tunable_sound_system_atk) + 0x3c);
         fn_71000fbe1c(reinterpret_cast<UnkRampTable*>(reinterpret_cast<u8*>(sound) + 8), 5, factor * volume, 0.0f);
     }
     return 0;
@@ -476,11 +476,11 @@ s32 fn_7100fbde70(void* state, UnkTypedPair_A6_b72* value, s32 arg0, s32 arg1);
 
 namespace lua_bind {
 s32 GetTunables(lua_State* L) {
-    base::reflection::UnkTunableRegistry* registry = g_unk_7101d47350;
+    base::reflection::UnkTunableRegistry* registry = g_tunable_manager;
     if (!registry) {
         registry = static_cast<base::reflection::UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(registry);
-        g_unk_7101d47350 = registry;
+        g_tunable_manager = registry;
     }
     base::reflection::UnkTunableRegistry* object = registry;
     UnkTypedPair_b0157 value = {fn_7100136df0(), &object};

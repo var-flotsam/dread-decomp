@@ -81,7 +81,7 @@ void fn_7100461590() {
     InitConversion(&g_unk_71726ca660, fn_710045d29c, fn_710045d1c0, fn_71004603f0);
     fn_710045e2dc();
     fn_710009ec00(g_unk_71726ca680, g_unk_71726cad28.field_0x178);
-    InitTunable(&g_unk_71726ca688, fn_7100136ecc, g_unk_7101a38178, fn_7100075104);
+    InitTunable(&g_tunable_char_class_chozo_robot_soldier_cannon_shot_attack, fn_7100136ecc, g_unk_7101a38178, fn_7100075104);
     fn_710045eb2c();
     fn_710009ec00(g_unk_71726ca6c1, g_unk_71726cad28.field_0x2b0);
 }

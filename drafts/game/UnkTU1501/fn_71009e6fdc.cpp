@@ -203,7 +203,7 @@ void fn_71009e6fdc(UnkSamusMovement_l9e6fdc* self, UnkContacts_l9e6fdc* contacts
         fall = self->max_fall_speed < fall ? self->max_fall_speed : fall;
         out->field_0x24 = 0.0f;
         out->fall_speed = fall;
-        self->ground_time = reinterpret_cast<UnkSamusSettings_l9e6fdc*>(&g_unk_7172740de0)->ground_time;
+        self->ground_time = reinterpret_cast<UnkSamusSettings_l9e6fdc*>(&g_tunable_samus_movement)->ground_time;
         self->SetOnWall(false);
         self->SetGrounded(true);
         self->ground_delay = self->tunables->ground_delay + FLT_EPSILON;

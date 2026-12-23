@@ -170,7 +170,7 @@ void fn_71004c6b44(UnkLavaDropsAttack_l4c6b44* self, f32 dt) {
     fn_71004d262c(ai, self->position, dt);
     fn_71004c7324(self);
     self->timer -= dt;
-    auto* tunable = reinterpret_cast<UnkLavaDropsTunable_l4c6b44*>(&g_unk_7172790a08);
+    auto* tunable = reinterpret_cast<UnkLavaDropsTunable_l4c6b44*>(&g_tunable_char_class_tweak_play_rate_track);
     while (self->timer <= 0.0f) {
         UnkLavaDropsPattern_l4c6b44* pattern = self->pattern;
         u32 index = self->index;

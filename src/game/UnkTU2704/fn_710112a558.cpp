@@ -175,7 +175,7 @@ bool fn_710112a558(CSpawnPointComponent* self, f32 time) {
         return false;
 
     bool autector = SpawnsClass(self, "autector");
-    if (!static_cast<UnkAutectorTunable_l12a558&>(g_unk_71726bdb98).field_0x30 && autector)
+    if (!static_cast<UnkAutectorTunable_l12a558&>(g_tunable_char_class_autector_ai_component).field_0x30 && autector)
         return false;
 
     if (self->bCheckCollisions) {

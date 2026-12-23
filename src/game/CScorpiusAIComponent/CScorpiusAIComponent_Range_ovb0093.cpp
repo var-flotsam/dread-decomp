@@ -49,7 +49,7 @@ struct UnkScorpiusAI_ovb0093 {
 };
 
 static inline const UnkScorpiusTunables_ovb0093* Tunables() {
-    return reinterpret_cast<const UnkScorpiusTunables_ovb0093*>(&g_unk_7172703e88);
+    return reinterpret_cast<const UnkScorpiusTunables_ovb0093*>(&g_tunable_char_class_scorpius_ai_component);
 }
 
 bool CScorpiusAIComponent_SetXRangeFromFirstAndLastPoints(UnkScorpiusAI_ovb0093* self) {

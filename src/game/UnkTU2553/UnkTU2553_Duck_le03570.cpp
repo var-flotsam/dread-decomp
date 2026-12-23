@@ -61,11 +61,11 @@ inline void RampSoundChannel(s32 channel, f32 value, f32 duration) {
 }
 
 static inline const UnkSoundTunable_le03570& SoundTunable() {
-    return reinterpret_cast<const UnkSoundTunable_le03570&>(g_unk_7101d68580);
+    return reinterpret_cast<const UnkSoundTunable_le03570&>(g_tunable_sound_system_atk);
 }
 
 static inline const UnkDuckTunable_le03570& DuckTunable() {
-    return reinterpret_cast<const UnkDuckTunable_le03570&>(g_unk_71727be8d8);
+    return reinterpret_cast<const UnkDuckTunable_le03570&>(g_tunable_music_volume);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.

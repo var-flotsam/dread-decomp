@@ -224,14 +224,14 @@ u32 fn_7100696f04(UnkScorpiusAI_l696f04* self, UnkScorpiusEvent_l696f04* event) 
             f32 dy = event->y - body_y;
             f32 dz = event->z - body_z;
             if (!(dx * dx + dy * dy + dz * dz <= 19600.0f)) {
-                const auto* tunables = reinterpret_cast<const UnkScorpiusTunables_l696f04*>(&g_unk_7172703e88);
+                const auto* tunables = reinterpret_cast<const UnkScorpiusTunables_l696f04*>(&g_tunable_char_class_scorpius_ai_component);
                 fn_71008c1538(request, event->damage * tunables->field_0x54);
                 return 2;
             }
             mode = self->mode;
         }
         self->health -= event->damage;
-        const auto* health = reinterpret_cast<const UnkScorpiusHealthTunables_l696f04*>(&g_unk_717272fd38);
+        const auto* health = reinterpret_cast<const UnkScorpiusHealthTunables_l696f04*>(&g_tunable_char_class_life_component);
         const f32* max_health = mode == 1 ? &health->max_health_a : &health->max_health_b;
         CScorpiusAIComponent_SetPartColorFromCubedAmount(reinterpret_cast<UnkScorpiusAI_l692a98*>(self), self->health / *max_health);
         if (self->health <= 0.0f && !fn_710113d83c(self->owner->grab)) {

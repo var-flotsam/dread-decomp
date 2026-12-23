@@ -172,7 +172,7 @@ void CCooldownXBossFireBallDef_InitStatics() {
     fn_710009ec00(g_unk_71726d6430, &g_unk_71726d62c0);
     fn_71004b8dd0();
     fn_710009ec00(g_unk_71726d6431, g_unk_71726d7350.field_0x2a8);
-    InitTunable(&g_unk_71726d6438, fn_7100136ecc, g_unk_7101a3e378, fn_7100075104);
+    InitTunable(&g_tunable_char_class_cooldown_x_boss_wind_tunnel_attack, fn_7100136ecc, g_unk_7101a3e378, fn_7100075104);
     fn_71004b9584();
     fn_710009ec00(g_unk_71726d6469, g_unk_71726d7350.field_0x3e0);
 }

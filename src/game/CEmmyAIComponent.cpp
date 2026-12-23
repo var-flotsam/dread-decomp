@@ -25,7 +25,7 @@ struct UnkEmmyTunableView {
     s32 field_0x100;
 };
 static inline const UnkEmmyTunableView& Tunable() {
-    return reinterpret_cast<const UnkEmmyTunableView&>(g_unk_71726e0aa8);
+    return reinterpret_cast<const UnkEmmyTunableView&>(g_tunable_emmy_ai_component);
 }
 
 // The check the tunable's mode selects: 1 always, 2 while the value at +0x2a250 is within the

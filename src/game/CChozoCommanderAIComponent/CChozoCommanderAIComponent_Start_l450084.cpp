@@ -136,7 +136,7 @@ void fn_7100450084(UnkChozoCommanderAI_l450084* self) {
     }
     state->field_0x1ac = 0;
     state->field_0x1b0 = 0;
-    switch (reinterpret_cast<const UnkChozoTunable_l450084*>(&g_unk_71726c91d0)->field_0x2c) {
+    switch (reinterpret_cast<const UnkChozoTunable_l450084*>(&g_tunable_char_class_chozo_commander_ai_component)->field_0x2c) {
     case 1:
         self->vf_0x208(1, true);
         break;

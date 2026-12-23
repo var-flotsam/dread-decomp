@@ -476,7 +476,7 @@ void fn_710050ca38(UnkGrabFx3_b61* self, f32 dt) {
     self->field_0x6bc -= dt;
     if (!(self->field_0x6bc <= 0.0f))
         return;
-    if (reinterpret_cast<const u8*>(&g_unk_71726e0aa8)[0xf5])
+    if (reinterpret_cast<const u8*>(&g_tunable_emmy_ai_component)[0xf5])
         RequestState_b61<13, 14>(&self->machine, 7);
     else
         RequestState_b61<13, 14>(&self->machine, 9);

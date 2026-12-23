@@ -142,7 +142,7 @@ void fn_710083ce68(UnkGunComponent_l83ce68* self, bool select) {
         if (UnkState_l83ce68* state = holder->state)
             held = state->value == 2;
 
-    switch (reinterpret_cast<UnkGrappleTunable_l83ce68*>(&g_unk_7172725bc8)->mode) {
+    switch (reinterpret_cast<UnkGrappleTunable_l83ce68*>(&g_tunable_grapple_beam_gun)->mode) {
     case 1:
         if (!gun->ready || !select)
             return;

@@ -32,7 +32,7 @@ struct UnkRobotSoldierTuning_ovb0002 {
     u8 pad_0x30[0x20];
     f32 field_0x50;  // a chance, 0 to 1
 };
-extern UnkRobotSoldierTuning_ovb0002 g_unk_71726cc6d8;  // reached through the GOT
+extern UnkRobotSoldierTuning_ovb0002 g_tunable_char_class_chozo_robot_soldier_ai_component;  // reached through the GOT
 
 struct UnkJumpActor_l4716e0 {
     u8 pad_0x0[0x220];
@@ -90,7 +90,7 @@ static bool UseJumpForSpinJump(UnkRobotSoldierAI_l4716e0* self, CStrId* anim) {
 void fn_71004716e0(UnkRobotSoldierAI_l4716e0* self, UnkJumpInfo_l4716e0* info, CStrId* anim) {
     if (info->field_0x2 != -1 && info->field_0x1e != -1 &&
         (!self->field_0x121e ||
-         (!(self->timer >= g_unk_71726cc6d8.field_0x2c) && info->field_0x8 - 50.0f > info->field_0x24))) {
+         (!(self->timer >= g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c) && info->field_0x8 - 50.0f > info->field_0x24))) {
         if (UseJumpForSpinJump(self, anim))
             return;
     }

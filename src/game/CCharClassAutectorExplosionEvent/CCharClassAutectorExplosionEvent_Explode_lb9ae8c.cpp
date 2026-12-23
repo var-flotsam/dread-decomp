@@ -76,7 +76,7 @@ struct UnkShockWaveDesc_l4697e8;
 // Sets the explosion's effect and returns the damage that goes with it.
 static inline f32 SetEffect(UnkShockWaveDesc_lb9ae8c* desc) {
     desc->Effect() = g_unk_717276aad8;
-    return reinterpret_cast<const UnkAttackTunables_lb9ae8c&>(g_unk_7172716160).explosion_damage;
+    return reinterpret_cast<const UnkAttackTunables_lb9ae8c&>(g_tunable_char_class_attack_component).explosion_damage;
 }
 
 struct UnkAutectorExplosionEvent_lb9ae8c;
@@ -87,7 +87,7 @@ struct UnkExplosionContext_lb9ae8c {
 };
 
 void fn_7100b9ae8c(UnkAutectorExplosionEvent_lb9ae8c* self, UnkExplosionContext_lb9ae8c* context) {
-    const UnkAutectorTunable_lb9ae8c& tunable = static_cast<const UnkAutectorTunable_lb9ae8c&>(g_unk_71726bdb98);
+    const UnkAutectorTunable_lb9ae8c& tunable = static_cast<const UnkAutectorTunable_lb9ae8c&>(g_tunable_char_class_autector_ai_component);
 
     UnkShockWaveDesc_lb9ae8c desc;
     AssignRef(&desc.owner, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(context->actor)));

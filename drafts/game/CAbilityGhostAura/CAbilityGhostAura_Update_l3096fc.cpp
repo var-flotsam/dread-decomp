@@ -110,7 +110,7 @@ void fn_71003096fc(UnkAuraSelf_l3096fc* self, f32 time) {
     }
     if (Manager()->ready == 2 || Manager()->ready == 3)
         return;
-    const auto& tunables = reinterpret_cast<const UnkAuraTunables_l3096fc&>(g_unk_71726af3a0);
+    const auto& tunables = reinterpret_cast<const UnkAuraTunables_l3096fc&>(g_tunable_ability_ghost_aura);
     f32 span = tunables.field_0x54 * self->field_0x45c;
     self->rate = time / (span < time ? time : span);
 }

@@ -11,6 +11,6 @@ struct UnkHitInfo_A5_b63;
 
 void fn_71007c21e8(char* self, char* part, void* extra);
 // Its whole type: fn_71007c1d50 matches only when the compiler knows how large the object is.
-extern CDropComponent::CTunableDropComponent g_unk_717271b668;
+extern CDropComponent::CTunableDropComponent g_tunable_drop_component;
 void fn_71007c1ce0(char* p, UnkHitInfo_A5_b63* info);
 void fn_71007c3a38(char* actor, void* a, void* b, void* c, u32 d, bool e);

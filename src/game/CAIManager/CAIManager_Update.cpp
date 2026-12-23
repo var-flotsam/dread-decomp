@@ -206,7 +206,7 @@ void FreeLabel(Node* node) {
 }
 
 bool DebugLabelsShown() {
-    return reinterpret_cast<const u8*>(&g_unk_71727bc558)[0x30] != 0;
+    return reinterpret_cast<const u8*>(&g_tunable_ai_manager)[0x30] != 0;
 }
 
 }  // namespace

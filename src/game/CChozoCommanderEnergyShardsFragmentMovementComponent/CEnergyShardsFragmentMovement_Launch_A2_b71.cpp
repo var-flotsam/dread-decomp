@@ -49,7 +49,7 @@ struct UnkShardsTunables_710045984c {
 void CChozoCommanderEnergyShardsFragmentMovementComponent_FillDamageParams(UnkShardsFragment_A2_b71* fragment, UnkShardsFragmentMover_A2_b71* self) {
     self->state = 1;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self),
-                  reinterpret_cast<const UnkShardsTunables_710045984c&>(g_unk_7172716160).field_0xa0);
+                  reinterpret_cast<const UnkShardsTunables_710045984c&>(g_tunable_char_class_attack_component).field_0xa0);
     self->id = g_unk_71726c9c80;
     self->flags |= 0x4000000;
     if (fragment->field_0x40 > 0.0f) {
