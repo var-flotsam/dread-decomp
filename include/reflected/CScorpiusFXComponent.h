@@ -31,7 +31,7 @@ public:
     ~CScorpiusFXComponent() override;
     base::math::CVector3D gas_start;  // 0x48: where the gas starts (the name is inferred)
     base::math::CVector3D gas_dir;  // 0x54: the direction the gas goes in (the name is inferred)
-    f32 gas_length;  // 0x60: how far the gas reaches (the name is inferred)
+    f32 gas_spacing;  // 0x60: how far apart the effects of the gas are (the name is inferred)
     base::FixedVector<SceneEffect*, 50> gas_effects;  // 0x64: the effects the gas is made of (the name is inferred)
 };
 static_assert(sizeof(CScorpiusFXComponent) == 0x1f8, "CScorpiusFXComponent size");
@@ -39,6 +39,6 @@ static_assert(sizeof(CScorpiusFXComponent) == 0x1f8, "CScorpiusFXComponent size"
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CScorpiusFXComponent, gas_start) == 0x48, "CScorpiusFXComponent::gas_start");
 static_assert(offsetof(CScorpiusFXComponent, gas_dir) == 0x54, "CScorpiusFXComponent::gas_dir");
-static_assert(offsetof(CScorpiusFXComponent, gas_length) == 0x60, "CScorpiusFXComponent::gas_length");
+static_assert(offsetof(CScorpiusFXComponent, gas_spacing) == 0x60, "CScorpiusFXComponent::gas_spacing");
 static_assert(offsetof(CScorpiusFXComponent, gas_effects) == 0x64, "CScorpiusFXComponent::gas_effects");
 #pragma GCC diagnostic pop

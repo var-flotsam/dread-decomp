@@ -32,12 +32,12 @@ public:
     ~CShotComponent() override;
     CCharClassShotComponent* shot_def;  // 0x40: the component's definition as a CCharClassShotComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     ShotLaunchChooser launch_chooser;  // 0x48: which of two launches to keep (the name is inferred)
-    ShotLaunch last_launch;  // 0x58: the last shot launched (the name is inferred)
+    ShotLaunch best_launch;  // 0x58: the best launch worked out since it was last emptied (the name is inferred)
 };
 static_assert(sizeof(CShotComponent) == 0xf0, "CShotComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CShotComponent, shot_def) == 0x40, "CShotComponent::shot_def");
 static_assert(offsetof(CShotComponent, launch_chooser) == 0x48, "CShotComponent::launch_chooser");
-static_assert(offsetof(CShotComponent, last_launch) == 0x58, "CShotComponent::last_launch");
+static_assert(offsetof(CShotComponent, best_launch) == 0x58, "CShotComponent::best_launch");
 #pragma GCC diagnostic pop

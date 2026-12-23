@@ -1,32 +1,31 @@
 #pragma once
 
 // What a launch configuration works out for a shot (the names are inferred: no RTTI, reflected type or string names
-// the type), 0x98 bytes: CShotComponent keeps the last one launched at +0x58. fn_71009f9d8c builds an empty one,
-// fn_71009f9dc0 empties it, fn_71009fa098 (CShotLaunchConfig's set-up) fills it in and fn_71009f9ea8 tells which of two
-// is the better shot, by how close each comes to its target.
+// the type), 0x98 bytes: CShotComponent keeps the best one at +0x58. fn_71009f9d8c builds an empty one, fn_71009f9dc0
+// empties it, CShotLaunchConfig_SetUpLaunch (fn_71009fa098) stores what the shot was asked with, and the set-ups of the
+// two derived configurations (fn_71009feb78, fn_71009ffc90) work out the angle and the speed and try the trajectory.
+// fn_71009f9ea8 tells which of two is the better shot: one whose trajectory was found first, then by how close each
+// ends to its target, then the newer.
 #include "base/math/CVector.h"
+#include "game/CollisionHit.h"
 #include "types.h"
 
-struct WeakHandle;
+class CShotLaunchConfig;
 
 struct ShotLaunch {
-    base::math::CVector3D origin;     // 0x0
-    base::math::CVector3D target;     // 0xc
-    base::math::CVector3D direction;  // 0x18
-    u8 pad_0x24[0xc];                 // zeroed; no reader read yet
-    bool field_0x30;                  // two flags the set-up is given
-    bool field_0x31;
-    f32 field_0x34;                   // a number the set-up is given; -1 for none
-    u32 field_0x38;
-    void* owner;                      // 0x40: whoever launches the shot, untyped here
-    bool primary;                     // 0x48: a launch with it set comes before one without
-    WeakHandle* aimed_at;             // 0x50
-    WeakHandle* field_0x58;
-    s32 index;                        // 0x60: -1 for none
-    base::math::CVector3D aim_point;  // 0x64: what the target's distance is measured to
-    base::math::CVector3D field_0x70;
-    base::math::CVector3D field_0x7c;
-    u32 field_0x88[4];
+    base::math::CVector3D angles;     // 0x0: which way the shooter faces; the sign of y gives the side the shot goes to
+    base::math::CVector3D origin;     // 0xc: where the shot starts
+    base::math::CVector3D target;     // 0x18: where it is to land
+    f32 angle;                        // 0x24: the launch angle over the horizontal, in radians
+    f32 speed;                        // 0x28: the launch speed, -1 in an empty one
+    f32 gravity;                      // 0x2c: the gravity the shot falls with, -1 in an empty one
+    bool must_hit_player;             // 0x30: the trajectory (fn_71009fa164) is tried against the player too, and is no good when it hits another
+    bool checks_radius;               // 0x31: the trajectory is tried with check_radius instead of as a line
+    f32 check_radius;                 // 0x34: fBallTrajectoryCheckRadius of the attack that asks; -1 in an empty one
+    u32 frame;                        // 0x38: the frame it was set up in (g_unk_7101d58e48)
+    const CShotLaunchConfig* config;  // 0x40: the configuration that worked it out
+    bool found;                       // 0x48: whether the configuration found a trajectory
+    CollisionHit hit;                 // 0x50: what the trajectory ends at, or its target when nothing is in the way
 };
 static_assert(sizeof(ShotLaunch) == 0x98, "ShotLaunch layout");
 

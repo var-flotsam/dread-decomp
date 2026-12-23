@@ -31,7 +31,7 @@ public:
     ~CMagmaKraidPistonPlatformComponent() override;
     base::StateMachine state_machine;  // 0x40: the platform's state machine; its states' ids are 1 to 4 (the name is inferred)
     std::array<base::CallbackState, 4> states;  // 0xf0: the states of state_machine (the name is inferred)
-    f32 magnet_time;  // 0x2b0: the time spent in the third state (the name is inferred)
+    f32 down_time;  // 0x2b0: how long the platform has stayed down (the name is inferred, after fZipLineDownTime)
     AnimationListener animation_listener;  // 0x2b8: listens to the owner's animation component for the end of the animation sent (the name is inferred)
 };
 static_assert(sizeof(CMagmaKraidPistonPlatformComponent) == 0x2d8, "CMagmaKraidPistonPlatformComponent size");
@@ -39,6 +39,6 @@ static_assert(sizeof(CMagmaKraidPistonPlatformComponent) == 0x2d8, "CMagmaKraidP
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CMagmaKraidPistonPlatformComponent, state_machine) == 0x40, "CMagmaKraidPistonPlatformComponent::state_machine");
 static_assert(offsetof(CMagmaKraidPistonPlatformComponent, states) == 0xf0, "CMagmaKraidPistonPlatformComponent::states");
-static_assert(offsetof(CMagmaKraidPistonPlatformComponent, magnet_time) == 0x2b0, "CMagmaKraidPistonPlatformComponent::magnet_time");
+static_assert(offsetof(CMagmaKraidPistonPlatformComponent, down_time) == 0x2b0, "CMagmaKraidPistonPlatformComponent::down_time");
 static_assert(offsetof(CMagmaKraidPistonPlatformComponent, animation_listener) == 0x2b8, "CMagmaKraidPistonPlatformComponent::animation_listener");
 #pragma GCC diagnostic pop

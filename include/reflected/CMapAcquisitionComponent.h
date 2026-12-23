@@ -37,7 +37,7 @@ public:
     base::StateMachine map_state_machine;  // 0x548: the map station's state machine; its states' ids are 1 to 4 (the name is inferred)
     std::array<base::CallbackState, 4> map_states;  // 0x5f8: the states of map_state_machine (the name is inferred)
     bool can_end_use;  // 0x7b8: whether the use may end (the name is inferred)
-    bool map_downloaded;  // 0x7b9: whether the use downloaded the map (the name is inferred, after that action)
+    bool plain_end_action;  // 0x7b9: whether the use ends with sUseEndAction, as one that downloads no map does (the name is inferred, after that action)
     base::reflection::PropertyBlackboardIds map_blackboard_ids;  // 0x7c0: the qualified blackboard ids of the station's own properties (the name is inferred)
     CCharClassMapAcquisitionComponent* map_acquisition_def;  // 0x7f8: the component's definition as a CCharClassMapAcquisitionComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     f32 step_time;  // 0x800: how long the current step of the use has lasted (the name is inferred)
@@ -45,8 +45,8 @@ public:
     f32 min_step_time;  // 0x808: how long a step of the use lasts at least (the name is inferred)
     f32 step_started;  // 0x80c: 1 once the step's animation was sent, 0 before (the name is inferred)
     f32 music_time;  // 0x810: the time since the level's music was started (the name is inferred)
-    f32 step_can_end;  // 0x814: 1 once the step's animation allows it to end, 0 before (the name is inferred)
-    f32 smart_object_time;  // 0x818: the smart object's time, kept over a pause (the name is inferred)
+    f32 game_saved;  // 0x814: 1 once the save asked for has been written, 0 before (the name is inferred, like CSaveStationUsableComponent's)
+    f32 cube_map_intensity;  // 0x818: the cube map's intensity as it was when the station was enabled, given back when it is disabled (the name is inferred, like CSaveStationUsableComponent's)
     TimelineListener map_timeline_listener;  // 0x820: its registration with the owner's timeline component (the name is inferred)
 };
 static_assert(sizeof(CMapAcquisitionComponent) == 0x840, "CMapAcquisitionComponent size");
@@ -56,7 +56,7 @@ static_assert(offsetof(CMapAcquisitionComponent, sLiteralID) == 0x540, "CMapAcqu
 static_assert(offsetof(CMapAcquisitionComponent, map_state_machine) == 0x548, "CMapAcquisitionComponent::map_state_machine");
 static_assert(offsetof(CMapAcquisitionComponent, map_states) == 0x5f8, "CMapAcquisitionComponent::map_states");
 static_assert(offsetof(CMapAcquisitionComponent, can_end_use) == 0x7b8, "CMapAcquisitionComponent::can_end_use");
-static_assert(offsetof(CMapAcquisitionComponent, map_downloaded) == 0x7b9, "CMapAcquisitionComponent::map_downloaded");
+static_assert(offsetof(CMapAcquisitionComponent, plain_end_action) == 0x7b9, "CMapAcquisitionComponent::plain_end_action");
 static_assert(offsetof(CMapAcquisitionComponent, map_blackboard_ids) == 0x7c0, "CMapAcquisitionComponent::map_blackboard_ids");
 static_assert(offsetof(CMapAcquisitionComponent, map_acquisition_def) == 0x7f8, "CMapAcquisitionComponent::map_acquisition_def");
 static_assert(offsetof(CMapAcquisitionComponent, step_time) == 0x800, "CMapAcquisitionComponent::step_time");
@@ -64,7 +64,7 @@ static_assert(offsetof(CMapAcquisitionComponent, question_delay) == 0x804, "CMap
 static_assert(offsetof(CMapAcquisitionComponent, min_step_time) == 0x808, "CMapAcquisitionComponent::min_step_time");
 static_assert(offsetof(CMapAcquisitionComponent, step_started) == 0x80c, "CMapAcquisitionComponent::step_started");
 static_assert(offsetof(CMapAcquisitionComponent, music_time) == 0x810, "CMapAcquisitionComponent::music_time");
-static_assert(offsetof(CMapAcquisitionComponent, step_can_end) == 0x814, "CMapAcquisitionComponent::step_can_end");
-static_assert(offsetof(CMapAcquisitionComponent, smart_object_time) == 0x818, "CMapAcquisitionComponent::smart_object_time");
+static_assert(offsetof(CMapAcquisitionComponent, game_saved) == 0x814, "CMapAcquisitionComponent::game_saved");
+static_assert(offsetof(CMapAcquisitionComponent, cube_map_intensity) == 0x818, "CMapAcquisitionComponent::cube_map_intensity");
 static_assert(offsetof(CMapAcquisitionComponent, map_timeline_listener) == 0x820, "CMapAcquisitionComponent::map_timeline_listener");
 #pragma GCC diagnostic pop

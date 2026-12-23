@@ -45,13 +45,13 @@ public:
     bool bManualActivation;  // 0x300
     CCharClassMorphBallLauncherComponent* launcher_def;  // 0x308: the component's definition as a CCharClassMorphBallLauncherComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     WeakHandle* ball;  // 0x310: the actor in the launcher (the name is inferred)
-    WeakHandle* nearest_entity;  // 0x318: the nearest entity a launcher fired by hand moves with the ball (the name is inferred)
+    WeakHandle* nearest_bomb;  // 0x318: the nearest bomb, which a launcher fired by hand moves with the ball (the name is inferred)
     f32 repositioning_time_left;  // 0x320: what is left of the definition's fTimeRepositioningEntities (the name is inferred, after it)
     f32 shoot_sequence_time_left;  // 0x324: what is left of the definition's fTimeShootSequence (the name is inferred, after it)
     f32 accelerate_time_left;  // 0x328: what is left of the definition's fTimeToAccelerateCannon (the name is inferred, after it)
     f32 timeline_delay;  // 0x32c: the time left before the launch's timeline starts (the name is inferred)
     base::math::CVector3D ball_start_pos;  // 0x330: where the ball was when it entered the launcher (the name is inferred)
-    base::math::CVector3D nearest_entity_start_pos;  // 0x33c: where nearest_entity was when it was found (the name is inferred)
+    base::math::CVector3D nearest_bomb_start_pos;  // 0x33c: where nearest_bomb was when it was found (the name is inferred)
     AnimationListener animation_listener;  // 0x348: its registration with the ball's animation component (the name is inferred)
     GunListener gun_listener;  // 0x368: its registration with the ball's gun component (the name is inferred)
 };
@@ -66,13 +66,13 @@ static_assert(offsetof(CMorphBallLauncherComponent, sTravellingAction) == 0x2f8,
 static_assert(offsetof(CMorphBallLauncherComponent, bManualActivation) == 0x300, "CMorphBallLauncherComponent::bManualActivation");
 static_assert(offsetof(CMorphBallLauncherComponent, launcher_def) == 0x308, "CMorphBallLauncherComponent::launcher_def");
 static_assert(offsetof(CMorphBallLauncherComponent, ball) == 0x310, "CMorphBallLauncherComponent::ball");
-static_assert(offsetof(CMorphBallLauncherComponent, nearest_entity) == 0x318, "CMorphBallLauncherComponent::nearest_entity");
+static_assert(offsetof(CMorphBallLauncherComponent, nearest_bomb) == 0x318, "CMorphBallLauncherComponent::nearest_bomb");
 static_assert(offsetof(CMorphBallLauncherComponent, repositioning_time_left) == 0x320, "CMorphBallLauncherComponent::repositioning_time_left");
 static_assert(offsetof(CMorphBallLauncherComponent, shoot_sequence_time_left) == 0x324, "CMorphBallLauncherComponent::shoot_sequence_time_left");
 static_assert(offsetof(CMorphBallLauncherComponent, accelerate_time_left) == 0x328, "CMorphBallLauncherComponent::accelerate_time_left");
 static_assert(offsetof(CMorphBallLauncherComponent, timeline_delay) == 0x32c, "CMorphBallLauncherComponent::timeline_delay");
 static_assert(offsetof(CMorphBallLauncherComponent, ball_start_pos) == 0x330, "CMorphBallLauncherComponent::ball_start_pos");
-static_assert(offsetof(CMorphBallLauncherComponent, nearest_entity_start_pos) == 0x33c, "CMorphBallLauncherComponent::nearest_entity_start_pos");
+static_assert(offsetof(CMorphBallLauncherComponent, nearest_bomb_start_pos) == 0x33c, "CMorphBallLauncherComponent::nearest_bomb_start_pos");
 static_assert(offsetof(CMorphBallLauncherComponent, animation_listener) == 0x348, "CMorphBallLauncherComponent::animation_listener");
 static_assert(offsetof(CMorphBallLauncherComponent, gun_listener) == 0x368, "CMorphBallLauncherComponent::gun_listener");
 #pragma GCC diagnostic pop

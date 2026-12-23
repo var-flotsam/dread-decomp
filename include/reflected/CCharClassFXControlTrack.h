@@ -28,15 +28,15 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassFXControlTrack() override;
     base::global::CStrId sActive;  // 0x18: the property sActive of its reflection, which the getter reads here (the name is the property's)
-    base::global::CRntVector<base::global::CStrId> active;  // 0x20: the ids of the parts of the text, split from sActive (the name is inferred, after the property)
+    base::global::CRntVector<base::global::CStrId> active_effects;  // 0x20: the ids of the effects the track keeps active, split from sActive (the name is inferred, after the property)
     base::global::CStrId sEnabled;  // 0x48: the property sEnabled of its reflection, which the getter reads here (the name is the property's)
-    base::global::CRntVector<base::global::CStrId> enabled;  // 0x50: the ids of the parts of the text, split from sEnabled (the name is inferred, after the property)
+    base::global::CRntVector<base::global::CStrId> enabled_effects;  // 0x50: the ids of the effects the track keeps enabled, split from sEnabled (the name is inferred, after the property)
 };
 static_assert(sizeof(CCharClassFXControlTrack) == 0x78, "CCharClassFXControlTrack size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCharClassFXControlTrack, sActive) == 0x18, "CCharClassFXControlTrack::sActive");
-static_assert(offsetof(CCharClassFXControlTrack, active) == 0x20, "CCharClassFXControlTrack::active");
+static_assert(offsetof(CCharClassFXControlTrack, active_effects) == 0x20, "CCharClassFXControlTrack::active_effects");
 static_assert(offsetof(CCharClassFXControlTrack, sEnabled) == 0x48, "CCharClassFXControlTrack::sEnabled");
-static_assert(offsetof(CCharClassFXControlTrack, enabled) == 0x50, "CCharClassFXControlTrack::enabled");
+static_assert(offsetof(CCharClassFXControlTrack, enabled_effects) == 0x50, "CCharClassFXControlTrack::enabled_effects");
 #pragma GCC diagnostic pop

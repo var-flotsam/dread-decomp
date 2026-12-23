@@ -38,7 +38,7 @@ public:
     CCharClassEnemyMovement* side_enemy_movement_def;  // 0x1c20: the component's definition as a CCharClassEnemyMovement, which the base class keeps too, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
     base::math::CVector3D initial_angles;  // 0x1c28: the owner's angles at the start, turned to its initial direction (the name is inferred)
     EDir eInitialDir;  // 0x1c34
-    s32 forced_turn_side;  // 0x1c38: which way the owner was told to turn, 0x7fffffff for none (the name is inferred)
+    EDir forced_turn_side;  // 0x1c38: which way a melee hit makes the owner turn, Invalid for none (the name is inferred)
 };
 static_assert(sizeof(CSideEnemyMovement) == 0x1c40, "CSideEnemyMovement size");
 #pragma GCC diagnostic push
