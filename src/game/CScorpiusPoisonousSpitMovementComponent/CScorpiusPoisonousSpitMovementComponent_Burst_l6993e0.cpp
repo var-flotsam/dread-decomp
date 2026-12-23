@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/CScorpiusPoisonousSpitMovementComponent.h"
 #include "game/CShockWaveComponent.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkActor.h"
@@ -40,10 +41,19 @@ struct UnkIdTableView_l6993e0 {
     CStrId field_0x2090;
 };
 
+// The damage request fn_71008c1538 fills.
+struct UnkDamage_l6993e0 {
+    u8 pad_0x0[0x21];
+    u8 field_0x21;
+    u8 pad_0x22[0xb4 - 0x22];
+    u32 field_0xb4;
+};
+static_assert(sizeof(UnkDamage_l6993e0) == 0xb8, "");
+
 // The shock wave description fn_71009f35b0 builds and fn_71003cc474 destroys.
 struct UnkShockWaveDesc_l6993e0 {
     u8 pad_0x0[0x8];
-    u8 damage[0xb8];                        // 0x8
+    UnkDamage_l6993e0 damage;               // 0x8
     base::global::StringPoolEntry* effect;  // 0xc0: a string id
     u8 pad_0xc8[0x10c - 0xc8];
     u32 kind;  // 0x10c
@@ -133,6 +143,7 @@ static inline f32 SetEffect(UnkShockWaveDesc_l6993e0* desc, const UnkSpitTunable
     return tunable.damage;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71006993e0(UnkSpit_l6993e0* self, UnkSplash_b59a4* source, UnkHit_l6993e0* hit) {
     fn_7100861148(reinterpret_cast<UnkStruct_7100861148*>(self->owner->field_0x2a0));
     const UnkSpitTunable_l6993e0& tunable = reinterpret_cast<const UnkSpitTunable_l6993e0&>(g_unk_7172702318);
@@ -160,9 +171,9 @@ void fn_71006993e0(UnkSpit_l6993e0* self, UnkSplash_b59a4* source, UnkHit_l6993e
     desc.field_0x130 = tunable.field_0x30;
     desc.field_0x134 = tunable.field_0x34;
     desc.field_0x120 = false;
-    fn_71008c1538(reinterpret_cast<UnkRequest*>(desc.damage), SetEffect(&desc, tunable));
-    *reinterpret_cast<u32*>(desc.damage + 0xb4) = 0x10000000;
-    desc.damage[0x21] = 1;
+    fn_71008c1538(reinterpret_cast<UnkRequest*>(&desc.damage), SetEffect(&desc, tunable));
+    desc.damage.field_0xb4 = 0x10000000;
+    desc.damage.field_0x21 = 1;
     desc.field_0x204 = true;
     desc.field_0x208 = 1.0f;
     desc.tinted = false;

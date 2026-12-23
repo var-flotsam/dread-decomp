@@ -81,6 +81,7 @@ static inline base::math::Matrix44 MakeScale(base::math::Vector3 scale) {
     return mat;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 base::math::Matrix44 fn_71000791a8(const base::math::Vector3& translation, const base::math::Vector3& angle,
                                    const base::math::Vector3& scale) {
     return fn_71000127c8(fn_71000127c8(MakeTranslation(translation), MakeRotation(angle)), MakeScale(scale));

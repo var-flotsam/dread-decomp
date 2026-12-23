@@ -4778,7 +4778,7 @@ address,size,name,name_source,subsystem,status
 0x71007df978,8,CQuarentineDoorComponent::refl_Equals,reflection,game/components,O
 0x71007df980,8,CQuarentineDoorComponent::refl_Hash,reflection,game/components,O
 0x71007df988,28,CQuarentineDoorComponent::refl_TypeOf,reflection,game/components,O
-0x71007df9a4,312,CQuarentineDoorComponent::refl_Construct,reflection,game/components,U
+0x71007df9a4,312,CQuarentineDoorComponent::refl_Construct,reflection,game/components,m
 0x71007dfadc,4,CQuarentineDoorComponent::refl_CopyConstruct,reflection,game/components,O
 0x71007dfae0,4,CQuarentineDoorComponent::refl_MoveConstruct,reflection,game/components,O
 0x71007dfae4,12,CQuarentineDoorComponent::refl_Destroy,reflection,game/components,O

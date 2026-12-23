@@ -24,6 +24,7 @@ static inline void Resize(UnkNavOpenList_l281838& list, u32 count) {
     list.count = count;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100281838(UnkNavOpenList_l281838* open) {
     // A min-heap on the total, ties going to the larger cost so far.
     auto greater = [](const UnkNavOpenNode_l281838* a, const UnkNavOpenNode_l281838* b) {

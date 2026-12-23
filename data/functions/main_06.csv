@@ -3888,7 +3888,7 @@ address,size,name,name_source,subsystem,status
 0x7100699150,312,CScorpiusPoisonousSpitMovementComponent_Update,inferred,game/components?,O
 0x7100699288,292,CScorpiusPoisonousSpitMovementComponent_FaceAlongVelocity,inferred,game/components?,O
 0x71006993ac,52,fn_71006993ac,unknown,game/components?,O
-0x71006993e0,928,fn_71006993e0,unknown,game/components?,U
+0x71006993e0,928,fn_71006993e0,unknown,game/components?,m
 0x7100699780,96,fn_7100699780,unknown,game/components?,O
 0x71006997e0,132,fn_71006997e0,unknown,game/components?,O
 0x7100699864,28,CScorpiusPoisonousSpitMovementComponent::refl_GetDynamicClass,reflection,game/components,O
@@ -4035,7 +4035,7 @@ address,size,name,name_source,subsystem,status
 0x710069f680,168,fn_710069f680,unknown,game/ai?,O
 0x710069f728,516,fn_710069f728,unknown,game/ai?,O
 0x710069f92c,356,fn_710069f92c,unknown,game/ai?,O
-0x710069fa90,356,fn_710069fa90,unknown,game/ai?,U
+0x710069fa90,356,fn_710069fa90,unknown,game/ai?,m
 0x710069fbf4,564,fn_710069fbf4,unknown,game/ai?,O
 0x710069fe28,508,fn_710069fe28,unknown,game/ai?,m
 0x71006a0024,468,fn_71006a0024,unknown,game/ai?,U

@@ -6,11 +6,10 @@
 #include "base/math/UnkZeroVector3.h"
 #include "game/CComponent.h"
 #include "game/CEmmyWakeUpComponent.h"
+#include "game/CQuarentineDoorComponent.h"
 #include "types.h"
 
 struct UnkNode;
-extern void* g_unk_7101a73188[];  // the component's vtable
-extern void* g_unk_7101a733c8[];  // its state machine's vtable
 extern void* g_unk_7101a73318[];  // its states' vtable
 
 struct UnkDoorDelegate_l7df9a4 {
@@ -85,12 +84,13 @@ static inline void InitState(UnkDoorState_l7df9a4* state, u32 id) {
     state->field_0x68 = 0;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71007df9a4(UnkStateObject* object) {
     fn_71010c4148(object);
     UnkQuarentineDoor_l7df9a4* self = reinterpret_cast<UnkQuarentineDoor_l7df9a4*>(object);
     self->vtable = g_unk_7101a72d70 + 2;
     fn_71007d762c(reinterpret_cast<char*>(self->field_0x40));
-    self->vtable = g_unk_7101a73188 + 2;
+    self->vtable = reinterpret_cast<void**>(g_unk_7101a73188 + 0x10);
     self->field_0x78 = false;
     self->field_0x79 = false;
     self->field_0x7a = false;
@@ -101,7 +101,7 @@ void fn_71007df9a4(UnkStateObject* object) {
     self->machine.count = 0;
     self->machine.current = nullptr;
     self->machine.previous = nullptr;
-    self->machine.vtable = g_unk_7101a733c8 + 2;
+    self->machine.vtable = reinterpret_cast<void**>(g_unk_7101a733c8 + 0x10);
     self->machine.owner = nullptr;
     self->pending = 0x7fffffff;
     self->busy = false;

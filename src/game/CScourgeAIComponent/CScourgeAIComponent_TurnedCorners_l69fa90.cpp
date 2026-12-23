@@ -23,6 +23,7 @@ static inline UnkVec2Result TurnedDirection(const CVector3D* v, f32 cross, f32 a
     return RotateVec2ByAngle(*reinterpret_cast<const UnkVec2Result*>(&dir), angle * 0.017453292f);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710069fa90(void* self, const CVector3D* center, const CVector3D* from, const CVector3D* to,
                    UnkTileOutline* out, f32 angle, f32 length, f32 width) {
     f32 from_y = from->y, to_y = to->y;
