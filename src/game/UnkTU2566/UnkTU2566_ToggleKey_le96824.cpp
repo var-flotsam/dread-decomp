@@ -9,6 +9,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU252.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2566.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
@@ -16,9 +17,6 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 struct UnkMinimapOwner;
-void fn_7100e96c60(UnkMinimapOwner* self);
-// The same function as it is called here: with the id of the scenario to show.
-using UnkShowScenarioFn_le96824 = void (*)(UnkMinimapOwner*, const CStrId*);
 
 // A rectangle, copied side by side.
 struct UnkRect_le96824 {
@@ -107,8 +105,7 @@ void fn_7100e96824(UnkMinimapSelf_le96824* self, bool add, CStrId* key) {
     } else {
         const CStrId* current = fn_7100de9bf8(g_unk_7101d47310);
         if (self->field_0x110 != current->data)
-            reinterpret_cast<UnkShowScenarioFn_le96824>(fn_7100e96c60)(reinterpret_cast<UnkMinimapOwner*>(self),
-                                                                       fn_7100de9bf8(g_unk_7101d47310));
+            fn_7100e96c60(reinterpret_cast<UnkMinimapOwner_le96c60*>(self), fn_7100de9bf8(g_unk_7101d47310));
         self->view = self->saved_view;
     }
     {

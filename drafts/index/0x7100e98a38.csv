@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100e98a38,2408,drafts/game/UnkTU2566/UnkTU2566_SetUpScene_le98a38.cpp,operations,56.8,260,lanec3,same size; opcodes 94.4% in order; only the three fade-style copies: the original copies the 12 bytes of numbe

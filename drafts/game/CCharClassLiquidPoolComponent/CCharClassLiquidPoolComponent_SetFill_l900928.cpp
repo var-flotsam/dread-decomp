@@ -31,9 +31,21 @@ struct UnkBox3_l900928 {
     base::math::CVector3D max;
 };
 
+// Two floats copied word by word, as base::math::Vector3 copies its three.
+struct UnkVec2_l900928 {
+    f32 x, y;
+    UnkVec2_l900928() {}
+    UnkVec2_l900928(const UnkVec2_l900928& other) { *this = other; }
+    UnkVec2_l900928& operator=(const UnkVec2_l900928& other) {
+        reinterpret_cast<a_u32*>(this)[0] = reinterpret_cast<const a_u32*>(&other)[0];
+        reinterpret_cast<a_u32*>(this)[1] = reinterpret_cast<const a_u32*>(&other)[1];
+        return *this;
+    }
+};
+
 struct UnkRect_l900928 {
-    base::math::CVector2D min;
-    base::math::CVector2D max;
+    UnkVec2_l900928 min;
+    UnkVec2_l900928 max;
 };
 
 struct UnkLiquidShape_l900928 {
@@ -57,6 +69,12 @@ struct UnkLiquidShape_l900928 {
 
     u8 data_0x8[0xa0];
     UnkRect_l900928 rect;  // 0xa8
+
+    void SetRect(const UnkRect_l900928& value) {
+        rect.max = value.max;
+        rect.min = value.min;
+        OnChanged();
+    }
 };
 
 struct UnkLiquidCollider_l900928 {
@@ -100,11 +118,20 @@ struct UnkLiquidPoolVt_l900928 {
     void (*SetEnabled)(UnkLiquidPool_l900928* self, bool enabled);
 };
 
-static inline bool IsNear(f32 value, f32 target) {
-    return value + 0.001f >= target && value - 0.001f <= target;
+// The rectangle with its top `height` above its bottom.
+static inline UnkRect_l900928 WithHeight(UnkRect_l900928 rect, f32 height) {
+    rect.max.y = height + rect.min.y;
+    return rect;
 }
 
-void fn_7100900928(UnkLiquidPool_l900928* self, f32 fill) {
+static inline bool IsNear(f32 value, f32 target) {
+    return value - 0.001f <= target && value + 0.001f >= target;
+}
+
+struct UnkLiquidPoolLevel;
+
+void fn_7100900928(UnkLiquidPoolLevel* pool, f32 fill) {
+    UnkLiquidPool_l900928* self = reinterpret_cast<UnkLiquidPool_l900928*>(pool);
     UnkLiquidModel_l900928* model = self->GetModel();
     if (model == nullptr) {
         return;
@@ -119,11 +146,11 @@ void fn_7100900928(UnkLiquidPool_l900928* self, f32 fill) {
     if (shape != nullptr && kind == 4) {
         UnkRect_l900928 rect;
         UnkBox3_l900928 box = shape->GetBox(shape->data_0x8);
-        fn_710007b430(&rect.min, &box.min);
-        fn_710007b430(&rect.max, &box.max);
-        rect.max.y = self->height * fill + rect.min.y;
-        shape->rect = rect;
-        shape->OnChanged();
+        fn_710007b430(reinterpret_cast<base::math::CVector2D*>(&rect.min), &box.min);
+        fn_710007b430(reinterpret_cast<base::math::CVector2D*>(&rect.max), &box.max);
+        f32 height = self->height * fill;
+        rect = WithHeight(rect, height);
+        shape->SetRect(rect);
         self->collider->Update();
     }
 

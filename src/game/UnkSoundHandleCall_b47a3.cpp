@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct UnkSoundMgr;
-char* fn_7100108acc(char* p0, char* p1);
+char* fn_7100108acc(char* p0, char* p1);  // only lifted so far, without its float result
 
 struct UnkSoundRef_b47a3 {
     char* object;
@@ -24,6 +24,6 @@ struct UnkSoundHandleHolder_b47a3 {
     }
 };
 
-void fn_7100fb94d4(UnkSoundHandleHolder_b47a3* self) {
-    fn_7100108acc(reinterpret_cast<char*>(g_unk_7101d4d820), self->Get() + 0x90);
+f32 fn_7100fb94d4(UnkSoundHandleHolder_b47a3* self) {
+    return reinterpret_cast<f32 (*)(char*, char*)>(fn_7100108acc)(reinterpret_cast<char*>(g_unk_7101d4d820), self->Get() + 0x90);
 }

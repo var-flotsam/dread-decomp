@@ -4,6 +4,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/CAnimatedCameraCtrl.h"
 #include "game/CAnimationComponent.h"
 #include "game/PropertyBag.h"
 #include "game/UnkGameManager.h"
@@ -19,16 +20,6 @@ struct UnkTarget2661 {
     void** vtable;
 };
 
-// Two words passed by address, both empty here.
-struct UnkCallback_l06a9cc {
-    void* object;
-    void* function;
-
-    UnkCallback_l06a9cc() : object(nullptr), function(nullptr) {}
-    UnkCallback_l06a9cc(const UnkCallback_l06a9cc& other) : object(other.object), function(other.function) {}
-};
-
-struct UnkCamera_l06a9cc;
 struct UnkShot_l06a9cc;
 
 void fn_7101197d2c(UnkEventSource* self, void* arg);
@@ -37,9 +28,6 @@ void fn_7101197dd8(UnkEventSource* self, void* arg);
 UnkTarget2661* fn_710106bc20(void* link);
 void fn_710070df3c(UnkTrack* track, bool loop);
 void fn_710070d794(UnkTrack* track, f32 frame);
-void fn_71010ea7cc(UnkCamera_l06a9cc* camera, PropertyBag* params, void* source,
-                   const base::global::CFilePathStrId* path, UnkShot_l06a9cc* shot, UnkCallback_l06a9cc on_start,
-                   UnkCallback_l06a9cc on_end);
 
 struct UnkTakeDef_l06a9cc {
     CStrId id;
@@ -90,7 +78,7 @@ struct UnkActorSlot_l06a9cc {
 
 struct UnkCameraRef_l06a9cc {
     u8 pad_0x0[0x10];
-    UnkCamera_l06a9cc* camera;
+    UnkCameraCtrl* camera;
 };
 
 struct UnkCutscene_l06a9cc {
@@ -215,7 +203,7 @@ void fn_710106a9cc(UnkCutscene_l06a9cc* self, const UnkTake_l06a9cc* take, bool 
     fn_710050e4dc(&params, GameManagerIdTable().field_0xf70, "EaseInQuadratic");
 
     fn_71010ea7cc(self->camera ? self->camera->camera : nullptr, &params, nullptr, &g_empty_file_path_id, take->shot,
-                  UnkCallback_l06a9cc(), UnkCallback_l06a9cc());
+                  UnkCameraCallback(), UnkCameraCallback());
     fn_7101197d80(Director(), self);
     RunScript(self, self->current->def->enter_script);
 }

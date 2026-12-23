@@ -2,6 +2,8 @@
 // table names for it without a search or, when that is empty, the one a search finds, which starts from
 // `base_path`'s folder too.
 
+#include <new>
+
 #include "base/core/AssetID.h"
 #include "base/core/AssetPathTable.h"
 #include "base/global/CFilePathStrId.h"
@@ -18,13 +20,11 @@ using base::global::StringPoolEntry;
 struct UnkFoundAsset_l01b870 {
     StringPoolEntry* id;
     StringPoolEntry* path;
-
-    UnkFoundAsset_l01b870(const UnkFoundAsset_l01b870& other) : id(other.id), path(other.path) {}
 };
 
 struct UnkPathTable_l0173e0;
 AssetID fn_710001af30(AssetPathTable* table, const AssetID* key);
-UnkFoundAsset_l01b870 fn_710001b12c(AssetPathTable* table, const AssetID* key, const CFilePathStrId* base_path);
+AssetID fn_710001b12c(AssetPathTable* table, const AssetID* key, const CFilePathStrId* base_path);
 
 // Releases `held`, the string `slot` has, and leaves `slot` empty. Returns the pool as it is afterwards.
 inline StringPool* Release_l01b870(StringPoolEntry*& slot, StringPoolEntry* const& held, StringPool*& global_pool) {
@@ -59,7 +59,8 @@ AssetID fn_710001b870(UnkPathTable_l0173e0* paths, const AssetID* key, const CFi
     if (path != &g_file_path_pool->empty)
         return result;
 
-    UnkFoundAsset_l01b870 found = fn_710001b12c(table, key, base_path);
+    UnkFoundAsset_l01b870 found;
+    new (&found) AssetID(fn_710001b12c(table, key, base_path));
     StringPoolEntry* no_id = Take_l01b870(result.id.data, id, found.id, g_string_pool);
     StringPoolEntry* no_path = Take_l01b870(result.path.data, path, found.path, g_file_path_pool);
     Release_l01b870(found.path, no_path, g_file_path_pool);

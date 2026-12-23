@@ -19,7 +19,8 @@ struct UnkCallbackOwner_b49 {
 
 void fn_710021a114(UnkRenderManager* manager);
 
-void fn_7101197cbc(UnkCallbackOwner_b49* self) {
+struct UnkCutscene_l0694f4;
+void fn_7101197cbc(UnkCallbackOwner_b49* self, UnkCutscene_l0694f4*) {
     if (u32 n = self->count) {
         UnkCallback_b49* it = self->callbacks;
         UnkCallback_b49* end = it + n;

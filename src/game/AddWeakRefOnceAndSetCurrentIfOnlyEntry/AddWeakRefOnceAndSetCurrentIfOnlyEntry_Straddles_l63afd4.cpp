@@ -1,10 +1,12 @@
 // tools/tu_map.py unit 958: whether the edge of the central unit's tracked shape runs between the player and a
 // position, taken 50 units to each side of it (the player inside and a side outside, or the reverse).
 // Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkZeroVector3.h"
+#include "base/math/Vector3.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
@@ -63,7 +65,8 @@ static inline UnkShapeHit_A5_b68 HitTest_l63afd4(UnkShapeTester_A5_b68* tester, 
     return fn_7100d572f8(tester, shape, &at, &g_unk_710164779c, 0);
 }
 
-bool fn_710063afd4(void*, const CVector3D* pos) {
+bool fn_710063afd4(UnkNoArg, base::math::Vector3 position) {
+    const CVector3D& pos = reinterpret_cast<const CVector3D&>(position);
     auto* player = reinterpret_cast<UnkPlayerLayout_l63afd4*>(fn_7100dec788(g_unk_7101d47310));
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
@@ -87,8 +90,8 @@ bool fn_710063afd4(void*, const CVector3D* pos) {
         return false;
 
     UnkShapeTester_A5_b68* tester = GetTester_l63afd4();
-    UnkPlanePoint_l63afd4 left(*pos - CVector3D{50.0f, 0.0f, 0.0f});
-    UnkPlanePoint_l63afd4 right(*pos + CVector3D{50.0f, 0.0f, 0.0f});
+    UnkPlanePoint_l63afd4 left(pos - CVector3D{50.0f, 0.0f, 0.0f});
+    UnkPlanePoint_l63afd4 right(pos + CVector3D{50.0f, 0.0f, 0.0f});
     bool player_in = HitTest_l63afd4(tester, tracker->shape, UnkPlanePoint_l63afd4(Pos_l63afd4(player))).flags & 1;
     bool left_in = HitTest_l63afd4(tester, tracker->shape, left).flags & 1;
     bool right_in = HitTest_l63afd4(tester, tracker->shape, right).flags & 1;

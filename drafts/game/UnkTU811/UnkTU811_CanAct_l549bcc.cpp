@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGameLink.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
@@ -74,19 +75,6 @@ struct UnkTrackerView_l549bcc {
     UnkReach_l549bcc* reach;  // 0x30
 };
 
-struct UnkLinkHolder_l549bcc : base::RefCounted {
-    void* source;  // 0x10
-};
-
-struct UnkLink_l549bcc {
-    u8 pad_0x0[0x8];
-    u8 field_0x8[0x28];
-    u32 state;  // 0x30
-    u8 pad_0x34[4];
-    base::CountedRef handle;  // 0x38
-};
-static_assert(sizeof(UnkLink_l549bcc) == 0x40, "UnkLink_l549bcc layout");
-
 struct UnkTargetHolder_l549bcc {
     u8 pad_0x0[0x10];
     UnkActor* actor;  // 0x10
@@ -103,17 +91,36 @@ struct UnkRequest_l549bcc {
 struct UnkEmmyAI_l549bcc {
     u8 pad_0x0[0x14b40];
     UnkRequest_l549bcc request;  // 0x14b40
-    u8 pad_0x14bc4[0x2a6c8 - 0x14bc4];
-    base::global::CRntVector<UnkLink_l549bcc> links;  // 0x2a6c8
+    u8 pad_0x14bc4[0x2a6c8 - 0x14bc8];
+    base::global::CRntVector<CGameLink<void>> links;  // 0x2a6c8
 };
 
+static_assert(__builtin_offsetof(UnkEmmyAI_l549bcc, links) == 0x2a6c8, "UnkEmmyAI_l549bcc layout");
+
 inline UnkManager_71726af468* GetManager_l549bcc() {
-    if (!g_unk_71726af468) {
-        UnkManager_71726af468* manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
+    UnkManager_71726af468* manager = g_unk_71726af468;
+    if (!manager) {
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }
-    return g_unk_71726af468;
+    return manager;
+}
+
+// The link's target, looked up on first use.
+inline void* Resolve_l549bcc(CGameLink<void>& link) {
+    if (link.state == 1) {
+        {
+            UnkRefPtr reference = fn_710023b580(&link.callbacks);
+            fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&reference));
+        }
+        link.state = 2;
+    }
+    return link.Target();
+}
+
+inline bool IsBreakableTile_l549bcc(base::reflection::ReflectedObject* object) {
+    return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ca0484());
 }
 
 inline UnkMove_l549bcc* Movement_l549bcc(UnkActor* actor) {
@@ -135,40 +142,27 @@ bool fn_7100549bcc(UnkEmmyAI_l549bcc* self) {
     const bool able = fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(self));
     if (!target || !able)
         return false;
-    if (!target->field_0x208)
-        return false;
-    if (!fn_71009e12d0(target->field_0x208) &&
-        !Movement_l549bcc(target)->vtable->vf_0x3b8(Movement_l549bcc(target)))
-        return false;
 
-    UnkMove_l549bcc* move = Movement_l549bcc(target);
-    UnkMoveState_l549bcc* state = move->Find(fn_71009a60fc());
-    u32 free = !state || state != move->current;
-    if (!free)
-        return false;
-
-    move = Movement_l549bcc(target);
-    UnkMoveState_l549bcc* hang = move->Find(6);
-    if (hang && move->current == hang && hang->group && hang->group->link) {
-        base::reflection::ReflectedObject* group = hang->group->link->object;
-        if (group)
-            free = !fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484());
+    s32 can_act = 0;
+    if (target->field_0x208 &&
+        (fn_71009e12d0(target->field_0x208) ||
+         Movement_l549bcc(target)->vtable->vf_0x3b8(Movement_l549bcc(target)))) {
+        UnkMove_l549bcc* move = Movement_l549bcc(target);
+        UnkMoveState_l549bcc* state = move->Find(fn_71009a60fc());
+        can_act = (state == nullptr) | (state != move->current);
     }
-
-    if (free) {
-        for (UnkLink_l549bcc& entry : self->links) {
-            UnkLink_l549bcc* link = &entry;
-            if (link->state == 1) {
-                {
-                    UnkRefPtr reference = fn_710023b580(link->field_0x8);
-                    fn_7100234f78(&link->handle, reinterpret_cast<const base::CountedRef*>(&reference));
-                }
-                link->state = 2;
-            }
-            auto* holder = static_cast<UnkLinkHolder_l549bcc*>(link->handle.ptr);
-            if (!holder || !holder->source)
+    if (can_act) {
+        UnkMove_l549bcc* move = Movement_l549bcc(target);
+        UnkMoveState_l549bcc* hang = move->Find(6);
+        if (hang && move->current == hang && hang->group && hang->group->link)
+            can_act = !IsBreakableTile_l549bcc(hang->group->link->object);
+    }
+    if (can_act) {
+        for (CGameLink<void>& link : self->links) {
+            void* source = Resolve_l549bcc(link);
+            if (!source)
                 continue;
-            auto* tracker = reinterpret_cast<UnkTrackerView_l549bcc*>(fn_710028aca8(holder->source));
+            auto* tracker = reinterpret_cast<UnkTrackerView_l549bcc*>(fn_710028aca8(source));
             if (!tracker)
                 continue;
             UnkReach_l549bcc* reach = tracker->reach;
@@ -180,10 +174,10 @@ bool fn_7100549bcc(UnkEmmyAI_l549bcc* self) {
                 fn_710007b430(&point, &position);
             }
             if (reach->vtable->vf_0x50(reach, &point)) {
-                free = 0;
+                can_act = 0;
                 break;
             }
         }
     }
-    return free != 0;
+    return can_act != 0;
 }

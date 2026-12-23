@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100dcbf64,356,drafts/game/UnkTU2544/UnkTU2544_LifeAmounts_ldcbf64.cpp,registers or order,93.3,6,lanec1-held,proved by equiv_test.py --prove-only (symbolic); held: the recorded verdict's cross-check needs Ghidra for its instruction words

@@ -24,6 +24,7 @@ public:
 
     // A new id is a copy of the two global empty ids.
     AssetID() : id(base::global::CStrId::Empty()), path(base::global::CFilePathStrId::Empty()) {}
+    AssetID(const base::global::CStrId& id, const base::global::CFilePathStrId& path) : id(id), path(path) {}
 };
 static_assert(sizeof(AssetID) == 0x10, "base::core::AssetID layout");
 

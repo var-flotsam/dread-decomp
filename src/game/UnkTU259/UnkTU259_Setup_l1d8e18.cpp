@@ -38,7 +38,7 @@ struct UnkViewport_l1d8e18 {
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_71001d8e18(UnkFilterPasses_l1d8e18* self, u64 id, f32 depth, f32 spread) {
+u64 fn_71001d8e18(UnkFilterPasses_l1d8e18* self, u64 id, f32 depth, f32 spread) {
     UnkViewport_l1d8e18 viewport;
     fn_710015c420(g_unk_716e595ed0, &viewport.width, &viewport.height);
 
@@ -94,5 +94,5 @@ void fn_71001d8e18(UnkFilterPasses_l1d8e18* self, u64 id, f32 depth, f32 spread)
     fn_710014cb98(second, 0, &id, 1, 1);
     id = fn_710014d1a0(second);
     fn_710014cb98(third, 0, &id, 1, 1);
-    fn_710014d1a0(third);
+    return fn_710014d1a0(third);
 }

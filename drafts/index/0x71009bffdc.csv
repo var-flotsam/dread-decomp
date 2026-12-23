@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009bffdc,2416,drafts/game/CNavMeshItemComponent/CNavMeshItemComponent_StoreNavState_l9bffdc.cpp,registers or order,97.5,15,nearmiss1220,GOT/adrp load order and register use around the position near-equal float compares
+0x71009bffdc,2416,drafts/game/CNavMeshItemComponent/CNavMeshItemComponent_StoreNavState_l9bffdc.cpp,registers or order,99.8,1,lanec3,one instruction: the operand order of the fadd (tolerance + pos.y) in the position compare; everything else is

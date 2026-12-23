@@ -7,12 +7,13 @@ struct UnkChild {
     void* field_0x70;
 };
 
-void fn_710070d6f8(void* obj, u32* value, bool flag);
+struct UnkUnit1134_b49a3;
+void fn_710070d6f8(UnkUnit1134_b49a3* self, const u32* mask, bool set);
 
 void fn_71002d56e4(UnkParent* self, const u32* value, bool flag) {
     UnkChild** end = self->children + self->count;
     for (UnkChild** p = self->children; p != end; ++p) {
-        void* obj = (*p)->field_0x70;
+        auto* obj = static_cast<UnkUnit1134_b49a3*>((*p)->field_0x70);
         alignas(8) u32 v = *value;
         fn_710070d6f8(obj, &v, flag);
     }

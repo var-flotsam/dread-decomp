@@ -57,6 +57,6 @@ bool fn_7100eb2eac(UnkMinimapManager_leb2eac* self, const CStrId* id) {
     other->field_0x28 = tunable.field_0x2a8;
     other->field_0x2c = tunable.field_0x2ac;
     other->field_0x30 = tunable.field_0x2b4;
-    fn_7100e8fb5c(reinterpret_cast<UnkMinimapSetter_b0200*>(self), true, true);
+    fn_7100e8fb5c(reinterpret_cast<UnkMinimapSetter_le8fb5c*>(self), true, true);
     return false;
 }

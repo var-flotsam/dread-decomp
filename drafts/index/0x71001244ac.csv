@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001244ac,796,drafts/game/UnkTU109/fn_71001244ac.cpp,calls,1.4,196,verdict-followups,behaves fell to inconclusive under the helper mutation gate (#1171; R2-17); 2026-12-14
+0x71001244ac,796,drafts/base/spatial/CPolygonCollection2D/CPolygonCollection2D_PointsIntoCorner_l1244ac.cpp,operations,56.8,81,lanec3,operations: only the load of the following edge's second y: the original loads it after the branches join; thr

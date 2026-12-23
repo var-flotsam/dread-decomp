@@ -541,7 +541,7 @@ address,size,name,name_source,subsystem,status
 0x71000127c8,788,fn_71000127c8,unknown,engine/base?,M
 0x7100012ae0,128,fn_7100012ae0,unknown,engine/base?,O
 0x7100012b60,524,EvaluateAnimTrackMatrixAtTime,inferred,engine/base?,O
-0x7100012d6c,856,fn_7100012d6c,unknown,engine/base?,U
+0x7100012d6c,856,fn_7100012d6c,unknown,engine/base?,O
 0x71000130d0,128,fn_71000130d0,unknown,engine/base?,O
 0x7100013150,88,base::animation::CSkeletalAnimation::refl_AddAttributes,reflection,engine/base,O
 0x71000131a8,244,base::animation::CSkeletalAnimation::refl_GetClass,reflection,engine/base,O
@@ -689,7 +689,7 @@ address,size,name,name_source,subsystem,status
 0x710001acf8,332,fn_710001acf8,unknown,unknown,O
 0x710001ae44,236,fn_710001ae44,unknown,unknown,O
 0x710001af30,508,fn_710001af30,unknown,unknown,O
-0x710001b12c,1860,fn_710001b12c,unknown,unknown,U
+0x710001b12c,1860,fn_710001b12c,unknown,unknown,O
 0x710001b870,384,fn_710001b870,unknown,engine/base?,O
 0x710001b9f0,260,base::reflection::attr::XmlAttribute,inferred,unknown,O
 0x710001baf4,364,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<base::core::AssetName>>::TElementIterator>,reflection,engine/reflection,O
@@ -5659,10 +5659,10 @@ address,size,name,name_source,subsystem,status
 0x71000f0648,412,fn_71000f0648,unknown,engine/base?,O
 0x71000f07e4,24,fn_71000f07e4,unknown,engine/base?,O
 0x71000f07fc,732,fn_71000f07fc,unknown,engine/base?,O
-0x71000f0ad8,1120,fn_71000f0ad8,unknown,engine/base?,U
+0x71000f0ad8,1120,fn_71000f0ad8,unknown,engine/base?,O
 0x71000f0f38,1512,fn_71000f0f38,unknown,engine/base?,U
 0x71000f1520,680,fn_71000f1520,unknown,engine/base?,O
-0x71000f17c8,1204,fn_71000f17c8,unknown,engine/base?,U
+0x71000f17c8,1204,fn_71000f17c8,unknown,engine/base?,O
 0x71000f1c7c,24,fn_71000f1c7c,unknown,engine/base?,O
 0x71000f1c94,1320,fn_71000f1c94,unknown,engine/base?,U
 0x71000f21bc,648,fn_71000f21bc,unknown,engine/base?,O
@@ -5756,7 +5756,7 @@ address,size,name,name_source,subsystem,status
 0x71000f6894,40,fn_71000f6894,unknown,unknown,O
 0x71000f68bc,1936,fn_71000f68bc,unknown,engine/base?,m
 0x71000f704c,764,fn_71000f704c,unknown,engine/base?,O
-0x71000f7348,908,fn_71000f7348,unknown,engine/base?,U
+0x71000f7348,908,fn_71000f7348,unknown,engine/base?,O
 0x71000f76d4,60,fn_71000f76d4,unknown,unknown,O
 0x71000f7710,240,fn_71000f7710,unknown,unknown,O
 0x71000f7800,3632,fn_71000f7800,unknown,engine/base?,M

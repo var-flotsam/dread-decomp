@@ -112,12 +112,13 @@ static_assert(__builtin_offsetof(UnkSoundSystem, field_0x3f0) == 0x3f0, "");
 static_assert(__builtin_offsetof(UnkSoundSystem, field_0x4b8) == 0x4b8, "");
 static_assert(__builtin_offsetof(UnkSoundSystem, field_0x400788) == 0x400788, "");
 
-void fn_71000f7348(UnkSoundSystem* self);
+struct UnkSoundSystem_l0f7348;
+void fn_71000f7348(UnkSoundSystem_l0f7348* self);
 UnkSoundSystem* fn_71000f7710(UnkSoundSystem* self);
 
 UnkSoundSystem* fn_71000f704c(UnkSoundSystem* self) {
     if (g_unk_7101d685c8)
-        fn_71000f7348(self);
+        fn_71000f7348(reinterpret_cast<UnkSoundSystem_l0f7348*>(self));
     self->field_0x400788.Destroy();
     self->field_0x4b8.Destroy();
     self->field_0x490.Destroy();

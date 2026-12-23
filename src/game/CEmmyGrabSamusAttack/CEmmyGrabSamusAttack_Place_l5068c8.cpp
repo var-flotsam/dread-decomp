@@ -260,7 +260,7 @@ void fn_71005068c8(UnkEmmyGrabAttack_A3_b67* attack, f32 a, f32 b, f32 c, bool d
     if (self->stage && self->stage->id == 3)
         grab = grab->third;
 
-    self->place = reinterpret_cast<const UnkGrabPlace_l5068c8&>(static_cast<const UnkGrabSpot_l50747c&>(
+    self->place = reinterpret_cast<const UnkGrabPlace_l5068c8&>(static_cast<const UnkGrabSpot&>(
         fn_710050747c(reinterpret_cast<UnkGrabOwner_l50747c*>(attack), a, b, c, d)));
     if (snap)
         self->place.snap = true;

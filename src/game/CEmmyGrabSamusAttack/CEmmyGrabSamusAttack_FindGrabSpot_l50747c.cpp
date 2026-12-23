@@ -11,6 +11,7 @@
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGrabSpot.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3Bits.h"
@@ -23,10 +24,6 @@ struct UnkNameHolder_50816c;
 u32 fn_710050816c(UnkNameHolder_50816c* self);
 f32 fn_7100977c88(void*, char* owner);
 extern base::global::CStrId g_unk_71726de5b0 __attribute__((visibility("hidden")));
-
-void fn_71005084dc(UnkActor* owner, UnkGrabSpot_l50747c* spot, UnkGrabSide_l50747c* first,
-                   UnkGrabSide_l50747c* second, f32 speed, f32 other_speed, f32 a, f32 b, f32 c,
-                   f32 range, bool flag, void* extra);
 
 struct UnkGrabOwner_l50747c {
     u8 pad_0x0[0x8];
@@ -104,7 +101,7 @@ static inline CVector3D Pos(const UnkActor* actor) {
 }
 
 // Moves `spot` to the first spot whose area holds the owner; false when one was found, else `allow`.
-static inline bool TakeListedSpot(UnkGrabOwner_l50747c* self, UnkEmmyAIState_l50747c* state, UnkGrabSpot_l50747c& spot,
+static inline bool TakeListedSpot(UnkGrabOwner_l50747c* self, UnkEmmyAIState_l50747c* state, UnkGrabSpot& spot,
                                   s32 allow) {
     for (UnkGrabSpotEntry_l50747c*& entry : state->spots) {
         if (!HasActor(entry->area_ref) || !HasActor(entry->spot_ref) ||
@@ -130,7 +127,7 @@ static inline bool TakeListedSpot(UnkGrabOwner_l50747c* self, UnkEmmyAIState_l50
     return allow != 0;
 }
 
-UnkGrabSpot_l50747c fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 c, bool allow) {
+UnkGrabSpot fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 c, bool allow) {
     UnkActor* player = fn_7100d7c990(self->owner);
     void* player_movement = player->field_0x200;
     UnkMovement_l50747c* movement = static_cast<UnkMovement_l50747c*>(self->owner->field_0x218);
@@ -140,7 +137,7 @@ UnkGrabSpot_l50747c fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 
     fn_7100977bec(static_cast<UnkFlagged*>(player_movement));
     fn_7100977c88(movement, reinterpret_cast<char*>(fn_71008640a4(self->owner->field_0x2a0, &g_unk_71726de5b0)));
 
-    UnkGrabSpot_l50747c spot;
+    UnkGrabSpot spot;
     u32 kind = fn_710050816c(reinterpret_cast<UnkNameHolder_50816c*>(
         static_cast<char*>(fn_7101177d2c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
                                          0xf4061ff25a2163d6)) +
