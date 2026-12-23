@@ -113,7 +113,7 @@ static inline void StartEffect(UnkSwarmSelf_l74ddd8* self, UnkTarget* target) {
     }
     u64 key = obj->field_0xd0->field_0x30;
     if (void* effect = fn_7100e1cb50(manager, &key, g_unk_710164aa18))
-        fn_7100745440(target, effect, 0);
+        fn_7100745440(reinterpret_cast<UnkUnit2560Element*>(target), effect, 0);
 }
 
 // Clears the member's flags and counts it out of its group, removing the group when it was the last.
