@@ -8,6 +8,7 @@
 #include "reflected/CCharClassComponent.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -30,15 +31,22 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBillboardComponent() override;
     u32 iPoolSize;  // 0x58
-    u8 pad_0x5c[0xc];
+    f32 fGroupRadius;  // 0x5c: the property fGroupRadius of its reflection, which the getter reads here (the name is the property's)
+    f32 fBillboardRadius;  // 0x60: the property fBillboardRadius of its reflection, which the getter reads here (the name is the property's)
     base::global::CFilePathStrId sPath;  // 0x68
     base::global::CFilePathStrId sBgPath;  // 0x70
-    u8 pad_0x78[0x30];
+    s32 iTextureWidth;  // 0x78: the property iTextureWidth of its reflection, which the getter reads here (the name is the property's)
+    s32 iTextureHeight;  // 0x7c: the property iTextureHeight of its reflection, which the getter reads here (the name is the property's)
+    base::math::CVector3D vInitialColor;  // 0x80: the property vInitialColor of its reflection, which the getter finds here (the name is the property's)
+    f32 fUniformColorOffset;  // 0x8c: the property fUniformColorOffset of its reflection, which the getter reads here (the name is the property's)
+    base::math::CVector3D vColorOffset;  // 0x90: the property vColorOffset of its reflection, which the getter finds here (the name is the property's)
+    f32 fInitialAlpha;  // 0x9c: the property fInitialAlpha of its reflection, which the getter reads here (the name is the property's)
+    f32 fAlphaOffset;  // 0xa0: the property fAlphaOffset of its reflection, which the getter reads here (the name is the property's)
     base::global::CStrId sBillboardDefaultLoop;  // 0xa8
     base::global::CStrId sBillboardMotionDefaultLoop;  // 0xb0
-    u8 pad_0xb8[0x8];
+    f32 fBillboardMotionDefaultScale;  // 0xb8: the property fBillboardMotionDefaultScale of its reflection, which the getter reads here (the name is the property's)
     base::global::CStrId sGroupMotionDefaultLoop;  // 0xc0
-    u8 pad_0xc8[0x4];
+    f32 fGroupMotionDefaultScale;  // 0xc8: the property fGroupMotionDefaultScale of its reflection, which the getter reads here (the name is the property's)
     bool bUseRotation;  // 0xcc
     u8 pad_0xcd[0x63];
     base::global::CStrId sSoundLoopLot;  // 0x130
@@ -55,11 +63,22 @@ static_assert(sizeof(CCharClassBillboardComponent) == 0x168, "CCharClassBillboar
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCharClassBillboardComponent, iPoolSize) == 0x58, "CCharClassBillboardComponent::iPoolSize");
+static_assert(offsetof(CCharClassBillboardComponent, fGroupRadius) == 0x5c, "CCharClassBillboardComponent::fGroupRadius");
+static_assert(offsetof(CCharClassBillboardComponent, fBillboardRadius) == 0x60, "CCharClassBillboardComponent::fBillboardRadius");
 static_assert(offsetof(CCharClassBillboardComponent, sPath) == 0x68, "CCharClassBillboardComponent::sPath");
 static_assert(offsetof(CCharClassBillboardComponent, sBgPath) == 0x70, "CCharClassBillboardComponent::sBgPath");
+static_assert(offsetof(CCharClassBillboardComponent, iTextureWidth) == 0x78, "CCharClassBillboardComponent::iTextureWidth");
+static_assert(offsetof(CCharClassBillboardComponent, iTextureHeight) == 0x7c, "CCharClassBillboardComponent::iTextureHeight");
+static_assert(offsetof(CCharClassBillboardComponent, vInitialColor) == 0x80, "CCharClassBillboardComponent::vInitialColor");
+static_assert(offsetof(CCharClassBillboardComponent, fUniformColorOffset) == 0x8c, "CCharClassBillboardComponent::fUniformColorOffset");
+static_assert(offsetof(CCharClassBillboardComponent, vColorOffset) == 0x90, "CCharClassBillboardComponent::vColorOffset");
+static_assert(offsetof(CCharClassBillboardComponent, fInitialAlpha) == 0x9c, "CCharClassBillboardComponent::fInitialAlpha");
+static_assert(offsetof(CCharClassBillboardComponent, fAlphaOffset) == 0xa0, "CCharClassBillboardComponent::fAlphaOffset");
 static_assert(offsetof(CCharClassBillboardComponent, sBillboardDefaultLoop) == 0xa8, "CCharClassBillboardComponent::sBillboardDefaultLoop");
 static_assert(offsetof(CCharClassBillboardComponent, sBillboardMotionDefaultLoop) == 0xb0, "CCharClassBillboardComponent::sBillboardMotionDefaultLoop");
+static_assert(offsetof(CCharClassBillboardComponent, fBillboardMotionDefaultScale) == 0xb8, "CCharClassBillboardComponent::fBillboardMotionDefaultScale");
 static_assert(offsetof(CCharClassBillboardComponent, sGroupMotionDefaultLoop) == 0xc0, "CCharClassBillboardComponent::sGroupMotionDefaultLoop");
+static_assert(offsetof(CCharClassBillboardComponent, fGroupMotionDefaultScale) == 0xc8, "CCharClassBillboardComponent::fGroupMotionDefaultScale");
 static_assert(offsetof(CCharClassBillboardComponent, bUseRotation) == 0xcc, "CCharClassBillboardComponent::bUseRotation");
 static_assert(offsetof(CCharClassBillboardComponent, sSoundLoopLot) == 0x130, "CCharClassBillboardComponent::sSoundLoopLot");
 static_assert(offsetof(CCharClassBillboardComponent, fSoundLoopLotAmountPct) == 0x138, "CCharClassBillboardComponent::fSoundLoopLotAmountPct");

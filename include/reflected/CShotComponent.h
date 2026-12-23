@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassShotComponent;
+
 class CShotComponent : public CComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -27,6 +29,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CShotComponent() override;
-    u8 pad_0x3d[0xb3];
+    CCharClassShotComponent* shot_def;  // 0x40: the component's definition as a CCharClassShotComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x48[0xa8];
 };
 static_assert(sizeof(CShotComponent) == 0xf0, "CShotComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CShotComponent, shot_def) == 0x40, "CShotComponent::shot_def");
+#pragma GCC diagnostic pop

@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassFXComponent;
+
 class CFXComponent : public CSceneComponent {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -30,11 +32,13 @@ public:
     alignas(4) u8 pad_0x48[0xcc];
     f32 fSelectedLowRadius;  // 0x114
     f32 fSelectedHighRadius;  // 0x118
-    u8 pad_0x11c[0x94];
+    u8 pad_0x11c[0x8c];
+    CCharClassFXComponent* fx_def;  // 0x1a8: the component's definition as a CCharClassFXComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CFXComponent) == 0x1b0, "CFXComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CFXComponent, fSelectedLowRadius) == 0x114, "CFXComponent::fSelectedLowRadius");
 static_assert(offsetof(CFXComponent, fSelectedHighRadius) == 0x118, "CFXComponent::fSelectedHighRadius");
+static_assert(offsetof(CFXComponent, fx_def) == 0x1a8, "CFXComponent::fx_def");
 #pragma GCC diagnostic pop

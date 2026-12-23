@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassEnemyMovement;
+
 class CEnemyMovement : public CCharacterMovement {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -23,6 +25,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEnemyMovement() override;
-    u8 pad_0x6e8[0x1538];
+    u8 pad_0x6e8[0x1530];
+    CCharClassEnemyMovement* enemy_movement_def;  // 0x1c18: the component's definition as a CCharClassEnemyMovement, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
 };
 static_assert(sizeof(CEnemyMovement) == 0x1c20, "CEnemyMovement size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CEnemyMovement, enemy_movement_def) == 0x1c18, "CEnemyMovement::enemy_movement_def");
+#pragma GCC diagnostic pop

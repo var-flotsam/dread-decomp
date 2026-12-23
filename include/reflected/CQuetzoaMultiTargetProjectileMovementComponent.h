@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassQuetzoaMultiTargetProjectileMovementComponent;
+
 class CQuetzoaMultiTargetProjectileMovementComponent : public CProjectileMovement {
 public:
     // The reflection functions it has (src/reflection/) and its descriptor, whose traits are defined there.
@@ -23,6 +25,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CQuetzoaMultiTargetProjectileMovementComponent() override;
-    u8 pad_0x5d0[0x50];
+    CCharClassQuetzoaMultiTargetProjectileMovementComponent* quetzoa_multi_target_projectile_movement_def;  // 0x5d0: the component's definition as a CCharClassQuetzoaMultiTargetProjectileMovementComponent, or null when it is not one (the name is inferred, like CUsableComponent's usable_def)
+    u8 pad_0x5d8[0x48];
 };
 static_assert(sizeof(CQuetzoaMultiTargetProjectileMovementComponent) == 0x620, "CQuetzoaMultiTargetProjectileMovementComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CQuetzoaMultiTargetProjectileMovementComponent, quetzoa_multi_target_projectile_movement_def) == 0x5d0, "CQuetzoaMultiTargetProjectileMovementComponent::quetzoa_multi_target_projectile_movement_def");
+#pragma GCC diagnostic pop
