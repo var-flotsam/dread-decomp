@@ -17,9 +17,9 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/TypeObject.h"
-#include "reflected/CEmmyAutoForbiddenEdgesDef.h"
-#include "reflected/CEmmyAutoGlobalSmartLinkDef.h"
 #include "reflected/CEmmyOverrideDeathPositionDef.h"
+#include "reflected/CEmmyAutoGlobalSmartLinkDef.h"
+#include "reflected/CEmmyAutoForbiddenEdgesDef.h"
 #include "base/reflection/ValueOps.h"
 namespace base::global { class CStrId; }
 namespace base::global { template <class> class CRntVector; }

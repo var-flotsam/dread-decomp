@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/NavigationCallback.h"
+#include "reflected/IPath.h"
 #include "types.h"
 
 class SLogicPath;
@@ -33,7 +34,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFlyingFollowPathAction() override;
     SLogicPath* path = nullptr;  // 0x30: the path to follow: the logicPath of the actor wpPathToFollow links to (the name is inferred)
-    s32 path_type = 3;  // 0x38: the AI component's ePathType, an IPath::EType (3 is Loop) (the name is inferred)
+    IPath::EType path_type = IPath::EType::Loop;  // 0x38: the AI component's ePathType (the name is inferred)
     f32 fAcceleration;  // 0x3c
     f32 fSpeedMultiplier;  // 0x40
     f32 fHareDistance;  // 0x44
