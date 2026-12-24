@@ -455,10 +455,10 @@ struct UnkPlacedCircle : UnkCircle2D {
 };
 
 typedef UnkColliderResult (*UnkCollectionPairFn)(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink,
-                                          u32 x6);
-UnkColliderResult fn_7100d5244c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6);
-UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6);
-UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6);
+                                          u16 options);
+UnkColliderResult fn_7100d5244c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
+UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
+UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
 UnkColliderResult fn_7100d656a0(UnkShape* self, const UnkShape8Geometry* shape, const CVector3D* dir, UnkLocalQuery* query);
 UnkColliderResult fn_7100d65200(UnkShape* self, const UnkBox2D* shape, const CVector3D* dir, UnkLocalQuery* query);
 UnkColliderResult fn_7100d64d3c(UnkShape* self, const UnkCircle2D* shape, const CVector3D* dir, UnkLocalQuery* query);
@@ -852,7 +852,7 @@ UnkColliderResult fn_7100d5635c(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
 // reported. Most pairs place one shape in the other's frame, collect the points and report them
 // through fn_7100d53b2c at the frame's translation; the polygon collection and oriented pairs have
 // their own handlers. Unhandled pairs give an empty result.
-UnkColliderResult fn_7100d52fcc(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6);
+UnkColliderResult fn_7100d52fcc(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
 bool fn_7100129910(const void* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
 UnkColliderResult fn_7100d64750(const void* a, const void* b, const base::math::CVector2D* delta, bool flag,
                          UnkLocalQuery* query);

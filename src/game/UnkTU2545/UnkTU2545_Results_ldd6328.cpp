@@ -115,7 +115,7 @@ void fn_7100dd6328(UnkResultsPanel_ldd6328* self) {
         fn_7100fd3804(music);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(music);
     }
-    fn_7100fdb9e0(static_cast<UnkMgr_0xf18*>(music), 1, 1, -1.0f, 0.0f);
+    fn_7100fdb9e0(static_cast<UnkMgr_0xf18*>(music), 1, true, -1.0f, 0.0f);
 
     u32 seconds = self->field_0xe0 ? self->field_0xc8 : self->field_0xd4;
     char buf[0x80];

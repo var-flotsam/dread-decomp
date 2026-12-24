@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71002121b8,256,drafts/game/UnkTU300/fn_71002121b8.cpp,operations,57.8,27,match-fd-pilot1,first draft: Scales the box about a point: reads vf_0x48 (centre); vf_0x38 (min); vf_0x40 (max); then sets max via vf_0x30 and min vi; any-kind test (RULES 11; 2026-12-03): fail; call 3 gets another value in argument v0; not to be promoted unchanged
+0x71002121b8,256,drafts/game/UnkTU300/UnkTU300_ScaleBounds_l2121b8.cpp,registers or order,62.5,24,lanec14,same instructions; the max.x and scale loads and the two corners' subtractions are scheduled in another order;

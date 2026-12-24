@@ -1,0 +1,155 @@
+// Unit 110 (2D geometry): a segment against a circle. The segment's line meets the circle where the
+// quadratic along it has roots in [0, 1]; a touching line gives one contact, a crossing one up to two.
+// With no contact and `flag` set, a segment start inside the circle gives a contact at its middle.
+// Names and layouts are placeholders.
+#include <math.h>
+
+#include "base/math/CVectorOps.h"
+#include "base/math/UnkScaleTolerance.h"
+#include "base/math/UnkSegment2D.h"
+#include "game/UnkCircle2D.h"
+#include "game/UnkTU107.h"
+#include "types.h"
+
+using base::math::CVector2D;
+using base::math::CVector3D;
+
+// One contact point (0x2c bytes): the position, two vectors that belong to the first and the
+// second shape of the pair (swapped when the pair is reported the other way round), and flags.
+struct UnkContactPoint {
+    CVector3D pos;
+    CVector3D field_0xc;
+    CVector3D field_0x18;
+    u32 field_0x24;
+    u32 flags;
+
+    // Marks the point as set at `p`.
+    void SetPoint(const CVector3D& p) {
+        pos.z = p.z;
+        pos.x = p.x;
+        pos.y = p.y;
+        flags |= 8;
+    }
+};
+static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
+
+// The contact points a shape pair test writes: a count, then up to N points.
+template <u32 N>
+struct UnkContactBuffer {
+    u32 count;
+    UnkContactPoint points[N];
+
+    // The point at `index`; the points up to it are zeroed and counted when it lies past the count.
+    UnkContactPoint& At(u32 index) {
+        u32 size = index + 1;
+        if (count < size) {
+            __builtin_memset(&points[count], 0, (u64)(size - count) * sizeof(UnkContactPoint));
+            count = size;
+        }
+        return points[index];
+    }
+
+    // Counts a first point, zeroed.
+    void AddFirst() {
+        __builtin_memset(points, 0, sizeof(UnkContactPoint));
+        count = 1;
+    }
+};
+
+struct UnkCapsule2D;
+
+inline bool IsNear_l1271d0(const f32& a, const f32& b) {
+    return a + g_unk_7101647774 >= b && a - g_unk_7101647774 <= b;
+}
+
+// Appends a point with the normal of the first shape and that of the second.
+static inline void AddContact(UnkContactBuffer<2>* out, f32 x, f32 y, f32 ax, f32 ay, f32 bx, f32 by) {
+    UnkContactPoint& c = out->At(out->count);
+    c.pos.x = x;
+    c.pos.y = y;
+    c.pos.z = 0.0f;
+    c.field_0xc.x = ax;
+    c.field_0xc.y = ay;
+    c.field_0xc.z = 0.0f;
+    c.field_0x18.x = bx;
+    c.field_0x18.y = by;
+    c.field_0x18.z = 0.0f;
+    c.field_0x24 = 0;
+    c.flags = 0x38;
+}
+
+static inline const CVector2D& Center(const UnkCircle2D& circle) {
+    return reinterpret_cast<const CVector2D&>(circle);
+}
+
+// The unit vector along (x, y), or (x, y) itself when it is zero.
+static inline void Normalize(f32& x, f32& y) {
+    f32 length = sqrtf(x * x + y * y);
+    if (length != 0.0f) {
+        x = x / length;
+        y = y / length;
+    }
+}
+
+// The contact where the segment, at `t` along its direction, crosses the circle: the segment's normal
+// and the circle's outward normal there.
+static inline void AddCrossing(const UnkSegment2D* seg, const UnkCircle2D* circle, UnkContactBuffer<2>* out,
+                               f32 direction_x, f32 direction_y, f32 t) {
+    f32 x = direction_x * t + seg->start.x;
+    f32 y = direction_y * t + seg->start.y;
+    UnkVec2Result normal = fn_7100125e78(seg);
+    f32 outward_x = x - circle->x;
+    f32 outward_y = y - circle->y;
+    Normalize(normal.x, normal.y);
+    Normalize(outward_x, outward_y);
+    AddContact(out, x, y, normal.x, normal.y, outward_x, outward_y);
+}
+
+bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag) {
+    const UnkSegment2D* seg = static_cast<const UnkSegment2D*>(b);
+    if (IsNear_l1271d0(seg->start.x, seg->end.x) && IsNear_l1271d0(seg->start.y, seg->end.y))
+        return false;
+    CVector2D direction = seg->end - seg->start;
+    f32 qa = LengthSq(direction);
+    if (fabsf(qa) <= 1.1920929e-11f)
+        return false;
+
+    // The points start + t * direction on the circle: qa t^2 + qb t + qc = 0.
+    CVector2D from_center = seg->start - Center(*a);
+    f32 qb = 2.0f * Dot(direction, from_center);
+    f32 qc = LengthSq(from_center) - a->radius * a->radius;
+    f32 disc = qb * qb + qa * -4.0f * qc;
+    if (disc < 0.0f)
+        return false;
+
+    if (disc == 0.0f) {
+        f32 t = qb / (qa * -2.0f);
+        if (t >= 0.0f && t <= 1.0f) {
+            CVector2D point = seg->start + direction * t;
+            CVector2D inward = Center(*a) - point;
+            Normalize(inward);
+            AddContact(out, point.x, point.y, inward.x, inward.y, -inward.x, -inward.y);
+            return true;
+        }
+    } else {
+        f32 root = sqrtf(disc);
+        f32 neg_b = -qb;
+        f32 t1 = (neg_b + root) / (qa + qa);
+        if (t1 >= 0.0f && t1 <= 1.0f)
+            AddCrossing(seg, a, out, direction.x, direction.y, t1);
+        f32 t2 = (neg_b - root) / (qa + qa);
+        if (t2 >= 0.0f && t2 <= 1.0f)
+            AddCrossing(seg, a, out, direction.x, direction.y, t2);
+    }
+
+    if (out->count == 0 && flag) {
+        // The circle holds the segment's start: the contact is the segment's middle.
+        if (fn_710010f838(a, static_cast<const UnkCapsule2D*>(b), 0.0f)) {
+            if (out->count == 0)
+                out->AddFirst();
+            CVector2D middle = (seg->start + seg->end) * 0.5f;
+            out->points[0].SetPoint(CVector3D{middle.x, middle.y, 0.0f});
+        }
+    }
+    return out->count != 0;
+}

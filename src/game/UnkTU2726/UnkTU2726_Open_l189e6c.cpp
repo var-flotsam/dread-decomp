@@ -137,7 +137,7 @@ void fn_7101189e6c(UnkMenu_l18a284* self) {
     RestoreFadeScreen();
 
     MuteSoundGroups(g_unk_7101d4d820, 1);
-    fn_7100fdb9e0(MusicManager(), 1, 1, -1.0f, 0.5f);
+    fn_7100fdb9e0(MusicManager(), 1, true, -1.0f, 0.5f);
     fn_7100fd7b44(reinterpret_cast<UnkMusicMgr_b0019*>(MusicManager()), UnkMaskAll4(),
                   UnkMaskOf<UnkMusicMaskTag>::All(), 0.5f);
     fn_7100108b0c(g_unk_7101d4d820, 5, 0.0f);

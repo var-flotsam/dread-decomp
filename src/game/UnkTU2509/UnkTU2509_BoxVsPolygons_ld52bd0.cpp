@@ -153,16 +153,11 @@ struct UnkCollectionShape_d52bd0 {
 
 UnkColliderResult fn_7100d63870(UnkShape10* self, const UnkBox2D* box, UnkLocalQuery* query, bool flag);
 
-UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6) {
+UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options) {
     UnkCollectionShape_d52bd0* collection = reinterpret_cast<UnkCollectionShape_d52bd0*>(a);
     const Transform* xa = static_cast<const Transform*>(ta);
     const Transform* xb = static_cast<const Transform*>(tb);
     UnkColliderResult result = NoContact();
-    // The option bits (bit 0: only what the tree finds is wanted). The original seems to receive them
-    // as a small type of their own; the shared declaration of this function passes a u32.
-    u16 options = x6;
-    // keeps the option bits a 16-bit value, so their test stays apart from the result's
-    asm("" : "+r"(options));
 
     // The box, moved to where the collection sees it.
     const base::math::Vector3 pa = xa->GetTranslation();
