@@ -31,6 +31,8 @@
 // The descriptor's per-type functions (CType+0x28..+0x68) are the class's value operations. Their
 // roles come from how the engine calls them (CClass.h has the slot types); a class lacks the ones its
 // description leaves out. A function declared and not defined in a source is defined in another.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/reflection/CClass.h"
 #include "types.h"

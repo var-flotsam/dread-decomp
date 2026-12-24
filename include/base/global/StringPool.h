@@ -11,6 +11,8 @@
 // base::global::StringPoolStorage's (base/global/CStrId.h, src/base/global/StringPoolStorage.cpp);
 // the insert, find and release are StringPool_Insert, StringPool_Find and StringPool_Release; what
 // they share besides the layout is in base/global/StringPoolInternals.h.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/global/CRntString.h"
 #include "base/global/ChainedHashSet.h"

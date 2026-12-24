@@ -7,6 +7,8 @@
 // constructor hashes the string "base::reflection::CClass"; "base::reflection::CType" is a
 // reflected type), and CType's sName is the member reflection names. The other members' names are ours,
 // each for what the code that uses it does with it.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

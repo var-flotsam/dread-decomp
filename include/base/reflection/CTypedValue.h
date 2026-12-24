@@ -7,6 +7,8 @@
 // dictionary (base::reflection::Attributes, base/reflection/ReflectedAttributes.h). Built by fn_71000a18d4 from a
 // type descriptor and a pointer to the value (tools/gen_clones.py, kind "field_value"). The members' names are
 // inferred (the engine's are not known); older sources name the class UnkReflValue (base/reflection/UnkReflValue.h).
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "types.h"
 

@@ -5,6 +5,8 @@
 // mercury-engine-data-structures entry names it). The layout is shared by CType+0x90 (default-constructed
 // there: growth step 10, flags 0x3e) and the parameter-type list of a reflected function
 // (CFunction+0x8, filled by fn_7100a19530).
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include <new>
 

@@ -10,6 +10,8 @@
 // AttributeKey, Attributes and TypedValueRef are our names for what they hold; the engine's names
 // for them are not known. An attribute's value is a base::reflection::CTypedValue (the engine's name,
 // base/reflection/CTypedValue.h).
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include <initializer_list>
 #include <type_traits>

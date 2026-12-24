@@ -7,6 +7,8 @@
 // free block and BlockFreeList_Push returns one. The functions are in the default allocator's unit.
 // The game has no RTTI and no string names the type: its name, its members' and its functions' are
 // inferred from that use.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "types.h"
 

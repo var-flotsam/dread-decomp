@@ -4,6 +4,8 @@
 // its free list (base/BlockFreeList.h). Pooled lists and hash sets embed one and make it their node
 // allocator (base/UnkCloneHelpers.h, base/global/ChainedHashSet.h). The game has no RTTI and no string
 // names the type: its name and its members' are inferred from what its virtual functions do.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"

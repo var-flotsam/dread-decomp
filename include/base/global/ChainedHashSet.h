@@ -11,6 +11,8 @@
 // The names are inferred from that use. Reflection's base::global::CRntPooledDictionary<K, V> is not
 // this type: its one collection description (fn_7100ca5c84) gives it 0x88 bytes, its count at +0xc and
 // a list walked in order from +0x40, where this set is 0x90 bytes with its count at +0x44.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/BlockPool.h"
 #include "base/global/CRntVector.h"

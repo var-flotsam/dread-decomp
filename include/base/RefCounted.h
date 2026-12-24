@@ -17,6 +17,8 @@
 // hold one. Other declarations of the same class remain, each with its count in a union and placeholder
 // names for the destructor slots: ::UnkRefCounted (game/UnkCallbackBase.h), UnkRefObject
 // (game_s2/UnkRefObject.h, the base of WeakHandle) and unk_handle::UnkRefCounted (src/game_s7/UnkHandleS7.h).
+//
+// Names, layouts and comments in this file: (checked #1409)
 #include "types.h"
 
 namespace base {

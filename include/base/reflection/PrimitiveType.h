@@ -5,6 +5,8 @@
 // slots. The kind hash is computed from the type's own name, so name and kind share one string.
 // The getters are templates in the original (guard and descriptor reached through the GOT);
 // generated instances live in src/reflection_types/ (tools/gen_types.py).
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/reflection/CClass.h"
 

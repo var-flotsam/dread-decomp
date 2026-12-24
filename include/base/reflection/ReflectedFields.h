@@ -10,6 +10,8 @@
 // registers the member at that offset under its name and type, then adds the field's attributes,
 // each under its key (attr:: below; element:: before the key gives it to a collection's elements). The name's string id lives only for the registration, which is
 // why this is a statement-like macro and not a function. It is used in refl_AddFields(CClass* cls).
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

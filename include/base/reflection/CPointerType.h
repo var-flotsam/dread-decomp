@@ -9,6 +9,8 @@
 // Non-class type getters (refl_GetType<T>) are templates in the original: their guard and
 // static descriptor are reached through the GOT, as weak symbols are under -fPIC. Generated
 // instances live in src/reflection_types/ (tools/gen_types.py).
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/reflection/CClass.h"
 

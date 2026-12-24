@@ -11,6 +11,8 @@
 // `borrowed` is set: then it points at memory the string doesn't own (fn_710007ecb4) and
 // assignments leave it alone. An empty string's text is null, a one-byte block of its own,
 // or a borrowed "".
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/global/CRntVector.h"
 #include "types.h"

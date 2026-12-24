@@ -9,6 +9,8 @@
 // StringPoolStorage, EnsureStringPool, StrIdInline, StrIdBase, and the globals g_string_pool,
 // g_file_path_pool, g_empty_text and g_empty_str_id. None is the engine's name. The pool an id's
 // entry lives in, base::global::StringPool, and the entry, StringPoolEntry, are base/global/StringPool.h.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/global/CRntString.h"
 #include "base/global/StringPool.h"

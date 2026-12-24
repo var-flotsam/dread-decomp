@@ -14,6 +14,8 @@
 // second argument, so its uses keep the type they have:
 //
 //     template <> UnkEnumType base::reflection::TypeObject<EFoo, UnkEnumType>::object asm("g_unk_7101d4d5d0");
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/reflection/CClass.h"
 
