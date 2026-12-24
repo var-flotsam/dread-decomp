@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006c12e8,1960,drafts/game/CSluggerSpitAttack/CSluggerSpitAttack_SpitPosition_l6c12e8.cpp,control flow,99.8,1,laneb5,one branch target: when the owner's AI slot (+0x240) is null the original goes on to the owner null check; our

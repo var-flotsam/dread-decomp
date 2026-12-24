@@ -24,7 +24,7 @@ using base::reflection::ReflectedObject;
 
 struct UnkFrustumView;
 struct UnkBoundSphere;
-s32 fn_71001bab30(const UnkFrustumView* self, UnkBoundSphere* sphere);
+s32 fn_71001bab30(const UnkFrustumView* self, UnkBoundSphere* sphere, void* extra);
 
 namespace {
 
@@ -98,9 +98,7 @@ inline bool IsKindOf(ReflectedObject* object) {
 
 inline s32 TestSphere(const UnkView_lda9990* view, f32 radius, const CVector3D& center) {
     UnkViewSphere_lda9990 sphere(center, radius);
-    // The original passes a null third argument, which the two-parameter definition does not name.
-    auto test = reinterpret_cast<s32 (*)(const UnkFrustumView*, UnkBoundSphere*, void*)>(&fn_71001bab30);
-    return test(view->camera->frustum, reinterpret_cast<UnkBoundSphere*>(&sphere.record), nullptr);
+    return fn_71001bab30(view->camera->frustum, reinterpret_cast<UnkBoundSphere*>(&sphere.record), nullptr);
 }
 
 }  // namespace

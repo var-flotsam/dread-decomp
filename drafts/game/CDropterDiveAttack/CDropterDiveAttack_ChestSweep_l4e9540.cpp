@@ -152,25 +152,23 @@ bool fn_71004e9540(UnkDropterDive_ovb0132* self) {
             Flatten_l4e9540(&end, Scaled_l4e9540(distance, dir) + from);
             CVector2D sweep = {end.x - start.x, end.y - start.y};
 
-            bool hits;
-            {
-                UnkLavaDropsShape_A2_b71 circle(g_unk_7101649ca4, 40.0f);
-                Matrix44 xf = {};
-                xf.m[15] = 1.0f;
-                xf.m[10] = 1.0f;
-                xf.m[5] = 1.0f;
-                xf.m[0] = 1.0f;
-                xf.m[3] = from.x;
-                xf.m[7] = from.y;
-                xf.m[11] = from.z;
-                UnkChestQuery_l4e9540 query(CVector3D{start.x, start.y, 0.0f});
-                hits = SweepShapeAgainstCollisionTree(tree, 0x80429, reinterpret_cast<UnkShape*>(&circle),
-                                                      reinterpret_cast<const UnkMtx44*>(&xf),
-                                                      reinterpret_cast<const Vec2*>(&sweep), &query, false) &&
-                       BelongsTo_l4e9540(query.hit.object.ptr->collider, body);
+            UnkLavaDropsShape_A2_b71 circle(g_unk_7101649ca4, 40.0f);
+            Matrix44 xf = {};
+            xf.m[15] = 1.0f;
+            xf.m[10] = 1.0f;
+            xf.m[5] = 1.0f;
+            xf.m[0] = 1.0f;
+            xf.m[3] = from.x;
+            xf.m[7] = from.y;
+            xf.m[11] = from.z;
+            UnkChestQuery_l4e9540 query(CVector3D{start.x, start.y, 0.0f});
+            if (SweepShapeAgainstCollisionTree(tree, 0x80429, reinterpret_cast<UnkShape*>(&circle),
+                                               reinterpret_cast<const UnkMtx44*>(&xf),
+                                               reinterpret_cast<const Vec2*>(&sweep), &query, false)) {
+                const UnkChestCollider_l4e9540* collider = query.hit.object.ptr->collider;
+                if (BelongsTo_l4e9540(collider, body))
+                    return true;
             }
-            if (hits)
-                return true;
         }
     }
     return false;

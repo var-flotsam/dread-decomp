@@ -961,7 +961,7 @@ address,size,name,name_source,subsystem,status
 0x710061fea4,36,fn_710061fea4,unknown,game/ai?,O
 0x710061fec8,208,CNailongAIComponent_InitAttacks,inferred,game/ai?,O
 0x710061ff98,204,fn_710061ff98,unknown,game/ai?,O
-0x7100620064,2876,fn_7100620064,unknown,game/ai?,U
+0x7100620064,2876,fn_7100620064,unknown,game/ai?,O
 0x7100620ba0,260,fn_7100620ba0,unknown,game/ai?,O
 0x7100620ca4,208,fn_7100620ca4,unknown,game/ai?,O
 0x7100620d74,152,fn_7100620d74,unknown,game/ai?,O
@@ -3923,7 +3923,7 @@ address,size,name,name_source,subsystem,status
 0x710069a74c,96,fn_710069a74c,unknown,game/ai?,O
 0x710069a7ac,56,fn_710069a7ac,unknown,game/ai?,O
 0x710069a7e4,260,fn_710069a7e4,unknown,game/ai?,O
-0x710069a8e8,1364,fn_710069a8e8,unknown,game/ai?,U
+0x710069a8e8,1364,fn_710069a8e8,unknown,game/ai?,O
 0x710069ae3c,368,CScourgeTongueSlashAttack_CheckWithFlatDistanceToTarget,inferred,game/ai?,O
 0x710069afac,460,fn_710069afac,unknown,game/ai?,O
 0x710069b178,436,fn_710069b178,unknown,game/ai?,O
@@ -4038,7 +4038,7 @@ address,size,name,name_source,subsystem,status
 0x710069fa90,356,fn_710069fa90,unknown,game/ai?,m
 0x710069fbf4,564,fn_710069fbf4,unknown,game/ai?,O
 0x710069fe28,508,fn_710069fe28,unknown,game/ai?,m
-0x71006a0024,468,fn_71006a0024,unknown,game/ai?,U
+0x71006a0024,468,fn_71006a0024,unknown,game/ai?,m
 0x71006a01f8,444,fn_71006a01f8,unknown,game/ai?,O
 0x71006a03b4,4,fn_71006a03b4,unknown,game/ai?,O
 0x71006a03b8,200,fn_71006a03b8,unknown,game/ai?,O
@@ -4555,7 +4555,7 @@ address,size,name,name_source,subsystem,status
 0x71006bc178,16,fn_71006bc178,unknown,game/ai?,O
 0x71006bc188,280,CShelmitAIComponent_GetFlee2PatrolWalkId,inferred,game/ai?,O
 0x71006bc2a0,336,CShelmitAIComponent_GetRegularMeleeChargeShotDropProbabilities,inferred,game/ai?,O
-0x71006bc3f0,1320,fn_71006bc3f0,unknown,game/ai?,U
+0x71006bc3f0,1320,fn_71006bc3f0,unknown,game/ai?,O
 0x71006bc918,156,fn_71006bc918,unknown,game/ai?,O
 0x71006bc9b4,28,CShelmitAIComponent::refl_GetDynamicClass,reflection,game/ai,O
 0x71006bc9d0,132,fn_71006bc9d0,unknown,game/ai?,O
@@ -4685,7 +4685,7 @@ address,size,name,name_source,subsystem,status
 0x71006c0e38,524,fn_71006c0e38,unknown,game/ai?,O
 0x71006c1044,196,CSluggerSpitAttack_CanStart,inferred,game/ai?,O
 0x71006c1108,480,fn_71006c1108,unknown,game/ai?,O
-0x71006c12e8,1960,fn_71006c12e8,unknown,game/ai?,U
+0x71006c12e8,1960,fn_71006c12e8,unknown,game/ai?,O
 0x71006c1a90,372,fn_71006c1a90,unknown,game/ai?,O
 0x71006c1c04,1224,fn_71006c1c04,unknown,game/ai?,O
 0x71006c20cc,452,fn_71006c20cc,unknown,game/ai?,m
@@ -5026,7 +5026,7 @@ address,size,name,name_source,subsystem,status
 0x71006cea10,648,fn_71006cea10,unknown,game/ai?,M
 0x71006cec98,404,CTakumakuDashAttack_UpdateTargetSideAndState,inferred,game/ai?,O
 0x71006cee2c,492,fn_71006cee2c,unknown,game/ai?,U
-0x71006cf018,1348,fn_71006cf018,unknown,game/ai?,U
+0x71006cf018,1348,fn_71006cf018,unknown,game/ai?,O
 0x71006cf55c,1364,fn_71006cf55c,unknown,game/ai?,O
 0x71006cfab0,508,fn_71006cfab0,unknown,game/ai?,O
 0x71006cfcac,500,fn_71006cfcac,unknown,game/ai?,O
@@ -5623,7 +5623,7 @@ address,size,name,name_source,subsystem,status
 0x71006e63e8,36,fn_71006e63e8,unknown,game/ai?,O
 0x71006e640c,2308,fn_71006e640c,unknown,game/ai?,O
 0x71006e6d10,464,fn_71006e6d10,unknown,game/ai?,O
-0x71006e6ee0,1300,fn_71006e6ee0,unknown,game/ai?,U
+0x71006e6ee0,1300,fn_71006e6ee0,unknown,game/ai?,O
 0x71006e73f4,500,XParasiteAI_PickWeightedChoice,inferred,game/ai?,O
 0x71006e75e8,364,fn_71006e75e8,unknown,game/ai?,O
 0x71006e7754,100,fn_71006e7754,unknown,game/ai?,O

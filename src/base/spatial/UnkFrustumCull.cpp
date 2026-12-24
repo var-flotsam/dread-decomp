@@ -37,10 +37,11 @@ static_assert(__builtin_offsetof(UnkBoundSphere, plane) == 0x4d, "UnkBoundSphere
 extern const u8 g_unk_71015e9322[6] __attribute__((visibility("hidden")));
 
 // 1 when the sphere is outside a plane, -1 when it is inside all six (or too small to test),
-// 0 when it crosses one. The sphere's start plane moves on with every plane tested.
+// 0 when it crosses one. The sphere's start plane moves on with every plane tested. Callers pass null as the
+// third argument, which is never read.
 // NON_MATCHING(minor): the original computes the fifth plane's inside test (cset) first; the same
 // six compares and ands, scheduled in another order.
-s32 fn_71001bab30(const UnkFrustumView* self, UnkBoundSphere* sphere) {
+s32 fn_71001bab30(const UnkFrustumView* self, UnkBoundSphere* sphere, void*) {
     f32 r = sphere->radius;
     if (r < 0.0001f)
         return -1;

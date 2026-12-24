@@ -67,8 +67,10 @@ struct UnkOptVec3Data_l6b4b88 {
 
 // The optional wrapper: constructing it clears the value and the flag (up to the flag, 13 bytes).
 struct UnkOptVec3_l6b4b88 : UnkOptVec3Data_l6b4b88 {
-    UnkOptVec3_l6b4b88() : UnkOptVec3Data_l6b4b88() {}
-
+    void Clear() {
+        value = Vector3(0.0f, 0.0f, 0.0f);
+        set = false;
+    }
     void Set(const Vector3& v) {
         value = v;
         set = true;
@@ -78,15 +80,15 @@ struct UnkOptVec3_l6b4b88 : UnkOptVec3Data_l6b4b88 {
 // The block handed to the navigation (fn_71006f4b0c), without what its kinds add.
 struct UnkNavParams_l6b4b88 {
     void** vtable;
-    UnkOptVec3_l6b4b88 dir;             // 0x8
+    UnkOptVec3_l6b4b88 dir;          // 0x8
     UnkOpt_l6b4b88<f32> field_0x18;  // 0x18
     u64 field_0x20;
     u64 field_0x28;
     bool field_0x30;
     u32 kind;  // 0x34
 
-    explicit UnkNavParams_l6b4b88(void** kind_vtable)
-        : dir(), field_0x18(), field_0x20(0), field_0x28(0), field_0x30(false) {
+    explicit UnkNavParams_l6b4b88(void** kind_vtable) : field_0x18(), field_0x20(0), field_0x28(0), field_0x30(false) {
+        dir.Clear();
         vtable = kind_vtable;
     }
 };
@@ -167,6 +169,10 @@ struct UnkTurnQueue_l6b4b88 {
     u8 pad_0x10[0x70];
 
     UnkActor* Holder() const { return handle ? reinterpret_cast<UnkActor*>(handle->target) : nullptr; }
+    bool IsHeldBy(UnkActor* actor) const {
+        UnkActor* holder = Holder();
+        return holder == actor && holder;
+    }
 };
 
 // The manager's two queues the Shelmits take turns with.
@@ -208,6 +214,10 @@ static inline ReflectedObject* ShelmitCharClass(UnkShelmitAI_l6b4b88* ai) {
     return char_class && fn_710009d50c(char_class->refl_GetDynamicClass(), fn_71006b8744()) ? char_class : nullptr;
 }
 
+static inline f32 Square(f32 v) {
+    return v * v;
+}
+
 inline CVector3D Position(const UnkActor* actor) {
     CVector3D pos = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
     return pos;
@@ -217,6 +227,15 @@ inline CVector3D Forward(UnkActor* actor) {
     const base::math::Matrix44& m = reinterpret_cast<Transform*>(actor->field_0x38)->GetMatrix();
     CVector3D forward = {m.m[2], m.m[6], m.m[10]};
     return forward;
+}
+
+// Sends the action `id` to the main track with the default blend, from the action's start.
+static inline void PlayOnMainTrack(UnkAnimationComponent* animation, UnkFlags_7101176ea8 mode, u64 id,
+                                   UnkFlags_7101176ea8 layers) {
+    CAnimationComponent_SendActionToTrack(animation, id, kMainTrack,
+                                          reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
+                                          &g_action_blend_time_default, &g_anim_time_ref_start,
+                                          reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&layers));
 }
 
 // Whether the target aims its gun up, at the sheltered Shelmit, with the weapon that calls for it.
@@ -259,8 +278,8 @@ void fn_71006b4b88(UnkRayUpdate_l6b4b88* self, f32 dt) {
              fn_71006bd1e0(&Manager()->field_0x470, self->owner)) ||
             (self->target_close && !fn_710117b348(animation, fn_7100d2b3a8()))) {
             self->state = 3;
-            UnkSendAction(animation, self->target_close ? g_unk_710164a6e8 : g_unk_710164a6f0, kMainTrack, 0,
-                          AllLayers().bits);
+            bool close = self->target_close;
+            PlayOnMainTrack(animation, 0, close ? g_unk_710164a6e8 : g_unk_710164a6f0, AllLayers().bits);
             self->fire_ready = false;
         }
         CShelmitPlasmaRayAttack_SendNavigationParamsByTargetXDistance(reinterpret_cast<UnkPlasmaRayNav_ovb0126*>(self), true);
@@ -313,7 +332,6 @@ void fn_71006b4b88(UnkRayUpdate_l6b4b88* self, f32 dt) {
         if (fn_71006b5c00(reinterpret_cast<UnkPlasmaRayAttack_ovb0126*>(self)))
             fn_71006b430c(reinterpret_cast<UnkPlasmaRayAttack_ovb0126*>(self));
         UnkNavParams5_l6b4b88 params;
-        params.dir = UnkOptVec3_l6b4b88();
         params.field_0x3c.Set(true);
         fn_71006f4b0c(navigation, &params, 1);
         if (!fn_710117ae38(animation, 0x52b2c974f41e0eae, false) &&
@@ -325,13 +343,11 @@ void fn_71006b4b88(UnkRayUpdate_l6b4b88* self, f32 dt) {
         movement->SetField0xf9(true);
         if (!fn_710117b348(animation, fn_7100cf3508()) && !fn_710117ae38(animation, 0x1492f2da55892351, false))
             UnkSendAction(animation, 0x1492f2da55892351, kMainTrack, 0, AllLayers().bits);
-        UnkActor* holder = Manager()->field_0x3f0.Holder();
-        if (holder != self->owner || !holder)
+        if (!Manager()->field_0x3f0.IsHeldBy(self->owner))
             break;
         if (self->stay_time > 0.001f) {
             self->stay_time -= dt;
-            f32 leave = self->data->leave_distance;
-            if (!(base::math::DistanceSq(Position(target), self->target_pos) > leave * leave))
+            if (!(base::math::LengthSq(Position(target) - self->target_pos) > Square(self->data->leave_distance)))
                 break;
         }
         fn_71006bd4f0(&Manager()->field_0x3f0, self->owner);
