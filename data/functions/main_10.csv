@@ -4383,7 +4383,7 @@ address,size,name,name_source,subsystem,status
 0x71010daf1c,360,fn_71010daf1c,unknown,game/player?,O
 0x71010db084,180,fn_71010db084,unknown,game/player?,O
 0x71010db138,1264,fn_71010db138,unknown,game/player?,m
-0x71010db628,316,fn_71010db628,unknown,game/player?,U
+0x71010db628,316,fn_71010db628,unknown,game/player?,O
 0x71010db764,148,fn_71010db764,unknown,game/player?,O
 0x71010db7f8,80,fn_71010db7f8,unknown,game/player?,O
 0x71010db848,8,fn_71010db848,unknown,game/player?,O

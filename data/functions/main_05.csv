@@ -2935,7 +2935,7 @@ address,size,name,name_source,subsystem,status
 0x71005a4bd8,16,fn_71005a4bd8,unknown,game/ai?,O
 0x71005a4be8,156,fn_71005a4be8,unknown,game/ai?,O
 0x71005a4c84,108,fn_71005a4c84,unknown,game/ai?,O
-0x71005a4cf0,428,fn_71005a4cf0,unknown,game/ai?,U
+0x71005a4cf0,428,fn_71005a4cf0,unknown,game/ai?,O
 0x71005a4e9c,556,fn_71005a4e9c,unknown,game/ai?,O
 0x71005a50c8,36,fn_71005a50c8,unknown,game/ai?,O
 0x71005a50ec,36,fn_71005a50ec,unknown,game/ai?,O
@@ -3059,7 +3059,7 @@ address,size,name,name_source,subsystem,status
 0x71005aa4b4,2248,fn_71005aa4b4,unknown,game/ai?,O
 0x71005aad7c,220,fn_71005aad7c,unknown,game/ai?,O
 0x71005aae58,24,fn_71005aae58,unknown,game/ai?,O
-0x71005aae70,528,fn_71005aae70,unknown,game/ai?,U
+0x71005aae70,528,fn_71005aae70,unknown,game/ai?,O
 0x71005ab080,272,fn_71005ab080,unknown,game/ai?,O
 0x71005ab190,644,fn_71005ab190,unknown,game/ai?,m
 0x71005ab414,296,fn_71005ab414,unknown,game/ai?,O
@@ -5397,7 +5397,7 @@ address,size,name,name_source,subsystem,status
 0x71005fe88c,336,fn_71005fe88c,unknown,game/ai?,O
 0x71005fe9dc,44,fn_71005fe9dc,unknown,game/ai?,O
 0x71005fea08,64,fn_71005fea08,unknown,game/ai?,O
-0x71005fea48,604,fn_71005fea48,unknown,game/ai?,U
+0x71005fea48,604,fn_71005fea48,unknown,game/ai?,O
 0x71005feca4,412,fn_71005feca4,unknown,game/ai?,O
 0x71005fee40,2688,fn_71005fee40,unknown,game/ai?,U
 0x71005ff8c0,48,fn_71005ff8c0,unknown,game/ai?,O

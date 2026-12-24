@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006a1324,676,drafts/game/UnkTU1036/fn_71006a1324.cpp,control flow,30.8,101,lean-r2ki,UnkVec2Result arg is copied after fn_710007b430 (original projects straight into it: wants a projecting ctor);
+0x71006a1324,676,drafts/game/UnkTU1036/UnkTU1036_ClipSegment_l6a1324.cpp,control flow,50.9,82,laneb9,control flow; 15 vs 16 branches: the original's reference holder keeps an is-null flag (0 for a live reference

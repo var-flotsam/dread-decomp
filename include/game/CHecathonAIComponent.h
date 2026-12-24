@@ -16,6 +16,8 @@ void fn_71005a9eac(UnkHecathonAI_b60* self);
 void fn_71005ab918(UnkHecathonAI_b60* self);
 // Whether the actor may keep its current turn.
 bool fn_71005ab190(UnkHecathonAI_b60* self);
+// Moves the plankton strip above the actor; `keep` leaves it as it stands.
+void fn_71005aae70(UnkHecathonAI_b60* self, f32 dt, bool keep);
 
 struct UnkHecathonKey_b60;
 extern UnkHecathonKey_b60 g_unk_710164a0b8;  // reached through the GOT

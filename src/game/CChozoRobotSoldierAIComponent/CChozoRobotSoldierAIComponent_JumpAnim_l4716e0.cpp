@@ -25,13 +25,6 @@ struct UnkString80_l471920 : UnkBufferString<0x80, g_unk_7101a1b750> {
 // A copy of `text` with every `from` replaced by `to`.
 UnkString80_l471920 fn_7100471920(const CRntString* text, const char* from, const char* to);
 
-struct UnkRobotSoldierTuning_ovb0002 {
-    u8 pad_0x0[0x2c];
-    f32 field_0x2c;  // the timer's limit
-    u8 pad_0x30[0x20];
-    f32 field_0x50;  // a chance, 0 to 1
-};
-
 struct UnkJumpActor_l4716e0 {
     u8 pad_0x0[0x220];
     UnkStruct_7101176ea8* animations;  // 0x220
@@ -69,7 +62,7 @@ void fn_71004716e0(UnkRobotSoldierAI_l4716e0* self, UnkJumpInfo_l4716e0* info, C
     bool replaced = false;
     if (info->field_0x2 != -1 && info->field_0x1e != -1 &&
         (!self->field_0x121e ||
-         (!(self->timer >= g_tunable_char_class_chozo_robot_soldier_ai_component.field_0x2c) && IsWellAbove(info->field_0x8, info->field_0x24)))) {
+         (!(self->timer >= g_tunable_char_class_chozo_robot_soldier_ai_component.fTimeToChargeBeam) && IsWellAbove(info->field_0x8, info->field_0x24)))) {
         ++anim->data->reads;
         const CRntString& name = anim->data->String();
         if (CRntString_Find(&name, "_spinjump", 0) >= 0) {

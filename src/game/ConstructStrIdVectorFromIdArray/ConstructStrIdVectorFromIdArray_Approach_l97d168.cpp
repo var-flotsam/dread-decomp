@@ -103,7 +103,7 @@ struct UnkApproach_l97d168 {
 
 typedef base::math::Vector3 (*UnkPointFn_l97d168)(UnkPositionSource_b0249* self);
 
-void fn_710099c184(UnkGrappleState_l97d168* self, UnkMoveData_l97d168* data);
+bool fn_710099c184(UnkGrappleState_l97d168* self, UnkMoveData_l97d168* data);
 struct UnkTurnTarget_l983970;
 struct UnkParams_l983e00;
 void fn_710097d3f8(UnkApproach_l97d168* self, UnkMoveData_l97d168* data);
