@@ -148,7 +148,7 @@ struct UnkActorLights_l065c4c {
 };
 
 // The id's string, counting the read.
-inline const CRntString* CountedString(const CStrId& id) {
+static inline const CRntString* CountedString(const CStrId& id) {
     ++id.data->reads;
     return &id.data->string;
 }

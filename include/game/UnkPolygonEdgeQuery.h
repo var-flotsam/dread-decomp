@@ -12,6 +12,8 @@
 struct UnkPolygon2D;
 using UnkPointFilter = std::function<bool(const base::math::CVector2D&)>;
 using UnkEdgeVisitor = std::function<void(u32, const UnkSegment2D&)>;
+// Checked here so that both are complete types in every unit that names the query.
+static_assert(sizeof(UnkPointFilter) == sizeof(UnkEdgeVisitor), "std::function layout");
 
 void fn_7100117ba0(const UnkPolygon2D* polygon, const base::math::CVector2D* point, s32* edge, f32* t,
                    base::math::CVector2D* closest, f32* distance, bool flag, UnkPointFilter filter,

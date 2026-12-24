@@ -35,7 +35,7 @@ struct UnkAttack_7100688c18 {
     UnkOwner_7100688c18* field_0x8;  // 0x8
 };
 
-inline f32 DistanceSq(const CVector2D& a, const CVector2D& b) {
+inline f32 DistanceSq_l688c18(const CVector2D& a, const CVector2D& b) {
     return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y);
 }
 
@@ -60,6 +60,6 @@ f32 fn_7100688c18(UnkAttack_7100688c18* self) {
     CVector2D end = {path->points[last].x, path->points[last].y};
     f32 facing = fn_710002614c(&self->field_0x8->field_0x38).m[2];
     if (facing > 0.0f)
-        return DistanceSq(end, here);
-    return DistanceSq(first, here);
+        return DistanceSq_l688c18(end, here);
+    return DistanceSq_l688c18(first, here);
 }

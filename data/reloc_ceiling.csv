@@ -5785,6 +5785,7 @@ generated:0x71012040c8,unresolved,3,
 0x71003d0670,unresolved,15,
 0x71003eea0c,unresolved,4,
 0x71003f0aac,unresolved,4,
+0x71003f1594,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-24; why: every instruction matches; the shared zero 0x71726b5354 and its guard 0x71726b5358, as fn_7100ac3184 names them; the source before this change named both by address and every reference was checked"
 0x71003f3c6c,unresolved,2,
 0x71003fc8f4,unresolved,20,
 0x71003ffe6c,unresolved,20,
