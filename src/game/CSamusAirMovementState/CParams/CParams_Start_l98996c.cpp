@@ -50,6 +50,7 @@ struct UnkHangParams_l98996c : UnkMoveParams_l98996c {
     void* field_0x70;
     Vector3 field_0x78;
     UnkSegment2D segment;  // 0x84
+    u32 field_0x98;
     u32 field_0x9c;
 
     UnkHangParams_l98996c()
@@ -60,7 +61,7 @@ struct UnkHangParams_l98996c : UnkMoveParams_l98996c {
           field_0x70(nullptr),
           field_0x78(0.0f, 0.0f, 0.0f),
           segment(g_unk_710164b334, g_unk_710164b334) {
-        segment.field_0x14 = 0xffffffff;
+        field_0x98 = 0xffffffff;
         field_0x9c = 0xffffffff;
     }
 };
