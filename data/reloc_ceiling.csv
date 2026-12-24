@@ -5991,6 +5991,7 @@ generated:0x71012040c8,unresolved,3,
 0x710091e260,unresolved,4,
 0x7100923d60,unresolved,7,
 0x7100928c0c,unresolved,8,
+0x710093094c,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a4-20261223: every instruction matches; EnsureStringPool's s_holder and its guard through the shared header
 0x7100938ba0,unresolved,4,
 0x7100939804,unresolved,4,
 0x710093a130,unresolved,4,
@@ -6009,6 +6010,7 @@ generated:0x71012040c8,unresolved,3,
 0x71009aadf4,unresolved,4,
 0x71009b0f24,unresolved,12,"classes: own-static 12; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
 0x71009b7c9c,unresolved,4,
+0x71009b9f6c,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a4-20261223: every instruction matches; EnsureStringPool's s_holder and its guard through the shared header
 0x71009ba9f0,unresolved,5,
 0x71009bafdc,unresolved,7,
 0x71009c4e10,unresolved,5,
@@ -6313,6 +6315,7 @@ generated:0x71012040c8,unresolved,3,
 0x71010f41a0,unresolved,37,"classes: inline-static-dtor 37; by: coordinator; on: 2026-12-22; why: byte-identical functions of batch anyu1222f; the references are the inline string pool's statics and guards, or the function's own statics"
 0x7101100544,unresolved,7,classes: own-static 7; by: coordinator; on: 2026-12-22; why: byte-identical functions of land1222: each function's own local statics and the query mask's inline static
 0x7101104d58,unresolved,20,
+0x7101109858,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a4-20261223: every instruction matches; EnsureStringPool's s_holder and its guard through the shared header
 0x7101120730,unresolved,5,
 0x710112a558,unresolved,5,
 0x7101131b98,unresolved,1,
