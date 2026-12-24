@@ -41,7 +41,7 @@ struct UnkAIAttackId_l134420 : CStrId {
 };
 
 // The component, as this function reads it (the header's placeholder name for it).
-struct UnkCommanderPlayer_b67a2 {
+struct UnkAttackPlayer_l134420 {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkActor* owner;  // 0x30
@@ -52,14 +52,14 @@ struct UnkCommanderPlayer_b67a2 {
     bool field_0x1a8;
 
     bool vf_0x168(const CStrId& id, bool flag, bool arg3, u32 arg4, f32 arg5) {
-        return reinterpret_cast<bool (*)(UnkCommanderPlayer_b67a2*, const CStrId&, bool, bool, u32, f32)>(
+        return reinterpret_cast<bool (*)(UnkAttackPlayer_l134420*, const CStrId&, bool, bool, u32, f32)>(
             vtable[0x168 / 8])(this, id, flag, arg3, arg4, arg5);
     }
     bool vf_0x170(const CStrId& id, bool flag) {
-        return reinterpret_cast<bool (*)(UnkCommanderPlayer_b67a2*, const CStrId&, bool)>(vtable[0x170 / 8])(
+        return reinterpret_cast<bool (*)(UnkAttackPlayer_l134420*, const CStrId&, bool)>(vtable[0x170 / 8])(
             this, id, flag);
     }
-    void vf_0x1c0() { reinterpret_cast<void (*)(UnkCommanderPlayer_b67a2*)>(vtable[0x1c0 / 8])(this); }
+    void vf_0x1c0() { reinterpret_cast<void (*)(UnkAttackPlayer_l134420*)>(vtable[0x1c0 / 8])(this); }
 
     // Starts the attack by its id; the empty id starts it without one.
     bool StartWith(UnkAIAttackEntry_l134420* entry, const CStrId& id, bool flag, u32 arg3, f32 arg5) {
@@ -79,8 +79,9 @@ struct UnkCommanderPlayer_b67a2 {
     }
 };
 
-bool fn_7101134420(UnkCommanderPlayer_b67a2* player, void* entry, bool flag, u32 arg3, const CStrId* name,
+bool fn_7101134420(UnkCommanderPlayer_b67a2* component, void* entry, bool flag, u32 arg3, const CStrId* name,
                    f32 arg5) {
+    UnkAttackPlayer_l134420* player = reinterpret_cast<UnkAttackPlayer_l134420*>(component);
     if (!entry)
         return false;
     void* ai = player->owner->field_0x218;

@@ -92,8 +92,6 @@ struct UnkBellyMineAI_l57c914 {
 };
 
 void fn_710057df04(UnkBellyMineAI_b60* self, bool flag);
-bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
-                   u32 mask, UnkObjB_b189* skip);
 
 struct UnkPoint_l57d040 {
     f32 x;

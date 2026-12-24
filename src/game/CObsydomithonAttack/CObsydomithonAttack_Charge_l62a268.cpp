@@ -20,7 +20,6 @@ struct UnkObsydomithonAttack_l62a3e8;
 
 extern CStrId g_unk_71726f8e00 __attribute__((visibility("hidden")));
 
-const base::reflection::CClass* fn_7100c41d18();  // CCharClassObsydomithonChargePoseTrack::refl_GetClass
 bool fn_71006298d4(UnkObsydomithonCheck_b0119* self);
 void fn_710062a3e8(UnkObsydomithonAttack_l62a3e8* self, bool flag);
 
