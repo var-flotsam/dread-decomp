@@ -3,6 +3,7 @@
 // components name. Names and layouts are placeholders.
 #include <new>
 
+#include "base/UnkNoArg.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -307,7 +308,7 @@ static inline const u64* AIComponentId_l29b5dc() {
     return reinterpret_cast<const u64*>(&GameManagerIdTable().field_0x6c0);
 }
 
-void fn_710029b5dc(void* self, UnkNavLinkRules_l29b5dc* out) {
+void fn_710029b5dc(UnkNoArg, UnkNavLinkRules_l29b5dc* out) {
     UnkNavActorDefList_l29b5dc defs(0xf);
 
     // The definitions of the breakable actors, each once.

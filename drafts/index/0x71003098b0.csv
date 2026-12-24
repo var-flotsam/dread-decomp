@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003098b0,1832,drafts/game/CAbilityGhostAura/CAbilityGhostAura_UpdateDashTrail_l3098b0.cpp,operations,89.3,49,cloud6,one block of 458 instructions left; the set-up of the segment; direction and ray query: same instruction count
+0x71003098b0,1832,drafts/game/CAbilityGhostAura/CAbilityGhostAura_UpdateDashTrail_l3098b0.cpp,registers or order,94.3,26,lanec14,same instructions; one block in another order: the original stores the segment's delta; then the direction's x

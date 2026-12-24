@@ -15,7 +15,7 @@
 using base::global::CStrId;
 
 struct UnkActionInstance_ovb0073;
-void fn_7100c95f74(UnkActionInstance_ovb0073* self, u32 a, bool b, f32 t);
+void fn_7100c95f74(UnkActionInstance_ovb0073* self, bool from_start, bool to_end, f32 t);
 
 struct UnkPropOwner_lb90594 {
     u8 pad_0x0[0x80];
@@ -73,7 +73,7 @@ void CAIAimAngToFrameAction_ApplyAnglePropertyAsFrame(UnkAimAngToFrame_lb90594* 
     UnkAimAI_lb90594* ai = self->owner->ai;
     f32 range = ai && ai->aim ? ai->aim->range : 6.2831855f;
     angle += range * 0.5f;
-    fn_7100c95f74(reinterpret_cast<UnkActionInstance_ovb0073*>(self), 0, true, angle * self->anim->length / range);
+    fn_7100c95f74(reinterpret_cast<UnkActionInstance_ovb0073*>(self), false, true, angle * self->anim->length / range);
     if (char* target = self->owner->field_0x228)
         fn_71011729a8(target);
 }

@@ -177,13 +177,13 @@ static inline s64 TankKind(UnkItemIdArg_l142a28 id, f32 extra) {
 
 // The most tanks of the item's kind the game holds, -1 for an item that is none.
 static inline s64 TankTotal(UnkItemIdArg_l142a28 id, f32 extra) {
-    if (id == g_unk_7172a093a8)
+    if (id.Id() == g_unk_7172a093a8)
         return extra > 2.0f ? 11 : 75;
-    if (id == g_unk_7172a093b0)
+    if (id.Id() == g_unk_7172a093b0)
         return 13;
-    if (id == g_unk_7172a093b8)
+    if (id.Id() == g_unk_7172a093b8)
         return 8;
-    if (id == g_unk_7172a093c0)
+    if (id.Id() == g_unk_7172a093c0)
         return 16;
     return -1;
 }

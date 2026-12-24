@@ -145,7 +145,7 @@ void fn_710074f80c(UnkBossCameraCtrl_ovb0008* self) {
     g_unk_7101d47310->field_0x2230 = base::global::CStrId::Empty();
     UnkMusicState_ovb0008* state = static_cast<UnkMusicManagerView_ovb0008*>(MusicManager())->state;
     if (state && state->kind == 7)
-        fn_7100fdb9e0(reinterpret_cast<UnkMgr_0xf18*>(MusicManager()), 1, 0, -1.0f, 0.5f);
+        fn_7100fdb9e0(reinterpret_cast<UnkMgr_0xf18*>(MusicManager()), 1, false, -1.0f, 0.5f);
     fn_7100e03a78(g_unk_7101d47310, &g_unk_7172710f30);
 }
 
@@ -180,7 +180,7 @@ void fn_710074f6c4(UnkBossCameraCtrl_ovb0008* self) {
             manager->field_0x2230 = *CSpawnPointComponent_GetField0x60TargetId(child);
         }
     }
-    fn_7100fdb9e0(reinterpret_cast<UnkMgr_0xf18*>(MusicManager()), 7, 0, -1.0f, 0.5f);
+    fn_7100fdb9e0(reinterpret_cast<UnkMgr_0xf18*>(MusicManager()), 7, false, -1.0f, 0.5f);
 }
 
 struct UnkBossState_ovb0008 {

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004e4a38,2348,drafts/game/CDredhedDiveAttack/CDredhedDiveAttack_SetState_l4e4a38.cpp,control flow,49.9,289,laneb5,opcodes 97.1% in the same order; every stack slot right; left: the kind=5 store of the direction parameters la

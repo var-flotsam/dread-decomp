@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100722588,1328,drafts/game/CAutofocusAimCameraCtrl/CAutofocusAimCameraCtrl_Update_l722588.cpp,control flow,91.9,27,cloud6,one test in the fitting loop: original ors the two inverted 0.001 band tests and joins have < need with a ccmp

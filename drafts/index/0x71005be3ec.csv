@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005be3ec,2540,drafts/game/UnkTU883/UnkTU883_Update_l5be3ec.cpp,registers or order,96.1,25,laneb4,only x25 and x26 swapped (the component's state at +0x149a0 against the loop's found state and the idle action
+0x71005be3ec,2540,drafts/game/UnkTU883/UnkTU883_Update_l5be3ec.cpp,registers or order,96.1,25,lanea9-guards,equiv_test.py proves this text; held: it names a shared inline static's guard by address so that the prover can place it; and one such name in src/ makes check.py stop verifying that static in every function (about 1270 go over their ceiling). Lands once the prover reads guards from data/inline_statics.csv; or by a byte match

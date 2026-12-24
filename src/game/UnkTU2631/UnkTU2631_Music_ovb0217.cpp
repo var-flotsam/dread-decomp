@@ -22,6 +22,6 @@ void fn_7100fcf28c() {
     if (s && s->state == 2) {
         s32 override_state = mgr->field_0x38c;
         if (override_state == 0x7fffffff || override_state == 2)
-            fn_7100fdb9e0(manager, 1, 0, -1.0f, 0.5f);
+            fn_7100fdb9e0(manager, 1, false, -1.0f, 0.5f);
     }
 }

@@ -243,7 +243,7 @@ void fn_71003aea40(UnkBossAIComponent* component, void* event) {
     if (!self->def->field_0x50f)
         fn_71011a7730(TeamManager(), nullptr);
     if (self->field_0x147e8)
-        fn_7100fdb9e0(MusicManager(), 6, 0, -1.0f, 0.5f);
+        fn_7100fdb9e0(MusicManager(), 6, false, -1.0f, 0.5f);
 
     if (UnkBossPlayer_l3aea40* player = Player()) {
         if (self->def->remove_player_input && player->input) {
