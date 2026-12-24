@@ -32,6 +32,15 @@ def symbol_names():
     return full | {r["name"].rpartition("::")[2]: r["name"] for r in global_names.read()}
 
 
+def inferred_name(address):
+    """The name data/names.csv suggests for a function at global scope, or None: the one its source may define it under."""
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    from dread import names
+    return next((r["name"] for r in names.read() if int(r["address"], 16) == address
+                 and r["name_source"] == "inferred" and "::" not in r["name"]), None)
+
+
 def load_functions():
     """address -> (size, name, status) from data/functions."""
     funcs = {}

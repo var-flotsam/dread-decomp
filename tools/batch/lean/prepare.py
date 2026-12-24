@@ -563,7 +563,7 @@ def main():
         x = int(e["addr"], 16)
         asm, syms = binary.disasm(x, e["size"], funcs)
         decls = sorted({f'#include "{hidx[s][0]}"  // {hidx[s][1]}' for s in syms if s in hidx})
-        e["name"] = funcs[x][1]
+        e["name"] = context.inferred_name(x) or f"fn_{e['addr']}"
         txt = [f"{e['name']} (0x{e['addr']}, {e['size']} bytes), unit {e['unit']} hint '{e['hint']}'", "",
                "Disassembly (calls, globals, strings annotated; read only, never copy into src/):", asm]
         if decls:

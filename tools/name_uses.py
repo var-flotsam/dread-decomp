@@ -7,9 +7,9 @@ Usage: python tools/name_uses.py CLASS::MEMBER [OLD_NAME ...]    # a row of data
 Searches the tracked files a person writes (data tables, include/, src/, drafts/, not the generated ones) and prints,
 each place once:
   names      lines and table rows with one of the names, or with a function's or global's address (evidence written
-             before it had a name). A name with no underscore (`scrolled`) or a placeholder (`field_0x2c`) is an
-             ordinary word, so for a member or a name in a class only lines about its class, or a class derived from it,
-             are listed; the rest are counted
+             before it had a name). A name with no underscore (`scrolled`), a placeholder (`field_0x2c`) or one that
+             another class's name ends in too is an ordinary word, so for a member or a name in a class only lines about
+             its class, or a class derived from it, are listed; the rest are counted
   type       member only: its type's row in data/class_member_types.csv (the type may repeat the claim)
   offset     member only: comments and declarations at its offset in files about those classes (a view's copy of it)
   functions  member only: comments and declarations of the functions its evidence cites, and their data/names.csv rows
@@ -84,7 +84,7 @@ def main() -> int:
     if row or own:
         mark = re.search(r"\(checked (#\d+)\)$", row["source"] if row else own["reason"])
         print(f"{a.name}: " + (f"checked, {mark.group(1)}" if mark else "not checked by a second reader"))
-    pattern = word(names, *([f"(fn|g_unk)_{own['address'][2:]}"] if own and not row else []))
+    pattern = word(names, *([f"(fn_|g_unk_|0x){own['address'][2:]}"] if own and not row else []))
     hits = grep(pattern)
     if not cls or not (row or own):
         show("names", hits, pattern, seen)
@@ -94,7 +94,10 @@ def main() -> int:
     files = {f for f, _, _ in grep(about) if not f.endswith(".csv")}
     files |= {f for f in subprocess.run(["git", "ls-files", "include", "src", "drafts"], cwd=ROOT, capture_output=True,
                                         encoding="utf-8").stdout.splitlines() if re.search(about, f)}
-    plain = {n for n in names if "_" not in n or re.match(r"(field|unk)_0x", n)}
+    others = {n for c, n in [*((r["class"], r["name"]) for r in table),
+                             *((c, n) for c, _, n in (r["name"].rpartition("::") for r in rows("global_names.csv")))]
+              if c != cls}
+    plain = {n for n in names if "_" not in n or re.match(r"(field|unk)_0x", n) or n in others}
     kept = [h for h in hits if h[0] in files or re.search(about, h[2]) or
             any(m.group(1) not in plain for m in re.finditer(pattern, h[2]))]
     show("names", kept, pattern, seen)
@@ -110,7 +113,7 @@ def main() -> int:
                     if h[0] in files and told.search(h[2])], offset, seen)
     named = {r["address"]: r["name"].rpartition("::")[2] for r in rows("names.csv")}
     listed, common = [], []
-    for at in sorted(set(re.findall(r"\bfn_(71[0-9a-f]{8})\b", row["source"]))):
+    for at in sorted(set(re.findall(r"\b(?:fn_|0x)(71[0-9a-f]{8})\b", row["source"]))):
         listed += grep(f"^0x{at},", "data/names.csv")
         found = grep(word([f"fn_{at}", *filter(None, [named.get("0x" + at)])]), *code)
         if len({h[0] for h in found}) > COMMON:
