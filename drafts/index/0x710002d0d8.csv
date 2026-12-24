@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710002d0d8,448,drafts/game/UnkTU36/fn_710002d0d8.cpp,operations,57.1,48,lean-r2kd,loop strength reduction: original keeps ids base self+0x10 and a 0-based index; ours folds the offset into the
+0x710002d0d8,448,drafts/base/reflection/reflection_RunJobs_l02d0d8.cpp,operations,58.0,47,lanec14,same size; only loop strength reduction: original loads ids as (self+0x10)[i] with i from 0; ours self[i] with

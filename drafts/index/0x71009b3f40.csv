@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009b3f40,1360,drafts/game/CSamusStandMovementState/CParams/CParams_Crouch_l9b3f40.cpp,control flow,29.6,236,laneb2,opcodes 94.4%; the load of +0x6e8 is sunk into the atan2f branch by our build (the original loads it before th
+0x71009b3f40,1360,drafts/game/CSamusStandMovementState/CParams/CParams_Crouch_l9b3f40.cpp,operations,0.6,338,laneb14,All but the register choice of the second half agrees (342 vs 340 instructions: x25 saved; x10 kept in x23/x24

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003f8d6c,1344,drafts/game/UnkTU604/UnkTU604_AddActor_l3f8d6c.cpp,control flow,25.8,248,laneb2,low by place; but opcodes 94-97% in the same order and the stack layout now agrees (the group on the stack is
+0x71003f8d6c,1344,drafts/game/UnkTU604/UnkTU604_AddActor_l3f8d6c.cpp,control flow,25.4,250,laneb14,The original tests index == 0 again before the second walk over the groups; ours jumps past that test. An inde

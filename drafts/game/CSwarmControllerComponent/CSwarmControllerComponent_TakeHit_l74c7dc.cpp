@@ -314,11 +314,12 @@ s32 fn_710074c7dc(UnkFlockingSwarm_l738edc* swarm, void* arg, UnkSwarmMember_l73
         if (UnkCollider* shape = hit->shape) {
             if (shape->dirty)
                 shape->UpdateBounds();
-            const f32 minX = shape->minX, minY = shape->minY, maxX = shape->maxX, maxY = shape->maxY;
-            center.x = (minX + maxX) * 0.5f;
-            center.y = (minY + maxY) * 0.5f;
-            f32 width = maxX - minX;
-            f32 height = maxY - minY;
+            const CVector2D low = {shape->minX, shape->minY};
+            const CVector2D high = {shape->maxX, shape->maxY};
+            const CVector2D sum = {low.x + high.x, low.y + high.y};
+            center = CVector2D{sum.x * 0.5f, sum.y * 0.5f};
+            f32 width = high.x - low.x;
+            f32 height = high.y - low.y;
             f32 half = (width > height ? width : height) * 0.5f;
             radius = (melee ? 75.0f : 25.0f) + half;
         }

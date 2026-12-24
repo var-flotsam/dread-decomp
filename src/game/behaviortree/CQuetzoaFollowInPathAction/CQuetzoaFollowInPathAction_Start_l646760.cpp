@@ -52,7 +52,7 @@ struct UnkQuetzoaAI_l646760 {
     bool following;  // 0x14ae8
 };
 
-void fn_710064ac98(UnkQuetzoaAI_l646760* ai);
+bool fn_710064ac98(UnkQuetzoaAI_l646760* ai);
 
 struct UnkQuetzoaOwner_l646760 {
     u8 pad_0x0[0x38];

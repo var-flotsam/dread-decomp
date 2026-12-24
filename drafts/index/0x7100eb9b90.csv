@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100eb9b90,3844,drafts/game/UnkTU2567/fn_7100eb9b90.cpp,operations,63.3,352,lean-r6kb,inset test compiles as or-of-eq with swapped fcsel (original and-of-ne); scheduling of pivot math; icon kept i
+0x7100eb9b90,3844,drafts/game/minimap/CAnimatedValue/SAnimConfig/SAnimConfig_AddIconQuad_leb9b90.cpp,operations,94.5,53,lanec14,961 of 961 instructions; 99.6% in order; the atlas-cell block is now exact. Left: the allocator spills icon (x

@@ -6,6 +6,7 @@
 
 #include "base/math/CVector.h"
 #include "game/CCoreXAIComponent.h"
+#include "game/CDropComponent.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -25,7 +26,6 @@ struct UnkDropOwnerData_l7c4a54 {
 };
 
 // The angle between two sectors.
-extern f32 g_unk_7101a715b8;
 
 static constexpr u32 kClosed = 0xffffffff;
 

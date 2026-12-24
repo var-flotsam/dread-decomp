@@ -4,6 +4,7 @@
 #include <new>
 #include <stdio.h>
 
+#include "base/UnkAtExit.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -25,6 +26,24 @@ using base::global::CRntVector;
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
+
+extern "C" int __cxa_guard_acquire(u64* guard);
+extern "C" void __cxa_guard_release(u64* guard);
+extern UnkGameManagerIdTable g_unk_7101d552d0;
+extern u64 g_unk_7101d57848;  // the table's guard
+void DestroyIdTable_l748708(void* table) asm("_ZN21UnkGameManagerIdTableD1Ev");  // its destructor, as a function
+
+// GameManagerIdTable() with its guard named, so that it can be told from the string pool's.
+inline UnkGameManagerIdTable& IdTable_l748708() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57848), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_7101d57848)) {
+            new (&g_unk_7101d552d0) UnkGameManagerIdTable();
+            __cxa_atexit(DestroyIdTable_l748708, &g_unk_7101d552d0, g_unk_7101a19000);
+            __cxa_guard_release(&g_unk_7101d57848);
+        }
+    }
+    return g_unk_7101d552d0;
+}
 
 struct UnkCloneSubVecTag;
 struct UnkRedenkiNamedList_ovb0084;
@@ -97,11 +116,10 @@ struct UnkSlotDictionary_l748708 : CRntSmallDictionary<UnkSwarmSlot_l74e028, V> 
     UnkSlotDictionary_l748708() : CRntSmallDictionary<UnkSwarmSlot_l74e028, V>(0xe) {}
 
     void Erase(V* entry) {
-        u32 last = this->count - 1;
         u32 index = entry - this->values;
         V* value = &this->values[index];
-        if (last != index) {
-            *value = this->values[last];
+        if (index != this->count - 1) {
+            *value = this->values[this->count - 1];
             this->keys[index] = this->keys[this->count - 1];
         }
         --this->count;
@@ -116,16 +134,20 @@ struct UnkSlotDictionary_l748708 : CRntSmallDictionary<UnkSwarmSlot_l74e028, V> 
     }
 };
 
-void fn_710074e82c(CRntSmallDictionary<UnkSwarmSlot_l74e028, UnkSwarmSlot_l74e028>* self, u32 n);  // Grow.
-void fn_710074e938(CRntSmallDictionary<UnkSwarmSlot_l74e028, f32>* self, u32 n);                   // Grow.
+// Their growth steps, which the unit's own file defines over plain pairs of words.
+struct UnkSwarmPair_ovb6;
+using UnkSwarmPairs2_ovb6 = CRntSmallDictionary<UnkSwarmPair_ovb6, UnkSwarmPair_ovb6>;
+using UnkSwarmWordsAndPairs_ovb6 = CRntSmallDictionary<UnkSwarmPair_ovb6, u32>;
+void fn_710074e82c(UnkSwarmPairs2_ovb6* self, u32 n);
+void fn_710074e938(UnkSwarmWordsAndPairs_ovb6* self, u32 n);
 
 template <>
 inline void UnkSlotDictionary_l748708<UnkSwarmSlot_l74e028>::GrowBy(u32 n) {
-    fn_710074e82c(this, n + count);
+    fn_710074e82c(reinterpret_cast<UnkSwarmPairs2_ovb6*>(this), n + count);
 }
 template <>
 inline void UnkSlotDictionary_l748708<f32>::GrowBy(u32 n) {
-    fn_710074e938(this, n + count);
+    fn_710074e938(reinterpret_cast<UnkSwarmWordsAndPairs_ovb6*>(this), n + count);
 }
 
 // What the paths' points and the paths answer.
@@ -289,6 +311,7 @@ inline f32 PointDistanceSquared_l748708(const CVector3D& a, const CVector3D& b) 
 }
 
 // Records that `from` leads to `to`, in place of a slot further away it led to before.
+// NON_MATCHING(minor): x11 and x12 are swapped, and x9 and x10 where the last key moves down.
 void fn_7100749ad0(UnkSwarm_l748708* self, UnkLinkSet_l748708* distances, const UnkSwarmSlot_l74e028* from,
                    const UnkSwarmSlot_l74e028* to) {
     f32* known = distances->Find(*from);
@@ -377,6 +400,7 @@ static inline void Connect(UnkSwarm_l748708* self, UnkSwarmSlot_l74e028& from, U
     }
 }
 
+// NON_MATCHING(minor): the loop that fills the new groups has its offset and counter instructions in another order.
 void fn_7100748708(UnkSwarmController_l748424* controller) {
     UnkSwarm_l748708* self = reinterpret_cast<UnkSwarm_l748708*>(controller);
     u32 count = self->paths->GetCount();
@@ -407,7 +431,7 @@ void fn_7100748708(UnkSwarmController_l748424* controller) {
             char text[16];
             sprintf(text, "path%dseg%d", i, j);
             CStrId name(text, true);
-            const CStrId* kind = &GameManagerIdTable().field_0x1e70;
+            const CStrId* kind = &IdTable_l748708().field_0x1e70;
             UnkCollider_l748708* collider = collisions->vt->Create(collisions, &name, &name, &CStrId::Empty(), kind, 0x2000, 0, 1,
                                                                    0, -1, 0, -1, 0, -1, false, false, true);
             if (!collider)

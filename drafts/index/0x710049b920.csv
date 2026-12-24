@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710049b920,2184,drafts/game/CChozoWarriorAIComponent/CChozoWarriorAIComponent_FinishGrab_l49b920.cpp,operations,46.1,294,laneb3,one instruction off (opcodes 99.2%): only register allocation in the inlined SwitchState differs; where the or
+0x710049b920,2184,drafts/game/CChozoWarriorAIComponent/CChozoWarriorAIComponent_FinishGrab_l49b920.cpp,registers or order,99.6,2,laneb13,one swapped pair in the inlined state switch: the original clears the enter flag before next = null in the sta

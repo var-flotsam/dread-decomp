@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009e1714,2240,drafts/game/UnkTU1501/fn_71009e1714.cpp,control flow,37.1,346,laneb5,Control flow; 97.8% of the opcodes in order; 560 vs 554 instructions; same frame; slots and calls. Left: (1) t
+0x71009e1714,2240,drafts/game/UnkTU1501/UnkTU1501_ReadInput_l9e1714.cpp,control flow,38.2,340,laneb14,97.7% of the opcodes in order; 554 vs 560 instructions. Left: (1) when no event came; the original reloads the

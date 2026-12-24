@@ -31,5 +31,5 @@ static inline void* Instance() {
 void fn_7100fcebec() {
     UnkMusicView_ovb0219* manager = static_cast<UnkMusicView_ovb0219*>(Instance());
     if (manager->active && manager->active->state == 6)
-        fn_7100fdb9e0(static_cast<UnkMgr_0xf18*>(Instance()), 1, 0, -1.0f, 0.5f);
+        fn_7100fdb9e0(static_cast<UnkMgr_0xf18*>(Instance()), 1, false, -1.0f, 0.5f);
 }

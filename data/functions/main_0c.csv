@@ -4722,7 +4722,7 @@ address,size,name,name_source,subsystem,status
 0x7100c95f28,12,fn_7100c95f28,unknown,game?,O
 0x7100c95f34,12,fn_7100c95f34,unknown,game?,O
 0x7100c95f40,52,fn_7100c95f40,unknown,game?,O
-0x7100c95f74,552,fn_7100c95f74,unknown,game?,U
+0x7100c95f74,552,fn_7100c95f74,unknown,game?,O
 0x7100c9619c,1028,fn_7100c9619c,unknown,game?,O
 0x7100c965a0,500,fn_7100c965a0,unknown,game?,O
 0x7100c96794,52,fn_7100c96794,unknown,game?,O

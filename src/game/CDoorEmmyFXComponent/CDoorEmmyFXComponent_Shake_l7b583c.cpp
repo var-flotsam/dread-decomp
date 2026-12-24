@@ -12,6 +12,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/msapi/material/SAlpha.h"
 #include <math.h>
 #include "types.h"
 
@@ -76,7 +77,6 @@ struct UnkDoorEmmyFX_b583c {
 };
 
 bool fn_7100df5388(UnkGameManager* self, UnkPlayerPos_b583c* pos);
-bool fn_71001a883c(void* target, const u64* name, const f32* value);
 
 static inline bool IsPaused(UnkGameManager* manager) {
     return reinterpret_cast<const u8*>(manager)[0x2441];
