@@ -18,7 +18,6 @@
 
 struct UnkAreaFX_l80151c;
 struct UnkRect_l80151c;
-struct UnkAreaFXPointPair_ovb0081;
 UnkAreaFXPointPair_ovb0081 fn_71007fe090(UnkAreaFXRecord_A5_b66 record, void* a, void* b, void* c, bool* hit);
 void fn_710080151c(UnkAreaFX_l80151c* self, const UnkRect_l80151c* rect, bool flag);
 
