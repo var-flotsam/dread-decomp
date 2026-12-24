@@ -905,7 +905,7 @@ address,size,name,name_source,subsystem,status
 0x710054b5f4,840,fn_710054b5f4,unknown,ai/behaviortree?,O
 0x710054b93c,748,fn_710054b93c,unknown,unknown,O
 0x710054bc28,144,fn_710054bc28,unknown,ai/behaviortree?,O
-0x710054bcb8,612,fn_710054bcb8,unknown,game/characters?,U
+0x710054bcb8,612,fn_710054bcb8,unknown,game/characters?,O
 0x710054bf1c,1512,fn_710054bf1c,unknown,unknown,U
 0x710054c504,2216,fn_710054c504,unknown,unknown,U
 0x710054cdac,504,fn_710054cdac,unknown,unknown,O
@@ -2119,7 +2119,7 @@ address,size,name,name_source,subsystem,status
 0x710058252c,340,fn_710058252c,unknown,game/ai?,O
 0x7100582680,1504,fn_7100582680,unknown,game/ai?,O
 0x7100582c60,120,fn_7100582c60,unknown,game/ai?,O
-0x7100582cd8,328,fn_7100582cd8,unknown,game/ai?,U
+0x7100582cd8,328,fn_7100582cd8,unknown,game/ai?,m
 0x7100582e20,8,fn_7100582e20,unknown,game/ai?,O
 0x7100582e28,28,CGobblerAIComponent::refl_GetDynamicClass,reflection,game/ai,O
 0x7100582e44,132,fn_7100582e44,unknown,game/ai?,O
@@ -3547,7 +3547,7 @@ address,size,name,name_source,subsystem,status
 0x71005bf060,220,CHydrogigaAIComponent_PublishAndDecayValue,inferred,game/ai?,O
 0x71005bf13c,656,fn_71005bf13c,unknown,game/ai?,O
 0x71005bf3cc,912,fn_71005bf3cc,unknown,game/ai?,O
-0x71005bf75c,1068,fn_71005bf75c,unknown,game/ai?,U
+0x71005bf75c,1068,fn_71005bf75c,unknown,game/ai?,O
 0x71005bfb88,732,fn_71005bfb88,unknown,game/ai?,O
 0x71005bfe64,664,fn_71005bfe64,unknown,game/ai?,M
 0x71005c00fc,144,CHydrogigaAIComponent_ExtendBoundsToPointAboveOwner,inferred,game/ai?,O

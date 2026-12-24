@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009b4de0,1148,drafts/game/CSamusStandMovementState/CParams/CParams_LedgeReach_l9b4de0.cpp,operations,65.9,98,anyu1222p,287 vs 287 insns; frame and slots equal; 89.9% opcodes in order; guard vs table address registers x23/x24 swap
+0x71009b4de0,1148,drafts/game/CSamusStandMovementState/CParams/CParams_MorphKind_l9b4de0.cpp,operations,67.2,94,laneb7,Same 287 instructions; frame and calls; the draft is attempt 5. Left: the guard address and the id table addre

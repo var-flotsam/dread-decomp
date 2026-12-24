@@ -5883,6 +5883,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100600c98,unresolved,3,
 0x71006197f8,unresolved,1,
 0x7100619938,unresolved,1,
+0x7100620064,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/laneb7-20261224: every instruction matches; the four references are EnsureStringPool's s_holder and its guard
 0x71006263dc,unresolved,7,
 0x710063c934,unresolved,1,
 0x710063cb28,unresolved,1,

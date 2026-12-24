@@ -6,6 +6,7 @@
 
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -65,6 +66,13 @@ struct UnkSlideCapsule_l995c28 {
     explicit UnkSlideCapsule_l995c28(const UnkCapsuleDims_l995c28& dims) asm("fn_7100d5ffb4");
     ~UnkSlideCapsule_l995c28() { fn_7100d6006c(this); }
     void Update() { reinterpret_cast<void (*)(UnkSlideCapsule_l995c28*)>(vtable[16])(this); }
+    void SetDims(const CVector2D& center, f32 half_height, f32 radius) {
+        dims.center_x = center.x;
+        dims.center_y = center.y;
+        dims.half_height = half_height;
+        dims.radius = radius;
+        Update();
+    }
     UnkShape* Shape() { return reinterpret_cast<UnkShape*>(this); }
 };
 
@@ -225,6 +233,16 @@ static inline Vector3 Scaled(f32 scale, const Vector3& v) {
     return Vector3(scale * v.x, scale * v.y, scale * v.z);
 }
 
+static inline CVector3D ScaledC(f32 scale, const Vector3& v) {
+    return CVector3D{scale * v.x, scale * v.y, scale * v.z};
+}
+
+static inline void ScaleBy(CVector3D& v, f32 scale) {
+    v.x *= scale;
+    v.y *= scale;
+    v.z *= scale;
+}
+
 static inline Vector3 Forward(const base::math::Matrix44& xf) {
     return Vector3(xf.m[2], xf.m[6], xf.m[10]);
 }
@@ -264,7 +282,7 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
     fn_710117b08c(self->owner->animation, &query);
 
     s32 result = 0;
-    if (self->state == 2 ? !query.result || HasAction(query) : query.result && HasAction(query)) {
+    if (self->state != 2 ? query.result && HasAction(query) : !query.result || HasAction(query)) {
         if ((fn_7100f0e228(reinterpret_cast<char*>(g_unk_7101d47310->field_0x38)) & 1) || Gate()->field_0x13c)
             return 1;
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
@@ -276,12 +294,10 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
             Vector3 position = self->owner->xform.GetTranslation();
             position.y = position.y + self->center_height - self->height * 0.5f;
             UnkSlideCapsule_l995c28 capsule;
-            capsule.dims = UnkCapsuleDims_l995c28{0.0f, 0.0f, 0.0f, self->radius};
-            capsule.Update();
+            capsule.SetDims(CVector2D{0.0f, 0.0f}, 0.0f, self->radius);
             fn_7100d60184(&capsule, 0.999f);
 
-            Vector3 direction;
-            direction = Forward(self->owner->xform.GetMatrix());
+            Vector3 direction = Forward(self->owner->xform.GetMatrix());
             if (fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(self->movement)))
                 direction = RotateVec3AboutZ(
                     self->movement->direction,
@@ -290,7 +306,7 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
             UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(position);
             CVector2D delta;
             {
-                Vector3 step(reach * direction.x, reach * direction.y, reach * direction.z);
+                Vector3 step = Scaled(reach, direction);
                 fn_710007b430(&delta, reinterpret_cast<const CVector3D*>(&step));
             }
             UnkSlideQuery_l995c28 ahead(reinterpret_cast<const CVector3D&>(position));
@@ -305,11 +321,11 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
                     UnkSlideCapsule_l995c28 small;
                     CVector2D center;
                     {
-                        Vector3 offset = Scaled(self->radius, self->movement->direction) * 0.3f;
+                        Vector3 offset = Scaled(self->radius, self->movement->direction);
+                        offset = offset * 0.3f;
                         fn_710007b430(&center, reinterpret_cast<const CVector3D*>(&offset));
                     }
-                    small.dims = UnkCapsuleDims_l995c28{center.x, center.y, 0.0f, self->radius * 0.7f};
-                    small.Update();
+                    small.SetDims(center, 0.0f, self->radius * 0.7f);
                     UnkMatrix44_7100078c9c small_xf = BuildTranslationMatrixFromVec3(
                         Vector3(small.dims.center_x, small.dims.center_y, 0.0f) + position);
                     solid = SweepShapeAgainstCollisionTree(tree, self->movement->mask, small.Shape(), Mtx(small_xf),
@@ -319,10 +335,11 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
                     bool ends_slide = !(ceiling > 0.02f);
                     if (wall > 0.98f) {
                         // The floor right before the wall.
-                        Vector3 before_wall =
-                            reinterpret_cast<const Vector3&>(ahead.hit.point) - direction * self->radius;
+                        Vector3 before_wall = reinterpret_cast<const Vector3&>(ahead.hit.point);
+                        before_wall = before_wall - direction * self->radius;
                         UnkMatrix44_7100078c9c floor_xf = BuildTranslationMatrixFromVec3(before_wall);
-                        CVector2D down = {0.0f, -(self->radius + self->height)};
+                        f32 drop = -(self->radius + self->height);
+                        CVector2D down = {0.0f, drop};
                         ends_slide &= SweepShapeAgainstCollisionTree(tree, self->movement->mask, capsule.Shape(),
                                                                      Mtx(floor_xf), Delta(down), nullptr, false);
                     }
@@ -349,13 +366,13 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
 
     if (self->field_0x1c4 && has_morph_ball && self->field_0x1b4 >= 0.0f) {
         f32 facing = self->owner->xform.GetMatrix().m[2];
-        f32 ahead = !IsPlayerInOtherState() ? Settings().ahead : Settings().ahead_other;
+        f32 ahead = IsPlayerInOtherState() ? Settings().ahead_other : Settings().ahead;
         f32 slid = IsPlayerInOtherState() ? Settings().slide_length_other - self->field_0x1d0 - self->field_0x1d4
                                           : Settings().slide_length - self->field_0x1c8 - self->field_0x1cc;
         if (self->field_0x1b4 >= 0.0f)
             slid -= 50.0f;
-        f32 left = self->distance - slid;
         f32 half_height = self->height * 0.5f;
+        f32 left = self->distance - slid;
         Vector3 back = Vector3(1.0f, 0.0f, 0.0f) * left * Sign(facing);
         UnkSlideCapsule_l995c28 capsule(UnkCapsuleDims_l995c28{0.0f, 0.0f, half_height, self->radius});
         fn_7100d60184(&capsule, 0.999f);

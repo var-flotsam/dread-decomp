@@ -156,12 +156,6 @@ static inline bool CastSegment_l3d49f0(UnkTree* tree, const UnkHitSegment_l3d49f
     return fn_7100d5c518(tree, 0x80421, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
 }
 
-// The id table's string id at +0x1650.
-inline const CStrId& DamageId_l3d49f0() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return s_table.field_0x1650;
-}
-
 void fn_71003d49f0(UnkAutsniperShootAttack_ovb0122* attack, u8* out) {
     UnkAutsniperAttack_l3d49f0* self = reinterpret_cast<UnkAutsniperAttack_l3d49f0*>(attack);
     ReflectedObject* movement = static_cast<ReflectedObject*>(self->owner->field_0x1f0);
@@ -189,45 +183,44 @@ void fn_71003d49f0(UnkAutsniperShootAttack_ovb0122* attack, u8* out) {
             }
             *out = false;
         }
-        return;
-    }
+    } else {
+        CStrId leg("RightLeg001", true);
+        CStrId chest("Chest001", true);
+        UnkCollisionContainer* collision = fn_7100d7c990(self->owner)->field_0x2a0;
+        UnkShape* chest_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &chest));
+        UnkShape* damage_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &GameManagerIdTable().field_0x1650));
+        UnkShape* leg_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &leg));
 
-    CStrId leg("RightLeg001", true);
-    CStrId chest("Chest001", true);
-    UnkCollisionContainer* collision = fn_7100d7c990(self->owner)->field_0x2a0;
-    UnkShape* chest_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &chest));
-    UnkShape* damage_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &DamageId_l3d49f0()));
-    UnkShape* leg_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &leg));
-
-    CVector2D step = StepToward_l3d49f0(start, BonePoint_l3d49f0(damage_shape), range);
-    UnkHitSegment_l3d49f0 segment(start, step);
-    UnkSegmentHitQuery_l3d49f0 query(Position_l3d49f0(self->owner));
-    if (CastSegment_l3d49f0(tree, segment, query)) {
-        CVector3D target = Translation_l3d49f0(fn_7100d36a2c(damage_shape));
-        if (IsNear_l3d49f0(query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f)) {
-            *out = true;
-            return;
+        CVector2D step = StepToward_l3d49f0(start, BonePoint_l3d49f0(damage_shape), range);
+        UnkHitSegment_l3d49f0 segment(start, step);
+        UnkSegmentHitQuery_l3d49f0 query(Position_l3d49f0(self->owner));
+        if (CastSegment_l3d49f0(tree, segment, query)) {
+            CVector3D target = Translation_l3d49f0(fn_7100d36a2c(damage_shape));
+            if (IsNear_l3d49f0(query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f)) {
+                *out = true;
+                return;
+            }
+            *out = false;
         }
-        *out = false;
-    }
 
-    step = StepToward_l3d49f0(start, BonePoint_l3d49f0(chest_shape), range);
-    UnkHitSegment_l3d49f0 chest_segment(start, step);
-    UnkSegmentHitQuery_l3d49f0 chest_query(Position_l3d49f0(self->owner));
-    if (CastSegment_l3d49f0(tree, chest_segment, chest_query)) {
-        CVector3D target = Translation_l3d49f0(fn_7100d36a2c(chest_shape));
-        if (IsNear_l3d49f0(chest_query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f)) {
-            *out = true;
-            return;
+        step = StepToward_l3d49f0(start, BonePoint_l3d49f0(chest_shape), range);
+        UnkHitSegment_l3d49f0 chest_segment(start, step);
+        UnkSegmentHitQuery_l3d49f0 chest_query(Position_l3d49f0(self->owner));
+        if (CastSegment_l3d49f0(tree, chest_segment, chest_query)) {
+            CVector3D target = Translation_l3d49f0(fn_7100d36a2c(chest_shape));
+            if (IsNear_l3d49f0(chest_query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f)) {
+                *out = true;
+                return;
+            }
+            *out = false;
         }
-        *out = false;
-    }
 
-    step = StepToward_l3d49f0(start, BonePoint_l3d49f0(leg_shape), range);
-    UnkHitSegment_l3d49f0 leg_segment(start, step);
-    UnkSegmentHitQuery_l3d49f0 leg_query(Position_l3d49f0(self->owner));
-    if (CastSegment_l3d49f0(tree, leg_segment, leg_query)) {
-        CVector3D target = Translation_l3d49f0(fn_7100d36a2c(leg_shape));
-        *out = IsNear_l3d49f0(leg_query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f);
+        step = StepToward_l3d49f0(start, BonePoint_l3d49f0(leg_shape), range);
+        UnkHitSegment_l3d49f0 leg_segment(start, step);
+        UnkSegmentHitQuery_l3d49f0 leg_query(Position_l3d49f0(self->owner));
+        if (CastSegment_l3d49f0(tree, leg_segment, leg_query)) {
+            CVector3D target = Translation_l3d49f0(fn_7100d36a2c(leg_shape));
+            *out = IsNear_l3d49f0(leg_query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f);
+        }
     }
 }

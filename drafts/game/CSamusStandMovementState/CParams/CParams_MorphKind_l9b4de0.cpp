@@ -46,9 +46,11 @@ struct UnkStandOwner_l9b4de0 {
     f32 y;  // 0x54
     u8 pad_0x58[0x64 - 0x58];
     f32 z;  // 0x64
+
+    Vector3 Position() const { return Vector3(x, y, z); }
 };
 
-struct UnkStandParams_l9b4de0 {
+struct UnkStandState_ovb0103 {
     u8 pad_0x0[0x30];
     UnkStandOwner_l9b4de0* owner;        // 0x30
     UnkStandMovement_l9b4de0* movement;  // 0x38
@@ -79,7 +81,7 @@ struct UnkStandHit_l9b4de0 {
     Vector3 field_0x38{0.0f, 0.0f, 0.0f};
 };
 
-static inline void* AnimOf_l9b4de0(UnkStandMovement_l9b4de0* movement) {
+inline void* AnimOf_l9b4de0(UnkStandMovement_l9b4de0* movement) {
     UnkStandAnim_l9b4de0* anim = movement->field_0x3c0;
     if (!anim)
         anim = movement->field_0x3b8;
@@ -87,19 +89,31 @@ static inline void* AnimOf_l9b4de0(UnkStandMovement_l9b4de0* movement) {
 }
 
 // The id table's slots 0xaf8 and 0xb00 lie inside a gap of its placeholder layout.
-static inline const CStrId& StandId_l9b4de0(u32 index) {
+inline const CStrId& StandId_l9b4de0(u32 index) {
     return reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0xab0)[index];
 }
 
-// Whether the track in the id table's slot takes the movement to its end without hitting anything.
-static inline bool TrackClear_l9b4de0(UnkStandParams_l9b4de0* self, UnkStandMovement_l9b4de0* movement, u32 index,
-                                      void* anim, const Vector3& position, Vector3& end) {
-    const u64 key = StandId_l9b4de0(index).data->Key();
+inline void MoveBy_l9b4de0(Vector3& point, const Vector3& step) {
+    point.x += step.x;
+    point.y += step.y;
+    point.z += step.z;
+}
+
+// Whether the track takes the movement to its end without hitting anything, and where that end is.
+inline bool TrackEnd_l9b4de0(UnkStandMovement_l9b4de0* movement, const CStrId& track, void* anim,
+                                    const UnkStandState_ovb0103* self, const Vector3& position, Vector3& end) {
+    const u64 key = track.data->Key();
     return fn_71009eaf78(reinterpret_cast<UnkSamusMovement_l9eaf78*>(movement), &key, anim,
                          self->movement->field_0x3d0, &position, &end);
 }
 
-s32 fn_71009b4de0(UnkStandParams_l9b4de0* self, bool* found) {
+// Whether the path to the target, less the movement's own offset, is clear.
+inline bool PathClear_l9b4de0(UnkStandMovement_l9b4de0* movement, const Vector3& target, u32 value,
+                                     void* anim) {
+    return fn_7100976c94(reinterpret_cast<UnkGrappleTarget*>(movement), &target, value, anim, true, 0.1f);
+}
+
+u32 fn_71009b4de0(UnkStandState_ovb0103* self, bool* out) {
     UnkStandMovement_l9b4de0* movement = self->movement;
     const Vector3 velocity = movement->velocity;
     UnkStandManager_l9b4de0* manager = reinterpret_cast<UnkStandManager_l9b4de0*>(g_unk_7101d47310);
@@ -113,21 +127,22 @@ s32 fn_71009b4de0(UnkStandParams_l9b4de0* self, bool* found) {
     Vector3 out_b(0.0f, 0.0f, 0.0f);
     Vector3 out_c(0.0f, 0.0f, 0.0f);
     void* player_anim = AnimOf_l9b4de0(player->movement);
-    const Vector3 position(self->owner->x, self->owner->y, self->owner->z);
+    const Vector3 position = self->owner->Position();
     Vector3 end(0.0f, 0.0f, 0.0f);
 
-    s32 result;
-    if (TrackClear_l9b4de0(self, movement, 9, player_anim, position, end)) {
-        result = 1;
+    u32 kind;
+    if (TrackEnd_l9b4de0(movement, StandId_l9b4de0(9), player_anim, self, position, end)) {
+        kind = 1;
     } else {
-        if (!TrackClear_l9b4de0(self, self->movement, 10, player_anim, position, end))
+        if (!TrackEnd_l9b4de0(self->movement, StandId_l9b4de0(10), player_anim, self, position, end))
             return 0;
         const Vector3 ahead(velocity.x * 40.0f, 63.5f, 0.0f);
-        const Vector3 probe = Vector3(self->owner->x, self->owner->y, self->owner->z) + ahead;
+        Vector3 probe = self->owner->Position();
+        MoveBy_l9b4de0(probe, ahead);
         if (!fn_71009eb240(reinterpret_cast<UnkHangMovement_l9a2a84*>(self->movement), probe, velocity, out_a, out_b,
                            out_c, &near_hit, &far_hit))
             return 0;
-        result = 2;
+        kind = 2;
     }
 
     UnkStandMovement_l9b4de0* current = self->movement;
@@ -138,18 +153,16 @@ s32 fn_71009b4de0(UnkStandParams_l9b4de0* self, bool* found) {
     {
         const UnkVec3_sm42 offset = fn_71009e83fc(reinterpret_cast<UnkSamusMovement_sm42*>(current));
         const Vector3 target(end.x - offset.x, end.y - offset.y, end.z - offset.z);
-        clear = fn_7100976c94(reinterpret_cast<UnkGrappleTarget*>(current), &target, self->movement->field_0x3d0, anim,
-                              true, 0.1f);
+        clear = PathClear_l9b4de0(current, target, self->movement->field_0x3d0, anim);
     }
     if (!clear) {
         const f32 half = (start_x - end_x) * 0.5f;
         current = self->movement;
         const UnkVec3_sm42 offset = fn_71009e83fc(reinterpret_cast<UnkSamusMovement_sm42*>(current));
         const Vector3 middle(half + (end.x - offset.x), end.y - offset.y + 0.0f, end.z - offset.z + 0.0f);
-        if (!fn_7100976c94(reinterpret_cast<UnkGrappleTarget*>(current), &middle, self->movement->field_0x3c8, anim,
-                           true, 0.1f))
+        if (!PathClear_l9b4de0(current, middle, self->movement->field_0x3c8, anim))
             return 0;
     }
-    *found = true;
-    return result;
+    *out = true;
+    return kind;
 }

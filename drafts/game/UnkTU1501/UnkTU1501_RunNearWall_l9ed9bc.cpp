@@ -138,9 +138,7 @@ struct UnkHitQuery_l9ed9bc {
     bool field_0x50;
     u32 field_0x54;
 
-    UnkHitQuery_l9ed9bc() {
-        vtable = g_unk_7101a20ed8 + 2;
-    }
+    UnkHitQuery_l9ed9bc() { vtable = g_unk_7101a20ed8 + 2; }
     ~UnkHitQuery_l9ed9bc() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
@@ -235,7 +233,7 @@ static inline UnkHitComponent_l9ed9bc* ComponentOf(const UnkHit_l9ed9bc& hit, co
 }
 
 // Whether a hit is on an enemy that is not frozen, which no hand goes on.
-static inline bool IsLiveEnemy(const UnkHit_l9ed9bc& hit) {
+inline bool IsLiveEnemy_l9ed9bc(const UnkHit_l9ed9bc& hit) {
     UnkHitComponent_l9ed9bc* component = ComponentOf(hit, fn_710085fc44);
     if (!component || !component->owner || !component->owner->field_0x240)
         return false;
@@ -292,9 +290,10 @@ ActionInsertRequest fn_71009ed9bc(UnkMovement_l9b3df0* movement, bool flag) {
     } else {
         UnkCollisionShape_l9ed9bc* shape =
             reinterpret_cast<UnkCollider_l9ed9bc*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(movement)))->shape;
-        f32 height = shape->GetBounds(reinterpret_cast<const UnkMtx44&>(shape->transform)).Height() - 0.001f;
-
-        Vector3 top = self->position + Vector3(0.0f, 1.0f, 0.0f) * height;
+        Vector3 top =
+            self->position +
+            Vector3(0.0f, 1.0f, 0.0f) *
+                (shape->GetBounds(reinterpret_cast<const UnkMtx44&>(shape->transform)).Height() - 0.001f);
         UnkSegment_l9ed9bc high_segment(top, self->position + Vector3(0.0f, 209.99998f, 0.0f) + reach);
         UnkSegmentQuery_l9ed9bc high(top);
         bool high_hit = Probe(tree, self->mask, high_segment, high);
@@ -310,12 +309,13 @@ ActionInsertRequest fn_71009ed9bc(UnkMovement_l9b3df0* movement, bool flag) {
                 if (Dot(low.hit.Normal(), down) >= 0.0f)
                     PlayAt(request, Track(found)->sLowAction, wall, low);
             } else if (Dot(high.hit.Normal(), down) >= 0.0f) {
-                PlayAt(request, IsLiveEnemy(high.hit) ? Track(found)->sNoHandAction : Track(found)->sHighAction, wall,
-                       high);
+                const base::global::CStrId& action =
+                    IsLiveEnemy_l9ed9bc(high.hit) ? Track(found)->sNoHandAction : Track(found)->sHighAction;
+                request.action = action.data->Key();
+                wall = high.hit;
             }
         } else if (low_hit) {
-            request.action = (middle_hit ? Track(found)->sLowAction.data : Track(found)->sNoHandAction.data)->Key();
-            wall = low.hit;
+            PlayAt(request, middle_hit ? Track(found)->sLowAction : Track(found)->sNoHandAction, wall, low);
         } else if (high_hit) {
             PlayAt(request, Track(found)->sHighAction, wall, high);
         } else if (middle_hit) {

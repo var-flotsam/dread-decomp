@@ -961,7 +961,7 @@ address,size,name,name_source,subsystem,status
 0x710061fea4,36,fn_710061fea4,unknown,game/ai?,O
 0x710061fec8,208,CNailongAIComponent_InitAttacks,inferred,game/ai?,O
 0x710061ff98,204,fn_710061ff98,unknown,game/ai?,O
-0x7100620064,2876,fn_7100620064,unknown,game/ai?,U
+0x7100620064,2876,fn_7100620064,unknown,game/ai?,O
 0x7100620ba0,260,fn_7100620ba0,unknown,game/ai?,O
 0x7100620ca4,208,fn_7100620ca4,unknown,game/ai?,O
 0x7100620d74,152,fn_7100620d74,unknown,game/ai?,O
@@ -3923,7 +3923,7 @@ address,size,name,name_source,subsystem,status
 0x710069a74c,96,fn_710069a74c,unknown,game/ai?,O
 0x710069a7ac,56,fn_710069a7ac,unknown,game/ai?,O
 0x710069a7e4,260,fn_710069a7e4,unknown,game/ai?,O
-0x710069a8e8,1364,fn_710069a8e8,unknown,game/ai?,U
+0x710069a8e8,1364,fn_710069a8e8,unknown,game/ai?,O
 0x710069ae3c,368,CScourgeTongueSlashAttack_CheckWithFlatDistanceToTarget,inferred,game/ai?,O
 0x710069afac,460,fn_710069afac,unknown,game/ai?,O
 0x710069b178,436,fn_710069b178,unknown,game/ai?,O
@@ -4038,7 +4038,7 @@ address,size,name,name_source,subsystem,status
 0x710069fa90,356,fn_710069fa90,unknown,game/ai?,m
 0x710069fbf4,564,fn_710069fbf4,unknown,game/ai?,O
 0x710069fe28,508,fn_710069fe28,unknown,game/ai?,m
-0x71006a0024,468,fn_71006a0024,unknown,game/ai?,U
+0x71006a0024,468,fn_71006a0024,unknown,game/ai?,m
 0x71006a01f8,444,fn_71006a01f8,unknown,game/ai?,O
 0x71006a03b4,4,fn_71006a03b4,unknown,game/ai?,O
 0x71006a03b8,200,fn_71006a03b8,unknown,game/ai?,O

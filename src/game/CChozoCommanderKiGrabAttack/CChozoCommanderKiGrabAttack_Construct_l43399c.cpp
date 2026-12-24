@@ -18,10 +18,10 @@ struct UnkKiGrabListener_l43399c {
     u64 owner;
 
     void Init() {
-        field_0x10 = 0;
-        owner = 0;
         vtable = g_unk_7101a22d48 + 2;
         field_0x8 = 0;
+        field_0x10 = 0;
+        owner = 0;
     }
 };
 
@@ -67,11 +67,11 @@ struct UnkKiGrabList_l43399c {
     u32 count;
 
     void Init() {
+        vtable = g_unk_7101a35cf0 + 2;
+        field_0x8 = 0;
         field_0x10 = 0;
         field_0x18 = 0;
         count = 0;
-        vtable = g_unk_7101a35cf0 + 2;
-        field_0x8 = 0;
     }
 };
 
@@ -86,8 +86,10 @@ struct UnkKiGrab_l43399c {
     bool field_0x130;
     bool field_0x131;
     u8 pad_0x132[0xe];
-    UnkKiGrabVec2_l43399c field_0x140;
-    UnkKiGrabVec2_l43399c field_0x148;
+    f32 field_0x140;
+    f32 field_0x144;
+    f32 field_0x148;
+    f32 field_0x14c;
     UnkKiGrabEntry_l43399c entries[7];  // 0x150
     bool field_0x460;
     bool field_0x461;
@@ -101,6 +103,7 @@ static_assert(__builtin_offsetof(UnkKiGrab_l43399c, entries) == 0x150, "layout")
 static_assert(__builtin_offsetof(UnkKiGrab_l43399c, field_0x460) == 0x460, "layout");
 static_assert(__builtin_offsetof(UnkKiGrab_l43399c, scale) == 0x4c8, "layout");
 
+// CLEANUP(steering): fixed-store: each list of points and its count are zeroed in one block
 void fn_710043399c(UnkKiGrab_l43399c* self) {
     fn_7100426700(self);
     self->vtable = g_unk_7101a35b28 + 2;
@@ -110,8 +113,10 @@ void fn_710043399c(UnkKiGrab_l43399c* self) {
     self->limit = 0x7fffffff;
     self->field_0x130 = false;
     self->field_0x131 = false;
-    self->field_0x140 = {0.0f, -1.0f};
-    self->field_0x148 = {-1.0f, -1.0f};
+    self->field_0x140 = 0.0f;
+    self->field_0x144 = -1.0f;
+    self->field_0x148 = -1.0f;
+    self->field_0x14c = -1.0f;
     self->entries[0].Init(1);
     self->entries[1].Init(2);
     self->entries[2].Init(3);

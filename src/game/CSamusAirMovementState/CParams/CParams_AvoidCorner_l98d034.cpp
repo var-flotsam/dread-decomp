@@ -120,13 +120,14 @@ struct UnkAirSegment_l98d034 {
     CVector2D end;
     CVector2D delta;
 
+    UnkAirSegment_l98d034() {}
     UnkAirSegment_l98d034(const CVector3D& s, const CVector3D& e) {
         start.x = s.x;
         start.y = s.y;
         end.x = e.x;
         end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
+        delta.x = end.x - start.x;
+        delta.y = end.y - start.y;
     }
 };
 
@@ -202,7 +203,8 @@ Vector3 fn_710098d034(UnkAirState_l98d034* self, const Vector3* move) {
     bool center_hit = Probe_l98d034(tree, self, center_segment, center_query);
 
     CVector3D left = center + CVector3D{-1.0f, 0.0f, 0.0f} * width;
-    UnkAirSegment_l98d034 left_segment(left, left + up);
+    UnkAirSegment_l98d034 left_segment;
+    left_segment = UnkAirSegment_l98d034(left, left + up);
     UnkAirSegmentQuery_l98d034 left_query(left);
     bool left_hit = Probe_l98d034(tree, self, left_segment, left_query);
 

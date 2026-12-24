@@ -1,5 +1,5 @@
 // CGobblerAIComponent (unit 832): sets up an attack request after the base step, marking it for attack tracks and,
-// in the custom-impulse track, giving it an impulse blended by vertical distance. Names and layouts are placeholders.
+// in the custom-impulse track, giving it an impulse blended by distance. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
@@ -39,25 +39,42 @@ struct UnkGobblerRequest_l582cd8 {
     u32 field_0xc8;  // 0xc8
 };
 
-static inline base::math::CVector2D Lerp_l582cd8(base::math::CVector2D from, base::math::CVector2D to, f32 t) {
-    if (t >= 1.0f)
-        return to;
-    if (t < 0.0f)
-        return from;
-    f32 rest = 1.0f - t;
-    base::math::CVector2D kept = {from.x * rest, from.y * rest};
-    return {to.x * t + kept.x, to.y * t + kept.y};
+inline base::math::CVector2D Lerp_l582cd8(base::math::CVector2D from, base::math::CVector2D to, f32 t) {
+    f32 x = to.x;
+    f32 y = to.y;
+    if (!(t >= 1.0f)) {
+        if (t < 0.0f) {
+            x = from.x;
+            y = from.y;
+        } else {
+            f32 rest = 1.0f - t;
+            base::math::CVector2D kept = {from.x * rest, from.y * rest};
+            base::math::CVector2D added = {to.x * t, to.y * t};
+            x = kept.x + added.x;
+            y = kept.y + added.y;
+        }
+    }
+    return base::math::CVector2D{x, y};
 }
 
-static inline f32 AtMostOne_l582cd8(f32 t) { return t >= 1.0f ? 1.0f : t; }
+inline f32 AtMostOne_l582cd8(f32 t) { return t >= 1.0f ? 1.0f : t; }
 
-// Blends from `from` at `min` to `to` at `max`, clamped to the two outside of them.
-static inline base::math::CVector2D Remap_l582cd8(f32 value, f32 max, f32 min, base::math::CVector2D to,
-                                                  base::math::CVector2D from) {
-    f32 share = (value - min) / (max - min);
-    return Lerp_l582cd8(from, to, share <= 0.0f ? 0.0f : AtMostOne_l582cd8(share));
+// The impulse to give at a distance.
+struct UnkImpulseKey_l582cd8 {
+    f32 distance;
+    base::math::CVector2D impulse;
+
+    UnkImpulseKey_l582cd8(f32 distance, base::math::CVector2D impulse) : distance(distance), impulse(impulse) {}
+};
+
+// Blends between two keys by how far `offset` reaches to either side, clamped to the two outside of them.
+inline base::math::CVector2D Blend_l582cd8(f32 offset, const UnkImpulseKey_l582cd8& far,
+                                           const UnkImpulseKey_l582cd8& near) {
+    f32 share = (__builtin_fabsf(offset) - near.distance) / (far.distance - near.distance);
+    return Lerp_l582cd8(near.impulse, far.impulse, share <= 0.0f ? 0.0f : AtMostOne_l582cd8(share));
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100582cd8(UnkGobblerAI_l582cd8* self, UnkGobblerActor_l582cd8* target, UnkGobblerRequest_l582cd8* request) {
     fn_7101105c90(reinterpret_cast<UnkKraidAI2*>(self), target, reinterpret_cast<UnkKraidRequest*>(request));
     UnkAnimationComponent* animation = self->owner ? self->owner->animation : nullptr;
@@ -73,8 +90,7 @@ void fn_7100582cd8(UnkGobblerAI_l582cd8* self, UnkGobblerActor_l582cd8* target, 
     if (!fn_710117b348(animation, CCharClassGobblerApplyCustomImpulseTrack::refl_GetClass()))
         return;
     request->field_0xc8 = 1;
-    f32 distance = __builtin_fabsf(target->x - self->owner->x);
-    const UnkGobblerParams_l582cd8* values = params;
-    request->impulse = Remap_l582cd8(distance, values->distance_max, values->distance_min, values->impulse_far,
-                                     values->impulse_near);
+    request->impulse = Blend_l582cd8(target->x - self->owner->x,
+                                     UnkImpulseKey_l582cd8(params->distance_max, params->impulse_far),
+                                     UnkImpulseKey_l582cd8(params->distance_min, params->impulse_near));
 }

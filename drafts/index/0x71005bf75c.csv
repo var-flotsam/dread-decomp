@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71005bf75c,1068,drafts/game/UnkTU883/UnkTU883_Glow_l5bf75c.cpp,registers or order,92.1,21,anyu1222p,order only (21 insns; same size and frame): original loads hit->collider before forming self+0x149a0 and loadi
