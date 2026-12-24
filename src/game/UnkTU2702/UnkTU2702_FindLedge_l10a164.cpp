@@ -128,7 +128,7 @@ bool fn_710110a164(UnkLedgeAI_l10a164* self, UnkAIPathCandidates_l10a164* out) {
             fn_710007b430(&pos, &static_cast<const CVector3D&>(Translation(target)));
             UnkNavMeshBox_l10a164 box(pos.x - 250.0f, pos.y - 600.0f, pos.x + 250.0f, pos.y + 250.0f);
             UnkNavMeshCells_l10a164 cells;
-            fn_710027a92c(mesh, reinterpret_cast<const UnkNavMeshBox*>(&box), fn_7100413fd0(self->source), 0, 0,
+            fn_710027a92c(mesh, reinterpret_cast<const UnkNavMeshBox*>(&box), fn_7100413fd0(self->source), false, false,
                           reinterpret_cast<UnkNavMeshIdList<1024>*>(&cells));
             f32 best = 3.4028235e+38f;
             for (u16 key : cells) {

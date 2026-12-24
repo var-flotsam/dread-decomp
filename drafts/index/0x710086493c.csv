@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710086493c,944,drafts/game/CCollisionComponent/fn_710086493c.cpp,operations,43.7,132,lean-r2kb,collider-group loop: original computes the count once (byte countdown; no reload after vf_0x58); explicit begi
+0x710086493c,944,drafts/game/CCollisionComponent/CCollisionComponent_CollectHandles_l86493c.cpp,operations,42.4,135,lanea7,opcodes 99% in order; two instructions over: the loop over the group's colliders walks a pointer and counts bytes down in the original; ours indexes from the group

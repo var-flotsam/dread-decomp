@@ -1,12 +1,12 @@
 // navmesh::CNavMesh: walks a flat box tree and collects the cells whose boxes overlap a query box
 // and that pass the query's filters. Names and layouts are placeholders.
 #include "game/UnkTU367.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 struct UnkNavMesh;
 struct UnkNavMeshCell;
 struct UnkNavBoxA710;
-bool fn_710027a710(UnkNavMesh* navmesh, const UnkNavBoxA710* box, UnkNavMeshCell* cell, bool all);
 
 // A node of the tree: its box, then either the index of the node after its subtree (>= 0) or,
 // for a leaf, a cell index with the top bit set.

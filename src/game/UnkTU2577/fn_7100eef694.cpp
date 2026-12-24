@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU0.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
@@ -68,7 +69,7 @@ static inline void* FindObject_lef694(UnkGameManager* gm, const char* name, u64 
     return fn_7100deba8c(gm, &id, &flags);
 }
 
-bool fn_7100eef694() {
+bool fn_7100eef694(UnkManager*) {
     UnkGameManager* gm = g_unk_7101d47310;
     void* zone = FindObject_lef694(gm, "LS_EmmyZone", 11, g_unk_71727bebb8);
     if (!zone)

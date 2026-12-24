@@ -8,6 +8,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMessage.h"
 #include "game/UnkPayload.h"
+#include "game/behaviortree/CInPathPatrolAction.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -27,8 +28,6 @@ struct UnkHandler_38d520 {
     u8 pad_0x20[0x50];
     base::global::StringPoolEntry* field_0x70;
 };
-
-void fn_710038cd5c(UnkHandler_38d520* self);
 
 u32 fn_710038d520(UnkHandler_38d520* self, UnkMessage* message) {
     const CStrId* id = &base::global::CStrId::Empty();

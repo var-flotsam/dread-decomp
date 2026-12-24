@@ -11,7 +11,6 @@
 
 char* fn_7100573ed0(char* p0, f32 f0);
 char* fn_7100573ef0(char* p0, f32 f0);
-char* fn_710054abc4(char* p0, UnkActor* actor);
 bool fn_710054b2b0(char* self, char* a1);
 void fn_71005472d4(char* p0);
 

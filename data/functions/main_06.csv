@@ -154,7 +154,7 @@ address,size,name,name_source,subsystem,status
 0x710060534c,60,fn_710060534c,unknown,game/components?,O
 0x7100605388,8,fn_7100605388,unknown,game/components?,O
 0x7100605390,8,fn_7100605390,unknown,game/components?,O
-0x7100605398,872,fn_7100605398,unknown,game/components?,U
+0x7100605398,872,fn_7100605398,unknown,game/components?,O
 0x7100605700,4,fn_7100605700,unknown,game/components?,O
 0x7100605704,28,fn_7100605704,unknown,game/components?,O
 0x7100605720,112,fn_7100605720,unknown,game/components?,O
@@ -244,7 +244,7 @@ address,size,name,name_source,subsystem,status
 0x7100608674,520,CKraidSpikeMovablePlatformComponent_OnStickedWallTimeElapsed,inferred,game/components?,O
 0x710060887c,280,CKraidSpikeMovablePlatformComponent_ResetStateAndRecordOwnerPosition,inferred,game/components?,O
 0x7100608994,88,CKraidSpikeMovablePlatformComponent_ComputeMotionDisplacement,inferred,game/components?,O
-0x71006089ec,456,fn_71006089ec,unknown,game/components?,U
+0x71006089ec,456,fn_71006089ec,unknown,game/components?,O
 0x7100608bb4,288,CKraidSpikeMovablePlatformComponent_StickToWall,inferred,game/components?,O
 0x7100608cd4,404,CKraidSpikeMovablePlatformComponent_TryDamagePlayer,inferred,game/components?,O
 0x7100608e68,128,fn_7100608e68,unknown,game/components?,O
@@ -1856,7 +1856,7 @@ address,size,name,name_source,subsystem,status
 0x7100646760,588,fn_7100646760,unknown,ai/behaviortree?,m
 0x71006469ac,408,fn_71006469ac,unknown,ai/behaviortree?,O
 0x7100646b44,4,fn_7100646b44,unknown,ai/behaviortree?,O
-0x7100646b48,876,fn_7100646b48,unknown,ai/behaviortree?,U
+0x7100646b48,876,fn_7100646b48,unknown,ai/behaviortree?,m
 0x7100646eb4,8,fn_7100646eb4,unknown,ai/behaviortree?,O
 0x7100646ebc,28,behaviortree::CQuetzoaFollowInPathAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x7100646ed8,36,fn_7100646ed8,unknown,ai/behaviortree?,O
@@ -1880,7 +1880,7 @@ address,size,name,name_source,subsystem,status
 0x7100647538,36,fn_7100647538,unknown,ai/behaviortree?,O
 0x710064755c,772,fn_710064755c,unknown,ai/behaviortree?,O
 0x7100647860,4,fn_7100647860,unknown,ai/behaviortree?,O
-0x7100647864,1220,fn_7100647864,unknown,ai/behaviortree?,U
+0x7100647864,1220,fn_7100647864,unknown,ai/behaviortree?,O
 0x7100647d28,148,fn_7100647d28,unknown,ai/behaviortree?,O
 0x7100647dbc,28,behaviortree::CQuetzoaFollowPathAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x7100647dd8,36,fn_7100647dd8,unknown,ai/behaviortree?,O
@@ -2018,7 +2018,7 @@ address,size,name,name_source,subsystem,status
 0x710064c6c8,4,fn_710064c6c8,unknown,game/components?,O
 0x710064c6cc,60,fn_710064c6cc,unknown,game/components?,O
 0x710064c708,8,fn_710064c708,unknown,game/components?,O
-0x710064c710,816,fn_710064c710,unknown,game/components?,U
+0x710064c710,816,fn_710064c710,unknown,game/components?,O
 0x710064ca40,256,fn_710064ca40,unknown,game/components?,O
 0x710064cb40,80,fn_710064cb40,unknown,game/components?,O
 0x710064cb90,4,fn_710064cb90,unknown,game/components?,O
@@ -2066,7 +2066,7 @@ address,size,name,name_source,subsystem,status
 0x710064f3b4,120,fn_710064f3b4,unknown,game/components?,O
 0x710064f42c,1836,fn_710064f42c,unknown,game/components?,O
 0x710064fb58,4,fn_710064fb58,unknown,game/components?,O
-0x710064fb5c,744,fn_710064fb5c,unknown,game/components?,U
+0x710064fb5c,744,fn_710064fb5c,unknown,game/components?,O
 0x710064fe44,180,fn_710064fe44,unknown,game/components?,O
 0x710064fef8,608,fn_710064fef8,unknown,game/components?,O
 0x7100650158,264,fn_7100650158,unknown,game/components?,O
@@ -2079,7 +2079,7 @@ address,size,name,name_source,subsystem,status
 0x7100650ce4,48,fn_7100650ce4,unknown,game/components?,O
 0x7100650d14,12,fn_7100650d14,unknown,game/components?,O
 0x7100650d20,84,fn_7100650d20,unknown,game/components?,O
-0x7100650d74,1012,fn_7100650d74,unknown,game/components?,U
+0x7100650d74,1012,fn_7100650d74,unknown,game/components?,m
 0x7100651168,4384,fn_7100651168,unknown,game/components?,U
 0x7100652288,452,CRedenkiSwarmControllerComponent_InitTimersAndBuildPath,inferred,game/components?,O
 0x710065244c,140,fn_710065244c,unknown,game/components?,O
@@ -2093,7 +2093,7 @@ address,size,name,name_source,subsystem,status
 0x7100655280,272,fn_7100655280,unknown,game/components?,O
 0x7100655390,272,fn_7100655390,unknown,game/components?,O
 0x71006554a0,1740,fn_71006554a0,unknown,game/components?,O
-0x7100655b6c,788,fn_7100655b6c,unknown,game/components?,U
+0x7100655b6c,788,fn_7100655b6c,unknown,game/components?,O
 0x7100655e80,952,fn_7100655e80,unknown,game/components?,O
 0x7100656238,276,fn_7100656238,unknown,game/components?,O
 0x710065634c,2180,fn_710065634c,unknown,game/components?,U
@@ -2105,7 +2105,7 @@ address,size,name,name_source,subsystem,status
 0x7100657440,56,fn_7100657440,unknown,game/components?,O
 0x7100657478,1420,fn_7100657478,unknown,game/components?,m
 0x7100657a04,1756,fn_7100657a04,unknown,game/components?,U
-0x71006580e0,560,fn_71006580e0,unknown,game/components?,U
+0x71006580e0,560,fn_71006580e0,unknown,game/components?,O
 0x7100658310,336,fn_7100658310,unknown,game/components?,O
 0x7100658460,820,fn_7100658460,unknown,game/components?,O
 0x7100658794,40,fn_7100658794,unknown,game/components?,O
@@ -4097,7 +4097,7 @@ address,size,name,name_source,subsystem,status
 0x71006a22b0,276,fn_71006a22b0,unknown,game/ai?,O
 0x71006a23c4,128,SetWeakTargetUnlessCurrentAlive,inferred,game/ai?,O
 0x71006a2444,88,fn_71006a2444,unknown,game/ai?,O
-0x71006a249c,516,fn_71006a249c,unknown,ai/behaviortree?,U
+0x71006a249c,516,fn_71006a249c,unknown,ai/behaviortree?,O
 0x71006a26a0,140,fn_71006a26a0,unknown,unknown,O
 0x71006a272c,4,CCharClassShakernautDoubleGroundShockAttack::refl_AddAttributes,reflection,game/characters,O
 0x71006a2730,244,CCharClassShakernautDoubleGroundShockAttack::refl_GetClass,reflection,game/characters,O
@@ -4728,7 +4728,7 @@ address,size,name,name_source,subsystem,status
 0x71006c4620,4,behaviortree::CSluggerGoToPlatformEdgeAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71006c4624,388,behaviortree::CSluggerGoToPlatformEdgeAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71006c47a8,120,fn_71006c47a8,unknown,ai/behaviortree?,O
-0x71006c4820,908,fn_71006c4820,unknown,ai/behaviortree?,U
+0x71006c4820,908,fn_71006c4820,unknown,ai/behaviortree?,O
 0x71006c4bac,36,fn_71006c4bac,unknown,ai/behaviortree?,O
 0x71006c4bd0,8,fn_71006c4bd0,unknown,ai/behaviortree?,O
 0x71006c4bd8,8,fn_71006c4bd8,unknown,ai/behaviortree?,O

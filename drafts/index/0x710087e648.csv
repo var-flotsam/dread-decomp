@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710087e648,1008,drafts/game/CCharClassFanComponent/CCharClassFanComponent_PushMissiles_l87e648.cpp,control flow,23.8,189,anyu1222o,control flow: list-erase inlining. Original has two search loops with one shared unlink (27 branches; 6 jumps)
+0x710087e648,1008,drafts/game/CCharClassFanComponent/CCharClassFanComponent_PushMissiles_l87e648.cpp,registers or order,84.9,38,lanea7,same 252 instructions; the original stores the position's z before its y; and keeps the node in x24 (ours x26)

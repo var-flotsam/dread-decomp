@@ -4,6 +4,7 @@
 // list's state (fn_710002fb70) changed the effect is refreshed (fn_71007b5f58). Names and layouts
 // are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CDoorEmmyFXComponent.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -36,7 +37,6 @@ struct UnkDoorEmmyFX_b50 {
 };
 
 struct UnkDoorEmmyFX_l7b5f58;
-void fn_71007b5f58(UnkDoorEmmyFX_l7b5f58* self, bool start, bool alternate);
 
 void CDoorEmmyFXComponent_SetEmmyChaseKey(UnkDoorEmmyFX_b50* self, bool add) {
     UnkEmmyPlayer_b50* player = reinterpret_cast<UnkEmmyPlayer_b50*>(fn_7100dec788(g_unk_7101d47310));

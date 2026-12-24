@@ -10,6 +10,7 @@
 #include "game/UnkTU112.h"
 #include "game/UnkTU1689.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2564.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
@@ -24,7 +25,6 @@ struct UnkMapTarget_ovb0109 {
 void fn_7100b2a898(UnkMapComposition_ovb0109* self, const CStrId& scenario, const CStrId& area, const CStrId& room,
                    const CStrId& marker, const UnkMapTarget_ovb0109& target);
 char* fn_7100b48c3c(char* p0, u32 p1);
-u64 fn_7100e68f20(u32 p0);
 
 struct UnkWorld_lb46a4c {
     u8 pad_0x0[0xbc];

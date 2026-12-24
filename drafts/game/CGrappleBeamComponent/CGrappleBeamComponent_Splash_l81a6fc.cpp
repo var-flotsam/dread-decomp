@@ -13,6 +13,7 @@
 #include "game/CActorComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkOffset_d5925c.h"
 #include "game/UnkShapeHit_A5_b68.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
@@ -83,17 +84,27 @@ struct UnkBeamOwner_l81a6fc {
     f32 y;  // 0x54
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
+
+    base::math::Vector3 Position() const { return base::math::Vector3(x, y, z); }
 };
 
 struct UnkGrappleBeam_l81a6fc {
     u8 pad_0x0[0x30];
     UnkBeamOwner_l81a6fc* owner;  // 0x30
     u8 pad_0x38[0x8];
-    f32 dir[3];  // 0x40
+    base::math::Vector3 dir;  // 0x40
     u8 pad_0x4c[0x4ec];
     f32 far_dist;   // 0x538
     f32 near_dist;  // 0x53c
 };
+
+static inline base::math::Vector3 operator+(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+
+static inline base::math::Vector3 operator*(f32 s, const base::math::Vector3& v) {
+    return base::math::Vector3(s * v.x, s * v.y, s * v.z);
+}
 
 static inline UnkShapeTester_A5_b68* Tester() {
     UnkShapeTester_A5_b68* t = g_unk_71726a47a0;
@@ -105,9 +116,33 @@ static inline UnkShapeTester_A5_b68* Tester() {
     return t;
 }
 
+// The projection of a 3D vector onto the plane, into a new 2D vector and into an existing one.
+static inline void SetProjected(base::math::CVector2D* out, const base::math::Vector3& v) {
+    fn_710007b430(out, reinterpret_cast<const base::math::CVector3D*>(&v));
+}
+
+static inline void AssignProjected(base::math::CVector2D* out, const base::math::Vector3& v) {
+    fn_710007b444(out, reinterpret_cast<const UnkVec3*>(&v));
+}
+
+// The point test of `shape` at `point` projected onto the plane; the contact goes to `contact`.
+static inline UnkShapeHit_A5_b68 TestPoint(UnkShapeTester_A5_b68* tester, UnkShape* shape, const base::math::Vector3& point,
+                                           UnkContact_l81a6fc* contact) {
+    base::math::CVector2D at;
+    SetProjected(&at, point);
+    return fn_7100d572f8(tester, shape, &at, &g_unk_710164779c, reinterpret_cast<u64>(contact));
+}
+
+// The pair test of the two shapes at their transforms, the second one moved by `offset`.
+static inline UnkColliderResult Sweep(UnkShapeTester_A5_b68* tester, UnkShape* a, const base::math::Matrix44& ta,
+                                      UnkLavaDropsShape_A2_b71* b, UnkOffset_d5925c offset,
+                                      UnkContact_l81a6fc* contact) {
+    return fn_7100d541c0(tester, a, const_cast<base::math::Matrix44*>(&ta), reinterpret_cast<UnkShape*>(b), b->body,
+                         &offset, contact, false);
+}
+
 void fn_710081a6fc(UnkGrappleBeam_l81a6fc* self) {
-    UnkPoolList_l81a6fc* list =
-        reinterpret_cast<UnkPoolList_l81a6fc*>(fn_71009088a0());
+    UnkPoolList_l81a6fc* list = reinterpret_cast<UnkPoolList_l81a6fc*>(fn_71009088a0());
     UnkPoolHandle_l81a6fc** end = list->data + list->count;
     for (UnkPoolHandle_l81a6fc** it = list->data; it != end; ++it) {
         UnkPoolHandle_l81a6fc* handle = *it;
@@ -118,60 +153,32 @@ void fn_710081a6fc(UnkGrappleBeam_l81a6fc* self) {
             continue;
 
         UnkContact_l81a6fc contact;
-        f32 near_dist = self->near_dist;
-        base::math::Vector3 start(self->owner->x + near_dist * self->dir[0],
-                                  self->owner->y + near_dist * self->dir[1],
-                                  self->owner->z + near_dist * self->dir[2]);
-        f32 far_dist = self->far_dist;
-        base::math::Vector3 finish(self->owner->x + self->dir[0] * far_dist,
-                                   self->owner->y + self->dir[1] * far_dist,
-                                   self->owner->z + self->dir[2] * far_dist);
-        base::math::CVector2D offset;
+        base::math::Vector3 origin = self->owner->Position();
+        base::math::Vector3 start = origin + self->near_dist * self->dir;
+        base::math::Vector3 finish = origin + self->far_dist * self->dir;
 
-        u32 start_flags;
-        {
-            UnkShapeTester_A5_b68* tester = Tester();
-            UnkShape* shape = pool->collider->shape;
-            base::math::CVector3D origin;
-            origin.x = self->owner->x;
-            origin.y = self->owner->y;
-            origin.z = self->owner->z;
-            base::math::CVector2D at;
-            fn_710007b430(&at, &origin);
-            start_flags = fn_7100d572f8(tester, shape, &at, &g_unk_710164779c, reinterpret_cast<u64>(&contact)).flags;
-        }
-        u32 end_flags;
-        {
-            UnkShapeTester_A5_b68* tester = Tester();
-            UnkShape* shape = pool->collider->shape;
-            base::math::CVector2D at;
-            fn_710007b430(&at, reinterpret_cast<const base::math::CVector3D*>(&finish));
-            end_flags = fn_7100d572f8(tester, shape, &at, &g_unk_710164779c, reinterpret_cast<u64>(&contact)).flags;
-        }
-        base::math::CVector3D move = {finish.x - start.x, finish.y - start.y, finish.z - start.z};
-        fn_710007b430(&offset, &move);
+        u32 start_flags = TestPoint(Tester(), pool->collider->shape, self->owner->Position(), &contact).flags;
+        u32 end_flags = TestPoint(Tester(), pool->collider->shape, finish, &contact).flags;
+
+        base::math::CVector2D offset;
+        SetProjected(&offset,
+                     base::math::Vector3(finish.x - start.x, finish.y - start.y, finish.z - start.z));
 
         UnkLavaDropsShape_A2_b71 circle(&start, 10.0f);
         if (start_flags & 1) {
-            UnkVec3 back = {start.x - finish.x, start.y - finish.y, start.z - finish.z};
-            fn_710007b444(&offset, &back);
+            AssignProjected(&offset,
+                            base::math::Vector3(start.x - finish.x, start.y - finish.y, start.z - finish.z));
             fn_7100d6c334(&circle, &finish);
             if (!(end_flags & 1)) {
-                UnkShapeTester_A5_b68* tester = Tester();
-                UnkShape* shape = pool->collider->shape;
-                base::math::Matrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(pool->collider));
-                base::math::CVector2D move = offset;
-                end_flags = fn_7100d541c0(tester, shape, &transform, reinterpret_cast<UnkShape*>(&circle),
-                                          circle.body, &move, &contact, false)
+                end_flags = Sweep(Tester(), pool->collider->shape,
+                                  fn_7100d36a2c(reinterpret_cast<UnkShape*>(pool->collider)), &circle, UnkOffset_d5925c(offset),
+                                  &contact)
                                 .bits;
             }
         } else if (end_flags & 1) {
-            UnkShapeTester_A5_b68* tester = Tester();
-            UnkShape* shape = pool->collider->shape;
-            base::math::Matrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(pool->collider));
-            base::math::CVector2D move = offset;
-            end_flags = fn_7100d541c0(tester, shape, &transform, reinterpret_cast<UnkShape*>(&circle), circle.body,
-                                      &move, &contact, false)
+            end_flags = Sweep(Tester(), pool->collider->shape,
+                              fn_7100d36a2c(reinterpret_cast<UnkShape*>(pool->collider)), &circle, UnkOffset_d5925c(offset),
+                                  &contact)
                             .bits;
         }
 

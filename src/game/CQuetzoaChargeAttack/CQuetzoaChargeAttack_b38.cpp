@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CQuetzoaAIComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -18,9 +19,6 @@ struct UnkChargeAttack {
     u8 pad_0x0[0x8];
     UnkActor* owner;
 };
-
-struct UnkQuetzoaAI_l64b3f4;
-bool fn_710064b3f4(UnkQuetzoaAI_l64b3f4* self);
 
 static inline f32 Sign(f32 x) { return (f32)((x > 0.0f) - (x < 0.0f)); }
 
@@ -38,5 +36,5 @@ void fn_7100644d80(UnkChargeAttack* self) {
         return;
     if (fn_710009d50c(ai->vf_0x0(), fn_710063efe4()))
         return;
-    fn_710064b3f4(reinterpret_cast<UnkQuetzoaAI_l64b3f4*>(ai));
+    fn_710064b3f4(ai);
 }

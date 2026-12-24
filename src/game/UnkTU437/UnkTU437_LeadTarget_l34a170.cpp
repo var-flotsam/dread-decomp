@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGunComponent.h"
+#include "game/CreateAndCacheResourceOnLookupMiss.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU0.h"
@@ -43,7 +44,6 @@ struct UnkMotionOwner_l3519c0;
 struct UnkActorDef345;
 struct UnkActorDefEntry345;
 
-UnkSpawnDefRef_b52 fn_710119396c(UnkActorDefFactory* factory, const CStrId* type);
 UnkActorDefEntry345* fn_7100255368(const UnkActorDef345* self, const u64* id);
 base::math::Vector3 CAimComponent_GetActorTargetPosition(UnkAim_b49* self, UnkAimActor_b49* actor);
 base::math::Vector3 fn_71003520bc(UnkNoArg, UnkAimActor_l3520bc* actor, const base::math::Vector3* fallback);

@@ -22,7 +22,7 @@ struct UnkGrabRequest_ovb0057;
 UnkGrabRequest_ovb0057* CGrabComponent_FindRequestAcceptingActor(UnkGrabComponent_ovb0057* self, UnkGrabActor_ovb0057* other);
 void CGrabComponent_RequestAnimAndClearTarget(UnkGrabComponent_ovb0057* self);
 void fn_710113c304(UnkGrabComponent_ovb0057* self);
-void fn_710113def8(UnkGrabComponent_ovb0057* self, f32 dt);
+bool fn_710113def8(UnkGrabComponent_ovb0057* self, f32 dt);
 
 // The slow-motion flags as bytes of the game manager's word at +0xc4.
 struct UnkSlomoFlags_l13e82c {

@@ -1,6 +1,8 @@
 // From unit 356: expands a search node, offering every link of its cell (first the extra links of the
 // state's table, then the mesh's own) to the open list when the link's test passes. Names and
 // layouts are placeholders.
+#include "game/InitNavQueryFromActor.h"
+#include "game/UnkTU356.h"
 #include "types.h"
 
 struct UnkNavMeshQueryState;
@@ -13,10 +15,6 @@ struct UnkSize2f {
     UnkSize2f(f32 x, f32 y) : x(x), y(y) {}
     UnkSize2f(const UnkSize2f& o) : x(o.x), y(o.y) {}
 };
-
-UnkSize2f fn_7100286a0c(UnkUnit357Object* self, u32 arg);
-u32 fn_710028340c(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent,
-                  const UnkObject_0x100* data);
 
 // A link of a cell (0x100 bytes, the payload a search node carries).
 struct UnkNavLink {
