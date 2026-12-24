@@ -182,7 +182,7 @@ void fn_7100428d50(UnkBeamBurstUpdate_l428d50* self, f32 dt) {
             UnkReflTypeIdArg mask;
             mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0xba65be312e2807a6, 0xf4061ff25a2163d6, &mode,
-                                                  &g_action_blend_time_default, &g_anim_time_ref_from_player_frames,
+                                                  &g_action_blend_time_default, &g_anim_time_ref_from_playing_frames,
                                                   &mask);
             fn_7100427580(self);
             self->state = 2;

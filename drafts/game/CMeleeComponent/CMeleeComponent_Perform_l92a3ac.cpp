@@ -147,7 +147,7 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
         const bool maintain = (!flag || !big) ? (melee && melee->bMaintainFrame) : big->bMaintainFrame;
         AnimTimeRef start = g_anim_time_ref_start;
         if (maintain)
-            start = g_anim_time_ref_from_player_frames;
+            start = g_anim_time_ref_from_playing_frames;
         if (big && flag) {
             const u64 action = big->sAction.data->Key();
             UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,

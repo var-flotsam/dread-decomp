@@ -686,7 +686,7 @@ static inline UnkMeleeActionTrack_l92b970* ActionTrack(const UnkTrackQuery& quer
 // Where the track's action starts: at the attacker's own frame or at a fixed one.
 static inline AnimTimeRef StartOf(const UnkMeleeActionTrack_l92b970* track) {
     if (track->from_player)
-        return g_anim_time_ref_from_player_frames;
+        return g_anim_time_ref_from_playing_frames;
     AnimTimeRef start = {};  // absolute, in frames
     start.value = (f32)track->frame;
     return start;

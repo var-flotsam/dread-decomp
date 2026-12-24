@@ -69,7 +69,7 @@ static_assert(sizeof(CRntString) == 0x30, "CRntString layout");
 void CRntString_Destroy(base::global::CRntString* self);
 // Replaces the text with a copy of `str` up to its terminator, in a block sized by `length` (fn_710007ebc8).
 void CRntString_SetText(base::global::CRntString* self, const char* str, u32 length, s64 key);
-void CRntString_AppendChars(base::global::CRntString* self, const char* str, u32 length);  // appends
+void CRntString_AppendText(base::global::CRntString* self, const char* str, u32 length);  // appends all of str; length sizes the block
 // Appends another string's text (fn_710007f3b4, through fn_710007f3e4 with its data and length);
 // returns the string.
 base::global::CRntString* CRntString_Append(base::global::CRntString* self, const base::global::CRntString* other);

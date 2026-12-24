@@ -82,7 +82,7 @@ static inline AnimTime Seconds(f32 value) {
 
 static inline const ActionBlendTime& DefaultTime() { return g_action_blend_time_zero; }
 static inline const AnimTimeRef& DefaultStart() { return g_anim_time_ref_start; }
-static inline const AnimTimeRef& SyncStart() { return g_anim_time_ref_from_player_fraction; }
+static inline const AnimTimeRef& SyncStart() { return g_anim_time_ref_from_playing_fraction; }
 
 // The track of the entry whose name hash is `key`, or null.
 static inline UnkTrack* FindTrack(UnkAnimationComponent* self, u64 key) {

@@ -94,10 +94,10 @@ void InitActionEnumStatics() {
     g_anim_time_ref_start.value = 0.0f;
     SetTimeRef(g_anim_time_ref_end, kAnimTimeAbsolute, kAnimTimeFraction);
     g_anim_time_ref_end.value = 1.0f;
-    SetTimeRef(g_anim_time_ref_from_player_frames, kAnimTimeFromPlayer, kAnimTimeFrames);
-    SetTimeRef(g_anim_time_ref_from_player_seconds, kAnimTimeFromPlayer, kAnimTimeSeconds);
-    SetTimeRef(g_anim_time_ref_from_player_fraction, kAnimTimeFromPlayer, kAnimTimeFraction);
-    SetTimeRef(g_anim_time_ref_to_end_frames, kAnimTimeFromPlayerToEnd, kAnimTimeFrames);
-    SetTimeRef(g_anim_time_ref_to_end_seconds, kAnimTimeFromPlayerToEnd, kAnimTimeSeconds);
-    SetTimeRef(g_anim_time_ref_to_end_fraction, kAnimTimeFromPlayerToEnd, kAnimTimeFraction);
+    SetTimeRef(g_anim_time_ref_from_playing_frames, kAnimTimeFromPlaying, kAnimTimeFrames);
+    SetTimeRef(g_anim_time_ref_from_playing_seconds, kAnimTimeFromPlaying, kAnimTimeSeconds);
+    SetTimeRef(g_anim_time_ref_from_playing_fraction, kAnimTimeFromPlaying, kAnimTimeFraction);
+    SetTimeRef(g_anim_time_ref_to_end_frames, kAnimTimeFromPlayingToEnd, kAnimTimeFrames);
+    SetTimeRef(g_anim_time_ref_to_end_seconds, kAnimTimeFromPlayingToEnd, kAnimTimeSeconds);
+    SetTimeRef(g_anim_time_ref_to_end_fraction, kAnimTimeFromPlayingToEnd, kAnimTimeFraction);
 }

@@ -2,11 +2,11 @@
 #include "types.h"
 
 struct UnkSlidingBlockMovement;
-void fn_710092103c(UnkSlidingBlockMovement* movement, f32 speed);
+void fn_710092103c(UnkSlidingBlockMovement* movement, f32 intensity);
 
 struct UnkSlidingBlockParams {
     u8 unk_0x0[0x68];
-    f32 speed;
+    f32 fMagnetSurfaceMaxIntensityOnGrappleNotAllowed;  // 0x68
 };
 
 struct CHangableGrappleMagnetSlidingBlockComponent {
@@ -16,11 +16,11 @@ struct CHangableGrappleMagnetSlidingBlockComponent {
     UnkSlidingBlockParams* params;
 };
 
-// Sets the block's movement speed: 1 when `full`, else the configured speed.
+// Sets the block's magnet intensity: 1 when `full`, else the configured maximum.
 void CHangableGrappleMagnetSlidingBlockComponent_SetMagnetIntensityByGrappleAllowed(CHangableGrappleMagnetSlidingBlockComponent* self, bool full) {
     UnkSlidingBlockMovement* movement = fn_710054a2cc(self->entity);
     if (!full)
-        fn_710092103c(movement, self->params->speed);
+        fn_710092103c(movement, self->params->fMagnetSurfaceMaxIntensityOnGrappleNotAllowed);
     else
         fn_710092103c(movement, 1.0f);
 }

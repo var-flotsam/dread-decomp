@@ -178,7 +178,7 @@ void fn_710034ff84(UnkDrainNotify_l7738c8* object, s32 state) {
         if (*fn_7101177ae8(animation, kMainTrack_l34ff84) == IdTable().field_0xfe0 && self->field_0x2b8 > 1.5707964f &&
             Sign(movement->field_0x58) != Sign(self->field_0x2bc)) {
             UnkSendAction(animation, 0x0b7bc26004712b11, kMainTrack_l34ff84, 0x81, g_action_blend_time_zero,
-                          g_anim_time_ref_from_player_frames, AllLayers().bits);
+                          g_anim_time_ref_from_playing_frames, AllLayers().bits);
         }
 
         bool sent = false;

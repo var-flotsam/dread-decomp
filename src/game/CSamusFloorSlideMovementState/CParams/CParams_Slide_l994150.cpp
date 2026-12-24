@@ -76,7 +76,7 @@ bool fn_7100994150(UnkFloorSlide_l9931f4* slide) {
         } else {
             request.action = 0x770c958aac787788;
             if (self->state == 3)
-                request.start = g_anim_time_ref_from_player_frames;
+                request.start = g_anim_time_ref_from_playing_frames;
         }
         CAnimationComponent_SendActionRequestRecordToTrack(
             reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),

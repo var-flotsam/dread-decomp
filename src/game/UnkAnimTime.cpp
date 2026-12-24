@@ -78,9 +78,9 @@ f32 fn_7100b8dff0(const AnimTimeRef* ref, const UnkAnimPlayer* player, const Unk
             t = fn_7100b8af0c(t, timing);
         else if (ref->unit != kAnimTimeSeconds)
             t = fn_7100b8af0c(t * (f32)timing->frame_count, timing);
-        if (ref->origin == kAnimTimeFromPlayer)
+        if (ref->origin == kAnimTimeFromPlaying)
             result = t;
-        else if (ref->origin == kAnimTimeFromPlayerToEnd)
+        else if (ref->origin == kAnimTimeFromPlayingToEnd)
             result = timing->length - t;
     }
     return result;

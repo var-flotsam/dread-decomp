@@ -177,7 +177,7 @@ bool CRntString_EqualsIgnoreCaseN(const CRntString* self, const char* str, u32 n
 // Appends one character.
 CRntString* CRntString_AppendChar(CRntString* self, char c) {
     char buffer[2] = {c, 0};
-    CRntString_AppendChars(self, buffer, 1);
+    CRntString_AppendText(self, buffer, 1);
     return self;
 }
 
@@ -249,7 +249,7 @@ bool CRntString_Less(const CRntString* a, const CRntString* b) {
 // through a new block.
 // NON_MATCHING(minor): Clang turns the last calls of the long-string path into tail calls; the
 // original returns through the shared epilogue.
-void CRntString_AppendChars(CRntString* self, const char* str, u32 length) {
+void CRntString_AppendText(CRntString* self, const char* str, u32 length) {
     if (!length || self->borrowed)
         return;
     s32 old = self->length;

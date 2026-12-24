@@ -7,13 +7,13 @@ struct CMagnetSlidingBlockComponent;
 struct CMagnetSlidingBlockComponent {
     u8 unk_0x0[0x358];
     u8 timer[0xbc];  // 0x358
-    f32 speed;       // 0x414
+    f32 magnet_intensity;  // 0x414
 };
 
-// Sets the speed, zeroed while the timer at 0x358 says so, and applies it.
-void fn_710092103c(CMagnetSlidingBlockComponent* self, f32 speed) {
-    self->speed = speed;
+// Sets the magnet's intensity, zero while the timer at 0x358 says so, and gives it to the glow material.
+void fn_710092103c(CMagnetSlidingBlockComponent* self, f32 intensity) {
+    self->magnet_intensity = intensity;
     if (fn_710002fb70(self->timer))
-        self->speed = 0.0f;
-    CMagnetSlidingBlockComponent_SendMaterialColorChange(self, self->speed);
+        self->magnet_intensity = 0.0f;
+    CMagnetSlidingBlockComponent_SendMaterialColorChange(self, self->magnet_intensity);
 }
