@@ -853,7 +853,7 @@ address,size,name,name_source,subsystem,status
 0x7100727c84,16,fn_7100727c84,unknown,game/components?,O
 0x7100727c94,592,fn_7100727c94,unknown,game/components?,O
 0x7100727ee4,384,CBillboardComponent_UpdateGroupsAndSwitchOnEntries,inferred,game/components?,O
-0x7100728064,2488,fn_7100728064,unknown,game/components?,U
+0x7100728064,2488,fn_7100728064,unknown,game/components?,O
 0x7100728a1c,24,fn_7100728a1c,unknown,game/components?,O
 0x7100728a34,956,fn_7100728a34,unknown,game/components?,O
 0x7100728df0,1764,fn_7100728df0,unknown,game/components?,U
