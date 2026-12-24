@@ -65,7 +65,6 @@ struct UnkScorpiusTunables_l6943c0 {
     f32 field_0x50;
 };
 
-__attribute__((visibility("hidden"))) extern CStrId g_unk_7172704208[2];  // the two husks' names
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704200;
 
 inline const UnkScorpiusTunables_l6943c0* Tunables_l6943c0() {

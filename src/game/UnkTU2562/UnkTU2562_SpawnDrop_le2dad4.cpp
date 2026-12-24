@@ -24,6 +24,7 @@
 #include "game/UnkEntry_le2fa5c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1159.h"
+#include "game/UnkTU1160.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2560.h"
 #include "game/UnkTU2561.h"
@@ -62,7 +63,6 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71727c1378;
 struct UnkTransition;
 struct UnkTransitionTarget;
 void* fn_7100e1cc70(void* self_, u64* outer);
-void fn_7100745994(UnkTransition* self, UnkTransitionTarget* target, u32 frames, u32 mode, f32 value);
 
 struct UnkDroppedBillboardPool {
     u32 field_0x0;

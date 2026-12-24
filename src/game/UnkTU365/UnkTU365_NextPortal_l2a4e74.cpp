@@ -6,6 +6,7 @@
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -24,7 +25,7 @@ struct UnkNavPolygon_l2a554c {
     }
 };
 
-inline const CVector2D& EndOf_l2a4e74(const UnkSegment2D& segment) {
+inline const CVector2D& EndOf_l2a554c(const UnkSegment2D& segment) {
     return segment.end;
 }
 
@@ -37,11 +38,9 @@ struct UnkNavPortal_l2a554c {
     CVector2D point_a;
     CVector2D point_b;
 
-    CVector2D PointA() const { return polygon_a ? EndOf_l2a4e74(polygon_a->Edge(edge_a)) : point_a; }
-    CVector2D PointB() const { return polygon_b ? EndOf_l2a4e74(polygon_b->Edge(edge_b)) : point_b; }
+    CVector2D PointA() const { return polygon_a ? EndOf_l2a554c(polygon_a->Edge(edge_a)) : point_a; }
+    CVector2D PointB() const { return polygon_b ? EndOf_l2a554c(polygon_b->Edge(edge_b)) : point_b; }
 };
-
-bool fn_71002a554c(const UnkNavPortal_l2a554c* a, const UnkNavPortal_l2a554c* b);
 
 // A portal in the generator's list.
 struct UnkPortalNode_l2a4e74 : UnkNavPortal_l2a554c {
@@ -117,9 +116,9 @@ UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkNavPolygon_l2a554c* poly
                                      const UnkPortalList_l2a4e74* portals, const UnkNavPortal_l2a554c* exclude, bool) {
     UnkPortalNode_l2a4e74* best = nullptr;
     if (polygon) {
-        UnkSegment2D segment(*from, EndOf_l2a4e74(polygon->Edge(edge)));
+        UnkSegment2D segment(*from, EndOf_l2a554c(polygon->Edge(edge)));
         UnkVec2Result normal = fn_7100125e78(&segment);
-        f32 best_angle = TurnAngle_l2a4e74(segment, normal, [&] { return EndOf_l2a4e74(polygon->Edge(next_edge)); });
+        f32 best_angle = TurnAngle_l2a4e74(segment, normal, [&] { return EndOf_l2a554c(polygon->Edge(next_edge)); });
         for (UnkPortalNode_l2a4e74* node = portals->head; node; node = node->next) {
             if (exclude && fn_71002a554c(exclude, node))
                 continue;

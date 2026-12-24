@@ -10,8 +10,10 @@
 #include "game/CGunComponent.h"
 #include "game/CLightManager.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGrappleAnswer_b50.h"
+#include "game/UnkTU129.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU290.h"
 #include "types.h"
@@ -24,8 +26,6 @@ using base::math::Vector3;
 struct UnkShot;
 struct UnkShotManager;
 struct UnkStruct_0x180;
-UnkShot** fn_7100ed4b68(base::global::CRntVector<UnkShot*>* self, u32 i);
-char* fn_7100144458(char* p0, char* p1);
 f32 fn_710083ecf8(const UnkStruct_0x180* self);
 
 struct UnkShot_led7270 {

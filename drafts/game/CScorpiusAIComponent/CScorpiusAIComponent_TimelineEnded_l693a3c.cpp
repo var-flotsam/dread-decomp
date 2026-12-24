@@ -147,7 +147,6 @@ struct UnkDirectionParams_l693a3c {
 };
 static_assert(sizeof(UnkDirectionParams_l693a3c) == 0x40, "layout");
 
-__attribute__((visibility("hidden"))) extern CStrId g_unk_7172704208[2];  // the two husks' names
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704200;
 extern const u64 g_unk_710164a550;
 void fn_7101199768(void* manager, void* entry);

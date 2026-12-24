@@ -27,10 +27,6 @@ struct UnkSwarmSlot_l74e028;
 
 UnkOwnedList* fn_710073d630(base::global::CRntVector<UnkOwnedList>* self, u32 index);
 UnkPair_l73ca30* fn_710073ca30(base::global::CRntVector<UnkPair_l73ca30>* self, u32 index);
-bool fn_7100749ebc(UnkSwarmController_l74e028* self, UnkSwarmSlot_l74e028* slot);
-f32 fn_710074bc40(UnkSwarmController_710074bc40* self, const UnkSwarmPathPos_710074bc40& a, f32 fa,
-                  const UnkSwarmPathPos_710074bc40& b, f32 fb);
-void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
 
 // A node of the swarm's node graph: its group and its index within it.
 struct UnkSwarmNodeKey_l73cd88 {

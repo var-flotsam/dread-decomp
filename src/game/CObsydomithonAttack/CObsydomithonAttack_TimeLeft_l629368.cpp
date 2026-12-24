@@ -15,7 +15,6 @@
 
 using base::global::CStrId;
 
-extern f32 g_unk_7101a57428;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f8e00;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f8e08;
 
