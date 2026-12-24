@@ -6,14 +6,10 @@
 #include "game/CBossCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct UnkBossCameraCtrl_ovb0008;
-
-struct UnkCameraSettings_l74f2f0 {
-    u8 pad_0x0[0xe4];
-    f32 fov;  // 0xe4, degrees
-};
 
 struct UnkBossCameraSettings_l74f2f0 {
     u8 pad_0x0[0x40];
@@ -29,7 +25,7 @@ struct UnkSettingsRef_l74f2f0 {
 
 struct UnkBossCameraView_l74f2f0 {
     u8 pad_0x0[0xb0];
-    UnkSettingsRef_l74f2f0<UnkCameraSettings_l74f2f0>* camera;    // 0xb0
+    UnkSettingsRef_l74f2f0<CCameraComponent>* camera;             // 0xb0
     UnkSettingsRef_l74f2f0<UnkBossCameraSettings_l74f2f0>* boss;  // 0xb8
     u8 pad_0xc0[0x194];
     f32 distance;         // 0x254
@@ -98,7 +94,7 @@ f32 fn_710074f2f0(UnkBossCameraCtrl_ovb0008* ctrl) {
             f32 extent = height > width ? height : width;
             f32 min_distance = self->boss->settings->min_distance;
             f32 max_distance = self->boss->settings->max_distance;
-            f32 fit = extent / tanf(self->camera->settings->fov * 0.5f * 0.017453292f);
+            f32 fit = extent / tanf(self->camera->settings->default_fov * 0.5f * 0.017453292f);
             distance = fit <= min_distance ? min_distance : (fit >= max_distance ? max_distance : fit);
             self->target_distance = distance;
         }

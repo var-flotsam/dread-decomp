@@ -7,8 +7,10 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCameraComponent.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
+using base::global::CStrId;
 using base::reflection::UnkReflValue;
 
 s32 fn_71010e655c(void* self, void* stream, UnkReflValue* out);
@@ -37,27 +39,21 @@ UnkReflValue fn_71010e7860(char* self, void*, UnkReflValue* const* args) {
     return r;
 }
 
-struct UnkCameraEntries_b40a3 {
-    u8 pad_0x0[0x80];
-    void** values;
-    u64* keys;
-    u32 count;
-};
-
-static inline void** Find_b40a3(UnkCameraEntries_b40a3* self, const u64* id) {
-    for (u64* k = self->keys; k != self->keys + self->count; ++k) {
-        if (*k == *id)
-            return self->values + (k - self->keys);
+static inline CCameraCtrl** Find_b40a3(CCameraComponent* self, const u64* id) {
+    auto& entries = self->ctrls;
+    for (CStrId* k = entries.keys; k != entries.keys + entries.count; ++k) {
+        if (*reinterpret_cast<const u64*>(k) == *id)
+            return entries.values + (k - entries.keys);
     }
-    return self->values + self->count;
+    return entries.values + entries.count;
 }
 
 UnkReflValue fn_71010e791c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* target = *reinterpret_cast<UnkCameraEntries_b40a3**>(obj + 8);
+    auto* target = *reinterpret_cast<CCameraComponent**>(obj + 8);
     const u64* id = static_cast<const u64*>(ArgPtr_b40a3(a));
-    void** it = Find_b40a3(target, id);
-    void* v = it == target->values + target->count ? nullptr : *it;
+    CCameraCtrl** it = Find_b40a3(target, id);
+    CCameraCtrl* v = it == target->ctrls.End() ? nullptr : *it;
     const base::reflection::CType* type = fn_71010df6c0();
     UnkReflValue r;
     r.alloc_flags = 2;

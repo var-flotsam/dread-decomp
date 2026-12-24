@@ -23,6 +23,7 @@
 #include "game/CBlackboard.h"
 #include "game/CBombGun.h"
 #include "game/CBossAIComponent.h"
+#include "game/CCameraComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkAudioGroupMasks.h"
@@ -84,7 +85,6 @@ struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 struct UnkObjB_b189;
 struct UnkMaskMgr_leece10;
-struct UnkCamComp6_ovb5;
 struct UnkSmDelayedOwner_b61;
 struct UnkGameManagerFade;
 
@@ -122,7 +122,6 @@ bool fn_7100108054(char* p0);
 char* fn_7100108048(char* p0, u32 p1);
 void fn_7100df6688(UnkGameManagerFade* self);
 base::reflection::ReflectedObject* fn_71009108f8(void* key);
-void fn_71010e5da4(UnkCamComp6_ovb5* self, UnkCamCtrl_ovb5* ctrl, bool flag, bool a, bool b);
 void fn_7100fdb8b8(UnkSmDelayedOwner_b61& self, void* a, void* b);
 
 // A named object of the game manager's list: a mode, or a screen.
@@ -363,7 +362,7 @@ static inline UnkCamCtrl_ovb5* FindCamera(UnkGameManagerLoad_ldf0544* self, cons
 }
 
 // Switches to the camera of the given name; a name with a dot in it is a script function to call instead.
-static inline void StartCamera(UnkGameManagerLoad_ldf0544* self, void* holder, const CStrId& id) {
+static inline void StartCamera(UnkGameManagerLoad_ldf0544* self, CCameraComponent* holder, const CStrId& id) {
     const StringPoolEntry* entry = id.data;
     const StringPoolEntry* none = &g_string_pool->empty;
     if (entry == none)
@@ -372,7 +371,7 @@ static inline void StartCamera(UnkGameManagerLoad_ldf0544* self, void* holder, c
     if (id.data != none && CRntString_Contains(&name, ".")) {
         fn_7100000790(IdText(id).data, g_empty_text, false);
     } else if (UnkCamCtrl_ovb5* camera = FindCamera(self, id)) {
-        fn_71010e5da4(static_cast<UnkCamComp6_ovb5*>(holder), camera, true, true, true);
+        fn_71010e5da4(holder, camera, true, true, true);
     }
 }
 
@@ -666,7 +665,7 @@ void fn_7100df0544(UnkGameManager* manager, const CFilePathStrId& resources) {
 
     if (self->camera.data != &g_string_pool->empty) {
         UnkGameManagerCameraEntity* target = fn_7100decab0(manager);
-        if (void* holder = target ? target->field_0x248 : nullptr)
+        if (CCameraComponent* holder = target ? target->field_0x248 : nullptr)
             StartCamera(self, holder, self->camera);
     }
     if (self->cancelled)

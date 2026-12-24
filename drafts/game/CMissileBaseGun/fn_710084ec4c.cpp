@@ -299,8 +299,8 @@ bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShotArg_l84ec4c* shot)
             area = fn_7100eeb730(manager, &point);
         }
         if (!area) {
-            if (void* cameras = fn_7100defcec(g_unk_7101d47310)) {
-                void* holder = *reinterpret_cast<void**>(static_cast<char*>(cameras) + 0xc38);
+            if (CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310)) {
+                void* holder = *reinterpret_cast<void**>(reinterpret_cast<char*>(cameras) + 0xc38);
                 area = holder ? *reinterpret_cast<void**>(static_cast<char*>(holder) + 0x10) : nullptr;
             }
         }

@@ -23,7 +23,7 @@
 
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_7172a0b6a0;
 void fn_7101184c9c(void* self);
-void fn_71011849c8(void* holder);
+void fn_71011849c8(CCameraComponent* self);
 
 struct UnkWeakRef_l184708 {
     u8 pad_0x0[0x10];
@@ -79,7 +79,7 @@ void fn_7101184708(UnkCredits_l184708* self, base::global::CRntString* mode) {
     self->field_0x88 = 0;
 
     UnkGameManager* manager = g_unk_7101d47310;
-    void* holder = fn_7100defcec(manager);
+    CCameraComponent* holder = fn_7100defcec(manager);
     if (holder)
         fn_71011849c8(holder);
     else

@@ -20,6 +20,7 @@
 #include "game/UnkTU2730.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct CSubAreaManager;
@@ -43,15 +44,6 @@ struct UnkEnvMgr_lee6884 {
     u8 pad_0x0[0x4a5];
     bool field_0x4a5;
 };
-
-struct UnkPlayerHolder_lee6884 {
-    u8 pad_0x0[0x25c];
-    f32 field_0x25c;
-    u8 pad_0x260[8];
-    f32 field_0x268;
-    f32 field_0x26c;
-};
-static_assert(__builtin_offsetof(UnkPlayerHolder_lee6884, field_0x26c) == 0x26c, "layout");
 
 struct UnkPlayerSub_0x6c_lee6884 {
     u8 pad_0x0[0x6c];
@@ -110,10 +102,10 @@ void fn_7100ee6884(CSubAreaManager* manager) {
         }
     }
     void* effects = g_unk_7101d47310->field_0x1040;
-    UnkPlayerHolder_lee6884* holder = static_cast<UnkPlayerHolder_lee6884*>(fn_7100defcec(g_unk_7101d47310));
-    holder->field_0x25c = 0.0f;
-    holder->field_0x268 = 0.0f;
-    holder->field_0x26c = 3.4028235e38f;
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
+    holder->fCurrentInterp = 0.0f;
+    holder->override_interp = 0.0f;
+    holder->override_interp_time = 3.4028235e38f;
     fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(holder), false);
     UnkPlayer_lee6884* player = reinterpret_cast<UnkPlayer_lee6884*>(fn_7100dec788(g_unk_7101d47310));
     if (player && player->field_0x1c0)

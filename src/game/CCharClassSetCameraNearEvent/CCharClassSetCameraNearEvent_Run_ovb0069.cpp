@@ -4,6 +4,7 @@
 // right), the camera gets the event's id (+0x10) and near value (+0xc) (fn_71010e4a78).
 // Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
@@ -19,10 +20,9 @@ struct UnkCameraNearActor_ovb0069 {
     base::math::Matrix44 transform;  // 0x38
 };
 
-void fn_71010e4a78(void* camera, const void* id, f32 value);
 
 void CCharClassSetCameraNearEvent_ApplyToCameraIfDirMatches(UnkSetCameraNearEvent_ovb0069* self, UnkCameraNearActor_ovb0069** actor) {
-    void* camera = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
     if (!camera)
         return;
     if (UnkCameraNearActor_ovb0069* a = *actor) {

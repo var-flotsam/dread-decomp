@@ -47,6 +47,8 @@
 #include "game/UnkTU811.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -590,16 +592,6 @@ struct UnkScenarioLink_ovb0014 {
     UnkAreaObject_ovb0014* field_0x158;
 };
 
-struct UnkScenario_ovb0014 {
-    u8 pad_0x0[0x10];
-    UnkScenarioLink_ovb0014* field_0x10;
-};
-
-struct UnkScenarioHolder_ovb0014 {
-    u8 pad_0x0[0xc38];
-    UnkScenario_ovb0014* field_0xc38;
-};
-
 struct UnkNavQuery_ovb0014 {
     UnkComponent_7100286798* component;
     UnkNavMesh* mesh;
@@ -639,9 +631,9 @@ bool fn_71005091d4(UnkNavQuery_ovb0014* query, UnkNavMeshCell* cell, const UnkNa
         return false;
     if (!(Upness(side) >= 0.99f))
         return false;
-    if (auto* holder = static_cast<UnkScenarioHolder_ovb0014*>(fn_7100defcec(g_unk_7101d47310))) {
-        if (UnkScenario_ovb0014* scenario = holder->field_0xc38) {
-            if (UnkScenarioLink_ovb0014* link = scenario->field_0x10) {
+    if (CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310)) {
+        if (WeakHandle* boundary = camera->camera_collision) {
+            if (auto* link = reinterpret_cast<UnkScenarioLink_ovb0014*>(boundary->target)) {
                 UnkAreaObject_ovb0014* object = link->field_0x158;
                 UnkAreaObject_ovb0014* area = object->Kind() == 16 ? object : nullptr;
                 if (area) {

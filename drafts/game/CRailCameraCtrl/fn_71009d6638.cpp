@@ -79,7 +79,7 @@ struct UnkRailHolder_l9d6638 {
 
 struct UnkCamHolder_l9d6638 {
     u8 pad_0x0[0x10];
-    void* cameras;  // 0x10
+    CCameraComponent* cameras;  // 0x10
 };
 
 struct UnkRailPlayer_l9d6638 {
@@ -119,7 +119,7 @@ static inline UnkRailCamDef_l9d6638* DefOf(UnkRailNode_l9d6638* node) {
 }
 
 static inline UnkRailCam_l9d6638* CameraOf(UnkRailCameraCtrl_l9d6638* self, UnkRailCamDef_l9d6638* def) {
-    void* cameras = self->cameras ? self->cameras->cameras : nullptr;
+    CCameraComponent* cameras = self->cameras ? self->cameras->cameras : nullptr;
     return reinterpret_cast<UnkRailCam_l9d6638*>(fn_71010e389c(cameras, &def->kind));
 }
 

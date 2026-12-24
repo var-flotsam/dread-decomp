@@ -20,7 +20,6 @@ using base::global::CStrId;
 
 struct UnkTutorialComposition;
 struct UnkMlogMessage_b42a1;
-struct UnkReceiver;
 
 __attribute__((visibility("hidden"))) extern u8 g_unk_71726de5a8[];
 __attribute__((visibility("hidden"))) extern u8 g_unk_71726de5d8[];
@@ -78,7 +77,7 @@ void fn_710050dbec(UnkEmmyGrab_l50dbec* self) {
     UnkAnimOwner_l50dbec* other = reinterpret_cast<UnkAnimOwner_l50dbec*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)));
     if (other)
         fn_710117ab64(other->animation, true, g_unk_71726de5a8);
-    UnkReceiver* receiver = static_cast<UnkReceiver*>(fn_7100defcec(g_unk_7101d47310));
+    CCameraComponent* receiver = fn_7100defcec(g_unk_7101d47310);
     if (receiver) {
         {
         PropertyBag bag;

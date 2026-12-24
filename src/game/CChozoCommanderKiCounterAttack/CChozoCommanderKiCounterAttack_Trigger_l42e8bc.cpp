@@ -79,7 +79,7 @@ bool fn_710042e8bc(UnkKiCounterAttack_l42e8bc* self) {
     f32 range = reinterpret_cast<const UnkKiRange_l42e8bc*>(&g_tunable_char_class_blockable_warning_radius)->field_0x28;
     if (DistanceSq(Position_l42e8bc(player), Position_l42e8bc(self->owner)) <= range * range) {
         self->cooldown = self->settings->cooldown;
-        if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+        if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
             UnkCameraCtrl* camera = fn_71010e2080(holder);
             if (camera && fn_710009d50c(camera->vf_0x0(), fn_710074eca8()))
                 static_cast<UnkBossCameraCtrl*>(camera)->field_0x344 = 15.0f;

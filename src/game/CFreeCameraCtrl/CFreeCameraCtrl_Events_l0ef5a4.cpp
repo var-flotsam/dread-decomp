@@ -11,6 +11,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTypedValue.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -53,14 +54,9 @@ struct UnkFreeCamFrame_l0ef5a4 {
     u32 field_0x10;
 };
 
-struct UnkFreeCamTarget_l0ef5a4 {
-    u8 pad_0x0[0x270];
-    bool field_0x270;
-};
-
 struct UnkFreeCamHolder_l0ef5a4 {
     u8 pad_0x0[0x10];
-    UnkFreeCamTarget_l0ef5a4* target;
+    CCameraComponent* target;
 };
 
 struct UnkFreeCameraCtrl_l0ef5a4 {
@@ -100,7 +96,7 @@ void fn_71010ef5a4(UnkFreeCameraCtrl_l0ef5a4* self) {
                          Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_7172758df0)),
                          base::reflection::ValueType<bool>, true);
                 fn_71010ef7b8(self);
-                self->holder->target->field_0x270 = false;
+                self->holder->target->use_free_camera = false;
             }
         }
         if (ev.kind == 2 && ev.code == 0x200)

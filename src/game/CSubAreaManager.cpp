@@ -346,7 +346,7 @@ void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, 
     CStrId cur_b(SecondId(self->field_0x3f0));
     fn_7100eead58(self, prev_a, prev_b, cur_a, cur_b);
     bool cleared = false;
-    if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
         if (UnkCameraCtrl* camera = fn_71010e2080(holder)) {
             const CStrId& id = *reinterpret_cast<CStrId*>(GameManagerIdTable().pad_0x0 + 0x868);
             if (camera->field_0x20.data == id.data) {
@@ -479,7 +479,7 @@ static inline void ResetMainCameraCtrl() {
     void* camera = fn_7100deba8c(gm, &name, &kind);
     bool skip = fn_7100deac04(g_unk_7101d47310);
     if (camera && !skip) {
-        if (base::reflection::ReflectedObject* component = fn_7100d786c0(camera)) {
+        if (auto* component = reinterpret_cast<CCameraComponent*>(fn_7100d786c0(camera))) {
             UnkCameraCtrl* ctrl = fn_71010e389c(component, GameManagerIdTable().pad_0x0 + 0x7c8);
             if (ctrl && ctrl->vf_0x0() == fn_71010e7f90()) {
                 fn_71010ea4fc(ctrl);
@@ -678,7 +678,7 @@ void SubArea_ApplyCameraSettings(UnkSubAreaTag, UnkSubArea* area, bool flag) {
     void* camera = fn_7100deba8c(gm, &name, &kind);
     if (!camera)
         return;
-    base::reflection::ReflectedObject* component = fn_7100d786c0(camera);
+    auto* component = reinterpret_cast<CCameraComponent*>(fn_7100d786c0(camera));
     if (!component)
         return;
     UnkCameraCtrl* ctrl = fn_71010e389c(component, &GameManagerIdTable().field_0x17e0);

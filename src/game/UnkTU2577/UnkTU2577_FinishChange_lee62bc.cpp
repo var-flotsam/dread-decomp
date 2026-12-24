@@ -22,6 +22,7 @@
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU39.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -74,14 +75,6 @@ static_assert(__builtin_offsetof(UnkSubAreaMgr_lee62bc, field_0x938) == 0x938, "
 static_assert(__builtin_offsetof(UnkSubAreaMgr_lee62bc, field_0x988) == 0x988, "layout");
 static_assert(__builtin_offsetof(UnkSubAreaMgr_lee62bc, field_0xae0) == 0xae0, "layout");
 
-struct UnkCameraHolder_lee62bc {
-    u8 pad_0x0[0x258];
-    f32 field_0x258;
-    u8 pad_0x25c[0xc];
-    f32 field_0x268;
-    f32 field_0x26c;
-};
-
 struct UnkPlayerPart_lee62bc {
     u8 pad_0x0[0x70];
     s32 field_0x70;
@@ -99,7 +92,6 @@ struct UnkUiManager_lee62bc {
 };
 
 struct UnkBitMaskHolder_b47a3;
-struct UnkCommanderAI_l450950;
 void fn_7100faced0(UnkBitMaskHolder_b47a3* self, u32 bit, bool set);
 void fn_7100219560(UnkRenderManager* self, void* item, f32 value, bool flag);
 void fn_7100eea25c(char* p0);
@@ -136,20 +128,19 @@ void fn_7100ee62bc(CSubAreaManager* manager, UnkSubArea* keep) {
                       self->field_0x3f8, false);
         UnkGameManager* gm = g_unk_7101d47310;
         SubArea_ApplyCameraSettings(UnkSubAreaTag(), reinterpret_cast<UnkSubArea*>(self->field_0x3f0), true);
-        if (void* cameras = fn_7100defcec(g_unk_7101d47310)) {
-            UnkCameraHolder_lee62bc* holder = static_cast<UnkCameraHolder_lee62bc*>(cameras);
+        if (CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310)) {
             if (self->field_0x3f0->field_0x181) {
-                holder->field_0x268 = holder->field_0x258;
-                holder->field_0x26c = -1.0f;
+                cameras->override_interp = cameras->fDefaultInterp;
+                cameras->override_interp_time = -1.0f;
             }
-            fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(cameras), true);
+            fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(cameras), true);
             if (UnkCameraCtrl* camera = fn_71010e2080(cameras)) {
                 bool drop = IsUiFree();
                 UnkPlayer_lee62bc* player = Player();
                 if (player && drop && player->field_0x260)
                     drop &= !fn_710113d83c(player->field_0x260);
                 if (drop && IsAnimated(camera)) {
-                    fn_7100450950(static_cast<UnkCommanderAI_l450950*>(cameras));
+                    fn_7100450950(cameras);
                     if (UnkCameraCtrl* next = fn_71010e2080(cameras))
                         Place(next, 0.0f, true);
                 } else {

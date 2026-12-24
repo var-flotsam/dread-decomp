@@ -413,8 +413,8 @@ void fn_710113c304(UnkGrabComponent_ovb0057* component) {
         fn_7101173c48(self->owner->field_0x228, 0);
     if (other->field_0x228)
         fn_7101173c48(other->field_0x228, 0);
-    if (void* camera = fn_7100defcec(g_unk_7101d47310))
-        fn_71010e217c(static_cast<char*>(camera));
+    if (CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310))
+        fn_71010e217c(camera);
 
     if (self->grabbed && self->grabbed->target) {
         UnkGrabActor_l13c304* target = self->grabbed->target;

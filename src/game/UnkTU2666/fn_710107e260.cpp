@@ -54,7 +54,7 @@ s32 TeleportEntityToRawPos(lua_State* L) {
         if (speed > 0.0f)
             fn_7100d7babc(reinterpret_cast<UnkWeakTarget*>(target), true, speed);
         if (flag) {
-            void* camera = fn_7100defcec(g_unk_7101d47310);
+            CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
             if (!camera)
                 return 0;
             fn_71010e46cc(camera, flag);

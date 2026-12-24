@@ -136,7 +136,7 @@ void CEmmyGrabSamusAttack_EndGrabAndCallOnEmmyGrabEnd(UnkEmmyGrabAttack_l50a30c*
         reinterpret_cast<UnkGrabReleasable_l50a30c*>(self->field_0x7a8)->vf_0xe0();
         self->field_0x7a8 = nullptr;
     }
-    if (void* game = fn_7100defcec(g_unk_7101d47310))
+    if (CCameraComponent* game = fn_7100defcec(g_unk_7101d47310))
         fn_71010e4a80(game, &g_unk_71726de5c0);
     if (fn_71010c0bb0(g_unk_7172a01d18, "CurrentScenario.OnEmmyGrabEnd")) {
         fn_7100fbc4e0(g_unk_7172a01d18, self->field_0x8);

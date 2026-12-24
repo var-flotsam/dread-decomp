@@ -23,7 +23,6 @@ using base::math::CVector3D;
 struct UnkActorDefFactory;
 struct UnkOwner_7100df60c0;
 struct CActorComponentDef;
-struct UnkOwner_71010e2278;
 struct UnkArg1_71010e2278;
 struct UnkArg2_71010e2278;
 
@@ -32,9 +31,6 @@ void fn_71002324f0(void* entity);
 void fn_71002325f8(void* entity);
 CActorComponentDef* fn_7100df60c0(UnkOwner_7100df60c0* self);
 CActorComponentDef* fn_7100df63a4(UnkOwner_7100df60c0* self);
-void CCameraComponent_CreateSceneObjectAndControllers(UnkOwner_71010e2278* self, UnkArg1_71010e2278* a1, UnkArg2_71010e2278* a2,
-                   f32 x, f32 y, f32 z);
-void fn_71010e5344(char* p0, char* p1);
 
 struct UnkReflObject_df5e50 {
     virtual const base::reflection::CClass* GetClass();
@@ -42,7 +38,7 @@ struct UnkReflObject_df5e50 {
 
 struct UnkEntity_df5e50 {
     u8 pad_0x0[0x248];
-    char* camera;  // 0x248
+    CCameraComponent* camera;  // 0x248
     u8 pad_0x250[0x154];
     bool field_0x3a4;
 };
@@ -110,7 +106,7 @@ void fn_7100df5e50(UnkGameManager* manager, const char* name) {
     fn_71002324f0(entity);
     fn_71002325f8(entity);
     fn_710023272c(entity);
-    char* camera = entity->camera;
+    CCameraComponent* camera = entity->camera;
     if (!camera)
         return;
     IsEditor(self);
@@ -123,7 +119,7 @@ void fn_7100df5e50(UnkGameManager* manager, const char* name) {
         direction.x = 0.0f;
         direction.y = 0.0f;
         direction.z = -1.0f;
-        CCameraComponent_CreateSceneObjectAndControllers(reinterpret_cast<UnkOwner_71010e2278*>(camera),
+        CCameraComponent_CreateSceneObjectAndControllers(camera,
                       reinterpret_cast<UnkArg1_71010e2278*>(&position),
                       reinterpret_cast<UnkArg2_71010e2278*>(&direction), 45.0f, 100.0f, 100000.0f);
     }

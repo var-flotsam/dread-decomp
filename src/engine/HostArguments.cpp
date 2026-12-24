@@ -436,7 +436,7 @@ void fn_7100000d40() {
         fn_7100219294(g_unk_7101d47300, 0xee51cf856cc66bdc, &pos.x, 0);
         fn_7100219294(g_unk_7101d47300, 0xee51cf856cc66bdc, &pos.x, 3);
         // The object fn_7100defcec returns is fn_71010e537c's argument (x0 on the console).
-        void* object = fn_7100defcec(g_unk_7101d47310);
+        CCameraComponent* object = fn_7100defcec(g_unk_7101d47310);
         if (object && !static_cast<UnkGuiRootView*>(g_unk_7101d47330)->field_0x58)
             fn_71010e537c(object);
         bool morph_ball = false;

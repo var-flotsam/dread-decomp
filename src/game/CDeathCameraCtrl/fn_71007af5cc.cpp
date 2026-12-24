@@ -17,7 +17,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-u64 fn_71010e383c(char* p0);
 
 // Whether the id names the same text as `s` (by key); counts the read.
 static inline bool NameIs(const CStrId& id, const CRntString& s) {
@@ -89,7 +88,7 @@ void fn_71007af5cc(UnkDeathCamera_l7af5cc* self, UnkDeathCamArg_l7af5cc* arg) {
         self->pos.z = pz - dir.z * d;
         if (self->target && self->target->target) {
             auto* target = reinterpret_cast<UnkDeathCamTarget_l7af5cc*>(
-                fn_71010e383c(reinterpret_cast<char*>(self->target->target)));
+                fn_71010e383c(reinterpret_cast<CCameraComponent*>(self->target->target)));
             if (target && (NameIs(target->kind, CRntString("METROID")) || NameIs(target->kind, CRntString("BOSS")))) {
                 self->pos.x = target->offset_x + self->pos.x;
                 self->pos.y = target->offset_y + self->pos.y;
@@ -99,7 +98,7 @@ void fn_71007af5cc(UnkDeathCamera_l7af5cc* self, UnkDeathCamArg_l7af5cc* arg) {
         self->pos = fn_7100206154(&arg->node);
     }
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), reinterpret_cast<UnkArg_fc*>(arg), 1);
-    WeakHandle* handle = GetWeakHandle(static_cast<UnkWeakTarget*>(fn_7100defcec(manager)));
+    WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(fn_7100defcec(manager)));
     AssignRef(&self->target, handle);
-    fn_71010e217c(reinterpret_cast<char*>(handle ? handle->target : nullptr));
+    fn_71010e217c(reinterpret_cast<CCameraComponent*>(handle ? handle->target : nullptr));
 }

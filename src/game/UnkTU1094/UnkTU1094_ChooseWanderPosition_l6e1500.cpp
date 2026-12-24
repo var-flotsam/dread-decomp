@@ -11,6 +11,7 @@
 #include "game/UnkTU1091.h"
 #include "game/UnkTU1094.h"
 #include "game/behaviortree/CBehavior.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 #include <math.h>
@@ -67,12 +68,6 @@ struct UnkWanderNode_l6e1500 {
     UnkWanderArea_l6e1500* area;  // 0x10
 };
 
-struct UnkWanderHolder_l6e1500 {
-    u8 pad_0x0[0xc38];
-    UnkWanderNode_l6e1500* node;  // 0xc38
-
-};
-
 struct UnkWander_l6e1500 {
     u8 pad_0x0[0x18];
     UnkActor* actor;  // 0x18
@@ -113,9 +108,9 @@ void fn_71006e1500(UnkWander_l6e1500* self) {
     fn_7100394bdc(reinterpret_cast<UnkSelf*>(self), reinterpret_cast<UnkBehaviorName_ovb0265*>(&g_unk_717270aee0.flag),
                   &found, &g_empty_str_id, false);
     if (found || !CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), g_unk_717270aea0, &pos)) {
-        UnkWanderHolder_l6e1500* holder = static_cast<UnkWanderHolder_l6e1500*>(fn_7100defcec(g_unk_7101d47310));
+        CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
         if (holder) {
-            UnkWanderNode_l6e1500* node = holder->node;
+            auto* node = reinterpret_cast<UnkWanderNode_l6e1500*>(holder->camera_collision);
             UnkWanderArea_l6e1500* area = reinterpret_cast<UnkWanderArea_l6e1500*>(node);
             if (node)
                 area = node->area;

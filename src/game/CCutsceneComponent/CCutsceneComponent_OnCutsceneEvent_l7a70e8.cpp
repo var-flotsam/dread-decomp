@@ -30,6 +30,7 @@
 #include "game/UnkTU83.h"
 #include "game/UnkVec3_cs.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -133,14 +134,10 @@ struct UnkCutsceneListener_l7a70e8 {
     virtual void vf_0x20(UnkCutsceneActor_l7a70e8* actor);
 };
 
-struct UnkCutsceneCamera_l7a70e8 {
-    void** vtable;
-    u8 pad_0x8[0x38];
-    void* field_0x40;
-
-    void vf_0x98(f32 dt) { reinterpret_cast<void (*)(UnkCutsceneCamera_l7a70e8*, f32)>(vtable[0x98 / 8])(this, dt); }
-    void vf_0xa8(f32 dt) { reinterpret_cast<void (*)(UnkCutsceneCamera_l7a70e8*, f32)>(vtable[0xa8 / 8])(this, dt); }
-};
+// The component's virtual functions 0x98 and 0xa8.
+static inline void CallFloat_l7a70e8(CCameraComponent* camera, u32 slot, f32 value) {
+    reinterpret_cast<void (*)(CCameraComponent*, f32)>((*reinterpret_cast<void***>(camera))[slot / 8])(camera, value);
+}
 
 struct UnkCutsceneComponent_l7a70e8 {
     void** vtable;
@@ -299,12 +296,12 @@ void fn_71007a70e8(UnkCutsceneComponent_l7a70e8* self, UnkCutscene_l7a70e8* cuts
             self->main_actor->target->movement->vf_0x1b0(&position);
             self->main_actor->target->movement->vf_0x1f0(nullptr, &position, nullptr);
             Advance(self->main_actor, 0.23f);
-            auto* camera = static_cast<UnkCutsceneCamera_l7a70e8*>(fn_7100defcec(g_unk_7101d47310));
+            auto* camera = fn_7100defcec(g_unk_7101d47310);
             Vector3 view(-1550.6f, 10720.0f, 2630.0f);
-            fn_71010e530c(reinterpret_cast<char*>(camera), reinterpret_cast<char*>(&view));
-            fn_7100145388(camera->field_0x40, &view);
-            camera->vf_0x98(0.1f);
-            camera->vf_0xa8(0.1f);
+            fn_71010e530c(camera, reinterpret_cast<char*>(&view));
+            fn_7100145388(camera->camera, &view);
+            CallFloat_l7a70e8(camera, 0x98, 0.1f);
+            CallFloat_l7a70e8(camera, 0xa8, 0.1f);
         } else if (self->cutscene->IsNamed("0003firstcomunicationfakeadam")) {
             self->cutscene->field_0x521 = false;
             if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
