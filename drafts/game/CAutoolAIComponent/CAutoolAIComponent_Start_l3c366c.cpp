@@ -74,9 +74,10 @@ struct UnkAutoolHandle_l3c366c {
     WeakHandle* ptr = nullptr;
 
     UnkAutoolHandle_l3c366c() = default;
-    explicit UnkAutoolHandle_l3c366c(WeakHandle* handle) : ptr(handle) {
-        if (ptr)
-            ++ptr->ref_count;
+    explicit UnkAutoolHandle_l3c366c(UnkRefObject* handle) {
+        if (handle)
+            ++handle->ref_count;
+        ptr = static_cast<WeakHandle*>(handle);
     }
     UnkAutoolHandle_l3c366c(const UnkAutoolHandle_l3c366c& other) { AssignRef(&ptr, other.ptr); }
     ~UnkAutoolHandle_l3c366c() {
@@ -132,23 +133,12 @@ struct UnkAutoolLink_l3c366c : UnkAutoolLinkBase_l3c366c {
 };
 static_assert(sizeof(UnkAutoolLink_l3c366c) == 0x40, "layout");
 
-// Keeps a handle while it is added; reads as the handle.
-struct UnkAutoolObjectRef_l3c366c : UnkRefPtr {
-    explicit UnkAutoolObjectRef_l3c366c(WeakHandle* handle) {
-        if (handle)
-            ++handle->ref_count;
-        ptr = handle;
-    }
-    operator WeakHandle*() const { return static_cast<WeakHandle*>(ptr); }
-};
-
 // The smart objects by the point of the path each one is used from.
-struct UnkAutoolPoints_l3c366c : base::global::CRntSmallDictionary<Vector3, UnkAutoolHandle_l3c366c> {
-    void Add(const Vector3& point, WeakHandle* object) {
-        if (count == capacity)
+struct UnkAutoolPoints_l3c366c : base::global::CRntSmallDictionary<Vector3, UnkRefPtr> {
+    void Add(const Vector3& point, UnkRefObject* object) {        if (count == capacity)
             fn_71003c6fa4(reinterpret_cast<UnkAutoolPointArray_ovb0137*>(this), count + step);
         new (&keys[count]) Vector3(point);
-        AssignRef(&(new (&values[count]) UnkAutoolHandle_l3c366c())->ptr, object);
+        AssignRef(&(new (&values[count]) UnkRefPtr())->ptr, object);
         ++count;
     }
 };
@@ -365,7 +355,11 @@ void fn_71003c366c(UnkAutoolAI_l3c366c* self) {
             if (UnkAutoolSmartObject_l3c366c* smart_object = SmartObjectOf(link.Target())) {
                 const Vector3 point = PointOnPath(self, smart_object);
                 if (Differs(point.x, 0.0f) || Differs(point.y, 0.0f) || Differs(point.z, 0.0f)) {
-                    state.points.Add(point, UnkAutoolObjectRef_l3c366c(GetWeakHandle(smart_object)));
+                    {
+                        UnkRefObject* handle = GetWeakHandle(smart_object);
+                        const UnkAutoolHandle_l3c366c kept(handle);
+                        state.points.Add(point, handle);
+                    }
                     state.positions.Add(point);
                 }
             }
@@ -380,7 +374,11 @@ void fn_71003c366c(UnkAutoolAI_l3c366c* self) {
             if (UnkAutoolSmartObject_l3c366c* smart_object = SmartObjectOf(spawn_point->entity)) {
                 fn_71003c4e64(reinterpret_cast<UnkSelf_71003c716c*>(self), 2);
                 const Vector3 point = PointOnPath(self, smart_object);
-                state.points.Add(point, UnkAutoolObjectRef_l3c366c(GetWeakHandle(smart_object)));
+                {
+                    UnkRefObject* handle = GetWeakHandle(smart_object);
+                    const UnkAutoolHandle_l3c366c kept(handle);
+                    state.points.Add(point, handle);
+                }
                 state.positions.Add(point);
                 AssignRef(&state.smart_object, GetWeakHandle(smart_object));
                 AssignRef(&state.group, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(fn_71011277a4(spawn_point))));

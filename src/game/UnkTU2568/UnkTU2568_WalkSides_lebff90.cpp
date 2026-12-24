@@ -65,7 +65,6 @@ struct UnkSide_lebff90 {
     UnkPoint_lebff90 start;
     UnkPoint_lebff90 end;
     f32 field_0x10;
-    u32 field_0x14;
 
     UnkSide_lebff90() : field_0x10(-1.0f) {
         start.x = 0.0f;

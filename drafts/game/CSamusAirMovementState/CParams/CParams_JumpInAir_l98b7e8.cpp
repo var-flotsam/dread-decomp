@@ -94,18 +94,26 @@ struct UnkJumpParams_l98b7e8 {
 static_assert(sizeof(UnkJumpParams_l98b7e8) == 0x48, "layout");
 
 // Up to two hits, collected by the query.
-struct UnkHitList_l98b7e8 {
-    void** vtable;
+struct UnkHitPair_l98b7e8 {
     u32 count;
-    u8 storage[2 * sizeof(UnkHitEntry_l9ebbd8)];  // 0xc
+    u8 storage[2 * sizeof(UnkHitEntry_l9ebbd8)];  // 0x4
 
-    UnkHitList_l98b7e8() : count(0) { vtable = g_unk_7101a86478 + 2; }
-    ~UnkHitList_l98b7e8() {
-        vtable = g_unk_7101a86478 + 2;
+    UnkHitPair_l98b7e8() : count(0) {}
+    ~UnkHitPair_l98b7e8() { Clear(); }
+    UnkHitEntry_l9ebbd8* begin() { return reinterpret_cast<UnkHitEntry_l9ebbd8*>(storage); }
+    void Clear() {
         for (u64 i = 0; i < count; ++i)
             begin()[i].~UnkHitEntry_l9ebbd8();
+        count = 0;
     }
-    UnkHitEntry_l9ebbd8* begin() { return reinterpret_cast<UnkHitEntry_l9ebbd8*>(storage); }
+};
+
+struct UnkHitList_l98b7e8 {
+    void** vtable;
+    UnkHitPair_l98b7e8 hits;  // 0x8
+
+    UnkHitList_l98b7e8() : vtable(g_unk_7101a86478 + 2) {}
+    ~UnkHitList_l98b7e8() { vtable = g_unk_7101a86478 + 2; }
 };
 
 // A box to look for overlaps with.
@@ -281,6 +289,10 @@ static inline f32 Sign(f32 v) {
     return static_cast<f32>((v > 0.0f) - (v < 0.0f));
 }
 
+static inline Vector3 Sum(const Vector3& a, const Vector3& b) {
+    return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+
 static inline const CGameBBPropID& ItemId(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
@@ -295,8 +307,12 @@ static inline u8 IsHeld(u8 held, u8 pressed, u8 jumped_before) {
     return held;
 }
 
+static inline UnkPlayer* Player() {
+    return reinterpret_cast<UnkPlayer*>(g_unk_7101d47310);
+}
+
 static inline UnkBooster_l98b7e8* Booster() {
-    return reinterpret_cast<UnkBooster_l98b7e8*>(fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)));
+    return reinterpret_cast<UnkBooster_l98b7e8*>(fn_7100df5928(Player()));
 }
 
 static inline Matrix44 Identity() {
@@ -397,9 +413,12 @@ void fn_710098b7e8(UnkAirState_l98b7e8* self) {
     can_spin = !self->field_0x213 && can_spin;
     bool spin = false;
     if (can_spin && fn_71009e75e8(self->movement->Flagged()) && !self->field_0x217) {
-        spin = !has_wall;
-        if (g_tunable_samus_air_movement_state.bAllowKickJumpWithSpaceJump)
-            spin |= !fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
+        if (g_tunable_samus_air_movement_state.bAllowKickJumpWithSpaceJump) {
+            UnkPlayer* player = Player();
+            spin = !has_wall | !fn_7100df5874(player);
+        } else {
+            spin = !has_wall;
+        }
     }
     u8 settle = true;
     if (!self->field_0x213) {
@@ -463,7 +482,7 @@ void fn_710098b7e8(UnkAirState_l98b7e8* self) {
         if (QueryCollisionTreeForTransformedShapeOverlaps(
                 tree, self->movement->mask, reinterpret_cast<UnkShape*>(&area),
                 reinterpret_cast<const UnkMtx44*>(&(const Matrix44&)Identity()), &hits, 1) &&
-            hits.count >= 2) {
+            hits.hits.count >= 2) {
             self->movement->field_0x2308 = false;
             return;
         }
@@ -499,11 +518,14 @@ void fn_710098b7e8(UnkAirState_l98b7e8* self) {
             if (effect) {
                 Vector3 position = self->owner->xform.GetTranslation();
                 const f32 facing = Sign(self->owner->xform.GetMatrix().m[2]);
-                position = Vector3(position.x - (boosting ? 50.0f : 40.0f) * facing,
-                                   position.y + (boosting ? -50.0f : -40.0f), position.z + 0.0f);
+                if (boosting)
+                    position = Sum(position, Vector3(-50.0f * facing, -50.0f, 0.0f));
+                else
+                    position = Sum(position, Vector3(-40.0f * facing, -40.0f, 0.0f));
                 Vector3 rotation = self->owner->xform.GetAngle();
-                rotation = Vector3(rotation.x + 0.0f, rotation.y + 1.57f, rotation.z + 0.0f);
-                position.y = self->lowest_point.y > position.y ? self->lowest_point.y : position.y;
+                rotation = Sum(rotation, Vector3(0.0f, 1.57f, 0.0f));
+                if (self->lowest_point.y > position.y)
+                    position.y = self->lowest_point.y;
                 PlaceEffect(effects, effect, position, rotation);
                 UnkFxObject_ovb0041* fx = reinterpret_cast<UnkFxObject_ovb0041*>(effect);
                 const Vector3 scale(1.0f, 1.0f, 1.0f);

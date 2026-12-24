@@ -107,7 +107,7 @@ struct UnkInfesterBallAI_l5cf038 {
     UnkInfesterBallOptVec_l5cf038 field_0x1472c;
     UnkInfesterBallOptVec_l5cf038 field_0x14738;
     UnkSegment2D edge;  // 0x14744
-    u8 pad_0x1475c[4];
+    u8 pad_0x14758[8];
     f32 phase;  // 0x14760
     u8 pad_0x14764[0x14770 - 0x14764];
     bool field_0x14770;
@@ -157,7 +157,6 @@ void fn_71005cf038(UnkInfesterBallAI_l5cf038* self) {
     self->blend = 0.0f;
     self->phase = 0.0f;
     {
-        // field_0x14 is unset in the original.
         UnkSegment2D empty;
         empty.start = CVector2D{0.0f, 0.0f};
         empty.end = CVector2D{0.0f, 0.0f};

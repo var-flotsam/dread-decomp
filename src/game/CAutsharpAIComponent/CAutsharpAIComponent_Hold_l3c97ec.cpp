@@ -56,6 +56,10 @@ static inline UnkActor* OwnerActor(UnkAutsharpAI_b0117* self) {
     return reinterpret_cast<UnkActor*>(self->owner);
 }
 
+static inline CVector3D Point(f32 x, f32 y, f32 z) {
+    return CVector3D{x, y, z};
+}
+
 static inline CVector3D Translation(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
@@ -67,13 +71,24 @@ static inline CVector3D FacingAxis(const UnkActor* actor) {
     return CVector3D{m.m[2], m.m[6], m.m[10]};
 }
 
-static inline const CVector2D& PathPoint(UnkAutsharpAI_b0117* self, u32 i) {
-    return reinterpret_cast<const CVector2D&>(self->points[i]);
+static inline u32 PathEdgeCount(const UnkAutsharpAI_b0117* self) {
+    return self->point_count - ((self->open == 0) & (self->point_count != 0));
 }
 
-// Whether `a` is within `range` of `b`.
-static inline bool IsWithin(f32 a, f32 b, f32 range) {
-    return a - range <= b && a + range >= b;
+// The path's edge from point i to the next one, which is the first point after the last.
+static inline UnkSegment2D PathEdge(const UnkAutsharpAI_b0117* self, u32 i) {
+    const auto* from = &self->points[i];
+    const auto* to = self->point_count - 1 == i ? self->points : &self->points[i + 1];
+    return UnkSegment2D(reinterpret_cast<const CVector2D&>(*from), reinterpret_cast<const CVector2D&>(*to));
+}
+
+// Whether `value` lies within `range` of `center`.
+static inline bool IsAround(f32 value, f32 center, f32 range) {
+    return center - range <= value && center + range >= value;
+}
+
+static inline bool IsAround(const CVector2D& value, const CVector2D& center, f32 range) {
+    return IsAround(value.x, center.x, range) && IsAround(value.y, center.y, range);
 }
 
 void fn_71003c97ec(UnkAutsharpAI_b0117* self) {
@@ -90,14 +105,14 @@ void fn_71003c97ec(UnkAutsharpAI_b0117* self) {
     if (animation && fn_7101177ae8(animation, 0xf4061ff25a2163d6)->data->Key() == 0x34fb0ed603175553)
         return;
     const UnkActor* owner = OwnerActor(self);
+    const f32 target_height = target->field_0x54;
     const f32 height = owner->field_0x54;
-    const bool above = target->field_0x54 > height;
+    const bool above = target_height > height;
     const f32 reach = owner->field_0x37c + target->field_0x37c + 20.0f;
-    const bool level = IsWithin(target->field_0x54, height, reach);
+    const bool level = IsAround(height, target_height, reach);
     if (above || !level)
         return;
 
-    UnkAIPathFollower* follower = reinterpret_cast<UnkAIPathFollower*>(&self->points);
     const bool flag = (movement->field_0xa0c != 0) != (movement->field_0x971 != 0);
     CVector2D point = {0.0f, 0.0f};
     bool forward;  // unset in the original (the search sets it)
@@ -106,8 +121,8 @@ void fn_71003c97ec(UnkAutsharpAI_b0117* self) {
     s32 edge_to = -1;
     f32 distance = -1.0f;
     UnkSearchOut_l3c97ec out;
-    fn_710035e8d8(follower,
-                  AddressOf(UnkPlanePoint_l3c97ec(CVector3D{owner->field_0x44, height, owner->field_0x64})),
+    fn_710035e8d8(reinterpret_cast<UnkAIPathFollower*>(&self->points),
+                 AddressOf(UnkPlanePoint_l3c97ec(Point(owner->field_0x44, height, owner->field_0x64))),
                   AddressOf(UnkPlanePoint_l3c97ec(Translation(target))), AddressOf(UnkPlanePoint_l3c97ec(movement->dir)),
                   AddressOf(UnkPlanePoint_l3c97ec(FacingAxis(OwnerActor(self)))), flag, &point,
                   reinterpret_cast<u32*>(&forward), 0.0f, &blocked, reinterpret_cast<f32*>(&edge_from),
@@ -121,21 +136,17 @@ void fn_71003c97ec(UnkAutsharpAI_b0117* self) {
     last.y = 0.0f;
     last.z = 0.0f;
     if (self->field_0x14708) {
-        const u32 count = self->point_count;
-        const u32 closed = (self->open == 0) & (count != 0);
-        const u32 edges = count - closed;
-        UnkSegment2D edge(PathPoint(self, edges - 1), closed ? PathPoint(self, edges) : PathPoint(self, 0));
+        UnkSegment2D edge = PathEdge(self, PathEdgeCount(self) - 1);
         last.x = edge.end.x;
         last.y = edge.end.y;
         last.z = 0.0f;
     } else {
-        UnkSegment2D edge(PathPoint(self, 0), self->point_count == 1 ? PathPoint(self, 0) : PathPoint(self, 1));
+        UnkSegment2D edge = PathEdge(self, 0);
         last.x = edge.start.x;
         last.y = edge.start.y;
         last.z = 0.0f;
     }
-    UnkPlanePoint_l3c97ec end(last);
-    if (IsWithin(point.x, end.x, 5.0f) && IsWithin(point.y, end.y, 5.0f)) {
+    if (IsAround(UnkPlanePoint_l3c97ec(last), point, 5.0f)) {
         if (UnkCollisionContainer* collision = OwnerActor(self)->field_0x2a0) {
             self->field_0x147a9 = true;
             const u32 flags = 0x100;

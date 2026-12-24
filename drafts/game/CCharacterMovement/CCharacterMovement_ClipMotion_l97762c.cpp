@@ -39,6 +39,8 @@ struct UnkContact_l97762c {
     CVector3D normal;  // 0x20
     u8 pad_0x2c[0x1c];
 
+    bool FacesAway(const CVector3D& direction) const { return Dot(normal, direction) < 0.0f; }
+
     bool IsIn(const UnkIgnoredBodies_l97762c& ignored) const {
         void* body = ref.Get();
         if (!body)
@@ -53,7 +55,10 @@ struct UnkContact_l97762c {
 };
 static_assert(sizeof(UnkContact_l97762c) == 0x48, "layout");
 
-using UnkContacts_l97762c = base::FixedVector<UnkContact_l97762c, 1>;
+struct UnkContacts_l97762c : base::FixedVector<UnkContact_l97762c, 1> {
+    UnkContact_l97762c* begin() { return items(); }
+    UnkContact_l97762c* end() { return items() + count; }
+};
 
 struct UnkMotion_l97762c {
     CVector3D velocity;
@@ -94,10 +99,17 @@ struct UnkMoveConfig_l97762c {
     f32 min_grip;  // 0x60
 };
 
-// `v` without its part along the normal.
-static inline CVector3D Clipped(const CVector3D& v, const CVector3D& normal) {
+inline void Subtract(CVector3D& v, const CVector3D& part) {
+    v.x -= part.x;
+    v.y -= part.y;
+    v.z -= part.z;
+}
+
+// Takes out of `v` its part along the normal.
+inline void Clip(CVector3D& v, const CVector3D& normal) {
     f32 along = Dot(v, normal);
-    return v - normal * (!(along < 0.0f) ? along : 0.0f);
+    along = !(along < 0.0f) ? along : 0.0f;
+    Subtract(v, normal * along);
 }
 
 void fn_710097762c(UnkContact_l9778e8* contact, void* contact_info, void*, void* move_config,
@@ -118,18 +130,16 @@ void fn_710097762c(UnkContact_l9778e8* contact, void* contact_info, void*, void*
         case 2: {
             // One of the contacts that count faces away from the surface: the body is caught between them.
             UnkMotion_l97762c& motion = state->motion;
-            const UnkContact_l97762c* it = state->contacts.items();
-            const UnkContact_l97762c* end = it + state->contacts.count;
             if (ignored) {
-                for (; it != end; ++it) {
-                    if (!it->IsIn(*ignored) && Dot(it->normal, surface->normal) < 0.0f) {
+                for (const UnkContact_l97762c& other : state->contacts) {
+                    if (!other.IsIn(*ignored) && other.FacesAway(surface->normal)) {
                         motion.Stop();
                         return;
                     }
                 }
             } else {
-                for (; it != end; ++it) {
-                    if (Dot(it->normal, surface->normal) < 0.0f) {
+                for (const UnkContact_l97762c& other : state->contacts) {
+                    if (other.FacesAway(surface->normal)) {
                         motion.Stop();
                         return;
                     }
@@ -140,12 +150,12 @@ void fn_710097762c(UnkContact_l9778e8* contact, void* contact_info, void*, void*
         }
     }
 
-    state->motion.velocity = Clipped(state->motion.velocity, surface->normal);
-    state->motion.push = Clipped(state->motion.push, surface->normal);
+    Clip(state->motion.velocity, surface->normal);
+    Clip(state->motion.push, surface->normal);
     f32 friction = surface->friction;
     if (friction < 0.0f) {
         f32 damping = (friction + 1.0f) * 0.5f;
-        state->motion.velocity = state->motion.velocity - state->motion.velocity * damping;
-        state->motion.push = state->motion.push - state->motion.push * damping;
+        Subtract(state->motion.velocity, state->motion.velocity * damping);
+        Subtract(state->motion.push, state->motion.push * damping);
     }
 }
