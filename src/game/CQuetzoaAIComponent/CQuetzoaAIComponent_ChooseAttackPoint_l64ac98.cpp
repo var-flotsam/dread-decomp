@@ -106,14 +106,6 @@ struct UnkPathHandle_l64ac98 {
     }
 };
 
-// The path a handle leads to, loaded when it has to be.
-struct UnkPathRef_l64ac98 {
-    UnkPathOwner_l64ac98* owner;
-
-    explicit UnkPathRef_l64ac98(UnkPathHandle_l64ac98* handle) : owner(handle ? handle->Get() : nullptr) {}
-    bool IsValid() const { return owner != nullptr; }
-};
-
 struct UnkAttackPath_l64ac98 {
     UnkPathHandle_l64ac98* path;
     u8 pad_0x8[0x2c];
@@ -171,12 +163,12 @@ bool fn_710064ac98(UnkQuetzoaAI_l646760* ai) {
     UnkAttackPath_l64ac98* attack = &self->attack;
     UnkVector3_l64ac98 point(0.0f, 0.0f, 0.0f);
     UnkActor* target = fn_7100d7c990(self->actor);
-    const UnkPathRef_l64ac98 path(attack->path);
+    UnkPathOwner_l64ac98* path = attack->path ? attack->path->Get() : nullptr;
     bool found = false;
-    if (target && path.IsValid()) {
+    if (target && path) {
         const bool has_point = IsSet_l64ac98(attack->point);
         const UnkVector3_l64ac98 target_position = PositionOf_l64ac98(target);
-        UnkPathCopy_l64ac98 copy(*path.owner->item);
+        UnkPathCopy_l64ac98 copy(*path->item);
         copy.Nodes()[0].vf_0x18();
         copy.Nodes()[copy.Nodes().count - 1].vf_0x18();
 
@@ -200,9 +192,10 @@ bool fn_710064ac98(UnkQuetzoaAI_l646760* ai) {
             }
         }
     }
+    UnkVector3_l64ac98& kept = attack->point;
     if (found)
-        attack->point = point;
+        kept = point;
     else
-        attack->point = UnkVector3_l64ac98(0.0f, 0.0f, 0.0f);
+        kept = UnkVector3_l64ac98(0.0f, 0.0f, 0.0f);
     return found;
 }

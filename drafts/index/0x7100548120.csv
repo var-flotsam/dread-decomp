@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100548120,1228,drafts/game/UnkTU811/UnkTU811_Reset_l548120.cpp,operations,34.2,200,laneb2,matches through instruction 100 now (large-offset bases and stack slots solved: the set entries are DeferredCa
+0x7100548120,1228,drafts/game/UnkTU811/UnkTU811_Reset_l548120.cpp,registers or order,98.0,6,laneb14,one spot: the 3-byte copy of the navigation target's cell and side (0x14bc0) stores the side byte before the c

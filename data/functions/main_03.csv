@@ -3927,7 +3927,7 @@ address,size,name,name_source,subsystem,status
 0x71003b5fb0,904,fn_71003b5fb0,unknown,game/ai?,O
 0x71003b6338,588,fn_71003b6338,unknown,game/ai?,O
 0x71003b6584,1068,fn_71003b6584,unknown,game/ai?,O
-0x71003b69b0,1012,fn_71003b69b0,unknown,game/ai?,U
+0x71003b69b0,1012,fn_71003b69b0,unknown,game/ai?,O
 0x71003b6da4,604,fn_71003b6da4,unknown,game/ai?,O
 0x71003b7000,980,fn_71003b7000,unknown,game/ai?,m
 0x71003b73d4,192,CAutclastChargeAttack_ResetAndReleaseRefs,inferred,game/ai?,O

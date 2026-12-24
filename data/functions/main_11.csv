@@ -894,7 +894,7 @@ address,size,name,name_source,subsystem,status
 0x710113430c,228,fn_710113430c,unknown,game/ai?,O
 0x71011343f0,24,fn_71011343f0,unknown,game/ai?,O
 0x7101134408,24,fn_7101134408,unknown,game/ai?,O
-0x7101134420,552,fn_7101134420,unknown,game/ai?,U
+0x7101134420,552,fn_7101134420,unknown,game/ai?,O
 0x7101134648,208,fn_7101134648,unknown,game/ai?,O
 0x7101134718,1996,fn_7101134718,unknown,game/ai?,U
 0x7101134ee4,16,fn_7101134ee4,unknown,game/ai?,O

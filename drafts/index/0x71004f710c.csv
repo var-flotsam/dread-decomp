@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004f710c,1124,drafts/game/CEmmyLabAIComponent/CEmmyLabAIComponent_Update_l4f710c.cpp,control flow,19.9,224,laneb5,opcodes 94.5% in order (draft is the last attempt; closest in shape): original keeps the 'busy' flag as an i8
+0x71004f710c,1124,drafts/game/CEmmyLabAIComponent/CEmmyLabAIComponent_Update_l4f710c.cpp,registers or order,98.9,3,laneb14,the draft is attempt 8's text (KIND registers; 5 instructions); attempt 9 was a worse variant (KIND conditions

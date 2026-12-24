@@ -65,10 +65,22 @@ struct UnkPoint_l0f813c {
     f32 y = 0.0f;
 };
 
-// A position, at the origin until it is set.
-struct UnkAnchor_l0f813c {
-    CVector2D position{0.0f, 0.0f};
+// A position at the origin.
+struct UnkPosition_l0f813c {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    UnkPosition_l0f813c() : x(0.0f), y(0.0f), z(0.0f) {}
 };
+
+// A flag and the position it goes with.
+struct UnkFlaggedPosition_l0f813c {
+    bool field_0x0 = false;
+    u8 pad_0x1[0x23];
+    UnkPosition_l0f813c position;  // 0x24
+};
+static_assert(sizeof(UnkFlaggedPosition_l0f813c) == 0x30, "");
 
 // A callback set: its base keeps one list, the class a second.
 struct UnkCallbackSetBase_l0f813c {  // vtable g_unk_7101a20998
@@ -234,12 +246,10 @@ struct UnkAIComponent_l0f813c : UnkComponentPart_l0f813c {
     f32 field_0x1160 = 1.0f;
     u8 pad_0x1164[4];
     UnkSmallPool_l0f813c pool_0x1168;
-    bool field_0x11e0 = false;
-    u8 pad_0x11e1[0x1204 - 0x11e1];
-    UnkAnchor_l0f813c field_0x1204;
-    CVector2D field_0x120c{0.0f, 0.0f};
-    UnkAnchor_l0f813c field_0x1214;
-    u16 field_0x121c = 0x100;
+    UnkFlaggedPosition_l0f813c field_0x11e0;
+    UnkPosition_l0f813c field_0x1210;
+    bool field_0x121c = false;
+    bool field_0x121d = true;
     bool field_0x121e = false;
     bool field_0x121f = false;
     bool field_0x1220 = false;
@@ -249,7 +259,11 @@ struct UnkAIComponent_l0f813c : UnkComponentPart_l0f813c {
     u8 pad_0x1228[0x20];
     bool field_0x1248 = false;
     u8 pad_0x1249[3];
-    u32 field_0x124c[5] = {};
+    u32 field_0x124c = 0;
+    u32 field_0x1250 = 0;
+    u32 field_0x1254 = 0;
+    u32 field_0x1258 = 0;
+    u32 field_0x125c = 0;
     UnkBlackboardPart_l0f813c blackboard;  // 0x1260
     UnkCallbackSet_l0f813c callbacks_0x1350;
     u64 field_0x13c0 = 0;
@@ -353,6 +367,7 @@ struct UnkAIComponent_l0f813c : UnkComponentPart_l0f813c {
 
     UnkAIComponent_l0f813c();  // fn_71010f813c
 };
+static_assert(__builtin_offsetof(UnkAIComponent_l0f813c, field_0x1210) == 0x1210, "");
 static_assert(__builtin_offsetof(UnkAIComponent_l0f813c, callbacks_0x1350) == 0x1350, "");
 static_assert(__builtin_offsetof(UnkAIComponent_l0f813c, table_0x17a8) == 0x17a8, "");
 static_assert(__builtin_offsetof(UnkAIComponent_l0f813c, place_0x14450) == 0x14450, "");
