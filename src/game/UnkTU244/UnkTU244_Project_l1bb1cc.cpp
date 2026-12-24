@@ -6,18 +6,17 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkMat4f.h"
+#include "game/UnkTU178.h"
 #include "game/UnkTU311.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
+using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkFlipState_b0151;
-
-base::math::Matrix44 MakeOrthoProjectionMatrixZeroToOne(f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far);
+Matrix44 MakeOrthoProjectionMatrixZeroToOne(f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far);
 UnkMat4f MakePerspectiveFovMatrix(f32 fov, f32 aspect, f32 near_z, f32 far_z);
-void fn_710015bf00(bool keep, UnkFlipState_b0151* state);
-void fn_710015bef0(base::math::Matrix44* view, f32 value);
+void fn_710015bef0(Matrix44* view, f32 value);
 
 struct UnkCameraMatrix_l1bb1cc {
     u8 pad_0x0[0x20];
@@ -123,7 +122,7 @@ void fn_71001bb1cc(const UnkCamera_l1bb1cc* self, const UnkViewport_l1bb1cc* vie
             MakePerspectiveFovMatrix((f32)(fov * 3.141592653589793 / 180.0), aspect, 1.0f, 10000000.0f);
         fn_710015bf00(false, reinterpret_cast<UnkFlipState_b0151*>(&projection));
         UnkView_l1bb1cc view(self->field_0x170->view);
-        fn_710015bef0(reinterpret_cast<base::math::Matrix44*>(&view.matrix), self->field_0x94 * self->field_0x98);
+        fn_710015bef0(reinterpret_cast<Matrix44*>(&view.matrix), self->field_0x94 * self->field_0x98);
         Vector3 in_view = TransformPointByMatrixWithPerspectiveDivide(&view.matrix, pos);
         Vector3 clip = TransformPointByMatrixWithPerspectiveDivide(&projection, &in_view);
         viewport->ToPixel(clip, out_x, out_y);
