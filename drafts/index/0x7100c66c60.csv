@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100c66c60,29996,drafts/game/UnkTU2177/UnkTU2177_CastCone_lc66c60.cpp,control flow,21.9,5854,lanec12,register allocation: the tolerance sits in s11; not s12; which moves the box's not-cut block and renames the cut code; the same size; frame and slot count

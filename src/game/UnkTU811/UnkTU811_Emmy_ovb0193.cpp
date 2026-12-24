@@ -152,7 +152,8 @@ static inline UnkSound* GetSound_b0193(const base::snd::SoundHandle* handle) {
 void fn_71005596c4(UnkEmmyStateAI_b0193* self);
 struct UnkHandleAI_b0193;  // the same AI, as fn_7100541e64 (below) reads it
 
-bool fn_71005593f0(UnkEmmyStateAI_b0193* self, bool force, u32 id) {
+// `walking` is unread here; the caller (fn_7100dacd24) passes it.
+bool fn_71005593f0(UnkEmmyStateAI_b0193* self, bool force, u32 id, bool walking) {
     fn_7100559518(reinterpret_cast<UnkEmmyAI_l559518*>(self));
     if (!force) {
         if (self->field_0x14c54 != id) {

@@ -312,9 +312,9 @@ static inline UnkGhostAuraWalkEnd_l311210 WalkSides(UnkNavMesh* mesh, const UnkN
         end.MoveTo(FarPoint(next, forward));
         end.cell = next_cell;
         end.side = next_side;
+        end.distance = distance;
         at_cell = next_cell;
         at_side = next_side;
-        end.distance = distance;
     }
     return end;
 }
@@ -450,18 +450,18 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, u32 a
         if (blocked)
             rest += 100.0f;
         bool more = rest > 0.0f;
-        for (u32 i = points.count - 1; i - 1 < points.count && more; --i) {
-            UnkClimbPoint_l315a18& last = PointAt(points, i);
-            UnkClimbPoint_l315a18& before = PointAt(points, i - 1);
+        for (u32 i = points.count - 2; i < points.count && more; --i) {
+            UnkClimbPoint_l315a18& last = PointAt(points, i + 1);
+            UnkClimbPoint_l315a18& before = PointAt(points, i);
             const f32 distance = Length(Flat(last.pos) - Flat(before.pos));
             if (distance > rest) {
                 const CVector2D back = Flat(before.pos) - Flat(last.pos);
                 const CVector2D moved = Flat(last.pos) + CVector2D{back.x / distance, back.y / distance} * rest;
-                Assign(PointAt(points, i).pos, moved);
+                Assign(PointAt(points, i + 1).pos, moved);
                 more = false;
             } else {
-                rest -= distance;
                 --points.count;
+                rest -= distance;
                 more = rest > 0.0f;
             }
         }

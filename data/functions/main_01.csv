@@ -2148,7 +2148,7 @@ address,size,name,name_source,subsystem,status
 0x710014d14c,4,fn_710014d14c,unknown,unknown,O
 0x710014d150,44,fn_710014d150,unknown,unknown,O
 0x710014d17c,36,fn_710014d17c,unknown,unknown,O
-0x710014d1a0,1688,fn_710014d1a0,unknown,engine/reflection?,U
+0x710014d1a0,1688,fn_710014d1a0,unknown,engine/reflection?,O
 0x710014d838,248,ResizeStrIdEntryArray,inferred,unknown,O
 0x710014d930,184,fn_710014d930,unknown,unknown,O
 0x710014d9e8,428,fn_710014d9e8,unknown,unknown,m
@@ -3937,7 +3937,7 @@ address,size,name,name_source,subsystem,status
 0x71001c5f44,952,fn_71001c5f44,unknown,engine/reflection?,O
 0x71001c6300,4,fn_71001c6300,unknown,unknown,O
 0x71001c6310,1604,fn_71001c6310,unknown,unknown,O
-0x71001c6960,1592,fn_71001c6960,unknown,engine/reflection?,U
+0x71001c6960,1592,fn_71001c6960,unknown,engine/reflection?,O
 0x71001c6fa0,1600,fn_71001c6fa0,unknown,engine/reflection?,U
 0x71001c75e0,584,fn_71001c75e0,unknown,engine/reflection?,m
 0x71001c7830,1348,fn_71001c7830,unknown,unknown,U

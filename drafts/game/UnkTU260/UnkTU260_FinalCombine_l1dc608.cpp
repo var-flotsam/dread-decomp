@@ -519,7 +519,7 @@ u64 fn_71001dc608(UnkRenderOwner_l1dc608* self) {
     fn_710007b518(&noisy_tint, &mixed);
     fn_710014cff0(sub, &s_color_tint, &noisy_tint, 1);
 
-    u64 result = fn_710014d1a0(sub);
+    u64 result = RunPass_b0237(sub);
     fn_71001cdd70(self->target);
     return result;
 }

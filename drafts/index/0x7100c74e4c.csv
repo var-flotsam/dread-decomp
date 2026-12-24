@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100c74e4c,2104,drafts/game/UnkTU2177/UnkTU2177_CastBeyond_lc74e4c.cpp,registers or order,97.9,11,lanec10,float registers of the layer's last product and of the second node's x and dy
+0x7100c74e4c,2104,drafts/game/UnkTU2177/UnkTU2177_CastBeyond_lc74e4c.cpp,registers or order,99.2,4,lanec12,registers only (4 instructions): the layer's last product (rounded * step) and its store are in s0; ours in s1

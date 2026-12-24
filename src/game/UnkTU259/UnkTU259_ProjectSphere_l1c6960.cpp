@@ -4,6 +4,8 @@
 
 #include "base/math/CVectorOps.h"
 #include "game/UnkMat4f.h"
+#include "game/UnkMatrixArg_l1d54e0.h"
+#include "game/UnkSphere.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -18,13 +20,6 @@ struct UnkVec4f {
 };
 
 UnkVec4f fn_7100078218(const UnkMat4f* m, const UnkVec4f* v);
-
-struct UnkSphere_l1c6960 {
-    u8 pad_0x0[0x8];
-    f32 radius;  // 0x8
-    u8 pad_0xc[0x18 - 0xc];
-    CVector3D center;  // 0x18
-};
 
 struct UnkPoint4_l1c6960 : UnkVec4f {
     explicit UnkPoint4_l1c6960(const CVector3D& point) {
@@ -72,31 +67,42 @@ static inline CVector2D ToPixel(const UnkVec4f& clip, f32 width, f32 height) {
 }
 
 static inline void MapToPixel(UnkVec4f& clip, f32 width, f32 height) {
-    const CVector2D pixel = ToPixel(clip, width, height);
-    clip.x = pixel.x;
-    clip.y = pixel.y;
+    clip.x = ToUnit(clip.x);
+    clip.y = 1.0f - ToUnit(clip.y);
+    clip.x *= width;
+    clip.y *= height;
 }
 
 static inline f32 PixelDistance(const CVector2D& a, const UnkVec4f& b) {
-    return base::math::Length(CVector2D{a.x - b.x, a.y - b.y});
+    return sqrtf((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
 }
 
-void fn_71001c6960(const UnkSphere_l1c6960* sphere, const CVector3D* eye, const CVector3D* viewDir,
-                   const UnkMat4f* viewProj, f32 width, f32 height, CVector2D* outCenter, f32* outRadius) {
+// The same three floats, as the type the vector operations take.
+static inline const CVector3D& AsVector(const Vector3& v) {
+    return reinterpret_cast<const CVector3D&>(v);
+}
+
+void fn_71001c6960(const UnkSphere* sphere, const Vector3& eyePosition, const Vector3& viewDirection,
+                   UnkMatrixArg_l1d54e0 viewProjection, f32 width, f32 height, f32* outPixel, f32* outRadius) {
+    const CVector3D& sphereCenter = AsVector(sphere->pos);
+    const CVector3D& eye = AsVector(eyePosition);
+    const CVector3D& viewDir = AsVector(viewDirection);
+    const UnkMat4f* viewProj = viewProjection.Get();
+    CVector2D* outCenter = reinterpret_cast<CVector2D*>(outPixel);
     const f32 radius = sphere->radius;
 
-    UnkVec4f center = ProjectPoint(viewProj, UnkPoint4_l1c6960(sphere->center));
+    UnkVec4f center = ProjectPoint(viewProj, UnkPoint4_l1c6960(sphereCenter));
     DivideByW(center);
     *outCenter = ToPixel(center, width, height);
 
-    const CVector3D toCenter = sphere->center - *eye;
+    const CVector3D toCenter = sphereCenter - eye;
     const f32 distance = base::math::Length(toCenter);
     if (radius <= distance) {
         // The eye is outside the sphere: measure to the two points where the lines from the eye touch it.
         const f32 angle = asinf(radius / distance);
         const f32 tangentLength = radius / tanf(angle);
-        const CVector3D onAxis = *eye + *viewDir * base::math::Dot(toCenter, *viewDir);
-        const CVector3D side = base::math::Normalized(onAxis - sphere->center);
+        const CVector3D onAxis = eye + viewDir * base::math::Dot(toCenter, viewDir);
+        const CVector3D side = base::math::Normalized(onAxis - sphereCenter);
         const CVector3D forward = base::math::Normalized(toCenter);
         CVector3D axis = base::math::Cross(forward, side);
         NormalizeAxis(axis);
@@ -110,8 +116,8 @@ void fn_71001c6960(const UnkSphere_l1c6960* sphere, const CVector3D* eye, const 
             const base::math::Matrix44 rotation = fn_710007966c(&axis, angle);
             {
                 const Vector3 turned = TransformDirectionByMatrix3x3(rotation, firstPoint);
-                firstPoint = Vector3(turned.x * tangentLength + eye->x, turned.y * tangentLength + eye->y,
-                                     turned.z * tangentLength + eye->z);
+                firstPoint = Vector3(turned.x * tangentLength + eye.x, turned.y * tangentLength + eye.y,
+                                     turned.z * tangentLength + eye.z);
             }
             UnkVec4f clip = ProjectPoint(viewProj, UnkPoint4_l1c6960(firstPoint));
             DivideByW(clip);
@@ -126,8 +132,8 @@ void fn_71001c6960(const UnkSphere_l1c6960* sphere, const CVector3D* eye, const 
             const base::math::Matrix44 rotation = fn_710007966c(&axis, -angle);
             {
                 const Vector3 turned = TransformDirectionByMatrix3x3(rotation, secondPoint);
-                secondPoint = Vector3(turned.x * tangentLength + eye->x, turned.y * tangentLength + eye->y,
-                                      turned.z * tangentLength + eye->z);
+                secondPoint = Vector3(turned.x * tangentLength + eye.x, turned.y * tangentLength + eye.y,
+                                      turned.z * tangentLength + eye.z);
             }
             UnkVec4f clip = ProjectPoint(viewProj, UnkPoint4_l1c6960(secondPoint));
             DivideByW(clip);
@@ -153,9 +159,10 @@ void fn_71001c6960(const UnkSphere_l1c6960* sphere, const CVector3D* eye, const 
         }
     } else {
         // Inside it: measure to the point of its surface towards the view axis.
-        const CVector3D onAxis = *eye + *viewDir * base::math::Dot(toCenter, *viewDir);
-        const CVector3D side = base::math::Normalized(onAxis - sphere->center);
-        UnkVec4f edge = ProjectPoint(viewProj, UnkPoint4_l1c6960(sphere->center + side * radius));
+        const CVector3D onAxis = eye + viewDir * base::math::Dot(toCenter, viewDir);
+        const CVector3D side = base::math::Normalized(onAxis - sphereCenter);
+        const CVector3D surface = sphereCenter + side * radius;
+        UnkVec4f edge = ProjectPoint(viewProj, UnkPoint4_l1c6960(surface));
         DivideByW(edge);
         MapToPixel(edge, width, height);
         *outRadius = PixelDistance(*outCenter, edge);
