@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004472e4,4076,drafts/game/CChozoCommanderZeroLaserGroundedAttack/CChozoCommanderZeroLaserGroundedAttack_StartLaser_l4472e4.cpp,operations,16.8,848,laneb10,Opcodes 94.9% in the same order; calls and control flow the same; 1019 vs 1020 instructions: the draft (attemp
+0x71004472e4,4076,drafts/game/CChozoCommanderZeroLaserGroundedAttack/CChozoCommanderZeroLaserGroundedAttack_StartLaser_l4472e4.cpp,registers or order,99.8,2,laneb11,2 instructions; one register: the centre's z half product (dir.z * length * 0.5f) is s2 in the original and s5

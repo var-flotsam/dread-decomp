@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009e5330,4356,drafts/game/UnkTU1501/UnkTU1501_Ground_l9e5330.cpp,registers or order,99.8,2,laneb11,one register: the negated slope speed stored to +0x2330 is in s3; original s0 (the A57 FP balancing pass recol

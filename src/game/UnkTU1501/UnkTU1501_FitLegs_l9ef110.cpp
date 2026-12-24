@@ -295,8 +295,13 @@ static inline bool ProbeFeet(UnkSamusMovement* self, Vector3 left, Vector3 right
     return true;
 }
 
+// The point on the floor below a foot.
+static inline CVector3D GroundPoint(const Vector3& foot, f32 height) {
+    return CVector3D{foot.x, height, 0.0f};
+}
+
 // The angle from straight up to the floor's normal.
-static inline f32 NormalAngle(const CVector3D& normal) {
+inline f32 NormalAngle_l9ef110(const CVector3D& normal) {
     CVector3D up = {0.0f, 1.0f, 0.0f};
     f32 side = base::math::Cross(normal, up).z >= 0.0f ? 1.0f : -1.0f;
     f32 cosine = base::math::Dot(normal, up);
@@ -304,9 +309,9 @@ static inline f32 NormalAngle(const CVector3D& normal) {
 }
 
 // Turns a foot's offset with the floor under it, mirrored when the actor faces the other way.
-static inline void TurnOffset(Vector3& offset, const UnkLeg_l9ef110* leg, const Vector3& facing) {
+inline void TurnOffset_l9ef110(Vector3& offset, const UnkLeg_l9ef110* leg, const Vector3& facing) {
     UnkQuat_7100079e70 turn =
-        fn_7100079e70(g_unk_710164b4a0, NormalAngle(reinterpret_cast<const CVector3D&>(leg->hit.normal)));
+        fn_7100079e70(g_unk_710164b4a0, NormalAngle_l9ef110(reinterpret_cast<const CVector3D&>(leg->hit.normal)));
     Matrix44 rotation;
     SetIdentity(rotation);
     fn_7100079ed0(&rotation, reinterpret_cast<const UnkQuatToMat*>(&turn));
@@ -372,15 +377,15 @@ void fn_71009ef110(UnkSamusMovement* self, Vector3* left, Vector3* right) {
         UnkHit_l9ee384 right_foot_hit;
         f32 right_foot_height;
         f32 left_foot_height;
-        Vector3 left_ground;  // not set on a target of kind 2, where the original leaves them unset too
-        Vector3 right_ground;
+        CVector3D left_ground;  // not set on a target of kind 2, where the original leaves them unset too
+        CVector3D right_ground;
         if (ProbeFeet(self, left_point, right_point, &left_foot_hit, &right_foot_hit, &left_foot_height,
                       &right_foot_height)) {
-            left_ground = Vector3(left_point.x, left_foot_height, 0.0f);
-            right_ground = Vector3(right_point.x, right_foot_height, 0.0f);
+            left_ground = GroundPoint(left_point, left_foot_height);
+            right_ground = GroundPoint(right_point, right_foot_height);
         }
-        Vector3 left_target = left_ground;
-        Vector3 right_target = right_ground;
+        Vector3 left_target(left_point.x, left_ground.y, 0.0f);
+        Vector3 right_target(right_point.x, right_ground.y, 0.0f);
         Add(left_target, self->field_0x532c);
         Add(right_target, self->field_0x5338);
         self->field_0x5328 = left_target.y < right_target.y ? left_target.y : right_target.y;
@@ -428,19 +433,23 @@ void fn_71009ef110(UnkSamusMovement* self, Vector3* left, Vector3* right) {
         if (angle > 0.01f) {
             bool first = self->field_0x5310 == 1;
             self->field_0x5328 += slope * (first ? self->field_0x54f8 : self->field_0x5500);
-            right_weight = slope * (first ? self->field_0x54d8 : self->field_0x54e8);
-            left_weight = slope * (first ? self->field_0x54dc : self->field_0x54ec);
+            f32 right_full = first ? self->field_0x54d8 : self->field_0x54e8;
+            f32 left_full = first ? self->field_0x54dc : self->field_0x54ec;
             self->field_0x5338 = Scaled(slope, first ? self->field_0x5478 : self->field_0x54a8);
             self->field_0x532c = Scaled(slope, first ? self->field_0x5484 : self->field_0x54b4);
+            right_weight = slope * right_full;
+            left_weight = slope * left_full;
             if (fade > 0.0f)
                 self->field_0x5328 += slope * fade * tweak->fSlopeUpOffset;
         } else if (angle < -0.01f) {
             bool first = self->field_0x5310 == 1;
             self->field_0x5328 += slope * (first ? self->field_0x54fc : self->field_0x5504);
-            right_weight = slope * (first ? self->field_0x54e0 : self->field_0x54f0);
-            left_weight = slope * (first ? self->field_0x54e4 : self->field_0x54f4);
+            f32 right_full = first ? self->field_0x54e0 : self->field_0x54f0;
+            f32 left_full = first ? self->field_0x54e4 : self->field_0x54f4;
             self->field_0x5338 = Scaled(slope, first ? self->field_0x5490 : self->field_0x54c0);
             self->field_0x532c = Scaled(slope, first ? self->field_0x549c : self->field_0x54cc);
+            right_weight = slope * right_full;
+            left_weight = slope * left_full;
             if (fade > 0.0f)
                 self->field_0x5328 += slope * fade * tweak->fSlopeDownOffset;
         }
@@ -464,11 +473,11 @@ void fn_71009ef110(UnkSamusMovement* self, Vector3* left, Vector3* right) {
 
     Vector3 facing = Forward(fn_710002614c(reinterpret_cast<const Matrix44*>(self->actor->field_0x38)));
     if (NotNearZero(self->field_0x532c)) {
-        TurnOffset(self->field_0x532c, Leg(self, 0), facing);
+        TurnOffset_l9ef110(self->field_0x532c, Leg(self, 0), facing);
         Add(left_position, self->field_0x532c);
     }
     if (NotNearZero(self->field_0x5338)) {
-        TurnOffset(self->field_0x5338, Leg(self, 1), facing);
+        TurnOffset_l9ef110(self->field_0x5338, Leg(self, 1), facing);
         Add(right_position, self->field_0x5338);
     }
     Leg(self, 0)->weight = left_weight;

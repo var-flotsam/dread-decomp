@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003c366c,5136,drafts/game/CAutoolAIComponent/CAutoolAIComponent_Start_l3c366c.cpp,control flow,10.4,1141,laneb11,SHAPE 92.2%. The original shares a file with fn_71003c4b58 (its result is not captured; so point.x stays in s8

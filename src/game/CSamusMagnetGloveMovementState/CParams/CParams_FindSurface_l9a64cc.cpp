@@ -100,7 +100,7 @@ struct UnkHitsByEdge_l9a64cc : base::global::CRntSmallDictionary<u32, UnkEdgeHit
         u32* new_keys = static_cast<u32*>(allocator->Allocate((u64)new_capacity * sizeof(*keys), 8, flags));
         if (UnkEdgeHits_l9a64cc* from = values) {
             UnkEdgeHits_l9a64cc* to = new_values;
-            for (u32 i = 0; i < count; ++i, ++from, ++to) {
+            for (u32 i = 0; i < count; ++i, ++to, ++from) {
                 new (to) UnkEdgeHits_l9a64cc(static_cast<UnkEdgeHits_l9a64cc&&>(*from));
                 from->~UnkEdgeHits_l9a64cc();
             }
@@ -177,6 +177,14 @@ struct UnkCircle_l9a64cc {
         return QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x20000, reinterpret_cast<UnkShape*>(this),
                                                              reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), hits,
                                                              0);
+    }
+};
+
+// A point in the plane the game is played in, from one in space.
+struct UnkPlanePoint_l9a64cc : CVector2D {
+    explicit UnkPlanePoint_l9a64cc(const CVector3D& v) { fn_710007b430(this, &v); }
+    explicit UnkPlanePoint_l9a64cc(const UnkHitVec_ld5b268& v) {
+        fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v));
     }
 };
 
@@ -287,6 +295,10 @@ static inline UnkPolygonShape_l9a64cc* PolygonsOf(const UnkHitEntry_l9ebbd8* hit
     return shape->GetKind() == 0x10 ? shape : nullptr;
 }
 
+inline CVector3D Sum_l9a64cc(const Vector3& a, const Vector3& b) {
+    return CVector3D{a.x + b.x, a.y + b.y, a.z + b.z};
+}
+
 inline f32 Dot_l9a64cc(const CVector3D& a, const UnkHitVec_ld5b268& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
@@ -390,8 +402,7 @@ bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words,
     if (candidates.count == 0)
         return false;
 
-    CVector2D point;
-    fn_710007b430(&point, position);
+    UnkPlanePoint_l9a64cc point(*position);
     UnkHitEntry_l9ebbd8* hit = nullptr;
     switch (candidates.count) {
     case 1:
@@ -426,7 +437,9 @@ bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words,
             f32 inverse = 1.0f / speed;
             CVector3D dir = {inverse * movement->velocity.x, inverse * movement->velocity.y,
                              inverse * movement->velocity.z};
-            hit = fabsf(Dot_l9a64cc(dir, hit->normal)) >= fabsf(Dot_l9a64cc(dir, other->normal)) ? hit : other;
+            f32 along = Dot_l9a64cc(dir, hit->normal);
+            f32 along_other = Dot_l9a64cc(dir, other->normal);
+            hit = fabsf(along) >= fabsf(along_other) ? hit : other;
         }
         break;
     }
@@ -436,24 +449,14 @@ bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words,
     UnkSegment2D edge = shape->Edge(hit->id);
     {
         // The edge is given relative to the shape.
-        CVector2D shape_position;
-        {
-            const Matrix44& transform = ColliderOf(hit)->GetTransform();
-            Vector3 origin(transform.m[3], transform.m[7], transform.m[11]);
-            Vector3 shape_offset = shape->GetOffset();
-            CVector3D sum = {origin.x + shape_offset.x, origin.y + shape_offset.y, origin.z + shape_offset.z};
-            fn_710007b430(&shape_position, &sum);
-        }
+        const Matrix44& transform = ColliderOf(hit)->GetTransform();
+        Vector3 origin(transform.m[3], transform.m[7], transform.m[11]);
+        UnkPlanePoint_l9a64cc shape_position(Sum_l9a64cc(origin, shape->GetOffset()));
         edge.start = shape_position + edge.start;
         edge.end = shape_position + edge.end;
     }
 
-    s32 surface;
-    {
-        CVector2D normal;
-        fn_710007b430(&normal, reinterpret_cast<const CVector3D*>(&hit->normal));
-        surface = SurfaceKind(normal);
-    }
+    s32 surface = SurfaceKind(UnkPlanePoint_l9a64cc(hit->normal));
     if (surface == kNoSurface)
         return false;
     if (surface != kWall) {
@@ -476,10 +479,9 @@ bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words,
     bool past_end = false;
     bool fits = false;
     {
-        CVector2D hit_point;
-        fn_710007b430(&hit_point, reinterpret_cast<const CVector3D*>(&hit->point));
-        UnkVec2Result hang = fn_71009a768c(self, &hit_point, &edge, &request->segment, &surface, &past_start,
-                                           &past_end, &fits);
+        const UnkVec2Result& hang =
+            fn_71009a768c(self, &(const CVector2D&)UnkPlanePoint_l9a64cc(hit->point), &edge, &request->segment,
+                          &surface, &past_start, &past_end, &fits);
         request->point.x = hang.x;
         request->point.y = hang.y;
         request->point.z = 0.0f;
