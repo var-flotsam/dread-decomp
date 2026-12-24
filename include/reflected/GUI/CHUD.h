@@ -59,7 +59,7 @@ public:
     bool children_shown = false;  // 0x234
     bool ship_recharge_in_use = false;  // 0x235
     bool hidden;  // 0x236
-    bool in_cutscene = false;  // 0x237
+    bool skip_camera_checks = false;  // 0x237: the hyper beam's check is skipped with them
     s32 life_band = -1;  // 0x238
     base::DeferredCallback<GUI::Event*> optical_camo_pop_up_closed;  // 0x240
     bool filling_aeion = false;  // 0x258
@@ -121,7 +121,7 @@ static_assert(offsetof(GUI::CHUD, setting_up) == 0x233, "GUI::CHUD::setting_up")
 static_assert(offsetof(GUI::CHUD, children_shown) == 0x234, "GUI::CHUD::children_shown");
 static_assert(offsetof(GUI::CHUD, ship_recharge_in_use) == 0x235, "GUI::CHUD::ship_recharge_in_use");
 static_assert(offsetof(GUI::CHUD, hidden) == 0x236, "GUI::CHUD::hidden");
-static_assert(offsetof(GUI::CHUD, in_cutscene) == 0x237, "GUI::CHUD::in_cutscene");
+static_assert(offsetof(GUI::CHUD, skip_camera_checks) == 0x237, "GUI::CHUD::skip_camera_checks");
 static_assert(offsetof(GUI::CHUD, life_band) == 0x238, "GUI::CHUD::life_band");
 static_assert(offsetof(GUI::CHUD, optical_camo_pop_up_closed) == 0x240, "GUI::CHUD::optical_camo_pop_up_closed");
 static_assert(offsetof(GUI::CHUD, filling_aeion) == 0x258, "GUI::CHUD::filling_aeion");

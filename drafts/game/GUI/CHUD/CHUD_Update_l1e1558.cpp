@@ -230,9 +230,9 @@ struct UnkHud_l1e1558 {
     bool shown;                // 0x232
     u8 pad_0x233;
     bool children_shown;  // 0x234
-    bool field_0x235;     // stands for a cutscene
+    bool field_0x235;     // the ship's recharge station is in use
     bool hidden;          // 0x236
-    bool in_cutscene;     // 0x237
+    bool skip_camera_checks;  // 0x237
     u8 pad_0x238[0x20];
     bool filling_aeion;  // 0x258
     u8 pad_0x259[0x6f];
@@ -288,7 +288,7 @@ struct UnkColor_l1e1558 {
 struct UnkHud_1e50;
 struct UnkHud_l1e2190;
 struct UnkGuiParams_gdo;
-bool fn_71010e5cfc(void* arg);  // whether the current cutscene has an animated part
+bool fn_71010e5cfc(void* arg);  // whether the camera's current controller is the one named ANIMATED
 ReflectedObject* fn_7100d7879c(void* owner);  // the owner's grab component
 void fn_71011e1e50(UnkHud_1e50* self, bool shown, bool keep, bool highlight);
 void fn_71011e2190(UnkHud_l1e2190* self);
@@ -387,7 +387,7 @@ static inline bool IsToBeShown(UnkHud_l1e1558* self, void* camera) {
         return false;
     bool visible;
     ReadVisible(self, visible);
-    if (visible && self->force_visibility == kDontForce && !self->field_0x235 && camera && !self->in_cutscene) {
+    if (visible && self->force_visibility == kDontForce && !self->field_0x235 && camera && !self->skip_camera_checks) {
         visible = !fn_71010e5cfc(camera);
         if (!visible) {
             visible = IsGrabbed();
@@ -478,11 +478,11 @@ void fn_71011e1558(UnkHud_l1e1558* self, f32 dt) {
     fn_71011d8fe4(reinterpret_cast<UnkNewGameScreen*>(self), dt);
     void* camera = fn_7100defcec(g_unk_7101d47310);
     if (self->field_0x235)
-        self->in_cutscene = true;
-    else if (camera && self->in_cutscene)
-        self->in_cutscene = fn_71010e5cfc(camera);
+        self->skip_camera_checks = true;
+    else if (camera && self->skip_camera_checks)
+        self->skip_camera_checks = fn_71010e5cfc(camera);
     else
-        self->in_cutscene = false;
+        self->skip_camera_checks = false;
 
     bool shown = IsToBeShown(self, camera);
     if (self->shown != shown) {
