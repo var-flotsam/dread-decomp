@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/AudioSoundSlots.h"
@@ -27,6 +28,7 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
+using base::math::Vector3;
 
 struct UnkAudio_b50;
 struct UnkSoundRequest_b50;
@@ -120,7 +122,7 @@ struct UnkAudio_l71a8d0 {
     bool CanPlay() { return reinterpret_cast<bool (*)(UnkAudio_l71a8d0*)>(vtable[0x178 / 8])(this); }
 
     // Whether a sound at `pos` is heard: anywhere when it has no range.
-    bool IsInRange(const CVector3D& pos, f32 min, f32 max) const {
+    bool IsInRange(const Vector3& pos, f32 min, f32 max) const {
         if (max > min) {
             if (!owner)
                 return false;
@@ -140,10 +142,6 @@ struct UnkAudio_l71a8d0 {
 static_assert(__builtin_offsetof(UnkAudio_l71a8d0, listener) == 0xc4, "layout");
 static_assert(__builtin_offsetof(UnkAudio_l71a8d0, levels) == 0x118, "layout");
 
-static inline bool FindNode(void* model, const CStrId& name, CVector3D* pos) {
-    u64 key = name.data->Key();
-    return fn_710117364c(model, &key, reinterpret_cast<UnkGrappleAnswer_b50*>(pos));
-}
 
 base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* params, void* node_name, bool a, bool b,
                                      bool c) {
@@ -154,12 +152,8 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
         return g_unk_7108b6c460;
 
     UnkAudioSlot_l71b550* slot = self->slots.Find(request->path);
-    bool has_slot = false;
-    if (slot) {
-        if (slot->handle.Get() && (slot->flags & UnkAudioSlot_l71b550::kKeep) && !slot->stopped)
-            return slot->handle;
-        has_slot = true;
-    }
+    if (slot && slot->handle.Get() && (slot->flags & UnkAudioSlot_l71b550::kKeep) && !slot->stopped)
+        return slot->handle;
 
     void* effects = g_unk_7101d47310->field_0x1040;
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
@@ -167,11 +161,12 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
         reinterpret_cast<UnkGameManagerRefs_l71b550*>(g_unk_7101d47310)->field_0x29a8;
     void* second = ref ? ref->obj : nullptr;
     UnkCentralUnitDoor_b46a2* door = fn_71004056fc(self->owner);
-    bool is_player = reinterpret_cast<UnkPlayer*>(self->owner) == player;
+    bool is_player = self->owner == reinterpret_cast<UnkSoundOwner_l71a8d0*>(player);
     bool is_second = self->owner == second;
+    const bool is_local = is_player || is_second;
     if (fn_7101053a0c(effects) && !fn_7101053a74(effects) && IsLoadingSubAreas() && !door && !request->keep_slot)
         return g_unk_7108b6c460;
-    if (!is_player && !is_second && fn_7100df5c94(g_unk_7101d47310) && self->owner != second)
+    if (!is_local && fn_7100df5c94(g_unk_7101d47310) && self->owner != second)
         return g_unk_7108b6c460;
 
     UnkSoundRequest_l71b550 played(*request);
@@ -184,13 +179,22 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
 
     // Where the sound plays: the named node, or the owner's position or default node.
     CStrId node(name);
-    CVector3D pos = {0.0f, 0.0f, 0.0f};
+    const bool named = name.data != &g_string_pool->empty;
+    Vector3 pos(0.0f, 0.0f, 0.0f);
     void* model = self->owner->model;
-    if (name.data == &g_string_pool->empty ||
-        name == reinterpret_cast<const UnkNodeIds_l71a8d0&>(GameManagerIdTable()).field_0x2128 ||
-        name == GameManagerIdTable().field_0xd40 || !model || !FindNode(model, name, &pos)) {
+    bool found = false;
+    if (named &&
+        !(name == reinterpret_cast<const UnkNodeIds_l71a8d0&>(GameManagerIdTable()).field_0x2128) &&
+        !(name == GameManagerIdTable().field_0xd40)) {
+        u64 key;
+        if (model) {
+            key = name.data->Key();
+            found = fn_710117364c(model, &key, reinterpret_cast<UnkGrappleAnswer_b50*>(&pos));
+        }
+    }
+    if (!found) {
         UnkSoundOwner_l71a8d0* owner = self->owner;
-        CVector3D origin = {owner->x, owner->y, owner->z};
+        const Vector3 origin(owner->x, owner->y, owner->z);
         pos = origin;
         if (owner->plays_at_node) {
             pos = origin;
@@ -238,7 +242,7 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
     }
 
     UnkAudioSlot_l71b550* entry;
-    if (has_slot && !slot->handle.Get() && (slot->flags & UnkAudioSlot_l71b550::kKeep))
+    if (slot && !slot->handle.Get() && (slot->flags & UnkAudioSlot_l71b550::kKeep))
         entry = slot;
     else
         entry = self->slots.Append();
@@ -248,8 +252,8 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
     entry->rumble = rumble;
     entry->stopped = false;
     entry->flags = played.keep_slot | (a ? UnkAudioSlot_l71b550::kFlagA : 0) |
-                   (b ? UnkAudioSlot_l71b550::kFlagB : 0) | (c ? UnkAudioSlot_l71b550::kFlagC : 0) |
-                   2;  // plays at a node
+                   (b ? UnkAudioSlot_l71b550::kFlagB : 0) | (c ? UnkAudioSlot_l71b550::kFlagC : 0);
     entry->volume = volume;
+    entry->flags |= 2;  // plays at a node
     return handle;
 }

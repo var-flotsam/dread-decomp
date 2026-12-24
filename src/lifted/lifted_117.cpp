@@ -1622,11 +1622,6 @@ L_710117c2d4:;
     return callee::fn_7100083c00(((char*)X0));
 }
 
-namespace noret { [[noreturn]] void fn_7101238e20(); }
-void fn_710117c420() {
-    noret::fn_7101238e20();
-}
-
 extern char g_unk_7172a0ae40[];
 extern char g_unk_7172a0ae48[];
 namespace callee { char* fn_7100000250(char*, char*, char*); }

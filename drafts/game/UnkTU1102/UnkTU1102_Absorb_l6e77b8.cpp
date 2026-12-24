@@ -122,7 +122,7 @@ void fn_71006e77b8(UnkXParasiteAI* self) {
         if (shape) {
             f32 shrunk = Lerp(1.0f, 0.4f, Clamp((StateTime(self) - 0.3f) / (0.5f - 0.3f), 0.0f, 1.0f));
             base::math::Vector3 scale(shrunk, shrunk, shrunk);
-            fn_71001435f0(shape, &scale);
+            fn_71001435f0(reinterpret_cast<UnkModel*>(shape), &scale);
             visible = true;
         }
     }

@@ -2158,7 +2158,7 @@ address,size,name,name_source,subsystem,status
 0x710037eda8,4,behaviortree::CFlyingChaseTargetAction::refl_AddFields,reflection,ai/behaviortree,O
 0x710037edac,388,behaviortree::CFlyingChaseTargetAction::refl_InitClass,reflection,ai/behaviortree,O
 0x710037ef30,136,fn_710037ef30,unknown,ai/behaviortree?,O
-0x710037efb8,940,fn_710037efb8,unknown,ai/behaviortree?,U
+0x710037efb8,940,fn_710037efb8,unknown,ai/behaviortree?,m
 0x710037f364,4,fn_710037f364,unknown,ai/behaviortree?,O
 0x710037f368,4,fn_710037f368,unknown,ai/behaviortree?,O
 0x710037f36c,28,behaviortree::CFlyingChaseTargetAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
@@ -2182,7 +2182,7 @@ address,size,name,name_source,subsystem,status
 0x710037ff70,1576,fn_710037ff70,unknown,ai/behaviortree?,U
 0x7100380598,192,fn_7100380598,unknown,ai/behaviortree?,O
 0x7100380658,8,fn_7100380658,unknown,ai/behaviortree?,O
-0x7100380660,500,fn_7100380660,unknown,ai/behaviortree?,U
+0x7100380660,500,fn_7100380660,unknown,ai/behaviortree?,O
 0x7100380854,28,behaviortree::CGoToPointAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x7100380870,128,CGoToPointAction_Destroy,inferred,ai/behaviortree?,O
 0x71003808f0,136,CGoToPointAction_DestroyAndDelete,inferred,ai/behaviortree?,O
@@ -2229,7 +2229,7 @@ address,size,name,name_source,subsystem,status
 0x71003815e8,376,behaviortree::CGoToTargetAction::refl_InitClass,reflection,ai/behaviortree,O
 0x7100381760,4,fn_7100381760,unknown,ai/behaviortree?,O
 0x7100381764,140,fn_7100381764,unknown,ai/behaviortree?,O
-0x71003817f0,552,fn_71003817f0,unknown,ai/behaviortree?,U
+0x71003817f0,552,fn_71003817f0,unknown,ai/behaviortree?,m
 0x7100381a18,8,fn_7100381a18,unknown,ai/behaviortree?,O
 0x7100381a20,28,behaviortree::CGoToTargetAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x7100381a3c,52,fn_7100381a3c,unknown,ai/behaviortree?,O
@@ -2504,7 +2504,7 @@ address,size,name,name_source,subsystem,status
 0x710038e698,680,behaviortree::CMoveToTargetLastKnownPositionAction::refl_AddFields,reflection,ai/behaviortree,O
 0x710038e940,376,behaviortree::CMoveToTargetLastKnownPositionAction::refl_InitClass,reflection,ai/behaviortree,O
 0x710038eab8,44,fn_710038eab8,unknown,ai/behaviortree?,O
-0x710038eae4,720,fn_710038eae4,unknown,ai/behaviortree?,U
+0x710038eae4,720,fn_710038eae4,unknown,ai/behaviortree?,m
 0x710038edb4,124,fn_710038edb4,unknown,ai/behaviortree?,O
 0x710038ee30,116,fn_710038ee30,unknown,ai/behaviortree?,O
 0x710038eea4,8,fn_710038eea4,unknown,ai/behaviortree?,O

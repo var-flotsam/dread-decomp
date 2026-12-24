@@ -168,7 +168,7 @@ address,size,name,name_source,subsystem,status
 0x7101110e18,436,fn_7101110e18,unknown,unknown,m
 0x7101110fcc,148,fn_7101110fcc,unknown,unknown,O
 0x7101111060,888,fn_7101111060,unknown,game/components?,O
-0x71011113d8,876,fn_71011113d8,unknown,game/components?,U
+0x71011113d8,876,fn_71011113d8,unknown,game/components?,O
 0x7101111744,356,fn_7101111744,unknown,unknown,O
 0x71011118a8,892,fn_71011118a8,unknown,game?,U
 0x7101111c24,96,fn_7101111c24,unknown,game/ai?,O
@@ -936,7 +936,7 @@ address,size,name,name_source,subsystem,status
 0x7101136310,4,fn_7101136310,unknown,game/components?,O
 0x7101136314,1420,fn_7101136314,unknown,game/components?,U
 0x71011368a0,788,fn_71011368a0,unknown,game/components?,O
-0x7101136bb4,884,fn_7101136bb4,unknown,game/components?,U
+0x7101136bb4,884,fn_7101136bb4,unknown,game/components?,O
 0x7101136f28,4,fn_7101136f28,unknown,game/components?,O
 0x7101136f2c,2416,fn_7101136f2c,unknown,game/components?,U
 0x710113789c,140,fn_710113789c,unknown,game/components?,O
@@ -1784,7 +1784,7 @@ address,size,name,name_source,subsystem,status
 0x71011771e0,120,CAnimationComponent_FindTrackByNameHash,inferred,game/components?,O
 0x7101177258,396,fn_7101177258,unknown,game/components?,O
 0x71011773e4,172,CAnimationComponent_SendActionToTrackByHash,inferred,game/components?,O
-0x7101177490,700,fn_7101177490,unknown,game/components?,U
+0x7101177490,700,fn_7101177490,unknown,game/components?,O
 0x710117774c,332,fn_710117774c,unknown,game/components?,O
 0x7101177898,472,CAnimationComponent_SendActionByIdPairToMainTrack,inferred,game/components?,O
 0x7101177a70,120,fn_7101177a70,unknown,game/components?,O

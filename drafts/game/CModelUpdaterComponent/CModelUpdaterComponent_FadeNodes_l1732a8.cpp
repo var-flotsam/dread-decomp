@@ -7,6 +7,7 @@
 #include "base/math/Vector3.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3fOps.h"
 #include "types.h"
 
 struct UnkBoneOwner;
@@ -90,7 +91,7 @@ static inline void SetIdentity(base::math::Matrix44& m) {
     m.m[0] = m.m[5] = m.m[10] = m.m[15] = 1;
 }
 
-static inline base::math::Vector3 GetBonePosition(UnkModelUpdater_l1732a8* self, u64 id, base::math::Matrix44& bone) {
+static inline base::math::Vector3 GetBonePosition(UnkModelUpdater_l1732a8* self, const u64& id, base::math::Matrix44& bone) {
     if (self->model) {
         fn_71001c1694(self->model->bones, &id, bone.m);
         return base::math::Vector3(bone.m[3], bone.m[7], bone.m[11]);
@@ -98,36 +99,32 @@ static inline base::math::Vector3 GetBonePosition(UnkModelUpdater_l1732a8* self,
     return base::math::Vector3(0.0f, 0.0f, 0.0f);
 }
 
-static inline void SetBoneTransform(UnkModelUpdater_l1732a8* self, u64 id, const base::math::Matrix44& m) {
+static inline void SetBoneTransform(UnkModelUpdater_l1732a8* self, const u64& id, const base::math::Matrix44& m) {
     if (self->model)
         fn_71001c1514(reinterpret_cast<UnkBoneOwner*>(self->model->bones), &id, &m);
 }
 
 // The point `t` of the way from `a` to `b`.
-static inline base::math::Vector3 Lerp(const base::math::Vector3& a, const base::math::Vector3& b, f32 t) {
-    return base::math::Vector3(a.x + t * (b.x - a.x), a.y + t * (b.y - a.y), a.z + t * (b.z - a.z));
+static inline base::math::Vector3 Lerp(base::math::Vector3 a, const base::math::Vector3& b, f32 t) {
+    return a + (b - a) * t;
 }
 
 void fn_71011732a8(UnkModelUpdater_l1732a8* self, f32 dt) {
     UnkFadeIterator_l1732a8 it = {self->fades.head};
     while (it.node) {
-        f32 fade_in = it->fade_in;
-        f32 hold = it->hold;
-        f32 fade_end = fade_in + hold;
         f32 old_time = it->time;
-        f32 fade_out = it->fade_out;
-        f32 time = old_time + dt;
-        it->time = time;
-        if (time > fade_end + fade_out) {
+        it->time = old_time + dt;
+        f32 fade_end = it->fade_in + it->hold;
+        if (it->time > fade_end + it->fade_out) {
             it = self->fades.Erase(it);
         } else {
             // Up to one while it fades in, one while it holds, back to zero while it fades out.
             f32 weight = 1.0f;
-            if (time > fade_end) {
-                if (!(old_time <= fade_in))
-                    weight = 1.0f - (time - fade_in - hold) / fade_out;
-            } else if (!(time > fade_in)) {
-                weight = time / fade_in;
+            if (it->time > fade_end) {
+                if (!(old_time <= it->fade_in))
+                    weight = 1.0f - (it->time - it->fade_in - it->hold) / it->fade_out;
+            } else if (!(it->time > it->fade_in)) {
+                weight = it->time / it->fade_in;
             }
 
             base::math::Matrix44 bone;

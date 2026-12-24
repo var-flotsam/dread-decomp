@@ -30,7 +30,6 @@ struct UnkDemolitionBlockLifeTU {
 static_assert(__builtin_offsetof(UnkDemolitionBlockLifeTU, phase_one_two_sound) == 0x40, "layout");
 static_assert(__builtin_offsetof(UnkDemolitionBlockLifeTU, type) == 0xd0, "layout");
 
-extern UnkDemolitionBlockLifeTU g_unk_7172730d30 __attribute__((visibility("hidden")));
 enum class EDemolitionPhase : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EDemolitionPhase>::object asm("g_type_EDemolitionPhase");
 void fn_71008c448c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
@@ -41,7 +40,6 @@ extern base::reflection::TypeConverter g_unk_7172730c70;
 void fn_71008c89d8(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71008c89e4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_7172730c90;
-extern UnkProperty g_unk_7172730cc0;
 extern void* g_unk_7101a7e5d0[];
 void fn_71008c8de8(UnkProperty* p);
 void fn_71008c460c(void* p);

@@ -79,6 +79,17 @@ static inline base::math::Vector3 Position(const UnkActor* actor) {
     return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
+static inline base::math::Vector3 operator*(f32 s, const base::math::Vector3& v) {
+    return base::math::Vector3(s * v.x, s * v.y, s * v.z);
+}
+
+static inline base::math::Vector3& operator*=(base::math::Vector3& v, f32 s) {
+    v.x *= s;
+    v.y *= s;
+    v.z *= s;
+    return v;
+}
+
 // Appends a copy of a point, growing the path by its step (CRntVector::PushBackCopy, inlined here).
 inline void PushPoint_l6e2598(base::global::CRntVector<base::math::Vector3>& path, const base::math::Vector3& point) {
     u32 count = path.count;
@@ -91,6 +102,15 @@ inline void PushPoint_l6e2598(base::global::CRntVector<base::math::Vector3>& pat
     path.Reserve(capacity);
     new (&path.data[path.count]) base::math::Vector3(point);
     ++path.count;
+}
+
+// Removes the point at `index`, moving the later ones down.
+static inline void ErasePoint_l6e2598(base::global::CRntVector<base::math::Vector3>& path, u32 index) {
+    if (index < path.count) {
+        for (u64 i = index; i < path.count - 1; ++i)
+            path.data[i] = path.data[i + 1];
+        path.count = path.count - 1;
+    }
 }
 
 bool fn_71006e2b9c(UnkXParasiteGoToPointAction_l6e2598* self);
@@ -128,28 +148,29 @@ void fn_71006e2598(UnkXParasiteGoToPointAction_l6e2598* self) {
     f32 distance = Length(self->direction);
     f32 spacing = distance > 3000.0f ? 1000.0f : 400.0f;
     f32 offset = distance > 3000.0f ? 80.0f : 30.0f;
-    self->direction = Normalized(self->direction);
+    self->direction = InvLengthEps(self->direction) * self->direction;
+
     const f32 along_x = self->direction.x;
     const f32 along_y = self->direction.y;
-
     s32 steps = (s32)(distance / spacing);
     f32 random = (rand() & 0x7fff) * (1.0 / 32767.0);
     if (steps > 1) {
         // The side of the line the first point goes to is random; each next one goes to the other.
+
         base::math::Vector3 side(along_y, -along_x, 0.0f);
         if (random < 0.5f)
-            side = -side;
+            side *= -1.0f;
         for (s32 i = 1; i < steps; ++i) {
             base::math::Vector3 along = Position(self->actor) + self->direction * spacing * (f32)i;
             PushPoint_l6e2598(self->path, side * offset + along);
-            side = -side;
+            side *= -1.0f;
         }
     }
     PushPoint_l6e2598(self->path, self->target);
 
     if (self->path.count != 0) {
         self->target = self->path[0];
-        self->path.EraseAt(0);
+        ErasePoint_l6e2598(self->path, 0);
         self->direction = self->target - Position(self->actor);
     }
 }

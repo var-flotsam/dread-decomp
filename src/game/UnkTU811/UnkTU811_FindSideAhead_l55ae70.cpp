@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -15,8 +16,6 @@ using base::math::CVector2D;
 struct UnkNavWidthsCd40;
 bool fn_710027cc98(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, f32 limit, u32 flags,
                    u16* out_cell, u8* out_side);
-bool fn_710027cd40(UnkNavMesh* self, u16 cell, u8 side, bool forward, const UnkNavWidthsCd40* widths, f32 limit,
-                   u32 flags, u16* out_cell, u8* out_side, bool* out_forward);
 void fn_710027d7c8(UnkNavMesh* self, const u16* cell, const u8* side, bool forward, u32 flags, f32* out_a, f32* out_b);
 
 // The entity's movement: reflected, with the reach of a step at slot 82.

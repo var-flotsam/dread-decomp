@@ -2,12 +2,14 @@
 // to: by the sign of its x, or, in mode 2 when the owner's check (fn_71010cc3a4) says 1, by its cross
 // product with the owner's up axis. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
 using base::global::CStrId;
+using base::math::CVector2D;
 
 struct UnkSideOwner_l109858 {
     u8 pad_0x0[0x38];
@@ -30,29 +32,31 @@ struct UnkSideAI_l109858 {
 };
 static_assert(__builtin_offsetof(UnkSideAI_l109858, data) == 0x1610, "layout");
 
-static inline const CStrId& RightSideId() {
+static inline const CStrId& RightSideId_l109858() {
     return GameManagerIdTable().field_0x15f0;
 }
-static inline const CStrId& LeftSideId() {
+static inline const CStrId& LeftSideId_l109858() {
     return GameManagerIdTable().field_0x1df0;
 }
 
-CStrId fn_7101109858(UnkSideAI_l109858* self, const f32* dir) {
+struct UnkReactAI_l108c9c;
+CStrId fn_7101109858(UnkReactAI_l108c9c* component, const CVector2D* direction) {
+    const UnkSideAI_l109858* self = reinterpret_cast<const UnkSideAI_l109858*>(component);
     CStrId side;
     if (self->data->mode == 2 && fn_71010cc3a4(self->owner->field_0x218) == 1) {
         const base::math::Matrix44& transform = fn_710002614c(&self->owner->transform);
         f32 up_x = transform.m[1];
         f32 up_y = transform.m[5];
-        f32 across = up_y * dir[0];
-        f32 along = up_x * dir[1];
+        f32 across = up_y * direction->x;
+        f32 along = up_x * direction->y;
         f32 cross = along - across;
         if (!(cross >= 0.0f)) {
-            side = RightSideId();
+            side = RightSideId_l109858();
             return side;
         }
-        side = LeftSideId();
+        side = LeftSideId_l109858();
         return side;
     }
-    side = !(dir[0] <= 0.0f) ? RightSideId() : LeftSideId();
+    side = direction->x <= 0.0f ? LeftSideId_l109858() : RightSideId_l109858();
     return side;
 }

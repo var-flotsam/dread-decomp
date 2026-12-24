@@ -6,6 +6,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2702.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -13,10 +14,7 @@ using base::math::CVector2D;
 struct UnkHashTable;
 struct UnkStrIdFixedList_l5551c0;
 
-template <u32 N>
-struct UnkNavMeshIdList;  // a count and up to N cell ids
-
-// The same list, its ids in raw storage.
+// UnkNavMeshIdList with its ids in raw storage.
 struct UnkCellIdList_l554f18 {
     u32 count;
     u8 storage[1024 * sizeof(u16)];
@@ -28,13 +26,7 @@ struct UnkCellIdList_l554f18 {
     u16* end() { return begin() + count; }
 };
 
-struct UnkNavMeshBox {
-    CVector2D min;
-    CVector2D max;
-};
-
 void fn_71002b26fc(UnkHashTable* self, u16 id, u8 kind);
-void fn_710027a92c(UnkNavMesh* self, const UnkNavMeshBox* box, u32 flags, u32, u32, UnkNavMeshIdList<1024>* out);
 UnkStrIdFixedList_l5551c0* fn_71005551c0(UnkStrIdFixedList_l5551c0* self, const UnkStrIdFixedList_l5551c0* other);
 
 struct UnkEmmyAI_l554f18 {

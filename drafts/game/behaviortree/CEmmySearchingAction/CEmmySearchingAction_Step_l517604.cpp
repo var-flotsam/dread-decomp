@@ -584,8 +584,8 @@ s32 fn_7100517604(UnkSearchingAction_l517604* self, f32 dt) {
                         if (fn_710054b06c(reinterpret_cast<UnkEmmyNearAI_A3_b64*>(ai), &point, 100.0f))
                             arrived = 1;
                     }
-                    UnkPath_l517604* path = arrived != 0 ? nullptr : PathOf_l517604(self->actor);
-                    if (path && path->vf_0x20()) {
+                    UnkPath_l517604* path;
+                    if (arrived == 0 && (path = PathOf_l517604(self->actor)) && path->vf_0x20()) {
                         UnkPathPoints_l517604 points(path->points);
                         if (points.table.count != 0) {
                             UnkPathPoint_l517604 last(points.table.records[points.table.count - 1]);
@@ -605,14 +605,14 @@ s32 fn_7100517604(UnkSearchingAction_l517604* self, f32 dt) {
                                         fn_710007b430(&at, &position);
                                         f32 fx = ai->target.pos.x - at.x;
                                         f32 fy = ai->target.pos.y - at.y;
-                                        if (fx * fx + fy * fy > 10000.0f && goal.Contains(last.cell, last.side))
-                                            arrived = 1;
+                                        if (fx * fx + fy * fy > 10000.0f)
+                                            arrived = goal.Contains(last.cell, last.side) ? 1 : 0;
                                     }
                                 }
                             }
                         }
                     }
-                    if (arrived != 0 && !SeesTarget_l517604(ai, collider) && CanBegin_l517604(self, ai)) {
+                    if (arrived == 1 && !SeesTarget_l517604(ai, collider) && CanBegin_l517604(self, ai)) {
                         fn_7100519048(reinterpret_cast<UnkEmmySearchingAction_l519048*>(self));
                         break;
                     }

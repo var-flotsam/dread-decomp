@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100517604,3728,drafts/game/behaviortree/CEmmySearchingAction/CEmmySearchingAction_Step_l517604.cpp,operations,82.1,166,lanea3,the draft is attempt 6 (82.1% in place; opcodes 98.1% in order; 931 of 932 instructions): the block that tests
+0x7100517604,3728,drafts/game/behaviortree/CEmmySearchingAction/CEmmySearchingAction_Step_l517604.cpp,operations,82.1,166,lanea4,draft saved is the 82.1% attempt with 931 of 932 instructions; not the 85.6% one (bool arrived; 3 calls too many): left are the place of the saw/sees check block (original right after the first branch); arrived = 0 set inside the cell loop; and saw/target in swapped registers

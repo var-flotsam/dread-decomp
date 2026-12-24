@@ -7,13 +7,12 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkDropterDive_ovb0132.h"
+#include "game/UnkTU2704.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
-
-char* fn_7101127ac4(char* p0);
 
 struct UnkDropterShape_l4ea7b0 {
     void** vtable;

@@ -7,6 +7,7 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
+struct UnkNavRefreshList;
 struct UnkMapNamedDef_ovb0203;
 struct UnkNavMeshNamedDef_b49;
 struct UnkSourceDesc;
@@ -38,3 +39,5 @@ struct UnkEnumType;
 extern unk_static_init::UnkEnumType g_unk_717273e7f0;
 base::reflection::ReflectedObject* fn_71009c0e24(void* owner, u64 id);
 extern UnkPropertyEx<> g_unk_717273e210;
+// An array of entries, each holding the object to refresh at +0x10.
+UnkNavRefreshList* fn_71009c0ba4();

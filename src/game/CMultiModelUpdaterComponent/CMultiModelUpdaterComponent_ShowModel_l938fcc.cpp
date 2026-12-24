@@ -123,7 +123,7 @@ inline u32 FindBone(UnkModelInstance_l938fcc* model, const u64& key) {
 
 inline void SetScale(UnkModelInstance_l938fcc* model, f32 s) {
     const base::math::Vector3 scale(s, s, s);
-    fn_71001435f0(model, &scale);
+    fn_71001435f0(AsModel(model), &scale);
 }
 
 inline void SetFlag(UnkModelInstance_l938fcc* model, bool flag) {

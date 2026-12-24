@@ -177,6 +177,7 @@ static inline UnkMat4f FrameAlong(const Vector3& forward) {
     return fn_7100079c60(&forward, &up);
 }
 
+// CLEANUP(steering): barrier: keeps the address of the owner member in a register across the calls
 void fn_71003c173c(UnkAutoolGoToRepairPoint_l3c173c* self) {
     UnkAutoolAI_l3c173c* ai = reinterpret_cast<UnkAutoolAI_l3c173c*>(Cast<fn_71003c2a94>(self->owner->ai));
     Vector3 position = self->owner->xform.GetTranslation();
@@ -191,6 +192,8 @@ void fn_71003c173c(UnkAutoolGoToRepairPoint_l3c173c* self) {
     }
 
     // The side the object is on: beside the owner, above it or below it.
+    // Keeps the owner member's address a value of its own across the calls.
+    asm("" : : "r"(&self->owner));
     const base::math::Matrix44& m = self->owner->xform.GetMatrix();
     Vector3 forward(m.m[2], m.m[6], m.m[10]);
     if (__builtin_fabsf(object.x - position.x) > __builtin_fabsf(object.y - position.y)) {

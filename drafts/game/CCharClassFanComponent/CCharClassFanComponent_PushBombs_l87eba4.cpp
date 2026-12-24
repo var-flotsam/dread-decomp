@@ -98,9 +98,9 @@ void fn_710087eba4(UnkFan_A4_b74* fan, f32 dt) {
         return;
     UnkFanBombNode_l87eba4* node = self->bombs.head;
     while (node) {
-        const f32 time = node->time += dt;
-        const Vector3 velocity = self->direction * 1000.0f * time;
+        node->time += dt;
         UnkFanBombOwner_l87eba4* owner = node->bomb->owner;
+        const Vector3 velocity = self->direction * 1000.0f * node->time;
         const Vector3 position = owner->transform.GetTranslation() + velocity * dt;
         owner->SetPosition(position);
         if (!node->bomb->exploded) {

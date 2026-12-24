@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -48,7 +49,6 @@ UnkColliderResult fn_7100d56604(UnkShapeTester_A5_b68* tester, void* a, void* ow
                                 UnkShapeFilter_590ac* filter, u32 flags);
 
 extern void* g_unk_7101a6ba70[];
-extern void* g_unk_7101a23080[];
 
 // A 3x4 transform; its translation is the last column.
 struct UnkTransform_l70419c {

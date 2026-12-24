@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003c173c,1388,drafts/game/behaviortree/CAutoolGoToRepairPointAction/CAutoolGoToRepairPointAction_Approach_l3c173c.cpp,operations,2.3,337,lanea2,2 instructions short: the original keeps the address of self->owner (+0x18) in x22 for three of the owner read
+0x71003c173c,1388,drafts/game/behaviortree/CAutoolGoToRepairPointAction/CAutoolGoToRepairPointAction_Approach_l3c173c.cpp,operations,80.1,68,lanea4,one instruction short (346 of 347; 343 identical) with an input-only barrier on &self->owner: in the branch wh

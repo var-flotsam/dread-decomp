@@ -92,8 +92,8 @@ inline bool IsEmptyEntry(const StringPoolEntry* entry) {
 }
 
 inline bool Contains(const UnkStrIdVec* list, const StringPoolEntry* id) {
-    for (const CStrId *p = list->data, *end = p + list->count; p != end; ++p)
-        if (p->data == id)
+    for (u32 i = 0; i < list->count; ++i)
+        if (list->data[i].data == id)
             return true;
     return false;
 }
