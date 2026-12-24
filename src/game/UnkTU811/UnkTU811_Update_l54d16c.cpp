@@ -73,7 +73,7 @@ struct UnkNavMeshIdList;
 const base::reflection::CClass* fn_7100c16f08();  // CCharClassEmmyIgnoreStaggerTimeTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c18648();  // CCharClassEmmyTunnelTransitionTrack::refl_GetClass
 bool CLogicShapeComponent_TestObjectPositionAgainstShape(UnkLogicShape_A5_b68* self, const UnkShapeObject_A5_b68* obj);
-const CStrId* fn_7101177cac(UnkAnimationComponent* self, u64 key);
+const base::global::CStrId* fn_7101177cac(UnkAnimationComponent* self, u64 key);
 bool fn_7100daaba0(UnkManager_71726af468* self, u32 value, CStrId name);
 void fn_710002fe64(UnkGuiKeyList* list, CStrId* key, f32 value);
 void fn_7100030e08(UnkTimedValues_l030e08* self, f32 dt);
@@ -96,7 +96,7 @@ void fn_710054fa58(UnkEmmyAI_l54fa58* self, f32 dt);
 void fn_710054fcd4(UnkEmmyAI_l54fcd4* self);
 bool fn_7100550644(UnkEmmyAI_l54d16c* self, f32* distance, bool flag);
 void fn_7100566480(base::DeferredSet<base::DeferredCallback<u32>>* s, const u32* arg);
-void fn_710117a110(UnkMovementTarget_c4* target, const CStrId* id);
+void fn_710117a110(UnkMovementTarget_c4* target, const base::global::CStrId* id);
 
 extern const CStrId g_unk_71726e1f70[3] __attribute__((visibility("hidden")));  // the tunnel colliders' names
 extern const CStrId g_unk_71726e2008 __attribute__((visibility("hidden")));     // the look distance's parameter
@@ -177,17 +177,17 @@ struct UnkNavEntryMap_l54d16c {
 
     UnkNavEntry_l54d16c* End() { return &entries[count]; }
 
-    UnkNavEntry_l54d16c* Find(UnkLink_l54d16c& link) {
+    UnkNavEntry_l54d16c* Find(void* const& key) {
         for (u64 i = 0; i < count; ++i) {
-            if (keys[i] == link.Get()->key)
+            if (keys[i] == key)
                 return &entries[i];
         }
         return End();
     }
 
-    // The entry of the linked object, or null.
-    UnkNavEntry_l54d16c* Get(UnkLink_l54d16c& link) {
-        UnkNavEntry_l54d16c* entry = Find(link);
+    // The entry of the key, or null.
+    UnkNavEntry_l54d16c* Get(void* const& key) {
+        UnkNavEntry_l54d16c* entry = Find(key);
         return entry != End() ? entry : nullptr;
     }
 };
@@ -411,7 +411,8 @@ inline f32 BlendOf(f32 from, f32 to, f32 t) {
         return to;
     if (t < 0.0f)
         return from;
-    return to * t + (1.0f - t) * from;
+    const f32 rest = (1.0f - t) * from;
+    return to * t + rest;
 }
 
 // A value that follows its target over a fifth of a second.
@@ -597,63 +598,6 @@ static inline void SetMarks(UnkEmmyAI_l54d16c* self, UnkNavGroup_l54d16c* group,
     }
 }
 
-// Opens the zones the target enters and closes those it leaves.
-static inline void UpdateZones(UnkEmmyAI_l54d16c* self) {
-    auto* mesh = reinterpret_cast<UnkNavMeshView_l54d16c*>(NavManager_l54d16c()->navmesh);
-    if (!mesh)
-        return;
-    UnkActor_l54d16c* target = TargetOf(self->actor);
-    if (!target)
-        return;
-    UnkZone_l54d16c** end = self->zones.zones.data + self->zones.zones.count;
-    for (UnkZone_l54d16c** it = self->zones.zones.data; it != end; ++it) {
-        if (!*it)
-            continue;
-        bool inside = false;
-        if ((*it)->entry.Get()) {
-            if (UnkLogicShape_A5_b68* shape = ShapeOf((*it)->entry.Get()))
-                inside = IsInShape(shape, target);
-        }
-        if ((*it)->exit.Get() && (inside || !(*it)->entry.Get())) {
-            if (UnkLogicShape_A5_b68* shape = ShapeOf((*it)->exit.Get()))
-                inside = IsInShape(shape, self->actor);
-        }
-        if (inside == (*it)->active)
-            continue;
-        (*it)->active = inside;
-        if (auto* info = reinterpret_cast<UnkNavGroupName_l54d16c*>(
-                fn_710110c3d8(reinterpret_cast<UnkNavComponent*>(self)))) {
-            if (void* group = fn_7100ec1344(NavManager_l54d16c(), &info->name)) {
-                UnkZone_l54d16c* zone = *it;
-                UnkLink_l54d16c* edges_end = zone->edges.data + zone->edges.count;
-                for (UnkLink_l54d16c* edge = zone->edges.data; edge != edges_end; ++edge) {
-                    if (!edge->Get())
-                        continue;
-                    UnkNavEntry_l54d16c* entry = mesh->edges.Get(*edge);
-                    if (!entry)
-                        continue;
-                    if (!(*it)->active)
-                        fn_71002885e8(group, reinterpret_cast<const UnkArray_0x4*>(entry));
-                    else
-                        fn_7100288904(group, reinterpret_cast<const UnkArray_0x4*>(entry));
-                }
-            }
-        }
-        if (self->central.Get()) {
-            UnkZone_l54d16c* zone = *it;
-            CStrId* doors_end = zone->doors.data + zone->doors.count;
-            for (CStrId* door = zone->doors.data; door != doors_end; ++door) {
-                if (UnkNamedEntry_7100772cb0* entry = fn_7100772cb0(self->central.Get(), door)) {
-                    if ((*it)->active)
-                        fn_710110f744(self, reinterpret_cast<char*>(entry) + 0x58);
-                    else
-                        fn_710110f8ac(self, reinterpret_cast<char*>(entry) + 0x58);
-                }
-            }
-        }
-    }
-}
-
 // Sets the marks of the groups whose shape the E.M.M.I. stands in and clears the others'.
 static inline void UpdateNavGroups(UnkEmmyAI_l54d16c* self) {
     UnkNavGroup_l54d16c** end = self->zones.groups.data + self->zones.groups.count;
@@ -689,7 +633,7 @@ static inline void CollectBlockedSides(UnkEmmyAI_l54d16c* self) {
     if (!states)
         return;
     UnkMoveState_l54d16c* state = states->Find(fn_71009a60fc());
-    if (!state || states->current != state)
+    if (states->current != state || !state)
         return;
     const UnkVec2Result normal = fn_7100125e78(&state->edge);
     CVector2D centre;
@@ -700,21 +644,21 @@ static inline void CollectBlockedSides(UnkEmmyAI_l54d16c* self) {
     centre.x -= normal.x * 50.0f;
     centre.y -= normal.y * 50.0f;
     UnkNavBox_l54d16c box;
-    base::UnkCountedArray<u16, 1024> cells;
-    cells.count = 0;
     box.min = CVector2D{centre.x - 120.0f, centre.y - 120.0f};
     box.max = CVector2D{centre.x + 120.0f, centre.y + 120.0f};
+    base::UnkCountedArray<u16, 1024> cells;
+    cells.count = 0;
     fn_710027a92c(mesh, reinterpret_cast<const UnkNavMeshBox*>(&box), 1, 0, 1,
                   reinterpret_cast<UnkNavMeshIdList<1024>*>(&cells));
     for (u16 id : cells) {
         UnkNavMeshCell* cell = fn_710027a33c(mesh, id);
         for (u8 side = 0; side < cell->field_0x10; ++side) {
             UnkNavMeshSideSegment segment;
-            segment.field_0x10 = -1.0f;
             segment.start.x = 0.0f;
             segment.start.y = 0.0f;
             segment.end.x = 0.0f;
             segment.end.y = 0.0f;
+            segment.field_0x10 = -1.0f;
             fn_71002afea8(cell, &side, &segment);
             const UnkVec2Result facing = fn_7100125e78(reinterpret_cast<const UnkSegment2D*>(&segment));
             if (normal.x * facing.x + normal.y * facing.y > 0.9f)
@@ -807,17 +751,69 @@ static inline f32 TunnelRate(UnkEmmyAI_l54d16c* self) {
     return EmmyTunables().tunnel_rate;
 }
 
-// CAnimationComponent_SendActionToTrack as its callers see it: both flag sets by value.
-bool CAnimationComponent_SendActionToTrack(void* target, u64 id, u64 track, UnkFlags_7101176ea8 flags,
-                                           const ActionBlendTime& blend, const AnimTimeRef& start,
-                                           UnkFlags_7101176ea8 layers);
+// CAnimationComponent_SendActionToTrack with both flag sets by value, as this unit calls it (UnkSendAction, its
+// inline form, lays the two copies out differently).
+bool SendActionToTrack_l54d16c(void* target, u64 id, u64 track, UnkFlags_7101176ea8 flags, const ActionBlendTime& blend,
+                               const AnimTimeRef& start, UnkFlags_7101176ea8 layers)
+    asm("_Z37CAnimationComponent_SendActionToTrackPvmmPN4base10reflection16UnkReflTypeIdArgEPKvS5_S3_");
 
 void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
     if (self->dying_time > 0.0f) {
         self->actor->life->vf_0x180(false, true);
         return;
     }
-    UpdateZones(self);
+    // Open the zones the target enters and close those it leaves.
+    auto* mesh = reinterpret_cast<UnkNavMeshView_l54d16c*>(NavManager_l54d16c()->navmesh);
+    UnkActor_l54d16c* visitor;
+    if (mesh && (visitor = TargetOf(self->actor))) {
+        UnkZone_l54d16c** end = self->zones.zones.data + self->zones.zones.count;
+        for (UnkZone_l54d16c** it = self->zones.zones.data; it != end; ++it) {
+            if (!*it)
+                continue;
+            bool inside = false;
+            if ((*it)->entry.Get()) {
+                if (UnkLogicShape_A5_b68* shape = ShapeOf((*it)->entry.Get()))
+                    inside = IsInShape(shape, visitor);
+            }
+            if ((*it)->exit.Get() && (inside || !(*it)->entry.Get())) {
+                if (UnkLogicShape_A5_b68* shape = ShapeOf((*it)->exit.Get()))
+                    inside = IsInShape(shape, self->actor);
+            }
+            if (inside == (*it)->active)
+                continue;
+            (*it)->active = inside;
+            if (auto* info = reinterpret_cast<UnkNavGroupName_l54d16c*>(
+                    fn_710110c3d8(reinterpret_cast<UnkNavComponent*>(self)))) {
+                if (void* group = fn_7100ec1344(NavManager_l54d16c(), &info->name)) {
+                    UnkZone_l54d16c* zone = *it;
+                    UnkLink_l54d16c* edges_end = zone->edges.data + zone->edges.count;
+                    for (UnkLink_l54d16c* edge = zone->edges.data; edge != edges_end; ++edge) {
+                        if (!edge->Get())
+                            continue;
+                        UnkNavEntry_l54d16c* entry = mesh->edges.Get(edge->Get()->key);
+                        if (!entry)
+                            continue;
+                        if (!(*it)->active)
+                            fn_71002885e8(group, reinterpret_cast<const UnkArray_0x4*>(entry));
+                        else
+                            fn_7100288904(group, reinterpret_cast<const UnkArray_0x4*>(entry));
+                    }
+                }
+            }
+            if (self->central.Get()) {
+                UnkZone_l54d16c* zone = *it;
+                CStrId* doors_end = zone->doors.data + zone->doors.count;
+                for (CStrId* door = zone->doors.data; door != doors_end; ++door) {
+                    if (UnkNamedEntry_7100772cb0* entry = fn_7100772cb0(self->central.Get(), door)) {
+                        if ((*it)->active)
+                            fn_710110f744(self, reinterpret_cast<char*>(entry) + 0x58);
+                        else
+                            fn_710110f8ac(self, reinterpret_cast<char*>(entry) + 0x58);
+                    }
+                }
+            }
+        }
+    }
     UpdateNavGroups(self);
 
     self->zones.field_0x50 = 1.0f;
@@ -955,13 +951,11 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
                     if (animation) {
                         const u64 track = 0xf4061ff25a2163d6;
                         if (fn_7101177cac(animation, track)->data->Key() == 0xf0e082adc1d2d252)
-                            CAnimationComponent_SendActionToTrack(
-                                animation, 0x29d177fc6246ffa0, track, 0, g_action_blend_time_default, g_anim_time_ref_start,
-                                base::global::timeline::AllLayers().bits);
+                            SendActionToTrack_l54d16c(animation, 0x29d177fc6246ffa0, track, 0, g_action_blend_time_default,
+                                                      g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
                         else
-                            CAnimationComponent_SendActionToTrack(
-                                animation, 0x6a2bf80d81ddbd22, track, 0, g_action_blend_time_default, g_anim_time_ref_start,
-                                base::global::timeline::AllLayers().bits);
+                            SendActionToTrack_l54d16c(animation, 0x6a2bf80d81ddbd22, track, 0, g_action_blend_time_default,
+                                                      g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
                     }
                     self->field_0x29f24 = false;
                     fn_7100daa638(AIManager_l54d16c(), CStrId(g_unk_71726e2090), 0, camera->GetPosition());

@@ -309,14 +309,6 @@ struct UnkEmmyAI_l54fcd4 {
 static_assert(__builtin_offsetof(UnkEmmyAI_l54fcd4, sides) == 0x294e0, "layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l54fcd4, sees_target) == 0x2a034, "layout");
 
-// The sides (a bit each) the E.M.M.I. reaches.
-struct UnkSides_l54efb0 {
-    u32 value;
-    UnkSides_l54efb0(const UnkSides_l54efb0& other) : value(other.value) {}
-};
-struct UnkStaggerAI_l54efb0;
-UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* self);
-
 static inline UnkActor_l54fcd4* TargetOf(UnkActor_l54fcd4* actor) {
     return reinterpret_cast<UnkActor_l54fcd4*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(actor)));
 }

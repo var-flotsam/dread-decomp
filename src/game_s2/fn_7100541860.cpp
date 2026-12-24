@@ -7,10 +7,11 @@ struct UnkSelf_541860 {
     WeakHandle* field_0x29558;
 };
 
-bool fn_71005416bc(UnkSelf_541860* self, bool flag);
+struct UnkStepper;
+bool fn_71005416bc(UnkStepper* self, bool flag);
 
 bool fn_7100541860(UnkSelf_541860* self, UnkWeakTarget* other) {
     WeakHandle* handle = other ? GetWeakHandle(other) : nullptr;
     AssignRef(&self->field_0x29558, handle);
-    return fn_71005416bc(self, true);
+    return fn_71005416bc(reinterpret_cast<UnkStepper*>(self), true);
 }

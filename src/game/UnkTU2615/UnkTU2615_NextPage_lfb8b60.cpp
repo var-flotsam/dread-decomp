@@ -95,8 +95,6 @@ struct UnkMissionLogEntry_lfb8b60 {
     u32 kind;
     CStrId text;
     base::UnkStrIdVec args;  // 0x10
-
-    void AddText(const CRntString& id) { PushBack(args, CStrId(id.data ? id.data : g_empty_text, true)); }
 };
 static_assert(sizeof(UnkMissionLogEntry_lfb8b60) == 0x38, "layout");
 
@@ -105,6 +103,8 @@ struct UnkMissionLog_lfb8b60 {
     void* field_0x230;
     u8 pad_0x238[0x10];
     CRntVector<UnkMissionLogEntry_lfb8b60> entries;  // 0x248
+
+    UnkMissionLogEntry_lfb8b60& LastEntry() { return entries.end()[-1]; }
 };
 
 static inline UnkDialogManager_lfb8b60* DialogManager() {
@@ -169,7 +169,8 @@ static inline void OpenPage(UnkDialog_lfb8b60* self, f32 volume, f32 fade, const
                   reinterpret_cast<const UnkWordPair_fb89b4&>(on_close));
 }
 
-void fn_7100fb8b60(UnkDialog_lfb8b60* self, f32 dt) {
+void fn_7100fb8b60(void* dialog, f32 dt) {
+    UnkDialog_lfb8b60* self = static_cast<UnkDialog_lfb8b60*>(dialog);
     self->timer += dt;
     if (self->timer < self->interval)
         return;
@@ -195,11 +196,11 @@ void fn_7100fb8b60(UnkDialog_lfb8b60* self, f32 dt) {
 
             if (!Contains(self->key, "_FINAL_")) {
                 if (UnkMissionLog_lfb8b60* log = MissionLog()) {
-                    UnkMissionLogEntry_lfb8b60& entry = log->entries.end()[-1];
+                    UnkMissionLogEntry_lfb8b60& entry = log->LastEntry();
                     if (entry.kind == 1) {
                         CRntString text("#");
                         CRntString_AppendCString(&text, self->key.Text());
-                        entry.AddText(text);
+                        PushBack(entry.args, CStrId(text.data ? text.data : g_empty_text, true));
                         if (UnkMissionLogTarget_ovb0079* speaker = DialogTarget()) {
                             if (CRntString_Contains(&text, "ADAM")) {
                                 SetSpeaker(speaker, "#TERM_CHARACTER_ADAM");

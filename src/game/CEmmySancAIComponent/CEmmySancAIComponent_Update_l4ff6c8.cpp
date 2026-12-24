@@ -144,5 +144,5 @@ void CEmmySancAIComponent_UpdateZipLine004Behavior(UnkSancAI_l4ff6c8* self, f32 
         fn_710002fd10(&self->keys, &s_key);
     else
         fn_710002ffb4(&self->keys, &s_key);
-    fn_710054d16c(reinterpret_cast<UnkEmmyForestAI_A2_b70*>(self), dt);
+    fn_710054d16c(reinterpret_cast<UnkEmmyAI_l54d16c*>(self), dt);
 }

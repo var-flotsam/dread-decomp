@@ -922,7 +922,7 @@ address,size,name,name_source,subsystem,status
 0x7100550db8,96,fn_7100550db8,unknown,game?,O
 0x7100550e18,112,fn_7100550e18,unknown,game?,M
 0x7100550e88,172,CEmmyAIComponent_IsCollisionHeadPart,inferred,unknown,O
-0x7100550f34,1340,fn_7100550f34,unknown,unknown,U
+0x7100550f34,1340,fn_7100550f34,unknown,unknown,O
 0x7100551470,184,fn_7100551470,unknown,unknown,M
 0x7100551528,4,fn_7100551528,unknown,unknown,O
 0x710055152c,28,fn_710055152c,unknown,ai/behaviortree?,O

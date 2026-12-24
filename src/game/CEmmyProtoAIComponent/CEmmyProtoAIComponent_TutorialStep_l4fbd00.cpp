@@ -213,7 +213,7 @@ static inline CGameBBPropID& TutoLaunchedId() {
 // CLEANUP(steering): inlining: the StrIdInline path constructor is inlined here (always_inline)
 void fn_71004fbd00(UnkEmmyProtoAI_l4fbd00* self, f32 dt) {
     UnkEmmyProtoState_l4fbd00* state = &self->state;
-    fn_710054d16c(reinterpret_cast<UnkEmmyForestAI_A2_b70*>(self), dt);
+    fn_710054d16c(reinterpret_cast<UnkEmmyAI_l54d16c*>(self), dt);
     UnkEmmyProtoActor_l4fbd00* target = TargetOf(self->owner);
     bool ahead = false;
     if (target) {
