@@ -85,7 +85,6 @@ struct UnkMissilePart;
 struct UnkMagnetSurfaceHusk_b48;
 // As src/game/CScorpiusAIComponent/fn_7100693150.cpp declares it.
 
-__attribute__((visibility("hidden"))) extern CStrId g_unk_7172704208[2];  // the two husks' names
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172704220;
 
 // Tints the owner's glow part, when its world accepts the part.

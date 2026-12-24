@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100656f3c,948,drafts/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_ExtendPath_l656f3c.cpp,registers or order,57.0,102,lanea7,opcodes 97.5% in order; same length and control flow; the turned direction's selects come y before x; and the
+0x7100656f3c,948,drafts/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_ExtendPath_l656f3c.cpp,registers or order,96.6,8,lanea8,8 instructions: one spot; the turned direction times what remains is added to the current place the other way round. The prover: the stores differ at +0x158

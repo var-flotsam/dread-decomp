@@ -7,6 +7,7 @@
 #include "game/AnimTime.h"
 #include "game/CAIAimAction.h"
 #include "game/CAnimationComponent.h"
+#include "game/CObsydomithonAttack.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
@@ -91,7 +92,6 @@ __attribute__((visibility("hidden"))) extern UnkAimGlobals_l628720 g_unk_71726f8
 extern CStrId g_unk_71726f8e08 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f8e30 __attribute__((visibility("hidden")));
 extern u64 g_unk_710164a318;
-extern f32 g_unk_7101a57428;
 
 struct UnkActor_l628720 {
     u8 pad_0x0[0x38];

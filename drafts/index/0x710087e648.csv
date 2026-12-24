@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710087e648,1008,drafts/game/CCharClassFanComponent/CCharClassFanComponent_PushMissiles_l87e648.cpp,registers or order,84.9,38,lanea7,same 252 instructions; the original stores the position's z before its y; and keeps the node in x24 (ours x26)
+0x710087e648,1008,drafts/game/CCharClassFanComponent/CCharClassFanComponent_PushMissiles_l87e648.cpp,registers or order,84.9,38,lanea8,same 252 instructions; the original stores the position's z before its y; and keeps the node in x24 (ours x26). The guards of its two shared statics are named; the prover: v2 holds a value into the block at +0x128 that no register of ours holds

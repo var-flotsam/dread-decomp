@@ -1,7 +1,6 @@
 // Unit 2702 (hint CAIComponent): the AI component's base handler of its owner's death. Notes where it died and
 // the direction the blow came from, plays the death timelines that fit the damage (or lets the drop handler take
-// over), hands out the drop when a frozen owner shatters and takes the owner off the manager's list. Names and
-// layouts are placeholders.
+// over), and takes the owner off the manager's list. Names and layouts are placeholders.
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
@@ -220,7 +219,7 @@ static inline Vector3 Normalized(const V& v) {
 }
 
 static inline bool Near(f32 a, f32 b) {
-    return a - 0.1f <= b && a + 0.1f >= b;
+    return a + 0.1f >= b && a - 0.1f <= b;
 }
 
 static inline bool IsStill(const UnkKraidCreatureVec& v) {
@@ -270,6 +269,7 @@ static inline void Retire(UnkDeathAI_l10cca4* self) {
     fn_7100daa4fc(reinterpret_cast<char*>(GetManager()), reinterpret_cast<char*>(self->owner));
 }
 
+// CLEANUP(steering): barrier: keeps the address of the owner in a register from the first load on
 void fn_710110cca4(void* self_, void* message_) {
     auto* self = static_cast<UnkDeathAI_l10cca4*>(self_);
     auto* message = static_cast<const UnkDeathMessage_l10cca4*>(message_);
@@ -289,11 +289,19 @@ void fn_710110cca4(void* self_, void* message_) {
         }
     }
 
+    // Keeps the address of the owner in a register.
+    asm("" : : "r"(&self->owner));
     self->field_0x14668 = 0;
     self->position = !(message->set & 8) ? Position(self->owner) : message->position;
     self->position.z = self->owner->xform.m[2][3];
-    self->offset = Minus(self->position, Position(self->owner));
+    Vector3 center = Position(self->owner);
     self->direction = Vector3(0.0f, 0.0f, 0.0f);
+    f32 dx = self->position.x - center.x;
+    f32 dy = self->position.y - center.y;
+    f32 dz = self->position.z - center.z;
+    self->offset.x = dx;
+    self->offset.y = dy;
+    self->offset.z = dz;
     self->params = self->tuning->still;
 
     u64 timeline_id = kNoTimeline;
@@ -321,13 +329,9 @@ void fn_710110cca4(void* self_, void* message_) {
                 self->direction = Normalized(fn_7100d7be08(Target(message->killer)));
         } else if (flags & 0x40800) {
             hit_id = 0x93567fb5a0b35e9c;
-            if (flags & 0x40000) {
-                if (!IsStill(fn_7100d7be08(Target(message->killer)))) {
-                    self->direction = Normalized(fn_7100d7be08(Target(message->killer)));
-                    self->params = self->tuning->pushed;
-                } else {
-                    self->direction = Normalized(Minus(Position(self->owner), self->position));
-                }
+            if ((flags & 0x40000) && !IsStill(fn_7100d7be08(Target(message->killer)))) {
+                self->direction = Normalized(fn_7100d7be08(Target(message->killer)));
+                self->params = self->tuning->pushed;
             } else {
                 self->direction = Normalized(Minus(Position(self->owner), self->position));
             }
@@ -349,9 +353,8 @@ void fn_710110cca4(void* self_, void* message_) {
         }
 
         bool flagged = (message->flags & 2) && IsFlaggedKiller(message->killer);
-        ordinary = true;
-        if (frozen || flagged) {
-            ordinary = false;
+        ordinary = !(frozen || flagged);
+        if (!ordinary) {
             if (shatters)
                 timeline_id = kNoTimeline;
             else
@@ -359,14 +362,13 @@ void fn_710110cca4(void* self_, void* message_) {
         }
     }
 
-    bool handled = false;
+    bool handled;
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
         if (hit_id != kNoTimeline)
             Play(timeline, &hit_id);
-        if (fn_710110dba4(reinterpret_cast<UnkDeathAI_l10dba4*>(self),
-                          reinterpret_cast<const UnkDeathMessage_l10dba4*>(message))) {
-            handled = true;
-        } else {
+        handled = fn_710110dba4(reinterpret_cast<UnkDeathAI_l10dba4*>(self),
+                                reinterpret_cast<const UnkDeathMessage_l10dba4*>(message));
+        if (!handled) {
             if (fn_7100a2c13c(timeline, &timeline_id)) {
                 Play(timeline, &timeline_id);
                 if (ordinary)

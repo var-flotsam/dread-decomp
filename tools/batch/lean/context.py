@@ -22,14 +22,23 @@ def global_label(address):
     return global_names.label(address)
 
 
-def symbol_re():
-    """(SYM_RE with the globals data/global_names.csv names, by the identifier their declarations spell;
-    {that identifier: the global's qualified name})."""
+def symbol_names():
+    """{the identifier a declaration spells: the name disasm gives it}, for the globals data/global_names.csv names
+    and the free functions data/names.csv names."""
     import sys
     sys.path.insert(0, str(ROOT / "tools"))
-    from dread import global_names
-    full = {r["name"].rpartition("::")[2]: r["name"] for r in global_names.read()}
-    return re.compile("|".join([SYM_RE.pattern, *(rf"\b{re.escape(n)}\b" for n in sorted(full))])), full
+    from dread import global_names, names
+    full = {r["name"]: r["name"] for r in names.read() if "::" not in r["name"]}
+    return full | {r["name"].rpartition("::")[2]: r["name"] for r in global_names.read()}
+
+
+def inferred_name(address):
+    """The name data/names.csv suggests for a function at global scope, or None: the one its source may define it under."""
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    from dread import names
+    return next((r["name"] for r in names.read() if int(r["address"], 16) == address
+                 and r["name_source"] == "inferred" and "::" not in r["name"]), None)
 
 
 def load_functions():
@@ -122,18 +131,19 @@ class Binary:
 
 
 def header_index():
-    """fn_/g_unk_ name (or a named global's, as disasm spells it) -> (header relative to include/, its declaration
-    line), first declaration wins."""
+    """fn_/g_unk_ name (or a named function's or global's, as disasm spells it) -> (header relative to include/, its
+    declaration line), first declaration wins."""
     idx = {}
-    sym_re, full = symbol_re()
+    full = symbol_names()
     for p in sorted((ROOT / "include").rglob("*.h")):
         rel = p.relative_to(ROOT / "include").as_posix()
         for ln in p.read_text(encoding="utf-8", errors="replace").splitlines():
             s = ln.strip()
             if s.startswith("//"):
                 continue
-            for m in sym_re.finditer(s):
-                key = m.group(0)
+            for key in re.findall(r"\b[A-Za-z_]\w*", s):
+                if key not in full and not SYM_RE.fullmatch(key):
+                    continue
                 code = s.split("//")[0].strip()
                 is_decl = code.startswith("extern") or (
                     "(" in code and code.endswith(";") and not DECL_STOP.match(code)

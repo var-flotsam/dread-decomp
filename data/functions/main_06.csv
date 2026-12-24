@@ -1190,7 +1190,7 @@ address,size,name,name_source,subsystem,status
 0x71006286c0,96,fn_71006286c0,unknown,game/ai?,O
 0x7100628720,1260,fn_7100628720,unknown,game/ai?,O
 0x7100628c0c,1884,fn_7100628c0c,unknown,game/ai?,U
-0x7100629368,664,fn_7100629368,unknown,game/ai?,U
+0x7100629368,664,fn_7100629368,unknown,game/ai?,O
 0x7100629600,724,fn_7100629600,unknown,game/ai?,O
 0x71006298d4,272,fn_71006298d4,unknown,game/ai?,O
 0x71006299e4,304,fn_71006299e4,unknown,game/ai?,M
@@ -3075,7 +3075,7 @@ address,size,name,name_source,subsystem,status
 0x71006783a8,164,CSabotoruAIComponent_Destroy,inferred,game/ai?,O
 0x710067844c,172,CSabotoruAIComponent_DeletingDestroy,inferred,game/ai?,O
 0x71006784f8,500,fn_71006784f8,unknown,game/ai?,O
-0x71006786ec,2844,fn_71006786ec,unknown,game/ai?,U
+0x71006786ec,2844,fn_71006786ec,unknown,game/ai?,O
 0x7100679208,72,fn_7100679208,unknown,game/ai?,O
 0x7100679250,152,fn_7100679250,unknown,game/ai?,O
 0x71006792e8,296,CSabotoruAIComponent_UpdateBlackboardPlayerPos,inferred,game/ai?,O
@@ -3809,7 +3809,7 @@ address,size,name,name_source,subsystem,status
 0x710069409c,788,fn_710069409c,unknown,game/ai?,O
 0x71006943b0,8,fn_71006943b0,unknown,game/ai?,O
 0x71006943b8,8,fn_71006943b8,unknown,game/ai?,O
-0x71006943c0,2560,fn_71006943c0,unknown,game/ai?,U
+0x71006943c0,2560,fn_71006943c0,unknown,game/ai?,O
 0x7100694dc0,232,fn_7100694dc0,unknown,game/ai?,O
 0x7100694ea8,1640,fn_7100694ea8,unknown,game/ai?,O
 0x7100695510,60,fn_7100695510,unknown,game/ai?,O

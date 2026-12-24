@@ -124,7 +124,7 @@ def job_of(src, queue):
         except OSError:
             text = ""
         found = [e for e in found or running
-                 if re.search(rf"^[A-Za-z_][^;\n]*\bfn_{e['addr']}\s*\([^;]*$", text, re.M)]
+                 if re.search(rf"^[A-Za-z_][^;\n]*\b(fn_{e['addr']}|{re.escape(e.get('name') or 'fn_')})\s*\([^;]*$", text, re.M)]
     return found[0] if len(found) == 1 else None
 
 
