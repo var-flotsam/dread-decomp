@@ -91,7 +91,7 @@ struct TypedValueRef {
 // Get (creating on first use) a type's attribute container (CType+0x80).
 base::reflection::Attributes* TypeAttributes(base::reflection::CType* type);
 // Sets a key's value, replacing the one it has; a new key is added only when the attribute registry accepts it for
-// this element.
+// this element (before there is a registry, only _EditorOnly).
 void SetAttribute(base::reflection::Attributes* attrs, const base::reflection::AttributeKey& key,
                    const base::reflection::TypedValueRef& value);
 

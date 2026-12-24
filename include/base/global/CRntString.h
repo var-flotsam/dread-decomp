@@ -9,7 +9,8 @@
 //
 // The string is a heap copy from `allocator` (the default allocator when null), unless
 // `borrowed` is set: then it points at memory the string doesn't own (fn_710007ecb4) and
-// assignments leave it alone. An empty string's text is null, or a one-byte block of its own.
+// assignments leave it alone. An empty string's text is null, a one-byte block of its own,
+// or a borrowed "".
 
 #include "base/global/CRntVector.h"
 #include "types.h"
@@ -69,7 +70,7 @@ static_assert(sizeof(CRntString) == 0x30, "CRntString layout");
 void CRntString_Destroy(base::global::CRntString* self);
 // Replaces the text with a copy of `str` up to its terminator, in a block sized by `length` (fn_710007ebc8).
 void CRntString_SetText(base::global::CRntString* self, const char* str, u32 length, s64 key);
-// Appends all of str; length only sizes the new block.
+// Appends all of str, unless length is 0 or the string is borrowed; length otherwise only sizes the new block.
 void CRntString_AppendText(base::global::CRntString* self, const char* str, u32 length);
 // Appends another string's text (fn_710007f3b4, through fn_710007f3e4 with its data and length);
 // returns the string.

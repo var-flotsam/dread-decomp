@@ -31,8 +31,11 @@ public:
     const CType* m_pointee;
     SlotFn m_get;        // the pointee as a typed reference: its dynamic type and its address
     SlotFn m_set;        // point it at a typed reference's object (a unique_ptr deletes its old one, TPropertyId
-                         // copies the value instead; nothing for void* and the TKeyElement iterators)
-    SlotFn m_increment;  // advance by one element (nothing for void*, the smart pointers, CTypedValue, TPropertyId)
+                         // copies the value instead; nothing for void*, CGameObjectRef<CLogicCamera>, the
+                         // TKeyElement iterators and the element iterators of CRntDictionary, CRntPooledDictionary
+                         // and CPooledList)
+    SlotFn m_increment;  // advance by one element (nothing for void*, the smart pointers, CTypedValue, TPropertyId and
+                         // CGameObjectRef<CLogicCamera>)
 };
 static_assert(sizeof(CPointerType) == 0x108, "CPointerType layout");
 

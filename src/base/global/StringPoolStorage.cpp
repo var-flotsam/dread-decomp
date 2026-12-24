@@ -36,7 +36,7 @@ StringPoolStorage::StringPoolStorage(u32 capacity, StringPool** published_in) {
     pool->unused_flag = false;
     pool->empty.ref_count = 0;
     fn_710007ecb4(reinterpret_cast<char*>(&pool->empty.string), "", 0, -1);
-    pool->empty.heap_copy = nullptr;
+    pool->empty.heap_block = nullptr;
     pool->empty.copy_text = true;
     pool->empty.reads = 0;
     StringPoolSet& set = pool->set;

@@ -55,7 +55,7 @@ struct UnkBlock24 {
 // count (fn_71002cccf8), which a plain `s32` lets the compiler keep in registers; a union member access
 // carries no type-based alias information. Only this assignment needs it.
 struct UnkCountedEntry_ovb0180 {
-    char* heap_copy;
+    base::global::UnkStringBlock* heap_block;
     union {
         s32 ref_count;
     };

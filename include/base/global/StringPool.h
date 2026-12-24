@@ -19,19 +19,21 @@
 namespace base::global {
 
 struct StringPool;
+struct UnkStringBlock;
 
 // A pooled string (0x48 bytes), what an id points at. The pool builds it (StringPool_Insert; its own
 // empty one in its constructor): the pool's copy of the text, the count, the string, whether the copy
 // is the pool's, the read count. The names are inferred.
 struct StringPoolEntry {
-    // The pool's own copy of the text, when it keeps one (null in the empty entry).
-    char* heap_copy;
+    // The string heap's block (base/global/UnkStringHeap.h) holding the pool's own copy of the text; null when it
+    // keeps none, as in the empty entry.
+    UnkStringBlock* heap_block;
     // How many ids hold the entry.
     s32 ref_count;  // 0x8
     // The string itself (0x10 to 0x40), of which only the text and the key are read through an id.
     CRntString string;
     // The flag the entry was created with (StringPool_Insert's last argument, the string-id constructors'
-    // `flag`): when set and there is text, the pool copies the text into heap_copy and the string refers to
+    // `flag`): when set and there is text, the pool copies the text into heap_block's memory and the string refers to
     // the copy. The pool's empty entry has it set.
     bool copy_text;  // 0x40
     // How often the text was read (StrIdBase::Text).

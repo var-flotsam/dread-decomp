@@ -25,7 +25,7 @@ inline nn::os::ThreadType* AnyThread() {
 // The allocator interface, its slots named from three of the implementations behind it: the default allocator
 // (vtable 0x7101a1ac38, base::UnkDefaultAllocator, which GetDefaultAllocator hands out), its
 // sub-allocators (vtable 0x7101a1ab48, base::UnkSubAllocator; base/UnkDefaultAllocator.h) and the block
-// pool (vtable 0x7101a1a4c8, base::BlockPool; base/BlockPool.h). Others are a second sub-allocator table
+// pool (vtable 0x7101a1a4d8, base::BlockPool; base/BlockPool.h). Others are a second sub-allocator table
 // (0x7101a1bbb8) and the allocators of strings with inline storage (0x7101a194c8 and five like it); the slots'
 // comments below don't speak for them. Most users reach it only through
 // Allocate, Free and GetAllocationSize. The slot names are inferred.
