@@ -115,7 +115,7 @@ void fn_7100ee30dc(UnkFileReadTag, const CFilePathStrId* path) {
         base::reflection::UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, &g_unk_7172756e50, g_unk_7172757530, true);
         fn_71000f0568(&target, &value, 5);
         fn_71000a1c60(&value);

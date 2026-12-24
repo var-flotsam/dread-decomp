@@ -6,6 +6,8 @@
 // the conversions of the type whose name key is `from` (CType::m_conversions, CType_AddConversion), under `to`. The
 // conversion lookups (fn_710009d7a8, CType_AssignOrConvertValue, fn_710009da40) find it under the target type's
 // name key, on the source type or an ancestor, and call `convert`.
+//
+// Names, layouts and comments in this file: (checked #1409)
 #include "types.h"
 
 namespace base::reflection {

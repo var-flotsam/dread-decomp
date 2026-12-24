@@ -41,7 +41,7 @@ struct UnkEventBase_l98008c {
         id = base_id;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         value.by_reference = 1;
     }
 };

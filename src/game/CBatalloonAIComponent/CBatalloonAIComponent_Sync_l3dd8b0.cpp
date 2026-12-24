@@ -1,6 +1,6 @@
-// CBatalloonAIComponent's unit (tools/tu_map.py unit 583): clears the component's sync state, then copies it from
-// the first other Batalloon of the spawn group that is synced or plays animation kind 11.
-// Names and layouts are placeholders.
+// CBatalloonAIComponent's unit (tools/tu_map.py unit 583): clears the component's call state, then copies four
+// other fields (+0x1600 to +0x1608) from the first other Batalloon of the spawn group that is receiving a call or
+// plays animation kind 11. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
@@ -34,7 +34,7 @@ struct UnkBatalloonAI_l3dd8b0 {
     u32 field_0x1604;
     u32 field_0x1608;
     u8 pad_0x160c[0x130cd];
-    u8 synced;  // +0x146d9
+    u8 bReceivingCall;  // +0x146d9
     u8 pad_0x146da[2];
     u32 field_0x146dc;
     u8 field_0x146e0;
@@ -43,7 +43,7 @@ struct UnkBatalloonAI_l3dd8b0 {
         reinterpret_cast<void (*)(UnkBatalloonAI_l3dd8b0*, bool, f32)>(vtable[0x720 / 8])(this, flag, value);
     }
 };
-static_assert(__builtin_offsetof(UnkBatalloonAI_l3dd8b0, synced) == 0x146d9, "");
+static_assert(__builtin_offsetof(UnkBatalloonAI_l3dd8b0, bReceivingCall) == 0x146d9, "");
 
 struct UnkBatalloonComponentHolder_l3dd8b0 {
     u8 pad_0x0[0x240];
@@ -71,16 +71,16 @@ static inline bool IsBatalloonAI(UnkBatalloonAI_l3dd8b0* ai) {
     return fn_710009d50c(type, reinterpret_cast<const CType*>(g_unk_71726c0118));
 }
 
-// Whether the Batalloon is synced already or plays animation kind `kind`.
-static inline bool IsSyncSource(UnkBatalloonAI_l3dd8b0* ai, u32 kind) {
+// Whether the Batalloon is receiving a call already or plays animation kind `kind`.
+static inline bool IsInCall(UnkBatalloonAI_l3dd8b0* ai, u32 kind) {
     UnkTakumakuComponent* animation = ai->owner->animation;
-    if (ai->synced != 1 && animation)
+    if (ai->bReceivingCall != 1 && animation)
         return fn_7101178e6c(animation, kind);
-    return ai->synced == 1;
+    return ai->bReceivingCall == 1;
 }
 
 void fn_71003dd8b0(UnkBatalloonAI_l3dd8b0* self) {
-    self->synced = 0;
+    self->bReceivingCall = 0;
     self->field_0x146dc = 0;
     self->field_0x146e0 = 0;
 
@@ -108,7 +108,7 @@ void fn_71003dd8b0(UnkBatalloonAI_l3dd8b0* self) {
         UnkBatalloonAI_l3dd8b0* other = IsBatalloonAI(component) ? component : nullptr;
         if (other == self || !other)
             continue;
-        if (IsSyncSource(other, 11)) {
+        if (IsInCall(other, 11)) {
             self->field_0x146dc = 0;
             self->vf_0x720(true, 0.0f);
             self->field_0x1604 = other->field_0x1604;

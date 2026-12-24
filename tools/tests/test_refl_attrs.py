@@ -204,7 +204,7 @@ class Parse(unittest.TestCase):
         self.assertIn("s32(base::global::timeline::AllLayers().bits));", run_parse(evs(all_, none))[1])
         # any other static through the templates
         other = 0x7101d50000
-        self.assertIn(f"s32(base::reflection::refl_GetEnumZero<{other:#x}>()));", run_parse(evs(other))[1])
+        self.assertIn(f"s32(base::reflection::refl_GetZeroValue<{other:#x}>()));", run_parse(evs(other))[1])
         self.assertIn(f"s32(base::reflection::refl_GetEnumNot8<{other:#x}, {none:#x}>()));",
                       run_parse(evs(other, none))[1])
 

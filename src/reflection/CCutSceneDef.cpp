@@ -91,7 +91,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bInGameEntityVisibleOnEnd", 0x20, (DefaultValue, true), (Description, "Set InGame Entity Visible On End"));
     DREAD_REFLECTED_FIELD(bool, "bExitClearTags", 0x21, (DefaultValue, false), (Description, "InGame Entity Exit Clear Animation Tags"));
     CVariable* field5 = AddReflectedField(cls, CStrId("fExitAnimTags", true), &g_type_TAnimationTagFlagSet, 0x24, -1, -1);
-    field5->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_TAnimationTagFlagSet, s32(base::reflection::refl_GetEnumZero<0x7172794a88>()));
+    field5->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_TAnimationTagFlagSet, s32(base::reflection::refl_GetZeroValue<0x7172794a88>()));
     field5->attrs.Add<const char*>(base::reflection::attr::Description(), "InGame Entity Exit Animation Tags");
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, float>", "dBlendSpaceVars", 0x28, (Description, "BlendSpace variable values"));
     DREAD_REFLECTED_FIELD(base::global::CName, "sSkelRootNode", 0x50, (DefaultValue, base::global::CName(base::global::PrecomputedHash{}, 0xffffffffffffffffu)), (Description, "Node in the cutscene entity skeleton to be used to match the final position"));

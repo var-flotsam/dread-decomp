@@ -31,7 +31,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSetDoorStateEvent() override;
-    base::global::CRntVector<CEntity*> door_entities;  // 0x10
+    base::global::CRntVector<CEntity*> entities;  // 0x10
     base::global::CName sEntityName;  // 0x38
     f32 fSpeed;  // 0x40
     bool bState;  // 0x44
@@ -41,7 +41,7 @@ public:
 static_assert(sizeof(CCharClassSetDoorStateEvent) == 0x48, "CCharClassSetDoorStateEvent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CCharClassSetDoorStateEvent, door_entities) == 0x10, "CCharClassSetDoorStateEvent::door_entities");
+static_assert(offsetof(CCharClassSetDoorStateEvent, entities) == 0x10, "CCharClassSetDoorStateEvent::entities");
 static_assert(offsetof(CCharClassSetDoorStateEvent, sEntityName) == 0x38, "CCharClassSetDoorStateEvent::sEntityName");
 static_assert(offsetof(CCharClassSetDoorStateEvent, fSpeed) == 0x40, "CCharClassSetDoorStateEvent::fSpeed");
 static_assert(offsetof(CCharClassSetDoorStateEvent, bState) == 0x44, "CCharClassSetDoorStateEvent::bState");

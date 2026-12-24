@@ -96,7 +96,7 @@ UnkReflValue fn_7100fbdfd0(lua_State* L, s32 index) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     result.by_reference = 1;
 
     switch (lua_type(L, index)) {

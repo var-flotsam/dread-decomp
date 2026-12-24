@@ -7,6 +7,8 @@
 //
 // EnsureFilePathPool and FilePathStrIdBase are names inferred from what matched code does with them,
 // with no source; neither is the engine's name.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/global/CStrId.h"
 #include "types.h"

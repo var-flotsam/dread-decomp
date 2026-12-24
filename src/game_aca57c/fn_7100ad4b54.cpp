@@ -30,7 +30,7 @@ static inline UnkReflValue MakeValue(const CType* type, const void* value) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, type, value, 0);
     return result;
 }
@@ -124,7 +124,7 @@ static inline UnkReflValue GetDef(UnkArgument<UnkDefIterValue<Size>>* argument) 
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, Descriptor, def, 1);
     return result;
 }

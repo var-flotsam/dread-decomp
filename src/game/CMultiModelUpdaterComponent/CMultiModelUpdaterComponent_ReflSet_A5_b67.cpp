@@ -43,7 +43,7 @@ UnkReflValue fn_71009395b8(void*, char* obj, UnkReflValue* const* args) {
     one = 1;
     const CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &one, false);
@@ -100,7 +100,7 @@ UnkReflValue fn_7100939440(void*, char* obj, UnkReflValue* const* args) {
     bool done = Select_A5_b67(self, *value);
     const CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &done, false);

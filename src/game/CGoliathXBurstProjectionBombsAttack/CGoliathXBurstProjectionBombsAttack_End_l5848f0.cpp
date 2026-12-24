@@ -54,7 +54,7 @@ struct UnkBombsParams_l5848f0 {
         field_0x3c = false;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         value.by_reference = 1;
         field_0x3e = false;
         field_0x40 = false;

@@ -77,7 +77,7 @@ static inline void SkipValue(const UnkParseContext* ctx, const CType* type) {
     UnkReflValue value;
     value.data = nullptr;
     value.type = nullptr;
-    value.kind = 2;
+    value.alloc_flags = 2;
     value.by_reference = 1;
     fn_71000a2014(&value, type);
     UnkReadTarget target;
@@ -224,7 +224,7 @@ bool fn_710000af7c(UnkBlendSpace* self) {
         UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, self, true);
         fn_71000f0568(&target, &value, 5);
         fn_71000a1c60(&value);

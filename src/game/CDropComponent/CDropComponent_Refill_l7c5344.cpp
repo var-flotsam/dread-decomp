@@ -9,8 +9,8 @@
 
 struct UnkDropLife_l7c5344 {
     u8 pad_0x0[0x50];
-    f32 current;
-    f32 max;
+    f32 fMaxLife;
+    f32 fCurrentLife;
 };
 
 struct UnkDropOwner_l7c5344 {
@@ -50,7 +50,7 @@ static inline f32 ItemAmount_l7c5344(UnkInventory* inventory, UnkPropertyEx<>& i
 void fn_71007c5344(UnkDropInventory_l7c5344* self, UnkDropSlot_l7c5344** slots, const UnkDropValues_l7c5344* drop) {
     auto* inventory = reinterpret_cast<UnkInventory*>(self);
     UnkDropLife_l7c5344* life = self->owner->life;
-    if (life && !(life->max >= life->current)) {
+    if (life && !(life->fCurrentLife >= life->fMaxLife)) {
         slots[0]->SetValue(drop->values[0]);
         slots[1]->SetValue(drop->values[1]);
     }

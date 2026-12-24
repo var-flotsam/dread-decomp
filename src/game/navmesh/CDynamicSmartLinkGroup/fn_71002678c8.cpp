@@ -21,7 +21,7 @@ static inline UnkReflValue GetRulesSet(UnkArgument<UnkDefIterValue<0x10>>* argum
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, &g_unk_71726a2bf8, def, 1);
     return result;
 }
@@ -34,7 +34,7 @@ static inline UnkReflValue MakeValue(const CType* type, const void* value) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, type, value, 0);
     return result;
 }

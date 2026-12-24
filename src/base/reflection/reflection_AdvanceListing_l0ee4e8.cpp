@@ -128,7 +128,7 @@ static inline bool PushChild(UnkListOwner_b0236* self, UnkListEntry_b0236* entry
     UnkOwnedValue_l0ee4e8 next;
     next.data = nullptr;
     next.type = nullptr;
-    next.kind = 2;
+    next.alloc_flags = 2;
     next.by_reference = 1;
     const CType* type = entry->field_0x30.type;
     void* data = ValueData(&entry->field_0x30);

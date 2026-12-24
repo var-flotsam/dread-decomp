@@ -36,7 +36,7 @@ struct UnkOwnedValue_0108f0 : UnkReflValue {
     UnkOwnedValue_0108f0() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
     ~UnkOwnedValue_0108f0() { fn_71000a1c60(this); }

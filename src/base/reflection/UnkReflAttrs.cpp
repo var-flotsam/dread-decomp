@@ -82,7 +82,7 @@ static inline UnkReflValue* Insert(UnkReflAttrsMap* attrs, const AttributeKey& k
     UnkReflValue empty;
     empty.data = nullptr;
     empty.type = nullptr;
-    empty.kind = 2;
+    empty.alloc_flags = 2;
     empty.by_reference = 1;
     if (attrs->count == attrs->capacity)
         fn_7100093dd0(reinterpret_cast<UnkPropertyArrays*>(attrs), attrs->step + attrs->count);

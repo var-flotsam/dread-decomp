@@ -97,7 +97,7 @@ struct UnkWaterTriggerChange_la677b4 {
     f32 second_depth;                        // 0x18c
     u32 first_corners[2];                    // 0x190: the polygon's two vertices on the surface
     u32 second_corners[2];                   // 0x198
-    bool stops_sound;                        // 0x1a0
+    bool bDeactivateOnFinished;              // 0x1a0
     u8 pad_0x1a1[0x7];
     WeakHandle* first_simulation;   // 0x1a8
     WeakHandle* second_simulation;  // 0x1b0
@@ -192,7 +192,7 @@ void fn_7100a677b4(UnkWaterTriggerChange_la677b4* self, f32 dt) {
                 }
             }
         }
-        if (self->stops_sound) {
+        if (self->bDeactivateOnFinished) {
             if (fn_7100a683a4(self->owner))
                 fn_71008e0e08(fn_7100a683a4(self->owner));
             else if (fn_710031cd8c(static_cast<UnkWeakTarget*>(self->owner)))

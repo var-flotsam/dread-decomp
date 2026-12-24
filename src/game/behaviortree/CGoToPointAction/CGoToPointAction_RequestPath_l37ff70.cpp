@@ -199,7 +199,7 @@ struct UnkGoToTargetValue_l37ff70 : UnkReflValue {
     UnkGoToTargetValue_l37ff70() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
 

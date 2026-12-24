@@ -60,7 +60,7 @@ struct UnkReflValueCopy_l0958c8 {
     UnkReflValueCopy_l0958c8(const UnkReflValue& src, u32 by_reference) {
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = src.kind;
+        value.alloc_flags = src.alloc_flags;
         const CType* type = src.type;
         const void* object = nullptr;
         if (type)

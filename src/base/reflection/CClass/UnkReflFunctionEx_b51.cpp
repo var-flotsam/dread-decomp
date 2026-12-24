@@ -54,7 +54,7 @@ void fn_7100095684(UnkReflFunctionEx_7100095bdc* self, void* owner, const UnkRef
     self->value.data = nullptr;
     self->value.type = nullptr;
     // A plain word store: it may alias the source's flag, which is read again.
-    *reinterpret_cast<u32*>(&self->value.kind) = value->kind;
+    *reinterpret_cast<u32*>(&self->value.alloc_flags) = value->alloc_flags;
     fn_71000a18d4(&self->value, value->type, ValueAddress(value), by_ref);
     new (&self->words) base::global::CRntVector<void*>(0x59);
     fn_7100094fc0(self, owner, x3);

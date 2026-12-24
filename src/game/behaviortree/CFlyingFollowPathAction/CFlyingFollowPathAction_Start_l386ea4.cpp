@@ -137,9 +137,9 @@ struct UnkFlyingFollow_l386ea4 {
     u8 pad_0x20[0x10];
     u8* path;        // 0x30
     u32 path_index;  // 0x38
-    f32 max_distance;
+    f32 fAcceleration;
     f32 speed;
-    f32 min_distance;
+    f32 fHareDistance;
     bool field_0x48;
     u8 pad_0x49[7];
     bool field_0x50;  // whether the track is on the action's animation
@@ -218,14 +218,14 @@ void fn_7100386ea4(UnkFlyingFollow_l386ea4* self) {
         self->callback.function = reinterpret_cast<void*>(fn_7100387f88);
         request.path_index.Set(self->actor->ai->path_index);
         request.speed.Set(self->speed);
-        request.max_distance.Set(self->max_distance);
+        request.acceleration.Set(self->fAcceleration);
         request.field_0x139.Set(true);
         request.field_0x13b.Set(true);
         request.field_0x148 = movement->field_0x140;
         request.has_0x148 = true;
         request.field_0x140.Set(movement->field_0x13c);
-        request.min_distance.Set(self->min_distance);
-        request.field_0x164 = self->min_distance;
+        request.hare_distance.Set(self->fHareDistance);
+        request.field_0x164 = self->fHareDistance;
         request.has_0x168 = true;
         request.field_0x93.Set(self->field_0x51);
         request.field_0x105.Set(nav_class->field_0x74);
@@ -238,8 +238,8 @@ void fn_7100386ea4(UnkFlyingFollow_l386ea4* self) {
         request.path.Set(reinterpret_cast<u64>(self->path));
         request.path_index.Set(self->actor->ai->path_index);
         request.speed.Set(self->speed);
-        request.min_distance.Set(self->min_distance);
-        request.max_distance.Set(self->max_distance);
+        request.hare_distance.Set(self->fHareDistance);
+        request.acceleration.Set(self->fAcceleration);
         request.field_0x101.Set(self->field_0x48);
         if (self->field_0x74) {
             SetDirection_l386ea4(request.direction, mover->direction);

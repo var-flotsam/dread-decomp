@@ -77,7 +77,7 @@ struct UnkScopedValue : UnkReflValue {
     explicit UnkScopedValue(const CType* value_type) {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
         fn_71000a2014(this, value_type);
     }

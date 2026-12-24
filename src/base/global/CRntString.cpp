@@ -34,7 +34,7 @@ __attribute__((noinline)) void CRntString_SetText(CRntString* self, const char* 
 
 // NON_MATCHING(functional): Calls differ from the original (block layout; Clang duplicates the CRC call for a null string, where the original merges both lengths into one call); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void CRntString_ConstructFromCString(CRntString* self, const char* str) {
-    self->owns_allocator = false;
+    self->share_allocator = false;
     self->borrowed = false;
     self->data = nullptr;
     self->length = 0;
@@ -177,7 +177,7 @@ bool CRntString_EqualsIgnoreCaseN(const CRntString* self, const char* str, u32 n
 // Appends one character.
 CRntString* CRntString_AppendChar(CRntString* self, char c) {
     char buffer[2] = {c, 0};
-    CRntString_AppendChars(self, buffer, 1);
+    CRntString_AppendText(self, buffer, 1);
     return self;
 }
 
@@ -249,7 +249,7 @@ bool CRntString_Less(const CRntString* a, const CRntString* b) {
 // through a new block.
 // NON_MATCHING(minor): Clang turns the last calls of the long-string path into tail calls; the
 // original returns through the shared epilogue.
-void CRntString_AppendChars(CRntString* self, const char* str, u32 length) {
+void CRntString_AppendText(CRntString* self, const char* str, u32 length) {
     if (!length || self->borrowed)
         return;
     s32 old = self->length;
@@ -293,7 +293,7 @@ struct UnkTrimString {
     char* data;
     u32 length;
     base::IAllocator* allocator;
-    bool owns_allocator;
+    bool share_allocator;
     s64 key;
     bool borrowed;
 
@@ -332,7 +332,7 @@ static inline void ClearTemporary(UnkTrimString& s) {
 static inline void AssignShort(CRntString* self, const char* str, u32 count) {
     UnkTrimStringInline tmp;
     tmp.str.allocator = reinterpret_cast<base::IAllocator*>(&tmp.allocator_vtable);
-    tmp.str.owns_allocator = false;
+    tmp.str.share_allocator = false;
     tmp.str.borrowed = false;
     tmp.str.data = nullptr;
     tmp.str.length = 0;
@@ -351,7 +351,7 @@ static inline void AssignShort(CRntString* self, const char* str, u32 count) {
 // pointer), so the text is read once and the second clear folds away.
 static inline void AssignLong(CRntString* self, const char* str, u32 count) {
     UnkTrimString tmp;
-    tmp.owns_allocator = false;
+    tmp.share_allocator = false;
     tmp.borrowed = false;
     tmp.data = nullptr;
     tmp.length = 0;

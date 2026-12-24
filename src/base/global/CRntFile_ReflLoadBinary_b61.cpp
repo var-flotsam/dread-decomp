@@ -40,7 +40,7 @@ UnkReflValue fn_710007e4e8(void* data, void* object, base::reflection::FunctionA
     }
     const CType* type = fn_7100010e58();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &read, false);

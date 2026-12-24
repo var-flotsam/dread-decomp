@@ -31,6 +31,8 @@
 // The descriptor's per-type functions (CType+0x28..+0x68) are the class's value operations. Their
 // roles come from how the engine calls them (CClass.h has the slot types); a class lacks the ones its
 // description leaves out. A function declared and not defined in a source is defined in another.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/reflection/CClass.h"
 #include "types.h"
@@ -41,7 +43,8 @@ namespace base::reflection {
 // it and names the operations it has.
 struct ClassDescription {
     static constexpr bool abstract = false;
-    // Whether two values are equal (CType+0x58): every reflected class compares the two addresses only, or answers false.
+    // Whether two values are equal (CType+0x58): most reflected classes compare the two addresses only, or answer
+    // false; 246 of 2,916 compare the contents (base::core::AssetName, the collections' KeyElementValue<T>).
     static constexpr bool (*equals)(const void* a, const void* b) = nullptr;
     // A value's hash (CType+0x60): an enum returns its value; every class returns -1.
     static constexpr s32 (*hash)() = nullptr;

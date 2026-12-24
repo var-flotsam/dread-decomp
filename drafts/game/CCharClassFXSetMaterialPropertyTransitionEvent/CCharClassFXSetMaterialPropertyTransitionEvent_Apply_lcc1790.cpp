@@ -87,7 +87,7 @@ struct UnkEvent_lcc1790 {
     u32 field_0x24;
     CColor4F colour;  // 0x28
     f32 intensity;    // 0x38
-    f32 weight;       // 0x3c
+    f32 fTime;        // 0x3c
 };
 
 static inline f32 NonNegative(f32 v) {
@@ -152,7 +152,7 @@ void fn_7100cc1790(UnkEvent_lcc1790* self, UnkActorRef_lcc1790* ref) {
         u32 id = self->field_0x20;
         base::math::UnkVector4D from = fn_7100030878(&current);
         base::math::UnkVector4D to = fn_7100030878(&target);
-        fn_7100926874(table, key, id, from, to, self->field_0x24, 0, self->weight);
+        fn_7100926874(table, key, id, from, to, self->field_0x24, 0, self->fTime);
         return;
     }
 
@@ -167,6 +167,6 @@ void fn_7100cc1790(UnkEvent_lcc1790* self, UnkActorRef_lcc1790* ref) {
         u32 id = self->field_0x20;
         base::math::UnkVector4D from = fn_7100030878(&current);
         base::math::UnkVector4D to = fn_7100030878(&target);
-        fn_7100926874(table, key, id, from, to, self->field_0x24, 0, self->weight);
+        fn_7100926874(table, key, id, from, to, self->field_0x24, 0, self->fTime);
     }
 }

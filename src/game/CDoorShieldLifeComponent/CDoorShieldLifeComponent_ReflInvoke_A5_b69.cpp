@@ -32,7 +32,7 @@ UnkReflValue fn_71008dc34c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }
@@ -79,7 +79,7 @@ UnkReflValue fn_71008dc938(char* obj, UnkReflValue* const* args) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }

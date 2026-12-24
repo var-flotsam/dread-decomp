@@ -981,7 +981,7 @@ address,size,name,name_source,subsystem,status
 0x7100920a30,444,fn_7100920a30,unknown,game/components?,O
 0x7100920bec,848,fn_7100920bec,unknown,game/components?,O
 0x7100920f3c,4,fn_7100920f3c,unknown,game/components?,O
-0x7100920f40,252,CMagnetSlidingBlockComponent_SetCollidersAndSpeed,inferred,game/components?,O
+0x7100920f40,252,CMagnetSlidingBlockComponent_SetCollidersAndMagnetIntensity,inferred,game/components?,O
 0x710092103c,76,fn_710092103c,unknown,game/components?,O
 0x7100921088,44,fn_7100921088,unknown,game/components?,O
 0x71009210b4,32,fn_71009210b4,unknown,game/components?,O

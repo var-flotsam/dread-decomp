@@ -161,7 +161,7 @@ void fn_7100233a38(void* object, ComponentMessage* message) {
             UnkReflValue value;
             value.data = nullptr;
             value.type = nullptr;
-            value.kind = 2;
+            value.alloc_flags = 2;
             fn_71000a18d4(&value, reinterpret_cast<const CType*>(g_unk_7101d58bd0), &message->stream, true);
             list.Push(value);
             fn_71000a1c60(&value);
@@ -171,7 +171,7 @@ void fn_7100233a38(void* object, ComponentMessage* message) {
             UnkReflValue value;
             value.data = nullptr;
             value.type = nullptr;
-            value.kind = 2;
+            value.alloc_flags = 2;
             fn_71000a18d4(&value, type, &result, true);
             list.Push(value);
             fn_71000a1c60(&value);

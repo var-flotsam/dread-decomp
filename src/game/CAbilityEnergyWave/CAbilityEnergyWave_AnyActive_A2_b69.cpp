@@ -21,7 +21,7 @@ UnkReflValue fn_7100302aa4(void*, char* obj) {
     bool value = AnyActive(owner);
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);

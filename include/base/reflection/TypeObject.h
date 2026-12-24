@@ -1,8 +1,8 @@
 #pragma once
 
-// The type object a static initialiser builds for T (an enum's CEnumType, a flag set's CFlagsetType), named by
-// T: TypeObject<T>::object. A source that names one declares its specialisation, which carries the placeholder
-// name of the object it links to:
+// The type object a static initialiser builds for T (an enum's CEnumType, a flag set's CFlagsetType, some classes'
+// CClass), named by T: TypeObject<T>::object. A source that names one declares its specialisation, which carries the
+// placeholder name of the object it links to:
 //
 //     template <> base::reflection::CType base::reflection::TypeObject<EFoo>::object asm("g_unk_7101d4d5d0");
 //
@@ -14,6 +14,8 @@
 // second argument, so its uses keep the type they have:
 //
 //     template <> UnkEnumType base::reflection::TypeObject<EFoo, UnkEnumType>::object asm("g_unk_7101d4d5d0");
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/reflection/CClass.h"
 

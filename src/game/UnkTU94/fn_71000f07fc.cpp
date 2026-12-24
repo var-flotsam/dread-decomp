@@ -159,7 +159,7 @@ bool fn_71000f07fc(UnkTypedRefWriter_ovb0243* self) {
             UnkReflValue ref;
             ref.data = nullptr;
             ref.type = nullptr;
-            ref.kind = context->value.kind;
+            ref.alloc_flags = context->value.alloc_flags;
             fn_71000a18d4(&ref, context->value.type, ValueAddress(context->value), 1);
             copy = static_cast<UnkReflValue*>(allocator->Allocate(0xf0, 8, 0x59));
             fn_71000a179c(copy, &ref);

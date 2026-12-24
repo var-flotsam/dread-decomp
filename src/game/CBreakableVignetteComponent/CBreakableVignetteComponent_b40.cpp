@@ -1,6 +1,6 @@
 // CBreakableVignetteComponent unit (tools/tu_map.py unit 1168): fn_7100763318 asks the render manager to
-// show or hide the vignette's object (fn_7100219c6c) until it no longer answers 2, tells the map
-// (fn_7100e8d8b0, fn_7100e95130) about it when shown and flagged (+0x3c), then moves the callback link at
+// enable or disable the vignette's scene group (fn_7100219c6c) until it no longer answers 2, tells the map
+// (fn_7100e8d8b0, fn_7100e95130) about it when enabled and flagged (+0x3c), then moves the callback link at
 // +0x48 to the manager g_unk_7101d47360 (created on first use; its list at +0xa60).
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
@@ -34,7 +34,7 @@ struct UnkBreakableVignette_bv {
     void* field_0x48;
 };
 
-void CBreakableVignetteComponent_ApplyBrokenStateAndLinkToManager(UnkBreakableVignette_bv* self) {
+void CBreakableVignetteComponent_ApplyDisabledStateAndLinkToManager(UnkBreakableVignette_bv* self) {
     auto show = reinterpret_cast<u32 (*)(UnkRenderManager*, bool, u64, u32, bool)>(fn_7100219c6c);
     while (show(g_unk_7101d47300, !self->field_0x39, self->field_0x40->key, 0, false) == 2) {
     }

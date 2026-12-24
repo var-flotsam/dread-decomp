@@ -24,7 +24,7 @@ void fn_71000a18d4(UnkReflValue* out, const CType* type, const void* value, u32 
     out->type = type;
     u64 size = type->m_size;
     if (size > 8) {
-        void* block = GetDefaultAllocator()->Allocate(size, 8, out->kind);
+        void* block = GetDefaultAllocator()->Allocate(size, 8, out->alloc_flags);
         out->data = block;
         if (!block)
             return;
@@ -56,7 +56,7 @@ void fn_71000a2014(UnkReflValue* value, const CType* type) {
     value->by_reference = 0;
     u64 size = type->m_size;
     if (size > 8) {
-        void* block = GetDefaultAllocator()->Allocate(size, 8, value->kind);
+        void* block = GetDefaultAllocator()->Allocate(size, 8, value->alloc_flags);
         value->data = block;
         if (block)
             reinterpret_cast<void (*)(void*)>(type->m_construct)(block);

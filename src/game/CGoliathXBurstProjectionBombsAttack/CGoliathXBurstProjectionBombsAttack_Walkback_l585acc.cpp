@@ -63,7 +63,7 @@ struct UnkOptionValue_l585acc : UnkReflValue {
     UnkOptionValue_l585acc() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
 };

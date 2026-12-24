@@ -27,7 +27,7 @@ void fn_7100095d68(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
         const UnkReflValue* src = &static_cast<const UnkReflValue*>(other->values)[i];
         dst->data = nullptr;
         dst->type = nullptr;
-        dst->kind = src->kind;
+        dst->alloc_flags = src->alloc_flags;
         const CType* type = src->type;
         const void* value = nullptr;
         if (type)

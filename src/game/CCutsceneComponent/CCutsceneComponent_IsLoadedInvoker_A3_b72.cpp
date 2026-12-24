@@ -31,7 +31,7 @@ UnkReflValue CCutsceneComponent_InvokeHasCutsceneBeenPlayed(void* data, void* ob
     bool value = IsLoaded_A3_b72(*reinterpret_cast<UnkCutsceneComponent_A3_b72**>(static_cast<char*>(object) + 8));
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);

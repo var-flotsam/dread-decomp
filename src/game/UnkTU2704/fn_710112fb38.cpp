@@ -20,7 +20,7 @@ struct UnkAssignedRecord_a1ba4;
 static inline void InitEmpty(UnkReflValue* value) {
     value->data = nullptr;
     value->type = nullptr;
-    value->kind = 2;
+    value->alloc_flags = 2;
     value->by_reference = 1;
 }
 

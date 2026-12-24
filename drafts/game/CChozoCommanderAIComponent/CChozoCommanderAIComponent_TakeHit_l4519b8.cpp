@@ -1,5 +1,6 @@
-// CChozoCommanderAIComponent unit (665): the damage handler. It restarts the player's entry while grabbing, soaks
-// hits while shielded, else scales and caps the damage and may start the stage change. Names are placeholders.
+// CChozoCommanderAIComponent unit (665): the damage handler. In the ultimate grab's test mode it starts that attack
+// (+0x150d0) unless one is running; it soaks hits while shielded, else scales and caps the damage and may start the
+// stage change. Names are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -30,10 +31,10 @@ struct UnkCommanderPlayer_l4519b8 {
     void vf_0x178() { reinterpret_cast<void (*)(UnkCommanderPlayer_l4519b8*)>(vtable[0x178 / 8])(this); }
 };
 
-struct UnkCommanderGround_l4519b8 {
+struct UnkCommanderLife_l4519b8 {
     u8 pad_0x0[0x50];
-    f32 bottom;  // 0x50
-    f32 top;     // 0x54
+    f32 fMaxLife;      // 0x50
+    f32 fCurrentLife;  // 0x54
 };
 
 struct UnkStageLimits_l4519b8 {
@@ -46,7 +47,7 @@ struct UnkCommanderOwner_l4519b8 {
     u8 pad_0x0[0x38];
     base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x140];
-    UnkCommanderGround_l4519b8* ground;  // 0x1b8
+    UnkCommanderLife_l4519b8* life;  // 0x1b8
     u8 pad_0x1c0[0x60];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x38];
@@ -96,16 +97,16 @@ struct UnkCommanderAI_l4519b8 {
     u8 pad_0x149a8[0x728];
     u8 entry_0x150d0[0x720];
     u8 entry_0x157f0[0x508];
-    f32 soaked;     // 0x15cf8
-    bool shielded;  // 0x15cfc
+    f32 soaked;                  // 0x15cf8
+    bool shielded;               // 0x15cfc
     u8 pad_0x15cfd[0x3];
     f32 field_0x15d00;
     u8 pad_0x15d04;
-    bool can_soak;  // 0x15d05
+    bool can_soak;               // 0x15d05
     u8 pad_0x15d06[0xe];
     f32 field_0x15d14;
     u8 pad_0x15d18[0x58];
-    bool grabbing;  // 0x15d70
+    bool bUltimateGrabTestMode;  // 0x15d70
     u8 pad_0x15d71[0x147];
     bool may_switch;  // 0x15eb8
     bool switched;    // 0x15eb9
@@ -115,7 +116,7 @@ struct UnkCommanderAI_l4519b8 {
 };
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, char_class) == 0x149a0, "");
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, entry_0x157f0) == 0x157f0, "");
-static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, grabbing) == 0x15d70, "");
+static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, bUltimateGrabTestMode) == 0x15d70, "");
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, hit_pos) == 0x15ee8, "");
 
 static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
@@ -138,7 +139,7 @@ static inline base::math::Vector3 TransformPoint(const base::math::Matrix44& m, 
 }
 
 u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
-    if (self->grabbing) {
+    if (self->bUltimateGrabTestMode) {
         UnkCommanderPlayer_l4519b8* player = self->owner->player;
         // The player's entry is read before the player is checked, as in the original.
         base::reflection::ReflectedObject* current = player->current;
@@ -159,10 +160,10 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
         return result;
 
     if (self->field_0x1140 == 0) {
-        if (UnkCommanderGround_l4519b8* ground = self->owner->ground) {
+        if (UnkCommanderLife_l4519b8* life = self->owner->life) {
             if (!self->shielded) {
-                f32 bottom = ground->bottom;
-                f32 top = ground->top;
+                f32 max_life = life->fMaxLife;
+                f32 current_life = life->fCurrentLife;
                 const UnkStageLimits_l4519b8* limits = reinterpret_cast<const UnkStageLimits_l4519b8*>(&g_tunable_char_class_life_component);
                 f32 low = limits->field_0x94;
                 f32 high = limits->field_0x98;
@@ -173,13 +174,13 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
                                           alt ? self->char_class->factors_alt : self->char_class->factors),
                                       hit->flags);
                 fn_71008c1538(reinterpret_cast<UnkRequest*>(hit), factor_damage);
-                f32 limit = top - (bottom + (low + high) * -0.5f);
+                f32 limit = current_life - (max_life + (low + high) * -0.5f);
                 fn_71008c1538(reinterpret_cast<UnkRequest*>(hit), limit < hit->damage ? limit : hit->damage);
                 hit->handled = true;
                 UnkAnimationComponent* animation = self->owner->animation;
                 if (animation &&
                     fn_710117b348(animation, CCharClassCommanderGroundStageChangeTrack::refl_GetClass()) &&
-                    top - hit->damage < bottom - low) {
+                    current_life - hit->damage < max_life - low) {
                     u64 request = fn_710117ae38(animation, 0x46b21f327512700cull, false) ? 0x344e6b8e8781639bull
                                                                                          : 0xb1908e0ac25fa340ull;
                     UnkSendAction(animation, request, 0xf4061ff25a2163d6ull, 0, base::global::timeline::AllLayers().bits);

@@ -47,7 +47,7 @@ struct UnkValue_lfbebf0 : UnkReflValue {
     UnkValue_lfbebf0() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
     UnkValue_lfbebf0(const UnkValue_lfbebf0& other) { fn_71000a179c(this, &other); }

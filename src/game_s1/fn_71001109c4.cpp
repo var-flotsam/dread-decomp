@@ -43,7 +43,7 @@ UnkReflValue fn_7100110a98(void*, char* obj) {
     f32 value = *reinterpret_cast<f32*>(target + 0x24) + *reinterpret_cast<f32*>(target + 0x20);
     const base::reflection::CType* type = base::reflection::ValueType<f32>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);
@@ -55,7 +55,7 @@ template <const base::reflection::CType* (*Getter)(), class T>
 static inline UnkReflValue MakeValue(T value) {
     const base::reflection::CType* type = Getter();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);

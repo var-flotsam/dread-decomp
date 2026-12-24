@@ -78,10 +78,10 @@ struct UnkComputeAttackPosition_l37d2c4 {
     u8 pad_0x2d[3];
     CVector3D position;  // 0x30
     u8 pad_0x3c[0xc];
-    bool field_0x48;
+    bool clockwise;  // 0x48
     u8 pad_0x49[7];
     StringPoolEntry* position_record;  // 0x50
-    StringPoolEntry* found_record;     // 0x58
+    StringPoolEntry* sClockwise;       // 0x58
 };
 
 u32 fn_710037d2c4(UnkComputeAttackPosition_l37d2c4* self) {
@@ -129,8 +129,8 @@ u32 fn_710037d2c4(UnkComputeAttackPosition_l37d2c4* self) {
         }
     }
     if (self->found) {
-        if (self->found_record != &g_string_pool->empty)
-            fn_7100395474(reinterpret_cast<UnkSelf*>(self), &self->found_record, self->field_0x48);
+        if (self->sClockwise != &g_string_pool->empty)
+            fn_7100395474(reinterpret_cast<UnkSelf*>(self), &self->sClockwise, self->clockwise);
         if (self->position_record != &g_string_pool->empty)
             fn_7100395600(reinterpret_cast<UnkSelf*>(self), &self->position_record, &self->position);
         return 5;

@@ -37,7 +37,7 @@ struct UnkAbilityValueHolder_l2fa8b8 {
         id = n;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         value.by_reference = 1;
         for (UnkClearedPair_l2fa8b8& pair : pairs)
             pair.Clear();

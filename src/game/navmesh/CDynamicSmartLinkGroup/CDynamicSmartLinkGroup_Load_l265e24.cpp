@@ -96,7 +96,7 @@ bool CDynamicSmartLinkGroup_LoadFromFileAndResolveLinks(UnkSmartLinkGroup_l265e2
         UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, self, true);
         fn_71000f0568(&target, &value, 4);
         fn_71000a1c60(&value);

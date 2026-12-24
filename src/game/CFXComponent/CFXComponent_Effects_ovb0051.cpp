@@ -25,7 +25,7 @@
 using base::global::StringPoolEntry;
 
 extern "C" int rand();
-void fn_7100206fac(void* part, f32 value, f32 limit, f32 fallback, bool refresh, bool flag);
+void fn_7100206fac(void* part, f32 duration, f32 to, f32 from, bool start, bool off_at_end);
 struct UnkResetOwner;
 
 // Calls the virtual function at byte offset `Off` of `obj`'s vtable.
@@ -249,7 +249,7 @@ void CFXComponent_CountDownModel1DetachTimer(UnkFXComponent_ovb51* self, f32 dt)
 }
 
 // Unless the component is blocked or its first model is already on, stops both overlay effects and
-// attaches the two models (+0xe0, +0xe8) to the owner's scene, fading their parts in over `t`.
+// attaches the two models (+0xe0, +0xe8) to the owner's scene, fading their parts out over `t`.
 void fn_7101155124(UnkFXComponent_ovb51* self, f32 t) {
     if (!fn_71009f1988(self) || self->owner->field_0x1b5)
         return;

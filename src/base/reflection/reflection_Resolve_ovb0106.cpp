@@ -182,7 +182,7 @@ UnkResolvedValue fn_7100ad7cc0(UnkReflPath_ovb0106* path) {
         UnkReflValue v;
         v.data = nullptr;
         v.type = nullptr;
-        v.kind = 2;
+        v.alloc_flags = 2;
         fn_71000a18d4(&v, &g_unk_7172756e50, g_unk_7172757530, 1);
         UnkResolvedValue r(v);
         fn_71000a1c60(&v);

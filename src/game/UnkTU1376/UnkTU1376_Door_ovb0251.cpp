@@ -175,7 +175,7 @@ void fn_71008cde78(UnkDoorFlag_b0251* self, bool on) {
         const CType* type = obj->refl_GetDynamicClass();
         fn_71008cb078();
         if (fn_710009d50c(type, &g_unk_7172731af8))
-            BreakDoorVignettesAndNotifyDoorOpened(reinterpret_cast<UnkDoorLock*>(obj));
+            DisableDoorVignettesAndNotifyDoorOpened(reinterpret_cast<UnkDoorLock*>(obj));
     }
 }
 
@@ -247,7 +247,7 @@ struct UnkDoorOpen_b0251 {
     }
 };
 
-void BreakDoorVignettesAndNotifyDoorOpened(UnkDoorLock* door) {
+void DisableDoorVignettesAndNotifyDoorOpened(UnkDoorLock* door) {
     UnkDoorOpen_b0251* self = reinterpret_cast<UnkDoorOpen_b0251*>(door);
     fn_71008d1944(reinterpret_cast<UnkDoor_b0251*>(self), true);
     for (UnkDoorPart_b0251 *p = self->parts, *e = p + self->part_count; p != e; ++p) {
@@ -257,7 +257,7 @@ void BreakDoorVignettesAndNotifyDoorOpened(UnkDoorLock* door) {
         UnkDoorTarget_b0251* target = *t;
         void* r = fn_7100751520(target ? target->field_0x10 : nullptr);
         if (r)
-            CBreakableVignetteComponent_Break(r);
+            CBreakableVignetteComponent_DisableVignette(r);
     }
     if (fn_71010c0bb0(g_unk_7172a01d18, "CurrentScenario.OnDoorOpened")) {
         fn_7100fbc4e0(g_unk_7172a01d18, self->owner);

@@ -97,8 +97,8 @@ struct UnkFollowPathRequest_l5a1c40 {
     UnkOptPath_l5a1c40 path;                     // 0x38
     UnkOpt_l5a1c40<u32> path_index;              // 0x44
     UnkOpt_l5a1c40<f32> field_0x4c;
-    UnkOpt_l5a1c40<f32> min_distance;            // 0x54
-    UnkOpt_l5a1c40<f32> max_distance;            // 0x5c
+    UnkOpt_l5a1c40<f32> hare_distance;            // 0x54
+    UnkOpt_l5a1c40<f32> acceleration;            // 0x5c
     UnkOpt_l5a1c40<f32> field_0x64;
     UnkOpt_l5a1c40<f32> field_0x6c;
     UnkOpt_l5a1c40<f32> field_0x74;
@@ -132,8 +132,8 @@ struct UnkFollowPathRequest_l5a1c40 {
         path.has = false;
         path_index.has = false;
         field_0x4c.has = false;
-        min_distance.has = false;
-        max_distance.has = false;
+        hare_distance.has = false;
+        acceleration.has = false;
         field_0x64.has = false;
         field_0x6c.has = false;
         field_0x74.has = false;
@@ -249,8 +249,8 @@ void fn_71005a1c40(UnkShockerFollowPath_l5a1c40* self) {
     request.path.Set(reinterpret_cast<u64>(self->path));
     request.path_index.Set(self->path_index);
     request.speed.Set(1.0f);
-    request.min_distance.Set(50.0f);
-    request.max_distance.Set(9999.0f);
+    request.hare_distance.Set(50.0f);
+    request.acceleration.Set(9999.0f);
     request.field_0x101.Set(false);
     request.field_0x105.Set(nav_class->field_0x74);
     request.field_0x9d.Set(true);

@@ -1,5 +1,5 @@
-// querysystem::CChozoRobotSoldierLineOfFireFilter unit: passes a candidate when the owner has no
-// Chozo robot soldier AI, or when that AI finds no blocked line of fire to the candidate's position
+// querysystem::CChozoRobotSoldierLineOfFireFilter unit: rejects a candidate when the owner has no
+// Chozo robot soldier AI, or when that AI finds no clear line of fire to the candidate's position
 // (raised by the owner's movement height). Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

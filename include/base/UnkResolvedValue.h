@@ -15,7 +15,7 @@ struct UnkResolvedValue {
     UnkResolvedValue() {
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         value.by_reference = 1;
         field_0x18 = 0;
         field_0x20.a = 0;

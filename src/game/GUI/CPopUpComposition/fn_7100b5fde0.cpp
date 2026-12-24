@@ -87,8 +87,8 @@ struct UnkPopUp_b5fde0 {
     u8 pad_0x2ec[0x3c];
     CStrId field_0x328;
     UnkPopUpCallback_b5fde0 field_0x330;
-    UnkPopUpCallback_b5fde0 on_accept;  // 0x340
-    UnkPopUpCallback_b5fde0 on_back;    // 0x350
+    UnkPopUpCallback_b5fde0 on_prompt_accept;  // 0x340
+    UnkPopUpCallback_b5fde0 on_back;           // 0x350
     u8 pad_0x360[0x44];
     f32 time;  // 0x3a4
 };
@@ -139,9 +139,9 @@ bool CPopUpComposition_ShowAcceptBackPrompt(UnkGuiComposition_ovb0090* gui, cons
     self->field_0x2e8 = 1;
     self->field_0x328 = base::global::CStrId::Empty();
     self->on_back.Clear();
-    self->on_accept.Clear();
+    self->on_prompt_accept.Clear();
     self->field_0x330.Clear();
-    self->on_accept = *reinterpret_cast<const UnkPopUpCallback_b5fde0*>(on_accept);
+    self->on_prompt_accept = *reinterpret_cast<const UnkPopUpCallback_b5fde0*>(on_accept);
     self->on_back = *reinterpret_cast<const UnkPopUpCallback_b5fde0*>(on_back);
     self->time = time;
     fn_7100b5effc(reinterpret_cast<UnkPopUpComposition_ovb0085*>(gui), time < 0.0f ? 1.0f : time);

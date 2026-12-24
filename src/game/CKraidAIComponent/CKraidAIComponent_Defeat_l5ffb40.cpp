@@ -1,6 +1,7 @@
 // CKraidAIComponent unit: what the component does when Kraid is defeated. It posts the "defeated"
-// message, runs the base handler (fn_71003aea40), wires up the stage targets and hands the AI manager
-// the death target, unregistering when the manager does not take it. Names and layouts are placeholders.
+// message, runs the base handler (fn_71003aea40), picks the cutscene player for the way Kraid died and hands the AI
+// manager that cutscene player, unregistering when the manager does not take it. Names and layouts are
+// placeholders.
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -72,8 +73,8 @@ struct UnkKraidAI_l5ffb40 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14d80 - 0x38];
-    UnkKraidLazyLink_l5ffb40 stage_target;  // 0x14d80
-    UnkKraidLazyLink_l5ffb40 grab_target;   // 0x14dc0
+    UnkKraidLazyLink_l5ffb40 wpDeadCutScenePlayer;                 // 0x14d80
+    UnkKraidLazyLink_l5ffb40 wpDeadFromZiplineOrMBCutscenePlayer;  // 0x14dc0
     u8 field_0x14e00;
     u8 pad_0x14e01[0x4f];
     UnkLinkList* death_listener;  // 0x14e50
@@ -110,7 +111,7 @@ static inline void Listen(UnkLinkList** slot, UnkKraidListenerList_l5ffb40 UnkKr
     fn_71002af070(list, slot);
 }
 
-// Hands the AI manager the death target; drops the listener again when the manager does not take it.
+// Hands the AI manager the death's cutscene player; drops the listener again when the manager does not take it.
 static inline void WatchDeath(UnkKraidAI_l5ffb40* self, UnkWeakTarget* target, f32 time) {
     if (!target)
         return;
@@ -136,20 +137,21 @@ void fn_71005ffb40(UnkKraidAI_l5ffb40* self, void* arg) {
         grab |= self->field_0x14e00 != 0;
     UnkWeakTarget* target = nullptr;
     if (grab || g_unk_71726bc570->field_0xb8) {
-        target = self->grab_target.Target();
-        if (self->stage_target.Target()) {
-            if (void* grabber = fn_71004067a4(self->grab_target.Target()))
-                fn_71007a9268(static_cast<UnkSideFound_b49*>(grabber), self->stage_target.Target());
+        target = self->wpDeadFromZiplineOrMBCutscenePlayer.Target();
+        if (self->wpDeadCutScenePlayer.Target()) {
+            if (void* cutscene = fn_71004067a4(self->wpDeadFromZiplineOrMBCutscenePlayer.Target()))
+                fn_71007a9268(static_cast<UnkSideFound_b49*>(cutscene), self->wpDeadCutScenePlayer.Target());
             UnkModeFlags* mode = g_unk_71726bc570;
             // The flag at +0xba lies in the header's unknown bytes.
-            if (mode->field_0xb8 && mode->unk_0xb9[1] && self->stage_target.Target()) {
-                auto* actor = static_cast<UnkKraidTargetActor_l5ffb40*>(fn_71004067a4(self->stage_target.Target()));
+            if (mode->field_0xb8 && mode->unk_0xb9[1] && self->wpDeadCutScenePlayer.Target()) {
+                auto* actor =
+                    static_cast<UnkKraidTargetActor_l5ffb40*>(fn_71004067a4(self->wpDeadCutScenePlayer.Target()));
                 if (actor && actor->part)
                     actor->part->field_0x503 = false;
             }
         }
-    } else if (self->stage_target.Target()) {
-        target = self->stage_target.Target();
+    } else if (self->wpDeadCutScenePlayer.Target()) {
+        target = self->wpDeadCutScenePlayer.Target();
     }
 
     WatchDeath(self, target, (launcher || zipline) ? 0.0f : 0.26f);

@@ -143,8 +143,8 @@ void fn_7100dab040(void* component, UnkNoArg, s32 state) {
         auto* ref = static_cast<UnkPopUpRef_ldab040*>(g_unk_7101d47310->field_0x2258);
         if (ref && ref->object) {
             u8* popup = ref->object;
-            CStrId name("#GUI_ITEM_ACQUIRED_OPTICAL_CAMO", true);
-            fn_7100b5fd6c(popup, &name.data, &g_empty_str_id, false, false);
+            CStrId text("#GUI_ITEM_ACQUIRED_OPTICAL_CAMO", true);
+            fn_7100b5fd6c(popup, &text.data, &g_empty_str_id, false, false);
             auto* hud = reinterpret_cast<UnkHudSlots_ldab040*>(fn_7100deac84(g_unk_7101d47310)->field_0x2d0);
             void** slot = &hud->registered;
             if (*slot) {

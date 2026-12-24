@@ -92,7 +92,7 @@ struct UnkAnimTags_ovb0010 {
 };
 
 inline const u32& AllTags_ovb0010() {
-    static u32 s_value = ~base::reflection::refl_GetEnumZero<0x7172794a88>() & 0x7fff;
+    static u32 s_value = ~base::reflection::refl_GetZeroValue<0x7172794a88>() & 0x7fff;
     return s_value;
 }
 

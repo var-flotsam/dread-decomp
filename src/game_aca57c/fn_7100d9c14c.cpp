@@ -41,7 +41,7 @@ static inline UnkReflValue GetWord(UnkArgument_d9c14c* argument, const void* des
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     fn_71000a18d4(&result, static_cast<const CType*>(descriptor), &value, 0);
     return result;
 }

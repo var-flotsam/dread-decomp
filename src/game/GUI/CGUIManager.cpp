@@ -297,7 +297,7 @@ UnkRefSource_71011b69d8* fn_71011b6208(UnkTag_71011b69d8, const UnkStrPair_0x10*
         base::reflection::UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, &object.ptr, true);
         fn_71000f0568(&target, &value, 0xc);
         fn_71000a1c60(&value);
@@ -364,7 +364,7 @@ void fn_71011b9ce4(UnkGuiRoot* root, const UnkStrPair_0x10* path) {
         base::reflection::UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, &loaded.ptr, true);
         fn_71000f0568(&target, &value, 0xc);
         fn_71000a1c60(&value);
@@ -451,7 +451,7 @@ void fn_71011ba714(UnkGuiRoot* root, const UnkStrPair_0x10* path) {
         base::reflection::UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, &loaded.ptr, true);
         fn_71000f0568(&target, &value, 0xc);
         fn_71000a1c60(&value);
@@ -524,7 +524,7 @@ void fn_71011b8dc4(UnkGuiRoot* root, const UnkStrPair_0x10* path) {
         base::reflection::UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, &loaded.ptr, true);
         fn_71000f0568(&target, &value, 0xc);
         fn_71000a1c60(&value);

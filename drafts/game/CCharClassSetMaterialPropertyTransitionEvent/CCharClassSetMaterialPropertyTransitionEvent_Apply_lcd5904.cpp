@@ -66,7 +66,7 @@ struct UnkMaterialEvent_lcd5904 {
     u32 field_0x1c;
     base::color::CColor4F colour;  // 0x20
     f32 intensity;                 // 0x30
-    f32 weight;                    // 0x34
+    f32 fTime;                     // 0x34
 };
 
 void fn_7101173bb8(UnkActorSub_lcd5904* sub, UnkMaterialEvent_lcd5904* event);
@@ -112,7 +112,7 @@ void fn_7100cd5904(UnkMaterialEvent_lcd5904* self, UnkActorRef_lcd5904* ref) {
         u32 id = self->field_0x18;
         base::math::UnkVector4D from = fn_7100030878(&current);
         base::math::UnkVector4D to = fn_7100030878(&target);
-        fn_7100926874(table, key, id, from, to, self->field_0x1c, 0, self->weight);
+        fn_7100926874(table, key, id, from, to, self->field_0x1c, 0, self->fTime);
         return;
     }
 
@@ -124,6 +124,6 @@ void fn_7100cd5904(UnkMaterialEvent_lcd5904* self, UnkActorRef_lcd5904* ref) {
         u32 id = self->field_0x18;
         base::math::UnkVector4D from = fn_7100030878(&current);
         base::math::UnkVector4D to = fn_7100030878(&target);
-        fn_7100926874(table, key, id, from, to, self->field_0x1c, 0, self->weight);
+        fn_7100926874(table, key, id, from, to, self->field_0x1c, 0, self->fTime);
     }
 }

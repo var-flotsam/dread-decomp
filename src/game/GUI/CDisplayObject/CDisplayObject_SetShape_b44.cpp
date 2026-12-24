@@ -55,7 +55,7 @@ UnkReflValue fn_71011d403c(UnkGuiShapeOwner_b44a3* owner, UnkReflValue** source)
     }
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &has, false);

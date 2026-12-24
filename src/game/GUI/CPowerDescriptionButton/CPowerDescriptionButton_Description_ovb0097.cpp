@@ -1,4 +1,4 @@
-// GUI::CPowerDescriptionButton's unit (tools/tu_map.py unit 1710): the description setter (fn_7100b62f9c: the
+// GUI::CPowerDescriptionButton's unit (tools/tu_map.py unit 1710): the label name's setter (fn_7100b62f9c: the
 // string id at +0x308, shown on the button's label and refreshed when not empty) and the destructor
 // (fn_7100b6308c: the two ids, the two strings, then GUI::CButton's destructor fn_71011bf1a4). Names and
 // layouts are placeholders.
@@ -23,8 +23,8 @@ struct UnkPowerDescriptionButton_ovb0097 {
     CRntString sPowerName;
     CRntString sPowerDescription;
     union {
-        CStrId description;  // 0x308
-        base::UnkStrIdMember description_member;
+        CStrId sLabelName;  // 0x308
+        base::UnkStrIdMember sLabelName_member;
     };
     union {
         base::UnkStrIdMember field_0x310;
@@ -37,9 +37,9 @@ static inline UnkGuiObj* Label(UnkPowerDescriptionButton_ovb0097* self) {
 }
 
 void fn_7100b62f9c(UnkPowerDescriptionButton_ovb0097* self, const CStrId* text) {
-    self->description = *text;
-    if (self->description.data != &g_string_pool->empty) {
-        fn_71011ecfbc(static_cast<UnkGuiLabel*>(Label(self)), reinterpret_cast<const char32_t*>(&self->description));
+    self->sLabelName = *text;
+    if (self->sLabelName.data != &g_string_pool->empty) {
+        fn_71011ecfbc(static_cast<UnkGuiLabel*>(Label(self)), reinterpret_cast<const char32_t*>(&self->sLabelName));
         fn_71011cd5a0(Label(self));
     }
 }
@@ -47,7 +47,7 @@ void fn_7100b62f9c(UnkPowerDescriptionButton_ovb0097* self, const CStrId* text) 
 void fn_7100b6308c(UnkPowerDescriptionButton_ovb0097* self) {
     self->vtable = g_unk_7101a9dcb0 + 0x10;
     self->field_0x310.~UnkStrIdMemberOf();
-    self->description_member.~UnkStrIdMemberOf();
+    self->sLabelName_member.~UnkStrIdMemberOf();
     CRntString_Destroy(&self->sPowerDescription);
     CRntString_Destroy(&self->sPowerName);
     fn_71011bf1a4(reinterpret_cast<char*>(self));

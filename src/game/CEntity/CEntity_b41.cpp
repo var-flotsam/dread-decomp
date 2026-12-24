@@ -23,7 +23,7 @@ UnkReflValue CEntity_InvokeGetter_oBBox(void*, char* obj) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, &g_type_base_spatial_CAABox, &box, false);
     return r;
 }
@@ -58,7 +58,7 @@ UnkReflValue CEntity_InvokeGetter_bIsInFrustum(void*, char* obj) {
     bool value = result;
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);

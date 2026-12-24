@@ -40,7 +40,7 @@ UnkReflValue CActor_InvokeGetter_sActorDefName(void*, char* obj) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, type, value, true);
     return r;
 }

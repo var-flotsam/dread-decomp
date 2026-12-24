@@ -27,10 +27,10 @@ void refl_AddAttributes(CClass* cls) {
 }
 void refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("tTravellingDirections", true), &g_type_TShinesparkTravellingDirectionFlagSet, 0x6c, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_TShinesparkTravellingDirectionFlagSet, s32(base::reflection::refl_GetEnumZero<0x71726b0940>()));
+    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_TShinesparkTravellingDirectionFlagSet, s32(base::reflection::refl_GetZeroValue<0x71726b0940>()));
     field0->attrs.Add<const char*>(base::reflection::attr::Description(), "Play camera animation when travelling towards these directions");
     CVariable* field1 = AddReflectedField(cls, CStrId("tSituations", true), &g_type_TCoolShinesparkSituation, 0x70, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_TCoolShinesparkSituation, s32(base::reflection::refl_GetEnumZero<0x71726b0950>()));
+    field1->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_TCoolShinesparkSituation, s32(base::reflection::refl_GetZeroValue<0x71726b0950>()));
     field1->attrs.Add<const char*>(base::reflection::attr::Description(), "Play camera animation only in these situations");
     DREAD_REFLECTED_FIELD(f32, "fTargetSlomo", 0x74, (DefaultValue, 1.0f), (Description, "While playing Cool Shinespark, apply this slomo to the game"));
     DREAD_REFLECTED_FIELD(f32, "fTargetSlomoInterpolation", 0x78, (DefaultValue, 1.0f));

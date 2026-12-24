@@ -2,7 +2,7 @@
 // applies and, if so, lets it act (+0x58), clears +0x58 and, for kind 2, passes the message on to the
 // game manager's object fn_7100df5460 returns (fn_7100305818); then looks the owner's (+0x30)
 // sub-object at +0x220 up for CCharClassCantFireTrack's record (fn_710117b08c) and, when found, sends
-// it the record's string id hash with mode 0 and second descriptor g_anim_time_ref_from_player_frames when the record's
+// it the record's string id hash with mode 0 and second descriptor g_anim_time_ref_from_playing_frames when the record's
 // flag (+0x28) is set, else g_anim_time_ref_start (first descriptor g_action_blend_time_zero). Returns whether the
 // message applied. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
@@ -65,7 +65,7 @@ bool fn_7100831aa0(UnkFireComponent_b57* self, UnkFireMessage_b57* message, u32 
             mode.id = 0;
             const AnimTimeRef* start;
             if (record->bBufferInputActionSynchronized)
-                start = &g_anim_time_ref_from_player_frames;
+                start = &g_anim_time_ref_from_playing_frames;
             else
                 start = &g_anim_time_ref_start;
             base::reflection::UnkReflTypeIdArg mask;

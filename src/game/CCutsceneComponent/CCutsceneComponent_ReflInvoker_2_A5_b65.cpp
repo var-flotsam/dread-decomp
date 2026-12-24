@@ -33,7 +33,7 @@ base::reflection::CTypedValue fn_71007ade14(void* data, void* object, base::refl
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }

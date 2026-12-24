@@ -2,7 +2,8 @@
 // while sliding (a handle at +0x4e0, stopped with fn_7100072328 as in src/game/CPlayerInfo/
 // CPlayerInfo_Pending_ovb0071.cpp), the progress (+0x348) rescaled between the two travel times (+0x334,
 // +0x338) by the current speed (between +0x408 and +0x40c by how much of +0x410 is left), the colliders
-// switched on or off and the glow material faded with the speed. Names and layouts are placeholders.
+// switched on or off and the glow material faded with the magnet's intensity.
+// Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"
@@ -154,7 +155,7 @@ struct UnkMagnetSlidingBlock_b0086 {
     f32 field_0x408;
     f32 field_0x40c;
     f32 field_0x410;
-    f32 speed;  // 0x414
+    f32 magnet_intensity;  // 0x414
     u8 pad_0x418[0x4e0 - 0x418];
     UnkHandle rumble;  // 0x4e0
 
@@ -255,17 +256,17 @@ struct UnkMagnetColliderRecord_b0086 {
     UnkEntry* field_0x28;  // 0x28
 };
 
-// Turns the block's colliders on or off and applies the matching speed (zero while the timer at
+// Turns the block's colliders on or off and applies the matching magnet intensity (zero while the timer at
 // +0x358 runs, as fn_710092103c).
-void CMagnetSlidingBlockComponent_SetCollidersAndSpeed(UnkMagnetSlidingBlock_b0086* self, bool on) {
+void CMagnetSlidingBlockComponent_SetCollidersAndMagnetIntensity(UnkMagnetSlidingBlock_b0086* self, bool on) {
     UnkOut_71008651c8 found(0xf);
     CCollisionComponent_CollectRecordsBySecondaryId(self->owner->colliders, &g_unk_71727375d0, &found);
     for (UnkStruct_71008651c8_Entry** it = found.data; it != found.data + found.count; ++it)
         fn_7100d35a98(reinterpret_cast<UnkMagnetColliderRecord_b0086*>(*it)->field_0x28, on);
-    self->speed = on ? 1.0f : 0.0f;
+    self->magnet_intensity = on ? 1.0f : 0.0f;
     if (fn_710002fb70(self->timer))
-        self->speed = 0.0f;
-    CMagnetSlidingBlockComponent_SendMaterialColorChange(reinterpret_cast<CMagnetSlidingBlockComponent*>(self), self->speed);
+        self->magnet_intensity = 0.0f;
+    CMagnetSlidingBlockComponent_SendMaterialColorChange(reinterpret_cast<CMagnetSlidingBlockComponent*>(self), self->magnet_intensity);
     found.Free();
 }
 

@@ -73,7 +73,7 @@ UnkDisplayObjectDef_ovb0108* fn_7100b06708(ReflectedObject* source) {
         UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, def, true);
         fn_71000f0568(&target, &value, 0xc);
         fn_71000a1c60(&value);

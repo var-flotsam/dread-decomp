@@ -58,7 +58,7 @@ s32 fn_7100371808(UnkSetEndAnimAction_l371808* self) {
         if (valid && target && IsSet_l371808(target)) {
             u64 hash = target->data->Key();
             u32 mode = self->bForce;  // only the id word of the argument
-            const void* desc = self->bSyncWithCurrent ? static_cast<const void*>(&g_anim_time_ref_from_player_fraction)
+            const void* desc = self->bSyncWithCurrent ? static_cast<const void*>(&g_anim_time_ref_from_playing_fraction)
                                                       : static_cast<const void*>(&g_anim_time_ref_start);
             base::reflection::UnkReflTypeIdArg mask;
             mask.id = base::global::timeline::AllLayers().bits;

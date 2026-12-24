@@ -115,7 +115,7 @@ void fn_710097f2dc(Unk_l97f2dc* self, void* arg) {
     UnkReflValue value;
     value.data = nullptr;
     value.type = nullptr;
-    value.kind = 2;
+    value.alloc_flags = 2;
     value.by_reference = 1;
     self->ReadValue(arg, &value);
     if (UnkGun_l97f2dc* gun = reinterpret_cast<UnkGun_l97f2dc*>(

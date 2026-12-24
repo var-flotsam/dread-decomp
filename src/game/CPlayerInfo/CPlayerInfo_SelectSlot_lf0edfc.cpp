@@ -69,7 +69,7 @@ static inline UnkReflValue ReturnOne_lf0edfc(s32& one) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, type, &one, false);
     return r;
 }

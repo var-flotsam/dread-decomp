@@ -308,7 +308,7 @@ UnkGuiDisplayObject* fn_71011b63c4(UnkGuiRoot* root, UnkButtonTemplate_ovb0108* 
         UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, &object.ptr, true);
         fn_71000f0568(&target, &value, 0xc);
         fn_71000a1c60(&value);

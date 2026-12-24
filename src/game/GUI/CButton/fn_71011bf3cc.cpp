@@ -1,5 +1,5 @@
 // GUI::CButton unit: the button's accept. After the display object's handler, a button inside a GUI::CList
-// tells the list and plays the list sound; otherwise it plays the accept sound (unless muted), sends
+// tells the list and plays the list sound; otherwise it plays the accept sound (unless bDebugBehaviour is set), sends
 // "OnAccept", and when its target answers to "OnAccept" watches the target's set, else calls vf_0x268.
 // Names and layouts are placeholders.
 #include "base/DeferredSet.h"
@@ -49,7 +49,7 @@ struct UnkButtonAccept_l1bf3cc {
     u8 pad_0x8[0x118];
     UnkGuiDisplayObject* parent;  // 0x120
     u8 pad_0x128[0x128];
-    bool muted;  // 0x250
+    bool bDebugBehaviour;  // 0x250
     u8 pad_0x251[0x7];
     base::DeferredSet<void>* watch;  // 0x258
     u8 pad_0x260[0x18];
@@ -76,7 +76,7 @@ void fn_71011bf3cc(UnkButtonAccept_l1bf3cc* self) {
         fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f01a0), self);
         return;
     }
-    if (!self->muted)
+    if (!self->bDebugBehaviour)
         fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f01a8), self);
     self->SendEvent("OnAccept", false);
     if (UnkButtonTarget_l1bf3cc* target = self->target) {

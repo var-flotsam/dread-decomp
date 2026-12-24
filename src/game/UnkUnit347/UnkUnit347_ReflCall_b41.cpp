@@ -28,7 +28,7 @@ UnkReflValue fn_7100264040(void*, char* obj, UnkReflValue* const* args) {
     void* v = fn_71002634f8(target, p0, p1);
     const auto* type = reinterpret_cast<const base::reflection::CType*>(fn_71002295ac());
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);

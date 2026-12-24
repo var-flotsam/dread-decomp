@@ -14,7 +14,7 @@ UnkReflValue CSpriteGrid_InvokeGetter_CellDefaultSpriteSheetItem(void*, char* ob
     CStrId value = fn_71011fd7a0(*reinterpret_cast<char**>(obj + 8));
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);

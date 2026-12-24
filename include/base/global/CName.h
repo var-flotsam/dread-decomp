@@ -3,6 +3,8 @@
 // base::global::CName: a name kept as its 64-bit hash (fn_7100001570, the hash of `length`
 // bytes). The name comes from reflection (fn_710000fd7c describes it); reflected default
 // values build one from a literal.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/global/CStrId.h"
 #include "types.h"

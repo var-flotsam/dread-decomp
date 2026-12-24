@@ -539,7 +539,7 @@ void CGrabComponent_RequestAnimAndClearTarget(UnkGrabComponent_ovb0057* self) {
             base::reflection::UnkReflTypeIdArg mask;
             mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
-                          &g_anim_time_ref_from_player_frames, &mask);
+                          &g_anim_time_ref_from_playing_frames, &mask);
         }
     }
     ResetRef(&self->target);

@@ -1,7 +1,7 @@
 // behaviortree::CRotateToPlayer's unit: runs the action. The unit direction from the actor (+0x18) to the
 // actor it acts against (fn_7100d7c990), along x only when +0x34 is set, goes as the desired direction to
 // the actor's target object (+0x298, fn_71006f4b0c) or else to its effect sink (+0x218, fn_71010c7e6c).
-// Returns 2 when +0x2c is set, 5 otherwise. Names and layouts are placeholders.
+// Returns 2 (running) when bKeepRunning (+0x2c) is set, 5 (done) otherwise. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/CVector.h"
@@ -68,7 +68,7 @@ struct UnkRotateToPlayer_l38f50c {
     u8 pad_0x0[0x18];
     UnkActor* actor;  // 0x18
     u8 pad_0x20[0xc];
-    bool done;  // 0x2c
+    bool bKeepRunning;  // 0x2c
     u8 pad_0x2d[7];
     bool horizontal;  // 0x34
 };
@@ -97,5 +97,5 @@ s32 fn_710038f50c(UnkRotateToPlayer_l38f50c* self) {
         params.dir.has = true;
         fn_71010c7e6c(sink, &params, 0);
     }
-    return self->done ? 2 : 5;
+    return self->bKeepRunning ? 2 : 5;
 }

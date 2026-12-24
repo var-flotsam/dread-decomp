@@ -102,8 +102,8 @@ struct UnkFollowPathRequest_l647864 {
     UnkRequestPath path;  // 0x38
     UnkRequestValue<u32> path_index;  // 0x44
     UnkRequestValue<f32> field_0x4c;
-    UnkRequestValue<f32> min_distance;  // 0x54
-    UnkRequestValue<f32> max_distance;  // 0x5c
+    UnkRequestValue<f32> hare_distance;  // 0x54
+    UnkRequestValue<f32> acceleration;  // 0x5c
     UnkRequestValue<f32> field_0x64;
     UnkRequestValue<f32> field_0x6c;
     UnkRequestValue<f32> field_0x74;
@@ -137,8 +137,8 @@ struct UnkFollowPathRequest_l647864 {
         path.has = false;
         path_index.has = false;
         field_0x4c.has = false;
-        min_distance.has = false;
-        max_distance.has = false;
+        hare_distance.has = false;
+        acceleration.has = false;
         field_0x64.has = false;
         field_0x6c.has = false;
         field_0x74.has = false;
@@ -249,17 +249,17 @@ s32 fn_7100647864(UnkQuetzoaFollowPath_l647864* self) {
                 }
 
                 f32* speed = &self->speed_factor;
-                f32 max_distance = 1.0f;
+                f32 acceleration = 1.0f;
                 if (self->turning_to_path) {
                     const f32 limit = Lerp_l647864(0.2f, 1.0f, share);
                     *speed = *speed < limit ? *speed : limit;
-                    max_distance = 10.0f;
+                    acceleration = 10.0f;
                 } else {
                     self->speed_factor = 1.0f;
                     if (self->flee)
                         *speed = self->speed_multiplier;
                     else
-                        max_distance = 0.5f;
+                        acceleration = 0.5f;
                 }
 
                 const Vector3 at = self->owner->Position();
@@ -267,7 +267,7 @@ s32 fn_7100647864(UnkQuetzoaFollowPath_l647864* self) {
                 if (offset.x * self->last_velocity.x + offset.y * self->last_velocity.y +
                         offset.z * self->last_velocity.z <
                     0.0f) {
-                    max_distance = 100.0f;
+                    acceleration = 100.0f;
                     *speed = 0.0f;
                 }
                 {
@@ -276,8 +276,8 @@ s32 fn_7100647864(UnkQuetzoaFollowPath_l647864* self) {
                     self->last_velocity.y = velocity.y;
                     self->last_velocity.z = velocity.z;
                 }
-                request.max_distance.value = max_distance;
-                request.max_distance.has = true;
+                request.acceleration.value = acceleration;
+                request.acceleration.has = true;
                 request.speed.Set(*speed);
                 fn_71006f4b0c(navigation, &request, 0);
             } else {

@@ -30,7 +30,7 @@ UnkReflValue fn_7100accfc8(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, reinterpret_cast<const CType*>(&g_type_SWorldGraphNode), node, true);
     return r;
 }

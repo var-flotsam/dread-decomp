@@ -16,9 +16,9 @@ struct UnkTrackStateName {
 struct UnkToStateTrack {
     u8 unk_0x0[0x18];
     UnkTrackStateName* state;
-    bool has_blend;
+    bool bMaintainFrame;
     u8 pad_0x21[0x3];
-    s32 blend_mode;
+    s32 eMaintainFrameMode;
     s32 frames;
     bool flag;
     u8 pad_0x2d[0x3];
@@ -32,8 +32,9 @@ static inline AnimTime Seconds(f32 value) {
 
 void fn_7100d2a9bc(UnkToStateTrack* self, ActionInsertRequest* out) {
     out->action = self->state->hash;
-    if (self->has_blend) {
-        const AnimTimeRef* start = self->blend_mode == 1 ? &g_anim_time_ref_from_player_frames : &g_anim_time_ref_from_player_fraction;
+    if (self->bMaintainFrame) {
+        const AnimTimeRef* start = self->eMaintainFrameMode == 1 ? &g_anim_time_ref_from_playing_frames
+                                                                  : &g_anim_time_ref_from_playing_fraction;
         out->start = *start;
     } else {
         s32 frames = self->frames;

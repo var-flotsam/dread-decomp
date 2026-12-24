@@ -1955,7 +1955,7 @@ address,size,name,name_source,subsystem,status
 0x710007f240,216,StringBuffer_Differs,inferred,unknown,m
 0x710007f320,148,CRntString_Less,inferred,script/bindings?,O
 0x710007f3b4,48,CRntString_Append,inferred,unknown,O
-0x710007f3e4,384,CRntString_AppendChars,inferred,game/components?,m
+0x710007f3e4,384,CRntString_AppendText,inferred,game/components?,m
 0x710007f564,72,CRntString_AppendCString,inferred,unknown,O
 0x710007f5ac,52,CRntString_AppendChar,inferred,unknown,O
 0x710007f5e0,84,CRntString_AppendFloat,inferred,unknown,O

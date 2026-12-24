@@ -45,7 +45,7 @@ struct UnkScopedKey_lb09d80 : UnkReflValue {
     UnkScopedKey_lb09d80() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
     ~UnkScopedKey_lb09d80() { fn_71000a1c60(this); }

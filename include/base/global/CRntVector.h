@@ -5,6 +5,8 @@
 // mercury-engine-data-structures entry names it). The layout is shared by CType+0x90 (default-constructed
 // there: growth step 10, flags 0x3e) and the parameter-type list of a reflected function
 // (CFunction+0x8, filled by fn_7100a19530).
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include <new>
 
@@ -22,10 +24,12 @@ inline nn::os::ThreadType* AnyThread() {
     return reinterpret_cast<nn::os::ThreadType*>(-1);
 }
 
-// The allocator interface, its slots named from the three implementations behind it: the default allocator
+// The allocator interface, its slots named from three of the implementations behind it: the default allocator
 // (vtable 0x7101a1ac38, base::UnkDefaultAllocator, which GetDefaultAllocator hands out), its
 // sub-allocators (vtable 0x7101a1ab48, base::UnkSubAllocator; base/UnkDefaultAllocator.h) and the block
-// pool (vtable 0x7101a1a4c8, base::BlockPool; base/BlockPool.h). Most users reach it only through
+// pool (vtable 0x7101a1a4d8, base::BlockPool; base/BlockPool.h). Others are a second sub-allocator table
+// (0x7101a1bbb8) and the allocators of strings with inline storage (0x7101a194c8 and five like it); the slots'
+// comments below don't speak for them. Most users reach it only through
 // Allocate, Free and GetAllocationSize. The slot names are inferred.
 //
 // The interface has 25 slots, all declared below in table order: the default allocator's table has exactly
@@ -45,12 +49,14 @@ struct IAllocator {
     virtual void SetAllocationDisabled(bool disabled);
     virtual bool IsAllocationDisabled();
     // The thread the allocator serves, AnyThread() (the sub-allocator's initial value) for any: the default
-    // allocator's Allocate takes memory from a sub-allocator whose owner is the current thread or any
-    // (fn_71000813a4 compares it with nn::os::GetCurrentThread()). The default allocator ignores the set and
-    // reads AnyThread().
+    // allocator's Allocate tries its third sub-allocator ("Extra") only when that one's owner is the current thread
+    // or any (fn_71000813a4 compares it with nn::os::GetCurrentThread()), and doesn't ask the others' owners. The
+    // default allocator ignores the set and reads AnyThread().
     virtual void SetOwnerThread(nn::os::ThreadType* thread);
     virtual nn::os::ThreadType* GetOwnerThread();
-    // `size` bytes aligned to `align`, with the allocation flags.
+    // `size` bytes. `align` is the alignment asked for (the pool ignores it, and the default allocator uses 8 when
+    // `flags` is 6 or 0x15). No implementation read tests a bit of `flags`: the default allocator compares it whole
+    // with 6 and 0x15 to pick a sub-allocator, and the others ignore it, so it may be a kind and not flags.
     virtual void* Allocate(u64 size, u64 align, u32 flags);
     virtual void Free(void* ptr);
     // The usable size of an allocation.
@@ -68,13 +74,13 @@ struct IAllocator {
     // (0x71000836a0). Nothing calls it on an allocator.
     virtual void vf_0x68();
     // Documented unknown: slot 14 (0x70) is empty in the pool (0x7100075760) and the sub-allocator
-    // (0x71000814fc); the default allocator (0x7100082f5c) forwards it to its first sub-allocator. Nothing
-    // calls it on an allocator.
+    // (0x71000814fc); the default allocator (0x7100082f5c) forwards it to its first sub-allocator. When an
+    // allocation fails, fn_7100082f6c calls it on each sub-allocator, before slots 21, 20, 22 and 17.
     virtual void vf_0x70();
     // Slot 15 (0x78): the pool's count of blocks in use (0x7100075764); 0 in the sub-allocator and the
     // default allocator.
     virtual u32 GetUsedBlockCount();
-    // Slot 16 (0x80): the pool clears that count (0x710007576c); the other two do nothing.
+    // Slot 16 (0x80): the pool clears that count (0x710007576c); the sub-allocator and the default one do nothing.
     virtual void ResetUsedBlockCount();
     // Slot 17 (0x88): allocations outstanding: the pool's blocks in use (0x7100075774), the sum over the
     // default allocator's four (0x7100083374), 0 in the sub-allocator.
@@ -83,9 +89,9 @@ struct IAllocator {
     // default allocator's four (0x71000834b8), 0 in the sub-allocator. The graphics set-up reads the
     // default allocator's around its pools (fn_7100153f40), as does fn_710029958c with slot 17.
     virtual u64 GetFreeSize();
-    // Slot 19 (0x98): the most bytes in use at once. The name is inferred from the default allocator, which
-    // sums it over its four apart from slot 20 (0x710008344c); the pool keeps no high-water mark and gives
-    // its current use (0x71000757bc tail-calls its slot 20); 0 in the sub-allocator.
+    // Slot 19 (0x98): the used size again in the pool (0x71000757bc tail-calls its slot 20), a sum of its own over
+    // the default allocator's four (0x710008344c), 0 in the sub-allocator. What sets it apart from slot 20 isn't
+    // known: "peak" is a guess.
     virtual u64 GetPeakUsedSize();
     // Slot 20 (0xa0): bytes in use: the pool's block size times its blocks in use (0x71000757c8), the sum
     // over the default allocator's four (0x71000833e0), 0 in the sub-allocator. The frame statistics report
@@ -95,14 +101,14 @@ struct IAllocator {
     // (0x71000814c4), the sum over the default allocator's four (0x7100083524).
     virtual u64 GetTotalSize();
     // Documented unknown: slot 22 (0xb0) returns 0 in all three (0x71000757e0, 0x71000814ac,
-    // 0x7100083624). Nothing calls it on an allocator.
+    // 0x7100083624). When an allocation fails, fn_7100082f6c calls it on each sub-allocator and drops the result.
     virtual u64 vf_0xb0();
     // Documented unknown: slot 23 (0xb8) returns 0 in all three (0x71000757e8, 0x71000814b4,
     // 0x710008362c). Nothing calls it on an allocator.
     virtual u64 vf_0xb8();
-    // Slot 24 (0xc0): the largest single allocation: the pool's block size (0x71000757f0), the largest
-    // block the sub-allocator's heap still hands out (0x7100081504, by a binary search), the default
-    // allocator's first sub-allocator's (0x7100083590).
+    // Slot 24 (0xc0): the largest single allocation: the pool's block size (0x71000757f0). The
+    // sub-allocator's (0x7100081504) is a binary search over its heap bounded by twice its free size, which it reports
+    // as 0, so it gives 0, and so does the default allocator, which asks its first sub-allocator (0x7100083590).
     virtual u64 GetMaxAllocationSize();
 };
 
@@ -119,8 +125,9 @@ base::IAllocator* GetDefaultAllocator();
 // Allocates `size` bytes from that allocator (its Allocate, 8-byte aligned) with the given flags: the
 // single-object allocation (singletons created on first use are built in it).
 void* AllocateObject(u64 size, u32 flags);
-// The same, beside operator new[]: callers put an element count in front of the block and free it with
-// operator delete[] (the system start-up fn_71001325d0 takes the RomFS cache with flags 0x16).
+// The same, beside operator new[]; freed with operator delete[]. Callers with arrays of objects put an element
+// count in front of the block; the system start-up fn_71001325d0 takes the RomFS cache with it as plain bytes
+// (flags 0x16).
 void* AllocateArray(u64 size, u32 flags);
 // Allocates from `allocator`, or from the default allocator when it is null.
 void* AllocateFrom(u64 size, u32 flags, u64 align, base::IAllocator* allocator);
@@ -144,7 +151,7 @@ struct CRntVector {
     u32 capacity = 0;
     u32 step = 10;  // capacity grows to the next multiple of this
     // Whether GrowAt grows the array to an index past its end; the name is inferred from GrowAt
-    // (fn_71000305d8, fn_71002b9ed8), the only code that reads it.
+    // (fn_71000305d8, fn_71002b9ed8), the only code known to test it (copies and moves pass it on).
     bool grow_on_access = true;
     u32 flags = 0x3e;  // passed to the allocator
     IAllocator* allocator = GetDefaultAllocator();
@@ -280,7 +287,7 @@ struct CRntVector {
     u32 GrownCapacity(u32 n) const { return (n / step + 1) * step; }
 
     // Grows the array to exactly `n` elements, value-initialising the new ones; a smaller `n` only
-    // lowers the count, destroying nothing (the bucket array of the map constructor in
+    // lowers the count (seen only for elements with nothing to destroy; the bucket array of the map constructor in
     // src/game/CPowerBombMovement/CPowerBombMovement_Map_ovb0015.cpp).
     void Resize(u32 n) {
         u32 old = count;
@@ -465,7 +472,8 @@ struct CRntVector {
         ++count;
     }
 
-    // Grows the array to at least n elements, moving the elements over and freeing the old array
+    // Makes room for n elements (the capacity becomes n; the count stays), moving the elements over and freeing the
+    // old array
     // (fn_710001e4e8 for base::core::AssetName; fn_7100c77cd0 inlines it).
     void Reserve(u32 n) {
         if (capacity < n) {

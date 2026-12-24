@@ -115,7 +115,7 @@ struct UnkPopUpView_lb5f184 : UnkGuiDisplayObject {
     u8 pad_0x318[0x10];
     CStrId close_script;                       // 0x328
     UnkPopUpHandler_lb5f184 on_message_accept;  // 0x330
-    UnkPopUpHandler_lb5f184 on_accept;          // 0x340
+    UnkPopUpHandler_lb5f184 on_prompt_accept;   // 0x340
     UnkPopUpHandler_lb5f184 on_back;            // 0x350
     u8 pad_0x360[0x44];
     f32 panel_alpha;  // 0x3a4
@@ -191,7 +191,7 @@ bool fn_7100b5f184(UnkPopUp_b6032c* popup, const CStrId* text, const CStrId* scr
     self->kind = 0;
     self->close_script = CStrId::Empty();
     self->on_back.Clear();
-    self->on_accept.Clear();
+    self->on_prompt_accept.Clear();
     self->on_message_accept.Clear();
     self->close_script = *script;
     self->on_message_accept = reinterpret_cast<const UnkPopUpHandler_lb5f184&>(handler);

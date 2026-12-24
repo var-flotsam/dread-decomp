@@ -11,6 +11,8 @@
 // base::global::StringPoolStorage's (base/global/CStrId.h, src/base/global/StringPoolStorage.cpp);
 // the insert, find and release are StringPool_Insert, StringPool_Find and StringPool_Release; what
 // they share besides the layout is in base/global/StringPoolInternals.h.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/global/CRntString.h"
 #include "base/global/ChainedHashSet.h"
@@ -19,19 +21,21 @@
 namespace base::global {
 
 struct StringPool;
+struct UnkStringBlock;
 
 // A pooled string (0x48 bytes), what an id points at. The pool builds it (StringPool_Insert; its own
 // empty one in its constructor): the pool's copy of the text, the count, the string, whether the copy
 // is the pool's, the read count. The names are inferred.
 struct StringPoolEntry {
-    // The pool's own copy of the text, when it keeps one (null in the empty entry).
-    char* heap_copy;
+    // The string heap's block (base/global/UnkStringHeap.h) holding the pool's own copy of the text; null when it
+    // keeps none, as in the empty entry.
+    UnkStringBlock* heap_block;
     // How many ids hold the entry.
     s32 ref_count;  // 0x8
     // The string itself (0x10 to 0x40), of which only the text and the key are read through an id.
     CRntString string;
     // The flag the entry was created with (StringPool_Insert's last argument, the string-id constructors'
-    // `flag`): when set and there is text, the pool copies the text into heap_copy and the string refers to
+    // `flag`): when set and there is text, the pool copies the text into heap_block's memory and the string refers to
     // the copy. The pool's empty entry has it set.
     bool copy_text;  // 0x40
     // How often the text was read (StrIdBase::Text).
@@ -39,7 +43,8 @@ struct StringPoolEntry {
 
     // The key, the string's 64-bit hash (the timeline and parasite lookups).
     u64 Key() const { return string.key; }
-    // The bucket hash: the key folded to one word.
+    // The bucket hash of the sets keyed by string ids: the key folded to one word (the pool's own set takes the
+    // key's low word).
     u32 Hash() const { return static_cast<u32>(Key() ^ (Key() >> 32)); }
     // The whole string, for the calls that take the CRntString by reference.
     const CRntString& String() const { return string; }
@@ -70,11 +75,11 @@ struct StringPool {
     // A byte the constructor clears and nothing reads; the name says just that (inferred). Its one access in
     // the binary is the constructor's store (fn_710007fe68, at 0x710007fe94): the pool's own functions (insert,
     // find, release, the destructor) do not touch it, and no load through either pool pointer's GOT slot
-    // (8,868 of them) is followed by a byte read at +8.
+    // is followed by a byte read at +8.
     bool unused_flag;
-    // The empty string, which every default id points at. It is in the set as well, under the key -1.
+    // The empty string, which every default id points at. The set holds a copy of it, under the key -1.
     StringPoolEntry empty;  // 0x10
-    // Every entry, the empty one included, by key.
+    // Every entry, the copy of the empty one included, by key.
     StringPoolSet set;  // 0x58
 };
 static_assert(__builtin_offsetof(StringPool, empty) == 0x10, "StringPool layout");

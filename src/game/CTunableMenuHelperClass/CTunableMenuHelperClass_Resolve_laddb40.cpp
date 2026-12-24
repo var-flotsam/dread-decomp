@@ -42,7 +42,7 @@ static inline void InitPathParts(UnkStrList30* list) {
 static inline void SetEmpty(UnkReflValue* v) {
     v->data = nullptr;
     v->type = nullptr;
-    v->kind = 2;
+    v->alloc_flags = 2;
     v->by_reference = 1;
 }
 
@@ -58,7 +58,7 @@ struct OwnedValue {
 
     // A reference to the object `data` points to, of type `type`.
     OwnedValue(const CType* type, void* data) {
-        value.kind = 2;
+        value.alloc_flags = 2;
         value.data = nullptr;
         value.type = nullptr;
         fn_71000a18d4(&value, type, data, true);

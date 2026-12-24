@@ -52,8 +52,8 @@ void fn_710032a3b4(base::reflection::ReflectedObject* ability, const UnkCoolShin
         self->name = base::global::CStrId::Empty();
 
     if (force || (active != 0 && !(self->state && self->state->kind - 3u < 2))) {
-        self->travelling = base::reflection::refl_GetEnumZero<0x71726b0940>();
-        self->situation = base::reflection::refl_GetEnumZero<0x71726b0950>();
+        self->travelling = base::reflection::refl_GetZeroValue<0x71726b0940>();
+        self->situation = base::reflection::refl_GetZeroValue<0x71726b0950>();
     }
     if (!force) {
         if (active == 0)

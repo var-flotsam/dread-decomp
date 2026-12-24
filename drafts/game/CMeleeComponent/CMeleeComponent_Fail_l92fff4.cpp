@@ -121,7 +121,7 @@ bool fn_710092fff4(UnkMeleeComponent_l92fff4* self, UnkMeleeActor_l92fff4* other
             request.action = track->sAction.data->Key();
             request.start = AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, (f32)track->frame};
             if (track->from_player)
-                request.start = g_anim_time_ref_from_player_frames;
+                request.start = g_anim_time_ref_from_playing_frames;
         } else if (fn_71009e12d0(self->actor->player)) {
             request.action = reinterpret_cast<UnkIdTable_l92fff4&>(GameManagerIdTable()).field_0x17b0.data->Key();
         } else if (self->actor->player->active) {

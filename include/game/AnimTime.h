@@ -26,14 +26,14 @@ static_assert(sizeof(AnimTime) == 0x8, "AnimTime layout");
 // counted back from the end (fn_7100b8dff0 resolves each to seconds).
 enum AnimTimeOrigin : s32 {
     kAnimTimeAbsolute = 0,
-    kAnimTimeFromPlayer = 1,
-    kAnimTimeFromPlayerToEnd = 2,
+    kAnimTimeFromPlaying = 1,
+    kAnimTimeFromPlayingToEnd = 2,
 };
 
 // A point on an animation's clock: an origin, a unit and a value. The start of an ActionInsertRequest:
 // fn_7100b8dff0 turns it into seconds; InitActionEnumStatics (0x7100b8e430) writes the unit's eight presets
 // (0x7172769740 to 0x7172769794, each origin with each unit); 0x7100d2c654 stores fToFrame as an absolute
-// value in frames and 0x7100d2a9bc iFrame, or the "from player" preset in frames or as a fraction for
+// value in frames and 0x7100d2a9bc iFrame, or the "from playing" preset in frames or as a fraction for
 // CCharClassToStateTrack's eMaintainFrameMode Frame and Pct.
 struct AnimTimeRef {
     AnimTimeOrigin origin;
