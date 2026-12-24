@@ -71,7 +71,7 @@ struct UnkGloveState_l9aea30 {
     u32 surface;  // 0x1c0: 0 a wall, 1 a ceiling, 2 a slope
     u8 pad_0x1c4[0x1d0 - 0x1c4];
     UnkSegment2D segment;  // 0x1d0
-    u8 pad_0x1e8[0x254 - 0x1e8];
+    u8 pad_0x1e4[0x254 - 0x1e4];
     bool field_0x254;
     u8 pad_0x255[0x260 - 0x255];
     CVector2D stick;       // 0x260

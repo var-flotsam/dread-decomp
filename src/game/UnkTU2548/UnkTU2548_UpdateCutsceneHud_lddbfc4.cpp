@@ -51,6 +51,8 @@ struct UnkTunable2661_l06a818;
 f32 fn_710106a818(UnkTunable2661_l06a818* self);
 void fn_7100132af0(bool);
 
+// The time's format by language, from language 1.
+extern const char* const g_unk_7101aa98e0[] __attribute__((visibility("hidden")));
 // The positions of the text label and of the time label.
 __attribute__((visibility("hidden"))) extern const base::math::CVector2D g_unk_7101aa9948[2];
 
@@ -205,6 +207,15 @@ static inline bool NeedsRoot(UnkGuiDisplayObject* label) {
             (fn_71011cde14(label)->field_0x3c && (fn_71011ceac0(label) || fn_71011ceb34(label))));
 }
 
+// The GUI root, its global's address loaded again.
+// CLEANUP(steering): barrier: keeps this load of the global's address on its own
+static inline UnkGuiRoot* RootAgain() {
+    UnkGuiRoot** slot = &g_unk_717271e8f8;
+    // Keeps this load of the global's address apart from the one the label was created with.
+    asm("" : "+r"(slot));
+    return *slot;
+}
+
 // Creates the label of the intro pages, hidden, on the root's menu.
 static UnkGuiDisplayObject* NewLabel(UnkGuiRoot* root, const CStrId& name) {
     auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
@@ -217,6 +228,7 @@ static UnkGuiDisplayObject* NewLabel(UnkGuiRoot* root, const CStrId& name) {
     }
     return label;
 }
+// CLEANUP(steering): barrier: RootAgain's
 static void CreateTextLabel(UnkVisorHud_ddbfc4* self) {
     self->text_label = NewLabel(g_unk_717271e8f8, CStrId("PrologueTextLabel", true));
     fn_71011d0088(self->text_label, true);
@@ -229,13 +241,14 @@ static void CreateTextLabel(UnkVisorHud_ddbfc4* self) {
     fn_71011ed084(self->text_label, 1);
     View(self->text_label)->SetDepth(-500000);
     fn_71011cde44(self->text_label, 2);
-    fn_71011d968c(g_unk_717271e8f8->menu, self->text_label);
+    fn_71011d968c(RootAgain()->menu, self->text_label);
     fn_71011cdce8(self->text_label, false);
     fn_71011cdc30(self->text_label, false);
     self->text_label->vf_0xa0();
 }
 
 // The same for the label of the countdown.
+// CLEANUP(steering): barrier: RootAgain's
 static void CreateTimeLabel(UnkVisorHud_ddbfc4* self) {
     {
         UnkGuiRoot* root = g_unk_717271e8f8;
@@ -257,7 +270,7 @@ static void CreateTimeLabel(UnkVisorHud_ddbfc4* self) {
     fn_71011ed084(self->time_label, 1);
     View(self->time_label)->SetDepth(-500000);
     fn_71011cde44(self->time_label, 2);
-    fn_71011d968c(g_unk_717271e8f8->menu, self->time_label);
+    fn_71011d968c(RootAgain()->menu, self->time_label);
     fn_71011cdce8(self->time_label, false);
     fn_71011cdc30(self->time_label, false);
     self->time_label->vf_0xa0();
@@ -319,33 +332,38 @@ static inline void FadeMusicWithShot() {
     MusicVolume()->Set(in * out);
 }
 
+// Takes the HUD down when the cutscene is over: the music, the labels and the screen effects.
+static void Stop(UnkVisorHud_ddbfc4* self) {
+    MusicVolume()->Set(1.0f);
+    for (u32 channel = 0; channel < 79; ++channel) {
+        if (channel != 25 && channel != 26)
+            fn_7100f00f4c(Music(), channel, true);
+    }
+    fn_710020ac34(&self->widget->toggle, false);
+    if (self->text_label) {
+        fn_71011b57c4(g_unk_717271e8f8, self->text_label);
+        self->text_label = nullptr;
+    }
+    if (self->time_label) {
+        fn_71011b57c4(g_unk_717271e8f8, self->time_label);
+        self->time_label = nullptr;
+    }
+    ClearEffect("CRT_SCANLINE");
+    ClearEffect("COLOR_TINT");
+    self->countdown = 600.0f;
+    self->page_delay = 5.0f;
+    self->active = false;
+    self->caption_shown = false;
+    self->blink = false;
+    self->blink_time = 0.5f;
+    self->progress = 0.0f;
+}
+
+// CLEANUP(steering): barrier: RootAgain's keeps the root's address from being kept across the labels' set-up
 void fn_7100ddbfc4(UnkVisorHud_ddbfc4* self, f32 dt) {
     if (!fn_7100219c4c(g_unk_7101d47300) || fn_7101198688(g_unk_7101d47330)) {
-        if (!self->active)
-            return;
-        MusicVolume()->Set(1.0f);
-        for (u32 channel = 0; channel < 79; ++channel) {
-            if (channel != 25 && channel != 26)
-                fn_7100f00f4c(Music(), channel, true);
-        }
-        fn_710020ac34(&self->widget->toggle, false);
-        if (self->text_label) {
-            fn_71011b57c4(g_unk_717271e8f8, self->text_label);
-            self->text_label = nullptr;
-        }
-        if (self->time_label) {
-            fn_71011b57c4(g_unk_717271e8f8, self->time_label);
-            self->time_label = nullptr;
-        }
-        ClearEffect("CRT_SCANLINE");
-        ClearEffect("COLOR_TINT");
-        self->countdown = 600.0f;
-        self->page_delay = 5.0f;
-        self->active = false;
-        self->caption_shown = false;
-        self->blink = false;
-        self->blink_time = 0.5f;
-        self->progress = 0.0f;
+        if (self->active)
+            Stop(self);
         return;
     }
 
@@ -365,22 +383,8 @@ void fn_7100ddbfc4(UnkVisorHud_ddbfc4* self, f32 dt) {
         bool time_shown = shot == 4 || shot == 7 || shot == 11;
         self->countdown -= dt;
         // The time's format: a point or a comma before the hundredths, by language.
-        const char* format;
-        switch (fn_710119c9f4(Language())) {
-        case 1:
-        case 5:
-        case 7:
-        case 8:
-        case 10:
-        case 11:
-        case 12:
-        case 13:
-            format = "%s%d:%s%d.%s%d";
-            break;
-        default:
-            format = "%s%d:%s%d,%s%d";
-            break;
-        }
+        const s32 language = fn_710119c9f4(Language());
+        const char* format = language >= 1 && language <= 13 ? g_unk_7101aa98e0[language - 1] : "%s%d:%s%d,%s%d";
 
         if (!self->text_label)
             CreateTextLabel(self);

@@ -145,7 +145,7 @@ struct UnkBallAI_l5d013c {
     bool field_0x14738;
     u8 pad_0x14739[0xb];
     UnkSegment2D edge;  // 0x14744
-    u8 pad_0x1475c[0x28];
+    u8 pad_0x14758[0x2c];
     u32 field_0x14784;
 };
 static_assert(__builtin_offsetof(UnkBallAI_l5d013c, edge) == 0x14744, "layout");

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b6d740,6760,drafts/game/GUI/CSamusMenuComposition/CSamusMenuComposition_Open_lb6d740.cpp,control flow,8.0,1540,laneb11,SHAPE 94.7%: same instructions apart from register allocation in the category loop: the original keeps g_empty
+0x7100b6d740,6760,drafts/game/GUI/CSamusMenuComposition/CSamusMenuComposition_OnEvent_lb6d740.cpp,control flow,8.0,1539,laneb12,99.2% of opcodes in order; same frame and slots; one steering barrier at the item loop's top; left: registers only (where the empty text is kept; two item-id paths; one swap)

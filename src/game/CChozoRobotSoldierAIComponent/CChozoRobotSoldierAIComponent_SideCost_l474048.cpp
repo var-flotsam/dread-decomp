@@ -47,24 +47,30 @@ struct UnkPathStep_l474048 {
     u8 pad_0x0[0x8];
     u16 cell;
     u8 side;
-    u8 pad_0xb[0x115];
-};
+    u8 pad_0xb[0x115];};
 
 struct UnkPathSteps_l474048 {
-    void** vtable;
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual u32 Count();  // vf_0x28
     u8 pad_0x8[0x4];
     UnkPathStep_l474048 steps[0x10];  // 0xc
-
-    u32 Count() { return reinterpret_cast<u32 (*)(UnkPathSteps_l474048*)>(vtable[0x28 / 8])(this); }
 };
 
 // The path a soldier plans to follow.
 struct UnkSoldierPath_l474048 {
-    void** vtable;
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual bool IsValid();  // vf_0x20
     u8 pad_0x8[0x8];
     UnkPathSteps_l474048 steps;  // 0x10
 
-    bool IsValid() { return reinterpret_cast<bool (*)(UnkSoldierPath_l474048*)>(vtable[0x20 / 8])(this); }
+    UnkPathSteps_l474048* Steps() { return &steps; }
 };
 static_assert(sizeof(UnkSoldierPath_l474048) == 0x1220, "layout");
 
@@ -115,6 +121,8 @@ inline bool IsAt(UnkPositionObject_l474048* position, u32 cell, u32 side) {
     return at.side == (u8)side;
 }
 
+// CLEANUP(steering): barrier: keeps the path steps' address computed from the path's address
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 f32 fn_7100474048(UnkSoldierAI_l474048* self, UnkCostTarget_l474048* target, u32 cell, u32 side, f32* pair,
                   UnkSlot_n* slot, f32 value) {
     f32 cost = fn_710110f4f4(reinterpret_cast<UnkSelf_n*>(self), reinterpret_cast<UnkOther_n*>(target), cell,
@@ -123,8 +131,8 @@ f32 fn_7100474048(UnkSoldierAI_l474048* self, UnkCostTarget_l474048* target, u32
         fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(g_unk_71726cca00)));
     if (list->count != 0) {
         bool occupied = false;
-        bool passed = false;
         bool mine = false;
+        bool passed = false;
         for (UnkSoldierEntry_l474048* entry : *list) {
             UnkSoldierAI_l474048* ai = entry ? entry->ai : nullptr;
             if (!ai)
@@ -136,15 +144,18 @@ f32 fn_7100474048(UnkSoldierAI_l474048* self, UnkCostTarget_l474048* target, u32
             }
             if (!passed && ai->has_path) {
                 UnkSoldierPath_l474048* path = ai->Path();
-                if (path->IsValid()) {
-                    for (u64 i = 0; i < path->steps.Count(); i++) {
+                const bool is_valid = path->IsValid();
+                UnkSoldierPath_l474048* counted = path;
+                // Keeps the steps' address a step from the path's, not a second offset from the soldier's.
+                asm("" : "+r"(counted));
+                if (is_valid) {
+                    UnkPathSteps_l474048* steps = counted->Steps();                    for (u64 i = 0; i < steps->Count(); i++) {
                         const UnkPathStep_l474048& step = path->steps.steps[i];
                         if (step.cell != (u16)cell)
                             continue;
                         const bool same_side = step.side == (u8)side;
                         if (ai == self) {
-                            if (same_side)
-                                mine = true;
+                            mine = mine || same_side;
                         } else if (same_side) {
                             passed = true;
                             break;

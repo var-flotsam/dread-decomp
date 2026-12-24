@@ -31,6 +31,7 @@
 #include "game/UnkTilePoint.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game_s2/WeakHandle.h"
+#include "../../../src/game/UnkSmRequest_A5_b73.h"
 #include "reflected/CCharClassIgnoreRodotukSuckAttackTrack.h"
 #include "reflected/CSamusAirMovementState/CParams.h"
 #include "types.h"
@@ -158,32 +159,13 @@ struct UnkMachine_l66b638 {
     }
 
     void SwitchTo(u32 id) {
-        if (current && current->id == id)
-            return;
-        UnkState_l66b638* state = Find(id);
-        bool found = false;
-        if (state)
-            found = true;
-        else if (id != 0)
-            return;
-        UnkStateBase_l66b638* next = state ? static_cast<UnkStateBase_l66b638*>(state) : nullptr;
-        if (current) {
-            current->OnExit(id);
-            OnExited(current, next);
-        }
-        previous = current;
-        current = state;
-        if (found) {
-            next->OnEnter(previous ? previous->id : 15);
-            OnEntered(previous, next);
-        }
+        SwitchState_A5_b73<15, true>(reinterpret_cast<UnkSmMachine_A5_b73*>(this), id,
+                               reinterpret_cast<UnkSmState_A5_b73*>(current));
     }
 
     void SwitchToPending() {
-        if (pending < 15) {
+        if (pending < 15)
             SwitchTo(pending);
-            pending = 15;
-        }
     }
 };
 static_assert(__builtin_offsetof(UnkMachine_l66b638, busy) == 0xa8, "layout");
@@ -241,27 +223,36 @@ struct UnkSuckBomb_l66b638 : ReflectedObject {
         fn_7100aaa7d8(reinterpret_cast<UnkBombExplodeMovement_ovb0078*>(this),
                       reinterpret_cast<UnkBombTargetActor_ovb0078*>(actor_), true);
     }
-    // Whether no other attack draws it in.
-    bool IsFreeFor(UnkActor* owner) const {
-        return !sucker || !sucker->target || sucker->target == reinterpret_cast<UnkWeakTarget*>(owner);
-    }
+    // The actor whose attack draws it in, or null.
+    UnkActor* Sucker() const { return sucker ? reinterpret_cast<UnkActor*>(sucker->target) : nullptr; }
 };
 static_assert(__builtin_offsetof(UnkSuckBomb_l66b638, sucker) == 0x4b0, "layout");
 
+// A counted reference to a bomb's weak handle (an UnkRefPtr, read as what it holds).
+struct UnkSuckBombRef_l66b638 {
+    WeakHandle* handle;
+
+    bool IsEmpty() const { return handle == nullptr; }
+    UnkSuckBomb_l66b638* Target() const { return reinterpret_cast<UnkSuckBomb_l66b638*>(handle->target); }
+    UnkSuckBomb_l66b638* Get() const { return handle ? Target() : nullptr; }
+    const UnkRefPtr& Ref() const { return *reinterpret_cast<const UnkRefPtr*>(this); }
+};
+
 struct UnkSuckBombList_l66b638 {
-    UnkRefPtr* data;
+    UnkSuckBombRef_l66b638* data;
     u32 count;
 
-    UnkRefPtr* begin() { return data; }
-    UnkRefPtr* end() { return data + count; }
+    UnkSuckBombRef_l66b638* begin() { return data; }
+    UnkSuckBombRef_l66b638* end() { return data + count; }
 };
 
 // The bombs the attack draws in.
 struct UnkSuckedList_l66b638 : UnkRefList_l59cecc {
-    s32 IndexOf(const UnkRefPtr& key) const {
+    // Where the reference to `key`'s object is, or -1; `empty` says whether `key` has no handle.
+    s32 IndexOf(const UnkSuckBombRef_l66b638& key, bool empty) const {
         u32 i = 0;
         for (UnkRefNode_l59cecc* n = head; n; n = n->next, ++i) {
-            if (RefTarget(n->ref) == RefTarget(key))
+            if (reinterpret_cast<const UnkSuckBombRef_l66b638&>(n->ref).Get() == (empty ? nullptr : key.Target()))
                 return static_cast<s32>(i);
         }
         return -1;
@@ -299,6 +290,8 @@ struct UnkSuck_l66b638 {
 static_assert(__builtin_offsetof(UnkSuck_l66b638, pulling) == 0x68, "layout");
 static_assert(__builtin_offsetof(UnkSuck_l66b638, cone_changed) == 0x108, "layout");
 
+static inline f32 Squared(f32 v) { return v * v; }
+
 static inline CVector3D Pos(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
@@ -331,9 +324,12 @@ static inline void StartEffect(UnkPlayerInfoEffect_lf0dac0* info, const Vector3&
     CPlayerInfo_ActivateWithLoopingRumble(info, &pos, a, b, c, d, &up, source);
 }
 
-// The bomb a reference points at, or null.
-static inline UnkSuckBomb_l66b638* BombOf(const UnkRefPtr& ref) {
-    return reinterpret_cast<UnkSuckBomb_l66b638*>(RefTarget(ref));
+static inline UnkActor* ActorOf(const UnkSuckBomb_l66b638* bomb) { return bomb ? bomb->actor : nullptr; }
+
+// Whether no other attack draws the bomb in.
+static inline bool IsFree(const UnkSuck_l66b638* self, const UnkSuckBomb_l66b638* bomb) {
+    UnkActor* sucker = bomb->Sucker();
+    return !sucker || sucker == self->owner;
 }
 
 // The weak handle of `target`, created on first use.
@@ -366,6 +362,7 @@ static inline void RequestAir(UnkMachine_l66b638* machine, UnkParams_l66b638* pa
         machine->SwitchToPending();
 }
 
+// CLEANUP(steering): barrier, goto: SwitchState_A5_b73's (UnkSmRequest_A5_b73.h), which this inlines
 void fn_710066b638(UnkSuck_l66b638* self) {
     auto* ai = CastTo<UnkRodotukAI_l66b638>(static_cast<ReflectedObject*>(self->owner->field_0x240), fn_7100671df8);
     UnkActor* owner = self->owner;
@@ -452,20 +449,23 @@ void fn_710066b638(UnkSuck_l66b638* self) {
         }
     }
 
-    for (UnkRefPtr& ref : *reinterpret_cast<UnkSuckBombList_l66b638*>(fn_7100aa9ecc())) {
-        UnkSuckBomb_l66b638* held = BombOf(ref);
+    for (UnkSuckBombRef_l66b638& ref : *reinterpret_cast<UnkSuckBombList_l66b638*>(fn_7100aa9ecc())) {
+        UnkSuckBomb_l66b638* held = ref.Get();
         UnkSuckBomb_l66b638* bomb = held ? CastExisting(held, fn_7100aa9174) : nullptr;
-        UnkActor* actor = BombOf(ref) && held ? BombOf(ref)->actor : nullptr;
-        if (actor && bomb && !self->caught && !bomb->exploded && bomb->IsFreeFor(self->owner)) {
+        const bool empty = ref.IsEmpty();
+        UnkActor* actor = nullptr;
+        if (!empty && held)
+            actor = ActorOf(ref.Target());
+        if (actor && bomb && !self->caught && !bomb->exploded && IsFree(self, bomb)) {
             if (!(fn_710066b560(reinterpret_cast<char*>(self), reinterpret_cast<char*>(actor)) & 1))
                 continue;
             CVector3D way = Pos(self->owner) - Pos(actor);
             f32 distance_sq = LengthSq(way);
             CVector3D dir = Normalized(way);
-            if (self->bombs.IndexOf(ref) < 0) {
+            if (self->bombs.IndexOf(ref, ref.IsEmpty()) < 0) {
                 auto* owner = reinterpret_cast<UnkWeakTarget*>(self->owner);
                 AssignRef(&bomb->sucker, owner ? WeakHandleOf(owner) : nullptr);
-                self->bombs.Add(ref);
+                self->bombs.Add(ref.Ref());
                 bomb->SetVelocity(dir * fn_7100672560(reinterpret_cast<char*>(ai)) + bomb->velocity);
             }
             if (distance_sq < def->bomb_radius * def->bomb_radius) {
@@ -474,16 +474,14 @@ void fn_710066b638(UnkSuck_l66b638* self) {
             } else {
                 bomb->acceleration = bomb->acceleration + dir * fn_710067259c(reinterpret_cast<char*>(ai));
             }
-        } else if (self->bombs.IndexOf(ref) >= 0) {
+        } else if (self->bombs.IndexOf(ref, empty) >= 0) {
             if (self->caught) {
-                f32 distance_sq = LengthSq(Pos(self->owner) - Pos(actor));
-                f32 radius = def->bomb_radius * 2.5f;
-                if (distance_sq < radius * radius)
+                if (LengthSq(Pos(self->owner) - Pos(actor)) < Squared(def->bomb_radius * 2.5f))
                     bomb->Explode(self->owner);
             }
             bomb->acceleration = bomb->acceleration + g_unk_7101647790;
             bomb->SetVelocity(g_unk_7101647790);
-            fn_710066c638(&self->bombs, ref);
+            fn_710066c638(&self->bombs, ref.Ref());
         }
     }
 }

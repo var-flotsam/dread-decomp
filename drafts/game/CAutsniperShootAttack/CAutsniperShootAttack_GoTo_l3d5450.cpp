@@ -35,6 +35,8 @@ struct UnkPointTarget_l3d5450 {
 struct UnkCallback_l3d5450 {
     void* object;
     void (*function)(void*);
+
+    void Clear() { new (this) UnkCallback_l3d5450(); }
 };
 
 template <class T>
@@ -50,27 +52,17 @@ struct UnkOption_l3d5450 : UnkOptionData_l3d5450<T> {
     void Clear() { new (this) UnkOption_l3d5450(); }
 };
 
-// A value of any type, empty until one is stored.
-struct UnkOptionValue_l3d5450 : UnkReflValue {
-    UnkOptionValue_l3d5450() {
-        data = nullptr;
-        type = nullptr;
-        kind = 2;
-        by_reference = 1;
+// Stores the object in the value: in place when it already holds a compatible type.
+static inline void Store(UnkReflValue* value, const CType* type, const void* object) {
+    const CType* current = value->type;
+    if (current && value->by_reference == 0 &&
+        (current == type ? type->m_copyAssign != nullptr : fn_710009d52c(type, current))) {
+        fn_71000a1cc8(value, type, object);
+    } else {
+        fn_71000a1c60(value);
+        fn_71000a18d4(value, type, object, false);
     }
-
-    // Stores the object: in place when the value already holds a compatible type.
-    void Store(const CType* new_type, const void* object) {
-        const CType* current = type;
-        if (current && by_reference == 0 &&
-            (current == new_type ? new_type->m_copyAssign != nullptr : fn_710009d52c(new_type, current))) {
-            fn_71000a1cc8(this, new_type, object);
-        } else {
-            fn_71000a1c60(this);
-            fn_71000a18d4(this, new_type, object, false);
-        }
-    }
-};
+}
 
 // The go-to-point request handed to the navigation (vtable g_unk_7101a25b38).
 struct UnkGotoParams_l3d5450 {
@@ -93,24 +85,26 @@ struct UnkGotoParams_l3d5450 {
     bool has_field_0x60;  // 0x68
     bool field_0x69;
     bool has_field_0x69;
-    UnkOptionValue_l3d5450 target;  // 0x70
-    bool has_target;                // 0x88
+    UnkReflValue target;  // 0x70
+    bool has_target;      // 0x88
 
-    UnkGotoParams_l3d5450() : callback() {
+    UnkGotoParams_l3d5450() {
         has_field_0x18 = false;
-        has_callback = false;
-        vtable = g_unk_7101a25b38 + 2;
         direction.Clear();
+        callback.Clear();
+        vtable = g_unk_7101a25b38 + 2;
+        has_callback = false;
         has_range = false;
         has_field_0x3d = false;
         has_field_0x3f = false;
         has_field_0x60 = false;
         has_field_0x69 = false;
+        target = base::reflection::refl_EmptyValue();
+        has_field_0x48 = false;
         has_target = false;
+        kind = 1;
         field_0x48[0] = 0;
         field_0x48[1] = 0;
-        has_field_0x48 = false;
-        kind = 1;
     }
     ~UnkGotoParams_l3d5450() {
         vtable = g_unk_7101a25b38 + 2;
@@ -119,7 +113,7 @@ struct UnkGotoParams_l3d5450 {
 
     void SetTarget(const UnkPointTarget_l3d5450& point) {
         has_target = true;
-        target.Store(fn_7100701c54(), &point);
+        Store(&target, fn_7100701c54(), &point);
     }
 };
 static_assert(__builtin_offsetof(UnkGotoParams_l3d5450, has_target) == 0x88, "layout");
@@ -198,10 +192,8 @@ void fn_71003d5450(UnkSelf_71003d5a14* attack, const UnkVec3_71003d5a14* __attri
         Vector3 min(0.0f, 0.0f, 0.0f);
         Vector3 max(0.0f, 0.0f, 0.0f);
         if (FindLimits(self->owner->ai, 2, &min, &max)) {
-            Vector3 limit = Choose(!self->use_max, min, max);
-            if (IsAt(self->owner, limit, 65.0f))
-                limit = Choose(!self->use_max, max, min);
-            *point = limit;
+            const Vector3 limit = Choose(!self->use_max, min, max);
+            *point = IsAt(self->owner, limit, 65.0f) ? Choose(!self->use_max, max, min) : limit;
         }
         if (ReflectedObject* ai = CastTo(self->owner->ai, fn_71003da2e0))
             static_cast<UnkAutsniperAI_l3d5450*>(ai)->field_0x27248 = false;

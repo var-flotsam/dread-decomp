@@ -351,6 +351,8 @@ void fn_7100b6d740(UnkSamusMenu_lb6d740* self, UnkGuiEvent_b49* event) {
         UnkMenuList_lb6d740* list = nullptr;
         u32 shown = 0;
         for (UnkMenuItem_lb6d740* item = category->begin(); item != category->end(); ++item) {
+            // Keeps the list and the count of items shown in registers through the loop.
+            asm("" : "+r"(list), "+r"(shown));
             auto* button = As<UnkGuiDisplayObject, fn_71011be400>(fn_71011d9508(container, PathOf(item->button_name)));
             if (!button)
                 continue;
