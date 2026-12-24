@@ -90,17 +90,17 @@ static inline bool InRange(f32 value, f32 lo, f32 hi) {
     return value >= lo && value <= hi;
 }
 
-// Returns 1 when a pattern was picked, else 0.
-s32 fn_71006dd3f8(UnkVulkranAI_l6dd3f8* self, UnkVulkranPattern_l6dd3f8* out, bool* mirrored) {
+// Returns whether a pattern was picked (the flag's lowest bit).
+bool fn_71006dd3f8(UnkVulkranAI_l6dd3f8* self, UnkVulkranPattern_l6dd3f8* out, bool* mirrored) {
     UnkVulkranTarget_l6dd3f8* target = self->Target();
     f32 angle = -1.0f;
     bool side = false;
     if (!target || !fn_71006dd640(self, &angle, &side))
-        return 0;
+        return false;
     *mirrored = !side;
 
     UnkVulkranPatterns_l6dd3f8* patterns = self->patterns;
-    bool found = false;
+    u32 found = 0;
     f32 best = 3.4028235e+38f;
     for (UnkVulkranPattern_l6dd3f8* p = patterns->data; p != patterns->data + patterns->count; ++p) {
         const UnkVulkranRanges_l6dd3f8& r = p->ranges;
@@ -117,7 +117,7 @@ s32 fn_71006dd3f8(UnkVulkranAI_l6dd3f8* self, UnkVulkranPattern_l6dd3f8* out, bo
             found = true;
         }
     }
-    return found;
+    return found & 1;
 }
 
 static inline CVector3D Axis(const Matrix44& m, int i) {

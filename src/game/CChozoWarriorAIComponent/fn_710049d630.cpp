@@ -2,26 +2,10 @@
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "UnkStatics_710049d630.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_710049d630 {
-    HeaderIds ids;
-    StrIdBase field_0x18;
-    StrIdBase field_0x20;
-    StrIdBase field_0x28;
-    StrIdBase field_0x30;
-    StrIdBase field_0x38;
-    StrIdBase field_0x40;
-    StrIdBase field_0x48;
-    StrIdBase field_0x50;
-    StrIdBase field_0x58;
-    u8 pad_0x60[0x28];
-    u8 field_0x88[8];
-    u8 pad_0x90[0x10];
-    u8 field_0xa0[8];
-};
-extern UnkStatics_710049d630 g_unk_71726d1248 __attribute__((visibility("hidden")));
 void fn_7100497b38(void* self, const StrIdBase* ids, u64 count);
 void fn_7100497e30(void* self);  // its destructor, as registered
 extern char g_unk_71726d10e0[];

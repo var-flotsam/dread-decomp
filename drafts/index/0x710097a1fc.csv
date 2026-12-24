@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710097a1fc,784,drafts/game/CCharacterMovement/CCharacterMovement_WalkFloor_l97a1fc.cpp,control flow,37.6,122,anyu1222n,control flow: ours 2 branches and 2 jumps short (the two slope reports merge or become selects). Draft is atte
+0x710097a1fc,784,drafts/game/CCharacterMovement/CCharacterMovement_WalkFloor_l97a1fc.cpp,control flow,74.0,49,laneb8,slope reports: ours copies the bool pointer (mov x9; x27) and shares one strb; the original keeps x27 in the f

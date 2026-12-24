@@ -31,8 +31,7 @@ struct UnkTailSmashAttack {
     UnkActor* owner;
 };
 
-// Called with the value, the limit and the second term (still in s0-s2; it may not read them).
-bool fn_7100696088(UnkScorpiusAI* ai, f32 value, f32 limit, f32 extra);
+bool fn_7100696088(UnkScorpiusAI* ai);
 
 bool fn_710068c284(UnkTailSmashAttack* self) {
     UnkScorpiusAI* ai = static_cast<UnkScorpiusAI*>(self->owner->field_0x240);
@@ -46,6 +45,6 @@ bool fn_710068c284(UnkTailSmashAttack* self) {
     f32 extra = cc->field_0x5a4;
     f32 limit = base + extra;
     if (value > limit)
-        return fn_7100696088(ai, value, limit, extra);
+        return fn_7100696088(ai);
     return false;
 }

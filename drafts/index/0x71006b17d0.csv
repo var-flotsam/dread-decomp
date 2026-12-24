@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006b17d0,888,drafts/game/CShakernautAIComponent/CShakernautAIComponent_Walk_l6b17d0.cpp,control flow,42.4,127,lean-c2,one extra branch (early returns vs one result flag); point copy loads x;y one by one where the original loads

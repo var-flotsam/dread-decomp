@@ -5829,6 +5829,7 @@ generated:0x71012040c8,unresolved,3,
 0x71004fbd00,unresolved,9,"classes: own-static 9; by: Claude; on: 2026-12-23; why: byte match of #1347: every reference counted is a function-local static of the function or of its inline helper, that static's guard, or the function's own jump table"
 0x7100507d24,unresolved,4,
 0x710050b928,unresolved,4,
+0x710050d150,unresolved,10,"classes: own-static 10; by: Claude; on: 2026-12-24; why: lane b batch b8: byte matches; every reference counted is one of the function's own local statics, its guard, or the exit destructor of its own list, at the addresses its matched code encodes"
 0x710050f04c,unresolved,8,"classes: own-static 8; by: Claude; on: 2026-12-23; why: byte match of #1347: every reference counted is a function-local static of the function or of its inline helper, that static's guard, or the function's own jump table"
 0x710050f824,unresolved,6,
 0x7100510548,unresolved,13,

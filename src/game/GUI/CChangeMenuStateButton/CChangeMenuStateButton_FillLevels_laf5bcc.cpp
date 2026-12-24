@@ -210,7 +210,8 @@ void fn_7100af5bcc(UnkWeakTarget* target, UnkBossRushCallback_lb4b26c callback) 
         if (UnkGuiDisplayObject* number = FindPart(button, kNumberLabel, fn_71011e8dfc))
             unk_gui::fn_71011ed0f0(number, level);
         if (UnkGuiDisplayObject* boss = FindPart(button, kNameLabel, fn_71011e8dfc))
-            fn_71011ecfbc(static_cast<UnkGuiLabel*>(boss), unk_gui::fn_7100af4650(level, 1));
+            fn_71011ecfbc(static_cast<UnkGuiLabel*>(boss),
+                          reinterpret_cast<const char32_t*>(&unk_gui::fn_7100af4650(level, true)));
         if (UnkGuiDisplayObject* time = FindPart(button, kTimeLabel, fn_71011e8dfc)) {
             const f32* best = record->best_level_times.Find(level);
             if (best != record->best_level_times.End())
