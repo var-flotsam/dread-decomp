@@ -9,6 +9,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU2733.h"
 #include "types.h"
 
@@ -30,7 +31,8 @@ struct UnkLayoutText {
 };
 static_assert(sizeof(UnkLayoutText) == 0x20, "UnkLayoutText placeholder layout");
 
-struct UnkDialogText : UnkGuiText {
+struct UnkDialogText {
+    u8 unk_0x0[0x20];
     ~UnkDialogText() { fn_7100066e44(this); }
 };
 
@@ -39,7 +41,6 @@ bool fn_71000671a0(const UnkWideTextCmp* self, const UnkWideTextCmp* other);
 // Appends a text.
 char* fn_7100067204(char* self, char* other);
 CRntString fn_710006c080(const char32_t* text);
-extern const u32 g_unk_7101648434[] __attribute__((visibility("hidden")));  // U""
 
 // The label's two texts and whether its keys are replaced.
 struct UnkLabelTexts {
@@ -100,8 +101,8 @@ static inline CRntString ToString(const UnkLayoutText& text) {
     return fn_710006c080(Chars(text));
 }
 
-static inline void Append(UnkLayoutText& text, const UnkGuiText& other) {
-    fn_7100067204(reinterpret_cast<char*>(&text), reinterpret_cast<char*>(const_cast<UnkGuiText*>(&other)));
+static inline void Append(UnkLayoutText& text, const UnkDialogText& other) {
+    fn_7100067204(reinterpret_cast<char*>(&text), reinterpret_cast<char*>(const_cast<UnkDialogText*>(&other)));
 }
 
 // Whether a character opens a key: a '#' while the label replaces keys.

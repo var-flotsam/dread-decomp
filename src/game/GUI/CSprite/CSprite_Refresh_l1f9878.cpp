@@ -266,7 +266,7 @@ static_assert(__builtin_offsetof(UnkSprite_l1f9878, use_color_mode_default) == 0
 
 struct UnkPixelScale_ovb0076 {
     u8 pad_0x0[0x10];
-    CVector2D scale;
+    base::math::CVector2D scale;
 };
 
 // Where an image's pixel scale is kept (never set in this unit).
