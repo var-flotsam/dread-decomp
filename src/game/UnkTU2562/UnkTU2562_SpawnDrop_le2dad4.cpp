@@ -358,6 +358,7 @@ static inline void InitPickable(UnkDropSlot_le2dad4* slot, UnkDropOwner_7c02dc o
                   flag, a, b, c, d, amount);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100e2dad4(void* manager, CStrId* item, Vector3* pos, void* d, UnkDropOwner_7c02dc owner, f32 g, f32 h,
                    f32 field_0x490, f32 field_0x494, f32 amount, f32 field_0x48c, UnkDropTable* table, void* linked,
                    const void* velocity, bool a, bool b, bool e, u8 mode, bool field_0x4e8, u32 field_0x498, void* i,
@@ -377,29 +378,33 @@ void fn_7100e2dad4(void* manager, CStrId* item, Vector3* pos, void* d, UnkDropOw
     start.z += 1.0f;
     InitPickable(slot, owner, *direction, linked, mode, field_0x4e8, g * 0.9f, h, field_0x490, field_0x494, amount);
 
-    for (u64 n = 0; n < table->count; ++n) {
-        UnkDropBillboards_le2dad4* billboards = FindBillboards(table->entries[n].field_0x38);
-        if (!billboards)
-            continue;
-        if (billboards->effect)
-            fn_71001f3224(billboards->effect + 0x18, true);
-        billboards->shown = true;
+    if (table->count) {
+        u64 n = 0;
+        do {
+            const UnkDropTableEntry& entry = table->entries[n];
+            UnkDropBillboards_le2dad4* billboards = FindBillboards(entry.field_0x38);
+            if (!billboards)
+                continue;
+            if (billboards->effect)
+                fn_71001f3224(billboards->effect + 0x18, true);
+            billboards->shown = true;
 
-        UnkDropBillboard_le2dad4* billboard = reinterpret_cast<UnkDropBillboard_le2dad4*>(
-            fn_7100e2e588(self, reinterpret_cast<UnkDroppedBillboardPool*>(billboards), item, table->entries[n],
-                          &start.x, PickFrame(table->entries[n])));
-        if (!billboard)
-            continue;
-        CColor4F color(1.0f, 1.0f, 1.0f, 1.0f);
-        PickColor(color, table->entries[n]);
-        billboard->color = color;
-        billboard->startColor = color;
-        billboard->field_0x12c = 0.0f;
-        fn_7100f05f90(pickable, reinterpret_cast<char*>(billboard));
+            UnkDropBillboard_le2dad4* billboard = reinterpret_cast<UnkDropBillboard_le2dad4*>(
+                fn_7100e2e588(self, reinterpret_cast<UnkDroppedBillboardPool*>(billboards), item, entry,
+                              &start.x, PickFrame(entry)));
+            if (!billboard)
+                continue;
+            CColor4F color(1.0f, 1.0f, 1.0f, 1.0f);
+            PickColor(color, entry);
+            billboard->color = color;
+            billboard->startColor = color;
+            billboard->field_0x12c = 0.0f;
+            fn_7100f05f90(pickable, reinterpret_cast<char*>(billboard));
+        } while (++n < table->count);
     }
 
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
-    if (player && f) {
+    if (f && player) {
         MoveToPlayer(slot);
         self->SetField94(index, true);
         self->SetFieldA8(index, true);

@@ -22,5 +22,10 @@ void fn_710014d150(UnkSetupSub_b0237* sub, void* block, u32 flag);
 void fn_710014d17c(UnkSetupSub_b0237* sub, UnkSetupArg_b0237* arg);
 void fn_710014cb98(UnkSetupSub_b0237* sub, u32 a, void* id, u32 b, u32 c);
 void fn_710014c864(UnkSetupSub_b0237* sub, void* p, u32 a);
-u64 fn_710014d1a0(UnkSetupSub_b0237* sub);
+struct UnkPass_l14d1a0;  // the pass as a whole, in the file that runs it
+u64 fn_710014d1a0(UnkPass_l14d1a0* self);
+// Runs a pass that was set up with the functions here.
+inline u64 RunPass_b0237(UnkSetupSub_b0237* sub) {
+    return fn_710014d1a0(reinterpret_cast<UnkPass_l14d1a0*>(sub));
+}
 void fn_710014cfb4(UnkSetupSub_b0237* sub, u32 a, f32* v);

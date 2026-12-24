@@ -1600,8 +1600,8 @@ address,size,name,name_source,subsystem,status
 0x710094a49c,32,fn_710094a49c,unknown,game?,O
 0x710094a4bc,12,fn_710094a4bc,unknown,game?,O
 0x710094a4c8,556,fn_710094a4c8,unknown,game?,U
-0x710094a6f4,964,fn_710094a6f4,unknown,game?,U
-0x710094aab8,408,fn_710094aab8,unknown,game?,U
+0x710094a6f4,964,fn_710094a6f4,unknown,game?,O
+0x710094aab8,408,fn_710094aab8,unknown,game?,O
 0x710094ac50,44,fn_710094ac50,unknown,game?,O
 0x710094ac7c,904,fn_710094ac7c,unknown,game?,O
 0x710094b004,36,fn_710094b004,unknown,game?,O
@@ -4783,7 +4783,7 @@ address,size,name,name_source,subsystem,status
 0x71009feb50,4,fn_71009feb50,unknown,game?,O
 0x71009feb54,36,fn_71009feb54,unknown,game?,O
 0x71009feb78,452,CShotVariableAngleLaunchConfig_SetUpLaunch,inferred,game?,O
-0x71009fed3c,1584,fn_71009fed3c,unknown,game?,U
+0x71009fed3c,1584,fn_71009fed3c,unknown,game?,O
 0x71009ff36c,456,fn_71009ff36c,unknown,game?,m
 0x71009ff534,28,CShotVariableAngleLaunchConfig::refl_GetDynamicClass,reflection,game,O
 0x71009ff550,12,CShotVariableAngleLaunchConfig::refl_Equals,reflection,game,O

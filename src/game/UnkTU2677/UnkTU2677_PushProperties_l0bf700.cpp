@@ -3,8 +3,7 @@
 // layouts are placeholders.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
-#include "../../../src/game_aca57c/UnkBufferString.h"
-#include "base/UnkSList.h"
+#include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -21,21 +20,59 @@ using base::math::CVector3D;
 
 using UnkText_l0bf700 = UnkBufferString<0x80, g_unk_7101a1b750>;
 
-CVector3D* fn_71010c0ff0(lua_State* L);
+base::math::CVector3D* fn_71010c0ff0(lua_State* L);
 
-struct UnkKeyListTag_l0bf700 {};
+// The keys of a bag's values, in a singly linked list. It lives on the stack only, so the order of its fields is
+// known from nothing but the order the original clears them in.
+struct UnkKeyList_l0bf700 {
+    struct Node {
+        u64 value;
+        Node* next;
+    };
 
-// The keys of a bag's values.
-struct UnkKeyList_l0bf700 : base::UnkSList<UnkKeyListTag_l0bf700> {
-    UnkKeyList_l0bf700() {
+    Node* tail;
+    u32 count;
+    Node* head;
+    base::IAllocator* allocator;
+    u32 flags;
+
+    UnkKeyList_l0bf700() : tail(nullptr), count(0), head(nullptr), allocator(GetDefaultAllocator()), flags(0x13) {}
+    ~UnkKeyList_l0bf700() { Clear(); }
+
+    void Clear() {
+        for (Node* node = head; node;) {
+            Node* next = node->next;
+            allocator->Free(node);
+            node = next;
+        }
+        tail = nullptr;
         count = 0;
         head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
     }
-    ~UnkKeyList_l0bf700() { Clear(); }
+
+    void PushBack(const u64& value) {
+        Node* node = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
+        if (!node)
+            return;
+        node->value = value;
+        node->next = nullptr;
+        if (count == 0) {
+            head = tail = node;
+            count = 1;
+        } else {
+            tail->next = node;
+            node->next = nullptr;
+            tail = node;
+            ++count;
+        }
+    }
 };
+
+// Adds the keys of the bag's values to `keys`, in the bag's order.
+static inline void CollectKeys(const PropertyBag& bag, UnkKeyList_l0bf700& keys) {
+    for (const PropertyRecord& record : bag.records)
+        keys.PushBack(record.key);
+}
 
 static inline RecordIter Find(PropertyBag* bag, u64 key) {
     return FindKeyRecord(RecordIter{bag->records.begin()}, RecordIter{bag->records.end()}, key);
@@ -109,8 +146,7 @@ void fn_71010bf700(lua_State* L, void* table) {
     PropertyBag* bag = static_cast<PropertyBag*>(table);
     lua_newtable(L);
     UnkKeyList_l0bf700 keys;
-    for (const PropertyRecord& record : bag->records)
-        keys.PushBack(record.key);
+    CollectKeys(*bag, keys);
     for (UnkKeyList_l0bf700::Node* node = keys.head; node; node = node->next) {
         u64 key = node->value;
         CStrId name;

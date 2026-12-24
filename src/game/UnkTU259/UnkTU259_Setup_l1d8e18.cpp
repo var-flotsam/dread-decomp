@@ -62,7 +62,7 @@ u64 fn_71001d8e18(UnkFilterPasses_l1d8e18* self, u64 id, f32 depth, f32 spread) 
     fn_710014cfb4(first, 1, view);
     fn_710014cfb4(first, 2, screen);
     fn_710014cfb4(first, 3, target);
-    id = fn_710014d1a0(first);
+    id = RunPass_b0237(first);
 
     UnkHandle* second_source = g_unk_716e595ed8;
     UnkHandle* third_source = g_unk_716e595ee0;
@@ -92,7 +92,7 @@ u64 fn_71001d8e18(UnkFilterPasses_l1d8e18* self, u64 id, f32 depth, f32 spread) 
     fn_710014cfb4(third, 1, none);
 
     fn_710014cb98(second, 0, &id, 1, 1);
-    id = fn_710014d1a0(second);
+    id = RunPass_b0237(second);
     fn_710014cb98(third, 0, &id, 1, 1);
-    return fn_710014d1a0(third);
+    return RunPass_b0237(third);
 }

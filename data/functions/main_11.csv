@@ -2860,7 +2860,7 @@ address,size,name,name_source,subsystem,status
 0x71011cd59c,4,fn_71011cd59c,unknown,unknown,O
 0x71011cd5a0,56,fn_71011cd5a0,unknown,gui?,O
 0x71011cd5d8,4,fn_71011cd5d8,unknown,gui?,O
-0x71011cd5dc,1620,fn_71011cd5dc,unknown,engine/reflection?,U
+0x71011cd5dc,1620,fn_71011cd5dc,unknown,engine/reflection?,O
 0x71011cdc30,100,fn_71011cdc30,unknown,unknown,O
 0x71011cdc94,84,fn_71011cdc94,unknown,gui?,O
 0x71011cdce8,300,fn_71011cdce8,unknown,gui?,O

@@ -12,13 +12,12 @@
 #include "game/UnkTU259.h"
 #include "types.h"
 
-struct UnkEntryArray_b0249;
 struct UnkOwner_b0154e;
 struct UnkEntry_b0154e;
 struct UnkViewport_b0154e;
 struct UnkScissor_b0154e;
 
-void ResizeStrIdEntryArray(UnkEntryArray_b0249* self, u32 count);
+void ResizeStrIdEntryArray(void* block, u32 arg);
 void fn_7100160b30(u32 a, u32 color, u32 c);
 void fn_710015c3f0(UnkBoundTarget* target);
 void fn_71001d476c(UnkRenderTargetA1* target, f32 a, f32 b, f32 c, f32 d);
@@ -99,7 +98,7 @@ struct UnkNamedValues_l14d1a0 {
 
     UnkNamedValue_l14d1a0& operator[](u32 index) {
         if (count < index + 1)
-            ResizeStrIdEntryArray(reinterpret_cast<UnkEntryArray_b0249*>(this), index + 1);
+            ResizeStrIdEntryArray(this, index + 1);
         return reinterpret_cast<UnkNamedValue_l14d1a0*>(storage)[index];
     }
 };
@@ -161,7 +160,6 @@ struct UnkPass_l14d1a0 {
     s32 MinFilter(u32 i) { return textures[i].min_filter; }
     s32 MagFilter(u32 i) { return textures[i].mag_filter; }
     void* Texture(u32 i) { return textures[i].texture; }
-    f32 ConstantValue(u32 i, u32 component) { return constants[i].values[component]; }
     UnkBoundTarget* TargetAt(u32 i) const { return targets[i]; }
     // The target whose texture is the pass's output.
     UnkBoundTarget* Output() const { return targets[0]; }
@@ -195,8 +193,27 @@ static_assert(__builtin_offsetof(UnkPass_l14d1a0, constants) == 0x6c8, "pass lay
 static_assert(__builtin_offsetof(UnkPass_l14d1a0, named_values) == 0x7cc, "pass layout");
 static_assert(__builtin_offsetof(UnkPass_l14d1a0, gfx) == 0xbf8, "pass layout");
 
-u64 fn_710014d1a0(UnkSetupSub_b0237* sub) {
-    auto* self = reinterpret_cast<UnkPass_l14d1a0*>(sub);
+// Sends each of the pass's constants to the program's uniform of that index.
+static void UploadConstants_l14d1a0(UnkPass_l14d1a0* self) {
+    if (!self->program)
+        return;
+    auto* state = static_cast<UnkUniformTables*>(fn_71001aa028(self->program));
+    const u32 n = self->constants.count;
+    for (u32 i = 0; i < n; ++i) {
+        u64 location;
+        const u32 uniform_id = fn_7100167cc0(i);
+        if (fn_71001aa0b4(self->program, 1, uniform_id, &location)) {
+            f32 value[4];
+            value[0] = self->constants[i].values[0];
+            value[1] = self->constants[i].values[1];
+            value[2] = self->constants[i].values[2];
+            value[3] = self->constants[i].values[3];
+            fn_710015e2d0(state, 1, location, 4, 1, value);
+        }
+    }
+}
+
+u64 fn_710014d1a0(UnkPass_l14d1a0* self) {
     if (!self->enabled || !self->Output())
         return reinterpret_cast<u64>(self->textures[0].texture);
 
@@ -206,21 +223,7 @@ u64 fn_710014d1a0(UnkSetupSub_b0237* sub) {
     void* output = nullptr;
     if (fn_71001d48cc(self->Target(), self->program, 1.0f)) {
         self->UploadUniforms();
-        if (self->program) {
-            auto* state = static_cast<UnkUniformTables*>(fn_71001aa028(self->program));
-            const u32 constant_count = self->constants.count;
-            for (u32 i = 0; i < constant_count; ++i) {
-                u64 location;
-                if (fn_71001aa0b4(self->program, 1, fn_7100167cc0(i), &location)) {
-                    f32 value[4];
-                    value[0] = self->ConstantValue(i, 0);
-                    value[1] = self->ConstantValue(i, 1);
-                    value[2] = self->ConstantValue(i, 2);
-                    value[3] = self->ConstantValue(i, 3);
-                    fn_710015e2d0(state, 1, location, 4, 1, value);
-                }
-            }
-        }
+        UploadConstants_l14d1a0(self);
         self->UploadNamedValues();
 
         void* objects[16] = {};

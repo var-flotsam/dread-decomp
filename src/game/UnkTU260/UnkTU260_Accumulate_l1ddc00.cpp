@@ -192,7 +192,7 @@ void fn_71001ddc00(UnkRenderOwner_b0237* owner) {
     fn_710014cff0(pass, &statics.projection_last.id, &statics.last_projection, 1);
     f32 params[4] = {g_unk_7101a1e9ac.x / 10.0f, g_unk_7101a1e9ac.y, g_unk_7101a1e9ac.z, g_unk_7101a1e9ac.w};
     fn_710014cfb4(pass, 0, params);
-    fn_710014d1a0(pass);
+    RunPass_b0237(pass);
 
     CopyMatrix(&statics.last_projection, projection);
     CopyMatrix(&statics.last_view, view);

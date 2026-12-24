@@ -97,8 +97,12 @@ UnkAreaObject_b189* fn_7100eeb730(UnkAreaMgr_b189* self, const base::math::CVect
 bool fn_710082fab0(UnkBeamGun_l82fab0* self, const Vector3* pos, const Vector3* dir, UnkLineCheck_l82fab0* check,
                    bool use_tree);
 // Starts the shot for the gun and its owner in a sub-area.
-void fn_7100ecc424(UnkProjectile_l85ddb4* projectile, UnkSPBShot_l85db1c* shot, UnkGun_l85ddb4* gun,
-                   UnkOwner_l85ddb4* owner, UnkAreaObject_b189* area, u32 flags);
+struct UnkShot_lecc424;
+struct UnkShotParams_lecc424;
+struct UnkShotSource_lecc424;
+struct UnkWeakTarget;
+void fn_7100ecc424(UnkShot_lecc424* self, const UnkShotParams_lecc424* params, UnkWeakTarget* shooter,
+                   UnkShotSource_lecc424* source, void* arg, bool flag);
 
 static inline UnkManager* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
@@ -123,27 +127,27 @@ static inline UnkAreaObject_b189* CameraArea() {
 
 // The owner's velocity as far as it goes the way of a shot fired along `dir` from the arm position `arm`.
 static inline Vector3 OwnerVelocity(const UnkGun_l85ddb4* gun, const UnkBeamVec_ovb0138* dir, u32 arm) {
-    Vector3 velocity(0.0f, 0.0f, 0.0f);
     if (!gun->owner || (gun->owner->grab && fn_710113d83c(gun->owner->grab)))
-        return velocity;
+        return Vector3(0.0f, 0.0f, 0.0f);
+    Vector3 velocity(0.0f, 0.0f, 0.0f);
     if (gun->owner->movement)
         velocity = gun->owner->movement->velocity;
     switch (arm) {
-    case 0:
-    case 2:
-    case 3:
-    case 4:
-        velocity.y = 0.0f;
+    case 1:
+        velocity.x = 0.0f;
+        if (velocity.y < 0.0f)
+            velocity.y = 0.0f;
         break;
     case 5:
         velocity.x = 0.0f;
         if (velocity.y > 0.0f)
             velocity.y = 0.0f;
         break;
-    case 1:
-        velocity.x = 0.0f;
-        if (velocity.y < 0.0f)
-            velocity.y = 0.0f;
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+        velocity.y = 0.0f;
         break;
     }
     if (velocity.x > 0.0f && dir->x <= 0.0f)
@@ -177,7 +181,9 @@ bool fn_710085ddb4(UnkSPBGun_l85db1c* self, UnkSPBShot_l85db1c* shot, const UnkB
     UnkAreaObject_b189* area = AreaAt(SubAreaManager(), pos);
     if (!area)
         area = CameraArea();
-    fn_7100ecc424(projectile, shot, gun, gun->owner, area, 0);
+    fn_7100ecc424(reinterpret_cast<UnkShot_lecc424*>(projectile), reinterpret_cast<const UnkShotParams_lecc424*>(shot),
+                  reinterpret_cast<UnkWeakTarget*>(gun), reinterpret_cast<UnkShotSource_lecc424*>(gun->owner), area,
+                  false);
     if (fn_710082fab0(reinterpret_cast<UnkBeamGun_l82fab0*>(self), reinterpret_cast<const Vector3*>(pos),
                       reinterpret_cast<const Vector3*>(dir), reinterpret_cast<UnkLineCheck_l82fab0*>(projectile), false))
         projectile->field_0x14a = false;

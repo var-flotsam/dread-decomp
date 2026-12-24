@@ -71,8 +71,10 @@ struct UnkPowerBeamGun_l8538e8 {
     u8 pad_0x8[0x10];
     UnkBeamOwner_l8538e8* owner;  // 0x18
 
-    UnkLaunchedShot_l8538e8* NewShot() {
-        return reinterpret_cast<UnkLaunchedShot_l8538e8* (*)(UnkPowerBeamGun_l8538e8*)>(vtable[0x40 / 8])(this);
+    // Slot 0x40: a shot of the kind `params` asks for, or null.
+    UnkLaunchedShot_l8538e8* NewShot(const UnkBeamShot_ovb0138* params) {
+        typedef UnkLaunchedShot_l8538e8* (*Fn)(UnkPowerBeamGun_l8538e8*, const UnkBeamShot_ovb0138*);
+        return reinterpret_cast<Fn>(vtable[0x40 / 8])(this, params);
     }
     f32 vf_0x180() { return reinterpret_cast<f32 (*)(UnkPowerBeamGun_l8538e8*)>(vtable[0x180 / 8])(this); }
     f32 vf_0x188() { return reinterpret_cast<f32 (*)(UnkPowerBeamGun_l8538e8*)>(vtable[0x188 / 8])(this); }
@@ -102,37 +104,37 @@ UnkAreaObject_b189* fn_7100eeb730(UnkAreaMgr_b189* self, const base::math::CVect
 
 // The owner's velocity a shot fired along `direction` starts with: none of it against the shot.
 static inline Vector3 StartVelocity(const UnkPowerBeamGun_l8538e8* self, const Vector3& direction, u32 aim) {
+    if (!self->owner || (self->owner->grab && fn_710113d83c(self->owner->grab)))
+        return Vector3(0.0f, 0.0f, 0.0f);
     Vector3 velocity(0.0f, 0.0f, 0.0f);
-    if (self->owner && !(self->owner->grab && fn_710113d83c(self->owner->grab))) {
-        if (UnkBeamPhysics_l8538e8* physics = self->owner->physics)
-            velocity = physics->velocity;
-        switch (aim) {
-        case 0:
-        case 2:
-        case 3:
-        case 4:
+    if (UnkBeamPhysics_l8538e8* physics = self->owner->physics)
+        velocity = physics->velocity;
+    switch (aim) {
+    case 1:
+        velocity.x = 0.0f;
+        if (velocity.y < 0.0f)
             velocity.y = 0.0f;
-            break;
-        case 1:
-            velocity.x = 0.0f;
-            if (velocity.y < 0.0f)
-                velocity.y = 0.0f;
-            break;
-        case 5:
-            velocity.x = 0.0f;
-            if (velocity.y > 0.0f)
-                velocity.y = 0.0f;
-            break;
-        }
-        if (velocity.x > 0.0f && direction.x <= 0.0f)
-            velocity.x = 0.0f;
-        else if (velocity.x < 0.0f && direction.x >= 0.0f)
-            velocity.x = 0.0f;
-        if (velocity.y > 0.0f && direction.y <= 0.0f)
+        break;
+    case 5:
+        velocity.x = 0.0f;
+        if (velocity.y > 0.0f)
             velocity.y = 0.0f;
-        else if (velocity.y < 0.0f && direction.y >= 0.0f)
-            velocity.y = 0.0f;
+        break;
+    case 0:
+    case 2:
+    case 3:
+    case 4:
+        velocity.y = 0.0f;
+        break;
     }
+    if (velocity.x > 0.0f && direction.x <= 0.0f)
+        velocity.x = 0.0f;
+    else if (velocity.x < 0.0f && direction.x >= 0.0f)
+        velocity.x = 0.0f;
+    if (velocity.y > 0.0f && direction.y <= 0.0f)
+        velocity.y = 0.0f;
+    else if (velocity.y < 0.0f && direction.y >= 0.0f)
+        velocity.y = 0.0f;
     return velocity;
 }
 
@@ -157,17 +159,13 @@ static inline void* AreaAt(const Vector3& position) {
     return cameras && cameras->area ? cameras->area->target : nullptr;
 }
 
-static inline f32 LengthSquared(const Vector3& v) {
-    return v.x * v.x + v.y * v.y + v.z * v.z;
-}
-
 bool fn_71008538e8(UnkPowerBeamGun_ovb0138* gun, UnkBeamShot_ovb0138* params, const UnkBeamVec_ovb0138& pos,
                    const UnkBeamVec_ovb0138& dir, const UnkBeamVec_ovb0138& side_dir, u32 id, bool flag) {
     auto* self = reinterpret_cast<UnkPowerBeamGun_l8538e8*>(gun);
     const Vector3& position = reinterpret_cast<const Vector3&>(pos);
     const Vector3& direction = reinterpret_cast<const Vector3&>(dir);
     const Vector3& side = reinterpret_cast<const Vector3&>(side_dir);
-    UnkLaunchedShot_l8538e8* shot = self->NewShot();
+    UnkLaunchedShot_l8538e8* shot = self->NewShot(params);
     if (!shot)
         return false;
 
@@ -181,7 +179,7 @@ bool fn_71008538e8(UnkPowerBeamGun_ovb0138* gun, UnkBeamShot_ovb0138* params, co
     shot->field_0x18 = self->vf_0x1a0();
     shot->field_0x1c = self->vf_0x1a8();
     shot->side = side;
-    if (LengthSquared(side) > 1.0f)
+    if (side.x * side.x + side.y * side.y + side.z * side.z > 1.0f)
         shot->field_0x8c = reinterpret_cast<const UnkPowerBeamTunable_l8538e8*>(&g_tunable_power_beam)->field_0x38;
     shot->start_velocity = StartVelocity(self, direction, id);
 

@@ -61,8 +61,8 @@ struct UnkPowerBeamGun_ovb0138 {
     bool field_0x1880;
 };
 
-void fn_71008538e8(UnkPowerBeamGun_ovb0138* self, UnkBeamShot_ovb0138* shot, const UnkBeamVec_ovb0138* pos,
-                   const UnkBeamVec_ovb0138* dir, const UnkBeamVec_ovb0138* side, u32 id, bool flag);
+bool fn_71008538e8(UnkPowerBeamGun_ovb0138* self, UnkBeamShot_ovb0138* shot, const UnkBeamVec_ovb0138& pos,
+                   const UnkBeamVec_ovb0138& dir, const UnkBeamVec_ovb0138& side, u32 id, bool flag);
 
 bool CPowerBeamGun_FireShot(UnkPowerBeamGun_ovb0138* self, UnkBeamShot_ovb0138* shot) {
     if (!self->owner || !self->vf_0x48())
@@ -91,7 +91,7 @@ bool CPowerBeamGun_FireShot(UnkPowerBeamGun_ovb0138* self, UnkBeamShot_ovb0138* 
         fn_710034f54c(self->owner->field_0x2b0, id, &dir);
     }
     UnkBeamVec_ovb0138 side = {-dir.y, dir.x, dir.z};
-    fn_71008538e8(self, shot, &pos, &dir, &side, id, false);
+    fn_71008538e8(self, shot, pos, dir, side, id, false);
     u32 kind = shot->field_0x4 ? 4 : 3;
     fn_7100ed6910(g_unk_71726af0b0, reinterpret_cast<const CVector3D*>(&pos), self->field_0x1874, kind, false);
     return true;

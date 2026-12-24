@@ -2,6 +2,7 @@
 // Starts the sound at that level if it is not playing, updates its level while it plays, and fades it out
 // once the level drops to the threshold. Names and layouts are placeholders.
 #include "base/UnkAtExit.h"
+#include "base/UnkNoArg.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/CSoundSystem.h"
@@ -22,7 +23,7 @@ static inline bool Playing(const base::snd::SoundHandle& handle) {
     return handle.ref && handle.ref->serial == handle.serial && handle.serial != -1 && handle.ref->object;
 }
 
-void fn_7100dadb30(void* self, f32 level, const CFilePathStrId* path, base::snd::SoundHandle* handle) {
+void fn_7100dadb30(UnkNoArg, f32 level, const CFilePathStrId* path, base::snd::SoundHandle* handle) {
     bool idle = !Playing(*handle);
     f32 threshold = g_unk_7101647adc;
     if (idle && threshold < level) {

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710084cd84,1660,drafts/game/CLockOnMissileGun/CLockOnMissileGun_FireShots_l84cd84.cpp,operations,94.7,21,lanec10,two spots: the order of two moves of the owner's velocity and the last test of the shot count that the original keeps after the loop's first check
+0x710084cd84,1660,drafts/game/CLockOnMissileGun/CLockOnMissileGun_FireShots_l84cd84.cpp,operations,95.2,19,lanec12,one instruction short; all else equal: ours threads the loop's entry check (shot > 2) past the last shot < 3 t

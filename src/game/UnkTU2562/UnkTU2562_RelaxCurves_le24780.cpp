@@ -79,7 +79,7 @@ static inline void* Singleton() {
     return p;
 }
 
-static inline f32 Lerp(f32 from, f32 to, f32 t) {
+inline f32 LerpFactor_le24780(const f32& from, const f32& to, f32 t) {
     return (to - from) * t + from;
 }
 
@@ -120,7 +120,7 @@ void fn_7100e24780() {
             f32 t = i / 300.0f;
             *reinterpret_cast<Vector3*>(fn_71000cc374(&record.offsets, i)) = fn_7100e2be9c(&curve, t);
             record.scales.GrowAt(i) =
-                Lerp(minFactor, maxFactor, (sinf(frequency * (t * 6.2831855f)) + 1.0f) * 0.5f) + 1.0f;
+                LerpFactor_le24780(minFactor, maxFactor, (sinf(frequency * (t * 6.2831855f)) + 1.0f) * 0.5f) + 1.0f;
         }
         fn_7100e1cfec(Singleton(), &g_unk_71727c1088[6], reinterpret_cast<UnkRecord_b218*>(&record));
     }
@@ -153,7 +153,7 @@ void fn_7100e24780() {
             f32 t = i / 300.0f;
             *reinterpret_cast<Vector3*>(fn_71000cc374(&record.offsets, i)) = fn_7100e2be9c(&curve, t);
             record.scales.GrowAt(i) =
-                Lerp(minFactor, maxFactor, (sinf(frequency * (t * 6.2831855f)) + 1.0f) * 0.5f) + 1.0f;
+                LerpFactor_le24780(minFactor, maxFactor, (sinf(frequency * (t * 6.2831855f)) + 1.0f) * 0.5f) + 1.0f;
         }
         fn_7100e1cfec(Singleton(), &g_unk_71727c1088[6], reinterpret_cast<UnkRecord_b218*>(&record));
     }
@@ -185,7 +185,7 @@ void fn_7100e24780() {
             f32 t = i / 400.0f;
             *reinterpret_cast<Vector3*>(fn_71000cc374(&record.offsets, i)) = fn_7100e2be9c(&curve, t);
             record.scales.GrowAt(i) =
-                Lerp(minFactor, maxFactor, (sinf(frequency * (t * 6.2831855f)) + 1.0f) * 0.5f) + 1.0f;
+                LerpFactor_le24780(minFactor, maxFactor, (sinf(frequency * (t * 6.2831855f)) + 1.0f) * 0.5f) + 1.0f;
         }
         fn_7100e1cfec(Singleton(), &g_unk_71727c1088[6], reinterpret_cast<UnkRecord_b218*>(&record));
     }

@@ -165,7 +165,7 @@ void fn_71001dd3a8(UnkRenderOwner_1dd3a8* self) {
     fn_710014cff0(sub, &s_proj_inv, &projection_inv, 1);
     fn_710014cfb4(sub, 0, &g_unk_7101a1e98c.x);
     fn_710014cfb4(sub, 1, texel);
-    fn_710014d1a0(sub);
+    RunPass_b0237(sub);
 
     // Blur the two downsampled targets, one direction after the other.
     void* blurred[2];
@@ -187,16 +187,16 @@ void fn_71001dd3a8(UnkRenderOwner_1dd3a8* self) {
 
     fn_710014c864(blur_a, self->slot_0x450, 0);
     fn_710014cb98(blur_a, 0, &blurred[0], 1, 1);
-    texture = reinterpret_cast<void*>(fn_710014d1a0(blur_a));
+    texture = reinterpret_cast<void*>(RunPass_b0237(blur_a));
     fn_710014c864(blur_b, self->slot_0x440, 0);
     fn_710014cb98(blur_b, 0, &texture, 1, 1);
-    texture = reinterpret_cast<void*>(fn_710014d1a0(blur_b));
+    texture = reinterpret_cast<void*>(RunPass_b0237(blur_b));
     fn_710014c864(blur_a, self->slot_0x450, 0);
     fn_710014cb98(blur_a, 0, &blurred[1], 1, 1);
-    texture = reinterpret_cast<void*>(fn_710014d1a0(blur_a));
+    texture = reinterpret_cast<void*>(RunPass_b0237(blur_a));
     fn_710014c864(blur_b, self->slot_0x448, 0);
     fn_710014cb98(blur_b, 0, &texture, 1, 1);
-    texture = reinterpret_cast<void*>(fn_710014d1a0(blur_b));
+    texture = reinterpret_cast<void*>(RunPass_b0237(blur_b));
 
     // Resolve into the new history slot.
     UnkSetupSub_b0237* resolve = &self->resolve;
@@ -218,6 +218,6 @@ void fn_71001dd3a8(UnkRenderOwner_1dd3a8* self) {
     fn_710014cff0(resolve, &s_view_inv, &view_inv, 1);
     fn_710014cff0(resolve, &s_proj_inv, &projection_inv, 1);
     fn_710014cfb4(resolve, 0, &g_unk_7101a1e98c.x);
-    fn_710014d1a0(resolve);
+    RunPass_b0237(resolve);
     fn_71001cdd70(self->target);
 }
