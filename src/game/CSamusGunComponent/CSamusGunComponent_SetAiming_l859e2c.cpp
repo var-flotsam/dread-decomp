@@ -59,7 +59,7 @@ static inline CGameBBPropID& Qid_l859e2c(UnkPropertyEx<>& item) {
 static inline bool AutofocusFree(UnkInventory* inventory) {
     if (!inventory || !fn_71011428bc(inventory, Qid_l859e2c(g_unk_717275ac18)))
         return false;
-    void* camera = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
     if (!camera)
         return false;
     ReflectedObject* ctrl = fn_71010e37f4(camera);

@@ -11,7 +11,8 @@
 #include "game/UnkTUInit.h"
 #include "types.h"
 
-// The unit's statics: the header ids, the two camera names and the class object's storage.
+// The unit's statics: the header ids, the names of the default near and far distances and the class
+// object's storage.
 struct UnkStatics_l0e7d30 {
     UnkTUHeader header;
     CStrId default_near;  // 0x18

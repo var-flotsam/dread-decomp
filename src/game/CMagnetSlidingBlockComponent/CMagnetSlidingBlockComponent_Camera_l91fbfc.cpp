@@ -80,7 +80,7 @@ void CMagnetSlidingBlockComponent_SyncPlayerInputWithAnimatedCamera(UnkMagnetBlo
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
     if (!self->follow_camera)
         return;
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return;
     UnkCameraCtrl* ctrl = fn_71010e2080(holder);

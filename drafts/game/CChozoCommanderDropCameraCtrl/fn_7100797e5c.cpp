@@ -10,13 +10,13 @@
 #include "game/UnkTU2562.h"
 #include "game/UnkTU311.h"
 #include "base/tunable/CTunable.h"
+#include "game/CCameraComponent.h"
 #include "types.h"
 
 struct UnkSlotManager_le2d4ec;
 struct UnkBox_le2d4ec;
 struct UnkPureFollowCameraCtrl;
 bool fn_7100e2d4ec(UnkSlotManager_le2d4ec* self, UnkBox_le2d4ec* box);
-u64 fn_71010e383c(char* p0);
 f32 fn_7100076800(f32 t);
 f32 fn_71010ee560(UnkPureFollowCameraCtrl* self);
 f32 sinf(f32);
@@ -121,7 +121,7 @@ static inline UnkDropItemManager_l797e5c* ItemManager() {
 
 static inline UnkDropCameraStep_l797e5c* LastStep(UnkDropCameraCtrl_l797e5c* self) {
     return reinterpret_cast<UnkDropCameraStep_l797e5c*>(
-        fn_71010e383c(reinterpret_cast<char*>(self->owner ? self->owner->field_0x10 : nullptr)));
+        fn_71010e383c(reinterpret_cast<CCameraComponent*>(self->owner ? self->owner->field_0x10 : nullptr)));
 }
 
 void fn_7100797e5c(UnkDropCameraCtrl_l797e5c* self) {

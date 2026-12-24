@@ -4,6 +4,8 @@
 // and the keys in two parallel arrays of the same capacity, searched in order. The copies, the insertion, the
 // erase and the destructor are not written here: the reflection descriptors have them by address, and
 // destroying one of these frees nothing (the original's destructor frees both arrays, 0x71000d7ef8).
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntVector.h"
 #include "types.h"

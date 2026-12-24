@@ -331,7 +331,7 @@ struct UnkKeyedAttack_b0143 {
 
 static inline u64 NameKey(const u64* name) {
     auto* info = reinterpret_cast<base::UnkTypeNameEntry*>(*name);
-    ++info->field_0x44;
+    ++info->reads;
     return *reinterpret_cast<u64*>(reinterpret_cast<u8*>(*name) + 0x30);
 }
 

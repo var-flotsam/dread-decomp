@@ -34,7 +34,6 @@ using base::global::CStrId;
 
 struct UnkAnimArrayOwner_b48a3;
 struct UnkAnimCamUpdate_l0e9324;
-struct UnkCommanderAI_l450950;
 struct UnkObj_710119770c;
 struct UnkRefObj_b0188;
 struct UnkScene_b0188;
@@ -43,7 +42,6 @@ const CStrId* fn_7100de9c14(UnkGameManager* self);
 void fn_710106698c(char* slot);
 void fn_7101176b98(UnkAnimArrayOwner_b48a3* self);
 void fn_71010e9c24(UnkAnimCamUpdate_l0e9324* self);
-void fn_71010e4798(void* target);
 void fn_7101197d1c(UnkObj_710119770c* self);
 void fn_7101197ae0(UnkScene_b0188* self, UnkRefObj_b0188* arg);
 
@@ -127,30 +125,10 @@ struct UnkActorSlot_l06838c {
 };
 static_assert(sizeof(UnkActorSlot_l06838c) == 0x30, "layout");
 
-struct UnkCamera_l06838c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-    virtual void vf_0x98(f32 value);
-    virtual void vf_0xa0();
-    virtual void vf_0xa8(f32 value);
-};
+// Calls the virtual function of the camera component at `offset` with a float.
+static inline void CallFloat(CCameraComponent* camera, u32 offset, f32 value) {
+    reinterpret_cast<void (*)(CCameraComponent*, f32)>((*reinterpret_cast<void***>(camera))[offset / 8])(camera, value);
+}
 
 struct UnkCameraControl_l06838c {
     u8 pad_0x0[0x18];
@@ -208,7 +186,7 @@ struct UnkCutscene_l06838c {
     bool field_0x4cc;
     u8 pad_0x4cd[0x4ec - 0x4cd];
     f32 field_0x4ec;
-    UnkWeakRef_l06838c<UnkCamera_l06838c> camera;
+    UnkWeakRef_l06838c<CCameraComponent> camera;
     UnkWeakRef_l06838c<UnkCameraControl_l06838c> controller;
     u8 pad_0x500[0x521 - 0x500];
     bool field_0x521;
@@ -301,10 +279,10 @@ void fn_710106838c(void* p) {
                           nullptr, UnkCameraCallback(), UnkCameraCallback());
         }
         fn_71010e46cc(self->camera.Get(), cut);
-        fn_7100450950(reinterpret_cast<UnkCommanderAI_l450950*>(self->camera.Get()));
+        fn_7100450950(self->camera.Get());
         fn_71010e4798(self->camera.Get());
-        self->camera.Get()->vf_0x98(0.0f);
-        self->camera.Get()->vf_0xa8(0.0f);
+        CallFloat(self->camera.Get(), 0x98, 0.0f);
+        CallFloat(self->camera.Get(), 0xa8, 0.0f);
     }
     if (!skipping) {
         if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310))

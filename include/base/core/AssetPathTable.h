@@ -10,6 +10,8 @@
 // that file exists. Otherwise fn_71000173e0 resolves an asset's dependency through its asset's table, then
 // through the table its `fallback_paths` points to; the registry's resolution (fn_71000ea448), for a path
 // with no '/' only, tries the asset's table when it is given one, then its list of tables, then its own.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/core/AssetTypePaths.h"
 #include "base/global/CFilePathStrId.h"

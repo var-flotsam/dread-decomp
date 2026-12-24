@@ -3,6 +3,8 @@
 // base::math::CVector4D. The name comes from reflection (refl_GetType<base::math::CVector4D>,
 // fn_71000248c4); the layout is inferred from reflected default values (four consecutive
 // floats, e.g. colours).
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "types.h"
 

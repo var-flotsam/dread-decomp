@@ -816,7 +816,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71010db858,a3:bd11345ea1b75e28d5a72e2f376d3e94,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71010dcab0,a3:2b1a2f08abcd5d3652f22049770d3e01,behaves,14,8 of 8 mutants rejected; similarity 86.5%; operations; mutants 28 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71010df3b0,a3:7c93c09ec6a939d2bf1e2087c0f38310,tested,13,tested (symbolic proof refused: events: the block at +0x0; the stores after the last call or barrier: the stor,,
-0x71010e54f4,a3:4abc281760ab342039b12c570751daf9,behaves,13,8 of 8 mutants rejected; similarity 65.3%; operations; mutants 25 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71010edeb4,a3:cf1ed9cf74f40dbf1c23908ec608394f,tested,13,tested (symbolic proof refused: indirect jump: +0x138 br),,
 0x71010fa790,a3:4419dc0bad975da609b411d8ed84c4e0,behaves,13,8 of 8 mutants rejected; similarity 5.3%; operations; mutants 30 made; 8 tried; 8 rejected; 0 unjudged; 0 same,,
 0x71010fab58,a3:395b7bdd572ff6f8ad9a457bd4a51930,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive

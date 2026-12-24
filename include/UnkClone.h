@@ -3,6 +3,8 @@
 // Placeholder template arguments for tools/gen_clones.py: functions that are copies of one
 // template get distinct instantiations through a tag type named after their address. The
 // element types stand in for unknown ones with the same code generation.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/UnkDestructors.h"
 #include "types.h"

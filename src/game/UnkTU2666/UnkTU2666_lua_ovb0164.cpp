@@ -31,6 +31,7 @@
 #include "game/nn/time.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
+#include "reflected/CCameraComponent.h"
 
 using base::global::CStrId;
 
@@ -474,27 +475,20 @@ static inline const CRntString* UseStr(const CStrId& id) {
     return &id.data->String();
 }
 
-struct UnkCameraHolder_b0164 {
-    u8 pad_0x0[0xc28];
-    bool field_0xc28;
-    u8 pad_0xc29[3];
-    u32 field_0xc2c;
-};
-
 namespace lua_bind {
 s32 OverrideSoundListener(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
-        if (UnkCameraHolder_b0164* holder = static_cast<UnkCameraHolder_b0164*>(fn_7100defcec(g_unk_7101d47310))) {
+        if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
             if (CRntString_EqualsCString(UseStr(GameManagerIdTable().field_0x1a90), name)) {
-                holder->field_0xc28 = true;
-                holder->field_0xc2c = 1;
+                holder->sound_listener_overridden = true;
+                holder->sound_listener_override = 1;
             } else if (CRntString_EqualsCString(UseStr(GameManagerIdTable().field_0x1b18), name)) {
-                holder->field_0xc28 = true;
-                holder->field_0xc2c = 2;
+                holder->sound_listener_overridden = true;
+                holder->sound_listener_override = 2;
             } else if (CRntString_EqualsCString(UseStr(GameManagerIdTable().field_0xd80), name)) {
-                holder->field_0xc28 = true;
-                holder->field_0xc2c = 0;
+                holder->sound_listener_overridden = true;
+                holder->sound_listener_override = 0;
             }
         }
     }

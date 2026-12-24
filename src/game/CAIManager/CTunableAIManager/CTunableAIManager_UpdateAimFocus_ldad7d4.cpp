@@ -112,7 +112,7 @@ static bool ShouldFocus(UnkAimFocus_ldad7d4* self) {
     if (self->count == 0 || !self->first->data->field_0x30)
         return false;
 
-    void* cameras = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310);
     if (cameras) {
         UnkCameraCtrl* ctrl = fn_71010e2080(cameras);
         if (ctrl && fn_710009d50c(ctrl->vf_0x0(), CAutofocusAimCameraCtrl::refl_GetClass())) {

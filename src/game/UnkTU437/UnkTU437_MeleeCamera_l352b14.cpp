@@ -21,8 +21,7 @@
 
 using base::global::CStrId;
 
-struct UnkCameraOwner_l3530d4;
-void fn_71003530d4(UnkCameraOwner_l3530d4* self);
+void fn_71003530d4(CCameraComponent* self);
 struct UnkSyncBlockCameraTarget;
 void CSynchronizedBlockCameraCtrl_SetTarget(UnkSyncBlockCameraTarget* self, UnkWeakTarget* target);
 
@@ -157,12 +156,12 @@ void fn_7100352b14(void* body_field, UnkActor* owner, bool flag) {
 
     if (melee->IsBusy())
         return;
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return;
     UnkCameraCtrl* current = fn_71010e2080(holder);
     if (current && fn_710009d50c(current->vf_0x0(), fn_7100927674()))
-        fn_71003530d4(static_cast<UnkCameraOwner_l3530d4*>(holder));
+        fn_71003530d4(holder);
     UnkCameraCtrl* found = fn_71010e389c(holder, &GameManagerIdTable().field_0x1780);
     if (!found || found->vf_0x0() != fn_7100927674())
         return;

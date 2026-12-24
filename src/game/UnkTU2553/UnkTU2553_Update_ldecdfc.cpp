@@ -361,16 +361,16 @@ static inline UnkCameraCtrl* CameraOfKind(UnkCameraCtrl* camera, const base::ref
 }
 
 // What holds the player's camera.
-static inline void* CameraHolder(UnkGameManagerCameraEntity* player) {
+static inline CCameraComponent* CameraHolder(UnkGameManagerCameraEntity* player) {
     return player ? player->field_0x248 : nullptr;
 }
 
 // The holder's camera when it is the free one, else null.
-static inline UnkCameraCtrl* FreeCamera(void* holder) {
+static inline UnkCameraCtrl* FreeCamera(CCameraComponent* holder) {
     return holder ? CameraOfKind(fn_71010e2080(holder), CFreeCameraCtrl::refl_GetClass) : nullptr;
 }
 
-static inline bool IsPhotoMode(void* holder) {
+static inline bool IsPhotoMode(CCameraComponent* holder) {
     return holder && CameraOfKind(fn_71010e2080(holder), CPhotoModeCameraCtrl::refl_GetClass);
 }
 
@@ -429,7 +429,7 @@ void fn_7100decdfc(UnkGameManager* manager, f32 dt) {
             self->mode->vf_0x18(dt);
         }
         UnkGameManagerCameraEntity* player = fn_7100decab0(manager);
-        void* holder = CameraHolder(player);
+        CCameraComponent* holder = CameraHolder(player);
         UnkCameraCtrl* free_camera = FreeCamera(holder);
         bool photo_mode = IsPhotoMode(holder);
         if (free_camera || photo_mode)
@@ -449,7 +449,7 @@ void fn_7100decdfc(UnkGameManager* manager, f32 dt) {
         }
         self->mode->vf_0x18(dt);
         UnkGameManagerCameraEntity* player = fn_7100decab0(manager);
-        void* holder = CameraHolder(player);
+        CCameraComponent* holder = CameraHolder(player);
         UnkCameraCtrl* free_camera = FreeCamera(holder);
         bool photo_mode = IsPhotoMode(holder);
         if (free_camera || photo_mode)

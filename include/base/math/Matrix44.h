@@ -5,6 +5,8 @@
 // matrix (searched: data/reflection_types.csv, data/reflection_fields.csv, src/reflection_types/,
 // include/reflected/ and the tree's strings), so it carries no C prefix and sits beside the
 // reflected base::math vectors (base/math/CVector.h).
+//
+// Names, layouts and comments in this file: (checked #1411)
 #include "types.h"
 
 namespace base::math {

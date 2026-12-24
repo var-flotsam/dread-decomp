@@ -12,6 +12,8 @@
 // the property and the list head are distinct globals, so the scheduler may, and the order in the
 // source steers it. Each property initialiser therefore comes in two forms: the plain one links
 // first, the VtableFirst one stores the vtable first.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include <new>
 

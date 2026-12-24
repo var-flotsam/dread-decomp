@@ -4,6 +4,8 @@
 // (base/UnkAtExit.h): one per kind of type object. Every TU initialiser helper (include/game/UnkTUInit.h,
 // src/game_5821e4/UnkStaticInit.h, base/UnkCloneHelpers.h) declares them from here; a unit's own file never
 // redeclares them.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 void fn_7100096604(void* type);   // a class type's destructor
 void CEnumType_Destroy(void* type);   // an enum type's destructor

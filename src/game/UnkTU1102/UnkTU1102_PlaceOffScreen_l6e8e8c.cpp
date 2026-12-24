@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
+#include "game/CCameraComponent.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCameraViewBox.h"
@@ -27,7 +28,6 @@ using base::math::Vector3;
 extern "C" int rand();
 
 struct UnkCamViewBox_l0e54f4;
-bool fn_71010e54f4(void* camera, UnkCamViewBox_l0e54f4* box);
 void fn_71006e8a18(UnkXParasiteAI* self);
 
 // The shape of the area that activates a spawn point.
@@ -95,7 +95,7 @@ void fn_71006e8e8c(UnkXParasiteAI* self) {
         fn_710007b430(&point, reinterpret_cast<const CVector3D*>(&position));
     }
     UnkActor* player = fn_7100d7c990(self->owner);
-    void* camera = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
     auto* spawn_point =
         Target<CSpawnPointComponent>(reinterpret_cast<UnkWeakRef398*>(self->owner)->field_0x398);
     if (!player || !camera || !spawn_point)

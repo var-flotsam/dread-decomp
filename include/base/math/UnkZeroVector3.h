@@ -4,6 +4,8 @@
 // default: g_unk_710164779c (two spit attacks' static vectors, a facing test's reference) and
 // g_unk_7101647790 (the rumble players' offsets, a movement's velocity reset, the transform defaults'
 // angles). The names are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/math/CVector.h"
 

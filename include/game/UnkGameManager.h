@@ -9,6 +9,8 @@
 // (g_string_pool, g_file_path_pool). Only the members the hand-written files touch are spelled out; the names
 // and the layout are placeholders. The object is 0x2b38 bytes (allocated in fn_7100adfb20 for the constructor
 // fn_7100de4b98).
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -96,6 +98,8 @@ struct UnkGameManagerIdLists {
         return values + count;
     }
 };
+
+class CCameraComponent;
 
 struct UnkGameManager {
     u8 pad_0x0[0x38];
@@ -250,7 +254,7 @@ UnkIngameMenu* fn_7100deac84(UnkGameManager* self);
 // fn_7100e039e4); null when there is none.
 struct UnkGameManagerCameraEntity {
     u8 pad_0x0[0x248];
-    void* field_0x248;
+    CCameraComponent* field_0x248;
 };
 UnkGameManagerCameraEntity* fn_7100decab0(UnkGameManager* self);
 
@@ -259,9 +263,8 @@ UnkGameManagerCameraEntity* fn_7100decab0(UnkGameManager* self);
 void* fn_71011a3d74(UnkGameManagerSub_0x608* scenario, const u64* key);
 
 // The pointer at +0x248 of the object fn_7100decab0 gives, or null when there is none
-// (src/game/CGameManager.cpp; fn_71003ad014, fn_7100430830, fn_7100bda920 take it as their
-// own types).
-void* fn_7100defcec(UnkGameManager* self);
+// (src/game/CGameManager.cpp).
+CCameraComponent* fn_7100defcec(UnkGameManager* self);
 
 // Finds the object `*id` names (-1 names none): in the two maps, else, when bit 2 of `*flags` is set, in
 // the list at +0x2698. An object found in the maps is dropped for the fallback when it is on the list at

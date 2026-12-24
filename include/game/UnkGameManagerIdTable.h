@@ -6,6 +6,8 @@
 // members' real names are not known. A file that reads a slot as something else than a string id (the id's
 // data as a key record, a property name) says so with a cast where it does.
 // Names and layouts are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1411)
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"

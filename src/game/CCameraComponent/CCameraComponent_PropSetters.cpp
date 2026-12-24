@@ -1,9 +1,10 @@
 // CCameraComponent unit (tools/tu_map.py, the name from reflection): two Vec3 property setters. The
 // Vec3 picked from the argument's holder (none when the argument has no type; inline, or behind a pointer
-// for 9 or more entries or kind 1) goes to the camera the component's +0x60 slot holds, when there is
-// one: to +0x38, then its vf_0xa0 with the value (fn_71010e717c), or to +0x44 and vf_0xa8 (fn_71010e7278). Each
+// for 9 or more entries or kind 1) goes to the current controller, the first of the component's
+// list at +0x50, when there is one: to +0x38, then its vf_0xa0 with the value (fn_71010e717c), or to +0x44 and vf_0xa8 (fn_71010e7278). Each
 // returns an empty result of kind 2. Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct UnkValueSet_ccc {
@@ -54,18 +55,9 @@ struct UnkCamera_ccc {
     CVector3D field_0x44;
 };
 
-struct UnkCameraSlot_ccc {
-    UnkCamera_ccc* camera;
-};
-
-struct UnkCameraComponent_ccc {
-    u8 unk_0x0[0x60];
-    UnkCameraSlot_ccc* slot;
-};
-
 struct UnkCameraComponentOwner_ccc {
     u8 unk_0x0[8];
-    UnkCameraComponent_ccc* target;
+    CCameraComponent* target;
 };
 
 static inline const CVector3D* PickArg_ccc(UnkValueSource_ccc* src) {
@@ -83,10 +75,10 @@ static inline UnkResult_0x18_ccc Done_ccc() {
 }
 
 UnkResult_0x18_ccc fn_71010e717c(void*, UnkCameraComponentOwner_ccc* owner, UnkValueSource_ccc** source) {
-    UnkCameraComponent_ccc* target = owner->target;
+    CCameraComponent* target = owner->target;
     const CVector3D* v = PickArg_ccc(*source);
-    if (target->slot) {
-        if (UnkCamera_ccc* camera = target->slot->camera) {
+    if (target->ctrls_by_priority.first) {
+        if (auto* camera = reinterpret_cast<UnkCamera_ccc*>(target->ctrls_by_priority.first->value)) {
             camera->field_0x38.x = v->x;
             camera->field_0x38.y = v->y;
             camera->field_0x38.z = v->z;
@@ -97,10 +89,10 @@ UnkResult_0x18_ccc fn_71010e717c(void*, UnkCameraComponentOwner_ccc* owner, UnkV
 }
 
 UnkResult_0x18_ccc fn_71010e7278(void*, UnkCameraComponentOwner_ccc* owner, UnkValueSource_ccc** source) {
-    UnkCameraComponent_ccc* target = owner->target;
+    CCameraComponent* target = owner->target;
     const CVector3D* v = PickArg_ccc(*source);
-    if (target->slot) {
-        if (UnkCamera_ccc* camera = target->slot->camera) {
+    if (target->ctrls_by_priority.first) {
+        if (auto* camera = reinterpret_cast<UnkCamera_ccc*>(target->ctrls_by_priority.first->value)) {
             camera->field_0x44.x = v->x;
             camera->field_0x44.y = v->y;
             camera->field_0x44.z = v->z;

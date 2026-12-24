@@ -18,7 +18,7 @@ struct UnkBBProperty_l074560 : GameBBPropDef {
     CGameBBPropID qid;
 };
 
-UnkBBProperty_l074560* fn_7100ae11b4(void* registry, CStrId name, UnkVersionEntry* group);
+UnkBBProperty_l074560* fn_7100ae11b4(void* registry, CStrId name, UnkVersionEntry* value_type);
 
 int fn_7101074560(lua_State* L) {
     CStrId result;

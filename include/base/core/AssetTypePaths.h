@@ -14,6 +14,8 @@
 // (fn_710001b12c). When directory is set, it joins the folder of the table's base_path and then that of the
 // caller's path with directory and the file name; if both files exist the caller's is taken. When neither
 // does, it joins each of search_paths with the file name and takes the first file that exists.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include <new>
 

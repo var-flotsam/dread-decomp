@@ -4,6 +4,8 @@
 // slot 0) is tested against a class descriptor with fn_710009d50c (an is-kind-of test). Overrides that call their base and
 // then cache a cast pointer are instantiated per copy by tools/gen_clones.py. Names are
 // placeholders inferred from the code.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflValue.h"

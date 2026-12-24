@@ -299,6 +299,9 @@ static inline void RunScript(UnkCutscene_l06be24* self, const CStrId& name) {
 }
 
 static inline UnkWeakTarget* Target(WeakHandle* handle) { return handle ? handle->target : nullptr; }
+static inline CCameraComponent* Camera(WeakHandle* handle) {
+    return reinterpret_cast<CCameraComponent*>(Target(handle));
+}
 
 static inline void CallFloat(UnkWeakTarget* target, u32 slot, f32 value) {
     void** vtable = *reinterpret_cast<void***>(target);
@@ -394,9 +397,9 @@ void fn_710106be24(UnkPack_l199f08* pack, const UnkMaskedId& id) {
             fn_7100f9800c(100.0f, 0.0f, reinterpret_cast<UnkEnvironmentFade*>(environment + 0x28));
         }
 
-        AssignRef(&self->camera, GetWeakHandle(static_cast<UnkWeakTarget*>(fn_7100defcec(g_unk_7101d47310))));
-        fn_71010e217c(reinterpret_cast<char*>(Target(self->camera)));
-        UnkCameraCtrl* controller = fn_71010e389c(Target(self->camera), &GameManagerIdTable().field_0x7c8);
+        AssignRef(&self->camera, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(fn_7100defcec(g_unk_7101d47310))));
+        fn_71010e217c(Camera(self->camera));
+        UnkCameraCtrl* controller = fn_71010e389c(Camera(self->camera), &GameManagerIdTable().field_0x7c8);
         if (controller && controller->vf_0x0() != fn_71010e7f90())
             controller = nullptr;
         AssignRef(&self->controller, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(controller)));
@@ -439,7 +442,7 @@ void fn_710106be24(UnkPack_l199f08* pack, const UnkMaskedId& id) {
         UpdateModels(self);
 
         if (self->take_count) {
-            fn_71010e4168(Target(self->camera), &controller->field_0x20,
+            fn_71010e4168(Camera(self->camera), &controller->field_0x20,
                           fn_7100deac04(g_unk_7101d47310) || self->blend_in <= 0.0f);
             CallFloat(self->camera->target, 0x98, 0.0f);
             CallFloat(self->camera->target, 0xa8, 0.0f);

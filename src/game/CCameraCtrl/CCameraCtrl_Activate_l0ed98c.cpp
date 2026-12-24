@@ -2,6 +2,7 @@
 // then, with +0x98 set, runs slot 0x48 and saves it again, or else, after slot 0x88 if the flag argument is set,
 // writes its view to the camera during a screen fade; clears +0x98. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
@@ -14,14 +15,10 @@
 
 using base::global::CStrId;
 
-struct UnkCamComp6_ovb5;
 struct UnkCamCtrl_ovb5;
-struct UnkCamComp8_ovb5;
 struct UnkCamTarget2_ovb5;
 struct UnkCameraCtrl_ovb0049;
 struct UnkCam_b0258i;
-void fn_71010e5da4(UnkCamComp6_ovb5* self, UnkCamCtrl_ovb5* ctrl, bool flag, bool a, bool b);
-void fn_71010e6278(UnkCamComp8_ovb5* self, UnkCamTarget2_ovb5* target, f32 a, f32 b, f32 time);
 void fn_71010eea84(void* list, UnkCameraCtrl_ovb0049* const* ctrl);
 struct UnkScreenFadeState_b48a3;
 void fn_71001b7d80(UnkCam_b0258i* self, f32 fov);
@@ -74,7 +71,7 @@ struct UnkCamDescRef_l0ed98c {
 
 struct UnkCamCompRef_l0ed98c {
     u8 pad_0x0[0x10];
-    void* component;  // 0x10
+    CCameraComponent* component;  // 0x10
 };
 
 struct UnkCameraCtrl_l0ed98c {
@@ -137,7 +134,7 @@ struct UnkCameraCtrl_l0ed98c {
     u8 pad_0xd0[0x8];
     u8 field_0xd8[0x8];  // 0xd8
 
-    void* Component() const { return component ? component->component : nullptr; }
+    CCameraComponent* Component() const { return component ? component->component : nullptr; }
 
     void Save(UnkSceneCamera_l0ed98c* camera) {
         saved_position = fn_7100206154(&camera->xform);
@@ -171,8 +168,8 @@ void fn_71010ed98c(UnkFixedCamera_fc* ctrl, UnkArg_fc* scene, u32 flag) {
     UnkCamDescRef_l0ed98c* desc = self->desc;
     if (desc && desc->desc) {
         self->fov = desc->desc->fov;
-        if (void* component = self->Component())
-            fn_71010e5da4(static_cast<UnkCamComp6_ovb5*>(component),
+        if (CCameraComponent* component = self->Component())
+            fn_71010e5da4(component,
                           reinterpret_cast<UnkCamCtrl_ovb5*>(desc->desc), false, true, true);
     } else {
         self->fov = 45.0f;
@@ -183,7 +180,7 @@ void fn_71010ed98c(UnkFixedCamera_fc* ctrl, UnkArg_fc* scene, u32 flag) {
     self->Save(arg);
     if (self->field_0x98) {
         if (fn_71010e2080(self->Component()) == reinterpret_cast<UnkCameraCtrl*>(self))
-            fn_71010e6278(static_cast<UnkCamComp8_ovb5*>(self->Component()),
+            fn_71010e6278(self->Component(),
                           reinterpret_cast<UnkCamTarget2_ovb5*>(self), 1.0f, -1.0f, 0.1f);
         self->vf_0x48(false, 0.0f);
         self->Save(arg);

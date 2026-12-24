@@ -117,7 +117,7 @@ void fn_710119b2fc(UnkPadRecorder_l19b2fc* self) {
         return;
     if (fn_7100ded930(g_unk_7101d47310))
         return;
-    void* cameras = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310);
     if (!cameras)
         return;
     UnkCameraCtrl* camera = fn_71010e2080(cameras);

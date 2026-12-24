@@ -110,7 +110,7 @@ int fn_710107dfb0(lua_State* L) {
     if (value > 0.0f)
         fn_7100d7babc(reinterpret_cast<UnkWeakTarget*>(entity), true, value);
     if (camera) {
-        if (void* component = fn_7100defcec(g_unk_7101d47310))
+        if (CCameraComponent* component = fn_7100defcec(g_unk_7101d47310))
             fn_71010e46cc(component, camera);
     }
     return 0;

@@ -4,6 +4,8 @@
 // g_unk_7101a209e0) that is created on first use and kept in a slot the object reports through
 // its vtable (slot 5). The count is in a union (no type-based alias info: the original reloads the
 // slots after count updates).
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkRefObject.h"

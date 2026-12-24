@@ -92,7 +92,7 @@ int GetCameraCtrlValue(lua_State* L) {
     UnkGameManagerCameraEntity* target = fn_7100decab0(g_unk_7101d47310);
     if (!target)
         return 0;
-    void* holder = target->field_0x248;
+    CCameraComponent* holder = target->field_0x248;
     if (!holder)
         return 0;
     UnkCameraObject_l086f00* camera;

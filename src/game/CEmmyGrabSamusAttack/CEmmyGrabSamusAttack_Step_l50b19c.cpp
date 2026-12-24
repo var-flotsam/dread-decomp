@@ -149,7 +149,7 @@ static inline void StartEffect(UnkGrabStep_l50b19c* self, UnkGrabArg_b61* effect
 void fn_710050b19c(UnkGrabStep_l50b19c* self) {
     bool camera_busy = false;
     if (self->tutorialEnabled) {
-        if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+        if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
             UnkCameraCtrl* ctrl = fn_71010e389c(holder, &GameManagerIdTable().field_0x7c8);
             if (ctrl && ctrl->vf_0x0() == fn_71010e7f90())
                 camera_busy = !(reinterpret_cast<UnkGrabCamera_l50b19c*>(ctrl)->id ==

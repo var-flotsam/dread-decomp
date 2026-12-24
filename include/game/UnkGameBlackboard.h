@@ -9,6 +9,8 @@
 // (1647). CGameBBPropID's name is reflection's and its layout is its reflected functions' (below);
 // GameBBPropDef's name is inferred; UnkQualifiedName is a placeholder, with only what the callers share
 // spelled out.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CStrId.h"
 

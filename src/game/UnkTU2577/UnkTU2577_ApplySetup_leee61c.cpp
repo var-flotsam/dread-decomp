@@ -11,6 +11,8 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -85,6 +87,10 @@ struct UnkAreaNode_leee61c {
     UnkNamedObject_leee61c* object;  // 0x10
 };
 
+static inline UnkNamedObject_leee61c* ObjectOf(const WeakHandle* handle) {
+    return handle ? reinterpret_cast<UnkNamedObject_leee61c*>(handle->target) : nullptr;
+}
+
 static inline UnkNamedObject_leee61c* ObjectOf(const UnkAreaNode_leee61c* node) {
     return node ? node->object : nullptr;
 }
@@ -96,11 +102,6 @@ struct UnkAreaList_leee61c {
 
     UnkAreaNode_leee61c** begin() const { return nodes; }
     UnkAreaNode_leee61c** end() const { return nodes + count; }
-};
-
-struct UnkCameraHolder_leee61c {
-    u8 pad_0x0[0xc38];
-    UnkAreaNode_leee61c* follow;  // 0xc38
 };
 
 struct UnkSubAreaMgr_leee61c {
@@ -192,16 +193,16 @@ void fn_7100eee61c(void* manager, CStrId* key, CStrId* setup, bool flag, bool ot
 
     if (entry != self->current || !entry->loaded)
         return;
-    auto* holder = static_cast<UnkCameraHolder_leee61c*>(fn_7100defcec(g_unk_7101d47310));
-    if (!holder || !holder->follow || !holder->follow->object)
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
+    if (!holder || !holder->camera_collision || !holder->camera_collision->target)
         return;
-    UnkSubAreaEntry_leee61c* area = FindSubArea(self, &holder->follow->object->id);
+    UnkSubAreaEntry_leee61c* area = FindSubArea(self, &ObjectOf(holder->camera_collision)->id);
     if (!area) {
         if (!g_unk_7101d47310->field_0x608)
             return;
         base::math::CVector2D point;
         fn_710007b430(&point, static_cast<const base::math::CVector3D*>(fn_71010e537c(holder)));
-        UnkAreaObject_leee61c* object = FindAreaObjectAt(self, point, ObjectOf(holder->follow));
+        UnkAreaObject_leee61c* object = FindAreaObjectAt(self, point, ObjectOf(holder->camera_collision));
         if (!object)
             return;
         area = FindSubArea(self, &object->id);

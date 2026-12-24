@@ -187,7 +187,7 @@ s32 TeleportEntityToStartPoint(lua_State* L) {
     if (amount > 0.0f)
         fn_7100d7babc(entity, true, amount);
     if (flag) {
-        if (void* menu = fn_7100defcec(g_unk_7101d47310))
+        if (CCameraComponent* menu = fn_7100defcec(g_unk_7101d47310))
             fn_71010e46cc(menu, flag);
     }
     return 0;

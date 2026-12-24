@@ -17,7 +17,6 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-struct UnkReceiver;
 
 struct UnkIdHash_l0873f0 {
     u8 pad_0x0[0x30];
@@ -34,7 +33,7 @@ static inline PropertyRecord* FindRecord_l0873f0(PropertyBag& bag, const CStrId&
 }
 
 s32 fn_71010873f0(lua_State* L) {
-    UnkReceiver* receiver = static_cast<UnkReceiver*>(fn_7100defcec(g_unk_7101d47310));
+    CCameraComponent* receiver = fn_7100defcec(g_unk_7101d47310);
     if (!receiver)
         return 0;
 

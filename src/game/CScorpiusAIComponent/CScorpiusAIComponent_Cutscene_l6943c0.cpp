@@ -135,7 +135,7 @@ void fn_71006943c0(UnkScorpiusAI_l6943c0* self) {
         UnkSendAction(samus->animation, AfterCutsceneAction_l6943c0(), 0xf4061ff25a2163d6, 2, g_action_blend_time_zero,
                       g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
 
-    if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
         UnkCameraCtrl* camera = fn_71010e2080(holder);
         reinterpret_cast<void (*)(UnkCameraCtrl*)>(camera->vtable[0x88 / 8])(camera);
     }

@@ -93,7 +93,7 @@ void fn_7100906110(CLiquidSimulationComponent* self, f32 dt);
 // second neighbour's index against 0 on one merged path where ours splits it by the first check's
 // outcome (same conditions).
 bool fn_7100905e9c(CLiquidSimulationComponent* self, f32 dt) {
-    void* camera = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
     UnkCameraViewBox view;
     view.minX = FLT_MAX;
     view.minY = FLT_MAX;

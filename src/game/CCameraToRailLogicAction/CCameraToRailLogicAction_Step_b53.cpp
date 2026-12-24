@@ -30,7 +30,7 @@ template <>
 base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100a4df20>(void*);
 
-void fn_7100a4dffc(void* holder);
+void fn_7100a4dffc(CCameraComponent* holder);
 
 struct UnkCameraToRailAction_b53 {
     void* vtable;
@@ -41,7 +41,7 @@ struct UnkCameraToRailAction_b53 {
 void CCameraToRailLogicAction_SwitchCameraToOrFromRail(UnkCameraToRailAction_b53* self) {
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
     bool enable = self->enable;
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (enable) {
         if (!holder)
             return;

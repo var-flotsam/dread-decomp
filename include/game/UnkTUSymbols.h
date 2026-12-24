@@ -5,6 +5,8 @@
 // property objects. Both helper families include this (include/game/UnkTUInit.h, the global one;
 // src/game_5821e4/UnkStaticInit.h and src/game_s7/UnkStaticInitS7.h, the unk_static_init one), so a
 // unit's own file never redeclares them. Layouts are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/reflection/UnkReflTypeDtors.h"
 

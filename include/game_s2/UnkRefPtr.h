@@ -4,6 +4,8 @@
 // and the element of the arrays and dictionaries of references): copying takes a reference,
 // dropping the last one calls vf_0x10. A copy is an assignment into an empty reference. Names are
 // placeholders.
+//
+// Names, layouts and comments in this file: (checked #1411)
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
 

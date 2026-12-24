@@ -18,6 +18,8 @@
 // (base/core/AssetID.h). `resource` is the counted asset (base::core::CAsset) the ids resolve to through the
 // resource registry (fn_71000267f8), or null; reflection registers nothing for it. Both member names are
 // inferred (the property's name is "assetID").
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/core/AssetID.h"
 #include "base/core/CAsset.h"

@@ -32,8 +32,6 @@ struct UnkFloorSlideIds_l4fb4ec {
 };
 __attribute__((visibility("hidden"))) extern UnkFloorSlideIds_l4fb4ec g_unk_71726dd210;
 
-struct UnkCamComp6_ovb5;
-void fn_71010e64a4(UnkCamComp6_ovb5* self, const CRntString& name, bool flag);
 void fn_7100108c58(UnkSoundMgr* self, f32 time, UnkFlags_7101176ea8 groups);
 void fn_71004fd854();
 
@@ -135,7 +133,7 @@ void fn_71004fb4ec(UnkEmmyProtoAI_l4fb4ec* self, bool on) {
         Slots(manager)->field_0x720 = self;
         Slots(manager)->field_0x728 = fn_71004fd854;
 
-        fn_71010e64a4(static_cast<UnkCamComp6_ovb5*>(fn_7100defcec(manager)), CRntString("CAM_Default"),
+        fn_71010e64a4(fn_7100defcec(manager), CRntString("CAM_Default"),
                       false);
         {
             UnkGameManager* game = g_unk_7101d47310;

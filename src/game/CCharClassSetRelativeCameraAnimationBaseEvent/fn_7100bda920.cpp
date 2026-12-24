@@ -40,12 +40,11 @@ struct UnkObj_7100bda920 {
     bool bUseBoundaries;
 };
 
-struct UnkReceiver;
 
 void fn_7100bda920(UnkObj_7100bda920* self, UnkHandle_7100bda920* handle) {
     if (!handle->ptr)
         return;
-    UnkReceiver* receiver = static_cast<UnkReceiver*>(fn_7100defcec(g_unk_7101d47310));
+    CCameraComponent* receiver = fn_7100defcec(g_unk_7101d47310);
     if (!receiver)
         return;
     PropertyBag bag;

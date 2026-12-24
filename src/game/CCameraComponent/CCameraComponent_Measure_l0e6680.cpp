@@ -4,11 +4,14 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -54,16 +57,6 @@ struct UnkCameraCollider_l0e6680 {
     UnkShape* shape;  // 0x158
 };
 
-struct UnkCameraArea_l0e6680 {
-    u8 pad_0x0[0x10];
-    UnkCameraCollider_l0e6680* collider;  // 0x10
-};
-
-struct UnkCamera_l0e6680 {
-    u8 pad_0x0[0xc38];
-    UnkCameraArea_l0e6680* area;  // 0xc38
-};
-
 static inline UnkFlags_d56604 Cast(UnkShapeTester_A5_b68* tester, const UnkRay_l0e6680& ray, UnkShape* shape,
                                    const base::math::Matrix44& xf, UnkRayHit_l0e6680* hit) {
     return fn_7100d56604(reinterpret_cast<UnkWorld*>(tester), reinterpret_cast<const UnkQueryBox*>(&ray),
@@ -71,11 +64,11 @@ static inline UnkFlags_d56604 Cast(UnkShapeTester_A5_b68* tester, const UnkRay_l
                          2);
 }
 
-bool fn_71010e6680(UnkCamera_l0e6680* self, const CVector3D* position, const f32* facing, f32* ahead, f32* behind,
+bool fn_71010e6680(CCameraComponent* self, const CVector3D* position, const f32* facing, f32* ahead, f32* behind,
                    f32* width) {
-    UnkCameraArea_l0e6680* area = self->area;
+    WeakHandle* area = self->camera_collision;
     if (area) {
-        UnkCameraCollider_l0e6680* collider = area->collider;
+        auto* collider = reinterpret_cast<UnkCameraCollider_l0e6680*>(area->target);
         if (collider) {
             CVector2D pos;
             fn_710007b430(&pos, position);

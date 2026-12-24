@@ -42,7 +42,7 @@ u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkEnergyGun_ovb0070* self) {
         return key;
     if (fn_71011428bc(inventory, GetQualifiedId_ovb0070(g_unk_717275ac18))) {
         key = 0xbe3a59363755d886ull;
-        if (void* player = fn_7100defcec(g_unk_7101d47310)) {
+        if (CCameraComponent* player = fn_7100defcec(g_unk_7101d47310)) {
             ReflectedObject* object = fn_71010e37f4(player);
             if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100720464()) &&
                 !reinterpret_cast<const bool*>(object)[0x240]) {

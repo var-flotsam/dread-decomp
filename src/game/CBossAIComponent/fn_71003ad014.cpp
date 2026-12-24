@@ -48,7 +48,7 @@ void fn_71003ad014(UnkCameraOwner* self, bool flag) {
     if (st->field_0x0 != want) {
         st->field_0x0 = want;
         self->vf_0x830();
-        void* holder = fn_7100defcec(g_unk_7101d47310);
+        CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
         if (holder) {
             UnkCameraCtrl* ctrl = fn_71010e389c(holder, &GameManagerIdTable().field_0x998);
             if (ctrl && ctrl->vf_0x0() == fn_710074eca8()) {

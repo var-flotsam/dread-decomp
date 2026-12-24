@@ -5,6 +5,8 @@
 // is one (and, for the deleting form, operator delete). Each is an instantiation over a traits type that
 // names its vtable and base, and a list of member descriptors, because most of the classes are not laid out
 // here. The refl_ prefix of these templates says nothing: they are plain destructors.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include <new>
 
