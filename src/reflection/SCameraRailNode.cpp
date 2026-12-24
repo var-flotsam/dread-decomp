@@ -153,8 +153,8 @@ DREAD_REFLECTED_DECLARED_CLASS(SCameraRail, IPath);
 #pragma GCC diagnostic pop
 
 const base::reflection::CType* fn_7100c009dc();
-const base::reflection::CType* fn_7100c0196c();
 const base::reflection::CType* fn_7100c010a8();
+const base::reflection::CType* fn_7100c0196c();
 const base::reflection::CType* fn_7100c02038();
 void fn_7100c04ab8();
 void fn_7100c04b20();

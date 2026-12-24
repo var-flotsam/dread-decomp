@@ -160,8 +160,8 @@ const base::reflection::CClass* SLogicPath::refl_GetDynamicClass() const { retur
 #pragma GCC diagnostic pop
 
 const base::reflection::CType* fn_71010561fc();
-const base::reflection::CType* fn_710105718c();
 const base::reflection::CType* fn_71010568c8();
+const base::reflection::CType* fn_710105718c();
 const base::reflection::CType* fn_7101057858();
 void fn_710105a6b8();
 void fn_710105a720();
