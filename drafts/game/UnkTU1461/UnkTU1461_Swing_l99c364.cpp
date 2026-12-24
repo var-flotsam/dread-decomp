@@ -88,23 +88,32 @@ struct UnkSwing_l99c364 {
     u8 pad_0xb20[0xb74 - 0xb20];
     UnkBeam_l99c364 beam;  // 0xb74
     u8 pad_0xb88[0xb90 - 0xb88];
-    bool keeps_impulse;       // 0xb90
-    Vector3 impulse;          // 0xb94
-    f32 impulse_scale;        // 0xba0
+    bool keeps_impulse;  // 0xb90
+    Vector3 impulse;     // 0xb94
+    f32 impulse_scale;   // 0xba0
 };
 static_assert(__builtin_offsetof(UnkSwing_l99c364, impulse_scale) == 0xba0, "layout");
 
 struct UnkSwingTarget_l99c364 {
-    f32 dt;               // 0x0
-    Matrix44 world;       // 0x4
+    f32 dt;         // 0x0
+    Matrix44 world;  // 0x4
     u8 pad_0x44[0x78 - 0x44];
-    Matrix44 matrix;      // 0x78
-    Matrix44 transform;   // 0xb8
+    Matrix44 matrix;     // 0x78
+    Matrix44 transform;  // 0xb8
 };
 
-static inline Vector3 Divided(const Vector3& v, f32 divisor) {
-    f32 inv = 1.0f / divisor;
-    return Vector3(inv * v.x, inv * v.y, inv * v.z);
+inline Vector3 Scaled_l99c364(f32 scale, const Vector3& v) {
+    return Vector3(scale * v.x, scale * v.y, scale * v.z);
+}
+
+inline void AddTo_l99c364(Vector3& v, const Vector3& amount) {
+    v.x += amount.x;
+    v.y += amount.y;
+    v.z += amount.z;
+}
+
+inline Vector3 Divided_l99c364(const Vector3& v, f32 divisor) {
+    return Scaled_l99c364(1.0f / divisor, v);
 }
 
 // Keeps the new velocity as the track's impulse while the impulse track runs; otherwise gives it to the movement.
@@ -114,7 +123,7 @@ static inline void ApplyVelocity(UnkSwing_l99c364* self, UnkSwingMovement_l99c36
         self->impulse = velocity;
     } else {
         if (self->keeps_impulse)
-            velocity = velocity * self->impulse_scale;
+            velocity = Scaled_l99c364(self->impulse_scale, velocity);
         fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(movement),
                       reinterpret_cast<const UnkMovementVec_71010d08d4*>(&velocity), true);
     }
@@ -194,21 +203,21 @@ void fn_710099c364(void* object, UnkTurnTarget_l983970* turn_target, const UnkPa
             f32 inv = 1.0f / length;
             Vector3 along(inv * flat.x, inv * flat.y, 0.0f);
 
-            Vector3 start =in_track || self->keeps_impulse ? self->impulse : movement->velocity;
-            Vector3 velocity = movement->acceleration * target->dt + start;
+            Vector3 velocity = in_track || self->keeps_impulse ? self->impulse : movement->velocity;
+            AddTo_l99c364(velocity, Scaled_l99c364(target->dt, movement->acceleration));
             movement->acceleration = Vector3(0.0f, 0.0f, 0.0f);
+            f32 speed = Dot(along, velocity);
 
             // Along the beam: the speed that brings its length to the wanted one in time.
-            f32 speed = Dot(along, velocity);
             f32 left = length - pull.length;
-            f32 distance = fabsf(left);
             f32 sign = Sign(left);
-            f32 max_speed = Min(pull.max_speed, fabsf(left / target->dt));
+            f32 needed = fabsf(left / target->dt);
+            f32 max_speed = needed > pull.max_speed ? pull.max_speed : needed;
             f32 min_speed = Min(GrappleTunable().min_speed, max_speed);
-            f32 wanted = Clamp(distance / pull.time, min_speed, max_speed) * sign;
+            f32 wanted = Clamp(fabsf(left) / pull.time, min_speed, max_speed) * sign;
             f32 acceleration = (wanted - speed) / target->dt;
             acceleration = pull.Limited(acceleration, sign);
-            velocity = velocity + along * acceleration * target->dt;
+            AddTo_l99c364(velocity, Scaled_l99c364(target->dt, along * acceleration));
 
             // Across it: all of the speed, or a share of it each second.
             Vector3 across = Cross(along, Vector3(0.0f, 0.0f, 1.0f));
@@ -217,20 +226,20 @@ void fn_710099c364(void* object, UnkTurnTarget_l983970* turn_target, const UnkPa
                 velocity = velocity - across * across_speed;
                 ApplyVelocity(self, movement, velocity, in_track);
             } else {
-                velocity = velocity - across * (pull.damping * across_speed) * target->dt;
+                velocity = velocity - Scaled_l99c364(target->dt, across * (pull.damping * across_speed));
                 ApplyVelocity(self, movement, velocity, in_track);
             }
 
             if (turn) {
                 f32 distance_sq = LengthSq(to);
                 if (distance_sq > 1.1920929e-07f) {
-                    Vector3 beam = Divided(to, sqrtf(distance_sq));
+                    Vector3 beam = Divided_l99c364(to, sqrtf(distance_sq));
                     Matrix44 frame = WithoutTranslation(fn_710002614c(&target->transform));
                     Matrix44 local = fn_71000127c8(frame, target->matrix);
                     Vector3 normal = Cross(Vector3(local.m[1], local.m[5], local.m[9]), beam);
                     f32 sine = Length(normal);
                     if (!IsAboutZero(sine)) {
-                        Vector3 axis = Divided(normal, sine);
+                        Vector3 axis = Divided_l99c364(normal, sine);
                         base::math::CopyMatrix(
                             &target->matrix,
                             fn_71000127c8(fn_71000127c8(fn_7100078314(&frame), fn_710007966c(&axis, asinf(sine))), local));

@@ -25,7 +25,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::math::CVector4D;
+using base::math::UnkVector4D;
 
 struct UnkActor;
 struct UnkNailongAI_A3_b75;
@@ -165,12 +165,14 @@ struct UnkNailongOwner_l620064 {
 // The attack's definitions, one per kind of enemy, each with the bounds of the wait.
 struct UnkNailongDef_l620064 {
     u8 pad_0x0[0xf0];
-    CVector2D wait;  // 0xf0
+    f32 min_wait;  // 0xf0
+    f32 max_wait;  // 0xf4
 };
 
 struct UnkNailuggerDef_l620064 {
     u8 pad_0x0[0xec];
-    CVector2D wait;  // 0xec
+    f32 min_wait;  // 0xec
+    f32 max_wait;  // 0xf0
 };
 
 struct UnkNailongAttack_l620064 {
@@ -187,6 +189,17 @@ struct UnkNailongAttack_l620064 {
     s32 field_0x158;
 };
 
+static inline UnkMtx44_b46a2 Identity() {
+    UnkMtx44_b46a2 mtx = {};
+    mtx.m[15] = 1.0f;
+    mtx.m[10] = 1.0f;
+    mtx.m[5] = 1.0f;
+    mtx.m[0] = 1.0f;
+    return mtx;
+}
+static inline CVector3D Translation(const UnkMtx44_b46a2& m) { return {m.m[3], m.m[7], m.m[11]}; }
+static inline CVector3D AxisX(const UnkMtx44_b46a2& m) { return {m.m[0], m.m[4], m.m[8]}; }
+
 struct UnkNailongState_l620064 {
     base::UnkStrIdVec bones;              // 0x0
     UnkThornBoneVec_l620064 thorn_bones;  // 0x28
@@ -200,6 +213,12 @@ struct UnkNailongState_l620064 {
     bool field_0x90;
     u8 pad_0x91[3];
     f32 direction;  // 0x94
+
+    // Draws a new wait from the range.
+    void DrawWait(f32 max, f32 min) {
+        const f64 r = (rand() & 0x7fff) * (1.0 / 32767.0);
+        wait = min + (max - min) * static_cast<f32>(r);
+    }
 };
 
 struct UnkNailongAI_l620064 {
@@ -219,14 +238,11 @@ static inline bool IsNamed(UnkNailongSkeleton_l620064* skeleton, const char* tex
     return skeleton->Name().key == name.key;
 }
 
-static inline CVector3D Translation(const UnkMtx44_b46a2& m) { return {m.m[3], m.m[7], m.m[11]}; }
-static inline CVector3D AxisX(const UnkMtx44_b46a2& m) { return {m.m[0], m.m[4], m.m[8]}; }
-
-// A random value between the bounds in `range` (x the lower, y the upper).
-static inline f32 RandomIn(CVector2D range) {
-    f32 t = (f32)((rand() & 0x7fff) * (1.0 / 32767.0));
-    return range.x + (range.y - range.x) * t;
+// Sets a colour of the mesh.
+static inline void SetColour(UnkNailongMesh_l620064* mesh, u32 slot, const UnkVector4D& colour) {
+    fn_71001436f4(reinterpret_cast<UnkStruct_71001436f4*>(mesh), slot, &colour, 1);
 }
+
 
 void fn_7100620064(UnkNailongAI_l620064* self) {
     UnkNailongState_l620064* state = &self->state;
@@ -251,11 +267,7 @@ void fn_7100620064(UnkNailongAI_l620064* self) {
                                    reinterpret_cast<void*>(0xe0917ab859ec05b5));
         if (pose) {
             for (CStrId *id = state->bones.data, *end = id + state->bones.count; id != end; ++id) {
-                UnkMtx44_b46a2 mtx = {};
-                mtx.m[15] = 1.0f;
-                mtx.m[10] = 1.0f;
-                mtx.m[5] = 1.0f;
-                mtx.m[0] = 1.0f;
+                UnkMtx44_b46a2 mtx = Identity();
                 fn_7101179878(reinterpret_cast<UnkAnimActionSetsOwner*>(animation), pose, 0, id->data->string.key, &mtx,
                               2, 0.0f);
                 CVector3D translation = Translation(mtx);
@@ -267,7 +279,7 @@ void fn_7100620064(UnkNailongAI_l620064* self) {
                 CStrId name = *id;
                 UnkThornBone_l620064 bone(position, direction);
                 bone.id = name;
-                Append(self->state.thorn_bones,static_cast<UnkThornBone_l620064&&>(bone));
+                Append(state->thorn_bones, static_cast<UnkThornBone_l620064&&>(bone));
             }
         }
         UnkSendAction(animation, 0xe2ea001660c8ac66, 0xa8067db9aac6a143, 2,
@@ -293,27 +305,26 @@ void fn_7100620064(UnkNailongAI_l620064* self) {
     switch (state->kind) {
     case 0:
     case 2:
-        state->wait = RandomIn(attack->nailong->wait);
+        state->DrawWait(attack->nailong->max_wait, attack->nailong->min_wait);
         break;
     default:
-        state->wait = RandomIn(attack->nailugger->wait);
+        state->DrawWait(attack->nailugger->max_wait, attack->nailugger->min_wait);
         break;
     }
     attack->field_0x158 = 0;
 
-    if (self->attack.link.Actor() && fn_7100382150(self->attack.link.Actor())) {
-        auto* path = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(self->attack.link.Actor()));
+    if (attack->link.Actor() && fn_7100382150(attack->link.Actor())) {
+        auto* path = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(attack->link.Actor()));
         AssignRef(&attack->wall_path, GetWeakHandle(path));
     }
 
     state->field_0x7d = false;
     if (state->kind == 2) {
-        CVector4D colour = {1.0f, 1.0f, 1.0f, 1.0f};
+        UnkVector4D colour(1.0f, 1.0f, 1.0f, 1.0f);
         fn_71001c287c(self->owner->render->mesh->target, 0, 1, &colour, 1);
         colour.w = 0.0f;
-        fn_71001436f4(reinterpret_cast<UnkStruct_71001436f4*>(self->owner->render->mesh), 1, &colour, 1);
+        SetColour(self->owner->render->mesh, 1, colour);
     } else {
-        CVector4D colour = {0.0f, 0.0f, 0.0f, 1.0f};
-        fn_71001436f4(reinterpret_cast<UnkStruct_71001436f4*>(self->owner->render->mesh), 0, &colour, 1);
+        SetColour(self->owner->render->mesh, 0, UnkVector4D(0.0f, 0.0f, 0.0f, 1.0f));
     }
 }

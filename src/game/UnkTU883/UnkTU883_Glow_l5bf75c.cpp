@@ -2,7 +2,6 @@
 // while it runs, makes the part glow through the owner's material table; when it runs out the part is reset.
 // Names and layouts are placeholders.
 #include "base/color/CColor4F.h"
-#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CFXComponent.h"
@@ -10,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU883.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,53 +28,6 @@ struct UnkMaterialKey_l5bf75c {
     const UnkKey& AsKey() const { return reinterpret_cast<const UnkKey&>(*this); }
 };
 
-// A part's timer and name.
-struct UnkHydrogigaTimer_l5bf75c {
-    f32 time;
-    u8 pad_0x4[0x44];
-    CStrId name;  // +0x48
-    u8 pad_0x50[8];
-};
-static_assert(sizeof(UnkHydrogigaTimer_l5bf75c) == 0x58, "layout");
-
-using UnkHydrogigaTimers_l5bf75c = base::global::CRntSmallDictionary<CStrId, UnkHydrogigaTimer_l5bf75c>;
-
-// The collider a hit landed on: its group name at +0x20.
-struct UnkHydrogigaHitCollider_l5bf3cc {
-    u8 pad_0x0[0x20];
-    CStrId group;
-};
-
-struct UnkHydrogigaHit_l5bf3cc {
-    u8 pad_0x0[0x60];
-    UnkHydrogigaHitCollider_l5bf3cc* collider;  // +0x60
-    u8 pad_0x68[0x4c];
-    u32 flags;  // +0xb4
-    u8 pad_0xb8[0x40];
-    f32 damage;  // +0xf8
-};
-
-struct UnkHydrogigaCharClass_l5bf3cc {
-    u8 pad_0x0[0x564];
-    bool clear_on_hit;  // +0x564
-};
-
-struct UnkHydrogigaOwner_l5bf3cc {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;              // +0x280
-    UnkTable_926874* materials;  // +0x288
-};
-
-struct UnkHydrogigaAI_l5bf3cc {
-    u8 pad_0x0[0x30];
-    UnkHydrogigaOwner_l5bf3cc* owner;  // +0x30
-    u8 pad_0x38[0x149a0 - 0x38];
-    UnkHydrogigaCharClass_l5bf3cc* char_class;  // +0x149a0
-    u8 pad_0x149a8[0x38];
-    UnkHydrogigaTimers_l5bf75c timers;  // +0x149e0
-};
-static_assert(__builtin_offsetof(UnkHydrogigaAI_l5bf3cc, timers) == 0x149e0, "layout");
-
 // The timer under key: the first match, or the end.
 static inline UnkHydrogigaTimer_l5bf75c& At(UnkHydrogigaTimers_l5bf75c& timers, const CStrId& key) {
     u64 i = 0;
@@ -85,10 +38,10 @@ static inline UnkHydrogigaTimer_l5bf75c& At(UnkHydrogigaTimers_l5bf75c& timers, 
 }
 
 bool fn_71005bf75c(UnkHydrogigaAI_l5bf3cc* self, UnkHydrogigaHit_l5bf3cc* hit) {
-    UnkHydrogigaHitCollider_l5bf3cc* collider = hit->collider;
-    if (self->timers.Find(collider->group) == self->timers.End())
+    const CStrId& part = hit->collider->group;
+    if (!self->HasTimer(part))
         return false;
-    UnkHydrogigaTimer_l5bf75c& timer = At(self->timers, collider->group);
+    UnkHydrogigaTimer_l5bf75c& timer = At(self->timers, part);
     s32 result;
     if (timer.time > 0.0f) {
         if (fn_7100dffc58(g_unk_7101d47310) == 3)

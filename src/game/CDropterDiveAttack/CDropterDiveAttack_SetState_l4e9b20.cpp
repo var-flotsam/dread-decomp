@@ -12,7 +12,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::math::CVector2D;
+using base::math::CVector3D;
 using base::reflection::UnkReflTypeIdArg;
 
 struct UnkDropterAI_l4e9b20 {
@@ -22,8 +22,7 @@ struct UnkDropterAI_l4e9b20 {
 // The kind-5 parameter block with its direction set (vtable g_unk_7101a25b10).
 struct UnkDropterParams_l4e9b20 {
     void** vtable;
-    CVector2D dir;  // 0x8
-    f32 dir_z;      // 0x10
+    CVector3D dir;  // 0x8
     bool has_dir;   // 0x14
     u32 field_0x18;
     bool field_0x1c;
@@ -41,10 +40,9 @@ static_assert(__builtin_offsetof(UnkDropterParams_l4e9b20, field_0x3d) == 0x3d, 
 
 static inline f32 Sign(f32 v) { return (v > 0.0f) - (v < 0.0f); }
 
-// Steers the actor's navigation component along (`dir`, `z`).
-static inline void Steer(UnkActor* actor, const CVector2D& dir, f32 z) {
+// Steers a navigation component along `dir`.
+static inline void Steer(void* nav, CVector3D dir) {
     UnkDropterParams_l4e9b20 params;
-    params.dir = dir;
     params.field_0x30 = false;
     params.field_0x20[0] = 0;
     params.field_0x20[1] = 0;
@@ -54,10 +52,10 @@ static inline void Steer(UnkActor* actor, const CVector2D& dir, f32 z) {
     params.field_0x3d = false;
     params.kind = 5;
     params.field_0x18 = 0;
-    params.dir_z = z;
     params.field_0x1c = true;
+    params.dir = dir;
     params.has_dir = true;
-    fn_71006f4b0c(actor->field_0x298, &params, 1);
+    fn_71006f4b0c(nav, &params, 1);
 }
 
 static inline void EndDive(void* ai) {
@@ -85,7 +83,8 @@ void fn_71004e9b20(UnkDropterDive_ovb0132* self, s32 state, bool only_on_change)
         PlayAction(animation, 0xa4dcb5d1eacce1d8, 0, &start_mode, &start_mask);
         break;
     case 1: {
-        Steer(self->owner, reinterpret_cast<const CVector2D&>(self->dive_dir), self->dive_dir[2]);
+        CVector3D dir = reinterpret_cast<const CVector3D&>(self->dive_dir);
+        Steer(self->owner->field_0x298, dir);
         PlayAction(animation, 0xe2fc8e7f4b5bcc27, 0, &dive_mode, &dive_mask);
         f32 x = self->owner->field_0x44;
         f32 y = self->owner->field_0x54;
@@ -102,7 +101,7 @@ void fn_71004e9b20(UnkDropterDive_ovb0132* self, s32 state, bool only_on_change)
             PlayAction(animation, 0x786c27607cd83bc5, 0, &reached_mode, &reached_mask);
         EndDive(self->owner->field_0x240);
         f32 side = Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2]);
-        Steer(self->owner, CVector2D{side, 0.0f}, 0.0f);
+        Steer(self->owner->field_0x298, CVector3D{side, 0.0f, 0.0f});
         break;
     }
     case 3:

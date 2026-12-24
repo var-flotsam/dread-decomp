@@ -38,13 +38,20 @@ inline CVector3D Pos_l474b20(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-bool fn_7100474b20(UnkChozoRobotSoldierAI_l474b20* self) {
+// The vector without its height.
+inline void Flatten_l474b20(CVector2D* out, const CVector3D& v) {
+    fn_710007b430(out, &v);
+}
+
+struct UnkRobotSoldierAI_ovb0002;
+
+bool fn_7100474b20(UnkRobotSoldierAI_ovb0002* component) {
+    auto* self = reinterpret_cast<UnkChozoRobotSoldierAI_l474b20*>(component);
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!target)
         return false;
     CVector2D to_target;
-    CVector3D offset = Pos_l474b20(target) - Pos_l474b20(self->owner);
-    fn_710007b430(&to_target, &offset);
+    Flatten_l474b20(&to_target, Pos_l474b20(target) - Pos_l474b20(self->owner));
     UnkEntryList_l474b20* list = fn_7100479420();
     UnkEntry_l474b20** end = list->data + list->count;
     for (UnkEntry_l474b20** it = list->data; it != end; ++it) {
@@ -53,11 +60,10 @@ bool fn_7100474b20(UnkChozoRobotSoldierAI_l474b20* self) {
         if (entry)
             holder = entry->holder;
         CVector2D to_entry;
-        offset = Pos_l474b20(holder->actor) - Pos_l474b20(self->owner);
-        fn_710007b430(&to_entry, &offset);
-        if (Length(to_entry) < 150.0f)
-            return true;
-        if (Dot(to_target, to_entry) <= 0.0f)
+        Flatten_l474b20(&to_entry, Pos_l474b20(holder->actor) - Pos_l474b20(self->owner));
+        f32 distance = Length(to_entry);
+        f32 ahead = Dot(to_target, to_entry);
+        if (distance < 150.0f || ahead <= 0.0f)
             return true;
     }
     return false;

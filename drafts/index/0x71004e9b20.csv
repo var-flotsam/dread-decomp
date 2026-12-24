@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004e9b20,1508,drafts/game/CDropterDiveAttack/CDropterDiveAttack_SetState_l4e9b20.cpp,registers or order,90.2,37,laneb1,draft is attempt 5 (KIND order; 37 insns); attempt 6 was worse (KIND operations). Left: load and store order i

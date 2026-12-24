@@ -1,7 +1,8 @@
 // UnkTU811 (CEmmyAIComponent's unit): whether the owner is out of the player's view and far enough from its
 // target, told to the game manager's watchers as the opposite flag. Names and layouts are placeholders.
-#include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
+#include "base/UnkCloneHelpers.h"
+#include "base/math/CVectorOps.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
@@ -11,8 +12,6 @@
 #include "game/UnkTU811.h"
 #include "game/UnkVec3Bits.h"
 #include "types.h"
-
-#include <math.h>
 
 struct UnkBossOwner_b49;
 struct UnkScaledRecord;
@@ -105,25 +104,22 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l54bcb8, ranges) == 0x149b0, "UnkEmmy
 static_assert(__builtin_offsetof(UnkEmmyAI_l54bcb8, nearMode) == 0x27720, "UnkEmmyAI_l54bcb8 layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l54bcb8, context) == 0x29ee0, "UnkEmmyAI_l54bcb8 layout");
 
+inline base::math::CVector3D Position_l54bcb8(const UnkActor* actor) {
+    return base::math::CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
+}
+
 // Where the owner's target stands: its place when it has one, else its transform; zero without a target.
-static inline void GetTargetPosition(UnkActor* owner, f32* x, f32* y, f32* z) {
-    UnkActor* target = fn_7100d7c990(owner);
-    if (!target) {
-        *x = 0.0f;
-        *y = 0.0f;
-        *z = 0.0f;
-        return;
+inline base::math::CVector3D TargetPosition_l54bcb8(UnkActor* owner) {
+    base::math::CVector3D pos = {0.0f, 0.0f, 0.0f};
+    if (UnkActor* target = fn_7100d7c990(owner)) {
+        if (target->field_0x1f8) {
+            const UnkVec3Bits place = fn_7100979a60(static_cast<UnkPlace*>(target->field_0x1f8));
+            pos = base::math::CVector3D{place.x, place.y, place.z};
+        } else {
+            pos = Position_l54bcb8(target);
+        }
     }
-    if (target->field_0x1f8) {
-        UnkVec3Bits place = fn_7100979a60(static_cast<UnkPlace*>(target->field_0x1f8));
-        *x = place.x;
-        *y = place.y;
-        *z = place.z;
-        return;
-    }
-    *x = target->field_0x44;
-    *y = target->field_0x54;
-    *z = target->field_0x64;
+    return pos;
 }
 
 // Whether the player's camera sees the owner within the current detection range.
@@ -161,23 +157,13 @@ static inline bool IsOutOfView(UnkEmmyAI_l54bcb8* self) {
     bool nearMode = self->nearMode;
     UnkEmmyTuning_l54bcb8* tuning = self->context->vf_0xd8();
     f32 farDistance = nearMode ? tuning->farNear : tuning->farAway;
-    UnkActor* owner = self->owner;
-    f32 ox = owner->field_0x44;
-    f32 oy = owner->field_0x54;
-    f32 oz = owner->field_0x64;
-    f32 tx, ty, tz;
-    GetTargetPosition(owner, &tx, &ty, &tz);
-    f32 dx = ox - tx;
-    f32 dy = oy - ty;
-    f32 dz = oz - tz;
-    f32 xx = dx * dx;
-    f32 dist = sqrtf(dz * dz + (dy * dy + xx));
-    if (dist <= farDistance)
+    const base::math::CVector3D delta = Position_l54bcb8(self->owner) - TargetPosition_l54bcb8(self->owner);
+    if (base::math::Length(delta) <= farDistance)
         return false;
     if (self->context->vf_0xd8()->checkAxes) {
-        if (!(fabsf(dx) > 2700.0f))
+        if (!(fabsf(delta.x) > 2700.0f))
             return false;
-        return fabsf(dy) > 1500.0f;
+        return fabsf(delta.y) > 1500.0f;
     }
     return true;
 }

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004e9540,1056,drafts/game/CDropterDiveAttack/CDropterDiveAttack_ChestSweep_l4e9540.cpp,control flow,62.9,94,laneb3,the first 171 of 264 instructions match; what is left is the search of the hit collider's groups (BelongsTo):
+0x71004e9540,1056,drafts/game/CDropterDiveAttack/CDropterDiveAttack_ChestSweep_l4e9540.cpp,registers or order,98.1,5,laneb7,5 instructions: the return flag kept in w19 across the name's destructor has the opposite polarity (original 1

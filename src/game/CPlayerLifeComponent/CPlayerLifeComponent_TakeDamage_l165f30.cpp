@@ -417,7 +417,7 @@ static inline bool ShowsReaction(u32 result) {
 }
 
 // CLEANUP(steering): barrier in AsEmmyAI: the original compares the cast AI pointer with null after the class check.
-u32 fn_7101165f30(UnkPlayerLife_l165f30* self,UnkDamageRequest_l165f30* request) {
+u32 fn_7101165f30(UnkPlayerLife_l165f30* self, UnkDamageRequest_l165f30* request) {
     if (g_unk_71726bc570->field_0xb8 && !fn_7100dca218(reinterpret_cast<UnkSurvivalConfig_ca218*>(g_unk_71726bc570)))
         request->SetAmount(0.0f);
     if (request->damage_type == 5)
@@ -534,10 +534,11 @@ u32 fn_7101165f30(UnkPlayerLife_l165f30* self,UnkDamageRequest_l165f30* request)
     bool grace_started = false;
     if (result == kNone && !dead) {
         const f32 life_before = self->life;
-        if ((request->forced_damage_mode != 0 || self->IsDead() ||
-             !(fn_7101161088(self) || fn_710002fb70(self->timer_0x468))) &&
-            (result = CallVirtual<u32, 0x1a8>(self, request)) == kTaken) {
+        if (request->forced_damage_mode != 0 || !self->IsProtected())
+            result = CallVirtual<u32, 0x1a8>(self, request);
+        if (result == kTaken || request->forced_damage_mode == 1)
             fn_710116a4bc(GameManager()->field_0x1c28, request);
+        if (result == kTaken) {
             const f32 lost = life_before - self->life;
             fn_7100ec6a24(Counters(), 1, static_cast<s32>(lost * 1000.0f));
             fn_7101160f9c(reinterpret_cast<UnkLifeDamaged_ovb0000*>(self),
@@ -554,11 +555,8 @@ u32 fn_7101165f30(UnkPlayerLife_l165f30* self,UnkDamageRequest_l165f30* request)
             if (g_unk_71726bc570->field_0xb8)
                 fn_7100dcdc18(g_unk_71726bc570);
             grace_started = counts;
-        } else {
-            if (request->forced_damage_mode == 1)
-                fn_710116a4bc(GameManager()->field_0x1c28, request);
-            if (request->field_0x29 && request->field_0x2c != 0.0f)
-                self->field_0x338 = request->field_0x2c;
+        } else if (request->field_0x29 && request->field_0x2c != 0.0f) {
+            self->field_0x338 = request->field_0x2c;
         }
     }
 

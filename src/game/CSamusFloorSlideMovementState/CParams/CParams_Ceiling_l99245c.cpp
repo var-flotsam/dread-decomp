@@ -2,94 +2,67 @@
 // and 6) and the movement allows it (fn_71010d15ac), sweeps a box the size of the slide up from the bottom of
 // the body; a hit on a surface that is not a floor and that the movement heads into ends the slide (state 6,
 // blend 0). In state 6 the pose is blended by +0x1f0. Names and layouts are placeholders.
-#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
+#include "base/math/Matrix44.h"
+#include "base/math/Vector3.h"
+#include "game/CMovementComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CAABoxShape2D.h"
-#include "game/logic/collision/UnkBvhTree.h"
+#include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::Vector3;
 
-bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
+struct UnkUniformScaledBoxShape2D;
 
-struct UnkMatrix44_7100078c9c {
-    f32 m[16];
-};
-
-struct UnkCeilingHitObj_l99245c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-};
-
-struct UnkCeilingHitRef_l99245c {
-    UnkCeilingHitObj_l99245c* ptr;
-
-    UnkCeilingHitRef_l99245c() : ptr(nullptr) {}
-    ~UnkCeilingHitRef_l99245c() {
-        if (UnkCeilingHitObj_l99245c* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkCeilingHit_l99245c {
-    UnkCeilingHitRef_l99245c object;
-    UnkCeilingHitRef_l99245c field_0x8;
-    s32 id;
-    base::math::Vector3 point;
-    base::math::Vector3 field_0x20;
-    base::math::Vector3 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCeilingHit_l99245c()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCeilingHit_l99245c) == 0x48, "UnkCeilingHit_l99245c layout");
+void CAABoxShape2D_ScaleUniformAboutCentre(UnkUniformScaledBoxShape2D* self, f32 scale);
 
 // The sweep's callback object: the closest hit so far and the sweep's origin.
 struct UnkCeilingQuery_l99245c {
     void** vtable;
-    UnkCeilingHit_l99245c hit;
-    bool found;  // 0x50
+    UnkHit_ld5b268 hit;
+    bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
     u64 field_0x68;
 
-    explicit UnkCeilingQuery_l99245c(CVector3D o) : found(false) {
+    explicit UnkCeilingQuery_l99245c(CVector3D from) {
         vtable = g_unk_7101a20fa8 + 2;
-        origin = o;
+        field_0x50 = false;
+        origin = from;
         field_0x68 = 0;
     }
     ~UnkCeilingQuery_l99245c() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-// The swept axis-aligned box.
+// The swept axis-aligned box: slot 16 recomputes it after its extents change.
 struct UnkCeilingBox_l99245c {
     void** vtable;
     u8 pad_0x8[0xa0];
-    f32 field_0xa8;
-    f32 field_0xac;
-    f32 field_0xb0;
-    f32 field_0xb4;
+    f32 extent_left;   // 0xa8
+    f32 extent_down;   // 0xac
+    f32 extent_right;  // 0xb0
+    f32 extent_up;     // 0xb4
     u8 pad_0xb8[0x8];
 
     UnkCeilingBox_l99245c() { fn_7100d5e1b4(this); }
     ~UnkCeilingBox_l99245c() { fn_7100d5e2c8(reinterpret_cast<UnkCollisionShape*>(this)); }
-    void vf_0x80() { reinterpret_cast<void (*)(UnkCeilingBox_l99245c*)>(vtable[0x80 / 8])(this); }
+    void Update() { reinterpret_cast<void (*)(UnkCeilingBox_l99245c*)>(vtable[0x80 / 8])(this); }
+    void SetExtents(f32 left, f32 down, f32 right, f32 up) {
+        extent_left = left;
+        extent_down = down;
+        extent_right = right;
+        extent_up = up;
+        Update();
+    }
 };
-
-void CAABoxShape2D_ScaleUniformAboutCentre(UnkCeilingBox_l99245c* box, f32 scale);
 
 struct UnkCeilingOwner_l99245c {
     void** vtable;
@@ -99,9 +72,7 @@ struct UnkCeilingOwner_l99245c {
 
 struct UnkCeilingMovement_l99245c {
     u8 pad_0x0[0x10c];
-    f32 dir_x;  // 0x10c
-    f32 dir_y;
-    f32 dir_z;
+    CVector3D direction;  // 0x10c
     u8 pad_0x118[0x2b4];
     u32 mask;  // 0x3cc
 };
@@ -128,16 +99,18 @@ struct UnkCeilingAnchor_l99245c {
 
 void fn_71009b1e08(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkCeilingAnchor_l99245c* anchor, void* a4,
                    base::math::Matrix44* pose);
-bool fn_71010d15ac(UnkCeilingMovement_l99245c* movement);
+
+inline f32 Dot_l99245c(const UnkHitVec_ld5b268& a, const CVector3D& b) {
+    return a.x * b.x + a.y * b.y + a.z * b.z;
+}
 
 void fn_710099245c(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkCeilingAnchor_l99245c* anchor, void* a4,
                    base::math::Matrix44* pose) {
     fn_71009b1e08(self, a1, a2, anchor, a4, pose);
     if (self->state != 5 && self->state != 6)
         return;
-    if (!fn_71010d15ac(self->movement)) {
-        UnkCeilingOwner_l99245c* owner = self->owner;
-        base::math::Vector3 bottom = owner->xform.GetTranslation();
+    if (!fn_71010d15ac(reinterpret_cast<UnkGroundMovement_ovb0138*>(self->movement))) {
+        Vector3 bottom = self->owner->xform.GetTranslation();
         bottom.y = self->offset + bottom.y + self->height * -0.5f;
         UnkGameManagerSub_0x608* trackers = g_unk_7101d47310->field_0x608;
         UnkTree* tree = trackers ? static_cast<UnkTree*>(trackers->field_0x820) : nullptr;
@@ -145,24 +118,20 @@ void fn_710099245c(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkC
             UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(bottom);
             UnkCeilingBox_l99245c box;
             f32 width = self->width;
-            box.field_0xa8 = width;
-            box.field_0xac = width;
-            box.field_0xb0 = width;
-            box.field_0xb4 = width;
-            box.vf_0x80();
-            CAABoxShape2D_ScaleUniformAboutCentre(&box, 0.999f);
-            const f32 distance = self->height * 0.5f + self->width;
+            box.SetExtents(width, width, width, width);
+            CAABoxShape2D_ScaleUniformAboutCentre(reinterpret_cast<UnkUniformScaledBoxShape2D*>(&box), 0.999f);
+            f32 distance = self->height * 0.5f + self->width;
             CVector2D sweep = {0.0f, distance};
             UnkCeilingQuery_l99245c query(reinterpret_cast<const CVector3D&>(bottom));
             if (SweepShapeAgainstCollisionTree(tree, self->movement->mask, reinterpret_cast<UnkShape*>(&box),
-                              reinterpret_cast<const UnkMtx44*>(&xf), reinterpret_cast<const Vec2*>(&sweep), &query,
-                              false)) {
+                                               reinterpret_cast<const UnkMtx44*>(&xf),
+                                               reinterpret_cast<const Vec2*>(&sweep), &query, false) &&
+                (query.hit.flags & 0x10)) {
                 // A surface facing straight down is the ceiling the slide fits under.
-                const base::math::Vector3& n = query.hit.normal;
-                const f32 down = n.x * 0.0f + n.y * -1.0f + n.z * 0.0f;
-                const bool ceiling = down - 0.001f <= 1.0f && down + 0.001f >= 1.0f;
-                if ((query.hit.flags & 0x10) && !ceiling &&
-                    n.x * self->movement->dir_x + n.y * self->movement->dir_y + n.z * self->movement->dir_z < 0.0f) {
+                f32 down = Dot_l99245c(query.hit.normal, CVector3D{0.0f, -1.0f, 0.0f});
+                bool ceiling = down - 0.001f <= 1.0f && down + 0.001f >= 1.0f;
+                f32 into = Dot_l99245c(query.hit.normal, self->movement->direction);
+                if (!ceiling && into < 0.0f) {
                     self->state = 6;
                     self->blend = 0.0f;
                 }

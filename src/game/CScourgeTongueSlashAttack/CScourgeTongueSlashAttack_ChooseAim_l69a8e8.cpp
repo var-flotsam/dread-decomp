@@ -98,17 +98,21 @@ static inline bool IsWithin(f32 angle, f32 min_angle, f32 max_angle, f32 distanc
     return angle >= min_angle && angle <= max_angle && distance <= max_distance;
 }
 
+// Where the aim comes from: the AI's own, or worked out from where the target lies.
+enum AimKind_l69a8e8 : s32 {
+    kAimAtTarget = 0,
+    kAimFromAI = 1,
+};
 
-// The aim against `target`; false when the tongue can't reach it.
+// The aim against `target`; false when the tongue can't reach it, true with no aim (-1) when the AI has none.
 static inline bool ChooseAim(UnkScourgeSlash_l69a8e8* self, UnkScourgeAI_l69a8e8* ai,
                              UnkScourgeCharClass_l69a8e8* char_class, UnkActor* target, f32* out_angle,
                              f32* out_distance) {
     Vector3 pos = TransformOf(self->actor).GetTranslation();
     f32 angle = -1.0f;
     f32 distance = -1.0f;
-    do {
-        if (!fn_710069f680(reinterpret_cast<UnkScourgeAI_b66a4*>(ai), &angle, &distance))
-            break;
+    if (fn_710069f680(reinterpret_cast<UnkScourgeAI_b66a4*>(ai), &angle, &distance)) {
+        AimKind_l69a8e8 kind = kAimAtTarget;
         // The AI's own aim: within the limits, its outline free and the target in the way.
         if (IsWithin(angle, char_class->MinAngle(), char_class->MaxAngle(), distance, char_class->MaxDistance())) {
             f32 hit = 3.40282347e+38f;
@@ -121,41 +125,48 @@ static inline bool ChooseAim(UnkScourgeSlash_l69a8e8* self, UnkScourgeAI_l69a8e8
                 if (fn_710069fbf4(reinterpret_cast<UnkScourgeAI_ovb0115*>(ai), angle, distance,
                                   char_class->sweep_width, &pos, &forward, &up, &hit, false)) {
                     distance = hit;
-                    break;
+                    kind = kAimFromAI;
                 }
             }
         }
 
-        // Otherwise the way the target lies, as far as it goes.
-        angle = -1.0f;
-        distance = -1.0f;
-        Vector3 dir = Normalized(Difference(TransformOf(target).GetTranslation(), pos));
-        f32 ahead = Dot(Axis(self->actor, 2), dir);
-        if (ahead > 0.5f)
-            angle = 0.0f;
-        else if (ahead < -0.5f)
-            angle = 180.0f;
-        else if (Dot(Axis(self->actor, 1), dir) > 0.5f)
-            angle = 90.0f;
-        else
-            return false;
-        distance = char_class->MaxDistance();
-
-        f32 hit = 3.40282347e+38f;
-        {
-            Vector3 forward = Axis(self->actor, 2);
-            Vector3 up = Axis(self->actor, 1);
-            if (!fn_710069fbf4(reinterpret_cast<UnkScourgeAI_ovb0115*>(ai), angle, distance, char_class->sweep_width,
-                               &pos, &forward, &up, &hit, true))
+        switch (kind) {
+        case kAimAtTarget: {
+            // Straight ahead, back or up, whichever way the target lies, as far as it goes.
+            angle = -1.0f;
+            distance = -1.0f;
+            Vector3 dir = Normalized(Difference(TransformOf(target).GetTranslation(), pos));
+            f32 ahead = Dot(Axis(self->actor, 2), dir);
+            if (ahead > 0.5f)
+                angle = 0.0f;
+            else if (ahead < -0.5f)
+                angle = 180.0f;
+            else if (Dot(Axis(self->actor, 1), dir) > 0.5f)
+                angle = 90.0f;
+            else
                 return false;
+            distance = char_class->MaxDistance();
+
+            f32 hit = 3.40282347e+38f;
+            {
+                Vector3 forward = Axis(self->actor, 2);
+                Vector3 up = Axis(self->actor, 1);
+                if (!fn_710069fbf4(reinterpret_cast<UnkScourgeAI_ovb0115*>(ai), angle, distance,
+                                   char_class->sweep_width, &pos, &forward, &up, &hit, true))
+                    return false;
+            }
+            distance = hit;
+            UnkTileOutline outline;
+            fn_710069fa90(ai, At(pos), At(Axis(self->actor, 2)), At(Axis(self->actor, 1)), &outline, angle, distance,
+                          char_class->tongue_width);
+            if (!fn_71006a0480(reinterpret_cast<UnkScourgeAI_l69b410*>(ai), &outline, 1))
+                return false;
+            break;
         }
-        distance = hit;
-        UnkTileOutline outline;
-        fn_710069fa90(ai, At(pos), At(Axis(self->actor, 2)), At(Axis(self->actor, 1)), &outline, angle, distance,
-                      char_class->tongue_width);
-        if (!fn_71006a0480(reinterpret_cast<UnkScourgeAI_l69b410*>(ai), &outline, 1))
-            return false;
-    } while (false);
+        case kAimFromAI:
+            break;
+        }
+    }
     *out_angle = angle;
     *out_distance = distance;
     return true;
