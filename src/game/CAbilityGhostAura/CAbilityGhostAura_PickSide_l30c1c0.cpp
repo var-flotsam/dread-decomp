@@ -1,6 +1,5 @@
-// CAbilityGhostAura's unit (unit 430): picks which side (0 none, 1 or 2) the aura leans to from the owner's
-// movement vector, and writes the matching sign of the ability's direction as a vector.
-// Names and layouts are placeholders.
+// CAbilityGhostAura's unit: picks a side (0 none, 1 or 2) from the owner's movement vector and the ability's
+// direction, and writes the matching sign of the direction as a vector. Names and layouts are placeholders.
 #include <math.h>
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"
@@ -37,11 +36,6 @@ struct UnkGhostAura_l30c1c0 {
 };
 static_assert(__builtin_offsetof(UnkGhostAura_l30c1c0, dir_x) == 0x3f0, "layout");
 
-// Whether three conditions, all worked out beforehand, hold.
-static inline bool AllOf(bool a, bool b, bool c) {
-    return a && b && c;
-}
-
 void fn_710030c1c0(UnkGhostAura_l30c1c0* self, s32* side, base::math::Vector3* out) {
     *side = 0;
     if (!self->link || !self->link->actor || !self->link->actor->movement)
@@ -53,7 +47,8 @@ void fn_710030c1c0(UnkGhostAura_l30c1c0* self, s32* side, base::math::Vector3* o
         angle = atan2f(speed.y, fabsf(speed.x));
 
     const auto& angles = reinterpret_cast<const UnkAimAngles_l30c1c0&>(g_tunable_aim);
-    if (AllOf(angle >= angles.lower, !IsNear(speed.x, 0.0f), angle <= angles.upper)) {
+    const bool too_steep = IsNear(speed.x, 0.0f) | !(angle <= angles.upper);
+    if ((angle >= angles.lower) & !too_steep) {
         s32 kind = 1;
         if (!(speed.x > 0.0f && self->dir_x > 0.0f))
             kind = self->dir_x < 0.0f && speed.x < 0.0f ? 1 : 2;

@@ -64,7 +64,7 @@ struct UnkMinimapItemTable {
 static_assert(__builtin_offsetof(UnkMinimapItemTable, b) == 0x1e0, "UnkMinimapItemTable layout");
 static_assert(__builtin_offsetof(UnkMinimapItemTable, transition_0x260) == 0x260, "UnkMinimapItemTable layout");
 
-struct UnkMinimapManager {
+struct UnkMinimapManager_le90540 {
     u8 pad_0x0[0xd64210];
     UnkMinimapItemTable table;
 };
@@ -97,7 +97,7 @@ struct UnkMinimapItemIter {
     }
 };
 
-void fn_7100e90540(UnkMinimapManager* self, f32 dt) {
+void fn_7100e90540(UnkMinimapManager_le90540* self, f32 dt) {
     UnkMinimapItemTable& table = self->table;
     for (UnkMinimapItemIter it(&table.items); it.node; it.Next()) {
         for (UnkMinimapItemSlot& slot : it.node->slots)

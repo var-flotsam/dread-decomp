@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100309204,868,drafts/game/CAbilityGhostAura/CAbilityGhostAura_CanStartDash_l309204.cpp,control flow,71.0,53,cloud6,opcodes 97%; everything up to the fast test lines up. Left: operand order of side & fast (side && fast gives t
+0x7100309204,868,drafts/game/CAbilityGhostAura/CAbilityGhostAura_CanStartDash_l309204.cpp,control flow,79.7,36,lanec14,one spot left: after the pose search the original keeps an int flag (1; or 1/0 from field_0x1b4) and tests it

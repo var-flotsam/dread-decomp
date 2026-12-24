@@ -109,29 +109,49 @@ struct UnkPowerBombMovement_lab0fdc {
 };
 static_assert(__builtin_offsetof(UnkPowerBombMovement_lab0fdc, tiles.first) == 0x530, "movement");
 
-static inline UnkPbTileMap_lab0fdc::TNode** Bucket(UnkPbTileMap_lab0fdc& tiles, u32 id) {
+// The node of `id` in the dictionary, or null.
+static inline UnkPbTileMap_lab0fdc::TNode* FindNode_lab0fdc(const UnkPbTileMap_lab0fdc& tiles, const u32& id) {
     if (tiles.buckets.count == 0)
         return nullptr;
-    u32 index = id % tiles.buckets.capacity;
-    return tiles.buckets.data + index;
+    u32 index = base::global::CRntDictionaryHash<u32>::Of(id) % tiles.buckets.capacity;
+    UnkPbTileMap_lab0fdc::TNode* const* bucket = tiles.buckets.data + index;
+    if (!bucket)
+        return nullptr;
+    for (UnkPbTileMap_lab0fdc::TNode* node = *bucket; node; node = node->bucket_next)
+        if (node->key == id)
+            return node;
+    return nullptr;
 }
 
-static inline bool Contains(UnkPbTileMap_lab0fdc& tiles, u32 id) {
-    if (UnkPbTileMap_lab0fdc::TNode** bucket = Bucket(tiles, id)) {
-        for (UnkPbTileMap_lab0fdc::TNode* node = *bucket; node; node = node->bucket_next)
-            if (node->key == id)
-                return true;
+// The weak handle of `target`, created on first use (the count first, as a base's constructor sets it).
+static inline WeakHandle* HandleOf_lab0fdc(UnkWeakTarget* target) {
+    WeakHandle** slot = target->vf_0x28();
+    if (!slot)
+        return nullptr;
+    WeakHandle* handle = *slot;
+    if (!handle) {
+        handle = static_cast<WeakHandle*>(AllocateObject(0x18, 0x3e));
+        handle->ref_count = 0;
+        *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
+        handle->target = target;
+        AssignRef(slot, handle);
     }
-    return false;
+    return handle;
 }
 
 static inline base::math::Vector3 Position(const UnkActor* actor) {
     return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-// The shape is built around a point (a temporary that lives while the shape is built).
-static inline const void* Around(const base::math::Vector3& position) {
-    return &position;
+// The circle the blast reaches; it takes its centre by value.
+struct UnkPbBlastShape_lab0fdc : UnkLavaDropsShape_A2_b71 {
+    UnkPbBlastShape_lab0fdc(base::math::Vector3 center, f32 radius) : UnkLavaDropsShape_A2_b71(&center, radius) {}
+};
+
+// The address of a temporary, for the callees that take their argument by pointer.
+template <class T>
+static inline T* AddressOf(T&& value) {
+    return &value;
 }
 
 void fn_7100ab0fdc(UnkPbMovement_lab0ab0* movement, f32 radius) {
@@ -140,22 +160,18 @@ void fn_7100ab0fdc(UnkPbMovement_lab0ab0* movement, f32 radius) {
     if (!tree)
         return;
     UnkPbHitVisitor_lab0fdc hits;
-    bool hit;
-    {
-        UnkLavaDropsShape_A2_b71 shape(Around(Position(self->actor)), radius);
-        hit = QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x80000, reinterpret_cast<UnkShape*>(&shape),
-                                                            reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &hits,
-                                                            0);
-    }
-    if (!hit)
-        return;
-    for (UnkPbHitRecord_lab0fdc *it = hits.items(), *end = it + hits.count; it != end; ++it) {
-        ReflectedObject* object = it->first->shape->object;
-        if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ca0484()))
-            continue;
-        u32 id = static_cast<UnkPbTileGroup_lab0fdc*>(object)->id;
-        if (Contains(self->tiles, id))
-            continue;
-        self->tiles.Insert(id, UnkPbTileRef_lab0fdc(GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object))));
+    if (QueryCollisionTreeForTransformedShapeOverlaps(
+            tree, 0x80000,
+            reinterpret_cast<UnkShape*>(AddressOf(UnkPbBlastShape_lab0fdc(Position(self->actor), radius))),
+            reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &hits, 0)) {
+        for (UnkPbHitRecord_lab0fdc *it = hits.items(), *end = it + hits.count; it != end; ++it) {
+            ReflectedObject* object = it->first->shape->object;
+            if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ca0484()))
+                continue;
+            u32 id = static_cast<UnkPbTileGroup_lab0fdc*>(object)->id;
+            if (FindNode_lab0fdc(self->tiles, id))
+                continue;
+            self->tiles.Insert(id, UnkPbTileRef_lab0fdc(HandleOf_lab0fdc(reinterpret_cast<UnkWeakTarget*>(object))));
+        }
     }
 }

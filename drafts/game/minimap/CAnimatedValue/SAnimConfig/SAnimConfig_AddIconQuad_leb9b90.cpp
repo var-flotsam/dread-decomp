@@ -136,17 +136,20 @@ void fn_7100eb9b90(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMi
     indices->PushBack(first + 3);
     indices->PushBack(first + 2);
 
-    f32 center_x = view->pivot_x * size;
-    f32 center_y = (flipped ? -view->pivot_y : view->pivot_y) * size;
+    UnkMinimapVec2 pivot(view->pivot_x, view->pivot_y);
+    if (flipped)
+        pivot.y = -pivot.y;
+    f32 center_x = pivot.x * size;
     f32 left = center_x - size;
     f32 right = center_x + size;
+    f32 center_y = pivot.y * size;
     f32 top = center_y + size;
     f32 bottom = center_y - size;
 
-    f32 x0 = left, y0 = top;
-    f32 x1 = right, y1 = top;
-    f32 x2 = right, y2 = bottom;
-    f32 x3 = left, y3 = bottom;
+    f32 y0 = top, x0 = left;
+    f32 y1 = top, x1 = right;
+    f32 y2 = bottom, x2 = right;
+    f32 y3 = bottom, x3 = left;
     if (angle != 0.0f) {
         f32 s = sinf(angle);
         f32 c = cosf(angle);
@@ -178,15 +181,18 @@ void fn_7100eb9b90(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMi
     f32 u0 = (f32)view->column * 0.0625f;
     f32 u1 = u0 + 0.0625f;
     f32 v1 = v0 + 0.125f;
-    // Inset the cell vertically, except for two kinds of icon.
-    if (view->kind.data != g_unk_71727c8390.data && view->kind.data != g_unk_71727c8070.data) {
-        v0 += 0.0025f;
-        v1 -= 0.0025f;
-    }
     UnkMinimapVec2 top_left(u0, v0);
     UnkMinimapVec2 top_right(u1, v0);
     UnkMinimapVec2 bottom_right(u1, v1);
     UnkMinimapVec2 bottom_left(u0, v1);
+    // Inset the cell vertically, except for two kinds of icon.
+    bool inset = view->kind.data != g_unk_71727c8390.data && view->kind.data != g_unk_71727c8070.data;
+    if (inset) {
+        top_left.y += 0.0025f;
+        top_right.y += 0.0025f;
+        bottom_right.y -= 0.0025f;
+        bottom_left.y -= 0.0025f;
+    }
     if (flip_u) {
         std::swap(top_left, top_right);
         std::swap(bottom_left, bottom_right);

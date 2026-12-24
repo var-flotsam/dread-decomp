@@ -1,37 +1,11 @@
-// media::CMovieAudioStreamNx (unit 326): under the mutex at +0xcd8, takes the decoder's oldest output buffer into the
-// first queued movie::Buffer (whole, or filled up to the chunk size with the rest carried over) and moves a full
-// buffer to the pending array. Names and layouts are placeholders.
+// media::CMovieAudioStreamNx's unit (tools/tu_map.py): under the stream's mutex, moves the decoder's next output into
+// the first queued buffer and hands that buffer on when it is full. Names and layouts are placeholders.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"
+#include "game/media/MovieBuffer.h"
+#include "game/media/MovieDecoder.h"
 #include "types.h"
 
-namespace movie {
-class Buffer {
-public:
-    Buffer(const Buffer& other);
-    ~Buffer();
-    u8* Base();
-    s32 Size();
-    u32 GetUint32Data();
-    s64 GetInt64Data();
-    u64 Capacity();
-    s32 Offset();
-    void SetRange(s32 offset, s32 size);
-    void SetInt64Data(s64 value);
-    void SetInt32Data(s32 value);
-    void SetUint32Data(u32 value);
-
-private:
-    u8 storage[0x40];
-};
-class Decoder {
-public:
-    s32 GetOutputBuffer(s32 index, Buffer* out);
-    s32 ReleaseOutputBufferIndex(s32 index);
-};
-}  // namespace movie
-
-// One decoded output the decoder reported: its buffer index, time and flags (4: the end of the stream).
 struct UnkMovieOutputEntry {
     s32 index;
     s64 time;
@@ -63,16 +37,15 @@ struct UnkMovieAudioStreamDrain {
     s32 field_0xc3c;
     u8 pad_0xc40[0xc64 - 0xc40];
     s32 chunk_size;  // 0xc64
-    bool chunked;    // 0xc68
-    base::global::CRntVector<movie::Buffer> queued;   // 0xc70
+    bool chunked;  // 0xc68
+    base::global::CRntVector<movie::Buffer> queued;  // 0xc70
     base::global::CRntVector<movie::Buffer> pending;  // 0xc98
-    movie::Buffer* output;                            // 0xcc0
+    movie::Buffer* output;  // 0xcc0
     u8 pad_0xcc8[0xcd8 - 0xcc8];
     nn::os::MutexType mutex;  // 0xcd8
     u8 pad_0xcf8[0xd28 - 0xcf8];
     u64 field_0xd28;
 
-    // Appends the whole output buffer to `buffer`.
     void AppendOutput(movie::Buffer* buffer) {
         __builtin_memcpy(buffer->Base() + buffer->Offset(), output->Base() + output->Offset(), output->Size());
         buffer->SetRange(0, buffer->Offset() + output->Size());
@@ -90,13 +63,26 @@ static_assert(__builtin_offsetof(UnkMovieAudioStreamDrain, queued) == 0xc70, "la
 static_assert(__builtin_offsetof(UnkMovieAudioStreamDrain, mutex) == 0xcd8, "layout");
 static_assert(__builtin_offsetof(UnkMovieAudioStreamDrain, field_0xd28) == 0xd28, "layout");
 
+static inline void EraseFirst(base::global::CRntVector<movie::Buffer>& buffers) {
+    if (buffers.count == 0)
+        return;
+    buffers.data[0].~Buffer();
+    for (u32 i = 0; i < buffers.count - 1; ++i) {
+        movie::Buffer* to = buffers.data + i;
+        new (to) movie::Buffer(static_cast<movie::Buffer&&>(to[1]));
+        (buffers.data + i)[1].~Buffer();
+    }
+    buffers.count = buffers.count - 1;
+}
+
 void fn_71002222c0(UnkMovieAudioStreamDrain* self) {
     fn_710006691c(&self->mutex);
-    if (self->outputs.count != 0 && self->queued.count != 0) {
+    const u64 outputs = self->outputs.count;
+    const u32 queued = self->queued.count;
+    if (outputs != 0 && queued != 0) {
         movie::Buffer* buffer = &self->queued.data[0];
         UnkMovieOutputEntry* entry = self->outputs.read;
 
-        // What the last output left over goes first.
         if (self->chunked) {
             if (self->output->Size() > 0 && self->output->Size() <= buffer->Capacity()) {
                 self->AppendOutput(buffer);
@@ -142,7 +128,7 @@ void fn_71002222c0(UnkMovieAudioStreamDrain* self) {
             }
             if (!self->chunked || buffer->Size() == self->chunk_size || buffer->GetUint32Data() == 4) {
                 self->pending.PushBackCopy(*buffer);
-                self->queued.EraseAt(0);
+                EraseFirst(self->queued);
                 ++self->field_0xd28;
             }
         } else {

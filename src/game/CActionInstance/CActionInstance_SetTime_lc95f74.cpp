@@ -35,7 +35,7 @@ static_assert(__builtin_offsetof(UnkActionDef_lc95f74, entries) == 0x198, "");
 
 struct UnkEntryCall {
     UnkActionEntry_lc976e4* entry;
-    f32 frame;
+    f32 priority;
     u64 field_0x10;
     u32 field_0x18;
 };
@@ -91,7 +91,7 @@ static inline void FireEntries_lc95f74(UnkPlaybackInstance* self, f32 frame) {
             call.field_0x18 = 0;
             call.field_0x10 = reinterpret_cast<u64>(self->field_0x18);
             call.entry = e;
-            call.frame = frame;
+            call.priority = frame;
             fn_7100c79950(e->id, reinterpret_cast<char*>(&call));
         }
     }

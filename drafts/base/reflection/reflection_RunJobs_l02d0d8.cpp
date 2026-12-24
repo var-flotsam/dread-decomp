@@ -60,12 +60,13 @@ void fn_710002d0d8(UnkJobWorker* self) {
         s32 i = 0;
         s32 result = 0;
         u32 id = 0;
-        for (; i < self->jobCount; i++) {
+        UnkJob_0x40* job = self->jobs;
+        for (; i < self->jobCount; i++, job++) {
             if (result != 0 || g_unk_7101d55004) {
                 break;
             }
             id = self->jobIds[i];
-            result = self->vf_0x18(id, &self->jobs[i]);
+            result = self->vf_0x18(id, job);
         }
         self->lastResult = result;
         self->lastJobId = id;

@@ -1,5 +1,5 @@
-// base::global::CLut: samples a table of floats at a position from 0 to 1, optionally interpolating between two
-// entries; 0 for an empty table or a position outside the range. Names and layouts are placeholders.
+// base::global::CLut's unit: samples a table of floats at a position from 0 to 1, optionally interpolating between
+// two entries; 0 for an empty table or a position outside the range. Names and layouts are placeholders.
 #include "types.h"
 
 struct UnkFloatTable {
@@ -22,15 +22,15 @@ static inline f32 Lerp(f32 from, f32 to, f32 fraction) {
 f32 fn_7100065f50(UnkFloatTable* table, f32 t, bool interpolate) {
     if (table->count == 0)
         return 0.0f;
-    u32 last = table->count - 1;
     if (t < 0.0f || t > 1.0f)
         return 0.0f;
 
-    f32 position = Clamp01(t) * (f32)last;
-    u32 index = (s32)Truncate(position);
-    if (!interpolate)
+    const f32 position = Clamp01(t) * (f32)(table->count - 1);
+    const u32 index = (s32)Truncate(position);
+    if (interpolate) {
+        if (index < table->count - 1)
+            return Lerp(table->values[index], table->values[index + 1], position - (f32)index);
         return table->values[index];
-    if (index >= last)
-        return table->values[index];
-    return Lerp(table->values[index], table->values[index + 1], position - (f32)index);
+    }
+    return table->values[index];
 }

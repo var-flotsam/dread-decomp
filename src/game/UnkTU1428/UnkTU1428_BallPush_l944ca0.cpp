@@ -1,6 +1,6 @@
-// UnkTU1428: adds to the ball's velocity a direction, turned by the side of the contact, times a speed
-// eased between two limits over time; on the top end of some edges the push follows the touched actor's
-// facing. Names and layouts are placeholders.
+// Unit 1428 of tools/tu_map.py: adds to the velocity a direction, turned by the side of the contact, times a speed
+// eased between two limits over time; near the higher end of some polygons' edges the push takes the sign of the
+// touched actor's third axis. Names and layouts are placeholders.
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -38,13 +38,12 @@ struct UnkCollisionComponent_l944ca0 : ReflectedObject {
     UnkActor_l944ca0* actor;  // 0x30
 };
 
-// The touched shape: vf_0x18 gives its kind; kind 0x10 holds polygons at +0xa8.
 struct UnkContactShape_l944ca0 {
     void** vtable;
     u8 pad_0x8[0xa8 - 0x8];
     u8 polygons[0x10];  // 0xa8
 
-    s32 Kind() { return reinterpret_cast<s32 (*)(UnkContactShape_l944ca0*)>(vtable[0x18 / 8])(this); }
+    s32 vf_0x18() { return reinterpret_cast<s32 (*)(UnkContactShape_l944ca0*)>(vtable[0x18 / 8])(this); }
 };
 
 struct UnkCollider_l944ca0 {
@@ -62,7 +61,7 @@ struct UnkContactObject_l944ca0 {
 struct UnkContact_l944ca0 {
     UnkContactObject_l944ca0* object;
     u8 pad_0x8[0x8];
-    u32 edge;         // 0x10
+    u32 edge;  // 0x10
     CVector3D point;  // 0x14
     u8 pad_0x20[0x2c - 0x20];
     f32 side;  // 0x2c
@@ -74,15 +73,15 @@ struct UnkCurve_l944ca0 {
     u8 pad_0x0[0x10];
     const char* text;  // 0x10
     u8 pad_0x18[0x44 - 0x18];
-    u32 use_count;  // 0x44
+    u32 field_0x44;  // 0x44
 };
 
 struct UnkPushConfig_l944ca0 {
     u8 pad_0x0[0xa8];
     UnkCurve_l944ca0* curve;  // 0xa8
-    f32 duration;             // 0xb0
-    f32 min;                  // 0xb4
-    f32 max;                  // 0xb8
+    f32 duration;  // 0xb0
+    f32 min;  // 0xb4
+    f32 max;  // 0xb8
 };
 
 struct UnkBallMovement_l944ca0 {
@@ -107,14 +106,15 @@ static inline s32 Sign(f32 v) {
 }
 
 static inline f32 Saturate(f32 v) {
-    f32 r = v >= 1.0f ? 1.0f : v;
     if (v <= 0.0f)
         return 0.0f;
-    return r;
+    if (v >= 1.0f)
+        return 1.0f;
+    return v;
 }
 
 static inline f32 Evaluate(UnkPushConfig_l944ca0* config, f32 t) {
-    ++config->curve->use_count;
+    ++config->curve->field_0x44;
     const char* text = config->curve->text;
     return fn_7100076020(t, text ? text : g_empty_text);
 }
@@ -149,6 +149,7 @@ static inline CVector3D Scaled(const CVector3D& v, f32 s) {
     return CVector3D{v.x * s, v.y * s, v.z * s};
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) {
     f32 progress = Evaluate(self->config, self->time / self->config->duration);
     f32 min = self->config->min;
@@ -156,7 +157,8 @@ void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) 
     f32 eased = Saturate(progress);
     s32 side = Sign(self->contact.side);
     f32 speed = min + eased * (max - min);
-    CVector3D push = Scaled(*dir, side);
+    CVector3D push = *dir;
+    push = Scaled(push, side);
 
     if (UnkCollider_l944ca0* collider = self->contact.Collider()) {
         UnkCollisionComponent_l944ca0* component = collider->component;
@@ -166,7 +168,7 @@ void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) 
                 UnkActor_l944ca0* actor = component->actor;
                 if (actor && ((actor->ai && IsA<fn_710053b934>(actor->ai)) || char_class->field_0xc9)) {
                     UnkContactShape_l944ca0* shape = self->contact.object->collider->shape;
-                    if (shape && shape->Kind() == 0x10) {
+                    if (shape && shape->vf_0x18() == 0x10) {
                         CVector2D point;
                         To2D(&point, self->contact.point);
                         UnkSegment2D edge = fn_710012436c(
@@ -175,7 +177,6 @@ void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) 
                         To2D(&offset,
                              Translation(fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->contact.Collider()))));
                         edge = Moved(edge, offset);
-                        // Only on the top end of the edge.
                         if (edge.start.y > edge.end.y ? IsNear(edge.start, point) : IsNear(edge.end, point))
                             push.x = fabsf(push.x) * Sign(fn_710002614c(&actor->transform).m[2]);
                     }
