@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009a64cc,4240,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_FindSurface_l9a64cc.cpp,operations,98.6,15,laneb10,budget spent one step short: all 1060 instructions in the original's order and registers; only two pairs of lo

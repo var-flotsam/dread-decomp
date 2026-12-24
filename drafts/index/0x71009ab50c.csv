@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009ab50c,4000,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_Move_l9ab50c.cpp,operations,97.7,23,laneb10,budget spent one step short: all 1000 instructions have the original's opcodes in the original's order; the sa
+0x71009ab50c,4000,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_StepOnSurface_l9ab50c.cpp,registers or order,99.6,4,laneb11,4 instructions; one register: in Along's dot product (climb; end of TurnToNext) the original has s7 for direct
