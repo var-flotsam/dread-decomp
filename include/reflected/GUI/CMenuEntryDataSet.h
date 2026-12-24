@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMenuEntryDataSet() override;
-    base::global::CRntVector<GUI::MenuEntry*> entries;  // 0x10: the entries of the menu
+    base::global::CRntVector<GUI::MenuEntry*> entries;  // 0x10
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CMenuEntryDataSet) == 0x38, "GUI::CMenuEntryDataSet size");

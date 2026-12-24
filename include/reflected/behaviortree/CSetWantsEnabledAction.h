@@ -33,7 +33,7 @@ public:
     ~CSetWantsEnabledAction() override;
     bool bEnabled;  // 0x2c
     base::global::CStrId sComponentName;  // 0x30
-    behaviortree::SStatus::Enum status;  // 0x38: what the start found, which the update returns; unset in the original until the first start
+    behaviortree::SStatus::Enum status;  // 0x38
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CSetWantsEnabledAction) == 0x40, "behaviortree::CSetWantsEnabledAction size");

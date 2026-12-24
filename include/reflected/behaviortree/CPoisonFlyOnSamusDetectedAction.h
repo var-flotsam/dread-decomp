@@ -29,8 +29,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPoisonFlyOnSamusDetectedAction() override;
-    f32 reaction_delay = -1.0f;  // 0x2c: a delay the start draws when it sends no animation; the update counts it down
-    u64 reaction_anim = ~0ull;  // 0x30: the hash of the reaction animation sent, or all ones before one is
+    f32 reaction_delay = -1.0f;  // 0x2c
+    u64 reaction_anim = ~0ull;  // 0x30
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CPoisonFlyOnSamusDetectedAction) == 0x38, "behaviortree::CPoisonFlyOnSamusDetectedAction size");

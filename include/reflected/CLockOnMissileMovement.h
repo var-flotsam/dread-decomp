@@ -38,7 +38,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLockOnMissileMovement() override;
-    CCharClassLockOnMissileMovement* lock_on_missile_movement_def;  // 0x620: the component's definition, or null when it is of another class
+    CCharClassLockOnMissileMovement* lock_on_missile_movement_def;  // 0x620
     u8 pad_0x628[0x12cd8];
 };
 static_assert(sizeof(CLockOnMissileMovement) == 0x13300, "CLockOnMissileMovement size");

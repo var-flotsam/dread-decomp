@@ -38,26 +38,26 @@ public:
     base::math::CVector3D view_dir = {1.0f, 0.0f, 0.0f};  // 0x58: the direction the owner looks in (the name is the key's, ViewDirX)
     base::math::CVector3D last_view_dir = {1.0f, 0.0f, 0.0f};  // 0x64: view_dir as of the step before
     base::math::CVector3D desired_view_dir = {1.0f, 0.0f, 0.0f};  // 0x70: the direction the owner is to turn to (the name is the event's, SetDesiredViewDirToPlayer)
-    f32 speed = 0.0f;  // 0x7c: how fast the component moves along direction; for a projectile a factor of its definition's fSpeed (the name is the key's, fSpeed)
+    f32 speed = 0.0f;  // 0x7c
     f32 last_speed = 0.0f;  // 0x80: speed as of the step before
     base::math::CVector3D origin_pos = {};  // 0x84: the position the component started from (the name is the key's, OriginPos)
     base::math::CVector3D origin_ang = {};  // 0x90: the angles the component started from (the name is the key's, OriginAng)
     Transform last_owner_xform;  // 0x9c: the owner's transform as of the last update
-    bool cancel_motion_along_floor = true;  // 0xf8: whether an enemy's step on the floor drops the displacement along it; the player's and the ball's do not ask it
-    bool in_air = false;  // 0xf9: whether the component takes the owner to be off the ground (named after the key IsOnAir)
+    bool cancel_motion_along_floor = true;  // 0xf8
+    bool in_air = false;  // 0xf9
     bool was_in_air = false;  // 0xfa: in_air as of the step before
     f32 ghost_time_left = 0.0f;  // 0xfc: the time in_ghost_time stays set for (named after CCharClassGhostTimeTrack, which sets in_ghost_time otherwise)
     f32 last_valid_z_depth = 0.0f;  // 0x100: the depth (z) of last_valid_floor (the name is the key's, LastValidZDepth)
-    bool gravity_enabled = true;  // 0x104: whether gravity is switched on for the owner (the name is the key's, GravityEnabled)
-    f32 gravity = 2200.0f;  // 0x108: the downward acceleration gravity adds; a projectile starts with -1, which stands for its definition's fGravity (named after fGravityScalar)
-    base::math::CVector3D measured_velocity = {};  // 0x10c: the owner's velocity, measured over the last step unless something sets it
+    bool gravity_enabled = true;  // 0x104
+    f32 gravity = 2200.0f;  // 0x108
+    base::math::CVector3D measured_velocity = {};  // 0x10c
     f32 measured_speed = 0.0f;  // 0x118: measured_velocity's length when it was last measured or set; a pull scales the vector and not this
     base::math::CVector3D last_measured_velocity = {};  // 0x11c: measured_velocity as of the step before
     CollisionHit floor;  // 0x128: the floor under the owner
     bool on_45_slope = false;  // 0x170: whether the floor is a slope of 45 degrees
-    bool on_gentle_slope = false;  // 0x171: whether the floor taken last was a slope between 11.25 and 45 degrees; leaving it does not clear this
+    bool on_gentle_slope = false;  // 0x171
     f32 floor_slope = 0.0f;  // 0x174: the slope of the floor, in radians
-    CollisionHit last_valid_floor;  // 0x178: the floor the owner was last on, or one found below an owner that flies before it was on any; kept in the air (named after LastValidZDepth)
+    CollisionHit last_valid_floor;  // 0x178
     bool last_valid_floor_on_45_slope = false;  // 0x1c0: whether last_valid_floor is a slope of 45 degrees
     bool last_on_45_slope = false;  // 0x1c1: on_45_slope as it was when on_gentle_slope was last set
     f32 last_floor_slope = 0.0f;  // 0x1c4: floor_slope as it was before the last floor
@@ -66,7 +66,7 @@ public:
     bool in_ghost_time = false;  // 0x1d4: whether the owner is in ghost time (named after CCharClassGhostTimeTrack)
     base::math::CVector3D velocity = {};  // 0x1d8: the component's velocity
     base::math::CVector3D external_velocity = {};  // 0x1e4: the velocity a floor that turns under the owner gives it for this update
-    bool ignore_collision = false;  // 0x1f0: set to make the owner ignore collision while it has an animation
+    bool ignore_collision = false;  // 0x1f0
     CCharClassMovementComponent* movement_def;  // 0x1f8: the component's definition as its character class
     f32 time_in_air = 0.0f;  // 0x200: the time since the owner left the ground; the player's jumps and some falls move it on past the limit for a late jump
     f32 time_on_ground = 0.0f;  // 0x204: the time since the owner landed

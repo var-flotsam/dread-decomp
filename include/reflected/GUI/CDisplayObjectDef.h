@@ -36,7 +36,7 @@ public:
     base::global::CRntString sID;  // 0x8
     base::global::CRntVector<GUI::CDisplayObjectStateDef*> lstpStates;  // 0x38
     base::global::CRntVector<GUI::CDisplayObjectDef*> lstpChildren;  // 0x60
-    GUI::CDisplayObjectDef** children_search_cursor;  // 0x88: where a search of lstpChildren by name goes on from, or null
+    GUI::CDisplayObjectDef** children_search_cursor;  // 0x88
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CDisplayObjectDef) == 0x90, "GUI::CDisplayObjectDef size");

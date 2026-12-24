@@ -44,9 +44,9 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScaredAction() override;
     f32 fMaxTimeScared;  // 0x2c
-    EState state;  // 0x30: the step of the scared behaviour: the class's own reflected EState, whose values None 0 to Finished 5 are the ones stored
-    f32 time_scared_left = -1.0f;  // 0x34: the time left to stay scared, from fMaxTimeScared
-    AnimationListener animation_listener;  // 0x38: listens to the owner's animation component for the scared animations
+    EState state;  // 0x30
+    f32 time_scared_left = -1.0f;  // 0x34
+    AnimationListener animation_listener;  // 0x38
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CScaredAction) == 0x58, "behaviortree::CScaredAction size");

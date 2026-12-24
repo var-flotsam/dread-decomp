@@ -28,7 +28,7 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CFilter();
-    base::global::CStrId name;  // 0x8: the filter's name, which its class's constructor sets
+    base::global::CStrId name;  // 0x8
     bool bNegate;  // 0x10
 };
 }  // namespace querysystem

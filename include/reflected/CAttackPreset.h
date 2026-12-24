@@ -31,7 +31,7 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CAttackPreset();
-    WeakHandle* weak_handle;  // 0x8: CGameObject's: the object's weak handle, created on first use
+    WeakHandle* weak_handle;  // 0x8
     bool bEnabled;  // 0x10
     f32 fMinNextAttackTime;  // 0x14
     f32 fMaxNextAttackTime;  // 0x18
@@ -45,7 +45,7 @@ public:
     f32 fAbuseShortDistanceProb;  // 0x38
     f32 fAbuseMediumDistanceProb;  // 0x3c
     f32 fAbuseLongDistanceProb;  // 0x40
-    // Documented unknown: the constructor sets it and nothing found reads it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     f32 field_0x44 = 0.1f;  // 0x44
     u32 uMaxOccurrencesInLastAttacks;  // 0x48
     u32 uNumOfAttacksToEvaluate;  // 0x4c

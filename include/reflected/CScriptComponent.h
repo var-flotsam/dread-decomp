@@ -30,9 +30,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScriptComponent() override;
-    base::global::CRntVector<base::global::CName> missing_functions;  // 0x40: the functions the script was found not to have
-    base::global::CRntString script_file;  // 0x68: the script's file
-    base::global::CRntString script_name;  // 0x98: the name the script's functions are called under
+    base::global::CRntVector<base::global::CName> missing_functions;  // 0x40
+    base::global::CRntString script_file;  // 0x68
+    base::global::CRntString script_name;  // 0x98
 };
 static_assert(sizeof(CScriptComponent) == 0xc8, "CScriptComponent size");
 #pragma GCC diagnostic push

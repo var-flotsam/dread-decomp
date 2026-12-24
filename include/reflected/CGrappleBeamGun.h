@@ -50,9 +50,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGrappleBeamGun() override;
-    WeakHandle* beam;  // 0x1880: the beam's entity
-    WeakHandle* beam_component;  // 0x1888: the beam entity's grapple beam component
-    bool swinging;  // 0x1890: always cleared: fn_7100833e18 asks whether the beam component itself, not the point it holds, is a CSwingableGrapplePointComponent
+    WeakHandle* beam;  // 0x1880
+    WeakHandle* beam_component;  // 0x1888
+    bool swinging;  // 0x1890
 };
 static_assert(sizeof(CGrappleBeamGun) == 0x1898, "CGrappleBeamGun size");
 #pragma GCC diagnostic push

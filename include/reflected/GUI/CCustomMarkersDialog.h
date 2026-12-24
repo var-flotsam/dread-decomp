@@ -31,24 +31,24 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCustomMarkersDialog() override;
-    WeakHandle* marker_count_label = nullptr;  // 0x230: a weak handle to the object MarkerCount
-    WeakHandle* accept = nullptr;  // 0x238: a weak handle to the object Accept
-    WeakHandle* remove = nullptr;  // 0x240: a weak handle to the object Remove, which offers to delete every marker
-    WeakHandle* remove_marker_button = nullptr;  // 0x248: a weak handle to the button MARKER_REMOVE
-    WeakHandle* button_list = nullptr;  // 0x250: a weak handle to the list BUTTONS
-    WeakHandle* fade_screen = nullptr;  // 0x258: a weak handle to the object FadeScreen
-    base::global::CRntVector<WeakHandle*> marker_buttons;  // 0x260: weak handles to the buttons MARKER_A to MARKER_I
-    base::global::CStrId icon_id;  // 0x288: the map icon under the cursor, or none
-    s32 icon_index;  // 0x290: which of the icons of icon_id is meant
-    s32 marker = -1;  // 0x294: the marker under the cursor, -1 for none
-    s32 marker_to_delete = -1;  // 0x298: the marker to delete when the question is accepted, -1 for all
-    bool has_markers = false;  // 0x29c: there are markers on the map
-    bool changed_marker = false;  // 0x29d: a marker was added or changed
-    bool closing = false;  // 0x29e: the dialog is closing
-    base::DeferredCallback<bool> hide_finished;  // 0x2a0: called once the dialog has closed
-    base::core::CAssetLink select_sound;  // 0x2b8: the sound preset system/snd/presets/hud/hud_marker_select
-    base::core::CAssetLink erase_sound;  // 0x2d0: the sound preset system/snd/presets/hud/hud_marker_erase
-    base::core::CAssetLink erase_all_sound;  // 0x2e8: the sound preset system/snd/presets/hud/hud_marker_eraseall
+    WeakHandle* marker_count_label = nullptr;  // 0x230
+    WeakHandle* accept = nullptr;  // 0x238
+    WeakHandle* remove = nullptr;  // 0x240
+    WeakHandle* remove_marker_button = nullptr;  // 0x248
+    WeakHandle* button_list = nullptr;  // 0x250
+    WeakHandle* fade_screen = nullptr;  // 0x258
+    base::global::CRntVector<WeakHandle*> marker_buttons;  // 0x260
+    base::global::CStrId icon_id;  // 0x288
+    s32 icon_index;  // 0x290
+    s32 marker = -1;  // 0x294
+    s32 marker_to_delete = -1;  // 0x298
+    bool has_markers = false;  // 0x29c
+    bool changed_marker = false;  // 0x29d
+    bool closing = false;  // 0x29e
+    base::DeferredCallback<bool> hide_finished;  // 0x2a0
+    base::core::CAssetLink select_sound;  // 0x2b8
+    base::core::CAssetLink erase_sound;  // 0x2d0
+    base::core::CAssetLink erase_all_sound;  // 0x2e8
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CCustomMarkersDialog) == 0x300, "GUI::CCustomMarkersDialog size");

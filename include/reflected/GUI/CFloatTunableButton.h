@@ -30,13 +30,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFloatTunableButton() override;
-    GUI::CLabel* tunable_label;  // 0x2a8: the label TunableLabel, which shows the value
+    GUI::CLabel* tunable_label;  // 0x2a8
     f32 fTunableValue;  // 0x2b0
     f32 fTunableIncrement;  // 0x2b4
     f32 fTunableMin;  // 0x2b8
     f32 fTunableMax;  // 0x2bc
-    base::core::CBaseObject* tunable_object = nullptr;  // 0x2c0: the object whose field the button changes
-    base::reflection::ReflectedField* tunable_field = nullptr;  // 0x2c8: the field the button changes
+    base::core::CBaseObject* tunable_object = nullptr;  // 0x2c0
+    base::reflection::ReflectedField* tunable_field = nullptr;  // 0x2c8
     base::global::CStrId sTunableCallback;  // 0x2d0
 };
 }  // namespace GUI

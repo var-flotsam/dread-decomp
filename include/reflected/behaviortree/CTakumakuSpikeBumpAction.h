@@ -31,10 +31,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTakumakuSpikeBumpAction() override;
-    CTakumakuAIComponent* ai = nullptr;  // 0x30: the owner's AI component as a CTakumakuAIComponent, or null when it is not one
-    // Documented unknown: eight bytes the constructor zeroes; nothing found uses them (data/documented_unknowns.csv)
+    CTakumakuAIComponent* ai = nullptr;  // 0x30
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x38 = 0;  // 0x38
-    // Documented unknown: four bytes the constructor zeroes; nothing found uses them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x40 = 0;  // 0x40
 };
 }  // namespace behaviortree

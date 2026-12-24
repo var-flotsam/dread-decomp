@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBreakableTileGroupSonarTargetComponent() override;
-    WeakHandle* tile_group = nullptr;  // 0x40: the owner's CBreakableTileGroupComponent
+    WeakHandle* tile_group = nullptr;  // 0x40
 };
 static_assert(sizeof(CBreakableTileGroupSonarTargetComponent) == 0x48, "CBreakableTileGroupSonarTargetComponent size");
 #pragma GCC diagnostic push

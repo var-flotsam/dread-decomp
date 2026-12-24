@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderHyperDashAttack() override;
-    CCharClassChozoCommanderHyperDashAttack* chozo_commander_hyper_dash_char_class;  // 0x50: char_class as the attack's own type
+    CCharClassChozoCommanderHyperDashAttack* chozo_commander_hyper_dash_char_class;  // 0x50
 };
 static_assert(sizeof(CChozoCommanderHyperDashAttack) == 0x58, "CChozoCommanderHyperDashAttack size");
 #pragma GCC diagnostic push

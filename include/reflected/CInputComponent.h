@@ -35,7 +35,7 @@ public:
     u32 held_actions;  // 0x9e4: the actions that go on in this update, as bits of EInputAction
     u32 released_actions;  // 0x9e8: the actions ended in this update, as bits of EInputAction
     AnalogInput move;  // 0x9ec: how the player pushes the stick that moves the character (named after MoveX and MoveY)
-    AnalogInput last_move;  // 0x9f8: an earlier value of move, compared with it to tell a new push of the stick
+    AnalogInput last_move;  // 0x9f8
     AnalogInput look;  // 0xa04: how the player pushes the stick that looks around (named after LookX and LookY)
     NamedQueue<ActionEvent> events;  // 0xa10: the actions of this update
     NamedQueue<EInputAction> button_actions;  // 0xa58: the actions the button at hand is bound to

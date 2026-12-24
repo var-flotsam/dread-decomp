@@ -34,12 +34,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWeightActivablePropComponent() override;
-    CollisionListener collision_listener;  // 0x40: hears what the owner's colliders touch
-    CCharClassWeightActivablePropComponent* weight_activable_prop_def;  // 0x48: the component's definition, or null when it is of another class
-    std::array<base::CallbackState, 2> states;  // 0x50: the states of state_machine
-    base::StateMachine state_machine;  // 0x130: the prop's state machine; its states' ids are 1 to 2
-    AnimationListener animation_listener;  // 0x1e0: its registration with the owner's animation component
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x200: the qualified blackboard ids of the unit's properties
+    CollisionListener collision_listener;  // 0x40
+    CCharClassWeightActivablePropComponent* weight_activable_prop_def;  // 0x48
+    std::array<base::CallbackState, 2> states;  // 0x50
+    base::StateMachine state_machine;  // 0x130
+    AnimationListener animation_listener;  // 0x1e0
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x200
 };
 static_assert(sizeof(CWeightActivablePropComponent) == 0x238, "CWeightActivablePropComponent size");
 #pragma GCC diagnostic push

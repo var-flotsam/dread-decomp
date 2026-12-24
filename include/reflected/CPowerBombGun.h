@@ -32,7 +32,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPowerBombGun() override;
-    WeakHandle* bomb;  // 0x18a0: the last power bomb laid
+    WeakHandle* bomb;  // 0x18a0
 };
 static_assert(sizeof(CPowerBombGun) == 0x18a8, "CPowerBombGun size");
 #pragma GCC diagnostic push

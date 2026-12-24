@@ -29,11 +29,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CHomingMovement() override;
-    f32 target_distance = 0.0f;  // 0x5d0: how far the target is
-    WeakHandle* target = nullptr;  // 0x5d8: what the owner flies to
-    base::global::CStrId target_node;  // 0x5e0: the node of target the owner flies to
-    base::math::CVector3D target_offset = {};  // 0x5e8: how far from the target's point the owner flies to
-    CCharClassHomingMovement* homing_movement_def = nullptr;  // 0x5f8: the component's definition as a CCharClassHomingMovement
+    f32 target_distance = 0.0f;  // 0x5d0
+    WeakHandle* target = nullptr;  // 0x5d8
+    base::global::CStrId target_node;  // 0x5e0
+    base::math::CVector3D target_offset = {};  // 0x5e8
+    CCharClassHomingMovement* homing_movement_def = nullptr;  // 0x5f8
 };
 static_assert(sizeof(CHomingMovement) == 0x600, "CHomingMovement size");
 #pragma GCC diagnostic push

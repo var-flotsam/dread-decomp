@@ -32,14 +32,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSensorDoorComponent() override;
-    CCharClassSensorDoorComponent* sensor_door_def;  // 0x40: the component's definition, or null when it is of another class
-    base::math::CVector2D sensor_min;  // 0x48: the low corner of the door's sensor
-    base::math::CVector2D sensor_max;  // 0x50: the high corner of the door's sensor
-    base::StateMachine state_machine;  // 0x58: the door's state machine; its states' ids are 1 to 2
-    std::array<base::CallbackState, 2> states;  // 0x108: the states of state_machine
-    bool forced_open;  // 0x1e8: whether ForceOpen opened the door, which is not closed while this is set
-    bool delaying;  // 0x1e9: whether the delay before the door may close or open again is running
-    f32 delay_time;  // 0x1ec: how long the door has been open or closed, counted while delaying is set
+    CCharClassSensorDoorComponent* sensor_door_def;  // 0x40
+    base::math::CVector2D sensor_min;  // 0x48
+    base::math::CVector2D sensor_max;  // 0x50
+    base::StateMachine state_machine;  // 0x58
+    std::array<base::CallbackState, 2> states;  // 0x108
+    bool forced_open;  // 0x1e8
+    bool delaying;  // 0x1e9
+    f32 delay_time;  // 0x1ec
 };
 static_assert(sizeof(CSensorDoorComponent) == 0x1f0, "CSensorDoorComponent size");
 #pragma GCC diagnostic push

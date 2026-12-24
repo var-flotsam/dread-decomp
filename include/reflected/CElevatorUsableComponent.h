@@ -32,7 +32,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CElevatorUsableComponent() override;
     base::global::CStrId sMapConnectionId;  // 0x540
-    bool can_use = true;  // 0x548: whether the elevator can be used now
+    bool can_use = true;  // 0x548
     EElevatorDirection eDirection;  // 0x54c
     ELoadingScreen eLoadingScreen;  // 0x550
     base::global::CStrId sLevelName;  // 0x558

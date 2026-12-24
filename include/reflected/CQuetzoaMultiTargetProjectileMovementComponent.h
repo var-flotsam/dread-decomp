@@ -28,11 +28,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CQuetzoaMultiTargetProjectileMovementComponent() override;
-    CCharClassQuetzoaMultiTargetProjectileMovementComponent* quetzoa_multi_target_projectile_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    base::math::CVector3D launch_dir;  // 0x5d8: the direction the projectile was launched in
-    base::math::CVector3D target_pos;  // 0x5e4: where the projectile is going
-    base::global::CRntVector<base::math::CVector3D> path;  // 0x5f0: the points the projectile flies through
-    u32 path_index;  // 0x618: the point of path the projectile is flying to
+    CCharClassQuetzoaMultiTargetProjectileMovementComponent* quetzoa_multi_target_projectile_movement_def;  // 0x5d0
+    base::math::CVector3D launch_dir;  // 0x5d8
+    base::math::CVector3D target_pos;  // 0x5e4
+    base::global::CRntVector<base::math::CVector3D> path;  // 0x5f0
+    u32 path_index;  // 0x618
 };
 static_assert(sizeof(CQuetzoaMultiTargetProjectileMovementComponent) == 0x620, "CQuetzoaMultiTargetProjectileMovementComponent size");
 #pragma GCC diagnostic push

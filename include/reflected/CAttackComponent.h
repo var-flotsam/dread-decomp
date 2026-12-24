@@ -35,17 +35,17 @@ public:
     CollisionListener collision_listener;  // 0x40: its interface to a collision component
     bool attacking = false;  // 0x48: whether an attack is being made
     bool any_entity_hit = false;  // 0x49: whether the combo has hit anything, which the property AnyEntityHittedOnCurrentCombo answers with it; nothing was found that sets it
-    bool keep_attack = false;  // 0x4a: set from an argument while slot 0x168 starts an attack's action; meanwhile the base's end of an attack (slot 0x178) does nothing
+    bool keep_attack = false;  // 0x4a
     f32 last_attack_time;  // 0x4c: when the last attack ended
     HitPoint last_hit = {};  // 0x50: where the last hit struck
     bool bRotateToDamagedEntity;  // 0x80
     f32 fRotateToDamagedEntityMaxAngle;  // 0x84
     f32 fRotateToDamagedEntityMinAngle;  // 0x88
-    // Documented unknown: eight bytes the constructors zero; nothing else found touches them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x90 = 0;  // 0x90
     HitListeners hit_listeners;  // 0x98: who hears of the attack's hits
     HitTakenCallback on_hit_taken = {};  // 0x120: who is told how much a hit hurt
-    CCharClassAttackComponent* attack_def;  // 0x130: the component's definition, or null when it is of another class
+    CCharClassAttackComponent* attack_def;  // 0x130
 };
 static_assert(sizeof(CAttackComponent) == 0x138, "CAttackComponent size");
 #pragma GCC diagnostic push

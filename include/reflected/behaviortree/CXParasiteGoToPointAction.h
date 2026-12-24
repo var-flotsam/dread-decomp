@@ -36,16 +36,16 @@ public:
     base::global::CStrId sGoToEntityBlackboard;  // 0x38
     bool bStopOnArrive;  // 0x40
     bool bUseWaypoints;  // 0x41
-    base::math::CVector3D goal = {};  // 0x44: the point the owner is going to: the goal the blackboard names, or the next waypoint on the way to it
-    base::math::CVector3D goal_offset = {};  // 0x50: the way from the owner to goal when goal was set
+    base::math::CVector3D goal = {};  // 0x44
+    base::math::CVector3D goal_offset = {};  // 0x50
     f32 fMotionSpeed;  // 0x5c
     f32 fAccelerationForce;  // 0x60
     f32 fBrakeForce;  // 0x64
     f32 fBrakeDistance;  // 0x68
     f32 fTurningForce;  // 0x6c
-    bool limit_steering_angle = false;  // 0x70: whether the steering force is kept within fMaxTurningAngle
+    bool limit_steering_angle = false;  // 0x70
     f32 fMaxTurningAngle;  // 0x74
-    base::global::CRntVector<base::math::CVector3D> waypoints;  // 0x78: the points still to visit after goal, which is the first taken off
+    base::global::CRntVector<base::math::CVector3D> waypoints;  // 0x78
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CXParasiteGoToPointAction) == 0xa0, "behaviortree::CXParasiteGoToPointAction size");

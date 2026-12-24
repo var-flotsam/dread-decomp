@@ -30,7 +30,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAimComponent() override;
     u8 pad_0x3d[0x273];
-    CCharClassAimComponent* aim_def;  // 0x2b0: the component's definition, or null when it is of another class
+    CCharClassAimComponent* aim_def;  // 0x2b0
     u8 pad_0x2b8[0x228];
     base::global::CStrId sLaserFX;  // 0x4e0
     base::global::CStrId sAutoAimLaserFX;  // 0x4e8

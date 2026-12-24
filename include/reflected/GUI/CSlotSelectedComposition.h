@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSlotSelectedComposition() override;
-    base::DeferredCallback<bool> samus_icon_state_finished;  // 0x230: called once SamusIconAnim has played its state
+    base::DeferredCallback<bool> samus_icon_state_finished;  // 0x230
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CSlotSelectedComposition) == 0x248, "GUI::CSlotSelectedComposition size");

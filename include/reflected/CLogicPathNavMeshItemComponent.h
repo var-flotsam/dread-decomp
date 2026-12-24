@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLogicPathNavMeshItemComponent() override;
-    CCharClassLogicPathNavMeshItemComponent* logic_path_nav_mesh_item_def;  // 0x1c0: the component's definition, or null when it is of another class
+    CCharClassLogicPathNavMeshItemComponent* logic_path_nav_mesh_item_def;  // 0x1c0
 };
 static_assert(sizeof(CLogicPathNavMeshItemComponent) == 0x1c8, "CLogicPathNavMeshItemComponent size");
 #pragma GCC diagnostic push

@@ -31,9 +31,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChaseTargetAction() override;
-    f32 speed_factor = 0.0f;  // 0x2c: the share of its speed the last request asked for, 0 or 1
-    base::math::CVector3D view_dir = {};  // 0x30: the direction the last request had the owner look in
-    base::math::CVector3D goal = {};  // 0x3c: the point the last request sent the owner to
+    f32 speed_factor = 0.0f;  // 0x2c
+    base::math::CVector3D view_dir = {};  // 0x30
+    base::math::CVector3D goal = {};  // 0x3c
     bool bMaintainViewDirOnReached;  // 0x48
     bool bIgnoreTargetAccesible;  // 0x49
     bool bAccessibleIfReachable;  // 0x4a
@@ -45,16 +45,16 @@ public:
     bool bIgnoreNextAttackTimeOnIdle;  // 0x58
     bool bFaceObstacleFreeTargetSide;  // 0x59
     bool bUseRandomCenter;  // 0x5a
-    f32 state_time = 0.0f;  // 0x5c: how long the owner has been in state
-    s32 state = 0;  // 0x60: what the owner does: 1 moves, the reflected members' Moving, 2 stands, their Idle, 3 turns
-    f32 reached_distance = 0.0f;  // 0x64: how near its place the owner counts as there: the definition's fChaseReachedDistance
-    f32 min_distance = -1.0f;  // 0x68: the least distance to keep to chase_point
-    f32 max_distance = -1.0f;  // 0x6c: the greatest distance to keep to chase_point
-    bool target_accessible = false;  // 0x70: whether the target counts as accessible, always so with bIgnoreTargetAccesible
-    CollisionHit obstacle_hit;  // 0x78: what stands between the owner and the target's side
-    base::math::CVector3D chase_offset = {};  // 0xc0: the way to chase_point from the end of the free side when only one side is free, else from the owner
-    f32 min_free_distance = -1.0f;  // 0xcc: the distance the owner must keep to stand free of the obstacle, or 0
-    base::math::CVector3D chase_point = {};  // 0xd0: the point the owner chases: the target's position, or the one beside the obstacle
+    f32 state_time = 0.0f;  // 0x5c
+    s32 state = 0;  // 0x60
+    f32 reached_distance = 0.0f;  // 0x64
+    f32 min_distance = -1.0f;  // 0x68
+    f32 max_distance = -1.0f;  // 0x6c
+    bool target_accessible = false;  // 0x70
+    CollisionHit obstacle_hit;  // 0x78
+    base::math::CVector3D chase_offset = {};  // 0xc0
+    f32 min_free_distance = -1.0f;  // 0xcc
+    base::math::CVector3D chase_point = {};  // 0xd0
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CChaseTargetAction) == 0xe0, "behaviortree::CChaseTargetAction size");

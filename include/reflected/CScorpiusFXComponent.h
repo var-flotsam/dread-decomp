@@ -30,10 +30,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScorpiusFXComponent() override;
-    base::math::CVector3D gas_start;  // 0x48: where the gas starts
-    base::math::CVector3D gas_dir;  // 0x54: the direction the gas goes in
-    f32 gas_spacing;  // 0x60: how far apart the effects of the gas are
-    base::FixedVector<SceneEffect*, 50> gas_effects;  // 0x64: the effects the gas is made of
+    base::math::CVector3D gas_start;  // 0x48
+    base::math::CVector3D gas_dir;  // 0x54
+    f32 gas_spacing;  // 0x60
+    base::FixedVector<SceneEffect*, 50> gas_effects;  // 0x64
 };
 static_assert(sizeof(CScorpiusFXComponent) == 0x1f8, "CScorpiusFXComponent size");
 #pragma GCC diagnostic push

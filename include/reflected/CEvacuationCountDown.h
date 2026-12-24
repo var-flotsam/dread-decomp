@@ -35,17 +35,17 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEvacuationCountDown() override;
-    WeakHandle* composition = nullptr;  // 0x80: the countdown's GUI composition
-    // Documented unknown: a map by id, its value type unknown; nothing found adds to it (data/documented_unknowns.csv)
+    WeakHandle* composition = nullptr;  // 0x80
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CRntSmallDictionary<base::global::CStrId, u32> field_0x88;  // 0x88
-    base::snd::SoundHandle rumble_sound;  // 0xb0: the playing rumble (named after fRumbleMinGain)
-    f32 elapsed_time = 0.0f;  // 0xc0: how long the countdown has run
-    bool ambient_fx_soft_started = false;  // 0xc4: whether the soft ambient effect has started (named after fPercentActivationAmbientFXSoft)
-    bool ambient_fx_medium_started = false;  // 0xc5: whether the medium ambient effect has started (named after fPercentActivationAmbientFXMedium)
-    bool ambient_fx_hard_started = false;  // 0xc6: whether the hard ambient effect has started (named after fPercentActivationAmbientFXHard)
+    base::snd::SoundHandle rumble_sound;  // 0xb0
+    f32 elapsed_time = 0.0f;  // 0xc0
+    bool ambient_fx_soft_started = false;  // 0xc4
+    bool ambient_fx_medium_started = false;  // 0xc5
+    bool ambient_fx_hard_started = false;  // 0xc6
     base::global::CRntVector<CGameLink<CEntity>> vEntitiesToPowerOff;  // 0xc8
-    bool running = true;  // 0xf0: whether the time runs
-    bool pulse_enabled = true;  // 0xf1: whether the countdown's colour pulses
+    bool running = true;  // 0xf0
+    bool pulse_enabled = true;  // 0xf1
 };
 static_assert(sizeof(CEvacuationCountDown) == 0xf8, "CEvacuationCountDown size");
 #pragma GCC diagnostic push

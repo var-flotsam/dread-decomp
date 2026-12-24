@@ -32,28 +32,28 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPopUpGeneric() override;
-    bool paused_game = false;  // 0x230: the pop-up paused the game and is to let it go on
-    // Documented unknown: the constructor clears it and nothing found uses it (data/documented_unknowns.csv)
+    bool paused_game = false;  // 0x230
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x231 = false;  // 0x231
-    WeakHandle* previous_focus = nullptr;  // 0x238: a weak handle to the object that had the focus before
-    WeakHandle* content = nullptr;  // 0x240: a weak handle to what the pop-up shows
-    GUI::CDisplayObjectContainer* modal_panel;  // 0x248: the object ModalPanel
-    GUI::CDisplayObjectContainer* content_frame;  // 0x250: the object ContentFrame
-    GUI::CDisplayObject* fade_screen;  // 0x258: the object FadeScreen
-    GUI::CLabel* title_label;  // 0x260: the object CLabel-Title
-    GUI::CLabel* accept_label;  // 0x268: the object Accept
-    GUI::CLabel* back_label;  // 0x270: the object Back
-    // Documented unknown: nothing found points it at an asset (data/documented_unknowns.csv)
+    WeakHandle* previous_focus = nullptr;  // 0x238
+    WeakHandle* content = nullptr;  // 0x240
+    GUI::CDisplayObjectContainer* modal_panel;  // 0x248
+    GUI::CDisplayObjectContainer* content_frame;  // 0x250
+    GUI::CDisplayObject* fade_screen;  // 0x258
+    GUI::CLabel* title_label;  // 0x260
+    GUI::CLabel* accept_label;  // 0x268
+    GUI::CLabel* back_label;  // 0x270
+    // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x278;  // 0x278
-    // Documented unknown: nothing found points it at an asset (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x290;  // 0x290
-    // Documented unknown: a set of callbacks that nothing found adds to or calls (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::DeferredSet<void> field_0x2a8;  // 0x2a8
-    // Documented unknown: a set of callbacks that nothing found adds to or calls (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::DeferredSet<void> field_0x328;  // 0x328
-    base::DeferredCallback<bool> show_finished;  // 0x3a8: called once the state OnShow has played
-    base::DeferredCallback<bool> hide_finished;  // 0x3c0: called once the state OnHide has played
-    bool open = false;  // 0x3d8: the pop-up is open
+    base::DeferredCallback<bool> show_finished;  // 0x3a8
+    base::DeferredCallback<bool> hide_finished;  // 0x3c0
+    bool open = false;  // 0x3d8
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CPopUpGeneric) == 0x3e0, "GUI::CPopUpGeneric size");

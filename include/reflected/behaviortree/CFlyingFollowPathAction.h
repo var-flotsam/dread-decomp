@@ -34,24 +34,24 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFlyingFollowPathAction() override;
-    SLogicPath* path = nullptr;  // 0x30: the path to follow: the logicPath of the actor wpPathToFollow links to
-    IPath::EType path_type = IPath::EType::Loop;  // 0x38: the AI component's ePathType
+    SLogicPath* path = nullptr;  // 0x30
+    IPath::EType path_type = IPath::EType::Loop;  // 0x38
     f32 fAcceleration;  // 0x3c
     f32 fSpeedMultiplier;  // 0x40
     f32 fHareDistance;  // 0x44
     bool bLookAtMoveDir;  // 0x48
-    // Documented unknown: a number the constructor sets to 0.5; nothing found uses it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     f32 field_0x4c = 0.5f;  // 0x4c
-    bool patrol_anim_started;  // 0x50: whether sPatrolAnim is playing, or was not asked for; unset in the original until the first start
+    bool patrol_anim_started;  // 0x50
     bool bIgnoreCollisionInPath;  // 0x51
     base::global::CStrId sPatrolAnim;  // 0x58
-    NavigationCallback path_end_callback = {};  // 0x60: called by the navigation when the owner has got to the end of the path
-    bool path_ended = false;  // 0x70: whether the navigation has reported the end of the path
+    NavigationCallback path_end_callback = {};  // 0x60
+    bool path_ended = false;  // 0x70
     bool bShouldSetPatrolAnim;  // 0x71
     bool bUseSteering;  // 0x72
     bool bRestartnOnPush;  // 0x73
     bool bUseDesiredViewDirAsInitialDir;  // 0x74
-    f32 time_since_start = -1.0f;  // 0x78: the time since the action was started, or started again
+    f32 time_since_start = -1.0f;  // 0x78
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CFlyingFollowPathAction) == 0x80, "behaviortree::CFlyingFollowPathAction size");

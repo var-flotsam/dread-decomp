@@ -30,7 +30,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassCooldownXBossDamageShapesTrack() override;
     base::global::CStrId sLogicShapesEnabled;  // 0x18
-    base::global::CRntVector<base::global::CStrId> logic_shapes_enabled;  // 0x20: the ids of the logic shapes, split from sLogicShapesEnabled
+    base::global::CRntVector<base::global::CStrId> logic_shapes_enabled;  // 0x20
     base::global::CStrId sDamageID;  // 0x48
     EDamageStrength eDamageStrength;  // 0x50
 };

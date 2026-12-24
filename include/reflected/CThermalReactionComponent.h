@@ -25,8 +25,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CThermalReactionComponent() override;
-    base::DeferredCallback<bool> cooldown_callback;  // 0x40: told when the cooldown flag changes (named after SetCooldownFlag)
-    bool was_enabled;  // 0x58: whether the owner's steam jet or heat room was to be enabled before the freeze that disables it
+    base::DeferredCallback<bool> cooldown_callback;  // 0x40
+    bool was_enabled;  // 0x58
 };
 static_assert(sizeof(CThermalReactionComponent) == 0x60, "CThermalReactionComponent size");
 #pragma GCC diagnostic push

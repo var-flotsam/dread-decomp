@@ -26,8 +26,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDeleteSlotButton() override;
-    base::DeferredCallback<GUI::Event*> pop_up_closed;  // 0x2a8: lets the main menu have the focus again once its pop-up has closed
-    s32 slot = -1;  // 0x2c0: the slot to delete, -1 for none
+    base::DeferredCallback<GUI::Event*> pop_up_closed;  // 0x2a8
+    s32 slot = -1;  // 0x2c0
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CDeleteSlotButton) == 0x2c8, "GUI::CDeleteSlotButton size");

@@ -40,7 +40,7 @@ public:
     f32 fDamageAmount;  // 0x24
     bool bSwarmMode;  // 0x28
     bool bMachineGunMode;  // 0x29
-    u32 damage_source_mask;  // 0x2c: the damage kinds of sDamageSource, as bits
+    u32 damage_source_mask;  // 0x2c
     base::global::CStrId sDamageSource;  // 0x30
     f32 fHeat;  // 0x38
     s32 iMissilesPerShot;  // 0x3c

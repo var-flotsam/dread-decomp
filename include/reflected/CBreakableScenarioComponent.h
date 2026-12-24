@@ -28,9 +28,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBreakableScenarioComponent() override;
-    CCharClassBreakableScenarioComponent* breakable_scenario_def;  // 0x40: the component's definition, or null when it is of another class
+    CCharClassBreakableScenarioComponent* breakable_scenario_def;  // 0x40
     base::global::CRntVector<CGameLink<CActor>> aVignettes;  // 0x48
-    ActorCallback dead_callback;  // 0x70: its registration with the owner's life component: the parts break when the owner dies
+    ActorCallback dead_callback;  // 0x70
 };
 static_assert(sizeof(CBreakableScenarioComponent) == 0x88, "CBreakableScenarioComponent size");
 #pragma GCC diagnostic push

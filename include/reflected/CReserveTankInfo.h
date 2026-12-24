@@ -31,8 +31,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CReserveTankInfo() override;
-    CGameBBPropID active_flag_id;  // 0x10: the blackboard id of the tank's "..._ACTIVE" flag, whether the reserve tank is active
-    CGameBBPropID full_flag_id;  // 0x20: the blackboard id of the tank's "..._FULL" flag, whether the reserve tank is full
+    CGameBBPropID active_flag_id;  // 0x10
+    CGameBBPropID full_flag_id;  // 0x20
 };
 static_assert(sizeof(CReserveTankInfo) == 0x30, "CReserveTankInfo size");
 #pragma GCC diagnostic push

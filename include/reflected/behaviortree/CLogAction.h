@@ -32,7 +32,7 @@ public:
     ~CLogAction() override;
     s32 iCount;  // 0x2c
     base::global::CRntString sText;  // 0x30
-    s32 update_count;  // 0x60: the updates counted since the start, compared with iCount; unset in the original until the first start
+    s32 update_count;  // 0x60
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CLogAction) == 0x68, "behaviortree::CLogAction size");

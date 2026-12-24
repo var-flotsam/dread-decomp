@@ -30,12 +30,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAISmartObjectComponent() override;
-    CCharClassAISmartObjectComponent* ai_smart_object_def;  // 0x40: the component's definition, or null when it is of another class
+    CCharClassAISmartObjectComponent* ai_smart_object_def;  // 0x40
     f32 fResetTime;  // 0x48
     f32 fUseTime;  // 0x4c
-    f32 reset_time_left = 0.0f;  // 0x50: counted down by the update from fResetTime (named after it)
+    f32 reset_time_left = 0.0f;  // 0x50
     s32 iSpawnDirection;  // 0x54
-    bool spawn_group_disabled;  // 0x58: set when the spawn group of the owner's spawn point is not enabled; slot 0x88 sets it too, and CAutoolAIComponent clears it
+    bool spawn_group_disabled;  // 0x58
 };
 static_assert(sizeof(CAISmartObjectComponent) == 0x60, "CAISmartObjectComponent size");
 #pragma GCC diagnostic push

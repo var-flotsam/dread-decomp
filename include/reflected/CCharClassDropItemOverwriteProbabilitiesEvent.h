@@ -63,7 +63,7 @@ public:
     bool bDoNotDropWithNormalMelee;  // 0x83
     SDropProbabilities::SType eType;  // 0x84
     base::global::CStrId sNodes;  // 0x88
-    base::global::CRntVector<base::global::CStrId> node_ids;  // 0x90: the ids listed in sNodes
+    base::global::CRntVector<base::global::CStrId> node_ids;  // 0x90
 };
 static_assert(sizeof(CCharClassDropItemOverwriteProbabilitiesEvent) == 0xb8, "CCharClassDropItemOverwriteProbabilitiesEvent size");
 #pragma GCC diagnostic push

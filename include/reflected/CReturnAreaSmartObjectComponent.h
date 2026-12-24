@@ -27,8 +27,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CReturnAreaSmartObjectComponent() override;
-    base::math::CVector4D shown_color;  // 0x148: the colour the model's material constant fades to when the fade's flag is set
-    base::math::CVector4D hidden_color;  // 0x158: the colour the model's material constant fades to when the fade's flag is clear
+    base::math::CVector4D shown_color;  // 0x148
+    base::math::CVector4D hidden_color;  // 0x158
 };
 static_assert(sizeof(CReturnAreaSmartObjectComponent) == 0x168, "CReturnAreaSmartObjectComponent size");
 #pragma GCC diagnostic push

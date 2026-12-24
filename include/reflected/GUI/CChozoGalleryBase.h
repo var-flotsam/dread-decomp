@@ -30,16 +30,16 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoGalleryBase() override;
-    base::DeferredCallback<bool> reveal_finished;  // 0x230: called once a memory has been revealed
-    s32 item_count;  // 0x248: how many memories there are, the secret one not counted
-    s32 items_per_row;  // 0x24c: how many memories there are in a row
-    s32 selected_item;  // 0x250: the index of the memory selected
-    bool has_secret_item = false;  // 0x254: the secret memory can be selected
-    bool has_several_revealed = false;  // 0x255: more than one memory is revealed
-    base::global::CRntVector<GUI::GalleryItem> items;  // 0x258: the memories of the gallery
-    base::global::CRntVector<s32> memories_to_reveal;  // 0x280: the indices of the memories still to be revealed
-    f32 input_hold_time = -1.0f;  // 0x2a8: how much longer the input is held, -1 for not at all
-    GUI::CArchivesInspectorComposition* inspector = nullptr;  // 0x2b0: what shows one memory large
+    base::DeferredCallback<bool> reveal_finished;  // 0x230
+    s32 item_count;  // 0x248
+    s32 items_per_row;  // 0x24c
+    s32 selected_item;  // 0x250
+    bool has_secret_item = false;  // 0x254
+    bool has_several_revealed = false;  // 0x255
+    base::global::CRntVector<GUI::GalleryItem> items;  // 0x258
+    base::global::CRntVector<s32> memories_to_reveal;  // 0x280
+    f32 input_hold_time = -1.0f;  // 0x2a8
+    GUI::CArchivesInspectorComposition* inspector = nullptr;  // 0x2b0
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CChozoGalleryBase) == 0x2b8, "GUI::CChozoGalleryBase size");

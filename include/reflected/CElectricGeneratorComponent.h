@@ -42,10 +42,10 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CElectricGeneratorComponent() override;
     base::global::CRntVector<base::global::CStrId> vAffectedSubAreas;  // 0x540
-    bool end_use_when_done = true;  // 0x568: whether the generator ends its use by itself
+    bool end_use_when_done = true;  // 0x568
     base::global::CStrId sOnEnterUseLuaCallback;  // 0x570
     EBlackOutZone eBlackOutZone;  // 0x578
-    base::math::CVector4D blackout_level = {};  // 0x57c: the value of the shader parameter BLACKOUT_LEVEL (the name is the parameter's)
+    base::math::CVector4D blackout_level = {};  // 0x57c
 };
 static_assert(sizeof(CElectricGeneratorComponent) == 0x590, "CElectricGeneratorComponent size");
 #pragma GCC diagnostic push

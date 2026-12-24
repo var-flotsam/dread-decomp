@@ -27,14 +27,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CNailuggerAcidBallMovementComponent() override;
-    CCharClassNailuggerAcidBallMovementComponent* nailugger_acid_ball_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    bool collided;  // 0x5d8: whether the ball has struck something
-    base::global::CStrId pattern_name;  // 0x5e0: the name of the pattern the ball was launched by
-    base::global::CStrId launch_point;  // 0x5e8: the point the ball was launched from
-    f32 pattern_angle;  // 0x5f0: the angle, in degrees, the pattern's entry launched the ball with
-    f32 pattern_gravity;  // 0x5f4: the gravity the pattern's entry launched the ball with
-    f32 pattern_speed;  // 0x5f8: the speed the pattern's entry launched the ball with
-    u32 pattern_index;  // 0x5fc: which entry of the pattern launched the ball, counted from 1
+    CCharClassNailuggerAcidBallMovementComponent* nailugger_acid_ball_movement_def;  // 0x5d0
+    bool collided;  // 0x5d8
+    base::global::CStrId pattern_name;  // 0x5e0
+    base::global::CStrId launch_point;  // 0x5e8
+    f32 pattern_angle;  // 0x5f0
+    f32 pattern_gravity;  // 0x5f4
+    f32 pattern_speed;  // 0x5f8
+    u32 pattern_index;  // 0x5fc
 };
 static_assert(sizeof(CNailuggerAcidBallMovementComponent) == 0x600, "CNailuggerAcidBallMovementComponent size");
 #pragma GCC diagnostic push

@@ -33,9 +33,9 @@ public:
     f32 fFollowPathVerticalRotationFactor;  // 0x60
     f32 fFollowPathTargetReachedDistance;  // 0x64
     f32 fFollowPathLookAhead;  // 0x68
-    // Documented unknown: a number between two named properties that no property names and nothing found reads (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     f32 field_0x6c = 3.0f;  // 0x6c
-    // Documented unknown: a number between two named properties that no property names and nothing found reads (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     f32 field_0x70 = 0.5f;  // 0x70
     bool bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir;  // 0x74
     f32 fGotoPointReachedDistance;  // 0x78

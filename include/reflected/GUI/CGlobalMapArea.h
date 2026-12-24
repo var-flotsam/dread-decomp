@@ -29,19 +29,19 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGlobalMapArea() override;
-    GUI::CSprite* back = nullptr;  // 0x230: the child Back
-    GUI::CSprite* highlight = nullptr;  // 0x238: the child Highlight
-    GUI::CGlobalMapArea* top_area = nullptr;  // 0x240: the area sTopArea names
-    GUI::CGlobalMapArea* bottom_area = nullptr;  // 0x248: the area sBottomArea names
-    GUI::CGlobalMapArea* left_area = nullptr;  // 0x250: the area sLeftArea names
-    GUI::CGlobalMapArea* right_area = nullptr;  // 0x258: the area sRightArea names
-    base::global::CStrId area_name;  // 0x260: the object's name without its first three characters
-    base::global::CStrId default_state;  // 0x268: the name "Default" with area_name after it
-    // Documented unknown: nothing found reads it or sets an id (data/documented_unknowns.csv)
+    GUI::CSprite* back = nullptr;  // 0x230
+    GUI::CSprite* highlight = nullptr;  // 0x238
+    GUI::CGlobalMapArea* top_area = nullptr;  // 0x240
+    GUI::CGlobalMapArea* bottom_area = nullptr;  // 0x248
+    GUI::CGlobalMapArea* left_area = nullptr;  // 0x250
+    GUI::CGlobalMapArea* right_area = nullptr;  // 0x258
+    base::global::CStrId area_name;  // 0x260
+    base::global::CStrId default_state;  // 0x268
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CStrId field_0x270;  // 0x270
-    base::global::CStrId focus_received_state;  // 0x278: the skin state played when the area gets the focus
-    base::global::CStrId focus_lost_state;  // 0x280: the skin state played when the area loses the focus
-    bool focused = false;  // 0x288: the area is the current one
+    base::global::CStrId focus_received_state;  // 0x278
+    base::global::CStrId focus_lost_state;  // 0x280
+    bool focused = false;  // 0x288
     base::global::CStrId sScenarioId;  // 0x290
     base::global::CStrId sTopArea;  // 0x298
     base::global::CStrId sBottomArea;  // 0x2a0

@@ -32,7 +32,7 @@ public:
     ~CDoNothingAction() override;
     bool bWait;  // 0x2c
     bool bWaitForever;  // 0x2d
-    behaviortree::SStatus::Enum next_status;  // 0x30: the status the next update returns; unset in the original until the first start
+    behaviortree::SStatus::Enum next_status;  // 0x30
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CDoNothingAction) == 0x38, "behaviortree::CDoNothingAction size");

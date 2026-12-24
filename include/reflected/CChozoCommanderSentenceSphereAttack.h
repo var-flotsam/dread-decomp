@@ -31,9 +31,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderSentenceSphereAttack() override;
-    CCharClassChozoCommanderSentenceSphereAttack* chozo_commander_sentence_sphere_char_class;  // 0x50: char_class as the attack's own type
-    WeakHandleRef sphere;  // 0x58: the sphere the attack created
-    bool sphere_created;  // 0x60: true once this attack has created its sphere
+    CCharClassChozoCommanderSentenceSphereAttack* chozo_commander_sentence_sphere_char_class;  // 0x50
+    WeakHandleRef sphere;  // 0x58
+    bool sphere_created;  // 0x60
 };
 static_assert(sizeof(CChozoCommanderSentenceSphereAttack) == 0x68, "CChozoCommanderSentenceSphereAttack size");
 #pragma GCC diagnostic push

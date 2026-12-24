@@ -33,14 +33,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScorpiusPoisonousGasAttack() override;
-    bool ends_after_attack_time;  // 0x30: whether the update itself ends the gas after its time
-    f32 state_time;  // 0x34: the time since the start, the end of the charge or the gas came out, whichever was last
-    WeakHandleRef shock_wave;  // 0x38: the gas cloud's shock wave
-    bool gas_out;  // 0x40: whether the gas is out
-    CScorpiusFXComponent* fx;  // 0x48: the component that draws the gas
-    base::math::Vector3 gas_position;  // 0x50: where the gas came out
-    s32 state;  // 0x5c: 0 while the attack charges, 1 after or when it starts without charging
-    CCharClassScorpiusPoisonousGasAttack* scorpius_poisonous_gas_char_class;  // 0x60: char_class as the attack's own type
+    bool ends_after_attack_time;  // 0x30
+    f32 state_time;  // 0x34
+    WeakHandleRef shock_wave;  // 0x38
+    bool gas_out;  // 0x40
+    CScorpiusFXComponent* fx;  // 0x48
+    base::math::Vector3 gas_position;  // 0x50
+    s32 state;  // 0x5c
+    CCharClassScorpiusPoisonousGasAttack* scorpius_poisonous_gas_char_class;  // 0x60
 };
 static_assert(sizeof(CScorpiusPoisonousGasAttack) == 0x68, "CScorpiusPoisonousGasAttack size");
 #pragma GCC diagnostic push

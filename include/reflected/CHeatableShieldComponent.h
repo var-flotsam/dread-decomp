@@ -27,12 +27,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CHeatableShieldComponent() override;
-    base::global::CRntSmallDictionary<base::global::CStrId, HeatableShield> shields;  // 0x40: the shields, by name (the name is CreateShield's)
-    base::DeferredSet<HeatableShieldCallback> on_shield_broken;  // 0x68: who is told that a shield broke
-    base::DeferredSet<HeatableShieldCallback> on_shield_hot;  // 0xe8: who is told that a shield is hot through
-    base::DeferredSet<HeatableShieldCallback> on_shield_warm;  // 0x168: who is told of a shield that is neither cold nor hot through
-    base::DeferredSet<HeatableShieldCallback> on_shield_cold;  // 0x1e8: who is told of a cold shield while the owner's grab component is not in a grab
-    HeatableShieldQuery hot_query = {};  // 0x268: who decides about a shield that is hot through
+    base::global::CRntSmallDictionary<base::global::CStrId, HeatableShield> shields;  // 0x40
+    base::DeferredSet<HeatableShieldCallback> on_shield_broken;  // 0x68
+    base::DeferredSet<HeatableShieldCallback> on_shield_hot;  // 0xe8
+    base::DeferredSet<HeatableShieldCallback> on_shield_warm;  // 0x168
+    base::DeferredSet<HeatableShieldCallback> on_shield_cold;  // 0x1e8
+    HeatableShieldQuery hot_query = {};  // 0x268
 };
 static_assert(sizeof(CHeatableShieldComponent) == 0x278, "CHeatableShieldComponent size");
 #pragma GCC diagnostic push

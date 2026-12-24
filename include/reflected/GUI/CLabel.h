@@ -33,43 +33,43 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLabel() override;
-    s32 last_top_line = 0;  // 0x18c: the furthest the page can be scrolled, in lines
-    s32 top_line = 0;  // 0x190: the first line of the page shown
-    base::DeferredSet<base::DeferredCallback<bool>> on_typing_finished;  // 0x198: the callbacks told once the whole text is shown
-    base::WideString text;  // 0x218: the text shown, its keys replaced by the texts they stand for
-    base::WideString source_text;  // 0x238: the text as it was given, the reflected property Text's storage
-    bool text_stale = true;  // 0x258: the text must be laid out again
+    s32 last_top_line = 0;  // 0x18c
+    s32 top_line = 0;  // 0x190
+    base::DeferredSet<base::DeferredCallback<bool>> on_typing_finished;  // 0x198
+    base::WideString text;  // 0x218
+    base::WideString source_text;  // 0x238
+    bool text_stale = true;  // 0x258
     base::global::CStrId Font;  // 0x260
     base::global::CRntString EmbeddedSpritesSuffix;  // 0x268
-    GUI::Font* font = nullptr;  // 0x298: the font Font names, once it is loaded (its class's name is inferred too)
+    GUI::Font* font = nullptr;  // 0x298
     bool IgnoreTextWidthAutosize;  // 0x2a0
-    s32 scroll_step = 2;  // 0x2a4: the lines one step scrolls
+    s32 scroll_step = 2;  // 0x2a4
     f32 MaxTextWidth;  // 0x2a8
     s32 MaxLinesPerPage;  // 0x2ac
     s32 LineHeightOverride;  // 0x2b0
-    GUI::TextAlignment text_alignment = GUI::TextAlignment::Centered;  // 0x2b4: the value of the reflected property TextAlignment
-    GUI::SpriteBlendMode blend_mode = GUI::SpriteBlendMode::AlphaBlend;  // 0x2b8: how the text is blended, as GUI::CSprite's BlendMode
-    base::LinkedList<GUI::LabelPage*> pages;  // 0x2c0: the pages the text is laid out in
+    GUI::TextAlignment text_alignment = GUI::TextAlignment::Centered;  // 0x2b4
+    GUI::SpriteBlendMode blend_mode = GUI::SpriteBlendMode::AlphaBlend;  // 0x2b8
+    base::LinkedList<GUI::LabelPage*> pages;  // 0x2c0
     s32 CurrentPage;  // 0x2f0
     bool Outline;  // 0x2f4
-    GUI::TextBorder text_border = GUI::TextBorder::None;  // 0x2f8: the black shadow or outline drawn behind the text
-    bool parse_tags;  // 0x2fc: whether the marks in the text are read as tags or shown as they are
-    s32 shown_top_line = 0;  // 0x300: the top_line the lines were last placed for
+    GUI::TextBorder text_border = GUI::TextBorder::None;  // 0x2f8
+    bool parse_tags;  // 0x2fc
+    s32 shown_top_line = 0;  // 0x300
     s32 MaxVisibleLines;  // 0x304
     s32 MinCharWidth;  // 0x308
-    s32 char_count;  // 0x30c: how many characters the lines shown have
-    s32 visible_char_count;  // 0x310: how many characters are shown, all when negative
-    s32 total_char_count = 0;  // 0x314: how many characters the whole text has, counted when typing starts
-    f32 typed_char_count = -1.0f;  // 0x318: how many characters have been typed, negative when the text is not being typed
-    f32 visible_fraction = 1.0f;  // 0x31c: the part of the text shown when it is not being typed, from 0 to 1
-    bool keep_top_line = false;  // 0x320: a new text stays scrolled where the old one was
-    bool wrap_scroll = false;  // 0x321: scrolling past an end goes on from the other
-    f32 text_margin = 0.0f;  // 0x324: the room left beside a text aligned left or right
-    GUI::TextVerticalAlignment text_vertical_alignment = GUI::TextVerticalAlignment::Centered;  // 0x328: the value of the reflected property TextVerticalAlignment
-    s32 language;  // 0x32c: the language the text was last laid out in
-    bool glow_enabled = false;  // 0x330: the text is drawn with a glow around it
-    f32 glow_opacity = 0.0f;  // 0x334: how strong the glow is
-    f32 glow_size = 0.0f;  // 0x338: how far the glow reaches, from 0 to 1
+    s32 char_count;  // 0x30c
+    s32 visible_char_count;  // 0x310
+    s32 total_char_count = 0;  // 0x314
+    f32 typed_char_count = -1.0f;  // 0x318
+    f32 visible_fraction = 1.0f;  // 0x31c
+    bool keep_top_line = false;  // 0x320
+    bool wrap_scroll = false;  // 0x321
+    f32 text_margin = 0.0f;  // 0x324
+    GUI::TextVerticalAlignment text_vertical_alignment = GUI::TextVerticalAlignment::Centered;  // 0x328
+    s32 language;  // 0x32c
+    bool glow_enabled = false;  // 0x330
+    f32 glow_opacity = 0.0f;  // 0x334
+    f32 glow_size = 0.0f;  // 0x338
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CLabel) == 0x340, "GUI::CLabel size");

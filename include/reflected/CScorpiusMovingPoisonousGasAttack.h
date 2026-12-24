@@ -31,9 +31,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScorpiusMovingPoisonousGasAttack() override;
-    CCharClassScorpiusMovingPoisonousGasAttack* scorpius_moving_poisonous_gas_char_class;  // 0x68: char_class as the attack's own type
-    s32 moving_state;  // 0x70: how far the attack has come, 0 to 4
-    AnimationListener animation_listener;  // 0x78: listens to the owner's animation component while the attack runs
+    CCharClassScorpiusMovingPoisonousGasAttack* scorpius_moving_poisonous_gas_char_class;  // 0x68
+    s32 moving_state;  // 0x70
+    AnimationListener animation_listener;  // 0x78
 };
 static_assert(sizeof(CScorpiusMovingPoisonousGasAttack) == 0x98, "CScorpiusMovingPoisonousGasAttack size");
 #pragma GCC diagnostic push
