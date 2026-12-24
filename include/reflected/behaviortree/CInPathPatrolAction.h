@@ -36,12 +36,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInPathPatrolAction() override;
-    CAIComponent* ai = nullptr;  // 0x30: the owner's AI component
-    CAINavigationComponent* navigation = nullptr;  // 0x38: the owner's navigation component
-    NavigationCallback arrival_callback = {};  // 0x40: called by the navigation when the owner has got to goal
-    bool going_to_goal = false;  // 0x50: whether the owner is on its way
-    s32 goal_choice = 0x7fffffff;  // 0x54: how the AI component chooses the next goal: 1 the end of the path farther from the owner, once the last was reached, 2 the end ahead of it, 3 the end away from the target
-    base::math::CVector3D goal = {};  // 0x58: the point the patrol sent the owner to
+    CAIComponent* ai = nullptr;  // 0x30
+    CAINavigationComponent* navigation = nullptr;  // 0x38
+    NavigationCallback arrival_callback = {};  // 0x40
+    bool going_to_goal = false;  // 0x50
+    s32 goal_choice = 0x7fffffff;  // 0x54
+    base::math::CVector3D goal = {};  // 0x58
     f32 fReachedDistance;  // 0x64
     base::global::CStrId sGrazeInitAction;  // 0x68
     base::global::CStrId sGrazeEndAction;  // 0x70
@@ -51,12 +51,12 @@ public:
     base::global::CStrId sMaxTimeGrazing;  // 0x90
     bool bStopInAbort;  // 0x98
     bool bWantsModifyPathIfTargetNear;  // 0x99
-    bool grazes = false;  // 0x9a: whether the owner grazes on its patrol: sGrazeInitAction is set
-    f32 time_to_next_grazing = 0.0f;  // 0x9c: the time left until the owner grazes, or -1
-    f32 grazing_time_left = 0.0f;  // 0xa0: the time the owner still grazes, or -1 when it does not
-    bool grazing_ending = false;  // 0xa4: whether sGrazeEndAction is playing
-    bool waiting_for_target_to_leave = false;  // 0xa5: whether the owner stands near the end of its path until the target has gone
-    AnimationListener animation_listener;  // 0xa8: listens to the owner's animation component for the end of sGrazeEndAction
+    bool grazes = false;  // 0x9a
+    f32 time_to_next_grazing = 0.0f;  // 0x9c
+    f32 grazing_time_left = 0.0f;  // 0xa0
+    bool grazing_ending = false;  // 0xa4
+    bool waiting_for_target_to_leave = false;  // 0xa5
+    AnimationListener animation_listener;  // 0xa8
     bool bCheckDirToMove;  // 0xc8
     bool bAlwaysInDir;  // 0xc9
     f32 fMaxDistToModifyPath;  // 0xcc

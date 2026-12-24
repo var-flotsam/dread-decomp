@@ -36,7 +36,7 @@ public:
     s32 priority;  // 0x18: the order of the component among its actor's, largest first
     s32 updates_per_second;  // 0x1c: how many times a second the component updates; zero for every frame, negative for never
     bool bStartEnabled;  // 0x20: whether the component starts enabled
-    // Documented unknown: set to true by the constructor; nothing found reads it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x21;  // 0x21
     CActorDef* owner;  // 0x28: the actor definition the component definition belongs to
 };

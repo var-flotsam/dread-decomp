@@ -31,7 +31,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEmmyWakeUpComponent() override;
     CGameLink<CActor> wpCentralUnit;  // 0x80
-    AnimationListener animation_listener;  // 0xc0: its registration with an animation component
+    AnimationListener animation_listener;  // 0xc0
 };
 static_assert(sizeof(CEmmyWakeUpComponent) == 0xe0, "CEmmyWakeUpComponent size");
 #pragma GCC diagnostic push

@@ -26,13 +26,13 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderSentenceSphereMovementComponent() override;
-    CCharClassChozoCommanderSentenceSphereMovementComponent* chozo_commander_sentence_sphere_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    u32 state;  // 0x5d8: 0 while the sphere is held, 1 once it flies
-    f32 radius = 30.0f;  // 0x5dc: the sphere's radius now
-    f32 collider_radius = 0.0f;  // 0x5e0: the radius the collider was made with
-    f32 flight_time = 0.0f;  // 0x5e4: the time the sphere has flown
-    bool destroyed = false;  // 0x5e8: whether the end of the sphere has been started
-    bool launched = false;  // 0x5e9: whether the sphere has been let go
+    CCharClassChozoCommanderSentenceSphereMovementComponent* chozo_commander_sentence_sphere_movement_def;  // 0x5d0
+    u32 state;  // 0x5d8
+    f32 radius = 30.0f;  // 0x5dc
+    f32 collider_radius = 0.0f;  // 0x5e0
+    f32 flight_time = 0.0f;  // 0x5e4
+    bool destroyed = false;  // 0x5e8
+    bool launched = false;  // 0x5e9
 };
 static_assert(sizeof(CChozoCommanderSentenceSphereMovementComponent) == 0x5f0, "CChozoCommanderSentenceSphereMovementComponent size");
 #pragma GCC diagnostic push

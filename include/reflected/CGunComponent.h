@@ -50,28 +50,28 @@ public:
     bool keep_fire_pose = false;  // 0x12a: the owner holds the pose of firing all the time
     f32 fire_pose_time = 0.0f;  // 0x12c: how much longer the owner holds the pose of firing
     bool fire_when_allowed = false;  // 0x130: a shot waits for the track that forbids it to end
-    bool release_when_allowed = false;  // 0x131: a full charge waits to be let go
-    s32 mode = 1;  // 0x134: how the gun charges: 1 for normal fire, 2 for the SPB
-    s32 grapple_selection;  // 0x138: what the last turn to or from the grapple beam was: 1 or 2 to it, 5 from it
+    bool release_when_allowed = false;  // 0x131
+    s32 mode = 1;  // 0x134
+    s32 grapple_selection;  // 0x138
     base::global::CRntVector<base::global::CStrId> previous_guns;  // 0x140: the primary guns to turn back to
     base::global::CStrId pending_gun;  // 0x168: the gun to turn to when it can be done
-    f32 charge_min_time = 0.5f;  // 0x170: how long the charge takes to show (named after fNormalFireChargeMinTime)
+    f32 charge_min_time = 0.5f;  // 0x170
     f32 charge_max_time = 1.0f;  // 0x174: how long the charge takes to be full (named after fNormalFireChargeMaxTime)
     bool charging = false;  // 0x178: the gun is being charged
     f32 charge_time = 0.0f;  // 0x17c: how long the gun has been charged
     bool charge_shown = false;  // 0x180: the charge has begun to show
-    bool instant_charge = false;  // 0x181: the charge was given full at once
-    f32 instant_charge_time = -1.0f;  // 0x184: the time that came with the given charge, -1 for none; nothing found reads it
-    bool keep_charge = false;  // 0x188: the charge is kept until the gun may fire
+    bool instant_charge = false;  // 0x181
+    f32 instant_charge_time = -1.0f;  // 0x184
+    bool keep_charge = false;  // 0x188
     bool instant_charge_from_melee = false;  // 0x189: the given charge comes from a melee counter
     bool secondary_charging;  // 0x18a: the power bomb is being charged
     f32 secondary_charge_time = 0.0f;  // 0x18c: how long the power bomb has been charged
     f32 secondary_charge_max_time = 1.2f;  // 0x190: how long the power bomb takes to charge
-    bool fire_held = false;  // 0x194: Fire counts as held, from the player's input or from the owner
+    bool fire_held = false;  // 0x194
     bool last_fire_held = false;  // 0x195: fire_held as of the update before
     bool primary_event_b = false;  // 0x196: which of its two keys the next change of the primary gun plays
     bool secondary_event_b = false;  // 0x197: which of its two keys the next change of the secondary gun plays
-    base::DeferredSet<base::DeferredCallback<bool>> on_fire;  // 0x198: called when the gun fires
+    base::DeferredSet<base::DeferredCallback<bool>> on_fire;  // 0x198
     bool primary_only = false;  // 0x218: the secondary gun may not be used
     FireListeners fire_listeners;  // 0x220: who hears of a shot
     // Documented unknown: a sound handle that stays empty: nothing found stores a sound in it or reads it (data/documented_unknowns.csv)

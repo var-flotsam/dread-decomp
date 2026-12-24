@@ -30,9 +30,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CShelmitChargeAction() override;
-    AnimationListener animation_listener;  // 0x30: listens to the owner's animation component for the ends of the charge animations
-    s32 stage = 0;  // 0x50: the stage of the charge, 0 to 5
-    f32 charge_loop_time_left = -1.0f;  // 0x54: the time the charge loop has still to play
+    AnimationListener animation_listener;  // 0x30
+    s32 stage = 0;  // 0x50
+    f32 charge_loop_time_left = -1.0f;  // 0x54
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CShelmitChargeAction) == 0x58, "behaviortree::CShelmitChargeAction size");

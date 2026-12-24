@@ -30,8 +30,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CActionSwitcherComponent() override;
-    CCharClassActionSwitcherComponent* action_switcher_def;  // 0x80: the component's definition, or null when it is of another class
-    bool switched_on = false;  // 0x88: which of its two actions is on
+    CCharClassActionSwitcherComponent* action_switcher_def;  // 0x80
+    bool switched_on = false;  // 0x88
 };
 static_assert(sizeof(CActionSwitcherComponent) == 0x90, "CActionSwitcherComponent size");
 #pragma GCC diagnostic push

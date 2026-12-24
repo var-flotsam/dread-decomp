@@ -28,8 +28,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSteeringMovement() override;
-    f32 mass = 0.1f;  // 0x230: what the steering force is divided by
-    f32 max_speed = 3000.0f;  // 0x234: the highest speed
+    f32 mass = 0.1f;  // 0x230
+    f32 max_speed = 3000.0f;  // 0x234
 };
 static_assert(sizeof(CSteeringMovement) == 0x238, "CSteeringMovement size");
 #pragma GCC diagnostic push

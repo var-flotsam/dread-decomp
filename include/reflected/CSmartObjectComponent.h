@@ -39,13 +39,13 @@ public:
     base::global::CStrId sUsableEntity;  // 0x60
     base::global::CStrId sDefaultUseAction;  // 0x68
     base::global::CStrId sDefaultAbortAction;  // 0x70
-    base::global::CStrId left_use_action;  // 0x78: the id of "left" followed by sDefaultUseAction
-    base::global::CStrId left_abort_action;  // 0x80: the id of "left" followed by sDefaultAbortAction
-    base::global::CStrId right_use_action;  // 0x88: the id of "right" followed by sDefaultUseAction
-    base::global::CStrId right_abort_action;  // 0x90: the id of "right" followed by sDefaultAbortAction
-    // Documented unknown: a string id that is built empty; nothing found uses it (data/documented_unknowns.csv)
+    base::global::CStrId left_use_action;  // 0x78
+    base::global::CStrId left_abort_action;  // 0x80
+    base::global::CStrId right_use_action;  // 0x88
+    base::global::CStrId right_abort_action;  // 0x90
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CStrId field_0x98;  // 0x98
-    // Documented unknown: a string id that is built empty; nothing found uses it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CStrId field_0xa0;  // 0xa0
     bool bStartEnabled;  // 0xa8
     WeakHandle* usable = nullptr;  // 0xb0: the entity sUsableEntity names

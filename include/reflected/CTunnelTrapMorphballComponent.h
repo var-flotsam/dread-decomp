@@ -34,12 +34,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTunnelTrapMorphballComponent() override;
-    CollisionListener collision_listener;  // 0x40: told what touches the trap's sensor
-    bool activated = false;  // 0x48: the trap's property Activated, as read from the blackboard
-    AnimationListener animation_listener;  // 0x50: the registration told when the trap's animation ends
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x70: the blackboard ids of the component's properties
+    CollisionListener collision_listener;  // 0x40
+    bool activated = false;  // 0x48
+    AnimationListener animation_listener;  // 0x50
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x70
     base::global::CRntVector<CGameLink<CActor>> aVignettes;  // 0xa8
-    CCharClassTunnelTrapMorphballComponent* tunnel_trap_morphball_def;  // 0xd0: the component's definition, or null when it is of another class
+    CCharClassTunnelTrapMorphballComponent* tunnel_trap_morphball_def;  // 0xd0
     bool bDisableCloseTrapSensor;  // 0xd8
 };
 static_assert(sizeof(CTunnelTrapMorphballComponent) == 0xe0, "CTunnelTrapMorphballComponent size");

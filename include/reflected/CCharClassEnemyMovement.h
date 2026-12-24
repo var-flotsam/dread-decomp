@@ -45,7 +45,7 @@ public:
     EAIAnimationStates eInitialState;  // 0x70
     ETurn180Mode eTurn180Mode;  // 0x74
     base::global::CStrId sIdleAnim;  // 0x78
-    CEnemyMovementWalkingAnims oWalkingAnims;  // 0x80: the animations of walking (the name is inferred, after CCharClassChozoRobotSoldierAIComponent's oRunningAnims)
+    CEnemyMovementWalkingAnims oWalkingAnims;  // 0x80: the name is inferred
     base::global::CStrId sFlyingRelaxAnim;  // 0xc0
     base::global::CStrId sFlyingFrontAnim;  // 0xc8
     base::global::CStrId sFlyingBackAnim;  // 0xd0

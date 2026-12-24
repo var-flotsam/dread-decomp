@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkPool_0x48.h"
+#include "game/UnkQueryTag_b50.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2553.h"
@@ -110,7 +111,7 @@ struct UnkContact_l9e6684 {
 };
 static_assert(__builtin_offsetof(UnkContact_l9e6684, normal) == 0x2c, "layout");
 
-bool fn_71009e6684(UnkSamusMovement_l9e6684* self, void* unused, const UnkContact_l9e6684* contact) {
+bool fn_71009e6684(UnkSamusMovement_l9e6684* self, UnkQueryTag_b50 unused, const UnkContact_l9e6684* contact) {
     if (self->state && self->state->kind == 3)
         return false;
     if (UnkAnimationComponent* anim = self->actor->anim) {

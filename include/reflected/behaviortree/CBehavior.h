@@ -34,7 +34,7 @@ public:
     behaviortree::CBehaviorTree* tree;  // 0x10: the behaviour tree the node belongs to
     CEntity* entity;  // 0x18: the entity the behaviour acts for: the entity of the AI component that runs the tree
     WeakHandle* parent;  // 0x20: a weak reference to the node that holds this one, a composite or a decorator
-    behaviortree::BehaviorKind kind;  // 0x28: which base class the node was built as, set by the constructors; nothing found reads it (its type's name is inferred too, game/behaviortree/BehaviorKind.h)
+    behaviortree::BehaviorKind kind;  // 0x28
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CBehavior) == 0x30, "behaviortree::CBehavior size");

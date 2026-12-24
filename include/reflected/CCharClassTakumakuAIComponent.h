@@ -45,7 +45,7 @@ public:
     f32 fSpikeTime;  // 0x61c
     f32 fSpikeActivationInterpolationSpeed;  // 0x620
     f32 fSpikeDeactivationInterpolationSpeed;  // 0x624
-    // Documented unknown: four bytes the constructor skips and nothing found reads (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x628;  // 0x628
     f32 fSpikeShakeActivationInterpolationSpeed;  // 0x62c
     f32 fSpikeShakeDeactivationInterpolationSpeed;  // 0x630

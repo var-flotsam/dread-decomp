@@ -30,8 +30,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CHeatableShieldEnhanceWeakSpotComponent() override;
-    bool shield_weak_spot_aimed = false;  // 0x48: whether the shield's weak spot is aimed at
-    CCharClassHeatableShieldEnhanceWeakSpotComponent* heatable_shield_enhance_weak_spot_def;  // 0x50: the component's definition, or null when it is of another class
+    bool shield_weak_spot_aimed = false;  // 0x48
+    CCharClassHeatableShieldEnhanceWeakSpotComponent* heatable_shield_enhance_weak_spot_def;  // 0x50
 };
 static_assert(sizeof(CHeatableShieldEnhanceWeakSpotComponent) == 0x58, "CHeatableShieldEnhanceWeakSpotComponent size");
 #pragma GCC diagnostic push

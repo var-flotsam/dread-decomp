@@ -29,7 +29,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassChozoCommanderSentenceSphereMovementComponent() override;
     f32 fRotationSpeedDeg;  // 0x134
-    f32 rotation_speed = 1.5707964f;  // 0x138: fRotationSpeedDeg in radians a second
+    f32 rotation_speed = 1.5707964f;  // 0x138
     f32 fInitialRadius;  // 0x13c
     f32 fMinRadius;  // 0x140
     f32 fMaxRadius;  // 0x144

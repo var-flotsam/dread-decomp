@@ -26,9 +26,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidNailMovementComponent() override;
-    f32 gravity = -1.0f;  // 0x5d0: the gravity of this nail, or -1 for the definition's
-    f32 initial_speed;  // 0x5d4: the speed the nail is shot with
-    CCharClassKraidNailMovementComponent* kraid_nail_movement_def;  // 0x5d8: the component's definition, or null when it is of another class
+    f32 gravity = -1.0f;  // 0x5d0
+    f32 initial_speed;  // 0x5d4
+    CCharClassKraidNailMovementComponent* kraid_nail_movement_def;  // 0x5d8
 };
 static_assert(sizeof(CKraidNailMovementComponent) == 0x5e0, "CKraidNailMovementComponent size");
 #pragma GCC diagnostic push

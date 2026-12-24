@@ -27,8 +27,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CConstantMovement() override;
-    CCharClassCharacterMovement* constant_movement_def;  // 0x6e8: the component's definition as a CCharClassCharacterMovement, which the base class keeps too, or null when it is not one
-    base::math::CVector3D move_dir;  // 0x6f0: the direction the owner moves in, of length one once it is set
+    CCharClassCharacterMovement* constant_movement_def;  // 0x6e8
+    base::math::CVector3D move_dir;  // 0x6f0
 };
 static_assert(sizeof(CConstantMovement) == 0x700, "CConstantMovement size");
 #pragma GCC diagnostic push

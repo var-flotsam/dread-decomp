@@ -31,14 +31,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIntTunableButton() override;
-    GUI::CLabel* tunable_label;  // 0x2a8: the label TunableLabel, which shows the value
+    GUI::CLabel* tunable_label;  // 0x2a8
     s32 iTunableValue;  // 0x2b0
-    const base::reflection::CEnumType* value_names = nullptr;  // 0x2b8: the enum whose names are shown instead of the number
+    const base::reflection::CEnumType* value_names = nullptr;  // 0x2b8
     s32 iTunableIncrement;  // 0x2c0
     s32 iTunableMin;  // 0x2c4
     s32 iTunableMax;  // 0x2c8
-    base::core::CBaseObject* tunable_object = nullptr;  // 0x2d0: the object whose field the button changes
-    base::reflection::ReflectedField* tunable_field = nullptr;  // 0x2d8: the field the button changes
+    base::core::CBaseObject* tunable_object = nullptr;  // 0x2d0
+    base::reflection::ReflectedField* tunable_field = nullptr;  // 0x2d8
     base::global::CStrId sTunableCallback;  // 0x2e0
 };
 }  // namespace GUI

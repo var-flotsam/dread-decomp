@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderAirAttack() override;
-    CCharClassChozoCommanderAirAttack* chozo_commander_air_char_class;  // 0x48: char_class as the attack's own type
+    CCharClassChozoCommanderAirAttack* chozo_commander_air_char_class;  // 0x48
 };
 static_assert(sizeof(CChozoCommanderAirAttack) == 0x50, "CChozoCommanderAirAttack size");
 #pragma GCC diagnostic push

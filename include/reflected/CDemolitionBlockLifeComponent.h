@@ -37,8 +37,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDemolitionBlockLifeComponent() override;
-    u32 accepted_damage_flags = 0;  // 0x240: the damage flags of which a hit on the block, its husk aside, needs one; accept_damage is asked only about such a hit
-    HitCallback accept_damage = {};  // 0x248: who says whether a hit that has one of accepted_damage_flags counts; not asked about one on the HIT collider
+    u32 accepted_damage_flags = 0;  // 0x240
+    HitCallback accept_damage = {};  // 0x248
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x258: what the blackboard keeps of the block
     CCharClassDemolitionBlockLifeComponent* demolition_block_life_def;  // 0x290: the component's definition, or null when it is of another class
     base::core::CAssetLink intact_sound;  // 0x298: the sound of the intact block
@@ -53,7 +53,7 @@ public:
     s32 hits_left = 1;  // 0x358: how many more hits the block takes (named after iHitCount)
     ModelColorNode* color_node = nullptr;  // 0x360: the node of the model that takes the colour
     ColorLerp hit_color = {};  // 0x368: the colour that shows how damaged the block is
-    EDemolitionPhase next_demolition_phase;  // 0x3a0: the phase the next hit on the block brings, unless a stronger one brings the last at once (named after the definition's eDemolitionPhase)
+    EDemolitionPhase next_demolition_phase;  // 0x3a0
     CGameLink<CActor> wpOtherBlock;  // 0x3a8
     base::DeferredSet<ActorCallback> on_broken;  // 0x3e8: who is told when the block is gone
 };

@@ -39,7 +39,7 @@ public:
     base::global::CStrId sInDirIdleAnim;  // 0x50
     base::global::CStrId sInDirIdleAnimProp;  // 0x58
     base::global::CStrId sTargetPos;  // 0x60
-    base::math::CVector3D target_pos = {};  // 0x68: the position sTargetPos named when the animation was chosen
+    base::math::CVector3D target_pos = {};  // 0x68
     bool bForceViewDir;  // 0x74
     bool bInvertViewDir;  // 0x75
     bool bForce;  // 0x76
@@ -48,18 +48,18 @@ public:
     bool bWaitIfFrozen;  // 0x79
     s32 iMinRandSuffix;  // 0x7c
     s32 iMaxRandSuffix;  // 0x80
-    s32 anim_suffix = -1;  // 0x84: the number drawn for the animation name's suffix, or -1 for none
-    bool anim_started = false;  // 0x88: whether the animation has been sent
+    s32 anim_suffix = -1;  // 0x84
+    bool anim_started = false;  // 0x88
     bool bSyncWithCurrent;  // 0x89
     bool bCheckInSmartlink;  // 0x8a
     bool bFailIfSmartlink;  // 0x8b
     bool bCheckInTurn;  // 0x8c
     base::global::CStrId sReturnActionDisp;  // 0x90
-    base::global::TRntString256 anim_name;  // 0x98: the name of the animation sent
-    bool target_in_dir;  // 0x1e0: whether the target lies the way the owner goes along its path, true also without a path; unset in the original until the animation is chosen
-    bool uses_in_dir_anim;  // 0x1e1: whether the animation sent is the one for a target in the owner's direction; unset in the original until the animation is chosen
-    bool in_smart_link;  // 0x1e2: whether the action is waiting for the smart link that bCheckInSmartlink asks about to end; unset in the original until the first start
-    bool turning;  // 0x1e3: whether the action is waiting for the owner's turn to end; unset in the original until the first start
+    base::global::TRntString256 anim_name;  // 0x98
+    bool target_in_dir;  // 0x1e0
+    bool uses_in_dir_anim;  // 0x1e1
+    bool in_smart_link;  // 0x1e2
+    bool turning;  // 0x1e3
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CSetAnimDependsOnDirAction) == 0x1e8, "behaviortree::CSetAnimDependsOnDirAction size");

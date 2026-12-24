@@ -31,8 +31,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderEnergyShardsAttack() override;
-    CCharClassChozoCommanderEnergyShardsAttack* chozo_commander_energy_shards_char_class;  // 0x50: char_class as the attack's own type
-    WeakHandleRef shards;  // 0x58: the entity the attack created
+    CCharClassChozoCommanderEnergyShardsAttack* chozo_commander_energy_shards_char_class;  // 0x50
+    WeakHandleRef shards;  // 0x58
 };
 static_assert(sizeof(CChozoCommanderEnergyShardsAttack) == 0x60, "CChozoCommanderEnergyShardsAttack size");
 #pragma GCC diagnostic push

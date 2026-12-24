@@ -27,8 +27,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFusibleBoxComponent() override;
-    CCharClassFusibleBoxComponent* fusible_box_def;  // 0x40: the component's definition, or null when it is of another class
-    base::DeferredCallback<bool> cooldown_callback;  // 0x48: told when the cooldown flag changes (named after SetCooldownFlag)
+    CCharClassFusibleBoxComponent* fusible_box_def;  // 0x40
+    base::DeferredCallback<bool> cooldown_callback;  // 0x48
 };
 static_assert(sizeof(CFusibleBoxComponent) == 0x60, "CFusibleBoxComponent size");
 #pragma GCC diagnostic push

@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CScorpiusDraggedBallPrickAttack() override;
-    CCharClassScorpiusDraggedBallPrickAttack* scorpius_dragged_ball_prick_char_class;  // 0x30: char_class as the attack's own type
+    CCharClassScorpiusDraggedBallPrickAttack* scorpius_dragged_ball_prick_char_class;  // 0x30
 };
 static_assert(sizeof(CScorpiusDraggedBallPrickAttack) == 0x38, "CScorpiusDraggedBallPrickAttack size");
 #pragma GCC diagnostic push

@@ -26,14 +26,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CNailongThornMovementComponent() override;
-    CCharClassNailongThornMovementComponent* nailong_thorn_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    bool hit_done;  // 0x5d8: whether the thorn has hit an entity
-    bool impact_triggered;  // 0x5d9: whether the timeline "onimpact" has been started
-    u32 thorn_type;  // 0x5dc: which attack shot the thorn: 0 a Nailong's, else a Depthorn's
-    bool use_sine_wave;  // 0x5e0: whether the thorn swings (named after CCharClassNailongThornsAttack's bUseSineWavesInSequenceShoot)
-    f32 sine_phase;  // 0x5e4: the phase of the swing
-    f32 amplitude;  // 0x5e8: the amplitude of the swing (the definition's fAmplitude)
-    f32 frequency;  // 0x5ec: the frequency of the swing (the definition's fFrequency)
+    CCharClassNailongThornMovementComponent* nailong_thorn_movement_def;  // 0x5d0
+    bool hit_done;  // 0x5d8
+    bool impact_triggered;  // 0x5d9
+    u32 thorn_type;  // 0x5dc
+    bool use_sine_wave;  // 0x5e0
+    f32 sine_phase;  // 0x5e4
+    f32 amplitude;  // 0x5e8
+    f32 frequency;  // 0x5ec
 };
 static_assert(sizeof(CNailongThornMovementComponent) == 0x5f0, "CNailongThornMovementComponent size");
 #pragma GCC diagnostic push

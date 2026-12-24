@@ -32,16 +32,16 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWeightActivableMovablePlatformComponent() override;
-    CCharClassWeightActivableMovablePlatformComponent* weight_activable_movable_platform_def;  // 0x250: the component's definition, or null when it is of another class
-    // Documented unknown: eight bytes the constructor clears, their type unknown (u64 stands for them); nothing else found touches them (data/documented_unknowns.csv)
+    CCharClassWeightActivableMovablePlatformComponent* weight_activable_movable_platform_def;  // 0x250
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x258 = 0;  // 0x258
-    // Documented unknown: eight bytes the constructor clears, their type unknown (u64 stands for them); nothing else found touches them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x260 = 0;  // 0x260
-    // Documented unknown: eight bytes the constructor clears, their type unknown (u64 stands for them); nothing else found touches them (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     u64 field_0x268 = 0;  // 0x268
     base::global::CStrId sOnActivatedLuaCallback;  // 0x270
-    bool activated = false;  // 0x278: whether the platform has been set off (named after CWeightActivablePropComponent)
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x280: the blackboard ids of the component's properties
+    bool activated = false;  // 0x278
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x280
 };
 static_assert(sizeof(CWeightActivableMovablePlatformComponent) == 0x2b8, "CWeightActivableMovablePlatformComponent size");
 #pragma GCC diagnostic push

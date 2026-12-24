@@ -31,7 +31,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CHasLineOfSightCondition() override;
-    CAIComponent* ai = nullptr;  // 0x38: the entity's AI component, as of the last test
+    CAIComponent* ai = nullptr;  // 0x38
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CHasLineOfSightCondition) == 0x40, "behaviortree::CHasLineOfSightCondition size");

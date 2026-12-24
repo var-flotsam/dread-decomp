@@ -26,10 +26,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoRobotSoldierBeamMovementComponent() override;
-    CCharClassChozoRobotSoldierBeamMovementComponent* chozo_robot_soldier_beam_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    bool charged = false;  // 0x5d8: whether the shot is a charged one (the name is the timeline's)
-    bool elite = false;  // 0x5d9: whether an elite robot soldier fired the shot (the name is the tunables')
-    bool impact_triggered = false;  // 0x5da: whether the impact has been triggered
+    CCharClassChozoRobotSoldierBeamMovementComponent* chozo_robot_soldier_beam_movement_def;  // 0x5d0
+    bool charged = false;  // 0x5d8
+    bool elite = false;  // 0x5d9
+    bool impact_triggered = false;  // 0x5da
 };
 static_assert(sizeof(CChozoRobotSoldierBeamMovementComponent) == 0x5e0, "CChozoRobotSoldierBeamMovementComponent size");
 #pragma GCC diagnostic push

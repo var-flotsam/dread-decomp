@@ -30,8 +30,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSelector() override;
-    s32 current_child = -1;  // 0x58: the index in children of the child being run, or -1 before the first
-    behaviortree::SStatus::Enum child_status;  // 0x5c: the status of the current child
+    s32 current_child = -1;  // 0x58
+    behaviortree::SStatus::Enum child_status;  // 0x5c
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CSelector) == 0x60, "behaviortree::CSelector size");

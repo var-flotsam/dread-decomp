@@ -62,7 +62,8 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 
 bool fn_710091ae74(UnkMagnetPlatform_l91ae74* self);
 void fn_71009a9434(UnkMagnetFallState_ovb0082* self);
-void fn_71009ad610(UnkMagnetGloveState_l9ab3e8* self, bool* turned);
+struct UnkMagnetTurn_l9ab50c;
+void fn_71009ad610(UnkMagnetGloveState_l9ab3e8* self, UnkMagnetTurn_l9ab50c* turn);
 UnkSegment2D fn_71009a755c(UnkNoArg, const UnkSegment2D* seg, UnkMagnetPolygons_l9a755c* polygons, const u32* handle,
                            const s32* surface);
 UnkVec2Result fn_71009a768c(UnkMagnetState_l9a64cc* self, const CVector2D* point, const UnkSegment2D* edge,
@@ -167,34 +168,46 @@ struct UnkWeakRef_l9ab50c {
     Handle* handle;
 
     T* Get() const { return handle ? handle->target : nullptr; }
+    UnkWeakRef_l9ab50c& operator=(const UnkWeakRef_l9ab50c& other);
+};
+
+template <>
+inline UnkWeakRef_l9ab50c<void>& UnkWeakRef_l9ab50c<void>::operator=(const UnkWeakRef_l9ab50c& other) {
+    fn_710031d208(reinterpret_cast<base::CountedRef*>(this), reinterpret_cast<const base::CountedRef*>(&other));
+    return *this;
+}
+template <>
+inline UnkWeakRef_l9ab50c<UnkCollider_l9ab50c>& UnkWeakRef_l9ab50c<UnkCollider_l9ab50c>::operator=(
+    const UnkWeakRef_l9ab50c& other) {
+    fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
+    return *this;
+}
+
+// A UnkSegment2D without its last word, which its assignment leaves alone.
+struct UnkMagnetEdge_l9ab50c {
+    CVector2D start;
+    CVector2D end;  // 0x8
+    f32 length;     // 0x10
+
+    CVector2D Middle() const { return CVector2D{(start.x + end.x) * 0.5f, (start.y + end.y) * 0.5f}; }
+
+    UnkMagnetEdge_l9ab50c& operator=(const UnkMagnetEdge_l9ab50c& other) {
+        fn_7100125b44(reinterpret_cast<UnkSegment2D*>(this), reinterpret_cast<const UnkSegment2D*>(&other));
+        return *this;
+    }
 };
 
 // A magnet surface she is on: the edge, and what it belongs to.
 struct UnkMagnetSurface_l9ab50c {
     s32 kind;
-    Vector3 normal;                   // 0x4
-    CVector2D start;                  // 0x10, the edge, a UnkSegment2D without its last word
-    CVector2D end;                    // 0x18
-    f32 length;                       // 0x20
-    u32 handle;                       // 0x24
-    UnkWeakRef_l9ab50c<void> entity;  // 0x28
+    Vector3 normal;                                    // 0x4
+    UnkMagnetEdge_l9ab50c edge;                        // 0x10
+    u32 handle;                                        // 0x24
+    UnkWeakRef_l9ab50c<void> entity;                   // 0x28
     UnkWeakRef_l9ab50c<UnkCollider_l9ab50c> collider;  // 0x30
     Vector3 entity_position;                           // 0x38
 
-    UnkSegment2D* Segment() { return reinterpret_cast<UnkSegment2D*>(&start); }
-
-    UnkMagnetSurface_l9ab50c& operator=(const UnkMagnetSurface_l9ab50c& other) {
-        kind = other.kind;
-        normal = other.normal;
-        fn_7100125b44(Segment(), reinterpret_cast<const UnkSegment2D*>(&other.start));
-        handle = other.handle;
-        fn_710031d208(reinterpret_cast<base::CountedRef*>(&entity),
-                      reinterpret_cast<const base::CountedRef*>(&other.entity));
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(&collider),
-                      reinterpret_cast<const UnkAssignedSlot*>(&other.collider));
-        entity_position = other.entity_position;
-        return *this;
-    }
+    UnkSegment2D* Segment() { return reinterpret_cast<UnkSegment2D*>(&edge); }
 };
 static_assert(sizeof(UnkMagnetSurface_l9ab50c) == 0x48, "layout");
 
@@ -256,6 +269,12 @@ struct UnkMagnetMovement_l9ab50c {
     u32 collision_mask;  // 0x3cc
 };
 
+// A turn from one edge to the next.
+struct UnkMagnetTurn_l9ab50c {
+    bool active;
+    CVector2D stick;  // 0x4, where the stick was when the turn began
+};
+
 struct UnkMagnetState_l9ab50c {
     u8 pad_0x0[0x30];
     UnkMagnetOwner_l9ab50c* owner;        // 0x30
@@ -267,8 +286,7 @@ struct UnkMagnetState_l9ab50c {
     UnkMagnetSurface_l9ab50c surface;  // 0x1c0
     UnkMagnetSurface_l9ab50c next;     // 0x208, the one being turned to
     u32 next_handle;                   // 0x250
-    bool turning;                      // 0x254
-    CVector2D turn_stick;              // 0x258, the stick when the turn began
+    UnkMagnetTurn_l9ab50c turn;        // 0x254
     CVector2D climb;                   // 0x260
     f32 stick_amount;                  // 0x268
     CVector3D field_0x26c;
@@ -382,7 +400,7 @@ static inline void Send(UnkMagnetState_l9ab50c* self, const ActionInsertRequest&
 
 // Hanging from a ceiling: aims up along the stick, or back down.
 static inline void AimFromCeiling(UnkMagnetState_l9ab50c* self, f32 angle, ActionInsertRequest* request) {
-    if (self->field_0x194 > 0.0f || self->surface.kind != kCeiling || self->turning)
+    if (self->field_0x194 > 0.0f || self->surface.kind != kCeiling || self->turn.active)
         return;
     UnkAnimationComponent* animation = self->owner ? self->owner->animation : nullptr;
     const f32 up_angle = AimTunable().up_angle;
@@ -413,22 +431,15 @@ static inline void SetDefaultAction(UnkMagnetState_l9ab50c* self, bool moved_on,
     }
 }
 
-// The direction, turned round when it points against the way.
-static inline CVector2D Along(const CVector2D& direction, const CVector2D& way) {
-    if (Dot(direction, way) >= 0.0f)
+// The direction, turned round when it leads away from `to`.
+static inline CVector2D Along(const CVector2D& direction, const CVector2D& from, const CVector2D& to) {
+    if (direction.x * (to.x - from.x) + direction.y * (to.y - from.y) >= 0.0f)
         return direction;
     return CVector2D{-direction.x, -direction.y};
 }
 
 // Goes on to the next edge, whose handle is known already.
 static inline void TurnToNext(UnkMagnetState_l9ab50c* self) {
-    if (!self->turning) {
-        const UnkStick_l9ab50c* stick = self->owner->stick;
-        self->turn_stick.x = stick->direction.x;
-        self->turn_stick.y = stick->direction.y;
-        self->stick_amount = stick->amount;
-    }
-    self->turning = true;
     self->next = self->surface;
 
     UnkPolygonShape_l9ab50c* shape = self->next.collider.handle->target->shape;
@@ -447,13 +458,14 @@ static inline void TurnToNext(UnkMagnetState_l9ab50c* self) {
             fn_71009a755c)(self, &edge, shape, &self->next.handle, &self->next.kind);
         fn_7100125b44(self->next.Segment(), &fitted);
     }
-    self->next.normal =HangDirection(self->next.kind, edge);
+    self->next.normal = HangDirection(self->next.kind, edge);
 
     CVector2D along = edge.end - edge.start;
     f32 length = Length(along);
     if (length != 0.0f)
         along = along * (1.0f / length);
-    self->climb = Along(along, (edge.start + edge.end) * 0.5f - (self->surface.start + self->surface.end) * 0.5f);
+    const CVector2D to = (edge.start + edge.end) * 0.5f;
+    self->climb = Along(along, self->surface.edge.Middle(), to);
 }
 
 void fn_71009ab50c(UnkMagnetGloveState_l9ab3e8* state, void* arg) {
@@ -465,7 +477,7 @@ void fn_71009ab50c(UnkMagnetGloveState_l9ab3e8* state, void* arg) {
         return;
     }
 
-    fn_71009ad610(state, &self->turning);
+    fn_71009ad610(state, &self->turn);
     if (HasTrack(self, CCharClassIgnoreMagnetGloveMovementTrack::refl_GetClass))
         return;
     if (self->owner->state->IsBusy())
@@ -561,7 +573,7 @@ void fn_71009ab50c(UnkMagnetGloveState_l9ab3e8* state, void* arg) {
             }
             break;
         case kCeiling:
-            if (goes_down && !self->turning) {
+            if (goes_down && !self->turn.active) {
                 LetGo(self);
                 return;
             }
@@ -585,6 +597,13 @@ void fn_71009ab50c(UnkMagnetGloveState_l9ab3e8* state, void* arg) {
         }
         }
         if (turned) {
+            if (!self->turn.active) {
+                const UnkStick_l9ab50c* stick = self->owner->stick;
+                self->turn.stick.x = stick->direction.x;
+                self->turn.stick.y = stick->direction.y;
+                self->stick_amount = stick->amount;
+            }
+            self->turn.active = true;
             TurnToNext(self);
             turns = true;
         }

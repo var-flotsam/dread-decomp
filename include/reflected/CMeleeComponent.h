@@ -39,7 +39,7 @@ public:
     u8 pad_0x3d[0x93];
     base::global::CStrId sBlockSyncFX;  // 0xd0
     u8 pad_0xd8[0x1b0];
-    CCharClassMeleeComponent* melee_def;  // 0x288: the component's definition, or null when it is of another class
+    CCharClassMeleeComponent* melee_def;  // 0x288
 };
 static_assert(sizeof(CMeleeComponent) == 0x290, "CMeleeComponent size");
 #pragma GCC diagnostic push

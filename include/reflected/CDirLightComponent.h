@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDirLightComponent() override;
-    SceneLight* light = nullptr;  // 0x58: the scene object that is the light (the class name is inferred: no RTTI or string names it)
+    SceneLight* light = nullptr;  // 0x58
 };
 static_assert(sizeof(CDirLightComponent) == 0x60, "CDirLightComponent size");
 #pragma GCC diagnostic push

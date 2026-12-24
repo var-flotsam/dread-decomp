@@ -32,31 +32,31 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPopUpComposition() override;
-    base::DeferredCallback<bool> close_finished;  // 0x230: called once the state OnExit has played
-    base::DeferredCallback<bool> open_finished;  // 0x248: called once the panel has opened
-    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x260: the callbacks of those who wait for the pop-ups to close
-    bool paused_game = false;  // 0x2e0: the pop-up paused the game and is to let it go on
-    bool input_blocked = true;  // 0x2e1: the pop-up does not answer to the buttons
-    bool showing_queued;  // 0x2e2: the pop-up being shown comes from queue
-    bool use_full_enter_state;  // 0x2e3: the panel enters with OnEnter, not OnEnter_reduced
-    bool keep_fade_screen_hidden = false;  // 0x2e4: fade_screen is not shown for the next pop-up
-    s32 kind;  // 0x2e8: 0 for a message, 1 for a question to accept or go back
-    base::global::CRntVector<GUI::QueuedPopUp> queue;  // 0x2f0: the pop-ups that wait for the one shown to close
-    WeakHandle* panel = nullptr;  // 0x318: a weak handle to the object Panel
-    WeakHandle* fade_screen = nullptr;  // 0x320: a weak handle to the object FadeScreen
-    base::global::CStrId close_script;  // 0x328: the script function to run when the pop-up has closed, or none
-    GUI::ObjectCallback on_message_accept = {};  // 0x330: what to call when a message is accepted
-    GUI::ObjectCallback on_accept = {};  // 0x340: what to call when a question is accepted
-    GUI::ObjectCallback on_back = {};  // 0x350: what to call when the player goes back from a question
-    GUI::ObjectCallback close_callback = {};  // 0x360: the callback chosen, called when the pop-up has closed
-    // Documented unknown: nothing found points it at an asset (data/documented_unknowns.csv)
+    base::DeferredCallback<bool> close_finished;  // 0x230
+    base::DeferredCallback<bool> open_finished;  // 0x248
+    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x260
+    bool paused_game = false;  // 0x2e0
+    bool input_blocked = true;  // 0x2e1
+    bool showing_queued;  // 0x2e2
+    bool use_full_enter_state;  // 0x2e3
+    bool keep_fade_screen_hidden = false;  // 0x2e4
+    s32 kind;  // 0x2e8
+    base::global::CRntVector<GUI::QueuedPopUp> queue;  // 0x2f0
+    WeakHandle* panel = nullptr;  // 0x318
+    WeakHandle* fade_screen = nullptr;  // 0x320
+    base::global::CStrId close_script;  // 0x328
+    GUI::ObjectCallback on_message_accept = {};  // 0x330
+    GUI::ObjectCallback on_accept = {};  // 0x340
+    GUI::ObjectCallback on_back = {};  // 0x350
+    GUI::ObjectCallback close_callback = {};  // 0x360
+    // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x370;  // 0x370
-    // Documented unknown: nothing found points it at an asset (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::core::CAssetLink field_0x388;  // 0x388
-    // Documented unknown: set before a question and cleared when it opens, and nothing found reads it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x3a0 = false;  // 0x3a0
-    bool another_follows = false;  // 0x3a1: another question comes right after this one
-    f32 panel_alpha = -1.0f;  // 0x3a4: the alpha the panel is held at, -1 for none
+    bool another_follows = false;  // 0x3a1
+    f32 panel_alpha = -1.0f;  // 0x3a4
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CPopUpComposition) == 0x3a8, "GUI::CPopUpComposition size");

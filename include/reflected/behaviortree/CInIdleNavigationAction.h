@@ -31,9 +31,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CInIdleNavigationAction() override;
-    CAINavigationComponent* navigation = nullptr;  // 0x30: the owner's navigation component
-    bool in_smart_link = false;  // 0x38: whether the owner was in a smart link when the action started
-    bool turning = false;  // 0x39: whether the owner was turning when the action started
+    CAINavigationComponent* navigation = nullptr;  // 0x30
+    bool in_smart_link = false;  // 0x38
+    bool turning = false;  // 0x39
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CInIdleNavigationAction) == 0x40, "behaviortree::CInIdleNavigationAction size");

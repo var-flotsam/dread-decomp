@@ -29,11 +29,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTimerComponent() override;
-    f32 duration = -1.0f;  // 0x40: how long the timer runs, not above zero for no timer
-    f32 elapsed = 0.0f;  // 0x44: how long the timer has run
-    bool one_shot = false;  // 0x48: whether the timer stops once its time is up, and does not start again
-    bool running = false;  // 0x49: whether the timer runs
-    base::global::CRntString callback;  // 0x50: the script function called when the time is up
+    f32 duration = -1.0f;  // 0x40
+    f32 elapsed = 0.0f;  // 0x44
+    bool one_shot = false;  // 0x48
+    bool running = false;  // 0x49
+    base::global::CRntString callback;  // 0x50
 };
 static_assert(sizeof(CTimerComponent) == 0x80, "CTimerComponent size");
 #pragma GCC diagnostic push

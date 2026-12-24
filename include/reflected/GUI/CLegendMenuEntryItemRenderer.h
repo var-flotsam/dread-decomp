@@ -28,8 +28,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLegendMenuEntryItemRenderer() override;
-    GUI::CLabel* label = nullptr;  // 0x230: the child that shows the entry's text
-    GUI::CSprite* image = nullptr;  // 0x238: the child that shows the entry's image
+    GUI::CLabel* label = nullptr;  // 0x230
+    GUI::CSprite* image = nullptr;  // 0x238
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CLegendMenuEntryItemRenderer) == 0x240, "GUI::CLegendMenuEntryItemRenderer size");
