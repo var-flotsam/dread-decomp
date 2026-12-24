@@ -338,7 +338,7 @@ s32 SetCameraCtrlValue(lua_State* L) {
     const char* first = luaL_checkstring(L, 1);
     const char* second = luaL_checkstring(L, 2);
     bool result = false;
-    if (UnkGameManagerTarget* target = fn_7100decab0(g_unk_7101d47310)) {
+    if (UnkGameManagerCameraEntity* target = fn_7100decab0(g_unk_7101d47310)) {
         if (void* holder = target->field_0x248) {
             UnkCameraCtrl* controller;
             {

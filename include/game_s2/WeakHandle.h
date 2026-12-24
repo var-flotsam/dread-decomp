@@ -94,4 +94,4 @@ static inline void CopyWeakRef(WeakHandle** slot, WeakHandle* other) {
 // pointer value, or null. The path is an array of values (its count at +8) that fn_7100ad7cc0 resolves from a
 // root object. The result is taken to be an actor. Returned in memory. Defined in src/game/CActor.cpp (unit
 // 341).
-UnkRefPtr fn_710023b580(void* member);
+UnkRefPtr fn_710023b580(void* path);

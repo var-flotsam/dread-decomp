@@ -32,18 +32,18 @@ struct UnkActor {
     // it, and fn_710116a170 and fn_7101167da0 (CPlayerLifeComponent's) take it.
     CLifeComponent* field_0x1c0;
     u8 pad_0x1c8[0x8];
-    void* field_0x1d0;   // the Shelmit's grab tests two flag bits at +0x248 of it
+    void* field_0x1d0;   // the CEnemyLifeComponent; the Shelmit's grab tests two flag bits at +0x248 of it
     void* field_0x1d8;
     u8 pad_0x1e0[0x10];
-    void* field_0x1f0;   // the follow-path actions copy a position from its +0x40 (game/UnkSource.h); the Shelmit
-                         // grab reads it as a blend movement, Kraid as a record
-    void* field_0x1f8;   // answers vf_0x2d8 (a tracked entry) and fn_7100979a60 (a position)
+    // The CMovementComponent; the follow-path actions copy a position from its +0x40 (game/UnkSource.h).
+    void* field_0x1f0;
+    void* field_0x1f8;   // the CCharacterMovement; answers vf_0x2d8 and fn_7100979a60 (a position)
     UnkPlayerMovementCache* field_0x200;  // the CPlayerMovement (fn_71010d7a6c and fn_71010d7aac take it)
-    void* field_0x208;   // queried with fn_71009e12d0, fn_71009e8590, fn_71009e75e8
-    void* field_0x210;   // tested for null beside field_0x208 (fn_710069f92c)
+    void* field_0x208;   // the CSamusMovement (fn_71009e12d0, fn_71009e8590, fn_71009e75e8 take it)
+    void* field_0x210;   // the CMorphBallMovement
     void* field_0x218;
     void* field_0x220;   // the CAnimationComponent: playing tracks are looked up in it (fn_71011771e0, fn_710117b348)
-    void* field_0x228;   // what shape queries run against (fn_71011735e8)
+    void* field_0x228;   // the CModelUpdaterComponent; fn_71011735e8 gives the matrix of one of its model's bones
     u8 pad_0x230[0x10];
     void* field_0x240;   // the AI component (its class is tested against the *AIComponent getters)
     u8 pad_0x248[0x10];
@@ -52,11 +52,11 @@ struct UnkActor {
     u8 pad_0x268[0x8];
     UnkInventory* field_0x270;
     UnkAttackComponent* field_0x278;  // the CAIAttackComponent (game/UnkAttackComponent.h)
-    void* field_0x280;   // the effects and parts the actor shows (fn_7101152988, fn_7101152b90)
+    void* field_0x280;   // the CFXComponent (fn_7101152988, fn_7101152b90 take it)
     u8 pad_0x288[0x8];
-    void* field_0x290;   // the target slot: its +0x40 is the WeakHandle (game_s2/WeakHandle.h) of the target
+    void* field_0x290;   // the CTargetComponent: its +0x40 is the WeakHandle (game_s2/WeakHandle.h) of the target
     void* field_0x298;
-    UnkCollisionContainer* field_0x2a0;  // the collision container (game/UnkCollisionRecord.h)
+    UnkCollisionContainer* field_0x2a0;  // the CCollisionComponent (game/UnkCollisionRecord.h)
     void* field_0x2a8;
     void* field_0x2b0;
     u8 pad_0x2b8[0x10];

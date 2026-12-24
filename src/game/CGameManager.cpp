@@ -113,7 +113,7 @@ bool fn_7100df5c38(UnkGameManager* self, const void* object) {
 }
 
 void* fn_7100defcec(UnkGameManager* self) {
-    UnkGameManagerTarget* target = fn_7100decab0(self);
+    UnkGameManagerCameraEntity* target = fn_7100decab0(self);
     return target ? target->field_0x248 : nullptr;
 }
 

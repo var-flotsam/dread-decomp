@@ -1,7 +1,7 @@
 // CChozoWarriorDeflectorShieldAttack's unit (tools/tu_map.py): after the base update, once (flag at +0x48),
 // when the owner's (+0x8) component at +0x240 is a CChozoWarriorAIComponent and the owner's sub-object at
 // +0x220 exists: reads a distance from the component (fn_71010fc554 when the owner faces +x, else
-// fn_71010fc5fc) and, unless it exceeds the limit at +0x4c, sends the sub-object a two (refl_EmitU32
+// fn_71010fc5fc) and, unless it exceeds the limit at +0x4c, sends the sub-object a two (refl_SendActionToTrack
 // written out, for its stack slots) and sets the flag. Names are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"

@@ -7,7 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/UnkCountedDeferredSet.h"
-#include "game/UnkTimelineId.h"
+#include "game/UnkId64.h"
 #include "base/math/Matrix44.h"
 #include "types.h"
 
@@ -82,7 +82,7 @@ void fn_710117ecb0(base::UnkCountedDeferredWalk<void>* walk);
 void fn_7101179d08(UnkAnimationComponent* self, UnkStruct_71007142e8* motion, const void* key);
 
 struct UnkAnimationComponent;
-UnkTimelineId fn_7101177be0(UnkAnimationComponent* self, u64 key);
+UnkId64 fn_7101177be0(UnkAnimationComponent* self, u64 key);
 
 struct UnkParent_71002d58e4;
 void fn_71002d58e4(UnkParent_71002d58e4* self, const float* dt);

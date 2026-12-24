@@ -864,7 +864,7 @@ struct UnkHashKeyTraits;  // source(): the string id the static is copied from
 // Off + 8 and the u32 at Off + 0x10.
 template <class Tag, u32 Off>
 u32 refl_HashKeyFields(char* obj) {
-    UnkHashStream_0x38 h;
+    base::global::CRntFile h;
     fn_710007be8c(&h, 0x16, nullptr);
     static base::global::CStrId s_id(UnkHashKeyTraits<Tag>::source());
     u64 v = *reinterpret_cast<u64*>(reinterpret_cast<char*>(s_id.data) + 0x30);

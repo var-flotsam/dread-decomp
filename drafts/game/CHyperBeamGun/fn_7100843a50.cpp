@@ -162,7 +162,7 @@ __attribute__((visibility("hidden"))) extern UnkPathMember_l843a50 g_unk_7172726
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71727265b8;
 
 // Sends the mode `value` under `hash` to the character class, with its descriptor and the type id
-// (refl_EmitU32 of base/reflection/UnkReflStatics.h, with the two arguments in the caller's scope).
+// (refl_SendActionToTrack of base/reflection/UnkReflStatics.h, with the two arguments in the caller's scope).
 static inline void SendMode(void* target, u64 hash, base::reflection::UnkReflTypeIdArg* mode, u32 value,
                             const AnimTimeRef* desc, base::reflection::UnkReflTypeIdArg* type_id) {
     mode->id = value;

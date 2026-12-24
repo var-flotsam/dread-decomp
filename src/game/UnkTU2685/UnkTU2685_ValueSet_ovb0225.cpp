@@ -28,7 +28,7 @@ struct UnkValueSet_b0225 {
         CStrId key;  // 0x8
     };
     base::global::CRntVector<UnkValueElem_b0225> values;  // 0x10
-    UnkHashStream_0x38 stream;                   // 0x38
+    base::global::CRntFile stream;                   // 0x38
     void* arg;                                   // 0x70
     bool flag;                                   // 0x78
 };

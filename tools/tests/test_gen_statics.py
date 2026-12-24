@@ -211,7 +211,7 @@ class EmitU32(unittest.TestCase):
             "    if (!p1)",
             "        return false;",
             "    char* p2 = *reinterpret_cast<char**>(p1 + 0x20);",
-            "    return base::reflection::refl_EmitU32(p2, 0x1234, 0x3, 0x7, &g_unk_7100000010, &g_unk_7100000020);",
+            "    return base::reflection::refl_SendActionToTrack(p2, 0x1234, 0x3, 0x7, &g_unk_7100000010, &g_unk_7100000020);",
             "}"])
 
     def test_void_with_hash_parameter(self):
@@ -219,7 +219,7 @@ class EmitU32(unittest.TestCase):
              "kind": 1, "value": 0, "a": 0x7100000010, "b": 0x7100000020}
         out = gs.emit_emit_u32(0x7100000100, f)
         self.assertEqual(out[0], "void fn_7100000100(char* self, u64 hash) {")
-        self.assertTrue(out[1].startswith("    base::reflection::refl_EmitU32(self, hash, "))
+        self.assertTrue(out[1].startswith("    base::reflection::refl_SendActionToTrack(self, hash, "))
 
 
 if __name__ == "__main__":

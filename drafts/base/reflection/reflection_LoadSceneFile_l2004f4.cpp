@@ -387,7 +387,7 @@ void* fn_71002004f4(UnkItem* item, void* arg1, void* arg2, void* arg3, bool) {
                 CRntString path("maps/levels/");
                 Assign(path, Cat(Cat(Cat(Cat(Cat(Cat(Cat(root, path), area), "/"), level), "/"), level), ".bmssd"));
                 if (FileExists(path)) {
-                    UnkScopedHashStream file(0x16, nullptr);
+                    UnkScopedRntFile file(0x16, nullptr);
                     OpenFile(&file, UnkFileKey_l2004f4(TextOf(path)), CRntString("rb"));
                     CRntFile_Seek(&file, 8, 0);
 

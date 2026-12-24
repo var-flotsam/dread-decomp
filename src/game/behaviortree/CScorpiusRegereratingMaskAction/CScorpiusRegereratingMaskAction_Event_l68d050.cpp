@@ -94,7 +94,7 @@ bool fn_710068d050(UnkMaskAction_l68d050* self, UnkMaskEvent_l68d050* event) {
     if (event->kind == 1 && hash == 0x722b01c64fe0ffe0 && event->ref->info->name.data == g_unk_7172703bc0.data) {
         UnkAnimationComponent* animation = self->owner->animation;
         if (fn_710117b348(animation, fn_7100c4b288())) {
-            if (base::reflection::refl_EmitU32(animation, 0x853e6bd05d46ce98, hash, 0x102, &g_action_blend_time_default,
+            if (base::reflection::refl_SendActionToTrack(animation, 0x853e6bd05d46ce98, hash, 0x102, &g_action_blend_time_default,
                                                &g_anim_time_ref_start)) {
                 self->field_0x34 = 0;
                 fn_7100692c8c(reinterpret_cast<CScorpiusAIComponent*>(AsScorpiusAI(self->owner->ai)), true, true);

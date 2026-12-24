@@ -1,4 +1,4 @@
-// Transform node with a 3x4 matrix and lazily cached angles and scale (shared by the setters
+// Transform node with a 4x4 matrix and lazily cached angles and scale (shared by the setters
 // in src/game_s1/). Flag bits in flags_0x70: 2 angles valid, 4 scale valid, 8 matrix valid.
 #pragma once
 #include "base/math/Matrix44.h"

@@ -2,11 +2,11 @@
 
 // CBlackboard: named sections of properties. The name comes from reflection (CBlackboard::refl_GetClass: size
 // 0xf0, a "hashSections" member, CreateSection(sKey) and AfterSectionsDeserialization functions, and a
-// pointer to CBlackboard::CSection). The game manager embeds four, at +0x820, +0x968, +0xd40 and +0xeb8
-// (game/UnkGameManager.h), and the user data is another. The sections and the ids that name them are two
-// parallel arrays; a lookup is a linear search of the ids and a section is created on first use. Which method
-// does what is inferred from the code, so the methods keep their addresses as names, and members and layouts
-// are placeholders.
+// pointer to CBlackboard::CSection). The game manager embeds six of the derived CGameBlackboard (size 0x148),
+// at +0x820, +0x968, +0xab0, +0xbf8, +0xd40 and +0xeb8 (constructed in fn_7100de4b98; game/UnkGameManager.h),
+// and the user data is a plain one. The sections and the ids that name them are two parallel arrays; a lookup
+// is a linear search of the ids and a section is created on first use. Which method does what is inferred
+// from the code, so the methods keep their addresses as names, and members and layouts are placeholders.
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

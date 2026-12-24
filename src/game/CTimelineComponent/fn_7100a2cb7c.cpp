@@ -1,7 +1,7 @@
-// Sets a value for an id (-1 = none). With a delay that is positive or about zero, it is
-// queued on a timed list (once per id when `unique`); otherwise it is applied now, or queued
-// for addition while the table is locked. With `unique`, an id not yet known is ignored on
-// the immediate path.
+// Starts the timeline action `*id` (-1 = none) on the layers in the mask `*layers`. With a delay that is
+// positive or about zero, it is queued on a timed list (once per id when `unique`); otherwise it is started
+// now, or queued for addition while the table is locked. With `unique`, an id fn_7100a2be94 does not know is
+// ignored on the immediate path.
 #include <new>
 
 #include "base/global/CRntVector.h"
@@ -43,7 +43,7 @@ static inline void AppendCopy(base::global::CRntVector<UnkPendingAdd>& a, const 
 
 // NON_MATCHING(minor): the duplicate-id scan's two exit tests are merged into one conditional
 // compare; the original branches on each (3 instructions).
-void fn_7100a2cb7c(UnkTimelineComponent* self, const u64* id, const u32* value, bool unique, f32 delay) {
+void fn_7100a2cb7c(UnkTimelineComponent* self, const u64* id, const u32* layers, bool unique, f32 delay) {
     u64 key = *id;
     if (key == (u64)-1)
         return;
@@ -56,7 +56,7 @@ void fn_7100a2cb7c(UnkTimelineComponent* self, const u64* id, const u32* value, 
             if (found)
                 return;
         }
-        u32 v = *value;
+        u32 v = *layers;
         UnkTimedEntry* e = static_cast<UnkTimedEntry*>(
             self->timed_allocator->Allocate(sizeof(UnkTimedEntry), 8, self->timed_flags));
         if (!e)
@@ -80,10 +80,10 @@ void fn_7100a2cb7c(UnkTimelineComponent* self, const u64* id, const u32* value, 
     if (unique && !fn_7100a2be94(self, id))
         return;
     if (self->locked) {
-        AppendCopy(self->pending_add, UnkPendingAdd(*id, *value));
+        AppendCopy(self->pending_add, UnkPendingAdd(*id, *layers));
         return;
     }
     void* entry = fn_7100a2c13c(self, id);
-    alignas(8) u32 v = *value;
+    alignas(8) u32 v = *layers;
     fn_7100a2c200(self, entry, &v);
 }

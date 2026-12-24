@@ -35,7 +35,7 @@
 #include "game/UnkTU2689.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU83.h"
-#include "game/UnkTimelineId.h"
+#include "game/UnkId64.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/animtree/AnimTreeInstance.h"
@@ -287,17 +287,17 @@ f32 fn_7101178134(UnkAnimationComponent* self, u64 key) {
 
 struct UnkTimelineHeader {
     u8 pad_0x0[0x40];
-    UnkTimelineId id;
+    UnkId64 id;
 };
 
-extern UnkTimelineId g_unk_7101647910 __attribute__((visibility("hidden")));
+extern UnkId64 g_unk_7101647910 __attribute__((visibility("hidden")));
 
-// The id of the timeline of the track whose name hash is `key`: -1 without the track, the default
-// (g_unk_7101647910) without a timeline.
-UnkTimelineId fn_7101177be0(UnkAnimationComponent* self, u64 key) {
+// The key at +0x40 of the action playing on the track whose name hash is `key`: -1 without the track, the
+// default (g_unk_7101647910) without an action.
+UnkId64 fn_7101177be0(UnkAnimationComponent* self, u64 key) {
     UnkTrack* track = FindTrack(self, key);
     if (!track)
-        return UnkTimelineId{~0ull};
+        return UnkId64{~0ull};
     return fn_710070d4e8(track) ? reinterpret_cast<UnkTimelineHeader*>(fn_710070d4e8(track))->id
                                 : g_unk_7101647910;
 }

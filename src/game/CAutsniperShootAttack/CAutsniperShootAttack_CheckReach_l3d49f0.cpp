@@ -188,14 +188,14 @@ void fn_71003d49f0(UnkAutsniperShootAttack_ovb0122* attack, u8* out) {
         CStrId chest("Chest001", true);
         UnkCollisionContainer* collision = fn_7100d7c990(self->owner)->field_0x2a0;
         UnkShape* chest_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &chest));
-        UnkShape* damage_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &GameManagerIdTable().field_0x1650));
+        UnkShape* listener_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &GameManagerIdTable().field_0x1650));
         UnkShape* leg_shape = reinterpret_cast<UnkShape*>(fn_71008640a4(collision, &leg));
 
-        CVector2D step = StepToward_l3d49f0(start, BonePoint_l3d49f0(damage_shape), range);
+        CVector2D step = StepToward_l3d49f0(start, BonePoint_l3d49f0(listener_shape), range);
         UnkHitSegment_l3d49f0 segment(start, step);
         UnkSegmentHitQuery_l3d49f0 query(Position_l3d49f0(self->owner));
         if (CastSegment_l3d49f0(tree, segment, query)) {
-            CVector3D target = Translation_l3d49f0(fn_7100d36a2c(damage_shape));
+            CVector3D target = Translation_l3d49f0(fn_7100d36a2c(listener_shape));
             if (IsNear_l3d49f0(query.hit.point, target, fn_7100d7c990(self->owner)->field_0x37c * 2.0f)) {
                 *out = true;
                 return;

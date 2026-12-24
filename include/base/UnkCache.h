@@ -19,7 +19,7 @@ struct UnkLoadRequest {
     void* field_0x18;
 };
 
-struct UnkCacheOwner {
+struct UnkAssetCache {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -43,7 +43,7 @@ void fn_7100019fc0(void* obj, bool flag);
 namespace base {
 
 template <class Tag>
-void* refl_CacheAdd(UnkCacheOwner* self, const char* key, u32 a, void* b) {
+void* UnkCacheAdd(UnkAssetCache* self, const char* key, u32 a, void* b) {
     using global::StringPoolEntry;
     char* s = reinterpret_cast<char*>(self);
     if (*reinterpret_cast<StringPoolEntry* const*>(key) == &g_string_pool->empty ||

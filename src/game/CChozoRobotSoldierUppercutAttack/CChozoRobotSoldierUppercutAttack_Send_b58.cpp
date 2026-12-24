@@ -1,7 +1,7 @@
 // CChozoRobotSoldierUppercutAttack's unit (tools/tu_map.py): when the owner's (+0x8) component at +0x240 is
 // a CChozoRobotSoldierAIComponent that accepts the argument (fn_71004745a8), once (flag at +0x40): unless
 // the owner's sub-object at +0x220 knows the hash the member at +0x28 gives, sends it a zero under a fixed
-// hash (refl_EmitU32) and sets the flag (fn_710046aa10's body). Names are placeholders.
+// hash (refl_SendActionToTrack) and sets the flag (fn_710046aa10's body). Names are placeholders.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -50,7 +50,7 @@ void fn_710046ab68(UnkCrsUp_b58* self, void* arg) {
         return;
     if (fn_710117ae38(target, (*self->field_0x28->vf_0x18(owner))->hash, false))
         return;
-    base::reflection::refl_EmitU32(self->owner->field_0x220, 0xde6f5a5d963ca497, 0xf4061ff25a2163d6, 0,
+    base::reflection::refl_SendActionToTrack(self->owner->field_0x220, 0xde6f5a5d963ca497, 0xf4061ff25a2163d6, 0,
                                    &g_action_blend_time_default, &g_anim_time_ref_start);
     self->field_0x40 = true;
 }

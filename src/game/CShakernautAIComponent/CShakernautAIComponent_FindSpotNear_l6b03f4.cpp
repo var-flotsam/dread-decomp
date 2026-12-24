@@ -1,5 +1,5 @@
 // CShakernautAIComponent's unit: finds a point of the owner's target a circle (size 10) is accepted at: its position
-// or 20 above or below it, or, when it is not a ball, its "damage", chest or right leg colliders. Names and layouts
+// or 20 above or below it, or, when it is not a ball, its "Listener", chest or right leg colliders. Names and layouts
 // are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -66,7 +66,7 @@ bool fn_71006b03f4(UnkShakernautAI_l6a6eac* ai, const Vector3* from, f32 angle, 
     CStrId chest("Chest001", true);
     UnkCollisionContainer* collision = target->field_0x2a0;
     UnkCollisionObject* chest_collider = fn_71008640a4(collision, &chest);
-    UnkCollisionObject* damage_collider = fn_71008640a4(collision, &GameManagerIdTable().field_0x1650);
+    UnkCollisionObject* listener_collider = fn_71008640a4(collision, &GameManagerIdTable().field_0x1650);
     UnkCollisionObject* leg_collider = fn_71008640a4(collision, &leg);
 
     bool reachable = fn_71006b0800(ai, *from);
@@ -96,8 +96,8 @@ bool fn_71006b03f4(UnkShakernautAI_l6a6eac* ai, const Vector3* from, f32 angle, 
             return true;
         }
     } else {
-        bool found = PathClear(ai, from, Translation(fn_7100d36a2c(ShapeOf(damage_collider))), &shape, &flag);
-        Vector3 place = Translation(fn_7100d36a2c(ShapeOf(damage_collider)));
+        bool found = PathClear(ai, from, Translation(fn_7100d36a2c(ShapeOf(listener_collider))), &shape, &flag);
+        Vector3 place = Translation(fn_7100d36a2c(ShapeOf(listener_collider)));
         if (found) {
             *out = place;
             return true;

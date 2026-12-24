@@ -183,7 +183,7 @@ struct UnkLuaArgs_ovb0109;
 UnkLuaArgs_ovb0109* fn_710109ead0(lua_State* L, int first);
 
 // The call's arguments read from the Lua stack: a file the values were read through and the values.
-struct UnkPackedArgs_lfbe7b0 : UnkHashStream_0x38 {
+struct UnkPackedArgs_lfbe7b0 : base::global::CRntFile {
     base::global::CRntVector<UnkValue_lfbe7b0> values;  // 0x38
 
     ~UnkPackedArgs_lfbe7b0() {

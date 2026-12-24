@@ -26,7 +26,7 @@ class CType;
 // sections of the blackboard). The slots, read in the property classes' vtables (0x7101a45fa0,
 // 0x7101a8d840 and the item unit's 0x7101a97640 to 0x7101a977f8): slots 0 and 1 are the destructors
 // (the generated refl_DtorInlineBase and refl_DeletingDtorInlineBase instances, and slot 0 is the
-// function the static initialisers register with __cxa_atexit); GetSection returns the section id (a
+// function the static initialisers pass to __cxa_atexit); GetSection returns the section id (a
 // refl_GetStaticStrIdCopy instance: the empty id for properties with none), GetName the name (+0x28),
 // GetValueType the value's type (+0x30), vf_0x38 the word (+0x38) and GetHash a hash of the four (a
 // refl_HashKeyFields instance); in 0x7101a8d840, whose base member is the 0x160-byte one, the same
@@ -39,8 +39,8 @@ class CType;
 // with their qualified id (+0x10).
 struct GameBBPropDef {
     virtual ~GameBBPropDef();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
+    virtual bool vf_0x10();
+    virtual bool vf_0x18();
     virtual const base::global::CStrId& GetSection();
     virtual const base::global::CStrId& GetName();
     virtual const base::reflection::CType* GetValueType();

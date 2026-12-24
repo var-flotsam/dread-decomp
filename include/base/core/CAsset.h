@@ -31,6 +31,6 @@ void fn_710001737c(base::core::CAsset* resource);
 // The resource the ids name (fn_710002038c in the resource registry) when both are set; an empty
 // reference otherwise. `self` is not read.
 UnkAssetResRef fn_7100017878(void* self, const base::core::AssetID* ids);
-// Unloads the asset and loads it again in place with the load request, `reloading` set meanwhile. Returns the
+// Unloads the asset and loads it again in place with `request`, `reloading` set meanwhile. Returns the
 // load's result.
-bool fn_7100017390(UnkRefCounted_2f7324* object, base::UnkLoadRequest* visitor);
+bool fn_7100017390(UnkRefCounted_2f7324* asset, base::UnkLoadRequest* request);

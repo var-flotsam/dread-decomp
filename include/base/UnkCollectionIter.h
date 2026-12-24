@@ -1,11 +1,11 @@
 #pragma once
 
-// The key-element iterator of a reflected collection, CollectionTypeMapper<C>::TKeyElementIterator
-// (base/reflection/CollectionTypeMapper.h), and the pair it yields, base::reflection::KeyElementValue<C>:
-// reflection's names, laid out here under placeholder names per element and key type (fn_71002b8e3c,
-// fn_71000bc1b0, fn_71000cd4cc and their copies). The iterator holds its position (key, element) and a pair
-// that is empty, owns a copy, or refers to the iterator's own key and element. The members' names are
-// inferred.
+// The key-element iterator of a reflected vector, CollectionTypeMapper<CRntVector<T>>::TKeyElementIterator
+// (base/reflection/CollectionTypeMapper.h; a keyed collection's is laid out otherwise), and the pair every
+// collection's yields, base::reflection::KeyElementValue<C>: reflection's names, laid out here under
+// placeholder names per element and key type (fn_71002b8e3c, fn_71000bc1b0, fn_71000cd4cc and their copies).
+// The iterator holds its position (index, element) and a pair that is empty, owns a copy, or refers to the
+// iterator's own index and element. The members' names are inferred.
 
 #include <new>
 
@@ -15,7 +15,7 @@
 namespace base {
 
 // K is the key's type: u32 (the element's index) for arrays, the key (e.g. a string id) for keyed
-// collections.
+// collections, which `index` holds too.
 template <class T, class K = u32>
 struct UnkIterValue {
     struct Value {
@@ -135,7 +135,7 @@ struct UnkCollectionIter;
 template <class T, class K>
 void refl_IterSync(UnkCollectionIter<T, K>* it);
 
-// K is the index type, as in UnkIterValue.
+// K is u32 in every instance: only a vector's iterator has this layout.
 template <class T, class K = u32>
 struct UnkCollectionIter {
     K index;
@@ -172,7 +172,7 @@ void refl_IterSync(UnkCollectionIter<T, K>* it) {
         it->current.Reset();
 }
 
-// Constructs a value that refers to the (index, element) a reference holds (fn_71000c3b5c and
+// Constructs a value that refers to the (key, element) a reference holds (fn_71000c3b5c and
 // its shape copies; only the value's size varies).
 template <class T, class K = u32>
 void refl_IterValueFromRef(UnkIterValue<T, K>* self, const typename UnkIterValue<T, K>::Ref* r) {
@@ -180,7 +180,8 @@ void refl_IterValueFromRef(UnkIterValue<T, K>* self, const typename UnkIterValue
     self->SetRef(r->index, r->element);
 }
 
-// Type-erased helpers of an iterator value's reflected class (CType+0x38, +0x40, +0x48).
+// Type-erased helpers of a pair's reflected class: its move construction (CType+0x38), destruction (+0x40)
+// and copy assignment (+0x48).
 template <class T, class K = u32>
 void refl_IterValueMove(void* dst, const void* src) {
     new (dst) UnkIterValue<T, K>(static_cast<UnkIterValue<T, K>&&>(*static_cast<UnkIterValue<T, K>*>(const_cast<void*>(src))));

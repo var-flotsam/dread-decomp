@@ -216,12 +216,12 @@ inline void refl_ReleaseLink(char* self) {
     using Traits = UnkLinkTraits<Tag>;
     char* link = self + Sub;
     *reinterpret_cast<char**>(link) = Traits::link_vtable() + 0x10;
-    UnkRefPtrMember* owner = reinterpret_cast<UnkRefPtrMember*>(link + 0x18);
-    if (owner->ptr) {
-        if (char* list = *reinterpret_cast<char**>(reinterpret_cast<char*>(owner->ptr) + 0x10))
-            Traits::unlink(list, link);
+    UnkRefPtrMember* handle = reinterpret_cast<UnkRefPtrMember*>(link + 0x18);
+    if (handle->ptr) {
+        if (char* target = *reinterpret_cast<char**>(reinterpret_cast<char*>(handle->ptr) + 0x10))
+            Traits::unlink(target, link);
     }
-    owner->~UnkRefPtrMember();
+    handle->~UnkRefPtrMember();
 }
 
 // fn_7100390618 and its copies.
@@ -262,7 +262,7 @@ namespace base {
 // vtable(), base_vtable(): the class's and its base's; member_vtable(): the block pool's at +0x30
 // (g_block_pool_vtable).
 template <class Tag>
-struct UnkListOwnerTraits;
+struct UnkPoolListDtorTraits;
 
 // Frees the nodes of refl_ListDtor's list (allocator at +0x20, link at `Next`).
 template <class Tag, u32 Next>
@@ -280,8 +280,8 @@ inline void refl_FreeListNodes(char* self) {
 // buffer (+0x60) back to its parent allocator (+0x38), then the base list's destructor runs (fn_71000ebfec
 // and its copies).
 template <class Tag, u32 Next>
-void refl_ListOwnerDeletingDtor(char* self) {
-    using Traits = UnkListOwnerTraits<Tag>;
+void refl_PoolListDeletingDtor(char* self) {
+    using Traits = UnkPoolListDtorTraits<Tag>;
     *reinterpret_cast<char**>(self) = Traits::vtable() + 0x10;
     *reinterpret_cast<bool*>(self + 0x6c) = true;
     refl_FreeListNodes<Tag, Next>(self);

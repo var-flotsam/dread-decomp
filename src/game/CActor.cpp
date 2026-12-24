@@ -42,10 +42,10 @@ inline UnkReflTypedPtr PointeeOf(const UnkTypedRef& ref) {
     return none;
 }
 
-// The reference to the object the reflected value `member` reads as (an actor, directly or through
+// The reference to the object the property path `path` leads to (an actor, directly or through
 // a pointer), or null.
-UnkRefPtr fn_710023b580(void* member) {
-    UnkResolvedValue read = fn_7100ad7cc0(static_cast<UnkReflPath_ovb0106*>(member));
+UnkRefPtr fn_710023b580(void* path) {
+    UnkResolvedValue read = fn_7100ad7cc0(static_cast<UnkReflPath_ovb0106*>(path));
     UnkReflValue& value = read.value;
     if (value.type) {
         UnkWeakTarget* object;

@@ -164,7 +164,7 @@ static inline CVector3D OwnerPosition(const UnkActor* owner) {
 // zeroes w4 ahead of loading w2 (ours: after), and it keeps the effect's 0.5 and (0, 1) constants in
 // x23 and x24 where ours swaps them; the same loads, stores and calls in the same order.
 void fn_71008449ec(UnkHyperBeamGun* self, bool charged, bool cancelled) {
-    // The end-of-shot request's value and type id (refl_EmitU32 of base/reflection/UnkReflStatics.h,
+    // The end-of-shot request's value and type id (refl_SendActionToTrack of base/reflection/UnkReflStatics.h,
     // with the two arguments in the function's scope).
     base::reflection::UnkReflTypeIdArg value;
     base::reflection::UnkReflTypeIdArg type_id;

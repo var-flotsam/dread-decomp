@@ -520,7 +520,7 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_7100917d1c> {
 void fn_7100918b7c(char* self) {
     char* p1 = *reinterpret_cast<char**>(self + 0x30);
     char* p2 = *reinterpret_cast<char**>(p1 + 0x220);
-    base::reflection::refl_EmitU32(p2, 0xb43f302c7cd8f802, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p2, 0xb43f302c7cd8f802, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
 }
 struct UnkRefl_fn_7100919514;
 template <>
@@ -1042,7 +1042,7 @@ void fn_7100a1b458(char* self) {
     char* p3 = *reinterpret_cast<char**>(p2 + 0x220);
     if (!p3)
         return;
-    base::reflection::refl_EmitU32(p3, 0x8b248af7c8f3f4af, 0xf4061ff25a2163d6, 0x2, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p3, 0x8b248af7c8f3f4af, 0xf4061ff25a2163d6, 0x2, &g_unk_710164b958, &g_unk_7172769740);
 }
 struct UnkRefl_fn_7100a1b604;
 template <>
@@ -2496,7 +2496,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a9b258>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a9ba6c>();
 template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a9ee2c>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_7100aa2850>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_7100aa2850>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100aa3754>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100aa3868>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100aa3e68>(void*);

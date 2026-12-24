@@ -60,7 +60,7 @@ static_assert(__builtin_offsetof(CRntFile, borrowed) == 0x34, "CRntFile::borrowe
 bool CRntFile_Seek(base::global::CRntFile* file, u64 offset, s32 whence);
 
 // Allocates the block (`size` bytes, the position 0), which Clang puts in the first call of the
-// write below as well; false when no allocator can be had. A block already there is
+// write below as well; false when none can be had or the allocation fails. A block already there is
 // replaced without being freed (it leaks).
 bool CRntFile_Allocate(base::global::CRntFile* file, s64 size);
 // Makes room for `count` elements of `size` bytes at the position, allocating the block when there

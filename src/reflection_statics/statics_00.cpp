@@ -906,7 +906,7 @@ void fn_710035145c(char* self) {
     char* p2 = *reinterpret_cast<char**>(p1 + 0x220);
     if (!p2)
         return;
-    base::reflection::refl_EmitU32(p2, 0x2376ca3f9e17e420, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p2, 0x2376ca3f9e17e420, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
 }
 struct UnkRefl_fn_710035379c;
 template <>
@@ -1167,14 +1167,14 @@ bool fn_71003fcf8c(char* self) {
     char* p2 = *reinterpret_cast<char**>(p1 + 0x220);
     if (!p2)
         return false;
-    return base::reflection::refl_EmitU32(p2, 0xa0e33be014f44bd7, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
+    return base::reflection::refl_SendActionToTrack(p2, 0xa0e33be014f44bd7, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
 }
 bool fn_71003fd8d8(char* self) {
     char* p1 = *reinterpret_cast<char**>(self + 0x30);
     char* p2 = *reinterpret_cast<char**>(p1 + 0x220);
     if (!p2)
         return false;
-    return base::reflection::refl_EmitU32(p2, 0x6a17390fc912b900, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
+    return base::reflection::refl_SendActionToTrack(p2, 0x6a17390fc912b900, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
 }
 struct UnkRefl_fn_71003fe0f8;
 template <>
@@ -1778,7 +1778,7 @@ void fn_71005d1be4(char* self, u64 hash) {
     char* p2 = *reinterpret_cast<char**>(p1 + 0x220);
     if (!p2)
         return;
-    base::reflection::refl_EmitU32(p2, hash, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p2, hash, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
 }
 struct UnkRefl_fn_71005d24e0;
 template <>
@@ -1922,7 +1922,7 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_71006239e8> {
 };
 void fn_7100625478(char* self, u64 hash) {
     char* p1 = *reinterpret_cast<char**>(self + 0x58);
-    base::reflection::refl_EmitU32(p1, hash, 0xf4061ff25a2163d6, 0x2, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p1, hash, 0xf4061ff25a2163d6, 0x2, &g_unk_710164b958, &g_unk_7172769740);
 }
 struct UnkRefl_fn_7100625618;
 template <>
@@ -1945,7 +1945,7 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_710062fc94> {
 void fn_71006324b4(char* self) {
     char* p1 = *reinterpret_cast<char**>(self + 0x8);
     char* p2 = *reinterpret_cast<char**>(p1 + 0x220);
-    base::reflection::refl_EmitU32(p2, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p2, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
 }
 struct UnkRefl_fn_710063337c;
 template <>
@@ -2049,7 +2049,7 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_71006725f4> {
 };
 void fn_71006737fc(char* self, u64 hash) {
     char* p1 = *reinterpret_cast<char**>(self + 0x58);
-    base::reflection::refl_EmitU32(p1, hash, 0xf4061ff25a2163d6, 0x2, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p1, hash, 0xf4061ff25a2163d6, 0x2, &g_unk_710164b958, &g_unk_7172769740);
 }
 struct UnkRefl_fn_710067a51c;
 template <>
@@ -3215,21 +3215,21 @@ void fn_710088be40(char* self) {
     char* p2 = *reinterpret_cast<char**>(p1 + 0x220);
     if (!p2)
         return;
-    base::reflection::refl_EmitU32(p2, 0xfc63a4491a18aae8, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p2, 0xfc63a4491a18aae8, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
 }
 void fn_710088c098(char* self) {
     char* p1 = *reinterpret_cast<char**>(self + 0x30);
     char* p2 = *reinterpret_cast<char**>(p1 + 0x220);
     if (!p2)
         return;
-    base::reflection::refl_EmitU32(p2, 0x6539fe6e4318d4ca, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p2, 0x6539fe6e4318d4ca, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
 }
 void fn_710088c1b8(char* self) {
     char* p1 = *reinterpret_cast<char**>(self + 0x30);
     char* p2 = *reinterpret_cast<char**>(p1 + 0x220);
     if (!p2)
         return;
-    base::reflection::refl_EmitU32(p2, 0x42f683ae2cbde6dd, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
+    base::reflection::refl_SendActionToTrack(p2, 0x42f683ae2cbde6dd, 0xf4061ff25a2163d6, 0x0, &g_unk_710164b958, &g_unk_7172769740);
 }
 struct UnkRefl_fn_710088c7a8;
 template <>
@@ -3418,10 +3418,10 @@ template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<Unk
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71003c6d34>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71003ccf50>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71003d1030>();
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_71003d3cf8>(void*);
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_71003d7060>(void*);
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_71003d7158>(void*);
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_71003d7250>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_71003d3cf8>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_71003d7060>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_71003d7158>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_71003d7250>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71003db59c>();
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71003ddc44>(void*);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71003ddd20>(void*);
@@ -3452,7 +3452,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710045c9f0>();
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100466c78>(void*);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100468bb8>(void*);
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_71004737c0>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_71004737c0>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100474e3c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100479b90>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710047a53c>();
@@ -3503,7 +3503,7 @@ template void* base::reflection::refl_GetSingletonPart<UnkRefl_fn_710055fca4>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710056aeb4>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100571930>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100579e74>();
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_710057eb64>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_710057eb64>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710057ee68>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710057f584>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710057fa60>();
@@ -3517,7 +3517,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710059f0cc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71005a27c4>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71005a563c>();
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_71005aa108>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_71005aa108>(void*);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71005abcbc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71005ac550>();
@@ -3529,7 +3529,7 @@ template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<Unk
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71005c3de0>();
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005cae24>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71005ccc60>();
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_71005d16b8>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_71005d16b8>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71005d24e0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71005d2c50>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71005d3090>();
@@ -3593,7 +3593,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71006cc400>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71006cda48>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71006d620c>();
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_71006dddac>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_71006dddac>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71006ddf9c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71006dfc8c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71006e0d90>();
@@ -3756,7 +3756,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710087b92c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710087bff4>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710087f358>();
-template void base::reflection::refl_SendTypeId<UnkRefl_fn_7100880840>(void*);
+template void base::reflection::refl_StartTimelineAction<UnkRefl_fn_7100880840>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100880cc0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008817c4>();
 template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100882970>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);

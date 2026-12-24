@@ -103,8 +103,8 @@ struct UnkGameManager {
     // (fn_7100f0e228, fn_7100f0e4cc, fn_7100f0e238, fn_7100f0d7b0 ...) take its address.
     u8 field_0x38[1];
     u8 pad_0x39[0x87];
-    // A mode (1 or 2). For the objects fn_7100df5c38 accepts, fn_7100bc77ec compares it with a record's when
-    // field_0xc8 or field_0x10c is set, and answers false when neither is.
+    // A mode (1 or 2). For the objects fn_7100df5c38 accepts, fn_7100bc77ec compares it with a record's (when
+    // that is not 0) if field_0xc8 or field_0x10c is set, and answers false when neither is.
     s32 field_0xc0;
     s32 field_0xc4;
     s32 field_0xc8;
@@ -115,22 +115,32 @@ struct UnkGameManager {
     // functions (fn_7100f10960, fn_7100f10bf4) take its address.
     u8 field_0x188[1];
     u8 pad_0x189[0x30f];
-    void* field_0x498;  // an object set up through its vf_0x70 unless its vf_0x68 says it is (fn_7100b2de48)
+    // The current mode (fn_7100dee270 picks it); fn_7100b2de48 calls its vf_0x70, which flips a flag in the
+    // in-game mode (fn_710118977c), unless its vf_0x68 says it is set.
+    void* field_0x498;
     u8 pad_0x4a0[0x168];
     UnkGameManagerSub_0x608* field_0x608;
     base::global::CFilePathStrId field_0x610;  // a path (fn_7100e00b48)
     u8 pad_0x618[0x8];
     base::global::CRntString field_0x620;  // the root the level paths start with (fn_7100e01d98)
     u8 pad_0x650[0x820 - 0x650];
-    CBlackboard field_0x820;  // a second blackboard (the archive flags, fn_71009d2dc0)
+    // The profile blackboard (Lua's "ProfileBlackboard", fn_710109f390); it also has the archive flags
+    // (fn_71009d2dc0).
+    CBlackboard field_0x820;
     u8 pad_0x910[0x968 - 0x910];
-    CBlackboard field_0x968;  // the embedded blackboard (fn_7101047208, fn_71010472e0, fn_7101047270)
+    // The current game's blackboard ("current" in lua_bind::DeleteSection; fn_7101047208, fn_71010472e0,
+    // fn_7101047270).
+    CBlackboard field_0x968;
     u8 pad_0xa58[0xbf8 - 0xa58];
-    u8 field_0xbf8[1];  // the group table (lua_bind's blackboard functions)
+    u8 field_0xbf8[1];  // the save data's blackboard ("savedata" in lua_bind::DeleteSection), a CBlackboard
     u8 pad_0xbf9[0xd40 - 0xbf9];
-    CBlackboard field_0xd40;  // the checkpoint blackboard (fn_710116c388)
+    // A blackboard fn_710116c388 (CStartPointComponent's unit) writes a start point and position to; not
+    // Lua's "checkpoint", which is +0xab0 (lua_bind::DeleteSection).
+    CBlackboard field_0xd40;
     u8 pad_0xe30[0xeb8 - 0xe30];
-    CBlackboard field_0xeb8;  // the blackboard lua_bind's property and section functions use
+    // The volatile blackboard (Lua's "VolatileBlackboard", fn_710109ff40: lua_bind::GetProp_caf7b0 and its
+    // siblings).
+    CBlackboard field_0xeb8;
     u8 pad_0xfa8[0x1000 - 0xfa8];
     UnkGameManagerIdMap field_0x1000;  // string ids replaced by others (fn_7100dfbda4)
     u8 pad_0x1018[0x28];
@@ -146,13 +156,15 @@ struct UnkGameManager {
     // +0x2128: a callback set CIngameMenu registers with (fn_7100b2f250); tutorials and boss defeats call it
     // with a message (fn_7100456b7c).
     u8 pad_0x20a9[0xff];
-    u8 field_0x21a8[1];  // a callback set (fn_71004f3cf0 registers with it, for CPickableItemComponent among others)
+    // A callback set CPickableItemComponent registers with (fn_71009d0404); fn_7100dfd174 calls it with a
+    // bool.
+    u8 field_0x21a8[1];
     u8 pad_0x21a9[0x7f];
     // The CMinimapManager, built by fn_7100e8c114 in fn_7100deacd0 (fn_7100e9b464, fn_7100e9b1f8 and
     // fn_7100e9b4b0 are its unit's); its +0xd63f40 is a weak handle.
     void* field_0x2228;
-    // The id of the actor a boss's spawn point links at its +0x60 (fn_71003ad8e4, fn_71003ae428); emptied by
-    // CBossCameraCtrl.
+    // An id: for a boss that of the actor its spawn point links at +0x60 (fn_71003ad8e4, fn_71003ae428,
+    // fn_710074f6c4), "default" for an Emmy (fn_7100540430); emptied by CBossCameraCtrl (fn_710074f80c).
     base::global::CStrId field_0x2230;
     // An id fn_7100df5cec sets (fn_71003ad8e4 passes the boss definition's name, its +0x98); while it is not
     // empty fn_7100fce86c does nothing.
@@ -176,7 +188,9 @@ struct UnkGameManager {
     UnkGameManagerHashMap field_0x2650;  // more of them
     UnkGameManagerListNode* field_0x2698;  // more objects, each with its own string id at +0x30 (fn_7100deba8c)
     u8 pad_0x26a0[0xd8];
-    UnkGameManagerListNode* field_0x2778;  // objects the lookup treats as taken
+    // Objects waiting to leave the registries (fn_7100e02498 adds one, fn_7100decc8c hands each to
+    // fn_7100dea304); fn_7100deba8c passes them over.
+    UnkGameManagerListNode* field_0x2778;
     u8 pad_0x2780[0xc8];
     u8 field_0x2848[1];  // objects by character class kind, 0x100 bytes each (fn_7100d8ba60, fn_7100d8be38)
     u8 pad_0x2849[0x177];
@@ -234,15 +248,15 @@ UnkIngameMenu* fn_7100deac84(UnkGameManager* self);
 
 // The entity with a camera component (CCameraComponent at +0x248) that fn_7100decab0 gives (also read by
 // fn_7100e039e4); null when there is none.
-struct UnkGameManagerTarget {
+struct UnkGameManagerCameraEntity {
     u8 pad_0x0[0x248];
     void* field_0x248;
 };
-UnkGameManagerTarget* fn_7100decab0(UnkGameManager* self);
+UnkGameManagerCameraEntity* fn_7100decab0(UnkGameManager* self);
 
 // Looks `*key` up in the current scenario's three arrays of groups (fn_7100e01680 looks up a start point by
 // its name's hash); null when there is none.
-void* fn_71011a3d74(UnkGameManagerSub_0x608* points, const u64* key);
+void* fn_71011a3d74(UnkGameManagerSub_0x608* scenario, const u64* key);
 
 // The pointer at +0x248 of the object fn_7100decab0 gives, or null when there is none
 // (src/game/CGameManager.cpp; fn_71003ad014, fn_7100430830, fn_7100bda920 take it as their

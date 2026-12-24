@@ -4647,7 +4647,7 @@ char** fn_7100d94654(char*, u32);
 template <> struct base::UnkCacheTraits<UnkClone_fn_7100d944d0> {
     static char** bucket(char* b, u32 i) { return fn_7100d94654(b, i); }
 };
-template void* base::refl_CacheAdd<UnkClone_fn_7100d944d0>(base::UnkCacheOwner*, const char*, u32, void*);
+template void* base::UnkCacheAdd<UnkClone_fn_7100d944d0>(base::UnkAssetCache*, const char*, u32, void*);
 struct UnkClone_fn_7100d94654;
 template UnkCloneHandle<UnkClone_fn_7100d94654>& base::global::CRntVector<UnkCloneHandle<UnkClone_fn_7100d94654>>::GrowAt(u32);
 struct UnkClone_fn_7100d94928;
@@ -4668,7 +4668,7 @@ char** fn_7100d953a8(char*, u32);
 template <> struct base::UnkCacheTraits<UnkClone_fn_7100d95224> {
     static char** bucket(char* b, u32 i) { return fn_7100d953a8(b, i); }
 };
-template void* base::refl_CacheAdd<UnkClone_fn_7100d95224>(base::UnkCacheOwner*, const char*, u32, void*);
+template void* base::UnkCacheAdd<UnkClone_fn_7100d95224>(base::UnkAssetCache*, const char*, u32, void*);
 struct UnkClone_fn_7100d953a8;
 template UnkCloneHandle<UnkClone_fn_7100d953a8>& base::global::CRntVector<UnkCloneHandle<UnkClone_fn_7100d953a8>>::GrowAt(u32);
 struct UnkClone_fn_7100d9567c;
@@ -4689,7 +4689,7 @@ char** fn_7100d960fc(char*, u32);
 template <> struct base::UnkCacheTraits<UnkClone_fn_7100d95f78> {
     static char** bucket(char* b, u32 i) { return fn_7100d960fc(b, i); }
 };
-template void* base::refl_CacheAdd<UnkClone_fn_7100d95f78>(base::UnkCacheOwner*, const char*, u32, void*);
+template void* base::UnkCacheAdd<UnkClone_fn_7100d95f78>(base::UnkAssetCache*, const char*, u32, void*);
 struct UnkClone_fn_7100d960fc;
 template UnkCloneHandle<UnkClone_fn_7100d960fc>& base::global::CRntVector<UnkCloneHandle<UnkClone_fn_7100d960fc>>::GrowAt(u32);
 struct UnkClone_fn_7100d963d0;
@@ -4910,7 +4910,7 @@ char** fn_7100db3308(char*, u32);
 template <> struct base::UnkCacheTraits<UnkClone_fn_7100db2e28> {
     static char** bucket(char* b, u32 i) { return fn_7100db3308(b, i); }
 };
-template void* base::refl_CacheAdd<UnkClone_fn_7100db2e28>(base::UnkCacheOwner*, const char*, u32, void*);
+template void* base::UnkCacheAdd<UnkClone_fn_7100db2e28>(base::UnkAssetCache*, const char*, u32, void*);
 struct UnkClone_fn_7100db3200;
 char** fn_7100db3308(char*, u32);
 template <> struct base::UnkChainedSetTraits<UnkClone_fn_7100db3200> {

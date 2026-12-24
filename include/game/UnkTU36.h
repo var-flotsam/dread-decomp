@@ -13,7 +13,7 @@ struct UnkStateMachine_710002c1b0;
 extern UnkStateMachine_710002c1b0 g_unk_7101a19948;
 UnkUnit36Static* fn_710002cc34();
 nn::Result fn_710002d320(UnkUnit36Static* self);  // the last call's result
-void fn_710002ccfc(UnkUnit36Static* self, void* slot);
+void fn_710002ccfc(UnkUnit36Static* self, void* argument);
 namespace nn::os {
 struct EventType;
 }

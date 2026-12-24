@@ -1,7 +1,7 @@
 // CChozoRobotSoldierDashSlashAttack's unit (tools/tu_map.py): when the owner's (+0x8) component at +0x240 is
 // a CChozoRobotSoldierAIComponent that accepts the argument (fn_71004745a8) and the owner's sub-object at
 // +0x220 exists: while the flag at +0x44 is set, asks the sub-object about one hash (fn_710117ae38) and,
-// if it answers, sends it a zero under another (refl_EmitU32); with the flag clear it clears +0x40.
+// if it answers, sends it a zero under another (refl_SendActionToTrack); with the flag clear it clears +0x40.
 // Names are placeholders.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -39,7 +39,7 @@ void fn_7100468de0(UnkCrsDash_b58* self, void* arg) {
         return;
     }
     if (fn_710117ae38(target, 0xfb7d4bc21bc9379a, false)) {
-        base::reflection::refl_EmitU32(self->owner->field_0x220, 0x79e25f7bf69fa4f7, 0xf4061ff25a2163d6, 0,
+        base::reflection::refl_SendActionToTrack(self->owner->field_0x220, 0x79e25f7bf69fa4f7, 0xf4061ff25a2163d6, 0,
                                        &g_action_blend_time_default, &g_anim_time_ref_from_playing_fraction);
     }
 }
