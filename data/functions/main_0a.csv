@@ -853,7 +853,7 @@ address,size,name,name_source,subsystem,status
 0x7100a23ac0,40,fn_7100a23ac0,unknown,game/components?,O
 0x7100a23ae8,148,fn_7100a23ae8,unknown,game/components?,O
 0x7100a23b7c,4,fn_7100a23b7c,unknown,game/components?,O
-0x7100a23b80,772,fn_7100a23b80,unknown,game/components?,U
+0x7100a23b80,772,fn_7100a23b80,unknown,game/components?,O
 0x7100a23e84,332,fn_7100a23e84,unknown,game/components?,O
 0x7100a23fd0,356,fn_7100a23fd0,unknown,game/components?,O
 0x7100a24134,144,fn_7100a24134,unknown,game/components?,O
@@ -921,7 +921,7 @@ address,size,name,name_source,subsystem,status
 0x7100a270f4,236,fn_7100a270f4,unknown,game/components?,O
 0x7100a271e0,416,CHeatRoomComponent_SetEnabledAndSaveToBlackboard,inferred,game/components?,O
 0x7100a27380,148,fn_7100a27380,unknown,game/components?,O
-0x7100a27414,772,fn_7100a27414,unknown,game/components?,U
+0x7100a27414,772,fn_7100a27414,unknown,game/components?,O
 0x7100a27718,364,fn_7100a27718,unknown,game/components?,O
 0x7100a27884,376,CHeatRoomComponent_RestorePreviousVisualPreset,inferred,game/components?,O
 0x7100a279fc,268,CHeatRoomComponent_IsPlayerExposedToHeat,inferred,game/components?,O
@@ -2451,7 +2451,7 @@ address,size,name,name_source,subsystem,status
 0x7100a5ee80,912,fn_7100a5ee80,unknown,game/components?,U
 0x7100a5f210,408,fn_7100a5f210,unknown,game/components?,O
 0x7100a5f3a8,8,fn_7100a5f3a8,unknown,game/components?,O
-0x7100a5f3b0,420,fn_7100a5f3b0,unknown,game/components?,U
+0x7100a5f3b0,420,fn_7100a5f3b0,unknown,game/components?,O
 0x7100a5f554,216,CTriggerComponent_SendOnStayEvent,inferred,game/components?,O
 0x7100a5f62c,380,CTriggerComponent_SendOnEnterEvent,inferred,game/components?,O
 0x7100a5f7a8,220,CTriggerComponent_SendOnExitEvent,inferred,game/components?,O
