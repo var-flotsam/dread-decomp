@@ -57,7 +57,7 @@ public:
     bool shown = true;  // 0x232
     bool setting_up = false;  // 0x233
     bool children_shown = false;  // 0x234
-    bool recharging_ship = false;  // 0x235
+    bool ship_recharge_in_use = false;  // 0x235
     bool hidden;  // 0x236
     bool in_cutscene = false;  // 0x237
     s32 life_band = -1;  // 0x238
@@ -119,7 +119,7 @@ static_assert(offsetof(GUI::CHUD, energy_fill_pending) == 0x231, "GUI::CHUD::ene
 static_assert(offsetof(GUI::CHUD, shown) == 0x232, "GUI::CHUD::shown");
 static_assert(offsetof(GUI::CHUD, setting_up) == 0x233, "GUI::CHUD::setting_up");
 static_assert(offsetof(GUI::CHUD, children_shown) == 0x234, "GUI::CHUD::children_shown");
-static_assert(offsetof(GUI::CHUD, recharging_ship) == 0x235, "GUI::CHUD::recharging_ship");
+static_assert(offsetof(GUI::CHUD, ship_recharge_in_use) == 0x235, "GUI::CHUD::ship_recharge_in_use");
 static_assert(offsetof(GUI::CHUD, hidden) == 0x236, "GUI::CHUD::hidden");
 static_assert(offsetof(GUI::CHUD, in_cutscene) == 0x237, "GUI::CHUD::in_cutscene");
 static_assert(offsetof(GUI::CHUD, life_band) == 0x238, "GUI::CHUD::life_band");

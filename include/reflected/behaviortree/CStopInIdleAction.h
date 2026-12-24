@@ -33,8 +33,8 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CStopInIdleAction() override;
     CAINavigationComponent* navigation = nullptr;  // 0x30
-    bool in_smart_link = false;  // 0x38
-    bool reacting_to_shot = false;  // 0x39
+    bool in_smart_link = false;  // 0x38: also set by the AI component's flag at +0x14676
+    bool stop_after_smart_link = false;  // 0x39
     bool turning = false;  // 0x3a
     bool waits_for_anim = true;  // 0x3b
     f32 fTimeWaitting;  // 0x3c
@@ -48,7 +48,7 @@ static_assert(sizeof(behaviortree::CStopInIdleAction) == 0x58, "behaviortree::CS
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(behaviortree::CStopInIdleAction, navigation) == 0x30, "behaviortree::CStopInIdleAction::navigation");
 static_assert(offsetof(behaviortree::CStopInIdleAction, in_smart_link) == 0x38, "behaviortree::CStopInIdleAction::in_smart_link");
-static_assert(offsetof(behaviortree::CStopInIdleAction, reacting_to_shot) == 0x39, "behaviortree::CStopInIdleAction::reacting_to_shot");
+static_assert(offsetof(behaviortree::CStopInIdleAction, stop_after_smart_link) == 0x39, "behaviortree::CStopInIdleAction::stop_after_smart_link");
 static_assert(offsetof(behaviortree::CStopInIdleAction, turning) == 0x3a, "behaviortree::CStopInIdleAction::turning");
 static_assert(offsetof(behaviortree::CStopInIdleAction, waits_for_anim) == 0x3b, "behaviortree::CStopInIdleAction::waits_for_anim");
 static_assert(offsetof(behaviortree::CStopInIdleAction, fTimeWaitting) == 0x3c, "behaviortree::CStopInIdleAction::fTimeWaitting");

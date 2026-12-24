@@ -38,9 +38,9 @@ public:
     WeakHandle* hidder_block = nullptr;  // 0x110
     WeakHandle* timeline = nullptr;  // 0x118
     bool target_fx_on = false;  // 0x120
-    bool target_fx_started = false;  // 0x121
-    bool hidder_fx_on = false;  // 0x122
-    bool hidder_fx_started = false;  // 0x123
+    bool target_fx_initialized = false;  // 0x121
+    bool target_block_fx_on = false;  // 0x122
+    bool target_block_fx_initialized = false;  // 0x123
 };
 static_assert(sizeof(CThermalRoomConnectionFX) == 0x128, "CThermalRoomConnectionFX size");
 #pragma GCC diagnostic push
@@ -52,7 +52,7 @@ static_assert(offsetof(CThermalRoomConnectionFX, target_block) == 0x108, "CTherm
 static_assert(offsetof(CThermalRoomConnectionFX, hidder_block) == 0x110, "CThermalRoomConnectionFX::hidder_block");
 static_assert(offsetof(CThermalRoomConnectionFX, timeline) == 0x118, "CThermalRoomConnectionFX::timeline");
 static_assert(offsetof(CThermalRoomConnectionFX, target_fx_on) == 0x120, "CThermalRoomConnectionFX::target_fx_on");
-static_assert(offsetof(CThermalRoomConnectionFX, target_fx_started) == 0x121, "CThermalRoomConnectionFX::target_fx_started");
-static_assert(offsetof(CThermalRoomConnectionFX, hidder_fx_on) == 0x122, "CThermalRoomConnectionFX::hidder_fx_on");
-static_assert(offsetof(CThermalRoomConnectionFX, hidder_fx_started) == 0x123, "CThermalRoomConnectionFX::hidder_fx_started");
+static_assert(offsetof(CThermalRoomConnectionFX, target_fx_initialized) == 0x121, "CThermalRoomConnectionFX::target_fx_initialized");
+static_assert(offsetof(CThermalRoomConnectionFX, target_block_fx_on) == 0x122, "CThermalRoomConnectionFX::target_block_fx_on");
+static_assert(offsetof(CThermalRoomConnectionFX, target_block_fx_initialized) == 0x123, "CThermalRoomConnectionFX::target_block_fx_initialized");
 #pragma GCC diagnostic pop

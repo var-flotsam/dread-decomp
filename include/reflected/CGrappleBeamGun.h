@@ -52,7 +52,7 @@ public:
     ~CGrappleBeamGun() override;
     WeakHandle* beam;  // 0x1880
     WeakHandle* beam_component;  // 0x1888
-    bool swinging;  // 0x1890
+    bool swinging;  // 0x1890: never true: the check tests the beam's class, not the point's
 };
 static_assert(sizeof(CGrappleBeamGun) == 0x1898, "CGrappleBeamGun size");
 #pragma GCC diagnostic push
