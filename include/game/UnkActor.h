@@ -1,10 +1,11 @@
 #pragma once
 
-// An actor as the hand-written AI sources (game_s2, game_s7, game_hi) see it: a vtable whose slot 0xd0
-// sets the position, a transform at +0x38 (the Transform of game/UnkXformNode.h, whose translation column the callers read directly
-// as the three floats at +0x44, +0x54 and +0x64), component and object slots from +0x1b8 to
-// +0x2e8, and the target slot at +0x290 that fn_7100d7c990 below follows. Only the members the
-// hand-written callers share are spelled out; the names and the layout are placeholders.
+// A CEntity as the hand-written sources see it: a vtable whose slot 0xd0 sets the position, a transform at
+// +0x38 (the Transform of game/UnkXformNode.h, whose translation column the callers read directly as the
+// three floats at +0x44, +0x54 and +0x64), and from +0x1b8 to +0x300 one slot per component class, filled by
+// fn_7100d78a30, which checks each component against its slot's class. fn_7100d7c990 below follows the one at
+// +0x290. Only the members the hand-written callers share are spelled out; the names and the layout are
+// placeholders.
 
 #include "types.h"
 
@@ -26,9 +27,10 @@ struct UnkActor {
     u8 pad_0x58[0xc];
     f32 field_0x64;      // translation z
     u8 pad_0x68[0x150];
-    void* field_0x1b8;   // tested with fn_7101161088
-    CLifeComponent* field_0x1c0;  // the life component: fn_7101161088 (CLifeComponent's unit) tests it, and
-                                  // fn_710116a170 and fn_7101167da0 (CPlayerLifeComponent's) take the player's
+    void* field_0x1b8;   // the CLifeComponent; tested with fn_7101161088
+    // The CPlayerLifeComponent, null for an entity without one: fn_7101161088 (CLifeComponent's unit) tests
+    // it, and fn_710116a170 and fn_7101167da0 (CPlayerLifeComponent's) take it.
+    CLifeComponent* field_0x1c0;
     u8 pad_0x1c8[0x8];
     void* field_0x1d0;   // the Shelmit's grab tests two flag bits at +0x248 of it
     void* field_0x1d8;
@@ -36,21 +38,20 @@ struct UnkActor {
     void* field_0x1f0;   // the follow-path actions copy a position from its +0x40 (game/UnkSource.h); the Shelmit
                          // grab reads it as a blend movement, Kraid as a record
     void* field_0x1f8;   // answers vf_0x2d8 (a tracked entry) and fn_7100979a60 (a position)
-    UnkPlayerMovementCache* field_0x200;  // the movement: the player's goes to fn_71010d7a6c and fn_71010d7aac
-                                          // (the unit tools/tu_map.py names after CPlayerMovement)
+    UnkPlayerMovementCache* field_0x200;  // the CPlayerMovement (fn_71010d7a6c and fn_71010d7aac take it)
     void* field_0x208;   // queried with fn_71009e12d0, fn_71009e8590, fn_71009e75e8
     void* field_0x210;   // tested for null beside field_0x208 (fn_710069f92c)
     void* field_0x218;
-    void* field_0x220;   // the character class: tracks are looked up in it (fn_71011771e0, fn_710117b348)
+    void* field_0x220;   // the CAnimationComponent: playing tracks are looked up in it (fn_71011771e0, fn_710117b348)
     void* field_0x228;   // what shape queries run against (fn_71011735e8)
     u8 pad_0x230[0x10];
     void* field_0x240;   // the AI component (its class is tested against the *AIComponent getters)
     u8 pad_0x248[0x10];
-    void* field_0x258;
+    void* field_0x258;   // the CAttackComponent
     void* field_0x260;
     u8 pad_0x268[0x8];
     UnkInventory* field_0x270;
-    UnkAttackComponent* field_0x278;  // the attack component (game/UnkAttackComponent.h)
+    UnkAttackComponent* field_0x278;  // the CAIAttackComponent (game/UnkAttackComponent.h)
     void* field_0x280;   // the effects and parts the actor shows (fn_7101152988, fn_7101152b90)
     u8 pad_0x288[0x8];
     void* field_0x290;   // the target slot: its +0x40 is the WeakHandle (game_s2/WeakHandle.h) of the target

@@ -6,9 +6,10 @@
 //
 // fn_7100016b80 builds one empty (growth step 10, flags 0xe, the empty path), fn_7100016cfc copies one and
 // fn_7100018558 assigns its dictionary. base::core::CAsset holds one (its `paths`), and so does the resource
-// registry (src/base/UnkResRegistry.cpp, at its +0x118). fn_71000173e0 resolves an asset's dependency through
-// its asset's table, then through the table its `fallback_paths` points to; the registry's resolution
-// (fn_71000ea448) tries an asset's table, then its list of tables, then its own.
+// registry (src/base/UnkResRegistry.cpp, at its +0x118). Both of these take an AssetID's path as it is when
+// that file exists. Otherwise fn_71000173e0 resolves an asset's dependency through its asset's table, then
+// through the table its `fallback_paths` points to; the registry's resolution (fn_71000ea448), for a path
+// with no '/' only, tries the asset's table when it is given one, then its list of tables, then its own.
 
 #include "base/core/AssetTypePaths.h"
 #include "base/global/CFilePathStrId.h"

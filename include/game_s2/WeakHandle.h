@@ -22,7 +22,9 @@ struct WeakHandle : UnkRefObject {
     UnkWeakTarget* target;
 };
 
-// A slot that refers to an object through its weak handle (fn_7100316018 fills it).
+// A slot that refers to an object through its weak handle (fn_7100316018 fills it). Reflection's name for the
+// type is base::global::CWeakPtr<T>: the copy assignment of KeyElementValue<CRntVector<CWeakPtr<CActor>>>
+// (fn_7100240f04) assigns the element with fn_7100234f78.
 struct UnkWeakRef {
     WeakHandle* handle;
 };
@@ -88,7 +90,8 @@ static inline void CopyWeakRef(WeakHandle** slot, WeakHandle* other) {
     AssignRef(slot, handle);
 }
 
-// The counted reference to the weak handle of the actor that the reflected property `member` reads
-// as (directly or through a pointer value), or null (fn_7100ad7cc0 reads the property). Returned in
-// memory. Defined in src/game/CActor.cpp (unit 341).
+// The counted reference to the weak handle of the object that a property path leads to, directly or through a
+// pointer value, or null. The path is an array of values (its count at +8) that fn_7100ad7cc0 resolves from a
+// root object. The result is taken to be an actor. Returned in memory. Defined in src/game/CActor.cpp (unit
+// 341).
 UnkRefPtr fn_710023b580(void* member);

@@ -1,10 +1,11 @@
 #pragma once
 
 // Inline 3D vector operations on base::math::CVector3D, in the forms the original inlines them.
-// CVector3D stays a plain aggregate (returned in s0-s2, brace-initialised), so these are free
-// functions. Each expression is written in the order the original evaluates it: the compiler
-// neither contracts nor reassociates float arithmetic, so `a.x * b.x + a.y * b.y + a.z * b.z` is
-// summed left to right, and a scale takes the vector component first (`v.x * s`).
+// CVector3D is this tree's plain aggregate here (returned in s0-s2, brace-initialised; the engine's own type
+// is returned in memory, base/math/Vector3.h), so these are free functions. Each expression is written in the
+// order the original evaluates it: the compiler neither contracts nor reassociates float arithmetic, so `a.x
+// * b.x + a.y * b.y + a.z * b.z` is summed left to right, and a scale takes the vector component first (`v.x
+// * s`).
 //
 // They are plain `inline`, not `static inline`: a static helper with reference parameters has
 // them promoted to loaded values before it is inlined, which moves the loads; matched callers
@@ -103,8 +104,9 @@ inline f32 Length(const CVector2D& v) {
     return sqrtf(LengthSq(v));
 }
 
-// Normalises in place by dividing by the length, leaving a zero vector as it is. (The 2D
-// normalisation divides; the 3D one above multiplies by an epsilon-guarded reciprocal.)
+// Normalises in place by dividing by the length, leaving a zero vector as it is. (The 3D one above multiplies
+// by an epsilon-guarded reciprocal; so does another 2D form, in fn_7100125e78, when the squared length is
+// above 1.19e-7.)
 inline void Normalize(CVector2D& v) {
     f32 length = Length(v);
     if (length != 0.0f) {

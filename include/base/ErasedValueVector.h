@@ -44,7 +44,7 @@ struct ErasedValueVector {
     u32 capacity;
     u32 step;
     // CRntVector's grow_on_access (base/global/CRntVector.h): the same member at the same offset, set
-    // and copied as CRntVector's constructors do; no growing access of this array reads it.
+    // and copied as CRntVector's constructors do; no code found reads it on this array.
     bool grow_on_access;
     u32 flags;
     base::IAllocator* allocator;
@@ -82,7 +82,7 @@ struct OwnedErasedValueVector : ErasedValueVector {
 // Destroys the values and empties the array, keeping its buffer (src/base/ErasedValueVector.cpp).
 void fn_7100ad3588(ErasedValueVector* self);
 
-// Appends a copy of `value` (not matched yet; fn_710023b29c calls it).
+// Appends a copy of `value` (src/game/UnkTU341/fn_710023b424.cpp; fn_710023b29c calls it).
 void fn_710023b424(ErasedValueVector* self, const ErasedValue* value);
 
 // Copy-assignment (src/game_lo/fn_710023b29c.cpp): destroys the current elements, grows the

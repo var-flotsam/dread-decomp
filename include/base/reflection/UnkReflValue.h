@@ -23,8 +23,9 @@ void fn_71000a18d4(base::reflection::UnkReflValue* out, const base::reflection::
 // Makes the value a default-constructed value of `type`, destroying the old one first
 // (src/base/reflection/fn_71000a18d4.cpp).
 void fn_71000a2014(base::reflection::UnkReflValue* value, const base::reflection::CType* type);
-// The value converted to `to` (fn_710009da40 on a reference to it; src/base/reflection/UnkUnit82/
-// UnkReflValueForward_b48.cpp).
+// The value as a `to`: a copy that keeps its own type when that type is or derives from `to`, else a `to`
+// filled by the registered conversion, or an empty value when there is none (fn_710009da40 on a reference to
+// it; src/base/reflection/UnkUnit82/UnkReflValueForward_b48.cpp).
 base::reflection::UnkReflValue ConvertReflValueToType(const base::reflection::UnkReflValue* self,
                                              const base::reflection::CType* to);
 
@@ -112,7 +113,8 @@ UnkReflValue refl_SetFieldValue(void*, char* obj, UnkReflValue* const* args) {
     return r;
 }
 
-// The value of a setter's argument: inline when it fits in 8 bytes, else through field_0x0.
+// The value of a setter's argument: through `data` when it is held by reference or larger than 8 bytes, else
+// in place.
 template <class T>
 inline const T* refl_ArgValue(UnkReflValue* arg) {
     return arg->by_reference == 1 || arg->type->m_size > 8
@@ -130,7 +132,7 @@ inline UnkReflValue refl_EmptyValue() {
     return r;
 }
 
-// target(): the object notified; apply(): the follow-up call (setters below).
+// target(): the music manager, or null (setters below).
 template <class Tag>
 struct UnkSetterTraits;
 
@@ -140,8 +142,9 @@ void fn_7100fdd2b4(char* target, const u64* id, f32 value);
 
 namespace base::reflection {
 
-// Writes the f32 at `Offset`, raised to at least 0.0001, then passes the property's id (a
-// 64-bit hash) and the value to the target object if there is one (fn_710101a504 and its copies).
+// Writes the f32 at `Offset` (a music volume override), raised to at least 0.0001, then, when there is a
+// music manager, has fn_7100fdd2b4 give that value to every active music entry whose file path's 64-bit hash
+// is `Id` (fn_710101a504 and its copies).
 template <class Tag, u32 Offset, u64 Id>
 UnkReflValue refl_SetFieldMinNotify(void*, char* obj, UnkReflValue* const* args) {
     char* target = *reinterpret_cast<char**>(obj + 8);

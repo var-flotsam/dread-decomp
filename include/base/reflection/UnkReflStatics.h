@@ -56,8 +56,9 @@ const base::global::CStrId& refl_GetStaticStrIdCopy() {
     return s_id;
 }
 
-// A typed lookup by a static name: find(owner, name) returns an object, kept only if
-// is_a(its class, type()) holds (a component or child of type T, by name).
+// A typed lookup by a static name: find(owner, name) returns an object, kept only if is_a(its class, type())
+// holds (an actor's component by its name: fn_710023341c and fn_710023348c, the finds seen, search the
+// actor's map at +0xa0).
 template <class G>
 ReflectedObject* refl_FindTyped(void* owner) {
     static base::global::CStrId s_name(UnkReflStatic<G>::name, true);
@@ -144,6 +145,8 @@ bool refl_InitPropertyBlackboardIds(PropertyBlackboardIds* self, const base::glo
     return true;
 }
 
+// A word passed by address. It holds no type id, for all its name: the uses are an animation request's flags
+// and a mask of timeline layers.
 struct UnkReflTypeIdArg {
     u32 id;
     u32 unk_0x4;
@@ -156,9 +159,10 @@ bool CAnimationComponent_SendActionToTrack(void* target, u64 hash, u64 kind, bas
 
 namespace base::reflection {
 
-// Sends a u32 (or the bits of another 4-byte value) under a hash, with the value's kind hash and
-// two descriptors; the mask of all timeline layers (base/global/timeline/TLayers.h) goes along. Game
-// code inlines it (tools/gen_statics.py parses the callers).
+// Asks an animation component to play the action whose name hashes to `action` on the track whose name hashes
+// to `track` ("FullBody" in the calls read), with the request's flags, blend time and start time and the mask
+// of all timeline layers (base/global/timeline/TLayers.h). Game code inlines it (tools/gen_statics.py parses
+// the callers).
 inline bool refl_EmitU32(void* target, u64 hash, u64 kind, u32 v, const void* a, const void* b) {
     UnkReflTypeIdArg value;
     value.id = v;
@@ -167,8 +171,9 @@ inline bool refl_EmitU32(void* target, u64 hash, u64 kind, u32 v, const void* a,
     return CAnimationComponent_SendActionToTrack(target, hash, kind, &value, a, b, &arg);
 }
 
-// Sends the mask of all timeline layers to the object at +0x2e8 of a context (at
-// UnkReflStatic<G>::offset of `self`), under UnkReflStatic<G>::key().
+// Calls fn_7100a2cb7c on the timeline component at +0x2e8 of a context (at UnkReflStatic<G>::offset of
+// `self`), if there is one: starts the action UnkReflStatic<G>::key() names on all timeline layers, at once
+// (delay -1).
 template <class G>
 void refl_SendTypeId(void* self) {
     char* ctx = *reinterpret_cast<char**>(static_cast<char*>(self) + UnkReflStatic<G>::offset);

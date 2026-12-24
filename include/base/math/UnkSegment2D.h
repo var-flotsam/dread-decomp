@@ -33,8 +33,8 @@ UnkVec2Result fn_7100125e78(const UnkSegment2D* seg);
 // `v` turned by `angle` (radians) in the plane (src/game_s1/fn_7100078c9c.cpp).
 UnkVec2Result RotateVec2ByAngle(const UnkVec2Result& v, f32 angle);
 
-// Whether the point lies on the segment within the tolerance; `extended` also accepts a point just
-// past either end.
+// Whether the point lies on the segment within the tolerance; `extended` also accepts a point whose
+// projection is up to a tenth of the segment's length past either end, whatever the tolerance.
 bool fn_7100125c64(const UnkSegment2D* seg, const base::math::CVector2D* point, bool extended, f32 tolerance);
 
 // The segment's length, computed on first use and cached in field_0x10 (src/game/malloc/fn_7100125fbc.cpp).

@@ -1,10 +1,10 @@
 #pragma once
 
-// Adding an entry to a cache keyed by a pair of string ids (a CStrId, then a CFilePathStrId):
-// empty ids are rejected; the object made by the owner's slot 0x40 is loaded through
-// fn_71000171a0 with a request object (freed through fn_7100019fc0 on failure), and a node
-// (the path id, the object) is linked into the bucket chosen by the path id's hash. Layout and
-// names are placeholders (fn_7100020b48 and its copies).
+// Adding an asset to a cache keyed by its file-path id. The asset is asked for by an AssetID (a CStrId, then
+// a CFilePathStrId): an empty id of either kind is rejected; the object made by the cache's slot 0x40 is
+// loaded through fn_71000171a0 with a request; when that fails the new object is unloaded and deleted
+// (fn_7100019fc0) and null is returned; else a node (the path id, the object) is linked into the bucket
+// chosen by the path id's hash. Layout and names are placeholders (fn_7100020b48 and its copies).
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

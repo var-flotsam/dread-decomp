@@ -1,12 +1,12 @@
 #pragma once
 
-// CBlackboard: named sections of properties. The name comes from reflection
-// (CBlackboard::refl_GetClass: size 0xf0, a "hashSections" member, CreateSection(sKey) and
-// AfterSectionsDeserialization functions, and a pointer to CBlackboard::CSection). The game
-// manager embeds one at +0x968 (game/UnkGameManager.h) and the user data is another. The sections
-// and the ids that name them are two parallel arrays; a lookup is a linear search of the ids and
-// a section is created on first use. Which method does what is inferred from the code, so the
-// methods keep their addresses as names, and members and layouts are placeholders.
+// CBlackboard: named sections of properties. The name comes from reflection (CBlackboard::refl_GetClass: size
+// 0xf0, a "hashSections" member, CreateSection(sKey) and AfterSectionsDeserialization functions, and a
+// pointer to CBlackboard::CSection). The game manager embeds four, at +0x820, +0x968, +0xd40 and +0xeb8
+// (game/UnkGameManager.h), and the user data is another. The sections and the ids that name them are two
+// parallel arrays; a lookup is a linear search of the ids and a section is created on first use. Which method
+// does what is inferred from the code, so the methods keep their addresses as names, and members and layouts
+// are placeholders.
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -29,11 +29,12 @@ struct UnkPropertyArrays {
 };
 static_assert(sizeof(UnkPropertyArrays) == 0x28, "UnkPropertyArrays placeholder layout");
 
-// Grows both arrays to hold `capacity` entries (a no-op when they already do), moving the
-// entries across (fn_7100093dd0 is not decompiled yet).
+// Grows both arrays to hold `capacity` entries (a no-op when they already do), moving the entries across
+// (src/base/reflection/UnkReflAttrs_Reserve_b49.cpp).
 void fn_7100093dd0(UnkPropertyArrays* self, u32 capacity);
 
-// What a section holds from +0x18: the properties and the capacity they are created with.
+// What a section holds from +0x18: the properties and a word set to 200, the capacity a new section's arrays
+// are created with (a copy's arrays take the source's, fn_7100af0030).
 struct UnkSectionData {
     u32 reserve;
     UnkPropertyArrays properties;
@@ -106,7 +107,8 @@ void fn_7101047178(CBlackboard* self);
 // Copies of the same lookup (src/game/CBlackboard.cpp).
 CBlackboard::CSection* fn_7101047414(CBlackboard* self, const base::global::CStrId& key);
 CBlackboard::CSection* fn_7101047484(CBlackboard* self, const base::global::CStrId& key);
-// Reads a bool from the section's value under `name` into `*out`; returns whether it was found.
+// Reads the section's value under `name` as a bool into `*out`; false when there is none, it is empty or it
+// does not convert.
 bool fn_710006d11c(CBlackboard::CSection* self, const base::global::CStrId* name, bool* out);
 
 // This unit's parser callbacks (base/reflection/UnkReflObjectRead.h), copied into each read or write

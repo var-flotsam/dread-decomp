@@ -109,14 +109,16 @@ base::math::Vector3 Transform::GetScale() {
 
 #define UNK_CHANGED(a, b) ((a) - 0.001f > (b) || (a) + 0.001f < (b))
 
-// What a transform node drives (+0x108).
+// The object at a transform node's +0x108. Its type depends on the node's class: a skinned-model owner
+// (fn_71001c2480), a look-at view that can also move the node (fn_7100205e6c, fn_7100206154), others;
+// field_0x78 is a different type in each.
 struct UnkXformTarget {
     u8 pad_0x0[0x78];
     void* field_0x78;
 };
 
-// Passes the node's changed transform on to its target, the skinned-model owner whose layout is
-// in src/game_s1/fn_71001c1b70.cpp (where this is defined).
+// Copies the node's transform into a skinned-model owner when its matrix differs, for the nodes whose +0x108
+// is one; the owner's layout is in src/game_s1/fn_71001c1b70.cpp (where this is defined).
 void fn_71001c2480(UnkXformTarget* target, Transform* xform);
 
 struct UnkXformNode {

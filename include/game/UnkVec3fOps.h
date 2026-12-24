@@ -1,12 +1,9 @@
 #pragma once
 
-// The 3D vector operations of base/math/CVectorOps.h for base::math::Vector3 (game/UnkXformNode.h), in the
-// same forms: plain inline (not static), reference parameters, each expression in the order the
-// original evaluates it. base::math::Vector3 copies itself word by word and is returned in memory, so these
-// return through x8 where the CVector3D ones return in s0-s2; the arithmetic is the same.
-//
-// Six sources in src/game_s1/ define a different struct of the same name (a member-wise float
-// copy); they do not include this header.
+// The 3D vector operations of base/math/CVectorOps.h for base::math::Vector3 (base/math/Vector3.h), in the
+// same forms: plain inline (not static), reference parameters, each expression in the order the original
+// evaluates it. base::math::Vector3 copies itself word by word and is returned in memory, so these return
+// through x8 where the ones on the plain CVector3D return in s0-s2; the arithmetic is the same.
 
 #include <math.h>
 

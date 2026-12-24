@@ -1,10 +1,10 @@
 #pragma once
 
-// Destructors of classes whose members are string ids or refcounted pointers
-// (tools/gen_clones.py, kind "dtor"): store the class's vtable, release each member, then call
-// the base destructor (and, for the deleting form, operator delete). The class layouts are
-// unknown; each destructor is an instantiation over a traits type that names its vtable and
-// base, and a list of member descriptors.
+// Destructors shared by many classes (tools/gen_clones.py, kind "dtor"): store the class's vtable, release
+// the members (string ids, counted pointers, list nodes, listeners), then call the base destructor if there
+// is one (and, for the deleting form, operator delete). Each is an instantiation over a traits type that
+// names its vtable and base, and a list of member descriptors, because most of the classes are not laid out
+// here. The refl_ prefix of these templates says nothing: they are plain destructors.
 
 #include <new>
 
@@ -30,10 +30,9 @@ struct UnkEmptyStrIdOf<g_file_path_pool> {
     static global::StringPoolEntry* Data() { return g_empty_file_path_id.data; }
 };
 
-// A string id released in two steps (the original reloads the id and the count after the
-// decrement, and the pool after a release), unlike CStrId. Which engine type it is is unknown.
-// Pool is the global pool pointer: most use g_string_pool; some keyed collections use
-// CFilePathStrId's (g_file_path_pool).
+// A string id, laid out and released as base::global::CStrId (Pool is g_string_pool) or CFilePathStrId
+// (g_file_path_pool). Where reflection names the owner it is that class (fn_71000ce740 returns
+// CRntVector<CStrId>'s element); this copy of it is kept for the instantiations below.
 template <global::StringPool*& Pool>
 struct UnkStrIdMemberOf {
     global::StringPoolEntry* data;
@@ -43,8 +42,8 @@ struct UnkStrIdMemberOf {
         if (&Pool->empty != data)
             ++data->ref_count;
     }
-    // Moves take the id and leave the pool's empty string; copy-assignment retains the new id
-    // first. Inferred from fn_71000de484/fn_71000de574, which these don't match yet (scheduling).
+    // Moves take the id and leave the pool's empty string (fn_71000de484); copy-assignment retains the new id
+    // first (fn_71000de574).
     UnkStrIdMemberOf(UnkStrIdMemberOf&& other) : data(other.data) { other.data = &Pool->empty; }
     UnkStrIdMemberOf& operator=(const UnkStrIdMemberOf& other) {
         if (data != other.data) {
@@ -180,9 +179,9 @@ struct UnkDtorElem {
     }
 };
 
-// The destructor of a singly linked list (count at +8, head and tail at +0x10/+0x18) that
-// frees each node through the allocator at `Alloc`; `Next` is the node's link (fn_7100084838
-// and its copies).
+// The destructor of a linked list (count at +8, first and last node at +0x10/+0x18) that frees each node
+// through the allocator at `Alloc`; `Next` is the offset of the node's next pointer (fn_7100084838 and its
+// copies). Some of these lists also link their nodes backwards (fn_71002a3aa8's).
 template <class Tag, u32 Alloc, u32 Next>
 void refl_ListDtor(char* self) {
     *reinterpret_cast<char**>(self) = UnkDtorTraits<Tag>::vtable() + 0x10;
@@ -204,9 +203,11 @@ void refl_ListDeletingDtor(char* self) {
     __builtin_operator_delete(self);
 }
 
-// A secondary base at `Sub` that is linked into a list owned by a refcounted object (held at
-// Sub+0x18; the list at +0x10 of the owner). Its destructor, inlined into the class's, unlinks it
-// and releases the owner. link_vtable(): the secondary base's vtable; unlink(list, link).
+// A listener registration at `Sub` (AnimationListener, game/AnimationListener.h, where link_vtable is
+// 0x7101a22d48). Sub+0x18 holds the weak handle of the component it listens to. Its destructor, inlined into
+// the class's, takes it off the component's list while the handle still has a target (+0x10) and drops the
+// handle's count. link_vtable(): the registration's vtable; unlink(target, link): fn_710117b3f0 (list at
+// target+0x438) or fn_71010cb2fc (at +0x7b8).
 template <class Tag>
 struct UnkLinkTraits;
 
@@ -258,7 +259,8 @@ void refl_RefPairArrayDeletingDtor(char* self) {
 
 namespace base {
 
-// vtable(), base_vtable(): the class's and its base's; member_vtable(): the member at +0x30.
+// vtable(), base_vtable(): the class's and its base's; member_vtable(): the block pool's at +0x30
+// (g_block_pool_vtable).
 template <class Tag>
 struct UnkListOwnerTraits;
 
@@ -273,9 +275,10 @@ inline void refl_FreeListNodes(char* self) {
     }
 }
 
-// The deleting destructor of a class derived from such a list: it sets the flag at +0x6c, clears
-// the list, destroys the member at +0x30 (a block at +0x60 freed through its allocator at +0x38)
-// and runs the base's destructor, whose stores are dropped (fn_71000ebfec and its copies).
+// The deleting destructor of a linked list with its own block pool at +0x30 (UnkPoolList,
+// base/UnkCloneHelpers.h): the pool is told to ignore frees (+0x6c), the list is cleared, the pool gives its
+// buffer (+0x60) back to its parent allocator (+0x38), then the base list's destructor runs (fn_71000ebfec
+// and its copies).
 template <class Tag, u32 Next>
 void refl_ListOwnerDeletingDtor(char* self) {
     using Traits = UnkListOwnerTraits<Tag>;
@@ -299,5 +302,7 @@ void refl_ListOwnerDeletingDtor(char* self) {
 
 }  // namespace base
 
-// The element at `index` of a string-id vector, growing it with empty ids to reach it.
+// base::global::CRntVector<base::global::CStrId>::GrowAt, out of line: the element at `index`. When
+// `grow_on_access` is set and the index is past the end, the vector first grows to reach it, filled with
+// empty ids; when it is not set, the address returned may be past the end.
 base::UnkStrIdMember* fn_71000ce740(base::global::CRntVector<base::UnkStrIdMember>* self, u32 index);

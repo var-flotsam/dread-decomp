@@ -5,10 +5,10 @@
 // main menu; fn_7100defcec, fn_7100defcd4, fn_7100deac84, fn_7100df5630, fn_7100de9540,
 // fn_7100de94cc, fn_7100debbc8, fn_7100dffc58, fn_7100e03a78 ... in unit 2553, whose reflected
 // classes are CGameManager::CTunableGameManager and its siblings), and the hand-written files
-// pass it to them and read the members below. The pointer sits in base::global's .bss between
-// the string pools' holders (g_string_pool, g_file_path_pool). Only the members the
-// hand-written files touch are spelled out; the names and the layout are placeholders, and the
-// object's size is unknown (0x29c0 is the largest offset read so far).
+// pass it to them and read the members below. The pointer is at 0x7101d47310, after the string pools' holders
+// (g_string_pool, g_file_path_pool). Only the members the hand-written files touch are spelled out; the names
+// and the layout are placeholders. The object is 0x2b38 bytes (allocated in fn_7100adfb20 for the constructor
+// fn_7100de4b98).
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -17,14 +17,14 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// The object behind +0x608: its +0x820 is the collision tracker that fn_7100d59994,
-// fn_7100d5a304, fn_7100d5a930 and fn_7100d5abfc take (game_lo/fn_71008618cc, fn_7100863a8c).
+// The current CScenario (+0x608, created in fn_7100df0544): its +0x820 is the collision tracker that
+// fn_7100d59994, fn_7100d5a304, fn_7100d5a930 and fn_7100d5abfc take (game_lo/fn_71008618cc, fn_7100863a8c).
 struct UnkGameManagerSub_0x608 {
     u8 pad_0x0[0x820];
     void* field_0x820;
 };
 
-// The object behind +0x1af8: entries looked up by a u16 id (fn_7100ca719c, fn_7100ca7a64;
+// The object behind +0x1af8: entries looked up by a u32 id (fn_7100ca719c, fn_7100ca7a64;
 // game_s2/fn_71002b3828), with a flag at +0xdc that stops game_s7/fn_7100aaac80.
 struct UnkGameManagerSub_0x1af8 {
     u8 pad_0x0[0xd0];
@@ -103,7 +103,9 @@ struct UnkGameManager {
     // (fn_7100f0e228, fn_7100f0e4cc, fn_7100f0e238, fn_7100f0d7b0 ...) take its address.
     u8 field_0x38[1];
     u8 pad_0x39[0x87];
-    s32 field_0xc0;  // a mode (1 or 2) that overrides an actor's while fn_7100df5c38 holds (fn_7100bc77ec)
+    // A mode (1 or 2). For the objects fn_7100df5c38 accepts, fn_7100bc77ec compares it with a record's when
+    // field_0xc8 or field_0x10c is set, and answers false when neither is.
+    s32 field_0xc0;
     s32 field_0xc4;
     s32 field_0xc8;
     u8 pad_0xcc[0x40];
@@ -132,33 +134,47 @@ struct UnkGameManager {
     u8 pad_0xfa8[0x1000 - 0xfa8];
     UnkGameManagerIdMap field_0x1000;  // string ids replaced by others (fn_7100dfbda4)
     u8 pad_0x1018[0x28];
-    u8 field_0x1040[1];  // an embedded effect player (fn_7101053a98, fn_7101053a7c, fn_7101053a0c, fn_7101053850)
+    u8 field_0x1040[1];  // an embedded screen fade (fn_7101053a98, fn_7101053a7c, fn_7101053a0c, fn_7101053850)
     u8 pad_0x1041[0xa67];
-    bool field_0x1aa8;  // disables the actor definition cache (fn_710119e4ec)
+    bool field_0x1aa8;  // while set, unit 2734 pools no actors (fn_710119e4ec, fn_710119deb8)
     u8 pad_0x1aa9[0x4f];
     UnkGameManagerSub_0x1af8* field_0x1af8;
     u8 pad_0x1b00[0x5a8];
-    u8 field_0x20a8[1];  // a set positions are added to (fn_710056a010)
-    u8 pad_0x20a9[0xff];  // +0x2128: a callback set that fn_7100b2de48's states watch
-    u8 field_0x21a8[1];  // a deferred set the placed items register with (fn_71004f3cf0)
+    // A callback set called with a position (fn_710056a010; CBombMovement and CGun call it,
+    // CEventScenarioComponent registers with it).
+    u8 field_0x20a8[1];
+    // +0x2128: a callback set CIngameMenu registers with (fn_7100b2f250); tutorials and boss defeats call it
+    // with a message (fn_7100456b7c).
+    u8 pad_0x20a9[0xff];
+    u8 field_0x21a8[1];  // a callback set (fn_71004f3cf0 registers with it, for CPickableItemComponent among others)
     u8 pad_0x21a9[0x7f];
-    void* field_0x2228;    // the world (fn_7100e9b464, fn_7100e9b1f8, fn_7100e9b4b0); its +0xd63f40 is an object reference
-    base::global::CStrId field_0x2230;  // the current area's name (fn_71003ad8e4)
-    base::global::CStrId field_0x2238;  // an id; while it is empty fn_7100fce86c's callbacks run
+    // The CMinimapManager, built by fn_7100e8c114 in fn_7100deacd0 (fn_7100e9b464, fn_7100e9b1f8 and
+    // fn_7100e9b4b0 are its unit's); its +0xd63f40 is a weak handle.
+    void* field_0x2228;
+    // The id of the actor a boss's spawn point links at its +0x60 (fn_71003ad8e4, fn_71003ae428); emptied by
+    // CBossCameraCtrl.
+    base::global::CStrId field_0x2230;
+    // An id fn_7100df5cec sets (fn_71003ad8e4 passes the boss definition's name, its +0x98); while it is not
+    // empty fn_7100fce86c does nothing.
+    base::global::CStrId field_0x2238;
     u8 pad_0x2240[0x18];
-    void* field_0x2258;  // a GUI flag reference: its +0x10 holds the composition (fn_7100b2de48)
+    // The weak handle (target at +0x10) of the GUI::CPopUpComposition, set by fn_7100e02c10; fn_7100b2de48
+    // saves the composition's flag at +0xb5 and clears it.
+    void* field_0x2258;
     u8 pad_0x2260[0x10];
-    void* field_0x2270;    // another
+    void* field_0x2270;  // the weak handle of the GUI::CTutorialComposition, set by fn_7100e03120
     u8 pad_0x2278[0xc];
     u32 field_0x2284;  // a stamp that caches compare against to see whether to rebuild (fn_71006f3494)
     u8 pad_0x2288[0x1bc];
-    f32 field_0x2444;  // the game time (fn_7100a5ee80 adds to it and compares; fn_7101105990 copies it)
+    // The game time in seconds: fn_7100decdfc adds the time step to it; fn_7100a5ee80 compares sums of stored
+    // times with it; fn_7101105990 copies it.
+    f32 field_0x2444;
     u8 pad_0x2448[0x8];
     UnkGameManagerIdLists field_0x2450;  // objects by the id they register under (fn_7100de9540)
-    u8 pad_0x2468[0x1a0];  // +0x24f8: a callback set that fn_7100b2de48's states watch
+    u8 pad_0x2468[0x1a0];  // +0x24f8: a callback set CIngameMenu registers with (fn_7100b2f250)
     UnkGameManagerHashMap field_0x2608;  // objects by id (fn_7100deba8c)
     UnkGameManagerHashMap field_0x2650;  // more of them
-    UnkGameManagerListNode* field_0x2698;  // entries whose +0x30 refers to an object with the id
+    UnkGameManagerListNode* field_0x2698;  // more objects, each with its own string id at +0x30 (fn_7100deba8c)
     u8 pad_0x26a0[0xd8];
     UnkGameManagerListNode* field_0x2778;  // objects the lookup treats as taken
     u8 pad_0x2780[0xc8];
@@ -187,8 +203,8 @@ extern UnkGameManager* g_unk_7101d47310;
 // lua_bind::GetScenarioBlackboardSectionID.
 base::global::CStrId fn_7100dfbda4(UnkGameManager* self, const base::global::CStrId& id);
 
-// Whether the object behind +0x498 (the game's mode holder) is named "EDITOR"; false when there is
-// none (src/game/CGameManager.cpp; called by fn_7100c79a80).
+// Whether the object behind +0x498 is named "EDITOR"; false when there is none (src/game/CGameManager.cpp;
+// called by fn_7100c79a80). It is the current mode, which fn_7100dee270 picks by name from the list at +0x478.
 bool fn_7100deabe4(UnkGameManager* self);
 // Whether `object` is the target (+0x10) of one of the four handles at +0x2998 (src/game/CGameManager.cpp).
 bool fn_7100df5c38(UnkGameManager* self, const void* object);
@@ -216,15 +232,16 @@ struct UnkIngameMenu {
 // hand.
 UnkIngameMenu* fn_7100deac84(UnkGameManager* self);
 
-// The object fn_7100decab0 gives (also read by fn_7100e039e4); null when there is none.
+// The entity with a camera component (CCameraComponent at +0x248) that fn_7100decab0 gives (also read by
+// fn_7100e039e4); null when there is none.
 struct UnkGameManagerTarget {
     u8 pad_0x0[0x248];
     void* field_0x248;
 };
 UnkGameManagerTarget* fn_7100decab0(UnkGameManager* self);
 
-// Looks up the object registered under `*key` in the object behind +0x608 (the start points by
-// their name's hash in fn_7100e01680); null when there is none.
+// Looks `*key` up in the current scenario's three arrays of groups (fn_7100e01680 looks up a start point by
+// its name's hash); null when there is none.
 void* fn_71011a3d74(UnkGameManagerSub_0x608* points, const u64* key);
 
 // The pointer at +0x248 of the object fn_7100decab0 gives, or null when there is none
@@ -246,6 +263,7 @@ void fn_7100de9540(UnkGameManager* manager, const base::global::CStrId& id, UnkW
 // (src/game/CGameManager.cpp).
 UnkGameManagerIdList* fn_7100de94cc(UnkGameManager* self, const u64* id);
 
-// Whether every archive flag of `scenario` is set, read from the manager's second blackboard
+// Whether the archive of `scenario` is locked: its element of the "ArchivesLocked" list in the manager's
+// second blackboard, true when the list has none
 // (src/game/CPickableItemComponent/CPickableItemComponent_ArchiveLocked_l9d2dc0.cpp).
 bool fn_71009d2dc0(const base::global::CStrId& scenario);

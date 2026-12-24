@@ -1,11 +1,10 @@
 #pragma once
 
-// base::global::CRntFile: a file held in memory (0x38 bytes). The name comes from reflection: the
-// unit tools/tu_map.py puts fn_710007bb30 in registers it (initialiser fn_710007e600; its class
-// function "DumpBinary" is fn_710007bdd8). The unit's constructor, reserve, write and buffer
-// functions are the ones the hash stream (include/base/UnkHashStream.h, an alias of this type) uses, the same
-// object under another name. The members' names are inferred from the code that reads and writes
-// them.
+// base::global::CRntFile: a file held in memory (0x38 bytes). The name comes from reflection: the unit
+// tools/tu_map.py puts fn_710007bb30 in registers it (initialiser fn_710007e600; its class function
+// "DumpBinary" is fn_710007e4e8, described by fn_710007bdd8). include/base/UnkHashStream.h has an alias of
+// this type and declares its constructor, size getter and destructor. The members' names are inferred from
+// the code that reads and writes them.
 //
 // The file is open once `data` is set: a block from the allocator at +0x0, of which the first
 // `size` bytes are the contents. `position` is the read/write offset into it. A file opened by path
@@ -23,7 +22,8 @@ struct HeapBuffer;  // base/HeapBuffer.h
 namespace base::global {
 
 struct CRntFile {
-    base::IAllocator* allocator;  // +0x0: null until the first allocation (then the default one)
+    // +0x0: the one the constructor was given; when that is null, the default one from the first allocation on
+    base::IAllocator* allocator;
     u64 position;                   // +0x8
     u32 alloc_flags;                // +0x10: the allocation flags (0x3d for the property bag's)
     u8* data;  // +0x18: null while no block is allocated
@@ -36,9 +36,9 @@ struct CRntFile {
     base::HeapBuffer* buffer;
     u8 alloc_align;  // +0x30: the alignment byte passed to the allocator
     bool swap;       // +0x31: reads swap the bytes of each element (2, 4 and 8 byte ones)
-    // +0x32: `data` is `buffer`'s contents, not a copy: set by fn_710007c1ac when the mode has neither "w"
-    // nor "a", and by fn_710007c080; cleared once the contents are copied. The copy constructor
-    // (fn_710007beac) copies it.
+    // +0x32: the file was opened to read `buffer`'s contents in place: set by fn_710007c1ac when the mode has
+    // neither "w" nor "a", and by fn_710007c080; cleared once fn_710007c1ac has copied the contents. The copy
+    // constructor (fn_710007beac) copies the flag although the copy has a block of its own and no `buffer`.
     bool in_place;
     // +0x33: the mode has "b" (fn_710007c1ac, which passes it on to the registry's open); set by
     // fn_710007c080, copied by fn_710007beac.

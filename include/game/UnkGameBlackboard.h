@@ -1,14 +1,14 @@
 #pragma once
 
-// A blackboard property definition's qualified id, as the hand-written sources see it. The
-// definitions are the polymorphic property objects the per-unit static initialisers build
-// (UnkPropertyEx<> in game/UnkTUProperty.h: "ITEM_CENTRAL_UNIT_ENERGY",
-// "QUARENTINE_OPENED", ...); each holds at +0x10 an id that is joined on first use from a
+// A blackboard property definition's qualified id, as the hand-written sources see it. The definitions are
+// the polymorphic property objects the per-unit static initialisers build (UnkProperty and UnkPropertyEx<> in
+// game/UnkTUProperty.h: "ITEM_CENTRAL_UNIT_ENERGY", "QUARENTINE_OPENED", ...). An UnkPropertyEx<> holds at
+// +0x10 an id (its 0x160-byte form a string, UnkQualifiedName below) that is joined on first use from a
 // prefix, the definition's section id (GetSection, slot 0x20) and its name (GetName, slot 0x28), with the
-// definition itself after it. tools/tu_map.py puts the builder fn_7100ae9a10 in the
-// CGameBlackboard unit (1647). CGameBBPropID's name is reflection's and its layout is its reflected
-// functions' (below); GameBBPropDef's name is inferred; UnkQualifiedName is a placeholder, with only
-// what the callers share spelled out.
+// definition itself after it. tools/tu_map.py puts the builder fn_7100ae9a10 in the CGameBlackboard unit
+// (1647). CGameBBPropID's name is reflection's and its layout is its reflected functions' (below);
+// GameBBPropDef's name is inferred; UnkQualifiedName is a placeholder, with only what the callers share
+// spelled out.
 
 #include "base/global/CStrId.h"
 

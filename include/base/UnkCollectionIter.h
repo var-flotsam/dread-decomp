@@ -1,9 +1,11 @@
 #pragma once
 
-// An iterator over an array-like collection, as the reflection collection types use it
-// (fn_71002b8e3c, fn_71000bc1b0, fn_71000cd4cc and their copies). It caches the current
-// (index, element) pair in a holder that is empty, owns a copy, or refers to the iterator's
-// own index and element. Names and roles are placeholders inferred from the code.
+// The key-element iterator of a reflected collection, CollectionTypeMapper<C>::TKeyElementIterator
+// (base/reflection/CollectionTypeMapper.h), and the pair it yields, base::reflection::KeyElementValue<C>:
+// reflection's names, laid out here under placeholder names per element and key type (fn_71002b8e3c,
+// fn_71000bc1b0, fn_71000cd4cc and their copies). The iterator holds its position (key, element) and a pair
+// that is empty, owns a copy, or refers to the iterator's own key and element. The members' names are
+// inferred.
 
 #include <new>
 
@@ -12,7 +14,8 @@
 
 namespace base {
 
-// K is the index type: u32 for arrays, the key (e.g. a string id) for keyed collections.
+// K is the key's type: u32 (the element's index) for arrays, the key (e.g. a string id) for keyed
+// collections.
 template <class T, class K = u32>
 struct UnkIterValue {
     struct Value {
@@ -45,7 +48,8 @@ struct UnkIterValue {
         }
     }
 
-    // Copy-assigns the pair an iterator refers to (fn_71000ceba4 and its copies).
+    // Copy-assigns the pair, whichever way each side holds it: a side that refers to a key and element is
+    // read or written through (fn_71000ceba4 and its copies).
     UnkIterValue& operator=(const UnkIterValue& other) {
         if (this != &other) {
             Index() = other.Index();
@@ -87,7 +91,8 @@ struct UnkIterValue {
     K& Index() { return state == 2 ? *const_cast<K*>(ref.index) : value.index; }
     T& Element() { return state == 2 ? *ref.element : value.element; }
 
-    // Move-assigns the pair an iterator refers to (fn_71002b954c and its copies).
+    // Move-assigns the pair `other` owns or refers to (nothing when it is empty): the key is copied, the
+    // element moved (fn_71002b954c and its copies).
     UnkIterValue& operator=(UnkIterValue&& other) {
         if (this != &other) {
             if (other.state == 1) {

@@ -11,10 +11,12 @@
 // spelling for some of AssetName's own code (fn_710001dc08 erases from a CRntVector<AssetName>, among that
 // vector's functions). base/core/AssetName.h declares AssetName apart, with ids whose code differs; the
 // uses spelled UnkStrIdPathPair that are AssetNames have not been told apart from the AssetIDs yet.
-// The uses that are AssetIDs by what they are passed to (the resource registry's fn_710002038c family and
-// the asset link's assignment fn_71000267f8) are spelled base::core::AssetID; the uses left on this alias
-// are the ones that could not be told: the CRntVector<AssetName> functions around 0x710001904c-0x710001ead8
-// and every pair only built, copied or destroyed (fn_710008d4c0, fn_710008d8e8) without a registry reach.
+// The uses that are AssetIDs by what they are passed to (the resource registry's fn_710002038c family and the
+// asset link's assignment fn_71000267f8) are spelled base::core::AssetID; the uses left on this alias are the
+// ones that could not be told: the CRntVector<AssetName> functions around 0x710001904c-0x710001ead8 and pairs
+// only built, copied or destroyed without a registry reach. Some are neither: fn_710008d2ec and fn_710008d4c0
+// build, and fn_710008d8e8 destroys, a device's string id and the path on that device (fn_710008d99c splits a
+// "device:path" text), which the file registry takes; that pair's real type is not known.
 
 #include "base/UnkDestructors.h"
 #include "base/core/AssetID.h"

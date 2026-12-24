@@ -1,8 +1,9 @@
 #pragma once
 
-// The engine's small dictionary, base::global::CRntSmallDictionary (the name reflection gives it): the
-// values and the keys in two parallel arrays of the same capacity, searched in order. Only what the
-// reflection descriptors use is written; its growth, copies and erase are still by address.
+// The engine's small dictionary, base::global::CRntSmallDictionary (the name reflection gives it): the values
+// and the keys in two parallel arrays of the same capacity, searched in order. The copies, the insertion, the
+// erase and the destructor are not written here: the reflection descriptors have them by address, and
+// destroying one of these frees nothing (the original's destructor frees both arrays, 0x71000d7ef8).
 
 #include "base/global/CRntVector.h"
 #include "types.h"

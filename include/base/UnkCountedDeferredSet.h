@@ -1,13 +1,12 @@
 #pragma once
 
-// A set of pointers walked under a count: while the count is positive (a walk is in progress),
-// additions and removals are recorded in the first two arrays and applied to the third when the
-// last walk ends. Components keep their listeners in one (CAttackComponent at +0xa0,
-// CTimelineComponent at +0xf8, CGunComponent at +0x228, CAnimationComponent at +0x438), and each
-// has its own out-of-line copies of the operations: Add (refl_CountedDeferredAdd,
-// base/UnkCloneHelpers.h; fn_7101138630, fn_710117efc4 and others), Remove (fn_7101138188,
-// fn_710117eb1c, fn_7100a2e30c, fn_7100841838, fn_71010ce798) and the end of a walk
-// (fn_710113831c, fn_710117ecb0, fn_7100a2e4a0, fn_7100841c4c). Names are placeholders.
+// A set of pointers walked under a count: while the count is positive (a walk is in progress), additions and
+// removals are recorded in the first two arrays and applied to the third when the last walk ends. Components
+// keep their listeners in one (CAttackComponent at +0xa0, CTimelineComponent at +0xf8, CGunComponent at
+// +0x228, CAnimationComponent at +0x438, CEnemyMovement at +0x7b8), and each has its own out-of-line copies
+// of the operations: Add (refl_CountedDeferredAdd, base/UnkCloneHelpers.h; fn_7101138630, fn_710117efc4 and
+// others), Remove (fn_7101138188, fn_710117eb1c, fn_7100a2e30c, fn_7100841838, fn_71010ce798) and the end of
+// a walk (fn_710113831c, fn_710117ecb0, fn_7100a2e4a0, fn_7100841c4c, fn_71010ce92c). Names are placeholders.
 
 #include "base/global/CRntVector.h"
 #include "types.h"

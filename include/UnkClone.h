@@ -38,8 +38,8 @@ struct UnkCloneObject {
     virtual ~UnkCloneObject();
 };
 
-// Polymorphic elements of the given size destroyed through their vtable: the destructor in slot
-// 0 (UnkClonePolyA) or slot 1 (UnkClonePolyB).
+// Bases of polymorphic elements destroyed through their vtable: the destructor in slot 0 (UnkClonePolyA) or
+// slot 1 (UnkClonePolyB).
 struct UnkClonePolyA {
     virtual ~UnkClonePolyA();
 };
@@ -168,7 +168,7 @@ struct UnkClonePolyElem : Base {
     u64 words[(Size - 8) / 8];
 };
 
-// The same with two string ids, at Lo and Hi (destroyed in reverse order).
+// As UnkCloneStrIdElem, with two string ids, at Lo and Hi (Hi is destroyed first).
 template <class Tag, u64 Lo, u64 Hi, u64 Size, class Id>
 struct UnkCloneStrIdElem2 {
     u64 words[Size / 8];

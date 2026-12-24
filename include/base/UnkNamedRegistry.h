@@ -12,6 +12,9 @@
 
 namespace base {
 
+// The type name's entry in the string pool (base::global::StringPoolEntry): the text, and at +0x44 the
+// counter each read of it raises. What vf_0x0 below returns is the object's reflected type (CType), whose
+// sName is at +8.
 struct UnkNamedClassInfo {
     u8 unk_0x0[0x10];
     const char* name;
@@ -33,11 +36,13 @@ struct UnkNamedObject {
     global::CStrId field_0x10;  // the short class name
 };
 
-// A key: a global::CRntString (the same layout), built by fn_710007e704 without a constructor.
+// A key: a global::CRntString (the same layout), built by CRntString's constructor from a C string
+// (fn_710007e704).
 struct UnkNamedEntry {
     u8 unk_0x0[0x30];
 };
 
+// Two parallel arrays, laid out as CRntSmallDictionary's: the values (`objects`) and their keys.
 struct UnkNamedRegistry {
     UnkNamedObject** objects;
     UnkNamedEntry* entries;
