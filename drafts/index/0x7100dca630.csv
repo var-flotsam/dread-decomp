@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100dca630,2444,drafts/game/UnkTU2544/UnkTU2544_ShowScreen_ldca630.cpp,control flow,12.4,535,lanec4,97.3% of opcodes in order; 3 instructions too many: the four-way item loop of a survival start picks its slot
+0x7100dca630,2444,drafts/game/UnkTU2544/UnkTU2544_ShowScreen_ldca630.cpp,registers or order,91.7,51,lanec7,order: the same 611 instructions; the settings constructor's first stores (0x14/0xc/0x8/0x0 in the original; 0

@@ -26,7 +26,7 @@ struct UnkTypedValue_b0166 {
     u32* ptr;
 };
 
-CStrId CEnumType_GetNameOfValue(ReflectedObject* enum_type, u32 value);
+CStrId CEnumType_GetNameOfValue(const base::reflection::CEnumType* self, s32 value);
 
 struct UnkCountedStrData_b0166 {
     u8 pad_0x0[0x10];
@@ -47,7 +47,8 @@ static inline const char* CStr(const CStrId& id) {
 bool fn_71000efb88(UnkTextWriter_b0166* self, UnkTypedValue_b0166* value) {
     char* text = self->text;
     ReflectedObject* type = value->type;
-    ReflectedObject* enum_type = type && fn_710009d50c(type->refl_GetDynamicClass(), fn_710009921c()) ? type : nullptr;
+    ReflectedObject* as_enum = type && fn_710009d50c(type->refl_GetDynamicClass(), fn_710009921c()) ? type : nullptr;
+    auto* enum_type = reinterpret_cast<const base::reflection::CEnumType*>(as_enum);
     CStrId name = CEnumType_GetNameOfValue(enum_type, *value->ptr);
     strncpy(text, CStr(name), sizeof(self->text));
     return true;

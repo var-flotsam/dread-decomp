@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100573734,484,drafts/game/UnkTU818/UnkTU818_Facing_l573734.cpp,control flow,45.2,65,lanec2,block layout only: the original keeps the navigation manager's allocation in line; ours copies the mesh's null

@@ -44,7 +44,7 @@ void fn_71004f0c90(UnkEmmyCaveAIStart_b49* self) {
     s32 mode = 2;
     owner->vf_0x118(&owner->transform, &mode);
     owner->field_0x3c0 = true;
-    fn_7101103aa8(self, 0.0f);
+    fn_7101103aa8(reinterpret_cast<UnkAI_l103aa8*>(self), 0.0f);
     self->owner->field_0x298->vf_0x98(0.0f);
     self->owner->field_0x218->vf_0x98(0.0f);
 }

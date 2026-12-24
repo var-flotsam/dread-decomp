@@ -10,7 +10,7 @@
 #include "types.h"
 
 struct UnkDaivoArg_b46a1;
-struct UnkDaivoAIComponent_b46a1;
+struct UnkReactAI_l108c9c;
 
 struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
@@ -38,7 +38,7 @@ struct UnkGooplotAIMsg_b63a3 {
 void fn_710059bea4(UnkGooplotAIMsg_b63a3* self, UnkGooplotRequest_b63a3* request);
 
 bool fn_710059bdec(UnkGooplotAIMsg_b63a3* self, UnkGooplotArg_b63a3* arg) {
-    bool result = fn_7101108c9c(reinterpret_cast<UnkDaivoAIComponent_b46a1*>(self),
+    bool result = fn_7101108c9c(reinterpret_cast<UnkReactAI_l108c9c*>(self),
                                 reinterpret_cast<UnkDaivoArg_b46a1*>(arg));
     void* other = arg ? arg->field_0x2f8 : nullptr;
     UnkGooplotOwner_b63a3* owner = self->owner;

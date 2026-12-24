@@ -12,6 +12,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/snd/UnkSound.h"
+#include "game/GUI/CDialogComposition.h"
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkDialogDef.h"
@@ -69,11 +70,6 @@ struct UnkDialogText {
     ~UnkDialogText() { fn_7100066e44(this); }
 };
 
-// A callback: an object and the function called with it (an empty one is two nulls).
-struct UnkDialogCallback {
-    void* object;
-    void (*fn)(void*);
-};
 void fn_7100fb9564(void* object);
 
 // The dialog target behind the game manager's +0x2260 (its +0x10) and what opens a page on it.
@@ -81,8 +77,6 @@ struct UnkDialogHolder_fb89b4 {
     u8 unk_0x0[0x10];
     void* target;
 };
-bool fn_7100b01e60(void* target, const UnkDialogText* text, void* arg2, const CStrId& arg3,
-                   const UnkDialogCallback* on_close, const CStrId* id, const UnkDialogCallback* on_open);
 
 // Opens a page with the text `key` names on the dialog target, when the blackboard's dialog mode
 // (2 unless set) is 2; closing it calls fn_7100fb9564 with `owner`.
@@ -107,13 +101,8 @@ void fn_7100fb89b4(UnkAdamDialog* owner, const CStrId& key, void* arg2, const CS
         g_unk_7101d47358 = language;
     }
     UnkDialogText text = fn_710119d040(language, key);
-    UnkDialogCallback on_close;
-    on_close.object = owner;
-    on_close.fn = fn_7100fb9564;
-    UnkDialogCallback on_open;
-    on_open.object = nullptr;
-    on_open.fn = nullptr;
-    fn_7100b01e60(target, &text, arg2, arg3, &on_close, &base::global::CStrId::Empty(), &on_open);
+    fn_7100b01e60(target, &text, *static_cast<const CStrId*>(arg2), arg3, UnkDialogCallback(owner, fn_7100fb9564),
+                  CStrId::Empty(), UnkDialogCallback(nullptr, nullptr));
 }
 
 // The pooled data behind a string id as its text accessor sees it: the text at +0x10 and a count

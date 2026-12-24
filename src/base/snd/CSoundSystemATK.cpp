@@ -1080,8 +1080,9 @@ extern void* g_unk_7101a1bb18;  // the archive's path
 void fn_71000f36f8(void* block);
 void CSoundSystemATK_CreateBlockPool0x128(void* list, u64 count, u32 flags, base::UnkSubAllocator* allocator);  // base/UnkBlockArrayPool.h
 void fn_71000f88b8(UnkSoundSystemATK* self);
-void fn_71000f8b30(UnkSoundSystemATK* self);
-void fn_71000f9450(UnkSoundSystemATK* self);
+struct UnkTunableSoundSystem_l0f8b30;
+void fn_71000f8b30(UnkTunableSoundSystem_l0f8b30* self);
+bool fn_71000f9450(UnkSoundSystemATK* self);
 void fn_7100104600(void* self);
 void fn_71000f95b0(void* arg);
 
@@ -1294,7 +1295,7 @@ bool fn_71000f7800(UnkSoundSystemATK* self) {
             Member<u32>(self, 0xf8 + i * 0x14) = 16000;
             Member<u32>(self, 0xfc + i * 0x14) = 16000;
         }
-        fn_71000f8b30(self);
+        fn_71000f8b30(reinterpret_cast<UnkTunableSoundSystem_l0f8b30*>(self));
         fn_71000f9450(self);
 
         // The voice counts (the first eight handed to the player by sound kind), then zeroed tallies.

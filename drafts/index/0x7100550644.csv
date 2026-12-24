@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100550644,1908,drafts/game/UnkTU811/fn_7100550644.cpp,operations,5.4,451,lean-r2kh,stack layout (0x140 vs 0x120 frame) shifts everything; the two side walks are written out twice (a helper is n
+0x7100550644,1908,drafts/game/UnkTU811/UnkTU811_RoomOnPath_l550644.cpp,operations,19.5,382,lanec5,KIND operations; 475 vs 477 insns. The draft is attempt 5: 19.5% by address but 95.2% of opcodes in order with

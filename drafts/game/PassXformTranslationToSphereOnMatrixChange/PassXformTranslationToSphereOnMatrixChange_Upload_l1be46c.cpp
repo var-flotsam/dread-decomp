@@ -11,7 +11,10 @@
 #include "game/UnkTrailColor_ovb0137.h"
 #include "types.h"
 
+#include "../../../src/game_s7/UnkIter.h"
+
 using base::math::CVector4D;
+using base::math::UnkVector4D;
 
 struct UnkVec3_148190 {
     f32 x;
@@ -101,33 +104,30 @@ struct UnkMeshOwner_l1be46c {
 };
 static_assert(__builtin_offsetof(UnkMeshOwner_l1be46c, slots) == 0x140, "layout");
 
-// One vertex colour as the buffer stores it.
-struct UnkMeshColor_l1be46c {
-    f32 r;
-    f32 g;
-    f32 b;
-    f32 a;
-};
-
 // A temporary array, freed when the upload is done.
 template <class T>
 struct UnkScratchVector_l1be46c : base::global::CRntVector<T> {
     UnkScratchVector_l1be46c() : base::global::CRntVector<T>(0x32) {}
-    ~UnkScratchVector_l1be46c() { this->Free(); }
+    ~UnkScratchVector_l1be46c() {
+        if (void* array = this->data)
+            this->allocator->Free(array);
+    }
+
+    UnkIter<T> begin() { return UnkIter<T>{this->data}; }
+    UnkIter<T> end() { return UnkIter<T>{this->data + this->count}; }
 
     // Grows to `n` zeroed elements.
     void ResizeZeroed(u32 n) {
-        if (this->count < n) {
-            this->Reserve(n);
-            __builtin_memset(this->data + this->count, 0, (u64)(n - this->count) * sizeof(T));
-        }
+        this->Reserve(n);
+        for (u32 i = this->count; i < n; ++i)
+            new (&this->data[i]) T();
         this->count = n;
     }
 };
 
-static inline void Fill(CVector4D* first, CVector4D* last, const CVector4D& value) {
+static inline void Fill(UnkIter<UnkVector4D> first, UnkIter<UnkVector4D> last, const CVector4D& value) {
     for (s64 n = last - first; n > 0; ++first, --n)
-        fn_710007b518(first, &value);
+        fn_710007b518(&*first, &value);
 }
 
 static inline u32 FindFreeSlot(const UnkMeshOwner_l1be46c* self) {
@@ -147,13 +147,13 @@ bool fn_71001be46c(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
     if (index > 4)
         return false;
 
-    const UnkMeshColor_l1be46c* colorData = reinterpret_cast<const UnkMeshColor_l1be46c*>(colors->data);
+    const CVector4D* colorData = reinterpret_cast<const CVector4D*>(colors->data);
     u32 colorCount = colors->count;
-    UnkScratchVector_l1be46c<UnkMeshColor_l1be46c> spread;
+    UnkScratchVector_l1be46c<UnkVector4D> spread;
     if (colors->count <= 1) {
         spread.ResizeZeroed(vertices->count);
         if (colors->count != 0) {
-            Fill(reinterpret_cast<CVector4D*>(spread.begin()), reinterpret_cast<CVector4D*>(spread.end()), *reinterpret_cast<const CVector4D*>(colors->data));
+            Fill(spread.begin(), spread.end(), *reinterpret_cast<const CVector4D*>(colors->data));
             if (colors->data->a < 1.0f) {
                 if (self->material->kind != 1) {
                     self->material->layer = 2;
@@ -166,9 +166,9 @@ bool fn_71001be46c(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
                 self->material->blended = false;
             }
         } else {
-            Fill(reinterpret_cast<CVector4D*>(spread.begin()), reinterpret_cast<CVector4D*>(spread.end()), g_unk_71016477c4);
+            Fill(spread.begin(), spread.end(), g_unk_71016477c4);
         }
-        colorData = spread.data;
+        colorData = &*spread.begin();
         colorCount = spread.count;
     }
 
@@ -187,7 +187,7 @@ bool fn_71001be46c(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
             generated.Reserve(count);
             for (u32 i = 0; i < count; ++i)
                 generated.GrowAt(i) = i;
-            indexData = generated.data;
+            indexData = &*generated.begin();
             indexCount = generated.count;
             drawn = true;
             break;
@@ -195,12 +195,12 @@ bool fn_71001be46c(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
             // A fan becomes a list of triangles.
             generated.Reserve(count * 3 - 6);
             for (u32 i = 2; i < count; ++i) {
-                generated.EmplaceBack(0);
-                generated.EmplaceBack(i - 1);
-                generated.EmplaceBack(i);
+                generated.PushBack(0);
+                generated.PushBack(i - 1);
+                generated.PushBack(i);
             }
             primitive = 1;
-            indexData = generated.data;
+            indexData = &*generated.begin();
             indexCount = generated.count;
             drawn = true;
             break;

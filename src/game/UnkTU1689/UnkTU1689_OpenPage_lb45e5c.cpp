@@ -14,12 +14,8 @@
 
 using base::global::CStrId;
 
-struct UnkMapMenuController;
 struct UnkMapMenuController_ovb0203;
 
-// The base handler takes a flag here, where src/game/GUI/CMapMenuController_3.cpp passes an argument pointer: the
-// same symbol under a flag signature.
-void fn_7100b43b30_flag(UnkMapMenuController* self, const CStrId* id, u32 flag) asm("_Z13fn_7100b43b30P20UnkMapMenuControllerPKN4base6global6CStrIdEPv");
 
 extern CStrId g_unk_7172763df0 __attribute__((visibility("hidden")));
 
@@ -126,7 +122,7 @@ inline UnkMapData_lb45e5c* MapData() {
 
 // Refreshes the menu with `id`.
 inline void Refresh(UnkMapMenu_lb45e5c* menu, const CStrId& id) {
-    fn_7100b43b30_flag(reinterpret_cast<UnkMapMenuController*>(menu), &id, 0);
+    fn_7100b43b30(reinterpret_cast<UnkMapMenuController*>(menu), &id, 0);
     menu->field_0x4b4 = true;
     if (id.data == &g_string_pool->empty)
         fn_7100eb7358(menu->field_0x618, 0, 1);

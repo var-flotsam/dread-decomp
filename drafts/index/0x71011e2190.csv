@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71011e2190,1316,drafts/game/GUI/CHUD/CHUD_UpdateBossRushTime_l1e2190.cpp,operations,69.6,98,lanec5,one select: the original computes value*0.2 and value*0.4 after the curve call and picks one (rate == 1); ours

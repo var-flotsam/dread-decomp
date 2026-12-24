@@ -29,7 +29,7 @@ struct UnkUnit1134Upd_b68a4 {
     u8 field_0xb0[0x8];
 };
 
-void fn_710070ddf8(UnkUnit1134Upd_b68a4* self, void* entry, f32 value, f32 dt);
+f32 fn_710070ddf8(UnkUnit1134Upd_b68a4* self, void* entry, f32 value, f32 dt);
 void fn_7100c96870(UnkUnit1134Player_b68a4* player, void* arg);
 
 void fn_710070d970(UnkUnit1134Upd_b68a4* self, f32 dt) {

@@ -30,6 +30,7 @@ struct UnkEmmyAI2_b57a3;
 struct UnkEmmyAI2_b62a3;
 struct UnkEmmyAIComponent_b46a1;
 struct UnkEmmyAIView;
+struct UnkEmmyAI_l51aaec;
 struct UnkEmmyAI_b0068;
 struct UnkEmmyAI_b61;
 struct UnkEmmyActor_b55;
@@ -72,7 +73,8 @@ void fn_7100540dd0(char* self);
 UnkLuaDoorTarget* fn_710055b104(void* object);
 void fn_7100547428(UnkEmmyActor_b55* self, s32 state, UnkActor* target, bool b);
 bool fn_710054782c(UnkEmmyRelaxAI_b59* self);
-void fn_710054d16c(UnkEmmyForestAI_A2_b70* self, f32 dt);
+struct UnkEmmyAI_l54d16c;  // the E.M.M.I. AI component as its update reads it
+void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt);
 void fn_7100541fd4(UnkEmmyAI_b60* self);
 UnkRecord_54715c* fn_710054715c(UnkRecord_54715c* self, const UnkRecord_54715c* other);
 void fn_7100552324(UnkEmmyRelaxAI_b59* self);
@@ -104,3 +106,33 @@ struct UnkEmmyLabAI_A2_b70;
 // Writes the distance to the target, where one can be measured.
 bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool flag);
 extern const base::global::CStrId g_unk_71726e1f70[3] __attribute__((visibility("hidden")));
+// A direction in the plane, returned in memory. Constructed without a value, or as a 3D vector's projection.
+struct UnkHeading2D : base::math::CVector2D {
+    UnkHeading2D() {}
+    UnkHeading2D(const UnkHeading2D& other) : UnkHeading2D(static_cast<const base::math::CVector2D&>(other)) {}
+    UnkHeading2D(const base::math::CVector2D& v) {
+        x = v.x;
+        y = v.y;
+    }
+    explicit UnkHeading2D(const base::math::CVector3D& v) { fn_710007b430(this, &v); }
+    UnkHeading2D& operator=(const UnkHeading2D& other) {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
+};
+// The direction the path between two points sets out in, or with `arriving` the one it arrives in.
+UnkHeading2D fn_710055657c(UnkEmmyAI_l51aaec* self, const base::math::CVector2D* from, const base::math::CVector2D* to,
+                           bool arriving);
+
+// A set of the two sides (a bit each) the E.M.M.I. reaches, returned in memory.
+struct UnkSides_l54efb0 {
+    u32 value;
+    UnkSides_l54efb0() { value = 0; }
+    explicit UnkSides_l54efb0(u32 v) { value = v; }
+    UnkSides_l54efb0(const UnkSides_l54efb0& other) : value(other.value) {}
+    UnkSides_l54efb0& operator=(const UnkSides_l54efb0&) = default;
+    void Remove(u32 side) { value = value & ~(1u << side); }
+};
+struct UnkStaggerAI_l54efb0;  // the E.M.M.I. AI component as its stagger reads it
+UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* self);  // the sides no wall blocks

@@ -1,13 +1,7 @@
+#include "game/UnkAtkEmitter.h"
 #include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
-
-struct UnkAtkEmitter_b0147 {
-    u8 pad_0x0[0x278];
-    u32 state;  // 0x278
-    u8 pad_0x27c[0xc];
-    UnkAtkListLink_b0148 link;  // 0x288
-};
 
 struct UnkAtkChannelOwner_b0148 {
     u8 pad_0x0[0x8];

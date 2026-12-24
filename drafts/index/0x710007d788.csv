@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710007d788,2060,drafts/game/UnkTU56/fn_710007d788.cpp,control flow,1.0,498,lean-r6k,frame/regalloc like sibling fn_710007cf30: original keeps &position; table base and 0x20 in callee-saved regs
+0x710007d788,2060,drafts/base/global/CRntFile/CRntFile_ScanFormat_l07d788.cpp,operations,7.6,475,lanec5,99.3% same order: the format loop's step is folded into ldrb [x19; #1]! where the original keeps add + ldrb (a

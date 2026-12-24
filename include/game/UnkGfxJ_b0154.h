@@ -37,13 +37,14 @@ struct UnkGfxJ_b0154 {
     u8 pad_0x317a9a0[0x317ab28 - 0x317a9a0];
     const base::math::Matrix44* bound_matrix;  // 0x317ab28
     u8 pad_0x317ab30[0x317acb8 - 0x317ab30];
-    u64 field_0x317acb8;
+    UnkCmd_l1cfe44* field_0x317acb8;
     UnkItem_l1cfe44* bound_item;  // 0x317acc0
     u8 pad_0x317acc8[0x317ade8 - 0x317acc8];
     u64 matrix_location;  // 0x317ade8
     u8 pad_0x317adf0[0x317af68 - 0x317adf0];
     UnkUniformTables* uniforms;  // 0x317af68
-    u8 pad_0x317af70[0x318366b - 0x317af70];
+    void* program;               // 0x317af70
+    u8 pad_0x317af78[0x318366b - 0x317af78];
     bool bind_items;  // 0x318366b
 };
 static_assert(__builtin_offsetof(UnkGfxJ_b0154, list) == 0x1948170, "layout");

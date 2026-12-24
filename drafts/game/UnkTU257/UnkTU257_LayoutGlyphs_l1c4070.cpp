@@ -71,22 +71,31 @@ struct UnkTint257 : CVector4D {
         w = 1.0f;
     }
 
-    void SetFromDigit(u32 digit) {
-        f32 r = 1.0f;
-        f32 g = 1.0f;
-        f32 b = 1.0f;
-        s32 i = digit - '1';
-        if ((u32)i < 7) {
-            r = g_unk_7101648a94[i];
-            g = g_unk_7101648ab0[i];
-            b = g_unk_7101648acc[i];
-        }
+    void Set(f32 r, f32 g, f32 b, f32 a) {
         x = r;
         y = g;
         z = b;
-        w = 1.0f;
+        w = a;
+    }
+    // The colour of a tag's digit, 1 to 7; white for another.
+    void SetFromDigit(u32 digit) {
+        const u32 i = digit - '1';
+        f32 g = 1.0f;
+        f32 r = 1.0f;
+        f32 b = 1.0f;
+        if (i < 7) {
+            r = g_unk_7101648a94[static_cast<s32>(i)];
+            g = g_unk_7101648ab0[static_cast<s32>(i)];
+            b = g_unk_7101648acc[static_cast<s32>(i)];
+        }
+        Set(r, g, b, 1.0f);
     }
 };
+
+// The components' products.
+inline CVector2D operator*(CVector2D a, CVector2D b) {
+    return CVector2D{a.x * b.x, a.y * b.y};
+}
 
 struct UnkTextBox257 {
     u8 pad_0x0[0x78];
@@ -118,14 +127,17 @@ void fn_71001c4070(UnkTextBox257* self) {
     const u32* s = self->Text();
     u32 n = self->text ? self->length : 0;
 
-    f32 height = fn_71001bd59c(self->font) * self->scale.y;
-    f32 base = fn_71001bd628(self->font) * self->scale.y;
-    self->batch->Set4c(height);
-    self->batch->Set50(fn_71000768f0(base));
-    f32 cellWidth = fn_71001bd634(self->font) * self->scale.x;
-    f32 cellHeight = fn_71001bd644(self->font) * self->scale.y;
-    self->batch->Set54(cellWidth);
-    self->batch->Set58(cellHeight);
+    {
+        const f32 height = fn_71001bd59c(self->font) * self->scale.y;
+        const f32 base = fn_71001bd628(self->font) * self->scale.y;
+        self->batch->Set4c(height);
+        self->batch->Set50(fn_71000768f0(base));
+    }
+    {
+        const CVector2D cell = {fn_71001bd634(self->font) * self->scale.x, fn_71001bd644(self->font) * self->scale.y};
+        self->batch->Set54(cell.x);
+        self->batch->Set58(cell.y);
+    }
 
     UnkTint257 color;
     {
@@ -134,8 +146,8 @@ void fn_71001c4070(UnkTextBox257* self) {
         fn_710007b518(&color, &tint);
     }
 
-    u32 glyph = 0;
     u32 escape = 0;
+    u32 glyph = 0;
     for (u32 i = 0; i < n; i++) {
         u32 c = s[i];
         if (escape == 0 && c - 1 < 9) {
@@ -164,12 +176,15 @@ void fn_71001c4070(UnkTextBox257* self) {
             fn_71001bd548(self->font, frame, &width);
             fn_71001bd4e8(self->font, frame, &offset);
         }
-        CVector2D scaled = {self->scale.x * size.x, self->scale.y * size.y};
-        fn_710019d57c(self->batch, glyph, 0, &scaled);
+        {
+            const CVector2D scaled_size = self->scale * size;
+            fn_710019d57c(self->batch, glyph, 0, &scaled_size);
+        }
         fn_710019d5e0(self->batch, glyph, 0, &words, &pos);
-        scaled.x = self->scale.x * offset.x;
-        scaled.y = self->scale.y * offset.y;
-        fn_710019d660(self->batch, glyph, 0, &scaled);
+        {
+            const CVector2D scaled_offset = self->scale * offset;
+            fn_710019d660(self->batch, glyph, 0, &scaled_offset);
+        }
         fn_710019d6c4(self->batch, glyph, 0, width * self->scale.x);
         fn_710019d724(self->batch, glyph, 0, &color);
         glyph++;

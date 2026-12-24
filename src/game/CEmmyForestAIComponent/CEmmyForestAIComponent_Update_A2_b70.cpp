@@ -38,5 +38,5 @@ start:
             fn_7101178564(ctrl, &clear_id, true, false);
         }
     }
-    fn_710054d16c(self, dt);
+    fn_710054d16c(reinterpret_cast<UnkEmmyAI_l54d16c*>(self), dt);
 }

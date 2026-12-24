@@ -52,11 +52,14 @@ struct UnkSmartLinkRule_ovb0112 {
     bool both_ways;  // 0x81
 };
 
-void fn_710026f790(UnkSmartLinkRule_ovb0112* self, void* target, UnkNavMesh* mesh, u32 a, u16 cell, u32 b,
-                   bool reverse, void* c, void* d, u32 e, u32 f);
+struct UnkRule_l26f790;  // the rule as its application to a cell's side reads it
+struct UnkTimeline;
+struct UnkLinks_l26f790;
+void fn_710026f790(UnkRule_l26f790* self, UnkTimeline* timeline, UnkNavMesh* mesh, u32 flags, u16 cell_id, u8 side,
+                   bool reverse, void* used, UnkLinks_l26f790* links, u32 cell_flags, u32 neighbour_flags);
 
-void fn_710026f690(UnkSmartLinkRule_ovb0112* self, void* target, UnkNavMesh* mesh, u32 a, u16 cell, u32 b,
-                   void* c, void* d, u32 e, u32 f) {
+void fn_710026f690(UnkSmartLinkRule_ovb0112* self, UnkTimeline* timeline, UnkNavMesh* mesh, u32 flags, u16 cell,
+                   u8 side, void* used, UnkLinks_l26f790* links, u32 cell_flags, u32 neighbour_flags) {
     if (UnkSmartLinkRuleFilter_ovb0112* filter = self->filter) {
         u32 mask = filter->mask;
         if (mask != 0) {
@@ -65,9 +68,10 @@ void fn_710026f690(UnkSmartLinkRule_ovb0112* self, void* target, UnkNavMesh* mes
                 return;
         }
     }
-    fn_710026f790(self, target, mesh, a, cell, b, false, c, d, e, f);
+    UnkRule_l26f790* rule = reinterpret_cast<UnkRule_l26f790*>(self);
+    fn_710026f790(rule, timeline, mesh, flags, cell, side, false, used, links, cell_flags, neighbour_flags);
     if (self->both_ways)
-        fn_710026f790(self, target, mesh, a, cell, b, true, c, d, e, f);
+        fn_710026f790(rule, timeline, mesh, flags, cell, side, true, used, links, cell_flags, neighbour_flags);
 }
 
 

@@ -25,7 +25,7 @@ using base::reflection::CTypedValue;
 
 const base::reflection::CType& fn_7100007f84();  // CRntString's type
 const CType* fn_7100094cf0(u32 id);
-void fn_71011adbb8(PropertyBag* params, CRntFile* file, bool flag);
+bool fn_71011adbb8(PropertyBag* params, CRntFile* file, bool flag);
 
 // The kind letters of a parameter that the reader treats apart.
 enum : u32 {

@@ -103,6 +103,12 @@ struct UnkMeshOwner_l1bf158 {
     UnkMeshPass_l1bf158*& Pass(u32 index) { return slots[index].pass; }
     UnkMeshHolder_l1bf158*& Holder(u32 index) { return slots[index].holder; }
     void MarkUsed(u32 index) { slots[index].used = true; }
+    void AddRef(void* holder) {
+        UnkSlotRef252 ref;
+        ref.holder = holder;
+        ref.flag = 1;
+        refs.PushBackCopy(ref);
+    }
 };
 static_assert(__builtin_offsetof(UnkMeshOwner_l1bf158, slots) == 0x140, "layout");
 
@@ -111,7 +117,7 @@ template <class T>
 struct UnkScratchVector_l1bf158 : base::global::CRntVector<T> {
     UnkScratchVector_l1bf158() : base::global::CRntVector<T>(0x32) {}
     ~UnkScratchVector_l1bf158() {
-        if (T* array = begin().p)
+        if (void* array = this->data)
             this->allocator->Free(array);
     }
 
@@ -120,15 +126,27 @@ struct UnkScratchVector_l1bf158 : base::global::CRntVector<T> {
 
     // Grows to `n` zeroed elements.
     void ResizeZeroed(u32 n) {
-        if (this->count < n) {
-            this->Reserve(n);
-            T* added = this->data + this->count;
-            u64 left = n - this->count;
-            for (u64 i = 0; i < left; ++i)
-                new (&added[i]) T();
-        }
+        this->Reserve(n);
+        for (u32 i = this->count; i < n; ++i)
+            new (&this->data[i]) T();
         this->count = n;
     }
+};
+
+// The array an upload reads: the caller's own, or the temporary one that replaces it.
+template <class T>
+struct UnkMeshArray_l1bf158 {
+    UnkMeshArray_l1bf158(const T* data_, u32 count_) : data(data_), count(count_) {}
+
+    void Use(UnkScratchVector_l1bf158<T>& from) {
+        data = &*from.begin();
+        count = from.count;
+    }
+    const T* Data() const { return data; }
+    u32 Size() const { return count * sizeof(T); }
+
+    const T* data;
+    u32 count;
 };
 
 static inline void Assign(CVector4D& to, const CVector4D& from) {
@@ -164,8 +182,7 @@ bool fn_71001bf158(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
     if (index > 4)
         return false;
 
-    const CVector4D* colorData = reinterpret_cast<const CVector4D*>(colors->data);
-    u32 colorCount = colors->count;
+    UnkMeshArray_l1bf158<CVector4D> usedColors(reinterpret_cast<const CVector4D*>(colors->data), colors->count);
     UnkScratchVector_l1bf158<CVector4D> spread;
     if (colors->count <= 1) {
         spread.ResizeZeroed(vertices->count);
@@ -185,12 +202,10 @@ bool fn_71001bf158(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
         } else {
             Fill(spread.begin(), spread.end(), g_unk_71016477c4);
         }
-        colorData = &*spread.begin();
-        colorCount = spread.count;
+        usedColors.Use(spread);
     }
 
-    const CVector2D* coordData = coords->data;
-    u32 coordCount = coords->count;
+    UnkMeshArray_l1bf158<CVector2D> usedCoords(coords->data, coords->count);
     UnkScratchVector_l1bf158<CVector2D> spreadCoords;
     if (coords->count <= 1) {
         spreadCoords.ResizeZeroed(vertices->count);
@@ -201,12 +216,10 @@ bool fn_71001bf158(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
             Fill(spreadCoords.begin(), spreadCoords.end(),
                       g_unk_7101647780);
         }
-        coordData = &*spreadCoords.begin();
-        coordCount = spreadCoords.count;
+        usedCoords.Use(spreadCoords);
     }
 
-    const u16* indexData = reinterpret_cast<const u16*>(indices->data);
-    u32 indexCount = indices->count;
+    UnkMeshArray_l1bf158<u16> usedIndices(reinterpret_cast<const u16*>(indices->data), indices->count);
     UnkScratchVector_l1bf158<u16> generated;
     bool drawn = true;
     if (indices->count == 0) {
@@ -220,8 +233,7 @@ bool fn_71001bf158(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
             generated.Reserve(count);
             for (u32 i = 0; i < count; ++i)
                 generated.GrowAt(i) = i;
-            indexData = &*generated.begin();
-            indexCount = generated.count;
+            usedIndices.Use(generated);
             drawn = true;
             break;
         case 3:
@@ -233,8 +245,7 @@ bool fn_71001bf158(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
                 generated.PushBack(i);
             }
             primitive = 1;
-            indexData = &*generated.begin();
-            indexCount = generated.count;
+            usedIndices.Use(generated);
             drawn = true;
             break;
         }
@@ -248,15 +259,12 @@ bool fn_71001bf158(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
         fn_710019a4e8(reinterpret_cast<UnkBillboardDrawable*>(holder), 1, 1);
         self->Holder(index) = holder;
         fn_710019b184(reinterpret_cast<UnkBillboardDrawable*>(holder), 0, 0, &g_unk_7101a1a680);
-        UnkSlotRef252 ref;
-        ref.holder = holder;
-        ref.flag = 1;
-        self->refs.PushBackCopy(ref);
+        self->AddRef(holder);
     }
     u32 vertexSize = vertexCount * 12;
-    u32 colorSize = colorCount * 16;
-    u32 coordSize = coordCount * 8;
-    u32 indexSize = indexCount * 2;
+    u32 colorSize = usedColors.Size();
+    u32 coordSize = usedCoords.Size();
+    u32 indexSize = usedIndices.Size();
     u32 size = vertexSize + colorSize + coordSize;
     if (pass) {
         if (pass->vertexCapacity < size)
@@ -277,18 +285,18 @@ bool fn_71001bf158(UnkSceneObjectSub* renderer, u32 kind, u32 primitive, UnkSpan
     UnkObj_71001541a0* indexBuffer = pass->indices;
     fn_7100161d70(vertexBuffer);
     fn_7100161e60(vertexBuffer, 0, 0, 0, fn_71001622f0(3, 3), vertices->data, vertexSize, 0);
-    fn_7100161e60(vertexBuffer, 5, 0, vertexSize, fn_71001622f0(4, 3), colorData, colorSize, 0);
-    fn_7100161e60(vertexBuffer, 2, 0, vertexSize + colorSize, fn_71001622f0(2, 3), coordData, coordSize, 0);
+    fn_7100161e60(vertexBuffer, 5, 0, vertexSize, fn_71001622f0(4, 3), usedColors.Data(), colorSize, 0);
+    fn_7100161e60(vertexBuffer, 2, 0, vertexSize + colorSize, fn_71001622f0(2, 3), usedCoords.Data(), coordSize, 0);
     fn_7100161dc0(vertexBuffer);
     fn_7100161d60(vertexBuffer);
     fn_71001543f0(indexBuffer, primitive);
     fn_7100154270(indexBuffer);
-    WriteBytesToEnabledBufferAtOffset(indexBuffer, 0, indexSize, indexData);
+    WriteBytesToEnabledBufferAtOffset(indexBuffer, 0, indexSize, usedIndices.Data());
     fn_71001542d0(indexBuffer);
     holder->vertices = vertexBuffer;
     fn_710019ab0c(reinterpret_cast<UnkStruct_710019ab0c*>(holder));
     holder->indices = indexBuffer;
-    holder->range->indexCount = indexCount;
+    holder->range->indexCount = usedIndices.count;
     fn_71001bf068(reinterpret_cast<UnkObject252c*>(self));
     return drawn;
 }

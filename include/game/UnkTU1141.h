@@ -16,7 +16,7 @@ struct UnkTUHeader;
 struct UnkWeighted_7100714808;
 void fn_71007143c8(UnkStruct_71007142e8* self, UnkFlags_71007142e8 flags);
 void fn_7100714604(UnkWeighted_7100714808* self, const UnkWeighted_7100714808* other);  // Assigns.
-void fn_71007149f4(UnkWeighted_7100714808* self, const UnkWeighted_7100714808* other, f32 weight, bool flag);
+void fn_71007149f4(UnkWeighted_7100714808* self, const UnkWeighted_7100714808* other, f32 weight, s32 mode);
 void fn_7100714eb4(void* part, const u32* flags);
 void fn_71007142e8(UnkStruct_71007142e8* self);
 // The unit's header data (game/UnkTUInit.h; fn_7100714700 reads its first word as motion-part bits) and its

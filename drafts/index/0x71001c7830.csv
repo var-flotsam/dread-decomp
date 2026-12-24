@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001c7830,1348,drafts/game/UnkTU259/UnkTU259_Contains_l1c7830.cpp,control flow,0.0,320,lean-d,origin Vector3 copied as three int loads into x22-x24 before the switch (ours loads floats); cases 1/4 get the
+0x71001c7830,1348,drafts/game/UnkTU259/UnkTU259_LightReachesView_l1c7830.cpp,registers or order,95.3,16,lanec5,two register swaps: pos.y/pos.z (w22/w23) and delta.y/delta.z (s13/s15)

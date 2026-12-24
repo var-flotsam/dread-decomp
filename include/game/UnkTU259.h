@@ -46,7 +46,8 @@ void fn_71001cdd6c(UnkRenderTargetA1* target, base::global::CStrId id);
 // Registers a texture under a name in the graphics system, which the definition lays out as UnkAssetOwner_l1cae0c.
 struct UnkAssetOwner_l1cae0c;
 void fn_71001cae0c(UnkAssetOwner_l1cae0c* self, const base::global::CStrId* name, base::core::CAsset* texture, void* a);
-bool fn_71001cc608(UnkGraphicsSystem* self, void* program);
+struct UnkGraphicsSystem_l1cc608;
+bool fn_71001cc608(UnkGraphicsSystem_l1cc608* self, void* program);
 void fn_71001c9048(UnkGlobal_710b372a98* self);
 extern bool g_unk_7101a1e60c;
 extern __attribute__((visibility("hidden"))) UnkGfxResolutionScale g_unk_7101a1e75c;

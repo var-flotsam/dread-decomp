@@ -11,3 +11,6 @@ u32 fn_710002ed98(void* table, base::global::CRntString* path, void* a, u32 b, v
 u32 fn_710002ec40(void* table, base::global::CRntString* path);
 base::global::CRntString fn_710002df80(void* table, base::global::CRntString path);
 u32 fn_710002e168(void* table, base::global::CRntString* path);
+// Deletes a directory, with `delete_files` after the files listed in it (committing the save data after each if asked).
+// 0, or 0x7fffffff when it could not.
+s32 fn_710002e224(void* table, void* entry, bool delete_files, bool commit);

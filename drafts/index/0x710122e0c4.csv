@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710122e0c4,1580,drafts/game/UnkTU2772/fn_710122e0c4.cpp,calls,6.6,368,lean-r2kh,one extra fn_710122b164 call (original tail-merges the right-gain calls) and block layout (shared tail placed
+0x710122e0c4,1580,drafts/game/UnkTU2772/UnkTU2772_CalcChannelMix_l22e0c4.cpp,control flow,27.8,284,lanec5,matches to 0x710122e280; then the original keeps a compare of mode with 1 after the test for 2 (ours folds it;

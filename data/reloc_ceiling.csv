@@ -5715,6 +5715,7 @@ generated:0x71012040c8,unresolved,3,
 0x71001c7d80,unresolved,1,
 0x71001d1fd0,unresolved,1,
 0x71001d6e00,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: cloud4: byte matches whose only unchecked references are header inline helpers' statics and their guards (the string pool's holder with its destructor registration; the channel masks AllChannels and NoChannels)
+0x71001e193c,unresolved,21,classes: own-static 21; by: Claude; on: 2026-12-24; why: lanec5: a byte match whose only unchecked references are the function's own statics and their guards
 0x7100213380,unresolved,42,
 0x7100214230,unresolved,11,
 0x7100214a20,unresolved,9,
@@ -5839,6 +5840,8 @@ generated:0x71012040c8,unresolved,3,
 0x710054ad2c,unresolved,4,
 0x710054aecc,unresolved,4,
 0x710054b5f4,unresolved,4,classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: anyu1222h: byte matches whose only unresolved references are their own or an inline helper's function-local statics
+0x710054d16c,unresolved,1,classes: own-static 1; by: Claude; on: 2026-12-24; why: lanec5: byte matches whose only unchecked references are the function's own statics and their guards
+0x7100550f34,unresolved,9,"classes: inline-static-dtor 9; by: Claude; on: 2026-12-23; why: claude/lanec6-20261223: every instruction matches; the two constant side sets' statics and guards, as UnkMaskOf's (0x7100197ef0)"
 0x7100551588,unresolved,7,"classes: own-static 7; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
 0x71005695c0,unresolved,5,
 0x7100569890,unresolved,12,
@@ -6342,6 +6345,7 @@ generated:0x71012040c8,unresolved,3,
 0x710119d040,string,3,
 0x71011a2500,unresolved,4,
 0x71011ad358,unresolved,8,
+0x71011adbb8,section,1,"classes: own-table 1; own-table compared: 0x71011adbb8: all 49 two-byte entries of the switch's jump table are byte-equal with the original's at 0x710164d11a, from the same base, and each leads inside the function; by: Claude; on: 2026-12-24; why: lanec5: a byte match whose only unchecked reference is its own switch jump table"
 0x71011b33cc,unresolved,8,
 0x71011b350c,unresolved,8,
 0x71011bf744,unresolved,4,
