@@ -1,5 +1,5 @@
 // CPlayerInfo's unit (the class name from reflection; the object is 0x400 bytes): its constructor.
-// Inferred names, layouts and comments are unchecked unless marked inferred from the constructor.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

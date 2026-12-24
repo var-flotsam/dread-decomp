@@ -4,8 +4,7 @@
 // The manager that fn_71011a870c builds (0x1e8 bytes, created lazily through g_unk_71726b0cd8 by
 // fn_710081348c's unit): seven debug-overlay models it loads in its constructor (the paths are
 // system/engine/models/{damage,damagehard,selected_hi,selected_lo,sedisolve,sedisolver}.bcmdl and
-// system/fx/custommaterials/immune.bcmdl), two chained maps and two pooled containers. Names and
-// the layout of the parts are placeholders inferred from the code.
+// system/fx/custommaterials/immune.bcmdl), two chained maps and two pooled containers.
 
 #include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"

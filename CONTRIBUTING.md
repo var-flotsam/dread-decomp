@@ -28,8 +28,8 @@ to be purged from the history.
 6. Names you can't justify keep address-based placeholders (`fn_7100123456`, `field_0x18`).
    Real names come from RTTI, reflection data, strings or
    [mercury-engine-data-structures](https://github.com/randovania/mercury-engine-data-structures).
-   An inferred name or a comment is unchecked, and may be wrong, unless it is marked `(checked #N)`, a name in its
-   row of `data/`; names used inside one file (locals, parameters, its own structs) are never marked.
+   An inferred name or a comment is unchecked, and may be wrong, unless marked `(checked #N)`: a comment at its end,
+   a name in its row of `data/`. Names used inside one file (locals, parameters, its own structs) are never marked.
    A member a whole-binary search shows has no meaning anywhere keeps its placeholder as a *documented
    unknown*: a row of kind `name` in `data/documented_unknowns.csv` and a "Documented unknown" comment above it
    (`CLAUDE.md`, "Names"; `tools/documented_unknowns.py --check`). A derived class's `override` of a listed

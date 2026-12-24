@@ -4,8 +4,7 @@
 // The music manager object (0xf18 bytes), built by fn_7100fd3804 into a block the lazily created
 // singleton g_unk_71726bc560 points to. The unit (tools/tu_map.py: unit 2637, 0x7100fd1c7c-
 // 0x7100fdeaa4) reflects sound::CMusicManager::CTunableMusicManager. Only the parts the
-// constructor touches are spelled out; names and the layout of the parts are placeholders
-// inferred from the code.
+// constructor touches are spelled out.
 
 #include "base/UnkChainedMap.h"
 #include "base/global/CRntVector.h"

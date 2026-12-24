@@ -190,7 +190,7 @@ their addresses): the tools find padding by those names only. Each function of t
 
 ## Conventions (CLAUDE.md, condensed)
 
-- Names and comments in the sources are guesses unless marked `(checked #N)`: where the disassembly says otherwise, it
+- Inferred names and comments in the sources are guesses unless marked `(checked #N)`: where the disassembly says otherwise, it
   is right.
 - Unknown names: `fn_<addr>`, `g_unk_<addr>`, structs `Unk<Something>` with `field_0x<off>` and padding
   `pad_0x<off>[n]`; use `static_assert(__builtin_offsetof(...))` for deep offsets. Real names only for
