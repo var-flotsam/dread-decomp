@@ -4896,7 +4896,7 @@ address,size,name,name_source,subsystem,status
 0x7100ca1e50,88,fn_7100ca1e50,unknown,game?,O
 0x7100ca1ea8,36,fn_7100ca1ea8,unknown,game?,O
 0x7100ca1ecc,380,fn_7100ca1ecc,unknown,game?,O
-0x7100ca2048,1292,fn_7100ca2048,unknown,game?,U
+0x7100ca2048,1292,fn_7100ca2048,unknown,game?,O
 0x7100ca2554,40,fn_7100ca2554,unknown,game?,O
 0x7100ca257c,1020,fn_7100ca257c,unknown,game?,U
 0x7100ca2978,564,fn_7100ca2978,unknown,game?,O

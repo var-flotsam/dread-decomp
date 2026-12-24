@@ -105,6 +105,8 @@ struct UnkCoreXOwner_l4da0a0 {
     void* field_0x280;
     u8 pad_0x288[0x60];
     UnkTimelineComponent* timeline;  // 0x2e8
+
+    Vector3 Position() const { return Vector3(x, y, z); }
 };
 static_assert(__builtin_offsetof(UnkCoreXOwner_l4da0a0, timeline) == 0x2e8, "layout");
 
@@ -116,6 +118,9 @@ struct UnkCoreXPoint_l4da0a0 {
         reinterpret_cast<a_u32*>(this)[0] = reinterpret_cast<const a_u32*>(&o)[0];
         reinterpret_cast<a_u32*>(this)[1] = reinterpret_cast<const a_u32*>(&o)[1];
     }
+
+    const f32& X() const { return x; }
+    const f32& Y() const { return y; }
 };
 
 struct UnkCoreXSteer_l4da0a0 {
@@ -127,8 +132,9 @@ struct UnkCoreXSteer_l4da0a0 {
     f32 timer;     // 0x28
     f32 cooldown;  // 0x2c
 
-    // The corner of the area on the given side of an axis.
-    UnkCoreXPoint_l4da0a0 Corner(s32 side) const { return side > 0 ? max : min; }
+    // The corners of the area.
+    UnkCoreXPoint_l4da0a0 Min() const { return min; }
+    UnkCoreXPoint_l4da0a0 Max() const { return max; }
 };
 
 struct UnkCoreXAI_l4da0a0 {
@@ -165,9 +171,8 @@ static inline f32 InvLength(const Vector3& v) {
     return 1.0f / (sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
 }
 
-template <class T>
-static inline const T& Pick(bool first, const T& a, const T& b) {
-    return first ? a : b;
+static inline f32 Gap(const f32& a, const f32& b) {
+    return fabsf(a - b);
 }
 
 static inline s32 Sign(f32 v) {
@@ -205,17 +210,18 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
     bool enemy = life && Is_l4da0a0<fn_71008b3b04>(life->char_class);
     void* effects = self->owner->field_0x280;
     UnkTimelineComponent* timeline = self->owner->timeline;
-    bool has_all = (movement != nullptr) & (life != nullptr) & enemy;
-    if (!has_all || !effects || !timeline || life->state == 2)
+    UnkCoreXSteer_l4da0a0* s = &self->steer;
+    bool ready = movement && life && enemy;
+    if (!ready || !effects || !timeline || life->state == 2)
         return;
 
     fn_71003ae15c(reinterpret_cast<UnkBossAI_l3ae15c*>(self), dt);
-    UnkCoreXSteer_l4da0a0* s = &self->steer;
     if (s->cooldown > 0.0f)
         s->cooldown -= dt;
     bool can_turn = s->params->max_turn > 0.0f;
     s->timer += dt;
     bool turn_ready = !(s->timer < s->params->turn_delay);
+    bool limits_turn = can_turn && turn_ready;
     switch (s->state) {
     case 1:
         if (s->timer >= 0.2f && !HasLockOnMissile()) {
@@ -239,7 +245,8 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
     f32 vy = movement->velocity.y;
     f32 vz = movement->velocity.z;
     f32 inv = 1.0f / (sqrtf(vx * vx + vy * vy + vz * vz) + 0.0001f);
-    Vector3 heading(vx * inv, vy * inv, vz * inv);
+    const Vector3 heading(vx * inv, vy * inv, vz * inv);
+    Vector3 turned = heading;
 
     UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     UnkCoreXOwner_l4da0a0* owner = self->owner;
@@ -250,34 +257,36 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
     Vector3 dir(inv * change.x, inv * change.y, inv * change.z);
 
     f32 accel = s->params->accel;
-    if (can_turn && turn_ready) {
+    if (limits_turn) {
         f32 angle = acosf(Clamp(Dot(dir, heading), -1.0f, 1.0f));
         f32 max_turn = s->params->max_turn * 3.141592653589793 / 180.0;
         if (angle > max_turn) {
             const Vector3 up(0.0f, 0.0f, 1.0f);
             f32 turn = Dot(dir, Cross(heading, Negated(up))) < 0.0f ? -max_turn : max_turn;
-            Vector3 turned = RotateVec3AboutZ(heading, turn);
+            Vector3 limited = RotateVec3AboutZ(turned, turn);
             accel = s->params->turn_accel;
-            dir.x = turned.x;
-            dir.y = turned.y;
+            dir.x = limited.x;
+            dir.y = limited.y;
             dir.z = 0.0f;
         }
     }
 
-    Vector3 next(vx + dir.x * accel * dt, vy + dir.y * accel * dt, vz + dir.z * accel * dt);
+    const Vector3 wanted(vx + dir.x * accel * dt, vy + dir.y * accel * dt, vz + dir.z * accel * dt);
+    Vector3 next = wanted;
     f32 radius = fn_7100977b20(movement);
 
-    s32 side = Sign(next.x);
-    UnkCoreXPoint_l4da0a0 corner = s->Corner(side);
-    f32 bound = corner.x;
-    f32 limit = SpeedNearBound(s, speed, radius, fabsf(bound - self->owner->x));
-    f32 along = next.x * side;
+    s32 side = Sign(wanted.x);
+    f32 gap = Gap(side > 0 ? UnkCoreXPoint_l4da0a0(s->max).x : UnkCoreXPoint_l4da0a0(s->min).x,
+self->owner->Position().x);
+    f32 limit = SpeedNearBound(s, speed, radius, gap);
+    f32 along = wanted.x * side;
     next.x = (along < limit ? along : limit) * side;
 
-    side = Sign(next.y);
-    bound = s->Corner(side).y;
-    limit = SpeedNearBound(s, speed, radius, fabsf(bound - self->owner->y));
-    along = next.y * side;
+    side = Sign(wanted.y);
+    gap = Gap(side > 0 ? UnkCoreXPoint_l4da0a0(s->max).y : UnkCoreXPoint_l4da0a0(s->min).y,
+self->owner->Position().y);
+    limit = SpeedNearBound(s, speed, radius, gap);
+    along = wanted.y * side;
     next.y = (along < limit ? along : limit) * side;
 
     next.z = 0.0f;

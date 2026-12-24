@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71002a45cc,584,drafts/game/UnkTU365/UnkTU365_TraceEdges_l2a45cc.cpp,registers or order,92.5,11,lanea7,loop end: the polygon compare has its operands the other way round and sits after the crossed test; the two sa

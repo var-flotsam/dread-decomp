@@ -159,15 +159,11 @@ static inline u32 SideOfEdge_l96fe90(const UnkPolygon_l96fe90* polygon, u32 edge
 }
 
 // A flag that may be unset.
-struct UnkOptionalBool_l96fe90 {
-    bool value;
+struct UnkOptionalFlag_l96fe90 {
+    u8 value;
     bool set;
 
-    bool ValueOr(bool otherwise) const {
-        if (set)
-            return value;
-        return otherwise;
-    }
+    u8 ValueOr(u8 otherwise) const { return set ? value : otherwise; }
 };
 
 // A 2D value copied word by word, as base::math::Vector3 is.
@@ -191,8 +187,8 @@ struct UnkWalker_l96fe90 {
     bool reversed;  // 0x89
     u8 pad_0x8a[2];
     CVector2D position;  // 0x8c
-    u32 start_joint;     // 0x94
-    u32 end_joint;
+    f32 start_offset;    // 0x94
+    f32 end_offset;
     s32 edge;  // 0x9c
     u8 pad_0xa0[8];
     bool turning;  // 0xa8
@@ -209,7 +205,7 @@ struct UnkWalker_l96fe90 {
     Vector3 last_direction;  // 0x130
     bool field_0x13c;
     u8 pad_0x13d[0xb84];
-    UnkOptionalBool_l96fe90 probe_override;  // 0xcc1: whether to probe for the ground, when set
+    UnkOptionalFlag_l96fe90 probe_override;  // 0xcc1: whether to probe for the ground, when set
 
     UnkSegment2D* Segment() { return reinterpret_cast<UnkSegment2D*>(segment); }
 
@@ -247,8 +243,8 @@ struct UnkWalker_l96fe90 {
         position.x = corner.x;
         position.y = corner.y;
         if (!turning) {
-            position.x = ahead * direction.x + position.x;
-            position.y = ahead * direction.y + position.y;
+            position.x += ahead * direction.x;
+            position.y += ahead * direction.y;
         }
         f32 offset = fn_7100977bec(reinterpret_cast<UnkFlagged*>(movement));
         const CVector2D& up = config->field_0x1b1 ? g_unk_710164b314 : normal;
@@ -277,7 +273,7 @@ void fn_710096fe90(UnkWalker_l96fe90* self) {
     f32 t = 0.0f;
     Vector3 ground = self->owner->xform.GetTranslation();
 
-    bool wants_probe = self->probe_override.ValueOr(true);
+    const u8 wants_probe = self->probe_override.ValueOr(true);
     UnkCharacterMovement* probe = self->movement->GetProbe();
     if (wants_probe && probe) {
         Vector3 up = self->movement->GetUp();
@@ -326,7 +322,7 @@ void fn_710096fe90(UnkWalker_l96fe90* self) {
 
     u32 side = SideOfEdge_l96fe90(polygon, self->edge, CVector2D{facing.x, facing.y});
     self->reversed = side == 0 || side == 2;
-    self->start_joint = 0;
+    self->start_offset = 0.0f;
     f32 length = fn_710035e544(reinterpret_cast<const UnkPath442*>(polygon), self->edge);
     f32 travelled = length * t;
     f32 left = length - travelled;

@@ -4,6 +4,7 @@
 #include <float.h>
 #include <stdlib.h>
 
+#include "game/CSwarmControllerComponent.h"
 #include "types.h"
 
 struct UnkSwarmController_ovb6;
@@ -81,10 +82,6 @@ static_assert(__builtin_offsetof(UnkSwarmController_l74bf18, tunables) == 0x1e0,
 
 struct UnkSwarmController_710074bc40;
 struct UnkSwarmPathPos_710074bc40;
-
-// How far it is along the path from one place to another, each given with its distance along the segment there.
-f32 fn_710074bc40(UnkSwarmController_710074bc40* self, const UnkSwarmPathPos_710074bc40& a, f32 fa,
-                  const UnkSwarmPathPos_710074bc40& b, f32 fb);
 
 static inline f32 Between_l74bf18(UnkSwarmController_l74bf18* self, const UnkSwarmPlace_l74bf18& from, f32 from_distance,
                                   const UnkSwarmPlace_l74bf18& to, f32 to_distance) {

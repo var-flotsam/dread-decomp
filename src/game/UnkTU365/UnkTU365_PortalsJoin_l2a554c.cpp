@@ -21,7 +21,7 @@ struct UnkNavPolygon_l2a554c {
     }
 };
 
-static inline const CVector2D& EndOf(const UnkSegment2D& segment) {
+inline const CVector2D& EndOf_l2a554c(const UnkSegment2D& segment) {
     return segment.end;
 }
 
@@ -34,8 +34,8 @@ struct UnkNavPortal_l2a554c {
     CVector2D point_a;
     CVector2D point_b;
 
-    CVector2D PointA() const { return polygon_a ? EndOf(polygon_a->Edge(edge_a)) : point_a; }
-    CVector2D PointB() const { return polygon_b ? EndOf(polygon_b->Edge(edge_b)) : point_b; }
+    CVector2D PointA() const { return polygon_a ? EndOf_l2a554c(polygon_a->Edge(edge_a)) : point_a; }
+    CVector2D PointB() const { return polygon_b ? EndOf_l2a554c(polygon_b->Edge(edge_b)) : point_b; }
 };
 
 // Whether v lies within a unit of target.

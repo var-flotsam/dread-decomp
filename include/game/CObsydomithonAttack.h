@@ -11,3 +11,4 @@ struct UnkObsydomithonAttack_b39;
 void fn_710062a268(void* attack, bool value);
 f32 fn_7100629368(UnkObsydomithonAttack_b39* self);
 extern base::global::CStrId g_unk_71726f8e10 __attribute__((visibility("hidden")));
+extern f32 g_unk_7101a57428;

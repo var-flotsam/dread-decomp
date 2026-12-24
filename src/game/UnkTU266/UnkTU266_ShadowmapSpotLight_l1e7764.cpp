@@ -40,7 +40,7 @@ struct UnkLightOwner_l1e7764 {
 static_assert(__builtin_offsetof(UnkLightOwner_l1e7764, target) == 0x128, "layout");
 static_assert(__builtin_offsetof(UnkLightOwner_l1e7764, field_0xb0) == 0xb0, "layout");
 
-void fn_71001e7a18(UnkLightOwner_l1e7764* self);
+bool fn_71001e7a18(UnkLightOwner_l1e7764* self);
 
 void fn_71001e7764(UnkLightOwner_l1e7764* self, void* unused, void* unused2, const u32* viewport) {
     if (!fn_71001cb51c(self->target))

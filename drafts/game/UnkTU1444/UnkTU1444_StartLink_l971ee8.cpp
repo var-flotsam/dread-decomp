@@ -51,9 +51,9 @@ extern const f32 g_unk_710164b31c[3] __attribute__((visibility("hidden")));
 // The track the state's requests go to.
 static const u64 kTrack_l971ee8 = 0xf4061ff25a2163d6;
 
-static inline bool IsNearZero(f32 v, f32 tolerance) { return v - tolerance <= 0.0f && v + tolerance >= 0.0f; }
+inline bool IsNearZero(f32 v, f32 tolerance) { return v - tolerance <= 0.0f && v + tolerance >= 0.0f; }
 
-static inline bool IsNearZero(const Vector3& v, f32 tolerance) {
+inline bool IsNearZero(const Vector3& v, f32 tolerance) {
     return IsNearZero(v.x, tolerance) && IsNearZero(v.y, tolerance) && IsNearZero(v.z, tolerance);
 }
 
@@ -227,32 +227,32 @@ struct UnkAction_l971ee8 {
     }
 };
 
-static inline UnkAction_l971ee8* FindAction(UnkAnimationComponent* animation, u64 key) {
+inline UnkAction_l971ee8* FindAction(UnkAnimationComponent* animation, u64 key) {
     return static_cast<UnkAction_l971ee8*>(fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                                                          reinterpret_cast<void*>(key)));
 }
 
-static inline Vector3 Column(const Matrix44& m, int i) { return Vector3(m.m[i], m.m[4 + i], m.m[8 + i]); }
+inline Vector3 Column(const Matrix44& m, int i) { return Vector3(m.m[i], m.m[4 + i], m.m[8 + i]); }
 
-static inline bool Play(UnkState_l971ee8* self, const CStrId& name, bool flag) {
+inline bool Play(UnkState_l971ee8* self, const CStrId& name, bool flag) {
     return fn_7100972fd8(reinterpret_cast<UnkUnit1444_l972fd8*>(self), name, flag);
 }
 
 // Whether the link's action may start now.
-static inline bool CanStart(UnkState_l971ee8* self) {
+inline bool CanStart(UnkState_l971ee8* self) {
     return !fn_71010cab0c(self->movement) || fn_71011782ec(self->owner->animation, kTrack_l971ee8);
 }
 
-static inline bool IsSideMovement(base::reflection::ReflectedObject* movement) {
+inline bool IsSideMovement(base::reflection::ReflectedObject* movement) {
     return movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71009b57c4());
 }
 
 // Whether the movement goes the way it faces.
-static inline bool GoesForward(UnkMovement_l971ee8* movement) {
+inline bool GoesForward(UnkMovement_l971ee8* movement) {
     return Dot(movement->facing, movement->Direction()) > 0.9f;
 }
 
-static inline Matrix44 Identity() {
+inline Matrix44 Identity() {
     Matrix44 matrix;
     for (s32 i = 0; i < 16; ++i)
         matrix.m[i] = 0.0f;
@@ -264,11 +264,11 @@ static inline Matrix44 Identity() {
 }
 
 // Turns `matrix` by three angles.
-static inline void Rotate(Matrix44* matrix, const Vector3& angles) {
+inline void Rotate(Matrix44* matrix, const Vector3& angles) {
     CopyMatrix(matrix, fn_71000127c8(fn_7100078e54(angles.x, angles.y, angles.z), *matrix));
 }
 
-static inline UnkNavMeshManager* NavMeshManager() {
+inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
         manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
@@ -279,7 +279,7 @@ static inline UnkNavMeshManager* NavMeshManager() {
 }
 
 // The unit normal of the cell side the link starts from, zero when it names none.
-static inline Vector3 SideNormal(UnkNavMesh* mesh, const UnkLink_l971ee8& link) {
+inline Vector3 SideNormal(UnkNavMesh* mesh, const UnkLink_l971ee8& link) {
     if (link.side == 0xff)
         return Vector3(0.0f, 0.0f, 0.0f);
     UnkNavMeshSideSegment segment;
@@ -298,19 +298,19 @@ static inline Vector3 SideNormal(UnkNavMesh* mesh, const UnkLink_l971ee8& link) 
 }
 
 // The action's motion over its whole length, every part.
-static inline void Sample(UnkAction_l971ee8* action, UnkStruct_71007142e8* motion) {
+inline void Sample(UnkAction_l971ee8* action, UnkStruct_71007142e8* motion) {
     UnkMotionTracks* tracks = reinterpret_cast<UnkMotionTracks*>(action->variants);
     UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
     fn_7100b8b3bc(reinterpret_cast<UnkTimeline*>(action), motion, tracks, &flags.bits, 0.0f, action->frame_count);
 }
 
 // The motion's translation turned by `angles`.
-static inline Vector3 MovedBy(const UnkStruct_71007142e8& motion, const Vector3& angles) {
+inline Vector3 MovedBy(const UnkStruct_71007142e8& motion, const Vector3& angles) {
     return fn_7100714d78(&motion.xform, reinterpret_cast<const Matrix44*>(&angles));
 }
 
 // The motion's matrix without its translation.
-static inline Matrix44 RotationOf(const UnkStruct_71007142e8& motion) {
+inline Matrix44 RotationOf(const UnkStruct_71007142e8& motion) {
     Matrix44 rotation;
     CopyMatrix(&rotation, fn_710002614c(reinterpret_cast<const Matrix44*>(&motion.xform)));
     rotation.m[3] = 0.0f;

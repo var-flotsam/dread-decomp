@@ -1,8 +1,9 @@
 #pragma once
 
-// CScorpiusAIComponent: functions of this translation unit that other files call (tools/tu_map.py unit 1027,
+// CScorpiusAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1027,
 // 0x7100690c70-0x7100698984). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkScorpiusAI_b59a4;
@@ -16,3 +17,4 @@ void* fn_7100692bb0(void* owner);
 // Leaves the stage: `stop` clears the started flag and tells the target's state machine; `alternate` as above.
 void fn_7100692c8c(CScorpiusAIComponent* self, bool stop, bool alternate);
 char* fn_710069408c(char* p0);
+__attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_7172704208[2];

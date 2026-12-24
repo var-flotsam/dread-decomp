@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100976dd4,1380,drafts/game/CCharacterMovement/CCharacterMovement_FixPosition_l976dd4.cpp,control flow,16.2,286,laneb5,control flow only around the two flags: 91.4% of opcodes in order; the hit loop and the position update line u
+0x7100976dd4,1380,drafts/game/CCharacterMovement/CCharacterMovement_FixPosition_l976dd4.cpp,control flow,7.5,314,laneb15,calls right; opcodes 92.8% in order in the draft kept. The original holds one more value in a callee-saved reg

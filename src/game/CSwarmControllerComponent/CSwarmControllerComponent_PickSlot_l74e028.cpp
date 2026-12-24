@@ -1,6 +1,7 @@
 // CSwarmControllerComponent's unit: looks up a slot by key in the component's flat map, takes the entry it
 // names, rolls a random chance against the entry's probability and, if the slot is free, returns it.
 // Names and layouts are placeholders.
+#include "game/CSwarmControllerComponent.h"
 #include "types.h"
 
 extern "C" int rand();
@@ -46,8 +47,6 @@ struct UnkSwarmController_l74e028 {
     UnkSwarmKey_l74e028* keys;     // 0xf8
     u32 count;                     // 0x100
 };
-
-bool fn_7100749ebc(UnkSwarmController_l74e028* self, UnkSwarmSlot_l74e028* slot);
 
 static inline UnkSwarmSlot_l74e028* Find(UnkSwarmController_l74e028* self, const UnkSwarmKey_l74e028& key) {
     const UnkSwarmKey_l74e028* keys = self->keys;

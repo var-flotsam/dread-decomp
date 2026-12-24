@@ -6,6 +6,10 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkSwarmController_l74e028;
+struct UnkSwarmSlot_l74e028;
+struct UnkSwarmController_710074bc40;
+struct UnkSwarmPathPos_710074bc40;
 struct UnkSwarmController_l74b57c;
 struct UnkSwarmMember_l74b57c;
 struct UnkSwarmController_ovb6;
@@ -31,3 +35,7 @@ extern void* g_unk_7101a6dc58[];
 UnkSwarmNode_l73f888* fn_7100749e44(UnkFlockingSwarm_l73f888* self, UnkSwarmNodeKey_l73f888* id);
 void fn_7100748234(UnkSwarmController_ovb6* self, UnkSwarmGroup_ovb6* group);
 void fn_710074b680(UnkSwarmController_l74b57c* self, UnkSwarmMember_l74b57c* member, void* alert, bool forced);
+void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
+bool fn_7100749ebc(UnkSwarmController_l74e028* self, UnkSwarmSlot_l74e028* slot);
+// How far it is along the path from one place to another, each given with its distance along the segment there.
+f32 fn_710074bc40(UnkSwarmController_710074bc40* self, const UnkSwarmPathPos_710074bc40& a, f32 fa, const UnkSwarmPathPos_710074bc40& b, f32 fb);
