@@ -1,7 +1,7 @@
 // CBreakableVignetteComponent's unit (tools/tu_map.py): the component's update. After the base one
-// (fn_710024fb24), an armed (+0x3a) vignette that isn't broken yet (+0x39) breaks when the player's
+// (fn_710024fb24), while +0x3a is set and vignette_disabled (+0x39) is not, tests whether the player's
 // position (the translation column of fn_7100dec788's transform, projected to 2D by fn_710007b430)
-// is inside its shape (+0x30, vtable slot 0x50): the break of fn_710076351c
+// is inside its shape (+0x30, vtable slot 0x50) and, when it is, runs the body of fn_710076351c
 // (src/game/CBreakableVignetteComponent/CBreakableVignetteComponent_Break_A5_b66.cpp), inlined.
 // Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
@@ -54,8 +54,8 @@ struct UnkBreakableVignette_bvc {
     u8 pad_0x20[0x10];
     UnkVignetteShape_bvc* shape;  // 0x30
     u8 pad_0x38;
-    bool broken;  // 0x39
-    bool armed;   // 0x3a
+    bool vignette_disabled;  // 0x39
+    bool armed;              // 0x3a
     u8 pad_0x3b[5];
     UnkKeyed_bvc* field_0x40;
     u8 pad_0x48[0x18];
@@ -63,11 +63,11 @@ struct UnkBreakableVignette_bvc {
 };
 
 static inline void Break_bvc(UnkBreakableVignette_bvc* self) {
-    if (self->broken)
+    if (self->vignette_disabled)
         return;
-    self->broken = true;
+    self->vignette_disabled = true;
     auto show = reinterpret_cast<u32 (*)(UnkRenderManager*, bool, u64, u32, bool)>(fn_7100219c6c);
-    while (show(g_unk_7101d47300, !self->broken, self->field_0x40->key, 0, false) == 2) {
+    while (show(g_unk_7101d47300, !self->vignette_disabled, self->field_0x40->key, 0, false) == 2) {
     }
     fn_7100762f64(reinterpret_cast<UnkBreakableVignette_A5_b66*>(self));
     u64 value = self->field_0x18;
@@ -76,7 +76,7 @@ static inline void Break_bvc(UnkBreakableVignette_bvc* self) {
 
 void CBreakableVignetteComponent_UpdateCheckPlayerInsideShape(UnkBreakableVignette_bvc* self) {
     fn_710024fb24(self);
-    if (self->broken || !self->armed)
+    if (self->vignette_disabled || !self->armed)
         return;
     UnkPlayerTransform_bvc* player = reinterpret_cast<UnkPlayerTransform_bvc*>(fn_7100dec788(g_unk_7101d47310));
     CVector2D point;

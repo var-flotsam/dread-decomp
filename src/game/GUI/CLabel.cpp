@@ -342,7 +342,7 @@ struct UnkLabelLayout {
     u8 unk_0x8[0x17d];
     bool field_0x185;  // the label keeps its own width (+0x2a8) rather than its derived one
     u8 unk_0x186[0x92];
-    UnkLayoutText text;  // +0x218: the text shown
+    UnkLayoutText localized_text;  // +0x218: the text shown
     u8 unk_0x238[0x20];
     bool dirty;  // +0x258
     u8 unk_0x259[0x7];
@@ -363,7 +363,7 @@ struct UnkLabelLayout {
     u32 field_0x30c;           // cleared with +0x310 by one 8-byte store at the layout's start
     u32 field_0x310;
 };
-static_assert(__builtin_offsetof(UnkLabelLayout, text) == 0x218, "UnkLabelLayout placeholder layout");
+static_assert(__builtin_offsetof(UnkLabelLayout, localized_text) == 0x218, "UnkLabelLayout placeholder layout");
 static_assert(__builtin_offsetof(UnkLabelLayout, lines) == 0x2c0, "UnkLabelLayout placeholder layout");
 static_assert(__builtin_offsetof(UnkLabelLayout, fixed_advance) == 0x308, "UnkLabelLayout placeholder layout");
 static_assert(__builtin_offsetof(UnkLabelLayout, field_0x310) == 0x310, "UnkLabelLayout placeholder layout");
@@ -439,7 +439,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
             return;
         }
     }
-    if (!self->text.chars || self->text.chars[0] == 0) {
+    if (!self->localized_text.chars || self->localized_text.chars[0] == 0) {
         self->dirty = false;
         return;
     }
@@ -473,7 +473,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
     bool new_line = true;
     u32 color = '0';
     for (;;) {
-        if (i >= (self->text.chars ? self->text.count : 0))
+        if (i >= (self->localized_text.chars ? self->localized_text.count : 0))
             break;
         if (new_line || line->runs.count >= self->max_runs) {
             line = static_cast<UnkLabelLine*>(AllocateObject(sizeof(UnkLabelLine), 0xc));
@@ -534,15 +534,15 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
         u32 control = 0;
         s32 last_break = -1;
         for (;;) {
-            const char32_t* chars = self->text.chars;
-            if (i >= (chars ? self->text.count : 0)) {
+            const char32_t* chars = self->localized_text.chars;
+            if (i >= (chars ? self->localized_text.count : 0)) {
                 new_line = false;
                 break;
             }
             const char32_t* p = chars ? chars : U"";
             u32 c = p[i];
             if (c == '{') {
-                u32 n = chars ? self->text.count : 0;
+                u32 n = chars ? self->localized_text.count : 0;
                 if (i + 4 <= n && p[i + 3] == '}') {
                     u32 c1 = p[i + 1];
                     if ((c1 | 0x20) == 'c') {
@@ -642,7 +642,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
                             if (j == 0) {
                                 i = 0;
                             } else {
-                                const char32_t* q = self->text.chars ? self->text.chars : U"";
+                                const char32_t* q = self->localized_text.chars ? self->localized_text.chars : U"";
                                 i = q[j] - 1 < 9 ? i - 2 : j;
                             }
                         }
@@ -755,7 +755,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
                                 next_break = -1;
                             } else if (i != 0) {
                                 // Back to before the tag's '@'.
-                                const char32_t* q = self->text.chars ? self->text.chars : U"";
+                                const char32_t* q = self->localized_text.chars ? self->localized_text.chars : U"";
                                 do {
                                     u32 c2 = q[i];
                                     --i;

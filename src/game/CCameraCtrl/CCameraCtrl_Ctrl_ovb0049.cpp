@@ -81,7 +81,7 @@ struct UnkCameraCtrl_ovb0049 {
     u8 pad_0x36[0x2];
     UnkCameraPose_ovb0049 previous;  // 0x38
     UnkCameraPose_ovb0049 current;   // 0x68
-    bool interp_on_possess;
+    bool field_0x98;
     u8 pad_0x99[0x3];
     s32 mode;  // 0x9c
     f32 blend;  // 0xa0

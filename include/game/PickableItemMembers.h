@@ -9,6 +9,6 @@
 class CActor;
 class CPickableItemComponent;
 
-// The actors of the vignettes, each with a callback in the set its CBreakableVignetteComponent calls when it breaks
-// (fn_71009d2558 adds them, fn_71009d4b80 takes one out). The name is inferred.
+// The actors of the vignettes, each with a callback in the set of its component that CBreakableVignetteComponent_Break
+// calls (fn_71009d2558 adds them, fn_71009d4b80 takes one out). The name is inferred.
 using VignetteCallbacks = base::global::CRntSmallDictionary<CActor*, base::DeferredCallback<CActor*>>;

@@ -1,6 +1,6 @@
 // CInventoryComponent unit (tools/tu_map.py unit 2710): sets the amount of one item. It stores the amount, writes it to
-// the game blackboard, tells the player's gun listeners, and reports a first pick-up of a unique item or tank to the
-// report board. Inferred names, layouts and comments are unchecked unless marked.
+// the game blackboard, tells the player's gun listeners, and, for an amount above zero, reports an item that
+// item_is_ability (+0x90) holds to the report board. Inferred names, layouts and comments are unchecked unless marked.
 #include <new>
 
 #include "base/UnkNoArg.h"
@@ -61,12 +61,12 @@ struct UnkItemGameManager_l142a28 {
     u8 dispatcher[1];  // 0x1ba8
 };
 
-// The items the reports know: true for a unique item, false for a tank.
+// The items reported: true for one reported as an ability, false for one reported as an item.
 struct UnkKnownItems_l142a28 : CRntSmallDictionary<CStrId, bool> {
     bool Contains(const CStrId& id) const { return Find(id) != End(); }
 
     // The flag of an item the dictionary contains.
-    bool IsUnique(const CStrId& id) const {
+    bool IsAbility(const CStrId& id) const {
         u64 index = 0;
         for (; index < count; ++index)
             if (keys[index] == id)
@@ -86,10 +86,10 @@ struct UnkInventory_l142a28 {
     u8 pad_0x38[0x8];
     CRntDictionary<CStrId, f32*> amounts;     // 0x40
     CStrId section;                           // 0x88: the blackboard section the amounts are kept in
-    UnkKnownItems_l142a28 known;              // 0x90
+    UnkKnownItems_l142a28 item_is_ability;    // 0x90
 };
 static_assert(__builtin_offsetof(UnkInventory_l142a28, section) == 0x88, "layout");
-static_assert(__builtin_offsetof(UnkInventory_l142a28, known) == 0x90, "layout");
+static_assert(__builtin_offsetof(UnkInventory_l142a28, item_is_ability) == 0x90, "layout");
 
 // The report board (0x30 bytes): the records and a flag.
 struct UnkReportBoard_l142a28 {
@@ -204,13 +204,13 @@ void fn_7101142a28(UnkInventory* inventory, const CGameBBPropID& item, bool a, b
 
     if (!c || !Board()->enabled || !self->owner->reports_items)
         return;
-    bool known = self->known.Contains(item.id);
+    bool known = self->item_is_ability.Contains(item.id);
     if (!(amount > 0.0f) || !known)
         return;
 
-    bool unique = self->known.IsUnique(item.id);
+    bool is_ability = self->item_is_ability.IsAbility(item.id);
     CRntVector<UnkRecord_7101147868> records(0xf);
-    if (unique) {
+    if (is_ability) {
         s64 index = ItemIndex(item.id);
         if (index >= 0) {
             fn_71003af880(&records, UnkRecord_7101147868(g_unk_7172a093a0, index));
