@@ -5,10 +5,10 @@ Library functions (status L: nn::atk, SDK, runtime, Lua standard library) are ex
 from the totals, like BotW's "library function" status.
 
 The default output is three figures (owner, 2026-12-15, the friction audit's 2.10: work is steered by done):
-done (`O`, or `m` proved equivalent), the headline (matching and clean in form, below; it needs check.py's
-cache) and `U` left. Every other figure is behind a flag: `--status` (matching, usable, done, tested and the
-table by status), `--subsystems` (the table by subsystem, `--top` rows; inferred '?' subsystems are folded in),
-`--quality`, `--fuzzy`, `--origin`, `--units` and the slices. `--no-headline` leaves the headline out (a quick
+done (`O`, or `m` proved equivalent), the headline ("matched, clean code", below; it needs check.py's
+cache) and `U` left; and read and right, below. Every other figure is behind a flag: `--status` (matching,
+usable, done, tested and the table by status), `--subsystems` (the table by subsystem, `--top` rows; inferred '?'
+subsystems are folded in), `--quality`, `--fuzzy`, `--origin`, `--units` and the slices. `--no-headline` leaves the headline out (a quick
 run: tools/verify.py).
 
 The expensive figures (the headline's parts, `--quality`, and the reflection sub-families) are memoised under
@@ -43,12 +43,14 @@ generated share verifies correctness but does not count toward it. It reads chec
 (build/check/<version>/**/*.o.diff.json, the object that defines each function), so run check.py first.
 
 `--quality` reports the qualities each function needs, apart (owner, 2026-11-13): the bytes match, and the
-source is clean in form. Its headline (owner, 2026-11-23) is *matching and clean in form*: a function that
+source is clean in form. Its headline (owner, 2026-11-23) is *matched, clean code* (so called since 2026-12-24;
+"matching and clean in form" before, and `finished` in some code and data columns): a function that
 byte-matches, has no steering form and is hand-written (the row "byte-matching, hand-written, no steering form":
 none of tools/fakematch.py's steering forms in the function), or comes from a generated family whose sampled read
 in data/family_reads.csv passed ("generated, read and passed"). "Complete" keeps its strict meaning (matching,
-readable, real names); the headline does not claim it. Identical behaviour with other bytes (verified equivalent)
-has a row of its own: acceptable now, a match later. The same figures go under the handoff's table with --handoff
+readable, real names); the headline does not claim it: a hand-written function's names and comments are not looked at.
+*Read and right* (owner, 2026-12-24) is a figure of its own beside it (READ_RIGHT, with why it has no number yet).
+Identical behaviour with other bytes (verified equivalent) has a row of its own: acceptable now, a match later. The same figures go under the handoff's table with --handoff
 when check.py's cache is there, the headline first.
 
 Names are a second figure beside the headline, not a cut to it (reporting only; no figure above changes). Of the
@@ -287,7 +289,7 @@ COUNT_FIXED_STORES = True
 # does the mark itself (quality_by_address), for a form the scan does not see.
 STEERING = ("offset-cast", "offset-form", "offset-helper", "volatile", "empty-block", "barrier", "barrier-no-comment",
             "goto-no-comment", "inlining", "union", "tag", "padding") + (("fixed-store",) if COUNT_FIXED_STORES else ())
-# "complete" is the key of the hand-written part of the headline (matching and clean in form); the key keeps its
+# "complete" is the key of the hand-written part of the headline (matched, clean code); the key keeps its
 # old spelling for tools/tu_status.py and the JSON report, the label says what the row tests.
 QUALITIES = {
     "complete": "Byte-matching, hand-written, no steering form",
@@ -435,7 +437,11 @@ def quality_report(version: str, rows: list[dict], verified: frozenset[int] | No
     return out
 
 
-HEADLINE = "Matching and clean in form"
+HEADLINE = "Matched, clean code"
+# No record covers all of a function's names and comments. A family read is of a sample, and asks for placeholders and
+# false comments, not for every name. A number needs a row per function: the reader, and a hash of the text read.
+READ_RIGHT = ("read and right (names and comments read against the original by someone other than the writer): not "
+              "counted yet, no record says which functions were")
 
 
 def headline(q: dict, n: dict | None) -> dict:
@@ -478,8 +484,8 @@ def quality_line(q: dict, overall: dict, n: dict | None = None) -> str:
             f"{pct('match_steered')}); identical behaviour with other bytes {pct('equivalent')} "
             f"({q['equivalent']['functions']:,} functions, proved, a match for later); tested (same instructions, the emulator "
             f"test alone, tier 3) {pct('tested')} ({q['tested']['functions']:,} functions); functional (same results "
-            f"on every input tried, tier 3) {pct('functional')} ({q['functional']['functions']:,} functions). Names are a second "
-            "figure, on the next line.")
+            f"on every input tried, tier 3) {pct('functional')} ({q['functional']['functions']:,} functions). "
+            f"{READ_RIGHT[0].upper()}{READ_RIGHT[1:]}. Names are a second figure, on the next line.")
 
 
 # Names (CLAUDE.md, "Purpose and completion" and "Names"). A placeholder is a name that says only where something
@@ -1330,6 +1336,7 @@ def summary_lines(overall: dict, h: dict | None, why_not: str = "") -> list[str]
                    f"{100 * h['bytes'] / total:.4f}% of code ({h['functions']:,} functions)")
     else:
         out.append(f"headline: not computed ({why_not})")
+    out.append(READ_RIGHT)
     out.append(f"U left (not decompiled): {u['functions']:,} functions, {u['bytes']:,} bytes, "
                f"{100 * u['bytes'] / total:.4f}% of code")
     return out

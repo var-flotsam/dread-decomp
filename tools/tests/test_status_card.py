@@ -102,7 +102,7 @@ class Card(unittest.TestCase):
             {"label": "Lifted code", "state": "9 functions (0.01 MB) still to replace with matching code"},
             {"label": "Windows build", "state": "Compile only"}])
         md = "\n".join(sc.markdown(c, image=False))
-        self.assertIn("| Whole binary | **60.00%** | **12.50%** | 0.00 MB (1 functions) |", md)
+        self.assertIn("| Whole binary | **60.00%** | **12.50%** | not counted yet | 0.00 MB (1 functions) |", md)
         self.assertIn("| Linux build | Boots past `fn_7100000010` |", md)
         self.assertIn("12.5%", sc.svg(c))
 

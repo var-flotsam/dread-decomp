@@ -390,7 +390,7 @@ class Weekly(unittest.TestCase):
                          (15.5, 2, 3))
         self.assertEqual(dict(w["2026-11-30"]["kinds"]), {"matching": 10.0, "naming": 5.5})
         table = daily.cost_table(w, {"before": 20.0, "2026-11-30": 21.5, "2026-12-07": None})
-        self.assertIn("| Week of | Dollars | matching | naming | tools | Priced | Clean in form | Per point |", table)
+        self.assertIn("| Week of | Dollars | matching | naming | tools | Priced | Matched, clean code | Per point |", table)
         self.assertIn("| 2026-11-30 | $15.50 | $10.00 | $5.50 | $0.00 | 2 of 3 | +1.50 pt | $10 |", table)
         self.assertIn("| 2026-12-07 | $2.00 | $0.00 | $0.00 | $2.00 | 1 of 1 | n/a | n/a |", table)
 
