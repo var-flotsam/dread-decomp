@@ -446,7 +446,7 @@ address,size,name,name_source,subsystem,status
 0x7100e19b40,756,fn_7100e19b40,unknown,engine/reflection?,O
 0x7100e19e34,336,fn_7100e19e34,unknown,engine/reflection?,O
 0x7100e19f84,760,fn_7100e19f84,unknown,engine/reflection?,M
-0x7100e1a27c,4196,fn_7100e1a27c,unknown,engine/reflection?,U
+0x7100e1a27c,4196,fn_7100e1a27c,unknown,engine/reflection?,O
 0x7100e1b2e0,744,fn_7100e1b2e0,unknown,engine/reflection?,O
 0x7100e1b5c8,12,fn_7100e1b5c8,unknown,engine/reflection?,O
 0x7100e1b5d4,12,fn_7100e1b5d4,unknown,engine/reflection?,O
@@ -3177,7 +3177,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb408c,316,fn_7100eb408c,unknown,engine/reflection?,O
 0x7100eb41c8,436,fn_7100eb41c8,unknown,unknown,O
 0x7100eb437c,400,fn_7100eb437c,unknown,unknown,O
-0x7100eb4510,9292,fn_7100eb4510,unknown,engine/reflection?,U
+0x7100eb4510,9292,fn_7100eb4510,unknown,engine/reflection?,O
 0x7100eb695c,492,fn_7100eb695c,unknown,engine/reflection?,O
 0x7100eb6b48,388,minimap::CAnimatedValue::SAnimConfig::refl_InitClass,reflection,engine/reflection?,O
 0x7100eb6ccc,1292,fn_7100eb6ccc,unknown,engine/reflection?,O
@@ -3200,7 +3200,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb9b90,3844,fn_7100eb9b90,unknown,engine/reflection?,U
 0x7100ebaaa0,7496,fn_7100ebaaa0,unknown,engine/reflection?,U
 0x7100ebc7f0,1404,fn_7100ebc7f0,unknown,engine/reflection?,m
-0x7100ebcd70,3252,fn_7100ebcd70,unknown,engine/reflection?,U
+0x7100ebcd70,3252,fn_7100ebcd70,unknown,engine/reflection?,O
 0x7100ebda30,4796,fn_7100ebda30,unknown,engine/reflection?,m
 0x7100ebecec,12,fn_7100ebecec,unknown,engine/reflection?,O
 0x7100ebecf8,12,fn_7100ebecf8,unknown,engine/reflection?,O
@@ -3310,7 +3310,7 @@ address,size,name,name_source,subsystem,status
 0x7100ec7ad0,12,CProgressStatsManager::CTunableProgressStatManager::refl_Destroy,reflection,game,O
 0x7100ec7adc,8,CProgressStatsManager::CTunableProgressStatManager::refl_CopyAssign,reflection,game,O
 0x7100ec7ae4,8,CProgressStatsManager::CTunableProgressStatManager::refl_MoveAssign,reflection,game,O
-0x7100ec7aec,6996,fn_7100ec7aec,unknown,game?,U
+0x7100ec7aec,6996,fn_7100ec7aec,unknown,game?,O
 0x7100ec9640,320,fn_7100ec9640,unknown,game?,O
 0x7100ec9780,676,fn_7100ec9780,unknown,game?,O
 0x7100ec9a24,316,fn_7100ec9a24,unknown,game?,O

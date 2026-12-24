@@ -83,7 +83,7 @@ void fn_710099295c(UnkFloorSlide_l9931f4* slide, f32 dt) {
         limit += -50.0f;
 
     // The callee's lifted signature returns a byte; only its low bit is the answer.
-    if (fn_7100f0e228(reinterpret_cast<char*>(g_unk_7101d47310->field_0x38)) & 1)
+    if (fn_7100f0e228(reinterpret_cast<char*>(g_unk_7101d47310->field_0x38)))
         self->time += dt;
 
     if (self->distance >= limit || self->time >= self->max_time) {

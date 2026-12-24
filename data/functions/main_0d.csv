@@ -4915,7 +4915,7 @@ address,size,name,name_source,subsystem,status
 0x7100daf1cc,908,fn_7100daf1cc,unknown,engine/reflection?,O
 0x7100daf558,384,base::reflection::refl_InitType<EAmiibo>,reflection,engine/reflection,O
 0x7100daf6d8,4,fn_7100daf6d8,unknown,engine/reflection?,O
-0x7100daf6dc,8712,fn_7100daf6dc,unknown,engine/reflection?,U
+0x7100daf6dc,8712,fn_7100daf6dc,unknown,engine/reflection?,O
 0x7100db18e4,252,fn_7100db18e4,unknown,engine/reflection?,O
 0x7100db19e0,1624,fn_7100db19e0,unknown,engine/reflection?,O
 0x7100db2038,12,fn_7100db2038,unknown,engine/reflection?,O

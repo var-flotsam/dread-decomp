@@ -4655,7 +4655,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac4c60,356,fn_7100ac4c60,unknown,game?,m
 0x7100ac4dc4,252,CProjectileMovement_AddTimelineEntriesAndSetHitPos,inferred,game?,O
 0x7100ac4ec0,268,fn_7100ac4ec0,unknown,game?,M
-0x7100ac4fcc,3008,fn_7100ac4fcc,unknown,game?,U
+0x7100ac4fcc,3008,fn_7100ac4fcc,unknown,game?,O
 0x7100ac5b8c,1852,fn_7100ac5b8c,unknown,game?,U
 0x7100ac62c8,216,fn_7100ac62c8,unknown,game?,O
 0x7100ac63a0,36,fn_7100ac63a0,unknown,game?,O

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001b5348,7532,drafts/game/UnkTU243/UnkTU243_DrawQuads_l1b5348.cpp,operations,5.5,1778,lanec11,operations: 1894 instructions against 1883; 65% of opcodes in the same order counted by position; same frame (

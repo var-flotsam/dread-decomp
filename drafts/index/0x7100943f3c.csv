@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100943f3c,3428,drafts/game/UnkTU1428/UnkTU1428_TrackEdge_l943f3c.cpp,control flow,66.3,288,lanec11,one control-flow difference: 99.7% of opcodes in order. The original keeps a branch (4 instructions) where the

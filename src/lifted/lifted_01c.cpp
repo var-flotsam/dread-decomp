@@ -236,11 +236,6 @@ char* fn_71001c31f0(char* p0, u32 p1, f64 f0) {
     return callee::fn_71001c1030(p0, r0_1, f0);
 }
 
-namespace noret { [[noreturn]] void fn_7101238e20(); }
-void fn_71001c3330() {
-    noret::fn_7101238e20();
-}
-
 namespace callee { char* fn_7100000250(char*, char*, char*); }
 namespace callee { char* fn_71000003d4(char*, char*, u32); }
 namespace fp { void fn_710000051c(); }
