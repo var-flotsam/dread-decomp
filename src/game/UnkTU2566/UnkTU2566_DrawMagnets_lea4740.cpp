@@ -85,12 +85,10 @@ struct UnkMagnetSurfaceIter_lea4740 {
         ref.element = element;
     }
     ~UnkMagnetSurfaceIter_lea4740() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1)
             value.~Value();
-        } else {
+        else if (state != 2)
             return;
-        }
         state = 0;
     }
     CStrId& Index() { return state == 2 ? *ref.index : value.index; }

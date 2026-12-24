@@ -7,6 +7,7 @@
 #include "game/CAbilitySpeedBooster.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlomoFlags.h"
+#include "game/UnkTU1428.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkVec3fOps.h"
@@ -48,8 +49,6 @@ static_assert(__builtin_offsetof(UnkMorphBallMovement_01d8, timer) == 0x2534, "l
 static_assert(__builtin_offsetof(UnkMorphBallMovement_01d8, boost) == 0x2634, "layout");
 
 void fn_7100940490(UnkMorphBallMovement_01d8* self, f32 dt);
-struct UnkBallStep_l942550;
-void fn_7100942550(UnkBallStep_l942550* self, f32 dt);
 
 void fn_71009401d8(UnkMorphBallMovement_01d8* self, f32 dt) {
     fn_71010d7b28(self, dt);

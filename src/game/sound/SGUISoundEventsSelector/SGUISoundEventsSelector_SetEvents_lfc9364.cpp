@@ -88,6 +88,7 @@ static inline UnkTunableLine TextFrom(const UnkTunableLine& text, u32 start) {
     return UnkTunableLine(text.Data() + start, length);
 }
 
+// CLEANUP(steering): union: an entry holds its id in one, so that a move builds it in place and the empty id it leaves is released
 void fn_7100fc9364(UnkSoundSelector_lfc9364* self, const CRntString* names) {
     self->ClearEntries();
     UnkTokens_lfc9364 tokens;

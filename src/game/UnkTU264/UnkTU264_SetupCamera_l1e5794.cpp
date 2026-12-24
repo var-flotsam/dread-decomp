@@ -6,6 +6,7 @@
 #include "game/UnkLightOwner_l1e54e4.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkPoolBox.h"
+#include "game/UnkTU178.h"
 #include "game/UnkTU307.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -28,7 +29,6 @@ UnkMatrix44_197 fn_71000797b4(const UnkVec3_197* a, const UnkVec3_197* b, const 
 base::math::Matrix44 MakeOrthoProjectionMatrixZeroToOne(f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far);
 
 struct UnkFlipState_b0151;
-void fn_710015bf00(bool keep, UnkFlipState_b0151* state);
 
 struct UnkViewMode_l1e5794 {
     u8 pad_0x0[0x20];

@@ -9,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkSamusMovement_l9e13b4.h"
 #include "game/UnkSlomoFlags.h"
+#include "game/UnkTU1428.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkVec3fOps.h"
@@ -36,7 +37,6 @@ void fn_71010d1850(char* p0, f32 f0);
 void fn_710094360c(UnkBallTimers_l94360c* self, f32 dt);
 base::math::Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
 base::math::Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
-bool fn_71009438e8(UnkMorphBallDamp* self);
 void fn_71009439dc(UnkRollMovement_l9439dc* self, const UnkVec3_l9439dc* dir, f32 dt);
 void fn_7100943f3c(UnkMorphBall_l94dba0* self, UnkContact_l94dba0* contact, bool a);
 void fn_7100944ca0(UnkBallMovement_l944ca0* self, const base::math::CVector3D* dir, f32 dt);

@@ -42,7 +42,8 @@ static_assert(sizeof(UnkBillboardDrawableFields) == 0x128, "UnkBillboardDrawable
 
 // The identity: all zero, then the diagonal.
 static inline void SetIdentity(base::math::Matrix44* matrix) {
-    __builtin_memset(matrix->m, 0, sizeof(matrix->m));
+    for (f32& value : matrix->m)
+        value = 0.0f;
     matrix->m[15] = 1.0f;
     matrix->m[10] = 1.0f;
     matrix->m[5] = 1.0f;

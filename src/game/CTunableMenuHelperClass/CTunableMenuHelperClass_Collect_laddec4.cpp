@@ -52,14 +52,13 @@ static inline const CRntString& Read_laddec4(const CStrId& id) {
 
 // An id as a string, destroyed as one.
 struct UnkIdText_laddec4 {
-    union {
-        CRntString str;
-    };
+    alignas(8) u8 storage[sizeof(CRntString)];
 
+    CRntString* Str() { return reinterpret_cast<CRntString*>(storage); }
     explicit UnkIdText_laddec4(const CStrId& id) {
-        CRntString_ConstructFromStrId(&str, reinterpret_cast<const UnkPooledStrId*>(&id));
+        CRntString_ConstructFromStrId(Str(), reinterpret_cast<const UnkPooledStrId*>(&id));
     }
-    ~UnkIdText_laddec4() { CRntString_Destroy(&str); }
+    ~UnkIdText_laddec4() { CRntString_Destroy(Str()); }
 };
 
 // The registered tunable of that name, or the end of the dictionary.
@@ -132,13 +131,13 @@ void fn_7100addec4(UnkTunableMenuHelper_b0105* helper, UnkTunableMenuTable* out,
                 const CStrId* names = path->data;
                 UnkIdText_laddec4 text(names[0]);
                 // The path's names in brackets: "[a] [b]".
-                CRntString_Assign(&text.str, Addr(CRntString_ConcatCString(
-                                                 Addr(CRntString_ConcatCStringFirst("[", &text.str)), "]")));
+                CRntString_Assign(text.Str(), Addr(CRntString_ConcatCString(
+                                                 Addr(CRntString_ConcatCStringFirst("[", text.Str())), "]")));
                 for (const CStrId *it = names + 1, *end = names + count; it != end; ++it) {
-                    CRntString_AppendCString(&text.str, " [");
-                    CRntString_Append(&text.str, Addr(CRntString_ConcatCString(&Read_laddec4(*it), "]")));
+                    CRntString_AppendCString(text.Str(), " [");
+                    CRntString_Append(text.Str(), Addr(CRntString_ConcatCString(&Read_laddec4(*it), "]")));
                 }
-                record->field_0x8.ReleaseAndTake(CStrId(text.str.data ? text.str.data : g_empty_text, true));
+                record->field_0x8.ReleaseAndTake(CStrId(text.Str()->data ? text.Str()->data : g_empty_text, true));
             }
             record->field_0x10 = self->field_0x10;
             record->line = fn_710013a828(reinterpret_cast<const UnkTunableReflValue*>(&value));

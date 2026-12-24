@@ -60,7 +60,6 @@ struct UnkBallTimers_l94360c {
 static_assert(__builtin_offsetof(UnkBallTimers_l94360c, field_0x23b1) == 0x23b1, "layout");
 static_assert(__builtin_offsetof(UnkBallTimers_l94360c, field_0x2658) == 0x2658, "layout");
 
-bool fn_71009438e8(UnkMorphBallDamp* self);
 
 
 

@@ -9,6 +9,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
 #include "types.h"
 
@@ -133,7 +134,6 @@ static_assert(sizeof(UnkUsedModifier_eb7700) == 0xd8, "UnkModifier_eb7700 layout
 static_assert(sizeof(UnkNewModifier_eb7700) == 0xd8, "UnkModifier_eb7700 layout");
 
 struct UnkMinimapModifiers;
-void fn_7100ea9b04(UnkMinimapModifiers* self, u32 size);
 
 // Up to three modifiers, the count first.
 struct UnkModifiers_eb7700 {

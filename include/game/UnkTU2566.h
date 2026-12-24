@@ -9,6 +9,7 @@
 #include "types.h"
 #include "base/global/CRntVector.h"
 
+struct UnkMinimapModifiers;
 struct UnkSetFlagDef_b0200;
 struct UnkNamedId_b0200;
 struct UnkNamedDef_b0199;
@@ -93,3 +94,4 @@ struct UnkShape_le91414;
 // The record of an icon kind (a name and its tiles, UnkTU2566_LoadTiles_le91414.cpp), added with the kind's
 // default when missing (UnkTU2566_SetKind_le98090.cpp).
 UnkShape_le91414* fn_7100e98090(UnkEntryTable_le98090* self, u32 kind);
+void fn_7100ea9b04(UnkMinimapModifiers* self, u32 size);  // resizes a list of modifiers

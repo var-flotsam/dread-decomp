@@ -8,6 +8,7 @@
 #include "game/ResizeStrIdEntryArray.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU151.h"
+#include "game/UnkTU178.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
@@ -21,7 +22,6 @@ struct UnkRenderOwner_b0237;
 struct UnkFlipState_b0151;
 
 void fn_710015bef0(Matrix44* view, f32 value);  // empty
-void fn_710015bf00(bool keep, UnkFlipState_b0151* state);
 void fn_710015c3f0(UnkBoundTarget* target);
 void fn_71001cde10(UnkRenderTargetA1* target, const void* area);
 
@@ -105,7 +105,8 @@ static inline bool Acquire(u64& guard) {
 
 // The identity, the starting value of a last matrix.
 static inline void SetIdentity(Matrix44* matrix) {
-    __builtin_memset(matrix, 0, sizeof(*matrix));
+    for (f32& value : matrix->m)
+        value = 0.0f;
     matrix->m[15] = 1.0f;
     matrix->m[10] = 1.0f;
     matrix->m[5] = 1.0f;

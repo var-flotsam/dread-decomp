@@ -87,9 +87,13 @@ static inline const CRntString* Text(const CFilePathStrId& path) {
     return &path.data->String();
 }
 
-// The sound system's part that knows the loaded files, 8 bytes into the sound manager.
+// The sound manager and, behind its virtual table, its part that knows the loaded files.
+struct UnkSoundManager_l092150 {
+    void** vtable;
+    u64 system[1];
+};
 static inline UnkSoundSystemATK* SoundSystem() {
-    return reinterpret_cast<UnkSoundSystemATK*>(reinterpret_cast<char*>(g_unk_7101d4d820) + 8);
+    return reinterpret_cast<UnkSoundSystemATK*>(reinterpret_cast<UnkSoundManager_l092150*>(g_unk_7101d4d820)->system);
 }
 
 s32 fn_7101092150(lua_State* L) {
