@@ -31,10 +31,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLogicLookAtPlayerComponent() override;
-    CCharClassLogicLookAtPlayerComponent* logic_look_at_player_def;  // 0x40: the component's definition, or null when it is of another class
-    f32 unseen_time = 0.0f;  // 0x48: how long the player has not been seen, counted up to max_unseen_time
-    f32 max_unseen_time = 1.0f;  // 0x4c: how long the owner goes on looking where the player was
-    base::math::CVector3D look_at_pos = {};  // 0x50: the point the owner looks at
+    CCharClassLogicLookAtPlayerComponent* logic_look_at_player_def;  // 0x40
+    f32 unseen_time = 0.0f;  // 0x48
+    f32 max_unseen_time = 1.0f;  // 0x4c
+    base::math::CVector3D look_at_pos = {};  // 0x50
 };
 static_assert(sizeof(CLogicLookAtPlayerComponent) == 0x60, "CLogicLookAtPlayerComponent size");
 #pragma GCC diagnostic push

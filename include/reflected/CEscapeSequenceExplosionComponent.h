@@ -40,8 +40,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CEscapeSequenceExplosionComponent() override;
-    EExplosionType explosion_type;  // 0x40: the kind of explosion (the definition's eExplosionType)
-    CCharClassEscapeSequenceExplosionComponent* escape_sequence_explosion_def;  // 0x48: the component's definition, or null when it is of another class
+    EExplosionType explosion_type;  // 0x40
+    CCharClassEscapeSequenceExplosionComponent* escape_sequence_explosion_def;  // 0x48
 };
 static_assert(sizeof(CEscapeSequenceExplosionComponent) == 0x50, "CEscapeSequenceExplosionComponent size");
 #pragma GCC diagnostic push

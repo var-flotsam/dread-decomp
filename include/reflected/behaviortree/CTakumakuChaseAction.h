@@ -33,10 +33,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTakumakuChaseAction() override;
-    CTakumakuAIComponent* ai = nullptr;  // 0x30: the owner's AI component as a CTakumakuAIComponent, or null when it is not one
-    CCharClassTakumakuAIComponent* ai_def = nullptr;  // 0x38: ai's definition as a CCharClassTakumakuAIComponent, or null when it is not one
-    base::math::CVector3D goal = {};  // 0x40: the point the chase last sent the owner to, the owner's own position until then
-    s32 jumps_left = -1;  // 0x4c: how many of the definition's iChaseMaxNumJumps jumps are left
+    CTakumakuAIComponent* ai = nullptr;  // 0x30
+    CCharClassTakumakuAIComponent* ai_def = nullptr;  // 0x38
+    base::math::CVector3D goal = {};  // 0x40
+    s32 jumps_left = -1;  // 0x4c
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CTakumakuChaseAction) == 0x50, "behaviortree::CTakumakuChaseAction size");

@@ -27,15 +27,15 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CActorDef() override;
-    bool pooled;  // 0x60: whether the actors of this definition come from a pool made in advance
-    s32 pool_size;  // 0x64: how many actors the definition's pool holds
-    bool field_0x68;  // 0x68: a flag of the definition's file that nothing found reads
-    bool field_0x69;  // 0x69: puts the definition's actors in the game manager's second actor map, outside the editor
-    bool field_0x6a;  // 0x6a: puts the definition's actors in the game manager's second actor map, in the editor
-    base::global::CRntVector<base::global::CStrId> sub_actors;  // 0x70: the names of the other actor definitions this one uses, loaded with it (the name is mercury-engine-data-structures')
-    base::global::CStrId name;  // 0x98: the definition's name
-    base::global::CRntVector<CActorComponentDef*> components;  // 0xa0: the definition's component definitions, in priority order (the name is mercury-engine-data-structures')
-    bool loaded_at_startup;  // 0xc8: set on the definitions already loaded when the start-up step ends; clearing the scenario's actors keeps theirs unless the definition is pooled
+    bool pooled;  // 0x60
+    s32 pool_size;  // 0x64
+    bool field_0x68;  // 0x68
+    bool field_0x69;  // 0x69
+    bool field_0x6a;  // 0x6a
+    base::global::CRntVector<base::global::CStrId> sub_actors;  // 0x70
+    base::global::CStrId name;  // 0x98
+    base::global::CRntVector<CActorComponentDef*> components;  // 0xa0
+    bool loaded_at_startup;  // 0xc8
 };
 static_assert(sizeof(CActorDef) == 0xd0, "CActorDef size");
 #pragma GCC diagnostic push

@@ -28,11 +28,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBasicLifeComponent() override;
-    u32 accepted_damage_flags = 0;  // 0x240: the damage flags of which a hit needs one to do damage; not checked while the component is off
-    HitCallback answer_hit = {};  // 0x248: who may answer a hit that has one of accepted_damage_flags: any answer but 0 is the hit's result, and it does no damage
+    u32 accepted_damage_flags = 0;  // 0x240
+    HitCallback answer_hit = {};  // 0x248
     HitCallback on_killed = {};  // 0x258: who is told of the hit that killed the owner
     CCharClassBasicLifeComponent* basic_life_def;  // 0x268: the component's definition, or null when it is of another class
-    const DamageRequest* death_request = nullptr;  // 0x270: the hit that killed the owner; cleared only when the owner's CDropComponent is given it
+    const DamageRequest* death_request = nullptr;  // 0x270
     f32 lived_time = 0.0f;  // 0x278: the time since the reset
 };
 static_assert(sizeof(CBasicLifeComponent) == 0x280, "CBasicLifeComponent size");

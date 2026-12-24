@@ -39,7 +39,7 @@ public:
     u8 pad_0x3d[0x87];
     ELinkMode eLinkModeAsGrabber;  // 0xc4
     u8 pad_0xc8[0x100];
-    CCharClassGrabComponent* grab_def;  // 0x1c8: the component's definition, or null when it is of another class
+    CCharClassGrabComponent* grab_def;  // 0x1c8
     u8 pad_0x1d0[0x28];
 };
 static_assert(sizeof(CGrabComponent) == 0x1f8, "CGrabComponent size");

@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFanCoolDownComponent() override;
-    CCharClassFanCoolDownComponent* fan_cool_down_def;  // 0x40: the component's definition, or null when it is of another class
+    CCharClassFanCoolDownComponent* fan_cool_down_def;  // 0x40
 };
 static_assert(sizeof(CFanCoolDownComponent) == 0x48, "CFanCoolDownComponent size");
 #pragma GCC diagnostic push

@@ -33,12 +33,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCapsuleUsableComponent() override;
-    base::global::CRntString level_name;  // 0x578: the level the capsule goes to
+    base::global::CRntString level_name;  // 0x578
     CGameLink<CEntity> wpCapsule;  // 0x5a8
     CGameLink<CEntity> wpSkybase;  // 0x5e8
-    AnimationListener animation_listener;  // 0x628: its registration with an animation component
-    CCharClassCapsuleUsableComponent* capsule_usable_def;  // 0x648: the component's definition, or null when it is of another class
-    bool leaving = false;  // 0x650: whether the capsule plays its leaving animation
+    AnimationListener animation_listener;  // 0x628
+    CCharClassCapsuleUsableComponent* capsule_usable_def;  // 0x648
+    bool leaving = false;  // 0x650
 };
 static_assert(sizeof(CCapsuleUsableComponent) == 0x658, "CCapsuleUsableComponent size");
 #pragma GCC diagnostic push

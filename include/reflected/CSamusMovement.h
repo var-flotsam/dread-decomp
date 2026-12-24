@@ -39,7 +39,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSamusMovement() override;
     u8 pad_0x2278[0x31e0];
-    CCharClassSamusMovement* samus_movement_def;  // 0x5458: the component's definition, or null when it is of another class
+    CCharClassSamusMovement* samus_movement_def;  // 0x5458
     u8 pad_0x5460[0x18];
     base::math::CVector3D fFixedRightLegOffsetGoingUp;  // 0x5478
     base::math::CVector3D fFixedLeftLegOffsetGoingUp;  // 0x5484

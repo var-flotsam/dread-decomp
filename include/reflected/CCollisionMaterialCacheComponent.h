@@ -29,8 +29,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCollisionMaterialCacheComponent() override;
-    game::logic::collision::EColMat floor_material;  // 0x40: the material of the last valid floor the owner was on, kept while it is in the air
-    game::logic::collision::EColMat last_floor_material;  // 0x44: the material before floor_material
+    game::logic::collision::EColMat floor_material;  // 0x40
+    game::logic::collision::EColMat last_floor_material;  // 0x44
 };
 static_assert(sizeof(CCollisionMaterialCacheComponent) == 0x48, "CCollisionMaterialCacheComponent size");
 #pragma GCC diagnostic push

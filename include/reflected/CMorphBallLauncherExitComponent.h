@@ -31,7 +31,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMorphBallLauncherExitComponent() override;
-    CCharClassMorphBallLauncherExitComponent* morph_ball_launcher_exit_def;  // 0x40: the component's definition, or null when it is of another class
+    CCharClassMorphBallLauncherExitComponent* morph_ball_launcher_exit_def;  // 0x40
     base::math::CVector2D vExpelDirection;  // 0x48
     f32 fExpelImpulseSize;  // 0x50
     f32 fInputIgnoreTimeAfterExpelling;  // 0x54

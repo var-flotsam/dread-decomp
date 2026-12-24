@@ -25,7 +25,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBossAIComponent() override;
-    bool boss_handling_disabled = false;  // 0x50c: when set, the AI is not handled as a boss: several steps of CBossAIComponent return early or run only their base step
+    bool boss_handling_disabled = false;  // 0x50c
     bool bUseIsInFrustumForBossCamera = true;  // 0x50d
     bool bUseAngry = false;  // 0x50e
     bool bManuallyRemoveFromTeamManager;  // 0x50f

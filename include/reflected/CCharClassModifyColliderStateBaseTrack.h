@@ -28,29 +28,29 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassModifyColliderStateBaseTrack() override;
     base::global::CStrId sCollidersEnabled;  // 0x18
-    base::global::CRntVector<base::global::CStrId> colliders_enabled;  // 0x20: the ids of the colliders to enable, split from sCollidersEnabled
+    base::global::CRntVector<base::global::CStrId> colliders_enabled;  // 0x20
     base::global::CStrId sLayersEnabled;  // 0x48
-    u32 layers_enabled;  // 0x50: the collision layers sLayersEnabled names, as a mask
+    u32 layers_enabled;  // 0x50
     base::global::CStrId sCollidersDisabled;  // 0x58
-    base::global::CRntVector<base::global::CStrId> colliders_disabled;  // 0x60: the ids of the colliders to disable, split from sCollidersDisabled
+    base::global::CRntVector<base::global::CStrId> colliders_disabled;  // 0x60
     base::global::CStrId sLayersDisabled;  // 0x88
-    u32 layers_disabled;  // 0x90: the collision layers sLayersDisabled names, as a mask
+    u32 layers_disabled;  // 0x90
     base::global::CStrId sCollidersEnabled2;  // 0x98
-    base::global::CRntVector<base::global::CStrId> colliders_enabled_2;  // 0xa0: the ids of the colliders to enable, split from sCollidersEnabled2
+    base::global::CRntVector<base::global::CStrId> colliders_enabled_2;  // 0xa0
     base::global::CStrId sLayersEnabled2;  // 0xc8
-    u32 layers_enabled_2;  // 0xd0: the collision layers sLayersEnabled2 names, as a mask
+    u32 layers_enabled_2;  // 0xd0
     base::global::CStrId sCollidersDisabled2;  // 0xd8
-    base::global::CRntVector<base::global::CStrId> colliders_disabled_2;  // 0xe0: the ids of the colliders to disable, split from sCollidersDisabled2
+    base::global::CRntVector<base::global::CStrId> colliders_disabled_2;  // 0xe0
     base::global::CStrId sLayersDisabled2;  // 0x108
-    u32 layers_disabled_2;  // 0x110: the collision layers sLayersDisabled2 names, as a mask
+    u32 layers_disabled_2;  // 0x110
     base::global::CStrId sCollidersEnabled3;  // 0x118
-    base::global::CRntVector<base::global::CStrId> colliders_enabled_3;  // 0x120: the ids of the colliders to enable, split from sCollidersEnabled3
+    base::global::CRntVector<base::global::CStrId> colliders_enabled_3;  // 0x120
     base::global::CStrId sLayersEnabled3;  // 0x148
-    u32 layers_enabled_3;  // 0x150: the collision layers sLayersEnabled3 names, as a mask
+    u32 layers_enabled_3;  // 0x150
     base::global::CStrId sCollidersDisabled3;  // 0x158
-    base::global::CRntVector<base::global::CStrId> colliders_disabled_3;  // 0x160: the ids of the colliders to disable, split from sCollidersDisabled3
+    base::global::CRntVector<base::global::CStrId> colliders_disabled_3;  // 0x160
     base::global::CStrId sLayersDisabled3;  // 0x188
-    u32 layers_disabled_3;  // 0x190: the collision layers sLayersDisabled3 names, as a mask
+    u32 layers_disabled_3;  // 0x190
 };
 static_assert(sizeof(CCharClassModifyColliderStateBaseTrack) == 0x198, "CCharClassModifyColliderStateBaseTrack size");
 #pragma GCC diagnostic push

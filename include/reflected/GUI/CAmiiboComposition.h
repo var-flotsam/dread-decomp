@@ -27,8 +27,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAmiiboComposition() override;
-    bool scan_stopped = false;  // 0x230: the scan has been stopped
-    GUI::CDisplayObjectContainer* load_wheel = nullptr;  // 0x238: the child Content.LoadWheelComposition
+    bool scan_stopped = false;  // 0x230
+    GUI::CDisplayObjectContainer* load_wheel = nullptr;  // 0x238
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CAmiiboComposition) == 0x240, "GUI::CAmiiboComposition size");

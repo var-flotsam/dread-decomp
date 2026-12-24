@@ -31,8 +31,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CUnlockAreaSmartObjectComponent() override;
-    base::global::CStrId use_action;  // 0x148: the action the use was asked for with
-    bool use_started = false;  // 0x150: whether the use has begun
+    base::global::CStrId use_action;  // 0x148
+    bool use_started = false;  // 0x150
 };
 static_assert(sizeof(CUnlockAreaSmartObjectComponent) == 0x158, "CUnlockAreaSmartObjectComponent size");
 #pragma GCC diagnostic push

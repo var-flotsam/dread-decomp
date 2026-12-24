@@ -34,12 +34,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBehaviorTree() override;
-    CEntity* entity = nullptr;  // 0x10: the entity the tree's nodes act for
-    base::global::CPooledList<behaviortree::PendingNode> pending_nodes;  // 0x18: the nodes to be run, each with its status, in the order they are run
-    behaviortree::CBehavior* root = nullptr;  // 0x88: the tree's root node, which it owns
-    // Documented unknown: a file path id the constructor builds and the destructor releases; nothing else found touches it (data/documented_unknowns.csv)
+    CEntity* entity = nullptr;  // 0x10
+    base::global::CPooledList<behaviortree::PendingNode> pending_nodes;  // 0x18
+    behaviortree::CBehavior* root = nullptr;  // 0x88
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CFilePathStrId field_0x90;  // 0x90
-    // Documented unknown: a flag the constructor clears; nothing else found touches it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x98 = false;  // 0x98
 };
 }  // namespace behaviortree

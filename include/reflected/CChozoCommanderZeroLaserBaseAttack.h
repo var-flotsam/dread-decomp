@@ -30,7 +30,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderZeroLaserBaseAttack() override;
-    CCharClassChozoCommanderZeroLaserBaseAttack* chozo_commander_zero_laser_base_char_class;  // 0x48: char_class as the attack's own type
+    CCharClassChozoCommanderZeroLaserBaseAttack* chozo_commander_zero_laser_base_char_class;  // 0x48
 };
 static_assert(sizeof(CChozoCommanderZeroLaserBaseAttack) == 0x50, "CChozoCommanderZeroLaserBaseAttack size");
 #pragma GCC diagnostic push

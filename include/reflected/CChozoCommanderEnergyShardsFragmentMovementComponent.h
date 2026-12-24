@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderEnergyShardsFragmentMovementComponent() override;
-    CCharClassChozoCommanderEnergyShardsFragmentMovementComponent* chozo_commander_energy_shards_fragment_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
+    CCharClassChozoCommanderEnergyShardsFragmentMovementComponent* chozo_commander_energy_shards_fragment_movement_def;  // 0x5d0
 };
 static_assert(sizeof(CChozoCommanderEnergyShardsFragmentMovementComponent) == 0x5d8, "CChozoCommanderEnergyShardsFragmentMovementComponent size");
 #pragma GCC diagnostic push

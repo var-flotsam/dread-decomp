@@ -42,11 +42,11 @@ public:
     ~CParallel() override;
     EPolicy eSuccessPolicy;  // 0x58
     EPolicy eFailurePolicy;  // 0x5c
-    behaviortree::SStatus::Enum status;  // 0x60: the status the node reports once its children are gone
-    base::global::CPooledList<behaviortree::CBehavior*> running_children;  // 0x68: the children the tree is running
-    u32 succeeded_count = 0;  // 0xd8: how many children have succeeded in this run
-    u32 failed_count = 0;  // 0xdc: how many children have failed in this run
-    u32 aborting_count = 0;  // 0xe0: how many children are still being aborted
+    behaviortree::SStatus::Enum status;  // 0x60
+    base::global::CPooledList<behaviortree::CBehavior*> running_children;  // 0x68
+    u32 succeeded_count = 0;  // 0xd8
+    u32 failed_count = 0;  // 0xdc
+    u32 aborting_count = 0;  // 0xe0
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CParallel) == 0xe8, "behaviortree::CParallel size");

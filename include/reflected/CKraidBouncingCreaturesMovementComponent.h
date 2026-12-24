@@ -27,14 +27,14 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidBouncingCreaturesMovementComponent() override;
-    CCharClassKraidBouncingCreaturesMovementComponent* kraid_bouncing_creatures_movement_def;  // 0x5d0: the component's definition, or null when it is of another class
-    f32 vertical_dir = -1.0f;  // 0x5d8: which way up the creature bounces
-    f32 squash_time = 1.0f;  // 0x5dc: how far the squash of a bounce has got, 0 to 1
-    s32 squash_step = 0;  // 0x5e0: which part of the squash it is in
-    // Documented unknown: a flag the constructor clears; nothing else found touches it (data/documented_unknowns.csv)
+    CCharClassKraidBouncingCreaturesMovementComponent* kraid_bouncing_creatures_movement_def;  // 0x5d0
+    f32 vertical_dir = -1.0f;  // 0x5d8
+    f32 squash_time = 1.0f;  // 0x5dc
+    s32 squash_step = 0;  // 0x5e0
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x5e4 = false;  // 0x5e4
-    base::math::CVector3D last_normal = {};  // 0x5e8: the normal of the surface the creature bounced off last
-    base::math::CVector3D bounce_velocity = {};  // 0x5f4: the velocity the creature goes on with after the bounce
+    base::math::CVector3D last_normal = {};  // 0x5e8
+    base::math::CVector3D bounce_velocity = {};  // 0x5f4
 };
 static_assert(sizeof(CKraidBouncingCreaturesMovementComponent) == 0x600, "CKraidBouncingCreaturesMovementComponent size");
 #pragma GCC diagnostic push

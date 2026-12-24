@@ -57,7 +57,7 @@ public:
     f32 background_alpha = 0;  // 0x28c: the background's alpha, kept while a focus tint replaces its colour
     void* activated_callback_context = nullptr;  // 0x290: Untyped by design: the context activated_callback is called with, whatever the code that set the callback chose
     GUI::ButtonActivatedCallback activated_callback = nullptr;  // 0x298: the function called when the button is activated
-    bool locked = false;  // 0x2a0: the button refuses to be accepted (CDifficultyButton's matched focus calls it locked)
+    bool locked = false;  // 0x2a0
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CButton) == 0x2a8, "GUI::CButton size");

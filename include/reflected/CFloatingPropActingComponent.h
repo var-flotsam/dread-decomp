@@ -31,10 +31,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFloatingPropActingComponent() override;
-    WeakHandle* animation_component;  // 0x40: the owner's animation component
-    base::TimedCurve water_movement_curve;  // 0x48: what water_movement follows over time
-    f32 water_movement;  // 0x98: how far the water moves the prop, the animation's parameter WaterMovement
-    bool animation_playing;  // 0x9c: whether the prop's animation was started and not stopped
+    WeakHandle* animation_component;  // 0x40
+    base::TimedCurve water_movement_curve;  // 0x48
+    f32 water_movement;  // 0x98
+    bool animation_playing;  // 0x9c
 };
 static_assert(sizeof(CFloatingPropActingComponent) == 0xa0, "CFloatingPropActingComponent size");
 #pragma GCC diagnostic push

@@ -38,23 +38,23 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMorphBallLauncherComponent() override;
-    CollisionListener collision_listener;  // 0x40: hears what the owner's colliders touch
-    std::array<base::CallbackState, 4> states;  // 0x48: the states of state_machine
-    base::StateMachine state_machine;  // 0x208: the launcher's state machine; its states' ids are 1 to 4
+    CollisionListener collision_listener;  // 0x40
+    std::array<base::CallbackState, 4> states;  // 0x48
+    base::StateMachine state_machine;  // 0x208
     CGameLink<CEntity> wpLauncherExit;  // 0x2b8
     base::global::CStrId sTravellingAction;  // 0x2f8
     bool bManualActivation;  // 0x300
-    CCharClassMorphBallLauncherComponent* launcher_def;  // 0x308: the component's definition, or null when it is of another class
-    WeakHandle* ball;  // 0x310: the actor in the launcher
-    WeakHandle* nearest_bomb;  // 0x318: the nearest bomb, which a launcher fired by hand moves with the ball
-    f32 repositioning_time_left;  // 0x320: what is left of the definition's fTimeRepositioningEntities
-    f32 shoot_sequence_time_left;  // 0x324: what is left of the definition's fTimeShootSequence
-    f32 accelerate_time_left;  // 0x328: what is left of the definition's fTimeToAccelerateCannon
-    f32 timeline_delay;  // 0x32c: the time left before the launch's timeline starts
-    base::math::CVector3D ball_start_pos;  // 0x330: where the ball was when the launcher began to move it
-    base::math::CVector3D nearest_bomb_start_pos;  // 0x33c: where nearest_bomb was when it was found
-    AnimationListener animation_listener;  // 0x348: its registration with the ball's animation component
-    GunListener gun_listener;  // 0x368: its registration with the ball's gun component
+    CCharClassMorphBallLauncherComponent* launcher_def;  // 0x308
+    WeakHandle* ball;  // 0x310
+    WeakHandle* nearest_bomb;  // 0x318
+    f32 repositioning_time_left;  // 0x320
+    f32 shoot_sequence_time_left;  // 0x324
+    f32 accelerate_time_left;  // 0x328
+    f32 timeline_delay;  // 0x32c
+    base::math::CVector3D ball_start_pos;  // 0x330
+    base::math::CVector3D nearest_bomb_start_pos;  // 0x33c
+    AnimationListener animation_listener;  // 0x348
+    GunListener gun_listener;  // 0x368
 };
 static_assert(sizeof(CMorphBallLauncherComponent) == 0x388, "CMorphBallLauncherComponent size");
 #pragma GCC diagnostic push

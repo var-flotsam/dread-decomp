@@ -27,9 +27,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSpittailMagmaBallMovementComponent() override;
-    bool magma_spawned;  // 0x5d8: whether the magma has been spawned
-    CCharClassSpittailMagmaBallMovementComponent* spittail_magma_ball_movement_def;  // 0x5e0: the component's definition, or null when it is of another class
-    SceneEffect* effect = nullptr;  // 0x5e8: the effect that shows the ball
+    bool magma_spawned;  // 0x5d8
+    CCharClassSpittailMagmaBallMovementComponent* spittail_magma_ball_movement_def;  // 0x5e0
+    SceneEffect* effect = nullptr;  // 0x5e8
 };
 static_assert(sizeof(CSpittailMagmaBallMovementComponent) == 0x5f0, "CSpittailMagmaBallMovementComponent size");
 #pragma GCC diagnostic push

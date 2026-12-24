@@ -30,10 +30,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMagmaKraidPistonPlatformComponent() override;
-    base::StateMachine state_machine;  // 0x40: the platform's state machine; its states' ids are 1 to 4
-    std::array<base::CallbackState, 4> states;  // 0xf0: the states of state_machine
-    f32 down_time;  // 0x2b0: how long the platform has stayed down (named after fZipLineDownTime)
-    AnimationListener animation_listener;  // 0x2b8: listens to the owner's animation component for the end of the animation sent
+    base::StateMachine state_machine;  // 0x40
+    std::array<base::CallbackState, 4> states;  // 0xf0
+    f32 down_time;  // 0x2b0
+    AnimationListener animation_listener;  // 0x2b8
 };
 static_assert(sizeof(CMagmaKraidPistonPlatformComponent) == 0x2d8, "CMagmaKraidPistonPlatformComponent size");
 #pragma GCC diagnostic push

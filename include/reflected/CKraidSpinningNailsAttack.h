@@ -32,11 +32,11 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CKraidSpinningNailsAttack() override;
-    AnimationListener animation_listener;  // 0x30: listens to the owner's animation component while the attack runs
-    s32 pattern;  // 0x50: the index of the pattern in use
-    s32 next_nail;  // 0x54: the index of the next nail in that pattern
-    CKraidSpinningNailsDef* nail;  // 0x58: the nail to throw, or null
-    CCharClassKraidSpinningNailsAttack* kraid_spinning_nails_char_class;  // 0x60: char_class as the attack's own type
+    AnimationListener animation_listener;  // 0x30
+    s32 pattern;  // 0x50
+    s32 next_nail;  // 0x54
+    CKraidSpinningNailsDef* nail;  // 0x58
+    CCharClassKraidSpinningNailsAttack* kraid_spinning_nails_char_class;  // 0x60
 };
 static_assert(sizeof(CKraidSpinningNailsAttack) == 0x68, "CKraidSpinningNailsAttack size");
 #pragma GCC diagnostic push

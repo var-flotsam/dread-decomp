@@ -51,16 +51,16 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CRinkaUnitComponent() override;
-    CCharClassRinkaUnitComponent* rinka_unit_def;  // 0x40: the component's definition, or null when it is of another class
-    ERinkaType spawn_type;  // 0x48: the kind of Rinka the unit spawns now, Invalid for none
+    CCharClassRinkaUnitComponent* rinka_unit_def;  // 0x40
+    ERinkaType spawn_type;  // 0x48
     ERinkaType eRinkaType;  // 0x4c
-    ECentralUnitType central_unit_type;  // 0x50: the kind of the central unit that asked for the Rinka
-    std::array<base::CallbackState, 3> states;  // 0x58: the states of state_machine
-    base::StateMachine state_machine;  // 0x1a8: the unit's state machine; its states' ids are 1 to 3
-    f32 state_time;  // 0x258: the time spent in the current state
-    WeakHandle* spawned_rinka;  // 0x260: the AI component of the Rinka the unit spawned last
-    SceneEffect* init_loop_effect;  // 0x268: the initial loop's effect while it plays
-    SceneEffect* spawning_loop_effect;  // 0x270: the spawning loop's effect while it plays
+    ECentralUnitType central_unit_type;  // 0x50
+    std::array<base::CallbackState, 3> states;  // 0x58
+    base::StateMachine state_machine;  // 0x1a8
+    f32 state_time;  // 0x258
+    WeakHandle* spawned_rinka;  // 0x260
+    SceneEffect* init_loop_effect;  // 0x268
+    SceneEffect* spawning_loop_effect;  // 0x270
 };
 static_assert(sizeof(CRinkaUnitComponent) == 0x278, "CRinkaUnitComponent size");
 #pragma GCC diagnostic push

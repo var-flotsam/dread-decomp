@@ -30,7 +30,7 @@ public:
     u8 pad_0x6e8[0x28];
     bool bForcedAnalogInput;  // 0x710
     u8 pad_0x711[0xaf];
-    CCharClassPlayerMovement* player_movement_def;  // 0x7c0: the component's definition, or null when it is of another class
+    CCharClassPlayerMovement* player_movement_def;  // 0x7c0
     u8 pad_0x7c8[0x4];
     f32 fImpactImpulseX;  // 0x7cc
     f32 fImpactImpulseY;  // 0x7d0

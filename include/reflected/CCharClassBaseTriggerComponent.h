@@ -27,7 +27,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBaseTriggerComponent() override;
-    // Documented unknown: set to true by the constructors; nothing found reads it (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x58;  // 0x58
 };
 static_assert(sizeof(CCharClassBaseTriggerComponent) == 0x60, "CCharClassBaseTriggerComponent size");

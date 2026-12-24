@@ -30,8 +30,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMagnetSurfaceComponent() override;
-    CActor* attached_actor = nullptr;  // 0x30: the actor that holds on to the surface
-    bool magnet_on = true;  // 0x38: whether the surface is magnetic now (named after CHydrogigaPolypsAttack_SetMagnet)
+    CActor* attached_actor = nullptr;  // 0x30
+    bool magnet_on = true;  // 0x38
 };
 static_assert(sizeof(CMagnetSurfaceComponent) == 0x40, "CMagnetSurfaceComponent size");
 #pragma GCC diagnostic push

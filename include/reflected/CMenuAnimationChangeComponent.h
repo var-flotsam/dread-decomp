@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMenuAnimationChangeComponent() override;
-    AnimationListener animation_listener;  // 0x40: its registration with the owner's animation component
+    AnimationListener animation_listener;  // 0x40
 };
 static_assert(sizeof(CMenuAnimationChangeComponent) == 0x60, "CMenuAnimationChangeComponent size");
 #pragma GCC diagnostic push

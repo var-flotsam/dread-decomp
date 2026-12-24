@@ -30,8 +30,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTargetComponent() override;
-    WeakHandle* target = nullptr;  // 0x40: what the component targets (the name is the key's, Target)
-    // Documented unknown: a flag slot 0x168 sets; nothing found reads it (data/documented_unknowns.csv)
+    WeakHandle* target = nullptr;  // 0x40
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x48 = false;  // 0x48
 };
 static_assert(sizeof(CTargetComponent) == 0x50, "CTargetComponent size");

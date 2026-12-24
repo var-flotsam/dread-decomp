@@ -31,7 +31,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassDamageTriggerComponent() override;
-    // Documented unknown: a file path that nothing found sets or reads (data/documented_unknowns.csv)
+    // Documented unknown (data/documented_unknowns.csv)
     base::global::CFilePathStrId field_0x60;  // 0x60
     f32 fDamagePerTime;  // 0x68
     base::global::CStrId sDamagePerTime;  // 0x70
@@ -44,7 +44,7 @@ public:
     bool bContinuousDamageHit;  // 0x91
     EForcedDamageMode eForceDamageModeHit;  // 0x94
     base::global::CStrId sDamageSource;  // 0x98
-    u32 damage_source_mask;  // 0xa0: the damage kinds of sDamageSource, as bits
+    u32 damage_source_mask;  // 0xa0
 };
 static_assert(sizeof(CCharClassDamageTriggerComponent) == 0xa8, "CCharClassDamageTriggerComponent size");
 #pragma GCC diagnostic push

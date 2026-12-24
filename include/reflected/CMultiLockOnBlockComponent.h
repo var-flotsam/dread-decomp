@@ -30,17 +30,17 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMultiLockOnBlockComponent() override;
-    bool activated = false;  // 0x3d: set once every point is locked and activated
-    // Documented unknown: a flag the constructor clears; nothing else found touches it (data/documented_unknowns.csv)
+    bool activated = false;  // 0x3d
+    // Documented unknown (data/documented_unknowns.csv)
     bool field_0x3e = false;  // 0x3e
-    s32 point_count = 0;  // 0x40: how many points the block has
-    s32 locked_count = 0;  // 0x44: how many points are locked
-    // Documented unknown: a word the constructor zeroes; nothing else found touches it (data/documented_unknowns.csv)
+    s32 point_count = 0;  // 0x40
+    s32 locked_count = 0;  // 0x44
+    // Documented unknown (data/documented_unknowns.csv)
     u32 field_0x48 = 0;  // 0x48
-    TimelineListener timeline_listener;  // 0x50: its registration with the owner's timeline component
-    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x70: what the blackboard keeps of the block
+    TimelineListener timeline_listener;  // 0x50
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x70
     base::global::CRntVector<CGameLink<CEntity>> vMultiLockOnPoints;  // 0xa8
-    base::global::CRntDictionary<CActor*, MultiLockOnPoint> points;  // 0xd0: how each point stands
+    base::global::CRntDictionary<CActor*, MultiLockOnPoint> points;  // 0xd0
 };
 static_assert(sizeof(CMultiLockOnBlockComponent) == 0x118, "CMultiLockOnBlockComponent size");
 #pragma GCC diagnostic push

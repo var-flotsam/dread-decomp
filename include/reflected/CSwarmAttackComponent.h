@@ -31,8 +31,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSwarmAttackComponent() override;
-    CCharClassSwarmAttackComponent* swarm_attack_def;  // 0x138: the component's definition, or null when it is of another class
-    WeakHandle* swarm_controller = nullptr;  // 0x140: the owner's swarm controller
+    CCharClassSwarmAttackComponent* swarm_attack_def;  // 0x138
+    WeakHandle* swarm_controller = nullptr;  // 0x140
 };
 static_assert(sizeof(CSwarmAttackComponent) == 0x148, "CSwarmAttackComponent size");
 #pragma GCC diagnostic push

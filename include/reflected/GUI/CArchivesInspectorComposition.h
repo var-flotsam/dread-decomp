@@ -31,16 +31,16 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CArchivesInspectorComposition() override;
-    base::DeferredCallback<bool> hide_finished;  // 0x230: called once the state OnHide has played
-    base::DeferredCallback<bool> show_finished;  // 0x248: called once the state OnShow has played; its function does nothing
-    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x260: the callbacks of those who wait for the composition to close
-    GUI::CSprite* image = nullptr;  // 0x2e0: the child Image
-    GUI::CLabel* number_label = nullptr;  // 0x2e8: the child Label-Number
-    GUI::CDisplayObjectContainer* content = nullptr;  // 0x2f0: the child Content
-    GUI::CLabel* left_label = nullptr;  // 0x2f8: the child Label-Left
-    GUI::CLabel* right_label = nullptr;  // 0x300: the child Label-Right
-    bool labels_shown = true;  // 0x308: what is written on the image is shown
-    f32 input_hold_time = -1.0f;  // 0x30c: how much longer the input is held after a change, -1 for not at all
+    base::DeferredCallback<bool> hide_finished;  // 0x230
+    base::DeferredCallback<bool> show_finished;  // 0x248
+    base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x260
+    GUI::CSprite* image = nullptr;  // 0x2e0
+    GUI::CLabel* number_label = nullptr;  // 0x2e8
+    GUI::CDisplayObjectContainer* content = nullptr;  // 0x2f0
+    GUI::CLabel* left_label = nullptr;  // 0x2f8
+    GUI::CLabel* right_label = nullptr;  // 0x300
+    bool labels_shown = true;  // 0x308
+    f32 input_hold_time = -1.0f;  // 0x30c
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CArchivesInspectorComposition) == 0x310, "GUI::CArchivesInspectorComposition size");

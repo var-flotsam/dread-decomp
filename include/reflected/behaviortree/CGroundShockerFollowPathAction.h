@@ -32,8 +32,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CGroundShockerFollowPathAction() override;
-    SLogicPath* path = nullptr;  // 0x30: the path to follow, held by the logic path component of the actor wpPathToFollow links to
-    IPath::EType path_type = IPath::EType::PingPong;  // 0x38: how the path is followed, from the AI component's ePathType
+    SLogicPath* path = nullptr;  // 0x30
+    IPath::EType path_type = IPath::EType::PingPong;  // 0x38
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CGroundShockerFollowPathAction) == 0x40, "behaviortree::CGroundShockerFollowPathAction size");

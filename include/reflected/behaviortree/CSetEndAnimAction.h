@@ -29,7 +29,7 @@ public:
     bool bForce;  // 0x2c
     bool bWaitAnimEnd;  // 0x2d
     bool bWaitIfFrozen;  // 0x2e
-    bool anim_started = false;  // 0x2f: whether the update got the end animation playing
+    bool anim_started = false;  // 0x2f
     bool bSyncWithCurrent;  // 0x30
 };
 }  // namespace behaviortree

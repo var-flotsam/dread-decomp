@@ -26,7 +26,7 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassChozoCommanderPowerPulseAttack() override;
     f32 fFinalAngleDeg;  // 0xfc
-    f32 final_angle;  // 0x100: fFinalAngleDeg in radians
+    f32 final_angle;  // 0x100
     f32 fTimeAtFinalAngle;  // 0x104
     f32 fTimeToReachFinalAngle;  // 0x108
     f32 fMinDistToWall;  // 0x10c

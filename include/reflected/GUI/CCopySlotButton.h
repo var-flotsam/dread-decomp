@@ -26,9 +26,9 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCopySlotButton() override;
-    base::DeferredCallback<GUI::Event*> pop_up_closed;  // 0x2a8: lets the main menu have the focus again once its pop-up has closed
-    s32 source_slot = -1;  // 0x2c0: the slot to copy, -1 for none
-    s32 target_slot = -1;  // 0x2c4: the slot to copy to, -1 for none
+    base::DeferredCallback<GUI::Event*> pop_up_closed;  // 0x2a8
+    s32 source_slot = -1;  // 0x2c0
+    s32 target_slot = -1;  // 0x2c4
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CCopySlotButton) == 0x2c8, "GUI::CCopySlotButton size");

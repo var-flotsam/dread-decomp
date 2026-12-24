@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoArchivesComposition() override;
-    GUI::HiddenFlags hidden_archives;  // 0x2b8: which archives are hidden, the secret one last
+    GUI::HiddenFlags hidden_archives;  // 0x2b8
 };
 }  // namespace GUI
 static_assert(sizeof(GUI::CChozoArchivesComposition) == 0x2e0, "GUI::CChozoArchivesComposition size");

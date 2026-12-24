@@ -29,8 +29,8 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCurveResource() override;
-    std::unique_ptr<base::IBuffer> file_buffer;  // 0x58: the buffer the .bcurv file was loaded into, which the resource owns
-    base::curves::CurveFile* curves;  // 0x60: the contents of the loaded .bcurv file: its header, the offsets of its curves and the curves
+    std::unique_ptr<base::IBuffer> file_buffer;  // 0x58
+    base::curves::CurveFile* curves;  // 0x60
 };
 }  // namespace base::curves
 static_assert(sizeof(base::curves::CCurveResource) == 0x68, "base::curves::CCurveResource size");

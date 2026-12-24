@@ -44,19 +44,19 @@ public:
     behaviortree::SStatus::Enum eStatusIfCantSetAction;  // 0x50
     base::global::CStrId sTimelineStart;  // 0x58
     base::global::CStrId sTimelineEnd;  // 0x60
-    bool anim_started = false;  // 0x68: whether the update got the mode-change animation playing
-    bool anim_ended = false;  // 0x69: whether the mode-change animation is over
-    bool anim_interrupted = false;  // 0x6a: whether a message of kind 2 about the mode-change animation has come, which ends the wait as kind 1 does
+    bool anim_started = false;  // 0x68
+    bool anim_ended = false;  // 0x69
+    bool anim_interrupted = false;  // 0x6a
     bool bWaitUntilActionEnds;  // 0x6b
     bool bCheckIfSmartLink;  // 0x6c
-    base::global::CStrId change_anim;  // 0x70: the animation that plays the change of mode
+    base::global::CStrId change_anim;  // 0x70
     bool bSetAction;  // 0x78
     bool bMaintainFrame;  // 0x79
-    bool prefixes_applied;  // 0x7a: whether the animation prefixes have been changed in this run; unset in the original until the first start
-    CAIComponent* ai = nullptr;  // 0x80: the owner's AI component
-    CAnimationComponent* animation = nullptr;  // 0x88: the owner's animation component
-    bool in_smart_link;  // 0x90: whether the start gave up because of the smart-link check that bCheckIfSmartLink asks for; unset in the original until the first start
-    AnimationListener animation_listener;  // 0x98: listens to the owner's animation component for the end of change_anim
+    bool prefixes_applied;  // 0x7a
+    CAIComponent* ai = nullptr;  // 0x80
+    CAnimationComponent* animation = nullptr;  // 0x88
+    bool in_smart_link;  // 0x90
+    AnimationListener animation_listener;  // 0x98
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CSwitchBetweenAIModesAction) == 0xb8, "behaviortree::CSwitchBetweenAIModesAction size");

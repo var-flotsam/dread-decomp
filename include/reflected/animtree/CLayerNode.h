@@ -29,7 +29,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLayerNode() override;
-    f32 factor;  // 0x68: how much of the layer is laid over what is below it (the name is that of the definition's fFactor)
+    f32 factor;  // 0x68
 };
 }  // namespace animtree
 static_assert(sizeof(animtree::CLayerNode) == 0x70, "animtree::CLayerNode size");
