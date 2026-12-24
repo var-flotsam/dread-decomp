@@ -28,7 +28,7 @@ struct UnkModes_l9eff9c {
     bool field_0x10c;
 };
 
-static inline f32 MoveToward(const f32& value, const f32& target, f32 step) {
+inline f32 MoveToward_l9eff9c(const f32& value, const f32& target, f32 step) {
     if (target > value) {
         const f32 next = step + value;
         return target < next ? target : next;
@@ -45,8 +45,8 @@ inline f32 NextValue(UnkSamusMovement* self, const UnkApproach_l9eff9c& approach
     const bool boosting =
         (modes->field_0xc8 != 0 || modes->field_0x10c) && modes->field_0xc4 && !modes->field_0xc6;
     if (running)
-        return MoveToward(approach.value, approach.target, (paused || boosting ? 200.0f : 400.0f) * dt);
-    return MoveToward(approach.value, approach.target, dt * 400.0f);
+        return MoveToward_l9eff9c(approach.value, approach.target, (paused || boosting ? 200.0f : 400.0f) * dt);
+    return MoveToward_l9eff9c(approach.value, approach.target, dt * 400.0f);
 }
 
 void fn_71009eff9c(UnkSamusMovement* self, bool snap, f32 dt) {
