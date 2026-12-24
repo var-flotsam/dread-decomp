@@ -115,7 +115,7 @@ u32 fn_710040484c(UnkCentralUnitDamageAI_l40484c* self, UnkCentralUnitHit_l40484
         if (damage >= CCharClassCentralUnitAIComponent_GetArmorLifeTunableValue(self->core)) {
             UnkTypedValue value;
             self->exploded = true;
-            fn_7100fdb9e0(MusicManager_l40484c(), 3, 0, -1.0f, 0.0f);
+            fn_7100fdb9e0(MusicManager_l40484c(), 3, false, -1.0f, 0.0f);
             SetSectionBool_l40484c(&self->blackboard, g_unk_71726b7cb8, CStrId("bHasExploded", true), &self->exploded,
                                    &value);
             if (void* target = self->owner->field_0x220) {

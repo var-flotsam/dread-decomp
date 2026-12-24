@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710122ec90,288,drafts/game/UnkTU2772/UnkTU2772_DecodeAdpcm_l22ec90.cpp,operations,80.6,14,lanec5,instruction order only (same 72 instructions): the coef2 address should come after the nibble shift; coef1 loa
+0x710122ec90,288,drafts/game/UnkTU2772/UnkTU2772_DecodeAdpcm_l22ec90.cpp,operations,81.9,13,lanec14,instruction order and registers only (72 instructions each): in the original the nibble shift comes before the

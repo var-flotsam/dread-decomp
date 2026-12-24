@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006d1394,1956,drafts/game/behaviortree/CTakumakuChaseAction/CTakumakuChaseAction_Run_l6d1394.cpp,operations,69.3,150,lanea6,same 489 instructions apart from scheduling: store pairs (goal; the parameter blocks' vtable/kind stores) come in another order; declfile also wants fn_71001261e8 and fn_71006d5d68 with their definitions' types
+0x71006d1394,1956,drafts/game/behaviortree/CTakumakuChaseAction/CTakumakuChaseAction_Run_l6d1394.cpp,operations,71.6,139,lanea9,same 489 instructions; the segment part now matches; left: the scheduling of the two parameter blocks' constructor stores (about 100 store orders tried; none closer) and of the goal's stores beside them

@@ -22,6 +22,23 @@ using base::global::CStrId;
 using base::global::timeline::AllLayers;
 using base::global::timeline::NoLayers;
 
+extern "C" int __cxa_guard_acquire(u64* guard);
+extern "C" void __cxa_guard_release(u64* guard);
+
+extern base::global::timeline::TLayers g_unk_7101d57cb8;  // every timeline layer, built on first use
+extern u64 g_unk_7101d57cc0;                              // its guard
+
+// AllLayers() with its guard named, so that it can be told from NoLayers()'s.
+inline const base::global::timeline::TLayers& AllLayers_l5be3ec() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cc0), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_7101d57cc0)) {
+            g_unk_7101d57cb8.bits = u8(~base::global::timeline::NoLayers().bits);
+            __cxa_guard_release(&g_unk_7101d57cc0);
+        }
+    }
+    return g_unk_7101d57cb8;
+}
+
 struct UnkAnimComp_l178aec;
 bool fn_7101178aec(UnkAnimComp_l178aec* self, const u32* mask);
 
@@ -44,7 +61,8 @@ struct UnkHydrogigaAI_A3_b66;
 void CHydrogigaAIComponent_PublishAndDecayValue(UnkHydrogigaAI_A3_b66* self, f32 dt);
 
 struct UnkHydrogigaAI_l5be3ec;
-void fn_71005bf13c(UnkHydrogigaAI_l5be3ec* self);
+struct UnkHydrogigaZiplines_l5bf13c;
+void fn_71005bf13c(UnkHydrogigaZiplines_l5bf13c* self);
 
 // The boss's tunables.
 struct UnkHydrogigaParams_l5be3ec {
@@ -275,6 +293,7 @@ static inline bool IsWaterIdle(const CStrId& action) {
 
 // CLEANUP(steering): barrier: the states' address comes from the component's base (self + 0x14ccc), not from the
 // machine's; it sits in UnkHydrogigaMachine_l5be3ec::Find
+// NON_MATCHING(minor): x25 and x26 are swapped.
 void fn_71005be3ec(UnkHydrogigaAI_l5be3ec* self, f32 dt) {
     fn_71003ae15c(reinterpret_cast<UnkBossAI_l3ae15c*>(self), dt);
     UpdateStates(&self->states, dt);
@@ -307,7 +326,7 @@ void fn_71005be3ec(UnkHydrogigaAI_l5be3ec* self, f32 dt) {
             u64 idle = idle_action.hash;
             CStrId right_action(*fn_7101177ae8(animation, right_track));
             if (IsWaterIdle(action))
-                UnkSendAction(animation, idle, track, 2, AllLayers().bits);
+                UnkSendAction(animation, idle, track, 2, AllLayers_l5be3ec().bits);
             if (IsWaterIdle(left_action))
                 UnkSendAction(animation, idle, left_track, 2, NoLayers().bits);
             if (IsWaterIdle(right_action))
@@ -334,7 +353,7 @@ void fn_71005be3ec(UnkHydrogigaAI_l5be3ec* self, f32 dt) {
                 fn_71005c11fc(reinterpret_cast<UnkHydrogigaAIReset_b63a3*>(self), entry, false);
         }
     }
-    fn_71005bf13c(self);
+    fn_71005bf13c(reinterpret_cast<UnkHydrogigaZiplines_l5bf13c*>(self));
     self->vf_0x308();
 
     UnkActor* target = fn_7100d7c990(self->owner);

@@ -1490,7 +1490,7 @@ address,size,name,name_source,subsystem,status
 0x7101046c68,240,fn_7101046c68,unknown,unknown,O
 0x7101046d58,252,fn_7101046d58,unknown,unknown,O
 0x7101046e54,36,fn_7101046e54,unknown,unknown,O
-0x7101046e78,496,fn_7101046e78,unknown,game?,U
+0x7101046e78,496,fn_7101046e78,unknown,game?,O
 0x7101047068,272,fn_7101047068,unknown,game?,M
 0x7101047178,144,fn_7101047178,unknown,unknown,O
 0x7101047208,104,fn_7101047208,unknown,unknown,O
@@ -2998,7 +2998,7 @@ address,size,name,name_source,subsystem,status
 0x7101085d90,112,lua_bind::SetControlledAI,string,script/bindings,O
 0x7101085e00,92,lua_bind::GetControlledAI,string,script/bindings,O
 0x7101085e60,456,lua_bind::GetSelectedAIAttacks,string,script/bindings,O
-0x7101086030,820,lua_bind::SwitchSelectedAIAttack,string,script/bindings,U
+0x7101086030,820,lua_bind::SwitchSelectedAIAttack,string,script/bindings,O
 0x7101086370,360,lua_bind::SwitchSelectedAIAttackPreset,string,script/bindings,O
 0x71010864e0,268,lua_bind::RefreshSelectedAIAttackPreset,string,script/bindings,O
 0x71010865f0,24,lua_bind::EnableAttacks,string,script/bindings,O
@@ -4126,7 +4126,7 @@ address,size,name,name_source,subsystem,status
 0x71010c91dc,348,fn_71010c91dc,unknown,game?,O
 0x71010c9338,564,fn_71010c9338,unknown,game?,O
 0x71010c956c,8,fn_71010c956c,unknown,game?,O
-0x71010c9574,888,fn_71010c9574,unknown,game?,U
+0x71010c9574,888,fn_71010c9574,unknown,game?,O
 0x71010c98ec,60,fn_71010c98ec,unknown,game?,O
 0x71010c9928,244,fn_71010c9928,unknown,game?,O
 0x71010c9a1c,52,fn_71010c9a1c,unknown,game?,O

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71007c2ac8,2560,drafts/game/CDropComponent/CDropComponent_CloseSectors_l7c2ac8.cpp,control flow,13.4,554,lanea5,99.2% of the opcodes line up; three spots left: the restricted test; a null test in sector 1; the last sector's two stores. The original is one loop with (hasFacing or side != 0) inside it; that form fixes the first spot but tests the side through a hoisted flag

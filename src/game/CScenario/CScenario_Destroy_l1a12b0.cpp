@@ -23,6 +23,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU63.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::UnkRefPtrMember;
@@ -45,7 +46,6 @@ struct UnkStrList_b257b;
 void fn_71011a4f1c(UnkStrList_b257b* self);
 void fn_7100e1480c(char* self);
 struct UnkNavMesh_l274b48;
-void fn_7100274b48(UnkNavMesh_l274b48* self);
 
 // The manager in `slot`, made on first use.
 template <class T, class A, void (*Ctor)(A*)>

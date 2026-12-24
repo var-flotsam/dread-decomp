@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct UnkSAlphaPointers;
-struct UnkSystem_71001af824;
+struct UnkRelocNode;
 
 // An entry of one of the block's lists.
 template <class T>
@@ -40,7 +40,7 @@ struct UnkBlock_71001aee74 {
     UnkEntry_71001aee74<UnkSAlphaPointers>* materials;     // 0x18
     UnkEntry_71001aee74<Unk20_71001aee74>* field_0x20;     // 0x20
     UnkEntry_71001aee74<Unk28_71001aee74>* field_0x28;     // 0x28
-    UnkEntry_71001aee74<UnkSystem_71001af824>* systems;    // 0x30
+    UnkEntry_71001aee74<UnkRelocNode>* systems;    // 0x30
     UnkEntry_71001aee74<Unk38_71001aee74>* field_0x38;     // 0x38
 };
 
@@ -49,7 +49,7 @@ struct UnkOwner_71001aee74 {
 };
 
 void fn_71001a8c38(UnkSAlphaPointers* self, u8* oldBase, u8* current, u8* newBase);
-void fn_71001af824(UnkOwner_71001aee74* self, UnkSystem_71001af824* system, u8* from, u8* to);
+void fn_71001af824(char** buffer, UnkRelocNode* node, const char* oldBase, const char* newBase);
 
 // Makes the pointer stored at a location usable while the block is still at `current`.
 static inline void Resolve(u64 location, u8* from, u8* current) {
@@ -150,16 +150,17 @@ bool fn_71001aee74(UnkOwner_71001aee74* self, u8* from, u8* to) {
     }
     RebasePointer(self->block->field_0x28, from, to);
 
-    UnkEntry_71001aee74<UnkSystem_71001af824>* systems = self->block->systems;
+    UnkEntry_71001aee74<UnkRelocNode>* systems = self->block->systems;
     while (systems) {
         Resolve(reinterpret_cast<u64>(&systems), from, current);
         Resolve(reinterpret_cast<u64>(&systems->data), from, current);
-        UnkEntry_71001aee74<UnkSystem_71001af824>* entry = systems;
-        UnkSystem_71001af824* data = entry->data;
+        UnkEntry_71001aee74<UnkRelocNode>* entry = systems;
+        UnkRelocNode* data = entry->data;
         RebasePointer(entry->data, current, to);
         systems = entry->next;
         RebasePointer(entry->next, from, to);
-        fn_71001af824(self, data, from, to);
+        fn_71001af824(reinterpret_cast<char**>(&self->block), data, reinterpret_cast<const char*>(from),
+                      reinterpret_cast<const char*>(to));
     }
     RebasePointer(self->block->systems, from, to);
 

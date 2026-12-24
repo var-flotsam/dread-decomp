@@ -14,6 +14,6 @@ struct UnkResPathNode;
 void fn_71000ea064(void* list);
 extern char g_unk_7101a1b888[];  // the registry's vtable
 // Loads the resource `key` names (null when it can't), uncounted.
-base::core::CAsset* fn_71000eaf20(UnkResRegistry* self, const UnkResKey* key, u8 flag, void* a);
+base::core::CAsset* fn_71000eaf20(UnkResRegistry* self, const UnkResKey* key, u32 flag, void* a);
 // The bucket head of a path map.
 UnkResPathNode** fn_71000ec350(UnkResPathMapView* map, u32 bucket);

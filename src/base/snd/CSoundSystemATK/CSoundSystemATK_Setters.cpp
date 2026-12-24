@@ -30,7 +30,8 @@ static_assert(__builtin_offsetof(UnkSoundQueue2View, field_0x400548) == 0x400548
 void QueueSoundCommand(UnkSoundSystemATK* self, s32 command, __attribute__((noescape)) const void* payload) asm(
     "_Z13fn_71000faac4PN4base3snd17UnkSoundSystemATKEiPKv");
 
-void fn_71000fa05c(UnkSoundSystemATK* self, f32 value);
+struct UnkSystem_l0fa05c;
+void fn_71000fa05c(UnkSystem_l0fa05c* self, f32 value);
 
 // A command's payload (one word, 8-byte aligned).
 struct alignas(8) UnkWordPayload {
@@ -52,7 +53,7 @@ void fn_71000fbc38(UnkSoundSystemATK* self, bool on) {
 void fn_71000fbbe0(UnkSoundSystemATK* self, f32 value) {
     if (Flag(self, 0x344))
         fn_71000fbc38(self, false);
-    fn_71000fa05c(self, value);
+    fn_71000fa05c(reinterpret_cast<UnkSystem_l0fa05c*>(self), value);
 }
 
 void fn_71000fbc7c(UnkSoundSystemATK* self, bool on) {

@@ -308,6 +308,6 @@ void fn_710049b920(UnkWarriorEventAI_l49b920* self) {
     fn_7100fdcf2c(MusicManager(), 0, true, 0.2f);
     fn_7100fdcf2c(MusicManager(), 1, false, 0.2f);
     fn_7100fdbd84(MusicManager(), 0);
-    fn_7100fdb9e0(MusicManager(), 7, 0, -1.0f, 0.5f);
+    fn_7100fdb9e0(MusicManager(), 7, false, -1.0f, 0.5f);
     fn_7100fdbd84(MusicManager(), 1);
 }
