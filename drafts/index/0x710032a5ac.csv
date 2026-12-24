@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710032a5ac,1324,drafts/game/CAbilityShinespark/CAbilityShinespark_Contact_l32a5ac.cpp,control flow,85.2,48,lanec3,one instruction short: the original tests the point array's byte size (cbz x24) again after the count check; e

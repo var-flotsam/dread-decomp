@@ -86,7 +86,8 @@ void fn_71001dbb74(UnkRenderPass_1dbb74* self, s32 mode);
 void fn_71001dbe3c(UnkRenderOwner_b0237* self, u64 id);
 u64 fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index);
 u64 fn_71001dc3bc(UnkRenderOwner_l1dc3bc* self, u64 id, u32 index);
-void fn_71001dc608(UnkRenderOwner_b0237* self);
+struct UnkRenderOwner_l1dc608;
+u64 fn_71001dc608(UnkRenderOwner_l1dc608* self);
 void fn_71001dd3a8(UnkRenderOwner_b0237* self);
 void fn_71001ddc00(UnkRenderOwner_b0237* self);
 void fn_71001de3a8(UnkRenderOwner_b0237* self);
@@ -331,7 +332,7 @@ void fn_71001da83c(UnkRenderOwner_l1da83c* self, bool a, bool b, u32* values, f3
         if (reinterpret_cast<UnkTargetData_l1da83c*>(self->target)->flag_0x3183660 || g_unk_716e59602c)
             lit = true;
         self->field_0x4d18 = lit;
-        fn_71001dc608(reinterpret_cast<UnkRenderOwner_b0237*>(self));
+        fn_71001dc608(reinterpret_cast<UnkRenderOwner_l1dc608*>(self));
     } else {
         fn_71001cdd6c(self->target, g_unk_716e596210);
         void* bound = self->NextBound();

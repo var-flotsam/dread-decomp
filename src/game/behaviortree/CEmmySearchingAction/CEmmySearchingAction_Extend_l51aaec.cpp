@@ -5,7 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/UnkVec2.h"
+#include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
 
@@ -104,9 +104,6 @@ struct UnkEmmySearch_l51aaec {
 };
 static_assert(__builtin_offsetof(UnkEmmySearch_l51aaec, path.list.flags) == 0x12b28, "layout");
 
-UnkVec2 fn_710055657c(UnkEmmyAI_l51aaec* ai, const base::math::CVector2D* from, const base::math::CVector2D* to,
-                      bool normalize);
-
 static inline const base::math::CVector2D* Position(const void* record) {
     return static_cast<const base::math::CVector2D*>(record);
 }
@@ -145,14 +142,14 @@ void fn_710051aaec(UnkEmmySearch_l51aaec* self) {
         fn_710007b430(&from, &position);
     }
 
-    UnkVec2 heading = fn_710055657c(ai, &from, Position(record), true);
+    UnkHeading2D heading = fn_710055657c(ai, &from, Position(record), true);
     void* best = nullptr;
     f32 bestScore = -1.0f;
     for (u32 i = 0; i < children.count; ++i) {
         void* child = children[i];
         if (child == previous)
             continue;
-        UnkVec2 direction = fn_710055657c(ai, Position(record), Position(child), false);
+        UnkHeading2D direction = fn_710055657c(ai, Position(record), Position(child), false);
         f32 score = heading.x * direction.x + heading.y * direction.y;
         if (score > bestScore) {
             bestScore = score;

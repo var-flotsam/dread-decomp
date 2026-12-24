@@ -14,8 +14,6 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-void fn_71001060e8(char* p0, f32 f0, f32 f1, f32 f2);
-
 // What this function reads of a playing sound.
 struct UnkSoundView_l71f208 {
     u8 pad_0x0[0x88];

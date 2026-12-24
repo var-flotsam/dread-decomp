@@ -2,13 +2,22 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
+#include "base/math/Vector3.h"
 #include "game/UnkActor.h"
 #include "game/UnkPlanktonEmitter_l808234.h"
 #include "types.h"
 
+// The object the component is attached to: only its angles are known (fn_710080b460).
+struct UnkPlanktonHost_l80b460 {
+    u8 pad_0x0[0x68];
+    base::math::Vector3 angles;
+};
+
 struct UnkPlanktonFX_l808234 {
     void** vtable;
-    u8 pad_0x8[0x28];
+    u8 pad_0x8[0x8];
+    UnkPlanktonHost_l80b460* host;  // 0x10
+    u8 pad_0x18[0x18];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x10];
     base::global::CFilePathStrId path_0x48;

@@ -22,8 +22,8 @@ struct UnkPart_l291390 {
     ~UnkPart_l291390() { fn_7100123fb0(reinterpret_cast<UnkTileOutlineList*>(this)); }
 };
 
-void fn_710028f954(UnkNoArg, UnkCollisionObject* entry, base::UnkVtableList<UnkNode30_l291390>* list,
-                   UnkPart_l291390* part, void* extra);
+s32 fn_710028f954(UnkNoArg, UnkCollisionObject* entry, base::UnkVtableList<UnkNode30_l291390>* list,
+                  UnkPart_l291390* part, void* extra);
 void fn_7100290b20(UnkNoArg, UnkPart_l291390* part, base::UnkVtableList<UnkNode30_l291390>* a,
                    base::UnkVtableList<UnkNode30_l291390>* b, base::UnkVtableList<UnkNode30_l291390>* c,
                    bool flag);

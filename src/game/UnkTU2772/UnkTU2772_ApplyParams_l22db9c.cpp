@@ -1,6 +1,7 @@
 // nn::atk unit: pushes a player's per-channel volumes, send settings and channel mask to its voice,
 // raising the dirty flags for whatever changed. Names and layouts are placeholders.
 #include "game/UnkTU2772.h"
+#include "game/UnkAtkPlayer_l22db9c.h"
 #include "types.h"
 
 // A sized array whose missing entries read as zero.
@@ -33,23 +34,6 @@ void fn_710120f378(UnkAtkVoice_l22db9c* voice, s32 channel, f32 value);
 UnkAtkSendState_l22db9c* fn_710120f39c(UnkAtkVoice_l22db9c* voice);
 bool fn_710120f478(UnkAtkVoice_l22db9c* voice);
 UnkAtkMask_l22db9c* fn_710120f424(UnkAtkVoice_l22db9c* voice);
-
-struct UnkAtkOutput_l22db9c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual s32 GetChannelCount();
-};
-
-struct UnkAtkPlayer_l22db9c {
-    u8 pad_0x0[0x1e8];
-    u16 dirty;
-    u8 pad_0x1ea[0x76];
-    UnkAtkVoice_l22db9c* voice;
-    u8 pad_0x268[0x18];
-    UnkAtkOutput_l22db9c* output;
-};
-static_assert(__builtin_offsetof(UnkAtkPlayer_l22db9c, voice) == 0x260, "voice offset");
-static_assert(__builtin_offsetof(UnkAtkPlayer_l22db9c, output) == 0x280, "output offset");
 
 void fn_710122ddf0(UnkAtkPlayer_l22db9c* self, const UnkAtkSendA_l22db9c* a, const UnkAtkSendB_l22db9c* b,
                    UnkAtkSendState_l22db9c* state);

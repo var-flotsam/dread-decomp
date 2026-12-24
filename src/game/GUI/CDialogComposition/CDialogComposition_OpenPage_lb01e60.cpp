@@ -40,14 +40,6 @@ static inline UnkGuiObj* FindLabel(void* self, const UnkDlgId_ovb0069& id) {
     return obj;
 }
 
-struct UnkDialogText;
-
-// A callback: an object and the function called with it (an empty one is two nulls).
-struct UnkDialogCallback {
-    void* object;
-    void (*fn)(void*);
-};
-
 struct UnkDialogOpen_lb01e60 {
     void** vtable;
     u8 pad_0x8[0x228];
@@ -69,10 +61,9 @@ struct UnkInputPlayer_lb01e60 {
     UnkInputComponent* input;
 };
 
-bool fn_7100b01e60(void* target, const UnkDialogText* text, void* arg2, const CStrId& arg3,
-                   const UnkDialogCallback* on_close, const CStrId* id, const UnkDialogCallback* on_open) {
+bool fn_7100b01e60(void* target, const UnkDialogText* text, const CStrId& page, const CStrId& arg3,
+                   UnkDialogCallback on_close, const CStrId& id, UnkDialogCallback on_open) {
     auto* self = static_cast<UnkDialogOpen_lb01e60*>(target);
-    const CStrId& page = *static_cast<const CStrId*>(arg2);
     UnkGuiObj* label = FindLabel(self, reinterpret_cast<const UnkDlgId_ovb0069&>(g_unk_717275db70));
     base::DeferredSet<void>** slot = &self->watch;
     if (*slot) {
@@ -99,11 +90,11 @@ bool fn_7100b01e60(void* target, const UnkDialogText* text, void* arg2, const CS
     self->field_0x2f0.fn = nullptr;
     self->field_0x2f0.object = nullptr;
     self->field_0x2e8 = arg3;
-    self->field_0x2f0 = *on_close;
+    self->field_0x2f0 = on_close;
     self->field_0x308.fn = nullptr;
     self->field_0x308.object = nullptr;
-    self->field_0x300 = *id;
-    self->field_0x308 = *on_open;
+    self->field_0x300 = id;
+    self->field_0x308 = on_open;
 
     auto* player = reinterpret_cast<UnkInputPlayer_lb01e60*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {

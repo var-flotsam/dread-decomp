@@ -32,10 +32,10 @@ struct UnkPadState {
     UnkButtonBytes bytesPrev[9];
     UnkButtonBytes bytesCur[9];
 
-    UnkButtonBits* Prev(u32 i) {
+    UnkButtonBits* Prev(u64 i) {
         return (prevSource[i] & 1) ? &slotPrev[i] : (prevSource[i] & 2) ? &sharedPrev : nullptr;
     }
-    UnkButtonBits* Cur(u32 i) {
+    UnkButtonBits* Cur(u64 i) {
         return (curSource[i] & 1) ? &slotCur[i] : (curSource[i] & 2) ? &sharedCur : nullptr;
     }
 };
@@ -48,14 +48,15 @@ static_assert(__builtin_offsetof(UnkPadState, bytesCur) == 0x854, "");
 bool fn_710006e900(UnkPadState* self, s32 button, s32 mode) {
     if (mode != 0xfd && mode != 0)
         return false;
-    s32 slot = self->slot;
+    s64 slot = self->slot;
     if (slot < 0)
         return false;
+    u64 index = static_cast<u32>(slot);
 
     switch (button) {
     case -1: {
-        UnkButtonBits* prev = self->Prev(slot);
-        UnkButtonBits* cur = self->Cur(slot);
+        UnkButtonBits* prev = self->Prev(index);
+        UnkButtonBits* cur = self->Cur(index);
         if (prev == nullptr || cur == nullptr)
             return false;
         return prev->words[0] == 0 && cur->words[0] != 0;
@@ -69,8 +70,8 @@ bool fn_710006e900(UnkPadState* self, s32 button, s32 mode) {
     case 0x2000000:
         return !self->bytesPrev[slot].held[3] && self->bytesCur[slot].held[3];
     case 0x4000000: {
-        UnkButtonBits* prev = self->Prev(slot);
-        UnkButtonBits* cur = self->Cur(slot);
+        UnkButtonBits* prev = self->Prev(index);
+        UnkButtonBits* cur = self->Cur(index);
         if (prev == nullptr || cur == nullptr)
             return false;
         if ((cur->words[0] & 0x5000) == 0)
@@ -78,8 +79,8 @@ bool fn_710006e900(UnkPadState* self, s32 button, s32 mode) {
         return !prev->Test(12) && !prev->Test(14);
     }
     case 0x8000000: {
-        UnkButtonBits* prev = self->Prev(slot);
-        UnkButtonBits* cur = self->Cur(slot);
+        UnkButtonBits* prev = self->Prev(index);
+        UnkButtonBits* cur = self->Cur(index);
         if (prev == nullptr || cur == nullptr)
             return false;
         if ((cur->words[0] & 0xa000) == 0)
@@ -87,8 +88,8 @@ bool fn_710006e900(UnkPadState* self, s32 button, s32 mode) {
         return !prev->Test(13) && !prev->Test(15);
     }
     default: {
-        UnkButtonBits* prev = self->Prev(slot);
-        UnkButtonBits* cur = self->Cur(slot);
+        UnkButtonBits* prev = self->Prev(index);
+        UnkButtonBits* cur = self->Cur(index);
         if (prev == nullptr || cur == nullptr)
             return false;
         s32 bit = fn_710006e7a4((UnkPadButtons_b0232*)self, button);

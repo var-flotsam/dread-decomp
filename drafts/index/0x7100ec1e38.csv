@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ec1e38,3324,drafts/game/UnkTU2568/UnkTU2568_WalkSide_lec1e38.cpp,calls,14.3,712,lanea3,no result file; rebuilt by coord.py from try.py's count (last KIND calls)

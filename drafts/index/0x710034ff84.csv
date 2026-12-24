@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710034ff84,3288,drafts/game/UnkTU437/UnkTU437_AimAnimation_l34ff84.cpp,calls,32.2,528,large1222,8 calls fewer (78 vs 86; probably duplicated static-init paths we merge) and frame 0xf0 vs 0x120; opcodes 90.5

@@ -34,12 +34,13 @@ struct UnkEmmyAI_l5421d8;
 struct UnkEmmyAI_b0194;
 struct UnkEmmyLook_l543484;
 struct UnkEmmyAI_l542988;
+struct UnkEmmyAI_l543148;
 struct UnkPartA_l5421d8;
 struct UnkPartB_l5421d8;
 struct UnkPartC_l5421d8;
 f32 fn_71005414c8(UnkEmmyAI_b0194* self);
 void fn_7100542988(UnkEmmyAI_l542988* self, f32 dt);
-void fn_7100543148(UnkEmmyAI_l5421d8* self, f32 dt);
+void fn_7100543148(UnkEmmyAI_l543148* self, f32 dt);
 void fn_7100543484(UnkEmmyLook_l543484* self);
 void fn_7100543888(UnkEmmyAI_l5421d8* self, f32 dt);
 void fn_71005012b8(UnkPartA_l5421d8* part, f32 dt);
@@ -197,7 +198,7 @@ void fn_71005421d8(UnkEmmyAI_l5421d8* self, f32 dt) {
         self->level = Clamp_l5421d8(self->level, max);
         self->alert.speed = Min(self->level + self->alert.speed, 4.0f);
     }
-    fn_7100543148(self, dt);
+    fn_7100543148(reinterpret_cast<UnkEmmyAI_l543148*>(self), dt);
 
     if (reinterpret_cast<const UnkFrameTimer_l5421d8*>(g_unk_7101d47328)->time - self->alert.since > 0.05f &&
         self->alert.active) {

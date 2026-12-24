@@ -12,7 +12,7 @@ struct UnkPackManagerView;
 struct UnkPackPathKey;
 
 void fn_710008c7d4(void* reader);
-void fn_710008cbe8(void* reader, void* file);
+bool fn_710008cbe8(void* reader, void* file);
 
 struct UnkMountedPack_A1b71 {
     void* vtable;

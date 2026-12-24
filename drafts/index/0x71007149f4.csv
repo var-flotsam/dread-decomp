@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71007149f4,900,drafts/game/UnkTU1141/fn_71007149f4.cpp,operations,32.2,152,lean,
+0x71007149f4,900,drafts/game/UnkTU1141/UnkTU1141_BlendIn_l7149f4.cpp,registers or order,81.3,42,lanec5,order of the float operations in the mode 1 average (instructions 82-109: the original works in rows; own x;y;

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71009f00f4,1764,drafts/game/UnkTU1501/fn_71009f00f4.cpp,operations,29.6,310,laneb5,All the same but two spots (everything after them only shifts by 4 bytes). (1) The call of fn_71009ee6c0 (matc

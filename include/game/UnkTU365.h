@@ -48,3 +48,4 @@ UnkObj_l289ec0* fn_7100289ec0(UnkList_l289ec0* self, void* owner, const UnkNameR
 void fn_710028e928(UnkNavGenerator_ovb0229* self, u8* region, u8* part_a, u8* part_b);
 void fn_71002916e8(UnkNavGenerator_ovb0229* self, u8* region, u8* part, const base::global::CStrId& name, f32 value);
 extern char g_unk_7101a20ff0[];
+extern char g_unk_7101a21010[];

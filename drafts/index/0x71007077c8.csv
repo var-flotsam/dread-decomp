@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71007077c8,1208,drafts/game/UnkTU1130/fn_71007077c8.cpp,operations,44.7,166,pilot14o,one instruction short (301 vs 302) and registers differ from the top on; opcodes 96.5% in order; misaligned pa
+0x71007077c8,1208,drafts/game/UnkTU1130/UnkTU1130_FollowPath_l7077c8.cpp,operations,87.7,37,lanec5,one spill: the original keeps the mode in w25 and spills the movement pointer (ours the reverse); and the owne

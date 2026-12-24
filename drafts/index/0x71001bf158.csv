@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001bf158,3052,drafts/game/PassXformTranslationToSphereOnMatrixChange/PassXformTranslationToSphereOnMatrixChange_UploadTextured_l1bf158.cpp,control flow,2.8,734,lanec3,opcodes 65% in order (attempt 6; which keeps the null checks attempt 5 lost); container form found: class iter
+0x71001bf158,3052,drafts/game/PassXformTranslationToSphereOnMatrixChange/PassXformTranslationToSphereOnMatrixChange_UploadTextured_l1bf158.cpp,control flow,10.7,681,lanec7,draft is attempt 4 (opcodes 90.7% in order; block order as the original; 10.7%); attempt 2 (plain indexData/in

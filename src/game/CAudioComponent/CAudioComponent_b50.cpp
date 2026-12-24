@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSound.h"
+#include "game/CAudioComponent.h"
 #include "game/CComponent.h"
 #include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
@@ -134,8 +135,6 @@ struct UnkAudioInit_b50 {
     f32 volumes[11];  // 0xec
     u32 values[16];   // 0x118
 };
-
-void fn_7100719444(void* emitter, u32 flags);
 
 void CAudioComponent_ReserveLinksAndResetValues(UnkAudioInit_b50* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));

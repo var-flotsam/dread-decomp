@@ -31,14 +31,271 @@ extern u8 g_unk_7101a1e96c __attribute__((visibility("hidden")));    // whether 
 extern f32 g_unk_7101a1e988 __attribute__((visibility("hidden")));   // the time left to the next flicker
 extern const CVector4D g_unk_7101647c4c __attribute__((visibility("hidden")));
 
-extern u8 g_unk_716e59602c __attribute__((visibility("hidden")));   // whether the scan lines are on
-extern u8 g_unk_716e596030 __attribute__((visibility("hidden")));   // asks for another flicker at once
-extern f32 g_unk_716e596040 __attribute__((visibility("hidden")));  // the noise
-extern f32 g_unk_716e59604c __attribute__((visibility("hidden")));  // the wave's phase
 
-// The names of the two size parameters, which stand among the unit's other settings at +0x18 and +0x20.
-static inline void* DisplaySizeName() { return &g_unk_716e596050[6]; }
-static inline void* ScaledSizeName() { return &g_unk_716e596050[8]; }
+// The settings of the unit this pass reads. Its other statics are stood in for, so that these lie together as the
+// original has them.
+struct UnkSwitch_l1dc608 {
+    bool on;
+    u8 pad_0x1[3];
+};
+namespace {
+alignas(4) char unk_statics_0[4];
+UnkSwitch_l1dc608 g_unk_716e59602c;  // whether the scan lines are on
+UnkSwitch_l1dc608 g_unk_716e596030;  // asks for another flicker at once
+alignas(4) char unk_statics_1[4];
+alignas(4) char unk_statics_2[4];
+alignas(4) char unk_statics_3[4];
+f32 g_unk_716e596040;  // the noise
+alignas(4) char unk_statics_4[4];
+f32 g_unk_716e59604c;  // the wave's phase
+alignas(8) char g_unk_716e596068[8];  // the names of the two size parameters
+alignas(8) char g_unk_716e596070[8];
+alignas(8) char unk_statics_5[8];
+alignas(8) char unk_statics_6[8];
+alignas(8) char unk_statics_7[8];
+alignas(8) char unk_statics_8[8];
+alignas(8) char unk_statics_9[8];
+alignas(8) char unk_statics_10[8];
+alignas(8) char unk_statics_11[8];
+alignas(8) char unk_statics_12[8];
+alignas(8) char unk_statics_13[8];
+alignas(8) char unk_statics_14[8];
+alignas(8) char unk_statics_15[8];
+alignas(8) char unk_statics_16[8];
+alignas(8) char unk_statics_17[8];
+alignas(8) char unk_statics_18[8];
+alignas(8) char unk_statics_19[8];
+alignas(8) char unk_statics_20[8];
+alignas(8) char unk_statics_21[8];
+alignas(8) char unk_statics_22[8];
+alignas(8) char unk_statics_23[8];
+alignas(8) char unk_statics_24[8];
+alignas(8) char unk_statics_25[8];
+alignas(8) char unk_statics_26[8];
+alignas(8) char unk_statics_27[8];
+alignas(8) char unk_statics_28[8];
+alignas(8) char unk_statics_29[8];
+alignas(8) char unk_statics_30[8];
+alignas(8) char unk_statics_31[8];
+alignas(8) char unk_statics_32[8];
+alignas(8) char unk_statics_33[8];
+alignas(8) char unk_statics_34[8];
+alignas(8) char unk_statics_35[8];
+alignas(8) char unk_statics_36[8];
+alignas(8) char unk_statics_37[8];
+alignas(8) char unk_statics_38[8];
+alignas(8) char unk_statics_39[8];
+alignas(8) char unk_statics_40[8];
+alignas(8) char unk_statics_41[8];
+alignas(8) char unk_statics_42[8];
+alignas(8) char unk_statics_43[8];
+alignas(8) char unk_statics_44[8];
+alignas(8) char unk_statics_45[8];
+alignas(8) char unk_statics_46[8];
+alignas(8) char unk_statics_47[8];
+alignas(8) char unk_statics_48[8];
+alignas(8) char unk_statics_49[8];
+alignas(8) char unk_statics_50[8];
+alignas(8) char unk_statics_51[8];
+alignas(8) char unk_statics_52[8];
+alignas(8) char unk_statics_53[8];
+alignas(8) char unk_statics_54[8];
+alignas(8) char unk_statics_55[8];
+alignas(8) char unk_statics_56[8];
+alignas(8) char unk_statics_57[8];
+alignas(8) char unk_statics_58[8];
+alignas(8) char unk_statics_59[8];
+alignas(8) char unk_statics_60[8];
+alignas(8) char unk_statics_61[8];
+alignas(8) char unk_statics_62[8];
+alignas(8) char unk_statics_63[8];
+alignas(8) char unk_statics_64[8];
+alignas(8) char unk_statics_65[8];
+alignas(8) char unk_statics_66[8];
+alignas(8) char unk_statics_67[8];
+alignas(8) char unk_statics_68[8];
+alignas(8) char unk_statics_69[8];
+alignas(8) char unk_statics_70[8];
+alignas(8) char unk_statics_71[8];
+alignas(8) char unk_statics_72[8];
+alignas(8) char unk_statics_73[8];
+alignas(8) char unk_statics_74[8];
+alignas(8) char unk_statics_75[8];
+alignas(8) char unk_statics_76[8];
+alignas(8) char unk_statics_77[8];
+alignas(8) char unk_statics_78[8];
+alignas(8) char unk_statics_79[8];
+alignas(8) char unk_statics_80[8];
+alignas(8) char unk_statics_81[8];
+alignas(8) char unk_statics_82[8];
+alignas(8) char unk_statics_83[8];
+alignas(8) char unk_statics_84[8];
+alignas(8) char unk_statics_85[8];
+alignas(8) char unk_statics_86[8];
+alignas(8) char unk_statics_87[8];
+alignas(8) char unk_statics_88[8];
+alignas(8) char unk_statics_89[8];
+alignas(8) char unk_statics_90[8];
+alignas(8) char unk_statics_91[8];
+alignas(8) char unk_statics_92[8];
+alignas(8) char unk_statics_93[8];
+alignas(8) char unk_statics_94[8];
+alignas(8) char unk_statics_95[8];
+alignas(8) char unk_statics_96[8];
+alignas(8) char unk_statics_97[8];
+alignas(8) char unk_statics_98[8];
+alignas(8) char unk_statics_99[8];
+alignas(8) char unk_statics_100[8];
+alignas(8) char unk_statics_101[8];
+alignas(8) char unk_statics_102[8];
+alignas(8) char unk_statics_103[8];
+alignas(8) char unk_statics_104[8];
+alignas(8) char unk_statics_105[8];
+alignas(8) char unk_statics_106[8];
+alignas(8) char unk_statics_107[8];
+alignas(8) char unk_statics_108[8];
+alignas(8) char unk_statics_109[8];
+alignas(8) char unk_statics_110[8];
+alignas(8) char unk_statics_111[8];
+alignas(8) char unk_statics_112[8];
+alignas(8) char unk_statics_113[8];
+alignas(8) char unk_statics_114[8];
+alignas(8) char unk_statics_115[8];
+alignas(8) char unk_statics_116[8];
+alignas(8) char unk_statics_117[8];
+alignas(8) char unk_statics_118[8];
+alignas(8) char unk_statics_119[8];
+}  // namespace
+void refl_UnkStaticsUse_71001dc608(void** out) {
+    out[0] = unk_statics_0;
+    out[1] = &g_unk_716e59602c;
+    out[2] = &g_unk_716e596030;
+    out[3] = unk_statics_1;
+    out[4] = unk_statics_2;
+    out[5] = unk_statics_3;
+    out[6] = &g_unk_716e596040;
+    out[7] = unk_statics_4;
+    out[8] = unk_statics_5;
+    out[9] = unk_statics_6;
+    out[10] = unk_statics_7;
+    out[11] = g_unk_716e596068;
+    out[12] = g_unk_716e596070;
+    out[13] = unk_statics_8;
+    out[14] = unk_statics_9;
+    out[15] = unk_statics_10;
+    out[16] = unk_statics_11;
+    out[17] = unk_statics_12;
+    out[18] = unk_statics_13;
+    out[19] = unk_statics_14;
+    out[20] = unk_statics_15;
+    out[21] = unk_statics_16;
+    out[22] = unk_statics_17;
+    out[23] = unk_statics_18;
+    out[24] = unk_statics_19;
+    out[25] = unk_statics_20;
+    out[26] = unk_statics_21;
+    out[27] = unk_statics_22;
+    out[28] = unk_statics_23;
+    out[29] = unk_statics_24;
+    out[30] = unk_statics_25;
+    out[31] = unk_statics_26;
+    out[32] = unk_statics_27;
+    out[33] = unk_statics_28;
+    out[34] = unk_statics_29;
+    out[35] = unk_statics_30;
+    out[36] = unk_statics_31;
+    out[37] = unk_statics_32;
+    out[38] = unk_statics_33;
+    out[39] = unk_statics_34;
+    out[40] = unk_statics_35;
+    out[41] = unk_statics_36;
+    out[42] = unk_statics_37;
+    out[43] = unk_statics_38;
+    out[44] = unk_statics_39;
+    out[45] = unk_statics_40;
+    out[46] = unk_statics_41;
+    out[47] = unk_statics_42;
+    out[48] = unk_statics_43;
+    out[49] = unk_statics_44;
+    out[50] = unk_statics_45;
+    out[51] = unk_statics_46;
+    out[52] = unk_statics_47;
+    out[53] = unk_statics_48;
+    out[54] = unk_statics_49;
+    out[55] = unk_statics_50;
+    out[56] = unk_statics_51;
+    out[57] = unk_statics_52;
+    out[58] = unk_statics_53;
+    out[59] = unk_statics_54;
+    out[60] = unk_statics_55;
+    out[61] = unk_statics_56;
+    out[62] = unk_statics_57;
+    out[63] = unk_statics_58;
+    out[64] = unk_statics_59;
+    out[65] = unk_statics_60;
+    out[66] = unk_statics_61;
+    out[67] = unk_statics_62;
+    out[68] = unk_statics_63;
+    out[69] = unk_statics_64;
+    out[70] = unk_statics_65;
+    out[71] = unk_statics_66;
+    out[72] = unk_statics_67;
+    out[73] = unk_statics_68;
+    out[74] = unk_statics_69;
+    out[75] = unk_statics_70;
+    out[76] = unk_statics_71;
+    out[77] = unk_statics_72;
+    out[78] = unk_statics_73;
+    out[79] = unk_statics_74;
+    out[80] = unk_statics_75;
+    out[81] = unk_statics_76;
+    out[82] = unk_statics_77;
+    out[83] = unk_statics_78;
+    out[84] = unk_statics_79;
+    out[85] = unk_statics_80;
+    out[86] = unk_statics_81;
+    out[87] = unk_statics_82;
+    out[88] = unk_statics_83;
+    out[89] = unk_statics_84;
+    out[90] = unk_statics_85;
+    out[91] = unk_statics_86;
+    out[92] = unk_statics_87;
+    out[93] = unk_statics_88;
+    out[94] = unk_statics_89;
+    out[95] = unk_statics_90;
+    out[96] = unk_statics_91;
+    out[97] = unk_statics_92;
+    out[98] = unk_statics_93;
+    out[99] = unk_statics_94;
+    out[100] = unk_statics_95;
+    out[101] = unk_statics_96;
+    out[102] = unk_statics_97;
+    out[103] = unk_statics_98;
+    out[104] = unk_statics_99;
+    out[105] = unk_statics_100;
+    out[106] = unk_statics_101;
+    out[107] = unk_statics_102;
+    out[108] = unk_statics_103;
+    out[109] = unk_statics_104;
+    out[110] = unk_statics_105;
+    out[111] = unk_statics_106;
+    out[112] = unk_statics_107;
+    out[113] = unk_statics_108;
+    out[114] = unk_statics_109;
+    out[115] = unk_statics_110;
+    out[116] = unk_statics_111;
+    out[117] = unk_statics_112;
+    out[118] = unk_statics_113;
+    out[119] = unk_statics_114;
+    out[120] = unk_statics_115;
+    out[121] = unk_statics_116;
+    out[122] = unk_statics_117;
+    out[123] = unk_statics_118;
+    out[124] = unk_statics_119;
+}
+
+static inline void* DisplaySizeName() { return g_unk_716e596068; }
+static inline void* ScaledSizeName() { return g_unk_716e596070; }
 
 void fn_710015c3f0(UnkBoundTarget* target);
 void* fn_71001d086c(UnkGraphicsSystem* self, const CStrId* key);
@@ -77,7 +334,7 @@ struct UnkGrowingList_l1da83c {
     }
 };
 
-struct UnkRenderOwner_b0237 {
+struct UnkRenderOwner_l1dc608 {
     u8 pad_0x0[0xf0];
     UnkRenderTargetA1* target;  // 0xf0
     u8 pad_0xf8[0x8];
@@ -115,9 +372,9 @@ struct UnkRenderOwner_b0237 {
         return fn_710015c450(cur);
     }
 };
-static_assert(__builtin_offsetof(UnkRenderOwner_b0237, noise) == 0x1bc, "layout");
-static_assert(__builtin_offsetof(UnkRenderOwner_b0237, sub_0x4110) == 0x4110, "layout");
-static_assert(__builtin_offsetof(UnkRenderOwner_b0237, list_0xadb8) == 0xadb8, "layout");
+static_assert(__builtin_offsetof(UnkRenderOwner_l1dc608, noise) == 0x1bc, "layout");
+static_assert(__builtin_offsetof(UnkRenderOwner_l1dc608, sub_0x4110) == 0x4110, "layout");
+static_assert(__builtin_offsetof(UnkRenderOwner_l1dc608, list_0xadb8) == 0xadb8, "layout");
 
 // A size and its reciprocal, as the passes take them.
 struct UnkSizeParams_l1dc0a0 {
@@ -141,7 +398,7 @@ static inline f32 Blend(f32 over, f32 under, f32 weight) { return over * weight 
 // The noise's strength with up to 3% added at random.
 static inline f32 Flicker(f32 strength) { return Clamp01(strength * (Random01() * 0.3f * 0.1f + 1.0f)); }
 
-u64 fn_71001dc608(UnkRenderOwner_b0237* self) {
+u64 fn_71001dc608(UnkRenderOwner_l1dc608* self) {
     fn_71001cdd6c(self->target, g_unk_716e5961e0);
     UnkSetupSub_b0237* sub = &self->sub_0x4110;
     fn_710014d150(sub, self->viewport_0x100, 1);
@@ -195,10 +452,10 @@ u64 fn_71001dc608(UnkRenderOwner_b0237* self) {
         g_unk_7101a1e988 = 0.01666f;
         s_flicker = Flicker(strength);
     }
-    if (g_unk_716e596030) {
+    if (g_unk_716e596030.on) {
         g_unk_7101a1e988 = 0.01666f;
         flicker = Flicker(strength);
-        g_unk_716e596030 = 0;
+        g_unk_716e596030.on = false;
         s_flicker = flicker;
     }
 
@@ -225,7 +482,7 @@ u64 fn_71001dc608(UnkRenderOwner_b0237* self) {
     fn_710014cff0(sub, DisplaySizeName(), &display, 1);
 
     CVector4D scan_lines = g_unk_7101647c4c;
-    if (g_unk_716e59602c) {
+    if (g_unk_716e59602c.on) {
         scan_lines.x = fn_71001d0ac0(self->target) * 0.72f;
         scan_lines.y = 0.042900003f;
         scan_lines.z = 1.0f;

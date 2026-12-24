@@ -35,7 +35,7 @@ static inline bool Contains(const CRntVector<u32>& v, u32 value) {
 }
 
 // Whether p lies inside the triangle p0, p1, p2 (either winding), by its barycentric coordinates.
-static inline bool IsInTriangle(const CVector3D& p, const CVector3D& p0, const CVector3D& p1, const CVector3D& p2) {
+inline bool IsInTriangle(const CVector3D& p, const CVector3D& p0, const CVector3D& p1, const CVector3D& p2) {
     f32 s = p0.y * p2.x - p0.x * p2.y + (p2.y - p0.y) * p.x + (p0.x - p2.x) * p.y;
     f32 t = p0.x * p1.y - p0.y * p1.x + (p0.y - p1.y) * p.x + (p1.x - p0.x) * p.y;
     if ((s < 0.0f) != (t < 0.0f))
@@ -87,8 +87,9 @@ u16 fn_7100130c80(UnkPolygon* self) {
         }
         bool ear = true;
         for (u16 i = 0; i < n; ++i) {
-            if (i != cur && i != prev && i != next &&
-                IsInTriangle(*fn_7100130ab0(self, i)->pos, *corner, *before, *after)) {
+            if (i == prev || i == cur || i == next)
+                continue;
+            if (IsInTriangle(*fn_7100130ab0(self, i)->pos, *corner, *before, *after)) {
                 ear = false;
                 break;
             }
@@ -97,7 +98,7 @@ u16 fn_7100130c80(UnkPolygon* self) {
             result = cur;
             break;
         }
-        rejected.PushBack(cur);
+        rejected.PushBackCopy(cur);
     }
     rejected.Free();
     return result;

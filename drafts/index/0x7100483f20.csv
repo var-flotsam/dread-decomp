@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100483f20,2436,drafts/game/CChozoWarriorXSpitAttack/CChozoWarriorXSpitAttack_Stream_l483f20.cpp,registers or order,99.3,4,laneb5,4 of 609 instructions; registers only: two float products of the half-stream vector (dir * length * 0.5) sit i

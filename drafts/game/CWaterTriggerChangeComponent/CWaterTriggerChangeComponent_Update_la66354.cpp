@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
+#include "game/CCharClassWaterPoolComponent.h"
 #include "game/CGameLink.h"
 #include "game/CWaterNozzleComponent.h"
 #include "game/UnkTU108.h"
@@ -23,7 +24,6 @@ struct CActor;
 struct UnkWaterPool1396;
 struct UnkLiquidPoolSet_ovb0075;
 
-f32 fn_7100909ca4(UnkWaterPool1396* self);
 f32 fn_7100909e08(UnkWaterPool1396* self);
 UnkLiquidPoolSet_ovb0075* fn_71009c7480(void* target);
 void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self, const base::math::Vector3* size, const base::math::Vector3* center);

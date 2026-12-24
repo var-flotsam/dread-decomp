@@ -259,8 +259,8 @@ static inline u32 QueryFlags(UnkLinkAI_l96cdec* ai) {
     return fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(ai));
 }
 
-static inline bool IsNear(f32 a, f32 b) {
-    return a - 0.001f <= b && a + 0.001f >= b;
+static inline bool IsNear(f32 center, f32 value) {
+    return value - 0.001f <= center && value + 0.001f >= center;
 }
 
 static inline const UnkPathPoint_l96cdec* PointAt(const UnkPath442* path, u32 i) {
@@ -338,7 +338,7 @@ void fn_710096cdec(char* raw, bool backwards) {
                                              QueryFlags(ai), &next_cell, &next_side)) {
                 UnkNavMeshCell* next = fn_710027a33c(mesh, next_cell);
                 const UnkNavMeshEdge* edge = fn_71002afbe4(next, &next_side);
-                if (IsNear(normal.x, -edge->field_0x10) && IsNear(normal.y, edge->field_0xc) &&
+                if (IsNear(-edge->field_0x10, normal.x) && IsNear(edge->field_0xc, normal.y) &&
                     (mask == 0 || ((fn_71002b009c(fn_710027a33c(mesh, cell)) ^ fn_71002b009c(next)) & mask) == 0)) {
                     side = next_side;
                     cell = next_cell;
@@ -370,11 +370,11 @@ void fn_710096cdec(char* raw, bool backwards) {
                 bool found = false;
                 u32 i = start;
                 if (!fn_710035e53c(path)) {
-                    while (!found && i < path->SegmentCount()) {
-                        if (Passes(path, i, *step))
+                    for (; i < path->SegmentCount(); i += delta) {
+                        if (Passes(path, i, *step)) {
                             found = true;
-                        else
-                            i += delta;
+                            break;
+                        }
                     }
                 } else {
                     for (; i < path->SegmentCount(); i += delta) {

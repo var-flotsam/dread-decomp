@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710028b724,5880,drafts/game/UnkTU365/UnkTU365_CastDiagonals_l28b724.cpp,control flow,2.9,1405,lanea3,the draft is attempt 8: calls all there; same frame; opcodes 93.4% in order; the percent is low because the re

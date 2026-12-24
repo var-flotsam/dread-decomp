@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71012144a0,1840,drafts/game/UnkTU2772/UnkTU2772_StartRenderer_l2144a0.cpp,operations,21.2,362,lanec5,same calls and flow; 94.5% of the opcodes in order; register pressure: ours spills the voice buffer and one mo

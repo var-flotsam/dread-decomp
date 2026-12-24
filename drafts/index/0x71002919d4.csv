@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002919d4,5196,drafts/game/UnkTU365/UnkTU365_AddItemOutlines_l2919d4.cpp,calls,36.3,817,lanea3,opcodes 96.4% in order; same frame; the first 474 instructions equal but for branch targets. Left: (1) the col

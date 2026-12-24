@@ -67,7 +67,7 @@ struct UnkContactList_b42 {
     UnkContactPoint_b42 points[1];
 };
 
-bool fn_7100128510(const UnkBox2D* a, const void* b, UnkContactBuffer<2>* out, bool flag);
+bool fn_7100128510(const UnkBox2D* a, const UnkSegment2D* b, UnkContactBuffer<2>* out, bool flag);
 bool fn_7100129910(const void* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
 bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag);
 
@@ -80,7 +80,7 @@ bool fn_71001276b0(const UnkCircle2D* a, const void* b, UnkContactBuffer<8>* out
 }
 
 bool fn_710012b2c0(const void* b, const UnkBox2D* a, UnkContactBuffer<2>* out, bool flag) {
-    bool hit = fn_7100128510(a, b, out, flag);
+    bool hit = fn_7100128510(a, static_cast<const UnkSegment2D*>(b), out, flag);
     UnkContactList_b42* list = reinterpret_cast<UnkContactList_b42*>(out);
     for (u64 i = 0; i < list->count; i++)
         list->points[i].SwapVectors();

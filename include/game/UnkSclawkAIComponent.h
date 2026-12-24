@@ -3,6 +3,7 @@
 // The Sclawk AI component (reflected as CSclawkAIComponent; unit 1005 of tools/tu_map.py), as far as the
 // hand-written sources know it: its owner actor at +0x30 and the component's own members after its base
 // (CBehaviorTreeAIComponent, which ends at 0x146c8, tools/gen_fields.py). Names and layouts are placeholders.
+#include "base/spatial/UnkPolygon2D.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkSwitchObject.h"
@@ -20,7 +21,9 @@ struct UnkSclawkTunables {
 struct UnkSclawkAIComponent {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
-    u8 pad_0x38[0x146c8 - 0x38];
+    u8 pad_0x38[0x30];
+    UnkPolygon2D path;  // 0x68: the path the enemy walks
+    u8 pad_0xb0[0x146c8 - 0xb0];
     UnkSclawkTunables* tunables;  // 0x146c8
     f32 wait;                     // 0x146d0: state 0's countdown
     f32 field_0x146d4;

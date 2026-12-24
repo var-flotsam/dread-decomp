@@ -1,21 +1,27 @@
 #pragma once
 
 #include "base/FixedVector.h"
+#include "base/math/UnkSegment2D.h"
 #include "game/UnkModel.h"
 #include "game/UnkPlanktonPoint_l808234.h"
 #include "types.h"
 
-// A plankton emitter. Its first 0x18 bytes are a segment (UnkSegment2D, base/math/UnkSegment2D.h:
-// fn_710080d4a0 resets them with fn_7100125b44); spelled as words here because the constructor the
-// matched callers inline stores them in this order (a segment member does not reproduce it).
+// A segment with no extent: both ends at the origin, its length not computed yet (field_0x14 is left
+// unset, as in the original).
+struct UnkEmptySegment_l808234 : UnkSegment2D {
+    UnkEmptySegment_l808234() {
+        start = {0.0f, 0.0f};
+        end = {0.0f, 0.0f};
+        field_0x10 = -1.0f;
+    }
+};
+
+// A plankton emitter.
 struct UnkPlanktonEmitter_l808234 {
-    u64 field_0x0 = 0;
-    u64 field_0x8 = 0;
-    f32 field_0x10 = -1.0f;
-    u32 field_0x14;  // unset in the original
+    UnkEmptySegment_l808234 segment;
     UnkModel* model = nullptr;  // 0x18
-    u32 field_0x20 = 0;
-    u32 field_0x24 = 0;
+    f32 field_0x20 = 0.0f;  // the segment's ends along x (fn_7100808598)
+    f32 field_0x24 = 0.0f;
     base::FixedVector<UnkPlanktonPoint_l808234, 17> points;  // 0x28
     u32 field_0x1c4 = 0;
     bool field_0x1c8 = false;

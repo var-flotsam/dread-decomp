@@ -30,3 +30,4 @@ namespace base::math { struct CVector3D; }
 struct UnkLoopSound_l9459b8;
 // Moves a playing sound to `position`.
 void fn_7100105ebc(UnkLoopSound_l9459b8* self, const base::math::CVector3D& position);
+void fn_71001060e8(char* p0, f32 f0, f32 f1, f32 f2);

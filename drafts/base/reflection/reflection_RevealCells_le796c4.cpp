@@ -1,0 +1,121 @@
+// Unit 2565: reveals the minimap cells a rectangle covers: those that no blocking shape holds become seen, and those
+// within the player's box (or left out of the map) visited; the blocked ones are marked. Stores the changed rows.
+// Names and layouts are placeholders.
+#include <math.h>
+
+#include "game/UnkMinimapRect.h"
+#include "game/UnkTU0.h"
+#include "game/UnkTU2565.h"
+#include "types.h"
+
+struct UnkGfxFrameSource {
+    u8 unk_0x0[0x2c];
+    f32 field_0x2c;
+};
+
+struct UnkMapShapeBox {
+    f32 min_x, min_y, min_z;
+    f32 max_x, max_y, max_z;
+
+    bool Touches(const UnkMinimapRect& rect) const {
+        return max_x >= rect.min_x && min_x <= rect.max_x && max_y >= rect.min_y && min_y <= rect.max_y;
+    }
+};
+
+// A shape that hides the cells whose centre it holds.
+struct UnkMapShape {
+    virtual ~UnkMapShape();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual UnkMapShapeBox GetBox(const void* place) const;
+    virtual void vf_0x30();
+    virtual void vf_0x38();
+    virtual void vf_0x40();
+    virtual void vf_0x48();
+    virtual bool Contains(const UnkMapVec2& point) const;
+
+    u8 place[1];  // 0x8
+};
+
+static inline bool IsEmpty(const UnkMinimapRect& box) {
+    return box.max_x <= box.min_x || box.max_y <= box.min_y;
+}
+
+// Whether a coordinate lies between two others, or within half a cell of them.
+static inline bool IsNearSpan(f32 from, f32 to, f32 at) {
+    return fabsf((from + to) * 0.5f - at) < (to - from) * 0.5f + 50.0f;
+}
+
+// Whether a cell's centre lies within half a cell of a box; never for an empty box.
+static inline bool IsNear(const UnkMinimapRect& box, const UnkMapVec2& center) {
+    const bool hasSize = !IsEmpty(box);
+    const bool inColumn = hasSize & IsNearSpan(box.min_x, box.max_x, center.x);
+    return inColumn && IsNearSpan(box.min_y, box.max_y, center.y);
+}
+
+struct UnkMapShapeList : base::UnkCountedArray<UnkMapShape*, 11> {
+    UnkMapShapeList() { count = 0; }
+    void Add(UnkMapShape* shape) {
+        const u32 last = count;
+        begin()[last] = shape;
+        count = last + 1;
+    }
+    bool Contains(const UnkMapVec2& point) {
+        for (UnkMapShape* shape : *this) {
+            if (shape->Contains(point))
+                return true;
+        }
+        return false;
+    }
+};
+
+void fn_7100e796c4(void* target, const UnkBox_e9bf60* box, const UnkBox_e9bf60* bounds) {
+    UnkMapGrid* grid = static_cast<UnkMapGrid*>(target);
+    const UnkMinimapRect& view = *reinterpret_cast<const UnkMinimapRect*>(bounds);
+
+    const UnkMinimapRect player = *reinterpret_cast<const UnkMinimapRect*>(box);
+    const UnkMapCellRange range = grid->CellsIn(view);
+    UnkMapShapeList blocking;
+    for (UnkMapShape **it = grid->field_0xd63bf0, **end = it + grid->field_0xd63bf8; it != end; ++it) {
+        UnkMapShape* shape = *it;
+        if (shape->GetBox(shape->place).Touches(view))
+            blocking.Add(shape);
+    }
+
+    const f32 now = g_unk_7101d47328->field_0x2c;
+    UnkMapRows rows;
+    for (u32 row = range.firstRow; row <= range.lastRow; ++row) {
+        bool changed = false;
+        for (u32 col = range.firstCol; col <= range.lastCol; ++col) {
+            UnkMapCell& cell = grid->cells[row * UnkMapGrid::Cols + col];
+            const UnkMapVec2 center = cell.Center();
+            if (blocking.Contains(center)) {
+                if (cell.field_0x39 != 1) {
+                    cell.field_0x39 = 1;
+                    cell.MarkForLinks();
+                }
+            } else if (cell.kind <= 5) {
+                if (cell.kind != 4) {
+                    cell.kind = 4;
+                    cell.visitedAt = now;
+                    grid->AddVisited(cell);
+                    cell.MarkForRefresh();
+                    changed = true;
+                }
+                if (IsNear(player, center)) {
+                    cell.kind = 6;
+                    cell.revealedAt = now;
+                    changed = true;
+                }
+                if (!cell.used) {
+                    cell.kind = 6;
+                    changed = true;
+                }
+            }
+        }
+        if (changed)
+            rows.Add(row);
+    }
+    StoreRowTexts(grid, rows);
+}

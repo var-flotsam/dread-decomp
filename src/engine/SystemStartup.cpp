@@ -784,7 +784,7 @@ struct UnkContactBuffer;
 
 // The shape tests the passes use (declared as src/game/UnkCollisionContacts.cpp does; a box against
 // a circle is in game/malloc.h): a box against a segment.
-bool fn_7100128510(const UnkBox2D* a, const void* b, UnkContactBuffer<2>* out, bool flag);
+bool fn_7100128510(const UnkBox2D* a, const UnkSegment2D* b, UnkContactBuffer<2>* out, bool flag);
 // Whether the point lies inside the capsule.
 bool fn_710010f774(const UnkCapsule2D* capsule, const CVector2D* point);
 

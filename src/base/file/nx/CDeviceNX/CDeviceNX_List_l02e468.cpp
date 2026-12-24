@@ -5,6 +5,7 @@
 
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
+#include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -12,13 +13,6 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-
-// A node of the list of strings the table fills.
-struct UnkStrNode_l02e468 {
-    CRntString str;
-    UnkStrNode_l02e468* next;  // 0x30
-};
-static_assert(__builtin_offsetof(UnkStrNode_l02e468, next) == 0x30, "layout");
 
 // A node of the caller's list of file-path ids; it takes the id it is built from.
 struct UnkPathNode_l02e468 {
@@ -33,31 +27,6 @@ struct UnkPathNode_l02e468 {
         next = nullptr;
     }
     ~UnkPathNode_l02e468() { id.~CFilePathStrId(); }
-};
-
-// The list of strings, with its own vtable.
-struct UnkStrList_l02e468 : base::UnkVtableList<UnkStrNode_l02e468> {
-    UnkStrList_l02e468() {
-        vtable = g_unk_7101a1a070 + 2;
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    // Tears the list down given its first node, read before.
-    void Destroy(UnkStrNode_l02e468* first) {
-        vtable = g_unk_7101a1a070 + 2;
-        if (!first)
-            return;
-        base::IAllocator* nodes_allocator = allocator;
-        for (UnkStrNode_l02e468* n = first; n;) {
-            UnkStrNode_l02e468* next = n->next;
-            n->~UnkStrNode_l02e468();
-            nodes_allocator->Free(n);
-            n = next;
-        }
-    }
 };
 
 typedef base::UnkVtableList<UnkPathNode_l02e468> UnkPathList_l02e468;
@@ -76,8 +45,6 @@ struct UnkDeviceNX_l02e468 {
     u8 pad_0x0[0x10];
     u8 table[0x10];  // 0x10
 };
-
-u32 fn_710002e6e0(void* table, const CRntString* path, u32 mode, bool a, bool b, UnkStrList_l02e468* out);
 
 u32 fn_710002e468(UnkDeviceNX_l02e468* self, const CFilePathStrId& path, u32 mode, bool a, bool b,
                   UnkPathList_l02e468* out) {

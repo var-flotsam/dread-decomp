@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 
@@ -20,14 +21,6 @@ static_assert(__builtin_offsetof(UnkWaterTriggerChangeTU, type) == 0x40, "layout
 
 extern UnkWaterTriggerChangeTU g_unk_717274e900 __attribute__((visibility("hidden")));
 extern CStrId g_unk_717274e770;
-extern UnkProperty g_unk_717274e778;
-extern UnkProperty g_unk_717274e7a0;
-extern UnkProperty g_unk_717274e7c8;
-extern UnkProperty g_unk_717274e7f0;
-extern UnkProperty g_unk_717274e818;
-extern UnkProperty g_unk_717274e840;
-extern UnkProperty g_unk_717274e868;
-extern UnkProperty g_unk_717274e890;
 extern char g_unk_717274e8b8;
 extern char g_unk_7101a8f9d8[];
 void fn_7100a68d04(UnkProperty* p);

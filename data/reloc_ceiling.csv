@@ -5705,6 +5705,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100190bb0,unresolved,10,"classes: inline-static-dtor 10; by: Claude; on: 2026-12-23; why: claude/lanec4-20261223: every instruction matches; the function's own statics and guards, as 0x71006619f8 (0x7100e68f44), 0x71006b1228 (0x7100a6ef4c) and 0x71008d07f8 (0x7100e3ec2c); rumble channel statics (0x7100074e3c); EnsureStringPool's s_holder (0x7100197ef0)"
 0x7100194a9c,unresolved,4,
 0x7100194ba4,unresolved,4,
+0x7100195854,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-24; why: statics and guards of inline helpers (the empty ground set and the string pool holder; the default count), each at the address the function's own matched code encodes"
 0x7100197ef0,unresolved,10,"classes: inline-static-dtor 10; by: Claude; on: 2026-12-23; why: claude/lanec3-20261223: every instruction matches; the function's own statics and guards (0x7100551588, 0x7100fc8dec, 0x71001087a8, 0x7100daa2ac), UnkMaskOf and rumble channel statics (0x7100fd0998, 0x7101197290, 0x7100eeaed0, 0x710118a5c4), EnsureStringPool's s_holder (0x7100fbff50, 0x710054b5f4, 0x7100f8dca0), refl_GetEnumZero (0x710032a3b4), NoFlags (0x7100d570cc), GetDefault (0x710016e75c), a filter's default (0x710037b7b4)"
 0x710019bd2c,unresolved,6,"classes: inline-static 6; by: Claude; on: 2026-12-23; why: claude/lanec3-20261223: every instruction matches; the function's own statics and guards (0x7100551588, 0x7100fc8dec, 0x71001087a8, 0x7100daa2ac), UnkMaskOf and rumble channel statics (0x7100fd0998, 0x7101197290, 0x7100eeaed0, 0x710118a5c4), EnsureStringPool's s_holder (0x7100fbff50, 0x710054b5f4, 0x7100f8dca0), refl_GetEnumZero (0x710032a3b4), NoFlags (0x7100d570cc), GetDefault (0x710016e75c), a filter's default (0x710037b7b4)"
 0x71001a080c,section,2,
@@ -5715,6 +5716,7 @@ generated:0x71012040c8,unresolved,3,
 0x71001c7d80,unresolved,1,
 0x71001d1fd0,unresolved,1,
 0x71001d6e00,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: cloud4: byte matches whose only unchecked references are header inline helpers' statics and their guards (the string pool's holder with its destructor registration; the channel masks AllChannels and NoChannels)
+0x71001e193c,unresolved,21,classes: own-static 21; by: Claude; on: 2026-12-24; why: lanec5: a byte match whose only unchecked references are the function's own statics and their guards
 0x7100213380,unresolved,42,
 0x7100214230,unresolved,11,
 0x7100214a20,unresolved,9,
@@ -5839,6 +5841,8 @@ generated:0x71012040c8,unresolved,3,
 0x710054ad2c,unresolved,4,
 0x710054aecc,unresolved,4,
 0x710054b5f4,unresolved,4,classes: inline-static-dtor 4; by: coordinator; on: 2026-12-22; why: anyu1222h: byte matches whose only unresolved references are their own or an inline helper's function-local statics
+0x710054d16c,unresolved,1,classes: own-static 1; by: Claude; on: 2026-12-24; why: lanec5: byte matches whose only unchecked references are the function's own statics and their guards
+0x7100550f34,unresolved,9,"classes: inline-static-dtor 9; by: Claude; on: 2026-12-23; why: claude/lanec6-20261223: every instruction matches; the two constant side sets' statics and guards, as UnkMaskOf's (0x7100197ef0)"
 0x7100551588,unresolved,7,"classes: own-static 7; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
 0x71005695c0,unresolved,5,
 0x7100569890,unresolved,12,
@@ -5932,6 +5936,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100769fc0,unresolved,5,
 0x710077afa4,unresolved,2,
 0x710077b1e8,unresolved,2,
+0x71007906cc,unresolved,5,"classes: inline-static-dtor 5; by: Claude; on: 2026-12-24; why: statics and guards of inline helpers (the empty ground set and the string pool holder; the default count), each at the address the function's own matched code encodes"
 0x710079479c,unresolved,16,
 0x7100797234,unresolved,4,
 0x71007a5b3c,unresolved,4,
@@ -6123,6 +6128,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100d357d8,unresolved,4,
 0x7100d400b8,unresolved,1,
 0x7100d401bc,unresolved,1,
+0x7100d4bc00,unresolved,2,"classes: own-static 2; by: Claude; on: 2026-12-24; why: the function's own static list of shape kinds and its guard, built once on first use"
 0x7100d50d00,unresolved,8,
 0x7100d541c0,unresolved,9,
 0x7100d54a08,unresolved,5,
@@ -6315,6 +6321,8 @@ generated:0x71012040c8,unresolved,3,
 0x71011415f4,unresolved,32,
 0x71011496a0,unresolved,5,
 0x710114c618,unresolved,7,
+0x7101150374,unresolved,3,"classes: inline-static-dtor 3; by: Claude; on: 2026-12-24; why: claude/lane-a3-20261223: every instruction matches; fn_7101150374 names EnsureStringPool's s_holder and its guard through the shared header, fn_710115c2b4 its own static s_kill_sound and its guard"
+0x710115c2b4,unresolved,7,"classes: own-static 7; by: Claude; on: 2026-12-24; why: claude/lane-a3-20261223: every instruction matches; fn_7101150374 names EnsureStringPool's s_holder and its guard through the shared header, fn_710115c2b4 its own static s_kill_sound and its guard"
 0x7101166c6c,unresolved,12,"classes: own-static 12; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x7101170b2c,unresolved,4,
 0x7101170da0,unresolved,10,
@@ -6340,6 +6348,7 @@ generated:0x71012040c8,unresolved,3,
 0x710119d040,string,3,
 0x71011a2500,unresolved,4,
 0x71011ad358,unresolved,8,
+0x71011adbb8,section,1,"classes: own-table 1; own-table compared: 0x71011adbb8: all 49 two-byte entries of the switch's jump table are byte-equal with the original's at 0x710164d11a, from the same base, and each leads inside the function; by: Claude; on: 2026-12-24; why: lanec5: a byte match whose only unchecked reference is its own switch jump table"
 0x71011b33cc,unresolved,8,
 0x71011b350c,unresolved,8,
 0x71011bf744,unresolved,4,

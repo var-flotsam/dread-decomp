@@ -87,7 +87,7 @@ void fn_71001cea20(UnkRenderTargetA1* target) {
     self->field_0x317acc0 = 0;
     g_unk_716e554938 = 0;
     fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 0, 0, 0);
-    fn_71001cc608(reinterpret_cast<UnkGraphicsSystem*>(self), fn_7100169be4(g_unk_710b372d68, g_unk_716e595bf8));
+    fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(g_unk_710b372d68, g_unk_716e595bf8));
     fn_710015aa80(0);
     fn_710015ab00(3);
     fn_710015a7d0(0);

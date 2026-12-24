@@ -26,7 +26,6 @@ struct UnkComponent;
 struct UnkPart;
 struct UnkWorld;
 struct UnkSwitchObject;
-void fn_71008635a4(void* collision, const CStrId* name, const u32* flags);
 
 // The colliders switched off with the effects (names not recovered).
 extern CStrId g_unk_71726be9b8 __attribute__((visibility("hidden")));

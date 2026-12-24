@@ -18,3 +18,4 @@ void fn_710071a398(UnkAudioVolumes_l71a398* self, u32* mask, f32 volume, f32 tim
 extern s32 g_unk_717270f61c;  // The live sound count.
 extern void* g_unk_7101a6cca0[];
 void fn_710071f634(UnkAudioComponent_ovb0015* self, const u32* groups, s32 level, f32 time);
+void fn_7100719444(void* emitter, u32 flags);  // makes room for that many sound links

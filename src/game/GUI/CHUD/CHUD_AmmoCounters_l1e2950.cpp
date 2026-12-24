@@ -226,7 +226,6 @@ struct UnkHud_l1e2cac;
 
 void fn_71011e2824(UnkHud_2950* self);
 void fn_71011e2cac(UnkHud_l1e2cac* self);
-void fn_71011e3b24(UnkHud_2950* self, u32 life);
 
 struct UnkColor_l1e3ff0 {
     f32 r, g, b, a;
@@ -364,8 +363,7 @@ bool fn_71011e3ff0(UnkHud_l1e3ff0* self) {
             life->tanks = tanks;
             self->tanks = tanks;
             self->life_listener.Listen(life);
-            // The change message is the amount of life, taken as a word.
-            fn_71011e3b24(hud, *reinterpret_cast<const u32*>(&life->current));
+            fn_71011e3b24(hud, UnkLifeChange_l1e3b24{life->current, false});
         }
         self->missile_listener.Listen(Game());
         fn_7100df55e4(g_unk_7101d47310);

@@ -25,7 +25,8 @@ extern CVector3D g_unk_7101647b3c __attribute__((visibility("hidden")));
 // Binds the program; true when it was bound anew (other files declare it void).
 
 struct UnkDrawItem_l1d010c;
-void fn_71001d2fc0(UnkGraphicsSystem* self, UnkDrawItem_l1d010c* item);
+struct UnkUvSystem_l1d2fc0;
+void fn_71001d2fc0(UnkUvSystem_l1d2fc0* self, UnkDrawItem_l1d010c* item);
 
 struct UnkDrawItem_l1d010c {
     u8 pad_0x0[0x20];
@@ -89,7 +90,7 @@ void fn_71001d010c(UnkGfx_l1d010c* self, UnkDrawItem_l1d010c* item, bool flag) {
         return;
     if (item->kind == g_unk_716e595c98)
         self->field_0x31836ac = 0;
-    bool bound = fn_71001cc608(reinterpret_cast<UnkGraphicsSystem*>(self), program);
+    bool bound = fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), program);
     auto* state = static_cast<UnkUniformTables*>(fn_71001aa028(program));
     fn_71001a7bfc(reinterpret_cast<UnkRenderItem_b0247*>(item), 0x7ff);
     for (UnkNamedConstant_l1d010c* constant = self->constants;
@@ -139,5 +140,5 @@ void fn_71001d010c(UnkGfx_l1d010c* self, UnkDrawItem_l1d010c* item, bool flag) {
         CColor4F black(0.0f, 0.0f, 0.0f, 1.0f);
         fn_710015e2d0(state, 0, location, 4, 1, &black);
     }
-    fn_71001d2fc0(reinterpret_cast<UnkGraphicsSystem*>(self), item);
+    fn_71001d2fc0(reinterpret_cast<UnkUvSystem_l1d2fc0*>(self), item);
 }

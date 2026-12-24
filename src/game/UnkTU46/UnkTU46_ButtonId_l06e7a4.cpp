@@ -1,10 +1,9 @@
 // UnkTU46: maps a single pad button bit to its button id (0 when unknown).
 // Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "types.h"
 
-struct UnkPadButtons_b0232;
-
-s32 fn_710006e7a4(UnkPadButtons_b0232* self, s32 button) {
+s32 fn_710006e7a4(UnkNoArg self, s32 button) {
     s32 id = 0;
     switch (button) {
     case 0x2: id = 1; break;

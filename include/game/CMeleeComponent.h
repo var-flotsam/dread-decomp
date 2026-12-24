@@ -24,6 +24,6 @@ extern void* g_unk_7101a83750[];
 void fn_710092f0b4(UnkWeakTargetSlot_A5_b63* self, UnkWeakTarget* target);
 void fn_71009319dc(const char*, const char*, UnkTokenList_0x70*);
 void fn_7100931c34(UnkTokenList_0x70*);
-void fn_710092b970(UnkMelee_l92b738* self, UnkMeleeActor_l92b738* actor, UnkWeakTarget* other, UnkMeleeRequest_l92b738* request, UnkMeleeHit_l92b738* hit);
+s32 fn_710092b970(UnkMelee_l92b738* self, UnkMeleeActor_l92b738* actor, UnkWeakTarget* other, UnkMeleeRequest_l92b738* request, UnkMeleeHit_l92b738* hit);
 bool fn_710092e0a8(UnkMelee2_ovb0041* self, const base::math::CVector3D* pos, UnkMeleeVictim_ovb0041* victim, void* extra, bool meleeable, f32 scale);
 extern UnkMeleeTU g_unk_7172738588 __attribute__((visibility("hidden")));

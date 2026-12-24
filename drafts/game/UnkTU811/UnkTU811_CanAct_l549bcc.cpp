@@ -58,6 +58,11 @@ struct UnkMove_l549bcc {
             return nullptr;
         return base::FindState(states, id);
     }
+
+    bool IsIn(u32 id) {
+        UnkMoveState_l549bcc* state = Find(id);
+        return current == state && state;
+    }
 };
 
 struct UnkReach_l549bcc;
@@ -140,18 +145,16 @@ bool fn_7100549bcc(UnkEmmyAI_l549bcc* self) {
 
     UnkActor* target = request->target ? request->target->actor : nullptr;
     const bool able = fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(self));
-    if (!target || !able)
+    if (!target || !able || !target->field_0x208)
+        return false;
+    if (!fn_71009e12d0(target->field_0x208) &&
+        !Movement_l549bcc(target)->vtable->vf_0x3b8(Movement_l549bcc(target)))
         return false;
 
-    s32 can_act = 0;
-    if (target->field_0x208 &&
-        (fn_71009e12d0(target->field_0x208) ||
-         Movement_l549bcc(target)->vtable->vf_0x3b8(Movement_l549bcc(target)))) {
-        UnkMove_l549bcc* move = Movement_l549bcc(target);
-        UnkMoveState_l549bcc* state = move->Find(fn_71009a60fc());
-        can_act = (state == nullptr) | (state != move->current);
-    }
-    if (can_act) {
+    s32 can_act = !Movement_l549bcc(target)->IsIn(fn_71009a60fc());
+    if (!can_act)
+        return false;
+    {
         UnkMove_l549bcc* move = Movement_l549bcc(target);
         UnkMoveState_l549bcc* hang = move->Find(6);
         if (hang && move->current == hang && hang->group && hang->group->link)

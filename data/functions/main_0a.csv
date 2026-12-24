@@ -603,7 +603,7 @@ address,size,name,name_source,subsystem,status
 0x7100a17edc,352,CChozoZombieXSpawnPointComponent::refl_InitClass,reflection,game/components,O
 0x7100a1803c,80,fn_7100a1803c,unknown,game/components?,O
 0x7100a1808c,88,fn_7100a1808c,unknown,game/components?,O
-0x7100a180e4,3256,fn_7100a180e4,unknown,game/components?,U
+0x7100a180e4,3256,fn_7100a180e4,unknown,game/components?,O
 0x7100a18d9c,128,fn_7100a18d9c,unknown,game/components?,O
 0x7100a18e1c,124,fn_7100a18e1c,unknown,game/components?,O
 0x7100a18e98,340,fn_7100a18e98,unknown,game/components?,O
@@ -2662,7 +2662,7 @@ address,size,name,name_source,subsystem,status
 0x7100a660f4,152,fn_7100a660f4,unknown,game/components?,O
 0x7100a6618c,456,fn_7100a6618c,unknown,game/components?,O
 0x7100a66354,1624,fn_7100a66354,unknown,game/components?,U
-0x7100a669ac,3456,fn_7100a669ac,unknown,game/components?,U
+0x7100a669ac,3456,fn_7100a669ac,unknown,game/components?,m
 0x7100a6772c,80,fn_7100a6772c,unknown,game/components?,O
 0x7100a6777c,56,fn_7100a6777c,unknown,game/components?,O
 0x7100a677b4,3056,fn_7100a677b4,unknown,game/components?,U
@@ -5800,7 +5800,7 @@ address,size,name,name_source,subsystem,status
 0x7100af587c,236,fn_7100af587c,unknown,gui?,O
 0x7100af5968,84,fn_7100af5968,unknown,gui?,O
 0x7100af59bc,528,fn_7100af59bc,unknown,gui?,O
-0x7100af5bcc,1452,fn_7100af5bcc,unknown,gui?,U
+0x7100af5bcc,1452,fn_7100af5bcc,unknown,gui?,O
 0x7100af6178,28,GUI::CBossRushReport::refl_GetDynamicClass,reflection,gui,O
 0x7100af6194,36,fn_7100af6194,unknown,gui?,O
 0x7100af61b8,8,GUI::CBossRushReport::refl_Equals,reflection,gui,O

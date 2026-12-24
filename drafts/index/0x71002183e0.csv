@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71002183e0,1572,drafts/game/IsPositionOnScreen/IsPositionOnScreen_SetUp_l2183e0.cpp,registers or order,91.6,33,lanec5,same instructions in the same order; in the file loop the string pool's GOT address and the erase loop's next

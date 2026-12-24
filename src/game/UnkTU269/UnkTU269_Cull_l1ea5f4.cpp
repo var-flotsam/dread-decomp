@@ -75,7 +75,7 @@ struct UnkFrameTimer_l1ea5f4 {
 };
 
 // Whether the view sees a sphere.
-bool fn_71001b9f68(const void* view, CVector3D center, f32 radius);
+bool fn_71001b9f68(const void* view, f32 x, f32 y, f32 z, f32 radius);
 bool fn_71001932dc(UnkFlagOwner* self);
 void fn_71001931dc(UnkFlagOwner* self, const void* matrix);
 
@@ -90,7 +90,7 @@ void fn_71001ea5f4(UnkBoxPool_l1ea5f4* self, void* view) {
 
     for (u32 i = 0; i < self->box_count; ++i) {
         UnkBox_l1ea5f4* box = self->boxes[i];
-        if (!fn_71001b9f68(view, box->center, box->radius))
+        if (!fn_71001b9f68(view, box->center.x, box->center.y, box->center.z, box->radius))
             continue;
         self->seen[self->seen_count] = box;
         ++self->seen_count;

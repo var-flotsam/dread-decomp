@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710054d16c,6500,drafts/game/UnkTU811/UnkTU811_Update_l54d16c.cpp,operations,16.1,1362,lanec4,draft is attempt 8: 16.1% by position but 99.8% of the opcodes in order (attempt 3 scored 27.0% with 91.7%). O

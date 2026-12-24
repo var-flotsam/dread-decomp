@@ -152,7 +152,7 @@ address,size,name,name_source,subsystem,status
 0x7100706b10,1532,fn_7100706b10,unknown,unknown,U
 0x710070710c,212,fn_710070710c,unknown,unknown,O
 0x71007071e0,196,fn_71007071e0,unknown,game/ai?,O
-0x71007072a4,1296,fn_71007072a4,unknown,unknown,U
+0x71007072a4,1296,fn_71007072a4,unknown,unknown,O
 0x71007077b4,20,fn_71007077b4,unknown,unknown,O
 0x71007077c8,1208,fn_71007077c8,unknown,unknown,U
 0x7100707c80,168,fn_7100707c80,unknown,unknown,O
@@ -358,7 +358,7 @@ address,size,name,name_source,subsystem,status
 0x710070dffc,956,fn_710070dffc,unknown,unknown,O
 0x710070e3b8,16,fn_710070e3b8,unknown,animation?,O
 0x710070e3c8,36,fn_710070e3c8,unknown,animation?,O
-0x710070e3ec,648,fn_710070e3ec,unknown,unknown,U
+0x710070e3ec,648,fn_710070e3ec,unknown,unknown,m
 0x710070e680,140,fn_710070e680,unknown,unknown,O
 0x710070e70c,2060,fn_710070e70c,unknown,engine/reflection?,O
 0x710070ef18,384,base::reflection::refl_InitType<CAnimationPrefix::SPrefix::Enum>,reflection,engine/reflection,O
@@ -682,9 +682,9 @@ address,size,name,name_source,subsystem,status
 0x710071b39c,436,fn_710071b39c,unknown,game/components?,O
 0x710071b550,1432,fn_710071b550,unknown,game/components?,O
 0x710071bae8,1432,fn_710071bae8,unknown,game/components?,O
-0x710071c080,3112,fn_710071c080,unknown,game/components?,U
+0x710071c080,3112,fn_710071c080,unknown,game/components?,m
 0x710071cca8,372,fn_710071cca8,unknown,game/components?,O
-0x710071ce1c,3132,fn_710071ce1c,unknown,game/components?,U
+0x710071ce1c,3132,fn_710071ce1c,unknown,game/components?,O
 0x710071da58,852,fn_710071da58,unknown,game/components?,U
 0x710071ddac,536,fn_710071ddac,unknown,game/components?,U
 0x710071dfc4,696,fn_710071dfc4,unknown,game/components?,U
@@ -2676,7 +2676,7 @@ address,size,name,name_source,subsystem,status
 0x71007901f8,572,CCharClassGrabComponent::refl_AddFields,reflection,game/characters,O
 0x7100790434,388,CCharClassGrabComponent::refl_InitClass,reflection,game/characters,O
 0x71007905b8,276,fn_71007905b8,unknown,game/characters?,O
-0x71007906cc,1520,fn_71007906cc,unknown,game/characters?,U
+0x71007906cc,1520,fn_71007906cc,unknown,game/characters?,O
 0x7100790cbc,208,fn_7100790cbc,unknown,game/characters?,O
 0x7100790d8c,28,CCharClassGrabComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100790da8,208,CCharClassGrabComponent_Destroy,inferred,game/characters?,O
@@ -4830,7 +4830,7 @@ address,size,name,name_source,subsystem,status
 0x71007e1408,456,fn_71007e1408,unknown,game/components?,O
 0x71007e15d0,236,CCharClassEventScenarioComponent_ReadEventFinishedFromBlackboard,inferred,game/components?,O
 0x71007e16bc,116,fn_71007e16bc,unknown,game/components?,O
-0x71007e1730,4952,fn_71007e1730,unknown,game/components?,U
+0x71007e1730,4952,fn_71007e1730,unknown,game/components?,O
 0x71007e2a88,620,fn_71007e2a88,unknown,game/components?,O
 0x71007e2cf4,472,fn_71007e2cf4,unknown,game/components?,O
 0x71007e2ecc,1840,fn_71007e2ecc,unknown,game/components?,U

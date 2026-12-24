@@ -1,9 +1,11 @@
 // Unit 302: the mean squared distance from a point of the positions of a range of 0x40-byte view boxes, growing the box array on demand.
 // Names and layouts are placeholders.
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
 #include "game/UnkTU270.h"
 #include "game/UnkTU301.h"
+#include "game/UnkTU302.h"
 #include "types.h"
 
 struct UnkTreeNode_ovb0254;
@@ -40,7 +42,7 @@ static inline UnkBoxSlot_l2128f4* SlotAt(UnkBoxArray_l2128f4* v, u32 index) {
     return &v->data[index];
 }
 
-base::math::Vector3 fn_71002128f4(void* unused, UnkBoxArray_l2128f4* boxes, u32 first, u32 last,
+base::math::Vector3 fn_71002128f4(UnkNoArg, UnkBoxArray_l2128f4* boxes, u32 first, u32 last,
                                   const base::math::Vector3* center) {
     base::math::Vector3 sum(0.0f, 0.0f, 0.0f);
     for (u32 i = first; i < last; ++i) {

@@ -1,12 +1,13 @@
-// CSamusGunComponent's unit (tools/tu_map.py unit 1315): handles a shot reaching an actor. While holding,
-// a hit on another actor's collision is refused (6), and a hit repeated within 0.2 time units is too;
-// otherwise it is listed. The actor's damage target may then deflect it before it receives a damage request
-// built from the hit. Names and layouts are placeholders.
+// CSamusGunComponent's unit (tools/tu_map.py unit 1315): handles a shot reaching an actor. While holding, a hit on
+// another actor's collision is refused (6), and so is a hit repeated within 0.2 seconds; otherwise it is listed. The
+// actor's damage target may then stop it before it receives a damage request built from the hit, whose answer is
+// returned. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGunComponent.h"
+#include "game/CSamusGunComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -17,10 +18,6 @@
 #include <new>
 
 using base::reflection::ReflectedObject;
-
-struct UnkStruct_71008c0c74;
-struct UnkBase_71003cc474;
-struct UnkRequest;
 
 extern u64 g_unk_710164ad70;
 extern u64 g_unk_710164ad78;
@@ -57,6 +54,17 @@ struct UnkHitRequest_l85ab64 {
 
     UnkHitRequest_l85ab64() { fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this)); }
     ~UnkHitRequest_l85ab64() { fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(this)); }
+
+    void SetContact(UnkVec3_l85ab64 at, UnkVec3_l85ab64 along) {
+        field_0x68 = -1;
+        point = at;
+        field_0x78 = 0.0f;
+        field_0x7c = 1.0f;
+        field_0x80 = 0;
+        normal = along;
+        field_0x90 = 0;
+        field_0x94 = 0x38;
+    }
 };
 static_assert(sizeof(UnkHitRequest_l85ab64) == 0x100, "request layout");
 
@@ -65,15 +73,12 @@ struct UnkShotPart_l85ab64 {
     void* object;  // 0x10
 };
 
-struct UnkCollider_l85ab64;
-struct UnkColliderVtable_l85ab64 {
-    u8 pad_0x0[0x58];
-    u32 (*vf_0x58)(UnkCollider_l85ab64* self);
-};
 struct UnkCollider_l85ab64 {
-    UnkColliderVtable_l85ab64* vtable;
+    void** vtable;
     u8 pad_0x8[0x8];
     ReflectedObject* component;  // 0x10
+
+    u32 GetFlags() { return reinterpret_cast<u32 (*)(UnkCollider_l85ab64*)>(vtable[0x58 / 8])(this); }
 };
 
 struct UnkShotRef_l85ab64 {
@@ -82,7 +87,7 @@ struct UnkShotRef_l85ab64 {
 };
 
 struct UnkShotHit_l85ab64 {
-    UnkShotRef_l85ab64* ref;  // 0x0
+    UnkShotRef_l85ab64* ref;    // 0x0
     UnkShotPart_l85ab64* part;  // 0x8
     u8 pad_0x10[0x4];
     UnkVec3_l85ab64 point;  // 0x14
@@ -90,19 +95,22 @@ struct UnkShotHit_l85ab64 {
     UnkVec3_l85ab64 normal;  // 0x2c
 };
 
-struct UnkActor_l85ab64;
-struct UnkDamageTarget_l85ab64;
-struct UnkDamageTargetVtable_l85ab64 {
-    u8 pad_0x0[0x188];
-    s32 (*vf_0x188)(UnkDamageTarget_l85ab64* self, UnkHitRequest_l85ab64* request);
-    s32 (*vf_0x190)(UnkDamageTarget_l85ab64* self, UnkActor_l85ab64* by, UnkHitRequest_l85ab64* request,
-                    UnkShotHit_l85ab64* hit);
-};
+struct UnkShotActor_l85ab64;
+
 struct UnkDamageTarget_l85ab64 {
-    UnkDamageTargetVtable_l85ab64* vtable;
+    void** vtable;
+
+    s32 Damage(UnkHitRequest_l85ab64* request) {
+        return reinterpret_cast<s32 (*)(UnkDamageTarget_l85ab64*, UnkHitRequest_l85ab64*)>(vtable[0x188 / 8])(this,
+                                                                                                            request);
+    }
+    s32 Preview(UnkShotActor_l85ab64* by, UnkHitRequest_l85ab64* request, UnkShotHit_l85ab64* hit) {
+        return reinterpret_cast<s32 (*)(UnkDamageTarget_l85ab64*, UnkShotActor_l85ab64*, UnkHitRequest_l85ab64*,
+                                        UnkShotHit_l85ab64*)>(vtable[0x190 / 8])(this, by, request, hit);
+    }
 };
 
-struct UnkActor_l85ab64 {
+struct UnkShotActor_l85ab64 {
     u8 pad_0x0[0x1b8];
     UnkDamageTarget_l85ab64* damage_target;  // 0x1b8
     u8 pad_0x1c0[0x2a0 - 0x1c0];
@@ -111,19 +119,15 @@ struct UnkActor_l85ab64 {
 
 struct UnkCollisionComponent_l85ab64 : ReflectedObject {
     u8 pad_0x8[0x28];
-    UnkActor_l85ab64* owner;  // 0x30
+    UnkShotActor_l85ab64* owner;  // 0x30
 };
 
-struct UnkGun_l85ab64;
-struct UnkGunVtable_l85ab64 {
-    u8 pad_0x0[0x180];
-    f32 (*vf_0x180)(UnkGun_l85ab64* self);
-    f32 (*vf_0x188)(UnkGun_l85ab64* self);
-    u8 pad_0x190[0x8];
-    u32 (*vf_0x198)(UnkGun_l85ab64* self);
-};
 struct UnkGun_l85ab64 {
-    UnkGunVtable_l85ab64* vtable;
+    void** vtable;
+
+    f32 GetDamage() { return reinterpret_cast<f32 (*)(UnkGun_l85ab64*)>(vtable[0x180 / 8])(this); }
+    f32 GetMultiplier() { return reinterpret_cast<f32 (*)(UnkGun_l85ab64*)>(vtable[0x188 / 8])(this); }
+    u32 GetFlags() { return reinterpret_cast<u32 (*)(UnkGun_l85ab64*)>(vtable[0x198 / 8])(this); }
 };
 
 // One listed hit: whom it reached, an unset cell and when.
@@ -135,20 +139,20 @@ struct UnkShotRecord_l85ab64 {
 
     UnkShotRecord_l85ab64(WeakHandle* target, f32 now) : handle(nullptr) {
         AssignRef(&handle, target);
-        cell_x = (s32)0x80000000;
-        cell_y = (s32)0x80000000;
+        cell_x = kNoCell;
+        cell_y = kNoCell;
         time = now;
     }
+
+    static constexpr s32 kNoCell = -0x7fffffff - 1;
 };
 
-void fn_710085c338(base::global::CRntVector<UnkShotRecord_l85ab64>* self, u32 capacity);
-
-struct UnkSamusGun_l85ab64 {
+struct UnkSamusGun_l85b110 {
     u8 pad_0x0[0x30];
-    UnkActor_l85ab64* owner;  // 0x30
+    UnkShotActor_l85ab64* owner;  // 0x30
     u8 pad_0x38[0x174 - 0x38];
     f32 charge_needed;  // 0x174
-    bool charging;  // 0x178
+    bool charging;      // 0x178
     u8 pad_0x179[3];
     f32 charge;  // 0x17c
     u8 pad_0x180[0x330 - 0x180];
@@ -158,55 +162,46 @@ struct UnkSamusGun_l85ab64 {
     u8 pad_0x341[7];
     base::global::CRntVector<UnkShotRecord_l85ab64> records;  // 0x348
 };
-static_assert(__builtin_offsetof(UnkSamusGun_l85ab64, records) == 0x348, "layout");
+static_assert(__builtin_offsetof(UnkSamusGun_l85b110, records) == 0x348, "layout");
 
 // A counted reference held for a scope.
 struct UnkHandleRef_l85ab64 {
     WeakHandle* handle;
 
-    explicit UnkHandleRef_l85ab64(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
+    UnkHandleRef_l85ab64() : handle(nullptr) {}
+    void Set(WeakHandle* h) { AssignRef(&handle, h); }
     ~UnkHandleRef_l85ab64() {
         if (handle && --handle->ref_count == 0)
             handle->vf_0x10();
     }
 };
 
-static inline UnkGun_l85ab64* Gun(UnkSamusGun_l85ab64* self) {
+static inline UnkGun_l85ab64* Gun(UnkSamusGun_l85b110* self) {
     return static_cast<UnkGun_l85ab64*>(fn_710083cd30(reinterpret_cast<UnkComponent_710035131c*>(self)));
 }
 
-static inline f32 GunDamage(UnkSamusGun_l85ab64* self) {
-    UnkGun_l85ab64* gun = Gun(self);
-    return gun->vtable->vf_0x180(gun);
+// The object as a collision component, or null when it is not one.
+static inline UnkCollisionComponent_l85ab64* AsCollision(ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44())
+               ? static_cast<UnkCollisionComponent_l85ab64*>(object)
+               : nullptr;
 }
 
-static inline f32 GunMultiplier(UnkSamusGun_l85ab64* self) {
-    UnkGun_l85ab64* gun = Gun(self);
-    return gun->vtable->vf_0x188(gun);
-}
-
-static inline u32 GunFlags(UnkSamusGun_l85ab64* self) {
-    UnkGun_l85ab64* gun = Gun(self);
-    return gun->vtable->vf_0x198(gun);
-}
-
-static inline bool IsCharged(UnkSamusGun_l85ab64* self) {
+static inline bool IsCharged(UnkSamusGun_l85b110* self) {
     return self->charging && self->charge >= self->charge_needed;
 }
 
 static inline UnkWeakTarget* TargetOf(WeakHandle* handle) { return handle ? handle->target : nullptr; }
 
-// Whether this hit on the actor was listed less than 0.2 time units ago (always, when not holding).
-static inline bool IsRepeat(UnkSamusGun_l85ab64* self, const UnkShotRecord_l85ab64& record, WeakHandle* handle,
+// Whether `record` lists a hit on the same actor less than 0.2 seconds ago (or at any time, when not holding).
+static inline bool IsRepeat(UnkSamusGun_l85b110* self, const UnkShotRecord_l85ab64& record, WeakHandle* handle,
                             f32 now) {
-    return TargetOf(record.handle) == TargetOf(handle) && record.cell_x == (s32)0x80000000 &&
-           record.cell_y == (s32)0x80000000 && (!self->holding || now - record.time < 0.2f);
+    UnkWeakTarget* listed = TargetOf(record.handle);
+    return TargetOf(handle) == listed && record.cell_x == UnkShotRecord_l85ab64::kNoCell &&
+           record.cell_y == UnkShotRecord_l85ab64::kNoCell && (!self->holding || now - record.time < 0.2f);
 }
 
-static inline void AddRecord(UnkSamusGun_l85ab64* self, WeakHandle* handle, f32 now) {
+static inline void AddRecord(UnkSamusGun_l85b110* self, WeakHandle* handle, f32 now) {
     base::global::CRntVector<UnkShotRecord_l85ab64>& records = self->records;
     u32 n = records.count;
     u32 capacity = records.capacity;
@@ -215,72 +210,65 @@ static inline void AddRecord(UnkSamusGun_l85ab64* self, WeakHandle* handle, f32 
     if ((s32)n >= (s32)capacity)
         for (;;) {
         }
-    fn_710085c338(&records, capacity);
+    fn_710085c338(reinterpret_cast<base::global::CRntVector<UnkGunShot_ovb0070>*>(&records), capacity);
     new (&records.data[records.count]) UnkShotRecord_l85ab64(handle, now);
     ++records.count;
 }
 
 // The damage target's first look at the hit; 2 stops it.
-static inline s32 PreviewHit(UnkSamusGun_l85ab64* self, UnkDamageTarget_l85ab64* target, UnkShotHit_l85ab64* hit) {
+static inline s32 PreviewHit(UnkSamusGun_l85b110* self, UnkDamageTarget_l85ab64* target, UnkShotHit_l85ab64* hit) {
     UnkHitRequest_l85ab64 request;
-    request.flags = GunFlags(self);
-    return target->vtable->vf_0x190(target, self->owner, &request, hit);
+    request.flags = Gun(self)->GetFlags();
+    return target->Preview(self->owner, &request, hit);
 }
 
-// While holding: a hit on another actor's collision is refused (6), and so is one listed less than 0.2 time
-// units ago; any other hit on an actor without a billboard collision is listed (0).
-static inline s32 FilterHeldHit(UnkSamusGun_l85ab64* self, UnkActor_l85ab64* actor, UnkCollider_l85ab64* collider) {
+// While holding: a hit on another actor's collision is refused (6), and so is one listed less than 0.2 seconds
+// ago; any other hit on an actor without a billboard collision is listed (0).
+static inline s32 FilterHeldHit(UnkSamusGun_l85b110* self, UnkShotActor_l85ab64* actor, UnkCollider_l85ab64* collider,
+                                bool on_collision) {
     // The cast is read through even when it fails, as in the original.
-    UnkActor_l85ab64* hitOwner = nullptr;
-    if (collider) {
-        ReflectedObject* component = collider->component;
-        hitOwner = (fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())
-                        ? static_cast<UnkCollisionComponent_l85ab64*>(component)
-                        : nullptr)
-                       ->owner;
-    }
-    if (hitOwner != actor)
+    UnkShotActor_l85ab64* hit_actor = on_collision ? AsCollision(collider->component)->owner : nullptr;
+    if (hit_actor != actor)
         return 6;
 
-    UnkHandleRef_l85ab64 handle(actor ? fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)) : nullptr);
+    UnkHandleRef_l85ab64 handle;
+    if (actor)
+        handle.Set(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
     f32 now = g_unk_7101d47310->field_0x2444;
-    if (actor && actor->collision && fn_710009d50c(actor->collision->refl_GetDynamicClass(), fn_7100723914()))
-        return 0;
-    for (UnkShotRecord_l85ab64& record : self->records) {
-        if (IsRepeat(self, record, handle.handle, now))
-            return 6;
+    if (!actor || !actor->collision ||
+        !fn_710009d50c(actor->collision->refl_GetDynamicClass(), fn_7100723914())) {
+        for (UnkShotRecord_l85ab64& record : self->records) {
+            if (IsRepeat(self, record, handle.handle, now))
+                return 6;
+        }
+        AddRecord(self, handle.handle, now);
     }
-    AddRecord(self, handle.handle, now);
     return 0;
 }
 
-s32 fn_710085ab64(UnkSamusGun_l85ab64* self, UnkActor_l85ab64* actor, UnkShotHit_l85ab64* hit) {
+s32 fn_710085ab64(UnkSamusGun_l85b110* self, UnkActor* reached, void* contact) {
+    UnkShotActor_l85ab64* actor = reinterpret_cast<UnkShotActor_l85ab64*>(reached);
+    UnkShotHit_l85ab64* hit = static_cast<UnkShotHit_l85ab64*>(contact);
     UnkCollider_l85ab64* collider = hit->ref ? hit->ref->collider : nullptr;
-    bool onCollision = false;
+    bool on_collision = false;
+    s32 result = 0;
     if (collider) {
-        if (collider->vtable->vf_0x58(collider) & 0x80)
-            onCollision = true;
-        else if (collider->vtable->vf_0x58(collider) & 0x100)
+        if (collider->GetFlags() & 0x80)
+            on_collision = true;
+        else if (collider->GetFlags() & 0x100)
             return 2;
         else
-            return 6;
+            result = 6;
     }
-
-    if (self->holding && FilterHeldHit(self, actor, onCollision ? collider : nullptr) == 6)
+    if (result != 6 && self->holding)
+        result = FilterHeldHit(self, actor, collider, on_collision);
+    if (result == 6)
         return 6;
-    UnkDamageTarget_l85ab64* target;
-    if (actor && (target = actor->damage_target) && PreviewHit(self, target, hit) == 2)
-        return 0;
+    if (actor && actor->damage_target && PreviewHit(self, actor->damage_target, hit) == 2)
+        return result;
 
     UnkHitRequest_l85ab64 request;
-    request.field_0x68 = -1;
-    request.point = hit->point;
-    request.field_0x78 = 0.0f;
-    request.field_0x7c = 1.0f;
-    request.field_0x80 = 0;
-    request.normal = hit->normal;
-    request.field_0x90 = 0;
-    request.field_0x94 = 0x38;
+    request.SetContact(hit->point, hit->normal);
     request.collider = hit->ref ? hit->ref->collider : nullptr;
     request.other = hit->part ? hit->part->object : nullptr;
     AssignRef(&request.source, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner)));
@@ -288,26 +276,21 @@ s32 fn_710085ab64(UnkSamusGun_l85ab64* self, UnkActor_l85ab64* actor, UnkShotHit
         fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), g_tunable_samus_gun_component.held_damage);
         request.flags = 0x40;
     } else {
-        f32 damage = GunDamage(self);
-        damage *= GunMultiplier(self);
+        f32 damage = Gun(self)->GetDamage();
+        damage *= Gun(self)->GetMultiplier();
         fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), damage);
-        request.flags = GunFlags(self);
+        request.flags = Gun(self)->GetFlags();
         if (IsCharged(self))
             request.flags |= 0x400;
         if (self->field_0x330)
             request.flags |= 0x800000;
     }
 
-    s32 result = 0;
-    if (actor && (target = actor->damage_target)) {
-        result = target->vtable->vf_0x188(target, &request);
-        if (result == 1) {
-            bool holding = self->holding;
-            if (holding || IsCharged(self))
-                fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), holding ? &g_unk_710164ad70 : &g_unk_710164ad78,
-                              false);
-            result = 1;
-        }
+    if (actor && actor->damage_target) {
+        result = actor->damage_target->Damage(&request);
+        if (result == 1 && (self->holding || IsCharged(self)))
+            fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner),
+                          self->holding ? &g_unk_710164ad70 : &g_unk_710164ad78, false);
     }
     return result;
 }

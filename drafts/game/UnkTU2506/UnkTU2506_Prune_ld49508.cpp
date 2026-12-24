@@ -1,8 +1,11 @@
 // Unit 2506: prunes the group array: drops records whose object is gone, notifies and drops records whose
 // value differs from the given one, and removes groups whose object is gone or that end up empty.
 // Names and layouts are placeholders.
+#include "base/UnkCountedArray.h"
 #include "game/UnkGroupArray_ovb0244.h"
+#include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTargetArray_l9f0c34.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -12,7 +15,7 @@ struct UnkEvent_d35cfc;
 s32 fn_7100d35e34(UnkDispatcher* self, UnkEvent_d35cfc* event);
 char* fn_7100d4a2e4(char*, char*);
 void fn_7100d4b4b0(UnkSlotGroup_ovb0244* self);
-void fn_7100d47434(UnkGroupArray_ovb0244* self, UnkSlotGroup_ovb0244* group);
+UnkSlotGroup_ovb0244* fn_7100d47434(UnkGroupArray_ovb0244* self, UnkSlotGroup_ovb0244* group);
 
 // A counted reference assigned through fn_7100d4a2e4.
 struct UnkHandleRef_d49508 {
@@ -24,74 +27,42 @@ struct UnkHandleRef_d49508 {
     }
 };
 
-// A slot assigned through fn_71002a5d1c.
-struct UnkSlotRef_d49508 {
-    void* ptr;
-
-    UnkSlotRef_d49508& operator=(const UnkSlotRef_d49508& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-};
-
+// A record: three counted references, the target, two masks and the time it was last seen.
 #pragma pack(push, 4)
 struct UnkLinkRecord_d49508 {
     UnkHandleRef_d49508 handle;  // the weak handle of the linked object
     UnkHandleRef_d49508 ref_0x8;
     UnkHandleRef_d49508 ref_0x10;
-    UnkSlotRef_d49508 slot_0x18;
-    UnkSlotRef_d49508 slot_0x20;
-    u64 field_0x28;
-    u32 field_0x30;
-    u64 field_0x34;
-    u32 field_0x3c;
-    u64 field_0x40;
-    u64 field_0x48;
-    u32 field_0x50;
-    u32 field_0x54;
-    u32 field_0x58;
-    u32 pad_0x5c;
-    u64 field_0x60;
-    f32 value;
+    UnkTarget_l9f0c34 target;  // 0x18
+    u32 field_0x60;
+    u32 field_0x64;
+    f32 value;  // 0x68
     u32 pad_0x6c;
 
     UnkLinkRecord_d49508& operator=(const UnkLinkRecord_d49508& other) {
         handle = other.handle;
         ref_0x8 = other.ref_0x8;
         ref_0x10 = other.ref_0x10;
-        slot_0x18 = other.slot_0x18;
-        slot_0x20 = other.slot_0x20;
-        field_0x28 = other.field_0x28;
-        field_0x30 = other.field_0x30;
-        field_0x34 = other.field_0x34;
-        field_0x3c = other.field_0x3c;
-        field_0x40 = other.field_0x40;
-        field_0x48 = other.field_0x48;
-        field_0x50 = other.field_0x50;
-        field_0x54 = other.field_0x54;
-        field_0x58 = other.field_0x58;
+        target = other.target;
         field_0x60 = other.field_0x60;
+        field_0x64 = other.field_0x64;
         value = other.value;
         return *this;
     }
 };
+#pragma pack(pop)
 static_assert(sizeof(UnkLinkRecord_d49508) == 0x70, "record size");
 
-struct UnkLinkGroup_d49508 {
-    u32 count;
-    UnkLinkRecord_d49508 items[128];
-
-    UnkLinkRecord_d49508* Begin() { return items; }
-    UnkLinkRecord_d49508* End() { return Begin() + count; }
-
+// Up to 128 records, stored in place after their count.
+struct UnkLinkGroup_d49508 : base::UnkCountedArray<UnkLinkRecord_d49508, 128> {
     // Removes `it`, moving the records after it down by one.
     void Erase(UnkLinkRecord_d49508* it) {
-        for (UnkLinkRecord_d49508* next = it + 1; next != End(); ++next)
-            next[-1] = *next;
+        for (; it + 1 != end(); ++it)
+            it[0] = it[1];
         fn_7100d4b4b0(reinterpret_cast<UnkSlotGroup_ovb0244*>(this));
     }
 };
-#pragma pack(pop)
+static_assert(sizeof(UnkLinkGroup_d49508) == 0x3804, "group size");
 
 struct UnkLinkArray_d49508 {
     UnkLinkGroup_d49508* groups;
@@ -117,27 +88,28 @@ static inline UnkWeakTarget* TargetOf(const void* handle) {
     return weak ? weak->target : nullptr;
 }
 
-void fn_7100d49508(UnkLinkOwner_d49508* self, f32 value) {
+void fn_7100d49508(UnkWorld_ld47a40* world, f32 time) {
+    UnkLinkOwner_d49508* self = reinterpret_cast<UnkLinkOwner_d49508*>(world);
     UnkLinkArray_d49508* array = &self->links;
     UnkLinkGroup_d49508* group = array->groups;
     WeakHandle** handle = array->handles;
     while (group != array->End()) {
         UnkWeakTarget* target = TargetOf(*handle);
         if (target) {
-            UnkLinkRecord_d49508* it = group->Begin();
-            while (it != group->End()) {
+            UnkLinkRecord_d49508* it = group->begin();
+            while (it != group->end()) {
                 if (!TargetOf(it->handle.ptr)) {
                     group->Erase(it);
-                    continue;
+                } else {
+                    if (it->value != time) {
+                        fn_7100d35e34(reinterpret_cast<UnkDispatcher*>(target),
+                                      reinterpret_cast<UnkEvent_d35cfc*>(&it->ref_0x8));
+                        group->Erase(it);
+                        if (it == group->end())
+                            break;
+                    }
+                    ++it;
                 }
-                if (it->value != value) {
-                    fn_7100d35e34(reinterpret_cast<UnkDispatcher*>(target),
-                                  reinterpret_cast<UnkEvent_d35cfc*>(&it->ref_0x8));
-                    group->Erase(it);
-                    if (it == group->End())
-                        break;
-                }
-                ++it;
             }
             if (group->count != 0) {
                 ++group;

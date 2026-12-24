@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71004ed238,2960,drafts/game/CDropterAIComponent/CDropterAIComponent_BuildLight_l4ed238.cpp,operations,7.7,669,laneb5,the draft is attempt 6 (opcodes 96.5% in the same order; all branches and calls right; 726 against 740 instruc

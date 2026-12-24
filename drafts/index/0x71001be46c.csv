@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001be46c,2680,drafts/game/PassXformTranslationToSphereOnMatrixChange/PassXformTranslationToSphereOnMatrixChange_Upload_l1be46c.cpp,control flow,3.0,631,lanec3,opcodes 84.2% in order; not graded here: the scratch arrays need class iterators (UnkIter begin()/end(); as th
+0x71001be46c,2680,drafts/game/PassXformTranslationToSphereOnMatrixChange/PassXformTranslationToSphereOnMatrixChange_Upload_l1be46c.cpp,control flow,3.3,647,lanec7,draft is attempt 7: opcodes 93.8% in order; same instructions once spills and register moves are set aside; le
