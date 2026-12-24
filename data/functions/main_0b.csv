@@ -1710,7 +1710,7 @@ address,size,name,name_source,subsystem,status
 0x7100b4d3d0,16,fn_7100b4d3d0,unknown,gui?,O
 0x7100b4d3e0,4,operator.delete,symbol,unknown,O
 0x7100b4d3f0,180,fn_7100b4d3f0,unknown,unknown,O
-0x7100b4d4a4,4364,fn_7100b4d4a4,unknown,gui?,U
+0x7100b4d4a4,4364,fn_7100b4d4a4,unknown,gui?,O
 0x7100b4e5b0,2004,fn_7100b4e5b0,unknown,gui?,m
 0x7100b4ed84,72,fn_7100b4ed84,unknown,unknown,O
 0x7100b4edcc,144,fn_7100b4edcc,unknown,unknown,O

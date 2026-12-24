@@ -173,7 +173,7 @@ struct UnkTrackResult_b152 {
     }
 };
 
-char* fn_71009e5330(UnkMove_b152* self, char* a1, char* a2, char* a3, char* a4, char* a5);
+void fn_71009e5330(UnkMove_b152* self, char* a1, char* a2, char* a3, char* a4, char* a5);
 f32 fn_71007965a8(UnkRunInfo_b152* info);
 f32 fn_71007965c0(UnkRunInfo_b152* info);
 void fn_7100976940(UnkMove_b152* self);
@@ -327,10 +327,10 @@ void fn_71009e51dc(UnkMove_b152* self, void* a1, void* a2, UnkInput_b152* input)
     self->field_0x23d8 = 0;
 }
 
-char* fn_71009e5314(UnkMove_b152* self, char* a1, char* a2, char* a3, char* a4, char* a5) {
+void fn_71009e5314(UnkMove_b152* self, char* a1, char* a2, char* a3, char* a4, char* a5) {
     if (UnkMode_b152* mode = self->mode)
-        return CallVf<char*>(mode, 0x88, a1, a2, a3, a4, a5);
-    return fn_71009e5330(self, a1, a2, a3, a4, a5);
+        return CallVf<void>(mode, 0x88, a1, a2, a3, a4, a5);
+    fn_71009e5330(self, a1, a2, a3, a4, a5);
 }
 
 bool fn_71009e69c4(UnkMove_b152* self) {
