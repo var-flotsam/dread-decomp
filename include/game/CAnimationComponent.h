@@ -1,7 +1,9 @@
 #pragma once
 
 // CAnimationComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2720,
-// 0x7101174bd0-0x710117f300). One declaration per function: include this instead of declaring one.
+// 0x7101174bd0-0x710117f300), and two of other units it calls: fn_71002d58e4 (unit 399) and
+// SetKeyEntryInListSortedByValueDesc (unit 1135). One declaration per function: include this instead of
+// declaring one.
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
 #include "base/global/CStrId.h"
@@ -62,7 +64,7 @@ UnkTrack* CAnimationComponent_FindTrackByNameHash(void* handle, u64 key);
 // Hands the track the hash `key` names (null when there is none) to fn_710070d5dc.
 void fn_7101177a70(void* handle, u64 key);
 bool fn_71011782ec(UnkAnimationComponent* self, u64 key);
-void* fn_7101176d34(UnkStruct_7101176ea8* self, void* arg);  // The entry for a key (a name's hash).
+void* fn_7101176d34(UnkStruct_7101176ea8* self, void* arg);  // The action whose name hash `arg` is.
 s32 fn_7101177da8(void* object, u64 hash);
 bool fn_710117aaac(void* cls, const base::reflection::CClass* track_class, f32 frames);
 bool fn_7101177044(UnkStruct_7101176ea8* self, void* r, s32 idx, void* data, UnkFlags_7101176ea8 flags, const ActionBlendTime& time, const AnimTimeRef& start, UnkFlags_7101176ea8 c);

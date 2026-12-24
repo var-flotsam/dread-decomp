@@ -1,27 +1,27 @@
 #pragma once
 
 // A link to an object of the scene (reflection: CGameLink<CActor>, the type of every wp* member of the spawn
-// point component; 0x40 bytes). It names its target by a key and resolves it once: while `state` is 1 the
-// key is looked up into a counted reference to the target's weak handle, which is stored in `handle`, and the
-// state becomes 2. The handle's object (+0x10) is the target. Several units resolve links with their own
-// copies of the same two functions (the spawn point's unit with fn_710023b580 and fn_7100234f78).
+// point component; 0x40 bytes). It names its target by a property path (`callbacks`, +0x8) and resolves it
+// once: while `state` is 1 the path is followed (fn_7100ad7cc0) to a counted reference to the target's weak
+// handle, which is stored in `handle`, and the state becomes 2. The handle's object (+0x10) is the target.
+// Several units resolve links with their own copies of the same two functions (the spawn point's unit with
+// fn_710023b580 and fn_7100234f78).
 // The link is polymorphic: reflection destroys one through its vtable (refl_Destroy, DestroyDestructorFirst)
 // and so does an array of links (CRntVector<CGameLink<CActor>>::Free in fn_7101125c90); a member link is
-// destroyed inline, the link's part (the handle) first, then its base's (the callback array). The base,
+// destroyed inline, the link's part (the handle) first, then its base's (the path). The base,
 // CBaseGameLink, is reflection's name: it registers the class "CBaseGameLink" (fn_7100da54b0) and gives its
 // type as the base of every CGameLink<T> it registers (CActor, CEntity, CLogicCamera, CSpawnPointComponent). The member names
-// are inferred from what the lookup and the destructors do with them.
+// are inferred; `callbacks` is a wrong one, for the path.
 #include "base/UnkDestructors.h"
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/reflection/ReflectedValue.h"
 #include "types.h"
 
-// The base of every link (reflection's name; it was UnkGameLinkBase): the callback array the lookup
-// reads (+0x8).
+// The base of every link (reflection's name): the property path to the target.
 struct CBaseGameLink {  // vtable g_unk_7101a20998
     virtual ~CBaseGameLink() {}
-    OwnedErasedValueVector callbacks;  // 0x8: what the lookup reads
+    OwnedErasedValueVector callbacks;  // 0x8: the property path's arguments, not callbacks
 };
 
 // The weak handle a resolved link holds (base::RefCounted's layout): its target at +0x10.

@@ -17,11 +17,11 @@ struct UnkGuiEvent {
 };
 static_assert(sizeof(UnkGuiEvent) == 0x28, "UnkGuiEvent placeholder layout");
 
-// Builds the event in `self` for `object`, an event kind (0 and 1: shown or hidden, 2 and 3:
-// selected or deselected, 4: a state index) and an optional property bag (src/game/GUI/UnkGuiEvent.cpp).
+// Builds the event in `self` for `object`, an event kind (0 to 4: Enabled, Disabled, Selected, Unselected,
+// ButtonPressed; the rest in g_unk_7101cb6fd8) and an optional property bag (src/game/GUI/UnkGuiEvent.cpp).
 void fn_710120235c(UnkGuiEvent* self, UnkGuiDisplayObject* object, const s32* kind, PropertyBag* bag);
 // Destroys the event (frees an owned bag; src/game/GUI/UnkGuiEvent.cpp).
 void fn_7101202488(UnkGuiEvent* self);
 PropertyBag* fn_71012024f4(UnkGuiEvent* ev);
 
-extern const char* g_unk_7101cb6fd8[];  // the 43 event names, by kind
+extern const char* g_unk_7101cb6fd8[];  // the 42 event names, by kind, then a null

@@ -26,8 +26,9 @@ struct ComponentMessage {
     base::global::CStrId component;  // 0x0
     // The name of the function called, or of the property set or read (the component function's name).
     base::global::CStrId function;  // 0x8
-    // The arguments as values: one per argument of the component function's parameters that is not a
-    // reference ('c'), made from the parameter's type (fn_71011ad60c).
+    // The arguments as values: one per parameter of the component function, except those of kind 'c' (the
+    // letter fn_7100094cf0 gives SCustomData for), made from the parameter's type (fn_71011ad60c). None when
+    // a script sends it.
     base::global::CRntVector<base::reflection::CTypedValue> args;  // 0x10
     // The arguments as written: a copy of the component function's parameter stream, or what the script
     // writes (fn_71010bf250); rewound before each send. A property handler reads a set's value from it or

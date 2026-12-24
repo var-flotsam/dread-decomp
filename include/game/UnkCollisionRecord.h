@@ -1,6 +1,6 @@
 #pragma once
 
-// A collision container (the object at +0x2a0 of an actor's owner) and the records of its array at
+// A collision container (an entity's CCollisionComponent, +0x2a0) and the records of its array at
 // +0x48 (src/game/CCollisionComponent/fn_71008618cc.cpp registers them, fn_7100863a8c.cpp unregisters one by its
 // id, fn_7100861148.cpp resets the objects): 0x30 bytes, three string ids, two 8-byte values and
 // the collision object registered under them. CRntVector's out-of-line GrowAt over them is
@@ -50,7 +50,8 @@ struct UnkCollisionOwner;
 // The container as fn_7100863a8c sees it: the records at +0x48 and the registered objects at +0x98.
 struct UnkCollisionContainer {
     u8 unk_0x0[0x30];
-    UnkCollisionOwner* owner;  // 0x30: the owner's transform node (src/game/CCollisionComponent/CCollisionComponent_Orient_l860c64.cpp)
+    // 0x30: the entity it belongs to (src/game/CCollisionComponent/CCollisionComponent_Orient_l860c64.cpp)
+    UnkCollisionOwner* owner;
     u8 unk_0x38[0x10];
     base::global::CRntVector<UnkCollisionRecord> records;
     u8 unk_0x70[0x28];
@@ -63,11 +64,11 @@ void fn_7100863a8c(UnkCollisionContainer* self, const base::global::CStrId* id);
 
 // Looks the object registered under the string id `name` up in the records (refreshing the record
 // through the container's vf_0x170 when its flag at +0x18 is set) and returns it. The callers reach
-// the container through their owner's +0x2a0 and look components up by name ("damage").
+// the container through their entity's +0x2a0 and look colliders up by name ("damage").
 // tools/tu_map.py puts it in the CCollisionComponent unit (src/game/CCollisionComponent/fn_71008640a4.cpp).
 UnkCollisionObject* fn_71008640a4(UnkCollisionContainer* self, const base::global::CStrId* name);
 
-// Finds `object` in the container's records and returns its index (src/game/CCollisionComponent/fn_71008640a4.cpp).
+// The index of `object`'s record in the container, or -1 (src/game/CCollisionComponent/fn_71008640a4.cpp).
 s32 fn_710086427c(UnkCollisionContainer* self, const UnkCollisionObject* object);
 
 // The same lookup by the record's second id (src/game/CCollisionComponent/fn_71008640a4.cpp).

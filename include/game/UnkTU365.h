@@ -38,9 +38,9 @@ struct UnkTracker;
 void fn_71002a5d1c(UnkAssignedSlot* self, const UnkAssignedSlot* other);
 UnkBreakableTarget** fn_71002a76a4(UnkBreakablePart* part);
 UnkTracker* fn_710028aca8(void* link);
-extern UnkManager_7100863a8c* g_unk_71726a4788;  // The manager instance.
-extern UnkVisitResult_b0040 g_unk_71726a4778;  // The "skip" result.
-extern u64 g_unk_71726a4780;  // A guard.
+extern UnkManager_7100863a8c* g_unk_71726a4788;  // The collision manager.
+extern UnkVisitResult_b0040 g_unk_71726a4778;  // A visit result of value 0.
+extern u64 g_unk_71726a4780;  // The guard of g_unk_71726a4778.
 extern UnkShapeTester_A5_b68* g_unk_71726a47a0;
 extern void* g_unk_7101a20ed8[];
 extern void* g_unk_7101a20fa8[];

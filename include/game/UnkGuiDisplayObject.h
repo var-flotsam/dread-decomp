@@ -1,11 +1,10 @@
 #pragma once
 
-// A GUI display object as the hand-written menu and screen sources (game_aca57c, game_s7) and the
-// flag setters of its own unit see it (tools/tu_map.py puts fn_71011cdce8 and fn_71011cf2a4 in the
-// unit it names after GUI::CDisplayObject): the class getter in vtable slot 0, the flags the
-// setters keep at +0x74..+0x76 and +0x181..+0x184, and the name the game_s7 screens pass on at
-// +0x190. Only the members the callers share are spelled out; the names and the layout are
-// placeholders.
+// A GUI display object as the hand-written menu and screen sources (game_aca57c, game_s7) and the flag
+// setters of its own unit see it (tools/tu_map.py puts fn_71011cdce8 and fn_71011cf2a4 in the unit it names
+// after GUI::CDisplayObject): the class getter in vtable slot 0, the derived flags at +0x74 and +0x76, the
+// flags the setters keep at +0xb4, +0xb5 and +0x181..+0x185, and a container's name at +0x190. Only the
+// members the callers share are spelled out; the names and the layout are placeholders.
 
 #include "base/global/CStrId.h"
 #include "game/UnkGuiAnchor.h"
@@ -41,12 +40,12 @@ struct UnkGuiDisplayObject {
     virtual void vf_0x88();
     virtual void vf_0x90();
     virtual void vf_0x98();
-    virtual void vf_0xa0();  // fn_71011cdce8 calls it the first time its flag changes
+    virtual void vf_0xa0();  // queues the object for the root's update (fn_71011b5598)
 
     u8 pad_0x8[0x6c];
-    bool field_0x74;  // active: the flags below take effect only while it is set
+    bool field_0x74;  // enabled: its own +0xb4 and every parent's
     u8 pad_0x75;
-    bool field_0x76;  // shown
+    bool field_0x76;  // its topmost parent is the GUI root's object (+0x68 there)
     u8 pad_0x77;
     UnkGuiItemState field_0x78;  // the anchor state (fn_71011f6240 takes it)
     u8 pad_0x9c[0x4];
@@ -63,10 +62,10 @@ struct UnkGuiDisplayObject {
     bool field_0x181;  // the flag fn_71011cf2a4 sets
     u8 pad_0x182;
     bool field_0x183;  // the derived flags are stale: fn_71011cee40 brings them up to date
-    bool field_0x184;  // vf_0xa0 has run
+    bool field_0x184;  // changed since vf_0x60 last ran; set together with a call of vf_0xa0
     bool field_0x185;  // the flag fn_71011d0088 sets
     u8 pad_0x186[0xa];
-    const char* field_0x190;  // a name the game_s7 screens look children up by (fn_71011d9508)
+    const char* field_0x190;  // only in a container: its sChildToFocus (fn_71011d9ab4)
 };
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x74) == 0x74, "UnkGuiDisplayObject placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0xb4) == 0xb4, "UnkGuiDisplayObject placeholder layout");
@@ -76,21 +75,21 @@ static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x181) == 0x181, "Un
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x190) == 0x190, "UnkGuiDisplayObject placeholder layout");
 
 // An object with children (GUI::CDisplayObjectContainer), such as a composition. Its own members, from
-// +0x1c0, are not spelled out here.
+// +0x189, are not spelled out here.
 struct UnkGuiDisplayObjectContainer : UnkGuiDisplayObject {};
 
 // The object's derived state, 0x38 bytes into it, as fn_71011cde14 returns it; the offsets are from
-// there, so +0x3c and +0x3e are the object's +0x74 (active) and +0x76 (shown) above.
+// there, so +0x3c and +0x3e are the object's +0x74 and +0x76 above (game/GUI/DisplayState.h has it whole).
 struct UnkGuiObjectState {
     UnkGuiAnchor field_0x0;     // where the object sits (fn_71011f6344 turns it into a position)
     u8 unk_0x10[0x4];
     UnkLabelVec2 field_0x14;    // the size; a label's lines fit its height (src/game/GUI/CLabel)
     UnkLabelVec2 field_0x1c;    // the scale; a list's scroll step is the height times its y (fn_71011ff97c)
     u8 unk_0x24[0x14];
-    s32 frame;        // the frame the label's refresh works in (0x7fffffff when none)
-    bool field_0x3c;  // tested by the root's update and the screens
+    s32 frame;        // the key of the root's frame it is drawn in (0x7fffffff when none)
+    bool field_0x3c;  // enabled, with every parent
     u8 unk_0x3d;
-    bool field_0x3e;  // the object can take the focus
+    bool field_0x3e;  // under the root's object (needed to take the focus)
 };
 static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x14) == 0x14, "UnkGuiObjectState placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x1c) == 0x1c, "UnkGuiObjectState placeholder layout");
@@ -101,9 +100,9 @@ static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x3e) == 0x3e, "UnkGui
 // it is stale. Defined in the unit's generated code.
 UnkGuiObjectState* fn_71011cde14(UnkGuiDisplayObject* self);
 
-// Sets the flag at +0xb5 (the callers pass whether the object is to be seen). On a change, the first
-// change runs vf_0xa0 and sets +0x184, the derived flags go stale (+0x183) and change bit 0x80 is
-// set (+0x144). Defined in the unit's generated code.
+// Sets the flag at +0xb5, the object's own Visible (reflected, fn_71011d3954). On a change it sets +0x184
+// and runs vf_0xa0 if that was clear, the derived flags go stale (+0x183) and change bit 0x80 is set
+// (+0x144). Defined in the unit's generated code.
 void fn_71011cdc30(UnkGuiDisplayObject* self, bool value);
 
 // Sets the flag at +0x185, as fn_71011cdc30 (change bit 4; src/game/GUI/CDisplayObject.cpp).
@@ -115,18 +114,19 @@ void fn_71011d0088(UnkGuiDisplayObject* self, bool value);
 void fn_71011cde64(UnkGuiDisplayObject* self, const base::math::CVector2D* position, u32 h_mode, u32 v_mode);
 
 // Sets the flag at +0x181 (the menus' focus handling, fn_7100b021fc, gives it to the newly focused
-// object and clears it on the old one). When it changes while the object is shown, after stale
-// derived flags are brought up to date, and the object is active, the GUI root g_unk_717271e8f8
-// is told that the object gained (fn_71011b7514) or lost (fn_71011b5d94) it. Defined in
+// object and clears it on the old one). When it changes while the object is enabled and under the root's
+// object (+0x74 and +0x76, brought up to date first), the GUI root g_unk_717271e8f8 is told that the
+// object gained (fn_71011b7514) or lost (fn_71011b5d94) it. Defined in
 // src/game_hi/fn_71011cdce8.cpp, the unit's file.
 void fn_71011cf2a4(UnkGuiDisplayObject* self, bool value);
 
-// Sets the flag at +0xb4: marks the object stale and, if its derived visibility changed, sends a
-// change event to the GUI root. Defined in src/game_hi/fn_71011cdce8.cpp.
+// Sets the flag at +0xb4, the object's own Enabled (reflected): marks the object stale and, if +0x74 and
+// +0x76 together changed, sends the event Enabled or Disabled through the GUI root. Defined in
+// src/game_hi/fn_71011cdce8.cpp.
 void fn_71011cdce8(UnkGuiDisplayObject* self, bool value);
 
-// Sets a 32-bit value on the object (the menus' setup passes 2 before adding it to its menu). Defined
-// in the unit's generated code.
+// Sets the key of the GUI root's frame the object is drawn in (+0xb0; 2 is the one named "Up",
+// fn_71011b2f58) and, on a change, runs vf_0x88. Defined in the unit's generated code.
 void fn_71011cde44(UnkGuiDisplayObject* self, s32 value);
 
 // The destructor of the display-object container (the unit named after GUI::CDisplayObjectContainer), on the
@@ -134,8 +134,8 @@ void fn_71011cde44(UnkGuiDisplayObject* self, s32 value);
 struct UnkGuiContainer_l1d8e90;
 void fn_71011d8e90(UnkGuiContainer_l1d8e90* self);
 
-// Adds `child` to the container's list at +0x1c8; the first time, vf_0xa0 runs and +0x184 is set,
-// as for the flags above. Returns whether it was added. Not decompiled yet.
+// Adds `child` last to the container's list at +0x1c0, unless it has a child with the same id; +0x184 is
+// set as for the flags above. Returns whether it was added.
 bool fn_71011d968c(UnkGuiDisplayObject* container, UnkGuiDisplayObject* child);
 
 // The child of the container whose name hash is `id`, from the list at +0x1d0 (searching the child
@@ -143,17 +143,17 @@ bool fn_71011d968c(UnkGuiDisplayObject* container, UnkGuiDisplayObject* child);
 UnkGuiDisplayObject* fn_71011d98ec(UnkGuiDisplayObjectContainer* container, u64 id);
 
 // GUI::CDisplayObject's constructor: the base's, the vtable, two empty ids, the display state and its
-// derived copy (unit sizes and scale, white, active and shown), the render slots at +0xb8, an empty
-// id at +0x130 and the name at +0x150 (src/game/GUI/CDisplayObject.cpp). The other display objects'
+// derived copy (unit sizes and scale, white, enabled and visible), the event handlers at +0xb8, an empty
+// id at +0x130 and an empty string at +0x150 (src/game/GUI/CDisplayObject.cpp). The other display objects'
 // constructors start with it.
 void fn_71011cce1c(UnkGuiDisplayObject* self);
 
 // GUI::CDisplayObjectContainer's constructor (the unit named after it): GUI::CDisplayObject's, then the
-// container's own members. The compositions' and buttons' constructors start with it. Not decompiled yet.
+// container's own members. The compositions' and buttons' constructors start with it.
 void fn_71011d8d24(void* self);
 
-// The display object's set-up that a constructor runs last, after its own members (GUI::CButton's
-// children, the slot compositions). Not decompiled yet.
+// The display object's vf_0x18: applies its class's default values (fn_7100023854) and sets it up with an
+// empty id (fn_71011cd158).
 void fn_71011cd128(char* self);
 
 namespace base::global {

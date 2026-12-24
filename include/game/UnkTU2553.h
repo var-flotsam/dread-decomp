@@ -37,7 +37,9 @@ void fn_7100df492c(void* self, void* a, const void* b, void* c);
 void fn_7100df7468(void* arg, u32 value);
 UnkStepCallback* fn_7100dfc428(UnkStepCallbacks* self, u32 index);
 void* fn_7100e01680(UnkObj_7100e01680* self);
-extern u32 g_unk_71727bebb8;  // The kind the main camera is looked up with.
+// The flags most callers of fn_7100deba8c (find an entity by id) and fn_7100debbc8 pass: 2 falls back to the
+// scenario's own lookup, 4 also searches the list at +0x2690, 8 also gives objects on the list at +0x2778.
+extern u32 g_unk_71727bebb8;
 extern UnkScriptManager_ovb0085* g_unk_71727bed90;
 UnkPlayer* fn_7100dec788(UnkGameManager*);
 UnkOwner* fn_7100defcd4(UnkGameManager*);
@@ -84,7 +86,7 @@ UnkNamedMode* fn_7100deab70(UnkGameManager* manager, const base::global::CRntStr
 bool fn_7100dfaf88(UnkGameManager* self, void* name, const base::global::CRntString& tag, bool flag);
 const base::global::CStrId* fn_7100de9bf8(UnkGameManager* self);
 void fn_7100deac9c(UnkGameManager* manager, const base::global::CRntString& mode);
-// Loads the scenario `name` (with the second blackboard when asked).
+// Starts loading `name` into the blackboard at +0x820, and into the one at +0xbf8 when `second_blackboard`.
 s32 fn_7100df78cc(UnkGameManager* manager, const base::global::CRntString& name, bool second_blackboard, bool flag);
 base::global::CStrId fn_7100de9c30(UnkGameManager*);
 void fn_7100df31b8(UnkGameManager* self, bool a, bool keep, u32 value, base::global::CStrId id, bool c);
@@ -111,23 +113,22 @@ void fn_7100e00b48(UnkGameManager* self);
 s32 fn_7100dfecec(UnkGameManager* manager, s32 flag);
 void fn_7100dfee18(UnkGameManager*);
 bool fn_7100de9460(char* self, const base::UnkStrIdMember* key);
-// Shuts the game manager's session down. Every caller passes a second argument (false in the two
-// matched ones); the body never reads it.
+// Shuts the game manager's session down. All five calls pass false; the body never reads it.
 void fn_7100e01164(UnkGameManager* self, bool flag);
-// Runs fn_7100de9f78 on every entity of the list at +0x2690, empties it and re-initialises the ones not
-// flagged at +0x1b2.
+// Runs fn_7100de9f78 on every entity of the list at +0x2690, empties it, then runs fn_7100232938 and
+// fn_710023298c (virtual steps of the entity and its children) on those not flagged at +0x1b2.
 void fn_7100dec088(UnkGameManager* self);
 void fn_7100e02984(UnkGameManager* manager);
 extern UnkResourceCache_ca4ec* g_unk_71727bed88;
 void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
 void fn_7100df2dd4(UnkGameManager* self, const base::global::CStrId& a, u8 b1, u8 b2, u8 b3, u8 b4, u8 b5, const base::global::CStrId& c, const base::global::CStrId& d, const UnkLuaVec3_b0164& v);
 void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag);
-// A lazily created singleton (0x28 bytes).
 void fn_7100dff93c(UnkGameManager* manager);
 void fn_7100dfef0c(UnkGameManager*);
 void fn_7100e010a0(UnkGameManager* self, u32 value);
 s32 fn_7100df71d4(UnkGameManager* manager, const base::global::CRntString& name);
 struct UnkMgr_0xf18;
+// Of the music manager's unit (2637), not this one.
 void fn_7100fdd250(UnkMgr_0xf18* manager, u32 kind, f32 time);
 void fn_7100dffe04(UnkGameManager* manager, s32 value);
 void fn_7100e01fc8(UnkGameManager* self);

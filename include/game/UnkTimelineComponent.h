@@ -1,13 +1,11 @@
 #pragma once
 
-// The component in the slot at +0x2e8 of game/UnkActor.h, as the hand-written callers see it: a
-// table of entries keyed by id (parallel arrays), the additions and removals queued while the
-// table is locked, and a timed list of delayed additions. tools/tu_map.py puts its functions
-// (fn_7100a2b7b8, fn_7100a2be94, fn_7100a2cb7c ...) in the unit it names after
-// CTimelineComponent, so the placeholder is named after that component; whether the slot is that
-// component is unverified. The functions are defined in src/game_hi/ (one file each); fn_7100d7c828
-// reaches the component through the actor. Only the members the sources share are spelled out; the
-// names and the layout are placeholders.
+// CTimelineComponent as the hand-written callers see it: the slot at +0x2e8 of game/UnkActor.h, which
+// fn_7100d78a30 fills after checking for that class (0x7100a2a190). It has a table of tracks keyed by the
+// id of their timeline action (parallel arrays), the additions and removals queued while the table is locked,
+// and a timed list of delayed additions. The functions are defined in src/game/CTimelineComponent/,
+// fn_7100a2c13c and fn_7100d7c828 (which reaches the component through the actor) in src/game_hi/. Only the
+// members the sources share are spelled out; the names and the layout are placeholders.
 
 #include "base/global/CRntVector.h"
 #include "game/UnkActor.h"
@@ -15,7 +13,7 @@
 #include "types.h"
 
 struct UnkTableEntry {
-    u64 field_0x0;
+    u64 field_0x0;  // the track (an UnkTrack*): fn_7100a2b7b8 stops it with fn_710070d5dc
     u8 unk_0x8[0x38];
 };
 
@@ -42,7 +40,7 @@ struct UnkKeyedTable {
 
 struct UnkPendingAdd {
     u64 key;
-    u32 value;
+    u32 value;  // the mask of timeline layers
 
     UnkPendingAdd(u64 key, u32 value) : key(key), value(value) {}
     // The key is copied bitwise (the original reloads the array's count and data pointer
@@ -90,15 +88,15 @@ static_assert(__builtin_offsetof(UnkTimelineComponent, timed_flags) == 0x1a0, "U
 void fn_7100a2b7b8(UnkTimelineComponent* self, const u64* id);
 // Whether an id is known: queued for addition, or already in the table.
 bool fn_7100a2be94(UnkTimelineComponent* self, const u64* id);
-// The entry for an id in a resource reached through the owner (+0x30, its +0x28 when that is of
-// the expected class; the id may be remapped first), not in the table above; null when there is
-// none. The callers only test it or pass it on (fn_7100a2c200).
+// The action for an id in the action set (+0xf8) of the owner's (+0x30) character class (+0x28), not in the
+// table above; null when there is none. The owner's AI component (+0x240) may remap the id first. The callers
+// only test it or pass it on (fn_7100a2c200).
 struct UnkTimelineResourceEntry;
 UnkTimelineResourceEntry* fn_7100a2c13c(UnkTimelineComponent* self, const u64* id);
 // Whether the id is in the table (fn_7100d7c828 skips adding the default then).
 bool fn_7100a2cfe8(UnkTimelineComponent* self, const u64* id);
-// fn_7100a2cb7c (sets a value for an id) is declared in game/UnkTimelineCalls.h.
+// fn_7100a2cb7c (starts the timeline action of an id) is declared in game/UnkTimelineCalls.h.
 // Gives the actor's component, when it has one, a key it doesn't know yet: removes the key first
-// when `flag` is set, then adds it with the default mask and a delay of -1 unless fn_7100a2cfe8
+// when `flag` is set, then adds it with the mask of all layers and a delay of -1 unless fn_7100a2cfe8
 // holds for it.
 void fn_7100d7c828(UnkActor* self, const u64* key, bool flag);

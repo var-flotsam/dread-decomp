@@ -18,7 +18,8 @@ struct UnkAbility_2f8da8;
 const base::global::CStrId& fn_7100327d14();  // The ability's id.
 bool fn_710032d650(const UnkAbility_2f8da8* self);  // Whether the ability is in state 6.
 void fn_7100331c7c(void* self, const void* other);
-u32 fn_710032f678(UnkShinespark_b56* self, const UnkDirOut_b56* dir);  // The state for the direction.
+// Which of eight directions `dir` is (1 up, 8 lowest), 0 if its z is below 0.2.
+u32 fn_710032f678(UnkShinespark_b56* self, const UnkDirOut_b56* dir);
 extern UnkTunable g_tunable_ability_shinespark;
 extern void* g_unk_7101a23478[];
 extern char g_unk_7101a234f8[];

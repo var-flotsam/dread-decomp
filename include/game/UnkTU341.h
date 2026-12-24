@@ -39,14 +39,14 @@ void fn_7100232c68(void*);
 void fn_71002334fc(UnkStruct_71002334fc*, bool);
 void fn_7100232124(UnkBoundObj* obj);
 UnkNameHolder_b0161* fn_7100232fcc(void* object);
-void fn_71002486a8(UnkNodeMap_710025ad0c* map, UnkNode_710025ad0c* node);  // Removes a node.
+void fn_71002486a8(UnkNodeMap_710025ad0c* map, UnkNode_710025ad0c* node);  // Destroys a node and frees it.
 void fn_710023272c(void* actor);
 void fn_710023298c(UnkTreeNode* self);
 void fn_7100232938(void* entity);
 void fn_71002329e8(UnkActor_71002329e8* self);
 UnkPowerUpLifeRef_b52* fn_7100232f18(UnkPowerUpLifeEntry_b52* entry);
 void fn_7100239e0c(char*);
-void fn_710023ac4c(void* self);  // Re-points `current` at (index, element).
+void fn_710023ac4c(void* self);  // Sets the value at +0x10 to (self, the pointer at +0x8), or empties it.
 UnkReflType* fn_710023e498();  // base::reflection::refl_GetType<CActorComponent*>.
 void fn_71002430e8(UnkKeyMap_b60* map, UnkKeyNode_b60* node);
 void* fn_7100246d70(void* self, const void* other);
@@ -61,7 +61,7 @@ extern char g_unk_717269f450[] __attribute__((visibility("hidden")));
 UnkCaterzillaLink_ovb0054* fn_7100247340(UnkCaterzillaLinks_ovb0054* links, u32 index);
 void fn_7100232864(UnkEntityState* entity, bool value);
 base::reflection::ReflectedObject* fn_7100233684(UnkStruct_7100233684* self);
-// Moves the components named in `names` from `from` to `to`, then lets both rebuild.
+// The component `owner` holds under `name` (its table at +0xa0), null when there is none.
 base::reflection::ReflectedObject* fn_710023341c(void* owner, const base::global::CStrId& name);
 void fn_7100246ba8(base::global::CRntVector<UnkEntry_b41a1>* self, const UnkEntry_b41a1* value);
 
@@ -83,7 +83,7 @@ void fn_71002328dc(UnkActorParts_b52* self);
 namespace unk_static_init {
 struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type object
 }
-unk_static_init::UnkEnumType* fn_7100231c1c();  // a reflected type's getter
+unk_static_init::UnkEnumType* fn_7100231c1c();  // the reflected type base::global::CWeakPtr<CGameObject>
 void fn_7100233a38(void* object, ComponentMessage* command);
 char* fn_7100231cf8(char* p0, char* p1);
 void fn_71002324f0(void* entity);

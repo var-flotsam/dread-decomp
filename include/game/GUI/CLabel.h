@@ -18,7 +18,7 @@ void fn_71011ec314(UnkLabelLayout* self);
 void fn_71011ec768(UnkLabelLayout* self);
 void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown);
 extern char g_unk_7101cb6380[];  // The label's vtable.
-extern char g_unk_7101cb65e8[];  // Its line list's vtable.
+extern char g_unk_7101cb65e8[];  // The vtable of its list of pages (+0x2c0).
 void fn_71011ef0c8(UnkGuiDisplayObject* label, bool value);
 void CLabel_SetFont(UnkGuiLabel* label, const base::global::CStrId& font);
 void fn_71011eec60(UnkGuiDisplayObject* label, u32 mode);
@@ -29,7 +29,7 @@ struct UnkLabelGlyph;
 using UnkGlyphVector = base::global::CRntVector<UnkLabelGlyph>;
 void fn_71011f05d4(UnkGlyphVector* self, u32 capacity);
 UnkGlyphVector* fn_71011ee3b4(UnkGlyphVector* self, const UnkGlyphVector* other);
-void fn_71011ecfbc(UnkGuiLabel* label, const char32_t* text);  // Sets the label's text.
+void fn_71011ecfbc(UnkGuiLabel* label, const char32_t* text);  // `text`: a string id's address.
 void fn_71011ec424(UnkGuiDisplayObject* label, const base::global::CRntString& text);
 void fn_71011ef574(UnkLabelTyper_b0035* self);
 void fn_71011eec50(UnkGuiDisplayObject* label, f32 scale);

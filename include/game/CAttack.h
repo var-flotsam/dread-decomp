@@ -61,10 +61,10 @@ struct UnkAttackCountedRef {
 
 using UnkAttackRefPtr = UnkAttackCountedRef<UnkRefObject>;
 
-// A polymorphic member (vtable 0x7101a22d48) with a ref-counted owner. Its copy constructor is
-// user-written (the words are copied one by one). Assignment takes the source owner's target and
-// shares that target's weak handle, creating it if needed. UnkAttackListener_7101a2aef8 below is
-// another class of the same shape.
+// A polymorphic member (vtable 0x7101a22d48) with the weak handle of what it is registered with
+// (`owner`). Its copy constructor is user-written (the words are copied one by one). Assignment takes
+// the source owner's target and shares that target's weak handle, creating it if needed.
+// UnkAttackListener_7101a2aef8 below is another class of the same shape.
 struct UnkAttackListener {
     virtual ~UnkAttackListener();
     u64 field_0x8;
@@ -81,9 +81,9 @@ struct UnkAttackListener {
     }
 };
 
-// The listener of CGooplotJumpAttack and CGooplotUndoJumpAttack: UnkAttackListener's shape with its
-// own class (vtable 0x7101a2aef8). One name for both would give the vtable two addresses
-// (tools/port_addresses.py).
+// Another listener (CGooplotJumpAttack, CGooplotUndoJumpAttack, CAutclastChargeAttack,
+// CAutsniperShootAttack and others have one): UnkAttackListener's shape with its own class (vtable
+// 0x7101a2aef8). One name for both would give the vtable two addresses (tools/port_addresses.py).
 struct UnkAttackListener_7101a2aef8 {  // vtable g_unk_7101a2aef8
     virtual ~UnkAttackListener_7101a2aef8();
     u64 field_0x8;

@@ -19,12 +19,13 @@ struct UnkStruct_710024fa0c;
 void fn_710024fa0c(UnkStruct_710024fa0c*, bool);  // Enables or disables the component.
 bool fn_710024fbc8(void*);
 bool fn_710024fb2c(UnkActivatable_b48* self);
-void fn_710024f910(UnkLightingComponent3* self);  // Derived classes call it as their base's destructor body.
+// Clears the definition (+0x10); derived versions end with it.
+void fn_710024f910(UnkLightingComponent3* self);
 void fn_710024fb24(void*);
 void fn_710024fc08();
 void fn_710024facc(UnkSmBase_b60*);
 void fn_710024f6d4(UnkBaseComponent* self);
-void fn_710024fb28(UnkBaseComponent* self);  // The actor component's base step.
+void fn_710024fb28(UnkBaseComponent* self);  // Empty.
 void fn_710024fc0c(UnkPickableItem_A4_b76* self, base::global::CRntFile* file);
 void fn_710024fad0(UnkSelf_cu41* self);
 base::reflection::ReflectedObject* fn_710024e2e8(UnkGameManagerIdList* list, void* key);

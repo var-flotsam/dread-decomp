@@ -1,9 +1,9 @@
 #pragma once
 
 // The default allocator (the one fn_7100083990 returns and operator new allocates through):
-// one object, created on first use by fn_7100083870 and named "Default", that hands each request
-// to one of four 0x38-byte sub-allocators held in place. Names and layouts are placeholders
-// inferred from the code; only the slots used so far are named.
+// one object, set up by fn_7100083870 over the memory it is given and named "Default", that hands each
+// request to one of four 0x38-byte sub-allocators held in place. Names and layouts are placeholders
+// inferred from the code; the slots are IAllocator's, named in base/global/CRntVector.h.
 
 #include <new>
 
@@ -47,14 +47,14 @@ struct UnkSubAllocator {
     virtual void* vf_0x40(u64 size, u64 align, u32 flags);
     virtual void vf_0x48(void* ptr);
     virtual u64 vf_0x50(void* ptr);   // the usable size of an allocation
-    virtual bool vf_0x58(void* ptr);  // whether ptr is one of its blocks
+    virtual bool vf_0x58(void* ptr);  // whether ptr is inside its range
     virtual void vf_0x60();
     virtual void vf_0x68();
     virtual void vf_0x70();
     virtual void vf_0x78();
     virtual void vf_0x80();
     virtual u32 vf_0x88();
-    virtual u64 vf_0x90();  // the free size (an upper bound for the largest block)
+    virtual u64 vf_0x90();  // IAllocator::GetFreeSize; 0 here
     virtual void vf_0x98();
     virtual void vf_0xa0();
     virtual void vf_0xa8();
@@ -63,7 +63,7 @@ struct UnkSubAllocator {
     virtual void vf_0xc0();
     virtual void vf_0xc8();
     virtual void vf_0xd0();
-    virtual void vf_0xd8(void* ptr);  // called before ptr is freed
+    virtual void vf_0xd8(void* ptr);  // the block's usable size (vf_0x50 returns it; vf_0x48 drops it)
 
     void* space = nullptr;  // +0x8, from fn_71000815b0
     u64 size = 0;
@@ -74,10 +74,10 @@ struct UnkSubAllocator {
     bool field_0x31 = false;
 };
 
-// Its slots 0x40 and 0x48 are the ones IAllocator names: the default allocator is what
-// fn_7100083990 hands out as an IAllocator. Vtable at 0x7101a1ac28 (via GOT 0x7101cbc2c8):
-// 0x0/0x8 fn_7100082cc8/fn_7100082d1c (destructors), 0x10 fn_7100082d78, 0x40 fn_71000831a8,
-// 0x48 fn_71000832d8, 0x50 fn_7100082ea0, 0x58 fn_71000835a0, 0x88 fn_7100083374.
+// Its slots are IAllocator's: the default allocator is what fn_7100083990 hands out as an IAllocator.
+// Vtable at 0x7101a1ac28 (via GOT 0x7101cbc2c8): 0x0/0x8 fn_7100082cc8/fn_7100082d1c (destructors), 0x10
+// fn_7100082d78, 0x40 fn_71000831a8, 0x48 fn_71000832d8, 0x50 fn_7100082ea0, 0x58 fn_71000835a0, 0x88
+// fn_7100083374.
 struct UnkDefaultAllocator {
     UnkDefaultAllocator();   // fn_7100082c38
     ~UnkDefaultAllocator();  // fn_7100082cc8
@@ -97,7 +97,8 @@ struct UnkDefaultAllocator {
 
     UnkSubAllocator* subs[4];  // +0x8
     u64 field_0x28;
-    s32 last = -1;  // index of the last sub-allocator in use
+    // The index vf_0x48 starts at, going down to 0, to find ptr's sub-allocator (2, so never sub3).
+    s32 last = -1;
     nn::os::MutexType mutex;  // +0x38
     UnkSubAllocator sub0;  // +0x58, "Main"
     UnkSubAllocator sub1;  // "Secondary"

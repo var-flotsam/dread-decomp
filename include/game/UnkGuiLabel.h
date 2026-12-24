@@ -22,13 +22,13 @@ struct UnkGuiLabel : UnkGuiDisplayObject {
 };
 static_assert(sizeof(UnkGuiDisplayObject) == 0x198 && sizeof(UnkGuiLabel) == 0x340, "layout");
 
-// Sets the label's text (+0x238; `force` sets it in a case where the label otherwise keeps its own)
-// and builds the text it shows from it (+0x218), the localization keys in it replaced by their
-// texts; vf_0x88 runs when the shown text changes. Not decompiled yet.
+// Sets the label's text (+0x238; nothing happens when it is the same, unless `force`) and builds the text
+// it shows from it (+0x218), the localization keys in it replaced by their texts; vf_0x88 runs when the
+// shown text changes.
 void fn_71011ec468(UnkGuiLabel* self, const UnkGuiText& text, bool force);
 
-// Set the two values the label lays its text out by (+0x2b4: the map markers pass the side their
-// widget is anchored on; +0x328), each re-laying the text out (fn_71011ec768) when it changes.
-// Defined in the unit's generated code.
+// Set the label's TextAlignment (+0x2b4: left, centred, right) and TextVerticalAlignment (+0x328: top,
+// centred, bottom), both reflected; a change places the laid-out lines again (fn_71011ec768). Defined in the
+// unit's generated code.
 void fn_71011ed018(UnkGuiLabel* self, u32 value);
 void fn_71011ed084(UnkGuiDisplayObject* self, u32 value);
