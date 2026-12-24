@@ -7,6 +7,8 @@
 //
 // src/reflection_types/ builds the flag set's descriptor and value operations from this definition
 // (tools/gen_types.py, FLAGSET_HEADERS).
+//
+// Names, layouts and comments in this file: (checked #1411)
 #include "types.h"
 
 namespace base::global::timeline {

@@ -105,7 +105,7 @@ bool fn_710013caac(UnkTunableRegistry* self, const UnkStrPair_0x10* path) {
     if (!opened)
         return false;
 
-    UnkScopedHashStream out(0x16, nullptr);
+    UnkScopedRntFile out(0x16, nullptr);
     char buffer[0x100];
     UnkTunableLine line;
     UnkTunableObject* tunable = nullptr;

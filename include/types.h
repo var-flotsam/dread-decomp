@@ -1,5 +1,7 @@
 #pragma once
 
+// Names, layouts and comments in this file: (checked #1411)
+
 // Fixed-width types without depending on a C/C++ standard library, so the
 // same sources build with every candidate toolchain. The matching build is
 // AArch64 LP64 (`long` is 64-bit); a 64-bit Windows host (LLP64) gets the

@@ -4,6 +4,8 @@
 // slot 0) is tested against a class descriptor with fn_710009d50c (an is-kind-of test). Overrides that call their base and
 // then cache a cast pointer are instantiated per copy by tools/gen_clones.py. Names are
 // placeholders inferred from the code.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflValue.h"
@@ -68,7 +70,8 @@ bool refl_CallAndCastFieldWord(char* self) {
     return r;
 }
 
-// The same, then clears the flag at `Flags` and sets the one after it (one halfword store).
+// The same as refl_CallAndCastField, then clears the flag at `Flags` and sets the one after it (one halfword
+// store).
 template <class Tag, u32 Src, u32 Dst, u32 Flags>
 bool refl_CallAndCastFieldFlags(char* self) {
     bool r = UnkCastTraits<Tag>::base(self);
@@ -78,9 +81,10 @@ bool refl_CallAndCastFieldFlags(char* self) {
     return r;
 }
 
-// Stores `obj` with its dynamic type in the reflected value at +0x18: in place when the value
-// already holds a compatible type (fn_71000a1cc8), else by resetting and rebuilding it
-// (fn_71002fa764 and its identical copies).
+// Stores `obj` in the reflected value at +0x18: assigned into the value it owns, which keeps its type, when
+// that type is obj's dynamic type (and has a copy assignment) or accepts it (fn_71000a1cc8), else by
+// destroying the value and building a copy of `obj` with its dynamic type (fn_71002fa764 and its identical
+// copies).
 template <class Tag>
 void refl_SetDynamicValue(char* self, ReflectedObject* obj) {
     UnkReflValue* v = reinterpret_cast<UnkReflValue*>(self + 0x18);

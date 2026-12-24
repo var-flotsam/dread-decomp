@@ -74,7 +74,7 @@ void fn_71008e1cbc(UnkItemLife_l8e1cbc* self, u32 kind, UnkHitInfo_A5_b63* info)
         self->listener.callback = fn_71008e2a74;
         self->listener.Connect(animation);
         self->info = info;
-        base::reflection::refl_EmitU32(animation, 0xc567047b7a4bf0cf, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
+        base::reflection::refl_SendActionToTrack(animation, 0xc567047b7a4bf0cf, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
                                        &g_anim_time_ref_start);
     } else {
         fn_71008e1ea4(reinterpret_cast<UnkItemLife_l8e1ea4*>(self));

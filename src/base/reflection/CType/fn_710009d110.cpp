@@ -19,7 +19,7 @@ struct UnkHashed_710009d110 {
 };
 
 u32 CType_ComputeBaseHash(UnkHashed_710009d110* self) {
-    UnkScopedHashStream s(0x16, nullptr);
+    UnkScopedRntFile s(0x16, nullptr);
     s.Begin(0x14);
     s.Put(self->inner_0x8->field_0x30);
     s.Put(self->node_0x78 ? self->node_0x78->inner_0x8->field_0x30 : (u64)-1);

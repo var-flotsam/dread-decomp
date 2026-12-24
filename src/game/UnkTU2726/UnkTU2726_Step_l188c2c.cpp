@@ -470,7 +470,7 @@ void fn_7101188c2c(UnkIngameMenu_l188b18* menu, f32 dt) {
     }
 
     if (self->state > 1) {
-        UnkGameManagerTarget* target = fn_7100decab0(g_unk_7101d47310);
+        UnkGameManagerCameraEntity* target = fn_7100decab0(g_unk_7101d47310);
         fn_7100d7b068(dt, Entity(target), false);
         fn_7100d7b068(dt, Entity(left), false);
         fn_7100d7b068(dt, Entity(right), false);

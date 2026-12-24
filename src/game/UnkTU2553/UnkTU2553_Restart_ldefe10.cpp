@@ -163,7 +163,7 @@ void fn_7100defe10(UnkGameManager* self) {
     fn_7101053968(view->field_0x1078, &g_unk_710164bdb4, &g_unk_710164bdb4, 0.0f, 0.0f, 0.0f);
     CSubAreaManager_Reset(static_cast<CSubAreaManager*>(Instance(reinterpret_cast<void*&>(g_unk_7101d47360), 0xae8,
                                                          fn_7100ee1f34)));
-    if (UnkGameManagerTarget* target = fn_7100decab0(self))
+    if (UnkGameManagerCameraEntity* target = fn_7100decab0(self))
         if (CCameraComponent* object = target->field_0x248)
             CCameraComponent_RemoveAllQueuedCameras(object);
     fn_7100debf3c(self);

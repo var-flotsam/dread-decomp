@@ -1575,12 +1575,12 @@ struct UnkClone_fn_710113974c;
 extern char g_unk_7101a1a4c8[];
 extern char g_unk_7101cb3058[];
 extern char g_unk_7101cb3078[];
-template <> struct base::UnkListOwnerTraits<UnkClone_fn_710113974c> {
+template <> struct base::UnkPoolListDtorTraits<UnkClone_fn_710113974c> {
     static char* vtable() { return g_unk_7101cb3058; }
     static char* base_vtable() { return g_unk_7101cb3078; }
     static char* member_vtable() { return g_unk_7101a1a4c8; }
 };
-template void base::refl_ListOwnerDeletingDtor<UnkClone_fn_710113974c, 0x8>(char*);
+template void base::refl_PoolListDeletingDtor<UnkClone_fn_710113974c, 0x8>(char*);
 struct UnkClone_fn_710113982c;
 extern char g_unk_7101cb3078[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_710113982c> {
@@ -1792,12 +1792,12 @@ struct UnkClone_fn_710117b9a4;
 extern char g_unk_7101a1a4c8[];
 extern char g_unk_7101cb4840[];
 extern char g_unk_7101cb4860[];
-template <> struct base::UnkListOwnerTraits<UnkClone_fn_710117b9a4> {
+template <> struct base::UnkPoolListDtorTraits<UnkClone_fn_710117b9a4> {
     static char* vtable() { return g_unk_7101cb4840; }
     static char* base_vtable() { return g_unk_7101cb4860; }
     static char* member_vtable() { return g_unk_7101a1a4c8; }
 };
-template void base::refl_ListOwnerDeletingDtor<UnkClone_fn_710117b9a4, 0x8>(char*);
+template void base::refl_PoolListDeletingDtor<UnkClone_fn_710117b9a4, 0x8>(char*);
 struct UnkClone_fn_710117ba84;
 extern char g_unk_7101cb4860[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_710117ba84> {
@@ -1978,12 +1978,12 @@ struct UnkClone_fn_71011aaea0;
 extern char g_unk_7101a1a4c8[];
 extern char g_unk_7101cb56b8[];
 extern char g_unk_7101cb56d8[];
-template <> struct base::UnkListOwnerTraits<UnkClone_fn_71011aaea0> {
+template <> struct base::UnkPoolListDtorTraits<UnkClone_fn_71011aaea0> {
     static char* vtable() { return g_unk_7101cb56b8; }
     static char* base_vtable() { return g_unk_7101cb56d8; }
     static char* member_vtable() { return g_unk_7101a1a4c8; }
 };
-template void base::refl_ListOwnerDeletingDtor<UnkClone_fn_71011aaea0, 0x8>(char*);
+template void base::refl_PoolListDeletingDtor<UnkClone_fn_71011aaea0, 0x8>(char*);
 struct UnkClone_fn_71011aaf80;
 extern char g_unk_7101cb56d8[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_71011aaf80> {
@@ -2000,12 +2000,12 @@ struct UnkClone_fn_71011ab038;
 extern char g_unk_7101a1a4c8[];
 extern char g_unk_7101cb56f8[];
 extern char g_unk_7101cb5718[];
-template <> struct base::UnkListOwnerTraits<UnkClone_fn_71011ab038> {
+template <> struct base::UnkPoolListDtorTraits<UnkClone_fn_71011ab038> {
     static char* vtable() { return g_unk_7101cb56f8; }
     static char* base_vtable() { return g_unk_7101cb5718; }
     static char* member_vtable() { return g_unk_7101a1a4c8; }
 };
-template void base::refl_ListOwnerDeletingDtor<UnkClone_fn_71011ab038, 0x8>(char*);
+template void base::refl_PoolListDeletingDtor<UnkClone_fn_71011ab038, 0x8>(char*);
 struct UnkClone_fn_71011ab118;
 extern char g_unk_7101cb5718[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_71011ab118> {

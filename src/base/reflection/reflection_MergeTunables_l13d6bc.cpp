@@ -111,11 +111,11 @@ static inline const CStrId& Key_l13d6bc(const UnkTunableMenuIterator& it) {
 
 bool fn_710013d6bc(base::tunable::CTunableManager* self, UnkTunableMenuTable* table) {
     UnkTunablesPath_l13d6bc path(g_unk_710b372718);
-    UnkScopedHashStream in(0x16, nullptr);
+    UnkScopedRntFile in(0x16, nullptr);
     if (!Open_l13d6bc(&in, path, CRntString("rb")))
         return false;
 
-    UnkScopedHashStream out(0x16, nullptr);
+    UnkScopedRntFile out(0x16, nullptr);
     char buffer[0x100];
     UnkTunableLine line;
     UnkTunableLine section;

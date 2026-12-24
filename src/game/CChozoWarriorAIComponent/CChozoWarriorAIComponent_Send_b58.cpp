@@ -1,5 +1,5 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py): when the owner's (+0x30) sub-object at +0x220 exists,
-// passes the float at +0x1499c to vtable slot 0x838 and sends the sub-object a one (refl_EmitU32); then
+// passes the float at +0x1499c to vtable slot 0x838 and sends the sub-object a one (refl_SendActionToTrack); then
 // runs fn_7100369d80. Names are placeholders.
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"
@@ -24,7 +24,7 @@ void fn_7100499e2c(UnkWarriorSend_b58* self, void* arg) {
     if (target) {
         f32 value = self->field_0x1499c;
         reinterpret_cast<void (*)(UnkWarriorSend_b58*, f32)>(self->vtable[0x838 / 8])(self, value);
-        base::reflection::refl_EmitU32(target, 0xd8aa1ffac09fb2fc, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
+        base::reflection::refl_SendActionToTrack(target, 0xd8aa1ffac09fb2fc, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
                                        &g_anim_time_ref_start);
     }
     fn_7100369d80(self, arg);

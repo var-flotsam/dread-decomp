@@ -117,7 +117,7 @@ void CChozoCommanderAirChargeAttack_ComputeTimelineMotionOffset(UnkChargeAttack2
 }
 
 // fn_7100425998: the charge's start. The actor's actions (+0x220) get a zero under the charge hash
-// (refl_EmitU32, written out); the attack goes to state 2 (+0x58) with +0x14 cleared, and the actor's navigation object
+// (refl_SendActionToTrack, written out); the attack goes to state 2 (+0x58) with +0x14 cleared, and the actor's navigation object
 // (+0x298) is handed a cleared parameter block of the vtable-0x7101a25b38 kind (fn_71006f4b0c), as
 // src/game/CChozoCommanderLandingSlamAttack/CChozoCommanderLandingSlamAttack_End_A2_b72.cpp builds it.
 using base::reflection::UnkReflValue;

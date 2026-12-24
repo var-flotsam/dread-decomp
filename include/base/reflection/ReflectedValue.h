@@ -3,6 +3,8 @@
 // The value operations a class template's instances declare when reflection describes them (CType+0x28..+0x68)
 // and their description: tools/gen_reflection.py specialises them per instance (KeyElementValue.h, CGameLink.h).
 // Static members, so they change nothing about the class's layout.
+//
+// Names, layouts and comments in this file: (checked #1411)
 #define DREAD_REFLECTED_VALUE_MEMBERS                                                                   \
     static void refl_Construct(void* obj);                                                              \
     static void refl_CopyConstruct(void* dst, const void* src);                                         \

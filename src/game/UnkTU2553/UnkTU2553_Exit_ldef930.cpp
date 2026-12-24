@@ -135,7 +135,7 @@ void fn_7100def930(UnkGameManager* self, u32 flags) {
         fn_71011a19a4(self->field_0x608);
         fn_7100de6ee8(self);
     }
-    if (UnkGameManagerTarget* target = fn_7100decab0(self))
+    if (UnkGameManagerCameraEntity* target = fn_7100decab0(self))
         if (CCameraComponent* camera = target->field_0x248)
             Reset(camera);
     if (flags & 2)

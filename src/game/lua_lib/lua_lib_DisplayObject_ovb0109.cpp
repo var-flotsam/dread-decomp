@@ -113,7 +113,7 @@ struct UnkReflObject_ovb0109_ovb0109 {
 };
 
 // The call's arguments read from the Lua stack: a file the values were read through and the values.
-struct UnkLuaArgs_ovb0109 : UnkHashStream_0x38 {
+struct UnkLuaArgs_ovb0109 : base::global::CRntFile {
     union {
         base::global::CRntVector<UnkReflValue> values;  // 0x38
     };

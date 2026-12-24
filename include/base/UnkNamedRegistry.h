@@ -3,6 +3,8 @@
 // A registry of objects keyed by "<prefix>|<short class name>" (fn_7100072940 and 181 identical
 // copies, one per instantiation in the original). The object's class comes from its first
 // virtual; the short name is the class name after the last "::". Names are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include <string.h>
 
@@ -12,19 +14,22 @@
 
 namespace base {
 
-struct UnkNamedClassInfo {
+// The type name's entry in the string pool (base::global::StringPoolEntry): the text, and at +0x44 the
+// counter each read of it raises. What vf_0x0 below returns is the object's reflected type (CType), whose
+// sName is at +8.
+struct UnkTypeNameEntry {
     u8 unk_0x0[0x10];
-    const char* name;
+    const char* text;
     u8 unk_0x18[0x2c];
-    // A union member: the original reloads the class pointer after the increment.
+    // A union member: the original reloads the name's pointer after the increment.
     union {
-        s32 field_0x44;
+        s32 reads;
     };
 };
 
 struct UnkNamedTypeRef {
     void* unk_0x0;
-    UnkNamedClassInfo* cls;
+    UnkTypeNameEntry* name;
 };
 
 struct UnkNamedObject {
@@ -33,14 +38,16 @@ struct UnkNamedObject {
     global::CStrId field_0x10;  // the short class name
 };
 
-// A key: a global::CRntString (the same layout), built by fn_710007e704 without a constructor.
+// A key: a global::CRntString (the same layout), built by CRntString's constructor from a C string
+// (fn_710007e704).
 struct UnkNamedEntry {
     u8 unk_0x0[0x30];
 };
 
+// Two parallel arrays, laid out as CRntSmallDictionary's: the values (`objects`) and their keys.
 struct UnkNamedRegistry {
     UnkNamedObject** objects;
-    UnkNamedEntry* entries;
+    UnkNamedEntry* keys;
     // A union member: the original reloads the count after storing the object pointer.
     union {
         u32 count;
@@ -70,8 +77,8 @@ UnkNamedObject* refl_RegisterNamed(UnkNamedRegistry* reg, UnkNamedObject* obj, c
         }
     }
     UnkNamedTypeRef* type = obj->vf_0x0();
-    type->cls->field_0x44++;
-    const char* name = type->cls->name ? type->cls->name : "";
+    type->name->reads++;
+    const char* name = type->name->text ? type->name->text : "";
     const char* p = strstr(name, "::");
     while (p) {
         name = p + 2;
@@ -91,7 +98,7 @@ UnkNamedObject* refl_RegisterNamed(UnkNamedRegistry* reg, UnkNamedObject* obj, c
     CRntString_ConstructFromCString(&entry, key);
     if (reg->count == reg->capacity)
         fn_710007547c(reg, reg->step + reg->count);
-    CRntString_CopyConstruct(&reg->entries[reg->count], &entry);
+    CRntString_CopyConstruct(&reg->keys[reg->count], &entry);
     reg->objects[reg->count] = obj;
     reg->count++;
     CRntString_Destroy(reinterpret_cast<global::CRntString*>(&entry));

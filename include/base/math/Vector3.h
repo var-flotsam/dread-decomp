@@ -1,23 +1,17 @@
 #pragma once
 
-// base::math::Vector3: three f32 (x, y, z) with a user-provided copy constructor and assignment that
-// copy word by word, which makes by-value returns go through x8. The name is inferred: no reflection
-// type, RTTI name or string names it (so it has no C prefix, unlike the reflected
-// base::math::CVector3D of base/math/CVector.h), and it is replaced when a source turns up.
+// base::math::Vector3: three f32 (x, y, z) with a user-provided copy constructor and assignment that copy
+// word by word, which makes by-value returns go through x8.
 //
-// It is not base::math::CVector3D, which is the same three floats but trivially copied. Three
-// findings keep the two apart:
-//  - The compiler-generated copy, move and assignment operators of reflected structures whose fields
-//    reflection types as base::math::CVector3D copy that member as one block: eight such functions
-//    (in CCooldownXBossLavaDropsMovementDef, KeyElementValue<TBigkranXSpitLaunchPattern>,
-//    CSamusMagnetGloveMovementState::CParams and minimap::CAnimatedValue::SAnimConfig) match with a
-//    trivially copied member and fail with a user-provided word-by-word copy. Those operators are the
-//    compiler's, so no rewrite of the source can change them.
-//  - This type needs its word-by-word copy: giving CVector3D a trivial copy instead (with an empty
-//    destructor, so returns still go through x8) breaks the functions written against this type
-//    (two of the three in src/game/UnkXformAngles.cpp) and changes the result of 273 files.
-//  - src/game/UnkCollisionContacts.cpp (six functions) fits neither single definition; only the two
-//    types side by side reproduce it.
+// It is the type reflection calls base::math::CVector3D (refl_GetType fn_71000246e4): that type's own copy
+// (0x7100024cc0) and assignment (0x7100024cfc) copy word by word, so do the compiler's copies of structures
+// with a field reflected as one (0x7100bd5ba0, 0x71007c8028), and a getter reflected as returning one by
+// value returns it through x8 (0x7100d6e0d4). The tree has that name on the plain struct of
+// base/math/CVector.h instead, which is wrong: the names are still to be put right.
+//
+// The plain struct is still needed where the original keeps three floats in s0-s2 or moves them as one block
+// (src/game/UnkCollisionContacts.cpp uses only the plain one). Which original type that code uses is not
+// known.
 
 #include "types.h"
 

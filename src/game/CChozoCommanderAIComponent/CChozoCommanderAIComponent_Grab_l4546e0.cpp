@@ -83,7 +83,7 @@ void fn_71004546e0(UnkCommanderAI_A2_b71* self) {
         return;
     if (CGrabComponent_FindRequestAcceptingActor(grab, reinterpret_cast<UnkGrabActor_ovb0057*>(actor)))
         CGrabComponent_SetTarget(grab, reinterpret_cast<UnkWeakTarget*>(actor));
-    base::reflection::refl_EmitU32(parts.animation, 0xffffffffffffffff, 0xf4061ff25a2163d6, 2,
+    base::reflection::refl_SendActionToTrack(parts.animation, 0xffffffffffffffff, 0xf4061ff25a2163d6, 2,
                                    &g_action_blend_time_default, &g_anim_time_ref_start);
     parts.body->field_0x691 = true;
     fn_7100352b14(parts.body, self->owner, 1);

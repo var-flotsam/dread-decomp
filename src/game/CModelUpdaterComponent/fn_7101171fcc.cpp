@@ -75,7 +75,7 @@ u32 fn_7101171fcc(UnkModelUpdater_ovb0032* updater, UnkProp* p) {
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1668)) {
-        auto* stream = reinterpret_cast<UnkHashStream_0x38*>(p->stream);
+        auto* stream = reinterpret_cast<base::global::CRntFile*>(p->stream);
         CRntFile_Seek(reinterpret_cast<CRntFile*>(p->stream), fn_710007c1a4(stream), 0);
         return self->model != nullptr;
     }

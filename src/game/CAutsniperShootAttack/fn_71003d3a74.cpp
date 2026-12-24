@@ -126,7 +126,7 @@ void fn_71003d3a74(UnkAutsniperShoot_l3d3a74* self) {
     if (UnkActorTarget* character = self->owner->character) {
         fn_7101178e08(character, 6, 0, 0, -1.0f);
         fn_710117662c(character, 0xb, 0, true, true, -1.0f);
-        base::reflection::refl_EmitU32(character, 0x46cb3337bfed7326, 0x71b15e29dc542a11, 0, &g_action_blend_time_default,
+        base::reflection::refl_SendActionToTrack(character, 0x46cb3337bfed7326, 0x71b15e29dc542a11, 0, &g_action_blend_time_default,
                                        &g_anim_time_ref_start);
     }
     UnkAutsniperAI_l3d3a74* ai = self->owner->ai;

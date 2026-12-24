@@ -9,6 +9,8 @@
 // item last first, then clear it and apply the pending removals and additions; a move
 // (src/game/UnkTU39/UnkTU39_SetMove_ovb0250.cpp) re-owns the items. A registration entry holds the
 // set it is in as its first word and is added and removed by its address.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntVector.h"
 #include "types.h"

@@ -41,7 +41,7 @@ UnkMinimapRect fn_7100e94e10() {
     r.max_x = -3.4028235e+38f;
     r.max_y = -3.4028235e+38f;
 
-    UnkGameManagerTarget* target = fn_7100decab0(g_unk_7101d47310);
+    UnkGameManagerCameraEntity* target = fn_7100decab0(g_unk_7101d47310);
     if (!target) return r;
     UnkViewCamera* cam = ((UnkViewOwner*)target->field_0x248)->field_0x40;
     if (!cam) return r;

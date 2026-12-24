@@ -242,7 +242,7 @@ struct UnkHeldValue_ovb0171 : base::reflection::UnkReflValue {
             if (live) {
                 fn_7100232124(static_cast<UnkBoundObj*>(held));
             } else if (held) {
-                fn_710007c0e4(static_cast<UnkHashStream_0x38*>(held));
+                fn_710007c0e4(static_cast<base::global::CRntFile*>(held));
                 ::operator delete(held);
             }
         }

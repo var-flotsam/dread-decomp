@@ -361,7 +361,7 @@ static inline UnkCameraCtrl* CameraOfKind(UnkCameraCtrl* camera, const base::ref
 }
 
 // What holds the player's camera.
-static inline CCameraComponent* CameraHolder(UnkGameManagerTarget* player) {
+static inline CCameraComponent* CameraHolder(UnkGameManagerCameraEntity* player) {
     return player ? player->field_0x248 : nullptr;
 }
 
@@ -375,7 +375,7 @@ static inline bool IsPhotoMode(CCameraComponent* holder) {
 }
 
 // Steps the player at the unscaled time.
-static inline void UpdatePlayer(UnkGameManagerUpdate_ldecdfc* self, UnkGameManagerTarget* player, f32 dt) {
+static inline void UpdatePlayer(UnkGameManagerUpdate_ldecdfc* self, UnkGameManagerCameraEntity* player, f32 dt) {
     fn_7100d7b068(dt / self->time_scale, reinterpret_cast<UnkEntityUpd_b0220*>(player), false);
     fn_7100d7b1c0(player, 0, dt / self->time_scale);
 }
@@ -428,7 +428,7 @@ void fn_7100decdfc(UnkGameManager* manager, f32 dt) {
             self->mode->vf_0x10(dt);
             self->mode->vf_0x18(dt);
         }
-        UnkGameManagerTarget* player = fn_7100decab0(manager);
+        UnkGameManagerCameraEntity* player = fn_7100decab0(manager);
         CCameraComponent* holder = CameraHolder(player);
         UnkCameraCtrl* free_camera = FreeCamera(holder);
         bool photo_mode = IsPhotoMode(holder);
@@ -448,7 +448,7 @@ void fn_7100decdfc(UnkGameManager* manager, f32 dt) {
             fn_7100d8bbac(self->entities, &update, dt);
         }
         self->mode->vf_0x18(dt);
-        UnkGameManagerTarget* player = fn_7100decab0(manager);
+        UnkGameManagerCameraEntity* player = fn_7100decab0(manager);
         CCameraComponent* holder = CameraHolder(player);
         UnkCameraCtrl* free_camera = FreeCamera(holder);
         bool photo_mode = IsPhotoMode(holder);

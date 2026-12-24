@@ -3,6 +3,8 @@
 // base::math::CVector4D. The name comes from reflection (refl_GetType<base::math::CVector4D>,
 // fn_71000248c4); the layout is inferred from reflected default values (four consecutive
 // floats, e.g. colours).
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "types.h"
 
@@ -16,10 +18,11 @@ struct CVector4D {
 };
 static_assert(sizeof(CVector4D) == 0x10, "CVector4D layout");
 
-// CVector4D where the original passes or returns one in memory (x8, or the address of a copy):
-// there its copy constructor is user-provided (a member-wise copy) and its default constructor
-// zeroes it (the reflected constructor does). The plain CVector4D above stays an aggregate for the
-// reflection code and the calls that pass one in s0-s3.
+// CVector4D with the copy constructor the reflected type has: a member-wise, user-provided copy
+// (0x7100024d60) and a default constructor that zeroes it (0x7100024d58), so the original passes or returns
+// one in memory (x8, or the address of a copy). The plain CVector4D above is this tree's aggregate, for the
+// reflection code and for the calls that take one as four floats in registers (fn_7100f98244 takes two, in
+// s0-s7); what type those calls pass is not known.
 struct UnkVector4D : CVector4D {
     UnkVector4D() {
         x = 0.0f;

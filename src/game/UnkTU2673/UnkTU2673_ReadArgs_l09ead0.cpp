@@ -58,7 +58,7 @@ struct UnkValue_l09ead0 : UnkReflValue {
 static_assert(sizeof(UnkValue_l09ead0) == 0x18, "layout");
 
 // The file the arguments are written to.
-struct UnkArgsFile_l09ead0 : UnkHashStream_0x38 {
+struct UnkArgsFile_l09ead0 : base::global::CRntFile {
     UnkArgsFile_l09ead0() { fn_710007be8c(this, 0x16, nullptr); }
 };
 

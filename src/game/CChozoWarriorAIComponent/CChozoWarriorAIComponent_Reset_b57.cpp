@@ -1,6 +1,6 @@
 // CChozoWarriorAIComponent's unit (tools/tu_map.py unit 733): with `reset` set, clears the flags and the
 // timer at +0x14999..+0x14a1c, drops the counted object at +0x14a20 and sends the owner's (+0x30)
-// sub-object at +0x220 the value 2 under a fixed hash (refl_EmitU32, base/reflection/UnkReflStatics.h);
+// sub-object at +0x220 the value 2 under a fixed hash (refl_SendActionToTrack, base/reflection/UnkReflStatics.h);
 // otherwise runs fn_71004996b0 while the flag at +0x14a18 is set. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CChozoWarriorAIComponent.h"
@@ -53,7 +53,7 @@ void fn_710049ad04(UnkCwAI_b57* self, void* context, bool reset) {
             }
             state->field_0x87 = nullptr;
         }
-        base::reflection::refl_EmitU32(target, 0x4b8786ae5226bd5f, 0xf4061ff25a2163d6, 2, &g_action_blend_time_default,
+        base::reflection::refl_SendActionToTrack(target, 0x4b8786ae5226bd5f, 0xf4061ff25a2163d6, 2, &g_action_blend_time_default,
                                        &g_anim_time_ref_start);
     } else if (state->field_0x7f) {
         CChozoWarriorAIComponent_ReleaseHandleAndClearTimer(reinterpret_cast<UnkChozoWarriorAI733*>(self));

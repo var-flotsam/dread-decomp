@@ -1,6 +1,6 @@
 // CChozoCommanderLandingSlamAttack's unit (tools/tu_map.py): clears the flag at +0x14, hands a kind-5
 // parameter block (game_s2/UnkParams.h's vtable, with a rate of 1 at +0x10) to the owner's (+0x8) +0x298
-// sub-object, sends the +0x220 sub-object a zero (refl_EmitU32 written out, for its stack slots) and sets the stage at +0x58 to 1.
+// sub-object, sends the +0x220 sub-object a zero (refl_SendActionToTrack written out, for its stack slots) and sets the stage at +0x58 to 1.
 // Names are placeholders.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CChozoCommanderLandingSlamAttack.h"

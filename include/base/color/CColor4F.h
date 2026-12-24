@@ -6,6 +6,8 @@
 // non-negative. Its copy constructor is user-provided (a member-wise copy), so a colour passed or
 // returned by value goes in memory (x8, or the address of a copy). Code here spells out the
 // initial value instead of relying on the default constructor.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/math/CVector4D.h"
 #include "types.h"

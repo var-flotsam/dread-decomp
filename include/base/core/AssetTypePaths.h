@@ -8,11 +8,14 @@
 // 9); the record's copy constructor is fn_7100017ba0 (its dictionaries copied by fn_710001810c) and its
 // destructor fn_7100017ce8.
 //
-// The resource registry fills its own table's records from each asset type it registers (fn_71000ea29c, through
-// fn_710001acf8 for search_paths and fn_710001ae44 for directory). The resolution of an AssetID's file
-// (fn_710001b870) asks path_overrides first (fn_710001af30) and, when that gives nothing, searches
-// (fn_710001b12c): it joins the folder of the table's base_path, then of the caller's path, with directory and
-// the file name, then each of search_paths with the file name, and takes the first file that exists.
+// The resource registry fills its own table's records from each asset type it registers (fn_71000ea29c,
+// through fn_710001acf8 for search_paths and fn_710001ae44 for directory). The resolution of an AssetID's
+// file (fn_710001b870) asks path_overrides first (fn_710001af30) and, when that gives nothing, searches
+// (fn_710001b12c). When directory is set, it joins the folder of the table's base_path and then that of the
+// caller's path with directory and the file name; if both files exist the caller's is taken. When neither
+// does, it joins each of search_paths with the file name and takes the first file that exists.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include <new>
 
@@ -26,7 +29,9 @@ namespace base::core {
 
 struct AssetTypePaths {
     // The AssetID a file name resolves to without a search: fn_710001af30 returns the value under the file
-    // path, and fn_710001b870 keeps it when it is set.
+    // path, and fn_710001b870 keeps it when it is set. The name rests only on its being asked before the
+    // search: no code was found that adds an entry (its reserve fn_7100018244 is reached only from the copy
+    // constructor).
     base::global::CRntSmallDictionary<base::global::CFilePathStrId, AssetID> path_overrides;
     // Documented unknown: a second dictionary of file paths to AssetIDs, built empty, and otherwise only
     // copied, moved (fn_7100017948, fn_710001871c), assigned and destroyed with the record; nothing in the

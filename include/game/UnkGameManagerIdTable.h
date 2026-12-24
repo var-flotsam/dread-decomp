@@ -1,10 +1,13 @@
 #pragma once
 
-// The game's table of string ids: one object of 0x2578 bytes, each slot a string id, built on first use by
-// fn_7100031894 and read all over the game. Only the slots some hand-written file reads have a member here;
-// their real names are not known. A file that reads a slot as something else than a string id (the id's
+// The game's table of string ids: one object of 0x2578 bytes, a zero word and then 1198 string ids from +0x8,
+// built on first use by fn_7100031894 and read all over the game. Each slot's string is in
+// src/tables/strid_table_7100031894.cpp. Only the slots some hand-written file reads have a member here; the
+// members' real names are not known. A file that reads a slot as something else than a string id (the id's
 // data as a key record, a property name) says so with a cast where it does.
 // Names and layouts are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1411)
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -19,7 +22,7 @@ struct UnkGameManagerIdTable {
     u8 pad_0x518[0x5a0 - 0x518];
     base::global::CStrId field_0x5a0;
     u8 pad_0x5a8[0x5f8 - 0x5a8];
-    base::global::CFilePathStrId field_0x5f8;
+    base::global::CFilePathStrId field_0x5f8;  // "[empty]": built as a CStrId like the rest, read as a path id
     u8 pad_0x600[0x628 - 0x600];
     base::global::CStrId field_0x628;
     u8 pad_0x630[0x658 - 0x630];
@@ -229,7 +232,7 @@ struct UnkGameManagerIdTable {
     u8 pad_0x15f8[0x1640 - 0x15f8];
     base::global::CStrId field_0x1640;
     u8 pad_0x1648[0x1650 - 0x1648];
-    base::global::CStrId field_0x1650;  // "damage"
+    base::global::CStrId field_0x1650;  // "Listener"
     base::global::CStrId field_0x1658;
     u8 pad_0x1660[0x1668 - 0x1660];
     base::global::CStrId field_0x1668;

@@ -1,6 +1,7 @@
 #pragma once
 
-// base::core::AssetID: an asset's string id at 0 and its file-path id at 8 (0x10 bytes).
+// base::core::AssetID: the string id of an asset's type (the id the resource registry registers the type
+// under) at 0 and the asset's file-path id at 8 (0x10 bytes).
 //
 // The name is sourced. base::core::CAssetLink's field registration (fn_71000262b8, which the link's static
 // initialiser gives its class, src/game_s1/fn_71000275b0.cpp) registers one property, "assetID", typed by
@@ -10,6 +11,8 @@
 // both words (fn_710001ce70) and a destructor (refl_Destroy, 0x710001cfb4) that releases the two ids.
 //
 // The member names are inferred: AssetID registers no fields.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

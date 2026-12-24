@@ -1,6 +1,6 @@
 // CChozoCommanderHypersparkAttack's unit (tools/tu_map.py): when the owner's (+0x8) component at +0x240 is a
 // CChozoCommanderAIComponent, its sub-objects at +0x218, +0x220 and +0x298 and its actor (fn_7100d7c990)
-// all exist and the stage at +0x58 is 3, sends the +0x220 sub-object a one (refl_EmitU32) and moves to
+// all exist and the stage at +0x58 is 3, sends the +0x220 sub-object a one (refl_SendActionToTrack) and moves to
 // stage 4. Names are placeholders.
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -36,7 +36,7 @@ void fn_710042cb8c(UnkHypersparkSend_b58* self) {
     void* b = owner->field_0x298;
     UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(owner));
     if (isCommander && target && a && b && actor && self->stage == 3) {
-        base::reflection::refl_EmitU32(target, 0x34fd472c06268b2e, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
+        base::reflection::refl_SendActionToTrack(target, 0x34fd472c06268b2e, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
                                        &g_anim_time_ref_start);
         self->stage = 4;
     }

@@ -1,10 +1,12 @@
 #pragma once
 
-// Adding an entry to a cache keyed by a pair of string ids (a CStrId, then a CFilePathStrId):
-// empty ids are rejected; the object made by the owner's slot 0x40 is loaded through
-// fn_71000171a0 with a request object (freed through fn_7100019fc0 on failure), and a node
-// (the path id, the object) is linked into the bucket chosen by the path id's hash. Layout and
-// names are placeholders (fn_7100020b48 and its copies).
+// Adding an asset to a cache keyed by its file-path id. The asset is asked for by an AssetID (a CStrId, then
+// a CFilePathStrId): an empty id of either kind is rejected; the object made by the cache's slot 0x40 is
+// loaded through fn_71000171a0 with a request; when that fails the new object is unloaded and deleted
+// (fn_7100019fc0) and null is returned; else a node (the path id, the object) is linked into the bucket
+// chosen by the path id's hash. Layout and names are placeholders (fn_7100020b48 and its copies).
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -19,7 +21,7 @@ struct UnkLoadRequest {
     void* field_0x18;
 };
 
-struct UnkCacheOwner {
+struct UnkAssetCache {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -43,7 +45,7 @@ void fn_7100019fc0(void* obj, bool flag);
 namespace base {
 
 template <class Tag>
-void* refl_CacheAdd(UnkCacheOwner* self, const char* key, u32 a, void* b) {
+void* UnkCacheAdd(UnkAssetCache* self, const char* key, u32 a, void* b) {
     using global::StringPoolEntry;
     char* s = reinterpret_cast<char*>(self);
     if (*reinterpret_cast<StringPoolEntry* const*>(key) == &g_string_pool->empty ||

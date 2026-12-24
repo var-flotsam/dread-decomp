@@ -664,7 +664,7 @@ void fn_7100df0544(UnkGameManager* manager, const CFilePathStrId& resources) {
     fn_7100089894(Singleton<0x1348>(g_unk_7101d4d828, fn_71000893a8));
 
     if (self->camera.data != &g_string_pool->empty) {
-        UnkGameManagerTarget* target = fn_7100decab0(manager);
+        UnkGameManagerCameraEntity* target = fn_7100decab0(manager);
         if (CCameraComponent* holder = target ? target->field_0x248 : nullptr)
             StartCamera(self, holder, self->camera);
     }

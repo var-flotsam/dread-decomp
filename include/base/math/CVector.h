@@ -1,10 +1,13 @@
 #pragma once
 
-// base::math vector types. The names come from reflection (refl_GetType<base::math::CVector2D>
-// fn_7100024504, refl_GetType<base::math::CVector3D> fn_71000246e4). The layouts are inferred
-// from reflected default values, which store the components as consecutive floats. CVector3D is
-// trivially copied, as the compiler-generated copies of reflected structures holding one show, and
-// base::math::Vector3 (base/math/Vector3.h) is the other three-float vector.
+// base::math vector types. The names come from reflection (refl_GetType<base::math::CVector2D> fn_7100024504,
+// refl_GetType<base::math::CVector3D> fn_71000246e4). The layouts are inferred from reflected default values,
+// which store the components as consecutive floats.
+//
+// The reflected types copy themselves word by word (0x7100024b84, 0x7100024cc0), so in the original both have
+// a user-provided copy constructor. The plain structs below leave it out. The type reflected as CVector3D is
+// base::math::Vector3 (base/math/Vector3.h); which original type the code that needs this plain CVector3D
+// uses is not known.
 
 #include "types.h"
 

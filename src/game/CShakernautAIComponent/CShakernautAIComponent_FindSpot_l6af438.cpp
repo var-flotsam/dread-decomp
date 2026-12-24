@@ -1,5 +1,5 @@
 // CShakernautAIComponent's unit: whether a circle (size 10) is accepted at some point of the owner's target: the
-// target's position and 20 above and below it, or, when the target is ahead of and above the owner, its "damage",
+// target's position and 20 above and below it, or, when the target is ahead of and above the owner, its "Listener",
 // chest and right leg colliders. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -108,20 +108,20 @@ bool fn_71006af438(UnkShakernautAI_l6a6eac* ai, const Vector3* from, bool* out) 
             CStrId chest("Chest001", true);
             UnkCollisionContainer* collision = target->field_0x2a0;
             UnkCollisionObject* chest_collider = fn_71008640a4(collision, &chest);
-            UnkCollisionObject* damage_collider = fn_71008640a4(collision, &GameManagerIdTable().field_0x1650);
+            UnkCollisionObject* listener_collider = fn_71008640a4(collision, &GameManagerIdTable().field_0x1650);
             UnkCollisionObject* leg_collider = fn_71008640a4(collision, &leg);
-            bool at_damage =
-                PathClear(ai, from, Translation(fn_7100d36a2c(ShapeOf(damage_collider))), &shape, out);
+            bool at_listener =
+                PathClear(ai, from, Translation(fn_7100d36a2c(ShapeOf(listener_collider))), &shape, out);
             bool at_chest = false;
             bool at_leg = false;
-            if (!at_damage) {
+            if (!at_listener) {
                 at_chest =
                     PathClear(ai, from, Translation(fn_7100d36a2c(ShapeOf(chest_collider))), &shape, out);
                 if (!at_chest)
                     at_leg =
                         PathClear(ai, from, Translation(fn_7100d36a2c(ShapeOf(leg_collider))), &shape, out);
             }
-            if (at_damage || at_chest || at_leg)
+            if (at_listener || at_chest || at_leg)
                 return true;
         }
     }

@@ -23,7 +23,7 @@ struct UnkMapOwner {
 
 bool fn_7100e039e4(UnkMapOwner* self, UnkKeyObject* const* key) {
     // the owner is the game manager (its map at +0x1a70)
-    UnkGameManagerTarget* target = fn_7100decab0(reinterpret_cast<UnkGameManager*>(self));
+    UnkGameManagerCameraEntity* target = fn_7100decab0(reinterpret_cast<UnkGameManager*>(self));
     if (!target || !target->field_0x248 || !self->bucket_count)
         return false;
     UnkKeyObject* object = *key;

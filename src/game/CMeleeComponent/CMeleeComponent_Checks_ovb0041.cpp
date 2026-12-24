@@ -1,6 +1,6 @@
 // CMeleeComponent's unit (tools/tu_map.py unit 1421): the melee component's checks and effects. fn_71009298c4 sends
 // the type id to the owner's (+0x30) timeline (+0x2e8) under the key g_unk_710164b270 (as the generated
-// refl_SendTypeId does); fn_710092dfd4 returns one of two string ids of the id table (+0x1788 or +0x1778);
+// refl_StartTimelineAction does); fn_710092dfd4 returns one of two string ids of the id table (+0x1788 or +0x1778);
 // fn_7100929404 looks for a pending event of kind 1 with id 0x80 (0x1c-byte entries at +0x80, count at +0x7c),
 // tells the owner's helper (+0x208) or, without one, needs the pending flag (+0xa4); when fn_71009299bc agrees it
 // holds the owner's current track id, clears the flag and runs fn_7100929bbc and the game manager's hook, then

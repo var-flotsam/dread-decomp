@@ -1,6 +1,7 @@
-// Unit 1645 (tools/tu_map.py, no reliable name): adds a property named `name` for `group` to a
-// registry's map of owned properties by name, unless the name is taken (then it returns null). The new
-// property is linked into the global list and registered. Names and layouts are placeholders.
+// Unit 1645 (tools/tu_map.py, no reliable name): adds a property named `name`, whose value has the reflected
+// type `value_type`, to a registry's map of owned properties by name, unless the name is taken (then it
+// returns null). The new property is linked into the global list and registered. Names and layouts are
+// placeholders.
 #include <new>
 
 #include "base/global/CRntSmallDictionary.h"
@@ -74,7 +75,7 @@ struct UnkVersionEntry;
 struct UnkBBProperty_l074560;
 
 // CLEANUP(steering): union: the owned slot of UnkOwnedSlot_b0261, moved into the map without a default value
-UnkBBProperty_l074560* fn_7100ae11b4(void* registry, CStrId name, UnkVersionEntry* group) {
+UnkBBProperty_l074560* fn_7100ae11b4(void* registry, CStrId name, UnkVersionEntry* value_type) {
     UnkOwnedMap_b0261& map = static_cast<UnkPropertyOwner_lae11b4*>(registry)->properties;
     if (map.FindIf([&](const UnkReleasedId_b0261& id) { return reinterpret_cast<const CStrId&>(id) == name; }) != map.End())
         return nullptr;
@@ -87,7 +88,7 @@ UnkBBProperty_l074560* fn_7100ae11b4(void* registry, CStrId name, UnkVersionEntr
     fn_71002ef5bc(property->field_0x10);
     property->vtable = &g_unk_7101a97840[2];
     new (&property->name) StrIdBase(text, true);
-    property->value = group;
+    property->type = reinterpret_cast<const base::reflection::CType*>(value_type);
     property->field_0x38 = 0;
     if (property->vf_0x10() && !property->vf_0x18())
         fn_7100ae3300(property);

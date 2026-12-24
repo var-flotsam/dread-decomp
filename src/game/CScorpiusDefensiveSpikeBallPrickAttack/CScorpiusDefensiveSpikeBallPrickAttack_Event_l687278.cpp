@@ -82,7 +82,7 @@ bool fn_7100687278(UnkPrickAttack_l687278* self, UnkPrickEvent_l687278* event) {
             fn_710117b3f0(target, self->link);
         ResetRef(&self->handle);
     }
-    base::reflection::refl_EmitU32(track, g_unk_7172703018.track.data->Key(),
+    base::reflection::refl_SendActionToTrack(track, g_unk_7172703018.track.data->Key(),
                                    g_unk_7172703018.event.data->Key(), 2,
                                    &g_action_blend_time_default, &g_anim_time_ref_start);
     if (UnkPrickTarget_l687278* target = static_cast<UnkPrickTarget_l687278*>(fn_7100d7c990(self->owner)->field_0x208)) {

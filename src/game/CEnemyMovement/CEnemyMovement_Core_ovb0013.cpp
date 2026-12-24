@@ -744,7 +744,7 @@ u32 fn_71010cb304(UnkEnemyMovement_p* self, UnkContact_p* contact, void* a, void
     return result;
 }
 
-// fn_71010cb1c4: after fn_71009765d8, in mode 6, sends the animation the action's hash (refl_EmitU32).
+// fn_71010cb1c4: after fn_71009765d8, in mode 6, sends the animation the action's hash (refl_SendActionToTrack).
 struct UnkHashed_j {
     u8 pad_0x0[0x30];
     u64 hash;  // 0x30
@@ -781,7 +781,7 @@ void fn_71010cb1c4(UnkEnemyMovement_j* self) {
     u64 hash = (*self->actions->vf_0x68(6))->hash;
     if (hash == (u64)-1)
         return;
-    base::reflection::refl_EmitU32(self->owner->field_0x220, hash, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
+    base::reflection::refl_SendActionToTrack(self->owner->field_0x220, hash, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
                                    &g_anim_time_ref_start);
 }
 
