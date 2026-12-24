@@ -1,5 +1,5 @@
-// Unit 2666 (lua_bind): steps the attack name the AI component holds at +0x1780 to the next (argument true)
-// or previous attack of its list, ending on the empty id past either end; with no name it
+// Unit 2666 (lua_bind): steps the AI component's current attack name to the next (argument true)
+// or previous attack of its list, ending on the empty id past either end; with no current name it
 // takes the first or last attack. Names and layouts are placeholders.
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
@@ -15,9 +15,9 @@ struct lua_State;
 struct UnkAIComponent_l086030 {
     u8 pad_0x0[0x1618];
     base::UnkCountedArray<CAttack*, 44> attacks;  // 0x1618
-    CStrId attack_name;  // 0x1780
+    CStrId current;  // 0x1780
 };
-static_assert(__builtin_offsetof(UnkAIComponent_l086030, attack_name) == 0x1780, "layout");
+static_assert(__builtin_offsetof(UnkAIComponent_l086030, current) == 0x1780, "layout");
 
 struct UnkAIOwner_l086030 {
     u8 pad_0x0[0x240];
@@ -81,7 +81,7 @@ s32 fn_7101086030(lua_State* L) {
     u32 count = attacks.count;
     if (count == 0)
         return 0;
-    CStrId& current = component->attack_name;
+    CStrId& current = component->current;
     bool named = current.data != &g_string_pool->empty;
     bool to_next = forward;
     CAttack** first = attacks.begin();

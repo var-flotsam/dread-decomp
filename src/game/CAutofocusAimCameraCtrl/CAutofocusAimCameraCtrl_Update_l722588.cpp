@@ -1,6 +1,6 @@
-// CAutofocusAimCameraCtrl unit: places the camera. Starts from the Metroid camera's position and offset and the
-// tunable's distance and y offset, moves the position along x while the player's distance along the facing is short
-// of the view's (at most eight steps), and when fn_71010e6680 answers true moves it along the direction by up to 550. Names and layouts are placeholders.
+// CAutofocusAimCameraCtrl unit: the aim camera's update. It takes the Metroid camera's position and offset and the
+// tunable's distance and height, moves the camera along x until the player fits the view (at most eight steps),
+// and when fn_71010e6680 answers true pulls it in by up to 550. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/Matrix44.h"
@@ -32,9 +32,9 @@ bool fn_71010e6680(UnkCamera_l0e6680* self, const CVector3D* position, const f32
 
 struct UnkAutofocusTunable_l722588 {
     u8 pad_0x0[0x68];
-    f32 fAimNewCameraDistance;  // 0x68
-    f32 fAimNewCameraOffsetY;  // 0x6c
-    f32 field_0x70;  // an angle in degrees
+    f32 distance;  // 0x68
+    f32 height;  // 0x6c
+    f32 pitch;  // 0x70
 };
 
 struct UnkMetroidCamera_l722588 {
@@ -84,12 +84,12 @@ struct UnkAimCamera_l722588 {
     f32 field_0x1d8;  // 0x1d8
     u8 pad_0x1dc[0x18];
     f32 field_0x1f4;  // 0x1f4
-    f32 field_0x1f8;
+    f32 distance;  // 0x1f8
     f32 field_0x1fc;
     f32 field_0x200;
     u8 pad_0x204[0x24];
     UnkMetroidCameraHolder_l722588* metroid;  // 0x228
-    f32 field_0x230;
+    f32 lead;  // 0x230
     u8 pad_0x234[0x4];
     f32 last_distance;  // 0x238
 };
@@ -105,9 +105,9 @@ struct UnkAimPlayer_l722588 {
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
     u8 pad_0x68[0x248];
-    void* aim;  // 0x2b0
+    void* animation;  // 0x2b0
 };
-static_assert(__builtin_offsetof(UnkAimPlayer_l722588, aim) == 0x2b0, "layout");
+static_assert(__builtin_offsetof(UnkAimPlayer_l722588, animation) == 0x2b0, "layout");
 
 static inline CVector3D Position(UnkAimPlayer_l722588* player) {
     CVector3D v;
@@ -166,17 +166,17 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->transform));
     f32 facing = m.m[2];
     CVector3D column = Facing(player);
-    if (player->aim)
-        fn_710034f54c(player->aim, 0x7fffffff, reinterpret_cast<UnkBeamVec_ovb0138*>(&column));
+    if (player->animation)
+        fn_710034f54c(player->animation, 0x7fffffff, reinterpret_cast<UnkBeamVec_ovb0138*>(&column));
 
     CVector2D target;
     Project(&target, Position(player));
-    if (player->aim) {
+    if (player->animation) {
         if (self->field_0x1d8 < 0.6f)
-            self->field_0x230 = fn_7100345464(static_cast<UnkAimCtrl_l3525a4*>(player->aim), false);
-        CVector2D flat_facing;
-        Project(&flat_facing, Facing(player));
-        target = flat_facing * self->field_0x230 + target;
+            self->lead = fn_7100345464(static_cast<UnkAimCtrl_l3525a4*>(player->animation), false);
+        CVector2D lead;
+        Project(&lead, Facing(player));
+        target = lead * self->lead + target;
     }
 
     base::math::Vector3 pos;
@@ -185,10 +185,10 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
         pos.x = camera->x + offset.x;
     }
     f32 camera_z = camera->z;
-    f32 distance = tunable->fAimNewCameraDistance;
+    f32 distance = tunable->distance;
     {
         const base::math::Vector3 offset = fn_71007649ec(camera);
-        pos.y = camera->y + offset.y + tunable->fAimNewCameraOffsetY;
+        pos.y = camera->y + offset.y + tunable->height;
     }
 
     f32 t = dt * 1000.0f * fabsf(camera_z - self->last_distance);
@@ -197,43 +197,43 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     const f32 half_view = half_fov * facing;
     f32 c = 0.0f;
     f32 s = 0.0f;
-    bool done = false;
-    for (u32 i = 0; !done && i < 8; i++) {
-        c = cosf(facing * ToRadians(-tunable->field_0x70) + 1.57f);
+    bool fits = false;
+    for (u32 i = 0; !fits && i < 8; i++) {
+        c = cosf(facing * ToRadians(-tunable->pitch) + 1.57f);
         s = sqrtf(1.0f - c * c);
         f32 angle = half_view + acosf(c);
         f32 reach = distance / sinf(angle) * cosf(angle);
         const f32 side = !(facing >= 0.0f) ? 150.0f : -150.0f;
         f32 gap = side + (target.x - pos.x);
-        f32 along_gap = facing * gap;
-        f32 along_reach = facing * reach;
-        if (IsApart(along_gap, along_reach, 0.001f) && along_gap < along_reach)
+        f32 have = facing * gap;
+        f32 need = facing * reach;
+        if (IsApart(have, need, 0.001f) && have < need)
             pos.x += gap - reach;
         else
-            done = true;
+            fits = true;
     }
     pos.z = z;
     const base::math::Vector3 dir(c, 0.0f, -s);
 
     UnkAimCameraView_l722588* view = self->holder ? self->holder->view : nullptr;
-    CVector3D flat_target;
-    flat_target.x = target.x;
-    flat_target.y = target.y;
-    flat_target.z = 0.0f;
-    CVector3D facing_x;
-    facing_x.x = facing;
-    facing_x.y = 0.0f;
-    facing_x.z = 0.0f;
-    if (fn_71010e6680(reinterpret_cast<UnkCamera_l0e6680*>(view), &flat_target, &facing_x.x, &self->field_0x1f8, &self->field_0x1fc, &self->field_0x200)) {
-        self->field_0x1f4 = self->field_0x1f8;
-        f32 d = self->field_0x1f8;
+    CVector3D origin;
+    origin.x = target.x;
+    origin.y = target.y;
+    origin.z = 0.0f;
+    CVector3D ahead;
+    ahead.x = facing;
+    ahead.y = 0.0f;
+    ahead.z = 0.0f;
+    if (fn_71010e6680(reinterpret_cast<UnkCamera_l0e6680*>(view), &origin, &ahead.x, &self->distance, &self->field_0x1fc, &self->field_0x200)) {
+        self->field_0x1f4 = self->distance;
+        f32 d = self->distance;
         if (d < 430.0f) {
             pos.x -= facing * (430.0f - d);
             d = 430.0f;
-            self->field_0x1f8 = 430.0f;
+            self->distance = 430.0f;
         }
         d = d - 430.0f;
-        self->field_0x1f8 = d;
+        self->distance = d;
         if (d <= 2100.0f) {
             f32 pull = (d / -2100.0f + 1.0f) * 550.0f;
             const f32 step_x = dir.x * pull;
@@ -242,7 +242,7 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
             pos.x += step_x;
             pos.y += step_y;
             pos.z += step_z;
-            pos.x = pos.x - pull * (facing * sinf(ToRadians(tunable->field_0x70)));
+            pos.x = pos.x - pull * (facing * sinf(ToRadians(tunable->pitch)));
         }
     }
     self->pos = pos;

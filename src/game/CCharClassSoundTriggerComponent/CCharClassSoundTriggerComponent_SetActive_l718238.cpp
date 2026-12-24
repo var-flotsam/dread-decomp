@@ -31,42 +31,42 @@ struct UnkSoundTrigger_l718238 {
     u8 pad_0x0[0xac0];
     u32 field_0xac0;
     u32 field_0xac4;
-    bool field_0xac8;
+    bool active;
 };
-static_assert(__builtin_offsetof(UnkSoundTrigger_l718238, field_0xac8) == 0xac8, "layout");
+static_assert(__builtin_offsetof(UnkSoundTrigger_l718238, active) == 0xac8, "layout");
 
-static inline u32 Bit(u32 bit) {
+static inline u32 SoundBit(u32 bit) {
     return 1u << bit;
 }
 
-static inline void CallOn_0x108b90(UnkSoundMgr* sound, u32 id, UnkFlags_7101176ea8 bits, f32 value) {
-    fn_7100108b90(reinterpret_cast<char*>(sound), id, reinterpret_cast<const UnkSoundHandle_b46a1&>(bits), value);
+static inline void CallOn_0x108b90(UnkSoundMgr* sound, u32 id, UnkFlags_7101176ea8 groups, f32 time) {
+    fn_7100108b90(reinterpret_cast<char*>(sound), id, reinterpret_cast<const UnkSoundHandle_b46a1&>(groups), time);
 }
 
-static inline void CallOn_0x108be8(UnkSoundMgr* sound, UnkFlags_7101176ea8 bits, f32 value) {
-    fn_7100108be8(sound, &bits.value, value);
+static inline void CallOn_0x108be8(UnkSoundMgr* sound, UnkFlags_7101176ea8 groups, f32 time) {
+    fn_7100108be8(sound, &groups.value, time);
 }
 
-static inline void CallOn_0x108c2c(UnkSoundMgr* sound, UnkFlags_7101176ea8 bits, u32 x2, f32 value) {
-    fn_7100108c2c(sound, &bits.value, x2, value);
+static inline void CallOn_0x108c2c(UnkSoundMgr* sound, UnkFlags_7101176ea8 groups, u32 level, f32 time) {
+    fn_7100108c2c(sound, &groups.value, level, time);
 }
 
 // CLEANUP(steering): padding: the unit's unwritten 0x20 bytes of statics between the mask and its guard
-void fn_7100718238(UnkSoundTrigger_l718238* self, bool flag) {
-    if (self->field_0xac8 == flag)
+void fn_7100718238(UnkSoundTrigger_l718238* self, bool active) {
+    if (self->active == active)
         return;
 
-    static const u32 kMask = Bit(0) | Bit(5) | Bit(6);
-    if (flag) {
+    static const u32 kGroups = SoundBit(0) | SoundBit(5) | SoundBit(6);
+    if (active) {
         if (self->field_0xac0)
             CallOn_0x108b90(g_unk_7101d4d820, self->field_0xac0, 1, 0.2f);
         if (self->field_0xac4)
-            CallOn_0x108c2c(g_unk_7101d4d820, kMask, self->field_0xac4, 0.2f);
+            CallOn_0x108c2c(g_unk_7101d4d820, kGroups, self->field_0xac4, 0.2f);
     } else {
         if (self->field_0xac0)
             CallOn_0x108be8(g_unk_7101d4d820, 1, 0.2f);
         if (self->field_0xac4)
-            CallOn_0x108c2c(g_unk_7101d4d820, kMask, 0, 0.2f);
+            CallOn_0x108c2c(g_unk_7101d4d820, kGroups, 0, 0.2f);
     }
-    self->field_0xac8 = flag;
+    self->active = active;
 }

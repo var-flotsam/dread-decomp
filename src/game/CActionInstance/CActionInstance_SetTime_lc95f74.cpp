@@ -1,6 +1,5 @@
-// Unit 2206 (CActionInstance): moves an action instance to a time: hands the frame's segment to fn_7100c9619c,
-// calls fn_7100c79950 for the definition's entries whose bit the instance's mask holds and runs both event walks to
-// the new frame.
+// Unit 2206 (CActionInstance): moves an action instance to a time: applies its segment's blend, fires the
+// definition's entries the instance's mask allows and runs both event walks up to the new frame.
 // Names and layouts are placeholders.
 #include <math.h>
 
@@ -52,12 +51,12 @@ struct UnkRefObj_b257a {
     }
 };
 
-struct UnkArgs_lc95f74 {
+struct UnkRestartArgs_lc95f74 {
     UnkRefObj_b257a* obj;
     f32 wrapped;
 
-    UnkArgs_lc95f74() : obj(nullptr) {}
-    ~UnkArgs_lc95f74() {
+    UnkRestartArgs_lc95f74() : obj(nullptr) {}
+    ~UnkRestartArgs_lc95f74() {
         if (obj)
             obj->Release();
     }
@@ -82,7 +81,7 @@ static inline UnkActionDef_lc95f74* Def_lc95f74(const UnkPlaybackInstance* self)
 
 struct UnkActionInstance_ovb0073;
 
-static inline void CallEntries_lc95f74(UnkPlaybackInstance* self, f32 frame) {
+static inline void FireEntries_lc95f74(UnkPlaybackInstance* self, f32 frame) {
     UnkActionDef_lc95f74* def = Def_lc95f74(self);
     UnkActionEntry_lc976e4* end = def->entries + def->entry_count;
     for (UnkActionEntry_lc976e4* e = def->entries; e != end; ++e) {
@@ -116,7 +115,7 @@ void fn_7100c95f74(UnkActionInstance_ovb0073* instance, bool from_start, bool to
         if (UnkPlaybackTransformer* transformer = self->owner->transformer)
             fn_7100005dd4(transformer, ValueAt_lc95f74(segment, self->frame));
     }
-    CallEntries_lc95f74(self, self->frame);
+    FireEntries_lc95f74(self, self->frame);
 
     const f32 key = SnapFrame_lc95f74(self->frame);
     if (!fn_7100068950(&self->segment_events, key, from_start, to_end, false) &&
@@ -125,7 +124,7 @@ void fn_7100c95f74(UnkActionInstance_ovb0073* instance, bool from_start, bool to
 
     UnkActionDef_lc95f74* def = Def_lc95f74(self);
     if (def->field_0x10 == 0 && def->field_0x14 != 1 && self->time >= def->field_0x28 && self->field_0xa8 == 0) {
-        UnkArgs_lc95f74 args;
+        UnkRestartArgs_lc95f74 args;
         args.wrapped = self->wrapped;
         fn_7100c965a0(reinterpret_cast<UnkActionInstance_lc965a0*>(self),
                       reinterpret_cast<UnkActionInstance_lc965a0**>(&args.obj));

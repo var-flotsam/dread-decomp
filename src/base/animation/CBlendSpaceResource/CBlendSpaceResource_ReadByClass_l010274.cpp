@@ -65,7 +65,7 @@ struct UnkReflArgs_l010274 {
 struct UnkReflFunction_l010274 {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual UnkReflValue vf_0x10(UnkTypedRef* value, const UnkReflArgs_l010274* args, u32 x3);
+    virtual UnkReflValue vf_0x10(UnkTypedRef* target, const UnkReflArgs_l010274* args, u32 flags);
 };
 
 namespace {
