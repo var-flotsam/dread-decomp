@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710098afb0,1504,drafts/game/CSamusAirMovementState/CParams/CParams_FindWallTop_l98afb0.cpp,control flow,79.4,71,laneb5,All calls match; two spots left. (1) After the floor hit's destructor the original tests and returns one regis

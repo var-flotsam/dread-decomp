@@ -769,7 +769,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71010d94f4,a3:510d3a5456228ea747e822fd9dd64e5a,behaves,13,8 of 8 mutants rejected; similarity 64.5%; operations; mutants 11 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71010d9f88,a3:089bd9b1d7117acac11e6b6bbde33c75,behaves,13,8 of 8 mutants rejected; similarity 31.9%; operations; mutants 55 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71010db138,a3:ca6adcf318038e18dee80599b7cbb4e3,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x71010dcab0,a3:2ff53760bb9edcb2468fef9a8f4dbe0f,behaves,13,8 of 8 mutants rejected; similarity 87.3%; control; mutants 28 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
+0x71010dcab0,a3:2b1a2f08abcd5d3652f22049770d3e01,behaves,14,8 of 8 mutants rejected; similarity 86.5%; operations; mutants 28 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71010df3b0,a3:7c93c09ec6a939d2bf1e2087c0f38310,tested,13,tested (symbolic proof refused: events: the block at +0x0; the stores after the last call or barrier: the stor,,
 0x71010e53dc,a3:cecebc3ec98d17b64208d2b2da19ef5c,behaves,13,8 of 8 mutants rejected; similarity 65.3%; operations; mutants 25 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71010e54f4,a3:4abc281760ab342039b12c570751daf9,behaves,13,8 of 8 mutants rejected; similarity 65.3%; operations; mutants 25 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,

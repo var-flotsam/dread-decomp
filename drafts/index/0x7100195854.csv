@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100195854,1544,drafts/game/UnkTU214/UnkTU214_Resize_l195854.cpp,operations,28.8,274,lean-d,near-match (97% opcodes in order): vertex-loop rows count copied to its own register (mov w10;w8) in original;

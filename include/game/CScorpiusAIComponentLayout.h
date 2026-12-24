@@ -30,7 +30,11 @@ struct CScorpiusAIComponent {
     u8 pad_0x14c2a[2];
     f32 blend;  // 0x14c2c
     s32 mode;   // 0x14c30
-    u8 pad_0x14c34[0x14];
+    u8 pad_0x14c34[4];
+    bool head_posed;       // 0x14c38: a timeline turned the head in the last update (fn_7100695900)
+    f32 head_angle;        // 0x14c3c: the head's angle where the timeline leaves it
+    f32 head_start_angle;  // 0x14c40: the head's angle before the timeline
+    u8 pad_0x14c44[4];
     u8 field_0x14c48[0x70];
     u32 field_0x14cb8;
     f32 timer;  // 0x14cbc

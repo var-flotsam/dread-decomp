@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006eff98,2612,drafts/game/CYamplotXAIComponent/CYamplotXAIComponent_StepBack_l6eff98.cpp,match,100.0,0,laneb5,byte match; held: its two switch value tables (compared; all six entries equal) are refused a ceiling

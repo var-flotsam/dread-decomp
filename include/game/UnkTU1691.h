@@ -6,5 +6,5 @@
 #include "types.h"
 extern void* g_unk_7101a9cd68[];  // The base part's vtable.
 extern char g_unk_7101a9cdc0[];  // The part list's.
-char* fn_7100b4b4a8(char* p0);
+void fn_7100b4b4a8(char* object);  // Shows the chosen rush on the boss rush screen.
 extern u32 g_unk_7172763fc4;

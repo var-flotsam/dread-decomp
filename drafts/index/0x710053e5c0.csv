@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710053e5c0,3484,drafts/game/UnkTU811/UnkTU811_ConstructEmmyAI_l53e5c0.cpp,operations,14.8,739,laneb5,the constructor's layout; all 70 calls and all branches are right (868 against 871 instructions; opcodes 81.3%

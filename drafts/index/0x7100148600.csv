@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100148600,3120,drafts/game/UnkTU140/UnkTU140_DrawRing_l148600.cpp,registers or order,83.7,127,laneb5,only the two vertex stores differ: the original pairs the first vertex's x and y (stp) and not the second's; o

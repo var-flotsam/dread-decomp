@@ -1,16 +1,21 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): shows the transport between the selected
 // area and the hovered scenario's map: plays their animations and sounds, watches both animations, labels
 // the root with "<area>_<current>-<map>" and, for the sky base, centres the root. Then the open step once the
-// timer runs out (the map shown, or the state machine's next state) and the room's area timer. The three share
-// the file with the map name's lookup, which their matches need to see. Names and layouts are placeholders.
+// timer runs out (the map shown, or the state machine's next state), the room's area timer, and the start of a
+// travel between two transports: shows both, plays their animations and sound, draws the line between them. The four
+// share the file with the map name's lookup, which their matches need to see. Names and layouts are placeholders.
 #include "base/DeferredSet.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
+#include "base/math/UnkOneVector3.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/snd/SoundHandle.h"
 #include "base/UnkCountedArray.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CGlobalMapComposition.h"
@@ -21,19 +26,24 @@
 #include "game/UnkMapNameId.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2564.h"
+#include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU2755.h"
 #include "game/UnkTU57.h"
+#include "reflected/CMinimapManager/CTunableMinimapManager.h"
 #include "types.h"
 
+using base::global::CRntSmallDictionary;
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
+using base::math::CVector3D;
 
 struct UnkStateKey;
 struct UnkEnumType;
 extern UnkEnumType g_unk_71729f0238;
+extern UnkEnumType g_unk_71729f0250;  // the travel sound's event
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7172762e5c[2];
 
 struct UnkGlobalMapComposition_b2b868;
@@ -455,4 +465,263 @@ void fn_7100b29530(UnkMapComposition_lb29530* self, f32 dt) {
         fn_71011f9254(self->object, UnkTravelPair_lb2788c{self->object_value, 0});
         fn_71011cd5a0(self->object);
     }
+}
+
+// The start of a travel between two transports: shows both on the map and plays their animations and the open sound,
+// then draws the travel line between them in the colour their kind has and restarts both markers.
+struct UnkGlobalMapTravel_lb2788c;
+void fn_7100b2788c(UnkGlobalMapTravel_lb2788c* self, const UnkVec2Result& from, const UnkVec2Result& to,
+                   const CVector3D* color);  // Draws the travel line.
+UnkMapNameId fn_7100b23090(const CStrId& transport);  // The teleporter actor of a transport.
+void fn_7100b2b538(char* p0, u32 p1);                 // Reserves an area list.
+s32 fn_7100e68e38(const CStrId* id);                  // The kind of a teleporter.
+f32 fn_71011cdf7c(char* p0);                          // The y of a display object's centre.
+
+// The transport colours, by the kind of their teleporters (CMinimapManager's vColor* tunables).
+enum UnkTransportColor_lb28b44 : u32 {
+    kBlue,
+    kDarkBlue,
+    kGreen,
+    kOrange,
+    kPink,
+    kPurple,
+    kRed,
+    kYellow,
+};
+
+// What a widget's animation getter returns: the listeners of the animation at +0x98.
+struct UnkMapAnimation_lb28b44 {
+    u8 pad_0x0[0x98];
+    base::DeferredSet<void> listeners;  // 0x98
+};
+
+// Calls of a display object that its placeholder class does not list, by vtable slot.
+static inline void PlayAnimation(UnkGuiDisplayObject* object, const char* name, bool loop) {
+    (*reinterpret_cast<void (***)(UnkGuiDisplayObject*, const char*, bool)>(object))[0x1e8 / 8](object, name, loop);
+}
+static inline UnkMapAnimation_lb28b44* AnimationOf(UnkGuiDisplayObject* object) {
+    return (*reinterpret_cast<UnkMapAnimation_lb28b44* (***)(UnkGuiDisplayObject*)>(object))[0x1f8 / 8](object);
+}
+static inline void Restart(UnkGuiDisplayObject* object, f32 time, bool flag) {
+    (*reinterpret_cast<void (***)(UnkGuiDisplayObject*, f32, bool)>(object))[0x70 / 8](object, time, flag);
+}
+
+// A transport on the map: its id and the two objects that show it.
+struct UnkMapTransport_lb28b44 {
+    CStrId id;
+    UnkGuiDisplayObject* view;
+    UnkGuiDisplayObject* field_0x10;
+
+    UnkMapTransport_lb28b44() : id("", true), view(nullptr), field_0x10(nullptr) {}
+};
+static_assert(sizeof(UnkMapTransport_lb28b44) == 0x18, "UnkMapTransport_lb28b44 size");
+
+// An array of transports laid out as base::global::CRntVector, its reserve out of line.
+struct UnkMapTransports_lb28b44 {
+    UnkMapTransport_lb28b44* data;
+    u32 count;
+    u32 capacity;
+    u32 step;
+    bool grow_on_access;
+    u32 flags;
+    base::IAllocator* allocator;
+
+    void Reserve(u32 n) { fn_7100b2b538(reinterpret_cast<char*>(this), n); }
+
+    // The transport at `index`, growing the list to hold it (CRntVector::GrowAt).
+    UnkMapTransport_lb28b44& GrowAt(u32 index) {
+        if (grow_on_access && count <= index) {
+            u32 grown = capacity;
+            if (grown <= index && step != 0)
+                grown = (index / step + 1) * step;
+            Reserve(grown);
+            u32 n = index + 1;
+            Reserve(n);
+            for (u32 i = count; i < n; ++i)
+                new (&data[i]) UnkMapTransport_lb28b44();
+            count = n;
+        }
+        return data[index];
+    }
+};
+static_assert(sizeof(UnkMapTransports_lb28b44) == 0x28, "UnkMapTransports_lb28b44 size");
+
+// A region: its transports, its connections and its marker on the map.
+struct UnkMapRegion_lb28b44 {
+    UnkMapTransports_lb28b44 transports;  // 0x0
+    u8 connections[0x28];                 // 0x28
+    UnkGuiDisplayObjectContainer* marker; // 0x50
+};
+static_assert(sizeof(UnkMapRegion_lb28b44) == 0x58, "UnkMapRegion_lb28b44 size");
+
+// A registration in a deferred set: the set, removed from it by the entry's address.
+struct UnkMapListener_lb28b44 {
+    base::DeferredSet<void>* set;
+    u8 pad_0x8[0x10];
+
+    // Moves the registration to the animation's listeners.
+    void Listen(UnkMapAnimation_lb28b44* animation) {
+        if (set) {
+            fn_71004f3ea4(set, this);
+            set = nullptr;
+        }
+        set = &animation->listeners;
+        fn_71004f3cf0(set, this);
+    }
+};
+
+using UnkMapRegions_lb28b44 = CRntSmallDictionary<CStrId, UnkMapRegion_lb28b44>;
+
+// Whether the regions have this key.
+static inline bool Contains(UnkMapRegions_lb28b44& regions, const CStrId& key) {
+    return regions.Find(key) != regions.End();
+}
+
+struct UnkMapComposition_lb28b44 {
+    u8 pad_0x0[0x5b0];
+    UnkMapRegions_lb28b44 regions;  // 0x5b0
+    u8 pad_0x5d8[0x8];
+    UnkGuiDisplayObjectContainer* root;  // 0x5e0
+    u8 pad_0x5e8[0x618 - 0x5e8];
+    s32 from_index;  // 0x618
+    s32 to_index;    // 0x61c
+    u8 pad_0x620[0x710 - 0x620];
+    base::snd::SoundHandle open_sound;    // 0x710
+    base::snd::SoundHandle close_sound;   // 0x720
+    base::snd::SoundHandle travel_sound;  // 0x730
+    UnkMapListener_lb28b44 listener_a;    // 0x740
+    u8 pad_0x758[0x780 - 0x758];
+    CStrId from_scenario;    // 0x780
+    CStrId from_teleporter;  // 0x788
+    CStrId to_scenario;      // 0x790
+    CStrId to_teleporter;    // 0x798
+    f32 travel_timer;        // 0x7a0
+
+    // The region with this key, or null.
+    UnkMapRegion_lb28b44* Region(CStrId key) {
+        if (!Contains(regions, key))
+            return nullptr;
+        return regions.Find(key);
+    }
+};
+static_assert(__builtin_offsetof(UnkMapComposition_lb28b44, root) == 0x5e0, "UnkMapComposition_lb28b44 layout");
+static_assert(__builtin_offsetof(UnkMapComposition_lb28b44, listener_a) == 0x740, "UnkMapComposition_lb28b44 layout");
+static_assert(__builtin_offsetof(UnkMapComposition_lb28b44, travel_timer) == 0x7a0, "UnkMapComposition_lb28b44 layout");
+
+// The text of a string id, as a string of its own.
+struct UnkMapIdText_lb28b44 {
+    u64 field_0x0[6];
+
+    explicit UnkMapIdText_lb28b44(const CStrId& id) {
+        CRntString_ConstructFromStrId(Str(), reinterpret_cast<const UnkPooledStrId*>(&id));
+    }
+    ~UnkMapIdText_lb28b44() { CRntString_Destroy(Str()); }
+
+    CRntString* Str() { return reinterpret_cast<CRntString*>(this); }
+    const char* Text() { return Str()->data ? Str()->data : g_empty_text; }
+};
+static_assert(sizeof(UnkMapIdText_lb28b44) == sizeof(CRntString), "UnkMapIdText_lb28b44 size");
+
+// The x of a display object's centre.
+static inline f32 CenterX(UnkGuiDisplayObject* object) {
+    return fn_71011f6240(&object->field_0x78, 1, object->field_0x78.anchor.vertical).x;
+}
+
+// Where the transport's centre is on the screen.
+static inline UnkVec2Result CenterOf(const UnkMapTransport_lb28b44& transport) {
+    f32 x = CenterX(transport.view);
+    UnkVec2Result center(x, fn_71011cdf7c(reinterpret_cast<char*>(transport.view)));
+    return fn_71011cf0a8(transport.view->field_0x120, center);
+}
+
+static inline CVector3D TransportColor(u32 kind) {
+    const auto& tunable = reinterpret_cast<const CMinimapManager::CTunableMinimapManager&>(g_tunable_minimap_manager);
+    switch (kind) {
+    case kBlue:
+        return tunable.vColorBLUE;
+    case kDarkBlue:
+        return tunable.vColorDARKBLUE;
+    case kGreen:
+        return tunable.vColorGREEN;
+    case kOrange:
+        return tunable.vColorORANGE;
+    case kPink:
+        return tunable.vColorPINK;
+    case kPurple:
+        return tunable.vColorPURPLE;
+    case kRed:
+        return tunable.vColorRED;
+    case kYellow:
+        return tunable.vColorYELLOW;
+    default:
+        return CVector3D{1.0f, 1.0f, 1.0f};
+    }
+}
+
+void fn_7100b28b44(UnkMapComposition_lb28b44* self) {
+    UnkGuiDisplayObject* from_map =
+        fn_71011d98ec(self->root, CGlobalMapComposition_GetMapNameIdForId(self->from_scenario).data->Key());
+    UnkGuiDisplayObject* to_map =
+        fn_71011d98ec(self->root, CGlobalMapComposition_GetMapNameIdForId(self->to_scenario).data->Key());
+    if (!from_map || !to_map)
+        return;
+    self->travel_timer = 3.7f;
+
+    UnkVec2Result from(0.0f, 0.0f);
+    UnkVec2Result to(0.0f, 0.0f);
+    s32 from_kind = 0x7fffffff;
+    s32 to_kind = 0x7fffffff;
+
+    UnkMapRegion_lb28b44* from_region = self->Region(self->from_scenario);
+    for (u64 i = 0; i < from_region->transports.count; ++i) {
+        UnkMapTransport_lb28b44& transport = from_region->transports.data[i];
+        UnkMapNameId teleporter = fn_7100b23090(transport.id);
+        if (teleporter.data == self->from_teleporter.data) {
+            fn_71011cdc30(transport.view, true);
+            fn_71011cdc30(transport.field_0x10, true);
+            fn_71011cdc30(from_map, true);
+            UnkMapIdText_lb28b44 name(transport.id);
+            CRntString_AppendCString(name.Str(), "_Current");
+            PlayAnimation(from_map, name.Text(), false);
+            self->from_index = (s32)i;
+            const UnkVec2Result& center = CenterOf(transport);
+            from.x = center.x;
+            from.y = center.y;
+            from_kind = fn_7100e68e38(reinterpret_cast<const CStrId*>(&teleporter));
+            break;
+        }
+    }
+
+    UnkMapRegion_lb28b44* to_region = self->Region(self->to_scenario);
+    for (u64 i = 0; i < to_region->transports.count; ++i) {
+        UnkMapTransport_lb28b44& transport = to_region->transports.data[i];
+        UnkMapNameId teleporter = fn_7100b23090(transport.id);
+        if (teleporter.data == self->to_teleporter.data) {
+            fn_71011cdc30(transport.view, true);
+            fn_71011cdc30(transport.field_0x10, true);
+            fn_71011cdc30(to_map, true);
+            PlayAnimation(to_map, "Transport_Destination", false);
+            UnkMapIdText_lb28b44 name(transport.id);
+            CRntString_AppendCString(name.Str(), "_Selected");
+            PlayAnimation(to_map, name.Text(), false);
+            self->open_sound =
+                fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0248), self);
+            self->listener_a.Listen(AnimationOf(fn_71011d98ec(to_region->marker, 0x14b4b26c34e9a94bull)));
+            self->to_index = (s32)i;
+            const UnkVec2Result& center = CenterOf(transport);
+            to.x = center.x;
+            to.y = center.y;
+            to_kind = fn_7100e68e38(reinterpret_cast<const CStrId*>(&teleporter));
+            break;
+        }
+    }
+    if (self->from_index == -1 || self->to_index == -1)
+        return;
+
+    CVector3D color = from_kind == to_kind ? TransportColor(from_kind) : CVector3D{1.0f, 1.0f, 1.0f};
+    color = color * 0.9f + g_vector3d_one * 0.1f;
+    fn_7100b2788c(reinterpret_cast<UnkGlobalMapTravel_lb2788c*>(self), from, to, &color);
+    self->travel_sound = fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0250), self);
+    Restart(from_region->transports.GrowAt(self->from_index).view, -1000.0f, true);
+    Restart(to_region->transports.GrowAt(self->to_index).view, -1000.0f, true);
 }

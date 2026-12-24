@@ -13,6 +13,13 @@ struct UnkItemChange_2950;
 // The missile-change and bomb-change callbacks (CHUD_AmmoCounters_l1e2950.cpp).
 bool fn_71011e7c18(UnkHud_2950* self, const UnkItemChange_2950* change);
 bool fn_71011e7cbc(UnkHud_2950* self, const UnkItemChange_2950* change);
+// The life-change message: the life there is now and whether it was filled.
+struct UnkLifeChange_l1e3b24 {
+    f32 life;
+    bool filled;
+};
+// The energy counter (CHUD_EnergyCounter_l1e3b24.cpp): always returns false.
+bool fn_71011e3b24(UnkHud_2950* hud, UnkLifeChange_l1e3b24 change);
 void fn_71011e7700(base::global::CRntVector<UnkHudOwnedPtr>* self, UnkHudOwnedPtr* value);
 extern void* g_unk_7101cb6040[];
 UnkAeionIdList_ovb0017& fn_71011df1b0();

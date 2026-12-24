@@ -37,7 +37,7 @@ UnkRecord_l0dcab0* fn_71010dcb7c(UnkLinked_l0dcab0* linked);
 UnkFrostbiteComponent* fn_710032bc90(UnkLinked_l0dcab0* linked);
 
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-u32 fn_71010dcab0(void*, UnkArg_l0dcab0* arg) {
+bool fn_71010dcab0(void*, UnkArg_l0dcab0* arg) {
     if (!fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)) && !fn_7100df5a4c(g_unk_7101d47310))
         return false;
     UnkCollision_l0dcab0* collision = arg->field_0x0->field_0x10->field_0x10;

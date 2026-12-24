@@ -98,8 +98,8 @@ struct UnkPopUp_b6032c {
 static_assert(__builtin_offsetof(UnkPopUp_b6032c, entries) == 0x2f0, "UnkPopUp_b6032c layout");
 static_assert(__builtin_offsetof(UnkPopUp_b6032c, on_close) == 0x360, "UnkPopUp_b6032c layout");
 
-void fn_7100b5f184(UnkPopUp_b6032c* self, const CStrId* text, const CStrId* caption, UnkPopUpHandler_b6032c handler,
-                   u32 mode, bool flag);
+bool fn_7100b5f184(UnkPopUp_b6032c* self, const CStrId* text, const CStrId* caption, UnkPopUpHandler_b6032c handler,
+                   bool show_prompt, u32 mode);
 
 bool fn_7100b6032c(UnkPopUp_b6032c* self) {
     self->showing = false;
@@ -126,6 +126,6 @@ bool fn_7100b6032c(UnkPopUp_b6032c* self) {
     UnkPopUpEntry_b6032c next = self->entries[0];
     self->RemoveFirst();
     self->showing = true;
-    fn_7100b5f184(self, &next.text, &next.caption, next.handler, 1, false);
+    fn_7100b5f184(self, &next.text, &next.caption, next.handler, true, 0);
     return true;
 }

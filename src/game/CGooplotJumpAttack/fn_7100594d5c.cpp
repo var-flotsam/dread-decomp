@@ -35,7 +35,8 @@ struct UnkJumpHit_l594d5c {
 
 struct UnkJumpAttack_l594d5c;
 bool fn_710059562c(UnkJumpAttack_l594d5c* self, UnkJumpHit_l594d5c* hit);
-void fn_710059a45c(void* ai, UnkJumpHit_l594d5c* hit);
+struct UnkGooplotAI_l59a45c;
+void fn_710059a45c(UnkGooplotAI_l59a45c* ai, UnkJumpHit_l594d5c* hit);
 
 struct UnkJumpAI_l594d5c {
     u8 pad_0x0[0x14872];
@@ -138,7 +139,7 @@ void fn_7100594d5c(UnkGooplotJump_ovb0123* attack, u32 state) {
         UnkJumpHit_l594d5c hit;
         base::reflection::UnkReflTypeIdArg mode_c, mask_c;
         if (fn_710059562c(self, &hit)) {
-            fn_710059a45c(ai, &hit);
+            fn_710059a45c(reinterpret_cast<UnkGooplotAI_l59a45c*>(ai), &hit);
             self->state = 3;
             self->field_0x58 = 0;
             fn_710059d3ec(Manager()->pad_0x0 + 0x138, reinterpret_cast<UnkGooplotOwner*>(self->owner));
