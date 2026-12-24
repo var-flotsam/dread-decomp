@@ -7,6 +7,8 @@
 // and the user data is a plain one. The sections and the ids that name them are two parallel arrays; a lookup
 // is a linear search of the ids and a section is created on first use. Which method does what is inferred
 // from the code, so the methods keep their addresses as names, and members and layouts are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"

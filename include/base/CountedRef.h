@@ -10,6 +10,8 @@
 // assign the element with fn_7100234f78 and fn_710031d208 below. CGameLink<CActor>'s assigns its handle with
 // the first too (0x71002457ec), and the others are likely the same type. The name CountedRef is inferred: no
 // RTTI, reflection string or mercury-engine-data-structures entry names the plain counted slot.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/UnkDestructors.h"
 #include "types.h"

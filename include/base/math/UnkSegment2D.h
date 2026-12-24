@@ -2,6 +2,8 @@
 
 // A 2D segment: start and end points, then one more word. fn_7100125b1c builds one from the two
 // points; fn_7100125c64 (defined in src/game/malloc/fn_7100125c64.cpp) tests whether a point lies on it.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/math/CVector.h"
 #include "types.h"

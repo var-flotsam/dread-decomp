@@ -12,6 +12,8 @@
 // UnkOwnedErasedVector). The layout is what fn_710023b29c and its callers read. ErasedValueVector itself has
 // no constructor or destructor (fn_71007abba4 builds one field by field); the owning form the game links hold
 // is OwnedErasedValueVector.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"

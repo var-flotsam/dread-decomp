@@ -14,6 +14,8 @@
 // store, then the default allocator), fn_71004f11f8 releases the names of both arrays, and the grow step
 // (fn_71004f1558) is written against the dictionary (allocating and freeing the two arrays through its
 // allocator, passing its flags).
+//
+// Names, layouts and comments in this file: (checked #1411)
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameBlackboard.h"

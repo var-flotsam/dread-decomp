@@ -11,6 +11,8 @@
 // both words (fn_710001ce70) and a destructor (refl_Destroy, 0x710001cfb4) that releases the two ids.
 //
 // The member names are inferred: AssetID registers no fields.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"

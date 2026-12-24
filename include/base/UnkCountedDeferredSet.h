@@ -7,6 +7,8 @@
 // of the operations: Add (refl_CountedDeferredAdd, base/UnkCloneHelpers.h; fn_7101138630, fn_710117efc4 and
 // others), Remove (fn_7101138188, fn_710117eb1c, fn_7100a2e30c, fn_7100841838, fn_71010ce798) and the end of
 // a walk (fn_710113831c, fn_710117ecb0, fn_7100a2e4a0, fn_7100841c4c, fn_71010ce92c). Names are placeholders.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntVector.h"
 #include "types.h"

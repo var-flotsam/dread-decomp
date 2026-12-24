@@ -17,6 +17,8 @@
 // only built, copied or destroyed without a registry reach. Some are neither: fn_710008d2ec and fn_710008d4c0
 // build, and fn_710008d8e8 destroys, a device's string id and the path on that device (fn_710008d99c splits a
 // "device:path" text), which the file registry takes; that pair's real type is not known.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/UnkDestructors.h"
 #include "base/core/AssetID.h"

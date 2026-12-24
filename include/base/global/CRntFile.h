@@ -11,6 +11,8 @@
 // for reading only (fn_710007c1ac) reads a device's buffer in place instead (`buffer`, `in_place`);
 // one made over a buffer someone else keeps (fn_710007c080) does not release it (`borrowed`). The
 // names of the members from `buffer` on are inferred from the code that reads and writes them.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntVector.h"
 #include "types.h"

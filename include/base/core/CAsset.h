@@ -13,6 +13,8 @@
 //
 // The class is sourced: the object is 0x58 bytes, CAsset's reflected size; its count is at +0x54; and it is
 // freed through fn_710001737c, which is in CAsset's own unit.
+//
+// Names, layouts and comments in this file: (checked #1411)
 #include "base/UnkCache.h"
 #include "base/core/AssetID.h"
 #include "reflected/base/core/CAsset.h"

@@ -2,6 +2,8 @@
 
 // A reference-counted object released through vf_0x10. The count is a union member (no
 // type-based alias info: the original reloads the slots after the count changes).
+//
+// Names, layouts and comments in this file: (checked #1411)
 #include "types.h"
 
 struct UnkRefObject {

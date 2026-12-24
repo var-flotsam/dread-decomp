@@ -5,6 +5,8 @@
 // a file with it. The constructor, writer, size getter and destructor are fn_710007be8c, fn_710007c3f0,
 // fn_710007c1a4 and fn_710007c0e4. Built with the allocation flags 0x3d, it is the property bag's stream
 // (game/PropertyBag.h). Names are placeholders; nothing in the type hashes.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntFile.h"
 #include "types.h"

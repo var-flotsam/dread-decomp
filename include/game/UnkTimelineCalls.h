@@ -2,6 +2,8 @@
 
 // The calls on the timeline component (game/UnkTimelineComponent.h) that need only a pointer to
 // it, so a header that calls them does not have to pull in the actor.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "types.h"
 

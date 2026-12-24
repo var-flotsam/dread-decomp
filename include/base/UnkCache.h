@@ -5,6 +5,8 @@
 // loaded through fn_71000171a0 with a request; when that fails the new object is unloaded and deleted
 // (fn_7100019fc0) and null is returned; else a node (the path id, the object) is linked into the bucket
 // chosen by the path id's hash. Layout and names are placeholders (fn_7100020b48 and its copies).
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

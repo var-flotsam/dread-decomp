@@ -6,6 +6,8 @@
 // fn_7100d78a30, which checks each component against its slot's class. fn_7100d7c990 below follows the one at
 // +0x290. Only the members the hand-written callers share are spelled out; the names and the layout are
 // placeholders.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "types.h"
 

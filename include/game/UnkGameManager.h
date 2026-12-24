@@ -9,6 +9,8 @@
 // (g_string_pool, g_file_path_pool). Only the members the hand-written files touch are spelled out; the names
 // and the layout are placeholders. The object is 0x2b38 bytes (allocated in fn_7100adfb20 for the constructor
 // fn_7100de4b98).
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"

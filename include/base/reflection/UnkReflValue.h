@@ -2,6 +2,8 @@
 
 // A reflected value returned by a property read: base::reflection::CTypedValue (base/reflection/CTypedValue.h),
 // and the helpers over it, by address.
+//
+// Names, layouts and comments in this file: (checked #1411)
 
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
