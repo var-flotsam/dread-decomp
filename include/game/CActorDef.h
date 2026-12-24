@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkActorDef345;
+struct UnkActorDefEntry345;
 struct UnkActorDefFlags345;
 struct UnkCounted_71011934b0;
 struct UnkKey_71011934b0;
@@ -14,3 +16,4 @@ struct UnkActorDef_A1b71;
 struct UnkActorDefEntry_A1b71;
 UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* self, const char* name);
 bool fn_7100255268(const UnkActorDefFlags345* self);
+UnkActorDefEntry345* fn_7100255368(const UnkActorDef345* self, const u64* id);

@@ -4730,7 +4730,7 @@ address,size,name,name_source,subsystem,status
 0x7100c96870,1992,fn_7100c96870,unknown,game?,U
 0x7100c97038,276,fn_7100c97038,unknown,game?,O
 0x7100c9714c,472,fn_7100c9714c,unknown,game?,m
-0x7100c97324,960,fn_7100c97324,unknown,game?,U
+0x7100c97324,960,fn_7100c97324,unknown,game?,O
 0x7100c976e4,388,fn_7100c976e4,unknown,game?,O
 0x7100c97868,116,fn_7100c97868,unknown,game?,O
 0x7100c978dc,84,fn_7100c978dc,unknown,game?,O

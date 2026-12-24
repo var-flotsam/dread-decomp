@@ -3,6 +3,7 @@
 // (and to the node's tint) at once. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
+#include "game/CDemolitionBlockLifeComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -49,15 +50,14 @@ struct UnkDemolitionLife_l8c6634 {
 };
 static_assert(__builtin_offsetof(UnkDemolitionLife_l8c6634, blend) == 0x368, "");
 
-__attribute__((visibility("hidden"))) extern const UnkDemolitionColour_l8c6634 g_unk_710164b020[];
-
 void fn_71008c6634(UnkDemolitionLife_l8c6634* self, bool blend) {
     UnkDemolitionNode_l8c6634* node = self->node;
     if (!node)
         return;
     s32 state = self->state < 3 ? self->state : 3;
     state = state > 1 ? state : 1;
-    UnkDemolitionColour_l8c6634 colour = g_unk_710164b020[static_cast<u32>(state - 1)];
+    UnkDemolitionColour_l8c6634 colour =
+        reinterpret_cast<const UnkDemolitionColour_l8c6634&>(g_unk_710164b020[static_cast<u32>(state - 1)]);
     UnkDemolitionColour_l8c6634& nodeColour = node->colour;
     if (blend) {
         CVector2D rg = nodeColour.rg;

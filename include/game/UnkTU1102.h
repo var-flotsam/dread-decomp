@@ -28,3 +28,5 @@ UnkTgmRefVector_b205* fn_71006e9fb4();
 extern void* g_unk_7101a6a1c8[];
 void fn_71006e808c(UnkXParasiteAI* self);
 extern UnkXParasiteKeyed_8208* g_unk_717270b910[2] __attribute__((visibility("hidden")));
+void fn_71006e9778(UnkXParasiteAI* self, const s32* state, f32 time);
+void fn_71006ea584(UnkXParasiteAI* self, void* inner);

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010bf700,1748,drafts/game/UnkTU2677/UnkTU2677_PushProperties_l0bf700.cpp,registers or order,99.3,3,lanec10,three moves before the key list's loop: the list's fields are zeroed in another order

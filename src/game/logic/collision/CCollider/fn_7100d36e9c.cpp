@@ -1,20 +1,9 @@
 // CCollider's unit (2503): sets a node's matrix when it differs from the current one, keeping the old one
 // as the previous matrix (the new one on the first set), marks the children dirty and updates each of them,
 // then updates the node itself (virtual slot 0x38). Names and layouts are placeholders.
+#include "base/UnkCountedArray.h"
 #include "base/math/Matrix44.h"
 #include "types.h"
-
-struct UnkMatrixNode_ld36e9c;
-
-// A fixed-capacity list of child nodes.
-struct UnkNodeList_ld36e9c {
-    u32 capacity;
-    u32 count;
-    UnkMatrixNode_ld36e9c* nodes[56];
-
-    UnkMatrixNode_ld36e9c** begin() { return nodes; }
-    UnkMatrixNode_ld36e9c** end() { return begin() + count; }
-};
 
 struct UnkMatrixNode_ld36e9c {
     virtual void vf_0x0();
@@ -30,14 +19,13 @@ struct UnkMatrixNode_ld36e9c {
     bool first_set;                       // 0x68
     base::math::Matrix44 matrix;                   // 0x6c
     base::math::Matrix44 previous_matrix;          // 0xac
-    u8 pad_0xec[0x74];
-    UnkNodeList_ld36e9c children;  // 0x160
+    u8 pad_0xec[0x78];
+    base::UnkCountedArray<UnkMatrixNode_ld36e9c*, 56> children;  // 0x164
     u8 dirty;                      // 0x328
 };
-static_assert(__builtin_offsetof(UnkMatrixNode_ld36e9c, children) == 0x160, "layout");
+static_assert(__builtin_offsetof(UnkMatrixNode_ld36e9c, children) == 0x164, "layout");
 static_assert(__builtin_offsetof(UnkMatrixNode_ld36e9c, dirty) == 0x328, "layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100d36e9c(UnkMatrixNode_ld36e9c* self, const base::math::Matrix44* m) {
     if (__builtin_memcmp(m, &self->matrix, sizeof(base::math::Matrix44)) == 0)
         return;

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005554a0,2412,drafts/game/UnkTU811/UnkTU811_PlanPatrol_l5554a0.cpp,control flow,92.0,48,lanea5,the same opcodes; the original reloads self->ai for the last clear on every path; ours keeps the entry's load on the paths that skip the loop; so the entry and exit registers swap and three branches land one instruction off

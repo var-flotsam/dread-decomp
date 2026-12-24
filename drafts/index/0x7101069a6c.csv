@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7101069a6c,2832,drafts/game/UnkTU2661/UnkTU2661_SetTime_l069a6c.cpp,control flow,10.7,626,lanea5,94.6% of the opcodes line up; the three searches for the take at a time keep two pointers and work out the last take after the loop in the original; ours keeps one and works it out before; the seek loop's end is one combined test there; float registers differ in the frame snapping

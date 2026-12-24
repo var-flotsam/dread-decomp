@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710084523c,1724,drafts/game/CHyperBeamGun/CHyperBeamGun_Fire_l84523c.cpp,operations,16.7,356,lanec10,the muzzle's x and y are loaded as integers in the original; direction.z is scaled after the first projection

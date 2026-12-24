@@ -2,13 +2,20 @@
 // (the nearer of the path's end and the navigation target ahead of it). Names and layouts are placeholders.
 #include <math.h>
 
+#include <atomic>
+
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
+#include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
+#include "game/UnkEmmyLabAI_A2_b70.h"
+#include "game/UnkTU811.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::Vector3;
 
 bool fn_7100707c80(char* self);
 
@@ -16,54 +23,47 @@ struct UnkMovement_l546738 {
     u8 pad_0x0[0x974];
     CVector2D position;  // 0x974
     u8 pad_0x97c[0xa28 - 0x97c];
-    u32 pathLength;  // 0xa28
+    u32 path_length;  // 0xa28
     u8 pad_0xa2c[4];
-    CVector2D pathEnd;  // 0xa30
+    CVector2D path_end;  // 0xa30
 };
 
 // The two kinds of navigation target: each has a path query and the point it is heading to.
 struct UnkNavTargetA_l546738 {
     u8 pad_0x0[0x140];
     char query[0x3810c - 0x140];  // 0x140
-    CVector3D point;              // 0x3810c
+    Vector3 point;                // 0x3810c
+
+    const Vector3* Point() { return fn_7100707c80(query) ? &point : nullptr; }
 };
 struct UnkNavTargetB_l546738 {
     u8 pad_0x0[0x150];
     char query[0x3811c - 0x150];  // 0x150
-    CVector3D point;              // 0x3811c
+    Vector3 point;                // 0x3811c
+
+    const Vector3* Point() { return fn_7100707c80(query) ? &point : nullptr; }
 };
 
+// The navigation's current record; its kind is read again for each test.
 struct UnkNavInfo_l546738 {
     u8 pad_0x0[0x10];
-    u32 kind;  // 0x10
+    std::atomic<s32> kind;  // 0x10
+
+    s32 Kind() const { return kind.load(std::memory_order_relaxed); }
 };
 struct UnkNavRecord_l546738 {
     u8 pad_0x0[0x10];
     UnkNavInfo_l546738* info;  // 0x10
 };
 struct UnkNavTargets_l546738 {
-    UnkNavRecord_l546738* record;    // 0x0
-    UnkNavTargetA_l546738* targetA;  // 0x8
+    UnkNavRecord_l546738* record;     // 0x0
+    UnkNavTargetA_l546738* target_a;  // 0x8
     u8 pad_0x10[0x28];
-    UnkNavTargetB_l546738* targetB;  // 0x38
+    UnkNavTargetB_l546738* target_b;  // 0x38
 };
 struct UnkNavigation_l546738 {
     u8 pad_0x0[0xb0];
     UnkNavTargets_l546738* targets;  // 0xb0
-};
-
-struct UnkOwner_l546738 {
-    u8 pad_0x0[0x38];
-    base::math::Matrix44 transform;  // 0x38 (the start of the transform)
-    u8 pad_0x78[0x218 - 0x78];
-    UnkMovement_l546738* movement;  // 0x218
-    u8 pad_0x220[0x298 - 0x220];
-    UnkNavigation_l546738* navigation;  // 0x298
-};
-
-struct UnkEmmyAI_l546738 {
-    u8 pad_0x0[0x30];
-    UnkOwner_l546738* owner;  // 0x30
 };
 
 inline f32 Distance_l546738(const CVector2D& a, const CVector2D& b) {
@@ -75,78 +75,77 @@ inline bool IsClose_l546738(f32 a, f32 b) {
 }
 
 // The z axis of a transform matrix.
-inline CVector3D Forward_l546738(const base::math::Matrix44& m) {
-    return CVector3D{m.m[2], m.m[6], m.m[10]};
+inline Vector3 Forward_l546738(const base::math::Matrix44& m) {
+    return Vector3(m.m[2], m.m[6], m.m[10]);
 }
 
-struct UnkNavKind_l546738 {
-    u8 pad_0x0[0x10];
-    s32 value;  // 0x10
-    bool IsFar() const { return value == 7; }
-};
+// The vector's projection on the plane.
+inline void Project_l546738(CVector2D* out, const Vector3& v) {
+    fn_710007b430(out, reinterpret_cast<const CVector3D*>(&v));
+}
 
-// The point the navigation is heading to, when its path query has one.
-inline const CVector3D* TargetPoint_l546738(const UnkNavTargets_l546738* targets) {
-    if (targets->record && targets->record->info) {
-        const UnkNavInfo_l546738* info = targets->record->info;
-        if (info->kind == 1 && targets->targetA) {
-            UnkNavTargetA_l546738* target = targets->targetA;
-            if (fn_7100707c80(target->query))
-                return &target->point;
-        } else if (reinterpret_cast<const UnkNavKind_l546738*>(info)->IsFar() && targets->targetB) {
-            UnkNavTargetB_l546738* target = targets->targetB;
-            if (fn_7100707c80(target->query))
-                return &target->point;
-        }
+// Gives the point the navigation is heading to; false when its path query has none.
+inline bool TargetPoint_l546738(const UnkNavTargets_l546738* targets, Vector3* out) {
+    if (!targets->record || !targets->record->info)
+        return false;
+    const UnkNavInfo_l546738* info = targets->record->info;
+    const Vector3* point = nullptr;
+    if (info->Kind() == 1 && targets->target_a)
+        point = targets->target_a->Point();
+    else if (info->Kind() == 7 && targets->target_b)
+        point = targets->target_b->Point();
+    if (point) {
+        out->x = point->x;
+        out->y = point->y;
+        out->z = point->z;
     }
-    return nullptr;
+    return point != nullptr;
 }
 
-bool fn_7100546738(UnkEmmyAI_l546738* self, f32* distance) {
+bool fn_7100546738(UnkEmmyLabAI_A2_b70* self, f32* distance, bool) {
     *distance = -1.0f;
-    if (self->owner->movement) {
-        if (fn_71010cc3a4(self->owner->movement) == 4) {
+    if (self->owner->field_0x218) {
+        if (fn_71010cc3a4(self->owner->field_0x218) == 4) {
             *distance = 0.0f;
             return true;
         }
-        UnkMovement_l546738* movement = self->owner->movement;
+        UnkMovement_l546738* movement = static_cast<UnkMovement_l546738*>(self->owner->field_0x218);
         if (movement && fn_71010cc3a4(movement) == 1) {
             CVector2D forward;
+            Project_l546738(&forward, Forward_l546738(fn_710002614c(
+                                          reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38))));
+
+            const f32 path_distance =
+                movement->path_length ? Distance_l546738(movement->path_end, movement->position) : -1.0f;
+
+            f32 target_distance = -1.0f;
             {
-                const CVector3D axis = Forward_l546738(fn_710002614c(&self->owner->transform));
-                fn_710007b430(&forward, &axis);
-            }
-
-            const f32 pathDistance = movement->pathLength ? Distance_l546738(movement->pathEnd, movement->position) : -1.0f;
-
-            f32 targetDistance = -1.0f;
-            if (const CVector3D* point = TargetPoint_l546738(self->owner->navigation->targets)) {
-                CVector2D target;
-                {
-                    const CVector3D copy{point->x, point->y, point->z};
-                    fn_710007b430(&target, &copy);
-                }
-                if (IsClose_l546738(target.x, movement->position.x) && IsClose_l546738(target.y, movement->position.y)) {
-                    targetDistance = 0.0f;
-                } else {
-                    f32 dx = target.x - movement->position.x;
-                    f32 dy = target.y - movement->position.y;
-                    const f32 length = sqrtf(dx * dx + dy * dy);
-                    if (length != 0.0f) {
-                        dx /= length;
-                        dy /= length;
+                Vector3 point;
+                if (TargetPoint_l546738(static_cast<UnkNavigation_l546738*>(self->owner->field_0x298)->targets, &point)) {
+                    CVector2D target;
+                    Project_l546738(&target, point);
+                    if (IsClose_l546738(target.x, movement->position.x) &&
+                        IsClose_l546738(target.y, movement->position.y)) {
+                        target_distance = 0.0f;
+                    } else {
+                        CVector2D direction = {target.x - movement->position.x, target.y - movement->position.y};
+                        const f32 length = sqrtf(direction.x * direction.x + direction.y * direction.y);
+                        if (length != 0.0f) {
+                            direction.x /= length;
+                            direction.y /= length;
+                        }
+                        if (direction.x * forward.x + direction.y * forward.y > 0.99f)
+                            target_distance = Distance_l546738(target, movement->position);
                     }
-                    if (dx * forward.x + dy * forward.y > 0.99f)
-                        targetDistance = Distance_l546738(target, movement->position);
                 }
             }
 
-            if (pathDistance >= 0.0f && targetDistance >= 0.0f)
-                *distance = pathDistance < targetDistance ? pathDistance : targetDistance;
-            else if (pathDistance >= 0.0f)
-                *distance = pathDistance;
-            else if (targetDistance >= 0.0f)
-                *distance = targetDistance;
+            if (path_distance >= 0.0f && target_distance >= 0.0f)
+                *distance = path_distance < target_distance ? path_distance : target_distance;
+            else if (path_distance >= 0.0f)
+                *distance = path_distance;
+            else if (target_distance >= 0.0f)
+                *distance = target_distance;
         }
     }
     return *distance >= 0.0f;

@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710093efdc,2480,drafts/game/UnkTU1428/UnkTU1428_SetMode_l93efdc.cpp,conditions,99.8,1,lanec10,one compare names the mode against 3 instead of the saved mode; needs fn_710094aab8 defined in its file

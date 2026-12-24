@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CActorDef.h"
 #include "game/UnkActor_l28a764.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRenderManager.h"
@@ -27,7 +28,6 @@ void fn_7100241b30(UnkSlotArray<UnkTag_7100241b30>* self, u32 capacity);
 
 struct UnkActorDef345;
 struct UnkActorDefEntry345;
-UnkActorDefEntry345* fn_7100255368(const UnkActorDef345* self, const u64* id);
 
 // A counted reference to a weak handle.
 struct UnkWeakRef_l28a764 {

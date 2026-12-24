@@ -13,6 +13,7 @@
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 
+struct UnkEntity_ad0294;
 struct UnkEntryList_b0236;
 struct UnkListEntry_b0236;
 struct UnkApplyObject_ovb0108;
@@ -184,3 +185,4 @@ char* fn_71001ee904(char* p0, char* p1);
 void fn_71001ef898(UnkApplyRecord_ovb0108* self, UnkApplyObject_ovb0108* obj, void* a, void* b, bool c, bool d, const UnkApplyVec_ovb0108* v, f32 t);
 void fn_7100262dd4(char*);
 void fn_7100262f74(UnkMapRecord_ovb0036* self, UnkMapRecord_ovb0036* other);
+bool fn_7100ad00ac(UnkEntity_ad0294* entity, u32 mode);

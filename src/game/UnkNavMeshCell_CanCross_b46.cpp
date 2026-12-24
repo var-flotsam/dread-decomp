@@ -2,6 +2,7 @@
 // (fn_71002afcd8) of the cell's edge on side `*index` (the lookup of fn_71002afbe4 inlined).
 // Names are placeholders.
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkTU367.h"
 #include "types.h"
 
 using Cell = UnkNavMeshCell;

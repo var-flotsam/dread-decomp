@@ -57,32 +57,35 @@ static inline UnkTunableRumbleManager_b0068* RumbleManager() {
     return reinterpret_cast<UnkTunableRumbleManager_b0068*>(g_unk_7101d47348);
 }
 
-static inline UnkSoundSystemMasks_ovb0074* SoundSystem() {
-    return reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(g_unk_7101d4d820);
+// A set of channels, handed over by value.
+struct alignas(8) UnkChannels_le033c0 {
+    u32 bits;
+
+    explicit UnkChannels_le033c0(u32 bits) : bits(bits) {}
+    UnkChannels_le033c0(const UnkChannels_le033c0& other) : bits(other.bits) {}
+};
+
+static inline void EnableSounds(UnkSoundMgr* sounds, bool enable, UnkChannels_le033c0 channels) {
+    fn_7100108464(reinterpret_cast<UnkSoundSystemMasks_ovb0074*>(sounds), enable, &channels.bits);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+static inline void EnableRumble(UnkTunableRumbleManager_b0068* rumble, bool enable, UnkChannels_le033c0 channels) {
+    fn_7100075020(rumble, enable, &channels.bits);
+}
+
 void fn_7100e033c0(UnkGameManager* self, bool pause, bool keep) {
     if (pause) {
         fn_7100fdba30(MusicManager());
-        UnkSoundSystemMasks_ovb0074* sound = SoundSystem();
-        alignas(8) u32 mask = 1;
-        fn_7100108464(sound, true, &mask);
+        EnableSounds(g_unk_7101d4d820, true, UnkChannels_le033c0(1));
         fn_7100108b34(g_unk_7101d4d820, 5, true, 0.2f);
-        UnkTunableRumbleManager_b0068* rumble = RumbleManager();
-        alignas(8) u32 channels = 0x19;
-        fn_7100075020(rumble, true, &channels);
+        EnableRumble(RumbleManager(), true, UnkChannels_le033c0(0x19));
     } else {
         UnkModeHolder_le033c0* mode = static_cast<UnkModeHolder_le033c0*>(self->field_0x498);
         if (mode && mode->vf_0x68() && keep)
             return;
         fn_7100fdbbd0(MusicManager(), true);
         fn_7100108b34(g_unk_7101d4d820, 5, false, 0.2f);
-        UnkSoundSystemMasks_ovb0074* sound = SoundSystem();
-        alignas(8) u32 mask = 1;
-        fn_7100108464(sound, false, &mask);
-        UnkTunableRumbleManager_b0068* rumble = RumbleManager();
-        alignas(8) u32 channels = 0x19;
-        fn_7100075020(rumble, false, &channels);
+        EnableSounds(g_unk_7101d4d820, false, UnkChannels_le033c0(1));
+        EnableRumble(RumbleManager(), false, UnkChannels_le033c0(0x19));
     }
 }

@@ -987,7 +987,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1afb8,88,fn_7100b1afb8,unknown,unknown,O
 0x7100b1b010,16,fn_7100b1b010,unknown,unknown,O
 0x7100b1b020,16,fn_7100b1b020,unknown,unknown,O
-0x7100b1b030,204,fn_7100b1b030,unknown,unknown,M
+0x7100b1b030,204,fn_7100b1b030,unknown,unknown,O
 0x7100b1b0fc,20,fn_7100b1b0fc,unknown,unknown,O
 0x7100b1b110,40,fn_7100b1b110,unknown,unknown,O
 0x7100b1b138,48,fn_7100b1b138,unknown,gui?,O
@@ -1143,7 +1143,7 @@ address,size,name,name_source,subsystem,status
 0x7100b27cec,292,fn_7100b27cec,unknown,gui?,O
 0x7100b27e10,820,fn_7100b27e10,unknown,gui?,O
 0x7100b28144,1320,fn_7100b28144,unknown,gui?,O
-0x7100b2866c,904,fn_7100b2866c,unknown,gui?,U
+0x7100b2866c,904,fn_7100b2866c,unknown,gui?,O
 0x7100b289f4,336,fn_7100b289f4,unknown,gui?,O
 0x7100b28b44,2540,fn_7100b28b44,unknown,gui?,O
 0x7100b29530,596,fn_7100b29530,unknown,gui?,O
@@ -2835,7 +2835,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8ad14,504,GetTimeKeyAtGrowingWithDefaults,inferred,game/ai?,O
 0x7100b8af0c,228,fn_7100b8af0c,unknown,game/ai?,U
 0x7100b8aff0,236,fn_7100b8aff0,unknown,game/ai?,M
-0x7100b8b0dc,736,fn_7100b8b0dc,unknown,game/ai?,U
+0x7100b8b0dc,736,fn_7100b8b0dc,unknown,game/ai?,O
 0x7100b8b3bc,1068,fn_7100b8b3bc,unknown,game/ai?,M
 0x7100b8b7e8,340,fn_7100b8b7e8,unknown,game/ai?,O
 0x7100b8b93c,12,CAction::refl_Equals,reflection,game/ai,O

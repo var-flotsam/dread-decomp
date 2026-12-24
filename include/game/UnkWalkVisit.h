@@ -35,8 +35,7 @@ struct UnkWalk_ovb0274 {
     UnkWalkCallArgs_ovb0274 args;    // 0x8
     UnkWalkObject_ovb0274** cursor;  // 0x18
     u32 filter;                      // 0x20
-    u8 mask;                         // 0x24
-    u8 pad_0x25[3];
+    u32 mask;                        // 0x24
     bool active;  // 0x28
 
     bool Accepts(const UnkWalkObject_ovb0274* object, u32 kind) const {

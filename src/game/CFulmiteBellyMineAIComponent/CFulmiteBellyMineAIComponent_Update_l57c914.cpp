@@ -20,10 +20,11 @@ extern UnkBellyMineKey_b60 g_unk_7101649f70;  // reached through the GOT
 struct UnkBellyMineAI_l57c914;
 struct UnkBellyMineAI_l57d858;
 struct UnkFulmiteBellyMine_l57d518;
+struct UnkMineAI_l57cd48;
 struct UnkMineAI_l57d6f0;
 struct UnkMineAI_l57dccc;
 struct UnkMineAI3_ovb0132;
-void fn_710057cd48(UnkBellyMineAI_l57c914* self);
+void fn_710057cd48(UnkMineAI_l57cd48* self);
 void fn_710057dccc(UnkMineAI_l57dccc* self);
 void CFulmiteBellyMineAIComponent_PlayOrUpdateSoundVolumeAndPitch(UnkMineAI3_ovb0132* self, f32 volume, f32 pitch);
 void fn_710057d040(UnkBellyMineAI_l57c914* self, bool flag);
@@ -143,7 +144,7 @@ void fn_710057c914(UnkBellyMineAI_l57c914* self, f32 dt) {
     }
 
     if (state.pending_c)
-        fn_710057cd48(self);
+        fn_710057cd48(reinterpret_cast<UnkMineAI_l57cd48*>(self));
     if (state.pending_b) {
         state.pending_b = false;
         fn_710057dccc(reinterpret_cast<UnkMineAI_l57dccc*>(self));

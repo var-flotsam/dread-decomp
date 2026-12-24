@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100af4650,748,drafts/game/GUI/CBossRushReport/fn_7100af4650.cpp,operations,34.2,121,lean-r2kg,bss layout: original guards sit 0x20 into the unit .bss with other unit statics before/between; so it remateri
+0x7100af4650,748,drafts/game/GUI/CBossRushReport/CBossRushReport_BossName_laf4650.cpp,match,100.0,0,laneb8,byte match; held: check.py puts 3 references in class other (its merged statics' base and two list destructors) and names two guards without their statics

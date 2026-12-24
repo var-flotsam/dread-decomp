@@ -42,9 +42,13 @@ struct CScorpiusAIComponent {
     u8 pad_0x14cc1[3];
     f32 field_0x14cc4;
     f32 field_0x14cc8;
-    u8 pad_0x14ccc[8];
-    u32 field_0x14cd4;
-    u8 pad_0x14cd8[0xa8];
+    u8 pad_0x14ccc[4];
+    bool field_0x14cd0;  // the update keeps the body's collider in state 0x180 (fn_710069554c)
+    u8 pad_0x14cd1[3];
+    f32 field_0x14cd4;  // the time spent in the regenerating mask track while a defensive attack can start
+    u8 pad_0x14cd8[0x24];
+    f32 field_0x14cfc;  // counted up by the update while not negative (fn_710069554c)
+    u8 pad_0x14d00[0x80];
     bool field_0x14d80;  // the music is restored when a stage is entered (fn_71006935a4)
     u8 pad_0x14d81[3];
     s32 field_0x14d84;

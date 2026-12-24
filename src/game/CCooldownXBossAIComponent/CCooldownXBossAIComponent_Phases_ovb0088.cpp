@@ -156,8 +156,6 @@ struct UnkCooldownXPart_ovb0088 {
     UnkCooldownXGrab_ovb0088* grab;  // 0xf0
 };
 
-void fn_710113da34(UnkCooldownXPart_ovb0088* part, void* arg);
-
 struct UnkCooldownXReaction_ovb0088 {
     virtual void vf_0x0();
     void Set(bool a, bool b) {

@@ -277,44 +277,26 @@ void fn_7100160d50(u32 index, s32 value, u32 group) {
     Slot(group, index).dirty = true;
 }
 
+// NVN's formats for the engine's 0-16 (0x25, RGBA8, for the ones it has no counterpart for).
+extern const s32 g_unk_7101647fec[] __attribute__((visibility("hidden")));
+
 // NVN's format for one of the engine's (0-16; another is RGBA8, 0x25).
 static inline s32 NvnFormat(s32 format) {
-    switch (format) {
-    case 0:
-        return 1;
-    case 1:
-        return 0xd;
-    case 2:
-        return 0x19;
-    case 5:
-        return 0xa;
-    case 8:
-        return 0x2a;
-    case 9:
-        return 0x29;
-    case 10:
-        return 0x2e;
-    case 11:
-        return 0x3f;
-    case 12:
-        return 0x32;
-    case 13:
-        return 0x33;
-    case 14:
-        return 0x35;
-    case 15:
-        return 0x34;
-    case 16:
-        return 0x36;
-    default:
-        return 0x25;
-    }
+    if ((u32)format <= 16)
+        return g_unk_7101647fec[format];
+    return 0x25;
+}
+
+// Takes a texture's storage from a heap and gives the builder its place there.
+static inline void PlaceStorage(UnkGfxTexture* t, UnkGfxHeap*& heap, u32 size, u64 align) {
+    t->new_storage = fn_7100153a10(heap, t->storage, size, align);
+    u64 offset = reinterpret_cast<u64>(t->new_storage) - heap->base + align;
+    CallNvn(g_unk_716e29b148, fn_7100153df0(), heap, offset);
 }
 
 // Creates a texture in the next free record: sets up the builder, places the storage in the heap
 // for its kind, initialises the NVN texture and registers it with a free descriptor id. `out` is
 // null when there is no free record or the texture could not be initialised.
-// NON_MATCHING(functional): Control flow differ from the original (the heap is chosen with a csel of both GOT addresses after a 32-bit load of the flags, where the original reloads the flags byte and branches to one GOT load); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100160f60(UnkGfxTexture** out, s32 width, s32 height, s32 format, const u32& flags) {
     *out = nullptr;
     u32 n = g_unk_716e2a7568;
@@ -345,13 +327,11 @@ void fn_7100160f60(UnkGfxTexture** out, s32 width, s32 height, s32 format, const
     fn_71001604e0(fn_7100153df0(), t->format);
     u64 align = CallNvn(g_unk_716e29b140, fn_7100153df0());
     u64 size = CallNvn(g_unk_716e29b138, fn_7100153df0());
-    UnkGfxHeap** heap = &g_unk_716e2a76a8;
-    if (flags & 8)
-        heap = &g_unk_716e2a76b0;
     u32 total = size + align;
-    t->new_storage = fn_7100153a10(*heap, t->storage, total, align);
-    u64 offset = reinterpret_cast<u64>(t->new_storage) - (*heap)->base + align;
-    CallNvn(g_unk_716e29b148, fn_7100153df0(), *heap, offset);
+    if (flags & 8)
+        PlaceStorage(t, g_unk_716e2a76b0, total, align);
+    else
+        PlaceStorage(t, g_unk_716e2a76a8, total, align);
     if (!CallNvn(g_unk_716e29b288, t->texture, fn_7100153df0()))
         return;
     s32 id;

@@ -1823,7 +1823,7 @@ address,size,name,name_source,subsystem,status
 0x71010513b4,380,fn_71010513b4,unknown,engine/reflection?,O
 0x7101051530,152,fn_7101051530,unknown,game/components?,O
 0x71010515c8,444,fn_71010515c8,unknown,game/core?,O
-0x7101051784,1804,fn_7101051784,unknown,script/bindings?,U
+0x7101051784,1804,fn_7101051784,unknown,script/bindings?,O
 0x7101051e90,368,fn_7101051e90,unknown,game?,O
 0x7101052000,104,fn_7101052000,unknown,unknown,O
 0x7101052068,288,fn_7101052068,unknown,unknown,O
@@ -3190,7 +3190,7 @@ address,size,name,name_source,subsystem,status
 0x7101091fb0,76,lua_bind::ScenarioAllowsToStopMusicInPlayerDeath,string,script/bindings,O
 0x7101092000,100,lua_bind::IsInGameMusicStateLocked,string,script/bindings,O
 0x7101092070,224,lua_bind::SetInGameMusicState,string,script/bindings,O
-0x7101092150,832,lua_bind::GetAvailableMusicStreams,string,script/bindings,U
+0x7101092150,832,lua_bind::GetAvailableMusicStreams,string,script/bindings,O
 0x7101092490,108,lua_bind::SetInGameMenuPausesMusic,string,script/bindings,O
 0x7101092500,108,lua_bind::SetMapMenuPausesMusic,string,script/bindings,O
 0x7101092570,88,lua_bind::EnableSFX,string,script/bindings,O
@@ -3358,7 +3358,7 @@ address,size,name,name_source,subsystem,status
 0x71010981d0,1156,lua_bind::CreateMenuComposition,string,script/bindings,O
 0x7101098660,344,lua_bind::CreateCompInstanceEx,string,script/bindings,O
 0x71010987c0,224,lua_bind::CreateMSCPInstanceEx,string,script/bindings,O
-0x71010988a0,1720,lua_bind::SetMenuListValues,string,script/bindings,U
+0x71010988a0,1720,lua_bind::SetMenuListValues,string,script/bindings,m
 0x7101098f60,396,lua_bind::SetMenuListValue,string,script/bindings,O
 0x71010990f0,600,lua_bind::CreateHUDRoot,string,script/bindings,O
 0x7101099350,192,lua_bind::SetProperties,string,script/bindings,O
@@ -3478,7 +3478,7 @@ address,size,name,name_source,subsystem,status
 0x710109e954,36,fn_710109e954,unknown,unknown,O
 0x710109e978,188,fn_710109e978,unknown,unknown,O
 0x710109ea40,140,fn_710109ea40,unknown,unknown,O
-0x710109ead0,2088,fn_710109ead0,unknown,engine/reflection?,U
+0x710109ead0,2088,fn_710109ead0,unknown,engine/reflection?,O
 0x710109f300,140,fn_710109f300,unknown,unknown,O
 0x710109f390,24,fn_710109f390,unknown,script/bindings?,O
 0x710109f3b0,40,lua_bind::Load_caf720,string,script/bindings,O
@@ -3886,9 +3886,9 @@ address,size,name,name_source,subsystem,status
 0x71010bf250,428,fn_71010bf250,unknown,script/bindings?,O
 0x71010bf400,768,fn_71010bf400,unknown,unknown,m
 0x71010bf700,1748,fn_71010bf700,unknown,script/bindings?,U
-0x71010bfde0,1164,fn_71010bfde0,unknown,script/bindings?,U
+0x71010bfde0,1164,fn_71010bfde0,unknown,script/bindings?,O
 0x71010c0270,120,fn_71010c0270,unknown,script/bindings?,O
-0x71010c02f0,2016,fn_71010c02f0,unknown,script/bindings?,U
+0x71010c02f0,2016,fn_71010c02f0,unknown,script/bindings?,O
 0x71010c0ad0,104,fn_71010c0ad0,unknown,script/bindings?,O
 0x71010c0b40,104,fn_71010c0b40,unknown,script/bindings?,O
 0x71010c0bb0,284,fn_71010c0bb0,unknown,unknown,O
@@ -4388,7 +4388,7 @@ address,size,name,name_source,subsystem,status
 0x71010db7f8,80,fn_71010db7f8,unknown,game/player?,O
 0x71010db848,8,fn_71010db848,unknown,game/player?,O
 0x71010db850,8,fn_71010db850,unknown,game/player?,O
-0x71010db858,960,fn_71010db858,unknown,game/player?,U
+0x71010db858,960,fn_71010db858,unknown,game/player?,m
 0x71010dbc18,164,fn_71010dbc18,unknown,game/player?,O
 0x71010dbcbc,4,fn_71010dbcbc,unknown,game/player?,O
 0x71010dbcc0,148,fn_71010dbcc0,unknown,game/player?,O
@@ -4612,7 +4612,7 @@ address,size,name,name_source,subsystem,status
 0x71010e8ff8,388,fn_71010e8ff8,unknown,game?,O
 0x71010e917c,424,fn_71010e917c,unknown,game?,O
 0x71010e9324,2304,fn_71010e9324,unknown,game?,U
-0x71010e9c24,1984,fn_71010e9c24,unknown,game?,U
+0x71010e9c24,1984,fn_71010e9c24,unknown,game?,O
 0x71010ea3e4,264,fn_71010ea3e4,unknown,game?,O
 0x71010ea4ec,16,fn_71010ea4ec,unknown,game?,O
 0x71010ea4fc,28,fn_71010ea4fc,unknown,game?,O

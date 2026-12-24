@@ -29,7 +29,6 @@ struct UnkComponent_l771064;
 struct UnkUnit_l771358;
 struct UnkScaled370_b66a2;
 struct UnkHashTable;
-void fn_7100771064(UnkComponent_l771064* self);
 void fn_7100771358(UnkUnit_l771358* self);
 void fn_71002b24d0(UnkScaled370_b66a2* self, f32 value);
 void fn_71002b26fc(UnkHashTable* self, u16 id, u8 kind);

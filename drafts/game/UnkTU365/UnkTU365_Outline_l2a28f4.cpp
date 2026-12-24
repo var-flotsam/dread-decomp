@@ -5,10 +5,9 @@
 #include "base/UnkNoArg.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkTU365.h"
 #include "game/UnkTileOutline.h"
 #include "types.h"
-
-extern char g_unk_7101a20f00[];
 
 struct UnkSubNode_l2a28f4 {
     u8 pad_0x0[0x10];

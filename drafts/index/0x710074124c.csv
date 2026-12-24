@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710074124c,2140,drafts/game/CFlockingSwarmControllerComponent/fn_710074124c.cpp,control flow,8.8,488,lean-r6kb,same calls and math; but block placement (cruise block out of line); register/spill choices and flag-word load
+0x710074124c,2140,drafts/game/CFlockingSwarmControllerComponent/CFlockingSwarmControllerComponent_Steer_l74124c.cpp,registers or order,86.4,73,lanea5,the same instructions; two float operations a few places off (radius * n in the gather part; the 0.7 compare after GatherWeight) and callee-saved registers swapped; taking the member's size before field_0x6b is cleared; making sum before offset and working out the spread before fn_7100745e24 leaves 8 instructions (the permuter)

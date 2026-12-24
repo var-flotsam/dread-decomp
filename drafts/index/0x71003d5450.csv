@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003d5450,908,drafts/game/CAutsniperShootAttack/fn_71003d5450.cpp,operations,4.0,213,lean-oc1,limit pick selects pointers and loads floats where the original loads min/max as ints and selects values; fram
+0x71003d5450,908,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_GoTo_l3d5450.cpp,operations,79.3,47,laneb8,same size and instruction count (227); left: the limit pick loads x alone then y and z in pairs and picks x; z

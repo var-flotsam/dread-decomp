@@ -2171,7 +2171,7 @@ address,size,name,name_source,subsystem,status
 0x7100085afc,476,fn_7100085afc,unknown,engine/base?,O
 0x7100085cd8,144,fn_7100085cd8,unknown,engine/base?,O
 0x7100085d68,36,fn_7100085d68,unknown,engine/base?,O
-0x7100085d8c,292,fn_7100085d8c,unknown,engine/base?,M
+0x7100085d8c,292,fn_7100085d8c,unknown,engine/base?,O
 0x7100085eb0,408,fn_7100085eb0,unknown,engine/base?,O
 0x7100086048,148,fn_7100086048,unknown,engine/base?,O
 0x71000860dc,224,fn_71000860dc,unknown,engine/base?,O

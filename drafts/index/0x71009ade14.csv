@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009ade14,764,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_Ceiling_l9ade14.cpp,operations,79.6,39,lean-c2,same 191 instructions; schedule of the hash constants and fadd/fccmp near the end; add x25 placement in the pr

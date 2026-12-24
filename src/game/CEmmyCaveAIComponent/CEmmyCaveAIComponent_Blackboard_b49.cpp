@@ -47,12 +47,13 @@ struct UnkEmmyCaveAI_b49 {
     }
 };
 
-void fn_7100540430(UnkEmmyCaveAI_b49* self);
+struct UnkEmmyAI_l540430;
+void fn_7100540430(UnkEmmyAI_l540430* self);
 struct UnkEmmyAI_l557ae4;
 void fn_7100557ae4(UnkEmmyAI_l557ae4* self);
 
 void CEmmyCaveAIComponent_ReadForceGrab2FromBlackboard(UnkEmmyCaveAI_b49* self) {
-    fn_7100540430(self);
+    fn_7100540430(reinterpret_cast<UnkEmmyAI_l540430*>(self));
     UnkGameManager* manager = g_unk_7101d47310;
     if (!manager->field_0x608)
         return;

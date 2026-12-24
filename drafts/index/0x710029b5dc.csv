@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710029b5dc,2228,drafts/game/UnkTU365/fn_710029b5dc.cpp,control flow,24.3,418,lean-r6k,"stack frame 0x10 larger (spills); def push reuses count ins | 2026-12-08: builds since UnkGameManagerIdTable has field_0x6c0 (id table fold); does not match (control flow, 24.3%)"

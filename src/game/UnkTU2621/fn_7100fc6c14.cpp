@@ -1,3 +1,5 @@
+// Unit 2621: once the user's save is mounted, opens the file of the save device g_unk_71729f0020 and reads the
+// object from it (fn_71010477f0); 0 when it was read, else 5. Names and layouts are placeholders.
 #include "game/UnkTU2621.h"
 #include "types.h"
 #include "base/UnkCloneHelpers.h"
@@ -16,7 +18,7 @@ using base::reflection::ReflectedObject;
 
 struct UnkSaveState_7100fc6c14 {
     u8 pad_0x0[0x10];
-    bool field_0x10;  // 0x10
+    u8 mount_pending;  // 0x10
 };
 
 struct UnkSaveDevice_7100fc6c14 {
@@ -36,19 +38,19 @@ struct UnkSaveObject_7100fc6c14 {
     virtual void vf_0x18();
 };
 
-// Mounts the user's save while the flag at +0x10 asks for it; true once the flag is clear.
-static inline bool EnsureMounted(UnkSaveState_7100fc6c14* self) {
-    if (self->field_0x10) {
+// Mounts the user's save while the flag asks for it; nonzero once the flag is clear.
+static inline s32 EnsureMounted(UnkSaveState_7100fc6c14* self) {
+    if (self->mount_pending) {
         fn_71001329f0();
-        if (!static_cast<u32>(fn_7100fc3510()))
-            self->field_0x10 = false;
+        if (static_cast<u32>(fn_7100fc3510()))
+            return !self->mount_pending;
+        self->mount_pending = false;
     }
-    return !self->field_0x10;
+    return true;
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 s32 fn_7100fc6c14(UnkSaveState_7100fc6c14* self, UnkSaveObject_7100fc6c14* obj) {
-    bool mounted = EnsureMounted(self);
+    s32 mounted = EnsureMounted(self);
     s32 result = 5;
     if (obj && mounted) {
         auto* device = reinterpret_cast<UnkSaveDevice_7100fc6c14*>(g_unk_71729f0020);

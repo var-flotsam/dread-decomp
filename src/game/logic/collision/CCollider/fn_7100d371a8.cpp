@@ -1,5 +1,6 @@
 // game::logic::collision::CCollider unit: stores a flag byte and calls virtual slot 0xa8 on each
 // child in the inline array at +0x168 (count at +0x164). Names and layouts are placeholders.
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 struct UnkColliderChild {
@@ -31,14 +32,11 @@ struct UnkColliderA {
     u8 pad_0x0[0x6b];
     u8 flag;  // 0x6b
     u8 pad_0x6c[0xf8];
-    u32 count;  // 0x164
-    UnkColliderChild* children[1];  // 0x168
+    base::UnkCountedArray<UnkColliderChild*, 1> children;  // 0x164, capacity unknown
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100d371a8(UnkColliderA* self, u32 value) {
     self->flag = value & 1;
-    UnkColliderChild** data = self->children;
-    for (UnkColliderChild** it = data; it != data + self->count; ++it)
+    for (UnkColliderChild** it = self->children.begin(); it != self->children.end(); ++it)
         (*it)->vf_0xa8();
 }

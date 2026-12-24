@@ -110,7 +110,7 @@ extern const UnkColor g_unk_7101aa00a8;
 extern const UnkColor g_unk_7101aa00b8;
 extern const UnkColor g_unk_7101aa00c8;
 
-const char32_t* fn_7100af4650(s32 id, u32 flags);
+const CStrId& fn_7100af4650(u32 boss, bool practice);  // The text id of a boss's name.
 void fn_71011cfc24(UnkGuiObj* object, const UnkColor& color, u32 value);
 f32 fn_7100dce130(UnkStats* stats);
 

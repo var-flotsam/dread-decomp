@@ -135,7 +135,8 @@ static_assert(__builtin_offsetof(UnkVulkranAI_l6dbd50, second) == 0x14760, "layo
 
 struct UnkVulkranAI_l6dc258;
 void fn_71006dc258(UnkVulkranAI_l6dc258* self, f32 dt);
-void fn_71006dc528(UnkVulkranAI_l6dbd50* self, f32 dt);
+struct UnkVulkranAI_l6dc528;
+void fn_71006dc528(UnkVulkranAI_l6dc528* self, f32 dt);
 
 static inline f32 Random01() {
     return static_cast<f32>((rand() & 0x7fff) * (1.0 / 32767.0));
@@ -196,7 +197,7 @@ void fn_71006dbd50(UnkVulkranAI_l6dbd50* self, f32 dt) {
         }
     }
 
-    fn_71006dc528(self, dt);
+    fn_71006dc528(reinterpret_cast<UnkVulkranAI_l6dc528*>(self), dt);
 
     self->first.RemoveDead();
     self->second.RemoveDead();

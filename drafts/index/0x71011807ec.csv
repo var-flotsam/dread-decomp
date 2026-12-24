@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71011807ec,2216,drafts/game/CAreaSoundComponent/fn_71011807ec.cpp,match,100.0,0,free-matches-20261215,both byte-match when they share this one file; held: check.py classes 8 (fn_71011807ec) and 4 (fn_7101181094) of their static references as other; which no standing approval covers

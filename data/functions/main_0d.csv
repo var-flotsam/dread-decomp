@@ -2030,9 +2030,9 @@ address,size,name,name_source,subsystem,status
 0x7100d36d30,116,fn_7100d36d30,unknown,game/components?,O
 0x7100d36da4,128,CCollider_SetShape,inferred,unknown,O
 0x7100d36e24,120,fn_7100d36e24,unknown,game/components?,O
-0x7100d36e9c,584,fn_7100d36e9c,unknown,unknown,M
+0x7100d36e9c,584,fn_7100d36e9c,unknown,unknown,O
 0x7100d370e4,196,fn_7100d370e4,unknown,game?,O
-0x7100d371a8,96,fn_7100d371a8,unknown,unknown,M
+0x7100d371a8,96,fn_7100d371a8,unknown,unknown,O
 0x7100d37208,112,fn_7100d37208,unknown,unknown,O
 0x7100d37278,100,fn_7100d37278,unknown,unknown,O
 0x7100d372dc,88,fn_7100d372dc,unknown,unknown,O
@@ -4847,7 +4847,7 @@ address,size,name,name_source,subsystem,status
 0x7100daaf3c,260,fn_7100daaf3c,unknown,game/ai?,U
 0x7100dab040,1164,fn_7100dab040,unknown,game/ai?,O
 0x7100dab4cc,336,fn_7100dab4cc,unknown,game/ai?,O
-0x7100dab61c,928,fn_7100dab61c,unknown,game/ai?,U
+0x7100dab61c,928,fn_7100dab61c,unknown,game/ai?,O
 0x7100dab9bc,12,fn_7100dab9bc,unknown,game/ai?,O
 0x7100dab9c8,12,fn_7100dab9c8,unknown,game/ai?,O
 0x7100dab9d4,12,fn_7100dab9d4,unknown,game/ai?,O
@@ -4960,7 +4960,7 @@ address,size,name,name_source,subsystem,status
 0x7100db3800,280,fn_7100db3800,unknown,unknown,O
 0x7100db3918,452,fn_7100db3918,unknown,ai/behaviortree?,O
 0x7100db3adc,76,fn_7100db3adc,unknown,game/characters?,O
-0x7100db3b28,1020,fn_7100db3b28,unknown,engine/reflection?,U
+0x7100db3b28,1020,fn_7100db3b28,unknown,engine/reflection?,O
 0x7100db3f24,376,fn_7100db3f24,unknown,game/characters?,U
 0x7100db409c,40,fn_7100db409c,unknown,game/ai?,O
 0x7100db40c4,24,fn_7100db40c4,unknown,game/ai?,O
@@ -5428,7 +5428,7 @@ address,size,name,name_source,subsystem,status
 0x7100de07c4,264,fn_7100de07c4,unknown,game?,O
 0x7100de08cc,36,fn_7100de08cc,unknown,game?,O
 0x7100de08f0,960,fn_7100de08f0,unknown,game?,O
-0x7100de0cb0,1752,fn_7100de0cb0,unknown,game?,U
+0x7100de0cb0,1752,fn_7100de0cb0,unknown,game?,O
 0x7100de1388,36,CExplosionGfx_GetMaxOfLengthAndRandomDelay,inferred,game?,O
 0x7100de13ac,612,fn_7100de13ac,unknown,game?,O
 0x7100de1610,28,CExplosionGfx::refl_GetDynamicClass,reflection,game,O

@@ -327,7 +327,6 @@ struct UnkRegion_710027a41c;      // a cell record (src/game/navmesh/CNavMesh/fn
 struct UnkSegment2D_71001262e0;   // a segment's two points (src/game/malloc/fn_71001262e0.cpp)
 
 bool fn_71006f379c(const UnkDirectionFilter* self, const UnkSegment2D* seg);
-bool fn_71002afc84(const Cell* cell, const u8* side, u32 flags);
 
 // The state of a nearest-side search through the mesh's bounding-box tree: the point, the cell
 // flags, two optional callbacks (a side filter and a segment verdict: 0 defers to the direction
@@ -895,7 +894,6 @@ struct UnkNavMeshItem;  // src/game/navmesh/UnkNavMeshItem.cpp
 // from the other item by fn_71002b525c, read by fn_71002b5338 (src/base/UnkKeyListRead.cpp) and
 // destroyed by fn_71002b52a4.
 struct UnkNavLoadLink;
-void fn_71002b525c(UnkNavLoadLink* self, UnkNavMeshItem* item);
 struct UnkKeyList;
 void fn_71002b5338(UnkKeyList* self, base::global::CRntFile* file);
 
