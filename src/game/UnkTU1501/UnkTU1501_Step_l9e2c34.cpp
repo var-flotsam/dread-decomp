@@ -9,6 +9,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -55,16 +56,6 @@ struct UnkSlomoTunable_l9e2c34 {
     u8 pad_0x0[0x2c];
     f32 scale;  // 0x2c
 };
-
-struct UnkStaticZero_71726b5354 {
-    u32 value;
-    UnkStaticZero_71726b5354() : value(0) {}
-};
-
-inline const UnkStaticZero_71726b5354& UnkGetStaticZero_71726b5354() {
-    static UnkStaticZero_71726b5354 s_value;
-    return s_value;
-}
 
 // What reacts to the movement (+0x2d08).
 struct UnkReaction_l9e2c34;

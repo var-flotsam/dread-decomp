@@ -60,7 +60,7 @@ struct UnkPathOwner_l2ec304 {
 static_assert(__builtin_offsetof(UnkPathOwner_l2ec304, entries) == 0x78, "UnkPathOwner_l2ec304 layout");
 
 // The id's string, counting the read.
-inline const CRntString* CountedString(const CStrId& id) {
+static inline const CRntString* CountedString(const CStrId& id) {
     ++id.data->reads;
     return &id.data->String();
 }
