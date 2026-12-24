@@ -5822,6 +5822,7 @@ generated:0x71012040c8,unresolved,3,
 0x71004d9014,unresolved,7,
 0x71004db05c,unresolved,3,"classes: own-static 3; by: var-flotsam; on: 2026-12-20; why: PR #1287 (batch nodraft1220): byte matches whose only unchecked references are their own local static and guard (0x71004db05c) or header inline-helper statics and guards (EnsureStringPool with a destructor registration, UnkMaskOf<UnkMusicMaskTag>::All/None); standing classes own-static, inline-static-dtor, inline-static"
 0x71004f7570,unresolved,8,classes: inline-static 8; by: Claude; on: 2026-12-23; why: cloud4: byte matches whose only unchecked references are header inline helpers' statics and their guards (the string pool's holder with its destructor registration; the channel masks AllChannels and NoChannels)
+0x71004f7ca4,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/laneb6-20261223: every instruction matches; the four references are the string pool holder of the inline base::global::EnsureStringPool (one) and its guard variable (three), whose destructor is registered at exit"
 0x71004faad4,unresolved,4,
 0x71004fbd00,unresolved,9,"classes: own-static 9; by: Claude; on: 2026-12-23; why: byte match of #1347: every reference counted is a function-local static of the function or of its inline helper, that static's guard, or the function's own jump table"
 0x7100507d24,unresolved,4,
