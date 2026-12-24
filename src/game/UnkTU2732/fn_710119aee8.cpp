@@ -7,61 +7,55 @@
 #include "game/UnkTU2732.h"
 #include "types.h"
 
-struct UnkVec4_l19aee8 {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
+namespace {
 
-    UnkVec4_l19aee8() : x(0.0f), y(0.0f), z(0.0f), w(0.0f) {}
+// The pooled array and what comes before it.
+struct UnkHeader_l19aee8 {
+    char* vtable;
+    u32 field_0x8;
+    void* data;       // 0x10
+    u32 count;        // 0x18
+    u32 capacity;     // 0x1c
+    base::IAllocator* allocator;  // 0x20
+    u32 flags;        // 0x28
+
+    explicit UnkHeader_l19aee8(u32 flags)
+        : vtable(g_unk_7101cb5328 + 0x10), field_0x8(0), data(nullptr), count(0), capacity(0),
+          allocator(GetDefaultAllocator()), flags(flags) {}
 };
 
 struct UnkSlot_l19aee8 {
-    u64 field_0x0;
+    u32 field_0x0;
+    u32 field_0x4;
     u32 field_0x8;
-    UnkVec4_l19aee8 field_0xc[8];
+    f32 field_0xc[32];
     u32 field_0x8c;
 
-    UnkSlot_l19aee8() : field_0x0(0), field_0x8(0), field_0x8c(0xfe) {}
+    UnkSlot_l19aee8() : field_0x0(0), field_0x4(0), field_0x8(0), field_0x8c(0xfe) {
+        for (f32& value : field_0xc)
+            value = 0.0f;
+    }
 };
 static_assert(sizeof(UnkSlot_l19aee8) == 0x90, "UnkSlot_l19aee8 layout");
 
-struct UnkArray_l19aee8 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    base::IAllocator* allocator;
-    u32 flags;
-
-    explicit UnkArray_l19aee8(u32 flags)
-        : data(nullptr), count(0), capacity(0), allocator(GetDefaultAllocator()), flags(flags) {}
-};
-
 struct UnkObject_l19aee8 {
-    void* vtable;
-    u32 field_0x8;
-    UnkArray_l19aee8 array;
-    UnkSlot_l19aee8 slots[60];
+    UnkHeader_l19aee8 header;
+    UnkSlot_l19aee8 slots[60];  // 0x30
     u32 field_0x21f0;
     bool field_0x21f4;
     f32 field_0x21f8;
     f32 field_0x21fc;
     bool field_0x2200;
+
+    UnkObject_l19aee8()
+        : header(0x13), field_0x21f0(0), field_0x21f4(true), field_0x21f8(0.0f), field_0x21fc(60.0f),
+          field_0x2200(false) {}
 };
 static_assert(__builtin_offsetof(UnkObject_l19aee8, field_0x21f0) == 0x21f0, "UnkObject_l19aee8 layout");
 
-// The object's constructor, written out.
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+}  // namespace
+
+// The object's constructor.
 void fn_710119aee8(void* self) {
-    auto* obj = static_cast<UnkObject_l19aee8*>(self);
-    obj->vtable = g_unk_7101cb5328 + 0x10;
-    obj->field_0x8 = 0;
-    new (&obj->array) UnkArray_l19aee8(0x13);
-    for (UnkSlot_l19aee8& slot : obj->slots)
-        new (&slot) UnkSlot_l19aee8();
-    obj->field_0x21f0 = 0;
-    obj->field_0x21f4 = true;
-    obj->field_0x21f8 = 0.0f;
-    obj->field_0x21fc = 60.0f;
-    obj->field_0x2200 = false;
+    new (self) UnkObject_l19aee8();
 }

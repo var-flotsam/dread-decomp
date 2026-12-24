@@ -26,17 +26,22 @@ struct UnkCacheCursor_l085d8c {
     UnkCacheCursor_l085d8c(UnkCacheNode_l085d8c* n, UnkCacheSet_l085d8c* s, u32 b)
         : node(n), set(s), bucket(b), version(s ? s->version : 0) {}
     bool Valid() const { return set && set->version == version; }
+    // Moves to the next node; a set changed since the walk began ends it.
     void Next() {
-        node = node->next;
-        if (node)
+        if (!Valid()) {
+            node = nullptr;
+            set = nullptr;
+            bucket = -1;
             return;
-        do {
+        }
+        node = node->next;
+        while (!node) {
             if (++bucket >= set->buckets.count) {
                 node = nullptr;
                 return;
             }
             node = set->buckets.data[bucket];
-        } while (!node);
+        }
     }
 };
 
@@ -46,7 +51,6 @@ template <> struct base::UnkChainedSetTraits<UnkTag_l085d8c> {
 };
 struct UnkTrivialKey_l085d8c {};
 
-// NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100085d8c(void* member) {
     auto* set = static_cast<UnkCacheSet_l085d8c*>(member);
     UnkCacheCursor_l085d8c cur(set->first_node, set, set->first_bucket);
@@ -55,8 +59,6 @@ void fn_7100085d8c(void* member) {
             cur.node->value->Delete();
             cur.node->value = nullptr;
         }
-        if (!cur.Valid())
-            break;
     }
     base::refl_ChainedSetClear<UnkTag_l085d8c, UnkTrivialKey_l085d8c, 0x10>(reinterpret_cast<char*>(set));
 }
