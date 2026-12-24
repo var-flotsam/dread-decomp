@@ -32,6 +32,8 @@ bool fn_71002847a4(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode
                    const UnkObject_0x100* data, u32* result);
 u32 fn_7100283204(UnkNavSearchState* self, UnkNavNodeHead* node);
 u32 fn_71002842e4(UnkTU356Search* self, UnkTU356Node* node);
+// The point a path crosses a cell side at.
+UnkPoint_l284cac fn_71002860bc(UnkNavMeshQueryState* self, u16 cell, u8 side);
 
 struct UnkSize2f {
     f32 x, y;
@@ -123,17 +125,14 @@ struct UnkNavNodePool_l283970 {
 };
 static_assert(__builtin_offsetof(UnkNavNodePool_l283970, nodes) == 0x7098, "layout");
 
-static inline void AddNode_l283970(UnkNavNode_l283970* nodes, u32& count, const UnkNavNode_l283970& node) {
-    new (nodes + count) UnkNavNode_l283970(node);
-    ++count;
-}
-
-// A new node of the search's pool.
 static inline UnkNavNode_l283970* NewNode_l283970(UnkNavMeshQueryState* self) {
     UnkNavNodePool_l283970& pool = reinterpret_cast<UnkNavNodePool_l283970&>(*self);
-    UnkNavNode_l283970* nodes = pool.nodes;
-    AddNode_l283970(nodes, pool.count, UnkNavNode_l283970());
-    return nodes + pool.count - 1;
+    {
+        const UnkNavNode_l283970 node;
+        new (pool.nodes + pool.count) UnkNavNode_l283970(node);
+        ++pool.count;
+    }
+    return pool.nodes + pool.count - 1;
 }
 
 // Opens a node reached from the start.
@@ -213,8 +212,9 @@ void fn_7100283970(UnkNavMeshQueryState* self) {
                 CNavMesh_GetVertex(mesh, ends.b);
                 UnkNavNode_l283970* next = NewNode_l283970(self);
                 next->Init(self->mesh, edge->field_0x2, edge->pad_0x4[0], 1,
-                           reinterpret_cast<const UnkNavPathPoint&>(static_cast<const UnkPoint_l284cac&>(
-                               fn_71002860bc(self, edge->field_0x2, edge->pad_0x4[0]))));
+                           reinterpret_cast<const UnkNavPathPoint&>(
+                               static_cast<const UnkPoint_l284cac&>(
+                                   fn_71002860bc(self, edge->field_0x2, edge->pad_0x4[0]))));
                 OpenNext_l283970(self, next, node);
             }
         }

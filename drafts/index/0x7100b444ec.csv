@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b444ec,1360,drafts/game/UnkTU1689/UnkTU1689_Magnet_lb444ec.cpp,operations,93.5,22,cloud6,the same 340 instructions; another order in two blocks: the zero before the add in the reset branch; and the s
+0x7100b444ec,1360,drafts/game/UnkTU1689/UnkTU1689_Magnet_lb444ec.cpp,operations,95.0,17,lanec14,the same 340 instructions; only the float block of the pull (instructions 274-296) is in another order: the or

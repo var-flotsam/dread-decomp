@@ -275,7 +275,7 @@ static_assert(__builtin_offsetof(UnkAutoolOwner_l3c366c, spawn_point_ref) == 0x3
 
 struct UnkAutoolSmartObject_l3c366c : UnkWeakTarget {
     u8 pad_0x8[0x50];
-    bool waits;  // 0x58: the owner starts at the object and plays its action
+    bool autool_skips_spawn_anim;  // 0x58
 };
 
 struct UnkAutoolAI_l3c366c {
@@ -392,7 +392,7 @@ void fn_71003c366c(UnkAutoolAI_l3c366c* self) {
                         state.animation_link.Disconnect();
                         if (target)
                             state.animation_link.Connect(target);
-                        if (smart_object->waits) {
+                        if (smart_object->autool_skips_spawn_anim) {
                             UnkSendAction(animation, kWaitingAction, kMainTrack, 0x81, g_action_blend_time_zero,
                                           g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
                         } else {
@@ -412,7 +412,7 @@ void fn_71003c366c(UnkAutoolAI_l3c366c* self) {
                     SetSectionValue_l3c366c(blackboard, g_unk_71726b7cb8, name,
                                             reinterpret_cast<const CVector3D*>(&point));
                 }
-                smart_object->waits = false;
+                smart_object->autool_skips_spawn_anim = false;
             } else {
                 state.follows_path = true;
             }

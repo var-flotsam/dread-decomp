@@ -1,6 +1,7 @@
 // Unit 811 (CEmmyAIComponent hint): takes a pending state change once the target point is within the tuned
 // range of the enemy movement, or lies directly behind it. Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -22,11 +23,9 @@ struct UnkContext_l54f8e8 {
 
 struct UnkMovement_l54f8e8 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x974 - 0x8];
-    f32 x;  // 0x974
-    f32 y;
+    base::math::CVector2D position;  // 0x974
     u8 pad_0x97c[0x9dc - 0x97c];
-    f32 dir_x;  // 0x9dc
-    f32 dir_y;
+    base::math::CVector2D direction;  // 0x9dc
 };
 
 struct UnkOwner_l54f8e8 {
@@ -52,10 +51,6 @@ struct UnkEmmyAI_l54f8e8 {
 
 void fn_710055aaa0(UnkEmmyAI_l54f8e8* self, u32 mode, void* arg);
 
-inline base::math::CVector2D operator-(const base::math::CVector2D& a, const base::math::CVector2D& b) {
-    return {a.x - b.x, a.y - b.y};
-}
-
 inline bool IsNear_l54f8e8(f32 a, f32 b) {
     return b - 0.1f <= a && b + 0.1f >= a;
 }
@@ -69,16 +64,18 @@ void fn_710054f8e8(UnkEmmyAI_l54f8e8* self) {
         fn_71010cc3a4(movement) != 1)
         return;
 
-    base::math::CVector2D position = {movement->x, movement->y};
+    const base::math::CVector2D position = movement->position;
     s32 state = transition.state;
     UnkRanges_l54f8e8* ranges = transition.context->Ranges();
     base::math::CVector2D delta = transition.target - position;
     f32 range = state == 1 ? ranges->field_0x198 : ranges->field_0x194;
-    f32 distance_sq = delta.x * delta.x + delta.y * delta.y;
+    f32 distance_sq = LengthSq(delta);
 
     u32 mode;
     if (distance_sq < 1000000.0f && !(distance_sq < range * range)) {
-        f32 dot = delta.y * movement->dir_y + delta.x * movement->dir_x;
+        const base::math::CVector2D direction = movement->direction;
+        const f32 along_y = delta.y * direction.y;
+        const f32 dot = delta.x * direction.x + along_y;
         if (!(dot < 0.0f && IsNear_l54f8e8(distance_sq, dot * dot)))
             return;
         mode = 0;

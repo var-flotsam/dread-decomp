@@ -21,7 +21,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkMinimapManager_e903ec;
-struct UnkMinimapManager;
+struct UnkMinimapManager_le90540;
 struct UnkMinimapManager_le907e4;
 struct UnkMinimapManager_le93848;
 struct UnkMinimapScene_le90c28;
@@ -32,7 +32,7 @@ void fn_7100b3d140(void* self, bool first);
 void fn_7100b414e8(UnkMapMenuController* self);
 void fn_7100e8f9c0(UnkMinimapSetter_b0200* self, bool flag);
 void fn_7100e903ec(UnkMinimapManager_e903ec* self, f32 dt);
-void fn_7100e90540(UnkMinimapManager* self, f32 dt);
+void fn_7100e90540(UnkMinimapManager_le90540* self, f32 dt);
 void fn_7100e906bc(UnkMmOwner_b0199* self);
 void fn_7100e907e4(UnkMinimapManager_le907e4* self, f32 dt);
 void fn_7100e90c28(UnkMinimapScene_le90c28* self);
@@ -82,7 +82,7 @@ void fn_7100e8fe8c(UnkMinimapManager_e9336c* self, f32 dt) {
     }
     opacity *= fn_71000763c0(dt, &self->fade_curve);
     fn_710019c564(self->viewport->view->color_target, 1.0f, 1.0f, 1.0f, opacity);
-    fn_7100e90540(reinterpret_cast<UnkMinimapManager*>(self), dt);
+    fn_7100e90540(reinterpret_cast<UnkMinimapManager_le90540*>(self), dt);
 
     const bool visible = !(is_closing | paused) & (opacity > 0.0f);
     const bool redraw = fn_710002fb70(self->timer) | self->redraw | visible;

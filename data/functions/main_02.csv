@@ -964,7 +964,7 @@ address,size,name,name_source,subsystem,status
 0x7100221b00,60,fn_7100221b00,unknown,media?,O
 0x7100221b3c,524,fn_7100221b3c,unknown,media?,O
 0x7100221d48,1400,fn_7100221d48,unknown,media?,U
-0x71002222c0,1380,fn_71002222c0,unknown,media?,U
+0x71002222c0,1380,fn_71002222c0,unknown,media?,O
 0x7100222824,36,fn_7100222824,unknown,media?,O
 0x7100222848,36,fn_7100222848,unknown,media?,O
 0x710022286c,28,media::CMovieAudioStreamNx::refl_GetDynamicClass,reflection,media,O
@@ -1070,7 +1070,7 @@ address,size,name,name_source,subsystem,status
 0x7100226b28,60,fn_7100226b28,unknown,media?,O
 0x7100226b64,12,fn_7100226b64,unknown,media?,O
 0x7100226b70,556,fn_7100226b70,unknown,media?,O
-0x7100226d9c,276,fn_7100226d9c,unknown,media?,U
+0x7100226d9c,276,fn_7100226d9c,unknown,media?,O
 0x7100226eb0,8,fn_7100226eb0,unknown,media?,O
 0x7100226eb8,28,media::CMovieVideoStreamNx::refl_GetDynamicClass,reflection,media,O
 0x7100226ed4,12,media::CMovieVideoStreamNx::refl_Equals,reflection,media,O
@@ -3254,7 +3254,7 @@ address,size,name,name_source,subsystem,status
 0x710026ead0,140,fn_710026ead0,unknown,ai/navmesh?,O
 0x710026eb5c,140,CFixedDynamicSmartLinkRule_DestroyAndDelete,inferred,unknown,O
 0x710026ebe8,540,CFixedDynamicSmartLinkRule_ReadFromRntFile,inferred,ai/navmesh?,O
-0x710026ee04,1860,fn_710026ee04,unknown,ai/navmesh?,U
+0x710026ee04,1860,fn_710026ee04,unknown,ai/navmesh?,O
 0x710026f548,252,fn_710026f548,unknown,unknown,O
 0x710026f644,76,fn_710026f644,unknown,unknown,O
 0x710026f690,256,fn_710026f690,unknown,ai/navmesh?,O
@@ -3618,7 +3618,7 @@ address,size,name,name_source,subsystem,status
 0x7100298590,984,fn_7100298590,unknown,ai/navmesh?,O
 0x7100298968,1184,fn_7100298968,unknown,ai/navmesh?,m
 0x7100298e08,1924,fn_7100298e08,unknown,ai/navmesh?,O
-0x710029958c,2360,fn_710029958c,unknown,ai/navmesh?,U
+0x710029958c,2360,fn_710029958c,unknown,ai/navmesh?,O
 0x7100299ec4,1276,fn_7100299ec4,unknown,ai/navmesh?,O
 0x710029a3c0,4636,fn_710029a3c0,unknown,ai/navmesh?,O
 0x710029b5dc,2228,fn_710029b5dc,unknown,ai/navmesh?,O

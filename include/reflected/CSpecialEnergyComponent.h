@@ -31,7 +31,7 @@ public:
     f32 fMaxEnergy;  // 0x40
     f32 fEnergy;  // 0x44
     bool bSpecialEnergyLocked;  // 0x48
-    bool recovering = true;  // 0x49
+    bool recovery_enabled = true;  // 0x49
     f32 time_since_use = 0.0f;  // 0x4c
     f32 recover_time_moving;  // 0x50
     f32 recover_time_still;  // 0x54
@@ -43,7 +43,7 @@ static_assert(sizeof(CSpecialEnergyComponent) == 0xd8, "CSpecialEnergyComponent 
 static_assert(offsetof(CSpecialEnergyComponent, fMaxEnergy) == 0x40, "CSpecialEnergyComponent::fMaxEnergy");
 static_assert(offsetof(CSpecialEnergyComponent, fEnergy) == 0x44, "CSpecialEnergyComponent::fEnergy");
 static_assert(offsetof(CSpecialEnergyComponent, bSpecialEnergyLocked) == 0x48, "CSpecialEnergyComponent::bSpecialEnergyLocked");
-static_assert(offsetof(CSpecialEnergyComponent, recovering) == 0x49, "CSpecialEnergyComponent::recovering");
+static_assert(offsetof(CSpecialEnergyComponent, recovery_enabled) == 0x49, "CSpecialEnergyComponent::recovery_enabled");
 static_assert(offsetof(CSpecialEnergyComponent, time_since_use) == 0x4c, "CSpecialEnergyComponent::time_since_use");
 static_assert(offsetof(CSpecialEnergyComponent, recover_time_moving) == 0x50, "CSpecialEnergyComponent::recover_time_moving");
 static_assert(offsetof(CSpecialEnergyComponent, recover_time_still) == 0x54, "CSpecialEnergyComponent::recover_time_still");

@@ -604,7 +604,7 @@ s32 SetInGameMusicState(lua_State* L) {
     bool flag = false;
     if (fn_71010c0270(L, "s|b", &name, &flag)) {
         fn_7100fdbd84(MusicManager_b0160(), 0);
-        fn_7100fdb9e0(MusicManager_b0160(), fn_71010976c0(name), 0, -1.0f, 0.5f);
+        fn_7100fdb9e0(MusicManager_b0160(), fn_71010976c0(name), false, -1.0f, 0.5f);
         fn_7100fdbd84(MusicManager_b0160(), flag);
     }
     return 0;

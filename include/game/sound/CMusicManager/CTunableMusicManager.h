@@ -24,7 +24,7 @@ struct UnkRequest_7100fd16ec;
 struct UnkMusicSlotOwner_fd8720;
 // Applies `kind` under `mask` over `time` to every slot.
 void fn_7100fd7b44(UnkMusicMgr_b0019* self, UnkMask kind, UnkMask mask, f32 time);
-void fn_7100fdb9e0(UnkMgr_0xf18* manager, u32 kind, u32 flag, f32 a, f32 b);
+void fn_7100fdb9e0(UnkMgr_0xf18* manager, u32 kind, bool force, f32 a, f32 delay);
 void fn_7100fd7af8(void* manager, f32 level, f32 time);
 void fn_7100fdcf2c(void* manager, u32 slot, bool active, f32 time);
 f32 fn_7100fd7b3c(void* manager);

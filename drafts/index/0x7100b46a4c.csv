@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b46a4c,960,drafts/game/UnkTU1689/UnkTU1689_PlatformRefresh_lb46a4c.cpp,registers or order,83.3,40,cloud4,same 240 instructions in the same order; self/platform (x20/x19) and game manager/string pool (x24/x23) are sw
+0x7100b46a4c,960,drafts/game/UnkTU1689/UnkTU1689_PlatformRefresh_lb46a4c.cpp,registers or order,82.9,41,laneb13,Same 240 instructions in the same order; self/platform (x20/x19) and game manager/string pool (x24/x23) are sw

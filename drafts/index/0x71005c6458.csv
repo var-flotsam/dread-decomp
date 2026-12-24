@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005c6458,1212,drafts/game/CInfesterShootAttack/CInfesterShootAttack_CanShoot_l5c6458.cpp,control flow,52.8,140,laneb4,98.2% of opcodes in the same order; frame and slots equal; only the end differs: the original keeps a branch o
+0x71005c6458,1212,drafts/game/CInfesterShootAttack/CInfesterShootAttack_CanShoot_l5c6458.cpp,registers or order,98.7,4,laneb13,the off-wall result goes straight to w0 in the original and through w20 in ours (the on-wall result is merged

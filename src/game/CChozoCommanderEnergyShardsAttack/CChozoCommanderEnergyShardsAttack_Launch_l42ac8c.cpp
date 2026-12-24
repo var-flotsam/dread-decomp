@@ -1,5 +1,5 @@
-// CChozoCommanderEnergyShardsAttack's unit (tools/tu_map.py unit 647): launches the energy shards. With
-// a shard actor already out it is released and the attack moves on; otherwise the shard actor is spawned
+// CChozoCommanderEnergyShardsAttack's unit (tools/tu_map.py unit 647): launches the sphere that
+// lets the shards go. With a sphere already out it is let go and the attack moves on; otherwise the sphere is spawned
 // and held through a weak handle, placed at the owner (or at the owner's launch point) facing the middle
 // of the commander's range, and its movement is aimed there. Names and layouts are placeholders.
 #include <math.h>
@@ -32,14 +32,14 @@ struct UnkRefl_fn_710042b0bc;
 template <>
 ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710042b0bc>(void*);  // an actor's movement
 
-// The shard actor's definition and the launch point's key.
+// The sphere's definition and the launch point's key.
 extern CStrId g_unk_71726c7590 __attribute__((visibility("hidden")));
 extern char g_unk_7101649450[];
 
 struct UnkEntity;
 
-// The movement component of the shard actor.
-struct UnkShardMovement_l42ac8c {
+// The movement component of the sphere.
+struct UnkSphereMovement_l42ac8c {
     void** vtable;
     u8 pad_0x8[0x38];
     Vector3 direction;  // 0x40
@@ -49,11 +49,11 @@ struct UnkShardMovement_l42ac8c {
     f32 target_z;  // 0x5e0
 
     void SetOwner(UnkActor* owner) {
-        reinterpret_cast<void (*)(UnkShardMovement_l42ac8c*, UnkActor*)>(vtable[0x290 / 8])(this, owner);
+        reinterpret_cast<void (*)(UnkSphereMovement_l42ac8c*, UnkActor*)>(vtable[0x290 / 8])(this, owner);
     }
-    void Release() { reinterpret_cast<void (*)(UnkShardMovement_l42ac8c*)>(vtable[0x2c0 / 8])(this); }
+    void Release() { reinterpret_cast<void (*)(UnkSphereMovement_l42ac8c*)>(vtable[0x2c0 / 8])(this); }
 };
-static_assert(__builtin_offsetof(UnkShardMovement_l42ac8c, target_x) == 0x5d8, "layout");
+static_assert(__builtin_offsetof(UnkSphereMovement_l42ac8c, target_x) == 0x5d8, "layout");
 
 struct UnkShardsTuning_l42ac8c {
     u8 pad_0x0[0x100];
@@ -65,18 +65,18 @@ struct UnkShardsAttack_l42ac8c {
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x40];
     UnkShardsTuning_l42ac8c* tuning;  // 0x50
-    WeakHandle* shard;                // 0x58: the spawned shard actor
+    WeakHandle* sphere;               // 0x58: the spawned sphere
 
-    UnkActor* Shard() const { return shard ? reinterpret_cast<UnkActor*>(shard->target) : nullptr; }
+    UnkActor* Sphere() const { return sphere ? reinterpret_cast<UnkActor*>(sphere->target) : nullptr; }
 };
 
 // The spawn's type argument.
-struct UnkShardDefType_l42ac8c {
+struct UnkSphereDefType_l42ac8c {
     u32 id;
 };
 
-static inline UnkShardMovement_l42ac8c* MovementOf(UnkActor* actor) {
-    return reinterpret_cast<UnkShardMovement_l42ac8c*>(
+static inline UnkSphereMovement_l42ac8c* MovementOf(UnkActor* actor) {
+    return reinterpret_cast<UnkSphereMovement_l42ac8c*>(
         base::reflection::refl_FindTyped<UnkRefl_fn_710042b0bc>(actor));
 }
 
@@ -107,8 +107,8 @@ static inline Vector3 XAxis(const UnkMatrix44Words& rotation) {
 }
 
 void fn_710042ac8c(UnkShardsAttack_l42ac8c* self) {
-    if (self->shard && self->shard->target) {
-        UnkShardMovement_l42ac8c* movement = MovementOf(self->Shard());
+    if (self->sphere && self->sphere->target) {
+        UnkSphereMovement_l42ac8c* movement = MovementOf(self->Sphere());
         if (!movement)
             return;
         movement->Release();
@@ -120,15 +120,15 @@ void fn_710042ac8c(UnkShardsAttack_l42ac8c* self) {
     base::global::StringPoolEntry* name = g_unk_71726c7590.data;
     ++name->reads;
     const char* path = reinterpret_cast<const char*>(&name->String());
-    UnkShardDefType_l42ac8c type;
+    UnkSphereDefType_l42ac8c type;
     type.id = g_unk_7172a0ba48;
     UnkWeakTarget* actor = reinterpret_cast<UnkWeakTarget*>(
         fn_710119438c(factory, path, &g_unk_71726c7590,
                       reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
-    AssignRef(&self->shard, GetWeakHandle(actor));
+    AssignRef(&self->sphere, GetWeakHandle(actor));
 
     UnkChozoWarriorAI_b66a2* commander = CommanderAI(self->owner);
-    if (!self->Shard() || !commander)
+    if (!self->Sphere() || !commander)
         return;
 
     Transform* transform = reinterpret_cast<Transform*>(self->owner->field_0x38);
@@ -159,10 +159,10 @@ void fn_710042ac8c(UnkShardsAttack_l42ac8c* self) {
         dir = dir * (1.0f / (length + 0.0001f));
     }
     position.z = 0.0f;
-    reinterpret_cast<UnkActor*>(self->shard->target)->vf_0xd0(&position, true);
-    SetAngles(reinterpret_cast<UnkActor*>(self->shard->target), &angles, true);
+    reinterpret_cast<UnkActor*>(self->sphere->target)->vf_0xd0(&position, true);
+    SetAngles(reinterpret_cast<UnkActor*>(self->sphere->target), &angles, true);
 
-    if (UnkShardMovement_l42ac8c* movement = MovementOf(self->Shard())) {
+    if (UnkSphereMovement_l42ac8c* movement = MovementOf(self->Sphere())) {
         movement->direction = dir;
         movement->SetOwner(self->owner);
         movement->target_x = x;
