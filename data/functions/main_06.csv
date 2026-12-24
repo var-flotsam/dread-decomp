@@ -1373,7 +1373,7 @@ address,size,name,name_source,subsystem,status
 0x710063208c,376,CPoisonFlyDiveAttack_InitStateAndXDirectionToTarget,inferred,game/ai?,O
 0x7100632204,688,CPoisonFlyDiveAttack_SetState,inferred,game/ai?,O
 0x71006324b4,284,fn_71006324b4,unknown,game/ai?,O
-0x71006325d0,752,fn_71006325d0,unknown,game/ai?,U
+0x71006325d0,752,fn_71006325d0,unknown,game/ai?,O
 0x71006328c0,492,fn_71006328c0,unknown,game/ai?,m
 0x7100632aac,480,fn_7100632aac,unknown,game/ai?,O
 0x7100632c8c,424,fn_7100632c8c,unknown,game/ai?,O
@@ -3813,14 +3813,14 @@ address,size,name,name_source,subsystem,status
 0x7100694dc0,232,fn_7100694dc0,unknown,game/ai?,O
 0x7100694ea8,1640,fn_7100694ea8,unknown,game/ai?,O
 0x7100695510,60,fn_7100695510,unknown,game/ai?,O
-0x710069554c,948,fn_710069554c,unknown,game/ai?,U
+0x710069554c,948,fn_710069554c,unknown,game/ai?,O
 0x7100695900,1144,fn_7100695900,unknown,game/ai?,m
 0x7100695d78,492,fn_7100695d78,unknown,game/ai?,U
 0x7100695f64,292,fn_7100695f64,unknown,game/ai?,O
 0x7100696088,464,fn_7100696088,unknown,game/ai?,O
 0x7100696258,792,CScorpiusAIComponent_MovePoisonousGasAttackToListFront,inferred,game/ai?,O
 0x7100696570,352,fn_7100696570,unknown,game/ai?,O
-0x71006966d0,692,fn_71006966d0,unknown,game/ai?,U
+0x71006966d0,692,fn_71006966d0,unknown,game/ai?,O
 0x7100696984,452,fn_7100696984,unknown,game/ai?,M
 0x7100696b48,268,fn_7100696b48,unknown,game/ai?,O
 0x7100696c54,276,fn_7100696c54,unknown,game/ai?,O
@@ -4352,7 +4352,7 @@ address,size,name,name_source,subsystem,status
 0x71006b1228,708,fn_71006b1228,unknown,game/ai?,O
 0x71006b14ec,452,fn_71006b14ec,unknown,game/ai?,O
 0x71006b16b0,288,SetWeakHandleRefAt0x18,inferred,game/ai?,O
-0x71006b17d0,888,fn_71006b17d0,unknown,game/ai?,U
+0x71006b17d0,888,fn_71006b17d0,unknown,game/ai?,O
 0x71006b1b48,540,CShakernautAIComponent_SelectIdByFacingAndRecordFlags,inferred,game/ai?,O
 0x71006b1d64,120,fn_71006b1d64,unknown,game/ai?,O
 0x71006b1ddc,296,CShakernautAIComponent_SetFacingDirection,inferred,game/ai?,O
@@ -5183,7 +5183,7 @@ address,size,name,name_source,subsystem,status
 0x71006d45f0,144,fn_71006d45f0,unknown,game/ai?,O
 0x71006d4680,704,fn_71006d4680,unknown,game/ai?,O
 0x71006d4940,164,fn_71006d4940,unknown,game/ai?,O
-0x71006d49e4,872,fn_71006d49e4,unknown,game/ai?,U
+0x71006d49e4,872,fn_71006d49e4,unknown,game/ai?,O
 0x71006d4d4c,608,fn_71006d4d4c,unknown,game/ai?,O
 0x71006d4fac,48,fn_71006d4fac,unknown,game/ai?,O
 0x71006d4fdc,396,fn_71006d4fdc,unknown,game/ai?,O
@@ -5355,7 +5355,7 @@ address,size,name,name_source,subsystem,status
 0x71006dbb78,472,CVulkranAIComponent_ClearEntityRefLists,inferred,game/ai?,O
 0x71006dbd50,1288,fn_71006dbd50,unknown,game/ai?,O
 0x71006dc258,720,fn_71006dc258,unknown,game/ai?,O
-0x71006dc528,836,fn_71006dc528,unknown,game/ai?,U
+0x71006dc528,836,fn_71006dc528,unknown,game/ai?,O
 0x71006dc86c,4,fn_71006dc86c,unknown,game/ai?,O
 0x71006dc870,376,fn_71006dc870,unknown,game/ai?,O
 0x71006dc9e8,188,fn_71006dc9e8,unknown,game/ai?,O
@@ -5839,7 +5839,7 @@ address,size,name,name_source,subsystem,status
 0x71006f0f00,604,fn_71006f0f00,unknown,game/ai?,O
 0x71006f115c,224,fn_71006f115c,unknown,game/ai?,O
 0x71006f123c,1984,fn_71006f123c,unknown,game/ai?,O
-0x71006f19fc,820,fn_71006f19fc,unknown,game/ai?,U
+0x71006f19fc,820,fn_71006f19fc,unknown,game/ai?,O
 0x71006f1d30,424,fn_71006f1d30,unknown,game/ai?,O
 0x71006f1ed8,324,fn_71006f1ed8,unknown,game/ai?,O
 0x71006f201c,752,fn_71006f201c,unknown,game/ai?,O
@@ -5899,7 +5899,7 @@ address,size,name,name_source,subsystem,status
 0x71006f4450,336,CAINavigationComponent_RelinkOwnerListeners,inferred,game/ai?,O
 0x71006f45a0,108,fn_71006f45a0,unknown,game/ai?,O
 0x71006f460c,92,fn_71006f460c,unknown,game/ai?,O
-0x71006f4668,968,fn_71006f4668,unknown,game/ai?,U
+0x71006f4668,968,fn_71006f4668,unknown,game/ai?,O
 0x71006f4a30,220,fn_71006f4a30,unknown,game/ai?,O
 0x71006f4b0c,592,fn_71006f4b0c,unknown,game/ai?,O
 0x71006f4d5c,40,fn_71006f4d5c,unknown,game/ai?,O

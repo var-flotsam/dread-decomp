@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004e5e6c,728,drafts/game/CDredhedDiveAttack/fn_71004e5e6c.cpp,control flow,48.6,93,lean-sib2,facing-check branch polarity and block layout in state 6 (original falls into the turn path; ours branches to

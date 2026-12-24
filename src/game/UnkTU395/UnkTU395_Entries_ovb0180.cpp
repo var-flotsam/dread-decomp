@@ -8,33 +8,24 @@
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU395.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 // ---- 16-byte entries ----
 
-struct UnkEntry16_ovb0180 {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
+// Clang 9 ignores the asm label on the constructor, so an alias gives the definition the address's name.
+#if defined(__clang__) && __clang_major__ <= 9
+void fn_71002cbc20(UnkEntryList16*, const UnkEntryList16&) __attribute__((alias("_ZN14UnkEntryList16C1ERKS_")));
+#endif
 
-    UnkEntry16_ovb0180(const UnkEntry16_ovb0180& other) { __builtin_memcpy(this, &other, sizeof(*this)); }
-};
-using UnkEntries16_ovb0180 = base::global::CRntVector<UnkEntry16_ovb0180>;
-
-void fn_71002cbc20(UnkEntries16_ovb0180* self, const UnkEntries16_ovb0180* other) {
-    self->data = nullptr;
-    self->count = 0;
-    self->capacity = 0;
-    self->step = other->step;
-    self->grow_on_access = other->grow_on_access;
-    self->flags = other->flags;
-    self->allocator = other->allocator;
-    self->Reserve(other->capacity);
-    for (const UnkEntry16_ovb0180 *p = other->data, *e = p + other->count; p != e; ++p)
-        self->PushBackCopy(*p);
+// CLEANUP(steering): fixed-store: an entry is copied as one 16-byte block
+UnkEntryList16::UnkEntryList16(const UnkEntryList16& other)
+    : list(UnkEntries16_ovb0180::SettingsOf(), other.list) {
+    list.Reserve(other.list.capacity);
+    for (const UnkEntry16_ovb0180 *p = other.list.data, *e = p + other.list.count; p != e; ++p)
+        list.PushBackCopy(*p);
 }
 
 struct UnkPart_2ccbe0;
@@ -52,14 +43,6 @@ UnkPart_2ccbe0* fn_71002cbddc(UnkPart_2ccbe0* dst, UnkPart_2ccbe0* src) {
 
 
 // ---- 0x48-byte entries ----
-
-struct UnkList {
-    base::global::CRntVector<void*> list;
-    UnkList() : list(0xf) {}
-    UnkList(const UnkList& other) asm("fn_71002cbc20");
-    UnkList& operator=(const UnkList& other) asm("fn_71002cbddc");
-    ~UnkList() { list.Free(); }
-};
 
 struct UnkBlock24 {
     u64 field_0x0;
@@ -79,7 +62,7 @@ struct UnkCountedEntry_ovb0180 {
 };
 
 struct UnkElement {
-    UnkList field_0x0;
+    UnkEntryList16 field_0x0;
     // Released by hand: the destructor decrements and tests in two steps, like CStrId's move.
     union {
         CStrId field_0x28;
