@@ -5,3 +5,5 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern void* g_unk_7101a70eb0[];
+void* fn_71007bad34(void* object);
+extern s32 g_unk_717271ab44;  // how many drops there are

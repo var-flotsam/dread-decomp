@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71004745a8,440,drafts/game/CChozoRobotSoldierAIComponent/CChozoRobotSoldierAIComponent_LimitSpeed_l4745a8.cpp,control flow,31.5,75,anyu1222p,control flow: orig speed==0 has own return epilogue placed after the loop preheader; while !ai and count==0 sh
+0x71004745a8,440,drafts/game/CChozoRobotSoldierAIComponent/CChozoRobotSoldierAIComponent_KeepApart_l4745a8.cpp,operations,94.6,5,laneb9,only the returned flag's last conversion differs: original `and w0;w10;#1`; ours `tst w10;#0xff; cset w0;ne`;

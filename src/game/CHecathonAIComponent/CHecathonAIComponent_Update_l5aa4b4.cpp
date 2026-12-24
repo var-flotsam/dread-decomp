@@ -32,7 +32,6 @@ void fn_7100c66c60(f32 startAngle, f32 step, f32 radius, f32 offset, const Vecto
                    const Vector3* axisA, const Vector3* axisB, u32 flags, UnkTileOutlines* out, u32 count);
 
 struct UnkHecathonAI_l5aa4b4;
-void fn_71005aae70(UnkHecathonAI_l5aa4b4* self, bool flag, f32 dt);
 
 // The plankton effect.
 struct UnkHecathonFX_l5aa4b4 {
@@ -269,7 +268,7 @@ void fn_71005aa4b4(UnkHecathonAI_l5aa4b4* self, f32 dt) {
                         fx->probe = true;
                         Restart(self);
                     } else {
-                        fn_71005aae70(self, false, dt);
+                        fn_71005aae70(AsAI(self), dt, false);
                     }
                 }
             } else {
@@ -294,7 +293,7 @@ void fn_71005aa4b4(UnkHecathonAI_l5aa4b4* self, f32 dt) {
                     fx->probe = true;
                     restart = true;
                 } else if (st.field_0x100) {
-                    fn_71005aae70(self, false, dt);
+                    fn_71005aae70(AsAI(self), dt, false);
                 }
             }
             if (restart) {

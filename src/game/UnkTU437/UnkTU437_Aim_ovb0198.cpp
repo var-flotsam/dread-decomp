@@ -101,9 +101,7 @@ struct UnkAimTurn_ovb0198g {
 };
 static_assert(__builtin_offsetof(UnkAimTurn_ovb0198g, active) == 0x570, "layout");
 
-void fn_7100347bd8(UnkAimTurn_ovb0198g* self, f32 angle, f32* out);
 void fn_7100347fe0(UnkAimTurn_ovb0198g* self, f32* out, bool flag, f32 b);
-void fn_71003493d8(UnkAimTurn_ovb0198g* self, f32* out, f32 b);
 
 void fn_7100347a70(UnkAimTurn_ovb0198g* self, f32* out, f32 step, f32 b, bool flag) {
     if (!self->active) {

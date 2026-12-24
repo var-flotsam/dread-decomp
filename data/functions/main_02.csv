@@ -3503,7 +3503,7 @@ address,size,name,name_source,subsystem,status
 0x7100283970,2420,fn_7100283970,unknown,ai/navmesh?,U
 0x71002842e4,1216,fn_71002842e4,unknown,unknown,O
 0x71002847a4,1288,fn_71002847a4,unknown,unknown,O
-0x7100284cac,1784,fn_7100284cac,unknown,ai/navmesh?,U
+0x7100284cac,1784,fn_7100284cac,unknown,ai/navmesh?,O
 0x71002853a4,1716,fn_71002853a4,unknown,ai/navmesh?,U
 0x7100285a58,1636,fn_7100285a58,unknown,unknown,m
 0x71002860bc,476,fn_71002860bc,unknown,ai/navmesh?,U
@@ -3586,9 +3586,9 @@ address,size,name,name_source,subsystem,status
 0x710028d970,624,fn_710028d970,unknown,ai/navmesh?,O
 0x710028dbe0,2876,fn_710028dbe0,unknown,ai/navmesh?,U
 0x710028e71c,524,fn_710028e71c,unknown,ai/navmesh?,m
-0x710028e928,1952,fn_710028e928,unknown,ai/navmesh?,U
+0x710028e928,1952,fn_710028e928,unknown,ai/navmesh?,O
 0x710028f0c8,100,fn_710028f0c8,unknown,ai/navmesh?,O
-0x710028f12c,1520,fn_710028f12c,unknown,ai/navmesh?,U
+0x710028f12c,1520,fn_710028f12c,unknown,ai/navmesh?,O
 0x710028f71c,100,fn_710028f71c,unknown,ai/navmesh?,O
 0x710028f780,468,fn_710028f780,unknown,ai/navmesh?,O
 0x710028f954,4556,fn_710028f954,unknown,ai/navmesh?,U
@@ -3605,7 +3605,7 @@ address,size,name,name_source,subsystem,status
 0x710029434c,100,fn_710029434c,unknown,ai/navmesh?,O
 0x71002943b0,2696,fn_71002943b0,unknown,ai/navmesh?,U
 0x7100294e38,100,fn_7100294e38,unknown,ai/navmesh?,O
-0x7100294e9c,1716,fn_7100294e9c,unknown,ai/navmesh?,U
+0x7100294e9c,1716,fn_7100294e9c,unknown,ai/navmesh?,O
 0x7100295550,300,fn_7100295550,unknown,ai/navmesh?,O
 0x710029567c,1708,fn_710029567c,unknown,ai/navmesh?,U
 0x7100295d28,2404,fn_7100295d28,unknown,ai/navmesh?,U
@@ -3624,7 +3624,7 @@ address,size,name,name_source,subsystem,status
 0x710029b5dc,2228,fn_710029b5dc,unknown,ai/navmesh?,O
 0x710029be90,1292,fn_710029be90,unknown,ai/navmesh?,U
 0x710029c39c,292,fn_710029c39c,unknown,ai/navmesh?,O
-0x710029c4c0,1768,fn_710029c4c0,unknown,ai/navmesh?,U
+0x710029c4c0,1768,fn_710029c4c0,unknown,ai/navmesh?,O
 0x710029cba8,324,fn_710029cba8,unknown,ai/navmesh?,O
 0x710029ccec,6692,fn_710029ccec,unknown,ai/navmesh?,U
 0x710029e710,8048,fn_710029e710,unknown,ai/navmesh?,U
@@ -3667,7 +3667,7 @@ address,size,name,name_source,subsystem,status
 0x71002a6124,292,fn_71002a6124,unknown,ai/navmesh?,O
 0x71002a6248,576,fn_71002a6248,unknown,ai/navmesh?,O
 0x71002a6488,272,fn_71002a6488,unknown,ai/navmesh?,O
-0x71002a6598,1312,fn_71002a6598,unknown,ai/navmesh?,U
+0x71002a6598,1312,fn_71002a6598,unknown,ai/navmesh?,O
 0x71002a6ab8,292,fn_71002a6ab8,unknown,ai/navmesh?,O
 0x71002a6bdc,348,fn_71002a6bdc,unknown,ai/navmesh?,O
 0x71002a6d38,508,fn_71002a6d38,unknown,ai/navmesh?,O
@@ -3874,7 +3874,7 @@ address,size,name,name_source,subsystem,status
 0x71002b4958,32,fn_71002b4958,unknown,unknown,O
 0x71002b4978,4,operator.delete,symbol,unknown,O
 0x71002b497c,116,fn_71002b497c,unknown,unknown,O
-0x71002b49f0,1556,fn_71002b49f0,unknown,ai/navmesh?,U
+0x71002b49f0,1556,fn_71002b49f0,unknown,ai/navmesh?,O
 0x71002b5004,460,fn_71002b5004,unknown,unknown,O
 0x71002b51d0,140,fn_71002b51d0,unknown,unknown,O
 0x71002b525c,72,fn_71002b525c,unknown,unknown,O

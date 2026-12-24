@@ -32,16 +32,16 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CItemLifeComponent() override;
-    u32 accepted_damage_flags = 0;  // 0x240: the damage flags that make a hit count, by the owner's own answer; accept_damage may answer instead
-    HitCallback accept_damage = {};  // 0x248: who else judges a hit
+    u32 accepted_damage_flags = 0;  // 0x240: the damage flags that the hit checks first, in the classes that check them; accept_damage is asked only about a hit that has one
+    HitCallback accept_damage = {};  // 0x248: who says whether a hit that has one of accepted_damage_flags counts; some derived classes never ask it
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x258: what the blackboard keeps of the owner
-    base::DeferredSet<ActorCallback> on_broken;  // 0x290: who is told when the owner has broken and is taken out, which it is not while its debris stays
+    base::DeferredSet<ActorCallback> on_broken;  // 0x290: who is told when the owner has broken and is taken out
     CCharClassItemLifeComponent* item_life_def;  // 0x310: the component's definition, or null when it is of another class
     AnimationListener animation_listener;  // 0x318: its registration with the owner's animation component
     const DamageRequest* death_request = nullptr;  // 0x338: the hit that broke the owner
-    s32 hits_left = 1;  // 0x340: how many more hits the owner takes (named after iHitCount)
+    s32 hits_left = 1;  // 0x340: how many more counted hits the owner takes (named after iHitCount); the derived classes do not count it down
     ModelColorNode* color_node = nullptr;  // 0x348: the node of the model that takes the colour
-    ColorLerp hit_color = {};  // 0x350: the colour that shows how damaged the owner is
+    ColorLerp hit_color = {};  // 0x350: the colour that shows how damaged the owner is; the derived classes do not change it
 };
 static_assert(sizeof(CItemLifeComponent) == 0x388, "CItemLifeComponent size");
 #pragma GCC diagnostic push

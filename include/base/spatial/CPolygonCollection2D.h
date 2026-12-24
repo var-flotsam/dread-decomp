@@ -5,9 +5,14 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkPolygonArray_l124f84;
+struct UnkSegment2D;
 struct UnkPool_0x48;
 struct UnkStruct_0x48;
 struct UnkPolygonCollection2D;
 struct UnkPolygonProbe;
 bool fn_71001244ac(UnkPolygonCollection2D* self, u32 handle, const UnkPolygonProbe* probe);
 UnkStruct_0x48* fn_7100124344(UnkPool_0x48* pool, u32 handle);
+// Whether one of the polygons has the segment as an edge, within the tolerance.
+bool fn_7100124f84(const UnkPolygonArray_l124f84* polygons, const UnkSegment2D* segment, bool either_way,
+                   f32 tolerance);

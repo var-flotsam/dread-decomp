@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkTU1119.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU54.h"
@@ -22,7 +23,6 @@ using base::math::Vector3;
 struct UnkBreakableTile;
 struct UnkMovement_l0d8fcc;
 void fn_7100c9fe00(UnkBreakableTile* self, s32 kind, s32 mode, bool flag, bool force);
-extern void* g_unk_7101a6ba70[];
 
 static inline void Release(UnkRefObject* p) {
     if (p && --p->ref_count == 0)

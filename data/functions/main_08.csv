@@ -1,8 +1,8 @@
 address,size,name,name_source,subsystem,status
 0x71008008b0,1224,fn_71008008b0,unknown,game/components?,U
-0x7100800d78,1484,fn_7100800d78,unknown,game/components?,U
+0x7100800d78,1484,fn_7100800d78,unknown,game/components?,O
 0x7100801344,472,fn_7100801344,unknown,game/components?,O
-0x710080151c,1520,fn_710080151c,unknown,game/components?,U
+0x710080151c,1520,fn_710080151c,unknown,game/components?,O
 0x7100801b0c,108,fn_7100801b0c,unknown,game/components?,O
 0x7100801b78,1068,fn_7100801b78,unknown,game/components?,O
 0x7100801fa4,356,CAreaFXComponent_ReleaseColliderList,inferred,game/components?,O
@@ -199,7 +199,7 @@ address,size,name,name_source,subsystem,status
 0x710080c5d4,880,fn_710080c5d4,unknown,game/components?,M
 0x710080c944,120,fn_710080c944,unknown,game/components?,O
 0x710080c9bc,112,CHecathonPlanktonFXComponent_ClearModelParam,inferred,game/components?,O
-0x710080ca2c,1444,fn_710080ca2c,unknown,game/components?,U
+0x710080ca2c,1444,fn_710080ca2c,unknown,game/components?,O
 0x710080cfd0,84,fn_710080cfd0,unknown,game/components?,O
 0x710080d024,900,fn_710080d024,unknown,game/components?,U
 0x710080d3a8,248,fn_710080d3a8,unknown,game/components?,O
@@ -1366,7 +1366,7 @@ address,size,name,name_source,subsystem,status
 0x710083cd4c,8,fn_710083cd4c,unknown,game/components?,O
 0x710083cd54,276,fn_710083cd54,unknown,game/components?,O
 0x710083ce68,1044,fn_710083ce68,unknown,game/components?,O
-0x710083d27c,1656,fn_710083d27c,unknown,game/components?,U
+0x710083d27c,1656,fn_710083d27c,unknown,game/components?,O
 0x710083d8f4,260,fn_710083d8f4,unknown,game/components?,O
 0x710083d9f8,172,fn_710083d9f8,unknown,game/components?,O
 0x710083daa4,172,fn_710083daa4,unknown,game/components?,O
@@ -1490,7 +1490,7 @@ address,size,name,name_source,subsystem,status
 0x7100846ea0,32,fn_7100846ea0,unknown,game?,O
 0x7100846ec0,1044,fn_7100846ec0,unknown,game?,O
 0x71008472d4,1132,fn_71008472d4,unknown,game?,O
-0x7100847740,2740,fn_7100847740,unknown,game?,U
+0x7100847740,2740,fn_7100847740,unknown,game?,O
 0x71008481f4,404,fn_71008481f4,unknown,game?,O
 0x7100848390,1276,fn_7100848390,unknown,game?,U
 0x710084888c,556,fn_710084888c,unknown,game?,O
@@ -1793,7 +1793,7 @@ address,size,name,name_source,subsystem,status
 0x7100853674,172,fn_7100853674,unknown,game?,O
 0x7100853720,456,CPowerBeamGun_FireShot,inferred,game?,O
 0x71008538e8,812,fn_71008538e8,unknown,game?,U
-0x7100853c14,2840,fn_7100853c14,unknown,game?,U
+0x7100853c14,2840,fn_7100853c14,unknown,game?,O
 0x710085472c,80,fn_710085472c,unknown,game?,O
 0x710085477c,16,fn_710085477c,unknown,game?,O
 0x710085478c,28,fn_710085478c,unknown,game?,O
@@ -2271,7 +2271,7 @@ address,size,name,name_source,subsystem,status
 0x710086b378,2516,fn_710086b378,unknown,game/components?,U
 0x710086bd4c,532,fn_710086bd4c,unknown,game/components?,U
 0x710086bf60,696,fn_710086bf60,unknown,game/components?,U
-0x710086c218,1360,fn_710086c218,unknown,game/components?,U
+0x710086c218,1360,fn_710086c218,unknown,game/components?,O
 0x710086c768,64,CHeatableShieldComponent_ResetAllEntries,inferred,game/components?,O
 0x710086c7a8,136,fn_710086c7a8,unknown,game/components?,O
 0x710086c830,108,fn_710086c830,unknown,game/components?,O

@@ -67,7 +67,6 @@ struct UnkTarget2661 {
 char* fn_7100080e38(char* p0);
 void fn_7100e2e78c(void* self_, bool flag);
 void fn_7100f9800c(f32 to, f32 time, UnkEnvironmentFade* self);
-char* fn_71010e217c(char* p0);
 void fn_71011a2d94(UnkGameManagerSub_0x608* self);
 void fn_71002d5748(UnkParent* self, const u32* value, bool flag);
 void fn_710070d750(void* obj, u32* value, bool flag);

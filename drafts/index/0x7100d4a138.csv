@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d4a138,220,drafts/game/UnkTU2506/UnkTU2506_BuildRequest_ld4a138.cpp,control flow,5.1,52,anyu1222k,control flow: original keeps the settings in registers (csel of triple pointers) and stores them once; ours st
+0x7100d4a138,220,drafts/game/UnkTU2506/UnkTU2506_BuildRequest_ld4a138.cpp,control flow,5.3,52,laneb9,control flow; 4 vs 3 branches: the original keeps a branch for flag 0x20 (it loads the direction's y and z onl

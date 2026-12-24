@@ -1,5 +1,6 @@
 // CSwarmControllerComponent's unit: counts down the timer of every active member of one swarm group by `dt`,
 // and hands each member whose timer runs out to fn_710074b680. Names and layouts are placeholders.
+#include "game/CSwarmControllerComponent.h"
 #include "game/UnkTU1159.h"
 #include "types.h"
 
@@ -55,8 +56,6 @@ static inline bool Ticks(f32 rate, const UnkSwarmGroup_l74b57c& group) {
     return rate > 0.0f && group.enabled;
 }
 
-void fn_710074b680(UnkSwarmController_l74b57c* self, UnkSwarmMember_l74b57c* member, void* arg2, u32 arg3);
-
 void fn_710074b57c(UnkSwarmController_l74b57c* self, f32 dt, s32 index) {
     UnkSwarm_l74b57c* swarm = self->Swarm();
     if (!swarm->Has(index) || !(self->params->rateA > 0.0f))
@@ -71,6 +70,6 @@ void fn_710074b57c(UnkSwarmController_l74b57c* self, f32 dt, s32 index) {
         f32 before = member->timer;
         member->timer = before - dt;
         if (before > 0.0f && member->timer <= 0.0f)
-            fn_710074b680(self, member, nullptr, 0);
+            fn_710074b680(self, member, nullptr, false);
     }
 }

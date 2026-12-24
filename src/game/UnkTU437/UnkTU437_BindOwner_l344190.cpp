@@ -9,17 +9,10 @@
 #include "game/CAnimationComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkTU437.h"
 #include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// The average translation of each track.
-__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b1740;
-__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b174c;
-__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b1758;
-__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b1764;
-__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b1770;
-__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_71726b177c;
 
 // Averages the translation of `key` over the frames of the action `id` into `out`.
 void fn_710117b598(void* animation, u64 id, u64 key, base::math::Vector3* out, bool);

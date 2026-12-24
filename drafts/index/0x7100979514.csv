@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100979514,456,drafts/game/CCharacterMovement/CCharacterMovement_Contacts_l979514.cpp,operations,8.8,100,lean-c,loop guard: original keeps count>=2 and begin!=end checks unfolded and bases end on items (x1+4); ours folds t

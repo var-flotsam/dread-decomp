@@ -6,6 +6,9 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkPathPoint_l4e1d14;
+struct UnkVec3Result;
+struct UnkPathPointVec;
 struct UnkPathPointInit;
 struct UnkSwarmPath_l73f888;
 struct UnkPathPoints;
@@ -22,3 +25,5 @@ void fn_71010592b0(UnkMinimapPath_CMinimapData* path, const base::math::CVector3
 extern char g_unk_7101cac8f0[];
 f32 fn_71010598e0(UnkPathPoints* self, u32 a, u32 b);
 void fn_7101059318(UnkSwarmPath_l73f888* path, const UnkPathPointInit* point);
+void fn_71010590c0(UnkPathPoint_l4e1d14* point, const UnkVec3Result* position);
+void fn_7101059a58(UnkPathPointVec* self, u32 index);

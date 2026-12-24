@@ -45,3 +45,4 @@ void fn_7100108030(UnkSoundSystem_b65a1* self, bool a, bool b);
 void fn_7100108b1c(UnkSoundMgr* manager);
 void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
 void fn_7100108afc(UnkSoundMgr* manager, u32 kind, f32 time, f32 delay);
+void fn_7100108084(UnkSoundMgr* mgr, const base::math::CVector3D* pos, const base::math::CVector3D* a, const base::math::CVector3D* b);

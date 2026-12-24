@@ -26,4 +26,4 @@ u32 fn_7100f0d7b0(UnkPlayerInfo_ovb0071* self, void* source, const base::math::C
 void CPlayerInfo_TickTimedEntries(UnkPlayerInfo_ovb0071* self, f32 dt);
 char* fn_7100f0e208(char* p0, u32 p1);
 char* fn_7100f0e21c(char* p0, u32 p1);
-u8 fn_7100f0e228(char* p0);
+bool fn_7100f0e228(char* p0);

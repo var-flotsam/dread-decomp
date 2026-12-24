@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71010ea7cc,8348,drafts/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Play_l0ea7cc.cpp,operations,1.3,2060,lanec11,One source difference left; around zeroing the vector at +0x4a8 before its X/Y/Z reads (71010eb778); opcodes 9

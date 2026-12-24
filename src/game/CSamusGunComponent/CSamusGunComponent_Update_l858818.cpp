@@ -22,6 +22,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkTU1119.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2510.h"
@@ -36,7 +37,6 @@
 extern ActionBlendTime g_action_blend_time_default;  // reached through the GOT
 
 extern void* g_unk_7101a795e0[];  // the contact list's vtable
-extern void* g_unk_7101a6ba70[];  // its base's vtable
 
 struct UnkGunBeamInfo_ovb0070 {
     u8 pad_0x0[0x30];

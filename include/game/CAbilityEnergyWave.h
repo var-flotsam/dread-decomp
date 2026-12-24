@@ -51,3 +51,4 @@ struct CAbilityEnergyWave;  // game/CAbilityLayout.h
 // Stops the wave: resets its effects and clears its handle. The tag and the flag are not read.
 void fn_71003053c4(CAbilityEnergyWave* self, UnkNoArg, bool);
 void fn_7100301a08(CAbilityComponent* self, f32 energy);
+void fn_7100302180(CAbilityComponent* self);

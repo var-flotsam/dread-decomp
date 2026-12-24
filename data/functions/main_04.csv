@@ -1150,7 +1150,7 @@ address,size,name,name_source,subsystem,status
 0x71004369b4,432,CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition,inferred,game/ai?,O
 0x7100436b64,24,fn_7100436b64,unknown,game/ai?,O
 0x7100436b7c,260,fn_7100436b7c,unknown,game/ai?,O
-0x7100436c80,376,fn_7100436c80,unknown,game/ai?,U
+0x7100436c80,376,fn_7100436c80,unknown,game/ai?,m
 0x7100436df8,28,CChozoCommanderKiStrikeAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x7100436e14,36,fn_7100436e14,unknown,game/ai?,O
 0x7100436e38,12,CChozoCommanderKiStrikeAttack::refl_Equals,reflection,game/ai,O
@@ -2116,7 +2116,7 @@ address,size,name,name_source,subsystem,status
 0x7100465bf4,420,fn_7100465bf4,unknown,game/ai?,O
 0x7100465d98,3204,fn_7100465d98,unknown,game/ai?,O
 0x7100466a1c,356,fn_7100466a1c,unknown,game/ai?,O
-0x7100466b80,248,fn_7100466b80,unknown,game/ai?,U
+0x7100466b80,248,fn_7100466b80,unknown,game/ai?,O
 0x7100466c78,220,fn_7100466c78,unknown,game/ai?,O
 0x7100466d54,644,fn_7100466d54,unknown,game/ai?,O
 0x7100466fd8,720,fn_7100466fd8,unknown,game/ai?,O
@@ -2367,9 +2367,9 @@ address,size,name,name_source,subsystem,status
 0x710046fb88,496,fn_710046fb88,unknown,game/ai?,O
 0x710046fd78,164,fn_710046fd78,unknown,game/ai?,O
 0x710046fe1c,2232,fn_710046fe1c,unknown,game/ai?,U
-0x71004706d4,532,fn_71004706d4,unknown,game/ai?,U
+0x71004706d4,532,fn_71004706d4,unknown,game/ai?,O
 0x71004708e8,964,fn_71004708e8,unknown,game/ai?,m
-0x7100470cac,656,fn_7100470cac,unknown,game/ai?,U
+0x7100470cac,656,fn_7100470cac,unknown,game/ai?,O
 0x7100470f3c,828,fn_7100470f3c,unknown,game/ai?,O
 0x7100471278,68,fn_7100471278,unknown,game/ai?,O
 0x71004712bc,564,CChozoRobotSoldierAIComponent_ApplyChargedCannonShotDamageToRequest,inferred,game/ai?,O
@@ -2388,7 +2388,7 @@ address,size,name,name_source,subsystem,status
 0x7100472fd4,264,fn_7100472fd4,unknown,game/ai?,O
 0x71004730dc,668,fn_71004730dc,unknown,game/ai?,O
 0x7100473378,216,fn_7100473378,unknown,game/ai?,O
-0x7100473450,492,fn_7100473450,unknown,game/ai?,U
+0x7100473450,492,fn_7100473450,unknown,game/ai?,O
 0x710047363c,388,fn_710047363c,unknown,game/ai?,O
 0x71004737c0,248,fn_71004737c0,unknown,game/ai?,O
 0x71004738b8,44,fn_71004738b8,unknown,game/ai?,O
@@ -2405,7 +2405,7 @@ address,size,name,name_source,subsystem,status
 0x710047445c,72,fn_710047445c,unknown,game/ai?,O
 0x71004744a4,260,fn_71004744a4,unknown,game/ai?,m
 0x71004745a8,440,fn_71004745a8,unknown,game/ai?,U
-0x7100474760,492,fn_7100474760,unknown,game/ai?,U
+0x7100474760,492,fn_7100474760,unknown,game/ai?,O
 0x710047494c,404,fn_710047494c,unknown,game/ai?,O
 0x7100474ae0,64,fn_7100474ae0,unknown,game/ai?,O
 0x7100474b20,312,fn_7100474b20,unknown,game/ai?,O
@@ -3142,7 +3142,7 @@ address,size,name,name_source,subsystem,status
 0x710048f504,100,fn_710048f504,unknown,game/ai?,O
 0x710048f568,100,fn_710048f568,unknown,game/ai?,O
 0x710048f5cc,140,fn_710048f5cc,unknown,game/ai?,O
-0x710048f658,240,fn_710048f658,unknown,game/ai?,U
+0x710048f658,240,fn_710048f658,unknown,game/ai?,O
 0x710048f748,352,CChozoWarriorXAIComponent_MovePendingEntryToListFront,inferred,game/ai?,O
 0x710048f8a8,8,fn_710048f8a8,unknown,game/ai?,O
 0x710048f8b0,292,fn_710048f8b0,unknown,game/ai?,O
@@ -5231,7 +5231,7 @@ address,size,name,name_source,subsystem,status
 0x71004da0a0,1852,fn_71004da0a0,unknown,game/ai?,U
 0x71004da7dc,1332,fn_71004da7dc,unknown,game/ai?,m
 0x71004dad10,220,fn_71004dad10,unknown,game/ai?,O
-0x71004dadec,396,fn_71004dadec,unknown,game/ai?,U
+0x71004dadec,396,fn_71004dadec,unknown,game/ai?,O
 0x71004daf78,220,fn_71004daf78,unknown,game/ai?,O
 0x71004db054,4,fn_71004db054,unknown,game/ai?,O
 0x71004db058,4,fn_71004db058,unknown,game/ai?,O
@@ -5489,7 +5489,7 @@ address,size,name,name_source,subsystem,status
 0x71004e2f5c,352,CDizzeanSwarmControllerComponent::refl_InitClass,reflection,game/components,O
 0x71004e30bc,112,fn_71004e30bc,unknown,game/components?,O
 0x71004e312c,4,fn_71004e312c,unknown,game/components?,O
-0x71004e3130,1876,fn_71004e3130,unknown,game/components?,U
+0x71004e3130,1876,fn_71004e3130,unknown,game/components?,O
 0x71004e3884,532,fn_71004e3884,unknown,game/components?,m
 0x71004e3a98,28,CDizzeanSwarmControllerComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71004e3ab4,36,fn_71004e3ab4,unknown,game/components?,O
@@ -5544,7 +5544,7 @@ address,size,name,name_source,subsystem,status
 0x71004e5364,228,fn_71004e5364,unknown,game/ai?,O
 0x71004e5448,1164,fn_71004e5448,unknown,game/ai?,U
 0x71004e58d4,268,fn_71004e58d4,unknown,game/ai?,O
-0x71004e59e0,640,fn_71004e59e0,unknown,game/ai?,U
+0x71004e59e0,640,fn_71004e59e0,unknown,game/ai?,O
 0x71004e5c60,276,fn_71004e5c60,unknown,game/ai?,O
 0x71004e5d74,248,fn_71004e5d74,unknown,game/ai?,O
 0x71004e5e6c,728,fn_71004e5e6c,unknown,game/ai?,O

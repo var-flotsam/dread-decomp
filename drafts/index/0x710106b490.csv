@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710106b490,1828,drafts/game/UnkTU2661/UnkTU2661_Update_l06b490.cpp,registers or order,93.0,32,lanea6,same 457 instructions; in the step of the actors with dt above zero (one half of the loop split on dt) the pointer is set up and advanced before the byte count (x21/x22 swapped there); the original does the count first

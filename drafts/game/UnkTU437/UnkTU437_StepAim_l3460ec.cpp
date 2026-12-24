@@ -31,7 +31,6 @@ struct UnkAimTurn_ovb0198g;
 struct UnkAimTarget_ovb0198f;
 struct UnkMovedRecord;
 void fn_7100347a70(UnkAimTurn_ovb0198g* self, f32* out, f32 step, f32 b, bool flag);
-void fn_7100347bd8(UnkAimTurn_ovb0198g* self, f32 angle, f32* out);
 bool fn_710033fe10(UnkAimTarget_ovb0198f* target);
 UnkMovedRecord* fn_71003478c4(UnkMovedRecord* self, UnkMovedRecord* other);
 

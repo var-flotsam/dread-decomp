@@ -10,6 +10,8 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
+struct UnkGroundEntity;
+struct UnkGroundPoint;
 struct UnkBossOwner_b49;
 struct UnkEntityCollided;
 struct UnkEntry_b43a3;
@@ -67,3 +69,4 @@ f32 fn_7100d7ce40(UnkFactorEntity* self);
 struct UnkEntityGuarded;
 void fn_7100d7b238(UnkEntityGuarded* self, void* a);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
+UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos);

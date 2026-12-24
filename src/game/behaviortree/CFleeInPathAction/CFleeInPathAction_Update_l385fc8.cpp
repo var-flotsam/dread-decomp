@@ -63,7 +63,7 @@ struct UnkFleeInPathAction_l385fc8 {
     CStrId name;  // 0x68
 };
 
-void fn_7100385798(UnkFleeInPathAction_l385fc8* self);
+bool fn_7100385798(UnkFleeInPathAction_l385fc8* self);
 
 // Whether the navigation is already in a kind-5 state that has its target.
 static inline bool InKind5(const UnkFleeNavigation_l385fc8* navigation) {

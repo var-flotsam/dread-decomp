@@ -84,7 +84,7 @@ struct UnkAttackListener {
 // The listener of CGooplotJumpAttack and CGooplotUndoJumpAttack: UnkAttackListener's shape with its
 // own class (vtable 0x7101a2aef8). One name for both would give the vtable two addresses
 // (tools/port_addresses.py).
-struct UnkAttackListener_7101a2aef8 {
+struct UnkAttackListener_7101a2aef8 {  // vtable g_unk_7101a2aef8
     virtual ~UnkAttackListener_7101a2aef8();
     u64 field_0x8;
     u64 field_0x10;

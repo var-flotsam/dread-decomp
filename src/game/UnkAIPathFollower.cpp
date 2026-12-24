@@ -11,6 +11,7 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/GetPathSegmentEntryOrFallback.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -30,8 +31,6 @@ inline f32 UnkAIPath::EdgeLength(u32 i) const { return i < EdgeCount() ? lengths
 inline void UnkAIPath::Edge(UnkSegment2D* seg, u32 i) const { new (seg) UnkSegment2D(vertices[i].pos, (count - 1 == i ? vertices : &vertices[i + 1])->pos); }
 
 struct UnkPolygon2D;
-// The distance along an open path from (edge_from, t_from) to (edge_to, t_to).
-f32 fn_710035e5f8(const UnkAIPath* self, u32 edge_from, u32 edge_to, f32 t_from, f32 t_to);
 
 static inline bool IsNear(f32 a, f32 b) {
     return a - 0.001f <= b && a + 0.001f >= b;

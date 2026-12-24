@@ -27,9 +27,9 @@ struct UnkRecord_ldb18e4 {
     char* Handle() { return (char*)this; }
 };
 
-u32 fn_7100db18e4(UnkNoArg, char* other, UnkRecordSource* source) {
+bool fn_7100db18e4(UnkNoArg, char* other, UnkRecordSource* source) {
     if (source->field_0x8 == nullptr)
-        return 1;
+        return true;
 
     UnkRecord_ldb18e4 record;
     UnkRecordData data = {};
@@ -39,8 +39,8 @@ u32 fn_7100db18e4(UnkNoArg, char* other, UnkRecordSource* source) {
     if (fn_710006bfe0(other) == fn_710006bfe0(record.Handle())) {
         if (fn_710006bfc4(other) == fn_710006bfc4(record.Handle())) {
             if (fn_710006bfac(other) == fn_710006bfac(record.Handle()))
-                return 0;
+                return false;
         }
     }
-    return 1;
+    return true;
 }

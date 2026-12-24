@@ -14,6 +14,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkSweep2D.h"
+#include "game/UnkTU1119.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTileOutline.h"
@@ -41,7 +42,6 @@ void fn_71008472d4(UnkHyperBeamGunHits_ovb0127* self, UnkBeamHitRecord_ovb0127* 
 void fn_7100847740(UnkNoArg, UnkShape* shape);
 void fn_71008481f4(UnkHyperBeamGunHits_ovb0127* self, UnkShape* shape, void* arg);
 
-extern void* g_unk_7101a6ba70[];  // the line's hit list's vtable
 extern const u64 g_unk_710164acd0;  // sent when the thin beam starts to hit something
 extern const u64 g_unk_710164acd8;  // and when it stops
 

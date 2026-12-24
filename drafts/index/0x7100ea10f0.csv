@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100ea10f0,2724,drafts/game/UnkTU2566/UnkTU2566_DrawTiles_lea10f0.cpp,match,100.0,0,lanec11,every byte matches; held: check.py refuses its ceiling; class other: the switch's own table of pointers is relocated data; not plain read-only data; every entry names the original's target

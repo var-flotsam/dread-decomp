@@ -28,18 +28,18 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBasicLifeComponent() override;
-    u32 accepted_damage_flags = 0;  // 0x240: the damage flags that make a hit count; accept_damage can let other hits count
-    HitCallback accept_damage = {};  // 0x248: who else may accept a hit
+    u32 accepted_damage_flags = 0;  // 0x240: the damage flags of which a hit needs one to do damage; not checked while the component is off
+    HitCallback answer_hit = {};  // 0x248: who may answer a hit that has one of accepted_damage_flags: any answer but 0 is the hit's result, and it does no damage
     HitCallback on_killed = {};  // 0x258: who is told of the hit that killed the owner
     CCharClassBasicLifeComponent* basic_life_def;  // 0x268: the component's definition, or null when it is of another class
-    const DamageRequest* death_request = nullptr;  // 0x270: the hit that is killing the owner
+    const DamageRequest* death_request = nullptr;  // 0x270: the hit that killed the owner; cleared only when the owner's CDropComponent is given it
     f32 lived_time = 0.0f;  // 0x278: the time since the reset
 };
 static_assert(sizeof(CBasicLifeComponent) == 0x280, "CBasicLifeComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CBasicLifeComponent, accepted_damage_flags) == 0x240, "CBasicLifeComponent::accepted_damage_flags");
-static_assert(offsetof(CBasicLifeComponent, accept_damage) == 0x248, "CBasicLifeComponent::accept_damage");
+static_assert(offsetof(CBasicLifeComponent, answer_hit) == 0x248, "CBasicLifeComponent::answer_hit");
 static_assert(offsetof(CBasicLifeComponent, on_killed) == 0x258, "CBasicLifeComponent::on_killed");
 static_assert(offsetof(CBasicLifeComponent, basic_life_def) == 0x268, "CBasicLifeComponent::basic_life_def");
 static_assert(offsetof(CBasicLifeComponent, death_request) == 0x270, "CBasicLifeComponent::death_request");

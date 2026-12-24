@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710083f7b0,1348,drafts/game/CGunComponent/CGunComponent_Cycle_l83f7b0.cpp,control flow,21.7,263,lean-t,block layout: main-group select tail and state==7 constant block placed elsewhere; 16 bytes longer; opcodes 95
+0x710083f7b0,1348,drafts/game/CGunComponent/CGunComponent_CycleWeapon_l83f7b0.cpp,control flow,21.7,263,lanea6,95.6% of opcodes in order; two things left: the search for the current group loads group->data twice (end first; then begin; compared as pointers; not count == 0); which 25 source forms did not give; and the secondary groups' select tail sits after its loop in the original; at the end in ours
