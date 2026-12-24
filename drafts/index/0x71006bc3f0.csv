@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006bc3f0,1320,drafts/game/CShelmitAIComponent/CShelmitAIComponent_OnMessage_l6bc3f0.cpp,control flow,99.7,1,laneb4,one branch target only (the draft is attempt 1's text): the first condition's cbz attack goes to the null chec

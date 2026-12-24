@@ -14,7 +14,7 @@ struct UnkGrabProbe_l13cf3c;
 struct UnkGrabHit_l13cf3c;
 struct UnkMorphBallMovement_l949b7c;
 
-extern f32 g_unk_710164baa0;
+extern const f32 g_unk_710164baa0;
 
 void fn_7100d4c198(void* collider, UnkGrabQuery_l13cf3c* query, const UnkGrabProbe_l13cf3c* probe,
                    UnkGrabHit_l13cf3c* hit, void* extra);

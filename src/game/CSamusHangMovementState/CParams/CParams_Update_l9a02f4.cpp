@@ -33,7 +33,7 @@ struct UnkHangUpdate_l9a02f4;
 void fn_71009a0104(UnkSamusHangState3_ovb0041* self);
 void fn_71009a0c80(UnkHangParams_l9a0c80* self);
 void fn_71009a0984(UnkHangState_l9a0984* self);
-void fn_71009a0f30(UnkHangState_l9a02f4* self, UnkHangUpdate_l9a02f4* update);
+bool fn_71009a0f30(UnkHangState_l9a02f4* self, UnkHangUpdate_l9a02f4* update);
 bool fn_7100342ee4(u32 region, f32 x, f32 y);
 char* fn_710034eaa8(char* p0, u32 p1);
 bool fn_71009eaf78(UnkSamusMovement_l9eaf78* self, const u64* key, void* arg, u32 value,

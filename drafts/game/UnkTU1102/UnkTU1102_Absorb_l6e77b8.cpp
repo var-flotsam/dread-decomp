@@ -17,6 +17,7 @@
 #include "game/UnkTU2562.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXParasiteAI.h"
 #include "types.h"
 
@@ -65,19 +66,14 @@ static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
     return v <= lo ? lo : (!(v >= hi) ? v : hi);
 }
 
-static inline base::math::Vector3 Scaled(f32 s, const base::math::Vector3& v) {
+inline base::math::Vector3 Scaled_l6e77b8(f32 s, const base::math::Vector3& v) {
     return base::math::Vector3(s * v.x, s * v.y, s * v.z);
 }
 
-static inline base::math::Vector3 Sum(const base::math::Vector3& a, const base::math::Vector3& b) {
-    return base::math::Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
-}
-
-static inline base::math::Vector3 Lerp(const base::math::Vector3& a, const base::math::Vector3& b, f32 t) {
+inline base::math::Vector3 Lerp_l6e77b8(const base::math::Vector3& a, const base::math::Vector3& b, f32 t) {
     if (t >= 1.0f)
         return b;
-    base::math::Vector3 kept = Scaled(1.0f - t, a);
-    return Sum(Scaled(t, b), kept);
+    return Scaled_l6e77b8(1.0f - t, a) + Scaled_l6e77b8(t, b);
 }
 
 static inline f32 Lerp(f32 a, f32 b, f32 t) {
@@ -87,16 +83,6 @@ static inline f32 Lerp(f32 a, f32 b, f32 t) {
         return a;
     f32 rest = (1.0f - t) * a;
     return t * b + rest;
-}
-
-static inline base::math::Vector3 Difference(const base::math::Vector3& a, const base::math::Vector3& b) {
-    return base::math::Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
-}
-
-static inline f32 Square(f32 v) { return v * v; }
-
-static inline f32 DistanceSquared(base::math::Vector3 a, const base::math::Vector3& b) {
-    return Square(a.x - b.x) + Square(a.y - b.y) + Square(a.z - b.z);
 }
 
 static inline base::math::Vector3 Position(const UnkActor* actor) {
@@ -126,7 +112,7 @@ void fn_71006e77b8(UnkXParasiteAI* self) {
     base::math::Vector3 target = fn_7100e2d7a0(DroppedItemManager());
     f32 moved = Clamp(StateTime(self) / 0.65f, 0.0f, 1.0f);
     UnkActor* owner = self->owner;
-    base::math::Vector3 pos = Lerp(Position(owner), target, moved);
+    base::math::Vector3 pos = Lerp_l6e77b8(Position(owner), target, moved);
     owner->vf_0xd0(&pos, true);
 
     UnkXParasiteShape* shape = nullptr;
@@ -154,9 +140,9 @@ void fn_71006e77b8(UnkXParasiteAI* self) {
         }
     }
 
-    if (!(DistanceSquared(pos, target) <= 10000.0f)) {
+    if (!(DistanceSq(pos, target) <= 10000.0f)) {
         // Still far: the animation points along the flight.
-        base::math::Vector3 dir = Difference(target, Position(self->owner));
+        base::math::Vector3 dir = target - Position(self->owner);
         dir.z = 0.0f;
         Normalize(dir);
         f32 angle = atan2f(dir.y, dir.x) * 180.0f / 3.141592653589793;

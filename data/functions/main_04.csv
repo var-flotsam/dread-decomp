@@ -2114,7 +2114,7 @@ address,size,name,name_source,subsystem,status
 0x7100465578,32,fn_7100465578,unknown,game/ai?,O
 0x7100465598,1628,fn_7100465598,unknown,game/ai?,O
 0x7100465bf4,420,fn_7100465bf4,unknown,game/ai?,O
-0x7100465d98,3204,fn_7100465d98,unknown,game/ai?,U
+0x7100465d98,3204,fn_7100465d98,unknown,game/ai?,O
 0x7100466a1c,356,fn_7100466a1c,unknown,game/ai?,O
 0x7100466b80,248,fn_7100466b80,unknown,game/ai?,U
 0x7100466c78,220,fn_7100466c78,unknown,game/ai?,O
@@ -3394,7 +3394,7 @@ address,size,name,name_source,subsystem,status
 0x7100495950,4,fn_7100495950,unknown,game/ai?,O
 0x7100495954,192,fn_7100495954,unknown,game/ai?,O
 0x7100495a14,112,fn_7100495a14,unknown,game/ai?,O
-0x7100495a84,1452,fn_7100495a84,unknown,game/ai?,U
+0x7100495a84,1452,fn_7100495a84,unknown,game/ai?,O
 0x7100496030,28,CChozoWarriorGlaiveWalljumpAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x710049604c,144,fn_710049604c,unknown,game/ai?,O
 0x71004960dc,136,fn_71004960dc,unknown,game/ai?,O
@@ -5104,7 +5104,7 @@ address,size,name,name_source,subsystem,status
 0x71004d4d98,60,fn_71004d4d98,unknown,game/ai?,O
 0x71004d4dd4,68,fn_71004d4dd4,unknown,game/ai?,O
 0x71004d4e18,172,fn_71004d4e18,unknown,game/ai?,O
-0x71004d4ec4,1216,fn_71004d4ec4,unknown,game/ai?,U
+0x71004d4ec4,1216,fn_71004d4ec4,unknown,game/ai?,O
 0x71004d5384,128,fn_71004d5384,unknown,game/ai?,O
 0x71004d5404,76,fn_71004d5404,unknown,game/ai?,O
 0x71004d5450,28,CCooldownXBossAIComponent::refl_GetDynamicClass,reflection,game/ai,O
@@ -5951,7 +5951,7 @@ address,size,name,name_source,subsystem,status
 0x71004f7a2c,4,fn_71004f7a2c,unknown,game/ai?,O
 0x71004f7a30,472,CEmmyLabAIComponent_SendDefeatedMessageAndCallOnEmmyBaseLabDead,inferred,game/ai?,O
 0x71004f7c08,156,fn_71004f7c08,unknown,game/ai?,O
-0x71004f7ca4,1180,fn_71004f7ca4,unknown,game/ai?,U
+0x71004f7ca4,1180,fn_71004f7ca4,unknown,game/ai?,O
 0x71004f8140,28,CEmmyLabAIComponent::refl_GetDynamicClass,reflection,game/ai,O
 0x71004f815c,132,fn_71004f815c,unknown,game/ai?,O
 0x71004f81e0,8,CEmmyLabAIComponent::refl_Equals,reflection,game/ai,O
