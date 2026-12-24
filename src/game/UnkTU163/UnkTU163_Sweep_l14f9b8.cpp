@@ -55,5 +55,5 @@ void fn_710014f9b8(UnkSetupSub_b0237* self) {
     }
     UnkSweepParams_l14f9b8 params = {sweep->field_0xc14, start, end, 0.0f};
     fn_710014cff0(self, g_unk_710b372fa8, &params, 1);
-    fn_710014d1a0(self);
+    RunPass_b0237(self);
 }

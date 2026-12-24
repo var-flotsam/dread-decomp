@@ -90,7 +90,7 @@ u64 fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index) {
     fn_710014cfb4(main, 1, &scaled.width);
     fn_710014cfb4(main, 2, &display.width);
     fn_710014cfb4(main, 3, &view.width);
-    id = fn_710014d1a0(main);
+    id = RunPass_b0237(main);
 
     fn_710015c420(second, &viewport.width, &viewport.height);
     UnkSetupSub_b0237* horizontal = &self->sub_0x10c0;
@@ -120,7 +120,7 @@ u64 fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index) {
     fn_710014cfb4(vertical, 1, zero);
 
     fn_710014cb98(horizontal, 0, &id, 1, 1);
-    id = fn_710014d1a0(horizontal);
+    id = RunPass_b0237(horizontal);
     fn_710014cb98(vertical, 0, &id, 1, 1);
-    return fn_710014d1a0(vertical);
+    return RunPass_b0237(vertical);
 }

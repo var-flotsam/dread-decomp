@@ -3,6 +3,7 @@
 // the pass is off. Names and layouts are placeholders.
 #include <new>
 
+#include "game/UnkTU151.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU182.h"
@@ -17,7 +18,6 @@ struct UnkViewport_b0154e;
 struct UnkScissor_b0154e;
 
 void ResizeStrIdEntryArray(void* block, u32 arg);
-void fn_710014d9e8(void* block, u32 arg);
 void fn_7100160b30(u32 a, u32 color, u32 c);
 void fn_710015c3f0(UnkBoundTarget* target);
 void fn_71001d476c(UnkRenderTargetA1* target, f32 a, f32 b, f32 c, f32 d);
