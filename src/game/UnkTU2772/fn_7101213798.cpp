@@ -15,27 +15,26 @@ struct UnkAtkWeighed {
     bool field_0x28;
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7101213798(UnkAtkWeighed* out, bool a, bool b, bool c, bool d, bool e, bool f, s32 g, s32 h) {
     bool whole = c && f && !(d || e);
-    bool rest = !whole;
-    s32 base = a ? 2 : 6;
-    out->field_0x1e = rest & c;
     out->field_0x28 = whole;
-    out->field_0x19 = d ? rest : false;
-    out->field_0x1a = e ? rest : false;
+    out->field_0x1e = c & !whole;
+    out->field_0x19 = d && !out->field_0x28;
+    out->field_0x1a = e && !out->field_0x28;
+    s32 base = a ? 2 : 6;
     if (whole) {
-        out->field_0x10 = g;
-        out->field_0x14 = base + h;
-        return;
+        base += h;
+    } else {
+        s32 value = b ? 30 : base * 2;
+        value += d ? (b ? 6 : 2) : 0;
+        s32 count = d ? 2 : 1;
+        if (e) {
+            value += b ? base : 0;
+            count += 1;
+        }
+        base = c ? value : base;
+        g = c ? count : 0;
     }
-    s32 value = b ? 30 : base * 2;
-    value += d ? (b ? 6 : 2) : 0;
-    s32 count = d ? 2 : 1;
-    if (e) {
-        value += b ? base : 0;
-        count += 1;
-    }
-    out->field_0x10 = c ? count : 0;
-    out->field_0x14 = c ? value : base;
+    out->field_0x10 = g;
+    out->field_0x14 = base;
 }

@@ -758,14 +758,12 @@ void fn_71001306b0(UnkPolygon* self) {
 // ---------------------------------------------------------------------------------------------
 // The unit's performance switch (src/game_s7/fn_71001587f0.cpp turns it on once the display is
 // set up): g_unk_710b37106c keeps whether the boosted configuration (0x20004 instead of the
-// normal 0x20003) is active, and the SDK is only called when that changes. The argument is a bool
-// in the original (only its low bit counts); the caller declares it s32.
-// NON_MATCHING(functional): Conditions differ from the original (with the s32 parameter the comparison takes its operands in the other order and the configuration is chosen with `cmp` on the masked value instead of `tst w0, #1`); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100132a30(s32 value) {
-    if (g_unk_710b37106c == (value & 1))
+// normal 0x20003) is active, and the SDK is only called when that changes.
+void fn_7100132a30(bool boosted) {
+    if (g_unk_710b37106c == boosted)
         return;
-    g_unk_710b37106c = value & 1;
-    nn::oe::SetPerformanceConfiguration(nn::oe::PerformanceMode(0), (value & 1) ? 0x20004 : 0x20003);
+    g_unk_710b37106c = boosted;
+    nn::oe::SetPerformanceConfiguration(nn::oe::PerformanceMode(0), boosted ? 0x20004 : 0x20003);
 }
 
 // ---------------------------------------------------------------------------------------------

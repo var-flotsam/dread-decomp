@@ -5,9 +5,13 @@
 
 struct UnkPool;
 
-// NON_MATCHING(functional): Operations differ from the original (the id test is `mvn` + `tst #0xffff` in the original, `add #1` here); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// 0xffff stands for no entry.
+static inline bool IsPoolIndex_l2b199c(u16 index) {
+    return index != 0xffff;
+}
+
 void fn_71002b199c(UnkPool* pool, u32 id, u32 count) {
-    if (((id + 1) & 0xffff) == 0)
+    if (!IsPoolIndex_l2b199c(id))
         return;
     auto* lists = reinterpret_cast<base::global::CRntVector<UnkOwnedList>*>(pool);
     reinterpret_cast<UnkTrackedObjectList*>(GrowOwnedListArrayAndGetListAt(lists, (u16)id))->Reserve(count);

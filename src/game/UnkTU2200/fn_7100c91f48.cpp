@@ -6,21 +6,25 @@
 #include "game/UnkTU2200Elem_lc91f48.h"
 #include "types.h"
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100c91f48(base::global::CRntVector<UnkTU2200Elem_lc91f48>* self, const u32* index) {
-    UnkTU2200Elem_lc91f48* base = self->data;
-    u64 offset = (u64)*index * sizeof(UnkTU2200Elem_lc91f48);
-    UnkTU2200Elem_lc91f48* p = reinterpret_cast<UnkTU2200Elem_lc91f48*>(reinterpret_cast<char*>(base) + offset);
-    u32 first = (u32)(p - base);
-    if (first < self->count) {
-        u64 i = first;
-        // The element's destructor is out of line (game/UnkTU2200.h).
-        fn_7100c8a490(&self->data[i]);
-        for (; i < (u32)(self->count - 1); ++i) {
-            UnkTU2200Elem_lc91f48* next = &self->data[i + 1];
-            new (next - 1) UnkTU2200Elem_lc91f48(static_cast<UnkTU2200Elem_lc91f48&&>(*next));
-            fn_7100c8a490(&self->data[i + 1]);
-        }
-        self->count = self->count - 1;
+static inline void EraseAt_lc91f48(base::global::CRntVector<UnkTU2200Elem_lc91f48>* self, u32 index) {
+    if (index >= self->count)
+        return;
+    // The element's destructor is out of line (game/UnkTU2200.h).
+    fn_7100c8a490(&self->data[index]);
+    for (u32 i = index; i < self->count - 1; ++i) {
+        UnkTU2200Elem_lc91f48* src = &self->data[i] + 1;
+        new (src - 1) UnkTU2200Elem_lc91f48(static_cast<UnkTU2200Elem_lc91f48&&>(*src));
+        fn_7100c8a490(&self->data[i] + 1);
     }
+    self->count = self->count - 1;
+}
+
+// NON_MATCHING(minor): order: the original loads the data pointer before the two shifts that widen the index, ours
+// after them.
+void fn_7100c91f48(base::global::CRntVector<UnkTU2200Elem_lc91f48>* self, const u32* index) {
+    // The index again, from the element's address less the base's: any base gives the same.
+    auto* base = reinterpret_cast<UnkTU2200Elem_lc91f48*>(self);
+    u64 offset = (u64)*index * sizeof(UnkTU2200Elem_lc91f48);
+    auto* p = reinterpret_cast<UnkTU2200Elem_lc91f48*>(reinterpret_cast<char*>(base) + offset);
+    EraseAt_lc91f48(self, (u32)(p - base));
 }

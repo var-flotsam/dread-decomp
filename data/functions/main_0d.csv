@@ -2723,7 +2723,7 @@ address,size,name,name_source,subsystem,status
 0x7100d59dd8,1324,fn_7100d59dd8,unknown,game/components?,O
 0x7100d5a304,1580,fn_7100d5a304,unknown,game/components?,O
 0x7100d5a930,96,fn_7100d5a930,unknown,game/components?,O
-0x7100d5a990,84,fn_7100d5a990,unknown,unknown,M
+0x7100d5a990,84,fn_7100d5a990,unknown,unknown,m
 0x7100d5a9e4,536,fn_7100d5a9e4,unknown,unknown,O
 0x7100d5abfc,84,fn_7100d5abfc,unknown,game/components?,m
 0x7100d5ac50,852,fn_7100d5ac50,unknown,unknown,U

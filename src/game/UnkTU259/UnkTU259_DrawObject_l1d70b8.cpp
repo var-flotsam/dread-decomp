@@ -90,5 +90,5 @@ void fn_71001d70b8(void* gfx, void* object_slot, u32* value_slot, bool flag, f32
     g_unk_7101a1e720[1] = 0.0f;
     g_unk_7101a1e720[2] = 1.0f;
     g_unk_7101a1e720[3] = 1.0f;
-    fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 1, 1, 0);
+    fn_71001cafa0(reinterpret_cast<UnkGraphicsSystem*>(self), true, true, 0);
 }

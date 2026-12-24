@@ -2141,7 +2141,7 @@ address,size,name,name_source,subsystem,status
 0x710096db24,1172,fn_710096db24,unknown,engine/reflection?,O
 0x710096dfb8,1224,fn_710096dfb8,unknown,game/characters?,U
 0x710096e480,680,fn_710096e480,unknown,engine/reflection?,U
-0x710096e728,348,fn_710096e728,unknown,unknown,M
+0x710096e728,348,fn_710096e728,unknown,unknown,O
 0x710096e884,1556,fn_710096e884,unknown,game/characters?,U
 0x710096ee98,80,fn_710096ee98,unknown,game?,O
 0x710096eee8,372,fn_710096eee8,unknown,unknown,O

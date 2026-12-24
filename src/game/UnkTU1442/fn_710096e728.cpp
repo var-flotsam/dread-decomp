@@ -10,20 +10,21 @@
 
 using base::math::CVector2D;
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkSegment2D fn_710096e728(const UnkPolygon2D_l96e728* polygon, u32 i, bool forward) {
-    bool open = !polygon->closed;
-    if (!forward) {
-        if (i == 0 && open) {
-            UnkSegment2D first = polygon->Edge(0);
-            return UnkSegment2D(first.start, first.start);
-        }
-        return polygon->Edge((i != 0 ? i : polygon->EdgeCount()) - 1);
-    }
-    if (open && i >= polygon->EdgeCount() - 1) {
+// The edge after edge i; past the end of an open polygon, a zero-length one at its end.
+static inline UnkSegment2D NextEdge(const UnkPolygon2D_l96e728* polygon, u32 i) {
+    if (!polygon->closed && polygon->EdgeCount() - 1 <= i) {
         UnkSegment2D last = polygon->Edge(i);
         return UnkSegment2D(last.end, last.end);
     }
-    u32 next = i == polygon->EdgeCount() - 1 ? 0 : i + 1;
-    return polygon->Edge(next);
+    return polygon->Edge(polygon->EdgeCount() - 1 == i ? 0 : i + 1);
+}
+
+UnkSegment2D fn_710096e728(const UnkPolygon2D_l96e728* polygon, u32 i, bool forward) {
+    bool closed = polygon->closed != 0;
+    if (forward)
+        return NextEdge(polygon, i);
+    if ((i != 0) | closed)
+        return polygon->Edge((i != 0 ? i : polygon->EdgeCount()) - 1);
+    UnkSegment2D first = polygon->Edge(0);
+    return UnkSegment2D(first.start, first.start);
 }
