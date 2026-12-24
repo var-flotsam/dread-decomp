@@ -218,7 +218,8 @@ void fn_7100298968(UnkNoArg, UnkNavPolygonList_l298968* polygons, bool);
 void fn_7100298e08(UnkNavGenerator_ovb0229* self, base::UnkVtableList<UnkNode30_l291390>* scratch,
                    base::UnkVtableList<UnkPolygonNode_l297cd8>* polygons);
 bool fn_7100289344(const UnkPolygon2D* self);
-void fn_710029958c(UnkNavGenerator_ovb0229* self, UnkNavMesh* mesh);
+struct UnkMesh_l29958c;
+void fn_710029958c(UnkNavGenerator_ovb0229* self, UnkMesh_l29958c& mesh);
 void fn_7100ebfa64(UnkNavMeshManager* self);
 void fn_7100ebf67c(UnkNavMeshManager* self, UnkNavMesh* mesh);
 void fn_7100299ec4(UnkNoArg, UnkNavMesh* mesh);
@@ -346,7 +347,7 @@ void fn_7100297cd8(UnkNavGenerator_ovb0229* self, UnkNavMesh* mesh) {
         Checkpoint_l297cd8();
     }
 
-    fn_710029958c(self, mesh);
+    fn_710029958c(self, *reinterpret_cast<UnkMesh_l29958c*>(mesh));
     Checkpoint_l297cd8();
     fn_7100ebfa64(NavMeshManager_l297cd8());
     fn_710027a24c(mesh);

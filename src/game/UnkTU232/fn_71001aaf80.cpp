@@ -48,7 +48,7 @@ static inline UnkAssetResRef Load(void* loader, const UnkResKey& key) {
     return fn_7100017878(loader, reinterpret_cast<const base::core::AssetID*>(&key));
 }
 
-void fn_71001aaf80(UnkLinkOwner_l1aaf80* self) {
+void fn_71001aaf80(UnkLinkOwner_l1aaf80* self, void*) {
     if (!self->header || self->linked)
         return;
     u64 base = reinterpret_cast<u64>(self->header);

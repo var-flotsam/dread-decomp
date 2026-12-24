@@ -4,14 +4,13 @@
 // of a pair are alive; from the second, its object (+0x110), whose state then shows or hides the owner's
 // effect. Inferred names, layouts and comments are unchecked unless marked.
 #include "base/CountedRef.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/CActorComponent.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CGameLink.h"
 #include "game/UnkTU367.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-UnkWeakTarget* fn_710031cd8c(UnkWeakTarget* target);
 
 struct UnkThermalRoomOwner_l87aa74 {
     u8 pad_0x0[0x2e8];

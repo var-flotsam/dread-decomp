@@ -1,42 +1,25 @@
-// Unit 604 of tools/tu_map.py: files an actor under the group keyed by its AI group (making the group on first
-// use); a later actor of the group has the weak handle of the group's last member stored in its slot.
+// Unit 604 of tools/tu_map.py (no name hint): adds an actor to the list of its AI group. The first actor of a group
+// makes the group's list; a later one keeps a weak handle to the member before it.
 // Inferred names, layouts and comments are unchecked unless marked.
 #include "base/BlockFreeList.h"
-#include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU604.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-using base::IAllocator;
-
-struct UnkPoolNodeList_b256;
-
-template <>
-struct base::UnkListOwnerTraits<UnkPoolNodeList_b256> {
-    static char* vtable() { return reinterpret_cast<char*>(g_unk_7101a32660); }
-    static char* base_vtable() { return reinterpret_cast<char*>(g_unk_7101a32680); }
-    static char* member_vtable() { return g_block_pool_vtable; }
-};
-
 struct UnkValueList_l3f9d0c;
 void fn_71003f9d0c(UnkValueList_l3f9d0c* self, const UnkValueList_l3f9d0c* other);
 
-struct UnkMemberNode_l3f8d6c {
-    void* value;
-    UnkMemberNode_l3f8d6c* next;
-};
-
 template <class Node>
-struct UnkPoolList_l3f8d6c {
+struct UnkNodeList_l3f8d6c {
     u32 count;
     Node* head;
     Node* tail;
-    IAllocator* allocator;
+    base::IAllocator* allocator;
     u32 alloc_flags;
 
-    Node* New() { return static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, alloc_flags)); }
+    void* AllocateNode() { return allocator->Allocate(sizeof(Node), 8, alloc_flags); }
 
     void Append(Node* node) {
         if (count) {
@@ -46,137 +29,170 @@ struct UnkPoolList_l3f8d6c {
             tail = node;
             count = before + 1;
         } else {
-            head = tail = node;
+            tail = node;
+            head = node;
             count = 1;
         }
     }
 
-    Node* Nth(u32 index) {
+    Node* Nth(u32 index) const {
         Node* node = head;
         for (u32 i = 0; i < index; ++i)
             node = node->next;
         return node;
     }
 
+    // The index of the last node of a list that is not empty.
+    u32 LastIndex() const {
+        return count - 1;
+    }
+
     // The node at an index, or null past the end.
     Node* Find(u32 index) {
-        const u32 n = count;
-        if (index < n) {
-            Node** link = &head;
-            for (u32 i = 0; i != n; ++i) {
-                Node* node = *link;
-                if (i == index)
-                    return node;
-                link = &node->next;
-            }
+        if (index >= count)
+            return nullptr;
+        Node* node = head;
+        for (u32 i = 0; i < count; ++i) {
+            if (i == index)
+                return node;
+            node = node->next;
         }
         return nullptr;
     }
+
+    void FreeNodes() {
+        for (Node* node = head; node;) {
+            Node* next = node->next;
+            allocator->Free(node);
+            node = next;
+        }
+        count = 0;
+        head = nullptr;
+        tail = nullptr;
+    }
 };
 
-struct UnkMemberGroup_l3f8d6c {
-    void* vtable;
-    UnkPoolList_l3f8d6c<UnkMemberNode_l3f8d6c> members;  // 0x8
-    u8 pad_0x30[0x40];
+struct UnkMember_l3f8d6c {
+    void* actor;
+    UnkMember_l3f8d6c* next;
+};
+
+// The members of one AI group. The nodes come from the list's own pool.
+struct UnkGroup_l3f8d6c {
+    void** vtable;
+    UnkNodeList_l3f8d6c<UnkMember_l3f8d6c> members;  // 0x8
+    char* pool_vtable;                               // 0x30
+    base::IAllocator* pool_parent;
+    BlockFreeList pool_blocks;  // 0x40
+    u32 field_0x68;
+    bool field_0x6c;
     void* key;  // 0x70
 
-    void Add(void* value) {
-        if (UnkMemberNode_l3f8d6c* node = members.New()) {
-            node->value = value;
+    explicit UnkGroup_l3f8d6c(void* group_key) {
+        fn_71003fa9fc(this, 0x10, 0, 0x13, nullptr);
+        key = group_key;
+    }
+    UnkGroup_l3f8d6c(const UnkGroup_l3f8d6c& other) {
+        fn_71003f9d0c(reinterpret_cast<UnkValueList_l3f9d0c*>(this),
+                      reinterpret_cast<const UnkValueList_l3f9d0c*>(&other));
+        key = other.key;
+    }
+    ~UnkGroup_l3f8d6c() {
+        vtable = g_unk_7101a32660 + 2;
+        field_0x6c = true;
+        members.FreeNodes();
+        members.allocator = nullptr;
+        pool_vtable = g_block_pool_vtable + 0x10;
+        if (void* buffer = pool_blocks.buffer) {
+            BlockFreeList_Reset(&pool_blocks);
+            pool_parent->Free(buffer);
+            pool_parent = nullptr;
+        }
+        vtable = g_unk_7101a32680 + 2;
+        members.FreeNodes();
+    }
+
+    void Add(void* actor) {
+        if (auto* node = static_cast<UnkMember_l3f8d6c*>(members.AllocateNode())) {
+            node->actor = actor;
             node->next = nullptr;
             members.Append(node);
         }
     }
 };
-static_assert(sizeof(UnkMemberGroup_l3f8d6c) == 0x78, "layout");
+static_assert(sizeof(UnkGroup_l3f8d6c) == 0x78, "layout");
 
 struct UnkGroupNode_l3f8d6c {
-    UnkMemberGroup_l3f8d6c value;
+    UnkGroup_l3f8d6c group;
     UnkGroupNode_l3f8d6c* next;  // 0x78
+
+    explicit UnkGroupNode_l3f8d6c(const UnkGroup_l3f8d6c& value) : group(value), next(nullptr) {}
+    static void* operator new(size_t, void* storage) noexcept { return storage; }
 };
 
-struct UnkGroupSet_l3f8d6c {
-    void* vtable;
-    void* base_vtable;
-    UnkPoolList_l3f8d6c<UnkGroupNode_l3f8d6c> groups;  // 0x10
-};
-
-struct UnkSource_l3f8d6c {
+struct UnkGroups_l3f8d6c {
     u8 pad_0x0[0x10];
-    void* group_src;  // 0x10
+    UnkNodeList_l3f8d6c<UnkGroupNode_l3f8d6c> groups;  // 0x10
+
+    bool FindIndex(const void* key, u32* index) const {
+        for (u32 i = 0; i < groups.count; ++i) {
+            if (groups.Nth(i)->group.key == key) {
+                *index = i;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void Add(const UnkGroup_l3f8d6c& group) {
+        if (auto* node = new (groups.AllocateNode()) UnkGroupNode_l3f8d6c(group))
+            groups.Append(node);
+    }
+};
+
+struct UnkAI_l3f8d6c {
+    u8 pad_0x0[0x10];
+    void* group_source;  // 0x10
 };
 
 struct UnkActor_l3f8d6c {
     u8 pad_0x0[0x398];
-    UnkSource_l3f8d6c* source;  // 0x398
+    UnkAI_l3f8d6c* ai;  // 0x398
 };
 
-struct UnkSlot_l3f8d6c {
-    WeakHandle* handle;  // 0x0
+struct UnkFollow_l3f8d6c {
+    WeakHandle* previous;  // The member added before this one.
     u8 pad_0x8[4];
-    bool first;  // 0xc: the group had no member yet
+    bool is_first;  // 0xc
 };
 
-// The destructor of the group made on the stack.
-static inline void DestroyNodeList(char* self) {
-    using Traits = base::UnkListOwnerTraits<UnkPoolNodeList_b256>;
-    *reinterpret_cast<char**>(self) = Traits::vtable() + 0x10;
-    *reinterpret_cast<bool*>(self + 0x6c) = true;
-    base::refl_FreeListNodes<UnkPoolNodeList_b256, 8>(self);
-    *reinterpret_cast<u32*>(self + 8) = 0;
-    *reinterpret_cast<char**>(self + 0x10) = nullptr;
-    *reinterpret_cast<char**>(self + 0x18) = nullptr;
-    *reinterpret_cast<char**>(self + 0x20) = nullptr;
-    *reinterpret_cast<char**>(self + 0x30) = Traits::member_vtable() + 0x10;
-    if (char* p = *reinterpret_cast<char**>(self + 0x60)) {
-        BlockFreeList_Reset(reinterpret_cast<BlockFreeList*>(self + 0x40));
-        (*reinterpret_cast<IAllocator**>(self + 0x38))->Free(p);
-        *reinterpret_cast<char**>(self + 0x38) = nullptr;
-    }
-    *reinterpret_cast<char**>(self) = Traits::base_vtable() + 0x10;
-    base::refl_FreeListNodes<UnkPoolNodeList_b256, 8>(self);
-    *reinterpret_cast<u32*>(self + 8) = 0;
-    *reinterpret_cast<char**>(self + 0x10) = nullptr;
-    *reinterpret_cast<char**>(self + 0x18) = nullptr;
-}
+struct UnkActorData_l3f8d6c {
+    u8 pad_0x0[0x146d0];
+    UnkFollow_l3f8d6c follow;  // 0x146d0
+};
 
-void fn_71003f8d6c(UnkGroupSet_l3f8d6c* self, UnkActor_l3f8d6c* actor) {
+void fn_71003f8d6c(UnkGroups_l3f8d6c* self, UnkActor_l3f8d6c* actor) {
     if (!fn_71003f92ac(actor))
         return;
-    auto* slot = reinterpret_cast<UnkSlot_l3f8d6c*>(fn_71003f92ac(actor) + 0x146d0);
-    if (!actor->source || !actor->source->group_src)
+    auto* data = reinterpret_cast<UnkActorData_l3f8d6c*>(fn_71003f92ac(actor));
+    if (!actor->ai || !actor->ai->group_source)
         return;
-    void* key = fn_71011277a4(actor->source->group_src);
+    void* key = fn_71011277a4(actor->ai->group_source);
     if (!key)
         return;
 
-    const u32 total = self->groups.count;
-    for (u32 i = 0; i != total; ++i) {
-        if (self->groups.Nth(i)->value.key == key) {
-            slot->first = false;
-            u32 count = self->groups.Nth(i)->value.members.count;
-            UnkMemberNode_l3f8d6c* last = self->groups.Nth(i)->value.members.head;
-            while (--count)
-                last = last->next;
-            auto* target = static_cast<UnkWeakTarget*>(last->value);
-            AssignRef(&slot->handle, target ? GetWeakHandle(target) : nullptr);
-            self->groups.Find(i)->value.Add(actor);
-            return;
-        }
+    UnkFollow_l3f8d6c& follow = data->follow;
+    u32 index;
+    if (self->FindIndex(key, &index)) {
+        follow.is_first = false;
+        const u32 last_index = self->groups.Nth(index)->group.members.LastIndex();
+        auto* last = static_cast<UnkWeakTarget*>(self->groups.Nth(index)->group.members.Nth(last_index)->actor);
+        AssignRef(&follow.previous, last ? GetWeakHandle(last) : nullptr);
+        self->groups.Find(index)->group.Add(actor);
+    } else {
+        follow.is_first = true;
+        UnkGroup_l3f8d6c group(key);
+        group.Add(actor);
+        self->Add(group);
     }
-
-    slot->first = true;
-    alignas(8) char storage[sizeof(UnkMemberGroup_l3f8d6c)];
-    fn_71003fa9fc(storage, 0x10, 0, 0x13, nullptr);
-    auto* group = reinterpret_cast<UnkMemberGroup_l3f8d6c*>(storage);
-    group->key = key;
-    group->Add(actor);
-    if (UnkGroupNode_l3f8d6c* node = self->groups.New()) {
-        fn_71003f9d0c(reinterpret_cast<UnkValueList_l3f9d0c*>(&node->value),
-                      reinterpret_cast<UnkValueList_l3f9d0c*>(group));
-        node->value.key = group->key;
-        node->next = nullptr;
-        self->groups.Append(node);
-    }
-    DestroyNodeList(storage);
 }

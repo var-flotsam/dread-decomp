@@ -1,6 +1,6 @@
-// CInfesterShootAttack's unit (tools/tu_map.py, unit 887): which way the infester shoots. Off a wall it tells
-// whether the target is in front; on one it runs the AI's side search toward the target and compares where it ends
-// with the ends of the AI's path. Inferred names, layouts and comments are unchecked unless marked.
+// CInfesterShootAttack's unit (tools/tu_map.py, unit 887): whether the infester can shoot its target. Off a wall the
+// target must be in front; on one the AI's side search toward the target must agree with the way the movement goes.
+// Inferred names, layouts and comments are unchecked unless marked.
 #include <functional>
 
 #include "base/math/CVector.h"
@@ -94,19 +94,7 @@ inline bool IsNear_l5c6458(const CVector2D& p, const CVector2D& target, f32 tole
 }
 
 bool fn_71005c6458(UnkInfesterShoot_A3_b73* self) {
-    if (!IsWithin_l5c6458(0.0f, fn_710002614c(&self->owner->transform).m[5], 0.3f)) {
-        // Whether the target lies in front.
-        const CVector3D facing = UnkAxisZ(fn_710002614c(&self->owner->transform));
-        UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
-        const CVector3D to_target = base::math::Normalized(
-            UnkTranslation(target) - UnkTranslation(reinterpret_cast<UnkActor*>(self->owner)));
-        return base::math::Dot(facing, to_target) > 0.0f;
-    }
-
-    // On a wall: whether the shot goes forward along the AI's path.
-    s32 disagree = 0;
-    bool side;
-    {
+    if (IsWithin_l5c6458(0.0f, fn_710002614c(&self->owner->transform).m[5], 0.3f)) {
         CVector3D start;
         start.x = 0.0f;
         start.y = 0.0f;
@@ -125,7 +113,6 @@ bool fn_71005c6458(UnkInfesterShoot_A3_b73* self) {
         ReflectedObject* o = self->owner->ai;
         ReflectedObject* ai_obj = o && fn_710009d50c(o->refl_GetDynamicClass(), fn_71005ca678()) ? o : nullptr;
         UnkInfesterShootAI_l5c6458* ai = reinterpret_cast<UnkInfesterShootAI_l5c6458*>(ai_obj);
-        UnkAIPathFollower* follower = reinterpret_cast<UnkAIPathFollower*>(ai->follower);
 
         bool found;
         {
@@ -135,9 +122,8 @@ bool fn_71005c6458(UnkInfesterShoot_A3_b73* self) {
                                   reinterpret_cast<UnkBigFistLimit_ovb0050*>(&start),
                                   reinterpret_cast<UnkBigFistLimit_ovb0050*>(&end));
         }
-        if (!found)
-            return false;
-
+        if (found) {
+            UnkAIPathFollower* follower = reinterpret_cast<UnkAIPathFollower*>(ai->follower);
             const bool forward = state->flag;
             CVector2D point = {0.0f, 0.0f};
             bool reached;
@@ -155,22 +141,25 @@ bool fn_71005c6458(UnkInfesterShoot_A3_b73* self) {
                 reinterpret_cast<f32*>(&edge_to), reinterpret_cast<u32*>(&distance),
                 reinterpret_cast<UnkAIPathSearchOut*>(&out), std::function<void()>());
 
-            // The path's two ends decide when the search and the movement are both at one; otherwise the search must
-            // agree with the way the movement goes.
+            // With the search and the movement both at one end of the path, only the way back in is left; anywhere
+            // else the search must go the way the movement goes.
             if (IsNear_l5c6458(UnkPlanar_l5c6458(end), point, 1.0f) &&
-                IsNear_l5c6458(UnkPlanar_l5c6458(end), state->pos, 1.0f)) {
-                side = forward;
-            } else if (IsNear_l5c6458(UnkPlanar_l5c6458(start), point, 1.0f) &&
-                       IsNear_l5c6458(UnkPlanar_l5c6458(start), state->pos, 1.0f)) {
-                side = !forward;
-            } else if (reached && forward) {
-                side = true;
-            } else {
-                disagree = reached || forward;
-                side = true;
-            }
-    }
-    if (disagree)
+                IsNear_l5c6458(UnkPlanar_l5c6458(end), state->pos, 1.0f))
+                return forward;
+            if (IsNear_l5c6458(UnkPlanar_l5c6458(start), point, 1.0f) &&
+                IsNear_l5c6458(UnkPlanar_l5c6458(start), state->pos, 1.0f))
+                return !forward;
+            if (reached && forward)
+                return true;
+            if (!(forward || reached))
+                return true;
+        }
         return false;
-    return side;
+    }
+
+    const CVector3D facing = UnkAxisZ(fn_710002614c(&self->owner->transform));
+    UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+    const CVector3D to_target =
+        base::math::Normalized(UnkTranslation(target) - UnkTranslation(reinterpret_cast<UnkActor*>(self->owner)));
+    return base::math::Dot(facing, to_target) > 0.0f;
 }

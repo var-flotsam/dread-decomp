@@ -43,7 +43,7 @@ public:
     bool bLookAtMoveDir;  // 0x48
     // Documented unknown (data/documented_unknowns.csv)
     f32 field_0x4c = 0.5f;  // 0x4c
-    bool patrol_anim_started;  // 0x50
+    bool patrol_anim_started;  // 0x50: also set when no patrol animation is asked for
     bool bIgnoreCollisionInPath;  // 0x51
     base::global::CStrId sPatrolAnim;  // 0x58
     NavigationCallback path_end_callback = {};  // 0x60

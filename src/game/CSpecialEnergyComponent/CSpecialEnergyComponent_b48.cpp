@@ -35,7 +35,7 @@ struct UnkSpecialEnergyComponent_b48 {
     f32 field_0x40;
     f32 field_0x44;
     u8 pad_0x48;
-    bool recovering;
+    bool recovery_enabled;
     u8 pad_0x4a[2];
     f32 delay;
     f32 fast_time;
@@ -61,7 +61,7 @@ struct UnkSpecialEnergyTunable_b48 {
 
 void fn_7100a1f768(UnkSpecialEnergyComponent_b48* self, f32 dt) {
     fn_71010c4234(reinterpret_cast<char*>(self));
-    if (!self->recovering)
+    if (!self->recovery_enabled)
         return;
     if (self->delay < reinterpret_cast<const UnkSpecialEnergyTunable_b48*>(&g_tunable_special_energy_component)->field_0x24) {
         self->delay += dt;

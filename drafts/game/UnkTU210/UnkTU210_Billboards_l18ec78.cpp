@@ -49,10 +49,13 @@ void fn_710018ec78(UnkParticleEmitter* self, const base::math::Vector3& directio
     f32 bX = self->sizeB.value.x;
     f32 angle = self->angle.value;
     f32 sumX = a.x + bX;
-    f32 sumPartY = addY * (a.y + bY);
+    f32 sumY = a.y + bY;
     f32 sumPartX = addX * sumX;
-    f32 productPartX = mulX * (a.x * bX);
-    f32 productPartY = mulY * (a.y * bY);
+    f32 sumPartY = addY * sumY;
+    f32 productX = a.x * bX;
+    f32 productY = a.y * bY;
+    f32 productPartX = mulX * productX;
+    f32 productPartY = mulY * productY;
     f32 width = sumPartX + productPartX;
     f32 height = sumPartY + productPartY;
     CVector3D across = {fwd.x * width, width * fwd.y, width * fwd.z};

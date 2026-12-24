@@ -2,7 +2,10 @@
 // tracked position out along the hit normal when the hit lies within the cast distance.
 // Inferred names, layouts and comments are unchecked unless marked.
 #include "game/CAbilityShinespark.h"
+#include "game/UnkVec3fOps.h"
 #include "types.h"
+
+using base::math::Vector3;
 
 struct UnkContactObject_ld4d924 {
     virtual void vf_0x0();
@@ -28,9 +31,7 @@ struct UnkContactOwner_ld4d924 {
 struct UnkContactHit_ld4d924 {
     UnkContactOwner_ld4d924* owner;  // 0x0
     u8 pad_0x8[0x18];
-    f32 normal_x;  // 0x20
-    f32 normal_y;  // 0x24
-    f32 normal_z;  // 0x28
+    Vector3 normal;  // 0x20
     u8 pad_0x2c[0xc];
     f32 distance;  // 0x38
     u8 pad_0x3c[0xc];
@@ -40,29 +41,34 @@ static_assert(sizeof(UnkContactHit_ld4d924) == 0x48, "hit");
 
 struct UnkContactCast_ld4d924 {
     u8 pad_0x0[0x50];
-    f32 dir_x;     // 0x50
-    f32 dir_y;     // 0x54
-    f32 dir_z;     // 0x58
+    Vector3 direction;  // 0x50
     u8 pad_0x5c[0x4];
     f32 distance;  // 0x60
 };
 
+// The contacts recorded so far and the layers their objects are on.
+struct UnkContactList_ld4d924 {
+    u32 count;
+    UnkContactHit_ld4d924 hits[32];  // 0x4
+    u32 layers;                      // 0x904
+
+    void Add(UnkContactHit_ld4d924* hit) {
+        fn_7100331c7c(&hits[count], hit);
+        ++count;
+        layers = layers | hit->owner->object->GetLayerMask();
+    }
+};
+static_assert(__builtin_offsetof(UnkContactList_ld4d924, layers) == 0x904, "layers");
+
 struct UnkContactResult_ld4d924 {
     u8 pad_0x0[0x10];
-    u32 index;  // 0x10
-    f32 pos_x;  // 0x14
-    f32 pos_y;  // 0x18
-    f32 pos_z;  // 0x1c
-    f32 off_x;  // 0x20
-    f32 off_y;  // 0x24
-    f32 off_z;  // 0x28
+    u32 index;           // 0x10
+    Vector3 position;  // 0x14
+    Vector3 offset;    // 0x20
     u8 pad_0x2c[0x2c];
-    u32 hit_count;                      // 0x58
-    UnkContactHit_ld4d924 hits[30];     // 0x5c
-    u8 pad_0x8cc[0x38];
-    u32 layers;  // 0x904
+    UnkContactList_ld4d924 contacts;  // 0x58
 };
-static_assert(__builtin_offsetof(UnkContactResult_ld4d924, layers) == 0x904, "layers");
+static_assert(__builtin_offsetof(UnkContactResult_ld4d924, contacts) == 0x58, "contacts");
 
 struct UnkContactQuery_ld4d924;
 typedef u32 (*UnkContactFilter_ld4d924)(void* context, UnkContactHit_ld4d924* hit, void* shape,
@@ -89,36 +95,20 @@ u32 fn_7100d4d924(void* self, UnkContactQuery_ld4d924* query, f32* scale, UnkCon
         if (hit->distance < cast->distance) {
             u32 mask = index + 1 == count ? query->last_mask : query->mask;
             if (hit->owner->object->GetLayerMask() & mask) {
-                f32 remaining = cast->distance - hit->distance;
-                f32 vx = cast->dir_x * remaining;
-                f32 vy = remaining * cast->dir_y;
-                f32 vz = remaining * cast->dir_z;
-                f32 nx = hit->normal_x;
-                f32 ny = hit->normal_y;
-                f32 nz = hit->normal_z;
-                f32 along = vx * nx + vy * ny + vz * nz;
-                if (along > 1e-5f) {
-                    f32 depth = along / *scale;
-                    f32 back_x = -nx;
-                    f32 back_y = -ny;
-                    f32 back_z = -nz;
-                    f32 px = result->off_x + result->pos_x;
-                    f32 py = result->off_y + result->pos_y;
-                    f32 pz = result->off_z + result->pos_z;
-                    f32 current = px * back_x + py * back_y + pz * back_z;
-                    if (depth > current + 1.1920929e-7f) {
-                        f32 push = depth - current;
-                        result->pos_y = result->pos_y + push * back_y;
-                        result->pos_x = result->pos_x + push * back_x;
-                        result->pos_z = result->pos_z + push * back_z;
-                    }
+                const f32 remaining = cast->distance - hit->distance;
+                const Vector3 step = cast->direction * remaining;
+                f32 depth = Dot(step, hit->normal);
+                if (depth > 1e-5f) {
+                    const Vector3 back = -hit->normal;
+                    depth /= *scale;
+                    const f32 current = Dot(result->offset + result->position, back);
+                    if (depth > current + 1.1920929e-7f)
+                        result->position = result->position + back * (depth - current);
                 }
             }
         }
         ret = 1;
     }
-    fn_7100331c7c(&result->hits[result->hit_count], hit);
-    ++result->hit_count;
-    result->layers = result->layers | hit->owner->object->GetLayerMask();
+    result->contacts.Add(hit);
     return ret;
 }

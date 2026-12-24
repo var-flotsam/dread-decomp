@@ -16,7 +16,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-void fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
+bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
 
 // A blackboard and the rest of its 0x148-byte slot.
 struct UnkBlackboardSlot_ldfc0c8 {

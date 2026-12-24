@@ -32,7 +32,7 @@ public:
     u32 impact_kind = 0;  // 0x5d8
     f32 size = -1.0f;  // 0x5dc
     f32 collider_radius = 0.0f;  // 0x5e0
-    bool impact_done = false;  // 0x5e4
+    bool end_started = false;  // 0x5e4
     base::math::CVector2D start_pos = {};  // 0x5e8
     base::math::CVector2D end_pos = {};  // 0x5f0
     f32 speed_factor = 1.0f;  // 0x5f8
@@ -44,7 +44,7 @@ static_assert(offsetof(CEmmyWaveMovementComponent, emmy_wave_movement_def) == 0x
 static_assert(offsetof(CEmmyWaveMovementComponent, impact_kind) == 0x5d8, "CEmmyWaveMovementComponent::impact_kind");
 static_assert(offsetof(CEmmyWaveMovementComponent, size) == 0x5dc, "CEmmyWaveMovementComponent::size");
 static_assert(offsetof(CEmmyWaveMovementComponent, collider_radius) == 0x5e0, "CEmmyWaveMovementComponent::collider_radius");
-static_assert(offsetof(CEmmyWaveMovementComponent, impact_done) == 0x5e4, "CEmmyWaveMovementComponent::impact_done");
+static_assert(offsetof(CEmmyWaveMovementComponent, end_started) == 0x5e4, "CEmmyWaveMovementComponent::end_started");
 static_assert(offsetof(CEmmyWaveMovementComponent, start_pos) == 0x5e8, "CEmmyWaveMovementComponent::start_pos");
 static_assert(offsetof(CEmmyWaveMovementComponent, end_pos) == 0x5f0, "CEmmyWaveMovementComponent::end_pos");
 static_assert(offsetof(CEmmyWaveMovementComponent, speed_factor) == 0x5f8, "CEmmyWaveMovementComponent::speed_factor");

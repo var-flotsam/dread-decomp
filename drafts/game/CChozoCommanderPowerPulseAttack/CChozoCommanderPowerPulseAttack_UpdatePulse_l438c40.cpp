@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -104,10 +105,10 @@ static_assert(__builtin_offsetof(UnkPulse_l438c40, started) == 0x75, "layout");
 
 // ---- the opening ----
 
-static inline UnkVec2Result Scaled(const UnkVec2Result& v, f32 s) { return UnkVec2Result(v.x * s, v.y * s); }
+inline UnkVec2Result Scaled_l438c40(const UnkVec2Result& v, f32 s) { return UnkVec2Result(v.x * s, v.y * s); }
 
 template <class A, class B>
-static inline UnkVec2Result Sum(const A& a, const B& b) {
+inline UnkVec2Result Sum_l438c40(const A& a, const B& b) {
     return UnkVec2Result(a.x + b.x, a.y + b.y);
 }
 
@@ -132,7 +133,7 @@ static inline Vector3 Position(const UnkActor* actor) {
 }
 
 // The angles of a direction: fn_710007a7f0 reads it in place (UnkTU54.h declares it by value).
-static inline Vector3 AngleOf(const UnkFacing_l438c40& direction) {
+inline Vector3 AngleOf_l438c40(const UnkFacing_l438c40& direction) {
     return reinterpret_cast<Vector3 (*)(const UnkFacing_l438c40&)>(fn_710007a7f0)(direction);
 }
 
@@ -392,8 +393,9 @@ void fn_7100438c40(UnkPulse_l438c40* self, f32 dt) {
     // The opening: the two beams' ends, raised at the back, and the point they leave from.
     UnkVec2Result mirrored(-direction.x, direction.y);
     Vector3 apex = origin;
-    UnkVec2Result left_top = Sum(Sum(Scaled(mirrored, kReach), start), UnkVec2Result(0.0f, kHeight));
-    UnkVec2Result right = Sum(Scaled(direction, kReach), start);
+    UnkVec2Result left_top =
+        Sum_l438c40(Sum_l438c40(Scaled_l438c40(mirrored, kReach), start), UnkVec2Result(0.0f, kHeight));
+    UnkVec2Result right = Sum_l438c40(Scaled_l438c40(direction, kReach), start);
     Vector3 near_right(right.x, right.y, apex.z);
     Vector3 far_right(right.x, left_top.y, apex.z);
     Vector3 far_left(left_top.x, left_top.y, apex.z);
@@ -434,10 +436,10 @@ void fn_7100438c40(UnkPulse_l438c40* self, f32 dt) {
         if (!inside || (before < self->def->open_time && self->open_for >= self->def->open_time)) {
             if (self->owner->field_0x220) {
                 // The pulse is over: turn to the target and play the ending.
-                UnkActor* target = fn_7100d7c990(self->owner);
-                UnkActor* owner = self->owner;
-                UnkFacing_l438c40 facing = target->field_0x44 > owner->field_0x44 ? g_unk_7101649538 : g_unk_7101649544;
-                SetAngle(owner, AngleOf(facing));
+                UnkFacing_l438c40 facing = fn_7100d7c990(self->owner)->field_0x44 > self->owner->field_0x44
+                                               ? g_unk_7101649538
+                                               : g_unk_7101649544;
+                SetAngle(self->owner, AngleOf_l438c40(facing));
                 if (void* navigation = self->owner->field_0x298) {
                     UnkFacingParams_l438c40 params;
                     params.Set(reinterpret_cast<const CVector3D&>(facing));
@@ -489,7 +491,7 @@ void fn_7100438c40(UnkPulse_l438c40* self, f32 dt) {
         UnkTree* tree = static_cast<UnkTree*>(scenario->field_0x820);
         if (tree && self->active) {
             UnkWorld* effects = Effects(self);
-            UnkPulseSegment_l438c40 left_beam(start, Sum(Scaled(mirrored, kBeamLength), start));
+            UnkPulseSegment_l438c40 left_beam(start, Sum_l438c40(Scaled_l438c40(mirrored, kBeamLength), start));
             UnkPulseQuery_l438c40 left_hit;
             if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&left_beam), &left_hit, 2)) {
                 Vector3 point = left_hit.hit.point;
@@ -510,7 +512,7 @@ void fn_7100438c40(UnkPulse_l438c40* self, f32 dt) {
             } else {
                 SetEffect(effects, kLeftEndEffect, false);
             }
-            UnkPulseSegment_l438c40 right_beam(start, Sum(Scaled(direction, kBeamLength), start));
+            UnkPulseSegment_l438c40 right_beam(start, Sum_l438c40(Scaled_l438c40(direction, kBeamLength), start));
             UnkPulseQuery_l438c40 right_hit;
             if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&right_beam), &right_hit, 2)) {
                 Vector3 point = right_hit.hit.point;

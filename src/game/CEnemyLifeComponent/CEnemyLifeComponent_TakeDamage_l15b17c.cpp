@@ -282,9 +282,9 @@ u32 fn_710115b17c(CEnemyLifeComponent* self, DamageRequest* hit) {
     }
 
     if (hit->field_0x94 & kHitPositionKnown)
-        AsVector3(self->last_damage_position) = AsVector3(hit->position);
+        AsVector3(self->last_hit_position) = AsVector3(hit->position);
     if (hit->field_0x94 & kHitDirectionKnown)
-        AsVector3(self->last_damage_direction) = AsVector3(hit->field_0x78);
+        AsVector3(self->last_hit_direction) = AsVector3(hit->field_0x78);
     if (self->state == 2)
         return 0;
 

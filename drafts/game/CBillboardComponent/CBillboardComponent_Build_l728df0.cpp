@@ -7,6 +7,7 @@
 
 #include <new>
 
+#include "base/UnkCountedArray.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -101,6 +102,12 @@ struct UnkBillboardCollision_l728df0 {
         return reinterpret_cast<Fn>(vtable[0x168 / 8])(this, name, group, tag, kind, mask, 1, 0, a, index, b, index, c,
                                                        index, true, false, false);
     }
+};
+
+// A collider group's members.
+struct UnkMembers_l728df0 {
+    u8 pad_0x0[0x124];
+    base::UnkCountedArray<UnkColliderNode*, 8> list;  // 0x124
 };
 
 // A fixed-capacity list of owners (the count, then the items), packed to 4 bytes.
@@ -246,11 +253,12 @@ static inline void SetRadius_l728df0(UnkBillboard_l728df0* self, UnkCollisionObj
         fn_7100d618f8(reinterpret_cast<UnkSphereShape_ovb0135*>(circle), self->char_class->collider_radius);
 }
 
-// Links a collider and the group it joins; `children` is the group's list of colliders.
-static inline void Attach_l728df0(UnkColliderNode* group, UnkColliderNode** children, UnkCollisionObject* object) {
+// Links a collider and the group it joins.
+static inline void Attach_l728df0(UnkColliderNode* group, UnkCollisionObject* object) {
     auto* collider = reinterpret_cast<UnkCollider_l728df0*>(object);
-    children[group->child_count] = reinterpret_cast<UnkColliderNode*>(object);
-    ++group->child_count;
+    auto& members = reinterpret_cast<UnkMembers_l728df0*>(group)->list;
+    members.begin()[members.count] = reinterpret_cast<UnkColliderNode*>(object);
+    ++members.count;
     collider->groups.Add(group);
     group->flags = group->flags | collider->Flags();
     group->field_0x6b = group->field_0x6b ? true : collider->field_0x6b;
@@ -275,7 +283,6 @@ void fn_7100728df0(UnkBillboard_l728df0* self) {
             g_unk_7101d47310->field_0x608 ? g_unk_7101d47310->field_0x608->field_0x820 : nullptr);
         UnkColliderNode* links = fn_7100862400(reinterpret_cast<UnkCollisionComponent_Groups_ovb0107*>(collision),
                                                &GameManagerIdTable().field_0xd90);
-        UnkColliderNode** children = links->children;
         for (s32 i = 0; i < self->group_count; ++i) {
             char text[16];
             sprintf(text, "%d", i);
@@ -292,7 +299,7 @@ void fn_7100728df0(UnkBillboard_l728df0* self) {
             if (collider)
                 SetRadius_l728df0(self, collider);
             self->groups[i].collider = collider;
-            Attach_l728df0(links, children, collider);
+            Attach_l728df0(links, collider);
         }
         fn_7100d5a304(tracker, reinterpret_cast<ReflectedObject*>(links));
     }

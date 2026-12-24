@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003308b0,776,drafts/game/CAbilityShinespark/CAbilityShinespark_LaunchAnimation_l3308b0.cpp,registers or order,92.3,15,anyu1222e,only x10/x11 swapped in the record search (key in x10; iterator in x11 in the original); all instructions and
+0x71003308b0,776,drafts/game/CAbilityShinespark/CAbilityShinespark_LaunchAnimation_l3308b0.cpp,registers or order,92.3,15,lanea9-guards,equiv_test.py proves this text; held: it names a shared inline static's guard by address so that the prover can place it; and one such name in src/ makes check.py stop verifying that static in every function (about 1270 go over their ceiling). Lands once the prover reads guards from data/inline_statics.csv; or by a byte match

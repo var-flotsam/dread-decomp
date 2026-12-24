@@ -164,16 +164,12 @@ static inline void ReportAt(UnkContactSink_d52fcc* sink, const base::math::Vecto
     result = sink->vf_0x10(UnkContactHit_d52fcc(-1, at, 0x38));
 }
 
-UnkColliderResult fn_7100d52fcc(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6) {
+UnkColliderResult fn_7100d52fcc(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options) {
     UnkCollectionShape_d52fcc* collection = reinterpret_cast<UnkCollectionShape_d52fcc*>(a);
     UnkContactSink_d52fcc* contacts = static_cast<UnkContactSink_d52fcc*>(sink);
     const Transform* xa = static_cast<const Transform*>(ta);
     const Transform* xb = static_cast<const Transform*>(tb);
     UnkColliderResult result = NoContact();
-    // The option bits (bit 0: only what the tree finds is wanted).
-    u16 options = x6;
-    // CLEANUP(steering): barrier: keeps the option test apart from the result's
-    asm("" : "+r"(options));
 
     // The segment, moved to where the collection sees it.
     const base::math::Vector3 pa = xa->GetTranslation();

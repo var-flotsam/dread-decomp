@@ -166,11 +166,34 @@ static inline bool IsRecent_l34e490(const UnkAimComponent_l34e490* self, const U
     return recent;
 }
 
-// The direction the aim angle asks for. `recent` is IsRecent_l34e490's answer.
+// A vector's x and y in the plane.
+static inline CVector2D Flat_l34e490(const base::math::Vector3& v) {
+    CVector2D flat;
+    fn_710007b430(&flat, reinterpret_cast<const CVector3D*>(&v));
+    return flat;
+}
+
+// The direction a forced-aim track or the aim angle asks for. `forced` tells the track's from the angle's.
 static inline EAimDirection AnalogDirection_l34e490(UnkAimComponent_l34e490* self, UnkAimBody_l34e490* body,
                                                     UnkAimGun_l34e490* gun, UnkAnimationComponent* animation,
-                                                    bool grounded, f32 lower, f32 upper, bool recent, bool* locked,
+                                                    bool* grounded_out, bool* forced_out, bool* locked,
                                                     bool* blend) {
+    UnkTrackQuery query = {fn_7100cf9bb8(), nullptr, -1.0f};
+    if (self->owner->animation) {
+        fn_710117b08c(self->owner->animation, &query);
+        if (query.result) {
+            EAimDirection forced = reinterpret_cast<CCharClassForceAimDirectionTrack*>(query.result)->eDirection;
+            *blend = false;
+            *forced_out = true;
+            return forced;
+        }
+    }
+
+    bool recent = IsRecent_l34e490(self, body);
+    bool grounded = fn_71009e12d0(body);
+    *grounded_out = grounded;
+    f32 upper = fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(self->list_0x368));
+    f32 lower = fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(self->list_0x418));
     bool limited = self->field_0x4c8;
     if (!grounded || InState2_l34e490(self)) {
         f32 angle = self->angle;
@@ -217,8 +240,7 @@ static inline EAimDirection AnalogDirection_l34e490(UnkAimComponent_l34e490* sel
     } else {
         const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
         base::math::Vector3 facing(m.m[2], m.m[6], m.m[10]);
-        CVector2D flat;
-        fn_710007b430(&flat, reinterpret_cast<const CVector3D*>(&facing));
+        CVector2D flat = Flat_l34e490(facing);
         f32 dot = flat.x * self->weight_x + flat.y * self->weight_y;
         bool crouched = fn_71009e6434(reinterpret_cast<UnkHelper*>(body));
         f32 up = crouched ? g_tunable_aim.fFrontUp : g_tunable_aim.fFrontUpUp;
@@ -243,22 +265,12 @@ static inline EAimDirection AimDirection_l34e490(UnkAimComponent_l34e490* self, 
         return EAimDirection::None;
     UnkAimGun_l34e490* gun = owner->gun;
 
-    UnkTrackQuery query = {fn_7100cf9bb8(), nullptr, -1.0f};
-    if (self->owner->animation) {
-        fn_710117b08c(self->owner->animation, &query);
-        if (query.result) {
-            EAimDirection forced = reinterpret_cast<CCharClassForceAimDirectionTrack*>(query.result)->eDirection;
-            *blend = false;
-            return forced;
-        }
-    }
-
-    bool recent = IsRecent_l34e490(self, body);
-    bool grounded = fn_71009e12d0(body);
-    f32 upper = fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(self->list_0x368));
-    f32 lower = fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(self->list_0x418));
-    EAimDirection direction = AnalogDirection_l34e490(self, body, gun, animation, grounded, lower, upper, recent,
-                                                      locked, blend);
+    bool forced = false;
+    bool grounded = false;
+    EAimDirection direction =
+        AnalogDirection_l34e490(self, body, gun, animation, &grounded, &forced, locked, blend);
+    if (forced)
+        return direction;
 
     if (fn_71009e9250(body, direction))
         direction = EAimDirection::Front;

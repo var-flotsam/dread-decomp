@@ -151,7 +151,6 @@ struct UnkQuetzoaAI_l646b48 : ReflectedObject {
     }
 };
 
-struct UnkQuetzoaAI;
 
 struct UnkPathFollower_l646b48 {
     u8 pad_0x0[0x70];
@@ -231,7 +230,7 @@ s32 fn_7100646b48(UnkQuetzoaFollowInPathAction_l646b48* self, f32 dt) {
             f32 side = Sign_l646b48(Target_l646b48(self->owner)->field_0x44 - PosX_l646b48(self->owner));
             UnkQuetzoaAI_l646b48* quetzoa = static_cast<UnkQuetzoaAI_l646b48*>(object);
             if (side != Sign_l646b48(path->direction) && self->timer < quetzoa->TurnDelay() &&
-                fn_710064b3f4(reinterpret_cast<UnkQuetzoaAI*>(quetzoa))) {
+                fn_710064b3f4(reinterpret_cast<UnkQuetzoaAI_l64b3f4*>(quetzoa))) {
                 self->timer = 3.40282347e+38f;
             } else if (__builtin_fabsf(fn_710002614c(&self->owner->transform).m[6]) < 0.1f) {
                 params.facing.Set(Vector3{side, 0.0f, 0.0f});

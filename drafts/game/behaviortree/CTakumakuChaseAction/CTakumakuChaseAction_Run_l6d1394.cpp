@@ -18,6 +18,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkVec3fOps.h"
+#include "game/malloc.h"
 #include "game_s2/UnkParams.h"
 #include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "reflected/CCharClassTakumakuIgnoreJumpbackTrack.h"
@@ -36,6 +37,14 @@ __attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164a7c4;
 
 extern void* g_unk_7101a25b38[];
 extern void* g_unk_7101a25b60[];
+
+struct UnkUnit110Vec2 {
+    f32 x;
+    f32 y;
+    UnkUnit110Vec2() {}
+    UnkUnit110Vec2(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkUnit110Vec2(const UnkUnit110Vec2& o) : x(o.x), y(o.y) {}
+};
 
 struct UnkPathPoint_l6d1394 {
     CVector2D pos;
@@ -57,9 +66,7 @@ struct UnkTakumakuAI_l6d1394 {
 
     // How many segments the path's points make: one fewer than the points unless it loops.
     u32 SegmentCount() const {
-        const bool closed = looped;
-        const u32 count = point_count;
-        return count - ((count != 0) & (closed == 0));
+        return point_count - ((looped == 0) & (point_count != 0));
     }
 };
 static_assert(__builtin_offsetof(UnkTakumakuAI_l6d1394, field_0x14758) == 0x14758, "layout");
@@ -68,8 +75,7 @@ f32 fn_71006d3e10(UnkTakumakuAI_l6d1394* ai);
 const CStrId& fn_71006d3e04(UnkTakumakuAI_l6d1394* ai);
 const CStrId& fn_71006d3e20(UnkTakumakuAI_l6d1394* ai);
 void fn_71006d3e2c(UnkTakumakuAI_l6d1394* ai);
-bool fn_71006d5d68(UnkTakumakuAI_l6d1394* ai);
-UnkVec2Result fn_71001261e8(const UnkSegment2D* seg, const CVector2D* point);
+bool fn_71006d5d68(void* self);
 
 struct UnkTakumakuCharClass_l6d1394 {
     u8 pad_0x0[0x634];
@@ -85,6 +91,8 @@ struct UnkTakumakuChase_l6d1394 {
     UnkTakumakuCharClass_l6d1394* charclass;  // 0x38
     Vector3 goal;                             // 0x40
     s32 turns;                                // 0x4c
+
+    void SetGoal(Vector3 v) { goal = v; }
 };
 
 // A move request (kind 5) facing one way.
@@ -209,7 +217,7 @@ struct UnkFlatPoint_l6d1394 {
     explicit UnkFlatPoint_l6d1394(const Vector3& v) {
         fn_710007b430(&point, reinterpret_cast<const CVector3D*>(&v));
     }
-    const CVector2D* Ptr() const { return &point; }
+    const UnkUnit110Vec2* Ptr() const { return reinterpret_cast<const UnkUnit110Vec2*>(&point); }
 };
 
 // The point `reach` short of `to` when coming along `dir`, whose reciprocal length is `inv`.
@@ -243,20 +251,18 @@ s32 fn_71006d1394(UnkTakumakuChase_l6d1394* self) {
     f32 near_distance = charclass->near_distance;
     f32 far_distance = charclass->far_distance;
     u32 index = point;
-    const UnkPathPoint_l6d1394& at = ai->points[index];
-    const u32 after = index + 1;
-    const UnkPathPoint_l6d1394& next = ai->point_count - 1 == index ? ai->points[0] : ai->points[after];
-    UnkSegment2D segment(at.pos, next.pos);
+    UnkSegment2D segment(ai->points[index].pos,
+                         (ai->point_count - 1 == index ? ai->points[0] : ai->points[index + 1]).pos);
 
     // The actor and its target, each moved onto the segment.
     Vector3 from = PosOf_l6d1394(self->actor);
     {
-        UnkVec2Result on = fn_71001261e8(&segment, UnkFlatPoint_l6d1394(from).Ptr());
+        UnkUnit110Vec2 on = fn_71001261e8(reinterpret_cast<const UnkUnit110Segment*>(&segment), UnkFlatPoint_l6d1394(from).Ptr());
         from = Vector3(on.x, on.y, 0.0f);
     }
     Vector3 to = PosOf_l6d1394(target);
     {
-        UnkVec2Result on = fn_71001261e8(&segment, UnkFlatPoint_l6d1394(to).Ptr());
+        UnkUnit110Vec2 on = fn_71001261e8(reinterpret_cast<const UnkUnit110Segment*>(&segment), UnkFlatPoint_l6d1394(to).Ptr());
         to = Vector3(on.x, on.y, 0.0f);
     }
 
@@ -268,12 +274,11 @@ s32 fn_71006d1394(UnkTakumakuChase_l6d1394* self) {
 
     if (distance > far_distance && facing > 0.001f) {
         // Too far: go to a point short of the target.
-        Vector3 goal = ShortOf_l6d1394(to, dir, 1.0f / distance, __builtin_fminf(far_distance, distance));
-        self->goal = goal;
+        self->SetGoal(ShortOf_l6d1394(to, dir, 1.0f / distance, __builtin_fminf(far_distance, distance)));
         UnkGotoParams_l6d1394 params;
         UnkPointTarget_l6d1394 point_target;
         point_target.vtable = g_unk_7101a25b60 + 2;
-        point_target.pos = goal;
+        point_target.pos = self->goal;
         params.SetTarget(CAIGotoPointNavigationState::SPointTarget::refl_GetClass(), &point_target);
         params.field_0x3f = false;
         params.field_0x40 = true;

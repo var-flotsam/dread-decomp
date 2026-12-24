@@ -15,6 +15,7 @@
 #include "game/UnkSceneObject.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU39.h"
@@ -25,18 +26,16 @@
 
 using base::DeferredSet;
 
-struct UnkAIModeOwner;
 struct UnkHeatableShieldMap_A5_b66;
 struct UnkSceneNode;
 struct UnkSceneObjectSub;
-struct UnkNavTarget_l548120;
-struct UnkNavPoint_l548120;
+struct UnkSlotList_ldac964;
+struct UnkSlotActor_ldac964;
 
 void fn_710086c7a8(UnkHeatableShieldMap_A5_b66* self, const u64* key, bool value);
-void fn_7100dac964(UnkEmmyRegistry_b55* registry, void* ai);
-void fn_71010ff50c(UnkAIModeOwner* self, bool flag, u32 value);
+void fn_7100dac964(UnkSlotList_ldac964* self, UnkSlotActor_ldac964* actor);
 char* fn_7100287904(char* p0, char* p1);
-void fn_7100148130(UnkSceneObject* self, u32 index, u32 a, u32 b, u32 c);
+void fn_7100148130(void* scene, u32 slot, u32 a, u32 b, u32 c);
 void fn_71001bfd44(UnkSceneObjectSub* self, u32 index, u32 value);
 extern char g_unk_71726e1f90[] __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71726e1f60 __attribute__((visibility("hidden")));
@@ -48,23 +47,16 @@ struct UnkNavPoint_l548120 {
     ~UnkNavPoint_l548120() { fn_710028760c(reinterpret_cast<UnkElem_7100286624*>(this)); }
 };
 
-// A navigation target: a cell and side and a position, built from a point.
+// One side of a cell of the mesh.
 struct UnkNavCell_l548120 {
     u16 id;
     u8 side;
 
-    void Set(u16 new_id, u8 new_side) {
-        id = new_id;
-        side = new_side;
-    }
-    UnkNavCell_l548120& operator=(const UnkNavCell_l548120& other) {
-        Set(other.id, other.side);
-        return *this;
-    }
+    UnkNavCell_l548120() {}
 };
 
-struct UnkNavTarget_l548120 {
-    UnkNavCell_l548120 cell;
+// A navigation target: a cell and side and a position, built from a point.
+struct UnkNavTarget_l548120 : UnkNavCell_l548120 {
     base::math::Vector3 position;
     explicit UnkNavTarget_l548120(const UnkNavPoint_l548120& point) {
         fn_7100287904(reinterpret_cast<char*>(this), const_cast<char*>(reinterpret_cast<const char*>(&point)));
@@ -72,6 +64,43 @@ struct UnkNavTarget_l548120 {
     ~UnkNavTarget_l548120() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
 };
 static_assert(sizeof(UnkNavTarget_l548120) == 0x10, "UnkNavTarget_l548120 layout");
+
+// Where the E.M.M.I. is heading on the navigation mesh.
+struct UnkEmmyGoal_l548120 {
+    u64 field_0x0;
+    UnkNavTarget_l548120 target;  // 0x8
+
+    // Points the goal at no place.
+    void Clear() {
+        field_0x0 = 0;
+        target = UnkNavTarget_l548120(UnkNavPoint_l548120());
+    }
+};
+
+// What the E.M.M.I. keeps about its target.
+struct UnkEmmyTargeting_l548120 {
+    bool field_0x0;
+    f32 field_0x4[3];
+    f32 field_0x10[3];
+    u8 pad_0x1c[0x28 - 0x1c];
+    u64 field_0x28;
+    u32 field_0x30;
+    UnkEmmyGoal_l548120 goal;  // 0x38
+
+    void Reset() {
+        field_0x0 = false;
+        field_0x4[0] = 0.0f;
+        field_0x4[1] = 0.0f;
+        field_0x4[2] = 0.0f;
+        field_0x10[0] = -3.40282347e+38f;
+        field_0x10[1] = -3.40282347e+38f;
+        field_0x10[2] = -3.40282347e+38f;
+        field_0x28 = 0;
+        field_0x30 = 0;
+        goal.Clear();
+    }
+};
+static_assert(__builtin_offsetof(UnkEmmyTargeting_l548120, goal) == 0x38, "layout");
 
 struct UnkEmmyFlagged_l548120 {
     u8 pad_0x0[0x8];
@@ -99,19 +128,21 @@ static_assert(sizeof(UnkSetCallback_l548120) == 0x18, "DeferredCallback layout")
 struct UnkSetEntry_l548120 {
     DeferredSet<void>* owner;
 
-    // Moves the entry from the set it is in to `set`.
-    void MoveTo(DeferredSet<void>* set) {
+    // Takes the entry out of the set it is in.
+    void Leave() {
         if (owner) {
             fn_71004f3ea4(owner, this);
             owner = nullptr;
         }
+    }
+    void Join(DeferredSet<void>* set) {
         owner = set;
         fn_71004f3cf0(set, this);
     }
 };
 
-static inline void MoveTo(UnkSetCallback_l548120* callback, DeferredSet<void>* set) {
-    reinterpret_cast<UnkSetEntry_l548120*>(callback)->MoveTo(set);
+static inline UnkSetEntry_l548120* EntryOf(UnkSetCallback_l548120* callback) {
+    return reinterpret_cast<UnkSetEntry_l548120*>(callback);
 }
 
 struct UnkEmmyAI_l548120 {
@@ -121,15 +152,7 @@ struct UnkEmmyAI_l548120 {
     u8 pad_0x38[0x14779 - 0x38];
     bool field_0x14779;
     u8 pad_0x1477a[0x14b80 - 0x1477a];
-    bool field_0x14b80;
-    f32 field_0x14b84[3];
-    f32 field_0x14b90[3];
-    u8 pad_0x14b9c[0x14ba8 - 0x14b9c];
-    u64 field_0x14ba8;
-    u32 field_0x14bb0;
-    u8 pad_0x14bb4[0x4];
-    u64 field_0x14bb8;
-    UnkNavTarget_l548120 nav_target;  // 0x14bc0
+    UnkEmmyTargeting_l548120 targeting;  // 0x14b80
     u8 pad_0x14bd0[0x14bf0 - 0x14bd0];
     UnkSceneObject* scene;  // 0x14bf0
     f32 field_0x14bf8;
@@ -173,16 +196,11 @@ struct UnkEmmyAI_l548120 {
     void vf_0x850() { reinterpret_cast<void (*)(UnkEmmyAI_l548120*)>(vtable[0x850 / 8])(this); }
     void vf_0x858() { reinterpret_cast<void (*)(UnkEmmyAI_l548120*)>(vtable[0x858 / 8])(this); }
 };
-static_assert(__builtin_offsetof(UnkEmmyAI_l548120, nav_target) == 0x14bc0, "UnkEmmyAI_l548120 layout");
+static_assert(__builtin_offsetof(UnkEmmyAI_l548120, targeting) == 0x14b80, "UnkEmmyAI_l548120 layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l548120, handle) == 0x14c60, "UnkEmmyAI_l548120 layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l548120, callback_a) == 0x29400, "UnkEmmyAI_l548120 layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l548120, callback_b) == 0x294c8, "UnkEmmyAI_l548120 layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l548120, field_0x2a6b4) == 0x2a6b4, "UnkEmmyAI_l548120 layout");
-
-// Points the navigation target at no place.
-static inline void ClearNavTarget(UnkEmmyAI_l548120* self) {
-    self->nav_target = UnkNavTarget_l548120(UnkNavPoint_l548120());
-}
 
 static inline UnkSceneNode* Node_l548120(UnkSceneObject* object) {
     return object ? reinterpret_cast<UnkSceneNode*>(reinterpret_cast<char*>(object) + 8) : nullptr;
@@ -207,21 +225,12 @@ void fn_7100548120(UnkEmmyAI_l548120* self) {
     if (UnkDoorLifePart_b56* part = fn_71005012bc(reinterpret_cast<UnkDoorLifeOwner_b56*>(self->owner)))
         fn_710086c7a8(reinterpret_cast<UnkHeatableShieldMap_A5_b66*>(part),
                       reinterpret_cast<const u64*>(g_unk_71726e1f90), true);
-    fn_7100dac964(g_unk_71726af0a8, self);
+    fn_7100dac964(reinterpret_cast<UnkSlotList_ldac964*>(g_unk_71726af0a8),
+                  reinterpret_cast<UnkSlotActor_ldac964*>(self));
     fn_7100de9540(g_unk_7101d47310, g_unk_71726e1f60, reinterpret_cast<UnkWeakTarget*>(self));
 
     self->field_0x14bf8 = 3.40282347e+38f;
-    self->field_0x14b80 = false;
-    self->field_0x14b84[0] = 0.0f;
-    self->field_0x14b84[1] = 0.0f;
-    self->field_0x14b84[2] = 0.0f;
-    self->field_0x14b90[0] = -3.40282347e+38f;
-    self->field_0x14b90[1] = -3.40282347e+38f;
-    self->field_0x14b90[2] = -3.40282347e+38f;
-    self->field_0x14ba8 = 0;
-    self->field_0x14bb0 = 0;
-    self->field_0x14bb8 = 0;
-    ClearNavTarget(self);
+    self->targeting.Reset();
     self->field_0x14c24 = -3.40282347e+38f;
     self->field_0x14c48 = g_unk_71726e1ee8;
     self->field_0x14c4c = 0;
@@ -231,11 +240,13 @@ void fn_7100548120(UnkEmmyAI_l548120* self) {
     self->barrier_up = false;
     self->vf_0x858();
     self->field_0x2a250 = reinterpret_cast<const UnkEmmyTunable_l548120*>(&g_tunable_emmy_ai_component)->field_0x78;
-    MoveTo(&self->callback_a, &self->set_a);
-    MoveTo(&self->callback_b, &self->set_b);
+    EntryOf(&self->callback_a)->Leave();
+    EntryOf(&self->callback_a)->Join(&self->set_a);
+    EntryOf(&self->callback_b)->Leave();
+    EntryOf(&self->callback_b)->Join(&self->set_b);
     self->state->vf_0xd8()->flag = true;
     self->field_0x14779 = true;
-    fn_71010ff50c(reinterpret_cast<UnkAIModeOwner*>(self), false, 0);
+    fn_71010ff50c(reinterpret_cast<UnkLiquidPoolActorPart_ovb0075*>(self), false, 0);
     self->field_0x14c38 = 0;
     self->field_0x2a258 = false;
     self->field_0x2a368 = 0;

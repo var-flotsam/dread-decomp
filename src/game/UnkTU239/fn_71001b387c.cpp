@@ -41,7 +41,7 @@ struct UnkTrackedTarget_71001b387c {
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_71001b387c(UnkTrackedTarget_71001b387c* self) {
+void fn_71001b387c(UnkTrackedTarget_71001b387c* self, void*) {
     if (!self->field_0x10 || self->field_0x0)
         return;
 

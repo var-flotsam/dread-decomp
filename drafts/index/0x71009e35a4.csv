@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009e35a4,3168,drafts/game/UnkTU1501/UnkTU1501_MeleeLimits_l9e35a4.cpp,control flow,52.7,375,laneb5,same size (3168 B); opcodes 96% in order. Left: (1) the null test of the enemy's movement is threaded past the
+0x71009e35a4,3168,drafts/game/UnkTU1501/UnkTU1501_MeleeLimits_l9e35a4.cpp,operations,96.1,31,laneb13,The draft is attempt 5's text (96.1%; same size and frame; 31 of 792 differ; KIND operations); attempts 6 to 9

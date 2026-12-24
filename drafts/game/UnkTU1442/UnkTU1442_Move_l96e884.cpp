@@ -159,8 +159,7 @@ static inline void UpdateDirection_l96e884(UnkWalker_l96e884* self) {
     fn_710007b430(&facing_2d, reinterpret_cast<const CVector3D*>(&facing));
     f32 dot = self->direction.x * facing_2d.x + self->direction.y * facing_2d.y;
     if (dot < -0.001f || (dot < 0.001f && dot > -0.001f && !self->reversed)) {
-        self->direction.x = -self->direction.x;
-        self->direction.y = -self->direction.y;
+        self->direction = CVector2D{-self->direction.x, -self->direction.y};
     }
 }
 
@@ -244,13 +243,14 @@ static inline bool KeepsEdge_l96e884(const UnkOwner_l96e884* owner) {
            fn_710117b348(animation, fn_7100c287d8());
 }
 
-// Works the position out again; the result is the body's place, off the edge by its size.
+// Works the position out again;the result is the body's place, off the edge by its size.
 static inline UnkVec2_l96e884 UpdatePosition_l96e884(UnkWalker_l96e884* self) {
     self->position.x = self->corner.x;
     self->position.y = self->corner.y;
     if (!self->turning) {
-        self->position.x = self->ahead * self->direction.x + self->position.x;
-        self->position.y = self->ahead * self->direction.y + self->position.y;
+        CVector2D from_corner = Scale_l96e884(self->direction, self->ahead);
+        self->position.x = from_corner.x + self->position.x;
+        self->position.y = from_corner.y + self->position.y;
     }
     f32 offset = fn_7100977bec(reinterpret_cast<UnkFlagged*>(self->movement));
     const CVector2D& up = self->config->field_0x1b1 ? g_unk_710164b314 : self->normal;
@@ -290,20 +290,21 @@ UnkVec2_l96e884 fn_710096e884(UnkWalker_l96e884* self, const CVector2D& move) {
     } else {
         self->ahead = delta + self->ahead;
         self->behind = self->behind - delta;
-        f32 margin;
-        u32 joint;
         f32 left;
+        u32 joint;
+        f32 margin;
         if (self->backward) {
+            left = self->ahead;
             joint = self->end_joint;
             margin = self->end_margin;
-            left = self->ahead;
         } else {
+            left = self->behind;
             joint = self->start_joint;
             margin = self->start_margin;
-            left = self->behind;
         }
         bool keeps_edge = KeepsEdge_l96e884(self->owner);
-        if (joint == Joint_Turn && keeps_edge) {
+        // At a turn, an actor that keeps to its edge goes by the corner radius of its tuning, or by its own size.
+        if (keeps_edge && joint == Joint_Turn) {
             margin = fn_7100977b20(self->movement);
             if (self->owner->ai->tuning->corner_radius > 0.0f)
                 margin = self->owner->ai->tuning->corner_radius;

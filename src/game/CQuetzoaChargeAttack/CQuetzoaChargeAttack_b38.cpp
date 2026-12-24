@@ -36,5 +36,5 @@ void fn_7100644d80(UnkChargeAttack* self) {
         return;
     if (fn_710009d50c(ai->vf_0x0(), fn_710063efe4()))
         return;
-    fn_710064b3f4(ai);
+    fn_710064b3f4(reinterpret_cast<UnkQuetzoaAI_l64b3f4*>(ai));
 }

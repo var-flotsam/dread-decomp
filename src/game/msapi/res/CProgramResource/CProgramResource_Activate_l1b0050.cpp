@@ -107,7 +107,7 @@ static inline UnkUniformTables* Tables_l1b0050(UnkGfxProgram_b0233d4* program) {
     return reinterpret_cast<UnkUniformTables*>(program);
 }
 
-void fn_71001b0050(UnkProgramResource_l1b0050* self) {
+void fn_71001b0050(UnkProgramResource_l1b0050* self, void*) {
     if (!self->source || self->active)
         return;
     fn_71001b05f4(reinterpret_cast<UnkCache*>(self), nullptr, self->source);

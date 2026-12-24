@@ -71,8 +71,8 @@ struct UnkProbeMovement_l979cd4 {
     u8 pad_0x8[0x30 - 0x8];
     UnkProbeOwner_l979cd4* owner;  // 0x30
     u8 pad_0x38[0x3b8 - 0x38];
-    UnkProbeCollider_l979cd4* defaultCollider;  // 0x3b8
-    UnkProbeCollider_l979cd4* collider;  // 0x3c0
+    UnkProbeCollider_l979cd4* collider;  // 0x3b8
+    UnkProbeCollider_l979cd4* changedCollider;  // 0x3c0
 
     void vf_0x300(CVector2D* point) {
         reinterpret_cast<void (*)(UnkProbeMovement_l979cd4*, CVector2D*)>(vtable[0x300 / 8])(this, point);
@@ -112,7 +112,7 @@ UnkNavMeshHit fn_7100979cd4(UnkProbeMovement_l979cd4* self, const CVector3D* pos
         fn_710007b430(&dir, &back);
     }
 
-    UnkProbeCollider_l979cd4* collider = self->collider ? self->collider : self->defaultCollider;
+    UnkProbeCollider_l979cd4* collider = self->changedCollider ? self->changedCollider : self->collider;
     f32 halfWidth = 0.0f;
     if (collider) {
         if (collider->dirty)

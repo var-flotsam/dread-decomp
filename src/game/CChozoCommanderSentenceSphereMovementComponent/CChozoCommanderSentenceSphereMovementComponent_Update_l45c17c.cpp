@@ -1,6 +1,6 @@
 // CChozoCommanderSentenceSphereMovementComponent's unit: a per-frame update (fn_710045c17c). While held
-// (state 0) the owner sits on the holder's point plus an offset; once the owner's parts are ready it sends its
-// timeline an id and spawns its effect, once; and its height is eased back to zero.
+// (state 0) the owner sits on the holder's point plus an offset; once the owner's life is over it sends its
+// timeline the end's id and spawns its effect, once; and its height is eased back to zero.
 // Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
@@ -95,10 +95,10 @@ struct UnkSentenceSphere_l45c17c {
     f32 size;        // 0x5dc
     f32 base_size;   // 0x5e0
     u8 pad_0x5e4[4];
-    bool spawned;  // 0x5e8
+    bool end_started;  // 0x5e8
 };
 static_assert(__builtin_offsetof(UnkSentenceSphere_l45c17c, state) == 0x5d8, "layout");
-static_assert(__builtin_offsetof(UnkSentenceSphere_l45c17c, spawned) == 0x5e8, "layout");
+static_assert(__builtin_offsetof(UnkSentenceSphere_l45c17c, end_started) == 0x5e8, "layout");
 
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {
@@ -152,13 +152,13 @@ void fn_710045c17c(UnkSentenceSphere_l45c17c* self, f32 dt) {
         self->owner->vf_0xd0(&position, true);
     }
 
-    if (!self->spawned) {
+    if (!self->end_started) {
         UnkSphereOwner_l45c17c* owner = self->owner;
         UnkTimelineComponent* timeline;
         UnkStruct_7100861148* collision;
         if (owner->state && (timeline = owner->timeline) && (collision = owner->collision) &&
             owner->state->mode == 2) {
-            self->spawned = true;
+            self->end_started = true;
             {
                 base::reflection::UnkReflTypeIdArg mask;
                 mask.id = base::global::timeline::AllLayers().bits;

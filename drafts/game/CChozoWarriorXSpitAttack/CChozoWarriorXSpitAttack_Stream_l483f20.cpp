@@ -3,6 +3,9 @@
 // two effects). Inferred names, layouts and comments are unchecked unless marked.
 #include <math.h>
 
+#include <new>
+
+#include "base/UnkAtExit.h"
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathRecord_b48.h"
 #include "base/global/CStrId.h"
@@ -33,13 +36,59 @@ using base::global::StringPoolEntry;
 using base::math::Matrix44;
 using base::math::Vector3;
 
+extern "C" int __cxa_guard_acquire(u64* guard);
+extern "C" void __cxa_guard_release(u64* guard);
+
+extern base::global::timeline::TLayers g_unk_7101d57cc8;  // no timeline layer, built on first use
+extern u64 g_unk_7101d57cd0;                              // its guard
+
+// NoLayers() and AllLayers() with the first one's guard named, so that the two can be told apart.
+inline const base::global::timeline::TLayers& NoLayers_l483f20() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cd0), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_7101d57cd0)) {
+            g_unk_7101d57cc8.bits = 0;
+            __cxa_guard_release(&g_unk_7101d57cd0);
+        }
+    }
+    return g_unk_7101d57cc8;
+}
+
+extern base::global::timeline::TLayers g_unk_7101d57cb8;  // every timeline layer, built on first use
+extern u64 g_unk_7101d57cc0;                              // its guard
+
+inline const base::global::timeline::TLayers& AllLayers_l483f20() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cc0), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_7101d57cc0)) {
+            g_unk_7101d57cb8.bits = u8(~NoLayers_l483f20().bits);
+            __cxa_guard_release(&g_unk_7101d57cc0);
+        }
+    }
+    return g_unk_7101d57cb8;
+}
+
+extern UnkGameManagerIdTable g_unk_7101d552d0;  // the game's table of string ids, built on first use
+extern u64 g_unk_7101d57848;                    // its guard
+void DestroyIdTable_l483f20(void* table) asm("_ZN21UnkGameManagerIdTableD1Ev");  // its destructor, as a function
+
+// GameManagerIdTable() with its guard named, so that it can be told from the other guards here.
+inline UnkGameManagerIdTable& IdTable_l483f20() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57848), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_7101d57848)) {
+            new (&g_unk_7101d552d0) UnkGameManagerIdTable();
+            __cxa_atexit(DestroyIdTable_l483f20, &g_unk_7101d552d0, g_unk_7101a19000);
+            __cxa_guard_release(&g_unk_7101d57848);
+        }
+    }
+    return g_unk_7101d552d0;
+}
+
 struct UnkSelf_484910;
 void fn_7100484910(UnkSelf_484910* self);  // Ends the spit.
 char* fn_7100d687f4(char* shape, char* size);  // Sets a box's size.
 base::math::Matrix44 fn_7100078d1c(f32 angle);  // The rotation about y.
 
 // The names of the stream's and the splash's colliders, and the splash's sound.
-extern const CStrId g_unk_71726cf1e0 __attribute__((visibility("hidden")));
+extern const base::global::CStrId g_unk_71726cf1e0[] __attribute__((visibility("hidden")));
 extern const CStrId g_unk_71726cf1e8 __attribute__((visibility("hidden")));
 extern UnkStrIdPathRecord_b48 g_unk_71726cf1f0 __attribute__((visibility("hidden")));
 // The actions that end one spit and the last one.
@@ -270,10 +319,14 @@ static inline UnkFxPart_l483f20* FindParticles_l483f20(UnkWorld* effects, u64 na
     return part;
 }
 
-void fn_7100483f20(UnkSpit_l483f20* self, f32 dt) {
+struct UnkSpitAttack;
+
+// NON_MATCHING(minor): two float products of the half-stream vector and the guards' cold blocks come in another order.
+void fn_7100483f20(UnkSpitAttack* attack, f32 dt) {
+    auto* self = reinterpret_cast<UnkSpit_l483f20*>(attack);
     UnkColliders_l483f20* colliders = self->owner->colliders;
     Vector3 center(0.0f, 0.0f, 0.0f);
-    if (!colliders || !colliders->Find(&g_unk_71726cf1e0))
+    if (!colliders || !colliders->Find(&g_unk_71726cf1e0[0]))
         return;
     if (colliders->Find(&g_unk_71726cf1e8))
         self->splash_time += dt;
@@ -281,7 +334,7 @@ void fn_7100483f20(UnkSpit_l483f20* self, f32 dt) {
         self->speed = -self->speed;
         return;
     }
-    UnkCollider_l483f20* stream = colliders->Find(&g_unk_71726cf1e0);
+    UnkCollider_l483f20* stream = colliders->Find(&g_unk_71726cf1e0[0]);
     if (!stream)
         return;
 
@@ -294,7 +347,7 @@ void fn_7100483f20(UnkSpit_l483f20* self, f32 dt) {
         center = Difference_l483f20(self->end, Half_l483f20(self));
     if (self->speed < 0.0f && self->length <= 0.0f) {
         const u64 action = --self->spits_left != 0 ? g_unk_7101649888 : g_unk_7101649890;
-        UnkSendAction(self->owner->animation, action, 0xf4061ff25a2163d6, 2, base::global::timeline::AllLayers().bits);
+        UnkSendAction(self->owner->animation, action, 0xf4061ff25a2163d6, 2, AllLayers_l483f20().bits);
         fn_7100484910(reinterpret_cast<UnkSelf_484910*>(self));
         return;
     }
@@ -342,7 +395,7 @@ void fn_7100483f20(UnkSpit_l483f20* self, f32 dt) {
         if (self->owner->colliders->Find(&g_unk_71726cf1e8))
             return;
         UnkCollider_l483f20* splash = self->owner->colliders->Create(
-            &g_unk_71726cf1e8, &g_unk_71726cf1e8, CStrId(), &GameManagerIdTable().field_0x9f0, 0x100);
+            &g_unk_71726cf1e8, &g_unk_71726cf1e8, CStrId(), &IdTable_l483f20().field_0x9f0, 0x100);
         if (!splash)
             return;
         const f32 radius = g_tunable_char_class_chozo_warrior_x_spit_attack.splash_radius;

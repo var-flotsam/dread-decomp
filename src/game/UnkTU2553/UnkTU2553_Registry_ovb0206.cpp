@@ -95,7 +95,7 @@ void fn_7100df5cec(UnkGameManager* self, void* target) {
     CStrId id = *static_cast<const CStrId*>(target);
     if (id.data != self->field_0x2238.data) {
         if (self->field_0x2238.data != &g_string_pool->empty) {
-            fn_7100fdb9e0(reinterpret_cast<UnkMgr_0xf18*>(MusicManager_df5cec()), 1, 0, -1.0f, 0.0f);
+            fn_7100fdb9e0(reinterpret_cast<UnkMgr_0xf18*>(MusicManager_df5cec()), 1, false, -1.0f, 0.0f);
             fn_7100fd0e74(MusicManager_df5cec() + 0x2b8);
         }
         if (self->field_0x2238.data != id.data)
@@ -1030,7 +1030,7 @@ static inline T* Singleton_df916c(T*& instance) {
     return instance;
 }
 
-void fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
+bool fn_7101046e78(CBlackboard* self, CBlackboard* other, bool a, bool b);
 
 // The game manager's members this step uses (game/UnkGameManager.h leaves them as padding).
 struct UnkGameManagerLoad_df916c {

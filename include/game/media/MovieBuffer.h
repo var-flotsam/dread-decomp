@@ -19,6 +19,15 @@ public:
     void SetNvnDev(void* device);
     void SetNvnSync(void* sync);
     void SetDataAndCapacity(void* data, u64 capacity);
+    void SetInt32Data(s32 value);
+    void SetUint32Data(u32 value);
+    void SetInt64Data(s64 value);
+    u32 GetUint32Data() const;
+    s64 GetInt64Data() const;
+    u8* Base() const;
+    s32 Size() const;
+    s32 Offset() const;
+    u64 Capacity() const;
 
 private:
     u8 storage[0x40];

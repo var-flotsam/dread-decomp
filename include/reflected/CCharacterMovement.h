@@ -45,7 +45,7 @@ public:
     bool fall_end_pending;  // 0x3aa: the owner has landed and has yet to play the end of its fall
     f32 ignore_floor_time;  // 0x3ac: how much longer the floor the owner touches does not hold it
     CharacterSweep sweep;  // 0x3b0: what moves the owner through the level
-    game::logic::collision::CCollider* collider;  // 0x3b8
+    game::logic::collision::CCollider* collider;  // 0x3b8: the one in use while changed_collider is null; crouching and some attacks set their own
     game::logic::collision::CCollider* changed_collider;  // 0x3c0: the collider a track has the owner move with in place of its own, or null
     u32 sweep_mask = 1;  // 0x3c8: the collision layers a sweep stops at
     u32 probe_mask = 1;  // 0x3cc: the collision layers a look for free room finds

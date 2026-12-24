@@ -201,7 +201,7 @@ static inline u64 FindDescIndex(UnkResRegistry* self, const UnkResKey* key) {
 // NON_MATCHING(minor): same behaviour; when the other key's resource is taken, the original stores
 // the incremented count before storing the result and then the decremented one; ours drops the
 // first store (93%, one store and the register holding the incremented count).
-UnkResRef fn_71000ead80(UnkResRegistry* self, const UnkResKey* key, u8 flag, void* a) {
+UnkResRef fn_71000ead80(UnkResRegistry* self, const UnkResKey* key, u32 flag, void* a) {
     UnkResRef result = fn_71000eac38(self, key);
     if (!result.ptr) {
         if (base::core::CAsset* res = fn_71000eaf20(self, key, flag, a)) {

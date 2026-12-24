@@ -35,21 +35,38 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
+extern "C" int __cxa_guard_acquire(u64* guard);
+extern "C" void __cxa_guard_release(u64* guard);
+
+extern UnkFlags_71007142e8 g_unk_71726a4330;  // every motion part, built on first use
+extern u64 g_unk_71726a4338;                  // its guard
+
+// UnkFlagsAll_71007142e8() with its guard named, so that it can be told from the empty set's.
+inline const UnkFlags_71007142e8& AllParts_l46fe1c() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4338), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_71726a4338)) {
+            g_unk_71726a4330.bits = ~UnkFlagsNone_71007142e8().bits & 7;
+            __cxa_guard_release(&g_unk_71726a4338);
+        }
+    }
+    return g_unk_71726a4330;
+}
+
 struct UnkRobotSoldierOnce_b60a2;
 void fn_71004738e4(UnkRobotSoldierOnce_b60a2* self);
 struct UnkRobotSoldierKey2_b60a2;
 extern UnkRobotSoldierKey2_b60a2 g_unk_7101649818;
 extern char g_unk_71726cca00[] __attribute__((visibility("hidden")));
 
-struct UnkRefl_fn_7100468bb8;
-template <>
-base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100468bb8>(void*);
+base::reflection::ReflectedObject* fn_7100468bb8(void* object);
 
-struct UnkRobotSoldierAI_l46fe1c;
+struct UnkRobotSoldierAI_l4706d4;
+struct UnkRobotSoldierAI_l4708e8;
+struct UnkRobotSoldierAI_l470cac;
 struct UnkRobotSoldierAI_l470f3c;
-void fn_71004706d4(UnkRobotSoldierAI_l46fe1c* self, f32 dt);
-void fn_71004708e8(UnkRobotSoldierAI_l46fe1c* self, u32 arg);
-u32 fn_7100470cac(UnkRobotSoldierAI_l46fe1c* self);
+void fn_71004706d4(UnkRobotSoldierAI_l4706d4* self, f32 dt);
+void fn_71004708e8(UnkRobotSoldierAI_l4708e8* self, bool reset);
+u32 fn_7100470cac(UnkRobotSoldierAI_l470cac* self);
 bool fn_7100470f3c(UnkRobotSoldierAI_l470f3c* self);
 void fn_7100b8b0dc(UnkTimeline* self, void* target, UnkMotionTracks* tracks, const u32* flags, f32 from, f32 to);
 
@@ -224,6 +241,7 @@ static inline bool GetTarget_l46fe1c(const UnkOtherMovement_l46fe1c* movement, U
     return movement->has_target;
 }
 
+// NON_MATCHING(minor): other registers in the second loop that adds the found cells.
 void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
     UnkManagerFocus_l46fe1c* focus = Manager_l46fe1c()->focus;
     if (focus && focus->actor && focus->actor != self->owner) {
@@ -247,7 +265,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
             fn_71007142e8(&motion);
             {
                 UnkMotionTracks* tracks = timeline->tracks;
-                UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
+                UnkFlags_71007142e8 flags = AllParts_l46fe1c();
                 fn_7100b8b0dc(timeline, &motion, tracks, &flags.bits, from, length);
             }
             const Matrix44& base = ActorMatrix_l46fe1c(self->owner);
@@ -257,7 +275,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
         }
     }
 
-    fn_71004706d4(self, dt);
+    fn_71004706d4(reinterpret_cast<UnkRobotSoldierAI_l4706d4*>(self), dt);
     bool ready = false;
     if (state.timer >= g_tunable_char_class_chozo_robot_soldier_ai_component.fTimeToChargeBeam) {
         auto* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
@@ -270,8 +288,8 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
         if (auto* timelines = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8))
             fn_7100a2b7b8(timelines, reinterpret_cast<const u64*>(&g_unk_7101649818));
     }
-    fn_71004708e8(self, 0);
-    state.field_0x6c = fn_7100470cac(self);
+    fn_71004708e8(reinterpret_cast<UnkRobotSoldierAI_l4708e8*>(self), false);
+    state.field_0x6c = fn_7100470cac(reinterpret_cast<UnkRobotSoldierAI_l470cac*>(self));
     fn_7100470f3c(reinterpret_cast<UnkRobotSoldierAI_l470f3c*>(self));
     if (state.field_0x60 >= 0.0f)
         state.field_0x60 = dt + state.field_0x60;
@@ -307,7 +325,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
         if (reinterpret_cast<UnkRobotSoldierAI_l46fe1c*>(object) == self || !object->actor)
             continue;
         auto* other = reinterpret_cast<UnkOtherMovement_l46fe1c*>(
-            base::reflection::refl_FindTyped<UnkRefl_fn_7100468bb8>(object->actor));
+            fn_7100468bb8(object->actor));
         void* attack = fn_71003729a8(reinterpret_cast<UnkAttackActor_ovb0128*>(object->actor));
         if (!has_mesh || !attack)
             continue;
