@@ -158,7 +158,7 @@ u32 fn_7100759db8(UnkTileGroupComponent_l759db8* self, UnkTileEvent_l759db8* eve
                         if (!it->vf_0x20()) {
                             UnkBreakableTarget* target = *fn_71002a76a4(it);
                             if (void* obj = fn_7100751520(target ? target->field_0x10 : nullptr))
-                                CBreakableVignetteComponent_Break(obj);
+                                CBreakableVignetteComponent_DisableVignette(obj);
                         }
                     }
                     break;

@@ -207,7 +207,7 @@ void fn_71008d8190(UnkDoorLife_l8d8190* self) {
             fn_71008d6d38(self);
         }
     }
-    BreakDoorVignettesAndNotifyDoorOpened(reinterpret_cast<UnkDoorLock*>(self));
+    DisableDoorVignettesAndNotifyDoorOpened(reinterpret_cast<UnkDoorLock*>(self));
     self->links[0].Refresh();
     self->links[1].Refresh();
     fn_7100874460(self->watchers, reinterpret_cast<UnkWeakTarget**>(&self->owner));

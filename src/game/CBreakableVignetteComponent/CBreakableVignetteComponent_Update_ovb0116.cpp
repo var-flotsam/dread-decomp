@@ -2,7 +2,7 @@
 // (fn_710024fb24), while +0x3a is set and vignette_disabled (+0x39) is not, tests whether the player's
 // position (the translation column of fn_7100dec788's transform, projected to 2D by fn_710007b430)
 // is inside its shape (+0x30, vtable slot 0x50) and, when it is, runs the body of fn_710076351c
-// (src/game/CBreakableVignetteComponent/CBreakableVignetteComponent_Break_A5_b66.cpp), inlined.
+// (src/game/CBreakableVignetteComponent/CBreakableVignetteComponent_DisableVignette_A5_b66.cpp), inlined.
 // Inferred names, layouts and comments are unchecked unless marked.
 #include "base/math/CVector.h"
 #include "game/CActorComponent.h"
