@@ -9,7 +9,7 @@
 
 using base::math::CVector3D;
 
-struct UnkGooshockerAI_l59ee10;
+struct UnkGooplotAI_l59b0c0;
 
 struct UnkGooplotAI_l59bea4 {
     u8 pad_0x0[0x30];
@@ -63,5 +63,5 @@ void fn_710059bea4(UnkGooplotAIMsg_b63a3* msgSelf, UnkGooplotRequest_b63a3* msgR
     dir.x = sx + addX;
     dir.y = sy + addY;
     dir.z = sz + 0.0f;
-    fn_710059b0c0(reinterpret_cast<UnkGooshockerAI_l59ee10*>(self), &dir, false, true);
+    fn_710059b0c0(reinterpret_cast<UnkGooplotAI_l59b0c0*>(self), &dir, false, true);
 }

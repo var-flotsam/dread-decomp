@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100f15e30,1060,drafts/game/InitEndScreenStatics/InitEndScreenStatics_StatsLabels_lf15e30.cpp,registers or order,98.5,4,cloud4,4 instructions of the middle-anchor case: the original reads the width and multiplies before it moves x to a f
+0x7100f15e30,1060,drafts/game/InitEndScreenStatics/InitEndScreenStatics_StatsLabels_lf15e30.cpp,registers or order,98.5,4,laneb13,4 instructions of the middle-anchor case: the original multiplies the width by -0.5 (s0) before it moves x fro

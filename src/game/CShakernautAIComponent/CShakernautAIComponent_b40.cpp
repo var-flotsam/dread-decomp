@@ -14,7 +14,8 @@ using base::reflection::CClass;
 using base::reflection::ReflectedObject;
 
 struct UnkGobblerComponent;
-bool fn_71006ae480(void* self, bool first);
+struct UnkAdvance_l6ae480;
+bool fn_71006ae480(UnkAdvance_l6ae480* self, bool first);
 void fn_71006ae820(void* self, f32 dt);
 
 struct UnkTuning_sh {
@@ -55,7 +56,7 @@ static inline void Step_sh(UnkShakernautAIComponent* self, UnkTimers_sh* t,
         return;
     t->elapsed[i] += dt;
     if (t->elapsed[i] >= tuning->interval) {
-        if (fn_71006ae480(self, i == 0))
+        if (fn_71006ae480(reinterpret_cast<UnkAdvance_l6ae480*>(self), i == 0))
             ++t->done[i];
         else
             t->done[i] = tuning->count;

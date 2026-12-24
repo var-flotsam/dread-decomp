@@ -64,8 +64,10 @@ struct UnkHandleList_l6bd1e0 {
 
 struct UnkActorTracker_l6bd1e0 {
     u8 pad_0x0[0x8];
-    WeakHandle* current;            // 0x8
+    UnkRefObject* current;          // 0x8: a weak handle, kept as the counted object it is
     UnkHandleList_l6bd1e0 tracked;  // 0x10
+
+    WeakHandle* Current() const { return static_cast<WeakHandle*>(current); }
 };
 
 struct UnkPos_l6bd1e0 {
@@ -103,22 +105,16 @@ static inline bool AnyCloser(UnkActorTracker_l6bd1e0* self, UnkActor* actor, Unk
     return false;
 }
 
-// Whether the handle still has its object and that is `target`.
-static inline bool RefersTo(const WeakHandle* handle, const UnkWeakTarget* target) {
-    if (handle && handle->target && handle->target == target)
-        return true;
-    return false;
-}
-
 bool fn_71006bd1e0(UnkActorTracker_l6bd1e0* self, UnkActor* actor) {
-    if (!actor)
-        return false;
-    UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(actor);
-    if (self->tracked.IndexOf(UnkHandleRef_l6bd1e0(fn_7100d78378(target))) < 0)
-        self->tracked.PushBack(UnkHandleRef_l6bd1e0(fn_7100d78378(target)));
-    if (!TargetOf(self->current) && fn_7100d7c990(actor)) {
-        if (!AnyCloser(self, actor, fn_7100d7c990(actor)))
-            AssignRef(&self->current, fn_7100d78378(target));
+    if (actor) {
+        UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(actor);
+        if (self->tracked.IndexOf(UnkHandleRef_l6bd1e0(fn_7100d78378(target))) < 0)
+            self->tracked.PushBack(UnkHandleRef_l6bd1e0(fn_7100d78378(target)));
+        if (!TargetOf(self->Current()) && fn_7100d7c990(actor)) {
+            if (!AnyCloser(self, actor, fn_7100d7c990(actor)))
+                AssignRef<UnkRefObject>(&self->current, fn_7100d78378(target));
+        }
+        return TargetOf(self->Current()) && TargetOf(self->Current()) == target;
     }
-    return RefersTo(self->current, target);
+    return false;
 }

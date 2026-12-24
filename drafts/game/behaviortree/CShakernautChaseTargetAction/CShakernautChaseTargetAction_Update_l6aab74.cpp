@@ -74,11 +74,11 @@ struct UnkMovement_l6aab74 : base::reflection::ReflectedObject {
     u8 pad_0xfa[0x12];
     f32 speed_x;  // 0x10c
     u8 pad_0x110[0x2a8];
-    UnkCollider_l6aab74* default_collider;  // 0x3b8
-    UnkCollider_l6aab74* collider;          // 0x3c0
+    UnkCollider_l6aab74* collider;          // 0x3b8
+    UnkCollider_l6aab74* changed_collider;  // 0x3c0
 
     UnkShape_l6aab74* GetShape() {
-        UnkCollider_l6aab74* used = collider ? collider : default_collider;
+        UnkCollider_l6aab74* used = changed_collider ? changed_collider : collider;
         return used ? used->shape : nullptr;
     }
     // Slot 118.
@@ -86,7 +86,7 @@ struct UnkMovement_l6aab74 : base::reflection::ReflectedObject {
         return reinterpret_cast<bool (*)(UnkMovement_l6aab74*)>((*reinterpret_cast<void***>(this))[0x3b0 / 8])(this);
     }
 };
-static_assert(__builtin_offsetof(UnkMovement_l6aab74, collider) == 0x3c0, "UnkMovement_l6aab74 layout");
+static_assert(__builtin_offsetof(UnkMovement_l6aab74, changed_collider) == 0x3c0, "UnkMovement_l6aab74 layout");
 
 // What may override the chase range: the attack in use, or the AI's own.
 struct UnkRange_l6aab74 {

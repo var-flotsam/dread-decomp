@@ -100,43 +100,37 @@ static_assert(__builtin_offsetof(UnkEmmyLabAI_l4f710c, free) == 0x2a714, "layout
 void fn_71005421d4(UnkEmmyLabAI_l4f710c* self, f32 dt);
 void fn_71004f7570(UnkEmmyLabAI_A2_b70* self, bool on);
 
+static inline base::math::Vector3 operator+(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+static inline base::math::Vector3 operator*(const base::math::Vector3& v, f32 s) {
+    return base::math::Vector3(v.x * s, v.y * s, v.z * s);
+}
+static inline f32 Square(f32 x) { return x * x; }
+
 // The squared distance of the E.M.M.I. from its mark.
 static inline f32 MarkDistanceSquared(UnkEmmyLabAI_l4f710c* self) {
     base::math::Vector3 pos = self->owner->xform.GetTranslation();
-    f32 dx = pos.x - self->mark.pos.x;
-    f32 dy = pos.y - self->mark.pos.y;
-    f32 dz = pos.z - self->mark.pos.z;
-    return dx * dx + dy * dy + dz * dz;
+    return Square(pos.x - self->mark.pos.x) + Square(pos.y - self->mark.pos.y) + Square(pos.z - self->mark.pos.z);
 }
 
-// Whether the movement follows a path between two cells that is not blocked.
-static inline bool OnOpenPath(UnkEmmyLabMovement_l4f710c* movement) {
-    UnkEmmyLabPath_l4f710c path;
-    bool open = false;
-    if (movement->GetPath(&path) && path.from != -1 && path.to != -1)
-        open = !path.blocked;
-    return open;
-}
-
-// Whether the marked E.M.M.I. moves: its movement is busy, it follows an open path or it has left its mark.
-// Not while it is grabbed, in state 1 or (before it is active) while its movement is busy.
-static inline bool Moves(UnkEmmyLabAI_l4f710c* self) {
-    if (!self->mark.marked)
-        return false;
-    f32 dist2 = MarkDistanceSquared(self);
-    if (fn_710113d83c(self->owner->grab))
-        return false;
-    if (!self->field_0x27720 && self->field_0x29ef0 == 1)
-        return false;
-    if (!self->mark.active && fn_71010cab0c(self->owner->movement))
-        return false;
+// What the movement is doing.
+struct UnkEmmyLabMoveState_l4f710c {
     bool busy = false;
+};
+
+// The movement is busy while it follows a path between two cells that is not blocked, or when it says so itself.
+static inline UnkEmmyLabMoveState_l4f710c GetMoveState(UnkEmmyLabAI_l4f710c* self) {
+    UnkEmmyLabMoveState_l4f710c state;
     UnkEmmyLabMovement_l4f710c* movement = self->owner->movement;
-    if (fn_71010cc3a4(movement) == 4)
-        busy = OnOpenPath(movement);
-    if (!busy)
-        busy = fn_71010cab0c(self->owner->movement);
-    return busy || dist2 > 0.01f;
+    if (fn_71010cc3a4(movement) == 4) {
+        UnkEmmyLabPath_l4f710c path;
+        if (movement->GetPath(&path) && path.from != -1 && path.to != -1)
+            state.busy = !path.blocked;
+    }
+    if (!state.busy)
+        state.busy = fn_71010cab0c(self->owner->movement);
+    return state;
 }
 
 // Whether the idle time starts over: the E.M.M.I. moves, or was not active.
@@ -156,18 +150,26 @@ static inline void SetActive(UnkEmmyLabAI_l4f710c* self, bool on) {
 }
 
 void fn_71004f710c(UnkEmmyLabAI_l4f710c* self, f32 dt) {
-    UnkEmmyLabMark_l4f710c& mark = self->mark;
     fn_71005421d4(self, dt);
     bool held = self->vf_0x2f8();
     self->free = !held;
     if (!held) {
+        // Once marked it is active while its movement is busy or when it has left its mark. Not while it is grabbed, in
+        // state 1 or (before it is active) while its movement says that it is busy.
+        bool active = false;
+        if (self->mark.marked) {
+            f32 dist2 = MarkDistanceSquared(self);
+            if (!fn_710113d83c(self->owner->grab) && (self->field_0x27720 || self->field_0x29ef0 != 1) &&
+                (self->mark.active || !fn_71010cab0c(self->owner->movement))) {
+                active = GetMoveState(self).busy || dist2 > 0.1f * 0.1f;
+            }
+        }
         // It stays active for a tenth of a second after it stops.
-        bool active = Moves(self);
-        if (ResetsIdle(active, mark)) {
-            mark.idle = 0.0f;
+        if (ResetsIdle(active, self->mark)) {
+            self->mark.idle = 0.0f;
         } else {
-            mark.idle += dt;
-            if (mark.idle < 0.1f)
+            self->mark.idle += dt;
+            if (self->mark.idle < 0.1f)
                 active = true;
         }
         SetActive(self, active);
@@ -176,7 +178,7 @@ void fn_71004f710c(UnkEmmyLabAI_l4f710c* self, f32 dt) {
     }
 
     UnkEmmyLabOwner_l4f710c* owner = self->owner;
-    mark.pos = owner->xform.GetTranslation();
+    self->mark.pos = owner->xform.GetTranslation();
     if (!owner->world)
         return;
 
@@ -190,7 +192,8 @@ void fn_71004f710c(UnkEmmyLabAI_l4f710c* self, f32 dt) {
 
     if (auto* fx = reinterpret_cast<UnkEmmyLabFx_l4f710c*>(fn_7101152b90(self->owner->world, 0x26537573178d0ddeull))) {
         {
-            base::math::Vector3 place(m.m[3] + m.m[0] * 120.0f, m.m[7] + m.m[4] * 120.0f, m.m[11] + m.m[8] * 120.0f);
+            base::math::Vector3 place = base::math::Vector3(m.m[3], m.m[7], m.m[11]) +
+                                        base::math::Vector3(m.m[0], m.m[4], m.m[8]) * 120.0f;
             fx->SetPosition(&place);
         }
         TurnFx(self, fx);

@@ -5936,6 +5936,7 @@ generated:0x71012040c8,unresolved,3,
 0x710070d188,unresolved,10,
 0x71007121e0,unresolved,4,
 0x7100718238,unresolved,5,"classes: own-static 5; by: Claude; on: 2026-12-24; why: claude/lanec14-20261224: byte matches whose only unchecked references are EnsureStringPool's s_holder and its guard (as 0x710009deb0), NoContact's s_none and its guard (as 0x7100d63a40), the function's own static and guard (as 0x71001087a8), or its own switch jump table"
+0x7100728064,unresolved,21,"classes: own-static 21; by: Claude; on: 2026-12-24; why: claude/lane-a9-20261224: every instruction matches; its own statics s_few, s_many and s_change and their guards"
 0x7100728a34,unresolved,9,"classes: own-static 9; by: Claude; on: 2026-12-24; why: lane a's byte matches held on a ceiling: every instruction matches; 0x71007b046c, 0x710076e964 and 0x7100911ac0 name EnsureStringPool's s_holder and its guard through the shared header, 0x710083dd48 its own static s_far and 0x7100728a34 its own static s_desc, with their guards"
 0x710072a110,unresolved,10,
 0x710072ad30,unresolved,1,

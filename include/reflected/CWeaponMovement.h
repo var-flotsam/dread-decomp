@@ -38,7 +38,7 @@ public:
     base::math::CVector3D drift = {};  // 0x238: a velocity added to the movement's own
     DamageRequest damage;  // 0x248: the damage the weapon deals, as its class and subclass set it up
     DamageRequest hit_damage;  // 0x348: the request a hit sends, copied from damage
-    u32 breakable_tile_types = 1;  // 0x448
+    u32 breakable_tile_types = 1;  // 0x448: UNDEFINED and POWERBEAM tiles break without their bit; bombs do not read it
     base::global::CRntVector<WeaponHit> hits;  // 0x450: the actors the weapon has hit
     CCharClassWeaponMovement* char_class;  // 0x478: the component's definition as its character class
 };

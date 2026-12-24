@@ -16,6 +16,7 @@
 #include "game/UnkTU108.h"
 #include "game/UnkModel.h"
 #include "game/UnkTU127.h"
+#include "game/UnkTU1485.h"
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -29,7 +30,6 @@ struct UnkWaterPool1396;
 struct UnkLiquidPoolSet_ovb0075;
 
 f32 fn_7100909e08(UnkWaterPool1396* self);
-UnkLiquidPoolSet_ovb0075* fn_71009c7480(void* target);
 
 // The water pool a link leads to: it updates through its vf_0x140.
 struct UnkWaterPool_la66354 {
