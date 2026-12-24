@@ -4,7 +4,7 @@
 // placeholders.
 #include <string.h>
 
-#include "../../../../src/game/navmesh/CFixedDynamicSmartLinkRule/UnkNavRuleValues_A1_b75.h"
+#include "UnkNavRuleValues_A1_b75.h"
 #include "base/global/CRntFile.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU56.h"
@@ -18,6 +18,7 @@ struct UnkSmartLinkRuleTree_l26ee04 {
     UnkNavRuleValue_A1_b75 root;  // 0x20
 };
 
+struct UnkSmartLinkRuleData_ovb0112;
 s32 fn_710026f548(const char* name);
 
 // The twelve diagonal directions, from 27 degrees round to 333 (set by the unit's initialiser).
@@ -45,25 +46,32 @@ struct UnkReadValue_l26ee04 {
 };
 static_assert(sizeof(UnkReadValue_l26ee04) == 0x50, "UnkReadValue_l26ee04 layout");
 
-// The element at `index`; with field_0x14 set an index past the end first grows the array.
-static inline UnkNavRuleValue_A1_b75& At_l26ee04(UnkNavRuleValues_A1_b75* array, u32 index) {
-    if (array->field_0x14 && array->count <= index)
-        navmesh::Grow_A1_b75(array, index);
+// The array as base::global::CRntVector's own functions see it: the same members under their names there.
+struct UnkVectorView_l26ee04 {
+    UnkNavRuleValue_A1_b75* data;
+    u32 count;
+    u32 capacity;
+    u32 step;
+    bool grow_on_access;
+    u32 flags;
+    base::IAllocator* allocator;
+};
+
+// The element at `index`; an array that grows on access first grows to cover an index past its end.
+static inline UnkNavRuleValue_A1_b75& At_l26ee04(UnkVectorView_l26ee04* array, u32 index) {
+    if (array->grow_on_access && array->count <= index)
+        navmesh::Grow_A1_b75(reinterpret_cast<UnkNavRuleValues_A1_b75*>(array), index);
     return array->data[index];
 }
 
-static inline UnkNavRuleValue_A1_b75& Back_l26ee04(UnkNavRuleValues_A1_b75* array) {
+static inline UnkNavRuleValue_A1_b75& Back_l26ee04(UnkVectorView_l26ee04* array) {
     return At_l26ee04(array, array->count - 1);
 }
 
-// Appends a copy of the value and gives it back.
-static inline UnkNavRuleValue_A1_b75& PushBack_l26ee04(UnkNavRuleValues_A1_b75* array,
-                                                       const UnkNavRuleValue_A1_b75& value) {
-    array->PushBackCopy(value);
-    return Back_l26ee04(array);
-}
-
-void fn_710026ee04(UnkSmartLinkRuleTree_l26ee04* self, base::global::CRntFile* file, UnkNavRuleValue_A1_b75* parent) {
+// CLEANUP(steering): fixed-store: the value's copy moves its last bytes as one block
+void fn_710026ee04(UnkSmartLinkRuleData_ovb0112* rule, base::global::CRntFile* file, void* parent_value) {
+    auto* self = reinterpret_cast<UnkSmartLinkRuleTree_l26ee04*>(rule);
+    auto* parent = static_cast<UnkNavRuleValue_A1_b75*>(parent_value);
     const char* direction_name;
     u32 field_0x4;
     bool field_0x0;
@@ -165,8 +173,10 @@ void fn_710026ee04(UnkSmartLinkRuleTree_l26ee04* self, base::global::CRntFile* f
     UnkReadValue_l26ee04 value(direction, normal, field_0x0, field_0x4, kind, comparison, field_0x10, field_0x14);
     UnkNavRuleValue_A1_b75* current;
     if (parent) {
-        PushBack_l26ee04(&parent->children, value.AsValue());
-        current = &At_l26ee04(&parent->children, parent->children.count - 1);
+        // The append looks its new element up too, and no one uses that result.
+        parent->children.PushBackCopy(value.AsValue());
+        At_l26ee04(reinterpret_cast<UnkVectorView_l26ee04*>(&parent->children), parent->children.count - 1);
+        current = &Back_l26ee04(reinterpret_cast<UnkVectorView_l26ee04*>(&parent->children));
     } else {
         self->root = value.AsValue();
         current = &self->root;
@@ -175,5 +185,5 @@ void fn_710026ee04(UnkSmartLinkRuleTree_l26ee04* self, base::global::CRntFile* f
     s32 child_count = 0;
     CRntFile_Read(file, &child_count, 4, 1);
     for (s32 i = 0; i < child_count; ++i)
-        fn_710026ee04(self, file, current);
+        fn_710026ee04(rule, file, current);
 }

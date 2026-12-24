@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100728064,2488,drafts/game/CBillboardComponent/CBillboardComponent_UpdateSound_l728064.cpp,registers or order,99.8,1,lanea5,one instruction: the operands of the and that makes the crossed flag are swapped; testing now before before in FellTo moves three more instructions. Not proved: a static's guard has no address
+0x7100728064,2488,drafts/game/CBillboardComponent/CBillboardComponent_UpdateSound_l728064.cpp,match,100.0,0,lanea9-ceiling,matches; needs a ceiling: 21 references; own-static (its own s_few; s_many and s_change and their guards)

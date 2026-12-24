@@ -1675,7 +1675,7 @@ address,size,name,name_source,subsystem,status
 0x710036f4f4,388,behaviortree::CSetAnimDependsOnDirAction::refl_InitClass,reflection,ai/behaviortree,O
 0x710036f678,392,fn_710036f678,unknown,ai/behaviortree?,O
 0x710036f800,312,fn_710036f800,unknown,ai/behaviortree?,U
-0x710036f938,3008,fn_710036f938,unknown,ai/behaviortree?,U
+0x710036f938,3008,fn_710036f938,unknown,ai/behaviortree?,O
 0x71003704f8,768,fn_71003704f8,unknown,ai/behaviortree?,U
 0x71003707f8,8,fn_71003707f8,unknown,ai/behaviortree?,O
 0x7100370800,28,behaviortree::CSetAnimDependsOnDirAction::refl_GetDynamicClass,reflection,ai/behaviortree,O

@@ -19,3 +19,4 @@ extern void* g_unk_7101a1e388[];
 void fn_71001a69a0(UnkNoArg, base::global::CRntFile* file, void* dst);
 void fn_71001a7bfc(UnkRenderItem_b0247* item, u32 mode);
 void fn_71001a6418(UnkMaterialReset_ovb0098* self);
+bool fn_71001a883c(void* target, const u64* name, const f32* value);

@@ -1,5 +1,8 @@
 // Unit 1452: asks the object of fn_710097f198 for a target message; a target closer than 42 plays one
 // animation on the owner, else the id table's (+0x1da0) one. Names and layouts are placeholders.
+#include <new>
+
+#include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/ActionInsertRequest.h"
@@ -8,6 +11,52 @@
 #include "game/UnkTU1450.h"
 #include "game/UnkTU363.h"
 #include "types.h"
+
+extern "C" int __cxa_guard_acquire(u64* guard);
+extern "C" void __cxa_guard_release(u64* guard);
+
+extern base::global::timeline::TLayers g_unk_7101d57cc8;  // no timeline layer, built on first use
+extern u64 g_unk_7101d57cd0;                              // its guard
+
+// NoLayers() and AllLayers() with their guards named, so that they and the id table's can be told apart.
+inline const base::global::timeline::TLayers& NoLayers_l9817c4() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cd0), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_7101d57cd0)) {
+            g_unk_7101d57cc8.bits = 0;
+            __cxa_guard_release(&g_unk_7101d57cd0);
+        }
+    }
+    return g_unk_7101d57cc8;
+}
+
+extern base::global::timeline::TLayers g_unk_7101d57cb8;  // every timeline layer, built on first use
+extern u64 g_unk_7101d57cc0;                              // its guard
+
+inline const base::global::timeline::TLayers& AllLayers_l9817c4() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cc0), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_7101d57cc0)) {
+            g_unk_7101d57cb8.bits = u8(~NoLayers_l9817c4().bits);
+            __cxa_guard_release(&g_unk_7101d57cc0);
+        }
+    }
+    return g_unk_7101d57cb8;
+}
+
+extern UnkGameManagerIdTable g_unk_7101d552d0;  // the game's table of string ids, built on first use
+extern u64 g_unk_7101d57848;                    // its guard
+void DestroyIdTable_l9817c4(void* table) asm("_ZN21UnkGameManagerIdTableD1Ev");  // its destructor, as a function
+
+// GameManagerIdTable() with its guard named, so that it can be told from the other guards here.
+inline UnkGameManagerIdTable& IdTable_l9817c4() {
+    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57848), __ATOMIC_ACQUIRE) & 1), 0)) {
+        if (__cxa_guard_acquire(&g_unk_7101d57848)) {
+            new (&g_unk_7101d552d0) UnkGameManagerIdTable();
+            __cxa_atexit(DestroyIdTable_l9817c4, &g_unk_7101d552d0, g_unk_7101a19000);
+            __cxa_guard_release(&g_unk_7101d57848);
+        }
+    }
+    return g_unk_7101d552d0;
+}
 
 struct UnkStruct_7101176ea8;
 struct UnkRequest_7101176ea8;
@@ -53,7 +102,7 @@ static inline void Send(UnkStruct_7101176ea8* animation, ActionInsertRequest req
 static void PlayNear(UnkUnit1452_b56* self, bool flag) {
     ActionBlendTime time = ActionInsertRequest::DefaultTime();
     AnimTimeRef start = ActionInsertRequest::DefaultStart();
-    u32 mask = base::global::timeline::AllLayers().bits;
+    u32 mask = AllLayers_l9817c4().bits;
     UnkStruct_7101176ea8* animation = AnimationOf(self);
     ActionInsertRequest request(time, start, mask);
     request.action = 0x8efe16c30efce215;
@@ -64,13 +113,14 @@ static void PlayNear(UnkUnit1452_b56* self, bool flag) {
 
 // Plays the id table's animation ("relaxshot2drag").
 static void PlayRelaxed(UnkUnit1452_b56* self, bool flag) {
-    s64 action = reinterpret_cast<const UnkIdTable_l9817c4&>(GameManagerIdTable()).field_0x1da0.data->Key();
+    s64 action = reinterpret_cast<const UnkIdTable_l9817c4&>(IdTable_l9817c4()).field_0x1da0.data->Key();
     ActionBlendTime time = ActionInsertRequest::DefaultTime();
     AnimTimeRef start = ActionInsertRequest::DefaultStart();
-    u32 mask = base::global::timeline::AllLayers().bits;
+    u32 mask = AllLayers_l9817c4().bits;
     Send(AnimationOf(self), ActionInsertRequest(action, time, start, flag ? 0x11 : 0x10, mask));
 }
 
+// NON_MATCHING(minor): x22 and x23 are swapped for the two words of the blend time in the first branch.
 void fn_71009817c4(UnkUnit1452_b56* self, bool flag) {
     UnkMsgSource_l9817c4* source =
         reinterpret_cast<UnkMsgSource_l9817c4*>(fn_710097f198(reinterpret_cast<UnkSmBase_b60*>(self)));

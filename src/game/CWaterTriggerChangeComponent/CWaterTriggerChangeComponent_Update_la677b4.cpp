@@ -5,7 +5,9 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/CActorComponent.h"
+#include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CCharClassLavaPoolComponent.h"
 #include "game/CComponent.h"
 #include "game/CWaterNozzleComponent.h"
@@ -13,9 +15,11 @@
 #include "game/UnkModel.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU127.h"
+#include "game/UnkTU1485.h"
 #include "game/UnkTU53.h"
 #include "game/UnkWaterPoolPlatform_b0086.h"
 #include "game/UnkXformNode.h"
+#include "game/msapi/material/SAlpha.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -24,24 +28,10 @@
 using base::global::CStrId;
 using base::math::Vector3;
 
-struct UnkRefl_fn_7100a683a4;
-template <>
-base::reflection::ReflectedObject*
-base::reflection::refl_FindTyped<UnkRefl_fn_7100a683a4>(void*);
-struct UnkRefl_fn_710031cd8c;
-template <>
-base::reflection::ReflectedObject*
-base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
-struct UnkRefl_fn_71009c7480;
-template <>
-base::reflection::ReflectedObject*
-base::reflection::refl_FindTyped<UnkRefl_fn_71009c7480>(void*);
-
 struct UnkLiquidPoolSet_ovb0075;
-void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self, const base::math::Vector3* size, const base::math::Vector3* center);
-bool fn_71001a883c(void* target, const u64* name, const f32* value);
 char* fn_71008c65e4(char* p0);
 char* fn_71008e0e08(char* p0);
+char* fn_7100a683a4(void* target);                          // the object's life component, or null
 
 // What fn_71008a1ed0 finds on a link's target, as far as this function calls it.
 struct UnkWaterPool_la677b4 {
@@ -176,6 +166,7 @@ static inline void SetAmplitude(WeakHandle* simulation, f32 amplitude) {
         reinterpret_cast<UnkWaterSimulation_la677b4*>(simulation->target)->amplitude = amplitude;
 }
 
+// NON_MATCHING(minor): the swell is stored after the time is copied to the argument register, not before.
 void fn_7100a677b4(UnkWaterTriggerChange_la677b4* self, f32 dt) {
     if (!self->active)
         return;
@@ -202,16 +193,15 @@ void fn_7100a677b4(UnkWaterTriggerChange_la677b4* self, f32 dt) {
             }
         }
         if (self->stops_sound) {
-            using base::reflection::refl_FindTyped;
-            if (refl_FindTyped<UnkRefl_fn_7100a683a4>(self->owner))
-                fn_71008e0e08(reinterpret_cast<char*>(refl_FindTyped<UnkRefl_fn_7100a683a4>(self->owner)));
-            else if (refl_FindTyped<UnkRefl_fn_710031cd8c>(self->owner))
-                fn_71008c65e4(reinterpret_cast<char*>(refl_FindTyped<UnkRefl_fn_710031cd8c>(self->owner)));
+            if (fn_7100a683a4(self->owner))
+                fn_71008e0e08(fn_7100a683a4(self->owner));
+            else if (fn_710031cd8c(static_cast<UnkWeakTarget*>(self->owner)))
+                fn_71008c65e4(reinterpret_cast<char*>(fn_710031cd8c(static_cast<UnkWeakTarget*>(self->owner))));
         }
 
         self->first_start = self->first_end;
-        self->second_start = self->second_end;
         self->active = false;
+        self->second_start = self->second_end;
         if (self->partner)
             self->partner->Follow();
         return;
@@ -228,8 +218,7 @@ void fn_7100a677b4(UnkWaterTriggerChange_la677b4* self, f32 dt) {
         Vertex(self->first_polygon, self->first_corners[0]).pos.y = surface;
         fn_7100119b88(self->first_polygon);
 
-        auto* collider = reinterpret_cast<UnkLiquidPoolSet_ovb0075*>(
-            base::reflection::refl_FindTyped<UnkRefl_fn_71009c7480>(self->first.Target()));
+        UnkLiquidPoolSet_ovb0075* collider = fn_71009c7480(self->first.Target());
         {
             Vector3 size = BoxSize(self->first_polygon);
             Vector3 center = BoxCenter(self->first_polygon);
@@ -254,8 +243,7 @@ void fn_7100a677b4(UnkWaterTriggerChange_la677b4* self, f32 dt) {
         Vertex(self->second_polygon, self->second_corners[0]).pos.y = surface;
         fn_7100119b88(self->second_polygon);
 
-        auto* collider = reinterpret_cast<UnkLiquidPoolSet_ovb0075*>(
-            base::reflection::refl_FindTyped<UnkRefl_fn_71009c7480>(self->second.Target()));
+        UnkLiquidPoolSet_ovb0075* collider = fn_71009c7480(self->second.Target());
         {
             Vector3 size = BoxSize(self->second_polygon);
             Vector3 center = BoxCenter(self->second_polygon);
