@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71003d5450,908,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_GoTo_l3d5450.cpp,operations,79.3,47,laneb8,same size and instruction count (227); left: the limit pick loads x alone then y and z in pairs and picks x; z
+0x71003d5450,908,drafts/game/CAutsniperShootAttack/CAutsniperShootAttack_GoTo_l3d5450.cpp,operations,85.5,33,laneb12,same 227 instructions; left: the pick between the two limits (the original selects x; z; y and loads x alone t

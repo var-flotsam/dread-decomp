@@ -403,18 +403,18 @@ void fn_7101167e58(UnkPlayerLife_l167e58* self, u32 kind, UnkDeathInfo_l167e58* 
         }
     }
 
+    ReflectedObject* boss = nullptr;
+    bool other = false;
+    bool has_boss = false;
     if (!reported) {
-        ReflectedObject* boss = nullptr;
         if (UnkActor_l167e58* actor = Target(TeamManager()->boss))
             boss = CastTo<fn_71003ab524>(actor->ai);
         const bool listed = fn_7100475530(Bosses());
-        bool has_boss = false;
         if (boss || listed) {
             if (listed)
                 boss = fn_7100475564(reinterpret_cast<UnkNodeSet695_b43a1*>(Bosses()));
             has_boss = boss != nullptr;
         }
-        bool other = false;
         if (!central && !has_boss) {
             other = self->field_0x519;
             self->field_0x519 = false;
@@ -431,10 +431,10 @@ void fn_7101167e58(UnkPlayerLife_l167e58* self, u32 kind, UnkDeathInfo_l167e58* 
             else if (other)
                 fn_71003af880(&records, UnkRecord_7101147868(g_unk_7172a0a1c0, s64(0x10)));
         }
-        const bool fought = has_boss || other;
-        if (!fought && !found)
-            fn_71003af880(&records, UnkRecord_7101147868(g_unk_7172a0a1b0, s64(2)));
     }
+    const bool fought = other || has_boss;
+    if (!reported && !fought && !found)
+        fn_71003af880(&records, UnkRecord_7101147868(g_unk_7172a0a1b0, s64(2)));
 
     fn_71003af880(&records, UnkRecord_7101147868(g_unk_7172a0a1c8, ScenarioIndex(Board(), Scenario())));
     fn_7100ec4454(reinterpret_cast<UnkReporter_lec4454*>(Board()), 5, g_unk_7172a0a1d0, g_unk_7172a0a1d8,

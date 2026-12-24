@@ -55,9 +55,8 @@ struct UnkEmmyRefs_lb9d9b8 {
         count = other.count;
     }
     ~UnkEmmyRefs_lb9d9b8() {
-        Ref* item = items;
-        for (u64 left = count; left != 0; --left, ++item)
-            item->Destroy();
+        for (u64 i = 0; i < count; ++i)
+            items[i].Destroy();
     }
 };
 
@@ -89,15 +88,16 @@ static inline bool IsInArea(const UnkActor* actor, UnkEmmy_lb9d9b8* emmy) {
 
 void fn_7100b9d9b8(UnkCallEmmyEvent_lb9d9b8* self, UnkActor** actor) {
     UnkEmmyRefs_lb9d9b8 emmies(reinterpret_cast<UnkEmmyManager_lb9d9b8*>(g_unk_71726af0a8)->emmies);
-    if (emmies.count != 1)
-        return;
-    const UnkEmmyRefs_lb9d9b8::Ref& emmy_ref = emmies.items[0];
-    if (!IsInArea(*actor, emmy_ref.Get()))
-        return;
-    UnkEmmy_lb9d9b8* emmy = emmy_ref.Get();
-    if (emmy->state == 2)
-        return;
-    f32 elapsed = reinterpret_cast<UnkFrameTimer_lb9d9b8*>(g_unk_7101d47328)->time - emmy->called_at;
-    if (elapsed >= self->delay || emmy->target.Get() != fn_7100d7c990(*actor))
-        fn_7100547428(reinterpret_cast<UnkEmmyActor_b55*>(emmy), 1, *actor, false);
+    if (emmies.count == 1) {
+        const UnkEmmyRefs_lb9d9b8::Ref& emmy_ref = emmies.items[0];
+        if (IsInArea(*actor, emmy_ref.Get())) {
+            UnkEmmy_lb9d9b8* emmy = emmy_ref.Get();
+            if (emmy->state != 2) {
+                f32 elapsed =
+                    reinterpret_cast<UnkFrameTimer_lb9d9b8*>(g_unk_7101d47328)->time - emmy->called_at;
+                if (elapsed >= self->delay || emmy->target.Get() != fn_7100d7c990(*actor))
+                    fn_7100547428(reinterpret_cast<UnkEmmyActor_b55*>(emmy), 1, *actor, false);
+            }
+        }
+    }
 }

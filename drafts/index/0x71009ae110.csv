@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009ae110,848,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_NextEdge_l9ae110.cpp,operations,85.4,31,laneb8,same instructions but for the stack slot of the normals and the track query (original shares the open-end edge
