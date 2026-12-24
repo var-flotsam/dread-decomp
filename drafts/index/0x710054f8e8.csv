@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710054f8e8,368,drafts/game/UnkTU811/UnkTU811_Transition_l54f8e8.cpp,registers or order,94.6,5,anyu1222k,same instructions; five in other places
+0x710054f8e8,368,drafts/game/UnkTU811/UnkTU811_Transition_l54f8e8.cpp,registers or order,97.8,2,lanec14,one register in two instructions: the target's direction.y is loaded into s4 here; s3 (direction.x's; already

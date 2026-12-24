@@ -948,7 +948,9 @@ struct UnkSmLockonActor_A1_b64 {
 };
 
 void fn_710031a13c(UnkSmLockon_A1_b64*, u64, bool);
-void CBillboardCollisionComponent_RemoveEntry(UnkSmLockonAI_A1_b64*, UnkWeakTarget*);
+struct UnkBillboardCollision_ovb0137;
+struct UnkEntry;
+void CBillboardCollisionComponent_RemoveEntry(UnkBillboardCollision_ovb0137* self, UnkEntry* entry);
 
 void fn_7100319e98(UnkSmLockon_A1_b64* self, s32 reason) {
     fn_71002fa068(self, reason);
@@ -977,7 +979,9 @@ void fn_7100319e98(UnkSmLockon_A1_b64* self, s32 reason) {
                     // `found` is selected before the actor's flag is loaded, not after
                     asm volatile("" : "+r"(found));
                     if (actor->field_0x230)
-                        CBillboardCollisionComponent_RemoveEntry(found, Get_A1_b64(e->target));
+                        CBillboardCollisionComponent_RemoveEntry(
+                            reinterpret_cast<UnkBillboardCollision_ovb0137*>(found),
+                            reinterpret_cast<UnkEntry*>(Get_A1_b64(e->target)));
                 }
             }
             ++e;

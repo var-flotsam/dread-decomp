@@ -5645,6 +5645,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100006bc8,unresolved,4,
 0x7100008e2c,unresolved,1,
 0x7100009114,unresolved,1,
+0x7100010274,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lanec14-20261224: byte matches whose only unchecked references are EnsureStringPool's s_holder and its guard (as 0x710009deb0), NoContact's s_none and its guard (as 0x7100d63a40), the function's own static and guard (as 0x71001087a8), or its own switch jump table"
 0x710001a39c,unresolved,4,
 0x7100020898,unresolved,2,
 0x71000215f4,unresolved,2,
@@ -5711,6 +5712,7 @@ generated:0x71012040c8,unresolved,3,
 0x71001a080c,section,2,
 0x71001a5aa4,unresolved,10,
 0x71001a5d20,unresolved,11,
+0x71001af824,section,1,"classes: own-table 1; own-table compared: 0x71001af824: all 12 one-byte entries of the switch's jump table equal the original's at 0x7101648240, from the same base, and each leads inside the function; by: Claude; on: 2026-12-24; why: claude/lanec14-20261224: byte matches whose only unchecked references are EnsureStringPool's s_holder and its guard (as 0x710009deb0), NoContact's s_none and its guard (as 0x7100d63a40), the function's own static and guard (as 0x71001087a8), or its own switch jump table"
 0x71001b1b90,unresolved,6,
 0x71001b3fb8,unresolved,5,"classes: inline-static-dtor 5; by: Claude; on: 2026-12-23; why: laneb3: byte matches whose only unchecked references are the function's own guarded string ids, or the string pool helper's holder (0x7100bd41bc: the two channel masks) and its guard"
 0x71001b4aac,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lanec10-20261224: every instruction matches; EnsureStringPool's s_holder and its guard, as in 0x7100197ef0; for 0x7100e10150 UnkMaskOf<UnkMusicMaskTag>'s All and None and refl_GetEnumZero's value with their guards, as in 0x7100fd0998 and 0x710032995c"
@@ -5932,6 +5934,7 @@ generated:0x71012040c8,unresolved,3,
 0x710070bc3c,unresolved,1,
 0x710070d188,unresolved,10,
 0x71007121e0,unresolved,4,
+0x7100718238,unresolved,5,"classes: own-static 5; by: Claude; on: 2026-12-24; why: claude/lanec14-20261224: byte matches whose only unchecked references are EnsureStringPool's s_holder and its guard (as 0x710009deb0), NoContact's s_none and its guard (as 0x7100d63a40), the function's own static and guard (as 0x71001087a8), or its own switch jump table"
 0x7100728a34,unresolved,9,"classes: own-static 9; by: Claude; on: 2026-12-24; why: lane a's byte matches held on a ceiling: every instruction matches; 0x71007b046c, 0x710076e964 and 0x7100911ac0 name EnsureStringPool's s_holder and its guard through the shared header, 0x710083dd48 its own static s_far and 0x7100728a34 its own static s_desc, with their guards"
 0x710072a110,unresolved,10,
 0x710072ad30,unresolved,1,
@@ -6147,6 +6150,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100d401bc,unresolved,1,
 0x7100d4bc00,unresolved,2,"classes: own-static 2; by: Claude; on: 2026-12-24; why: the function's own static list of shape kinds and its guard, built once on first use"
 0x7100d50d00,unresolved,8,
+0x7100d5283c,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-24; why: claude/lanec14-20261224: byte matches whose only unchecked references are EnsureStringPool's s_holder and its guard (as 0x710009deb0), NoContact's s_none and its guard (as 0x7100d63a40), the function's own static and guard (as 0x71001087a8), or its own switch jump table"
 0x7100d541c0,unresolved,9,
 0x7100d54a08,unresolved,5,
 0x7100d54bc0,unresolved,5,
@@ -6204,6 +6208,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100dd26a0,unresolved,7,
 0x7100dd60fc,unresolved,8,
 0x7100dd6328,unresolved,14,"classes: inline-static 14; by: var-flotsam; on: 2026-12-22; why: anyu1222j: byte matches whose only unchecked references are the function's own static locals, inline statics and their guards, or its own jump table"
+0x7100ddbfc4,unresolved,4,"classes: inline-static-dtor 4; by: lane b; on: 2026-12-24; why: lane b batch 12: EnsureStringPool's pool holder (once) and its guard (three times), the inline helper's own statics, in a function that builds strings from literals; every other reference resolves"
 0x7100de70a8,unresolved,25,"classes: own-static 25; by: Claude; on: 2026-12-23; why: claude/lanec3-20261223: every instruction matches; the function's own statics and guards (0x7100551588, 0x7100fc8dec, 0x71001087a8, 0x7100daa2ac), UnkMaskOf and rumble channel statics (0x7100fd0998, 0x7101197290, 0x7100eeaed0, 0x710118a5c4), EnsureStringPool's s_holder (0x7100fbff50, 0x710054b5f4, 0x7100f8dca0), refl_GetEnumZero (0x710032a3b4), NoFlags (0x7100d570cc), GetDefault (0x710016e75c), a filter's default (0x710037b7b4)"
 0x7100de8f78,unresolved,8,
 0x7100deee9c,unresolved,8,"classes: inline-static 8; by: Claude; on: 2026-12-23; why: claude/lanec3-20261223: every instruction matches; the function's own statics and guards (0x7100551588, 0x7100fc8dec, 0x71001087a8, 0x7100daa2ac), UnkMaskOf and rumble channel statics (0x7100fd0998, 0x7101197290, 0x7100eeaed0, 0x710118a5c4), EnsureStringPool's s_holder (0x7100fbff50, 0x710054b5f4, 0x7100f8dca0), refl_GetEnumZero (0x710032a3b4), NoFlags (0x7100d570cc), GetDefault (0x710016e75c), a filter's default (0x710037b7b4)"
@@ -6325,6 +6330,7 @@ generated:0x71012040c8,unresolved,3,
 0x710109ead0,section,4,"classes: own-table 4; own-table compared: 0x710109ead0: all 9 two-byte entries of the switch's jump table equal the original's at 0x710164c83c, from the same base, and each leads inside the function; by: Claude; on: 2026-12-24; why: claude/lanec10-20261224: a byte match whose only unchecked references are its own switch jump table, as in 0x7101087bd0"
 0x71010a6440,unresolved,1,
 0x71010bf250,section,1,
+0x71010bf700,unresolved,2,"classes: inline-static-dtor 2; by: Claude; on: 2026-12-24; why: claude/lanec12-20261224: every instruction matches; EnsureStringPool's s_holder and its guard, as in 0x7100197ef0"
 0x71010bfde0,section,1,"classes: own-table 1; own-table compared: 0x71010bfde0: all 18 one-byte entries of the switch's jump table equal the original's at 0x710164ce12, from the same base, and each leads inside the function; by: Claude; on: 2026-12-24; why: claude/lanec10-20261224: a byte match whose only unchecked references are its own switch jump table, as in 0x7101087bd0"
 0x71010dd1d0,unresolved,5,
 0x71010de270,unresolved,1,
@@ -6386,6 +6392,7 @@ generated:0x71012040c8,unresolved,3,
 0x71011bf744,unresolved,4,
 0x71011c06a4,unresolved,4,
 0x71011cce1c,unresolved,4,
+0x71011cd5dc,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lanec12-20261224: every instruction matches; EnsureStringPool's s_holder and its guard, as in 0x7100197ef0"
 0x71011dfeb0,unresolved,18,
 0x71011ebdb4,unresolved,4,
 0x71011ec1f4,string,1,

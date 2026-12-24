@@ -153,17 +153,11 @@ struct UnkCollectionShape_d5244c {
 
 UnkColliderResult fn_7100d63c74(UnkShape10* self, const UnkShape8Geometry* shape, UnkLocalQuery* query, bool flag);
 
-// CLEANUP(steering): barrier: keeps the option test apart from the result's
-UnkColliderResult fn_7100d5244c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6) {
+UnkColliderResult fn_7100d5244c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options) {
     UnkCollectionShape_d5244c* collection = reinterpret_cast<UnkCollectionShape_d5244c*>(a);
     const Transform* xa = static_cast<const Transform*>(ta);
     const Transform* xb = static_cast<const Transform*>(tb);
     UnkColliderResult result = NoContact();
-    // The option bits (bit 0: only what the tree finds is wanted). The original seems to receive them
-    // as a small type of their own; the shared declaration of this function passes a u32.
-    u16 options = x6;
-    // keeps the option bits a 16-bit value, so their test stays apart from the result's
-    asm("" : "+r"(options));
 
     // The capsule, moved to where the collection sees it.
     const base::math::Vector3 pa = xa->GetTranslation();

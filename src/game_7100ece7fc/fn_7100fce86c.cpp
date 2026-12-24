@@ -28,14 +28,14 @@ static inline void Callback() {
     if (state == 0x7fffffff) {
         UnkState_fce86c* s = mgr->field_0x2f8;
         if (!s) {
-            fn_7100fdb9e0(mgr, 1, 0, -1.0f, 0.0f);
+            fn_7100fdb9e0(mgr, 1, false, -1.0f, 0.0f);
             return;
         }
         state = s->state;
     }
     if (state == 6)
         return;
-    fn_7100fdb9e0(mgr, 1, 0, -1.0f, 0.0f);
+    fn_7100fdb9e0(mgr, 1, false, -1.0f, 0.0f);
 }
 
 void fn_7100fce86c() {

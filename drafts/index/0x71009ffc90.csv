@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009ffc90,428,drafts/game/CShotVariableSpeedLaunchConfig/CShotVariableSpeedLaunchConfig_Launch_l9ffc90.cpp,conditions,58.9,44,lean-x,min/max speed swapped in registers (ldp s14;s13); dx*tan operand order; x21/x22 swap; same length; mostly regi
+0x71009ffc90,428,drafts/game/CShotVariableSpeedLaunchConfig/CShotVariableSpeedLaunchConfig_Launch_l9ffc90.cpp,operations,65.4,37,lanec14,x21/x22 (origin; angles) and s10/s11 (drop; angle) swapped; load order before the solve (the Vector3 differenc

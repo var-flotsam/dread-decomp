@@ -45,24 +45,25 @@ struct UnkActorRef_l6a1324 {
 // Holds a reference for as long as it lives.
 struct UnkActorRefHolder_l6a1324 {
     UnkActorRef_l6a1324* ref;
-    bool empty;
 
-    explicit UnkActorRefHolder_l6a1324(UnkActorRef_l6a1324* r) : ref(r), empty(r == nullptr) {
-        if (empty)
-            return;
-        ++ref->ref_count;
+    UnkActorRefHolder_l6a1324(const UnkActorRefHolder_l6a1324& other) : ref(nullptr) { Set(other.ref); }
+    ~UnkActorRefHolder_l6a1324() { Set(nullptr); }
+    void Set(UnkActorRef_l6a1324* p) {
+        if (ref != p) {
+            if (p)
+                ++p->ref_count;
+            if (UnkActorRef_l6a1324* old = ref) {
+                if (--old->ref_count == 0)
+                    old->Destroy();
+            }
+            ref = p;
+        }
     }
-    ~UnkActorRefHolder_l6a1324() {
-        if (empty)
-            return;
-        if (--ref->ref_count == 0)
-            ref->Destroy();
-    }
-    UnkActor* Get() const { return empty ? nullptr : ref->actor; }
+    UnkActor* Get() const { return ref ? ref->actor : nullptr; }
 };
 
 struct UnkActorRefNode_l6a1324 {
-    UnkActorRef_l6a1324* value;
+    UnkActorRefHolder_l6a1324 value;
     UnkActorRefNode_l6a1324* next;
 };
 
@@ -95,13 +96,19 @@ struct UnkPiece_l6a1324 {
     CVector2D start;
     CVector2D end;
 
-    UnkPiece_l6a1324() : start{0.0f, 0.0f}, end{0.0f, 0.0f} {}
-    f32 LengthSq() const {
+    UnkPiece_l6a1324() : start{0.0f, 0.0f}, end{0.0f, 0.0f} {}    f32 LengthSq() const {
         const f32 dx = end.x - start.x;
         const f32 dy = end.y - start.y;
         return dx * dx + dy * dy;
     }
 };
+
+// Moves the segment; the cached length is stale then.
+static inline void SetEnds(UnkSegment2D* seg, const CVector2D& start, const CVector2D& end) {
+    seg->start = start;
+    seg->end = end;
+    seg->field_0x10 = -1.0f;
+}
 
 static inline const UnkActorManager_l6a1324& Manager() {
     UnkManager_71726af468* manager = g_unk_71726af468;
@@ -143,13 +150,9 @@ void fn_71006a1324(UnkClipOwner_l6a1324* self, UnkSegment2D* seg) {
             after.end = seg->end;
         }
         // Keep the longer piece.
-        if (before.LengthSq() > after.LengthSq()) {
-            seg->start = before.start;
-            seg->end = before.end;
-        } else {
-            seg->start = after.start;
-            seg->end = after.end;
-        }
-        seg->field_0x10 = -1.0f;  // the cached length is stale
+        if (before.LengthSq() > after.LengthSq())
+            SetEnds(seg, before.start, before.end);
+        else
+            SetEnds(seg, after.start, after.end);
     }
 }

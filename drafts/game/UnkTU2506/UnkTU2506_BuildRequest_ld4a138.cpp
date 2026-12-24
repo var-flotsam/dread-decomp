@@ -51,24 +51,30 @@ struct UnkRequest_ld4a138 {
     }
 };
 
+// The hit's direction and its flags; its normal, with the direction marked too, when it has only that one.
+inline Vector3 Direction(const UnkHitSettings_ld4a138* in, u32* flags) {
+    Vector3 direction = in->direction;
+    *flags = in->flags;
+    if (in->flags & 0x10) {
+        direction = in->normal;
+        *flags |= 0x20;
+    }
+    return Vector3(direction.x, direction.y, direction.z);
+}
+
 UnkRequest_ld4a138 fn_7100d4a138(UnkNoArg, const UnkHit_ld4a138* hit) {
     const UnkHitSettings_ld4a138& in = hit->settings;
-    const bool only_normal = in.flags & 0x10;
+    const Vector3 origin = in.origin;
     const f32 direction_x = in.direction.x;
-    const Vector3 direction(only_normal ? in.normal.x : direction_x, only_normal ? in.normal.y : in.direction.y,
-                            only_normal ? in.normal.z : in.direction.z);
-    u32 flags = only_normal ? in.flags | 0x20 : in.flags;
-    f32 normal_x = in.normal.x;
-    f32 normal_y = in.normal.y;
-    f32 normal_z = in.normal.z;
+    Vector3 normal = in.normal;
+    const u32 field_0x28 = in.field_0x28;
+    u32 flags;
+    const Vector3 direction = Direction(&in, &flags);
     if (in.flags & 0x20) {
+        normal = Vector3(direction_x, in.direction.y, in.direction.z);
         flags |= 0x10;
-        normal_x = direction_x;
-        normal_y = in.direction.y;
-        normal_z = in.direction.z;
     }
-    UnkHitSettings_ld4a138 settings(-1, in.origin, direction, Vector3(normal_x, normal_y, normal_z), in.field_0x28,
-                                    (in.flags & 0x200) | flags);
+    UnkHitSettings_ld4a138 settings(-1, origin, direction, normal, field_0x28, (in.flags & 0x200) | flags);
     if (in.flags & 1) {
         settings.flags |= 1;
         settings.kind = in.kind;

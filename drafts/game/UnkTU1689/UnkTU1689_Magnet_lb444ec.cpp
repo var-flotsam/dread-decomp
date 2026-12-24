@@ -121,46 +121,45 @@ void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* stick_x, f32* 
         fn_7100b43414(reinterpret_cast<UnkMapMenu_lb3d508*>(self), reinterpret_cast<const UnkMapPoint_lb3d508*>(&center),
                       &found, &index, range);
     }
-    if (found.data == &g_string_pool->empty) {
+    if (found.data != &g_string_pool->empty) {
+        const UnkMapRecord_lb444ec* record = static_cast<const UnkMapRecord_lb444ec*>(
+            fn_7100e91018(reinterpret_cast<UnkRecordTable_le91018*>(world),
+                          reinterpret_cast<UnkKeyHolder_le91018**>(&found), index));
+        CVector2D max;
+        CVector2D min;
+        if (*record->kind == g_unk_71727c8198) {
+            min = record->position + CVector2D{-100.0f, 0.0f};
+            max = record->position + CVector2D{-50.0f, 300.0f};
+        } else if (*record->kind == g_unk_71727c81a0) {
+            min = record->position + CVector2D{50.0f, 0.0f};
+            max = record->position + CVector2D{100.0f, 300.0f};
+        } else {
+            max = record->max;
+            min = record->min;
+        }
+        const CVector2D center = (min + max) * 0.5f;
+        const CVector2D offset = center - view.Center();
+        f32 distance;
+        if (!IsApart_lb444ec(Length(offset) / range, &distance)) {
+            self->target = found;
+            self->target_position.x = center.x;
+            self->target_position.y = center.y;
+            fn_7100e910fc(reinterpret_cast<UnkMapData*>(world), &self->target_position);
+            g_unk_7172763d58 = false;
+        } else {
+            const f32 pull = reinterpret_cast<const UnkMapTunable_lb444ec&>(g_tunable_minimap_manager).pull;
+            const f32 ease = EaseInOut_lb444ec(1.0f - distance * 0.5f);
+            const CVector2D nudge{Sign_lb444ec(offset.x) * 0.1f, Sign_lb444ec(offset.y) * 0.1f};
+            const CVector2D share{offset.x / range + nudge.x, offset.y / range + nudge.y};
+            *stick_x = pull * ease * (1.0f - fabsf(*stick_x)) * Clamp_lb444ec(share.x, -1.0f, 1.0f);
+            *stick_y = pull * ease * (1.0f - fabsf(*stick_y)) * Clamp_lb444ec(share.y, -1.0f, 1.0f);
+            if (!g_unk_7172763d58 && self->id.data == &g_string_pool->empty) {
+                fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0220), self);
+                g_unk_7172763d58 = true;
+            }
+        }
+    } else {
         self->target.Reset();
         g_unk_7172763d58 = false;
-        return;
-    }
-
-    const UnkMapRecord_lb444ec* record = static_cast<const UnkMapRecord_lb444ec*>(
-        fn_7100e91018(reinterpret_cast<UnkRecordTable_le91018*>(world),
-                      reinterpret_cast<UnkKeyHolder_le91018**>(&found), index));
-    CVector2D max;
-    CVector2D min;
-    if (*record->kind == g_unk_71727c8198) {
-        min = record->position + CVector2D{-100.0f, 0.0f};
-        max = record->position + CVector2D{-50.0f, 300.0f};
-    } else if (*record->kind == g_unk_71727c81a0) {
-        min = record->position + CVector2D{50.0f, 0.0f};
-        max = record->position + CVector2D{100.0f, 300.0f};
-    } else {
-        max = record->max;
-        min = record->min;
-    }
-    const CVector2D center = (min + max) * 0.5f;
-    const CVector2D offset = center - view.Center();
-    f32 distance;
-    if (!IsApart_lb444ec(Length(offset) / range, &distance)) {
-        self->target = found;
-        self->target_position.x = center.x;
-        self->target_position.y = center.y;
-        fn_7100e910fc(reinterpret_cast<UnkMapData*>(world), &self->target_position);
-        g_unk_7172763d58 = false;
-    } else {
-        const f32 pull = reinterpret_cast<const UnkMapTunable_lb444ec&>(g_tunable_minimap_manager).pull;
-        const f32 ease = EaseInOut_lb444ec(1.0f - distance * 0.5f);
-        const f32 x = Sign_lb444ec(offset.x) * 0.1f + offset.x / range;
-        const f32 y = Sign_lb444ec(offset.y) * 0.1f + offset.y / range;
-        *stick_x = pull * ease * (1.0f - fabsf(*stick_x)) * Clamp_lb444ec(x, -1.0f, 1.0f);
-        *stick_y = pull * ease * (1.0f - fabsf(*stick_y)) * Clamp_lb444ec(y, -1.0f, 1.0f);
-        if (!g_unk_7172763d58 && self->id.data == &g_string_pool->empty) {
-            fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0220), self);
-            g_unk_7172763d58 = true;
-        }
     }
 }

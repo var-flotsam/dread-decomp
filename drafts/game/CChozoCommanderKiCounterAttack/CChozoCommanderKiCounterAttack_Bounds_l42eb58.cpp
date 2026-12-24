@@ -77,12 +77,10 @@ void fn_710042eb58(UnkPart665* part, void* arg) {
             return;
         UnkKiBox_l42eb58 area(Position(part->owner) + Vector3(-100.0f, -210.0f, 0.0f),
                               Position(part->owner) + Vector3(100.0f, 270.0f, 0.0f));
-        const Vector3 playerPosition = Position(player);
-        const f32 speed = static_cast<UnkKiMovement_l42eb58*>(player->field_0x1f0)->speed;
-        const f32 facing = Facing(player);
-        Vector3 front = playerPosition;
-        if (speed > 0.0f) {
-            front.x = facing * 450.0f + front.x;
+        Vector3 front;
+        if (static_cast<UnkKiMovement_l42eb58*>(player->field_0x1f0)->speed > 0.0f) {
+            front = Position(player);
+            front.x += Facing(player) * 450.0f;
             front.y += 250.0f;
             if (IsNear(Facing(part->owner), Facing(player))) {
                 Vector3 behind = Position(part->owner);
@@ -90,7 +88,8 @@ void fn_710042eb58(UnkPart665* part, void* arg) {
                 area.Extend(behind);
             }
         } else {
-            front.x = facing * 100.0f + front.x;
+            front = Position(player);
+            front.x += Facing(player) * 100.0f;
             front.y += 250.0f;
         }
         Vector3 back = Position(player);

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ab0fdc,1004,drafts/game/CPowerBombMovement/CPowerBombMovement_CollectTiles_lab0fdc.cpp,registers or order,93.6,16,cloud5,same 251 instructions; three small groups in another order: self's save before the shape call; buckets.data lo
+0x7100ab0fdc,1004,drafts/game/CPowerBombMovement/CPowerBombMovement_CollectTiles_lab0fdc.cpp,registers or order,96.4,9,lanec14,one spot: the original loads the actor's position before it saves self (mov x19; x0) and takes the shape's add

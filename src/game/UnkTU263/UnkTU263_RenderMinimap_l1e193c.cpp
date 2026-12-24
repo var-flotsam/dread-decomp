@@ -156,7 +156,7 @@ void fn_71001e193c(UnkMinimapRenderer_l1e193c* self, void* scene) {
     f32 screen_size[4] = {width, height, scale_x, scale_y};
     fn_710014cff0(sub, &s_screenSize, screen_size, 1);
     self->field_0xfdd = false;
-    fn_710014d1a0(sub);
+    RunPass_b0237(sub);
     fn_71001cdd70(self->target);
 
     fn_71001e2518(self->Passes());

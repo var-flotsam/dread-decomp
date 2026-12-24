@@ -1384,7 +1384,7 @@ address,size,name,name_source,subsystem,status
 0x71009349b0,12,fn_71009349b0,unknown,game?,O
 0x71009349bc,3268,fn_71009349bc,unknown,game?,U
 0x7100935680,8,fn_7100935680,unknown,game?,O
-0x7100935688,852,fn_7100935688,unknown,game?,U
+0x7100935688,852,fn_7100935688,unknown,game?,O
 0x71009359dc,116,fn_71009359dc,unknown,game?,O
 0x7100935a50,4,fn_7100935a50,unknown,game?,O
 0x7100935a54,68,fn_7100935a54,unknown,game?,O
@@ -1559,7 +1559,7 @@ address,size,name,name_source,subsystem,status
 0x71009438e8,244,fn_71009438e8,unknown,game?,O
 0x71009439dc,1376,fn_71009439dc,unknown,game?,U
 0x7100943f3c,3428,fn_7100943f3c,unknown,game?,U
-0x7100944ca0,872,fn_7100944ca0,unknown,game?,U
+0x7100944ca0,872,fn_7100944ca0,unknown,game?,m
 0x7100945008,560,fn_7100945008,unknown,game?,m
 0x7100945238,360,CMorphBallMovement_DampVectorComponentAlongDir,inferred,game?,O
 0x71009453a0,380,fn_71009453a0,unknown,game?,O
@@ -1600,8 +1600,8 @@ address,size,name,name_source,subsystem,status
 0x710094a49c,32,fn_710094a49c,unknown,game?,O
 0x710094a4bc,12,fn_710094a4bc,unknown,game?,O
 0x710094a4c8,556,fn_710094a4c8,unknown,game?,U
-0x710094a6f4,964,fn_710094a6f4,unknown,game?,U
-0x710094aab8,408,fn_710094aab8,unknown,game?,U
+0x710094a6f4,964,fn_710094a6f4,unknown,game?,O
+0x710094aab8,408,fn_710094aab8,unknown,game?,O
 0x710094ac50,44,fn_710094ac50,unknown,game?,O
 0x710094ac7c,904,fn_710094ac7c,unknown,game?,O
 0x710094b004,36,fn_710094b004,unknown,game?,O
@@ -2126,7 +2126,7 @@ address,size,name,name_source,subsystem,status
 0x710096b084,20,fn_710096b084,unknown,unknown,O
 0x710096b098,664,fn_710096b098,unknown,unknown,O
 0x710096b330,4,fn_710096b330,unknown,unknown,O
-0x710096b334,432,fn_710096b334,unknown,unknown,U
+0x710096b334,432,fn_710096b334,unknown,unknown,O
 0x710096b4e4,192,fn_710096b4e4,unknown,game/components?,O
 0x710096b5a4,380,fn_710096b5a4,unknown,unknown,O
 0x710096b720,476,fn_710096b720,unknown,unknown,O
@@ -2681,7 +2681,7 @@ address,size,name,name_source,subsystem,status
 0x710098e744,100,fn_710098e744,unknown,game/player?,O
 0x710098e7a8,116,fn_710098e7a8,unknown,game/player?,O
 0x710098e81c,752,fn_710098e81c,unknown,game/player?,O
-0x710098eb0c,508,fn_710098eb0c,unknown,game/player?,U
+0x710098eb0c,508,fn_710098eb0c,unknown,game/player?,O
 0x710098ed08,800,fn_710098ed08,unknown,game/player?,O
 0x710098f028,708,fn_710098f028,unknown,game/player?,O
 0x710098f2ec,20,fn_710098f2ec,unknown,game/player?,O
@@ -3066,9 +3066,9 @@ address,size,name,name_source,subsystem,status
 0x71009a6310,444,fn_71009a6310,unknown,game/player?,O
 0x71009a64cc,4240,fn_71009a64cc,unknown,game/player?,O
 0x71009a755c,304,fn_71009a755c,unknown,game/player?,O
-0x71009a768c,848,fn_71009a768c,unknown,game/player?,U
+0x71009a768c,848,fn_71009a768c,unknown,game/player?,O
 0x71009a79dc,1536,fn_71009a79dc,unknown,game/player?,U
-0x71009a7fdc,924,fn_71009a7fdc,unknown,game/player?,U
+0x71009a7fdc,924,fn_71009a7fdc,unknown,game/player?,O
 0x71009a8378,740,fn_71009a8378,unknown,game/player?,O
 0x71009a865c,128,fn_71009a865c,unknown,game/player?,O
 0x71009a86dc,44,fn_71009a86dc,unknown,game/player?,O
@@ -3102,7 +3102,7 @@ address,size,name,name_source,subsystem,status
 0x71009ad610,388,fn_71009ad610,unknown,game/player?,O
 0x71009ad794,1664,fn_71009ad794,unknown,game/player?,O
 0x71009ade14,764,fn_71009ade14,unknown,game/player?,O
-0x71009ae110,848,fn_71009ae110,unknown,game/player?,U
+0x71009ae110,848,fn_71009ae110,unknown,game/player?,O
 0x71009ae460,824,fn_71009ae460,unknown,game/player?,O
 0x71009ae798,20,fn_71009ae798,unknown,game/player?,O
 0x71009ae7ac,176,fn_71009ae7ac,unknown,game/player?,O
@@ -4783,7 +4783,7 @@ address,size,name,name_source,subsystem,status
 0x71009feb50,4,fn_71009feb50,unknown,game?,O
 0x71009feb54,36,fn_71009feb54,unknown,game?,O
 0x71009feb78,452,CShotVariableAngleLaunchConfig_SetUpLaunch,inferred,game?,O
-0x71009fed3c,1584,fn_71009fed3c,unknown,game?,U
+0x71009fed3c,1584,fn_71009fed3c,unknown,game?,O
 0x71009ff36c,456,fn_71009ff36c,unknown,game?,m
 0x71009ff534,28,CShotVariableAngleLaunchConfig::refl_GetDynamicClass,reflection,game,O
 0x71009ff550,12,CShotVariableAngleLaunchConfig::refl_Equals,reflection,game,O

@@ -165,7 +165,7 @@ address,size,name,name_source,subsystem,status
 0x710030bf8c,308,fn_710030bf8c,unknown,game?,O
 0x710030c0c0,148,fn_710030c0c0,unknown,game?,O
 0x710030c154,108,fn_710030c154,unknown,game?,O
-0x710030c1c0,384,fn_710030c1c0,unknown,game?,U
+0x710030c1c0,384,fn_710030c1c0,unknown,game?,O
 0x710030c340,700,fn_710030c340,unknown,game?,O
 0x710030c5fc,428,fn_710030c5fc,unknown,game?,m
 0x710030c7a8,1860,fn_710030c7a8,unknown,game?,O
@@ -179,7 +179,7 @@ address,size,name,name_source,subsystem,status
 0x710030d3f8,108,fn_710030d3f8,unknown,game?,O
 0x710030d464,1004,fn_710030d464,unknown,game?,U
 0x710030d850,220,fn_710030d850,unknown,game?,O
-0x710030d92c,1144,fn_710030d92c,unknown,game?,U
+0x710030d92c,1144,fn_710030d92c,unknown,game?,O
 0x710030dda4,4,fn_710030dda4,unknown,game?,O
 0x710030dda8,328,fn_710030dda8,unknown,game?,m
 0x710030def0,260,fn_710030def0,unknown,game?,O
@@ -275,7 +275,7 @@ address,size,name,name_source,subsystem,status
 0x710031833c,1052,fn_710031833c,unknown,game?,U
 0x7100318758,112,fn_7100318758,unknown,game?,O
 0x71003187c8,64,fn_71003187c8,unknown,game?,O
-0x7100318808,3668,fn_7100318808,unknown,game?,U
+0x7100318808,3668,fn_7100318808,unknown,game?,O
 0x710031965c,208,fn_710031965c,unknown,game?,O
 0x710031972c,556,fn_710031972c,unknown,game?,O
 0x7100319958,392,CAbilityMultiLockon_UpdateFadingObjects,inferred,game?,O
@@ -292,7 +292,7 @@ address,size,name,name_source,subsystem,status
 0x710031a818,56,fn_710031a818,unknown,game?,O
 0x710031a850,264,fn_710031a850,unknown,game?,O
 0x710031a958,900,fn_710031a958,unknown,game?,O
-0x710031acdc,5420,fn_710031acdc,unknown,game?,U
+0x710031acdc,5420,fn_710031acdc,unknown,game?,O
 0x710031c208,808,fn_710031c208,unknown,game?,U
 0x710031c530,616,fn_710031c530,unknown,game?,O
 0x710031c798,32,fn_710031c798,unknown,game?,O
@@ -778,7 +778,7 @@ address,size,name,name_source,subsystem,status
 0x710033c2e4,108,fn_710033c2e4,unknown,game?,O
 0x710033c350,380,fn_710033c350,unknown,game?,O
 0x710033c4cc,52,fn_710033c4cc,unknown,game?,O
-0x710033c500,2128,fn_710033c500,unknown,game?,U
+0x710033c500,2128,fn_710033c500,unknown,game?,O
 0x710033cd50,464,fn_710033cd50,unknown,game?,O
 0x710033cf20,32,fn_710033cf20,unknown,game?,O
 0x710033cf40,4,fn_710033cf40,unknown,game?,O
@@ -4389,7 +4389,7 @@ address,size,name,name_source,subsystem,status
 0x71003c930c,420,fn_71003c930c,unknown,game/ai?,O
 0x71003c94b0,296,fn_71003c94b0,unknown,game/ai?,O
 0x71003c95d8,532,fn_71003c95d8,unknown,game/ai?,O
-0x71003c97ec,912,fn_71003c97ec,unknown,game/ai?,U
+0x71003c97ec,912,fn_71003c97ec,unknown,game/ai?,O
 0x71003c9b7c,816,fn_71003c9b7c,unknown,game/ai?,O
 0x71003c9eac,300,fn_71003c9eac,unknown,game/ai?,O
 0x71003c9fd8,320,fn_71003c9fd8,unknown,game/ai?,O
@@ -5043,7 +5043,7 @@ address,size,name,name_source,subsystem,status
 0x71003ea5fc,220,CBigkranXMagmaRainAttack_Start,inferred,game/ai?,O
 0x71003ea6d8,500,CBigkranXMagmaRainAttack_SetState,inferred,game/ai?,O
 0x71003ea8cc,148,CBigkranXMagmaRainAttack_UpdateState,inferred,game/ai?,O
-0x71003ea960,400,fn_71003ea960,unknown,game/ai?,U
+0x71003ea960,400,fn_71003ea960,unknown,game/ai?,O
 0x71003eaaf0,136,fn_71003eaaf0,unknown,game/ai?,O
 0x71003eab78,512,fn_71003eab78,unknown,game/ai?,O
 0x71003ead78,180,CBigkranXMagmaRainAttack_Reset,inferred,game/ai?,O

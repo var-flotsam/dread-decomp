@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710097762c,568,drafts/game/CCharacterMovement/CCharacterMovement_ClipMotion_l97762c.cpp,registers or order,67.6,46,laneb9,the draft is attempt 7's text (67.6%; KIND order; opcodes 96.5% in order; same 142 instructions); attempt 8; a
+0x710097762c,568,drafts/game/CCharacterMovement/CCharacterMovement_ClipMotion_l97762c.cpp,registers or order,94.4,8,laneb12,the draft is attempt 6's text; KIND order (the 10th attempt was a variant with KIND control flow; not kept). 8
