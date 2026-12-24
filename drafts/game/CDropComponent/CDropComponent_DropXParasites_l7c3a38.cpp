@@ -277,7 +277,7 @@ bool fn_71007c3a38(UnkDropComp_l7c3a38* component, UnkActor* prey, const Vector3
             SetMode(parasite->AI(), 6);
         } else {
             if (i == 0) {
-                // The first one takes a behavior of the owner's, or goes back to its spawner.
+                // The first one takes a behavior of the owner's, or is given an actor its spawner makes.
                 bool respawn = true;
                 if (!g_tunable_drop_component.bForceXParasiteSelfSpawnLoop) {
                     respawn = self->field_0x168;

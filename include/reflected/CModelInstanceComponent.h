@@ -32,13 +32,13 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CModelInstanceComponent() override;
     base::global::CFilePathStrId sModelPath;  // 0x48
-    u64 instance_id = 0xffffffff;  // 0x50
+    u64 model_instance = 0xffffffff;  // 0x50
     base::math::CVector3D vScale;  // 0x58
 };
 static_assert(sizeof(CModelInstanceComponent) == 0x68, "CModelInstanceComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CModelInstanceComponent, sModelPath) == 0x48, "CModelInstanceComponent::sModelPath");
-static_assert(offsetof(CModelInstanceComponent, instance_id) == 0x50, "CModelInstanceComponent::instance_id");
+static_assert(offsetof(CModelInstanceComponent, model_instance) == 0x50, "CModelInstanceComponent::model_instance");
 static_assert(offsetof(CModelInstanceComponent, vScale) == 0x58, "CModelInstanceComponent::vScale");
 #pragma GCC diagnostic pop

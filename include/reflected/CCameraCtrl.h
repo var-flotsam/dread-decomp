@@ -41,7 +41,7 @@ public:
     bool remove_when_replaced = false;  // 0x35: the controller leaves its component's list when another takes its place
     CameraView view;  // 0x38: the view the controller shows
     CameraView dest_view;  // 0x68: the view the controller moves towards (named after the strings "DestPos" and "DestDir")
-    bool interp_on_possess = true;  // 0x98
+    bool field_0x98 = true;  // 0x98
     s32 update_mode = 1;  // 0x9c: how the update is paced: 0 and 1 wait for update_period, 2 goes to dest_view at once
     f32 stepped_interp = 1.0f;  // 0xa0: interp as it is worked out when update_mode is 0
     f32 update_period = 0.15f;  // 0xa4: the time between the update's slot 0x48 calls when update_mode is 0 or 1
@@ -69,7 +69,7 @@ static_assert(offsetof(CCameraCtrl, possessed) == 0x34, "CCameraCtrl::possessed"
 static_assert(offsetof(CCameraCtrl, remove_when_replaced) == 0x35, "CCameraCtrl::remove_when_replaced");
 static_assert(offsetof(CCameraCtrl, view) == 0x38, "CCameraCtrl::view");
 static_assert(offsetof(CCameraCtrl, dest_view) == 0x68, "CCameraCtrl::dest_view");
-static_assert(offsetof(CCameraCtrl, interp_on_possess) == 0x98, "CCameraCtrl::interp_on_possess");
+static_assert(offsetof(CCameraCtrl, field_0x98) == 0x98, "CCameraCtrl::field_0x98");
 static_assert(offsetof(CCameraCtrl, update_mode) == 0x9c, "CCameraCtrl::update_mode");
 static_assert(offsetof(CCameraCtrl, stepped_interp) == 0xa0, "CCameraCtrl::stepped_interp");
 static_assert(offsetof(CCameraCtrl, update_period) == 0xa4, "CCameraCtrl::update_period");

@@ -54,7 +54,7 @@ public:
     s32 hits_left = 1;  // 0x358: how many more hits the block takes (named after iHitCount)
     ModelColorNode* color_node = nullptr;  // 0x360: the node of the model that takes the colour
     ColorLerp hit_color = {};  // 0x368: the colour that shows how damaged the block is
-    EDemolitionPhase next_demolition_phase;  // 0x3a0
+    EDemolitionPhase field_0x3a0;  // 0x3a0
     CGameLink<CActor> wpOtherBlock;  // 0x3a8
     base::DeferredSet<ActorCallback> on_broken;  // 0x3e8: who is told when the block is gone
 };
@@ -77,7 +77,7 @@ static_assert(offsetof(CDemolitionBlockLifeComponent, death_request) == 0x350, "
 static_assert(offsetof(CDemolitionBlockLifeComponent, hits_left) == 0x358, "CDemolitionBlockLifeComponent::hits_left");
 static_assert(offsetof(CDemolitionBlockLifeComponent, color_node) == 0x360, "CDemolitionBlockLifeComponent::color_node");
 static_assert(offsetof(CDemolitionBlockLifeComponent, hit_color) == 0x368, "CDemolitionBlockLifeComponent::hit_color");
-static_assert(offsetof(CDemolitionBlockLifeComponent, next_demolition_phase) == 0x3a0, "CDemolitionBlockLifeComponent::next_demolition_phase");
+static_assert(offsetof(CDemolitionBlockLifeComponent, field_0x3a0) == 0x3a0, "CDemolitionBlockLifeComponent::field_0x3a0");
 static_assert(offsetof(CDemolitionBlockLifeComponent, wpOtherBlock) == 0x3a8, "CDemolitionBlockLifeComponent::wpOtherBlock");
 static_assert(offsetof(CDemolitionBlockLifeComponent, on_broken) == 0x3e8, "CDemolitionBlockLifeComponent::on_broken");
 #pragma GCC diagnostic pop

@@ -1,6 +1,6 @@
 // CBreakableVignetteComponent's unit: restores vignette_disabled (+0x39) from the
 // blackboard's scenario section (a flag per entity id), passes its negation to the render manager
-// when it is set, and runs fn_7100762f64 when nothing was stored.
+// when it is set, and runs fn_7100762f64 when nothing was stored or `reset` (+0x3b) is set.
 // Inferred names, layouts and comments are unchecked unless marked.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"

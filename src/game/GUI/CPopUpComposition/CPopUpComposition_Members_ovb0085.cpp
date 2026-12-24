@@ -180,10 +180,10 @@ struct UnkPopUpComposition_ovb0085 {
     base::UnkRefPtrMember panel;                         // 0x318
     base::UnkRefPtrMember field_0x320;
     UnkStrIdTwoStep id_0x328;
-    UnkPopUpAction_ovb0085 on_accept;  // 0x330
-    UnkPopUpAction_ovb0085 on_prompt_accept;  // 0x340
-    UnkPopUpAction_ovb0085 on_back;    // 0x350
-    UnkPopUpAction_ovb0085 pending;    // 0x360
+    UnkPopUpAction_ovb0085 on_message_accept;  // 0x330
+    UnkPopUpAction_ovb0085 on_prompt_accept;   // 0x340
+    UnkPopUpAction_ovb0085 on_back;            // 0x350
+    UnkPopUpAction_ovb0085 pending;            // 0x360
     UnkPopUpIds_ovb0085 ids_0x370;
     u64 field_0x380;
     UnkPopUpIds_ovb0085 ids_0x388;
@@ -218,8 +218,8 @@ void fn_7100b5e5c0(UnkPopUpComposition_ovb0085* self) {
     self->on_back.field_0x0 = nullptr;
     self->on_prompt_accept.field_0x8 = nullptr;
     self->on_prompt_accept.field_0x0 = nullptr;
-    self->on_accept.field_0x8 = nullptr;
-    self->on_accept.field_0x0 = nullptr;
+    self->on_message_accept.field_0x8 = nullptr;
+    self->on_message_accept.field_0x0 = nullptr;
     new (&self->ids_0x370.id) CStrId(base::global::CStrId::Empty());
     new (&self->ids_0x370.path) CFilePathStrId(g_empty_file_path_id);
     self->field_0x380 = 0;
@@ -271,7 +271,7 @@ void fn_7100b5ed84(UnkPopUpComposition_ovb0085* self, UnkPopUpEvent_ovb0085* eve
             auto* label =
                 reinterpret_cast<UnkPopUpLabel_ovb0085*>(AsLabel(FindByPath(self, CRntString(ChildName()))));
             if (!label || label->ready)
-                Close(self, self->on_accept);
+                Close(self, self->on_message_accept);
             break;
         }
         case 1:

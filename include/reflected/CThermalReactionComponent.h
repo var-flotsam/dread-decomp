@@ -26,12 +26,12 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CThermalReactionComponent() override;
-    base::DeferredCallback<bool> cooldown_callback;  // 0x40
+    base::DeferredCallback<bool> cooldown_flag_callback;  // 0x40
     bool hazard_was_enabled;  // 0x58
 };
 static_assert(sizeof(CThermalReactionComponent) == 0x60, "CThermalReactionComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CThermalReactionComponent, cooldown_callback) == 0x40, "CThermalReactionComponent::cooldown_callback");
+static_assert(offsetof(CThermalReactionComponent, cooldown_flag_callback) == 0x40, "CThermalReactionComponent::cooldown_flag_callback");
 static_assert(offsetof(CThermalReactionComponent, hazard_was_enabled) == 0x58, "CThermalReactionComponent::hazard_was_enabled");
 #pragma GCC diagnostic pop
