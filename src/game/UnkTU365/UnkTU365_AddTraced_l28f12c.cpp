@@ -144,7 +144,7 @@ struct UnkPortalList_l28f12c {
 };
 
 // Traces an outline from the portal on.
-void fn_71002a45cc(UnkNavGenerator_ovb0229* self, UnkPortalList_l28f12c* portals, UnkPolygon_l28f12c* outline,
+bool fn_71002a45cc(UnkNavGenerator_ovb0229* self, UnkPortalList_l28f12c* portals, UnkPolygon_l28f12c* outline,
                    UnkPortal_l28f12c* portal, bool);
 // Whether the outline is to be added to the set.
 bool fn_71002a4814(UnkNoArg, UnkPolygon_l28f12c* outline, UnkPolygonSet_l28f12c* polygons);

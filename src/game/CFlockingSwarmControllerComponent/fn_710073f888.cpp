@@ -154,7 +154,6 @@ static_assert(__builtin_offsetof(UnkFlockingSwarm_l73f888, path) == 0x2c8, "layo
 static_assert(__builtin_offsetof(UnkFlockingSwarm_l73f888, target) == 0x320, "layout");
 
 struct UnkSwarmController_A5_b68;
-void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
 
 // Whether v is outside [-0.1, 0.1] (or not a number).
 static inline bool NotNearZero(f32 v) {

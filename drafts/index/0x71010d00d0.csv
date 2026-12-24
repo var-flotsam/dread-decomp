@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010d00d0,348,drafts/game/CFakePhysicsMovement/CFakePhysicsMovement_Construct_l0d00d0.cpp,operations,33.3,57,lean-f,draft (static-const copies give the original's i64 stores; opcodes 87.9% in order; 33%) keeps self+0x26c live

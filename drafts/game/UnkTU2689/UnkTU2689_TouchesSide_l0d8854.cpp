@@ -140,6 +140,59 @@ inline bool TouchesSide_l0d8854(const CVector2D& normal, const CVector2D& point,
     return false;
 }
 
+// A point or direction projected onto the plane.
+struct UnkPlanar_l0d8854 : CVector2D {
+    explicit UnkPlanar_l0d8854(const CVector3D& v) { fn_710007b430(this, &v); }
+};
+
+// Whether the contact's point lies on the side of the box that faces another contact's normal, which must not lean
+// further from the contact's own than max_dot allows.
+static inline bool IsOnSide(const UnkContact_l0d8854* contact, const UnkContact_l0d8854* other, const CVector2D& center,
+                            const CVector2D& half_size, f32 tolerance, f32 max_dot) {
+    CVector2D point;
+    fn_710007b430(&point, &contact->point);
+    CVector2D normal;
+    fn_710007b430(&normal, &contact->normal);
+    CVector2D other_normal;
+    fn_710007b430(&other_normal, &other->normal);
+    return IsWithin(Dot(other_normal, normal), max_dot) &&
+           TouchesSide_l0d8854(other_normal, point, center, half_size, tolerance);
+}
+
+// A point in the plane, copied one coordinate at a time.
+struct UnkPoint_l0d8854 : CVector2D {
+    UnkPoint_l0d8854() {}
+    UnkPoint_l0d8854(const CVector2D& v) {
+        x = v.x;
+        y = v.y;
+    }
+    UnkPoint_l0d8854(const UnkPoint_l0d8854& other) {
+        x = other.x;
+        y = other.y;
+    }
+    UnkPoint_l0d8854& operator=(const UnkPoint_l0d8854& other) {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
+};
+
+// Where a corner of the collider's polygon is in the world; `offset` gets what was added, when there is an actor.
+static inline UnkPoint_l0d8854 ToWorld(const UnkCollider_l0d8854* collider, UnkCollection_l0d8854* collection,
+                                       CVector2D corner, CVector2D& offset) {
+    ReflectedObject* component = collider->component;
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())) {
+        if (UnkActor_l0d8854* actor = reinterpret_cast<UnkComponent_l0d8854*>(component)->actor) {
+            CVector3D world;
+            const UnkOrigin_l0d8854 origin = collection->GetOrigin();
+            world = ToWorld(actor, origin);
+            fn_710007b430(&offset, &world);
+            return offset + corner;
+        }
+    }
+    return corner;
+}
+
 bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CVector2D* half_size,
                    const CVector2D* move, const UnkContact_l0d8854* contact, const UnkContactSpan_l0d8854* contacts,
                    CVector2D* out) {
@@ -147,19 +200,13 @@ bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CV
     for (const UnkContact_l0d8854* other = contacts->begin(); other != contacts->end(); ++other) {
         if (contact == other)
             continue;
-        if (AreNear_l0d8854(other->normal, contact->normal) && !AreNear_l0d8854(other->point, contact->point))
+        if (AreNear_l0d8854(other->normal,contact->normal) && !AreNear_l0d8854(other->point, contact->point))
             return false;
-        CVector2D point;
-        fn_710007b430(&point, &contact->point);
-        CVector2D normal;
-        fn_710007b430(&normal, &contact->normal);
-        CVector2D other_normal;
-        fn_710007b430(&other_normal, &other->normal);
-        const bool on_side = IsWithin(Dot(other_normal, normal), max_dot) &&
-                             TouchesSide_l0d8854(other_normal, point, *center, *half_size, tolerance);
-        if (out && on_side)
+        touches = IsOnSide(contact, other, *center, *half_size, tolerance, max_dot);
+        if (out && touches) {
             fn_710007b444(out, reinterpret_cast<const UnkVec3*>(&contact->point));
-        touches = on_side;
+            touches = true;
+        }
     }
     if (touches)
         return true;
@@ -180,7 +227,7 @@ bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CV
     const UnkVec2Result normal = fn_7100125e78(&edge);
 
     // The corner ahead, and the edge that leaves it.
-    CVector2D corner;
+    UnkPoint_l0d8854 corner;
     CVector2D side;
     CVector2D side_normal;
     if (Dot(along, *move) >= 0.0f) {
@@ -199,17 +246,8 @@ bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CV
         side = previous.start - previous.end;
     }
 
-    ReflectedObject* component = collider->component;
-    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())) {
-        if (UnkActor_l0d8854* actor = reinterpret_cast<UnkComponent_l0d8854*>(component)->actor) {
-            CVector3D world;
-            const UnkOrigin_l0d8854 origin = collection->GetOrigin();
-            world = ToWorld(actor, origin);
-            CVector2D offset;
-            fn_710007b430(&offset, &world);
-            corner = offset + corner;
-        }
-    }
+    CVector2D offset;
+    corner = ToWorld(collider, collection, corner, offset);
 
     if (!(side.x * normal.x + side.y * normal.y <= 0.0f))
         return false;
@@ -217,7 +255,7 @@ bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CV
         return false;
     touches = TouchesSide_l0d8854(side_normal, corner, *center, *half_size, tolerance);
     if (out && touches) {
-        *out = corner;
+        *static_cast<UnkPoint_l0d8854*>(out) = corner;
         touches = true;
     }
     return touches;

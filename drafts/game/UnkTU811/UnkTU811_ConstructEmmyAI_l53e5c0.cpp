@@ -43,6 +43,8 @@ void fn_71005732dc(UnkComponent_5732dc* self, void* arg, const CFilePathStrId* p
 void fn_710070519c(void* self);
 void fn_71002b22ac(UnkEntry_2b22ac* self, const CStrId* name, f32 value, f32 scale);
 char* fn_7100287904(char* p0, char* p1);
+void fn_7100148128(UnkSceneObject* self, u32 mode, u32 count, const UnkSceneSpan& positions,
+                   const UnkSceneSpan& colors, const UnkSceneSpan& indices);
 void MoveConstructFloatCallbackSet(base::DeferredSet<base::DeferredCallback<f32>>* self,
                                    base::DeferredSet<base::DeferredCallback<f32>>* other);
 
@@ -64,9 +66,10 @@ static const f32 kLowest_l53e5c0 = -3.40282347e+38f;
 // The empty list and the object that owns it.
 struct UnkList_l53e5c0 {
     const void* vtable = g_unk_7101a48bc0 + 0x10;
+    u32 kind = 0;
+    void* data = nullptr;
     u32 count = 0;
-    void* head = nullptr;
-    void* tail = nullptr;
+    u32 capacity = 0;
     base::IAllocator* allocator = GetDefaultAllocator();
     u32 flags = 0x13;
 };
@@ -76,117 +79,146 @@ struct UnkListOwner_l53e5c0 {
     UnkList_l53e5c0 list;
 };
 
+// Two lists the component keeps, with their counters.
+struct UnkRequests_l53e5c0 {
+    CRntVector<void*> items{0xf};
+    u32 field_0x28 = 1;
+    u32 pad_0x2c;
+    u32 field_0x30 = 0;
+    u64 field_0x38 = 0;
+    u32 field_0x40 = 0;
+    UnkListOwner_l53e5c0 list_owner;  // 0x48
+    bool field_0x80 = false;
+};
+static_assert(sizeof(UnkRequests_l53e5c0) == 0x88, "layout");
+
 namespace {
 
-// The part of a search that a move copies as it is.
-struct UnkSearchState_l53e5c0 {
-    u64 field_0x0;
-    u64 field_0x8;
-    u64 field_0x10;
-    u16 field_0x18;
-};
-
-struct UnkSearchTarget_l53e5c0 {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-};
-
-struct UnkSearchFlags_l53e5c0 {
-    bool field_0x0;
-    u32 field_0x4;
-    bool field_0x8;
-};
-
-// A search: the vtable, whose slot 0x28 starts it, and the state.
+// A search starts with its vtable, whose slot 0x28 starts it.
 struct UnkSearchBase_l53e5c0 {
     void** vtable;
-    u64 field_0x8;
-    UnkSearchState_l53e5c0 state;  // 0x10
 
     UnkSearchBase_l53e5c0() {}
-    explicit UnkSearchBase_l53e5c0(void* owner) { fn_71005725f8(this, owner); }
-    UnkSearchBase_l53e5c0(UnkSearchBase_l53e5c0&& other) : field_0x8(other.field_0x8), state(other.state) {}
+    UnkSearchBase_l53e5c0(UnkSearchBase_l53e5c0&&) {}
+};
 
-    void Start() { reinterpret_cast<void (*)(UnkSearchBase_l53e5c0*)>(vtable[0x28 / 8])(this); }
+// Starts a search: its virtual function at slot 0x28.
+template <class Search>
+static inline void StartSearch_l53e5c0(Search* search) {
+    void** vtable = *reinterpret_cast<void***>(search);
+    reinterpret_cast<void (*)(Search*)>(vtable[0x28 / 8])(search);
+}
+
+// The state every search has.
+struct UnkSearchState_l53e5c0 : UnkSearchBase_l53e5c0 {
+    u64 field_0x8;
+    u64 field_0x10;
+    u64 field_0x18;
+    u64 field_0x20;
+    bool field_0x28;
+    bool field_0x29;
+
+    UnkSearchState_l53e5c0() {}
+    UnkSearchState_l53e5c0(UnkSearchState_l53e5c0&&) = default;
+};
+
+struct UnkConeSearchBase_l53e5c0 : UnkSearchState_l53e5c0 {
+    UnkConeSearchBase_l53e5c0() {}
+    UnkConeSearchBase_l53e5c0(UnkConeSearchBase_l53e5c0&& other)
+        : UnkSearchState_l53e5c0(static_cast<UnkSearchState_l53e5c0&&>(other)) {
+        vtable = g_unk_7101a49310 + 2;
+    }
+};
+
+// One setting of a cone effect.
+struct UnkConeSetting_l53e5c0 {
+    u32 value;
+
+    UnkConeSetting_l53e5c0() {}
+    UnkConeSetting_l53e5c0(const UnkConeSetting_l53e5c0& other) : value(other.value) {}
+};
+
+// The material a cone effect uses and the one it had.
+struct UnkConeMaterials_l53e5c0 {
+    base::global::FilePathStrIdBase path;
+    base::global::FilePathStrIdBase path_alt;
+
+    UnkConeMaterials_l53e5c0() {}
+    UnkConeMaterials_l53e5c0(UnkConeMaterials_l53e5c0&& other) {
+        path.data = other.path.data;
+        base::global::StringPoolEntry* empty = &g_file_path_pool->empty;
+        other.path.data = empty;
+        base::global::StringPoolEntry* taken = other.path_alt.data;
+        other.path_alt.data = empty;
+        path_alt.data = taken;
+    }
+};
+
+struct UnkFloatCallbacks_l53e5c0 {
+    u64 raw[16];
+
+    UnkFloatCallbacks_l53e5c0() {}
+    UnkFloatCallbacks_l53e5c0(UnkFloatCallbacks_l53e5c0&& other) {
+        MoveConstructFloatCallbackSet(reinterpret_cast<base::DeferredSet<base::DeferredCallback<f32>>*>(this),
+                                      reinterpret_cast<base::DeferredSet<base::DeferredCallback<f32>>*>(&other));
+    }
 };
 
 // A search with a cone effect, whose material it loads.
-struct UnkConeSearch_l53e5c0 : UnkSearchBase_l53e5c0 {
-    u32 field_0x2c;
-    u32 field_0x30;
-    u32 field_0x34;
-    u32 field_0x38;
-    UnkSearchTarget_l53e5c0 field_0x3c;
-    u32 field_0x48;
-    u32 field_0x4c;
-    u32 field_0x50;
-    u32 field_0x54;
-    UnkSearchFlags_l53e5c0 field_0x58;
-    base::global::FilePathStrIdBase path;      // 0x68
-    base::global::FilePathStrIdBase path_alt;  // 0x70
-    u16 field_0x78;
-    u8 callbacks[0x78];  // 0x80: a set of float callbacks
-    u64 field_0xf8;
+struct UnkConeSearch_l53e5c0 : UnkConeSearchBase_l53e5c0 {
+    UnkConeSetting_l53e5c0 field_0x2c;
+    UnkConeSetting_l53e5c0 field_0x30;
+    UnkConeSetting_l53e5c0 field_0x34;
+    UnkConeSetting_l53e5c0 field_0x38;
+    f32 field_0x3c;
+    f32 field_0x40;
+    f32 field_0x44;
+    UnkConeSetting_l53e5c0 field_0x48;
+    UnkConeSetting_l53e5c0 field_0x4c;
+    UnkConeSetting_l53e5c0 field_0x50;
+    UnkConeSetting_l53e5c0 field_0x54;
+    f32 field_0x58;
+    f32 field_0x5c;
+    bool field_0x60;
+    UnkConeMaterials_l53e5c0 materials;  // 0x68
+    bool field_0x78;
+    bool field_0x79;
+    UnkFloatCallbacks_l53e5c0 callbacks;  // 0x80
 
     UnkConeSearch_l53e5c0(void* owner, const CFilePathStrId& material) {
         fn_71005732dc(reinterpret_cast<UnkComponent_5732dc*>(this), owner, &material);
     }
-    inline UnkConeSearch_l53e5c0(UnkConeSearch_l53e5c0&& other)
-        : UnkSearchBase_l53e5c0(static_cast<UnkSearchBase_l53e5c0&&>(other)), field_0x2c(other.field_0x2c),
-          field_0x30(other.field_0x30), field_0x34(other.field_0x34), field_0x38(other.field_0x38),
-          field_0x3c(other.field_0x3c), field_0x48(other.field_0x48), field_0x4c(other.field_0x4c),
-          field_0x50(other.field_0x50), field_0x54(other.field_0x54),
-          field_0x58(other.field_0x58) {
-        vtable = g_unk_7101a49310 + 2;
-        path.data = other.path.data;
-        path_alt.data = other.path_alt.data;
-        other.path.data = other.path_alt.data = &g_file_path_pool->empty;
-        field_0x78 = other.field_0x78;
-        MoveConstructFloatCallbackSet(
-            reinterpret_cast<base::DeferredSet<base::DeferredCallback<f32>>*>(callbacks),
-            reinterpret_cast<base::DeferredSet<base::DeferredCallback<f32>>*>(other.callbacks));
-    }
+    UnkConeSearch_l53e5c0(UnkConeSearch_l53e5c0&&) = default;
     ~UnkConeSearch_l53e5c0() { fn_710053f35c(reinterpret_cast<UnkComponentBase_b0194*>(this)); }
 };
 static_assert(sizeof(UnkConeSearch_l53e5c0) == 0x100, "layout");
+static_assert(__builtin_offsetof(UnkConeSearch_l53e5c0, field_0x2c) == 0x2c, "layout");
+static_assert(__builtin_offsetof(UnkConeSearch_l53e5c0, materials) == 0x68, "layout");
 
-struct UnkPlainSearch_l53e5c0 : UnkSearchBase_l53e5c0 {
+struct UnkPlainSearch_l53e5c0 : UnkSearchState_l53e5c0 {
     u64 pad_0x30[8];
 
-    explicit UnkPlainSearch_l53e5c0(void* owner) : UnkSearchBase_l53e5c0(owner) {}
+    explicit UnkPlainSearch_l53e5c0(void* owner) { fn_71005725f8(this, owner); }
 };
 static_assert(sizeof(UnkPlainSearch_l53e5c0) == 0x70, "layout");
-
-struct UnkPlainSearches_l53e5c0 {
-    UnkPlainSearch_l53e5c0 a;
-    UnkPlainSearch_l53e5c0 b;
-    UnkPlainSearch_l53e5c0 c;
-
-    explicit UnkPlainSearches_l53e5c0(void* owner) : a(owner), b(owner), c(owner) {}
-
-    void Start() {
-        a.Start();
-        b.Start();
-        c.Start();
-    }
-};
 
 struct UnkSearches_l53e5c0 {
     UnkConeSearch_l53e5c0 patrol;     // 0x0
     UnkConeSearch_l53e5c0 ice;        // 0x100
-    UnkPlainSearches_l53e5c0 plain;  // 0x200
-    UnkPlainSearch_l53e5c0 last;     // 0x350
+    UnkPlainSearch_l53e5c0 plain[3];  // 0x200
+    UnkPlainSearch_l53e5c0 last;      // 0x350
 
     inline UnkSearches_l53e5c0(UnkConeSearch_l53e5c0&& a, UnkConeSearch_l53e5c0&& b, void* owner)
         : patrol(static_cast<UnkConeSearch_l53e5c0&&>(a)), ice(static_cast<UnkConeSearch_l53e5c0&&>(b)),
-          plain(owner), last(owner) {}
+          plain{UnkPlainSearch_l53e5c0(owner), UnkPlainSearch_l53e5c0(owner), UnkPlainSearch_l53e5c0(owner)},
+          last(owner) {}
 
     void Start() {
-        patrol.Start();
-        ice.Start();
-        plain.Start();
-        last.Start();
+        StartSearch_l53e5c0(&patrol);
+        StartSearch_l53e5c0(&ice);
+        for (UnkPlainSearch_l53e5c0& search : plain)
+            StartSearch_l53e5c0(&search);
+        StartSearch_l53e5c0(&last);
     }
 };
 static_assert(sizeof(UnkSearches_l53e5c0) == 0x3c0, "layout");
@@ -194,22 +226,26 @@ static_assert(sizeof(UnkSearches_l53e5c0) == 0x3c0, "layout");
 // A point on the navigation mesh that the component goes to.
 struct UnkGoal_l53e5c0 {
     void* handle = nullptr;
-    f32 time = 0.0f;
-    f32 distance = kLowest_l53e5c0;
+    f32 time;
+    f32 distance;
     f32 point[2] = {0.0f, 0.0f};  // 0x10
     u16 cell;                     // 0x18
     bool reached;
     bool empty = true;
     u32 field_0x1c = 0;
 
-    UnkGoal_l53e5c0() { Clear(); }
+    UnkGoal_l53e5c0() {
+        distance = kLowest_l53e5c0;
+        time = 0.0f;
+        Clear();
+    }
 
     void Clear() {
         fn_710007b444(point, &g_unk_7101649ed8);
         cell = 0xffff;
-        reached = false;
-        empty = false;
         field_0x1c = 0;
+        empty = false;
+        reached = false;
     }
 };
 static_assert(sizeof(UnkGoal_l53e5c0) == 0x20, "layout");
@@ -218,9 +254,7 @@ static_assert(sizeof(UnkGoal_l53e5c0) == 0x20, "layout");
 struct UnkPlace_l53e5c0 {
     u16 cell;
     u8 side;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
+    Vector3 point;  // 0x4
 
     UnkPlace_l53e5c0() { fn_71002878dc(reinterpret_cast<UnkMsg_b152*>(this)); }
     explicit UnkPlace_l53e5c0(UnkNavMeshHit&& hit) {
@@ -231,24 +265,33 @@ struct UnkPlace_l53e5c0 {
 };
 static_assert(sizeof(UnkPlace_l53e5c0) == 0x10, "layout");
 
-// The goal it moves to now, with the way there.
+struct UnkVelocity_l53e5c0 {
+    f32 x, y, z;
+};
+
+// The goal it moves to now and how it moves there.
 struct UnkMoveGoal_l53e5c0 {
     UnkGoal_l53e5c0 goal;
     bool field_0x20 = false;
-    Vector3 field_0x24 = Vector3(0.0f, 0.0f, 0.0f);
-    Vector3 field_0x30 = Vector3(kLowest_l53e5c0, kLowest_l53e5c0, kLowest_l53e5c0);
-    Vector3 field_0x3c = Vector3(0.0f, 0.0f, 0.0f);
-    Vector3 field_0x48 = Vector3(0.0f, 0.0f, 0.0f);
-    u64 field_0x58;
-    UnkPlace_l53e5c0 place;  // 0x60
+    UnkVelocity_l53e5c0 velocity = UnkVelocity_l53e5c0();  // 0x24
+};
+static_assert(sizeof(UnkMoveGoal_l53e5c0) == 0x30, "layout");
 
-    UnkMoveGoal_l53e5c0() {
-        field_0x48 = Vector3(0.0f, 0.0f, 0.0f);
-        field_0x58 = 0;
+// A point and its place on the mesh.
+struct UnkMeshPoint_l53e5c0 {
+    Vector3 point;
+    u64 field_0x10;
+    UnkPlace_l53e5c0 place;  // 0x18
+
+    UnkMeshPoint_l53e5c0() : point(0.0f, 0.0f, 0.0f) { Clear(); }
+
+    void Clear() {
+        point = Vector3(0.0f, 0.0f, 0.0f);
+        field_0x10 = 0;
         place = UnkPlace_l53e5c0(UnkNavMeshHit());
     }
 };
-static_assert(sizeof(UnkMoveGoal_l53e5c0) == 0x70, "layout");
+static_assert(sizeof(UnkMeshPoint_l53e5c0) == 0x28, "layout");
 
 }  // namespace
 
@@ -259,6 +302,23 @@ struct UnkDelegate_l53e5c0 {
 
     UnkDelegate_l53e5c0(void* self, u32 (*callback)(char*, char*))
         : object(self), function(reinterpret_cast<void*>(callback)) {}
+};
+
+// What the component watches the navigation mesh with: counters, flags, then the set its callback is in and the
+// callback.
+struct UnkMeshWatch_l53e5c0 {
+    u32 field_0x0 = g_unk_71726e1ee8;
+    u32 field_0x4 = 0;
+    u32 field_0x8 = 0;
+    s32 field_0xc = -1;
+    bool field_0x10 = false;
+    bool field_0x11 = false;
+    bool field_0x12 = false;
+    void* field_0x18 = nullptr;
+    void* set = nullptr;  // 0x20
+    UnkDelegate_l53e5c0 callback;
+
+    explicit UnkMeshWatch_l53e5c0(void* self) : callback(self, fn_7100565c90) {}
 };
 
 // A sound and the id it was started with.
@@ -331,17 +391,8 @@ struct UnkBlockA_l53e5c0 {
 
 struct UnkBlockB_l53e5c0 {
     u64 raw[7];
-    u64 field_0x38;
-    bool field_0x40;
-    Vector3 field_0x44 = Vector3(0.0f, 0.0f, 0.0f);
-
-    explicit UnkBlockB_l53e5c0(void* owner) {
-        fn_71004f3560(this, owner);
-        field_0x40 = false;
-        field_0x38 = 0;
-    }
+    explicit UnkBlockB_l53e5c0(void* owner) { fn_71004f3560(this, owner); }
 };
-static_assert(sizeof(UnkBlockB_l53e5c0) == 0x50, "layout");
 
 struct UnkRefArray_l53e5c0 {
     u64 raw[6];
@@ -380,14 +431,7 @@ struct UnkEmmyAIBase_l53e5c0 {
 
 struct UnkEmmyAI_l53e5c0 : UnkEmmyAIBase_l53e5c0 {
     s64 field_0x146c8;
-    CRntVector<void*> lists{0xf};  // 0x146d0
-    u32 field_0x146f8 = 1;
-    u32 pad_0x146fc;
-    u32 field_0x14700 = 0;
-    u64 field_0x14708 = 0;
-    u32 field_0x14710 = 0;
-    UnkListOwner_l53e5c0 list_owner;  // 0x14718
-    bool field_0x14750 = false;
+    UnkRequests_l53e5c0 requests;  // 0x146d0
     void* field_0x14758 = this;
     u64 field_0x14760 = 0;
     u64 field_0x14768 = 0;
@@ -397,6 +441,9 @@ struct UnkEmmyAI_l53e5c0 : UnkEmmyAIBase_l53e5c0 {
     UnkSearches_l53e5c0 searches;    // 0x14780
     UnkGoal_l53e5c0 goal;            // 0x14b40
     UnkMoveGoal_l53e5c0 move_goal;   // 0x14b60
+    Vector3 field_0x14b90 = Vector3(kLowest_l53e5c0, kLowest_l53e5c0, kLowest_l53e5c0);
+    Vector3 field_0x14b9c = Vector3(0.0f, 0.0f, 0.0f);
+    UnkMeshPoint_l53e5c0 position;  // 0x14ba8
     u64 field_0x14bd0 = 0;
     u64 field_0x14bd8 = 0;
     u32 field_0x14be0 = 0;
@@ -421,19 +468,10 @@ struct UnkEmmyAI_l53e5c0 : UnkEmmyAIBase_l53e5c0 {
     u64 field_0x14c38 = 0;
     f32 field_0x14c40 = 1.0f;
     u32 pad_0x14c44;
-    u32 field_0x14c48 = g_unk_71726e1ee8;
-    u32 field_0x14c4c = 0;
-    u32 field_0x14c50 = 0;
-    s32 field_0x14c54 = -1;
-    bool field_0x14c58 = false;
-    bool field_0x14c59 = false;
-    bool field_0x14c5a = false;
-    u64 field_0x14c60 = 0;
+    UnkMeshWatch_l53e5c0 mesh_watch{this};  // 0x14c48
     // Each callback: the set it is in, then what it calls.
-    void* mesh_owner_a = nullptr;                            // 0x14c68
-    UnkDelegate_l53e5c0 mesh_callback_a{this, fn_7100565c90};
-    void* mesh_owner_b = nullptr;                            // 0x14c80
-    UnkDelegate_l53e5c0 mesh_callback_b{this, fn_7100565c90};
+    void* mesh_owner = nullptr;  // 0x14c80
+    UnkDelegate_l53e5c0 mesh_callback{this, fn_7100565c90};
     UnkPath_l53e5c0 path;                                      // 0x14c98
     bool field_0x27720 = false;
     u32 entry_count = 0;  // 0x27724
@@ -441,10 +479,10 @@ struct UnkEmmyAI_l53e5c0 : UnkEmmyAIBase_l53e5c0 {
     s32 field_0x29348 = -1;
     u32 field_0x2934c = 0;
     UnkKeyList_l53e5c0 field_0x29350;
-    void* owner_a = nullptr;                              // 0x29400
+    void* owner_a = nullptr;  // 0x29400
     UnkDelegate_l53e5c0 callback_a{this, fn_7100565ca8};
     UnkKeyList_l53e5c0 field_0x29418;
-    void* owner_b = nullptr;                              // 0x294c8
+    void* owner_b = nullptr;  // 0x294c8
     UnkDelegate_l53e5c0 callback_b{this, fn_7100565cc4};
     u32 field_0x294e0 = 0;
     UnkSoundRef_l53e5c0 sounds[7];  // 0x294e8
@@ -500,6 +538,10 @@ struct UnkEmmyAI_l53e5c0 : UnkEmmyAIBase_l53e5c0 {
     UnkNodes_l53e5c0 nodes;                                    // 0x2a038
     UnkBlockA_l53e5c0 field_0x2a1d0{this};
     UnkBlockB_l53e5c0 field_0x2a218{this};
+    u32 field_0x2a250 = 0;
+    u32 field_0x2a254 = 0;
+    bool field_0x2a258 = false;
+    Vector3 field_0x2a25c = Vector3(0.0f, 0.0f, 0.0f);
     UnkRefArray_l53e5c0 field_0x2a268;
     UnkRange_l53e5c0 field_0x2a298{g_unk_71726e2098[0], 1000.0f, 2.5f};
     UnkRange_l53e5c0 field_0x2a300{g_unk_71726e2098[1], 2000.0f, 5.0f};
@@ -545,28 +587,16 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l53e5c0, field_0x2a218) == 0x2a218, "
 static_assert(__builtin_offsetof(UnkEmmyAI_l53e5c0, name_count) == 0x2a5a8, "layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l53e5c0, field_0x2a6f1) == 0x2a6f1, "layout");
 
-// Makes the marker: a flat green diamond of 50 a side around the origin, hidden for now.
-static inline void CreateMarker_l53e5c0(UnkSceneObject*& marker) {
-    UnkRenderManager* manager = g_unk_7101d47300;
+// Adds a scene object without a name to the manager's first layer.
+static inline UnkSceneObject* AddObject_l53e5c0(UnkRenderManager* manager) {
     UnkSceneObject* object = nullptr;
     fn_7100149930(manager->field_0x218, nullptr, &object, &g_empty_str_id);
     fn_7100219ae0(manager, object ? &object->field_0x8 : nullptr, 0);
-    marker = object;
+    return object;
+}
 
-    UnkVector4D color(0.0f, 1.0f, 0.0f, 0.6f);
-    CRntVector<Vector3> corners(0xf);
-    corners.Reserve(4);
-    corners.PushBackCopy(Vector3(0.0f, 50.0f, 0.0f));
-    corners.PushBackCopy(Vector3(50.0f, 0.0f, 0.0f));
-    corners.PushBackCopy(Vector3(0.0f, -50.0f, 0.0f));
-    corners.PushBackCopy(Vector3(-50.0f, 0.0f, 0.0f));
-    fn_7100148128(marker, 6, 3, UnkSceneSpan{corners.data, corners.count}, UnkSceneSpan{&color, 1},
-                  UnkSceneSpan{nullptr, 0});
-    Vector3 position(0.0f, 0.0f, 0.0f);
-    fn_7100149460(marker, &position);
-    fn_7100149490(marker, false);
-    if (corners.data)
-        corners.allocator->Free(corners.data);
+static inline void SetPosition_l53e5c0(UnkSceneObject* object, const Vector3& position) {
+    fn_7100149460(object, &position);
 }
 
 // The derived constructors reach this one by its address's name; the alias gives it to the definition below.
@@ -577,6 +607,21 @@ UnkEmmyAI_l53e5c0::UnkEmmyAI_l53e5c0()
       searches(UnkConeSearch_l53e5c0(this, CFilePathStrId("actors/characters/emmy/fx/imats/conepatrolsearch", true)),
                UnkConeSearch_l53e5c0(this, CFilePathStrId("actors/characters/emmy/fx/imats/coneice_material", true)),
                this) {
-    CreateMarker_l53e5c0(marker);
+    // The marker: a flat green diamond of 50 a side around the origin, hidden for now.
+    marker = AddObject_l53e5c0(g_unk_7101d47300);
+    {
+        UnkVector4D color(0.0f, 1.0f, 0.0f, 0.6f);
+        CRntVector<Vector3> corners(0xf);
+        corners.Reserve(4);
+        corners.PushBackCopy(Vector3(0.0f, 50.0f, 0.0f));
+        corners.PushBackCopy(Vector3(50.0f, 0.0f, 0.0f));
+        corners.PushBackCopy(Vector3(0.0f, -50.0f, 0.0f));
+        corners.PushBackCopy(Vector3(-50.0f, 0.0f, 0.0f));
+        fn_7100148128(marker, 6, 3, UnkSceneSpan{corners.data, corners.count}, UnkSceneSpan{&color, 1},
+                      UnkSceneSpan{nullptr, 0});
+        SetPosition_l53e5c0(marker, Vector3(0.0f, 0.0f, 0.0f));
+        fn_7100149490(marker, false);
+        corners.Free();
+    }
     searches.Start();
 }
