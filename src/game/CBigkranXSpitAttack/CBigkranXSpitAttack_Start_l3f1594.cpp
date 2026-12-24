@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/nn/time.h"
@@ -27,17 +28,6 @@ void fn_71003f18f8(UnkSpitAttack* self, bool a, bool b, const base::math::Vector
 // The navigation's facing for an owner looking forward and backward.
 extern const Vector3 g_unk_7101649374 __attribute__((visibility("hidden")));
 extern const Vector3 g_unk_7101649380 __attribute__((visibility("hidden")));
-
-// A zero whose constructor is not constexpr, so the static is guarded.
-struct UnkStaticZero_71726b5354 {
-    u32 value;
-    UnkStaticZero_71726b5354() : value(0) {}
-};
-
-inline const UnkStaticZero_71726b5354& UnkGetStaticZero_71726b5354() {
-    static UnkStaticZero_71726b5354 s_value;
-    return s_value;
-}
 
 // The kind-5 block handed to the navigation (fn_71006f4b0c).
 struct UnkSpitParams_l3f1594 {

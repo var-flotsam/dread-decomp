@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU883.h"
@@ -101,16 +102,6 @@ struct UnkComponent_0x5d0 {
     u8 unk_0x5b8[0x10];
     UnkDefinition* field_0x5c8;
 };
-
-struct UnkStaticZero_71726b5354 {
-    u32 value;
-    UnkStaticZero_71726b5354() : value(0) {}
-};
-
-inline const UnkStaticZero_71726b5354& UnkGetStaticZero_71726b5354() {
-    static UnkStaticZero_71726b5354 s_value;
-    return s_value;
-}
 
 struct UnkManager;
 extern u8 g_unk_71727556f0 __attribute__((visibility("hidden")));
