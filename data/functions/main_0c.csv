@@ -4769,7 +4769,7 @@ address,size,name,name_source,subsystem,status
 0x7100c98888,244,CSamusAction::refl_GetClass,reflection,game/ai,O
 0x7100c9897c,4,CSamusAction::refl_AddFields,reflection,game/ai,O
 0x7100c98980,388,CSamusAction::refl_InitClass,reflection,game/ai,O
-0x7100c98b04,4324,fn_7100c98b04,unknown,game/ai?,U
+0x7100c98b04,4324,fn_7100c98b04,unknown,game/ai?,O
 0x7100c99be8,888,fn_7100c99be8,unknown,game/ai?,O
 0x7100c99f60,120,fn_7100c99f60,unknown,game/ai?,O
 0x7100c99fd8,28,CSamusAction::refl_GetDynamicClass,reflection,game/ai,O
