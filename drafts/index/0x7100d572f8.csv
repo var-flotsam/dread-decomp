@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100d572f8,452,drafts/game/UnkTU2509/UnkTU2509_TestPoint_ld572f8.cpp,match,100.0,0,lanea8-ceiling,matches; held for its relocation ceiling: 10 references of NoFlags_d56604's static and guard (inline-static) against a ceiling of 0; as fn_7100d570cc has
