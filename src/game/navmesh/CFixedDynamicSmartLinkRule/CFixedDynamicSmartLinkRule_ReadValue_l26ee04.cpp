@@ -68,6 +68,7 @@ static inline UnkNavRuleValue_A1_b75& Back_l26ee04(UnkVectorView_l26ee04* array)
     return At_l26ee04(array, array->count - 1);
 }
 
+// CLEANUP(steering): fixed-store: the value's copy moves its last bytes as one block
 void fn_710026ee04(UnkSmartLinkRuleData_ovb0112* rule, base::global::CRntFile* file, void* parent_value) {
     auto* self = reinterpret_cast<UnkSmartLinkRuleTree_l26ee04*>(rule);
     auto* parent = static_cast<UnkNavRuleValue_A1_b75*>(parent_value);
