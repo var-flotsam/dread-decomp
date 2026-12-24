@@ -238,7 +238,7 @@ bool fn_7100652554(UnkSwarmController* self_) {
 
             self->field_0x338 = 0;
             self->field_0x394 = false;
-            UnkBillboard_l652554* billboard = 
+            UnkBillboard_l652554* billboard =
                 UnkBillboardOwner_l652554::Billboard(reinterpret_cast<UnkBillboardOwner_l652554*>(self->data));
             void* manager = g_unk_71726da048;
             if (!manager) {

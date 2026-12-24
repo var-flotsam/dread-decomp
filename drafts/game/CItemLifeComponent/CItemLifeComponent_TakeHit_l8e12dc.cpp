@@ -403,4 +403,3 @@ s32 fn_71008e12dc(UnkItemLife_l8e12dc* self, UnkHitInfo_l8e12dc* hit) {
     }
     return result;
 }
-
