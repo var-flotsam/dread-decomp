@@ -7,6 +7,8 @@
 #include "base/math/Vector3.h"
 #include "types.h"
 
+struct UnkBaseTrigger_la46b64;
+struct UnkTriggerEntry_la46b64;
 struct UnkLiquidPoolSet_ovb0075;
 struct UnkMagmaArea_b50;
 struct CFreezeRoomComponent;
@@ -22,3 +24,4 @@ void fn_7100a46b64(char*);
 extern void* g_unk_7101a8ebc8[];
 void fn_7100a48fe0(void* self, f32 angle, f32 a, f32 b, const base::math::CVector2D* dir);
 void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self, const base::math::Vector3* size, const base::math::Vector3* center);
+void fn_7100a47170(UnkBaseTrigger_la46b64* self, UnkTriggerEntry_la46b64** entry);

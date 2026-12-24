@@ -9,7 +9,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkCachedSegment2D;
-f32 fn_7100126238(UnkCachedSegment2D* self);
 
 // The segment's normal (unscaled), as src/game/navmesh/CNavMesh/CNavMesh_CircleLeaf_l2803a4.cpp declares it.
 struct UnkNavVertex_l27b144 {

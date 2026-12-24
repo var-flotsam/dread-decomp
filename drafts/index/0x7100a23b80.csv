@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100a23b80,772,drafts/game/CFreezeRoomComponent/CFreezeRoomComponent_Enter_la23b80.cpp,match,100.0,0,anyu1222f-held,byte-identical; ceiling not raised: class other expected (the owner's decision)
+0x7100a23b80,772,drafts/game/CFreezeRoomComponent/CFreezeRoomComponent_Enter_la23b80.cpp,match,100.0,0,lanea7-ceiling,matches; needs a ceiling: 13 references; own-static (its own s_desc and its guard)

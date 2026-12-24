@@ -33,7 +33,9 @@ struct UnkSearchRequest_l519cec {
 };
 
 void* fn_7100555e14(UnkNavAI_b0194* self, UnkActor* actor, u32 flag, u32 flags, bool a, u32 b);
-void fn_710051c710(UnkSearch_b0068* self, const UnkSearchRequest_l519cec* request);
+struct UnkPathSearch_l51c710;
+struct UnkPathRequest_l51c710;
+void fn_710051c710(UnkPathSearch_l51c710* self, const UnkPathRequest_l51c710* request);
 bool fn_710051c9b0(UnkSearch_b0068* self);
 void fn_710051cb3c(UnkPathOwner_b56a3* self, UnkPathList_b56a3* list);
 
@@ -233,7 +235,8 @@ bool fn_7100519cec(UnkEmmySearch_l519cec* self, bool flag) {
     UnkSearchRequest_l519cec request(start, target, wide);
     if (UnkSearchHolder_l519cec* holder = ai->nav.holder) {
         UnkSearch_b0068* search = reinterpret_cast<UnkSearch_b0068*>(&holder->search);
-        fn_710051c710(search, &request);
+        fn_710051c710(reinterpret_cast<UnkPathSearch_l51c710*>(search),
+                      reinterpret_cast<const UnkPathRequest_l51c710*>(&request));
         while (fn_710051c9b0(search)) {
         }
         if (holder->search.state == 3)

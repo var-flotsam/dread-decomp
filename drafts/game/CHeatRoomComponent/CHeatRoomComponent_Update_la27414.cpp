@@ -34,7 +34,7 @@ void refl_UnkStaticsUse_7100a27414(void** out) {
 }
 
 // The environment manager, built on first use.
-static inline void* EnvironmentManager() {
+static inline void* EnvironmentManager_la27414() {
     if (!g_unk_7101d47368) {
         void* manager = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(manager);
@@ -70,7 +70,7 @@ void fn_7100a27414(UnkHeatRoom_la27414* self, void* actor, void* arg) {
                 fn_7100d7c3b0(self->entity, reinterpret_cast<const u32*>(&s_sound), false, true, true);
         }
         self->has_preset = self->preset.data != &g_string_pool->empty &&
-                           fn_7100d8efc0(EnvironmentManager(), &self->preset) != nullptr;
+                           fn_7100d8efc0(EnvironmentManager_la27414(), &self->preset) != nullptr;
     }
     // The trigger's update is passed the third argument too, which its definition does not read.
     using Update = void (*)(UnkDamageTrigger_b0119*, void*, void*);

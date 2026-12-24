@@ -14,6 +14,7 @@
 #include "game/UnkTU23.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkTU2661.h"
 #include "game/UnkVec3fOps.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCutscene/CTunableCutscene.h"
@@ -36,8 +37,6 @@ void fn_71001b46ec(UnkSampler_71001b46ec* self, u32 index, base::math::Vector3* 
                    f32* b, f32 t);
 void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 void fn_71010694f4(UnkCutscene_l0694f4* self);
-void fn_7101069a6c(UnkCutscene_l0694f4* self, f32 time, bool flag_a, bool flag_b);
-void fn_710106a57c(UnkCutscene_l06a57c* self);
 UnkGameManagerIdList* fn_710114bbb8();
 void fn_71011729b4(void* model, u32 index, f32 dt);
 

@@ -28,7 +28,8 @@ struct UnkEmmySearchingAction_A3_b64 {
     f32 field_0x160;
 };
 
-void fn_7100515904(UnkEmmySearchingAction_A3_b64* self, f32 dt);
+struct UnkPatrolUpdate_l515904;
+s32 fn_7100515904(UnkPatrolUpdate_l515904* self, f32 dt);
 
 void fn_7100516964(UnkEmmySearchingAction_A3_b64* self, f32 dt) {
     UnkEmmySearchingAI_A3_b64* ai = self->owner->ai;
@@ -40,5 +41,5 @@ void fn_7100516964(UnkEmmySearchingAction_A3_b64* self, f32 dt) {
                 fn_7100544a34(reinterpret_cast<UnkEmmyActor_b55*>(ai), g_unk_71726ded60, true);
         }
     }
-    fn_7100515904(self, dt);
+    fn_7100515904(reinterpret_cast<UnkPatrolUpdate_l515904*>(self), dt);
 }

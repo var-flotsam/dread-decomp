@@ -144,9 +144,13 @@ struct UnkEmmySearchingAction_l51b290 {
 static_assert(__builtin_offsetof(UnkEmmySearchingAction_l51b290, path.allocator) == 0x12b20, "layout");
 
 struct UnkEmmyAI_b0068;
-bool fn_710051bb04(UnkEmmySearchingAction_l51b290* self, UnkPathStep_l51b290* step,
-                   base::global::CRntVector<UnkChild_b257g*>* children, UnkTempList_l51b290* list, void* target,
-                   bool flag);
+struct UnkSearchingAction_l51bb04;
+struct UnkSearcher_l51bb04;
+struct UnkCandidates_l51bb04;
+struct UnkVisitedList_l51bb04;
+bool fn_710051bb04(UnkSearchingAction_l51bb04* self, UnkSearcher_l51bb04* searcher,
+                   UnkCandidates_l51bb04* candidates, UnkVisitedList_l51bb04* visited,
+                   const base::math::CVector2D* wanted, bool ahead);
 
 void fn_710051b290(UnkEmmySearchingAction_l51b290* self, u32 index,
                    const base::global::CRntVector<UnkChild_b257g*>& children, void* target) {
@@ -163,7 +167,11 @@ void fn_710051b290(UnkEmmySearchingAction_l51b290* self, u32 index,
 
     base::global::CRntVector<UnkChild_b257g*> found(children);
     for (u32 i = 0; i < dropped; ++i) {
-        if (!fn_710051bb04(self, &step, &found, &list, target, false))
+        if (!fn_710051bb04(reinterpret_cast<UnkSearchingAction_l51bb04*>(self),
+                           reinterpret_cast<UnkSearcher_l51bb04*>(&step),
+                           reinterpret_cast<UnkCandidates_l51bb04*>(&found),
+                           reinterpret_cast<UnkVisitedList_l51bb04*>(&list),
+                           static_cast<const base::math::CVector2D*>(target), false))
             break;
         step = *self->path.At(self->path.count - 1);
         found.Clear();

@@ -4,6 +4,7 @@
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkNoArg.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -213,7 +214,7 @@ inline const UnkGunType_l83b0c4* FindType_l83b0c4(const char* name) {
 
 UnkPrimaryGun_l83b0c4* fn_710083b0c4(UnkGunComponent_l83b0c4* self, const char* name, const char* type_name,
                                      const char* c, f32 value, const char* handle_name, const char* e,
-                                     const char* f, const char* g, const char* h, const char* unused, s32 i, s32 j) {
+                                     const char* f, const char* g, const char* h, UnkNoArg, s32 i, s32 j) {
     const UnkGunType_l83b0c4* type = FindType_l83b0c4(type_name);
     if (!type)
         return nullptr;

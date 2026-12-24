@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710012b330,1212,drafts/game/malloc/fn_710012b330.cpp,control flow,13.5,240,fable1,
+0x710012b330,1212,drafts/game/malloc/malloc_BoxBox_l12b330.cpp,operations,86.1,42,lanea7,all four corner tests and contacts match; only the last part (inside; no corner): a->y0 is loaded once early w

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010692a0,588,drafts/game/UnkTU2661/UnkTU2661_ShouldSkip_l0692a0.cpp,operations,56.1,64,lean-s,one extra mov at the force return; IsNear(end;-1) fcmp/fccmp form; fn_7100de9ae4 defined with no param but cal

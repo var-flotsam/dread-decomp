@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e78338,684,drafts/base/reflection/reflection_MarkOffMeshCells_le78338.cpp,operations,49.1,86,anyu1222n,96.8% opcodes in order; frame and slot count equal: original hoists mov w28;#1 for the bit mask (1 instruction
+0x7100e78338,684,drafts/base/reflection/reflection_MarkOffMeshCells_le78338.cpp,match,100.0,0,lanea7-ceiling,matches; 3 references to an own static's guard whose static nothing names; which no ceiling allows; the guard as a global gives 4 instructions less

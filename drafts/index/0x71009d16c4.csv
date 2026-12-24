@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009d16c4,1220,drafts/game/CPickableItemComponent/CPickableItemComponent_PlayJingle_l9d16c4.cpp,match,100.0,0,anyu1222i-held,byte match; held: its ceiling is refused; a guard named without its static
+0x71009d16c4,1220,drafts/game/CPickableItemComponent/CPickableItemComponent_PlayJingle_l9d16c4.cpp,match,100.0,0,lanea7-ceiling,matches; 11 own-static references; but it names the three jingles' guards without their statics; which no ceiling allows

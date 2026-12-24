@@ -90,7 +90,7 @@ void fn_7100a5f3b0(UnkTriggerComponent_ovb0067* component, bool active) {
     UnkTriggerSound_la5f3b0* self = reinterpret_cast<UnkTriggerSound_la5f3b0*>(component);
     if (!self->field_0x49 || self->field_0x48 == active)
         return;
-    static const UnkSoundGroupBits_la5f3b0 s_groups asm("g_unk_717274e4bc")(0x61);
+    static const UnkSoundGroupBits_la5f3b0 s_groups(0x61);
     if (active) {
         fn_7100d8e274(EnvironmentManager_la5f3b0());
         SetReverb_la5f3b0(g_unk_7101d4d820, self->field_0x40, 1, 0.2f);

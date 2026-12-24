@@ -6,6 +6,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCharacterMovement.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkTU1452.h"
 #include "game/UnkXformNode.h"
@@ -37,7 +38,6 @@ static_assert(sizeof(UnkPose_l980de0) == 0x118, "layout");
 
 struct UnkMoveState_l9788f4;
 struct UnkMoveSource_l9788f4;
-void fn_71009788f4(UnkMoveState_l9788f4*, f32, const UnkMoveSource_l9788f4*);
 
 struct UnkMachine_l980de0;
 

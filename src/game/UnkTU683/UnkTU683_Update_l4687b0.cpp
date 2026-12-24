@@ -8,6 +8,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
+#include "game/UnkTU1444.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 
@@ -19,7 +20,6 @@ template <>
 base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100468bb8>(void*);
 
 struct UnkUnit1444_o0309;
-base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self);
 
 struct UnkEntity_l4687b0 {
     u8 pad_0x0[0x18];

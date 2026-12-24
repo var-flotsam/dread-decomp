@@ -33,8 +33,6 @@ struct UnkCentralUnitList {
     u32 count;
 };
 
-bool fn_7100775348(char* p0);
-
 struct UnkEmmyAI_le19f84 {
     u8 pad_0x0[0x27720];
     bool field_0x27720;

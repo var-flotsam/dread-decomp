@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710071a524,696,drafts/game/CAudioComponent/fn_710071a524.cpp,calls,30.5,112,lean-o2,ours merges the two fn_7100105a80 calls (at once / fade) and CSEs the near-zero test; original keeps 7 calls a
+0x710071a524,696,drafts/game/CAudioComponent/CAudioComponent_StopByPath_l71a524.cpp,operations,40.2,100,lanea7,opcodes 97.7% in order; 170 of 174 instructions: our GVN shares the time+-0.001 sums of the second near-zero test with the first; the original computes them again in the stop block

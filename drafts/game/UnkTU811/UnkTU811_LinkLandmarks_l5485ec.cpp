@@ -44,13 +44,6 @@ static_assert(sizeof(UnkRecord_b0194) == 0x100, "UnkRecord_b0194 layout");
 void fn_71010f9e2c(UnkAIObject_l0f9e2c* self);
 UnkRecord_b0194* fn_71005499f8(CRntVector<UnkRecord_b0194>* self, u32 index);
 void fn_71002b6280(UnkSelf_2b6280* self, UnkWeakTarget* other);
-void fn_71002b5aa8(UnkLinkRecord_l2b5aa8* self, const u16* from_id, const u8* from_kind,
-                   const UnkPoint2_l2b5aa8* from_point, const base::math::Vector3* from_pos, u32 from_value,
-                   const u16* to_id, const u8* to_kind, const UnkPoint2_l2b5aa8* to_point,
-                   const base::math::Vector3* to_pos, u32 to_value, const base::global::CStrId* name, bool flag_a,
-                   f32 a, f32 b, bool flag_b, bool flag_c, f32 c, const CRntVector<u16>* entries,
-                   const UnkLinkKeys_l2b5aa8* keys_a, const UnkLinkKeys_l2b5aa8* keys_b,
-                   const UnkLinkKeys_l2b5aa8* keys_c);
 
 // A 2D point; it can be made from the x and y of a 3D one.
 struct UnkPoint_l5485ec {

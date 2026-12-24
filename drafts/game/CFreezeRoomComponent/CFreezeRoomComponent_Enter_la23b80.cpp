@@ -28,8 +28,7 @@ void refl_UnkStaticsUse_7100a23b80(void** out) {
 struct UnkEntityWithSound;
 base::snd::SoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 struct UnkDamageTrigger_b0119;
-// The definition in unit 1561 takes two parameters; this caller passes three.
-void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg, void* arg2);
+void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg);
 void* fn_7100d8efc0(void* manager, const CStrId* name);
 
 // The handle's view of the reference block.
@@ -38,13 +37,13 @@ struct UnkSoundRefView_la23b80 {
     s64 serial;
 };
 
-static inline bool Playing(const base::snd::SoundHandle& handle) {
+static inline bool Playing_la23b80(const base::snd::SoundHandle& handle) {
     const UnkSoundRefView_la23b80* ref = reinterpret_cast<const UnkSoundRefView_la23b80*>(handle.ref);
     return ref && ref->serial == handle.serial && handle.serial != -1 && ref->sound;
 }
 
 // The environment manager, created on first use.
-static inline void* EnvironmentManager() {
+static inline void* EnvironmentManager_la23b80() {
     void* manager = g_unk_7101d47368;
     if (!manager) {
         manager = AllocateObject(0x4c8, 0x3f);
@@ -72,7 +71,7 @@ static_assert(__builtin_offsetof(UnkFreezeRoom_la23b80, has_environment) == 0xc4
 // sound's guard and the sound
 void fn_7100a23b80(UnkFreezeRoom_la23b80* self, void* actor, void* arg) {
     if (fn_7100df5c38(g_unk_7101d47310, actor) && self->field_0x9b8 == 0) {
-        if (!Playing(self->enter_sound)) {
+        if (!Playing_la23b80(self->enter_sound)) {
             static UnkSoundDesc s_desc;
             s_desc.field_0x8.field_0x0 = 0;
             s_desc.name.ReleaseAndTake(CStrId("ThermalRoomEnter", true));
@@ -82,7 +81,9 @@ void fn_7100a23b80(UnkFreezeRoom_la23b80* self, void* actor, void* arg) {
                 fn_7100d7c3b0(self->entity, reinterpret_cast<const u32*>(&s_desc), false, true, true);
         }
         self->has_environment = self->environment.data != &g_string_pool->empty &&
-                                fn_7100d8efc0(EnvironmentManager(), &self->environment) != nullptr;
+                                fn_7100d8efc0(EnvironmentManager_la23b80(), &self->environment) != nullptr;
     }
-    fn_7100a45cf0(reinterpret_cast<UnkDamageTrigger_b0119*>(self), actor, arg);
+    // The base step is passed the third argument too, which its definition does not read.
+    using Step = void (*)(UnkDamageTrigger_b0119*, void*, void*);
+    reinterpret_cast<Step>(&fn_7100a45cf0)(reinterpret_cast<UnkDamageTrigger_b0119*>(self), actor, arg);
 }

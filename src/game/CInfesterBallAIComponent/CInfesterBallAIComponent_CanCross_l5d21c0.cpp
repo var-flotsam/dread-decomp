@@ -2,9 +2,8 @@
 // segment `from` to segment `to`: yes when they join, otherwise only when the way it rolls (flag +0x1470d)
 // agrees with `check` and the target is no wall. Names and layouts are placeholders.
 #include "base/math/UnkSegment2D.h"
+#include "game/malloc.h"
 #include "types.h"
-
-bool fn_71001263bc(char* p0, char* p1, f32 f0);
 
 struct UnkInfesterBallAI_l5d21c0 {
     u8 pad_0x0[0x1470d];

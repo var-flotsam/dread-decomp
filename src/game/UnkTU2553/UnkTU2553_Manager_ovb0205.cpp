@@ -532,7 +532,8 @@ static inline UnkUserDataOwner* GetOwner() {
     return g_unk_7101d47308;
 }
 
-s32 fn_7100de9ae4() {
+// The callers pass the manager; it is not read.
+s32 fn_7100de9ae4(UnkGameManager*) {
     u32 value = 0;
     CBlackboard* data = fn_710120384c(GetOwner());
     {

@@ -29,12 +29,13 @@ void fn_7100281134(UnkNavQueryState_b0202* self) {
 // search, asks fn_7100281a24 to build the path in `path` and records the goal's cell in it.
 struct UnkNavMeshPathIds;
 bool fn_71002814e8(UnkNavQueryState_b0202* self);
-void fn_7100281290(UnkNavQueryState_b0202* self);
+struct UnkSettings_l282c4c;
+void fn_7100281290(UnkNavQueryState_b0202* self, const UnkSettings_l282c4c* settings);
 bool fn_7100281a24(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavMeshPathIds* path);
 void SNavMeshPath_AddUniqueId(UnkNavMeshPathIds* self, s16 id);
 
-bool fn_71002811b4(UnkNavQueryState_b0202* self, void* unused, UnkNavMeshPathIds* path) {
-    fn_7100281290(self);
+bool fn_71002811b4(UnkNavQueryState_b0202* self, void* settings, UnkNavMeshPathIds* path) {
+    fn_7100281290(self, static_cast<const UnkSettings_l282c4c*>(settings));
     while (fn_71002814e8(self)) {
     }
     UnkNavQueryPart_b0202* query = &self->query;
@@ -76,8 +77,8 @@ static inline UnkNavMeshManager* GetRegistry() {
 }
 
 // Runs the search, calling `callback` with the cell of each node it opens until one answers.
-void* fn_7100282b3c(UnkNavQueryState_b0202* self, void* unused, UnkNavCellCallback_b0202* callback) {
-    fn_7100281290(self);
+void* fn_7100282b3c(UnkNavQueryState_b0202* self, void* settings, UnkNavCellCallback_b0202* callback) {
+    fn_7100281290(self, static_cast<const UnkSettings_l282c4c*>(settings));
     UnkNavQueryPart_b0202* query = &self->query;
     if (query->to_goal)
         ResetSearchQueryResult(reinterpret_cast<UnkNavQueryResult_b46a1*>(query));

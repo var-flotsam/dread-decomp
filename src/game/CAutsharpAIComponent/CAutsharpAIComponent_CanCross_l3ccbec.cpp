@@ -2,9 +2,8 @@
 // segment `from` to segment `to`: yes when they join, otherwise not between flat ground and a slope rising
 // the way it faces (flag +0x14708 picks the direction). Names and layouts are placeholders.
 #include "base/math/UnkSegment2D.h"
+#include "game/malloc.h"
 #include "types.h"
-
-bool fn_71001263bc(char* p0, char* p1, f32 f0);
 
 struct UnkAutsharpAI_l3ccbec {
     u8 pad_0x0[0x14708];
