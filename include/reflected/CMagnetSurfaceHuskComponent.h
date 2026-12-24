@@ -32,8 +32,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMagnetSurfaceHuskComponent() override;
-    // Documented unknown: zeroed when the husk breaks, set from the respawn tunables when it is let go; nothing found reads it (data/documented_unknowns.csv)
-    f32 field_0x40 = 0.0f;  // 0x40
+    f32 respawn_time = 0.0f;  // 0x40
     CActor* attached_actor = nullptr;  // 0x48
     bool intact = true;  // 0x50
     bool breakable = false;  // 0x51
@@ -43,6 +42,7 @@ public:
 static_assert(sizeof(CMagnetSurfaceHuskComponent) == 0x98, "CMagnetSurfaceHuskComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CMagnetSurfaceHuskComponent, respawn_time) == 0x40, "CMagnetSurfaceHuskComponent::respawn_time");
 static_assert(offsetof(CMagnetSurfaceHuskComponent, attached_actor) == 0x48, "CMagnetSurfaceHuskComponent::attached_actor");
 static_assert(offsetof(CMagnetSurfaceHuskComponent, intact) == 0x50, "CMagnetSurfaceHuskComponent::intact");
 static_assert(offsetof(CMagnetSurfaceHuskComponent, breakable) == 0x51, "CMagnetSurfaceHuskComponent::breakable");
