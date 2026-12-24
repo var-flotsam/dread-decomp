@@ -50,8 +50,6 @@ struct UnkCurvePoints_e24780 {
     ~UnkCurvePoints_e24780() { points.Free(); }
 };
 
-// The position on the curve at `t` (0 to 1).
-Vector3 fn_7100e2be9c(const UnkSmoothPath* self, f32 t);
 
 static inline void* Singleton() {
     void* p = g_unk_71726da048;

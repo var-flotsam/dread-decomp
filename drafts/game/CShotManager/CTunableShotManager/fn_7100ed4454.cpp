@@ -16,7 +16,6 @@ struct UnkListedObj;
 struct UnkProjectiles;
 struct UnkShotManager_b0011;
 // As src/game/CShotManager.cpp declares it: the element at `i`, growing the array to it.
-UnkShot** fn_7100ed4b68(base::global::CRntVector<UnkShot*>* self, u32 i);
 // As src/game/CShotManager/CTunableShotManager_Resize_b43.cpp defines it.
 void CShotManager_ResizeObj290Vector(base::global::CRntVector<UnkObj290_b43a3>* self, u32 n);
 // As src/game/CShotManager/CTunableShotManager/fn_7100ed4cb8.cpp defines it: loads the projectile models.

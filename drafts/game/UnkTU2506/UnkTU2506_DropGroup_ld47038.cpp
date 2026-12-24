@@ -73,22 +73,25 @@ struct UnkGroupMap_ld47038 {
 
     UnkSlotGroup_ld47038* End() { return &groups[count]; }
     UnkSlotGroup_ld47038* Find(const UnkWeakRef_ld47038& key) {
-        for (u32 i = 0; i != count; ++i) {
+        for (u32 i = 0; i < count; ++i) {
             if (keys[i].Get() == key.Get())
                 return &groups[i];
         }
         return End();
     }
     UnkSlotGroup_ld47038* Find(UnkWeakTarget* object) {
-        for (u32 i = 0; i != count; ++i) {
+        for (u32 i = 0; i < count; ++i) {
             if (keys[i].Get() == object)
                 return &groups[i];
         }
         return End();
     }
+    // The group of the object a record touches.
+    UnkSlotGroup_ld47038* FindTouched(const UnkSlotRecord_ld47038& record) { return Find(record.object); }
     void Erase(UnkSlotGroup_ld47038* group) {
         fn_7100d47434(reinterpret_cast<UnkGroupArray_ovb0244*>(this), reinterpret_cast<UnkSlotGroup_ovb0244*>(group));
     }
+    void Erase(UnkWeakTarget* object) { Erase(Find(object)); }
 };
 
 struct UnkOwner_ld47038 {
@@ -109,7 +112,7 @@ void fn_7100d47038(UnkTU2506Owner_ld46ca0* self, UnkCollider_ld46ca0* collider) 
 
     UnkWeakRef_ld47038 key(GetWeakHandle(object));
     for (UnkSlotRecord_ld47038& record : *group) {
-        UnkSlotGroup_ld47038* other = map.Find(record.object);
+        UnkSlotGroup_ld47038* other = map.FindTouched(record);
         if (other == map.End())
             continue;
         for (UnkSlotRecord_ld47038& mirror : *other) {
@@ -123,5 +126,5 @@ void fn_7100d47038(UnkTU2506Owner_ld46ca0* self, UnkCollider_ld46ca0* collider) 
             }
         }
     }
-    map.Erase(map.Find(object));
+    map.Erase(object);
 }

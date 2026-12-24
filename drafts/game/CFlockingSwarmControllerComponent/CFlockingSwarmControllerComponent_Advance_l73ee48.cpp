@@ -20,8 +20,6 @@ using base::math::Vector3;
 struct UnkSwarmController_A5_b68;
 struct UnkSwarmMember_l73f888;
 
-void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
-
 // A node of the swarm's node graph: its group and its index within it.
 struct UnkSwarmNodeKey_l73ee48 {
     u32 group;

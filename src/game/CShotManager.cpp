@@ -14,6 +14,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection.h"
 #include "game/CShotManager.h"
+#include "game/CShotManager/CTunableShotManager.h"
 #include "game/CSwarmControllerComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -94,7 +95,6 @@ void fn_7100de13ac(void* self, UnkShotEffect* effect);
 void fn_7100ecca00(UnkShot* self, f32 dt);
 void fn_7100ecfa10(UnkShotModel* self, const base::math::Vector3* pos, base::math::Vector3* angle, base::math::Vector3* scale, f32 t, s32);
 bool fn_7100ecfa84(UnkShotModel* self);
-UnkShot** fn_7100ed4b68(base::global::CRntVector<UnkShot*>* self, u32 i);
 void CShotManager_StopLiveEffects(UnkShotManager* self);
 void fn_7100ed7270(UnkShotManager* self, f32 dt);
 
