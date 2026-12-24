@@ -1,5 +1,5 @@
 // Unit 1117 of tools/tu_map.py (no name hint): after the base step and the object's slot 0xa0, when the
-// owner's effect sink (+0x218) is in mode 3, sends it a kind-3 parameter block (vtable g_unk_7101a2e208)
+// owner's enemy movement (+0x218) is in mode 3, sends it a kind-3 parameter block (vtable g_unk_7101a2e208)
 // with the values at +0x50 and +0x11c, the vector at +0x44 and the flat direction from the owner to the
 // point at +0x38. Names and layouts are placeholders.
 #include <math.h>
@@ -19,8 +19,8 @@ struct UnkOpt_l6fbcb0 {
     bool has;
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a2e208, kind 3).
-struct UnkSinkParams_l6fbcb0 {
+// The state request sent to the enemy movement (vtable g_unk_7101a2e208, kind 3).
+struct UnkStateRequest_l6fbcb0 {
     void** vtable;
     UnkOpt_l6fbcb0<u32> field_0x8;
     UnkOpt_l6fbcb0<u32> field_0x10;
@@ -30,7 +30,7 @@ struct UnkSinkParams_l6fbcb0 {
     u8 field_0x3c;
     bool field_0x3d;
 };
-static_assert(__builtin_offsetof(UnkSinkParams_l6fbcb0, kind) == 0x38, "layout");
+static_assert(__builtin_offsetof(UnkStateRequest_l6fbcb0, kind) == 0x38, "layout");
 
 struct UnkTU1123_b257c;
 
@@ -92,7 +92,7 @@ void fn_71006fbcb0(UnkTU1117_l6fbcb0* self) {
         y *= inv;
     }
 
-    UnkSinkParams_l6fbcb0 params;
+    UnkStateRequest_l6fbcb0 params;
     params.vtable = g_unk_7101a2e208 + 2;
     params.field_0x3d = false;
     params.dir.value.x = x;
@@ -108,5 +108,5 @@ void fn_71006fbcb0(UnkTU1117_l6fbcb0* self) {
     params.field_0x8.has = true;
     params.field_0x10.value = self->field_0x11c;
     params.field_0x10.has = true;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->owner->field_0x218), &params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->owner->field_0x218), &params, 1);
 }

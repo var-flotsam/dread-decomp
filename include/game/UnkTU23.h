@@ -3,7 +3,7 @@
 // UnkTU23: functions and globals of this translation unit that other files use (tools/tu_map.py unit 23,
 // 0x7100014d94-0x7100016890). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "types.h"
 
 struct UnkSoundMgr;
@@ -16,5 +16,5 @@ void fn_7100014e5c(void* self, const void* other);
 void fn_71000152b8(void* pose, u64 bone);
 base::math::Matrix44* fn_7100015508(void* matrices, u64 id);
 extern UnkSoundMgr* g_unk_7101d4d820;  // The sound manager: base::snd::CSoundSystem (0x400940 bytes).
-// The pack sets object (0x1348 bytes, base/file/UnkFileDevice.h), created on first use.
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
+// The pack loader (0x1348 bytes, base/file/UnkPackLoader.h), created on first use.
+extern base::file::UnkPackLoader* g_unk_7101d4d828;

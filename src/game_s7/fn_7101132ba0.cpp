@@ -177,8 +177,8 @@ void InitSpawnPointComponentStatics() {
     fn_7101123918();
     fn_710009ec00(g_unk_7172a07688, g_unk_7172a08680.field_0x58);
     fn_710009ec00(g_unk_7172a07689, fn_71011201e4());
-    InitClassIdFrom(&g_unk_7172a08680.field_0x20, StaticName_71726b2228());
-    InitClassId(&g_unk_7172a08680.field_0x28, "SCENARIOSPAWNPOINTS");
+    InitRegisteredIdFrom(&g_unk_7172a08680.field_0x20, StaticName_71726b2228());
+    InitRegisteredId(&g_unk_7172a08680.field_0x28, "SCENARIOSPAWNPOINTS");
     InitId(&g_unk_7172a08680.field_0x30, "xparasite");
     g_unk_7172a0768c.field_0x0 = 0;
     __cxa_atexit(fn_71011258dc, &g_unk_7172a0768c, g_unk_7101a19000);

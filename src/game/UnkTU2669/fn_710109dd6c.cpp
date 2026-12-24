@@ -111,13 +111,13 @@ inline void Insert(UnkChainedMap* map, const CRntString* key, UnkScript_l09dd6c*
     UnkScriptNode_l09dd6c* node = new (map->allocator, map->flags) UnkScriptNode_l09dd6c(key, script);
     node->chain = chain;
     *bucket = node;
-    if (!map->tail) {
-        map->tail = reinterpret_cast<UnkMapNode*>(node);
-    } else if (map->head) {
-        node->prev = reinterpret_cast<UnkScriptNode_l09dd6c*>(map->head);
-        reinterpret_cast<UnkScriptNode_l09dd6c*>(map->head)->next = node;
+    if (!map->first) {
+        map->first = reinterpret_cast<UnkMapNode*>(node);
+    } else if (map->last) {
+        node->prev = reinterpret_cast<UnkScriptNode_l09dd6c*>(map->last);
+        reinterpret_cast<UnkScriptNode_l09dd6c*>(map->last)->next = node;
     }
-    map->head = reinterpret_cast<UnkMapNode*>(node);
+    map->last = reinterpret_cast<UnkMapNode*>(node);
     ++map->count;
 }
 

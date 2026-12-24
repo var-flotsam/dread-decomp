@@ -164,7 +164,7 @@ void fn_71005cfdc0(UnkInfesterBallAI_l5cfdc0* self, bool turn) {
     params.field_0xc = 1;
     params.field_0x3e = 1;
     params.field_0x3f = 1;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->mover), &params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->mover), &params, 1);
 
     self->mover->SetDirection(self->Direction());
     self->mover->SetLastDirection(self->Direction());

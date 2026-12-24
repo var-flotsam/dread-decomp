@@ -210,17 +210,17 @@ void fn_7100f990e0(UnkEnvironmentFade* self, UnkVector4D to, f32 time);
 void fn_7100f9915c(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f991b4(f32 a, f32 b, f32 c, f32 time, UnkEnvironmentFade* self);
 
-// Applies `data`: at once when no preset was applied before or `force` is set, else with the
+// Applies `data`: at once when no preset was applied before or `at_once` is set, else with the
 // times of each group's transition from the previous preset (the group's own times when it has
 // none). Then remembers the preset and its name.
 // NON_MATCHING(minor): register allocation and scheduling only. The key, the time pointers and
 // the found transition sit in other registers; the original computes the two vertical-fog vector
 // addresses one call early (two more moves); some argument set-up and address computations are
 // ordered differently within their blocks.
-void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, bool force) {
+void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, bool at_once) {
     if (!data)
         return;
-    if (self->field_0x18.data == &g_string_pool->empty || force) {
+    if (self->field_0x18.data == &g_string_pool->empty || at_once) {
         UnkEnvironmentFade* fade = self->Fade();
         fn_7100f97f64(0.0f, fade, &data->field_0x4);
         fn_7100f9800c(data->field_0x18, 0.0f, fade);

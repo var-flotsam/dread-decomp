@@ -1,6 +1,7 @@
-// CCaterzillaAIComponent's unit: when the owner has an effect sink (+0x218), sends it an effect block and a
-// kind-6 block to the owner's +0x298, stores the owner's matrix column at +0x146e0 and a flag at +0x146e8;
-// then, when the flag at +0x146dc is set, gives the owner's timeline an id. Names and layouts are placeholders.
+// CCaterzillaAIComponent's unit: when the owner has an enemy movement (+0x218), sends it a state request and
+// a kind-6 block to the owner's +0x298, stores the owner's matrix column at +0x146e0 and a flag at +0x146e8;
+// then, when the flag at +0x146dc is set, gives the owner's timeline an id. Names and layouts are
+// placeholders.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -34,7 +35,7 @@ struct UnkOwner_3f6d90 {
     UnkTimelineComponent* field_0x2e8;
 };
 
-struct UnkSinkState_3f6d90 {
+struct UnkMovementState_3f6d90 {
     u8 pad_0x0[0x89];
     u8 field_0x89;
     u8 pad_0x8a[0x124 - 0x8a];
@@ -73,8 +74,8 @@ struct UnkCaterzilla_3f6d90 {
     u8 field_0x146e8;
 };
 
-static inline bool Differs_3f6d90(void* sink) {
-    UnkSinkState_3f6d90* state = fn_71010cc3a4(sink) == 1 ? reinterpret_cast<UnkSinkState_3f6d90*>(static_cast<u8*>(sink) + 0x8e8) : nullptr;
+static inline bool Differs_3f6d90(void* movement) {
+    UnkMovementState_3f6d90* state = fn_71010cc3a4(movement) == 1 ? reinterpret_cast<UnkMovementState_3f6d90*>(static_cast<u8*>(movement) + 0x8e8) : nullptr;
     return (state->field_0x124 != 0) ^ (state->field_0x89 != 0);
 }
 
@@ -85,8 +86,8 @@ static inline u32 AsU32(const f32& value) {
 }
 
 void fn_71003f6d90(UnkCaterzilla_3f6d90* self) {
-    void* sink = self->owner->field_0x218;
-    if (sink) {
+    void* enemy_movement = self->owner->field_0x218;
+    if (enemy_movement) {
         UnkEffectParams_b0117 effect;
         effect.field_0xc = 0;
         effect.field_0x14 = 0;
@@ -100,7 +101,7 @@ void fn_71003f6d90(UnkCaterzilla_3f6d90* self) {
         effect.field_0x38 = 1;
         effect.field_0x3e = 1;
         effect.field_0x3f = 1;
-        fn_71010c7e6c(static_cast<UnkEffectSink*>(sink), &effect, 1);
+        fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(enemy_movement), &effect, 1);
         UnkMovement_3f6d90* movement = self->owner->field_0x1f0;
         if (movement->field_0xf9) {
             movement->field_0xf9 = 0;
@@ -112,7 +113,7 @@ void fn_71003f6d90(UnkCaterzilla_3f6d90* self) {
         __builtin_memset(params.field_0x20, 0, 16);
         params.vtable = g_unk_7101a25fb0 + 2;
         params.field_0x34 = 6;
-        params.field_0x38 = Differs_3f6d90(sink);
+        params.field_0x38 = Differs_3f6d90(enemy_movement);
         params.field_0x39 = 1;
         params.field_0x18 = 1.0f;
         params.field_0x1c = 1;
@@ -123,7 +124,7 @@ void fn_71003f6d90(UnkCaterzilla_3f6d90* self) {
         u32 z = AsU32(m.m[9]);
         UnkVec3 v = {x, y, z};
         fn_710007b444(self->field_0x146e0, &v);
-        self->field_0x146e8 = Differs_3f6d90(sink);
+        self->field_0x146e8 = Differs_3f6d90(enemy_movement);
     }
     if (!self->field_0x146dc)
         return;

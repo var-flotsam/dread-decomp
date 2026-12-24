@@ -33,9 +33,9 @@ struct UnkNavMeshState_0x5ddf0 {
     u8 pad_0xc[0x258c - 0xc];
     u32 closed_count;  // +0x258c
     u8 pad_0x2590[0x4b10 - 0x2590];
-    // The nodes taken off the open list whose kind is neither 1 nor 2 (fn_71002814e8), which `free_count`
-    // counts, then the node records.
-    u32 free_count;  // +0x4b10
+    // The nodes taken off the open list whose kind is neither 1 nor 2 (fn_71002814e8): their count and the
+    // list. Then the node records.
+    u32 others_count;  // +0x4b10
     u8 pad_0x4b14[0x7094 - 0x4b14];
     u32 node_count;  // +0x7094
     u8 pad_0x7098[0x5dc18 - 0x7098];
@@ -43,12 +43,12 @@ struct UnkNavMeshState_0x5ddf0 {
     u32 status;  // +0x5dc18
     u8 pad_0x5dc1c[4];
     u8 query[0x1b8];  // +0x5dc20
-    void* field_0x5ddd8;  // what the search found: a point (two floats),
-    u16 cell;             // +0x5dde0, its cell
-    u8 side;              // +0x5dde2, and its side
+    f32 found_point[2];      // +0x5ddd8: what the search found, a point (x, y),
+    u16 cell;                // +0x5dde0, its cell
+    u8 side;                 // +0x5dde2, and its side
     u8 pad_0x5dde3;
-    f32 point[2];       // +0x5dde4, no point: the length and the x of the vector from the goal to the start
-    f32 field_0x5ddec;  // the vector's y
+    f32 found_distance;      // +0x5dde4: the length of the vector from the goal to the start
+    f32 found_direction[2];  // +0x5dde8: that vector (x, y)
 };
 static_assert(__builtin_offsetof(UnkNavMeshState_0x5ddf0, closed_count) == 0x258c, "layout");
 static_assert(__builtin_offsetof(UnkNavMeshState_0x5ddf0, node_count) == 0x7094, "layout");
@@ -57,7 +57,7 @@ static_assert(sizeof(UnkNavMeshState_0x5ddf0) == 0x5ddf0, "layout");
 struct UnkNavMeshReach_0x5038 {  // the reachability tester, constructed by fn_71002b4934
     u8 pad_0x0[0x5038];
 };
-struct UnkNavMeshNodePool_0x70 {  // the resource list with its node pool, constructed by fn_7100ebf2fc
+struct UnkNavMeshResourceList_0x70 {  // the resource list with its node pool, constructed by fn_7100ebf2fc
     u8 pad_0x0[0x70];
 };
 
@@ -71,7 +71,7 @@ struct UnkNavMeshManager {
     u32 field_0x62e48;              // 10
     u32 field_0x62e4c;              // 0x57
     base::IAllocator* allocator;  // +0x62e50, the default allocator
-    UnkNavMeshNodePool_0x70 pool;   // +0x62e58
+    UnkNavMeshResourceList_0x70 resource_list;  // +0x62e58
 };
 static_assert(__builtin_offsetof(UnkNavMeshManager, reach) == 0x5ddf8, "UnkNavMeshManager placeholder layout");
 
@@ -81,7 +81,7 @@ static_assert(__builtin_offsetof(UnkNavMeshManager, reach) == 0x5ddf8, "UnkNavMe
 void* fn_7100ec1344(UnkNavMeshManager* self, const base::global::CStrId* name);
 void* fn_7100ec13cc(UnkNavMeshManager* self, const base::global::CStrId* name);
 static_assert(__builtin_offsetof(UnkNavMeshManager, field_0x62e30) == 0x62e30, "UnkNavMeshManager placeholder layout");
-static_assert(__builtin_offsetof(UnkNavMeshManager, pool) == 0x62e58, "UnkNavMeshManager placeholder layout");
+static_assert(__builtin_offsetof(UnkNavMeshManager, resource_list) == 0x62e58, "UnkNavMeshManager placeholder layout");
 static_assert(sizeof(UnkNavMeshManager) == 0x62ec8, "UnkNavMeshManager placeholder layout");
 
 extern UnkNavMeshManager* g_unk_71726a4510;  // the instance; null until first use

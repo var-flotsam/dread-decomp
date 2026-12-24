@@ -35,8 +35,8 @@ static inline void RequestState_l0cc214(UnkSmMachine_A5_b73* self, u32 id) {
 
 // CLEANUP(steering): barrier, __builtin_expect: the two barriers in UnkSmRequest_A5_b73.h keep the states walk and
 // the entered flag; __builtin_expect on `busy` in RequestState_l0cc214 keeps the switch on the fall-through path
-void fn_71010cc214(UnkEffectSink* sink, u32 mode) {
-    auto* self = reinterpret_cast<UnkEnemyMovement_l0cc214*>(sink);
+void fn_71010cc214(UnkEnemyMovementView* movement, u32 mode) {
+    auto* self = reinterpret_cast<UnkEnemyMovement_l0cc214*>(movement);
     UnkSmState_A5_b73* current = self->machine.current;
     if ((current ? current->id : 0x7fffffffu) == mode)
         return;

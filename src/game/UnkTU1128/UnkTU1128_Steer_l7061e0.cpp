@@ -311,6 +311,6 @@ bool fn_71007061e0(UnkSteerTask_l7061e0* self, bool along_side, f32* distance, f
             facing = self->walker->direction;
         request.field_0x18.Set(facing);
     }
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->owner->movement), &request, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->owner->movement), &request, 1);
     return true;
 }

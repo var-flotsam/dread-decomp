@@ -65,18 +65,18 @@ struct UnkPbMap_ovb0015 {
     u32 field_0x8;
     u32 count;                     // 0xc
     base::global::CRntVector<void*> buckets;  // 0x10
-    UnkPbNode_ovb0015* first;      // 0x38
-    UnkPbNode_ovb0015* last;       // 0x40: where the walk starts
+    UnkPbNode_ovb0015* last;       // 0x38
+    UnkPbNode_ovb0015* first;      // 0x40: where the walk starts
 
     UnkPbMap_ovb0015()
-        : allocator(GetDefaultAllocator()), field_0x8(5), count(0), buckets(5), first(nullptr), last(nullptr) {
+        : allocator(GetDefaultAllocator()), field_0x8(5), count(0), buckets(5), last(nullptr), first(nullptr) {
         buckets.Resize(11);
     }
 
     // Drops every node's object, frees the nodes and empties the buckets (keeping them).
     void Clear() {
         if (count) {
-            UnkPbNode_ovb0015* node = last;
+            UnkPbNode_ovb0015* node = first;
             while (node) {
                 UnkPbNode_ovb0015* next = node->next;
                 if (UnkPbCounted_ovb0015* o = node->object) {
@@ -88,8 +88,8 @@ struct UnkPbMap_ovb0015 {
             }
             __builtin_memset(buckets.data, 0, buckets.capacity * u64(8));
             count = 0;
-            first = nullptr;
             last = nullptr;
+            first = nullptr;
         }
     }
 };

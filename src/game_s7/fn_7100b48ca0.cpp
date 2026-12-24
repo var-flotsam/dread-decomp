@@ -56,8 +56,8 @@ template <> UnkEnumType base::reflection::TypeObject<GUI::CMapMenuController::SS
 extern char g_unk_7172763b30[];
 void fn_7100b378f4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100b37688();
-extern UnkBufferParam g_unk_7172763b78;
-extern UnkBufferParam g_unk_7172763bf8;
+extern UnkTimedCurveParams g_unk_7172763b78;
+extern UnkTimedCurveParams g_unk_7172763bf8;
 extern StrIdBase g_unk_7172763c78;
 extern StrIdBase g_unk_7172763c80;
 extern StrIdBase g_unk_7172763c88;
@@ -81,8 +81,8 @@ void InitMapMenuControllerStatics() {
     InitId(&g_unk_7172763d5c.field_0x1c, "IngameMenu");
     InitId(&g_unk_7172763d5c.field_0x24, "#GUI_GENERAL_LABEL_UNKNOWN");
     InitId(&g_unk_7172763d5c.field_0x2c, "ev_doorprof");
-    InitBufferParam(&g_unk_7172763b78, 0.0f, 1.0f, 0.5f, g_unk_7101a1b5a0, fn_7100b228e0);
-    InitBufferParam(&g_unk_7172763bf8, 0.0f, 1.0f, 0.17f, g_unk_7101a1b5a0, fn_7100b228e0);
+    InitTimedCurveParams(&g_unk_7172763b78, 0.0f, 1.0f, 0.5f, g_unk_7101a1b5a0, fn_7100b228e0);
+    InitTimedCurveParams(&g_unk_7172763bf8, 0.0f, 1.0f, 0.17f, g_unk_7101a1b5a0, fn_7100b228e0);
     InitEmptyId(&g_unk_7172763c78);
     InitId(&g_unk_7172763d5c.field_0x34, "Transition");
     InitId(&g_unk_7172763d5c.field_0x3c, "Interaction");

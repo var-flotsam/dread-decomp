@@ -1,7 +1,7 @@
 // behaviortree::CEmmySearchingAction's unit (tools/tu_map.py unit 805): whether the search can be left:
 // false without the owner's movement (+0x218); true when the movement is in mode 4 (fn_71010cc3a4) and
-// the character class has no CCharClassCanBeAbortedTrack, or when the E.M.M.I. AI's timer at +0x29418
-// is running (fn_710002fb70) or its flag at +0x29f26 is set; else the movement's own answer
+// the character class has no CCharClassCanBeAbortedTrack, or when the E.M.M.I. AI's list at +0x29418
+// is not empty (fn_710002fb70) or its flag at +0x29f26 is set; else the movement's own answer
 // (fn_71010cab0c). Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -13,7 +13,7 @@
 
 // As src/game/behaviortree/CInfesterFleeFromTargetAction/CInfesterFleeFromTargetAction.cpp declares it.
 // As src/game/CDoorLifeComponent/CDoorLifeComponent_b44.cpp declares it.
-// A refl_CallWithOwnerChild instantiation in src/clones/clones_06.cpp.
+// A refl_OwnerPlaysTrack instantiation in src/clones/clones_06.cpp.
 
 struct UnkEmmySearchingAction_A3_b67 {
     u8 pad_0x0[0x18];

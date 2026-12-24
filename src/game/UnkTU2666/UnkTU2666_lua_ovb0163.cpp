@@ -10,7 +10,7 @@
 #include "base/animation/CAnimationResource.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/CThreadSafeDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -244,11 +244,11 @@ s32 HUDShowMessage(lua_State* L) {
 
 struct UnkSoundMgr;
 
-static inline base::file::UnkFileDevice* FileDevice_b0163() {
+static inline base::file::UnkPackLoader* PackLoader_b0163() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+        auto* pack_loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(pack_loader);
+        g_unk_7101d4d828 = pack_loader;
     }
     return g_unk_7101d4d828;
 }
@@ -258,11 +258,11 @@ s32 LoadPackSync(lua_State* L) {
     const char* name;
     bool result = false;
     if (fn_71010c0270(L, "s", &name)) {
-        base::file::UnkFileDevice* device = FileDevice_b0163();
+        base::file::UnkPackLoader* pack_loader = PackLoader_b0163();
         bool loaded;
         {
             CFilePathStrId id(name, true);
-            loaded = fn_7100089864(device, &id);
+            loaded = fn_7100089864(pack_loader, &id);
         }
         UnkSoundMgr* sound = g_unk_7101d4d820;
         CFilePathStrId id(name, true);
@@ -276,12 +276,12 @@ s32 UnloadPack(lua_State* L) {
     bool flag;
     bool result = false;
     if (fn_71010c0270(L, "sb", &name, &flag)) {
-        base::file::UnkFileDevice* device = FileDevice_b0163();
+        base::file::UnkPackLoader* pack_loader = PackLoader_b0163();
         {
             CFilePathStrId id(name, true);
-            auto load = reinterpret_cast<bool (*)(base::file::UnkFileDevice*, const CFilePathStrId*, u32)>(
+            auto load = reinterpret_cast<bool (*)(base::file::UnkPackLoader*, const CFilePathStrId*, u32)>(
                 fn_710008987c);
-            result = load(device, &id, flag);
+            result = load(pack_loader, &id, flag);
         }
         UnkSoundMgr* sound = g_unk_7101d4d820;
         CFilePathStrId id(name, true);

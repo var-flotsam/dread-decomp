@@ -1,4 +1,4 @@
-// CAutsniperAIComponent's unit: the component's start. Hands the default effect block and a state-change
+// CAutsniperAIComponent's unit: the component's start. Hands the default state request and a state-change
 // callback to the owner's enemy movement, clears the blend, restarts the animation and listens to it again.
 // Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
@@ -18,7 +18,7 @@
 using base::reflection::ReflectedObject;
 
 struct UnkLayerNode;
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 struct UnkAutsniperAI_ovb0003;
 struct UnkAutsniperAI_l3daa70;
 
@@ -266,7 +266,7 @@ void fn_71003da7a4(UnkAutsniperAI_l3da7a4* self) {
     effect.field_0x52 = 0;
     __builtin_memset(effect.field_0x44, 0, 13);
     effect.field_0x38 = 1;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &effect, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &effect, 1);
 
     UnkCallback_l3da7a4 on_change = {self, reinterpret_cast<void*>(fn_71003db6e0)};
     self->blend.on_change = on_change;

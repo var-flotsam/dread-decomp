@@ -56,7 +56,7 @@ bool fn_710059bb18(UnkGooplotPickAI_l59bb18* self, UnkGooplotPick_l59bb18* out) 
         __builtin_memset(&params.field_0x28, 0, 13);
         params.vtable = g_unk_7101a2e1c0 + 2;
         params.kind = 2;
-        fn_71010c7e6c(static_cast<UnkEffectSink*>(movement), &params, 1);
+        fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(movement), &params, 1);
         out->id = kActionLanding;
         picked = true;
     } else if (!animation) {

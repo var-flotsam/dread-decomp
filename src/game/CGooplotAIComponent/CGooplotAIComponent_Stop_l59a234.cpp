@@ -1,4 +1,4 @@
-// CGooplotAIComponent (unit 851): hands the owner's effect sink a kind-3 parameter block, runs the
+// CGooplotAIComponent (unit 851): hands the owner's enemy movement a kind-3 parameter block, runs the
 // behaviour-tree step, keeps only the owner's yaw, clears the jump points and takes the tunable's step off the
 // jumps left. Names and layouts are placeholders.
 #include "game/CAutsharpAIComponent.h"
@@ -62,7 +62,7 @@ struct UnkGooplotOwner_l59a234 {
     base::math::Vector3 scale_0x84;
     u32 flags_0x90;
     u8 pad_0x94[0x218 - 0x94];
-    UnkEffectSink* sink;  // 0x218
+    UnkEnemyMovementView* movement;  // 0x218
     u8 pad_0x220[0x3c0 - 0x220];
     bool field_0x3c0;  // set when the transform changed
 
@@ -88,10 +88,10 @@ struct UnkGooplotAI_l59a234 {
 };
 
 void fn_710059a234(UnkGooplotAI_l59a234* self, void* arg) {
-    if (UnkEffectSink* sink = self->owner->sink) {
-        if (fn_71010cc3a4(sink) != 3) {
+    if (UnkEnemyMovementView* movement = self->owner->movement) {
+        if (fn_71010cc3a4(movement) != 3) {
             UnkGooplotKind3Params_l59a234 params;
-            fn_71010c7e6c(sink, &params, 1);
+            fn_71010c7e6c(movement, &params, 1);
         }
     }
     fn_7100369d80(reinterpret_cast<UnkWarriorSend_b58*>(self), arg);

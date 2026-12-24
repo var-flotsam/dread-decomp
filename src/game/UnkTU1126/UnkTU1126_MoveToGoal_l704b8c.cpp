@@ -245,7 +245,7 @@ bool fn_7100704b8c(UnkSteering_l704b8c* self, bool look_ahead, f32 range, f32* d
         params.distance = *distance;
         params.look = look;
         params.speed = self->request->speed;
-        fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->owner->movement), &params, 1);
+        fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->owner->movement), &params, 1);
     }
 
     if (base::math::Length(position - target) <= range)

@@ -187,7 +187,7 @@ struct UnkIdMap_b0212 {
 void fn_7100fed6cc(char* self) {
     UnkIdMap_b0212* m = reinterpret_cast<UnkIdMap_b0212*>(self);
     if (m->map_0x8.count) {
-        char* n = reinterpret_cast<char*>(m->map_0x8.tail);
+        char* n = reinterpret_cast<char*>(m->map_0x8.first);
         while (n) {
             char* next = *reinterpret_cast<char**>(n + 0x38);
             fn_7101005d8c(n);
@@ -196,8 +196,8 @@ void fn_7100fed6cc(char* self) {
         }
         __builtin_memset(m->map_0x8.buckets.data, 0, (u64)m->map_0x8.buckets.capacity * sizeof(char*));
         m->map_0x8.count = 0;
-        m->map_0x8.head = nullptr;
-        m->map_0x8.tail = nullptr;
+        m->map_0x8.last = nullptr;
+        m->map_0x8.first = nullptr;
     }
     m->map_0x8.buckets.Free();
     m->id_0x0.~UnkStrIdMemberOf();
@@ -214,7 +214,7 @@ struct UnkIdMapNode_b0212 {
 void fn_7100fee034(char* self) {
     UnkIdMap_b0212* m = reinterpret_cast<UnkIdMap_b0212*>(self);
     if (m->map_0x8.count) {
-        UnkIdMapNode_b0212* n = reinterpret_cast<UnkIdMapNode_b0212*>(m->map_0x8.tail);
+        UnkIdMapNode_b0212* n = reinterpret_cast<UnkIdMapNode_b0212*>(m->map_0x8.first);
         while (n) {
             UnkIdMapNode_b0212* next = n->next;
             fn_7100fed6cc(reinterpret_cast<char*>(n->value));
@@ -224,8 +224,8 @@ void fn_7100fee034(char* self) {
         }
         __builtin_memset(m->map_0x8.buckets.data, 0, (u64)m->map_0x8.buckets.capacity * sizeof(char*));
         m->map_0x8.count = 0;
-        m->map_0x8.head = nullptr;
-        m->map_0x8.tail = nullptr;
+        m->map_0x8.last = nullptr;
+        m->map_0x8.first = nullptr;
     }
     fn_7100fee158(reinterpret_cast<char*>(&m->map_0x8));
     m->id_0x0.~UnkStrIdMemberOf();

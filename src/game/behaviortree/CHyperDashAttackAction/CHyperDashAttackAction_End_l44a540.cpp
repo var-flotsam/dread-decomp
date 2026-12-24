@@ -1,5 +1,5 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): the node's end. Clears the dash's
-// blackboard record and the commander's flag; a dash that was under way resets the owner's effect sink
+// blackboard record and the commander's flag; a dash that was under way resets the owner's enemy movement
 // and drops the weak handle at +0xa0, and unless the node ended with status 5 the owner's timeline gets
 // its id with the mask of all timeline layers. Names and layouts are placeholders.
 #include "base/global/timeline/TLayers.h"
@@ -20,13 +20,13 @@ using base::reflection::CClass;
 
 // Signatures as other files declare them.
 struct UnkSelf;
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 // The blackboard record the dash sets.
 extern const u64 g_unk_71016496a8;  // a timeline id, reached through the GOT
 
-// The block sent to the effect sink (vtable g_unk_7101a24db8).
-struct UnkSinkParams_l44a540 {
+// The state request sent to the enemy movement (vtable g_unk_7101a24db8).
+struct UnkStateRequest_l44a540 {
     void** vtable;
     u8 pad_0x8[4];
     u8 field_0xc;
@@ -62,7 +62,7 @@ struct UnkDashAI_l44a540 {
 
 struct UnkDashActor_l44a540 {
     u8 pad_0x0[0x218];
-    UnkEffectSink* sink;  // 0x218
+    UnkEnemyMovementView* movement;  // 0x218
     u8 pad_0x220[0x20];
     UnkDashAI_l44a540* ai;  // 0x240
     u8 pad_0x248[0x2e8 - 0x248];
@@ -94,8 +94,8 @@ void fn_710044a540(UnkHyperDashAttackAction_l44a540* self, s32 status) {
         return;
     self->dashing = false;
     if (commander && commander->mode != 1) {
-        if (UnkEffectSink* sink = self->actor->sink) {
-            UnkSinkParams_l44a540 params;
+        if (UnkEnemyMovementView* movement = self->actor->movement) {
+            UnkStateRequest_l44a540 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
             __builtin_memset(params.field_0x18, 0, 13);
@@ -107,7 +107,7 @@ void fn_710044a540(UnkHyperDashAttackAction_l44a540* self, s32 status) {
             params.field_0x52 = 0;
             __builtin_memset(params.field_0x44, 0, 13);
             params.field_0x38 = 1;
-            fn_71010c7e6c(sink, &params, 1);
+            fn_71010c7e6c(movement, &params, 1);
         }
     }
     if (WeakHandle* handle = self->handle) {

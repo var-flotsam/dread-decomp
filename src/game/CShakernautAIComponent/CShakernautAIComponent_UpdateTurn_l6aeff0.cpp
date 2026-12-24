@@ -186,7 +186,7 @@ void fn_71006aeff0(UnkShakernautAI_l6aeff0* self, f32 dt, bool flag) {
         UnkNavTurnParams_l6aeff0 turn;
         UnkMoveParams_l6aeff0 move;
         move.dir.Set(-movement->Direction());
-        fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &move, 0);
+        fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &move, 0);
         turn.dir.Set(-movement->Direction());
         fn_71006f4b0c(self->owner->field_0x298, &turn, 0);
         movement->SetLastDirection(-movement->Direction());

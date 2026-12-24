@@ -17,7 +17,7 @@ extern char g_unk_71726f8100[];
 
 void CNailongThornMovementComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726f8118.ids);
-    InitClassId(&g_unk_71726f8118.field_0x18, "NailongThornMovementComponent");
+    InitRegisteredId(&g_unk_71726f8118.field_0x18, "NailongThornMovementComponent");
     InitId(&g_unk_71726f8118.field_0x20, "fDamageNailongThorn");
     InitId(&g_unk_71726f8118.field_0x28, "fDamageDepthornBall");
     fn_7100622d34();

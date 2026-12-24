@@ -1,5 +1,5 @@
-// CGooplotAIComponent unit: launches the Gooplot along a direction, sends its movement an effect block and its
-// animation an action, and sets two flags on the owner's +0x228. Names and layouts are placeholders.
+// CGooplotAIComponent unit: launches the Gooplot along a direction, sends its movement a state request and
+// its animation an action, and sets two flags on the owner's +0x228. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
@@ -86,7 +86,7 @@ void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVe
     __builtin_memset(&params.field_0x28, 0, 13);
     params.vtable = g_unk_7101a2e1c0 + 2;
     params.kind = 2;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &params, 1);
 
     void* animation = self->owner->animation;
     const bool raised = self->field_0x14870;

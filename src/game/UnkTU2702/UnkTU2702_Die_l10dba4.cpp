@@ -254,7 +254,7 @@ bool fn_710110dba4(UnkDeathAI_l10dba4* self, const UnkDeathMessage_l10dba4* mess
         if (void* movement = self->owner->field_0x218) {
             if (stop) {
                 UnkStopParams_l10dba4 params;
-                fn_71010c7e6c(static_cast<UnkEffectSink*>(movement), &params, 1);
+                fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(movement), &params, 1);
             } else {
                 fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(movement), false);
             }

@@ -22,9 +22,9 @@ using base::reflection::AttributeKey;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using unk_static_init::UnkEnumType;
-using unk_static_init::UnkNamedValueTmp;
+using unk_static_init::UnkInlineValueTmp;
 
-// A reflected value of any type (its storage and its type's hooks, as UnkNamedValueTmp lays them
+// A reflected value of any type (its storage and its type's hooks, as UnkInlineValueTmp lays them
 // out), set up from a string id by the type's +0x38 hook and torn down by its +0x40 hook.
 struct UnkReflAnyValue {
     u64 storage;
@@ -32,10 +32,10 @@ struct UnkReflAnyValue {
 
     UnkReflAnyValue(const CStrId& from, const CType* t) {
         auto* hooks = reinterpret_cast<unk_static_init::UnkValueType*>(const_cast<CType*>(t));
-        auto init = hooks->init;
+        auto move_construct = hooks->move_construct;
         type = hooks;
-        if (init)
-            init(this, &from);
+        if (move_construct)
+            move_construct(this, &from);
     }
     ~UnkReflAnyValue() {
         if (type) {
@@ -70,9 +70,9 @@ struct UnkReflAnyList {
 };
 
 struct UnkStruct_71729e0ab0;
-void ConstructErasedValueVectorFromArray(UnkStruct_71729e0ab0* self, UnkNamedValueTmp* values, u64 count);
+void ConstructErasedValueVectorFromArray(UnkStruct_71729e0ab0* self, UnkInlineValueTmp* values, u64 count);
 inline UnkReflAnyList::UnkReflAnyList(UnkReflAnyValue&& first) {
-    ConstructErasedValueVectorFromArray(reinterpret_cast<UnkStruct_71729e0ab0*>(this), reinterpret_cast<UnkNamedValueTmp*>(&first), 1);
+    ConstructErasedValueVectorFromArray(reinterpret_cast<UnkStruct_71729e0ab0*>(this), reinterpret_cast<UnkInlineValueTmp*>(&first), 1);
 }
 
 // The types: the sublayer dictionary (built in this unit), the actor group dictionary, and two

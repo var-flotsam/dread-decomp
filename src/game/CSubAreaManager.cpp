@@ -15,7 +15,7 @@
 #include "base/core/CBaseObject.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/CThreadSafeDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntFile.h"
@@ -450,7 +450,7 @@ using base::input::UnkRumbleManager;
 // The collision manager singleton (src/game/CCollisionComponent/fn_7100863a8c.cpp).
 struct UnkManager_7100863a8c;
 
-// The file device singleton and the sound manager (src/game/CGameManager.cpp).
+// The pack loader singleton and the sound manager (src/game/CGameManager.cpp).
 struct UnkSoundMgr;
 
 void fn_7100ee48ec(CSubAreaManager* self);
@@ -491,7 +491,7 @@ static inline void ResetMainCameraCtrl() {
 
 // Resets the manager: releases its ids, leaves the current and previous sub-areas (and the one at
 // +0x858), resets the main camera's controller when it is the CAnimatedCameraCtrl one, handles the
-// queued requests, tells the GUI, the entities and the file device to drop the loaded ids, and
+// queued requests, tells the GUI, the entities and the pack loader to drop the loaded ids, and
 // empties the arrays.
 // NON_MATCHING(minor): register allocation and block layout only: the collision manager's GOT
 // address is loaded inside the +0x930 branch and again before the collider loop instead of once
@@ -584,19 +584,19 @@ void CSubAreaManager_Reset(CSubAreaManager* self) {
         self->field_0x930 = nullptr;
     }
 
-    base::file::UnkFileDevice* device = g_unk_7101d4d828;
-    if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+    base::file::UnkPackLoader* loader = g_unk_7101d4d828;
+    if (!loader) {
+        loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     base::global::CRntVector<UnkPathIdMember>* paths = &self->field_0x388;
     for (s32 i = (s32)paths->count - 1; i != -1; --i) {
-        fn_710008987c(device, reinterpret_cast<const CFilePathStrId*>(fn_710008c174(paths, i)), 0);
+        fn_710008987c(loader, reinterpret_cast<const CFilePathStrId*>(fn_710008c174(paths, i)), 0);
         fn_7100108c94(g_unk_7101d4d820, reinterpret_cast<const CFilePathStrId*>(fn_710008c174(paths, i)));
     }
     fn_7100ee48ec(self);
-    fn_7100089894(device);
+    fn_7100089894(loader);
     paths->Clear();
 
     fn_710109d0c0();

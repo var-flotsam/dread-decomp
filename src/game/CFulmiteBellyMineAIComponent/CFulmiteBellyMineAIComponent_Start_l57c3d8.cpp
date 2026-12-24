@@ -256,7 +256,7 @@ void fn_710057c3d8(UnkMineAI_l57c3d8* self) {
         up = Vector3(self->direction.x, self->direction.y, 0.0f);
     }
     params.up.Set(up);
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->movement), &params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->movement), &params, 1);
     self->movement->Activate();
     self->sound = g_unk_7108b6c460;
 }

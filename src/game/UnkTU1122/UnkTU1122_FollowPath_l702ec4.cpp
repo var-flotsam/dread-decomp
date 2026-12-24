@@ -74,7 +74,7 @@ void fn_7100702ec4(UnkHandler_l702ec4* self, f32 dt) {
         params.dir.Set(dir);
     else
         params.dir.Set(Vector3(-dir.x, -dir.y, -dir.z));
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->owner->movement), &params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->owner->movement), &params, 1);
 
     UnkPathFollower_l702ec4* follower = self->owner->follower;
     if (follower && !fn_710035e53c(reinterpret_cast<char*>(&follower->path)) && fn_7100703058(self))

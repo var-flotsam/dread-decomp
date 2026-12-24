@@ -12,7 +12,7 @@
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -690,11 +690,11 @@ void fn_7100dffd48(UnkGameManager* manager) {
 struct UnkSoundMgr;
 extern const CStrId g_unk_71727bedd0 __attribute__((visibility("hidden")));
 
-static inline base::file::UnkFileDevice* FileDevice() {
+static inline base::file::UnkPackLoader* PackLoader() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+        auto* loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     return g_unk_7101d4d828;
 }
@@ -718,11 +718,11 @@ void fn_7100e00900(UnkGameManager* manager, bool load, bool unused) {
     char path[0x200];
     sprintf(path, "/packs/players/%s.pkg", CStr(IdText(g_unk_71727bedd0)));
     CFilePathStrId id(path, true);
-    base::file::UnkFileDevice* device = FileDevice();
+    base::file::UnkPackLoader* loader = PackLoader();
     UnkFileRequestArgs args = {0, 0};
-    fn_7100089754(device, &id, 0, 9, &args);
+    fn_7100089754(loader, &id, 0, 9, &args);
     fn_7100107b74(g_unk_7101d4d820, &id);
-    fn_71000898c4(FileDevice());
+    fn_71000898c4(PackLoader());
 }
 
 // ---- fn_7100de8e18

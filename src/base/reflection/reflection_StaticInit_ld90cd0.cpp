@@ -28,10 +28,10 @@ void fn_7100d8ca4c(UnkReflType* self, const base::global::CStrId& name, UnkReflT
 void fn_7100d8c56c();
 struct UnkStruct_71729e0ab0;
 namespace unk_static_init {
-struct UnkNamedValueTmp;
+struct UnkInlineValueTmp;
 }
-using unk_static_init::UnkNamedValueTmp;
-void ConstructErasedValueVectorFromArray(UnkStruct_71729e0ab0*, UnkNamedValueTmp*, u64);
+using unk_static_init::UnkInlineValueTmp;
+void ConstructErasedValueVectorFromArray(UnkStruct_71729e0ab0*, UnkInlineValueTmp*, u64);
 
 // A value's type as its copies see it: the hooks to copy and to tear down a value.
 struct UnkValueOps_d90cd0 {
@@ -66,7 +66,7 @@ struct UnkValueCopy_d90cd0 {
 inline void InitValueList_d90cd0(ErasedValueVector* list, const UnkValue& from) {
     {
         UnkValueCopy_d90cd0 copy(from);
-        ConstructErasedValueVectorFromArray(reinterpret_cast<UnkStruct_71729e0ab0*>(list), reinterpret_cast<UnkNamedValueTmp*>(&copy), 1);
+        ConstructErasedValueVectorFromArray(reinterpret_cast<UnkStruct_71729e0ab0*>(list), reinterpret_cast<UnkInlineValueTmp*>(&copy), 1);
     }
     fn_7100000250(fn_7100d8ce3c, list, &g_unk_7101a19000);
 }

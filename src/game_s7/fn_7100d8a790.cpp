@@ -151,7 +151,7 @@ extern TypeConverter g_unk_71727b6bc0;
 struct UnkHandleSet_ld8a538;
 struct WeakHandle;
 UnkHandleSet_ld8a538* fn_7100d8a538(UnkHandleSet_ld8a538* self, WeakHandle* const* other);
-extern UnkNamedValue g_unk_71727b6be0;
+extern UnkInlineValue g_unk_71727b6be0;
 
 void InitStatics_CEntityCollectionTypes() {
     InitHeaderIds(&g_unk_71727b85d8.ids);
@@ -305,5 +305,5 @@ void InitStatics_CEntityCollectionTypes() {
                    reinterpret_cast<TypeConverter::Function>(fn_7100d8a39c));
     InitConversion(&g_unk_71727b6bc0, fn_7100231c1c, &g_type_CGameLink_CEntity,
                    reinterpret_cast<TypeConverter::Function>(fn_7100d8a538));
-    InitNamedValue(&g_unk_71727b6be0, "oBBox", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
+    InitInlineId(&g_unk_71727b6be0, "oBBox", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
 }

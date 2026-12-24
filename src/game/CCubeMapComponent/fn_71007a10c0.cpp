@@ -18,5 +18,5 @@ void CCubeMapComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172718d68.ids);
     fn_710079d3b0();
     fn_710009ec00(g_unk_7172718d54, g_unk_7172718d68.field_0x48);
-    InitClassId(&g_unk_7172718d68.field_0x20, "CCubeMapComponent");
+    InitRegisteredId(&g_unk_7172718d68.field_0x20, "CCubeMapComponent");
 }

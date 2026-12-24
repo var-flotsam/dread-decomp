@@ -142,7 +142,7 @@ void InitCentralUnitComponentStatics() {
     }
     __cxa_atexit(fn_710009891c, &g_type_CRntVector_CCentralUnitComponent_SStartPointInfo, g_unk_7101a19000);
     fn_710009ec00(g_unk_71727147a0, &g_type_CRntVector_CCentralUnitComponent_SStartPointInfo);
-    InitClassId(&g_unk_71727153d8.field_0x28, "CentralUnit");
+    InitRegisteredId(&g_unk_71727153d8.field_0x28, "CentralUnit");
     {
         CStrId n("CCentralUnitComponent::SStartPointInfo", true);
         fn_710076cdd0(&g_type_CCentralUnitComponent_SStartPointInfo, n, nullptr, nullptr, fn_710076cc60, nullptr);

@@ -1288,7 +1288,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71006869e8> {
     static char* get(char* s) { return fn_7100c0ccc8(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71006869e8, 0x8>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71006869e8, 0x8>(char*);
 struct UnkClone_fn_7100686ac8;
 extern char g_unk_7101a24060[];
 extern char g_unk_7101a60490[];

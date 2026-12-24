@@ -1,9 +1,9 @@
 // Unit 2702 (hint CAIComponent): two AI component handlers working on the owner's attached objects.
 // fn_71011051fc lets its handler (+0x1610) update the owner, then, when the owner's +0x1e0 object has a
 // name, builds "<name><suffix>" (the suffix is a global string whose use counter is bumped) and calls
-// the script function of that name with the owner. fn_710110fec0 turns the owner's effect object
-// (+0x218) to the owner's up axis (matrix column 1), sends it a parameter block whose two vectors are
-// the object's own direction (vtable slot 0x370), and clears the object's flag at +0x1a08. Names and
+// the script function of that name with the owner. fn_710110fec0 turns the owner's enemy movement
+// (+0x218) to the owner's up axis (matrix column 1), sends it a state request whose two vectors are
+// the movement's own direction (vtable slot 0x370), and clears its flag at +0x1a08. Names and
 // layouts are placeholders.
 #include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
@@ -98,15 +98,15 @@ void fn_71011051fc(UnkScriptAI_b0269* self) {
     }
 }
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
-struct UnkEffectObject_b0269 {
+struct UnkEnemyMovement_b0269 {
     void** vtable;
     u8 pad_0x8[0x1a00];
     u8 field_0x1a08;
 
     base::math::Vector3 vf_0x370() {
-        return reinterpret_cast<base::math::Vector3 (*)(UnkEffectObject_b0269*)>(vtable[0x370 / 8])(this);
+        return reinterpret_cast<base::math::Vector3 (*)(UnkEnemyMovement_b0269*)>(vtable[0x370 / 8])(this);
     }
 };
 
@@ -115,7 +115,7 @@ struct UnkDirected_b0269 {
     u8 flag;
 };
 
-struct UnkEffectParams_b0269 {
+struct UnkStateRequest_b0269 {
     void** vtable;
     u8 pad_0x8[4];
     u8 field_0xc;
@@ -137,28 +137,28 @@ struct UnkEffectParams_b0269 {
     u8 field_0x52;
 };
 
-struct UnkEffectOwner_b0269 {
+struct UnkMovementOwner_b0269 {
     u8 pad_0x0[0x38];
     base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x1a0];
-    UnkEffectObject_b0269* effect;  // 0x218
+    UnkEnemyMovement_b0269* movement;  // 0x218
 };
 
-struct UnkEffectAI_b0269 {
+struct UnkMovementAI_b0269 {
     u8 pad_0x0[0x30];
-    UnkEffectOwner_b0269* owner;  // 0x30
+    UnkMovementOwner_b0269* owner;  // 0x30
 };
 
-void fn_71010cb518(UnkEffectObject_b0269* effect, const base::math::Vector3* dir);
+void fn_71010cb518(UnkEnemyMovement_b0269* movement, const base::math::Vector3* dir);
 
-void fn_710110fec0(UnkEffectAI_b0269* self) {
-    UnkEffectObject_b0269* effect = self->owner->effect;
-    if (!effect)
+void fn_710110fec0(UnkMovementAI_b0269* self) {
+    UnkEnemyMovement_b0269* movement = self->owner->movement;
+    if (!movement)
         return;
     const base::math::Matrix44& m = fn_710002614c(&self->owner->xform);
     base::math::Vector3 up(m.m[1], m.m[5], m.m[9]);
-    fn_71010cb518(effect, &up);
-    UnkEffectParams_b0269 params;
+    fn_71010cb518(movement, &up);
+    UnkStateRequest_b0269 params;
     params.field_0xc = 0;
     params.field_0x14 = 0;
     __builtin_memset(&params.field_0x18, 0, 13);
@@ -171,13 +171,13 @@ void fn_710110fec0(UnkEffectAI_b0269* self) {
     params.field_0x38 = 1;
     params.field_0x3e = 1;
     params.field_0x3f = 1;
-    base::math::Vector3 dir = self->owner->effect->vf_0x370();
+    base::math::Vector3 dir = self->owner->movement->vf_0x370();
     params.field_0x28.dir = dir;
     params.field_0x28.flag = 1;
     params.field_0x18.dir = dir;
     params.field_0x18.flag = 1;
     u16 both = 0x101;
     __builtin_memcpy(&params.field_0x51, &both, 2);
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->owner->effect), &params, 1);
-    self->owner->effect->field_0x1a08 = 0;
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->owner->movement), &params, 1);
+    self->owner->movement->field_0x1a08 = 0;
 }

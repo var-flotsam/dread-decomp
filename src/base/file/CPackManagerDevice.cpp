@@ -1,7 +1,7 @@
 // base::file::CPackManagerDevice's unit (tools/tu_map.py unit 66: 0x7100089284-0x710008b6d4): the
 // device over the game's .pkg packs ("packs", 0x88 bytes; the name comes from reflection) and the
-// pack sets object that queues pack loads for its "PackLoaderThread" (0x1348 bytes,
-// base/file/UnkFileDevice.h). Names and layouts are placeholders inferred from the code.
+// pack loader that queues pack loads for its "PackLoaderThread" (0x1348 bytes,
+// base/file/UnkPackLoader.h). Names and layouts are placeholders inferred from the code.
 
 #include <stdio.h>
 
@@ -13,7 +13,7 @@
 #include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkVtableList.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -101,7 +101,7 @@ static_assert(sizeof(CPackManagerDevice) == 0x88, "CPackManagerDevice layout");
 using base::UnkStrIdMemberOf;
 using base::file::CPackManagerDevice;
 using base::file::DefaultFindFlags;
-using base::file::UnkFileDevice;
+using base::file::UnkPackLoader;
 using base::file::UnkPack;
 using base::file::UnkPackFindFlags;
 using base::file::UnkPackFindResult;
@@ -116,13 +116,13 @@ static inline const char* PathText(const CFilePathStrId& id) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The pack sets object (base/file/UnkFileDevice.h).
+// The pack loader (base/file/UnkPackLoader.h).
 
 // The pack sets singleton (created on first use).
-static inline UnkFileDevice* PackSets() {
+static inline UnkPackLoader* PackLoader() {
     if (!g_unk_7101d4d828) {
-        auto* p = static_cast<UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        UnkFileDeviceConstruct(p);
+        auto* p = static_cast<UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        UnkPackLoaderConstruct(p);
         g_unk_7101d4d828 = p;
     }
     return g_unk_7101d4d828;
@@ -132,7 +132,7 @@ static inline UnkFileDevice* PackSets() {
 void fn_710008b924(void* base_object);
 
 // The destructor's body: the ring's paths are released last to first, then the base object.
-static inline void Destroy(UnkFileDevice* self) {
+static inline void Destroy(UnkPackLoader* self) {
     self->vtable = g_unk_7101a1b0e8 + 0x10;
     fn_7100066918(&self->mutex);
     for (UnkPathSlot* slot = &self->slots[128]; slot != self->slots;)
@@ -141,18 +141,18 @@ static inline void Destroy(UnkFileDevice* self) {
 }
 
 // Its destructor.
-void fn_7100089460(UnkFileDevice* self) {
+void fn_7100089460(UnkPackLoader* self) {
     Destroy(self);
 }
 
 // Its deleting destructor.
-void fn_7100089510(UnkFileDevice* self) {
+void fn_7100089510(UnkPackLoader* self) {
     Destroy(self);
     operator delete(self);
 }
 
 // Puts a request for `path` in the next ring slot (overwriting the oldest).
-static inline void Enqueue(UnkFileDevice* self, const UnkStrIdMemberOf<g_file_path_pool>& path, bool a, u32 b,
+static inline void Enqueue(UnkPackLoader* self, const UnkStrIdMemberOf<g_file_path_pool>& path, bool a, u32 b,
                            const UnkPathRequestArgs& args) {
     fn_710006691c(&self->mutex);
     UnkPathSlot& slot = self->slots[self->next];
@@ -171,19 +171,19 @@ static inline void Enqueue(UnkFileDevice* self, const UnkStrIdMemberOf<g_file_pa
 // address right after loading the ring index (before the index and count stores) and keeps it in
 // x22, ours computes it after them into the device's register. fn_7100089cf8 inlines the same
 // Enqueue and matches.
-bool fn_7100089668(UnkFileDevice* self, const UnkPathRequestArgs& args) {
+bool fn_7100089668(UnkPackLoader* self, const UnkPathRequestArgs& args) {
     Enqueue(self, reinterpret_cast<const UnkStrIdMemberOf<g_file_path_pool>&>(g_empty_file_path_id), false, 0x7fffffff,
             args);
     return true;
 }
 
 // Serves the queued requests.
-bool fn_71000898c8(UnkFileDevice* self);
+bool fn_71000898c8(UnkPackLoader* self);
 
 // The "PackLoaderThread" entry (fn_71000895c8 starts it): serves the requests each time the event
 // is signalled, while the object runs.
 void fn_7100089af8(void* arg) {
-    UnkFileDevice* self = PackSets();
+    UnkPackLoader* self = PackLoader();
     while (self->running) {
         fn_710006669c(&self->event);
         fn_71000898c8(self);
@@ -191,7 +191,7 @@ void fn_7100089af8(void* arg) {
 }
 
 // Queues every file of the pack set `path` (value 9, no words). False when the set can't be listed.
-bool fn_7100089cf8(UnkFileDevice* self, const CFilePathStrId& path) {
+bool fn_7100089cf8(UnkPackLoader* self, const CFilePathStrId& path) {
     UnkFilePathList list;
     if (!fn_710008c3bc(self->base_0x8, path, &list))
         return false;

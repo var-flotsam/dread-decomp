@@ -52,7 +52,7 @@ struct UnkOwner_l480aa8 {
     u8 pad_0x0[0x38];
     base::math::Matrix44 xform;
     u8 pad_0x78[0x1a0];
-    UnkEffectSink* movement;  // 0x218
+    UnkEnemyMovementView* movement;  // 0x218
     UnkWeakTarget* animation;  // 0x220
     u8 pad_0x228[0x18];
     ReflectedObject* ai;  // 0x240
@@ -108,7 +108,7 @@ bool fn_7100480aa8(UnkChangeWallAttack_l480aa8* self, const UnkEvent_l480aa8* ev
             ++action->name->reads;
             if (action->name != &g_string_pool->empty &&
                 CRntString_Contains(&action->name->string, "attack_walljump_end")) {
-                UnkEffectSink* movement = self->owner->movement;
+                UnkEnemyMovementView* movement = self->owner->movement;
                 ReflectedObject* ai = self->owner->ai;
                 ReflectedObject* warrior = ai && IsChozoWarrior_l480aa8(ai) ? ai : nullptr;
                 UnkWeakTarget* animation = self->owner->animation;

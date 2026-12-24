@@ -228,7 +228,7 @@ void fn_7100679410(base::reflection::ReflectedObject* ai, bool force) {
             effect.field_0x52 = 0;
             Clear(effect.field_0x44);
             effect.field_0x38 = 1;
-            fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &effect, 1);
+            fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &effect, 1);
             if (movement->field_0xf9) {
                 movement->field_0xf9 = false;
                 movement->vf_0x260();

@@ -39,7 +39,7 @@ void CXParasiteAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_717270b898.ids);
     InitEnum(&base::reflection::TypeObject<CXParasiteAIComponent::EXParasiteBehaviorType, UnkEnumType>::object, "CXParasiteAIComponent::EXParasiteBehaviorType", fn_71006e590c, fn_71006e5520,
              g_unk_717270b828, &g_unk_717270b830, fn_71006ebac8, &g_unk_717270b850, fn_71006ebad4);
-    InitClassId(&g_unk_717270b898.field_0x18, "CXParasiteAIComponent");
+    InitRegisteredId(&g_unk_717270b898.field_0x18, "CXParasiteAIComponent");
     InitId(&g_unk_717270b898.field_0x20, "v3StayPos");
     InitId(&g_unk_717270b898.field_0x28, "v3PowerBombPos");
     InitId(&g_unk_717270b898.field_0x30, "fInitTime");

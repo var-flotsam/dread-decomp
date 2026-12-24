@@ -18,7 +18,7 @@ extern char g_unk_71726f4318[];
 void CKraidNailMovementComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726f4320.ids);
     InitId(&g_unk_71726f4320.field_0x18, "fDamageKraidSpinningNails");
-    InitClassId(&g_unk_71726f4320.field_0x20, "CKraidNailMovementComponent");
+    InitRegisteredId(&g_unk_71726f4320.field_0x20, "CKraidNailMovementComponent");
     InitId(&g_unk_71726f4320.field_0x28, "kraid");
     fn_7100606184();
     fn_710009ec00(g_unk_71726f4318, g_unk_71726f4320.field_0x38);

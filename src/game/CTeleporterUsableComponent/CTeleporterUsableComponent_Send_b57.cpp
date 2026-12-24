@@ -1,7 +1,7 @@
 // CTeleporterUsableComponent unit (tools/tu_map.py): fn_7100a8f594 runs the base step (fn_7100a9fa34), sends
 // the floating prop found for the actor (+0x30, fn_71007e4924) the key of the id table's (fn_7100031894)
-// string id at +0xb10 with mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h), then forwards a
-// disabling input request (fn_7100872460) to the player's (fn_7100dec788) input component at +0x1d8.
+// string id at +0xb10 with mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h), then has the
+// player's (fn_7100dec788) input component at +0x1d8 heard again (fn_7100872460).
 // fn_7100a8eff8, for an event of kind 1, sends the id at +0xb08's key the same way, then unlinks the
 // listener at +0x568 from the target of the weak handle at +0x580 (fn_710117b3f0) and drops the handle.
 // Names are placeholders.

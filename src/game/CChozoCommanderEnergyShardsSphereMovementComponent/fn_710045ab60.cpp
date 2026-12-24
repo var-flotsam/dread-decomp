@@ -25,7 +25,7 @@ void CChozoCommanderEnergyShardsSphereMovementComponent_InitStatics() {
     g_unk_71726c9de0.field_0x40 = true;
     InitId(&g_unk_71726c9de0.field_0x18, "chozocommanderenergyshardsfragment");
     InitId(&g_unk_71726c9de0.field_0x20, "fDamageChozoCommanderEnergyShardsSphere");
-    InitClassId(&g_unk_71726c9de0.field_0x28, "CChozoCommanderEnergyShardsSphereMovementComponent");
+    InitRegisteredId(&g_unk_71726c9de0.field_0x28, "CChozoCommanderEnergyShardsSphereMovementComponent");
     fn_7100459b48();
     fn_710009ec00(g_unk_71726c9dd8, g_unk_71726c9de0.field_0x48);
 }

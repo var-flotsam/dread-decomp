@@ -85,25 +85,25 @@ inline void InitConversion(TypeConverter* c, UnkEnumType* (*from_type)(),
 namespace unk_static_init {
 
 // The type object behind a typed value (base::reflection::CType): its copy-construct (+0x30), move-construct
-// (+0x38, `init` here) and destroy (+0x40) functions.
+// (+0x38) and destroy (+0x40) functions.
 struct UnkValueType {
     u8 pad_0x0[0x30];
-    void (*copy)(void* value, const void* from);
-    void (*init)(void* value, const CStrId* name);
+    void (*copy_construct)(void* value, const void* from);
+    void (*move_construct)(void* value, const CStrId* from);
     void (*destroy)(void* value);
 };
 
 // A static value held in place with its type (base::reflection::InlineValue's layout), here a string id such
 // as "Min" or "pShape": its type is fetched, any previous value destroyed, then the id moved in.
-struct UnkNamedValue {
+struct UnkInlineValue {
     u64 field_0x0;
     UnkValueType* type;
 };
 
-inline void InitNamedValue(UnkNamedValue* v, const char* name,
+inline void InitInlineId(UnkInlineValue* v, const char* str,
                                   UnkEnumType* (*type_getter)(), void (*dtor)(void*)) {
     {
-        CStrId n(name, true);
+        CStrId id(str, true);
         v->type = nullptr;
         UnkValueType* t = reinterpret_cast<UnkValueType*>(type_getter());
         if (v->type) {
@@ -111,8 +111,8 @@ inline void InitNamedValue(UnkNamedValue* v, const char* name,
             v->type = nullptr;
         }
         v->type = t;
-        if (t->init)
-            t->init(v, &n);
+        if (t->move_construct)
+            t->move_construct(v, &id);
     }
     fn_7100000250(dtor, v, g_unk_7101a19000);
 }
@@ -122,19 +122,19 @@ inline void InitNamedValue(UnkNamedValue* v, const char* name,
 namespace unk_static_init {
 
 // A temporary copy of such a value, handed to an object's constructor.
-struct UnkNamedValueTmp {
+struct UnkInlineValueTmp {
     u64 field_0x0;
     UnkValueType* type;
 
-    explicit UnkNamedValueTmp(const UnkNamedValue& from) {
+    explicit UnkInlineValueTmp(const UnkInlineValue& from) {
         type = nullptr;
         UnkValueType* t = from.type;
-        if (t->copy) {
+        if (t->copy_construct) {
             type = t;
-            t->copy(this, &from);
+            t->copy_construct(this, &from);
         }
     }
-    ~UnkNamedValueTmp() {
+    ~UnkInlineValueTmp() {
         if (type) {
             type->destroy(this);
             type = nullptr;
@@ -145,11 +145,11 @@ struct UnkNamedValueTmp {
 // An object built from such a value of this unit (through a temporary copy) by its own constructor, which
 // takes the values and how many there are; its destructor is passed to __cxa_atexit.
 template <class T>
-inline void InitFromNamedValue(T* obj, const UnkNamedValue& from,
-                               void (*ctor)(T*, UnkNamedValueTmp*, u64),
+inline void InitFromInlineValue(T* obj, const UnkInlineValue& from,
+                               void (*ctor)(T*, UnkInlineValueTmp*, u64),
                                void (*dtor)(void*)) {
     {
-        UnkNamedValueTmp tmp(from);
+        UnkInlineValueTmp tmp(from);
         ctor(obj, &tmp, 1);
     }
     fn_7100000250(dtor, obj, g_unk_7101a19000);
@@ -159,7 +159,7 @@ inline void InitFromNamedValue(T* obj, const UnkNamedValue& from,
 // duration, its modifier letters ("as"), a base::global::CRntString with 0x20 bytes of inline storage, and
 // whether it repeats. The map menu copies them to +0x50 of the object that runs the curve (fn_7100eb7358
 // turns it on and off, fn_7100eb7470 advances it).
-struct UnkBufferParam {
+struct UnkTimedCurveParams {
     f32 field_0x0;  // the off value
     f32 field_0x4;  // the on value
     f32 field_0x8;  // the duration
@@ -173,7 +173,7 @@ struct UnkBufferParam {
     u32 field_0x78;  // 0: runs once, 1: starts again at the end, 2: runs back and forth
 };
 
-inline void InitBufferParam(UnkBufferParam* p, f32 a, f32 b, f32 c, void** vtable,
+inline void InitTimedCurveParams(UnkTimedCurveParams* p, f32 a, f32 b, f32 c, void** vtable,
                                    void (*dtor)(void*)) {
     p->field_0x0 = a;
     p->field_0x4 = b;
@@ -257,7 +257,7 @@ namespace unk_static_init {
 
 // A string id built through fn_7100de8f78 from a component's name ("LIFE", "SPAWNPOINT", "INVENTORY") held in
 // a function-local static (built on first use, guarded).
-inline void InitClassIdFrom(StrIdBase* id, const CStrId& name) {
+inline void InitRegisteredIdFrom(StrIdBase* id, const CStrId& name) {
     new (id) CStrId(fn_7100de8f78(name));
     fn_7100000250(CStrId_Destroy, id, g_unk_7101a19000);
 }

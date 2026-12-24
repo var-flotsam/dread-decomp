@@ -15,7 +15,7 @@ extern char g_unk_71726fadf8[];
 
 void CQuetzoaMultiTargetProjectileMovementComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726fae00.ids);
-    InitClassId(&g_unk_71726fae00.field_0x18, "QuetzoaMultiTargetProjectileMovementComponent");
+    InitRegisteredId(&g_unk_71726fae00.field_0x18, "QuetzoaMultiTargetProjectileMovementComponent");
     fn_71006411c4();
     fn_710009ec00(g_unk_71726fadf8, g_unk_71726fae00.field_0x28);
 }

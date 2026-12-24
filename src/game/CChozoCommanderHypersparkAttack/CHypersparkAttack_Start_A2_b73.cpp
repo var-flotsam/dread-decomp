@@ -1,10 +1,10 @@
 // CChozoCommanderHypersparkAttack's unit (tools/tu_map.py): the attack's start. After the base start
-// (fn_710042bb3c) it clears its state, copies the owner's +0x54, hands the owner's effect sink (+0x218) a
+// (fn_710042bb3c) it clears its state, copies the owner's +0x54, hands the owner's enemy movement (+0x218) a
 // kind-3 parameter block and, when the owner's collision container (+0x2a0) holds the object named
-// g_unk_71726c79c0, gives it to the sink (vf_0x2b0). It records at +0x68 whether the actor it acts against
-// (fn_7100d7c990) is flagged, then hooks the callback fn_710042e2dc (link at +0x78, handle at +0x90) up to the
-// object the owner tracks (+0x220), as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp.
-// Names and layouts are placeholders.
+// g_unk_71726c79c0, gives it to the movement (vf_0x2b0). It records at +0x68 whether the actor it acts
+// against (fn_7100d7c990) is flagged, then hooks the callback fn_710042e2dc (link at +0x78, handle at +0x90)
+// up to the object the owner tracks (+0x220), as
+// src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp. Names and layouts are placeholders.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"
@@ -19,7 +19,7 @@
 #include "types.h"
 
 struct UnkSelf_7100438b48;
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 struct UnkFlagged;
 void fn_710042e2dc();
 
@@ -67,9 +67,9 @@ void fn_710042ce00(UnkHypersparkStart_A2_b73* self) {
     *reinterpret_cast<u64*>(self->field_0x5c) = 0;
     self->field_0x6c = owner->field_0x54;
     self->field_0x58 = 0;
-    UnkEffectSink* sink = static_cast<UnkEffectSink*>(owner->field_0x218);
+    UnkEnemyMovementView* movement = static_cast<UnkEnemyMovementView*>(owner->field_0x218);
     UnkCollisionContainer* collision = owner->field_0x2a0;
-    if (sink && collision) {
+    if (movement && collision) {
         UnkHypersparkParams_A2_b73 params;
         params.field_0xc = 0;
         params.field_0x14 = 0;
@@ -78,9 +78,9 @@ void fn_710042ce00(UnkHypersparkStart_A2_b73* self) {
         params.vtable = g_unk_7101a2e208 + 2;
         params.field_0x3d = 0;
         params.field_0x38 = 3;
-        fn_71010c7e6c(sink, &params, 1);
+        fn_71010c7e6c(movement, &params, 1);
         if (UnkCollisionObject* object = fn_71008640a4(collision, &g_unk_71726c79c0))
-            (*reinterpret_cast<void (***)(UnkEffectSink*, UnkCollisionObject*)>(sink))[0x2b0 / 8](sink, object);
+            (*reinterpret_cast<void (***)(UnkEnemyMovementView*, UnkCollisionObject*)>(movement))[0x2b0 / 8](movement, object);
     }
     if (UnkActor* target = fn_7100d7c990(self->owner)) {
         UnkFlagged* flagged = static_cast<UnkFlagged*>(target->field_0x208);

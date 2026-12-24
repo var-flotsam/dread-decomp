@@ -6,7 +6,7 @@
 // hides the commander dialog: when the owner's animation (+0x220) plays the use animation (the id at +0x30 of
 // the record behind vtable slot 0x208), the environment manager (g_unk_7101d47368, made on first use as in
 // src/game/CSaveStationUsableComponent/CSaveStationUsableComponent_Use_ovb0118.cpp) is notified
-// (fn_7100d8e0a0) and the player's input (+0x1d8) is switched off, else on (fn_7100872460). Then the plain
+// (fn_7100d8e0a0) and the player's input (+0x1d8) is switched on, else off (fn_7100872460). Then the plain
 // use (fn_7100aa2570), the user's (+0xe0) smart object (fn_710033dc00, fn_7100a0a08c), the owner's +0x2a0
 // object (fn_7100861148), the player's +0x1f0 object gets a fixed position (vtable slot 0x1b0) and the
 // owner's +0x228 object is switched off (fn_710024fa0c). Names and layouts are placeholders.

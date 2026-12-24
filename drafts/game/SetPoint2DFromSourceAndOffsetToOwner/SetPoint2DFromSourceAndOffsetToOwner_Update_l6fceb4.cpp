@@ -1,7 +1,7 @@
 // Unit 1118 (no name hint): the step of the path-following state. While the followed path is active (and the owner's
 // character class does not ignore following it) it eases its speed to the wanted one and picks a direction to the point
 // on the path; otherwise it stays where the owner is. Then it marks the owner's movement as near its path and, in mode
-// 3, sends the owner's effect sink a kind-3 parameter block. Names and layouts are placeholders.
+// 3, sends the owner's enemy movement a kind-3 parameter block. Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/math/CVector.h"
@@ -87,16 +87,16 @@ struct UnkOwnerAI_l6fceb4 {
     bool fast;  // 0x1794
 };
 
-// The owner's effect sink: vf_0x370 gives its direction.
-struct UnkSink_l6fceb4 {
+// The owner's enemy movement: vf_0x370 gives its direction.
+struct UnkEnemyMovement_l6fceb4 {
     void** vtable;
     Vector3 GetDirection() {
-        return reinterpret_cast<Vector3 (*)(UnkSink_l6fceb4*)>(vtable[0x370 / 8])(this);
+        return reinterpret_cast<Vector3 (*)(UnkEnemyMovement_l6fceb4*)>(vtable[0x370 / 8])(this);
     }
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a2e208, kind 3).
-struct UnkSinkParams_l6fceb4 {
+// The state request sent to the enemy movement (vtable g_unk_7101a2e208, kind 3).
+struct UnkStateRequest_l6fceb4 {
     void** vtable;
     UnkOpt_l6fceb4<f32> speed;
     UnkOpt_l6fceb4<f32> nearest;       // 0x10
@@ -106,7 +106,7 @@ struct UnkSinkParams_l6fceb4 {
     u8 field_0x3c;
     bool field_0x3d;
 };
-static_assert(__builtin_offsetof(UnkSinkParams_l6fceb4, kind) == 0x38, "layout");
+static_assert(__builtin_offsetof(UnkStateRequest_l6fceb4, kind) == 0x38, "layout");
 
 struct UnkFollowState_l6fceb4 {
     u8 pad_0x0[0x30];
@@ -269,11 +269,11 @@ static inline void PickDirection(UnkFollowState_l6fceb4* self, const CVector2D& 
     }
 }
 
-// Whether the direction to the target may change: always, unless the state only lets it while the sink already heads
-// the way it goes.
+// Whether the direction to the target may change: always, unless the state only lets it while the movement
+// already heads the way it goes.
 static inline bool TakesNewDirection(UnkFollowState_l6fceb4* self) {
     return !self->field_0x206 || self->field_0x205 ||
-           Dot_l6fceb4(self->direction, static_cast<UnkSink_l6fceb4*>(self->owner->field_0x218)->GetDirection()) > 0.0f;
+           Dot_l6fceb4(self->direction, static_cast<UnkEnemyMovement_l6fceb4*>(self->owner->field_0x218)->GetDirection()) > 0.0f;
 }
 
 void fn_71006fceb4(UnkFollowState_l6fceb4* self, f32 dt) {
@@ -369,7 +369,7 @@ void fn_71006fceb4(UnkFollowState_l6fceb4* self, f32 dt) {
         to_target = self->to_target;
     }
 
-    UnkSinkParams_l6fceb4 params;
+    UnkStateRequest_l6fceb4 params;
     params.nearest.has = false;
     params.vtable = g_unk_7101a2e208 + 2;
     params.field_0x3d = false;
@@ -382,5 +382,5 @@ void fn_71006fceb4(UnkFollowState_l6fceb4* self, f32 dt) {
     params.speed.has = true;
     params.nearest.value = self->nearest;
     params.nearest.has = true;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->owner->field_0x218), &params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->owner->field_0x218), &params, 1);
 }

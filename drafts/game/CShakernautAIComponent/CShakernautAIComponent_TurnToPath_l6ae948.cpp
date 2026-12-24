@@ -357,7 +357,7 @@ void fn_71006ae948(UnkShakernautAI_sna* ai) {
     movement = static_cast<UnkShakernautMovement_l6ae948*>(self->owner->field_0x218);
     UnkMoveParams_l6ae948 move;
     move.dir.Set(-movement->Direction());
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &move, 0);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &move, 0);
 
     UnkGotoParams_l6ae948 params;
     params.dir.Set(-movement->Direction());

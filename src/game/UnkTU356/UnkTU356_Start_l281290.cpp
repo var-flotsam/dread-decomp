@@ -68,13 +68,13 @@ struct UnkFound_l281290 {
 
 // The node lists: counts with the storage behind them.
 struct UnkNodes_l281290 {
-    u32 free_count;
+    u32 others_count;
     u8 pad_0x4[0x2580];
     u32 node_count;  // 0x2584
     UnkNavPathNode nodes[1200];
 
     void Clear() {
-        free_count = 0;
+        others_count = 0;
         for (u64 i = 0; i < node_count; ++i)
             fn_71002872f4(&nodes[i]);
         node_count = 0;

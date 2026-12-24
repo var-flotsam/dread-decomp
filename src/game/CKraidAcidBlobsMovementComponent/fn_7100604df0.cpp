@@ -16,7 +16,7 @@ extern char g_unk_71726f4040[];
 
 void CKraidAcidBlobsMovementComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726f4048.ids);
-    InitClassId(&g_unk_71726f4048.field_0x18, "CKraidAcidBlobsMovementComponent");
+    InitRegisteredId(&g_unk_71726f4048.field_0x18, "CKraidAcidBlobsMovementComponent");
     InitId(&g_unk_71726f4048.field_0x20, "fDamageKraidAcidBlobs");
     fn_71006043e4();
     fn_710009ec00(g_unk_71726f4040, g_unk_71726f4048.field_0x30);

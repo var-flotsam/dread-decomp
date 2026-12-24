@@ -1,12 +1,12 @@
 // Unit 2572 of tools/tu_map.py: fn_7100ecab20 caches every unloaded factory resource, loads the sub-area
-// manager's files and then the files listed under a given path through the file device.
+// manager's files and then the files listed under a given path through the pack loader.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkResPathVec.h"
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -84,14 +84,14 @@ struct UnkLoader_ecab20 {
 };
 static_assert(__builtin_offsetof(UnkLoader_ecab20, path) == 0xd0, "layout");
 
-inline base::file::UnkFileDevice* FileDevice_ecab20() {
-    base::file::UnkFileDevice* device = g_unk_7101d4d828;
-    if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+inline base::file::UnkPackLoader* PackLoader_ecab20() {
+    base::file::UnkPackLoader* loader = g_unk_7101d4d828;
+    if (!loader) {
+        loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
-    return device;
+    return loader;
 }
 
 inline UnkManager* Manager_ecab20() {
@@ -139,17 +139,17 @@ void fn_7100ecab20(UnkLoader_ecab20* self, const CFilePathStrId* path) {
 
     UnkSubAreaPaths_ecab20* sub = reinterpret_cast<UnkSubAreaPaths_ecab20*>(Manager_ecab20());
     for (const CFilePathStrId *it = sub->paths.data, *end = it + sub->paths.count; it != end; ++it) {
-        fn_7100089864(FileDevice_ecab20(), it);
+        fn_7100089864(PackLoader_ecab20(), it);
         Append_ecab20(&self->loaded, it);
     }
 
     self->path = *path;
 
     UnkFilePathList list;
-    fn_7100089eec(FileDevice_ecab20(), &self->path, &list);
+    fn_7100089eec(PackLoader_ecab20(), &self->path, &list);
     for (UnkListedPath* n = list.head; n; n = n->next) {
-        base::file::UnkFileDevice* device = FileDevice_ecab20();
+        base::file::UnkPackLoader* loader = PackLoader_ecab20();
         CFilePathStrId id(Text_ecab20(n->id), true);
-        fn_7100089864(device, &id);
+        fn_7100089864(loader, &id);
     }
 }

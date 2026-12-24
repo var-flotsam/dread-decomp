@@ -1,6 +1,6 @@
 // CQuetzoaXAIComponent unit (tools/tu_map.py): a message handler override. After the base handler
 // (fn_71003adaf8), a message with flag 0x8000 (+0xb4), when the owner (+0x30) has its character class
-// (+0x220), effect sink (+0x218) and an actor to act against (fn_7100d7c990), gives the sink the
+// (+0x220), enemy movement (+0x218) and an actor to act against (fn_7100d7c990), gives the movement the
 // largest-float block (as fn_7100703358 in src/game/UnkUnit1123/UnkUnit1123_b38.cpp), sends the class
 // hash 0x9b214780df6c8f00 with mode 1 (as src/game_s2/UnkSpitSend.h sends), and turns the owner (vtable slot
 // 0xd8) a quarter turn by the sign of the other actor's facing. Messages without 0x240 whose flags miss
@@ -22,8 +22,8 @@ struct UnkOpt_b58a4 {
     bool has;
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams_b58a4 {
+// The state request sent to the enemy movement (vtable g_unk_7101a24b80, kind 0).
+struct UnkStateRequest_b58a4 {
     void** vtable;
     UnkOpt_b58a4<u32> field_0x8;
     UnkOpt_b58a4<f32> field_0x10;
@@ -32,7 +32,7 @@ struct UnkSinkParams_b58a4 {
     u32 kind;  // 0x38
 };
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 struct UnkQuetzoaXOwner_b58;
 struct UnkQuetzoaXOwnerVtbl_b58 {
@@ -61,10 +61,10 @@ u32 fn_710063f944(UnkQuetzoaXAI_b58* self, UnkQuetzoaXMessage_b58* msg) {
     if (flags & 0x8000) {
         UnkActor* owner = self->owner;
         void* anim = owner->field_0x220;
-        UnkEffectSink* sink = static_cast<UnkEffectSink*>(owner->field_0x218);
+        UnkEnemyMovementView* movement = static_cast<UnkEnemyMovementView*>(owner->field_0x218);
         UnkActor* other = fn_7100d7c990(owner);
-        if (anim && sink && other) {
-            UnkSinkParams_b58a4 params;
+        if (anim && movement && other) {
+            UnkStateRequest_b58a4 params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.field_0x10.has = false;
@@ -73,7 +73,7 @@ u32 fn_710063f944(UnkQuetzoaXAI_b58* self, UnkQuetzoaXMessage_b58* msg) {
             __builtin_memset(&params.field_0x28, 0, 13);
             params.field_0x10.value = 3.4028235e+38f;
             params.field_0x10.has = true;
-            fn_71010c7e6c(sink, &params, 0);
+            fn_71010c7e6c(movement, &params, 0);
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 1;
             base::reflection::UnkReflTypeIdArg mask;

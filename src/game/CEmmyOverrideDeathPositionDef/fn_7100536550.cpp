@@ -288,7 +288,7 @@ void fn_7100536550() {
     __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CEmmyAutoGlobalSmartLinkDef, g_unk_7101a19000);
     fn_710009ec00(g_unk_71726e0a78, &g_type_CRntVector_std_unique_ptr_CEmmyAutoGlobalSmartLinkDef);
     InitConversion(&g_unk_71726e0a80, fn_7100535410, fn_7100535334, fn_710055fb88);
-    InitClassId(&g_unk_71726e1f30.field_0x30, "EmmyAI");
+    InitRegisteredId(&g_unk_71726e1f30.field_0x30, "EmmyAI");
     InitId(&g_unk_71726e1f30.field_0x38, "Character_Tunnel");
     InitId(&g_unk_71726e1f30.field_0x40, "floorslide");
     InitId(&g_unk_71726e1f30.field_0x48, "floorslide_extended");

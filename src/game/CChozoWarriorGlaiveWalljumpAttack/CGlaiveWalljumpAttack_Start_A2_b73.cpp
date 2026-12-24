@@ -1,6 +1,6 @@
 // CChozoWarriorGlaiveWalljumpAttack's unit (tools/tu_map.py): the attack's start. After the base start
 // (fn_71003608ac), when the owner's (+0x8) AI (+0x240) is a CChozoWarriorAIComponent and the owner has an
-// effect sink (+0x218), hands the sink a kind-3 parameter block and has the AI pick a string id for the
+// enemy movement (+0x218), hands it a kind-3 state request and has the AI pick a string id for the
 // negated facing x (fn_710049c2f4; the id is dropped). Then hooks the callback fn_7100496570 (link at +0x48,
 // handle at +0x60) up to the object the owner tracks (+0x220), as
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp. Names and layouts are placeholders.
@@ -20,7 +20,7 @@
 using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 void fn_7100496570();
 
 struct UnkWalljumpParams_A2_b73 {
@@ -66,8 +66,8 @@ void fn_71004954d4(UnkWalljumpStart_A2_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
     if (ai) {
-        UnkEffectSink* sink = *reinterpret_cast<UnkEffectSink**>(self->owner + 0x218);
-        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100497f2c()) && sink) {
+        UnkEnemyMovementView* movement = *reinterpret_cast<UnkEnemyMovementView**>(self->owner + 0x218);
+        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100497f2c()) && movement) {
             UnkWalljumpParams_A2_b73 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
@@ -76,7 +76,7 @@ void fn_71004954d4(UnkWalljumpStart_A2_b73* self) {
             params.vtable = g_unk_7101a2e208 + 2;
             params.field_0x3d = 0;
             params.field_0x38 = 3;
-            fn_71010c7e6c(sink, &params, 1);
+            fn_71010c7e6c(movement, &params, 1);
             const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner + 0x38));
             fn_710049c2f4(ai, -m.m[2]);
         }

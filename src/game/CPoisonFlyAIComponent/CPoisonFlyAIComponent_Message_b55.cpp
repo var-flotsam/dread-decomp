@@ -25,11 +25,11 @@
 struct UnkSclawkAI_b44a2;
 struct UnkSclawkMessage_b44a2;
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 struct UnkPoisonFlyOwner_b55 {
     u8 pad_0x0[0x218];
-    UnkEffectSink* field_0x218;
+    UnkEnemyMovementView* field_0x218;
 };
 
 struct UnkPoisonFlyAI_b55 {
@@ -73,7 +73,7 @@ u32 fn_71006394d0(UnkPoisonFlyAI_b55* self, UnkPoisonFlyMessage_b55* msg) {
     }
     fn_710063a748(manager->pad_0x0 + 0x80, reinterpret_cast<UnkActor*>(self->owner));
     if (msg->field_0x8) {
-        UnkEffectSink* sink = self->owner->field_0x218;
+        UnkEnemyMovementView* movement = self->owner->field_0x218;
         UnkPoisonFlyParams_b55 params;
         params.field_0x14 = 0;
         __builtin_memset(params.field_0x18, 0, 13);
@@ -84,7 +84,7 @@ u32 fn_71006394d0(UnkPoisonFlyAI_b55* self, UnkPoisonFlyMessage_b55* msg) {
         params.field_0x3c = 0;
         params.field_0x3d = 1;
         params.field_0xc = 1;
-        fn_71010c7e6c(sink, &params, 1);
+        fn_71010c7e6c(movement, &params, 1);
     } else {
         CBlackboard* blackboard = &self->field_0x1260;
         UnkTypedValue v;

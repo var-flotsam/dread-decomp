@@ -173,7 +173,7 @@ void fn_710059b324(UnkGooplotAI_l59b324* self) {
         effect.field_0x38 = 1;
         effect.field_0x3e = 1;
         effect.field_0x3f = 1;
-        fn_71010c7e6c(static_cast<UnkEffectSink*>(movement), &effect, 1);
+        fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(movement), &effect, 1);
 
         UnkGooplotNode_l59b324* node = self->owner->node;
         if (node->dirty) {

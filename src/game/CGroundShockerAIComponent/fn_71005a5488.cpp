@@ -1,7 +1,7 @@
 // CGroundShockerAIComponent's unit (tools/tu_map.py unit 861): after the base step (fn_7101108124), restores the
 // timer at +0x14738 from the tunable (+0x38) when it ran out while +0x14730 is set, faces the actor toward the
-// target (+-0.9999 along x) through its effect sink (+0x218) and +0x298, turns it (vf_0x348) when it looks the
-// other way, and resets the state at +0x14678 with the new direction. Names and layouts are placeholders.
+// target (+-0.9999 along x) through its enemy movement (+0x218) and +0x298, turns it (vf_0x348) when it looks
+// the other way, and resets the state at +0x14678 with the new direction. Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
@@ -31,8 +31,8 @@ struct UnkDir_l5a5488 {
     f32 x, y, z;
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams_l5a5488 {
+// The state request sent to the enemy movement (vtable g_unk_7101a24b80, kind 0).
+struct UnkStateRequest_l5a5488 {
     void** vtable;
     UnkOpt_l5a5488<u32> field_0x8;
     UnkOpt_l5a5488<f32> field_0x10;
@@ -56,13 +56,13 @@ struct UnkFaceQuery_l5a5488 {
 };
 static_assert(sizeof(UnkFaceQuery_l5a5488) == 0x38, "layout");
 
-struct UnkGroundShockerSink_l5a5488 {
+struct UnkGroundShockerMovement_l5a5488 {
     void** vtable;
 
     base::math::Vector3 vf_0x370() {
-        return reinterpret_cast<base::math::Vector3 (*)(UnkGroundShockerSink_l5a5488*)>(vtable[0x370 / 8])(this);
+        return reinterpret_cast<base::math::Vector3 (*)(UnkGroundShockerMovement_l5a5488*)>(vtable[0x370 / 8])(this);
     }
-    void vf_0x348() { reinterpret_cast<void (*)(UnkGroundShockerSink_l5a5488*)>(vtable[0x348 / 8])(this); }
+    void vf_0x348() { reinterpret_cast<void (*)(UnkGroundShockerMovement_l5a5488*)>(vtable[0x348 / 8])(this); }
 };
 
 struct UnkGroundShockerFaceState_l5a5488 {
@@ -90,7 +90,7 @@ void fn_71005a5488(UnkGroundShockerFaceAI_l5a5488* self, UnkActor* target) {
 
     f32 dir = target->field_0x44 - self->owner->field_0x44 > 0.0f ? 0.9999f : -0.9999f;
 
-    UnkSinkParams_l5a5488 params;
+    UnkStateRequest_l5a5488 params;
     params.vtable = g_unk_7101a24b80 + 2;
     params.field_0x8.has = false;
     params.field_0x10.has = false;
@@ -99,7 +99,7 @@ void fn_71005a5488(UnkGroundShockerFaceAI_l5a5488* self, UnkActor* target) {
     __builtin_memset(&params.field_0x28, 0, 13);
     params.field_0x18.value = {dir, 0.0f, 0.0f};
     params.field_0x18.has = true;
-    fn_71010c7e6c(static_cast<UnkEffectSink*>(self->owner->field_0x218), &params, 0);
+    fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(self->owner->field_0x218), &params, 0);
 
     UnkFaceQuery_l5a5488 query;
     query.vtable = g_unk_7101a24b58 + 2;
@@ -113,9 +113,9 @@ void fn_71005a5488(UnkGroundShockerFaceAI_l5a5488* self, UnkActor* target) {
     query.dir.has = true;
     fn_71006f4b0c(self->owner->field_0x298, &query, 0);
 
-    base::math::Vector3 facing = static_cast<UnkGroundShockerSink_l5a5488*>(self->owner->field_0x218)->vf_0x370();
+    base::math::Vector3 facing = static_cast<UnkGroundShockerMovement_l5a5488*>(self->owner->field_0x218)->vf_0x370();
     if (dir * facing.x + facing.y * 0.0f + facing.z * 0.0f < 0.0f)
-        static_cast<UnkGroundShockerSink_l5a5488*>(self->owner->field_0x218)->vf_0x348();
+        static_cast<UnkGroundShockerMovement_l5a5488*>(self->owner->field_0x218)->vf_0x348();
 
     st->dir = dir;
     st->field_0x8 = 0;

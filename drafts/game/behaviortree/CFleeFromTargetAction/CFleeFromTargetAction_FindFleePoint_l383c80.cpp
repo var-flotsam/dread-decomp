@@ -349,7 +349,7 @@ static inline void Flee(UnkFleeAction_l383c80* self, Vector3* pos, bool* out, bo
             move.field_0x38 = 1;
             move.dir.value = facing;
             move.dir.set = true;
-            fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &move, 0);
+            fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &move, 0);
 
             if (!(UnkInRange(0.0f, facing.x, 0.001f) && UnkInRange(0.0f, facing.y, 0.001f) &&
                   UnkInRange(0.0f, facing.z, 0.001f)))

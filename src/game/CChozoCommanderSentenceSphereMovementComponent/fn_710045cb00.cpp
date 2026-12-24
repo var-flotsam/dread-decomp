@@ -27,7 +27,7 @@ void CChozoCommanderSentenceSphereMovementComponent_InitStatics() {
     g_unk_71726ca0c8.field_0x50[1] = -1.0f;
     g_unk_71726ca0c8.field_0x58 = true;
     InitId(&g_unk_71726ca0c8.field_0x18, "damage");
-    InitClassId(&g_unk_71726ca0c8.field_0x20, "ChozoCommanderSentenceSphereMovementComponent");
+    InitRegisteredId(&g_unk_71726ca0c8.field_0x20, "ChozoCommanderSentenceSphereMovementComponent");
     InitId(&g_unk_71726ca0c8.field_0x28, "fDamageChozoCommanderSentenceSphere");
     InitPathId(&g_unk_71726ca0c8.field_0x30, "actors/weapons/chozocommandersentencesphere/fx/sentence_sphere_destroid.bcptl");
     InitPathId(&g_unk_71726ca0c8.field_0x38, "actors/weapons/chozocommandersentencesphere/fx/sentence_sphere_explosion.bcptl");

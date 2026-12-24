@@ -184,7 +184,7 @@ void fn_71006751d0(UnkTurnInDoorAction_l6751d0* self) {
         params.field_0x38 = 3;
         params.field_0x3c = 0;
         params.field_0x3d = 1;
-        fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &params, 1);
+        fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &params, 1);
         movement->SetField_0xf9(true);
     }
 

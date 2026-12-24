@@ -150,7 +150,7 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     move.dir.value = base::math::Vector3(n.m[2], n.m[6], n.m[10]);
     move.dir.set = true;
     auto* movement = static_cast<UnkSwifterMovement_l6cd5c8*>(self->owner->field_0x218);
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &move, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &move, 1);
     if (movement->field_0xf9 != true) {
         movement->field_0xf9 = true;
         movement->vf_0x260();

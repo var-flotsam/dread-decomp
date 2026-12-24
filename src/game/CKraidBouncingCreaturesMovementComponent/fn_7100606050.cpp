@@ -15,7 +15,7 @@ extern char g_unk_71726f41b0[];
 
 void CKraidBouncingCreaturesMovementComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726f41b8.ids);
-    InitClassId(&g_unk_71726f41b8.field_0x18, "CKraidBouncingCreaturesMovementComponent");
+    InitRegisteredId(&g_unk_71726f41b8.field_0x18, "CKraidBouncingCreaturesMovementComponent");
     fn_7100604f54();
     fn_710009ec00(g_unk_71726f41b0, g_unk_71726f41b8.field_0x28);
 }

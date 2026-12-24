@@ -3971,7 +3971,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_7100551548> {
     static char* get(char* s) { return fn_7100c50848(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_7100551548, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_7100551548, 0x30>(char*);
 struct UnkClone_fn_710055c590;
 const base::reflection::CType* fn_7100531c10();
 namespace folded { const base::reflection::CType* fn_7100531c10(); }

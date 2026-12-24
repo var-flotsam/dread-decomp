@@ -95,8 +95,8 @@ struct UnkApMap_la6faf0 {
     u32 flags;
     u32 count;
     CRntVector<UnkApMapNode_la6faf0*> buckets;  // 0x10
-    UnkApMapNode_la6faf0* head;
-    UnkApMapNode_la6faf0* tail;
+    UnkApMapNode_la6faf0* last;
+    UnkApMapNode_la6faf0* first;
 
     UnkApMapNode_la6faf0* Find(const UnkApKey_la6faf0* key) {
         if (!buckets.count)

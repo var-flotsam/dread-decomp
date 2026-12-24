@@ -25,8 +25,8 @@ struct UnkVec3_l44aae8 {
     f32 x, y, z;
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams_l44aae8 {
+// The state request sent to the enemy movement (vtable g_unk_7101a24b80, kind 0).
+struct UnkStateRequest_l44aae8 {
     void** vtable;
     UnkOpt_l44aae8<u32> field_0x8;
     UnkOpt_l44aae8<f32> field_0x10;
@@ -121,15 +121,15 @@ bool fn_710044aae8(UnkHyperDashAim_l44aae8* self) {
     self->goal.x -= run_up * Sign_l44aae8(Xform_l44aae8(self->owner).m[2]);
 
     UnkActor* owner = self->owner;
-    UnkSinkParams_l44aae8 params;
-    if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(owner->field_0x218)) {
+    UnkStateRequest_l44aae8 params;
+    if (UnkEnemyMovementView* movement = static_cast<UnkEnemyMovementView*>(owner->field_0x218)) {
         f32 offset = self->goal.x - owner->field_0x44;
         if (Sign_l44aae8(offset) != (f32)self->side)
             offset = 0.0f;
         params.Reset();
         params.field_0x10.value = __builtin_fabsf(offset);
         params.field_0x10.has = true;
-        fn_71010c7e6c(sink, &params, 0);
+        fn_71010c7e6c(movement, &params, 0);
     }
 
     void* animation = self->owner->field_0x220;

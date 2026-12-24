@@ -1,6 +1,6 @@
 // behaviortree::CRotateToPlayer's unit: runs the action. The unit direction from the actor (+0x18) to the
 // actor it acts against (fn_7100d7c990), along x only when +0x34 is set, goes as the desired direction to
-// the actor's target object (+0x298, fn_71006f4b0c) or else to its effect sink (+0x218, fn_71010c7e6c).
+// the actor's target object (+0x298, fn_71006f4b0c) or else to its enemy movement (+0x218, fn_71010c7e6c).
 // Returns 2 (running) when bKeepRunning (+0x2c) is set, 5 (done) otherwise. Names and layouts are placeholders.
 #include <math.h>
 
@@ -44,8 +44,8 @@ struct UnkRotateQuery_l38f50c {
 };
 static_assert(sizeof(UnkRotateQuery_l38f50c) == 0x38, "layout");
 
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkRotateSinkParams_l38f50c {
+// The state request sent to the enemy movement (vtable g_unk_7101a24b80, kind 0).
+struct UnkRotateStateRequest_l38f50c {
     void** vtable;
     UnkOpt_l38f50c<u32> field_0x8;
     UnkOpt_l38f50c<f32> field_0x10;
@@ -53,7 +53,7 @@ struct UnkRotateSinkParams_l38f50c {
     UnkOpt_l38f50c<CVector3D> field_0x28;
     u32 kind;  // 0x38
 
-    UnkRotateSinkParams_l38f50c() {
+    UnkRotateStateRequest_l38f50c() {
         vtable = g_unk_7101a24b80 + 2;
         field_0x8.has = false;
         field_0x10.has = false;
@@ -62,7 +62,7 @@ struct UnkRotateSinkParams_l38f50c {
         field_0x28.Clear();
     }
 };
-static_assert(__builtin_offsetof(UnkRotateSinkParams_l38f50c, kind) == 0x38, "layout");
+static_assert(__builtin_offsetof(UnkRotateStateRequest_l38f50c, kind) == 0x38, "layout");
 
 struct UnkRotateToPlayer_l38f50c {
     u8 pad_0x0[0x18];
@@ -91,11 +91,11 @@ s32 fn_710038f50c(UnkRotateToPlayer_l38f50c* self) {
         query.dir.value = dir;
         query.dir.has = true;
         fn_71006f4b0c(target, &query, 0);
-    } else if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->actor->field_0x218)) {
-        UnkRotateSinkParams_l38f50c params;
+    } else if (UnkEnemyMovementView* movement = static_cast<UnkEnemyMovementView*>(self->actor->field_0x218)) {
+        UnkRotateStateRequest_l38f50c params;
         params.dir.value = dir;
         params.dir.has = true;
-        fn_71010c7e6c(sink, &params, 0);
+        fn_71010c7e6c(movement, &params, 0);
     }
     return self->bKeepRunning ? 2 : 5;
 }

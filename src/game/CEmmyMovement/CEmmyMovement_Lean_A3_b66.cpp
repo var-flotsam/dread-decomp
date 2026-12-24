@@ -4,7 +4,7 @@
 #include "game/CEnemyMovement.h"
 #include "types.h"
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 struct UnkEmmyMovement_A3_b66 {
     u8 pad_0x0[0x9e8];
@@ -24,19 +24,19 @@ void fn_7100571660(UnkEmmyMovement_A3_b66* self) {
     u32 sub = fn_71010cc38c(self);
     if (sub - 2 > 2)
         return;
-    UnkEffectSink* sink = reinterpret_cast<UnkEffectSink*>(self);
+    UnkEnemyMovementView* movement = reinterpret_cast<UnkEnemyMovementView*>(self);
     switch (Band_A3_b66(self->field_0x9e8)) {
     case 2:
         if (sub != 4)
-            fn_71010cc214(sink, 4);
+            fn_71010cc214(movement, 4);
         break;
     case 1:
         if (sub != 3)
-            fn_71010cc214(sink, 3);
+            fn_71010cc214(movement, 3);
         break;
     case 0:
         if (sub != 2)
-            fn_71010cc214(sink, 2);
+            fn_71010cc214(movement, 2);
         break;
     }
 }

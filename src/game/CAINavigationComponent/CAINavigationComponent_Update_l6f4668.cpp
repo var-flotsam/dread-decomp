@@ -43,7 +43,7 @@ struct UnkNavOwner_l6f4668 {
     u8 pad_0x1c0[0x30];
     UnkNavMovement_l6f4668* field_0x1f0;
     u8 pad_0x1f8[0x20];
-    UnkEffectSink* movement;            // 0x218
+    UnkEnemyMovementView* movement;            // 0x218
     UnkAnimationComponent* animation;   // 0x220
     void* model_updater;                // 0x228
 
@@ -196,7 +196,7 @@ void fn_71006f4668(UnkAINavigation_l6f4668* self, f32 dt) {
     }
 
     if (self->held) {
-        if (UnkEffectSink* movement = self->owner->movement) {
+        if (UnkEnemyMovementView* movement = self->owner->movement) {
             UnkNavStop_l6f4668 stop;
             stop.SetSpeed(0.0f);
             fn_71010c7e6c(movement, &stop, 0);

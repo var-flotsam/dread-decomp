@@ -70,7 +70,7 @@ extern char g_unk_7172a09291[];
 
 void CInventoryComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172a09298.ids);
-    InitClassIdFrom(&g_unk_7172a09298.field_0x18, StaticName_71727b85b0());
+    InitRegisteredIdFrom(&g_unk_7172a09298.field_0x18, StaticName_71727b85b0());
     InitId(&g_unk_7172a09298.field_0x20, "ITEM_VARIA_SUIT");
     InitId(&g_unk_7172a09298.field_0x28, "ITEM_GRAVITY_SUIT");
     InitId(&g_unk_7172a09298.field_0x30, "ITEM_HYPER_SUIT");

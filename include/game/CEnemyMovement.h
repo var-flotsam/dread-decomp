@@ -7,12 +7,15 @@
 #include "types.h"
 
 struct UnkEnemyMovement_A5;
-struct UnkEffectSink;
+struct UnkEnemyMovementView;  // the CEnemyMovement at a CEntity's +0x218
 u32 fn_71010cc3a4(void*);
-void fn_71010c7e6c(UnkEffectSink* sink, void* params, u32 flags);
+// Handles a state request (params): the id of the state it asks for is at +0x38; 0 and 5 go to the current
+// one.
+void fn_71010c7e6c(UnkEnemyMovementView* movement, void* params, u32 flags);
 void fn_71010cb2fc(void*, void*);
 bool fn_71010cab0c(void* movement);
 void fn_71010cb2f4(void* target, void* link);
-void fn_71010cc214(UnkEffectSink* sink, u32 mode);
+// Asks for the state with the id `mode`, unless it is the current one.
+void fn_71010cc214(UnkEnemyMovementView* movement, u32 mode);
 u32 fn_71010cc38c(void*);
 base::math::Vector3 fn_71010c9ad0(UnkEnemyMovement_A5* self);

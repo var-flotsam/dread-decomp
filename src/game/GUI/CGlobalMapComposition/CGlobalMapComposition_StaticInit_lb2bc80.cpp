@@ -43,7 +43,7 @@ static_assert(__builtin_offsetof(UnkStatics_7100b2bc80, field_0x14c) == 0x14c, "
 static_assert(__builtin_offsetof(UnkStatics_7100b2bc80, field_0x174) == 0x174, "layout");
 extern UnkStatics_7100b2bc80 g_unk_7172762d04 __attribute__((visibility("hidden")));
 
-extern UnkBufferParam g_unk_7172762b18;
+extern UnkTimedCurveParams g_unk_7172762b18;
 void fn_71001d81bc(UnkMapFadeTimes* self);
 extern char g_unk_7172762b98[];
 namespace GUI::CGlobalMapComposition { enum class SState : s32; }
@@ -62,7 +62,7 @@ void CGlobalMapComposition_InitStatics() {
     g_unk_7172762d04.field_0x150 = -1.0f;
     g_unk_7172762d04.field_0x154 = true;
 
-    UnkBufferParam* param = &g_unk_7172762b18;
+    UnkTimedCurveParams* param = &g_unk_7172762b18;
     param->field_0x0 = 0.0f;
     param->field_0x4 = -4.0f;
     param->field_0x8 = 3.0f;

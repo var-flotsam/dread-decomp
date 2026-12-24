@@ -160,7 +160,7 @@ struct UnkUltimateGrabActor_l487bb0 {
     ReflectedObject* movement;                // 0x1f0
     UnkUltimateGrabTracker_l487bb0* tracker;  // 0x1f8
     u8 pad_0x200[0x218 - 0x200];
-    UnkEffectSink* effects;     // 0x218
+    UnkEnemyMovementView* enemy_movement;     // 0x218
     UnkActorTarget* animation;  // 0x220
     u8 pad_0x228[0x240 - 0x228];
     ReflectedObject* ai;  // 0x240
@@ -285,7 +285,7 @@ void fn_7100487bb0(UnkUltimateGrabAttack_l487bb0* self, f32 reach, u32 kind, boo
             self->owner->SetPosition(Vector3(frame.m[3], frame.m[7], frame.m[11]));
             Vector3 angle = fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
             self->owner->SetAngle(angle);
-            if (UnkEffectSink* effects = self->owner->effects) {
+            if (UnkEnemyMovementView* enemy_movement = self->owner->enemy_movement) {
                 UnkEffectParams_b0117 params;
                 params.field_0xc = 0;
                 params.field_0x14 = 0;
@@ -298,7 +298,7 @@ void fn_7100487bb0(UnkUltimateGrabAttack_l487bb0* self, f32 reach, u32 kind, boo
                 params.field_0x52 = 0;
                 __builtin_memset(params.field_0x44, 0, 13);
                 params.field_0x38 = 1;
-                fn_71010c7e6c(effects, &params, 0);
+                fn_71010c7e6c(enemy_movement, &params, 0);
             }
             {
                 Matrix44 player_frame;

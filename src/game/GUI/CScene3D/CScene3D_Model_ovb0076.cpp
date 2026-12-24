@@ -10,7 +10,7 @@
 #include "base/UnkSList.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/global/CRntVector.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -281,7 +281,7 @@ struct UnkScene3DMapNode_ovb0076 {
 // Releases every node's key and frees the node, then empties the buckets.
 static inline void Clear_ovb0076(UnkChainedMap* map) {
     if (map->count) {
-        for (auto* node = reinterpret_cast<UnkScene3DMapNode_ovb0076*>(map->tail); node;) {
+        for (auto* node = reinterpret_cast<UnkScene3DMapNode_ovb0076*>(map->first); node;) {
             UnkScene3DMapNode_ovb0076* next = node->next;
             node->key.Reset();
             map->allocator->Free(node);
@@ -289,8 +289,8 @@ static inline void Clear_ovb0076(UnkChainedMap* map) {
         }
         __builtin_memset(map->buckets.data, 0, map->buckets.capacity * u64(8));
         map->count = 0;
-        map->head = nullptr;
-        map->tail = nullptr;
+        map->last = nullptr;
+        map->first = nullptr;
     }
 }
 
@@ -304,11 +304,11 @@ static inline CRntString Concat_ovb0076(const CRntString& a, const char* b) { re
 
 static inline void Assign_ovb0076(CRntString* self, const CRntString& other) { CRntString_Assign(self, &other); }
 
-static inline base::file::UnkFileDevice* FileDevice_ovb0076() {
+static inline base::file::UnkPackLoader* PackLoader_ovb0076() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+        auto* loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     return g_unk_7101d4d828;
 }
@@ -321,8 +321,8 @@ struct UnkScenePathId_ovb0076 : base::global::FilePathStrIdBase {
 
 void fn_71011f5cd0(UnkGuiFrame* frame);
 
-static inline void Unload_ovb0076(base::file::UnkFileDevice* device, const UnkScenePathId_ovb0076& path) {
-    fn_7100089ef4(device, &path);
+static inline void Unload_ovb0076(base::file::UnkPackLoader* loader, const UnkScenePathId_ovb0076& path) {
+    fn_7100089ef4(loader, &path);
 }
 
 // Drops the model: the frame's objects and the maps, the render manager's layer, and the file.
@@ -343,7 +343,7 @@ void fn_7100b72f64(UnkScene3D_ovb0076* self) {
                                                  "/"),
                                   self->name),
                    ".bmssd"));
-        Unload_ovb0076(FileDevice_ovb0076(), UnkScenePathId_ovb0076(path));
+        Unload_ovb0076(PackLoader_ovb0076(), UnkScenePathId_ovb0076(path));
         CRntString_AssignCString(&self->name, g_empty_text);
     }
 }

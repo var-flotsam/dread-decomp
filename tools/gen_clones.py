@@ -2295,7 +2295,7 @@ def call_traits(tag: str, decls: list[str], members: list[str]) -> list[str]:
 
 
 def call_with_owner_child(orig, addr, tag, insns):
-    """refl_CallWithOwnerChild: the owner's offset, get() and call()."""
+    """refl_OwnerPlaysTrack: the owner's offset, get() and call()."""
     if len(insns) != 16 or insns[4] != ("ldr", "x19, [x8, #0x220]") or insns[6][0] != "bl" or insns[11][0] != "b" \
             or insns[13] != ("mov", "w0, wzr"):
         return None
@@ -2306,7 +2306,7 @@ def call_with_owner_child(orig, addr, tag, insns):
     return "\n".join(call_traits(tag, [f"char* fn_{get:x}(char*);", f"bool fn_{call:x}(char*, char*);"], [
         f"    static char* get(char* s) {{ return fn_{get:x}(s); }}",
         f"    static bool call(char* p, char* x) {{ return fn_{call:x}(p, x); }}"]) +
-        [f"template bool base::refl_CallWithOwnerChild<{tag}, {int(off.group(1), 0):#x}>(char*);"])
+        [f"template bool base::refl_OwnerPlaysTrack<{tag}, {int(off.group(1), 0):#x}>(char*);"])
 
 
 def ctor_then_init(orig, addr, tag, insns):
@@ -2434,7 +2434,7 @@ DEEP_RE = re.compile(rf"x9, \[x9, {OFF}\]")
 
 
 def set_deep_u32(orig, addr, tag, insns):
-    """refl_SetDeepU32: the middle and field offsets."""
+    """refl_SetDeepField: the middle and field offsets."""
     if len(insns) != 20 or insns[10] != ("ldr", "x9, [x9, #0x58]") or insns[13] != ("ldr", "x9, [x9, #0x78]") \
             or insns[0] != ("ldr", "x10, [x2]"):
         return None
@@ -2443,12 +2443,12 @@ def set_deep_u32(orig, addr, tag, insns):
     if insns[14][0] not in ("str", "strb") or not mid or not off:
         return None
     ty = ", bool" if insns[14][0] == "strb" else ""  # a flag
-    return (f"template base::reflection::UnkReflValue base::refl_SetDeepU32<{tag}, {int(mid.group(1), 0):#x}, "
+    return (f"template base::reflection::UnkReflValue base::refl_SetDeepField<{tag}, {int(mid.group(1), 0):#x}, "
             f"{int(off.group(1), 0):#x}{ty}>(void*, char*, base::reflection::UnkReflValue* const*);")
 
 
 def get_deep_u32(orig, addr, tag, insns):
-    """refl_GetDeepU32: the middle and field offsets and the value's type getter."""
+    """refl_GetDeepField: the middle and field offsets and the value's type getter."""
     if len(insns) != 22 or insns[5] != ("ldr", "x8, [x8, #0x58]") or insns[7] != ("ldr", "x8, [x8, #0x78]") \
             or insns[10][0] != "bl" or insns[18] != ("bl", f"#{MAKE_VALUE:#x}"):
         return None
@@ -2460,7 +2460,7 @@ def get_deep_u32(orig, addr, tag, insns):
     flag = ", bool" if insns[8][0] == "ldrb" else ""
     return "\n".join(call_traits(tag, [f"const base::reflection::CType* fn_{ty:x}();"], [
         f"    static const base::reflection::CType* type() {{ return fn_{ty:x}(); }}"]) +
-        [f"template base::reflection::UnkReflValue base::refl_GetDeepU32<{tag}, {int(mid.group(1), 0):#x}, "
+        [f"template base::reflection::UnkReflValue base::refl_GetDeepField<{tag}, {int(mid.group(1), 0):#x}, "
          f"{int(off.group(1), 0):#x}{flag}>(void*, char*);"])
 
 
@@ -2670,12 +2670,12 @@ def keyed_move_array_clear(orig, addr, tag, insns):
 
 
 def strid_vec_variant_reset(orig, addr, tag, insns):
-    """UnkStrIdVecVariant / UnkKeyedStrIdVecVariant Reset (UnkCloneRecords.h): the state offset
+    """UnkStrIdVecVariant / UnkNodeStrIdVecVariant Reset (UnkCloneRecords.h): the state offset
     picks the record."""
     if len(insns) != 40 or insns[32] != ("bl", f"#{RELEASE:#x}") or insns[14] != ("ldr", "x8, [x8, #0x48]") \
             or got_target(orig, insns, 17) != STRID_POOL:
         return None
-    rec = {("ldr", "w8, [x0, #0x30]"): "UnkStrIdVecVariant", ("ldr", "w8, [x0, #0x38]"): "UnkKeyedStrIdVecVariant"}
+    rec = {("ldr", "w8, [x0, #0x30]"): "UnkStrIdVecVariant", ("ldr", "w8, [x0, #0x38]"): "UnkNodeStrIdVecVariant"}
     r = rec.get(insns[3])
     return f"template void base::{r}<{tag}>::Reset();" if r else None
 

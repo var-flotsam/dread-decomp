@@ -1,7 +1,7 @@
 // CChozoCommanderKiStrikeAttack's unit (tools/tu_map.py): the attack's update. While charging it either goes on with
 // the strike, once the target is in front of the commander or in its strike zone, or gives up and turns; otherwise
 // it keeps the target on the grab bone or plays the closing action at the arena's edge. The distance left goes to the
-// owner's effect sink. Names and layouts are placeholders.
+// owner's enemy movement. Names and layouts are placeholders.
 #include <math.h>
 #include <new>
 
@@ -32,7 +32,7 @@ using base::math::CVector3D;
 using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 struct UnkKiCounter_l42f13c;
 
 void fn_710042bb44(UnkKiCounter_l42f13c* self, f32 dt);  // The base's update.
@@ -121,7 +121,7 @@ struct UnkOptVec3_l43559c : UnkOptVec3Data_l43559c {
     void Clear() { new (this) UnkOptVec3_l43559c(); }
 };
 
-// The block handed to the effect sink (fn_71010c7e6c); the vtable tells the kinds apart.
+// The state request handed to the enemy movement (fn_71010c7e6c); the vtable tells the kinds apart.
 struct UnkKiStrikeParams_l43559c {
     void** vtable;
     u32 field_0x8;
@@ -269,9 +269,9 @@ void fn_710043559c(CChozoCommanderKiStrikeAttack* self, f32 dt) {
     }
     if (self->phase != 0)
         distance = 3.4028235e38f;
-    if (void* sink = OwnerActor(self)->field_0x218) {
+    if (void* movement = OwnerActor(self)->field_0x218) {
         UnkKiStrikeParams_l43559c params;
         params.SetDistance(distance);
-        fn_71010c7e6c(static_cast<UnkEffectSink*>(sink), &params, 0);
+        fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(movement), &params, 0);
     }
 }

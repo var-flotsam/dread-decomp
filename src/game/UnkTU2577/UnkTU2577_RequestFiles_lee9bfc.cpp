@@ -1,12 +1,12 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): requests the files of the sub-area named `id` that are
-// not loaded yet and, when there were any, queues the manager's path handler on the file device. Names and
+// not loaded yet and, when there were any, queues the manager's path handler on the pack loader. Names and
 // layouts are placeholders.
 #include <new>
 
 #include "../../game_s7/UnkIter.h"
 #include "base/UnkResPathVec.h"
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -21,7 +21,7 @@ using base::global::CStrId;
 
 struct CSubAreaManager;
 struct UnkSubAreaPaths_b49a6;
-bool fn_7100089668(base::file::UnkFileDevice* self, const base::file::UnkPathRequestArgs& args);
+bool fn_7100089668(base::file::UnkPackLoader* self, const base::file::UnkPathRequestArgs& args);
 u32 fn_7100089a90(char* p0);
 void fn_7100ee48ec(CSubAreaManager* self);
 void fn_7100ee7e74(void* source, UnkResPathVec* out);
@@ -74,12 +74,12 @@ inline Iter FindIf_lee9bfc(Iter first, Iter last, const Pred& pred) {
     return first;
 }
 
-static inline base::file::UnkFileDevice* FileDevice() {
+static inline base::file::UnkPackLoader* PackLoader() {
     if (!g_unk_7101d4d828) {
-        base::file::UnkFileDevice* device =
-            static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+        base::file::UnkPackLoader* loader =
+            static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     return g_unk_7101d4d828;
 }
@@ -111,7 +111,7 @@ void fn_7100ee9bfc(void* manager, const CStrId* id) {
         return;
     fn_7100ee48ec(reinterpret_cast<CSubAreaManager*>(self));
 
-    base::file::UnkFileDevice* device = FileDevice();
+    base::file::UnkPackLoader* loader = PackLoader();
     auto found = FindIf_lee9bfc(self->Begin(), self->End(), UnkHasKey_lee9bfc{id});
     if (found == self->End())
         return;
@@ -123,7 +123,7 @@ void fn_7100ee9bfc(void* manager, const CStrId* id) {
         if (FindPath(self->loaded, path) != self->loaded.end())
             continue;
         UnkFileRequestArgs args = {0, 0};
-        fn_7100089754(device, &path, false, 9, &args);
+        fn_7100089754(loader, &path, false, 9, &args);
         AppendPath(self->requested, path);
         any = true;
     }
@@ -132,8 +132,8 @@ void fn_7100ee9bfc(void* manager, const CStrId* id) {
         base::file::UnkPathRequestArgs args;
         args.field_0x0 = reinterpret_cast<u64>(self);
         args.field_0x8 = reinterpret_cast<u64>(&fn_7100ef1580);
-        fn_7100089668(device, args);
-        fn_7100089a90(reinterpret_cast<char*>(device));
+        fn_7100089668(loader, args);
+        fn_7100089a90(reinterpret_cast<char*>(loader));
     }
     files.Free();
 }

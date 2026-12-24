@@ -73,8 +73,8 @@ static inline bool IsStateless(u32 state) {
     }
 }
 
-void fn_71010c7e6c(UnkEffectSink* sink, void* params, u32 flags) {
-    auto* self = reinterpret_cast<UnkEnemyMovement_l0c7e6c*>(sink);
+void fn_71010c7e6c(UnkEnemyMovementView* movement, void* params, u32 flags) {
+    auto* self = reinterpret_cast<UnkEnemyMovement_l0c7e6c*>(movement);
     auto* request = static_cast<UnkMoveRequest_l0c7e6c*>(params);
     u32 state = request->state;
     if (!IsStateless(state)) {

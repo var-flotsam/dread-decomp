@@ -45,7 +45,7 @@ struct UnkCaterzillaTarget_l3f67b0 {
     base::reflection::ReflectedObject* field_0x240;
 };
 
-struct UnkCaterzillaSink_l3f67b0 {
+struct UnkCaterzillaMovement_l3f67b0 {
     u8 pad_0x0[0x19d0];
     void* context;        // 0x19d0
     void (*callback)();  // 0x19d8
@@ -53,7 +53,7 @@ struct UnkCaterzillaSink_l3f67b0 {
 
 struct UnkCaterzillaOwner_l3f67b0 {
     u8 pad_0x0[0x218];
-    UnkCaterzillaSink_l3f67b0* field_0x218;
+    UnkCaterzillaMovement_l3f67b0* field_0x218;
     void* animation;  // 0x220
     u8 pad_0x228[0x298 - 0x228];
     void* field_0x298;
@@ -178,11 +178,11 @@ void fn_71003f67b0(UnkCaterzillaAI_l3f67b0* self) {
     params.field_0x3d = 1;
     fn_71006f4b0c(self->owner->field_0x298, &params, 1);
 
-    UnkCaterzillaSink_l3f67b0* sink = self->owner->field_0x218;
+    UnkCaterzillaMovement_l3f67b0* movement = self->owner->field_0x218;
     state.field_0x30 = self;
     state.field_0x38 = fn_71003f85f8;
-    sink->callback = fn_71003f85f8;
-    sink->context = self;
+    movement->callback = fn_71003f85f8;
+    movement->context = self;
 
     state.SetSwapped(static_cast<UnkActorTarget*>(self->owner->animation), false);
     if (UnkCounted* ref = state.field_0x0) {

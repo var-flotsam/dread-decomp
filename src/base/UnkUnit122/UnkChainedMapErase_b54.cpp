@@ -1,6 +1,6 @@
 // Units 122, 150 and 225 of tools/tu_map.py: three identical erasures from a chained hash map by
 // 64-bit key (the bucket is the key's low 32 bits modulo the bucket capacity; the
-// layout of base/UnkChainedMap.h with the list ends the other way round): the node is unlinked from
+// layout of base/UnkChainedMap.h): the node is unlinked from
 // its bucket and from the list of all nodes and freed; returns the node that followed it in the
 // list. One instantiation per map type. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"

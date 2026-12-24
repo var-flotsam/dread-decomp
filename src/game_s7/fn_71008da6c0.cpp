@@ -110,7 +110,7 @@ void fn_71008da6c0() {
     InitPathId(&g_unk_7172731708.field_0x38, "actors/props/door/fx/doorchargecharge_heatopenfx.bcptl");
     InitId(&g_unk_7172731708.field_0x40, "areafx");
     InitId(&g_unk_7172731708.field_0x48, "areaopenfx");
-    InitClassIdFrom(&g_unk_7172731708.field_0x50, StaticName_71726a47a8());
+    InitRegisteredIdFrom(&g_unk_7172731708.field_0x50, StaticName_71726a47a8());
     InitId(&g_unk_7172731708.field_0x58, "sensor");
     InitId(&g_unk_7172731708.field_0x60, "sensorclose");
     InitId(&g_unk_7172731708.field_0x68, "sensorpresence");

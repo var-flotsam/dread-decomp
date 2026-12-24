@@ -174,6 +174,6 @@ void fn_71006cea10(UnkTakumakuInit_l6cea10* self) {
     }
     if (movement) {
         UnkTakumakuTurn_l6cea10 turn_request(facing_dir);
-        fn_71010c7e6c(static_cast<UnkEffectSink*>(movement), &turn_request, 0);
+        fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(movement), &turn_request, 0);
     }
 }

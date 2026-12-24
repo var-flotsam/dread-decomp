@@ -19,7 +19,7 @@ extern char g_unk_71726cc9e0[];
 
 void CChozoRobotSoldierAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726cc9e8.ids);
-    InitClassId(&g_unk_71726cc9e8.field_0x18, "CChozoRobotSoldierAIComponent");
+    InitRegisteredId(&g_unk_71726cc9e8.field_0x18, "CChozoRobotSoldierAIComponent");
     InitId(&g_unk_71726cc9e8.field_0x20, "shockwave");
     InitId(&g_unk_71726cc9e8.field_0x28, "fDamageChozoRobotSoldierExplosion");
     InitId(&g_unk_71726cc9e8.field_0x30, "fDamageChozoRobotSoldierExplosionElite");

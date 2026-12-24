@@ -306,7 +306,7 @@ struct UnkOpt_7de4 {
     bool has;
 };
 
-struct UnkSinkParams_7de4 {
+struct UnkStateRequest_7de4 {
     void** vtable;
     UnkOpt_7de4<u32> field_0x8;
     UnkOpt_7de4<f32> field_0x10;
@@ -315,7 +315,7 @@ struct UnkSinkParams_7de4 {
     u32 kind;  // 0x38
 };
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 struct UnkEnemyMovement_7de4 {
     void** vtable;
@@ -327,7 +327,7 @@ void fn_7100979854(void* self, void* xform, const u32* changed);
 
 void fn_71010c7de4(UnkEnemyMovement_7de4* self, void* xform, const u32* changed) {
     fn_7100979854(self, xform, changed);
-    UnkSinkParams_7de4 params;
+    UnkStateRequest_7de4 params;
     params.vtable = g_unk_7101a24b80 + 2;
     params.field_0x8.has = false;
     params.field_0x10.has = false;
@@ -336,12 +336,12 @@ void fn_71010c7de4(UnkEnemyMovement_7de4* self, void* xform, const u32* changed)
     base::math::Vector3 dir = self->vf_0x370();
     __builtin_memcpy(&params.field_0x18.value, &dir, sizeof(CVector3D));
     params.field_0x18.has = true;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self), &params, 0);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self), &params, 0);
 }
 
 // fn_71010c8f98: marks the movement active (+0x1c11); a pending block (+0x1c12) is sent from the state's
 // +0x48 and, in state 1, the owner turns towards virtual slot 0x360's direction.
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 void fn_7100976110(void* self);
 
 struct UnkOwner_e {
@@ -377,7 +377,7 @@ void fn_71010c8f98(UnkEnemyMovement_e* self) {
     self->active = true;
     if (!self->pending)
         return;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self), self->state->params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self), self->state->params, 1);
     if (self->state && self->state->kind == 1) {
         self->active = false;
         base::math::Vector3 v = self->vf_0x360();

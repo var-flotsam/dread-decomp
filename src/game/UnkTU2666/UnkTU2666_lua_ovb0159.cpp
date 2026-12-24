@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -523,15 +523,15 @@ s32 AddCameraFXPreset(lua_State* L) {
 }
 }  // namespace lua_bind
 
-void fn_71000898b4(base::file::UnkFileDevice* self, const base::global::CFilePathStrId& path);
+void fn_71000898b4(base::file::UnkPackLoader* self, const base::global::CFilePathStrId& path);
 
 namespace lua_bind {
 s32 LogPackFileReferences(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
-        base::file::UnkFileDevice* device = Singleton<base::file::UnkFileDevice, 0x1348, fn_71000893a8>(g_unk_7101d4d828);
+        base::file::UnkPackLoader* loader = Singleton<base::file::UnkPackLoader, 0x1348, fn_71000893a8>(g_unk_7101d4d828);
         base::global::CFilePathStrId path(name, true);
-        fn_71000898b4(device, path);
+        fn_71000898b4(loader, path);
     }
     return 0;
 }

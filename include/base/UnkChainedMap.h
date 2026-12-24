@@ -2,9 +2,8 @@
 
 // The chained hash map's header, the layout of base::global::CRntDictionary (base/global/CRntDictionary.h):
 // the nodes' allocator at +0, the flags word 0xe at +8, the entry count at +0xc, the bucket array (a
-// CRntVector with flags 0xe) at +0x10, the list's last node at +0x38 and its first at +0x40: `head` is the
-// last and `tail` the first (fn_710109dd6c, fn_71008ebca8). Placeholder names inferred from fn_7100e1bca4
-// and fn_71011a870c.
+// CRntVector with flags 0xe) at +0x10, the list's last node at +0x38 and its first at +0x40
+// (fn_710109dd6c, fn_71008ebca8). Placeholder names inferred from fn_7100e1bca4 and fn_71011a870c.
 
 #include "base/global/CRntVector.h"
 #include "types.h"
@@ -16,12 +15,12 @@ struct UnkChainedMap {
     u32 flags;
     u32 count;
     base::global::CRntVector<UnkMapNode*> buckets;
-    UnkMapNode* head;
-    UnkMapNode* tail;
+    UnkMapNode* last;
+    UnkMapNode* first;
 
     // The map before its buckets exist (some owners size them with their own initialiser).
     __attribute__((always_inline)) UnkChainedMap()
-        : allocator(GetDefaultAllocator()), flags(0xe), count(0), buckets(0xe), head(nullptr), tail(nullptr) {}
+        : allocator(GetDefaultAllocator()), flags(0xe), count(0), buckets(0xe), last(nullptr), first(nullptr) {}
 
     // Sets the bucket count, clearing new buckets. The array's pointer is stored after its
     // capacity (the constructors of fn_71011a870c and fn_7100ee1f34); ResizeBucketsPtrFirst has

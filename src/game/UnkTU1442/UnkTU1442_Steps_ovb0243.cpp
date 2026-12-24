@@ -140,7 +140,7 @@ bool fn_710096ccb4(char* raw) {
 }
 
 // ---- b8fc ----
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 bool fn_710096ccb4(char* self);
 
@@ -182,7 +182,7 @@ struct UnkEvent_1442 {
 
 struct UnkUnit1442Check {
     u8 pad_0x0[0x38];
-    UnkEffectSink* sink;  // 0x38
+    UnkEnemyMovementView* enemy_movement;  // 0x38
     u8 pad_0x40[0xb08];
     UnkObject_0x100 object;  // 0xb48
 };
@@ -206,7 +206,7 @@ void fn_710096b8fc(char* raw) {
     ev.field_0x140 = true;
     ev.field_0x143 = true;
     ev.field_0x144 = true;
-    fn_71010c7e6c(self->sink, &ev, 1);
+    fn_71010c7e6c(self->enemy_movement, &ev, 1);
     UnkTemp_1442 tmp;
     fn_71002b5c90(&self->object, reinterpret_cast<UnkObject_0x100*>(tmp.raw));
 }

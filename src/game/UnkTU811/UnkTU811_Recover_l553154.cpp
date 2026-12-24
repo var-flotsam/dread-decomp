@@ -291,13 +291,13 @@ bool fn_7100553154(UnkEmmyAI_l553154* self, bool on) {
                 UnkMoveParams_l553154 params;
                 params.dir.Set(BackwardOf_l553154(self->owner));
                 params.field_0x18.Set(BackwardOf_l553154(self->owner));
-                fn_71010c7e6c(static_cast<UnkEffectSink*>(self->owner->field_0x218), &params, 0);
+                fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(self->owner->field_0x218), &params, 0);
             }
         } else {
             UnkMoveParams_l553154 params;
             params.dir.Set(ForwardOf_l553154(self->owner));
             params.field_0x18.Set(ForwardOf_l553154(self->owner));
-            fn_71010c7e6c(static_cast<UnkEffectSink*>(self->owner->field_0x218), &params, 0);
+            fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(self->owner->field_0x218), &params, 0);
         }
 
         UnkSendAction(self->owner->field_0x220, action.data->Key(), 0xf4061ff25a2163d6, 0,

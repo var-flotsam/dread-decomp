@@ -19,7 +19,7 @@ void CKraidShockerSplashMovementComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726f4498.ids);
     InitId(&g_unk_71726f4498.field_0x18, "floorshockwave");
     InitId(&g_unk_71726f4498.field_0x20, "fDamageKraidShockerSplash");
-    InitClassId(&g_unk_71726f4498.field_0x28, "CKraidShockerSplashMovementComponent");
+    InitRegisteredId(&g_unk_71726f4498.field_0x28, "CKraidShockerSplashMovementComponent");
     fn_7100606dbc();
     fn_710009ec00(g_unk_71726f4490, g_unk_71726f4498.field_0x38);
 }

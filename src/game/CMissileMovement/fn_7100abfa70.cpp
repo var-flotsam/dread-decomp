@@ -20,13 +20,13 @@ void CMissileMovement_InitStatics() {
     InitHeaderIds(&g_unk_7172754e48.ids);
     fn_7100ab9ae0();
     fn_710009ec00(g_unk_7172754e40, g_unk_7172754e48.field_0x28);
-    InitClassId(&g_unk_7172754e48.field_0x20, "MissileMovement");
+    InitRegisteredId(&g_unk_7172754e48.field_0x20, "MissileMovement");
 }
 
 void fn_7100ac87b0() {
     InitHeaderIds(&g_unk_7172755840.ids);
     fn_7100ac6c48();
     fn_710009ec00(g_unk_7172755838, g_unk_7172755840.field_0x28);
-    InitClassId(&g_unk_7172755840.field_0x20, "PROJECTILES");
+    InitRegisteredId(&g_unk_7172755840.field_0x20, "PROJECTILES");
 }
 

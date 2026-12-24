@@ -133,7 +133,7 @@ void fn_7100ebf278(UnkNavMeshManager* self) {
     self->field_0x62e48 = 10;
     self->field_0x62e4c = 0x57;
     self->allocator = GetDefaultAllocator();
-    fn_7100ebf2fc(&self->pool, 100, 0, 0x57, nullptr);
+    fn_7100ebf2fc(&self->resource_list, 100, 0, 0x57, nullptr);
 }
 
 // The smart-link group registry at +0x62e30 as parallel arrays: 16-byte entries (two pointers) and

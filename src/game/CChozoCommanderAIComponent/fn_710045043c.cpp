@@ -1,7 +1,7 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py unit 665): the per-frame update. Faces the animation the
-// way the owner looks, advances the timers, runs the boss update, sends the state-2 effect, moves the aim
-// values towards the owner's direction, and handles the grab, camera and cooldown checks.
-// Names and layouts are placeholders.
+// way the owner looks, advances the timers, runs the boss update, in state 2 sends the enemy movement a state
+// request, moves the aim values towards the owner's direction, and handles the grab, camera and cooldown
+// checks. Names and layouts are placeholders.
 #include <math.h>
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_s7/PropertyBagS7.h"
@@ -41,8 +41,8 @@ static inline UnkManager_71726af468* Manager_l45043c() {
     return m;
 }
 
-// The block sent to the effect sink (vtable g_unk_7101a24db8).
-struct UnkSinkParams_l45043c {
+// The state request sent to the enemy movement (vtable g_unk_7101a24db8).
+struct UnkStateRequest_l45043c {
     void** vtable;
     u8 pad_0x8[4];
     u8 field_0xc;
@@ -128,7 +128,7 @@ void fn_710045043c(UnkCommanderAI_l45043c* self, f32 dt) {
     if (self->state == 2) {
         const CStrId* action = fn_7101177ae8(static_cast<UnkAnimationComponent*>(anim), 0xf4061ff25a2163d6);
         if (*action == g_unk_71726c9578) {
-            UnkSinkParams_l45043c params;
+            UnkStateRequest_l45043c params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
             __builtin_memset(params.field_0x18, 0, 13);
@@ -140,7 +140,7 @@ void fn_710045043c(UnkCommanderAI_l45043c* self, f32 dt) {
             params.field_0x52 = 0;
             __builtin_memset(params.field_0x44, 0, 13);
             params.field_0x38 = 1;
-            fn_71010c7e6c(static_cast<UnkEffectSink*>(self->owner->field_0x218), &params, 1);
+            fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(self->owner->field_0x218), &params, 1);
             base::reflection::UnkReflTypeIdArg value;
             value.id = 2;
             base::reflection::UnkReflTypeIdArg type;

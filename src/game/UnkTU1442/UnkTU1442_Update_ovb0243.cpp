@@ -1,6 +1,6 @@
 // Unit 1442 of tools/tu_map.py (no name hint; see UnkTU1442_Steps_ovb0243.cpp): the step after the base's: the
-// turn track check, the owner's navigation told it is blocked (a kind-5 parameter block) and the effect
-// sink and movement told of a new kind (a kind-2 block and the zero vector). Names and layouts are placeholders.
+// turn track check, the owner's navigation told it is blocked (a kind-5 parameter block) and the enemy
+// movement asked for state 2 and given the zero vector. Names and layouts are placeholders.
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAutsharpAIComponent.h"
@@ -14,7 +14,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 struct UnkUnit1444_ovb0177;
 struct UnkMovement_71010d08d4;
 struct UnkMovementVec_71010d08d4;
@@ -113,7 +113,7 @@ void fn_710096b5a4(UnkUnit1442Update* self) {
         __builtin_memset(ev.field_0x28, 0, 13);
         ev.vtable = g_unk_7101a2e1c0 + 2;
         ev.kind = 2;
-        fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->target), &ev, 1);
+        fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->target), &ev, 1);
     }
     fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(self->target),
                   reinterpret_cast<const UnkMovementVec_71010d08d4*>(&g_unk_710164779c), true);

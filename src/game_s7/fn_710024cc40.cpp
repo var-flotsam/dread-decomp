@@ -198,9 +198,9 @@ UnkEnumType* fn_7100231b40();
 void fn_7100248cd4(void* dst, const void* src);
 extern TypeConverter g_unk_717269c4b8;
 void fn_710023de90(void* dst, const void* src) __attribute__((visibility("hidden")));
-extern UnkNamedValue g_unk_717269c4e0;
-extern UnkNamedValue g_unk_717269c4f0;
-extern UnkNamedValue g_unk_717269c500;
+extern UnkInlineValue g_unk_717269c4e0;
+extern UnkInlineValue g_unk_717269c4f0;
+extern UnkInlineValue g_unk_717269c500;
 
 void InitActorCollectionTypeStatics() {
     InitHeaderIds(&g_unk_717269f420.ids);
@@ -400,7 +400,7 @@ void InitActorCollectionTypeStatics() {
     InitConversion(&g_unk_717269c478, TypeOf<base::reflection::ValueType<base::global::CStrId>>, &g_type_CGameLink_CActor, reinterpret_cast<base::reflection::TypeConverter::Function>(&fn_7100248b38));
     InitConversion(&g_unk_717269c498, fn_7100231b40, fn_71002295ac, fn_7100248cd4);
     InitConversion(&g_unk_717269c4b8, fn_7100231c1c, &g_type_CGameLink_CActor, fn_710023de90);
-    InitNamedValue(&g_unk_717269c4e0, "vPos", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
-    InitNamedValue(&g_unk_717269c4f0, "sName", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
-    InitNamedValue(&g_unk_717269c500, "pComponents", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
+    InitInlineId(&g_unk_717269c4e0, "vPos", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
+    InitInlineId(&g_unk_717269c4f0, "sName", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
+    InitInlineId(&g_unk_717269c500, "pComponents", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
 }

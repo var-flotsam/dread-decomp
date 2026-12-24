@@ -95,8 +95,8 @@ struct UnkVulkranOpt_l6d78e0 {
     bool has;
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkVulkranSinkParams_l6d78e0 {
+// The state request sent to the enemy movement (vtable g_unk_7101a24b80, kind 0).
+struct UnkVulkranStateRequest_l6d78e0 {
     void** vtable;
     UnkVulkranOpt_l6d78e0<u32> field_0x8;
     UnkVulkranOpt_l6d78e0<f32> field_0x10;
@@ -191,8 +191,8 @@ bool fn_71006d78e0(UnkVulkranChaseAction* self) {
         UnkVulkranTurnQuery_l6d78e0 query;
         query.Set(back);
         fn_71006f4b0c(navigation, &query, 1);
-        if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218)) {
-            UnkVulkranSinkParams_l6d78e0 params;
+        if (UnkEnemyMovementView* enemy_movement = static_cast<UnkEnemyMovementView*>(self->owner->field_0x218)) {
+            UnkVulkranStateRequest_l6d78e0 params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.field_0x10.has = false;
@@ -200,7 +200,7 @@ bool fn_71006d78e0(UnkVulkranChaseAction* self) {
             __builtin_memset(&params.field_0x28, 0, 13);
             params.field_0x18.value = back;
             params.field_0x18.has = true;
-            fn_71010c7e6c(sink, &params, 0);
+            fn_71010c7e6c(enemy_movement, &params, 0);
         }
     }
     fn_7101178e08(static_cast<UnkActorTarget*>(cls), 6, false, false, -1.0f);

@@ -46,7 +46,7 @@ struct UnkEmmyChaseOwner_l511f04 {
     u8 pad_0x0[0x38];
     u8 transform[0xc];  // 0x38
     u8 pad_0x44[0x218 - 0x44];
-    UnkEffectSink* movement;           // 0x218
+    UnkEnemyMovementView* movement;           // 0x218
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x240 - 0x228];
     ReflectedObject* ai;  // 0x240

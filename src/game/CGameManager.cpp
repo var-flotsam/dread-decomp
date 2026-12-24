@@ -281,23 +281,23 @@ void fn_7100def678(UnkGameManager* self, const CRntString& name, const char* fmt
 }
 
 #include "base/UnkFilePathList.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 
 using base::global::CFilePathStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-// The file device singleton (created on first use) and the sound manager.
+// The pack loader singleton (created on first use) and the sound manager.
 struct UnkSoundMgr;
 
 // Requests the file `path` (with 0 and 9; the arguments are zeroed).
 
-static inline base::file::UnkFileDevice* FileDevice() {
+static inline base::file::UnkPackLoader* PackLoader() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+        auto* loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     return g_unk_7101d4d828;
 }
@@ -335,28 +335,28 @@ struct UnkGameManagerPaths {
     CFilePathStrId field_0x610;
 };
 
-// Keeps `path` at +0x610 and, with the file device locked, requests every file listed under it and
+// Keeps `path` at +0x610 and, with the pack loader locked, requests every file listed under it and
 // passes each to the sound manager.
 // NON_MATCHING(minor): in the path assignment the original loads the old id before the new one (the
 // two independent loads are scheduled the other way round; 2 instructions).
 void fn_7100df026c(UnkGameManager* self, const CFilePathStrId& path) {
     CFilePathStrId* own = &reinterpret_cast<UnkGameManagerPaths*>(self)->field_0x610;
     AssignPath(own, path);
-    base::file::UnkFileDevice* device = FileDevice();
-    fn_7100089894(device);
+    base::file::UnkPackLoader* loader = PackLoader();
+    fn_7100089894(loader);
     UnkFilePathList files;
-    fn_7100089eec(device, own, &files);
+    fn_7100089eec(loader, own, &files);
     for (UnkListedPath* n = files.head; n; n = n->next) {
         {
             CFilePathStrId id(CStr(IdText(n->id)), true);
             UnkFileRequestArgs args = {};
-            fn_7100089754(device, &id, 0, 9, &args);
+            fn_7100089754(loader, &id, 0, 9, &args);
         }
         UnkSoundMgr* sound = g_unk_7101d4d820;
         CFilePathStrId id(CStr(IdText(n->id)), true);
         fn_7100107b74(sound, &id);
     }
-    fn_71000898c4(FileDevice());
+    fn_71000898c4(PackLoader());
 }
 
 #include "base/reflection/ReflectedAttributes.h"

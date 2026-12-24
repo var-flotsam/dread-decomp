@@ -139,7 +139,7 @@ void fn_710057cd48(UnkMineAI_l57cd48* self) {
             self->velocity.y = self->def->Speed(self->owner) * self->def->floor_y;
         }
     }
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->movement), &params, 0);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->movement), &params, 0);
     self->movement->Activate();
     self->pending_move = true;
 }

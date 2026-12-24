@@ -1,6 +1,6 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): starts the dash proper. Sends the
-// owner's effect sink a block, plays the dash action that fits the facing, listens to the owner's animation
-// and moves to state 4. Names and layouts are placeholders.
+// owner's enemy movement a block, plays the dash action that fits the facing, listens to the owner's
+// animation and moves to state 4. Names and layouts are placeholders.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -18,8 +18,8 @@ extern u64 g_unk_71016496b8;
 
 struct UnkHyperDashAttackAction_l449e48;
 
-// The block sent to the effect sink (vtable g_unk_7101a24db8), with its limit at +0x10 set.
-struct UnkSinkParams_l44ae1c {
+// The state request sent to the enemy movement (vtable g_unk_7101a24db8), with its limit at +0x10 set.
+struct UnkStateRequest_l44ae1c {
     void** vtable;
     u8 pad_0x8[4];
     u8 field_0xc;
@@ -48,7 +48,7 @@ struct UnkDashActor_l44ae1c {
     u8 pad_0x0[0x38];
     base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x218 - 0x38 - sizeof(base::math::Matrix44)];
-    UnkEffectSink* sink;     // 0x218
+    UnkEnemyMovementView* movement;     // 0x218
     UnkWeakTarget* animation;  // 0x220
 };
 
@@ -93,8 +93,8 @@ static inline f32 Sign_l44ae1c(f32 x) {
 // CLEANUP(steering): fixed-store: the parameter blocks cleared piece by piece, as the original stores them
 void fn_710044ae1c(UnkHyperDashAttackAction_l449e48* action_self) {
     UnkHyperDashAction_l44ae1c* self = reinterpret_cast<UnkHyperDashAction_l44ae1c*>(action_self);
-    UnkSinkParams_l44ae1c params;
-    if (UnkEffectSink* sink = self->actor->sink) {
+    UnkStateRequest_l44ae1c params;
+    if (UnkEnemyMovementView* movement = self->actor->movement) {
         params.field_0xc = 0;
         __builtin_memset(params.field_0x18, 0, 13);
         __builtin_memset(params.field_0x28, 0, 13);
@@ -107,7 +107,7 @@ void fn_710044ae1c(UnkHyperDashAttackAction_l449e48* action_self) {
         params.field_0x38 = 1;
         params.limit = 3.40282347e+38f;
         params.field_0x14 = 1;
-        fn_71010c7e6c(sink, &params, 1);
+        fn_71010c7e6c(movement, &params, 1);
     }
 
     f32 side = self->side;

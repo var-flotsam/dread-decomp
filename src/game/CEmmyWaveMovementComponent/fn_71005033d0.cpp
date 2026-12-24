@@ -26,7 +26,7 @@ void CEmmyWaveMovementComponent_InitStatics() {
     g_unk_71726ddc28.field_0x48[1] = -1.0f;
     g_unk_71726ddc28.field_0x50 = true;
     InitId(&g_unk_71726ddc28.field_0x18, "damage");
-    InitClassId(&g_unk_71726ddc28.field_0x20, "EmmyWaveMovementComponent");
+    InitRegisteredId(&g_unk_71726ddc28.field_0x20, "EmmyWaveMovementComponent");
     InitPathId(&g_unk_71726ddc28.field_0x28, "actors/weapons/emmywave/fx/emmywave_explosion.bcptl");
     InitPathId(&g_unk_71726ddc28.field_0x30, "actors/weapons/emmywave/fx/water_explosion.bcptl");
     InitId(&g_unk_71726ddc28.field_0x38, "emmywave_impact");

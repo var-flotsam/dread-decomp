@@ -1,8 +1,8 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): winds the game down for a level change:
-// quiets the model, render, sound and rumble managers, applies the file device mode, clears the running
+// quiets the model, render, sound and rumble managers, applies the pack loader mode, clears the running
 // objects, fades the music out and drops the pending file path. Names and layouts are placeholders.
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -211,8 +211,8 @@ struct UnkKeyedMoveArray {
 
 // The pair a reflected dictionary's TKeyElementIterator yields: a string-id key and a vector of its own
 // (state 1; u8 stands in for the element type) or pointers to a key and a value (state 2, `pair`).
-// UnkKeyedStrIdVecVariant is the pooled dictionary's iterator, with the pointer to its node in front (`key`,
-// which is not a key). Reset destroys the id and frees the vector (fn_710075c9d4 and its copies).
+// UnkNodeStrIdVecVariant is the pooled dictionary's iterator, with the pointer to its node in front. Reset
+// destroys the id and frees the vector (fn_710075c9d4 and its copies).
 template <class Tag>
 struct UnkStrIdVecVariant {
     struct Pair {
@@ -242,8 +242,8 @@ struct UnkStrIdVecVariant {
 };
 
 template <class Tag>
-struct UnkKeyedStrIdVecVariant {
-    u64 key;
+struct UnkNodeStrIdVecVariant {
+    u64 node;
     UnkStrIdVecVariant<Tag> value;
 
     void Reset() { value.Reset(); }

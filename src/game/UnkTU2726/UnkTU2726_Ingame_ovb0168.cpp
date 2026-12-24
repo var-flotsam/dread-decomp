@@ -7,7 +7,7 @@
 #include "../../game_s7/UnkGuiS7.h"
 #include "base/UnkAtExit.h"
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -443,15 +443,15 @@ void fn_7101187c30() {
 
 // Mounts the in-game and GUI packs.
 void fn_7101187e2c() {
-    base::file::UnkFileDevice* device = g_unk_7101d4d828;
-    if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+    base::file::UnkPackLoader* loader = g_unk_7101d4d828;
+    if (!loader) {
+        loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     {
         CFilePathStrId path("packs/gui/ingame.pkg", true);
-        fn_710008987c(device, &path, 0);
+        fn_710008987c(loader, &path, 0);
     }
     UnkSoundMgr* sound = g_unk_7101d4d820;
     {

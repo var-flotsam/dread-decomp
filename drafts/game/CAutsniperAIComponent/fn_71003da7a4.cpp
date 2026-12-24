@@ -1,5 +1,5 @@
 // CAutsniperAIComponent unit (tools/tu_map.py unit 579). fn_71003da7a4, the start: the behaviour tree's
-// start (fn_7100369650) and fn_71003daa70; hands the default effect block to the owner's enemy movement and
+// start (fn_7100369650) and fn_71003daa70; hands the default state request to the owner's enemy movement and
 // gives it the state-change callback (fn_71003db6e0), which the blend at +0x27230 keeps too; clears the
 // blend. With an animation at the owner's +0x220: stops layer 11, plays layer 6, forwards the blend weight to
 // the layer node and links the listener at +0x27260 (callback fn_71003db714) to the animation again.
@@ -20,7 +20,7 @@
 using base::reflection::ReflectedObject;
 
 struct UnkLayerNode;
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 struct UnkAutsniperAI_ovb0003;
 struct UnkAutsniperAI_l3da7a4;
 
@@ -165,7 +165,7 @@ void fn_71003da7a4(UnkAutsniperAI_l3da7a4* self) {
     effect.field_0x52 = 0;
     __builtin_memset(effect.field_0x44, 0, 13);
     effect.field_0x38 = 1;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &effect, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &effect, 1);
 
     void* on_change = reinterpret_cast<void*>(fn_71003db6e0);
     self->blend.on_change.object = self;

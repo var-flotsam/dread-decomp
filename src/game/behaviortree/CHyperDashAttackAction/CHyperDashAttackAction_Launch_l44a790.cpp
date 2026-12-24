@@ -1,6 +1,7 @@
 // behaviortree::CHyperDashAttackAction's unit (tools/tu_map.py, unit 662): launches the dash. Sets the
-// height band from the commander's base height, aims it at the target, starts the effect and the dash
-// action on the owner and listens to the owner's animation. Names and layouts are placeholders.
+// height band from the commander's base height, aims it at the target, sends the owner's enemy movement a
+// state request, starts the dash action on the owner and listens to the owner's animation. Names and layouts
+// are placeholders.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
@@ -97,14 +98,14 @@ bool fn_710044a790(UnkHyperDashAction_l44a790* self) {
     auto* ai = static_cast<UnkDashCommander_l44a790*>(self->owner->field_0x240);
     UnkDashCommander_l44a790* commander =
         ai && fn_710009d50c(ai->vf_0x0(), fn_710044e708()) ? ai : nullptr;
-    void* sink = self->owner->field_0x218;
+    void* movement = self->owner->field_0x218;
     void* anim = self->owner->field_0x220;
     UnkActor* target = fn_7100d7c990(self->owner);
     bool sent = false;
-    if (!commander || !sink || !anim || !target)
+    if (!commander || !movement || !anim || !target)
         return sent;
 
-    f32 low = commander->base_height + fn_7100977bec(static_cast<UnkFlagged*>(sink));
+    f32 low = commander->base_height + fn_7100977bec(static_cast<UnkFlagged*>(movement));
     f32 high = low + 800.0f;
     self->low = low;
     self->high = high;
@@ -127,7 +128,7 @@ bool fn_710044a790(UnkHyperDashAction_l44a790* self) {
     params.vtable = g_unk_7101a2e208 + 2;
     params.field_0x38 = 3;
     params.field_0x3d = 0;
-    fn_71010c7e6c(static_cast<UnkEffectSink*>(sink), &params, 1);
+    fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(movement), &params, 1);
 
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;

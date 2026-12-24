@@ -442,7 +442,7 @@ void fn_710036f938(UnkSetAnimDependsOnDir_l36f938* self) {
         if (void* navigation = self->owner->navigation) {
             UnkMovementParams_l36f938 params;
             params.direction.Set(dir);
-            fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &params, 0);
+            fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &params, 0);
             if (!IsWithin(reinterpret_cast<const CVector3D&>(dir), CVector3D{0.0f, 0.0f, 0.0f}, 0.001f))
                 movement->view_dir = dir;
             UnkNavigationParams_l36f938 request;

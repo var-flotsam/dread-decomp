@@ -1,7 +1,7 @@
 // CTrainUsableComponent's unit (tools/tu_map.py): the train's use step. After the usable component's own
 // step (fn_7100aa23d4), when the owner's animation (+0x220) plays the train animation, the music manager
 // (g_unk_71726bc560, created on first use) switches channels 0xc over 1.5 seconds and the game manager
-// runs fn_7100e015b8; the player's input component (+0x1d8) is then re-enabled. The mask types are
+// runs fn_7100e015b8; the player's input component (+0x1d8) is then disabled. The mask types are
 // src/game/UnkLoadingScreen.cpp's. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"

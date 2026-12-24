@@ -19,8 +19,8 @@ using base::math::CVector3D;
 struct UnkAutsharpAI_b61a2;
 void fn_71003cbd2c(UnkAutsharpAI_b61a2* self, bool on);
 
-// The owner's movement sink: a flag at +0x1c10.
-struct UnkOwnerSink_l3cb864 {
+// The owner's enemy movement: a flag at +0x1c10.
+struct UnkOwnerMovement_l3cb864 {
     u8 pad_0x0[0x1c10];
     bool field_0x1c10;
 };
@@ -133,7 +133,7 @@ void fn_71003cb864(UnkAutsharpAI_b0117* self) {
     UnkSegmentHitQuery_l3cb864 query(CVector3D{owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]});
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
-        static_cast<UnkOwnerSink_l3cb864*>(self->owner->field_0x218)->field_0x1c10 = true;
+        static_cast<UnkOwnerMovement_l3cb864*>(self->owner->field_0x218)->field_0x1c10 = true;
         fn_71003cbd2c(reinterpret_cast<UnkAutsharpAI_b61a2*>(self), false);
         self->field_0x14709 = false;
         self->field_0x1470a = false;

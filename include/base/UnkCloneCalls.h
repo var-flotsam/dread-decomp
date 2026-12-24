@@ -51,7 +51,7 @@ void refl_SetFlagVirtual(char* self, bool v) {
 // class get() returns: call() is fn_710117b348 in every copy. False without the component
 // (fn_7100551548 and its copies).
 template <class Tag, u32 Offset>
-bool refl_CallWithOwnerChild(char* self) {
+bool refl_OwnerPlaysTrack(char* self) {
     char* p = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self + Offset) + 0x220);
     if (!p)
         return false;
@@ -258,7 +258,7 @@ void refl_CopyCtor2(char* self, const char* other) {
 // its copies) or returns it as a value of type() (fn_71008f20d8 and its copies). The properties are f32
 // (fAttMin, fShadowBias, ...), moved here as u32, or bool.
 template <class Tag, u32 Mid, u32 Offset, class T = u32>
-reflection::UnkReflValue refl_SetDeepU32(void*, char* obj, reflection::UnkReflValue* const* args) {
+reflection::UnkReflValue refl_SetDeepField(void*, char* obj, reflection::UnkReflValue* const* args) {
     char* t = *reinterpret_cast<char**>(obj + 8);
     T v = *reflection::refl_ArgValue<T>(args[0]);
     *reinterpret_cast<T*>(*reinterpret_cast<char**>(*reinterpret_cast<char**>(
@@ -267,7 +267,7 @@ reflection::UnkReflValue refl_SetDeepU32(void*, char* obj, reflection::UnkReflVa
 }
 
 template <class Tag, u32 Mid, u32 Offset, class T = u32>
-reflection::UnkReflValue refl_GetDeepU32(void*, char* obj) {
+reflection::UnkReflValue refl_GetDeepField(void*, char* obj) {
     char* t = *reinterpret_cast<char**>(obj + 8);
     T v = *reinterpret_cast<T*>(*reinterpret_cast<char**>(*reinterpret_cast<char**>(
         *reinterpret_cast<char**>(t + 0x58) + Mid) + 0x78) + Offset);

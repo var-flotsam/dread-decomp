@@ -78,7 +78,7 @@ struct UnkLinkUser_l7072a4 {
 
 struct UnkPathActor_l7072a4 {
     u8 pad_0x0[0x218];
-    UnkEffectSink* movement;  // 0x218
+    UnkEnemyMovementView* movement;  // 0x218
     u8 pad_0x220[0x20];
     UnkLinkUser_l7072a4* user;  // 0x240
 };

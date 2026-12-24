@@ -17,7 +17,7 @@ extern char g_unk_71726f4608[];
 void CKraidSpikeMovablePlatformComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726f4610.ids);
     InitId(&g_unk_71726f4610.field_0x18, "fDamageKraidSpikes");
-    InitClassId(&g_unk_71726f4610.field_0x20, "CKraidSpikeMovablePlatformComponent");
+    InitRegisteredId(&g_unk_71726f4610.field_0x20, "CKraidSpikeMovablePlatformComponent");
     fn_71006081c4();
     fn_710009ec00(g_unk_71726f4608, g_unk_71726f4610.field_0x30);
 }

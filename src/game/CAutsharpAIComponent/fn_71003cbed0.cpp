@@ -1,5 +1,5 @@
 // CAutsharpAIComponent unit (tools/tu_map.py unit 572): handles a contact while the component waits (state 2):
-// a polygon edge it can climb hands the contact to the owner's movement sink, a kind-4 shape turns it round
+// a polygon edge it can climb hands the contact to the owner's enemy movement, a kind-4 shape turns it round
 // (state 3); the base handler runs last. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
@@ -23,12 +23,12 @@ struct UnkAutsharpAI_b0117;
 
 struct UnkContact_l3cbed0;
 
-// The owner's movement sink: vf_0x218 takes a contact.
-struct UnkContactSink_l3cbed0 {
+// The owner's enemy movement: vf_0x218 takes a contact.
+struct UnkOwnerMovement_l3cbed0 {
     void** vtable;
 
     void OnContact(UnkContact_l3cbed0* contact) {
-        reinterpret_cast<void (*)(UnkContactSink_l3cbed0*, UnkContact_l3cbed0*)>(vtable[0x218 / 8])(this, contact);
+        reinterpret_cast<void (*)(UnkOwnerMovement_l3cbed0*, UnkContact_l3cbed0*)>(vtable[0x218 / 8])(this, contact);
     }
 };
 
@@ -37,7 +37,7 @@ struct UnkAutsharpOwner_l3cbed0 {
     u8 pad_0x8[0x38 - 0x8];
     Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
-    UnkContactSink_l3cbed0* sink;  // 0x218
+    UnkOwnerMovement_l3cbed0* movement;  // 0x218
     u8 pad_0x220[0x298 - 0x220];
     void* field_0x298;
     u8 pad_0x2a0[0x37c - 0x2a0];
@@ -192,8 +192,8 @@ static inline bool IsClimbable(UnkAutsharpAI_l3cbed0* self, const UnkSegment2D& 
     return IsNear(d, 1.0f, 0.01f) || (d < 1.0f && d > 0.7f);
 }
 
-static inline void Climb(UnkAutsharpAI_l3cbed0* self, UnkContactSink_l3cbed0* sink, UnkContact_l3cbed0* contact) {
-    sink->OnContact(contact);
+static inline void Climb(UnkAutsharpAI_l3cbed0* self, UnkOwnerMovement_l3cbed0* movement, UnkContact_l3cbed0* contact) {
+    movement->OnContact(contact);
     fn_71003cb864(reinterpret_cast<UnkAutsharpAI_b0117*>(self));
 }
 
@@ -214,13 +214,13 @@ inline void SendKind5(UnkAutsharpAI_l3cbed0* self) {
 
 void fn_71003cbed0(UnkAutsharpAI_l3cbed0* self, UnkContact_l3cbed0* contact) {
     if (self->state == 2 && !self->field_0x14780) {
-        UnkContactSink_l3cbed0* sink = self->owner->sink;
+        UnkOwnerMovement_l3cbed0* movement = self->owner->movement;
         if (UnkContactShape_l3cbed0* shape = ShapeOfKind(contact, 0x10)) {
             UnkSegment2D edge =
                 fn_710012436c(reinterpret_cast<const UnkPolygonCollection2D*>(shape->polygons), contact->edge);
             if (self->has_target && !IsAtTarget(self, contact)) {
                 if (IsClimbable(self, edge))
-                    Climb(self, sink, contact);
+                    Climb(self, movement, contact);
                 fn_71011065a8(reinterpret_cast<char*>(self), reinterpret_cast<char*>(contact));
                 return;
             }
@@ -240,10 +240,10 @@ void fn_71003cbed0(UnkAutsharpAI_l3cbed0* self, UnkContact_l3cbed0* contact) {
                 UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
                 if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
                     IsClimbable(self, edge))
-                    Climb(self, sink, contact);
+                    Climb(self, movement, contact);
             }
         } else if (ShapeOfKind(contact, 4) && fn_71003cb4f8(reinterpret_cast<UnkAutsharpAI_b0117*>(self))) {
-            if (self->owner->sink)
+            if (self->owner->movement)
                 SendKind5(self);
             if (self->state != 3)
                 self->state = 3;

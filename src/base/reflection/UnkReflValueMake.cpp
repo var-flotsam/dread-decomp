@@ -39,20 +39,20 @@ static inline void SetValue(UnkReflValue* out, const CType* type, const void* va
 }
 
 static inline void MakeValue(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref,
-                                    u32 kind) {
+                                    u32 alloc_flags) {
     out->data = nullptr;
     out->type = nullptr;
-    out->alloc_flags = kind;
+    out->alloc_flags = alloc_flags;
     out->by_reference = by_ref;
     if (const CType* type = v->type)
         SetValue(out, type, v->ptr, by_ref);
 }
 
 static inline void MakeDynamicValue(UnkReflValue* out, const UnkTypedRef* v,
-                                           u32 by_ref, u32 kind) {
+                                           u32 by_ref, u32 alloc_flags) {
     out->data = nullptr;
     out->type = nullptr;
-    out->alloc_flags = kind;
+    out->alloc_flags = alloc_flags;
     out->by_reference = by_ref;
     const CType* type = v->type;
     if (!type)
@@ -64,22 +64,22 @@ static inline void MakeDynamicValue(UnkReflValue* out, const UnkTypedRef* v,
     SetValue(out, type, value, by_ref);
 }
 
-void fn_71000a1828(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 kind) {
-    MakeValue(out, v, by_ref, kind);
+void fn_71000a1828(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 alloc_flags) {
+    MakeValue(out, v, by_ref, alloc_flags);
 }
 
-void fn_71000a1978(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 kind) {
-    MakeValue(out, v, by_ref, kind);
+void fn_71000a1978(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 alloc_flags) {
+    MakeValue(out, v, by_ref, alloc_flags);
 }
 
-void fn_71000a1a24(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 kind) {
-    MakeDynamicValue(out, v, by_ref, kind);
+void fn_71000a1a24(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 alloc_flags) {
+    MakeDynamicValue(out, v, by_ref, alloc_flags);
 }
 
-void fn_71000a1ae4(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 kind) {
+void fn_71000a1ae4(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 alloc_flags) {
     out->data = nullptr;
     out->type = nullptr;
-    out->alloc_flags = kind;
+    out->alloc_flags = alloc_flags;
     out->by_reference = by_ref;
     const CType* type = v->type;
     if (!type)

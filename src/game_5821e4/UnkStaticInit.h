@@ -34,7 +34,7 @@ inline void InitHeaderIds(HeaderIds* ids) {
 
 // A string id built through fn_7100de8f78, which also keeps each id once in a list of its own. Many are
 // component names ("EmmyWaveMovementComponent", "TRIGGERS"), not all ("SmallExplosion").
-inline void InitClassId(StrIdBase* id, const char* name) {
+inline void InitRegisteredId(StrIdBase* id, const char* name) {
     {
         CStrId n(name, true);
         new (id) CStrId(fn_7100de8f78(n));
@@ -75,7 +75,7 @@ inline void InitId(StrIdBase* id, const char* str) {
 }
 
 // A type's name: its entry in the string pool.
-struct UnkTypeInfo {
+struct UnkReflTypeName {
     u8 pad_0x0[0x30];
     u64 field_0x30;  // the 64-bit key of the type's name (a TypeConverter's from and to)
 };
@@ -83,7 +83,7 @@ struct UnkTypeInfo {
 // A reflected type of any kind (base::reflection::CType), not only an enum's.
 struct UnkEnumType {
     void* vtable;
-    UnkTypeInfo* field_0x8;  // CType::sName
+    UnkReflTypeName* field_0x8;  // CType::sName
 };
 
 // The conversion record and fn_71000a16c4 are declared in base/reflection/TypeConverter.h.

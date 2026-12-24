@@ -2,7 +2,7 @@
 // scene takes the frame and the model's name, loads <root>maps/levels/c50_gui/<name>/<name>.bmssd and
 // hands the model to the render manager's "c50_gui" layer. Names and layouts are placeholders.
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -25,7 +25,7 @@ struct UnkScene3D_lb72b30 {
     s32 frame;        // 0x2b8
 };
 
-bool fn_7100089cf8(base::file::UnkFileDevice* self, const base::global::CFilePathStrId& path);
+bool fn_7100089cf8(base::file::UnkPackLoader* self, const base::global::CFilePathStrId& path);
 
 static inline CRntString Concat_lb72b30(const CRntString& a, const CRntString& b) { return CRntString_Concat(&a, &b); }
 static inline CRntString Concat_lb72b30(const CRntString& a, const char* b) { return CRntString_ConcatCString(&a, b); }
@@ -33,11 +33,11 @@ static inline CRntString Concat_lb72b30(const CRntString& a, const char* b) { re
 static inline void Assign_lb72b30(CRntString* self, const CRntString& other) { CRntString_Assign(self, &other); }
 
 
-static inline base::file::UnkFileDevice* FileDevice_lb72b30() {
+static inline base::file::UnkPackLoader* PackLoader_lb72b30() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+        auto* loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     return g_unk_7101d4d828;
 }
@@ -48,8 +48,8 @@ struct UnkScenePathId_lb72b30 : base::global::FilePathStrIdBase {
     ~UnkScenePathId_lb72b30() { reinterpret_cast<base::global::CFilePathStrId*>(this)->~CFilePathStrId(); }
 };
 
-static inline void Load_lb72b30(base::file::UnkFileDevice* device, const UnkScenePathId_lb72b30& path) {
-    fn_7100089cf8(device, reinterpret_cast<const base::global::CFilePathStrId&>(path));
+static inline void Load_lb72b30(base::file::UnkPackLoader* loader, const UnkScenePathId_lb72b30& path) {
+    fn_7100089cf8(loader, reinterpret_cast<const base::global::CFilePathStrId&>(path));
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
@@ -69,7 +69,7 @@ void fn_7100b72b30(UnkScene3D_lb72b30* self, const CStrId& model) {
                                                   "/"),
                                    self->name),
                     ".bmssd"));
-    Load_lb72b30(FileDevice_lb72b30(), UnkScenePathId_lb72b30(path));
-    fn_71000898c4(FileDevice_lb72b30());
+    Load_lb72b30(PackLoader_lb72b30(), UnkScenePathId_lb72b30(path));
+    fn_71000898c4(PackLoader_lb72b30());
     fn_71002198cc(g_unk_7101d47300, g_empty_text, "c50_gui", self->name.data, self->frame, true);
 }

@@ -54,8 +54,8 @@ struct UnkOpt_l703dd4 {
     bool has;
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a2e208, kind 3).
-struct UnkSinkParams_l703dd4 {
+// The state request sent to the enemy movement (vtable g_unk_7101a2e208, kind 3).
+struct UnkStateRequest_l703dd4 {
     void** vtable;
     UnkOpt_l703dd4<f32> speed;       // 0x8
     UnkOpt_l703dd4<u32> field_0x10;
@@ -65,7 +65,7 @@ struct UnkSinkParams_l703dd4 {
     u8 field_0x3c;
     bool field_0x3d;
 };
-static_assert(__builtin_offsetof(UnkSinkParams_l703dd4, kind) == 0x38, "layout");
+static_assert(__builtin_offsetof(UnkStateRequest_l703dd4, kind) == 0x38, "layout");
 
 static inline f32 Length(const CVector3D& v) {
     return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
@@ -123,7 +123,7 @@ void fn_7100703dd4(UnkSteer_l703dd4* self, f32 dt) {
     if (fn_71010cc3a4(movement) != 3)
         return;
 
-    UnkSinkParams_l703dd4 params;
+    UnkStateRequest_l703dd4 params;
     params.vtable = g_unk_7101a2e208 + 2;
     params.field_0x10.has = false;
     params.field_0x3d = false;
@@ -134,5 +134,5 @@ void fn_7100703dd4(UnkSteer_l703dd4* self, f32 dt) {
     params.facing.value = direction;
     params.facing.has = true;
     params.speed.has = true;
-    fn_71010c7e6c(static_cast<UnkEffectSink*>(self->owner->field_0x218), &params, 1);
+    fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(self->owner->field_0x218), &params, 1);
 }

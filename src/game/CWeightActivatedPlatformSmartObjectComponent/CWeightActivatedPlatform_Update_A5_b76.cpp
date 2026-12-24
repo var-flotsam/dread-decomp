@@ -6,8 +6,8 @@
 // runs and state 2 is requested from the state machine at +0x180 (last 7, "none" 6) once it reaches +0x148.
 // fn_7100a0b480 is the counterpart: state 4 when fn_7100a04768 fails or the ability is in state 6; otherwise state 3
 // on the first part (+0x1c80) while the player's tilt (+0x208, +0x10c) is level and fn_7100a0ad9c holds, or the
-// reverse blend on the second (+0x1c78); then, once the animation reaches fn_7100d0d6d8's class, gives the player
-// its input back. Names and layouts are placeholders.
+// reverse blend on the second (+0x1c78); then, once the animation reaches fn_7100d0d6d8's class, turns the
+// player's input off. Names and layouts are placeholders.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/DeferredSet.h"
 #include "base/color/CColor4F.h"

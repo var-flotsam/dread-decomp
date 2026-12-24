@@ -150,11 +150,11 @@ void fn_7100015c70(const UnkStartupSettings* settings, CFilePathStrId root) {
 // system packs. The root path is not used.
 
 #include "base/CDeviceQueue.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 
 using base::file::CDeviceQueue;
 using base::file::UnkDevice;
-using base::file::UnkFileDevice;
+using base::file::UnkPackLoader;
 
 // Adds a device to the registry under the name it reports (src/game_s1/fn_71000875d0.cpp).
 struct UnkNamedObjectMap;
@@ -181,10 +181,10 @@ void fn_7100086d08(UnkDevice* self, const CStrId& name, CDeviceQueue* queue);
 void fn_710008874c(UnkRegistry_0x70* self, const CStrId& name);
 void fn_71000887a8(UnkRegistry_0x70* self, const CStrId& name);
 void fn_7100087800(UnkRegistry_0x70* self);
-// The pack sets object (0x1348 bytes, base/file/UnkFileDevice.h): its pack manager and the pack
+// The pack loader (0x1348 bytes, base/file/UnkPackLoader.h): its pack manager and the pack
 // set table it loads.
-void fn_71000895c8(UnkFileDevice* self, UnkDevice* packs);
-bool fn_7100089c1c(UnkFileDevice* self, const CFilePathStrId& path);
+void fn_71000895c8(UnkPackLoader* self, UnkDevice* packs);
+bool fn_7100089c1c(UnkPackLoader* self, const CFilePathStrId& path);
 // Loads the cache's file table; mounts a pack.
 bool CFileCacheDevice_LoadToc(UnkDevice* cache, const CFilePathStrId& path);
 
@@ -194,8 +194,8 @@ static inline UnkDevice* NewHostDevice(const char* name, const char* path) {
     return device;
 }
 
-static inline UnkFileDevice* PackSets() {
-    return Singleton<UnkFileDevice, 0x1348, fn_71000893a8>(g_unk_7101d4d828);
+static inline UnkPackLoader* PackLoader() {
+    return Singleton<UnkPackLoader, 0x1348, fn_71000893a8>(g_unk_7101d4d828);
 }
 
 void fn_7100015fc0(const CFilePathStrId& root) {
@@ -223,9 +223,9 @@ void fn_7100015fc0(const CFilePathStrId& root) {
     fn_710008874c(devices, CStrId("binaries", true));
     fn_71000887a8(devices, CStrId("savedata", true));
     fn_7100087800(devices);
-    fn_71000895c8(PackSets(), packs);
+    fn_71000895c8(PackLoader(), packs);
     CFileCacheDevice_LoadToc(binaries, CFilePathStrId("system/files.toc", true));
     fn_710008aa90(packs, CFilePathStrId("packs/system/system.pkg", true));
     fn_710008aa90(packs, CFilePathStrId("packs/system/vibrations.pkg", true));
-    fn_7100089c1c(PackSets(), CFilePathStrId("system/pkg/pack_sets.bpsi", true));
+    fn_7100089c1c(PackLoader(), CFilePathStrId("system/pkg/pack_sets.bpsi", true));
 }

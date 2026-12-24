@@ -1,7 +1,7 @@
 // CElevatorUsableComponent unit (tools/tu_map.py unit 1591): ends the elevator's use. It runs the scenario's
 // "CurrentScenario.ElevatorEndUse_<owner name>" script function, notifies the environment manager and
-// switches the player's input off while the owner plays one of the class's two end animations (or the
-// owner has the component fn_71004067a4 looks for), else on; then the plain use (fn_7100aa2570). On show it
+// switches the player's input on while the owner plays one of the class's two end animations (or the
+// owner has the component fn_71004067a4 looks for), else off; then the plain use (fn_7100aa2570). On show it
 // picks the loading screen kind (+0x550, when unset), tells the unit's listeners, stores true under the
 // usable's property in the scenario's blackboard section and travels to the three names at +0x558..+0x568,
 // as CTrainUsableComponent_Travel_la99e70.cpp does. Names and layouts are placeholders.

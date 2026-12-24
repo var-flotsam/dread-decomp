@@ -1,6 +1,6 @@
 // CMagnetSlidingBlockComponent's unit (tools/tu_map.py 1412): after the base update, while the flag at +0x420
 // is set, follows the main camera: under a CAnimatedCameraCtrl the id at +0x418 takes the animation's name and
-// the player's input component is switched on with it; otherwise it is switched off and the id released.
+// the player's input component is switched off with it; otherwise it is switched on and the id released.
 // Names and layouts are placeholders.
 #include "base/core/CBaseObject.h"
 #include "base/global/CRntString.h"

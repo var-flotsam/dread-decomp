@@ -18,103 +18,103 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 struct UnkClone_fn_71008f1fb4;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008f1fb4, 0x140, 0x7c>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008f1fb4, 0x140, 0x7c>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008f20d8;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008f20d8> {
     static const base::reflection::CType* type() { return fn_710000abbc(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008f20d8, 0x140, 0xf0>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008f20d8, 0x140, 0xf0>(void*, char*);
 struct UnkClone_fn_71008f2130;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008f2130, 0x140, 0xf0>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008f2130, 0x140, 0xf0>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008f2180;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008f2180> {
     static const base::reflection::CType* type() { return fn_710000abbc(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008f2180, 0x140, 0xf4>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008f2180, 0x140, 0xf4>(void*, char*);
 struct UnkClone_fn_71008f21d8;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008f21d8, 0x140, 0xf4>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008f21d8, 0x140, 0xf4>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008f22e4;
 const base::reflection::CType* fn_710000d228();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008f22e4> {
     static const base::reflection::CType* type() { return fn_710000d228(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008f22e4, 0x140, 0x1be, bool>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008f22e4, 0x140, 0x1be, bool>(void*, char*);
 struct UnkClone_fn_71008f233c;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008f233c, 0x140, 0x1be, bool>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008f233c, 0x140, 0x1be, bool>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008f238c;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008f238c> {
     static const base::reflection::CType* type() { return fn_710000abbc(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008f238c, 0x140, 0x110>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008f238c, 0x140, 0x110>(void*, char*);
 struct UnkClone_fn_71008f4e10;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008f4e10, 0x138, 0x7c>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008f4e10, 0x138, 0x7c>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008f4f34;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008f4f34> {
     static const base::reflection::CType* type() { return fn_710000abbc(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008f4f34, 0x138, 0xf0>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008f4f34, 0x138, 0xf0>(void*, char*);
 struct UnkClone_fn_71008f4f8c;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008f4f8c, 0x138, 0xf0>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008f4f8c, 0x138, 0xf0>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008f4fdc;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008f4fdc> {
     static const base::reflection::CType* type() { return fn_710000abbc(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008f4fdc, 0x138, 0xf4>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008f4fdc, 0x138, 0xf4>(void*, char*);
 struct UnkClone_fn_71008f5034;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008f5034, 0x138, 0xf4>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008f5034, 0x138, 0xf4>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008f9c9c;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008f9c9c, 0x138, 0x7c>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008f9c9c, 0x138, 0x7c>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008fa018;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008fa018> {
     static const base::reflection::CType* type() { return fn_710000abbc(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008fa018, 0x138, 0xf0>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008fa018, 0x138, 0xf0>(void*, char*);
 struct UnkClone_fn_71008fa070;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008fa070, 0x138, 0xf0>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008fa070, 0x138, 0xf0>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008fa0c0;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008fa0c0> {
     static const base::reflection::CType* type() { return fn_710000abbc(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008fa0c0, 0x138, 0xf4>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008fa0c0, 0x138, 0xf4>(void*, char*);
 struct UnkClone_fn_71008fa118;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008fa118, 0x138, 0xf4>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008fa118, 0x138, 0xf4>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008fa458;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008fa458> {
     static const base::reflection::CType* type() { return fn_710000abbc(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008fa458, 0x138, 0x10c>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008fa458, 0x138, 0x10c>(void*, char*);
 struct UnkClone_fn_71008fa4b0;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008fa4b0, 0x138, 0x10c>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008fa4b0, 0x138, 0x10c>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008fa500;
 const base::reflection::CType* fn_710000d228();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008fa500> {
     static const base::reflection::CType* type() { return fn_710000d228(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008fa500, 0x138, 0x1be, bool>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008fa500, 0x138, 0x1be, bool>(void*, char*);
 struct UnkClone_fn_71008fa558;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008fa558, 0x138, 0x1be, bool>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008fa558, 0x138, 0x1be, bool>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008fa5a8;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008fa5a8> {
     static const base::reflection::CType* type() { return fn_710000abbc(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008fa5a8, 0x138, 0x110>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008fa5a8, 0x138, 0x110>(void*, char*);
 struct UnkClone_fn_71008fa660;
 const base::reflection::CType* fn_710000d228();
 template <> struct base::UnkCallTraits<UnkClone_fn_71008fa660> {
     static const base::reflection::CType* type() { return fn_710000d228(); }
 };
-template base::reflection::UnkReflValue base::refl_GetDeepU32<UnkClone_fn_71008fa660, 0x138, 0xf8, bool>(void*, char*);
+template base::reflection::UnkReflValue base::refl_GetDeepField<UnkClone_fn_71008fa660, 0x138, 0xf8, bool>(void*, char*);
 struct UnkClone_fn_71008fa6b8;
-template base::reflection::UnkReflValue base::refl_SetDeepU32<UnkClone_fn_71008fa6b8, 0x138, 0xf8, bool>(void*, char*, base::reflection::UnkReflValue* const*);
+template base::reflection::UnkReflValue base::refl_SetDeepField<UnkClone_fn_71008fa6b8, 0x138, 0xf8, bool>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_71008fab30;
 extern char g_unk_7101a809f0[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_71008fab30> {
@@ -675,7 +675,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_710092b6f8> {
     static char* get(char* s) { return fn_7100c13dd8(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_710092b6f8, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_710092b6f8, 0x30>(char*);
 struct UnkClone_fn_7100932a30;
 extern char g_unk_7101a83958[];
 extern char g_unk_7101a22d48[];
@@ -1872,7 +1872,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71009e12d0> {
     static char* get(char* s) { return fn_7100d029c8(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71009e12d0, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71009e12d0, 0x30>(char*);
 struct UnkClone_fn_71009e6f9c;
 char* fn_7100d001f8(char*);
 bool fn_710117b348(char*, char*);
@@ -1880,7 +1880,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71009e6f9c> {
     static char* get(char* s) { return fn_7100d001f8(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71009e6f9c, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71009e6f9c, 0x30>(char*);
 struct UnkClone_fn_71009e75e8;
 char* fn_7100d272e8(char*);
 bool fn_710117b348(char*, char*);
@@ -1888,7 +1888,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71009e75e8> {
     static char* get(char* s) { return fn_7100d272e8(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71009e75e8, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71009e75e8, 0x30>(char*);
 struct UnkClone_fn_71009e84e4;
 char* fn_7100cf3a18(char*);
 bool fn_710117b348(char*, char*);
@@ -1896,7 +1896,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71009e84e4> {
     static char* get(char* s) { return fn_7100cf3a18(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71009e84e4, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71009e84e4, 0x30>(char*);
 struct UnkClone_fn_71009e85b4;
 char* fn_7100d1ab58(char*);
 bool fn_710117b348(char*, char*);
@@ -1904,7 +1904,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71009e85b4> {
     static char* get(char* s) { return fn_7100d1ab58(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71009e85b4, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71009e85b4, 0x30>(char*);
 struct UnkClone_fn_71009ebf1c;
 char* fn_7100cf25d8(char*);
 bool fn_710117b348(char*, char*);
@@ -1912,7 +1912,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71009ebf1c> {
     static char* get(char* s) { return fn_7100cf25d8(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71009ebf1c, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71009ebf1c, 0x30>(char*);
 struct UnkClone_fn_71009ecd58;
 char* fn_7100d24338(char*);
 bool fn_710117b348(char*, char*);
@@ -1920,7 +1920,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71009ecd58> {
     static char* get(char* s) { return fn_7100d24338(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71009ecd58, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71009ecd58, 0x30>(char*);
 struct UnkClone_fn_71009ed4fc;
 char* fn_7100d27d08(char*);
 bool fn_710117b348(char*, char*);
@@ -1928,7 +1928,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71009ed4fc> {
     static char* get(char* s) { return fn_7100d27d08(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71009ed4fc, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71009ed4fc, 0x30>(char*);
 struct UnkClone_fn_71009f0f38;
 const base::reflection::CType* fn_710000d228();
 template <> struct base::UnkCallTraits<UnkClone_fn_71009f0f38> {

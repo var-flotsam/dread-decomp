@@ -74,9 +74,9 @@ struct UnkEntryList_b0236;
 struct UnkListEntry_b0236;
 
 // NON_MATCHING(minor): registers only: one instruction uses another register
-void fn_71000ee3d8(UnkEntryList_b0236* list, const UnkListEntry_b0236* source) {
+void fn_71000ee3d8(UnkEntryList_b0236* list, UnkListEntry_b0236* source) {
     UnkEntryList_l0ee3d8* self = reinterpret_cast<UnkEntryList_l0ee3d8*>(list);
-    UnkEntry_l0ee3d8* entry = reinterpret_cast<UnkEntry_l0ee3d8*>(const_cast<UnkListEntry_b0236*>(source));
+    UnkEntry_l0ee3d8* entry = reinterpret_cast<UnkEntry_l0ee3d8*>(source);
     new (self->At(self->count)) UnkEntry_l0ee3d8(static_cast<UnkEntry_l0ee3d8&&>(*entry));
     ++self->count;
 }

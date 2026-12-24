@@ -7,7 +7,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -147,14 +147,14 @@ struct UnkMgrPaths_b189 {
 };
 
 void fn_7100ee48ec(UnkMgrPaths_b189* self) {
-    base::file::UnkFileDevice* device = g_unk_7101d4d828;
-    if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+    base::file::UnkPackLoader* loader = g_unk_7101d4d828;
+    if (!loader) {
+        loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     for (UnkPathIdMember_b189 *it = self->field_0x3b8.data, *end = it + self->field_0x3b8.count; it != end; ++it)
-        fn_710008987c(device, reinterpret_cast<const CFilePathStrId*>(it), 0);
+        fn_710008987c(loader, reinterpret_cast<const CFilePathStrId*>(it), 0);
     self->field_0x3b8.Clear();
 }
 

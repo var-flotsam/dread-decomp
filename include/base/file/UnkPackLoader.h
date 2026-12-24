@@ -1,6 +1,6 @@
 #pragma once
 
-// The pack sets object of unit 66 (tools/tu_map.py: 0x7100089284-0x710008b6d4, whose reflected
+// The pack loader of unit 66 (tools/tu_map.py: 0x7100089284-0x710008b6d4, whose reflected
 // class is base::file::CPackManagerDevice; this object is 0x1348 bytes, far larger than that
 // class's reflected size 0x88, so it is another class of the unit). It holds a CPackSetManager, a ring of 128
 // load requests, the pack manager it mounts packs on and the "PackLoaderThread" that serves the ring
@@ -39,7 +39,7 @@ struct UnkPathSlot {
 };
 static_assert(sizeof(UnkPathSlot) == 0x20, "UnkPathSlot placeholder layout");
 
-struct UnkFileDevice {
+struct UnkPackLoader {
     void* vtable;       // +0x0
     u8 base_0x8[0xb0];  // a base::file::CPackSetManager (a base or a member), built by fn_710008b88c
     u8 field_0xb8;  // when set, nothing is mounted and a load counts as failed
@@ -66,7 +66,7 @@ struct UnkFileDevice {
     nn::os::LightEventType event;   // +0x1338: signalled by fn_7100089a90 to have the ring served
     u8 pad_0x1344[4];
 };
-static_assert(sizeof(UnkFileDevice) == 0x1348, "UnkFileDevice placeholder layout");
+static_assert(sizeof(UnkPackLoader) == 0x1348, "UnkPackLoader placeholder layout");
 
 }  // namespace base::file
 
@@ -76,7 +76,7 @@ void fn_710008b88c(void* base_object);
 
 // Its constructor's body, inline: fn_71000893a8 is the out-of-line copy (callers pass the
 // storage), and the loader thread's singleton accessor (fn_7100089af8) has it inlined.
-__attribute__((always_inline)) inline void UnkFileDeviceConstruct(base::file::UnkFileDevice* self) {
+__attribute__((always_inline)) inline void UnkPackLoaderConstruct(base::file::UnkPackLoader* self) {
     using base::file::UnkPathSlot;
     typedef u64 __attribute__((may_alias)) word;
     // The original computes the flags' address first; the volatile barrier keeps it there when
@@ -106,5 +106,5 @@ __attribute__((always_inline)) inline void UnkFileDeviceConstruct(base::file::Un
     *reinterpret_cast<word*>(self->tail_0x1324 + 8) = 0;
 }
 
-// The constructor, out of line (src/base/file/UnkFileDevice.cpp).
-void fn_71000893a8(base::file::UnkFileDevice* self);
+// The constructor, out of line (src/base/file/UnkPackLoader.cpp).
+void fn_71000893a8(base::file::UnkPackLoader* self);

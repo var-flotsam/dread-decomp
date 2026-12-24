@@ -1,5 +1,5 @@
-// Unit 1123 of tools/tu_map.py (no name hint). fn_71007033c8: after fn_71007038c0, hands the owner's effect
-// sink (+0x218) a parameter block (vtable g_unk_7101a24b80, as
+// Unit 1123 of tools/tu_map.py (no name hint). fn_71007033c8: after fn_71007038c0, hands the owner's enemy
+// movement (+0x218) a state request (vtable g_unk_7101a24b80, as
 // src/game/CCharClassSetDesiredViewDirToPlayerEvent/CCharClassSetDesiredViewDirToPlayerEvent_Run_b49.cpp builds
 // one): a zero at +0x8 from two flags depending on whether the owner's AI is a CAutclastAIComponent, the
 // pair at +0xb8 when +0xc4 is set, a zero at +0x10 when both +0xea and +0xeb are set; the request flag
@@ -27,8 +27,8 @@ struct UnkPair_b257c {
     bool has;
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams_b257c {
+// The state request sent to the enemy movement (vtable g_unk_7101a24b80, kind 0).
+struct UnkStateRequest_b257c {
     void** vtable;
     UnkOpt_b257c<u32> field_0x8;
     UnkOpt_b257c<f32> field_0x10;
@@ -37,11 +37,11 @@ struct UnkSinkParams_b257c {
     u32 kind;  // 0x38
 };
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 struct UnkOwner_b257c {
     u8 pad_0x0[0x218];
-    UnkEffectSink* sink;  // 0x218
+    UnkEnemyMovementView* movement;  // 0x218
     u8 pad_0x220[0x20];
     base::reflection::ReflectedObject* ai;  // 0x240
 };
@@ -64,9 +64,9 @@ struct UnkTU1123_b257c {
 
 void fn_71007033c8(UnkTU1123_b257c* self) {
     fn_71007038c0(self);
-    if (!self->owner->sink)
+    if (!self->owner->movement)
         return;
-    UnkSinkParams_b257c params;
+    UnkStateRequest_b257c params;
     params.vtable = g_unk_7101a24b80 + 2;
     params.field_0x8.has = false;
     params.field_0x10.has = false;
@@ -97,6 +97,6 @@ void fn_71007033c8(UnkTU1123_b257c* self) {
         params.field_0x10.has = true;
     }
     u32 flags = self->field_0xe9 ? self->field_0xe8 != 0 : 0;
-    fn_71010c7e6c(self->owner->sink, &params, flags);
+    fn_71010c7e6c(self->owner->movement, &params, flags);
     self->field_0xe9 = false;
 }

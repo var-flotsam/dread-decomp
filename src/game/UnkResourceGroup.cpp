@@ -2,12 +2,12 @@
 // loaded resources: a chained hash set of scene objects at +8 (the iteration state at +0x30/+0x38
 // and a change count at +0x50, as base/UnkHashMap.h's chained sets have them), another container
 // at +0x58, the file-path ids of files it loaded at +0xa8 and a directory path at +0xd0 whose files
-// it loaded. The file device lists a folder into an UnkFilePathList (base/UnkFilePathList.h).
+// it loaded. The pack loader lists a folder into an UnkFilePathList (base/UnkFilePathList.h).
 // Holds fn_7100ecb00c (releases everything). Names and layouts are placeholders.
 #include "base/UnkFilePathList.h"
 #include "base/global/CRntVector.h"
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/ChainedHashSet.h"
@@ -23,12 +23,12 @@ using base::global::CRntString;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-// The file device singleton (created on first use; src/game/CGameManager.cpp).
-static inline base::file::UnkFileDevice* FileDevice() {
+// The pack loader singleton (created on first use; src/game/CGameManager.cpp).
+static inline base::file::UnkPackLoader* PackLoader() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+        auto* loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     return g_unk_7101d4d828;
 }
@@ -134,15 +134,15 @@ void fn_7100ecb00c(UnkResourceGroup* self) {
     fn_7100ecb3a4(&self->objects);
     fn_7100ecb4ac(self->others);
     for (UnkPathIdTwoStep* it = self->files.data, *end = it + self->files.count; it != end; ++it)
-        fn_710008987c(FileDevice(), reinterpret_cast<CFilePathStrId*>(it), 0);
+        fn_710008987c(PackLoader(), reinterpret_cast<CFilePathStrId*>(it), 0);
     self->files.Clear();
     if (self->directory.data != &g_file_path_pool->empty) {
         UnkFilePathList list;
-        fn_7100089eec(FileDevice(), &self->directory, &list);
+        fn_7100089eec(PackLoader(), &self->directory, &list);
         for (UnkListedPath* n = list.head; n; n = n->next) {
-            base::file::UnkFileDevice* device = FileDevice();
+            base::file::UnkPackLoader* loader = PackLoader();
             CFilePathStrId id(IdText(n->id), true);
-            fn_710008987c(device, &id, 0);
+            fn_710008987c(loader, &id, 0);
         }
         ResetPath(&self->directory);
     }

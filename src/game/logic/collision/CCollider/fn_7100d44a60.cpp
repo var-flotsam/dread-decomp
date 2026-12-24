@@ -20,7 +20,7 @@ struct UnkStatics_7100d44a60 {
 };
 extern UnkStatics_7100d44a60 g_unk_71727b2988 __attribute__((visibility("hidden")));
 extern char g_unk_71727b0448[];
-extern UnkNamedValue g_unk_71727b0450;
+extern UnkInlineValue g_unk_71727b0450;
 extern char g_unk_71727b0460[];
 UnkEnumType* fn_7100d37398();
 extern char g_unk_71727b0461[];
@@ -110,7 +110,7 @@ void CCollider_InitStatics() {
     InitHeaderIds(&g_unk_71727b2988.ids);
     fn_7100d361c0();
     fn_710009ec00(g_unk_71727b0448, g_unk_71727b2988.field_0x20);
-    InitNamedValue(&g_unk_71727b0450, "pShape", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
+    InitInlineId(&g_unk_71727b0450, "pShape", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
     fn_710009ec00(g_unk_71727b0460, fn_7100d37398());
     fn_710009ec00(g_unk_71727b0461, fn_7100d37474());
     fn_710009ec00(g_unk_71727b0462, fn_7100d37550());

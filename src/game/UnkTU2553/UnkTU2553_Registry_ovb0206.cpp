@@ -16,7 +16,7 @@
 #include "base/UnkSList.h"
 #include "base/UnkVtableList.h"
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -176,10 +176,10 @@ struct UnkGameManagerLists_decc8c {
 };
 static_assert(__builtin_offsetof(UnkGameManagerLists_decc8c, pending) == 0x27e0, "layout");
 
-static inline base::file::UnkFileDevice* Singleton_decc8c() {
-    base::file::UnkFileDevice* object = g_unk_7101d4d828;
+static inline base::file::UnkPackLoader* PackLoader_decc8c() {
+    base::file::UnkPackLoader* object = g_unk_7101d4d828;
     if (!object) {
-        object = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
+        object = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(object);
         g_unk_7101d4d828 = object;
     }
@@ -196,7 +196,7 @@ void fn_7100decc8c(UnkGameManager* self) {
     for (UnkNode_decc8c* node = lists->taken.head; node; node = node->next)
         fn_7100dea304(self, node->object);
     lists->taken.Clear();
-    fn_7100089894(Singleton_decc8c());
+    fn_7100089894(PackLoader_decc8c());
     fn_7100dec088(self);
     for (UnkNode_decc8c* node = lists->pending.head; node; node = node->next) {
         UnkNode_decc8c::UnkObject* object = node->object;
@@ -309,10 +309,10 @@ using base::UnkStrIdMemberOf;
 
 struct UnkSoundMgr;
 
-static inline base::file::UnkFileDevice* PackSets_e00b48() {
-    base::file::UnkFileDevice* object = g_unk_7101d4d828;
+static inline base::file::UnkPackLoader* PackLoader_e00b48() {
+    base::file::UnkPackLoader* object = g_unk_7101d4d828;
     if (!object) {
-        object = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
+        object = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(object);
         g_unk_7101d4d828 = object;
     }
@@ -325,10 +325,10 @@ static inline const CFilePathStrId* PackPath_e00b48(UnkGameManager* self) {
 
 void fn_7100e00b48(UnkGameManager* self) {
     UnkFilePathList list;
-    fn_7100089eec(PackSets_e00b48(), PackPath_e00b48(self), &list);
+    fn_7100089eec(PackLoader_e00b48(), PackPath_e00b48(self), &list);
     for (UnkListedPath* n = list.head; n; n = n->next)
         fn_7100108c94(g_unk_7101d4d820, reinterpret_cast<const CFilePathStrId*>(n));
-    fn_7100089ef4(PackSets_e00b48(), PackPath_e00b48(self));
+    fn_7100089ef4(PackLoader_e00b48(), PackPath_e00b48(self));
 }
 
 // ---- fn_7100dfb1b0 ----

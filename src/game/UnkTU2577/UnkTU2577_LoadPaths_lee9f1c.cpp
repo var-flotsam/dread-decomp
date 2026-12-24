@@ -1,11 +1,11 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): loads the file paths a sub-area setup still lists, but
-// for the cutscene ones, on the file device and the sound manager, and moves each that both took to the manager's
-// list of loaded paths. Names and layouts are placeholders.
+// for the cutscene ones, on the pack loader and the sound manager, and moves each that both took to the
+// manager's list of loaded paths. Names and layouts are placeholders.
 #include <new>
 
 #include "base/UnkResPathVec.h"
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -88,13 +88,13 @@ static inline void ErasePath(CRntVector<CFilePathStrId>& paths, u32 index) {
 void fn_7100ee9f1c(UnkSubAreaMgrPaths_lee9488* manager, UnkSubAreaSetup_lee9488* list) {
     UnkSubAreaMgrPaths_lee98d4* self = reinterpret_cast<UnkSubAreaMgrPaths_lee98d4*>(manager);
     UnkSubAreaSetup_lee98d4* setup = reinterpret_cast<UnkSubAreaSetup_lee98d4*>(list);
-    base::file::UnkFileDevice* device = g_unk_7101d4d828;
-    if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+    base::file::UnkPackLoader* loader = g_unk_7101d4d828;
+    if (!loader) {
+        loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
-    fn_7100089894(device);
+    fn_7100089894(loader);
     fn_71000839c0(true);
 
     CRntVector<CFilePathStrId>& pending = setup->pending;
@@ -107,11 +107,11 @@ void fn_7100ee9f1c(UnkSubAreaMgrPaths_lee9488* manager, UnkSubAreaSetup_lee9488*
         bool loaded;
         if (found != self->resident.data + self->resident.count) {
             fn_71000d0dc0(&self->resident, found);
-            fn_7100089850(device, it, 0);
+            fn_7100089850(loader, it, 0);
             loaded = true;
         } else {
             UnkFileRequestArgs args = {0, 0};
-            loaded = fn_7100089754(device, it, false, 9, &args);
+            loaded = fn_7100089754(loader, it, false, 9, &args);
         }
         bool sound_loaded = LoadOnSound(it);
 
@@ -126,7 +126,7 @@ void fn_7100ee9f1c(UnkSubAreaMgrPaths_lee9488* manager, UnkSubAreaSetup_lee9488*
             }
             it = pending.data;
         }
-        fn_71000898c4(device);
+        fn_71000898c4(loader);
     }
 
     fn_7100083a10();

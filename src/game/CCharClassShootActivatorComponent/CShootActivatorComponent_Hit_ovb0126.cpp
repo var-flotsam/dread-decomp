@@ -123,10 +123,10 @@ void fn_71008919c4(UnkShootPlace_ovb0126* self) {
 
 // fn_71008917c4: with the camera holder's (fn_7100defcec) current controller (fn_71010e2080): when it is a
 // CAnimatedCameraCtrl (fn_7100023d00), the use count at +0x44 of its animation (+0x2b0) goes up, the id at
-// +0x4d0 takes the animation's name (+0x10), and the player's input component (+0x1d8) is switched on with it
-// (fn_7100872460), its +0x2a8 object off (fn_7100839b00) when that has the flag at +0x178; otherwise, with an
-// id at +0x4d0, the input component is switched off with it, the id released, and the scenario object placed
-// (fn_71008919c4).
+// +0x4d0 takes the animation's name (+0x10), and the player's input component (+0x1d8) is switched off with
+// it (fn_7100872460), its +0x2a8 object off (fn_7100839b00) when that has the flag at +0x178; otherwise, with
+// an id at +0x4d0, the input component is switched on with it, the id released, and the scenario object
+// placed (fn_71008919c4).
 struct UnkInputComponent;
 struct UnkShootPlayerPart_ovb0126 {
     u8 pad_0x0[0x178];

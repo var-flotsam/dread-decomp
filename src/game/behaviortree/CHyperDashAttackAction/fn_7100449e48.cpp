@@ -16,7 +16,7 @@
 
 #include <math.h>
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 template <class T>
 struct UnkOpt_l449e48 {
@@ -28,8 +28,8 @@ struct UnkVec3_l449e48 {
     f32 x, y, z;
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams_l449e48 {
+// The state request sent to the enemy movement (vtable g_unk_7101a24b80, kind 0).
+struct UnkStateRequest_l449e48 {
     void** vtable;
     UnkOpt_l449e48<u32> field_0x8;
     UnkOpt_l449e48<f32> field_0x10;
@@ -42,7 +42,7 @@ struct UnkDashActor_l449e48 {
     u8 pad_0x0[0x44];
     f32 x;  // 0x44
     u8 pad_0x48[0x218 - 0x48];
-    UnkEffectSink* sink;  // 0x218
+    UnkEnemyMovementView* movement;  // 0x218
     UnkAnimationComponent* animation;  // 0x220
 };
 
@@ -82,8 +82,8 @@ u32 fn_7100449e48(UnkHyperDashAttackAction_l449e48* self) {
         s32 side = (delta > 0.0f) - (delta < 0.0f);
         if ((f32)side != (f32)self->direction)
             delta = 0.0f;
-        if (UnkEffectSink* sink = actor->sink) {
-            UnkSinkParams_l449e48 params;
+        if (UnkEnemyMovementView* movement = actor->movement) {
+            UnkStateRequest_l449e48 params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.kind = 0;
@@ -91,7 +91,7 @@ u32 fn_7100449e48(UnkHyperDashAttackAction_l449e48* self) {
             __builtin_memset(&params.field_0x28, 0, 13);
             params.field_0x10.value = fabsf(delta);
             params.field_0x10.has = true;
-            fn_71010c7e6c(sink, &params, 0);
+            fn_71010c7e6c(movement, &params, 0);
         }
         if (fabsf(delta) < 10.0f)
             fn_710044ae1c(self);

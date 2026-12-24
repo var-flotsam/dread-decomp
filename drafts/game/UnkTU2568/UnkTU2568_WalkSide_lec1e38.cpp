@@ -93,7 +93,7 @@ static inline UnkNavMeshManager* NavMeshManager() {
         manager->field_0x62e48 = 10;
         manager->field_0x62e4c = 0x57;
         manager->allocator = GetDefaultAllocator();
-        fn_7100ebf2fc(&manager->pool, 100, 0, 0x57, nullptr);
+        fn_7100ebf2fc(&manager->resource_list, 100, 0, 0x57, nullptr);
         g_unk_71726a4510 = manager;
     }
     return manager;

@@ -124,7 +124,7 @@ void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
     params.field_0x3d = true;
     params.field_0x8 = self->field_0x80;
     params.field_0xc = true;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &params, 1);
     if (movement->field_0xf9 != true) {
         movement->field_0xf9 = true;
         movement->vf_0x260();

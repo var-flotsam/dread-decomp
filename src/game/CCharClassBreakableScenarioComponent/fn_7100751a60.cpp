@@ -28,5 +28,5 @@ void fn_7100751a60() {
     fn_710009ec00(g_unk_71727110d8, g_unk_71727110f0.field_0x30);
     fn_7100751108();
     fn_710009ec00(g_unk_71727110d9, g_unk_71727110f0.field_0x168);
-    InitClassId(&g_unk_71727110f0.field_0x28, "CBreakableScenarioComponent");
+    InitRegisteredId(&g_unk_71727110f0.field_0x28, "CBreakableScenarioComponent");
 }

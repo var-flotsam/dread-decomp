@@ -132,7 +132,7 @@ struct UnkGrabOwner_l5068c8 {
     ReflectedObject* movement;        // 0x1f0
     UnkGrabTracker_l5068c8* tracker;  // 0x1f8
     u8 pad_0x200[0x218 - 0x200];
-    UnkEffectSink* effects;     // 0x218
+    UnkEnemyMovementView* enemy_movement;     // 0x218
     UnkActorTarget* animation;  // 0x220
     u8 pad_0x228[0x240 - 0x228];
     ReflectedObject* ai;  // 0x240
@@ -286,7 +286,7 @@ void fn_71005068c8(UnkEmmyGrabAttack_A3_b67* attack, f32 a, f32 b, f32 c, bool d
         }
         if (self->place.snap) {
             self->owner->SetTransform(TransformOf_l5068c8(frame));
-            if (UnkEffectSink* effects = self->owner->effects) {
+            if (UnkEnemyMovementView* enemy_movement = self->owner->enemy_movement) {
                 UnkEffectParams_b0117 params;
                 params.field_0xc = 0;
                 params.field_0x14 = 0;
@@ -299,7 +299,7 @@ void fn_71005068c8(UnkEmmyGrabAttack_A3_b67* attack, f32 a, f32 b, f32 c, bool d
                 params.field_0x52 = 0;
                 __builtin_memset(params.field_0x44, 0, 13);
                 params.field_0x38 = 1;
-                fn_71010c7e6c(effects, &params, 0);
+                fn_71010c7e6c(enemy_movement, &params, 0);
             }
         }
         self->owner->SetAngle(fn_7100076acc(reinterpret_cast<const Transform*>(&frame)));

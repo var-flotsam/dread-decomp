@@ -19,7 +19,7 @@ extern char g_unk_71726cd540[];
 
 void CChozoRobotSoldierBeamMovementComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726cd548.ids);
-    InitClassId(&g_unk_71726cd548.field_0x18, "ChozoRobotSoldierBeamMovementComponent");
+    InitRegisteredId(&g_unk_71726cd548.field_0x18, "ChozoRobotSoldierBeamMovementComponent");
     InitId(&g_unk_71726cd548.field_0x20, "fDamageChozoRobotSoldierCannonShot");
     InitId(&g_unk_71726cd548.field_0x28, "fDamageChozoRobotSoldierCannonShotCharged");
     InitId(&g_unk_71726cd548.field_0x30, "fDamageChozoRobotSoldierCannonShotElite");

@@ -167,8 +167,8 @@ void fn_71007032cc(UnkHandler<UnkBytes3>* self, u32 id) {
     params->kind = 5;
 }
 
-// The block the kind-5 handler sends to its owner's effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams {
+// The state request the kind-5 handler sends to its owner's enemy movement (vtable g_unk_7101a24b80, kind 0).
+struct UnkStateRequest {
     void** vtable;
     UnkOpt<u32> field_0x8;
     UnkOpt<f32> field_0x10;
@@ -177,19 +177,19 @@ struct UnkSinkParams {
     u32 kind;  // 0x38
 };
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 struct UnkHandlerOwner {
     u8 pad_0x0[0x218];
-    UnkEffectSink* field_0x218;
+    UnkEnemyMovementView* field_0x218;
 };
 
-// Sends the sink a block with the largest float as its value at +0x10.
+// Sends the movement a request with the largest float as its value at +0x10.
 void fn_7100703358(UnkHandler<UnkBytes3>* self) {
-    UnkEffectSink* sink = self->field_0x30->field_0x218;
-    if (!sink)
+    UnkEnemyMovementView* movement = self->field_0x30->field_0x218;
+    if (!movement)
         return;
-    UnkSinkParams params;
+    UnkStateRequest params;
     params.vtable = g_unk_7101a24b80 + 2;
     params.field_0x8.has = false;
     params.field_0x10.has = false;
@@ -198,5 +198,5 @@ void fn_7100703358(UnkHandler<UnkBytes3>* self) {
     __builtin_memset(&params.field_0x28, 0, 13);
     params.field_0x10.value = 3.4028235e+38f;
     params.field_0x10.has = true;
-    fn_71010c7e6c(sink, &params, 0);
+    fn_71010c7e6c(movement, &params, 0);
 }

@@ -121,5 +121,5 @@ void fn_7100380660(UnkGoToPointAction_l380660* self) {
     effect.field_0x52 = 0;
     __builtin_memset(effect.field_0x44, 0, 13);
     effect.field_0x38 = 1;
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(enemy), &effect, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(enemy), &effect, 1);
 }

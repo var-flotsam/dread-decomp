@@ -40,7 +40,7 @@ struct UnkGooplotAnim_l59b8d4 {
 
 struct UnkGooplotOwner_l59b8d4 {
     u8 pad_0x0[0x218];
-    UnkEffectSink* sink;            // 0x218
+    UnkEnemyMovementView* movement;            // 0x218
     UnkGooplotAnim_l59b8d4* anim;   // 0x220
     u8 pad_0x228[0x280 - 0x228];
     UnkWorld* world;  // 0x280
@@ -61,7 +61,7 @@ struct UnkGooplotMessage_l59b8d4 {
 u32 fn_710059b8d4(void* ai, void* message) {
     UnkGooplotAI_l59b8d4* self = static_cast<UnkGooplotAI_l59b8d4*>(ai);
     UnkGooplotMessage_l59b8d4* msg = static_cast<UnkGooplotMessage_l59b8d4*>(message);
-    UnkEffectSink* sink = self->owner->sink;
+    UnkEnemyMovementView* movement = self->owner->movement;
     UnkGooplotAnim_l59b8d4* anim = self->owner->anim;
     u32 result = fn_710036974c(reinterpret_cast<UnkSclawkAI_b44a2*>(self),
                                reinterpret_cast<UnkSclawkMessage_b44a2*>(msg));
@@ -69,7 +69,7 @@ u32 fn_710059b8d4(void* ai, void* message) {
     case 1:
         UnkGooplotKind3Params_l59b8d4 params;
         // Mode 3 is only asked of an object that exists; mode 2 is asked either way.
-        if (sink ? fn_71010cc3a4(sink) == 3 || fn_71010cc3a4(sink) == 2 : fn_71010cc3a4(nullptr) == 2) {
+        if (movement ? fn_71010cc3a4(movement) == 3 || fn_71010cc3a4(movement) == 2 : fn_71010cc3a4(nullptr) == 2) {
             params.field_0x14 = 0;
             __builtin_memset(params.field_0x18, 0, sizeof(params.field_0x18));
             __builtin_memset(params.field_0x28, 0, sizeof(params.field_0x28));
@@ -79,15 +79,15 @@ u32 fn_710059b8d4(void* ai, void* message) {
             params.field_0x3c = 0;
             params.field_0x3d = 1;
             params.field_0xc = 1;
-            fn_71010c7e6c(sink, &params, 1);
+            fn_71010c7e6c(movement, &params, 1);
         }
         if (UnkWorld* world = self->owner->world)
             fn_710114fe8c(world, StringCrc64("gooplottail", 11), 0, 0);
         break;
     default: {
-        if (!sink)
+        if (!movement)
             break;
-        u32 mode = fn_71010cc3a4(sink);
+        u32 mode = fn_71010cc3a4(movement);
         if (!anim || mode != 1)
             break;
         u64 hash;

@@ -23,5 +23,5 @@ void CBreakableVignetteComponent_InitStatics() {
                   fn_71004fd2cc, fn_71004fa3b8);
     fn_710076238c();
     fn_710009ec00(g_unk_7172713400, g_unk_7172713408.field_0x28);
-    InitClassId(&g_unk_7172713408.field_0x20, "CBreakableVignetteComponent");
+    InitRegisteredId(&g_unk_7172713408.field_0x20, "CBreakableVignetteComponent");
 }

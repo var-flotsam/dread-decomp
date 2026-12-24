@@ -217,7 +217,7 @@ void fn_71005cf72c(UnkInfesterBallAI_l5cf72c* self) {
         side = &self->direction.x;
     }
     self->velocity.x = speed * ((*side > 0.0f) - (*side < 0.0f));
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self->mover), &params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(self->mover), &params, 1);
     self->mover->SetLastDirection(self->Direction());
     self->landed = true;
 }

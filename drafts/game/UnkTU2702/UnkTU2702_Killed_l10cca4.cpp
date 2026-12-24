@@ -88,7 +88,7 @@ struct UnkDeathOwner_l10cca4 {
     u8 pad_0x0[0x38];
     Transform xform;
     u8 pad_0x94[0x218 - 0x94];
-    UnkEffectSink* movement;  // 0x218
+    UnkEnemyMovementView* movement;  // 0x218
     UnkDeathAnim_l10cca4* anim;
     UnkDeathShapes_l10cca4* shapes;
     u8 pad_0x230[0x280 - 0x230];
@@ -390,11 +390,11 @@ void fn_710110cca4(void* self_, void* message_) {
                 }
                 if (self->owner->collision)
                     fn_7100861148(self->owner->collision);
-                if (UnkEffectSink* movement = self->owner->movement) {
+                if (UnkEnemyMovementView* movement = self->owner->movement) {
                     UnkStopParams_l10cca4 params;
                     fn_71010c7e6c(movement, &params, 1);
                 }
-            } else if (UnkEffectSink* movement = self->owner->movement) {
+            } else if (UnkEnemyMovementView* movement = self->owner->movement) {
                 fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(movement), false);
             }
         }

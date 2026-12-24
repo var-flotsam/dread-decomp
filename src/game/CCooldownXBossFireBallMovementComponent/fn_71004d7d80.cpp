@@ -10,7 +10,7 @@ extern char g_unk_71726d8c50[];
 
 void CCooldownXBossFireBallMovementComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726d8c58.ids);
-    InitClassId(&g_unk_71726d8c58.field_0x18, "CooldownXBossFireBallMovementComponent");
+    InitRegisteredId(&g_unk_71726d8c58.field_0x18, "CooldownXBossFireBallMovementComponent");
     InitId(&g_unk_71726d8c58.field_0x20, "fDamageCooldownXBossFireBall");
     fn_71004d70d4();
     fn_710009ec00(g_unk_71726d8c50, g_unk_71726d8c58.field_0x30);

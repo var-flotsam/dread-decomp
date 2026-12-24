@@ -953,7 +953,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71010cab0c> {
     static char* get(char* s) { return fn_7100d2b3a8(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71010cab0c, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71010cab0c, 0x30>(char*);
 struct UnkClone_fn_71010ce374;
 extern char g_unk_7101cb06e0[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_71010ce374> {
@@ -1248,7 +1248,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71011057fc> {
     static char* get(char* s) { return fn_7100cf3508(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71011057fc, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71011057fc, 0x30>(char*);
 struct UnkClone_fn_710110583c;
 char* fn_7100d253f8(char*);
 bool fn_710117b348(char*, char*);
@@ -1256,7 +1256,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_710110583c> {
     static char* get(char* s) { return fn_7100d253f8(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_710110583c, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_710110583c, 0x30>(char*);
 struct UnkClone_fn_7101112938;
 extern char g_unk_7101a20950[];
 extern char g_unk_7101a20998[];
@@ -1670,7 +1670,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_7101158d38> {
     static char* get(char* s) { return fn_7100d0d1c8(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_7101158d38, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_7101158d38, 0x30>(char*);
 struct UnkClone_fn_7101159320;
 template base::UnkPairCounts<UnkClone_fn_7101159320> base::refl_MakePairCounts<UnkClone_fn_7101159320>();
 struct UnkClone_fn_710115a430;
@@ -1700,7 +1700,7 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71011610b4> {
     static char* get(char* s) { return fn_7100d11a98(s); }
     static bool call(char* p, char* x) { return fn_710117b348(p, x); }
 };
-template bool base::refl_CallWithOwnerChild<UnkClone_fn_71011610b4, 0x30>(char*);
+template bool base::refl_OwnerPlaysTrack<UnkClone_fn_71011610b4, 0x30>(char*);
 struct UnkClone_fn_710116132c;
 const base::reflection::CType* fn_710000abbc();
 template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_710116132c> {

@@ -18,7 +18,7 @@
 using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 struct UnkWallClimbParams_ovb0137 {
     void** vtable;
@@ -43,14 +43,14 @@ struct UnkWallClimbAttack_ovb0137 {
     UnkSceneObject* trail;  // 0x48
 };
 
-// The attack's start: after the base start, a kind-3 parameter block for the owner's effect sink and
+// The attack's start: after the base start, a kind-3 parameter block for the owner's enemy movement and
 // the AI's pick for the negated facing x (as fn_71004954d4), then a new trail effect at +0x48.
 void fn_710048cbe8(UnkWallClimbAttack_ovb0137* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
     if (ai) {
-        UnkEffectSink* sink = *reinterpret_cast<UnkEffectSink**>(self->owner + 0x218);
-        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710048db44()) && sink) {
+        UnkEnemyMovementView* movement = *reinterpret_cast<UnkEnemyMovementView**>(self->owner + 0x218);
+        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710048db44()) && movement) {
             UnkWallClimbParams_ovb0137 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
@@ -59,7 +59,7 @@ void fn_710048cbe8(UnkWallClimbAttack_ovb0137* self) {
             params.vtable = g_unk_7101a2e208 + 2;
             params.field_0x3d = 0;
             params.field_0x38 = 3;
-            fn_71010c7e6c(sink, &params, 1);
+            fn_71010c7e6c(movement, &params, 1);
             const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner + 0x38));
             fn_710049c2f4(ai, -m.m[2]);
         }

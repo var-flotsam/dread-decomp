@@ -3,7 +3,7 @@
 // the pending file path. Names and layouts are placeholders.
 #include "base/file/CPackManagerDevice.h"
 #include "base/global/CRntVector.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

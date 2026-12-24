@@ -63,7 +63,7 @@ void fn_7100d8df84(UnkEnvironmentManager* manager, const CStrId* key, bool force
     fn_7100d8d854(self, resource);
 }
 
-void fn_7100d8e32c(UnkEnvironmentManager* manager, const CStrId* key, bool force, bool flag) {
+void fn_7100d8e32c(UnkEnvironmentManager* manager, const CStrId* key, bool force, bool at_once) {
     UnkUnit2525_b51* self = reinterpret_cast<UnkUnit2525_b51*>(manager);
     if (self->current_a == key->data && !force)
         return;
@@ -73,5 +73,5 @@ void fn_7100d8e32c(UnkEnvironmentManager* manager, const CStrId* key, bool force
         return;
     }
     fn_7100d8e398(reinterpret_cast<UnkEnvironmentVisuals*>(self), static_cast<const UnkEnvironmentData*>(resource),
-                  flag);
+                  at_once);
 }

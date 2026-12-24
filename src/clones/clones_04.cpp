@@ -2196,9 +2196,9 @@ template <> struct UnkHashKeyTraits<UnkClone_fn_7100ca7d7c> {
 };
 template u32 refl_HashKeyFields<UnkClone_fn_7100ca7d7c, 0x170>(char*);
 struct UnkClone_fn_7100ca8a78;
-template void base::UnkKeyedStrIdVecVariant<UnkClone_fn_7100ca8a78>::Reset();
+template void base::UnkNodeStrIdVecVariant<UnkClone_fn_7100ca8a78>::Reset();
 struct UnkClone_fn_7100ca8ef4;
-template void base::UnkKeyedStrIdVecVariant<UnkClone_fn_7100ca8ef4>::Reset();
+template void base::UnkNodeStrIdVecVariant<UnkClone_fn_7100ca8ef4>::Reset();
 struct UnkClone_fn_7100ca9b0c;
 template void base::UnkStrIdVecVariant<UnkClone_fn_7100ca9b0c>::Reset();
 struct UnkClone_fn_7100caa030;

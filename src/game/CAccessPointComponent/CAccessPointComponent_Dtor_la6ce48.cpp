@@ -200,7 +200,7 @@ void fn_7100a6ce48(void* object) {
 
     UnkChainedMap& map = self->map;
     if (map.count) {
-        UnkApMapNode_la6ce48* node = reinterpret_cast<UnkApMapNode_la6ce48*>(map.tail);
+        UnkApMapNode_la6ce48* node = reinterpret_cast<UnkApMapNode_la6ce48*>(map.first);
         while (node) {
             UnkApMapNode_la6ce48* next = node->next;
             fn_7100a73ec8(reinterpret_cast<UnkNamedIds*>(node));
@@ -209,8 +209,8 @@ void fn_7100a6ce48(void* object) {
         }
         __builtin_memset(map.buckets.data, 0, (u64)map.buckets.capacity * sizeof(UnkMapNode*));
         map.count = 0;
-        map.head = nullptr;
-        map.tail = nullptr;
+        map.last = nullptr;
+        map.first = nullptr;
     }
     map.buckets.Free();
 

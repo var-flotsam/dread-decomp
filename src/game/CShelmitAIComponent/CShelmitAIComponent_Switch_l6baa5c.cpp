@@ -43,7 +43,7 @@ struct UnkShelmitTarget_l6baa5c {
 };
 
 // What the owner's +0x218 object keeps at +0x70: a vector the kind-5 block copies.
-struct UnkShelmitSink_l6baa5c {
+struct UnkShelmitMovement_l6baa5c {
     u8 pad_0x0[0x70];
     u32 field_0x70[3];
 };
@@ -161,8 +161,8 @@ void fn_71006baa5c(UnkShelmitAI_b49a3* self, bool enter, bool skip) {
             }
             UnkNavigation* navigation = fn_71010fccf8(self);
             UnkActor* owner = self->field_0x30;
-            auto* sink = owner ? static_cast<UnkShelmitSink_l6baa5c*>(owner->field_0x218) : nullptr;
-            if (navigation && sink) {
+            auto* movement = owner ? static_cast<UnkShelmitMovement_l6baa5c*>(owner->field_0x218) : nullptr;
+            if (navigation && movement) {
                 UnkShelmitParams5_l6baa5c params;
                 params.field_0x30 = 0;
                 params.field_0x20 = 0;
@@ -174,9 +174,9 @@ void fn_71006baa5c(UnkShelmitAI_b49a3* self, bool enter, bool skip) {
                 params.field_0x3a.has = false;
                 params.field_0x18 = 0;
                 params.field_0x1c = 1;
-                params.field_0x8[0] = sink->field_0x70[0];
-                params.field_0x8[1] = sink->field_0x70[1];
-                params.field_0x8[2] = sink->field_0x70[2];
+                params.field_0x8[0] = movement->field_0x70[0];
+                params.field_0x8[1] = movement->field_0x70[1];
+                params.field_0x8[2] = movement->field_0x70[2];
                 params.field_0x14 = 1;
                 fn_71006f4b0c(navigation, &params, 1);
 
@@ -188,7 +188,7 @@ void fn_71006baa5c(UnkShelmitAI_b49a3* self, bool enter, bool skip) {
                 effect.vtable = g_unk_7101a2e208 + 2;
                 effect.field_0x3d = 0;
                 effect.field_0x38 = 3;
-                fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(sink), &effect, 1);
+                fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &effect, 1);
                 fn_71006ba61c(self);
             }
         } else {

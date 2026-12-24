@@ -178,7 +178,7 @@ u32 fn_710036b830(UnkSwitchModes_l36b830* self) {
                 if (movement) {
                     UnkViewQuery_l36b830 query;
                     query.Set(way);
-                    fn_71010c7e6c(static_cast<UnkEffectSink*>(movement), &query, 0);
+                    fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(movement), &query, 0);
                 }
             }
         }

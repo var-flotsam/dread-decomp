@@ -123,7 +123,7 @@ struct UnkPlasmaRayOwner_l6b3904 {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
-    UnkEffectSink* movement;  // 0x218
+    UnkEnemyMovementView* movement;  // 0x218
     void* animation;          // 0x220
     u8 pad_0x228[0x18];
     ReflectedObject* ai;  // 0x240
@@ -208,7 +208,7 @@ void fn_71006b3904(UnkPlasmaRayStart_l6b3904* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     void* animation = Animation(self->owner);
     UnkShelmitAI_l6b3904* ai = ShelmitAI(self->owner);
-    UnkEffectSink* movement = self->owner ? self->owner->movement : nullptr;
+    UnkEnemyMovementView* movement = self->owner ? self->owner->movement : nullptr;
     void* navigation = self->owner ? self->owner->navigation : nullptr;
     UnkActor* target = self->owner ? fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)) : nullptr;
 

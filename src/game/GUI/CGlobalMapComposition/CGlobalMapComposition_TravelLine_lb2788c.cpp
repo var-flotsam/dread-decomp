@@ -1,6 +1,6 @@
 // GUI::CGlobalMapComposition's traveling line: drops the old line, makes a new "_TravelingLine_" sprite
-// (a white arrow, gamma-corrected colour), places it between two points, turns and sizes it, and
-// applies the unit's travel parameters. Names and layouts are placeholders.
+// (a white arrow, gamma-corrected colour), places it between two points, turns and sizes it, and starts the
+// timed curve whose value it gives the sprite (fn_71011f9254). Names and layouts are placeholders.
 #include <math.h>
 
 #include "base/global/CRntString.h"
@@ -56,60 +56,60 @@ struct UnkTravelLine_lb2788c : UnkGuiDisplayObject {
     u32 field_0x1c0;
 };
 
-// The unit's travel parameters: a scale, a string and a count.
+// The parameters of a timed curve (unk_static_init::UnkTimedCurveParams).
 struct UnkTravelParams_lb2788c {
-    base::math::CVector3D scale;
+    base::math::CVector3D range;  // the off value, the on value and the duration
     u8 pad_0xc[4];
-    u8 field_0x10[0x30];
+    u8 field_0x10[0x30];  // the modifier letters, a CRntString
     u8 pad_0x40[0x38];
-    u32 field_0x78;
+    u32 repeat_mode;  // 0x78
     u8 pad_0x7c[4];
 
     CRntString* Str() { return reinterpret_cast<CRntString*>(field_0x10); }
     const CRntString* Str() const { return reinterpret_cast<const CRntString*>(field_0x10); }
 
     bool operator!=(const UnkTravelParams_lb2788c& other) const {
-        return scale.y != other.scale.y || CRntString_KeysDiffer(Str(), other.Str());
+        return range.y != other.range.y || CRntString_KeysDiffer(Str(), other.Str());
     }
     UnkTravelParams_lb2788c& operator=(const UnkTravelParams_lb2788c& other) {
-        scale = other.scale;
+        range = other.range;
         CRntString_Assign(Str(), other.Str());
-        field_0x78 = other.field_0x78;
+        repeat_mode = other.repeat_mode;
         return *this;
     }
 };
 static_assert(sizeof(UnkTravelParams_lb2788c) == 0x80, "layout");
 
 namespace unk_static_init {
-struct UnkBufferParam;
+struct UnkTimedCurveParams;
 }
-using unk_static_init::UnkBufferParam;
-extern UnkBufferParam g_unk_7172762b18;  // the default parameters
+using unk_static_init::UnkTimedCurveParams;
+extern UnkTimedCurveParams g_unk_7172762b18;  // the line's: 0 to -4 in 3 seconds, again and again
 
-// The travel animation held by the composition, with its parameters.
-struct UnkTravelAnim_lb2788c {
+// The composition's timed curve for the line (as fn_7100eb7358 drives it), with its parameters.
+struct UnkTravelCurve_lb2788c {
     u8 pad_0x0[0x50];
     UnkTravelParams_lb2788c params;  // 0x50
-    u32 field_0xd0;
+    u32 value;  // 0xd0: the curve's value, an f32 copied as a word
     u8 pad_0xd4;
-    bool started;  // 0xd5
+    bool on;  // 0xd5
 
     void SetParams(const UnkTravelParams_lb2788c& p) {
         (void)(p != params);
         params = p;
-        if (started)
+        if (on)
             fn_7100eb7358(this, 0, 1);
     }
 };
-static_assert(__builtin_offsetof(UnkTravelAnim_lb2788c, started) == 0xd5, "layout");
+static_assert(__builtin_offsetof(UnkTravelCurve_lb2788c, on) == 0xd5, "layout");
 
 struct UnkGlobalMapTravel_lb2788c : UnkGuiDisplayObject {
     u8 pad_0x198[0x610 - 0x198];
     UnkGuiDisplayObject* line;  // 0x610
     u8 pad_0x618[8];
-    UnkTravelAnim_lb2788c anim;  // 0x620
+    UnkTravelCurve_lb2788c curve;  // 0x620
 };
-static_assert(__builtin_offsetof(UnkGlobalMapTravel_lb2788c, anim) == 0x620, "layout");
+static_assert(__builtin_offsetof(UnkGlobalMapTravel_lb2788c, curve) == 0x620, "layout");
 
 void fn_7100b2788c(UnkGlobalMapTravel_lb2788c* self, const UnkVec2Result& from, const UnkVec2Result& to,
                    const base::math::CVector3D* color) {
@@ -180,8 +180,8 @@ void fn_7100b2788c(UnkGlobalMapTravel_lb2788c* self, const UnkVec2Result& from, 
     fn_71011f92b4(self->line, &extent);
     fn_71011f9314(self->line, true);
 
-    self->anim.SetParams(reinterpret_cast<const UnkTravelParams_lb2788c&>(g_unk_7172762b18));
-    fn_7100eb7358(&self->anim, 1, 0);
-    fn_71011f9254(self->line, UnkTravelPair_lb2788c{self->anim.field_0xd0, 0});
+    self->curve.SetParams(reinterpret_cast<const UnkTravelParams_lb2788c&>(g_unk_7172762b18));
+    fn_7100eb7358(&self->curve, 1, 0);
+    fn_71011f9254(self->line, UnkTravelPair_lb2788c{self->curve.value, 0});
     fn_71011cd5a0(self->line);
 }

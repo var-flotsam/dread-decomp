@@ -1,5 +1,6 @@
 // CSluggerSpitAttack unit: the attack's start. Listens to the owner's animation, picks the facing from the
-// owner's matrix, hands it to the owner's facing and effect sink, then aims. Names and layouts are placeholders.
+// owner's matrix, hands it to the owner's facing and enemy movement, then aims. Names and layouts are
+// placeholders.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -24,7 +25,7 @@ struct UnkSluggerOwner_l6c0b98 {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
-    UnkEffectSink* sink;       // 0x218
+    UnkEnemyMovementView* movement;       // 0x218
     UnkWeakTarget* animation;  // 0x220
     u8 pad_0x228[0x298 - 0x228];
     void* facing;  // 0x298
@@ -97,8 +98,8 @@ struct UnkFacingParams_l6c0b98 {
     u8 field_0x3d;
 };
 
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams_l6c0b98 {
+// The state request sent to the enemy movement (vtable g_unk_7101a24b80, kind 0).
+struct UnkStateRequest_l6c0b98 {
     void** vtable;
     UnkOpt_l6c0b98<u32> field_0x8;
     UnkOpt_l6c0b98<f32> field_0x10;
@@ -159,8 +160,8 @@ void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
         params.field_0x39 = 1;
         fn_71006f4b0c(facing, &params, 1);
     }
-    if (UnkEffectSink* sink = self->owner ? self->owner->sink : nullptr) {
-        UnkSinkParams_l6c0b98 params;
+    if (UnkEnemyMovementView* movement = self->owner ? self->owner->movement : nullptr) {
+        UnkStateRequest_l6c0b98 params;
         params.vtable = g_unk_7101a24b80 + 2;
         params.field_0x8.has = false;
         params.field_0x10.has = false;
@@ -169,7 +170,7 @@ void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
         __builtin_memset(&params.field_0x28, 0, 13);
         params.field_0x18.value = dir;
         params.field_0x18.has = true;
-        fn_71010c7e6c(sink, &params, 0);
+        fn_71010c7e6c(movement, &params, 0);
     }
 
     self->field_0x58 = -1.0f;

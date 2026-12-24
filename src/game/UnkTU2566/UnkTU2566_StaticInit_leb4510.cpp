@@ -234,7 +234,8 @@ void fn_7100e8b8c8(void* colors);
 void fn_7100e8b904(void* uvs);
 void fn_7100e8b940(void* indices);
 
-// How the icons pulse, by kind, under the views the unit's other files have of them (UnkBufferParam is this file's).
+// How the icons pulse, by kind, under the views the unit's other files have of them (UnkTimedCurveParams is
+// this file's).
 struct UnkIconLook_le8d8c4;
 struct UnkFadeStyle_le98a38;
 extern UnkIconLook_le8d8c4 g_unk_71727cbd90;
@@ -254,7 +255,7 @@ extern UnkIconLook_le8d8c4 g_unk_71727cc410;
 extern UnkIconLook_le8d8c4 g_unk_71727cc490;
 extern UnkIconLook_le8d8c4 g_unk_71727cc510;
 extern UnkIconLook_le8d8c4 g_unk_71727cc590;
-extern UnkBufferParam g_unk_71727cc610;
+extern UnkTimedCurveParams g_unk_71727cc610;
 extern UnkIconLook_le8d8c4 g_unk_71727cc690;
 extern UnkIconLook_le8d8c4 g_unk_71727cc710;
 extern UnkIconLook_le8d8c4 g_unk_71727cc790;
@@ -278,19 +279,19 @@ static inline void InitSaveProperty(UnkPropertyEx<>* p, const char* name, void* 
                               fn_7100b481b8, fn_7100b37360);
 }
 
-// Builds a pulse (const to its readers): the values it goes between, its length, the easing's name and how it
-// repeats.
-static inline void InitPulse(const void* pulse, f32 from, f32 to, f32 length, const char* easing, u32 repeat) {
-    UnkBufferParam* p = static_cast<UnkBufferParam*>(const_cast<void*>(pulse));
+// Builds a pulse (const to its readers): the values it goes between, its duration, its modifier letters
+// (UnkTimedCurveParams) and how it repeats.
+static inline void InitPulse(const void* pulse, f32 from, f32 to, f32 duration, const char* modifiers, u32 repeat) {
+    UnkTimedCurveParams* p = static_cast<UnkTimedCurveParams*>(const_cast<void*>(pulse));
     p->field_0x0 = from;
     p->field_0x4 = to;
-    p->field_0x8 = length;
+    p->field_0x8 = duration;
     auto* text = reinterpret_cast<base::global::CRntString*>(p->field_0x10);
     CRntString_InitWithAllocator(text, reinterpret_cast<base::IAllocator*>(&p->field_0x40));
     p->field_0x40 = g_unk_7101a1b5a0 + 2;
     p->field_0x68 = 0;
     p->field_0x70 = 0;
-    CRntString_AssignCString(text, easing);
+    CRntString_AssignCString(text, modifiers);
     p->field_0x78 = repeat;
     fn_7100000250(fn_7100b228e0, p, g_unk_7101a19000);
 }

@@ -102,7 +102,7 @@ struct UnkAutsharpAI_l3c8e70 {
 static_assert(__builtin_offsetof(UnkAutsharpAI_l3c8e70, field_0x147ab) == 0x147ab, "layout");
 static_assert(__builtin_offsetof(UnkAutsharpAI_l3c8e70, field_0x14784) == 0x14784, "layout");
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 // A direction that may be unset: three floats and a flag, cleared as 13 bytes.
 struct UnkOptDir_l3c8e70 {
@@ -141,7 +141,7 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
     self->field_0x14730 = 0.0f;
     self->field_0x14728 = self->tuning->GetSpeed(self->owner);
 
-    UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218);
+    UnkEnemyMovementView* movement = static_cast<UnkEnemyMovementView*>(self->owner->field_0x218);
     UnkEffectParams_b0117 effect;
     effect.field_0xc = 0;
     effect.field_0x14 = 0;
@@ -154,7 +154,7 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
     effect.field_0x52 = 0;
     __builtin_memset(effect.field_0x44, 0, 13);
     effect.field_0x38 = 1;
-    fn_71010c7e6c(sink, &effect, 1);
+    fn_71010c7e6c(movement, &effect, 1);
 
     if (self->owner->field_0x298) {
         UnkDirParams_l3c8e70 params;

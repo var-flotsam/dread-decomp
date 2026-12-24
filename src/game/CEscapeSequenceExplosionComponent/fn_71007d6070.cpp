@@ -31,7 +31,7 @@ void CEscapeSequenceExplosionComponent_InitStatics() {
              g_unk_717271e250, &g_unk_717271e258, fn_71007d5f58, &g_unk_717271e278, fn_71007d5f64);
     fn_71007d58c0();
     fn_710009ec00(g_unk_717271e298, g_unk_717271e2b0.field_0x38);
-    InitClassId(&g_unk_717271e2b0.field_0x20, "SmallExplosion");
-    InitClassId(&g_unk_717271e2b0.field_0x28, "MidExplosion");
-    InitClassId(&g_unk_717271e2b0.field_0x30, "BigExplosion");
+    InitRegisteredId(&g_unk_717271e2b0.field_0x20, "SmallExplosion");
+    InitRegisteredId(&g_unk_717271e2b0.field_0x28, "MidExplosion");
+    InitRegisteredId(&g_unk_717271e2b0.field_0x30, "BigExplosion");
 }

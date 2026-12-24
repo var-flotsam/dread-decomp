@@ -1,5 +1,5 @@
 // Unit 2577 (CSubAreaManager::CTunableSubAreaManager): releases the file paths a sub-area setup lists, from the
-// file device, the sound manager and the manager's list of loaded paths. Names and layouts are placeholders.
+// pack loader, the sound manager and the manager's list of loaded paths. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/global/CFilePathStrId.h"
@@ -31,15 +31,15 @@ static_assert(__builtin_offsetof(UnkSubAreaSetup_lee9488, field_0xd0) == 0xd0, "
 void fn_7100ee9f1c(UnkSubAreaMgrPaths_lee9488* self, UnkSubAreaSetup_lee9488* setup);
 
 // Both report whether the path was released; the other users ignore the result.
-static inline bool ReleaseFromDevice(base::file::UnkFileDevice* device, const CFilePathStrId* path) {
-    return reinterpret_cast<bool (*)(base::file::UnkFileDevice*, const CFilePathStrId*, u32)>(fn_710008987c)(
-        device, path, 0);
+static inline bool ReleaseFromLoader(base::file::UnkPackLoader* loader, const CFilePathStrId* path) {
+    return reinterpret_cast<bool (*)(base::file::UnkPackLoader*, const CFilePathStrId*, u32)>(fn_710008987c)(
+        loader, path, 0);
 }
 static inline bool ReleaseFromSound(const CFilePathStrId* path) {
     return reinterpret_cast<bool (*)(UnkSoundMgr*, const CFilePathStrId*)>(fn_7100108c94)(g_unk_7101d4d820, path);
 }
-static inline bool IsOnDevice(base::file::UnkFileDevice* device, const CFilePathStrId* path) {
-    return reinterpret_cast<bool (*)(base::file::UnkFileDevice*, const CFilePathStrId*)>(fn_7100089848)(device, path);
+static inline bool HeldByLoader(base::file::UnkPackLoader* loader, const CFilePathStrId* path) {
+    return reinterpret_cast<bool (*)(base::file::UnkPackLoader*, const CFilePathStrId*)>(fn_7100089848)(loader, path);
 }
 
 // Releases the path at `index` and moves the later ones down.
@@ -55,20 +55,20 @@ static inline void ErasePath(CRntVector<CFilePathStrId>& paths, u32 index) {
 }
 
 void fn_7100ee9488(UnkSubAreaMgrPaths_lee9488* self, UnkSubAreaSetup_lee9488* setup) {
-    base::file::UnkFileDevice* device = g_unk_7101d4d828;
-    if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+    base::file::UnkPackLoader* loader = g_unk_7101d4d828;
+    if (!loader) {
+        loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
 
     for (u32 i = setup->paths.count; i != 0;) {
         --i;
         const CFilePathStrId* path = reinterpret_cast<const CFilePathStrId*>(fn_710008c174(&setup->paths, i));
-        bool released = ReleaseFromDevice(device, path);
+        bool released = ReleaseFromLoader(loader, path);
         released &= ReleaseFromSound(path);
 
-        if (released || !IsOnDevice(device, path)) {
+        if (released || !HeldByLoader(loader, path)) {
             u32 count = self->loaded.count;
             for (u64 j = 0; j != count; ++j) {
                 if (self->loaded.data[j] == *path) {
@@ -77,8 +77,8 @@ void fn_7100ee9488(UnkSubAreaMgrPaths_lee9488* self, UnkSubAreaSetup_lee9488* se
                 }
             }
         }
-        if (!released && IsOnDevice(device, path))
-            reinterpret_cast<void (*)(base::file::UnkFileDevice*, const CFilePathStrId*)>(fn_710008985c)(device, path);
+        if (!released && HeldByLoader(loader, path))
+            reinterpret_cast<void (*)(base::file::UnkPackLoader*, const CFilePathStrId*)>(fn_710008985c)(loader, path);
     }
 
     if (setup->field_0xd0 != 0)

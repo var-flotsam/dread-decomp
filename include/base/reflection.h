@@ -46,6 +46,8 @@ struct UnkScene;
 struct UnkSceneItem;
 struct UnkTextBuffer200;
 void fn_7100d8ced8(void* self);  // The environment manager's constructor.
+// Moves `other`'s value into `self`, whose own value is destroyed first: `other`'s type and data are zeroed
+// (the const is the callers' copies', not the function's).
 void fn_71000a1ba4(UnkAssignedRecord_a1ba4* self, const UnkAssignedRecord_a1ba4* other);
 bool fn_71000a1ed4(const UnkCompared_0x18* a, const UnkCompared_0x18* b);
 void fn_7100d8e0a0(void* manager);
@@ -55,7 +57,8 @@ void* fn_7100202574(UnkItem* item);
 void fn_7100d8ef04(void* self, f32 dt);
 void fn_7100d8f9e4(void*);
 void fn_710009aae8(void* self);
-void fn_71001eed18(void* self, void* item);
+// Offers `item` to the object at +0x8 (its virtual 0x38); true when it was taken, false for a null item.
+bool fn_71001eed18(void* self, void* item);
 bool fn_71001efb44(UnkScene* scene, bool flag, const u64* id);
 void fn_7100200138(UnkItem* item, bool value);
 bool fn_7100200144(UnkItem* item);
@@ -131,7 +134,9 @@ extern UnkReflType g_type_CRntDictionary_CStrId_GUI_CSpriteSheet_ptr;
 extern UnkTUHeader g_unk_7172767b98 __attribute__((visibility("hidden")));
 void fn_7100d8d854(UnkUnit2525_b51* self, void* resource);
 void fn_7100d8db30(UnkUnit2525_b51* self, void* resource, bool flag);
-void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, bool force);
+void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, bool at_once);
+// Moves `other`'s value into the storage at `self`, as a constructor does: `other`'s type and data are zeroed
+// (the const is the callers' copies', not the function's).
 void fn_71000a179c(base::reflection::UnkReflValue* self, const base::reflection::UnkReflValue* other);
 extern base::reflection::CType g_unk_7172756e50;
 void fn_7100d8e32c(UnkEnvironmentManager* self, const base::global::CStrId* id, bool a, bool b);
@@ -141,12 +146,12 @@ base::reflection::UnkReflValue fn_71000a1774(const base::reflection::TypedValueR
 const base::reflection::CType* fn_7100ad62d4();  // base::reflection::refl_GetType<CEnvironmentManager*>.
 const base::reflection::CType* fn_7100ad6644();  // base::reflection::refl_GetType<sound::CMusicManager*>.
 const base::global::CStrId* fn_7100d8efc8(UnkEnvironmentManager* self);
-// Builds a reflected value for an object (by reference when by_ref is 1, else a copy); `kind` is the flags
-// the copy is allocated with.
-void fn_71000a1828(base::reflection::UnkReflValue* out, const UnkTypedObject* object, u32 by_ref, u32 kind);
-// The value a typed reference holds, as a reflected value (by reference when `a` is 1, else a copy
-// allocated with the flags `b`).
-void fn_71000a1ae4(base::reflection::UnkReflValue* out, const base::reflection::UnkTypedRef* ref, u32 a, u32 b);
+// Builds a reflected value for an object (by reference when by_ref is 1, else a copy allocated with the
+// flags `alloc_flags`).
+void fn_71000a1828(base::reflection::UnkReflValue* out, const UnkTypedObject* object, u32 by_ref, u32 alloc_flags);
+// The value a typed reference holds, as a reflected value (by reference when `by_ref` is 1, else a
+// copy allocated with the flags `alloc_flags`).
+void fn_71000a1ae4(base::reflection::UnkReflValue* out, const base::reflection::UnkTypedRef* ref, u32 by_ref, u32 alloc_flags);
 void fn_7100b7710c(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);
 void fn_7100b7e6dc(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);
 extern base::reflection::TypeConverter g_unk_7172758258;
@@ -162,7 +167,7 @@ void fn_7100b7e47c(UnkReflType* self, const base::global::CStrId& name, UnkReflT
 const base::reflection::CType* fn_7100ad61f8();  // base::reflection::refl_GetType<CSubAreaManager*>.
 // Builds a value argument (a type and where the value is) from a reflected value.
 void fn_71000a1710(UnkReflValueArg* out, const base::reflection::UnkReflValue* value);
-void fn_71000a1978(base::reflection::UnkReflValue* out, const base::reflection::UnkTypedRef* src, u32, u32 kind);
+void fn_71000a1978(base::reflection::UnkReflValue* out, const base::reflection::UnkTypedRef* src, u32 by_ref, u32 alloc_flags);
 void fn_7100d9012c(void* member);
 void fn_7100d90218(UnkOwnedC_ld8d45c* self);
 void fn_7100d8ce3c(void* self);
@@ -183,7 +188,8 @@ struct UnkObject_lfa64bc;
 void fn_7100fa64bc(UnkObject_lfa64bc* self);
 bool fn_7100ad0294(UnkRecord_b257g* self, bool a, u32 b, UnkChild_b257g* child);
 void fn_71000937a8(base::reflection::Attributes* self, const base::reflection::Attributes* other);
-void fn_71000ee3d8(UnkEntryList_b0236* list, const UnkListEntry_b0236* source);
+// Appends `source`'s values to the list; they are moved out of `source`.
+void fn_71000ee3d8(UnkEntryList_b0236* list, UnkListEntry_b0236* source);
 char* fn_71001ee904(char* p0, char* p1);
 void fn_71001ef898(UnkApplyRecord_ovb0108* self, UnkApplyObject_ovb0108* obj, void* a, void* b, bool c, bool d, const UnkApplyVec_ovb0108* v, f32 t);
 void fn_7100262dd4(char*);

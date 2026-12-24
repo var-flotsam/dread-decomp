@@ -3,8 +3,9 @@
 // weak handle to each in its own slots: the global view and the custom markers (loaded through
 // the GUI registry), the crosshair and its "Crosshair-" children, the inspector, the four arrows,
 // the headers, the input labels, the item and EMMI counters and the navigation hints (each hint
-// moved right of its icon). Last it takes the two text styles of the unit (built by its
-// initialiser, src/game_s7/fn_7100b48ca0.cpp) and refreshes the text blocks they changed. The other
+// moved right of its icon). Last it gives two timed curves the unit's parameters for them (built by its
+// initialiser, src/game_s7/fn_7100b48ca0.cpp) and puts the ones that are on back to their off value when
+// those changed. The other
 // code of the map menu reads these slots (fn_7100b3e5ac uses the input labels). Names and layouts
 // are placeholders.
 #include "../../../game_s7/UnkStaticInitS7.h"
@@ -26,7 +27,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using UnkGuiObj = UnkGuiDisplayObject;
-using unk_static_init::UnkBufferParam;
+using unk_static_init::UnkTimedCurveParams;
 
 struct UnkPanel_71011dfeb0;
 struct UnkGuiItemState;
@@ -37,9 +38,9 @@ struct UnkGuiItemState;
 // Sets the object's x (src/game/GUI/CDisplayObject.cpp).
 void fn_71011cc748(f32 x, UnkGuiDisplayObject* self);
 
-// The unit's two text styles (src/game_s7/fn_7100b48ca0.cpp).
-extern UnkBufferParam g_unk_7172763b78;
-extern UnkBufferParam g_unk_7172763bf8;
+// The parameters of the unit's two timed curves (src/game_s7/fn_7100b48ca0.cpp).
+extern UnkTimedCurveParams g_unk_7172763b78;
+extern UnkTimedCurveParams g_unk_7172763bf8;
 
 namespace {
 
@@ -127,40 +128,40 @@ struct __attribute__((packed)) UnkPackedHandle {
     WeakHandle* handle;
 };
 
-// A text block refreshed when its style changes (+0x50 the style's numbers, +0x60 its font name,
-// +0xc8 its last word, +0xd5 whether it is in use).
-struct UnkTextBlock {
+// A timed curve that runs between an off and an on value (as fn_7100eb7358 drives it): the curve itself, then
+// its parameters at +0x50, and whether it is on at +0xd5.
+struct UnkMenuCurve {
     u8 unk_0x0[0x50];
-    f32 field_0x50;
-    f32 field_0x54;
-    f32 field_0x58;
+    f32 off_value;         // 0x50
+    f32 on_value;          // 0x54
+    f32 duration;          // 0x58
     u8 unk_0x5c[0x4];
-    CRntString font;
+    CRntString modifiers;  // 0x60
     u8 unk_0x90[0x38];
-    u32 field_0xc8;
+    u32 repeat_mode;       // 0xc8
     u8 unk_0xcc[0x9];
-    bool in_use;
+    bool on;               // 0xd5
 };
-static_assert(__builtin_offsetof(UnkTextBlock, font) == 0x60, "UnkTextBlock placeholder layout");
-static_assert(__builtin_offsetof(UnkTextBlock, field_0xc8) == 0xc8, "UnkTextBlock placeholder layout");
-static_assert(__builtin_offsetof(UnkTextBlock, in_use) == 0xd5, "UnkTextBlock placeholder layout");
+static_assert(__builtin_offsetof(UnkMenuCurve, modifiers) == 0x60, "UnkMenuCurve placeholder layout");
+static_assert(__builtin_offsetof(UnkMenuCurve, repeat_mode) == 0xc8, "UnkMenuCurve placeholder layout");
+static_assert(__builtin_offsetof(UnkMenuCurve, on) == 0xd5, "UnkMenuCurve placeholder layout");
 
-// Copies a style into a text block; refreshes the block when it is in use and the style changed
-// (its second number, its font name or its third number).
-void ApplyStyle(UnkTextBlock* block, const UnkBufferParam* style) {
-    const CRntString* font = reinterpret_cast<const CRntString*>(style->field_0x10);
+// Copies parameters into a curve; a curve that is on goes straight to its off value when they changed (its on
+// value, its modifiers or its duration).
+void SetCurveParams(UnkMenuCurve* curve, const UnkTimedCurveParams* params) {
+    const CRntString* modifiers = reinterpret_cast<const CRntString*>(params->field_0x10);
     bool changed;
-    if (style->field_0x4 == block->field_0x54 && !CRntString_KeysDiffer(font, &block->font))
-        changed = style->field_0x8 != block->field_0x58;
+    if (params->field_0x4 == curve->on_value && !CRntString_KeysDiffer(modifiers, &curve->modifiers))
+        changed = params->field_0x8 != curve->duration;
     else
         changed = true;
-    block->field_0x50 = style->field_0x0;
-    block->field_0x54 = style->field_0x4;
-    block->field_0x58 = style->field_0x8;
-    CRntString_Assign(&block->font, font);
-    block->field_0xc8 = style->field_0x78;
-    if (changed && block->in_use)
-        fn_7100eb7358(block, 0, 1);
+    curve->off_value = params->field_0x0;
+    curve->on_value = params->field_0x4;
+    curve->duration = params->field_0x8;
+    CRntString_Assign(&curve->modifiers, modifiers);
+    curve->repeat_mode = params->field_0x78;
+    if (changed && curve->on)
+        fn_7100eb7358(curve, 0, 1);
 }
 
 }  // namespace
@@ -202,9 +203,9 @@ struct UnkMapMenuController_b39950 {
     UnkWidgetSlot highlight_icons; // +0x388 "CLabelHighlightIcons"
     UnkWidgetSlot navigation;      // +0x390 "Content.Navigation" (a container)
     u8 unk_0x398[0x28];
-    UnkTextBlock text_b;           // +0x3c0, styled by g_unk_7172763bf8
+    UnkMenuCurve curve_0x3c0;      // +0x3c0, with the parameters g_unk_7172763bf8
     u8 unk_0x498[0x180];
-    UnkTextBlock text_a;           // +0x618, styled by g_unk_7172763b78
+    UnkMenuCurve curve_0x618;      // +0x618, with the parameters g_unk_7172763b78
 };
 static_assert(__builtin_offsetof(UnkMapMenuController_b39950, global_view) == 0x238, "map menu placeholder layout");
 static_assert(__builtin_offsetof(UnkMapMenuController_b39950, crosshair_count) == 0x270, "map menu placeholder layout");
@@ -212,8 +213,8 @@ static_assert(__builtin_offsetof(UnkMapMenuController_b39950, crosshairs) == 0x2
 static_assert(__builtin_offsetof(UnkMapMenuController_b39950, arrows) == 0x2d8, "map menu placeholder layout");
 static_assert(__builtin_offsetof(UnkMapMenuController_b39950, global_map) == 0x330, "map menu placeholder layout");
 static_assert(__builtin_offsetof(UnkMapMenuController_b39950, navigation) == 0x390, "map menu placeholder layout");
-static_assert(__builtin_offsetof(UnkMapMenuController_b39950, text_b) == 0x3c0, "map menu placeholder layout");
-static_assert(__builtin_offsetof(UnkMapMenuController_b39950, text_a) == 0x618, "map menu placeholder layout");
+static_assert(__builtin_offsetof(UnkMapMenuController_b39950, curve_0x3c0) == 0x3c0, "map menu placeholder layout");
+static_assert(__builtin_offsetof(UnkMapMenuController_b39950, curve_0x618) == 0x618, "map menu placeholder layout");
 
 namespace {
 
@@ -453,6 +454,6 @@ void fn_7100b39950(UnkMapMenuController_b39950* self) {
 
     BindChild(&self->highlight_icons, me, "CLabelHighlightIcons");
 
-    ApplyStyle(&self->text_a, &g_unk_7172763b78);
-    ApplyStyle(&self->text_b, &g_unk_7172763bf8);
+    SetCurveParams(&self->curve_0x618, &g_unk_7172763b78);
+    SetCurveParams(&self->curve_0x3c0, &g_unk_7172763bf8);
 }

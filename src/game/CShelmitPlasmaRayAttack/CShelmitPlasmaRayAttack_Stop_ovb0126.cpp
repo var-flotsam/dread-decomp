@@ -21,7 +21,7 @@
 #include "types.h"
 
 struct UnkActorTarget;
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 struct CShelmitPlasmaRayAttack_b34;
 void CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(CShelmitPlasmaRayAttack_b34* self);
@@ -42,19 +42,19 @@ struct UnkPlasmaRayKind3Params_ovb0126 {
     u8 field_0x3d;
 };
 
-struct UnkPlasmaRaySink_ovb0126 {
+struct UnkPlasmaRayMovement_ovb0126 {
     void** vtable;
     u8 pad_0x8[0x68];
     u32 field_0x70[3];
     u8 pad_0x7c[0xf9 - 0x7c];
     u8 field_0xf9;
 
-    void vf_0x260() { reinterpret_cast<void (*)(UnkPlasmaRaySink_ovb0126*)>(vtable[0x260 / 8])(this); }
+    void vf_0x260() { reinterpret_cast<void (*)(UnkPlasmaRayMovement_ovb0126*)>(vtable[0x260 / 8])(this); }
 };
 
 struct UnkPlasmaRayStopOwner_ovb0126 {
     u8 pad_0x0[0x218];
-    UnkPlasmaRaySink_ovb0126* field_0x218;
+    UnkPlasmaRayMovement_ovb0126* field_0x218;
     UnkActorTarget* field_0x220;
     u8 pad_0x228[0x298 - 0x228];
     void* navigation;  // 0x298
@@ -107,7 +107,7 @@ void fn_71006b46c8(UnkPlasmaRayStop_ovb0126* self) {
     if (self->state == 7) {
         UnkPlasmaRayStopOwner_ovb0126* owner = self->owner;
         if (owner && owner->navigation) {
-            if (UnkPlasmaRaySink_ovb0126* sink = owner->field_0x218) {
+            if (UnkPlasmaRayMovement_ovb0126* movement = owner->field_0x218) {
                 UnkParams params;
                 __builtin_memset(params.field_0x8, 0, 13);
                 params.field_0x30 = 0;
@@ -120,9 +120,9 @@ void fn_71006b46c8(UnkPlasmaRayStop_ovb0126* self) {
                 params.field_0x18 = 0;
                 params.field_0x1c = 1;
                 u32* v = reinterpret_cast<u32*>(params.field_0x8);
-                v[0] = sink->field_0x70[0];
-                v[1] = sink->field_0x70[1];
-                v[2] = sink->field_0x70[2];
+                v[0] = movement->field_0x70[0];
+                v[1] = movement->field_0x70[1];
+                v[2] = movement->field_0x70[2];
                 params.field_0x8[12] = 1;
                 fn_71006f4b0c(owner->navigation, &params, 1);
                 UnkPlasmaRayKind3Params_ovb0126 p3;
@@ -133,10 +133,10 @@ void fn_71006b46c8(UnkPlasmaRayStop_ovb0126* self) {
                 p3.vtable = g_unk_7101a2e208 + 2;
                 p3.field_0x3d = 0;
                 p3.field_0x38 = 3;
-                fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(sink), &p3, 1);
-                if (sink->field_0xf9) {
-                    sink->field_0xf9 = 0;
-                    sink->vf_0x260();
+                fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(movement), &p3, 1);
+                if (movement->field_0xf9) {
+                    movement->field_0xf9 = 0;
+                    movement->vf_0x260();
                 }
             }
         }
@@ -183,7 +183,7 @@ struct UnkPlasmaRayNavOwner_ovb0126 {
     u8 pad_0x0[0x44];
     f32 x;
     u8 pad_0x48[0x218 - 0x48];
-    UnkPlasmaRaySink_ovb0126* field_0x218;
+    UnkPlasmaRayMovement_ovb0126* field_0x218;
     u8 pad_0x220[0x298 - 0x220];
     void* navigation;  // 0x298
 };
@@ -202,7 +202,7 @@ void CShelmitPlasmaRayAttack_SendNavigationParamsByTargetXDistance(UnkPlasmaRayN
     void* navigation = owner->navigation;
     auto* target = reinterpret_cast<UnkPlasmaRayPosed_ovb0126*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(owner)));
     owner = self->owner;
-    UnkPlasmaRaySink_ovb0126* sink = owner ? owner->field_0x218 : nullptr;
+    UnkPlasmaRayMovement_ovb0126* movement = owner ? owner->field_0x218 : nullptr;
     if (!navigation || !target)
         return;
     f32 tx = target->x;
@@ -221,9 +221,9 @@ void CShelmitPlasmaRayAttack_SendNavigationParamsByTargetXDistance(UnkPlasmaRayN
         params.field_0x1c = 1;
         *reinterpret_cast<u16*>(&params.pad_0x3c) = 0x100;
         u32* v = reinterpret_cast<u32*>(params.field_0x8);
-        v[0] = sink->field_0x70[0];
-        v[1] = sink->field_0x70[1];
-        v[2] = sink->field_0x70[2];
+        v[0] = movement->field_0x70[0];
+        v[1] = movement->field_0x70[1];
+        v[2] = movement->field_0x70[2];
         params.field_0x8[12] = 1;
         fn_71006f4b0c(navigation, &params, 1);
     } else {

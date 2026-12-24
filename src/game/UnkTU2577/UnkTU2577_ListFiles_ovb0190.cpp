@@ -1,11 +1,13 @@
-// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee7e74: appends the file-path ids that the file device lists for the id at +0x20 of the source (fn_7100089eec) to the list. Names and layouts are placeholders.
+// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee7e74: appends the
+// file-path ids that the pack loader lists for the id at +0x20 of the source (fn_7100089eec) to the list.
+// Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/UnkFilePathList.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkResPathVec.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/global/CRntVector.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU63.h"
@@ -38,13 +40,13 @@ void fn_7100ee7e74(void* source, UnkResPathVec* out) {
     if (path->data == &g_file_path_pool->empty)
         return;
     UnkFilePathList list;
-    base::file::UnkFileDevice* device = g_unk_7101d4d828;
-    if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+    base::file::UnkPackLoader* loader = g_unk_7101d4d828;
+    if (!loader) {
+        loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
-    fn_7100089eec(device, path, &list);
+    fn_7100089eec(loader, path, &list);
     for (UnkListedPath* n = list.head; n; n = n->next)
         Append(out, n->id);
 }

@@ -125,9 +125,9 @@ struct UnkAutsharpSpawnSlot_b0117 {
     base::reflection::ReflectedObject* field_0x10;
 };
 
-// ---- the effect parameter blocks ----
+// ---- the parameter blocks ----
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 
 // The kind-6 block handed to fn_71006f4b0c.
 struct UnkParams6_b0117 {
@@ -253,8 +253,8 @@ void fn_71003c94b0(UnkAutsharpAI_b0117* self, f32 dt) {
 
 void fn_71003c9eac(UnkAutsharpAI_b0117* self, bool flag) {
     reinterpret_cast<void (*)(UnkAutsharpAI_b0117*)>(self->vtable[0x3d8 / 8])(self);
-    UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218);
-    if (!sink)
+    UnkEnemyMovementView* enemy_movement = static_cast<UnkEnemyMovementView*>(self->owner->field_0x218);
+    if (!enemy_movement)
         return;
     UnkEffectParams_b0117 effect;
     effect.field_0xc = 0;
@@ -270,7 +270,7 @@ void fn_71003c9eac(UnkAutsharpAI_b0117* self, bool flag) {
     effect.field_0x3f = 1;
     effect.field_0x51 = flag;
     effect.field_0x52 = 1;
-    fn_71010c7e6c(sink, &effect, 1);
+    fn_71010c7e6c(enemy_movement, &effect, 1);
     auto* movement = static_cast<UnkAutsharpMovement_b0117*>(self->owner->field_0x1f0);
     if (movement->field_0xf9) {
         movement->field_0xf9 = false;
@@ -433,8 +433,8 @@ bool fn_71003cbb18(UnkAutsharpAI_b0117* self) {
         return true;
     }
     fn_71003cbd2c(reinterpret_cast<UnkAutsharpAI_b61a2*>(self), true);
-    auto* sink = static_cast<UnkAutsharpMovement_b0117*>(self->owner->field_0x218);
-    if (sink) {
+    auto* enemy_movement = static_cast<UnkAutsharpMovement_b0117*>(self->owner->field_0x218);
+    if (enemy_movement) {
         self->field_0x14748 = false;
         u32 count = self->point_count;
         u32 closed = (self->open == 0) & (count != 0);
@@ -451,11 +451,11 @@ bool fn_71003cbb18(UnkAutsharpAI_b0117* self) {
                 self->field_0x1474c.y = seg.start.y;
             }
         }
-        if (sink->field_0xf9 != true) {
-            sink->field_0xf9 = true;
-            sink->vf_0x260();
+        if (enemy_movement->field_0xf9 != true) {
+            enemy_movement->field_0xf9 = true;
+            enemy_movement->vf_0x260();
         }
-        reinterpret_cast<u8*>(sink)[0x1c10] = 0;
+        reinterpret_cast<u8*>(enemy_movement)[0x1c10] = 0;
         UnkEffectParams2_b0117 params;
         params.field_0x14 = 0;
         __builtin_memset(params.field_0x18, 0, 13);
@@ -464,7 +464,7 @@ bool fn_71003cbb18(UnkAutsharpAI_b0117* self) {
         params.field_0x38 = 2;
         params.field_0x8 = 1.0f;
         params.field_0xc = 1;
-        fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(sink), &params, 0);
+        fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(enemy_movement), &params, 0);
     }
     self->field_0x14709 = true;
     if (fn_71003caa58(self))
@@ -574,8 +574,8 @@ s32 fn_71003cca50(UnkAutsharpAI_b0117* self, UnkAutsharpEvent_b0117* event) {
     if (!self->field_0x1470c) {
         self->field_0x1470c = true;
         self->field_0x1473c = true;
-        auto* sink = static_cast<UnkAutsharpMovement_b0117*>(self->owner->field_0x218);
-        if (sink) {
+        auto* enemy_movement = static_cast<UnkAutsharpMovement_b0117*>(self->owner->field_0x218);
+        if (enemy_movement) {
             UnkEffectParams3_b0117 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
@@ -585,11 +585,11 @@ s32 fn_71003cca50(UnkAutsharpAI_b0117* self, UnkAutsharpEvent_b0117* event) {
             params.field_0x38 = 3;
             params.field_0x28 = reinterpret_cast<const base::math::Vector3&>(self->field_0x14760);
             params.field_0x34 = 1;
-            fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(sink), &params, 1);
-            reinterpret_cast<u8*>(sink)[0x1c10] = 1;
-            if (sink->field_0xf9 != true) {
-                sink->field_0xf9 = true;
-                sink->vf_0x260();
+            fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(enemy_movement), &params, 1);
+            reinterpret_cast<u8*>(enemy_movement)[0x1c10] = 1;
+            if (enemy_movement->field_0xf9 != true) {
+                enemy_movement->field_0xf9 = true;
+                enemy_movement->vf_0x260();
             }
             const base::math::Matrix44& m = self->owner->xform.GetMatrix();
             f32 ux = m.m[1];
@@ -604,7 +604,7 @@ s32 fn_71003cca50(UnkAutsharpAI_b0117* self, UnkAutsharpEvent_b0117* event) {
             v.x = ux * up_scale + sx * side_scale;
             v.y = uy * up_scale + sy * side_scale;
             v.z = uz * up_scale + sz * side_scale;
-            fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(sink),
+            fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(enemy_movement),
                           reinterpret_cast<const UnkMovementVec_71010d08d4*>(&v), true);
         }
     }

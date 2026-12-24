@@ -1,6 +1,6 @@
 // CChozoCommanderHypersparkAttack's unit (tools/tu_map.py): the attack's update. Steps the commander through the
 // wind-up, the dash and the landing by playing each stage's action, reports the distance left to the owner's
-// effect sink and runs the base update. Names and layouts are placeholders.
+// enemy movement and runs the base update. Names and layouts are placeholders.
 #include <stdlib.h>
 
 #include "base/math/CVector.h"
@@ -22,7 +22,7 @@
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 struct UnkKiCounter_l42f13c;
 
 void fn_710042bb44(UnkKiCounter_l42f13c* self, f32 dt);  // The base's update.
@@ -106,7 +106,7 @@ struct UnkOptVec3_l42d044 : UnkOptVec3Data_l42d044 {
     UnkOptVec3_l42d044() : UnkOptVec3Data_l42d044() {}
 };
 
-// The block handed to the effect sink (fn_71010c7e6c); the vtable tells the kinds apart.
+// The state request handed to the enemy movement (fn_71010c7e6c); the vtable tells the kinds apart.
 struct UnkHypersparkParams_l42d044 {
     void** vtable;
     u32 field_0x8;
@@ -227,10 +227,10 @@ void fn_710042d044(UnkHypersparkUpdate_l42d044* self, f32 dt) {
             }
             break;
         }
-        if (void* sink = self->owner->field_0x218) {
+        if (void* movement = self->owner->field_0x218) {
             UnkHypersparkParams_l42d044 params;
             params.SetDistance(distance);
-            fn_71010c7e6c(static_cast<UnkEffectSink*>(sink), &params, 0);
+            fn_71010c7e6c(static_cast<UnkEnemyMovementView*>(movement), &params, 0);
         }
     }
     fn_710042bb44(reinterpret_cast<UnkKiCounter_l42f13c*>(self), dt);

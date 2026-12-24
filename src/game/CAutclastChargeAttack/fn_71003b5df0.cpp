@@ -71,7 +71,7 @@ void fn_71003b5df0(UnkAutclastChargeAttack_l3b5df0* self) {
         entries.Truncate(n);
     }
 
-    UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218);
+    UnkEnemyMovementView* movement = static_cast<UnkEnemyMovementView*>(self->owner->field_0x218);
     UnkEffectParams_b0117 effect;
     effect.field_0xc = 0;
     effect.field_0x14 = 0;
@@ -84,7 +84,7 @@ void fn_71003b5df0(UnkAutclastChargeAttack_l3b5df0* self) {
     effect.field_0x52 = 0;
     __builtin_memset(effect.field_0x44, 0, 13);
     effect.field_0x38 = 1;
-    fn_71010c7e6c(sink, &effect, 1);
+    fn_71010c7e6c(movement, &effect, 1);
 
     void* animation = self->owner->field_0x298;
     UnkParams params;

@@ -1,6 +1,6 @@
-// Frees the record's list of pooled nodes and clears its counters, then starts one of two effects for the
-// state at +0x1140 (1 or 2): a parameter block is built on the stack and handed to the owner's object at
-// +0x218, the object at +0x228 is called six times with a name each, and the manager's current index
+// Frees the record's list of pooled nodes and clears its counters, then makes one of two requests for the
+// state at +0x1140 (1 or 2): a state request is built on the stack and handed to the owner's enemy movement
+// (+0x218), the object at +0x228 is called six times with a name each, and the manager's current index
 // selects a float that is passed to fn_7100dcdce4 together with its integer part.
 #include "base/global/CRntVector.h"
 #include "game/CAutsharpAIComponent.h"
@@ -16,12 +16,12 @@ struct UnkNode_453eec {
     UnkNode_453eec* field_0x18;
 };
 
-struct UnkEffectSink;
+struct UnkEnemyMovementView;
 struct UnkFlagTarget;
 
 struct UnkOwnerObject {
     u8 pad_0x0[0x218];
-    UnkEffectSink* field_0x218;
+    UnkEnemyMovementView* field_0x218;
     u8 pad_0x220[0x8];
     UnkFlagTarget* field_0x228;
 };
@@ -124,7 +124,7 @@ void fn_7100453eec(UnkRecord_453eec* self) {
     self->field_0x1178 = nullptr;
     self->field_0x1180 = 0;
     self->field_0x15d10 = 0;
-    UnkEffectSink* sink;
+    UnkEnemyMovementView* movement;
     UnkManager_7100453eec* manager;
     if (self->field_0x1140 == 2) {
         UnkParamsLarge params;
@@ -139,8 +139,8 @@ void fn_7100453eec(UnkRecord_453eec* self) {
         params.field_0x52 = 0;
         __builtin_memset(params.field_0x44, 0, 13);
         params.field_0x38 = 1;
-        sink = self->field_0x30->field_0x218;
-        fn_71010c7e6c(sink, &params, 1);
+        movement = self->field_0x30->field_0x218;
+        fn_71010c7e6c(movement, &params, 1);
         UnkFlagTarget* target = self->field_0x30->field_0x228;
         if (target) {
             fn_7101172780(target, g_unk_71016496c0);
@@ -150,7 +150,7 @@ void fn_7100453eec(UnkRecord_453eec* self) {
             fn_7101172780(self->field_0x30->field_0x228, g_unk_71016496e0);
             fn_7101172764(self->field_0x30->field_0x228, g_unk_71016496e8);
         }
-        fn_71010cc214(sink, 2);
+        fn_71010cc214(movement, 2);
         manager = reinterpret_cast<UnkManager_7100453eec*>(g_unk_71726bc570);
         if (!manager->field_0xb8 || !manager->field_0xbb)
             return;
@@ -166,9 +166,9 @@ void fn_7100453eec(UnkRecord_453eec* self) {
         params.vtable = g_unk_7101a2e208 + 2;
         params.field_0x38 = 3;
         params.field_0x3d = 0;
-        sink = self->field_0x30->field_0x218;
-        fn_71010c7e6c(sink, &params, 1);
-        fn_71010cc214(sink, 5);
+        movement = self->field_0x30->field_0x218;
+        fn_71010c7e6c(movement, &params, 1);
+        fn_71010cc214(movement, 5);
         UnkFlagTarget* target = self->field_0x30->field_0x228;
         if (target) {
             fn_7101172780(target, g_unk_71016496c0);

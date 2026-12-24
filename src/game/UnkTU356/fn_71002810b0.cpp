@@ -10,14 +10,15 @@ void fn_71002810b0(UnkNavMeshState_0x5ddf0* self) {
     self->mesh = nullptr;
     self->open_count = 0;
     self->closed_count = 0;
-    self->free_count = 0;
+    self->others_count = 0;
     self->node_count = 0;
     self->status = 1;
     fn_710028659c(reinterpret_cast<UnkNavQuery*>(self->query));
-    self->field_0x5ddd8 = nullptr;
+    self->found_point[0] = 0.0f;
+    self->found_point[1] = 0.0f;
     self->cell = 0xffff;
     self->side = 0xff;
-    self->point[0] = 0.0f;
-    self->point[1] = 0.0f;
-    self->field_0x5ddec = 0.0f;
+    self->found_distance = 0.0f;
+    self->found_direction[0] = 0.0f;
+    self->found_direction[1] = 0.0f;
 }

@@ -11,7 +11,7 @@ extern char g_unk_7172739dc8[];
 
 void CMovablePlatformComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172739dd0.ids);
-    InitClassId(&g_unk_7172739dd0.field_0x18, "MOVABLE_PLATFORM");
+    InitRegisteredId(&g_unk_7172739dd0.field_0x18, "MOVABLE_PLATFORM");
     InitId(&g_unk_7172739dd0.field_0x20, "MovablePlatform");
     fn_7100951424();
     fn_710009ec00(g_unk_7172739dc8, g_unk_7172739dd0.field_0x30);

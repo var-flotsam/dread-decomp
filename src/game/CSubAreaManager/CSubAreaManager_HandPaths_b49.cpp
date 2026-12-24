@@ -1,8 +1,8 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): hands every file-path id of the array at +0x3b8
-// (count at +0x3c0) to the file device singleton (created on first use, as src/game/CSubAreaManager.cpp
+// (count at +0x3c0) to the pack loader singleton (created on first use, as src/game/CSubAreaManager.cpp
 // does) with fn_7100089850 and flag 1, then clears the flag at +0x3b0. Names and layouts are placeholders.
 #include "base/file/CPackManagerDevice.h"
-#include "base/file/UnkFileDevice.h"
+#include "base/file/UnkPackLoader.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU23.h"
@@ -21,13 +21,13 @@ struct UnkSubAreaPaths_b49a6 {
 };
 
 void fn_7100ef1580(UnkSubAreaPaths_b49a6* self) {
-    base::file::UnkFileDevice* device = g_unk_7101d4d828;
-    if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
-        fn_71000893a8(device);
-        g_unk_7101d4d828 = device;
+    base::file::UnkPackLoader* loader = g_unk_7101d4d828;
+    if (!loader) {
+        loader = static_cast<base::file::UnkPackLoader*>(AllocateObject(0x1348, 0x3f));
+        fn_71000893a8(loader);
+        g_unk_7101d4d828 = loader;
     }
     for (CFilePathStrId *it = self->paths, *end = self->paths + self->count; it != end; ++it)
-        fn_7100089850(device, it, 1);
+        fn_7100089850(loader, it, 1);
     self->field_0x3b0 = false;
 }

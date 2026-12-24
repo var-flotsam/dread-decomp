@@ -142,7 +142,7 @@ void fn_71005d1048(UnkInfesterBallAI_l5d1048* self, UnkInfesterContact_l5d1048* 
 
     UnkInfesterTurnParams_l5d1048 params;
     params.SetDirection(CVector3D{roll.direction.x, roll.direction.y, 0.0f});
-    fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(roll.mover), &params, 1);
+    fn_71010c7e6c(reinterpret_cast<UnkEnemyMovementView*>(roll.mover), &params, 1);
     UnkInfesterTurnQuery_l5d1048 query;
     query.SetDirection(CVector3D{roll.direction.x, roll.direction.y, 0.0f});
     fn_71006f4b0c(self->owner->navigation, &query, 1);
