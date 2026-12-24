@@ -184,7 +184,7 @@ struct UnkMapDoor_lea1d78 {
     u32 room_count;            // 0x40
     u8 pad_0x44[0x1c];
 
-    ~UnkMapDoor_lea1d78() { fn_7100e4a1d0(reinterpret_cast<UnkRecord60*>(this)); }
+    ~UnkMapDoor_lea1d78() asm("fn_7100e4a1d0");
 };
 static_assert(sizeof(UnkMapDoor_lea1d78) == 0x60, "UnkMapDoor_lea1d78 layout");
 
@@ -395,11 +395,10 @@ void fn_7100ea1d78(UnkMinimapManager_lea1d78* self) {
             ReadDoorFlag(section, g_unk_7172731110, it.Index(), &open);
         if (changed && (door.left == g_unk_71727c8198 || door.right == g_unk_71727c81a0))
             open = true;
-        else if (!open && self->field_0xd63d6a && door.left == g_unk_71727c81e0)
+        if (!open && self->field_0xd63d6a && door.left == g_unk_71727c81e0)
             open = true;
-        u32 left_open = open;
+        bool left_open = open;
         const bool right_open = open;
-        bool door_open = open;
 
         bool frozen = false;
         if (changed && !(open && !is_special)) {
@@ -451,15 +450,15 @@ void fn_7100ea1d78(UnkMinimapManager_lea1d78* self) {
                 base::refl_GetKeyedValue<UnkDoorStateTag_lea1d78>(
                     reinterpret_cast<char*>(section), reinterpret_cast<const base::UnkStrIdMember*>(id.Id()), &state);
             }
-            if (state == 2 || changed) {
+            const bool blocked = state == 2 || changed;
+            if (blocked) {
                 locked = true;
-                door_open = open = false;
+                left_open = open = false;
             }
             if (finished && self->scenario.data == g_unk_71727c7fe8.data) {
                 locked = false;
-                door_open = open = true;
+                left_open = open = true;
             }
-            left_open = door_open;
         }
 
         record->SetPosition(door.pos);
@@ -482,8 +481,9 @@ void fn_7100ea1d78(UnkMinimapManager_lea1d78* self) {
                 left_item.icon = self->def->icons.FindOrNull(g_unk_71727c8128);
         }
 
-        const bool left_shown = left_seen & !disabled;
-        const bool right_shown = right_seen & !disabled;
+        const bool enabled = !disabled;
+        const bool left_shown = left_seen & enabled;
+        const bool right_shown = right_seen & enabled;
         UnkDoorItem_lea1d78& left_outline = record->At(2);
         UnkDoorItem_lea1d78& right_outline = record->At(3);
         const bool left_outlined =

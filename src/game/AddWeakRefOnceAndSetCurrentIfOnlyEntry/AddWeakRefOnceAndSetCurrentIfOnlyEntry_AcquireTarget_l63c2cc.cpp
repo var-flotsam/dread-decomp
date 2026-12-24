@@ -1,5 +1,6 @@
 // Unit 958: picks the nearest candidate of the highest priority from the list at +0x40 and, when it is
 // the given actor, keeps a weak reference to it. Names and layouts are placeholders.
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFrozenComponent.h"
@@ -13,7 +14,8 @@
 #include "types.h"
 
 struct UnkAiComp_l63c2cc : base::reflection::ReflectedObject {
-    typedef bool (*ProbeFn)(UnkAiComp_l63c2cc*, u32, void**, void**, u32, u32, void*, void*);
+    typedef bool (*ProbeFn)(UnkAiComp_l63c2cc*, u32, const base::math::CVector2D&, const base::math::CVector2D&, u32,
+                            u32, void*, void*);
     struct VTable {
         u8 pad_0x0[0x448];
         ProbeFn probe;  // 0x448
@@ -24,7 +26,7 @@ struct UnkAiComp_l63c2cc : base::reflection::ReflectedObject {
     u8 pad_0x121f[0x14770 - 0x121f];
     s32 field_0x14770;
 
-    bool Probe(u32 mode, void** first, void** second) {
+    bool Probe(u32 mode, const base::math::CVector2D& first, const base::math::CVector2D& second) {
         const VTable* table = *reinterpret_cast<const VTable* const*>(this);
         return table->probe(this, mode, first, second, 3, 1, nullptr, nullptr);
     }
@@ -93,7 +95,15 @@ static inline bool IsTargetable_l63c2cc(UnkCandidate_l63c2cc* actor) {
     return fn_7100d7bea0(reinterpret_cast<UnkActor*>(actor), 0);
 }
 
-static inline bool Acquire_l63c2cc(UnkTargeter_l63c2cc* self, UnkActor* target) {
+static inline f32 Square_l63c2cc(f32 value) {
+    return value * value;
+}
+
+bool fn_710063c2cc(void* registry, UnkActor* target) {
+    auto* self = static_cast<UnkTargeter_l63c2cc*>(registry);
+    const f32 cooldown = self->cooldown;
+    if (!target || cooldown > 0.0f)
+        return false;
     UnkWeakTarget* wanted = reinterpret_cast<UnkWeakTarget*>(target);
     if ((self->handle ? self->handle->target : nullptr) == wanted)
         return true;
@@ -107,8 +117,8 @@ static inline bool Acquire_l63c2cc(UnkTargeter_l63c2cc* self, UnkActor* target) 
     const f32 origin_y = origin->pos_y;
     const f32 origin_z = origin->pos_z;
     UnkCandidate_l63c2cc* best = nullptr;
-    f32 best_distance = 3.4028235e38f;
     s32 best_priority = -1;
+    f32 best_distance = 3.4028235e38f;
     for (UnkCandidateNode_l63c2cc* node = self->candidates; node; node = node->next) {
         UnkCandidate_l63c2cc* actor = node->item ? node->item->actor : nullptr;
         UnkAiComp_l63c2cc* ai = actor->ai;
@@ -116,26 +126,22 @@ static inline bool Acquire_l63c2cc(UnkTargeter_l63c2cc* self, UnkActor* target) 
             ai = nullptr;
         const bool targetable = IsTargetable_l63c2cc(actor);
         const bool frozen = actor->frozen && fn_71007f9f20(actor->frozen);
-        if (!targetable || frozen)
+        if (!targetable)
             continue;
-        if (!ai->field_0x121e)
+        if (frozen || !ai->field_0x121e || !self->FindKnown(reinterpret_cast<UnkWeakTarget*>(actor)) ||
+            !ai->Probe(1, base::math::CVector2D{}, base::math::CVector2D{}))
             continue;
-        if (!self->FindKnown(reinterpret_cast<UnkWeakTarget*>(actor)))
-            continue;
-        void* first = nullptr;
-        void* second = nullptr;
-        if (!ai->Probe(1, &first, &second))
-            continue;
-        if (ai->field_0x14770 > best_priority) {
+        if (best_priority < ai->field_0x14770) {
             best_priority = ai->field_0x14770;
             best_distance = 3.4028235e38f;
         }
         if (ai->field_0x14770 < best_priority)
             continue;
-        const f32 dx = origin_x - actor->pos_x;
-        const f32 dy = origin_y - actor->pos_y;
-        const f32 dz = origin_z - actor->pos_z;
-        const f32 distance = dx * dx + dy * dy + dz * dz;
+        const f32 x = actor->pos_x;
+        const f32 y = actor->pos_y;
+        const f32 z = actor->pos_z;
+        const f32 distance =
+            Square_l63c2cc(origin_x - x) + Square_l63c2cc(origin_y - y) + Square_l63c2cc(origin_z - z);
         if (distance < best_distance) {
             best_distance = distance;
             best = actor;
@@ -147,8 +153,4 @@ static inline bool Acquire_l63c2cc(UnkTargeter_l63c2cc* self, UnkActor* target) 
     WeakHandle* handle = GetWeakHandle(wanted);
     AssignRef(&self->handle, handle);
     return true;
-}
-
-bool fn_710063c2cc(UnkTargeter_l63c2cc* self, UnkActor* target) {
-    return target && !(self->cooldown > 0.0f) && Acquire_l63c2cc(self, target);
 }

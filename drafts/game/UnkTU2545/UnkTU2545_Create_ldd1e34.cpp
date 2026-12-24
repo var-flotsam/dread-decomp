@@ -63,11 +63,11 @@ struct UnkBossResultState {
 };
 static_assert(sizeof(UnkBossResultState) == 0x70, "size");
 
-struct UnkBossResultQuad {
+struct UnkBossResultRect {
     f32 x;
     f32 y;
-    f32 z;
-    f32 w;
+    f32 width;
+    f32 height;
 };
 
 struct UnkBossResultRow {
@@ -97,7 +97,7 @@ struct UnkBossResultScreen {
     bool field_0xd8;
     f32 field_0xdc;
     bool field_0xe0;
-    UnkBossResultQuad field_0xe4[3];
+    UnkBossResultRect field_0xe4[3];
     f32 field_0x114[3];
     u64 field_0x120[15];
     UnkBossResultRow rows[5];  // 0x198
@@ -106,6 +106,16 @@ struct UnkBossResultScreen {
     bool field_0x268;
     bool field_0x269;
     UnkBossResultState states[8];  // 0x270
+
+    // Empties one of the rectangles and marks its value unset.
+    void ClearSlot(u32 index) {
+        UnkBossResultRect& rect = field_0xe4[index];
+        rect.width = 0.0f;
+        rect.height = 0.0f;
+        field_0x114[index] = -1.0f;
+        rect.x = 0.0f;
+        rect.y = 0.0f;
+    }
 
     UnkBossResultState** items() { return reinterpret_cast<UnkBossResultState**>(storage); }
 
@@ -187,17 +197,17 @@ void fn_7100dd8f4c(UnkBossResultScreen* self, f32 dt);
 void fn_7100dd8f50(UnkBossResultScreen* self);
 
 static inline void InitState(UnkBossResultState* state, u32 id) {
-    state->vtable = reinterpret_cast<const UnkBossResultStateVtbl*>(g_unk_7101aa9750 + 0x10);
     state->owner = nullptr;
     state->id = id;
     state->field_0x18 = 0;
     state->field_0x20 = 0;
-    state->field_0x28 = 2;
-    state->field_0x2c = 1;
     state->enter = UnkBossResultCallback();
     state->leave = UnkBossResultCallback();
     state->update = UnkBossResultCallback();
     state->field_0x60 = UnkBossResultCallback();
+    state->vtable = reinterpret_cast<const UnkBossResultStateVtbl*>(g_unk_7101aa9750 + 0x10);
+    state->field_0x28 = 2;
+    state->field_0x2c = 1;
 }
 
 template <class Enter, class Update, class Leave>
@@ -229,14 +239,9 @@ void fn_7100dd1e34(UnkBossResultScreen* self) {
     self->field_0xd8 = false;
     self->field_0xdc = -1.0f;
     self->field_0xe0 = false;
-    for (s32 i = 0; i < 3; i++) {
-        UnkBossResultQuad& quad = self->field_0xe4[i];
-        quad.x = 0.0f;
-        quad.y = 0.0f;
-        quad.z = 0.0f;
-        quad.w = 0.0f;
-        self->field_0x114[i] = -1.0f;
-    }
+    self->ClearSlot(0);
+    self->ClearSlot(1);
+    self->ClearSlot(2);
     for (u64& v : self->field_0x120)
         v = 0;
     for (UnkBossResultRow& row : self->rows)

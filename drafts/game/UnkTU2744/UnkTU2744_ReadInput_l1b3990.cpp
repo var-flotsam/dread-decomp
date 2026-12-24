@@ -166,16 +166,17 @@ struct UnkObjectRef_l1b3990 {
     UnkObjectHandle_l1b3990* handle;
 
     explicit UnkObjectRef_l1b3990(UnkObjectHandle_l1b3990* h) : handle(h) {
-        if (handle)
+        if (!IsNull())
             ++handle->ref_count;
     }
     ~UnkObjectRef_l1b3990() {
-        if (UnkObjectHandle_l1b3990* h = handle) {
-            if (--h->ref_count == 0)
-                h->vf_0x10();
+        if (!IsNull()) {
+            if (--handle->ref_count == 0)
+                handle->vf_0x10();
         }
     }
-    UnkGuiDisplayObject* Get() const { return TargetOf(handle); }
+    bool IsNull() const { return handle == nullptr; }
+    UnkGuiDisplayObject* Get() const { return IsNull() ? nullptr : handle->target; }
 };
 
 struct UnkEvent_l1b3990 : UnkGuiEvent {
@@ -396,7 +397,7 @@ void fn_71011b3990(UnkGuiManager_71011b3840* manager, f32 dt) {
                 self->Send(object, 0x1c);
             }
         } else if (touch->vf_0x38(2)) {
-            self->Send(focus.handle ? focus.handle->target : nullptr, 0x12);
+            self->Send(focus.Get(), 0x12);
             cancelled = true;
             accepted = true;
         }
@@ -405,10 +406,9 @@ void fn_71011b3990(UnkGuiManager_71011b3840* manager, f32 dt) {
     bool vertical = false;
     bool horizontal = false;
     bool held = false;
-    if (count != 0 && focus.handle) {
-        u32 i = 0;
-        do {
-            if (!focus.handle->target)
+    if (!focus.IsNull()) {
+        for (u32 i = 0; i != count; ++i) {
+            if (!focus.Get())
                 break;
             if (self->Focused() && focus.Get() != self->Focused())
                 break;
@@ -426,7 +426,8 @@ void fn_71011b3990(UnkGuiManager_71011b3840* manager, f32 dt) {
 
             switch (event.state) {
             case 2:
-                held |= event.button == 0x2000;
+                if (event.button == 0x2000)
+                    held = true;
                 break;
             case 1: {
                 u32 button = event.button;
@@ -550,7 +551,7 @@ void fn_71011b3990(UnkGuiManager_71011b3840* manager, f32 dt) {
                 break;
             }
             }
-        } while (++i != count);
+        }
     }
 
     // A button held with the stick at rest is sent once it has been held long enough.
@@ -573,14 +574,14 @@ void fn_71011b3990(UnkGuiManager_71011b3840* manager, f32 dt) {
                 self->left_time = now;
                 if (__builtin_fabsf(x) > __builtin_fabsf(y)) {
                     if (x > 0.0f)
-                        self->Send(focus.handle ? focus.handle->target : nullptr, 0xe);
+                        self->Send(focus.Get(), 0xe);
                     else if (x < 0.0f)
-                        self->Send(focus.handle ? focus.handle->target : nullptr, 0xd);
+                        self->Send(focus.Get(), 0xd);
                 } else {
                     if (y > 0.0f)
-                        self->Send(focus.handle ? focus.handle->target : nullptr, 0xf);
+                        self->Send(focus.Get(), 0xf);
                     else if (y < 0.0f)
-                        self->Send(focus.handle ? focus.handle->target : nullptr, 0x10);
+                        self->Send(focus.Get(), 0x10);
                 }
             }
         }
@@ -590,14 +591,27 @@ void fn_71011b3990(UnkGuiManager_71011b3840* manager, f32 dt) {
             f32 x = self->right.x;
             f32 y = self->right.y;
             self->right_time = now;
-            if (y > 0.0f)
-                self->Send(focus.handle ? focus.handle->target : nullptr, 0xb);
-            else if (y < 0.0f)
-                self->Send(focus.handle ? focus.handle->target : nullptr, 0xc);
-            else if (x > 0.0f)
-                self->Send(focus.handle ? focus.handle->target : nullptr, 0xa);
-            else if (x < 0.0f)
-                self->Send(focus.handle ? focus.handle->target : nullptr, 9);
+            if (y > 0.0f) {
+                if (focus.IsNull())
+                    self->Send(nullptr, 0xb);
+                else
+                    self->Send(focus.handle->target, 0xb);
+            } else if (y < 0.0f) {
+                if (focus.IsNull())
+                    self->Send(nullptr, 0xc);
+                else
+                    self->Send(focus.handle->target, 0xc);
+            } else if (x > 0.0f) {
+                if (focus.IsNull())
+                    self->Send(nullptr, 0xa);
+                else
+                    self->Send(focus.handle->target, 0xa);
+            } else if (x < 0.0f) {
+                if (focus.IsNull())
+                    self->Send(nullptr, 9);
+                else
+                    self->Send(focus.handle->target, 9);
+            }
         }
     }
 }

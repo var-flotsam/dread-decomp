@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100dc930c,3760,drafts/game/UnkTU2544/UnkTU2544_Update_ldc930c.cpp,registers or order,77.0,216,lanec4,the same 940 instructions; only the placement of whole blocks differs (the added time's fade-out block before

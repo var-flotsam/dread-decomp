@@ -3,7 +3,6 @@
 // survival run adds. Names and layouts are placeholders.
 #include <stdio.h>
 
-#include "base/UnkNoArg.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -34,6 +33,7 @@
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
+#include "game/UnkTU695.h"
 #include "game/UnkTunableLabelView_b0266.h"
 #include "game/UnkVec_710048a194.h"
 #include "../../../src/game_s7/UnkGuiS7.h"
@@ -43,32 +43,27 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-struct UnkScreenFadeState_b48a3;
+// A GUI object and its 2D value, as src/game/GUI/CMapMenuController.cpp names them.
+using UnkGuiObj = UnkGuiDisplayObject;
+using UnkVec2f = base::math::CVector2D;
+
 struct UnkSurvivalObject_ca218;
 struct UnkSurvivalConfig_ca218;
-struct UnkSurvivalConfiguration_b46a3;
-struct UnkNodeSet695_b43a1;
 struct UnkDroppedSlots_b47a3;
 struct UnkDroppedSlotsFlags_b47a3;
 struct UnkStruct_71011ebdb4;
-bool fn_7101053a1c(UnkScreenFadeState_b48a3* self, f32 t);
 bool fn_71010694ec(UnkCutscenePlayer_b43a2* self);
-bool fn_7100df2568(UnkGameManager* manager);
-void fn_7100df6cd0(UnkGameManager* self, f32 a, f32 b);
 UnkSurvivalObject_ca218* fn_7100dca218(UnkSurvivalConfig_ca218* self);
-void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* self, UnkNoArg);
-bool fn_7100475530(UnkNodeSet695_b43a1* self);
 u32 CLogicDroppedItemManager_CountActiveSlots(UnkDroppedSlots_b47a3* self);
 void CLogicDroppedItemManager_FlagActiveSlotsAboveLimit(UnkDroppedSlotsFlags_b47a3* self, f32 limit);
 void fn_71011cfa34(UnkGuiDisplayObject* self, f32 red);
 void fn_71011cfab0(UnkGuiDisplayObject* self, f32 green);
 void fn_71011cfb2c(UnkGuiDisplayObject* self, f32 blue);
-void fn_71011cfdb8(UnkGuiDisplayObject* object, const base::math::CVector2D* scale);
+void fn_71011cfdb8(UnkGuiObj* object, const UnkVec2f* scale);
 
 extern const base::math::CVector2D g_unk_7101aa9488;  // where the added time is shown
 extern const base::math::CVector3D g_unk_7101aa9490;  // its colour
 extern f32 g_unk_7101aa94b0;                          // how long it takes to fade out
-extern f32 g_unk_71727bca30;
 
 // The unit's tunable (g_unk_71727bd078), as read here.
 struct UnkRushTunables_ldc930c {
@@ -447,7 +442,8 @@ static inline void UpdateLabel(UnkRush_ldc930c* self, f32 dt, bool running) {
 
 // Kills the player once a survival run's time is up, after a fade to white.
 static inline void EndWhenTimeIsUp(UnkRush_ldc930c* self, UnkPlayer* player) {
-    if (!player || !(self->time_left <= 0.0f))
+    const f32 time_left = self->time_left;
+    if (!player || !(time_left <= 0.0f))
         return;
     auto* life = reinterpret_cast<UnkPlayerPart_ldc930c*>(player->field_0x1c0);
     if (!life || life->state == 2 || self->ending)
@@ -547,7 +543,7 @@ void fn_7100dc930c(UnkRush_ldc930c* self, f32 dt) {
                     }
                 }
             } else {
-                bool busy = fn_7100475530(reinterpret_cast<UnkNodeSet695_b43a1*>(AIManager()->bosses));
+                bool busy = fn_7100475530(reinterpret_cast<char*>(AIManager()->bosses));
                 if (player && !busy) {
                     auto* ammo = reinterpret_cast<UnkPlayerPart_ldc930c*>(player->ammo);
                     if (ammo && ammo->state != 2 && AllBossesDead()) {
@@ -565,7 +561,7 @@ void fn_7100dc930c(UnkRush_ldc930c* self, f32 dt) {
 
     if (self->ending && fn_7101053a0c(Effects()) && !fn_7101053a98(Effects())) {
         fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.0f);
-        fn_7100dca36c(reinterpret_cast<UnkSurvivalConfiguration_b46a3*>(self), UnkNoArg());
+        fn_7100dca36c(reinterpret_cast<UnkSurvivalConfiguration_b46a3*>(self));
         self->ending = false;
     }
 

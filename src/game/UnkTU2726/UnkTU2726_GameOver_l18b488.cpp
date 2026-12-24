@@ -10,10 +10,12 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/snd/CSoundSystem.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCameraComponent.h"
 #include "game/CPlayerLifeComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/GUI/CPopUpComposition.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
@@ -26,16 +28,13 @@
 #include "game/UnkTU315.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU56.h"
+#include "game/UnkWeakRefAt.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
-
-// Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
-void fn_7100108afc(UnkSoundMgr* manager, u32 kind, f32 time, f32 delay);
 
 struct UnkIngameMenu_l18ba9c;
 struct Unk1_710118bd58;
@@ -65,7 +64,6 @@ struct UnkCompositionRef_l18b488 {
     u8 pad_0x0[0x10];
     UnkComposition_l18b488* object;
 };
-void fn_7100b60190(UnkComposition_l18b488* self, void* action);
 void fn_7100b890b0(UnkComposition_l18b488* self, void* action);
 
 struct UnkScenario_l18b488 {
@@ -95,11 +93,16 @@ struct UnkEnemy_l18b488 {
     UnkLife_l18b488* life;
 };
 
+// The team manager's reference to the enemy fought: a weak handle, typed.
+struct UnkEnemyRef_l18b488 {
+    u8 pad_0x0[0x10];
+    UnkEnemy_l18b488* object;
+};
 struct UnkTeamManager_l18b488 {
     u8 pad_0x0[0x100];
-    WeakHandle* enemy;
+    UnkEnemyRef_l18b488* enemy;
 
-    UnkWeakTarget* Enemy() const { return enemy ? enemy->target : nullptr; }
+    bool HasEnemy() const { return enemy && enemy->object; }
 };
 
 struct UnkHandleRef_l18b488 {
@@ -109,7 +112,11 @@ struct UnkHandleRef_l18b488 {
         if (p && --p->ref_count == 0)
             p->vf_0x10();
     }
-    void Refer(UnkWeakTarget* target) { AssignRef(&p, fn_7100d78378(target)); }
+    // Refers to what the weak reference in `other` does.
+    template <u32 Offset>
+    void Refer(const UnkWeakRefAt<Offset>* other) {
+        AssignRef(&p, fn_7100d78378(other->ref ? other->ref->target : nullptr));
+    }
     UnkEnemy_l18b488* Get() const { return p ? reinterpret_cast<UnkEnemy_l18b488*>(p->target) : nullptr; }
 };
 
@@ -119,12 +126,13 @@ static inline UnkGame_l18b488* Game() {
 
 // The team manager, created on first use.
 static inline UnkTeamManager_l18b488* TeamManager() {
-    if (!g_unk_71726b2398) {
-        char* manager = static_cast<char*>(AllocateObject(0x108, 0x3f));
+    char* manager = g_unk_71726b2398;
+    if (!manager) {
+        manager = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(manager);
         g_unk_71726b2398 = manager;
     }
-    return reinterpret_cast<UnkTeamManager_l18b488*>(g_unk_71726b2398);
+    return reinterpret_cast<UnkTeamManager_l18b488*>(manager);
 }
 
 // The music manager, created on first use.
@@ -165,8 +173,8 @@ void fn_710118b488(UnkIngameMenu_l18b488* self, bool revive) {
             fn_71010e4168(cameras, &GameManagerIdTable().field_0xd78, false);
         if (self->field_0x260 == 0) {
             UnkHandleRef_l18b488 enemy;
-            if (TeamManager()->Enemy())
-                enemy.Refer(TeamManager()->Enemy());
+            if (TeamManager()->HasEnemy())
+                enemy.Refer(reinterpret_cast<UnkWeakRefAt<0x100>*>(TeamManager()));
             if (enemy.Get() && enemy.Get()->life)
                 enemy.Get()->life->field_0x6c = true;
 
@@ -188,7 +196,7 @@ void fn_710118b488(UnkIngameMenu_l18b488* self, bool revive) {
             }
             if (UnkCompositionRef_l18b488* popup = Game()->popup) {
                 if (popup->object && popup->object->shown)
-                    fn_7100b60190(popup->object, nullptr);
+                    fn_7100b60190(reinterpret_cast<UnkPopUpComposition_ovb0085*>(popup->object), nullptr);
             }
             if (UnkCompositionRef_l18b488* message = Game()->message) {
                 if (message->object && message->object->shown)

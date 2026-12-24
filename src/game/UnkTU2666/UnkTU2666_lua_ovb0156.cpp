@@ -243,8 +243,6 @@ s32 SetSFXMuted(lua_State* L) {
 }
 }  // namespace lua_bind
 
-void fn_7100df6cd0(UnkGameManager* self, f32 a, f32 b);
-
 namespace lua_bind {
 s32 SetSlomoFor(lua_State* L) {
     f32 a = 1.0f;

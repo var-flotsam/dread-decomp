@@ -7,6 +7,7 @@
 #include "game/CGameObject.h"
 #include "game/CGun.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU243.h"
 #include "game/UnkTU272.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -131,9 +132,6 @@ void fn_7100835410(UnkGunCtor_ovb0049* self) {
 
 struct UnkBillboardFlags;
 struct UnkGunTextureSet_ovb0049;
-UnkBillboardFlags* fn_71001b7100(UnkBillboardFlags* self, bool value);
-void fn_71001b7584(char* self, u32 mode);
-void fn_71001b7550(char* self, u32 value);
 void fn_71001b75e8(char* self, u32 value);
 
 struct UnkGunBillboard_ovb0049 {

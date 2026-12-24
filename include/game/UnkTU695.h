@@ -8,3 +8,4 @@
 
 struct UnkNodeSet695_b43a1;
 base::reflection::ReflectedObject* fn_7100475564(UnkNodeSet695_b43a1* self);
+bool fn_7100475530(char* p0);

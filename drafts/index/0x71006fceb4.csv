@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006fceb4,2136,drafts/game/SetPoint2DFromSourceAndOffsetToOwner/SetPoint2DFromSourceAndOffsetToOwner_Update_l6fceb4.cpp,control flow,59.4,212,lanec3,control flow (branches 57 vs 58; 2116 vs 2136 bytes); calls and frame agree; left: store order in the sink blo
+0x71006fceb4,2136,drafts/game/SetPoint2DFromSourceAndOffsetToOwner/SetPoint2DFromSourceAndOffsetToOwner_Update_l6fceb4.cpp,operations,63.7,193,lanec8,98.2% of opcodes in order; 2132 vs 2136 bytes: the near-zero test of the given direction reads the integer cop

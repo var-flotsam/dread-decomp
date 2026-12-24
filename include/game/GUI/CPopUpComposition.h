@@ -17,3 +17,4 @@ void fn_7100b5fd6c(void* object, base::global::StringPoolEntry** name, void* blo
 extern u8* g_unk_71727653a8 __attribute__((visibility("hidden")));
 void fn_7100b5fd9c(UnkAmiiboMessages_laf0d38* self, const base::global::CStrId& text, UnkAmiiboCallback_laf0d38 callback, bool a, bool b);
 void fn_7100b5ed84(UnkPopUpComposition_ovb0085* self, UnkPopUpEvent_ovb0085* event);
+void fn_7100b60190(UnkPopUpComposition_ovb0085* self, void* action);  // does not read `action`

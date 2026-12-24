@@ -12,6 +12,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
 #include "game/UnkSweep2D.h"
+#include "game/UnkTU1130.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU357.h"
 #include "game/UnkTU55.h"
@@ -24,10 +25,6 @@ using base::math::CVector3D;
 
 struct UnkVec2fR;
 void fn_710007b458(UnkVec2fR* v);
-
-struct UnkForwardTarget_b54;
-void fn_7100708034(UnkForwardTarget_b54* self, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6,
-                   void* a7, u32 a8);
 
 // A 2D point that starts at zero and is copied by components.
 struct UnkPlanPoint : CVector2D {
@@ -56,6 +53,11 @@ struct UnkPlanComponent {
     u8 field_0x68[0x8];
 };
 
+// Whether the component lets the planner try a second time.
+static inline bool MayRetry_l706b10(UnkPlanComponent* component) {
+    return component && component->vtable->CanRetry(component);
+}
+
 // The navigation query this function fills (0x1b8 bytes).
 struct UnkPlanNavQuery {
     UnkNavCallback field_0x0;
@@ -68,14 +70,6 @@ struct UnkPlanNavQuery {
     u8 pad_0x64[0x14c];
     bool retry;
     u8 pad_0x1b1[0x7];
-
-    // A second try is allowed when the component says so.
-    void SetRetry(UnkPlanComponent* component) {
-        bool allowed = component != nullptr;
-        if (allowed)
-            allowed = component->vtable->CanRetry(component);
-        retry = allowed;
-    }
 };
 static_assert(__builtin_offsetof(UnkPlanNavQuery, retry) == 0x1b0, "UnkPlanNavQuery placeholder layout");
 static_assert(sizeof(UnkPlanNavQuery) == 0x1b8, "UnkPlanNavQuery placeholder layout");
@@ -183,17 +177,21 @@ static inline CVector3D Translation(const UnkActor* actor) {
     return v;
 }
 
+// Points a callback at `function`, called with `context`.
+template <class T, class F>
+static inline void Bind_l706b10(UnkNavCallback& callback, T* context, F* function) {
+    callback.ctx = context;
+    reinterpret_cast<F*&>(callback.fn) = function;
+}
+
 // Filters the query through the owner's AI component; without one the query has no callbacks.
-static inline void BindFilters(UnkPlanNavQuery& query, void* component) {
+static inline void BindFilters(UnkPlanNavQuery& query, UnkPlanComponent* component) {
     void* visit;
     void* accept;
     if (component) {
-        query.field_0x0.ctx = component;
-        query.field_0x0.fn = reinterpret_cast<void*>(&fn_7100708034);
-        query.filter.ctx = component;
-        query.filter.fn = reinterpret_cast<void*>(&fn_71003809ec);
-        query.verdict.ctx = component;
-        query.verdict.fn = reinterpret_cast<void*>(&fn_71003809f8);
+        Bind_l706b10(query.field_0x0, component, &fn_7100708034);
+        Bind_l706b10(query.filter, component, &fn_71003809ec);
+        Bind_l706b10(query.verdict, component, &fn_71003809f8);
         query.field_0x20.ctx = component;
         visit = reinterpret_cast<void*>(&fn_7100380a04);
         accept = reinterpret_cast<void*>(&fn_7100380a10);
@@ -211,6 +209,12 @@ static inline void BindFilters(UnkPlanNavQuery& query, void* component) {
     query.field_0x20.fn = visit;
     query.field_0x30.ctx = component;
     query.field_0x30.fn = accept;
+}
+
+// Plans once more, using up the query's second try.
+static inline bool PlanAgain_l706b10(UnkPlanNavQuery& query, u8* path) {
+    query.retry = false;
+    return fn_7100ebfa6c(UnkNavManager(), reinterpret_cast<UnkNavQuery*>(&query), path);
 }
 
 void fn_7100706b10(UnkPathPlanner* self, bool snap) {
@@ -231,7 +235,7 @@ void fn_7100706b10(UnkPathPlanner* self, bool snap) {
     fn_710028659c(q);
     UnkPlanPoint point;
     UnkPlanComponent* component = static_cast<UnkPlanComponent*>(self->owner->field_0x240);
-    query.SetRetry(component);
+    query.retry = MayRetry_l706b10(component);
 
     const bool on_segment = mover && fn_71010cc3a4(mover) == 1;
     const bool in_place = mover && fn_71010cc3a4(mover) == 3;
@@ -248,7 +252,7 @@ void fn_7100706b10(UnkPathPlanner* self, bool snap) {
         InitNavQueryFromActor(reinterpret_cast<UnkStruct_7100286798*>(&query),
                               reinterpret_cast<UnkActor_7100286798*>(self->owner));
         fn_7100286920(q, &static_cast<const CVector2D&>(UnkPlanPoint(point)), cell, side);
-        BindFilters(query, self->owner->field_0x240);
+        BindFilters(query, static_cast<UnkPlanComponent*>(self->owner->field_0x240));
         UnkPlanNavHits hits;
         self->source->vtable->CollectHits(self->source, query.field_0x60, &hits.hits);
         CVector2D start;
@@ -301,7 +305,7 @@ void fn_7100706b10(UnkPathPlanner* self, bool snap) {
         InitNavQueryFromActor(reinterpret_cast<UnkStruct_7100286798*>(&query),
                               reinterpret_cast<UnkActor_7100286798*>(self->owner));
         fn_7100286920(q, &static_cast<const CVector2D&>(UnkPlanPoint(point)), cell, side);
-        BindFilters(query, self->owner->field_0x240);
+        BindFilters(query, static_cast<UnkPlanComponent*>(self->owner->field_0x240));
         UnkPlanNavHits hits;
         self->source->vtable->CollectHits(self->source, query.field_0x60, &hits.hits);
         CVector2D start;
@@ -309,12 +313,7 @@ void fn_7100706b10(UnkPathPlanner* self, bool snap) {
         fn_7100286964(q, &start, 0xffff, &hits.hits);
     }
 
-    bool found = fn_7100ebfa6c(UnkNavManager(), q, path);
-    if (!found && query.retry) {
-        query.retry = false;
-        found = fn_7100ebfa6c(UnkNavManager(), q, path);
-    }
-    if (!found) {
+    if (!fn_7100ebfa6c(UnkNavManager(), q, path) && !(query.retry && PlanAgain_l706b10(query, path))) {
         if (request.on_fail.function)
             request.on_fail.Call(self->owner);
         else

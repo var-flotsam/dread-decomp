@@ -28,7 +28,6 @@ struct UnkMinimapScene_le90c28;
 struct UnkMinimapOwner_u;
 struct UnkMinimapTunable_b0200;
 
-bool fn_7100df2568(UnkGameManager* manager);
 void fn_7100b3d140(void* self, bool first);
 void fn_7100b414e8(UnkMapMenuController* self);
 void fn_7100e8f9c0(UnkMinimapSetter_b0200* self, bool flag);

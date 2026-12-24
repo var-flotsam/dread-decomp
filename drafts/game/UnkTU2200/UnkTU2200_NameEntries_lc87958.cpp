@@ -28,10 +28,17 @@ struct UnkInlineString_lc87958 {
         storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
         field_0x140 = 0;
     }
+    // A counted part of a string.
+    UnkInlineString_lc87958(const char* text, u32 length) : UnkInlineString_lc87958() {
+        CRntString_AssignPrefix(Str(), text, length);
+    }
     ~UnkInlineString_lc87958() {
         CRntString_Clear(Str());
         CRntString_Destroy(Str());
     }
+
+    // `end`, or the end of the string for -1.
+    u32 End(s32 end) { return end == -1 ? Str()->length : end; }
 };
 
 // Room for a string id that the out-of-line constructor (fn_7100000850) builds; it has no destructor,
@@ -65,25 +72,23 @@ void fn_7100c87958(UnkCutSceneOwner_lc87958* self) {
         CRntString_Assign(name.Str(), &file);
         s32 dot = CRntString_FindLastChar(name.Str(), '.', -1);
         s32 slash = CRntString_FindLastChar(name.Str(), '/', -1);
-        char* data = name.Str()->data;
-        const char* text = data ? data : g_empty_text;
-        u32 start;
-        u32 end;
-        if (strncmp(text + slash + 1, "actor", 5) != 0) {
+        const char* data = name.Str()->data;
+        if (strncmp((data ? data : g_empty_text) + slash + 1, "actor", 5) != 0) {
             // The file's name, up to its extension.
-            start = slash + 1;
-            end = dot == -1 ? name.Str()->length : dot;
+            const u32 start = slash + 1;
+            const char* text = data + start;
+            const u32 length = name.End(dot) - start;
+            UnkInlineString_lc87958 part(text, length);
+            CRntString_Assign(name.Str(), part.Str());
         } else {
             // The name of the folder the file is in.
-            s64 i = slash;
-            while (i > 0 && data[i - 1] != '/')
-                --i;
-            start = i;
-            end = slash == -1 ? name.Str()->length : slash;
-        }
-        {
-            UnkInlineString_lc87958 part;
-            CRntString_AssignPrefix(part.Str(), data + start, end - start);
+            s32 i = slash;
+            while (--i >= 0 && data[i] != '/') {
+            }
+            const u32 start = i + 1;
+            const u32 length = name.End(slash) - start;
+            const char* text = data + start;
+            UnkInlineString_lc87958 part(text, length);
             CRntString_Assign(name.Str(), part.Str());
         }
         UnkStrIdSlot_lc87958 slot;

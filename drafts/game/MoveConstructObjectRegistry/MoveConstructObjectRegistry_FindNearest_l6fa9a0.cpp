@@ -41,6 +41,32 @@ struct UnkRegistered_l6fa9a0 {
         return static_cast<UnkGraphNode_l6fa9a0*>(CWorldGraph_GetNodeAt(owner->graph, index));
     }
 
+    // The vector's append, with its growth to the next multiple of the step (and its hang without one).
+    static void Append(base::global::CRntVector<u32>& keys, u32 key) {
+        u32 count = keys.count;
+        u32 old_capacity = keys.capacity;
+        u32 capacity = old_capacity;
+        if (old_capacity <= count && keys.step != 0)
+            capacity = keys.GrownCapacity(count);
+        if (static_cast<s32>(count) >= static_cast<s32>(capacity))
+            for (;;) {
+            }
+        u32* data = keys.data;
+        if (old_capacity < capacity) {
+            u32* grown = static_cast<u32*>(
+                keys.allocator->Allocate(static_cast<u64>(capacity) * sizeof(u32), 8, keys.flags));
+            if (data) {
+                __builtin_memcpy(grown, data, static_cast<u64>(count) * sizeof(u32));
+                keys.allocator->Free(data);
+            }
+            data = grown;
+            keys.data = data;
+            keys.capacity = capacity;
+        }
+        data[count] = key;
+        ++keys.count;
+    }
+
     u32 index;  // 0x8
     u8 pad_0xc[0xc];
     base::global::CRntVector<u32> neighbours;  // 0x18
@@ -81,7 +107,7 @@ UnkRegistered_l6fa9a0* fn_71006fa9a0(UnkRegistry_l6fa9a0* self, const base::math
         base::global::CRntVector<u32> accepted(0xf);
         for (u32 key : object->neighbours) {
             if (fn_71006faf58(reinterpret_cast<UnkEntity_l6faf58*>(object), force, mode, key))
-                accepted.PushBack(key);
+                UnkRegistered_l6fa9a0::Append(accepted, key);
         }
         if (accepted.count != 0) {
             UnkVec2Result pos = object->GetPosition();
@@ -99,7 +125,8 @@ UnkRegistered_l6fa9a0* fn_71006fa9a0(UnkRegistry_l6fa9a0* self, const base::math
                 }
             }
         }
-        accepted.Free();
+        if (accepted.data)
+            accepted.allocator->Free(accepted.data);
     }
     return nearest;
 }

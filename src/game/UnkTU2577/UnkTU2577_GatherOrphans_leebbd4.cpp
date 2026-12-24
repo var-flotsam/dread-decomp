@@ -20,7 +20,6 @@ using base::global::CRntDictionary;
 using base::global::CRntVector;
 using base::global::CStrId;
 
-
 struct UnkHashNode_b189;
 struct UnkHashMap_b189;
 template <int Tag>
@@ -159,19 +158,25 @@ struct UnkObjectList_leebbd4 : CRntVector<void*> {
 
 // The objects of each group.
 struct UnkGroupObjects_leebbd4 : CRntDictionary<CStrId, UnkObjectList_leebbd4> {
-    UnkGroupObjects_leebbd4() : CRntDictionary<CStrId, UnkObjectList_leebbd4>(0xe) {
-        const u32 n = 11;
-        if (buckets.count < n) {
-            buckets.Reserve(n);
-            __builtin_memset(&buckets.data[buckets.count], 0, (u64)(n - buckets.count) * sizeof(TNode*));
-            buckets.count = n;
-        } else if (n < buckets.count) {
-            buckets.count = n;
-        }
-    }
+    UnkGroupObjects_leebbd4() : CRntDictionary<CStrId, UnkObjectList_leebbd4>(0xe) { Start(11); }
     ~UnkGroupObjects_leebbd4() {
         Clear();
         buckets.Free();
+    }
+
+    // Sets the bucket count to n, clearing the new buckets, and starts the walk's list empty. The base constructor
+    // has emptied that list already; the original's order of stores needs both.
+    void Start(u32 n) {
+        u32 old = buckets.count;
+        last = nullptr;
+        first = nullptr;
+        if (old < n) {
+            buckets.Reserve(n);
+            __builtin_memset(&buckets.data[buckets.count], 0, (u64)(n - buckets.count) * sizeof(TNode*));
+            buckets.count = n;
+        } else if (n < old) {
+            buckets.count = n;
+        }
     }
 
     // Adds an empty list under `key`.

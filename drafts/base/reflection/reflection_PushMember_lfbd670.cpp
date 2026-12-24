@@ -143,6 +143,12 @@ static inline base::reflection::CVariable* FieldOrNull(const CClass* cls, u64 ke
     return field != cls->m_fields.values + cls->m_fields.count ? field : nullptr;
 }
 
+// The field's value read from `object` (fn_71000e76dc), for the caller to release.
+static inline UnkReflValue ReadField(base::reflection::CVariable* field, const UnkReflTypedPtr* object) {
+    using ReadFn = UnkReflValue (*)(UnkTunableFieldHandle*, const UnkReflTypedPtr*);
+    return reinterpret_cast<ReadFn>(fn_71000e76dc)(reinterpret_cast<UnkTunableFieldHandle*>(field), object);
+}
+
 // The method of a class with the given name.
 static inline void* FindMethod(char* type, const CStrId& name) {
     CStrId copy(name);
@@ -165,37 +171,29 @@ static inline bool IsCollectionMethod(const CStrId* name) {
     return false;
 }
 
-// Whether the collection `c` is of the type `actual` itself and takes the key `key`.
-static inline bool Accepts(const CCollectionType* c, const char* actual, const UnkReflValueArg& key) {
-    if (reinterpret_cast<const CCollectionType*>(actual) != c)
-        return false;
-    return c->m_key == key.type || fn_710009d52c(key.type, c->m_key);
+static inline const CCollectionType* AsCollection(const char* type) {
+    return type && IsKindOf<fn_71000986d0>(type) ? reinterpret_cast<const CCollectionType*>(type) : nullptr;
 }
 
 // The element of the collection at `key` (its m_find) with its type, or an empty reference.
-static inline UnkReflTypedPtr FindElement(char* actual, void* obj, const UnkReflValueArg& key) {
-    const CCollectionType* c = reinterpret_cast<const CCollectionType*>(As<fn_71000986d0>(actual));
-    if (!c->m_find)
-        return TypedPtr(nullptr, nullptr);
-    if (!Accepts(c, actual, key))
-        return TypedPtr(nullptr, nullptr);
-    void* element = reinterpret_cast<UnkFindFn>(c->m_find)(obj, key.ptr);
-    if (!element)
-        return TypedPtr(nullptr, nullptr);
-    return TypedPtr(c->m_element, element);
+inline UnkReflTypedPtr FindElement_lfbd670(const char* type, void* obj, const UnkReflValueArg& key) {
+    const CCollectionType* collection = AsCollection(type);
+    if (collection->m_find && type == reinterpret_cast<const char*>(collection) &&
+        (collection->m_key == key.type || fn_710009d52c(key.type, collection->m_key))) {
+        if (void* element = reinterpret_cast<UnkFindFn>(collection->m_find)(obj, key.ptr))
+            return TypedPtr(collection->m_element, element);
+    }
+    return TypedPtr(nullptr, nullptr);
 }
 
 // The element of the collection at position `index` (its m_at) with its type, or an empty reference.
-static inline UnkReflTypedPtr ElementAt(char* actual, void* obj, u64 index) {
-    const CCollectionType* c = reinterpret_cast<const CCollectionType*>(As<fn_71000986d0>(actual));
-    if (!c->m_at)
-        return TypedPtr(nullptr, nullptr);
-    if (reinterpret_cast<const CCollectionType*>(actual) != c)
-        return TypedPtr(nullptr, nullptr);
-    void* element = reinterpret_cast<UnkAtFn>(c->m_at)(obj, index);
-    if (!element)
-        return TypedPtr(nullptr, nullptr);
-    return TypedPtr(c->m_element, element);
+inline UnkReflTypedPtr ElementAt_lfbd670(const char* type, void* obj, u64 index) {
+    const CCollectionType* collection = AsCollection(type);
+    if (collection->m_at && type == reinterpret_cast<const char*>(collection)) {
+        if (void* element = reinterpret_cast<UnkAtFn>(collection->m_at)(obj, index))
+            return TypedPtr(collection->m_element, element);
+    }
+    return TypedPtr(nullptr, nullptr);
 }
 
 // A typed reference to the value a typed value holds.
@@ -204,10 +202,10 @@ struct UnkHeldRef_lfbd670 : UnkTypedRef {
 };
 
 // What a pointer of the type `type` refers to, or an empty reference.
-static inline UnkReflTypedPtr Pointee(const CPointerType* type, const UnkTypedRef& pointer) {
-    if (!type->m_get || pointer.type != type)
-        return TypedPtr(nullptr, nullptr);
-    return reinterpret_cast<UnkGetFn>(type->m_get)(pointer.ptr);
+inline UnkReflTypedPtr PointeeOf_lfbd670(const CPointerType* type, const UnkTypedRef& pointer) {
+    if (type->m_get && pointer.type == type)
+        return reinterpret_cast<UnkGetFn>(type->m_get)(pointer.ptr);
+    return TypedPtr(nullptr, nullptr);
 }
 
 int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
@@ -227,13 +225,15 @@ int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
                     return PushValue(L, &pair, 1, 0);
                 }
             } else {
-                UnkTunableReflValue read = fn_71000e76dc(reinterpret_cast<UnkTunableFieldHandle*>(field), &target);
-                UnkReflValue* v = &read;
-                if (v->type) {
-                    UnkTypedPair_ovb0016 pair = {const_cast<char*>(reinterpret_cast<const char*>(v->type)),
-                                                 ValuePtr(v)};
-                    return PushValue(L, &pair, v->by_reference, 0);
+                UnkReflValue read = ReadField(field, &target);
+                if (read.type) {
+                    UnkTypedPair_ovb0016 pair = {const_cast<char*>(reinterpret_cast<const char*>(read.type)),
+                                                 ValuePtr(&read)};
+                    const int pushed = PushValue(L, &pair, read.by_reference, 0);
+                    fn_71000a1c60(&read);
+                    return pushed;
                 }
+                fn_71000a1c60(&read);
             }
         } else {
             // Not a field: a method of that name (looked up with a copy of the name), or an error.
@@ -258,9 +258,8 @@ int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
         // The name as a key.
         UnkOwnedValue_lfbd670 key = {
             Convert(base::reflection::ValueType<const char*>(), TextRef(name->Text()), collection->m_key)};
-        UnkReflTypedPtr element = TypedPtr(nullptr, nullptr);
-        if (key.value.type)
-            element = FindElement(actual, obj, UnkValueRef_lfbd670(key.value));
+        UnkReflTypedPtr element = key.value.type ? FindElement_lfbd670(actual, obj, UnkValueRef_lfbd670(key.value))
+                                           : TypedPtr(nullptr, nullptr);
         if (!element.type) {
             // The name as an index.
             char* index_end = nullptr;
@@ -268,28 +267,27 @@ int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
             if (index_end == name->Text() + name->data->String().length) {
                 UnkOwnedValue_lfbd670 position = {
                     Convert(fn_7100010e58(), UnkTypedRef{fn_7100010e58(), &index}, collection->m_key)};
-                if (position.value.type)
-                    element = FindElement(actual, obj, UnkValueRef_lfbd670(position.value));
-                else
-                    element = ElementAt(actual, obj, index);
+                element = position.value.type ? FindElement_lfbd670(actual, obj, UnkValueRef_lfbd670(position.value))
+                                        : ElementAt_lfbd670(actual, obj, index);
             }
         }
-        if (element.ptr && element.type) {
+        if (element.type && element.ptr) {
             void* object = element.ptr;
             UnkTypedPair_ovb0016 pair = {fn_710009dcd8(element.type, object), object};
             return PushValue(L, &pair, 1, 0);
         }
     } else {
-    char* pointer_type = value->type;
-    bool is_pointer = IsKindOf<fn_710009bedc>(pointer_type);
-    if (pointer_type && is_pointer) {
-        UnkReflTypedPtr pointee = Pointee(reinterpret_cast<const CPointerType*>(pointer_type), UnkHeldRef_lfbd670(value));
-        if (pointee.type && pointee.ptr) {
-            void* object = pointee.ptr;
-            UnkTypedPair_ovb0016 target = {fn_710009dcd8(pointee.type, object), object};
-            return fn_7100fbd670(L, &target, name);
+        char* pointer_type = value->type;
+        bool is_pointer = IsKindOf<fn_710009bedc>(pointer_type);
+        if (pointer_type && is_pointer) {
+            UnkReflTypedPtr pointee =
+                PointeeOf_lfbd670(reinterpret_cast<const CPointerType*>(pointer_type), UnkHeldRef_lfbd670(value));
+            if (pointee.type && pointee.ptr) {
+                void* object = pointee.ptr;
+                UnkTypedPair_ovb0016 target = {fn_710009dcd8(pointee.type, object), object};
+                return fn_7100fbd670(L, &target, name);
+            }
         }
-    }
     }
     return 0;
 }

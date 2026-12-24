@@ -63,9 +63,8 @@ struct UnkPathMap_lebf67c {
         }
         UnkPathSlots_lebf67c* slots = values;
         if (slots) {
-            UnkPathSlots_lebf67c* slot = slots;
-            for (u32 i = 0, n = count; i < n; ++i, ++slot)
-                slot->Free();
+            for (u32 i = 0, n = count; i < n; ++i)
+                slots[i].Free();
         }
         count = 0;
         if (keys)
@@ -148,13 +147,12 @@ static inline void Add(UnkNavPairArray_a3068* table, const CStrId& name, const U
 static inline bool Find(UnkNavPairArray_a3068* table, const CStrId& name, UnkNavPair_a3068*& pair) {
     const base::UnkStrIdMember* key = table->keys;
     pair = table->values;
-    u64 count = table->count;
-    u64 i = 0;
-    for (; i != count; ++i, ++key, ++pair) {
+    u64 left = table->count;
+    for (; left != 0; --left, ++pair, ++key) {
         if (key->data == name.data)
             break;
     }
-    return i != count;
+    return left != 0;
 }
 
 void fn_7100ebf67c(UnkNavMeshManager_lebf67c* self, UnkNavMesh* mesh) {

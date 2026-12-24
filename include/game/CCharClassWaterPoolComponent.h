@@ -18,3 +18,4 @@ void fn_710090d1bc(UnkCallbackSetVector_7101a33fa0* v, const UnkCallbackSetElem_
 void fn_710090d2f4(UnkCallbackSetVector_7101a33fa0* v, u32 size);  // Truncate.
 extern UnkPropertyEx<> g_unk_7172734660;
 f32 fn_7100909ca4(UnkWaterPool1396* self);
+void fn_710090a194(UnkWaterPool1396* self);
