@@ -198,15 +198,8 @@ static inline UnkEmmyAI_l51270c* AsEmmyAI(UnkEmmyAI_l51270c* obj) {
     return IsA<fn_710053b934>(obj) ? obj : nullptr;
 }
 
-// Whether the owner's navigation is in its state 5 with something active.
-static inline bool IsNavigating(UnkEmmyOwner_l51270c* owner) {
-    UnkStateOwner_l51270c* states = owner->field_0x298;
-    if (!states)
-        return false;
-    UnkStateSlot_l51270c* first = states->states->first;
-    if (!first || !first->entry || first->entry->kind != 5)
-        return false;
-    return states->states->active != nullptr;
+static inline CVector3D MakeVector(f32 x, f32 y, f32 z) {
+    return {x, y, z};
 }
 
 static inline UnkActor* AsActor(UnkEmmyOwner_l51270c* owner) {
@@ -225,8 +218,12 @@ void fn_710051270c(UnkEmmyChaseAction3_ovb0001* action, f32 dt) {
     u32 chase = 0;
     if (!ai->busy && ai->chase_state == 1) {
         UnkAnimationComponent* animation = self->owner->animation;
-        if (!animation || !fn_710117b348(animation, fn_7100c164e8()))
-            chase = ai->CanChase() || fn_710054c504(reinterpret_cast<UnkEmmyAI_b57a3*>(ai), false);
+        if (!animation || !fn_710117b348(animation, fn_7100c164e8())) {
+            if (ai->CanChase())
+                chase = 1;
+            else
+                chase = fn_710054c504(reinterpret_cast<UnkEmmyAI_b57a3*>(ai), false);
+        }
     }
 
     fn_7100511f04(reinterpret_cast<UnkEmmyChaseAction_l512b94*>(self), chase, false, dt);
@@ -256,24 +253,28 @@ void fn_710051270c(UnkEmmyChaseAction3_ovb0001* action, f32 dt) {
     UnkActor* owner = AsActor(self->owner);
     CVector2D pos;
     {
-        CVector3D world = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
+        CVector3D world = MakeVector(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         fn_710007b430(&pos, &world);
     }
     CVector2D dir;
     {
         const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
-        CVector3D forward = {m.m[2], m.m[6], m.m[10]};
+        CVector3D forward = MakeVector(m.m[2], m.m[6], m.m[10]);
         fn_710007b430(&dir, &forward);
     }
 
     Box2_l51270c box = {pos.x, pos.y, pos.x, pos.y};
     f32 reach = charClass->Tuning()->reach;
-    if (IsNavigating(self->owner))
-        reach += 50.0f;
+    // Further while the owner's navigation is in its state 5 with something active.
+    if (UnkStateOwner_l51270c* navigation = self->owner->field_0x298) {
+        UnkStateList_l51270c* states = navigation->states;
+        if (states->first && states->first->entry && states->first->entry->kind == 5 && states->active)
+            reach += 50.0f;
+    }
     CVector2D tip = {reach * dir.x + pos.x, reach * dir.y + pos.y};
     box.Add(tip + CVector2D{0.0f, 210.0f});
     box.Add(tip - CVector2D{0.0f, 90.0f});
-    if (!(minY <= box.max_y && maxX >= box.min_x && minX <= box.max_x && maxY >= box.min_y))
+    if (!(maxY >= box.min_y && minX <= box.max_x && maxX >= box.min_x && minY <= box.max_y))
         return;
 
     UnkEmmyAI_l51270c* emmy = self->owner->ai;

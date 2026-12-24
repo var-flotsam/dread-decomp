@@ -49,7 +49,6 @@ struct UnkNavMeshBox;
 template <u32 N>
 struct UnkNavMeshIdList;
 
-void fn_710027a92c(UnkNavMesh* self, const UnkNavMeshBox* box, u32 flags, u32, u32, UnkNavMeshIdList<1024>* out);
 struct UnkNavMesh_710027d100;
 bool fn_710027d100(UnkNavMesh_710027d100* self, const u16* cell, const u8* side, u32 flags);
 

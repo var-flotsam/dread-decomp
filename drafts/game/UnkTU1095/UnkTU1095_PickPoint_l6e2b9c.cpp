@@ -6,7 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
-#include "base/math/CVectorOps.h"
+
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
@@ -19,6 +19,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3fOps.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
@@ -36,8 +37,8 @@ struct UnkGoToPoint_l6e2b9c {
     CStrId point_key;   // 0x30
     CStrId entity_key;  // 0x38
     u8 pad_0x40[0x4];
-    CVector3D target;  // 0x44
-    CVector3D offset;  // 0x50
+    base::math::Vector3 target;  // 0x44
+    base::math::Vector3 offset;  // 0x50
 };
 
 // The address of a temporary, for the callees that take their matrix by pointer.
@@ -56,8 +57,8 @@ static inline UnkActor* FindEntity(UnkGameManager* manager, const CStrId& name, 
     return reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &id, &kind));
 }
 
-static inline CVector3D Position(const UnkActor* actor) {
-    return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
+static inline base::math::Vector3 Position(const UnkActor* actor) {
+    return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
 bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
@@ -83,7 +84,7 @@ bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
                         placed = fn_71011735e8(shape, &key, &m, 0);
                     }
                     if (placed) {
-                        self->target = CVector3D{m.m[3], m.m[7], m.m[11]};
+                        self->target = base::math::Vector3(m.m[3], m.m[7], m.m[11]);
                         // The offset turned by the node's rotation (the matrix without its translation).
                         base::math::Vector3 moved = TransformPointByMatrixWithPerspectiveDivide(
                             reinterpret_cast<const UnkMat4f*>(AddressOf(
@@ -95,14 +96,12 @@ bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
                     }
                 }
             }
-            const CVector3D origin = Position(self->owner);
-            self->offset.x = self->target.x - origin.x;
-            self->offset.y = self->target.y - origin.y;
-            self->offset.z = self->target.z - origin.z;
+            self->offset = self->target - Position(self->owner);
             return true;
         }
     } else if (self->point_key.data != &g_string_pool->empty &&
-               CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), &self->point_key, &self->target)) {
+               CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), &self->point_key,
+                                           reinterpret_cast<CVector3D*>(&self->target))) {
         return true;
     }
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);

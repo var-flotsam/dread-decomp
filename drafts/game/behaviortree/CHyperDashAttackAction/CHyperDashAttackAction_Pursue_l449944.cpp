@@ -61,9 +61,10 @@ struct UnkTargetPath_l449944 {
     bool field_0xf9;
 };
 
+// The object when it is there and of the class, or null.
 template <const base::reflection::CClass* (*Getter)()>
-static inline bool IsA(ReflectedObject* object) {
-    return fn_710009d50c(object->refl_GetDynamicClass(), Getter());
+static inline ReflectedObject* Cast(ReflectedObject* object) {
+    return object && fn_710009d50c(object->refl_GetDynamicClass(), Getter()) ? object : nullptr;
 }
 
 static inline f32 Sign(f32 x) {
@@ -82,15 +83,9 @@ bool fn_7100449944(UnkHyperDashAttackAction_l4496a8* action, void* target) {
     if (!target || on_track)
         return false;
 
-    ReflectedObject* ai = nullptr;
-    UnkCommanderTunable_l449944* tunable = nullptr;
-    ReflectedObject* component = self->owner->ai;
-    if (component && IsA<fn_710044e708>(component)) {
-        ai = component;
-        ReflectedObject* object = reinterpret_cast<UnkCommanderAI_l449944*>(ai)->tunable;
-        if (object && IsA<fn_710044d0c0>(object))
-            tunable = reinterpret_cast<UnkCommanderTunable_l449944*>(object);
-    }
+    ReflectedObject* ai = Cast<fn_710044e708>(self->owner->ai);
+    ReflectedObject* object = ai ? reinterpret_cast<UnkCommanderAI_l449944*>(ai)->tunable : nullptr;
+    auto* tunable = reinterpret_cast<UnkCommanderTunable_l449944*>(Cast<fn_710044d0c0>(object));
 
     UnkActor* other = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     if (!other)

@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkOwner_71002b3828;
 struct UnkNavCellData_a1644;
 struct UnkQueryObj;
 struct UnkNavMeshItem;
@@ -18,3 +19,4 @@ void fn_71002b3328(UnkNavMeshItem* self);
 UnkQueryObj* fn_71002b37d8(void* tile);
 bool fn_71002b3c98(void* object);
 bool fn_71002b361c(UnkNavCellData_a1644* data, u32 flags);
+void fn_71002b3aa0(UnkOwner_71002b3828* owner, bool flag, void* arg);

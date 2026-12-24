@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIPathSearch.h"
+#include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -49,15 +50,6 @@ struct UnkSabotoruOwner_l675d54 {
 struct UnkSabotoruSelf_l675d54 {
     u8 pad_0x0[0x18];
     UnkSabotoruOwner_l675d54* owner;  // 0x18
-};
-
-// The side search's result as this function holds it: 0x14 bytes.
-struct UnkSabotoruSearchOut_l675d54 {
-    CVector2D a;
-    CVector2D b;
-    f32 distance;
-
-    UnkSabotoruSearchOut_l675d54() : a{0.0f, 0.0f}, b{0.0f, 0.0f}, distance(-1.0f) {}
 };
 
 // The third column of a transform: the direction it faces.

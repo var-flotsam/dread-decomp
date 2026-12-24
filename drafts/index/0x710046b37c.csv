@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710046b37c,1072,drafts/game/UnkTU688/UnkTU688_Update_l46b37c.cpp,registers or order,75.0,67,lanea2,order of the zero stores in the two parameter blocks' constructors
+0x710046b37c,1072,drafts/game/UnkTU688/UnkTU688_Update_l46b37c.cpp,registers or order,82.1,48,lanea4,go-to block now matches; only the store order of the face block's constructor (kind 5; vtable 0x7101a25b10) in

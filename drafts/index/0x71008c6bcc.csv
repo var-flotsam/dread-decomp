@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71008c6bcc,4744,drafts/game/CDemolitionBlockLifeComponent/CDemolitionBlockLifeComponent_TakeHit_l8c6bcc.cpp,control flow,12.0,1042,lanea3,2 instructions short (1184 vs 1186); all else the same (opcodes 99.9% in order; equal frame): in AreaHolds; th

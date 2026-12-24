@@ -180,7 +180,7 @@ address,size,name,name_source,subsystem,status
 0x7100905bdc,432,fn_7100905bdc,unknown,game/components?,O
 0x7100905d8c,272,fn_7100905d8c,unknown,game/components?,U
 0x7100905e9c,628,fn_7100905e9c,unknown,game/components?,m
-0x7100906110,248,fn_7100906110,unknown,game/components?,U
+0x7100906110,248,fn_7100906110,unknown,game/components?,O
 0x7100906208,272,fn_7100906208,unknown,game/components?,O
 0x7100906318,28,CLiquidSimulationComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100906334,132,fn_7100906334,unknown,game/components?,O
@@ -1730,7 +1730,7 @@ address,size,name,name_source,subsystem,status
 0x7100951798,68,fn_7100951798,unknown,game/components?,O
 0x71009517dc,252,fn_71009517dc,unknown,game/components?,O
 0x71009518d8,796,fn_71009518d8,unknown,game/components?,m
-0x7100951bf4,812,fn_7100951bf4,unknown,game/components?,U
+0x7100951bf4,812,fn_7100951bf4,unknown,game/components?,O
 0x7100951f20,32,fn_7100951f20,unknown,game/components?,O
 0x7100951f40,1864,fn_7100951f40,unknown,game/components?,U
 0x7100952688,4,fn_7100952688,unknown,game/components?,O

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100675a28,812,drafts/game/behaviortree/CSabotoruIsFarFromCornerCondition/CSabotoruIsFarFromCornerCondition_Evaluate_l675a28.cpp,control flow,13.4,175,anyu1222j,original keeps state; &state->pos and ai+0x146dc in registers; best draft folds them (frame matches); a plain

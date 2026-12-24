@@ -183,14 +183,13 @@ struct UnkPatrolGotoParams_l38b6ec {
 
 // The class when it is a CCharClassAIComponent, otherwise null.
 static inline UnkPatrolClass_l38b6ec* ClassOf(ReflectedObject* object) {
-    return reinterpret_cast<UnkPatrolClass_l38b6ec*>(
-        fn_710009d50c(object->refl_GetDynamicClass(), fn_7100408b2c()) ? object : nullptr);
+    return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100408b2c())
+               ? reinterpret_cast<UnkPatrolClass_l38b6ec*>(object)
+               : nullptr;
 }
 
 bool fn_710038b6ec(UnkInPathPatrol_l38b6ec* self, s32* state) {
-    if (!self->ai || !self->ai->char_class)
-        return false;
-    UnkPatrolClass_l38b6ec* charClass = ClassOf(self->ai->char_class);
+    UnkPatrolClass_l38b6ec* charClass = self->ai ? ClassOf(self->ai->char_class) : nullptr;
     if (!charClass || !self->ai)
         return false;
     if (!self->navigation)

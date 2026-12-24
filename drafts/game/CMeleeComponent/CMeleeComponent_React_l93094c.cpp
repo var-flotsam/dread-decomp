@@ -4,7 +4,6 @@
 // layouts are placeholders.
 #include <math.h>
 
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/math/CVector.h"
@@ -14,6 +13,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkActorPosition.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -25,6 +25,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
+using base::global::timeline::AllLayers;
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
@@ -94,7 +95,8 @@ struct UnkReactMelee_l93094c {
 };
 
 // The action an actor's AI names for a hit from a direction.
-CStrId fn_7101109858(UnkReactAI_l93094c* ai, const CVector2D* from);
+struct UnkReactAI_l108c9c;
+CStrId fn_7101109858(UnkReactAI_l108c9c* self, const CVector2D* offset);
 
 // The difference of two positions, 16 bytes as they are.
 struct UnkPositionOffset_l93094c {
@@ -110,17 +112,8 @@ static inline void ProjectOffset(CVector2D* out, const UnkActorPosition& to, con
     fn_710007b430(out, reinterpret_cast<const CVector3D*>(&offset));
 }
 
-// A request argument passed by value.
-struct UnkActionArg_l93094c : base::reflection::UnkReflTypeIdArg {
-    UnkActionArg_l93094c(u32 value) { id = value; }
-    UnkActionArg_l93094c(const UnkActionArg_l93094c& other) { id = other.id; }
-};
-
-static inline void SendAction(UnkAnimationComponent* animation, u64 action, UnkActionArg_l93094c mode,
-                              UnkActionArg_l93094c layers) {
-    CAnimationComponent_SendActionToTrack(animation, action, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
-                                          &g_anim_time_ref_start, &layers);
-}
+// The hash of the main track's name.
+static const u64 kMainTrack_l93094c = 0xf4061ff25a2163d6;
 
 static inline bool HasAction(UnkAnimationComponent* animation, u64 action) {
     return fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(action), nullptr);
@@ -152,7 +145,7 @@ static inline UnkReactAIDef_l93094c* AIDef(ReflectedObject* def) {
                                                                        : nullptr;
 }
 
-static inline s32 Sign(f32 v) { return (v > 0.0f) - (v < 0.0f); }
+static inline f32 Sign(f32 v) { return static_cast<f32>((v > 0.0f) - (v < 0.0f)); }
 
 bool fn_710093094c(UnkReactMelee_l93094c* self, UnkReactOwner_l93094c* actor, UnkReactHit_l93094c* hit) {
     bool reacted = false;
@@ -163,7 +156,7 @@ bool fn_710093094c(UnkReactMelee_l93094c* self, UnkReactOwner_l93094c* actor, Un
             CVector2D from;
             const UnkActorPosition attacker = fn_7100d7b7a8(reinterpret_cast<UnkActor*>(self->owner));
             ProjectOffset(&from, attacker, actor->xform.GetTranslation());
-            name = fn_7101109858(ai, &from);
+            name = fn_7101109858(reinterpret_cast<UnkReactAI_l108c9c*>(ai), &from);
             ReflectedObject* character = actor->character;
             bool sideways = character && fn_710009d50c(character->refl_GetDynamicClass(), fn_71009b57c4());
             if (!(CStrId::Empty() == name) && sideways) {
@@ -179,21 +172,22 @@ bool fn_710093094c(UnkReactMelee_l93094c* self, UnkReactOwner_l93094c* actor, Un
         fn_7100066630(&action, Addr(CRntString_Concat(UseString(name), UseString(GameManagerIdTable().field_0xc80))));
         bool plain = false;  // not the action asked for
         if (HasAction(animation, action)) {
-            SendAction(animation, action, 1, base::global::timeline::AllLayers().bits);
+            UnkSendAction(animation, action, kMainTrack_l93094c, 1, AllLayers().bits);
             reacted = true;
         } else if (HasAction(animation, GameManagerIdTable().field_0xc80.data->Key())) {
-            SendAction(animation, GameManagerIdTable().field_0xc80.data->Key(), 1,
-                       base::global::timeline::AllLayers().bits);
+            const u64 other = GameManagerIdTable().field_0xc80.data->Key();
+            UnkSendAction(animation, other, kMainTrack_l93094c, 1, AllLayers().bits);
             plain = true;
             reacted = true;
         } else if (HasAction(animation, OtherDefaultAction().data->Key())) {
-            SendAction(animation, OtherDefaultAction().data->Key(), 1, base::global::timeline::AllLayers().bits);
+            const u64 other = OtherDefaultAction().data->Key();
+            UnkSendAction(animation, other, kMainTrack_l93094c, 1, AllLayers().bits);
             plain = true;
             reacted = true;
         } else if (ai) {
             CStrId picked = ai->vf_0x1c8(self->owner, hit);
             if (picked.data != &g_string_pool->empty) {
-                SendAction(animation, picked.data->Key(), 1, base::global::timeline::AllLayers().bits);
+                UnkSendAction(animation, picked.data->Key(), kMainTrack_l93094c, 1, AllLayers().bits);
                 plain = true;
                 reacted = true;
             }
@@ -206,8 +200,8 @@ bool fn_710093094c(UnkReactMelee_l93094c* self, UnkReactOwner_l93094c* actor, Un
                 Stop(movement);
                 if (AIDef(ai->def)->turns_to_attacker && fn_71010cc3a4(movement) != 1 && plain) {
                     Vector3 angle = movement->vf_0x360();
-                    angle.y = fabsf(angle.y) *
-                              Sign(self->owner->xform.GetTranslation().x - actor->xform.GetTranslation().x);
+                    f32 side = self->owner->xform.GetTranslation().x - actor->xform.GetTranslation().x;
+                    angle.y = fabsf(angle.y) * Sign(side);
                     actor->SetAngle(angle);
                 }
             }

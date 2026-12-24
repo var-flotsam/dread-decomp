@@ -17,15 +17,20 @@ struct UnkPoint_l26f790 {
 };
 
 // The shape of the rule: the vector it starts along, the one it ends along, and its parts.
+// What the sides have to be like, by `cell_kind`: 1 closed, 2 open, 3 closed or open in long runs, 4 as 3 but
+// starting with a closed run, 5 closed and blocked, 6 facing `second` whether open or not. 1, 2, 3 and 4 too face
+// `second` where they are closed.
 struct UnkShape_l26f790 {
     UnkPoint_l26f790 first;      // 0x0
     UnkPoint_l26f790 second;     // 0x8
     UnkShape_l26f790* children;  // 0x10
     u32 child_count;             // 0x18
     u8 pad_0x1c[0x1c];
-    bool leaf;      // 0x38
-    f32 length;     // 0x3c
-    u32 cell_kind;  // 0x40
-    u8 pad_0x44[0xc];
+    bool leaf;        // 0x38
+    f32 length;       // 0x3c
+    u32 cell_kind;    // 0x40
+    u32 stop;         // 0x44, 1: at `length` or later, 2: at `length` exactly
+    f32 limit;        // 0x48
+    bool list_sides;  // 0x4c
 };
 static_assert(sizeof(UnkShape_l26f790) == 0x50, "UnkShape_l26f790 layout");

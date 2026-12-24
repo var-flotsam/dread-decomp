@@ -555,7 +555,7 @@ address,size,name,name_source,subsystem,status
 0x7101023e98,108,fn_7101023e98,unknown,audio?,O
 0x7101023f04,824,fn_7101023f04,unknown,unknown,O
 0x710102423c,620,fn_710102423c,unknown,unknown,O
-0x71010244a8,828,fn_71010244a8,unknown,game/components?,U
+0x71010244a8,828,fn_71010244a8,unknown,game/components?,O
 0x71010247e4,836,fn_71010247e4,unknown,unknown,O
 0x7101024b28,768,fn_7101024b28,unknown,unknown,U
 0x7101024e28,740,CSoundManager_PlayPresetFromIdPath,inferred,unknown,O
@@ -4245,7 +4245,7 @@ address,size,name,name_source,subsystem,status
 0x71010d02f4,244,CMovementComponent::refl_GetClass,reflection,game/components,O
 0x71010d03e8,488,CMovementComponent::refl_AddFields,reflection,game/components,O
 0x71010d05d0,388,CMovementComponent::refl_InitClass,reflection,game/components,O
-0x71010d0754,384,fn_71010d0754,unknown,game/components?,U
+0x71010d0754,384,fn_71010d0754,unknown,game/components?,O
 0x71010d08d4,88,fn_71010d08d4,unknown,game/components?,O
 0x71010d092c,236,fn_71010d092c,unknown,game/components?,O
 0x71010d0a18,232,fn_71010d0a18,unknown,game/components?,O
@@ -4260,7 +4260,7 @@ address,size,name,name_source,subsystem,status
 0x71010d0da8,144,fn_71010d0da8,unknown,game/components?,O
 0x71010d0e38,80,fn_71010d0e38,unknown,game/components?,O
 0x71010d0e88,320,fn_71010d0e88,unknown,game/components?,O
-0x71010d0fc8,572,fn_71010d0fc8,unknown,game/components?,U
+0x71010d0fc8,572,fn_71010d0fc8,unknown,game/components?,O
 0x71010d1204,528,fn_71010d1204,unknown,game/components?,O
 0x71010d1414,208,fn_71010d1414,unknown,game/components?,O
 0x71010d14e4,180,fn_71010d14e4,unknown,game/components?,O
@@ -4308,7 +4308,7 @@ address,size,name,name_source,subsystem,status
 0x71010d4800,8,CMovementComponent::refl_Equals,reflection,game/components,O
 0x71010d4808,8,CMovementComponent::refl_Hash,reflection,game/components,O
 0x71010d4810,28,CMovementComponent::refl_TypeOf,reflection,game/components,O
-0x71010d482c,332,CMovementComponent::refl_Construct,reflection,game/components,U
+0x71010d482c,332,CMovementComponent::refl_Construct,reflection,game/components,O
 0x71010d4978,4,CMovementComponent::refl_CopyConstruct,reflection,game/components,O
 0x71010d497c,4,CMovementComponent::refl_MoveConstruct,reflection,game/components,O
 0x71010d4980,12,CMovementComponent::refl_Destroy,reflection,game/components,O

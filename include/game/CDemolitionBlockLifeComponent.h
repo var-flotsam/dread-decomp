@@ -7,8 +7,12 @@
 #include "base/math/CVector4D.h"
 #include "types.h"
 
+struct UnkDemolitionBlockLifeTU;
 struct UnkColorLerp_A4_b75;
 
 extern UnkProperty g_unk_7172730c98;
 base::math::UnkVector4D fn_71008c6b0c(UnkColorLerp_A4_b75* self, f32 dt);
 extern void* g_unk_7101a7e3c8[];
+extern UnkProperty g_unk_7172730cc0;  // "HuskRemoved"
+// The unit's other statics, merged into one block.
+extern UnkDemolitionBlockLifeTU g_unk_7172730d30 __attribute__((visibility("hidden")));

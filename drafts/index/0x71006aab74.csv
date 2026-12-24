@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006aab74,3344,drafts/game/behaviortree/CShakernautChaseTargetAction/CShakernautChaseTargetAction_Update_l6aab74.cpp,control flow,34.6,543,lanea3,98.9% of opcodes in order; left: in the moving state the original tests `near an end || fabsf(goal.x - x) <= r
+0x71006aab74,3344,drafts/game/behaviortree/CShakernautChaseTargetAction/CShakernautChaseTargetAction_Update_l6aab74.cpp,control flow,34.6,543,lanea4,opcodes 99.2% in order (place for place 34.6% after a 4-instruction shift): the near-an-end stand is its own block in the original; one -1.0 constant and look.y swap registers there; the first GetBounds call's transform add

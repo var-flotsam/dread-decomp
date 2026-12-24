@@ -79,7 +79,7 @@ static inline UnkModel_ovb0032* CreateModel(const CFilePathStrId& path) {
 }
 
 static inline void SetScale(UnkModel_ovb0032* model, const Vector3& scale) {
-    fn_71001435f0(model, &scale);
+    fn_71001435f0(reinterpret_cast<UnkModel*>(model), &scale);
 }
 
 static inline void SetAngle(UnkModel_ovb0032* model, const Vector3& angle) {

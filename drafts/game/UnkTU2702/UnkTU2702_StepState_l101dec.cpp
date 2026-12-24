@@ -21,6 +21,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTU2704.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -58,8 +59,6 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
 UnkQuetzoaArea_A3_b75* fn_7101127964(void* spawn_point);
 UnkArea_l101dec* fn_7101119c90(UnkAIGroup_g* group);
 UnkArea_l101dec* fn_7101102fd8(UnkAI_l101c44* self);
-bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint_CAIComponent* point,
-                   UnkAIPathCandidates* candidates);
 
 // The parameters of the AI's current mode.
 struct UnkStepParams_l101dec {
