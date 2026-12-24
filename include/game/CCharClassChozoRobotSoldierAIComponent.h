@@ -3,10 +3,10 @@
 // CCharClassChozoRobotSoldierAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 693,
 // 0x710046cbd0-0x710046ea28). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "reflected/CCharClassChozoRobotSoldierAIComponent/CTunableCharClassChozoRobotSoldierAIComponent.h"
 #include "types.h"
 
-struct UnkRobotSoldierTuning_ovb0002;
-
 extern void* g_unk_7101a38c40[];
-extern UnkRobotSoldierTuning_ovb0002 g_tunable_char_class_chozo_robot_soldier_ai_component;
+extern CCharClassChozoRobotSoldierAIComponent::CTunableCharClassChozoRobotSoldierAIComponent
+    g_tunable_char_class_chozo_robot_soldier_ai_component;
 extern f32 g_unk_7101a38b20;

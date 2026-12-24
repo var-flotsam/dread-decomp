@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71003b7704,372,drafts/game/CAutclastChargeAttack/CAutclastChargeAttack_CopyConstruct_l3b7704.cpp,match,100.0,0,anyu1222f-held,byte-identical; ceiling refused: class other (two vtables); the owner's decision

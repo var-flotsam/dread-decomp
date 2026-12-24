@@ -3748,7 +3748,7 @@ address,size,name,name_source,subsystem,status
 0x71003ac8f4,120,fn_71003ac8f4,unknown,game/ai?,O
 0x71003ac96c,124,fn_71003ac96c,unknown,game/ai?,O
 0x71003ac9e8,4,fn_71003ac9e8,unknown,game/ai?,O
-0x71003ac9ec,368,fn_71003ac9ec,unknown,game/ai?,U
+0x71003ac9ec,368,fn_71003ac9ec,unknown,game/ai?,O
 0x71003acb5c,688,fn_71003acb5c,unknown,game/ai?,O
 0x71003ace0c,520,fn_71003ace0c,unknown,game/ai?,O
 0x71003ad014,352,fn_71003ad014,unknown,game/ai?,O
@@ -3943,7 +3943,7 @@ address,size,name,name_source,subsystem,status
 0x71003b7698,12,CAutclastChargeAttack::refl_Destroy,reflection,game/ai,O
 0x71003b76a4,48,CAutclastChargeAttack::refl_CopyAssign,reflection,game/ai,O
 0x71003b76d4,48,CAutclastChargeAttack::refl_MoveAssign,reflection,game/ai,O
-0x71003b7704,372,fn_71003b7704,unknown,game/ai?,U
+0x71003b7704,372,fn_71003b7704,unknown,game/ai?,O
 0x71003b7878,128,fn_71003b7878,unknown,game/ai?,O
 0x71003b78f8,364,fn_71003b78f8,unknown,game/ai?,O
 0x71003b7a64,240,fn_71003b7a64,unknown,game/ai?,O
@@ -4524,7 +4524,7 @@ address,size,name,name_source,subsystem,status
 0x71003d3a74,644,fn_71003d3a74,unknown,game/ai?,O
 0x71003d3cf8,248,fn_71003d3cf8,unknown,game/ai?,O
 0x71003d3df0,304,fn_71003d3df0,unknown,game/ai?,O
-0x71003d3f20,572,fn_71003d3f20,unknown,game/ai?,U
+0x71003d3f20,572,fn_71003d3f20,unknown,game/ai?,O
 0x71003d415c,420,fn_71003d415c,unknown,game/ai?,O
 0x71003d4300,1380,fn_71003d4300,unknown,game/ai?,U
 0x71003d4864,396,fn_71003d4864,unknown,game/ai?,O
@@ -4936,7 +4936,7 @@ address,size,name,name_source,subsystem,status
 0x71003e60e0,4,fn_71003e60e0,unknown,game/ai?,O
 0x71003e60e4,1100,fn_71003e60e4,unknown,game/ai?,O
 0x71003e6530,1204,fn_71003e6530,unknown,game/ai?,m
-0x71003e69e4,544,fn_71003e69e4,unknown,game/ai?,U
+0x71003e69e4,544,fn_71003e69e4,unknown,game/ai?,O
 0x71003e6c04,124,fn_71003e6c04,unknown,game/ai?,O
 0x71003e6c80,76,fn_71003e6c80,unknown,game/ai?,O
 0x71003e6ccc,408,fn_71003e6ccc,unknown,game/ai?,O

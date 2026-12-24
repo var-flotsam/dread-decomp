@@ -89,20 +89,6 @@ struct UnkAttackHistory_l470f3c {
     }
 };
 
-struct UnkRobotSoldierTuning_ovb0002 {
-    u8 pad_0x0[0x2c];
-    f32 field_0x2c;  // the timer's limit
-    u8 pad_0x30[0x20];
-    f32 field_0x50;  // a chance, 0 to 1
-};
-
-// The distance limits this function reads from the tuning block.
-struct UnkRobotSoldierLimits_l470f3c {
-    u8 pad_0x0[0x40];
-    f32 field_0x40;  // the distance limit
-    f32 field_0x44;  // the distance limit with the target's special state
-};
-
 struct UnkTargetState_l470f3c {
     u8 pad_0x0[0x10];
     u32 kind;
@@ -177,15 +163,14 @@ static inline f32 RandomRange_l470f3c(f32 low, f32 high) {
 
 // Whether the target is out of the range the other attacks keep to.
 static inline bool OutOfRange_l470f3c(UnkRobotSoldierAI_l470f3c* self, UnkActor* actor) {
-    const UnkRobotSoldierLimits_l470f3c& limits =
-        reinterpret_cast<const UnkRobotSoldierLimits_l470f3c&>(g_tunable_char_class_chozo_robot_soldier_ai_component);
+    const auto& tuning = g_tunable_char_class_chozo_robot_soldier_ai_component;
     UnkTargetInfo_l470f3c* info = static_cast<UnkTargetInfo_l470f3c*>(actor->field_0x298);
     if (info) {
         UnkTargetSlots_l470f3c* slots = info->slots;
         if (slots->entry && slots->entry->state && slots->entry->state->kind == 5 && slots->field_0x28)
-            return self->distance < 0.0f || self->distance > limits.field_0x44;
+            return self->distance < 0.0f || self->distance > tuning.fTimeBetweenAttackInShootingPosition;
     }
-    return self->distance < 0.0f || self->distance > limits.field_0x40;
+    return self->distance < 0.0f || self->distance > tuning.fTimeBetweenAttackGoingToShootingPosition;
 }
 
 // Starts the first attack the query allows, picked by the current state. Non-zero: it did.

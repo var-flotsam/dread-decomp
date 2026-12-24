@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"
+#include "game/CCoreXAIComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CHyperBeamGun.h"
 #include "game/CInputComponent.h"
@@ -38,10 +39,6 @@ struct UnkCounters_b0166;
 struct UnkAimKeyListOwner;
 
 void fn_71008439f4(ReflectedObject* gun);
-
-struct UnkRefl_fn_71004daf78;
-extern template base::reflection::ReflectedObject*
-base::reflection::refl_FindTyped<UnkRefl_fn_71004daf78>(void*);
 
 extern __attribute__((visibility("hidden"))) char g_unk_71727302a0[];
 // The aim key the player's aim lists are switched with.
@@ -196,8 +193,7 @@ void fn_71008be4e0(UnkCommanderXLife_l8be4e0* self) {
     UnkActor* spawned = Spawn(g_unk_71726a0220, Str(g_unk_71727302b0), g_unk_71727302b0, Flags(g_unk_7172a0ba48));
     if (!spawned)
         return;
-    auto* ai = reinterpret_cast<UnkCommanderXSpawnAI_l8be4e0*>(
-        base::reflection::refl_FindTyped<UnkRefl_fn_71004daf78>(spawned));
+    auto* ai = reinterpret_cast<UnkCommanderXSpawnAI_l8be4e0*>(fn_71004daf78(spawned));
     UnkWeakTarget* animation = fn_71007e4924(spawned);
     if (!ai || !animation)
         return;

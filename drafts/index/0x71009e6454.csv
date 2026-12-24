@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009e6454,560,drafts/game/UnkTU1501/UnkTU1501_SlopeSide_l9e6454.cpp,operations,30.7,94,lean-nt1k-b,contact search loop: original tests count*0x48==0 in 64 bits and checks the hit before the byte down-counter;

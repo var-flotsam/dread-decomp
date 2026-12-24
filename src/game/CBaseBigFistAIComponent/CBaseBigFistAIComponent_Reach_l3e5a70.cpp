@@ -75,7 +75,7 @@ static inline void Sample_l3e5a70(UnkTimeline* timeline, UnkBigFistMotion_l3e5a7
 
 void CBaseBigFistAIComponent_ComputeSidewaysAnimationReach(UnkGoliathAI_l590cc0* component) {
     auto* self = reinterpret_cast<UnkBigFistAI_l3e5a70*>(component);
-    fn_71003ac9ec(reinterpret_cast<UnkQuetzoaAI_l64a058*>(self));
+    fn_71003ac9ec(reinterpret_cast<UnkBossColorAI_l3ac9ec*>(self));
     UnkMat4f rotation = UpRotation_l3e5a70();
     fn_7100077bbc(&rotation);
     if (!self->owner->animation)

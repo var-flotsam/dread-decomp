@@ -191,7 +191,7 @@ address,size,name,name_source,subsystem,status
 0x7100f0dac0,636,CPlayerInfo_ActivateWithLoopingRumble,inferred,game/player?,O
 0x7100f0dd3c,232,fn_7100f0dd3c,unknown,game/player?,O
 0x7100f0de24,128,CPlayerInfo_SetEntryFlagAndRecomputeAny,inferred,game/player?,O
-0x7100f0dea4,604,fn_7100f0dea4,unknown,game/player?,U
+0x7100f0dea4,604,fn_7100f0dea4,unknown,game/player?,O
 0x7100f0e100,264,CPlayerInfo_RefreshHasItemFlagOnMessage,inferred,game/player?,O
 0x7100f0e208,12,fn_7100f0e208,unknown,game/player?,O
 0x7100f0e214,8,fn_7100f0e214,unknown,game/player?,O

@@ -1337,7 +1337,7 @@ address,size,name,name_source,subsystem,status
 0x7101158d78,440,fn_7101158d78,unknown,game/characters?,O
 0x7101158f30,20,fn_7101158f30,unknown,game/characters?,O
 0x7101158f44,92,fn_7101158f44,unknown,game/characters?,O
-0x7101158fa0,616,fn_7101158fa0,unknown,game/characters?,U
+0x7101158fa0,616,fn_7101158fa0,unknown,game/characters?,O
 0x7101159208,28,CCharacterLifeComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x7101159224,132,fn_7101159224,unknown,game/characters?,O
 0x71011592a8,8,CCharacterLifeComponent::refl_Equals,reflection,game/characters,O
@@ -3506,7 +3506,7 @@ address,size,name,name_source,subsystem,status
 0x71011df8b8,1492,fn_71011df8b8,unknown,unknown,O
 0x71011dfe8c,36,fn_71011dfe8c,unknown,unknown,O
 0x71011dfeb0,5460,CHUD_BindLayoutChildren,inferred,gui?,O
-0x71011e1404,340,fn_71011e1404,unknown,gui?,U
+0x71011e1404,340,fn_71011e1404,unknown,gui?,O
 0x71011e1558,2296,fn_71011e1558,unknown,unknown,U
 0x71011e1e50,268,fn_71011e1e50,unknown,script/bindings?,M
 0x71011e1f5c,564,fn_71011e1f5c,unknown,unknown,O
@@ -3913,7 +3913,7 @@ address,size,name,name_source,subsystem,status
 0x71011f61bc,132,fn_71011f61bc,unknown,gui?,O
 0x71011f6240,260,fn_71011f6240,unknown,gui?,M
 0x71011f6344,72,fn_71011f6344,unknown,gui?,O
-0x71011f638c,664,fn_71011f638c,unknown,gui?,U
+0x71011f638c,664,fn_71011f638c,unknown,gui?,O
 0x71011f6624,472,fn_71011f6624,unknown,gui?,O
 0x71011f6800,140,fn_71011f6800,unknown,gui?,O
 0x71011f688c,4,GUI::CSprite::refl_AddAttributes,reflection,gui,O
@@ -3997,7 +3997,7 @@ address,size,name,name_source,subsystem,status
 0x71011fd7a0,240,fn_71011fd7a0,unknown,gui?,O
 0x71011fd890,68,fn_71011fd890,unknown,gui?,O
 0x71011fd8d4,244,fn_71011fd8d4,unknown,gui?,O
-0x71011fd9c8,612,fn_71011fd9c8,unknown,gui?,U
+0x71011fd9c8,612,fn_71011fd9c8,unknown,gui?,O
 0x71011fdc2c,76,fn_71011fdc2c,unknown,gui?,O
 0x71011fdc78,108,fn_71011fdc78,unknown,gui?,O
 0x71011fdce4,84,fn_71011fdce4,unknown,gui?,O

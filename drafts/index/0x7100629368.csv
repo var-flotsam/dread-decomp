@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100629368,664,drafts/game/CObsydomithonAttack/fn_7100629368.cpp,control flow,34.5,106,lean-r2ki,block layout of the -1 exits (original reaches the id's release with the pool already loaded) and float schedu
+0x7100629368,664,drafts/game/CObsydomithonAttack/CObsydomithonAttack_TimeLeft_l629368.cpp,control flow,64.7,58,laneb9,one spot left (opcodes 99.1%): in the sum of the two action lengths; the original sets the total to 0 before t

@@ -48,7 +48,7 @@ static inline bool MotionEnd(UnkStruct_7101176ea8* actions, u64 key, f32* out) {
 }
 
 void fn_710064a058(UnkQuetzoaAI_l64a058* self) {
-    fn_71003ac9ec(self);
+    fn_71003ac9ec(reinterpret_cast<UnkBossColorAI_l3ac9ec*>(self));
     if (!self->owner->actions)
         return;
     UnkQuetzoaMotionEnds_l64a058& ends = self->ends;
