@@ -5,7 +5,7 @@
 #include "game/UnkTU2676.h"
 #include "types.h"
 
-extern base::reflection::CType g_unk_7101d5af48;
+extern base::reflection::CType g_type_void;
 
 const base::reflection::CType& fn_710000d228();
 const base::reflection::CType& fn_710000abbc();
@@ -16,7 +16,7 @@ const base::reflection::CType* fn_7100fbdf20(lua_State* L, int index) {
     const base::reflection::CType* type = nullptr;
     switch (lua_type(L, index)) {
     case LUA_TNIL:
-        type = &g_unk_7101d5af48;
+        type = &g_type_void;
         break;
     case LUA_TBOOLEAN:
         type = &fn_710000d228();

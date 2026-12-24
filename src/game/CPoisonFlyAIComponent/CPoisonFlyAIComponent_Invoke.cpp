@@ -23,7 +23,7 @@ static inline UnkManager_71726af468* GetManager() {
     return manager;
 }
 
-base::reflection::UnkReflValue fn_7100639bc8() {
+base::reflection::UnkReflValue CPoisonFlyAIComponent_InvokeStopAddingAttackOffsets() {
     fn_710063cab8(GetManager<0x3f>()->pad_0x0 + 0x80);
     base::reflection::UnkReflValue result;
     result.data = nullptr;

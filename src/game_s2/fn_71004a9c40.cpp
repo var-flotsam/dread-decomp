@@ -63,7 +63,7 @@ void fn_71004a380c(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726d2358[];
 extern char g_unk_71726d2359[];
 UnkEnumType* fn_71004a3990();
-extern UnkEnumType g_unk_71726d2360;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef;
 void fn_71004a3a6c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726d24d0[];
 extern char g_unk_71726d24d1[];
@@ -121,10 +121,10 @@ void fn_71004a9c40() {
     fn_710009ec00(g_unk_71726d2359, fn_71004a3990());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaCarpetDef>>", true);
-        fn_71004a3a6c(&g_unk_71726d2360, n, nullptr, nullptr);
+        fn_71004a3a6c(&g_type_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726d2360, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726d24d0, &g_unk_71726d2360);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726d24d0, &g_type_CRntVector_std_unique_ptr_CCooldownXBossLavaCarpetDef);
     fn_710009ec00(g_unk_71726d24d1, fn_71004a3c4c());
     fn_710009ec00(g_unk_71726d24d2, fn_71004a3d28());
     {

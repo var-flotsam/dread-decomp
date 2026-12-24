@@ -50,7 +50,7 @@ void fn_7100db5304();
 extern char g_unk_71727bcef8[];
 extern char g_unk_71727bcef9[];
 UnkEnumType* fn_7100db580c();
-extern UnkEnumType g_unk_71727bcf00;
+extern UnkEnumType g_type_CRntSmallDictionary_int_float;
 void fn_7100db58e8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727bd070[];
 extern char g_unk_71727bd071[];
@@ -139,10 +139,10 @@ void InitBossRushManagerStatics() {
     fn_710009ec00(g_unk_71727bcef9, fn_7100db580c());
     {
         CStrId n("base::global::CRntSmallDictionary<int, float>", true);
-        fn_7100db58e8(&g_unk_71727bcf00, n, nullptr, nullptr);
+        fn_7100db58e8(&g_type_CRntSmallDictionary_int_float, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727bcf00, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727bd070, &g_unk_71727bcf00);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_int_float, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727bd070, &g_type_CRntSmallDictionary_int_float);
     fn_710009ec00(g_unk_71727bd071, fn_7100db5adc());
     fn_710009ec00(g_unk_71727bd072, fn_7100db5bb8());
     fn_7100db5c98();

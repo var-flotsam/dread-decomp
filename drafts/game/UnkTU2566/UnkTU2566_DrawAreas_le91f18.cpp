@@ -179,7 +179,7 @@ struct UnkPoolsTag_le91f18;
 struct UnkHintsTag_le91f18;
 template <>
 struct base::reflection::UnkFieldTraits<UnkRoomListTag_le91f18> {
-    static const CType* type() { return &g_unk_7101d5c998; }
+    static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 template <>
 struct base::reflection::UnkFieldTraits<UnkPoolsTag_le91f18> {

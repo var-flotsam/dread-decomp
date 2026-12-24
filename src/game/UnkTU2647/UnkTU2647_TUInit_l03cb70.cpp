@@ -21,7 +21,7 @@ static_assert(__builtin_offsetof(UnkAudioPresetTU, preset_type) == 0x30, "layout
 
 extern UnkAudioPresetTU g_unk_71729fb320 __attribute__((visibility("hidden")));
 
-extern UnkReflType g_unk_71729f9fe8;
+extern UnkReflType g_type_sound_CAudioMaterial;
 extern char g_unk_71729fa120;
 extern char g_unk_71729fa121;
 extern char g_unk_71729fa122;
@@ -82,8 +82,8 @@ void fn_710103cb70() {
     tu.field_0x20[1] = -1.0f;
     tu.field_0x28 = true;
 
-    InitClass(&g_unk_71729f9fe8, "sound::CAudioMaterial", fn_710102cf4c, fn_710102cba4);
-    fn_710009ec00(&g_unk_71729fa120, &g_unk_71729f9fe8);
+    InitClass(&g_type_sound_CAudioMaterial, "sound::CAudioMaterial", fn_710102cf4c, fn_710102cba4);
+    fn_710009ec00(&g_unk_71729fa120, &g_type_sound_CAudioMaterial);
     fn_710009ec00(&g_unk_71729fa121, fn_710102d244());
     fn_710009ec00(&g_unk_71729fa122, fn_710102d320());
 

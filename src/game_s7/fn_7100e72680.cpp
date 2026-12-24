@@ -37,15 +37,15 @@ struct UnkStatics_7100e72680 {
     u8 field_0x118[8];
 };
 extern UnkStatics_7100e72680 g_unk_71727c8d08 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_71727c7438;
+extern UnkEnumType g_type_S9PatchConfig;
 void fn_7100e65554(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e65204();
 extern char g_unk_71727c7570[];
-extern UnkEnumType g_unk_71727c7578;
+extern UnkEnumType g_type_SMapIconDef;
 void fn_7100e65d70(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e656d8();
 extern char g_unk_71727c76b0[];
-extern UnkEnumType g_unk_71727c76b8;
+extern UnkEnumType g_type_SMapLabelDef;
 void fn_7100e66074(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e65ef4();
 extern char g_unk_71727c77f0[];
@@ -138,22 +138,22 @@ void InitMinimapDefStatics() {
     g_unk_71727c8d08.field_0x110 = 0;
     {
         CStrId n("S9PatchConfig", true);
-        fn_7100e65554(&g_unk_71727c7438, n, nullptr, nullptr, fn_7100e65204, nullptr);
+        fn_7100e65554(&g_type_S9PatchConfig, n, nullptr, nullptr, fn_7100e65204, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727c7438, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c7570, &g_unk_71727c7438);
+    __cxa_atexit(fn_7100096604, &g_type_S9PatchConfig, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c7570, &g_type_S9PatchConfig);
     {
         CStrId n("SMapIconDef", true);
-        fn_7100e65d70(&g_unk_71727c7578, n, nullptr, nullptr, fn_7100e656d8, nullptr);
+        fn_7100e65d70(&g_type_SMapIconDef, n, nullptr, nullptr, fn_7100e656d8, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727c7578, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c76b0, &g_unk_71727c7578);
+    __cxa_atexit(fn_7100096604, &g_type_SMapIconDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c76b0, &g_type_SMapIconDef);
     {
         CStrId n("SMapLabelDef", true);
-        fn_7100e66074(&g_unk_71727c76b8, n, nullptr, nullptr, fn_7100e65ef4, nullptr);
+        fn_7100e66074(&g_type_SMapLabelDef, n, nullptr, nullptr, fn_7100e65ef4, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727c76b8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c77f0, &g_unk_71727c76b8);
+    __cxa_atexit(fn_7100096604, &g_type_SMapLabelDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c77f0, &g_type_SMapLabelDef);
     fn_7100e66250();
     fn_710009ec00(g_unk_71727c77f1, g_unk_71727c8d08.field_0x118);
     fn_710009ec00(g_unk_71727c77f2, fn_7100e66954());

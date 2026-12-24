@@ -55,12 +55,12 @@ UnkReflValue fn_7100ad4c38() {
     return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
 
-UnkReflValue fn_7100b87488() {
+UnkReflValue CText_InvokeGetter_Text() {
     u32 value = 0;
     return MakeValue(base::reflection::ValueType<s32>(), &value);
 }
 
-UnkReflValue fn_7100d2c880(void* unused, UnkArgument<UnkStateObject>* argument) {
+UnkReflValue CCharClassTweakActionBaseTrack_InvokeGetter_bMaintainFrameUsePercentage(void* unused, UnkArgument<UnkStateObject>* argument) {
     bool value = argument->field_0x8->field_0x24 == 2;
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
@@ -76,7 +76,7 @@ UnkReflValue fn_7100eaa1c4(void* unused, UnkArgument<bool>* argument) { return G
 UnkReflValue fn_7100eaa53c(void* unused, UnkArgument<bool>* argument) { return GetFlag<0xd641c4>(argument); }
 UnkReflValue fn_7100eaa5f8(void* unused, UnkArgument<bool>* argument) { return GetFlag<0xd641c5>(argument); }
 
-UnkReflValue fn_7100d6e0d4(void* unused, UnkArgument<UnkVectorSource>* argument) {
+UnkReflValue CShape_InvokeGetter_vPos(void* unused, UnkArgument<UnkVectorSource>* argument) {
     UnkVector3 value = argument->field_0x8->vf_0x68();
     return MakeValue(base::reflection::ValueType<base::math::CVector3D>(), &value);
 }
@@ -86,10 +86,10 @@ static inline UnkReflValue GetVirtualFlag(UnkArgument<UnkFlagSource>* argument) 
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
-UnkReflValue fn_7100d5ee80(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlag(argument); }
-UnkReflValue fn_7100d60ae0(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlag(argument); }
-UnkReflValue fn_7100d61c30(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlag(argument); }
-UnkReflValue fn_7100d691e0(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlag(argument); }
+UnkReflValue CAABoxShape2D_InvokeGetter_bOutwardsNormal(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlag(argument); }
+UnkReflValue CCapsuleShape2D_InvokeGetter_bOutwardsNormal(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlag(argument); }
+UnkReflValue CCircleShape2D_InvokeGetter_bOutwardsNormal(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlag(argument); }
+UnkReflValue COBoxShape2D_InvokeGetter_bOutwardsNormal(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlag(argument); }
 
 // The same getters in the CBaseLightComponent unit (unit 1389 of tools/tu_map.py), calling other virtual
 // slots: the slot is read off the object's vtable.
@@ -104,14 +104,14 @@ static inline UnkReflValue GetVirtualFlagAt(UnkArgument<UnkFlagSource>* argument
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
-UnkReflValue fn_71008ef0bc(void* unused, UnkArgument<UnkVectorSource>* argument) {
+UnkReflValue CBaseLightComponent_InvokeGetter_vLightPos(void* unused, UnkArgument<UnkVectorSource>* argument) {
     UnkVector3 value = CallSlot<UnkVector3, 0x170>(argument->field_0x8);
     return MakeValue(base::reflection::ValueType<base::math::CVector3D>(), &value);
 }
-UnkReflValue fn_71008ef69c(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x1f0>(argument); }
-UnkReflValue fn_71008ef8cc(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x220>(argument); }
-UnkReflValue fn_71008ef988(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x230>(argument); }
-UnkReflValue fn_71008efa44(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x240>(argument); }
+UnkReflValue CBaseLightComponent_InvokeGetter_bVertexLight(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x1f0>(argument); }
+UnkReflValue CBaseLightComponent_InvokeGetter_bSubstractive(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x220>(argument); }
+UnkReflValue CBaseLightComponent_InvokeGetter_bUseFaceCull(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x230>(argument); }
+UnkReflValue CBaseLightComponent_InvokeGetter_bUseSpecular(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x240>(argument); }
 
 // Values of kind 2 referring (flag 1) to a cutscene definition held by an iterator value: in place
 // at 0x8, or through the pointer there when the state (after the Size-byte value) is 2. The class
@@ -170,7 +170,7 @@ UnkReflValue fn_7100adaaa4() { return GetSingleton<void, &g_unk_7101d47368, 0x4c
 UnkReflValue fn_7100adabb8() { return GetSingleton<void, &g_unk_71726b1688, 0x198, fn_7100359118, fn_7100ad6568, 3>(); }
 UnkReflValue fn_7100adac2c() { return GetSingleton<UnkMgr_0xf18, &g_unk_71726bc560, 0xf18, fn_7100fd3804, fn_7100ad6644>(); }
 
-UnkReflValue fn_7100d690c4(void* unused, UnkArgument<UnkAngleSource>* argument) {
+UnkReflValue COBoxShape2D_InvokeGetter_fDegrees(void* unused, UnkArgument<UnkAngleSource>* argument) {
     UnkAngleSource* source = argument->field_0x8;
     f32 value = (source->field_0xcc + source->field_0xc8) * 180.0f / 3.141592653589793;
     return MakeValue(base::reflection::ValueType<f32>(), &value);
@@ -184,16 +184,16 @@ static inline UnkReflValue GetFloatWord(UnkArgument<bool>* argument) {
     return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
 
-UnkReflValue fn_7100565114(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14779>(argument); }
-UnkReflValue fn_71005651f8(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14778>(argument); }
-UnkReflValue fn_71005654e4(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14c20>(argument); }
-UnkReflValue fn_7100565888(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14c14>(argument); }
-UnkReflValue fn_7100565954(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14c35>(argument); }
-UnkReflValue fn_71005652f8(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c08>(argument); }
-UnkReflValue fn_71005653dc(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c1c>(argument); }
-UnkReflValue fn_71005655dc(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c10>(argument); }
-UnkReflValue fn_71005656c0(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c2c>(argument); }
-UnkReflValue fn_71005657a4(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c30>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_bPerceptionFeedbackEnabled(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14779>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_bShowBehaviorDebug(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14778>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_bPlayerNoiseEnabled(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14c20>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_bTargetDetectionEnabled(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14c14>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_bTargetInsideEmmyZone(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14c35>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_fPhaseDisplacementFactor(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c08>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_fGrabQTEFailTime(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c1c>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_fPatrolSearchMaxTime(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c10>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_fGrabZoomOffset(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c2c>(argument); }
+UnkReflValue CEmmyAIComponent_InvokeGetter_fGrabZoomTime(void* unused, UnkArgument<bool>* argument) { return GetFloatWord<0x14c30>(argument); }
 
 // Floats two pointers away from the argument's object (copied as words), in the units at
 // 0x71007a.. and 0x71008e.. / 0x71008f...
@@ -205,11 +205,11 @@ static inline UnkReflValue GetChainedFloatWord(UnkArgument<bool>* argument) {
     return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
 
-UnkReflValue fn_71007a088c(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x50, 0x128, 0x78>(argument); }
-UnkReflValue fn_71007a0938(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x50, 0x128, 0x74>(argument); }
-UnkReflValue fn_71007a0b28(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x50, 0x128, 0x7c>(argument); }
-UnkReflValue fn_71008ebb34(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x58, 0x138, 0x88>(argument); }
-UnkReflValue fn_71008fa23c(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x58, 0x138, 0x88>(argument); }
+UnkReflValue CCubeMapComponent_InvokeGetter_fAttMin(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x50, 0x128, 0x78>(argument); }
+UnkReflValue CCubeMapComponent_InvokeGetter_fAttMax(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x50, 0x128, 0x74>(argument); }
+UnkReflValue CCubeMapComponent_InvokeGetter_fIntensity(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x50, 0x128, 0x7c>(argument); }
+UnkReflValue CDirLightComponent_InvokeGetter_fAnimFrame(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x58, 0x138, 0x88>(argument); }
+UnkReflValue CSpotLightComponent_InvokeGetter_fAnimFrame(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x58, 0x138, 0x88>(argument); }
 
 // Getters that call something on the argument's object and give 1 as an int: a virtual slot of it
 // (fn_7100a05720, fn_7100a05778, fn_7100a057d0), or fn_7100f10bf4 on a part of it (fn_7100f0f32c,
@@ -241,7 +241,7 @@ struct UnkCountObject {
     s32 field_0x710;
 };
 
-UnkReflValue fn_71010dced0(void* unused, UnkArgument<UnkCountObject>* argument) {
+UnkReflValue CPlayerMovement_InvokeGetter_m_bForcedAnalogInput(void* unused, UnkArgument<UnkCountObject>* argument) {
     bool value = argument->field_0x8->field_0x710 != 0;
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }

@@ -52,6 +52,6 @@ UnkReflValue fn_710011df5c(void* data, void* object, base::reflection::FunctionA
     r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    fn_71000a18d4(&r, &g_unk_7108b6da30, entry, true);
+    fn_71000a18d4(&r, &g_type_base_spatial_SSegmentData, entry, true);
     return r;
 }

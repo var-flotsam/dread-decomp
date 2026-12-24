@@ -15,7 +15,7 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_7100f0f428(void*, char* obj, UnkReflValue* const* args) {
+UnkReflValue CPlayerInfo_InvokeIgnoreHang(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
     bool flag = *base::reflection::refl_ArgValue<bool>(&a[0]);

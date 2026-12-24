@@ -87,7 +87,7 @@ UnkEnumType* fn_71010f65ec();
 extern UnkEnumType g_type_CRntVector_SFallBackPath;
 void fn_71010f66c8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172a05d38[];
-extern UnkEnumType g_unk_7172a05d40;
+extern UnkEnumType g_type_SFallBackPath;
 void fn_71010f69c8(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_71010f68bc();
 extern char g_unk_7172a05e78[];
@@ -161,10 +161,10 @@ void fn_7101116680() {
     fn_710009ec00(g_unk_7172a05d38, &g_type_CRntVector_SFallBackPath);
     {
         CStrId n("SFallBackPath", true);
-        fn_71010f69c8(&g_unk_7172a05d40, n, nullptr, nullptr, fn_71010f68bc, nullptr);
+        fn_71010f69c8(&g_type_SFallBackPath, n, nullptr, nullptr, fn_71010f68bc, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_7172a05d40, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172a05e78, &g_unk_7172a05d40);
+    __cxa_atexit(fn_7100096604, &g_type_SFallBackPath, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172a05e78, &g_type_SFallBackPath);
     fn_71010f6b50();
     fn_710009ec00(g_unk_7172a05e79, g_unk_7172a062c0.field_0x1e0);
 }

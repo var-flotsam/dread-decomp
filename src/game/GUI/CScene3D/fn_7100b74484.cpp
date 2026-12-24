@@ -29,15 +29,15 @@ static inline UnkReflValue GetId(const UnkHolder_b74484* holder) {
     return result;
 }
 
-UnkReflValue fn_7100b74484(void* self, const UnkHolder_b74484* holder) { return GetId<0xe18>(holder); }
-UnkReflValue fn_7100b74580(void* self, const UnkHolder_b74484* holder) { return GetId<0x2e0>(holder); }
-UnkReflValue fn_7100b746b8(void* self, const UnkHolder_b74484* holder) { return GetId<0x288>(holder); }
-UnkReflValue fn_7100b87318(void* self, const UnkHolder_b74484* holder) { return GetId<0x1c0>(holder); }
+UnkReflValue CScene3D_InvokeGetter_CameraPathAnimation(void* self, const UnkHolder_b74484* holder) { return GetId<0xe18>(holder); }
+UnkReflValue CScene3D_InvokeGetter_CameraTargetNode(void* self, const UnkHolder_b74484* holder) { return GetId<0x2e0>(holder); }
+UnkReflValue CScene3D_InvokeGetter_GUIScene(void* self, const UnkHolder_b74484* holder) { return GetId<0x288>(holder); }
+UnkReflValue CText_InvokeGetter_TextAlignment(void* self, const UnkHolder_b74484* holder) { return GetId<0x1c0>(holder); }
 // The same getter in other GUI units, at their own offsets.
-UnkReflValue fn_71011d3fa4(void* self, const UnkHolder_b74484* holder) { return GetId<0x150>(holder); }
-UnkReflValue fn_71011efc28(void* self, const UnkHolder_b74484* holder) { return GetId<0x268>(holder); }
-UnkReflValue fn_71011f4ee0(void* self, const UnkHolder_b74484* holder) { return GetId<0x1b0>(holder); }
-UnkReflValue fn_71011f5000(void* self, const UnkHolder_b74484* holder) { return GetId<0x1e0>(holder); }
+UnkReflValue CDisplayObject_InvokeGetter_ClickableAreaShapeID(void* self, const UnkHolder_b74484* holder) { return GetId<0x150>(holder); }
+UnkReflValue CLabel_InvokeGetter_EmbeddedSpritesSuffix(void* self, const UnkHolder_b74484* holder) { return GetId<0x268>(holder); }
+UnkReflValue CModel3D_InvokeGetter_InlineDefModelPath(void* self, const UnkHolder_b74484* holder) { return GetId<0x1b0>(holder); }
+UnkReflValue CModel3D_InvokeGetter_InlineDefAnimPath(void* self, const UnkHolder_b74484* holder) { return GetId<0x1e0>(holder); }
 
 // An empty id (the pool is created first if there is none yet), released like CStrId.
 struct UnkReleasedEmptyStrId {
@@ -66,5 +66,5 @@ __attribute__((always_inline)) static inline UnkReflValue GetEmptyId() {
     return result;
 }
 
-UnkReflValue fn_7100b631e8(void* self, const UnkHolder_b74484* holder) { return GetEmptyId(); }
-UnkReflValue fn_7100b8719c(void* self, const UnkHolder_b74484* holder) { return GetEmptyId(); }
+UnkReflValue CPowerDescriptionButton_InvokeGetter_m_sLabelName(void* self, const UnkHolder_b74484* holder) { return GetEmptyId(); }
+UnkReflValue CText_InvokeGetter_TextString(void* self, const UnkHolder_b74484* holder) { return GetEmptyId(); }

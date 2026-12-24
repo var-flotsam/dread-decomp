@@ -26,7 +26,7 @@ using unk_static_init::UnkEnumType;
 struct UnkArchiveFlagsTag;
 template <>
 struct base::reflection::UnkFieldTraits<UnkArchiveFlagsTag> {
-    static const CType* type() { return reinterpret_cast<const CType*>(&g_unk_7101d60e78); }
+    static const CType* type() { return reinterpret_cast<const CType*>(&g_type_CRntVector_bool); }
 };
 
 // One flag per scenario; freed on destruction.

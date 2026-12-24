@@ -254,7 +254,7 @@ struct UnkCollectArgs_ovb0065 {
     UnkComponent_71011199cc* component;  // 0x8
 };
 
-UnkReflValue fn_710111fc58(void*, UnkCollectArgs_ovb0065* args) {
+UnkReflValue CSpawnGroupComponent_InvokeEnableSpawnGroup(void*, UnkCollectArgs_ovb0065* args) {
     UnkComponent_71011199cc* component = args->component;
     {
         UnkCollectList_ovb0065 list;

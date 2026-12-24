@@ -62,11 +62,11 @@ extern UnkEnumType g_type_SGeoData;
 void fn_7100e2ffd8(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e2fd9c();
 extern char g_unk_71727c1728[];
-extern UnkEnumType g_unk_71727c1730;
+extern UnkEnumType g_type_CMinimapData_SEntityData;
 void fn_7100e303b8(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e3015c();
 extern char g_unk_71727c1868[];
-extern UnkEnumType g_unk_71727c1870;
+extern UnkEnumType g_type_CMinimapData_SDoorData;
 void fn_7100e30920(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e3053c();
 extern char g_unk_71727c19a8[];
@@ -74,15 +74,15 @@ extern UnkEnumType g_unk_71727c19b0;
 void fn_7100e30bb0(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e30aa4();
 extern char g_unk_71727c1ae8[];
-extern UnkEnumType g_unk_71727c1af0;
+extern UnkEnumType g_type_CMinimapData_SMagnetSurfaceData;
 void fn_7100e30f00(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e30d34();
 extern char g_unk_71727c1c28[];
-extern UnkEnumType g_unk_71727c1c30;
+extern UnkEnumType g_type_CMinimapData_SMovingMagnetSurfaceData;
 void fn_7100e315c4(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e31084();
 extern char g_unk_71727c1d68[];
-extern UnkEnumType g_unk_71727c1d70;
+extern UnkEnumType g_type_CMinimapData_STransportSignData;
 void fn_7100e31a94(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100e31748();
 extern char g_unk_71727c1ea8[];
@@ -122,7 +122,7 @@ void fn_7100e342fc();
 extern char g_unk_71727c2520[];
 extern char g_unk_71727c2521[];
 UnkEnumType* fn_7100e34804();
-extern UnkEnumType g_unk_71727c2528;
+extern UnkEnumType g_type_CRntSmallDictionary_uint64_SGeoData;
 void fn_7100e348e0(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727c2698[];
 extern char g_unk_71727c2699[];
@@ -311,16 +311,16 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c1728, &g_type_SGeoData);
     {
         CStrId n("CMinimapData::SEntityData", true);
-        fn_7100e303b8(&g_unk_71727c1730, n, nullptr, nullptr, fn_7100e3015c, nullptr);
+        fn_7100e303b8(&g_type_CMinimapData_SEntityData, n, nullptr, nullptr, fn_7100e3015c, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727c1730, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c1868, &g_unk_71727c1730);
+    __cxa_atexit(fn_7100096604, &g_type_CMinimapData_SEntityData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c1868, &g_type_CMinimapData_SEntityData);
     {
         CStrId n("CMinimapData::SDoorData", true);
-        fn_7100e30920(&g_unk_71727c1870, n, nullptr, nullptr, fn_7100e3053c, nullptr);
+        fn_7100e30920(&g_type_CMinimapData_SDoorData, n, nullptr, nullptr, fn_7100e3053c, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727c1870, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c19a8, &g_unk_71727c1870);
+    __cxa_atexit(fn_7100096604, &g_type_CMinimapData_SDoorData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c19a8, &g_type_CMinimapData_SDoorData);
     {
         CStrId n("CMinimapData::SGeneratorData", true);
         fn_7100e30bb0(&g_unk_71727c19b0, n, nullptr, nullptr, fn_7100e30aa4, nullptr);
@@ -329,22 +329,22 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c1ae8, &g_unk_71727c19b0);
     {
         CStrId n("CMinimapData::SMagnetSurfaceData", true);
-        fn_7100e30f00(&g_unk_71727c1af0, n, nullptr, nullptr, fn_7100e30d34, nullptr);
+        fn_7100e30f00(&g_type_CMinimapData_SMagnetSurfaceData, n, nullptr, nullptr, fn_7100e30d34, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727c1af0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c1c28, &g_unk_71727c1af0);
+    __cxa_atexit(fn_7100096604, &g_type_CMinimapData_SMagnetSurfaceData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c1c28, &g_type_CMinimapData_SMagnetSurfaceData);
     {
         CStrId n("CMinimapData::SMovingMagnetSurfaceData", true);
-        fn_7100e315c4(&g_unk_71727c1c30, n, nullptr, nullptr, fn_7100e31084, nullptr);
+        fn_7100e315c4(&g_type_CMinimapData_SMovingMagnetSurfaceData, n, nullptr, nullptr, fn_7100e31084, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727c1c30, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c1d68, &g_unk_71727c1c30);
+    __cxa_atexit(fn_7100096604, &g_type_CMinimapData_SMovingMagnetSurfaceData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c1d68, &g_type_CMinimapData_SMovingMagnetSurfaceData);
     {
         CStrId n("CMinimapData::STransportSignData", true);
-        fn_7100e31a94(&g_unk_71727c1d70, n, nullptr, nullptr, fn_7100e31748, nullptr);
+        fn_7100e31a94(&g_type_CMinimapData_STransportSignData, n, nullptr, nullptr, fn_7100e31748, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727c1d70, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c1ea8, &g_unk_71727c1d70);
+    __cxa_atexit(fn_7100096604, &g_type_CMinimapData_STransportSignData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c1ea8, &g_type_CMinimapData_STransportSignData);
     fn_7100e31c70();
     fn_710009ec00(g_unk_71727c1ea9, g_unk_71727c7170.field_0x190);
     fn_710009ec00(g_unk_71727c1eaa, fn_7100e32bec());
@@ -387,10 +387,10 @@ void InitMinimapDataStatics() {
     fn_710009ec00(g_unk_71727c2521, fn_7100e34804());
     {
         CStrId n("base::global::CRntSmallDictionary<uint64, SGeoData>", true);
-        fn_7100e348e0(&g_unk_71727c2528, n, nullptr, nullptr);
+        fn_7100e348e0(&g_type_CRntSmallDictionary_uint64_SGeoData, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727c2528, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727c2698, &g_unk_71727c2528);
+    __cxa_atexit(fn_710009891c, &g_type_CRntSmallDictionary_uint64_SGeoData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727c2698, &g_type_CRntSmallDictionary_uint64_SGeoData);
     fn_710009ec00(g_unk_71727c2699, fn_7100e34ad8());
     fn_710009ec00(g_unk_71727c269a, fn_7100e34bb4());
     {

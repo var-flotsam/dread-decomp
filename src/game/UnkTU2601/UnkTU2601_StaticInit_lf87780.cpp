@@ -13,7 +13,7 @@ struct UnkStatics_7100f87780 {
     HeaderIds ids;
 };
 extern UnkStatics_7100f87780 g_unk_71729ea1d8 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_71729e8888;
+extern UnkEnumType g_type_CEnvironmentMusicData_SMusicTransition;
 void fn_7100f7deac();
 void fn_7100f7e108(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71729e89c0[];
@@ -37,14 +37,14 @@ void fn_7100f7ef64(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71729e8c40[];
 extern char g_unk_71729e8c41[];
 UnkEnumType* fn_7100f7f0e8();
-extern UnkEnumType g_unk_71729e8c48;
+extern UnkEnumType g_type_CRntVector_CEnvironmentMusicData_SMusicTransition;
 void fn_7100f7f1c4(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71729e8db8[];
 extern char g_unk_71729e8db9[];
 UnkEnumType* fn_7100f7f3b8();
 extern char g_unk_71729e8dba[];
 UnkEnumType* fn_7100f7f494();
-extern UnkEnumType g_unk_71729e8dc0;
+extern UnkEnumType g_type_CEnvironmentMusicData;
 void fn_7100f7f570();
 void fn_7100f7fbb4(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71729e8ef8[];
@@ -76,10 +76,10 @@ void fn_7100f87780() {
     InitHeaderIds(&g_unk_71729ea1d8.ids);
     {
         CStrId n("CEnvironmentMusicData::SMusicTransition", true);
-        fn_7100f7e108(&g_unk_71729e8888, n, nullptr, nullptr, fn_7100f7deac, nullptr);
+        fn_7100f7e108(&g_type_CEnvironmentMusicData_SMusicTransition, n, nullptr, nullptr, fn_7100f7deac, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729e8888, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729e89c0, &g_unk_71729e8888);
+    __cxa_atexit(fn_7100096604, &g_type_CEnvironmentMusicData_SMusicTransition, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729e89c0, &g_type_CEnvironmentMusicData_SMusicTransition);
     fn_710009ec00(g_unk_71729e89c1, fn_7100f7e28c());
     fn_710009ec00(g_unk_71729e89c2, fn_7100f7e368());
     fn_710009ec00(g_unk_71729e89c3, fn_7100f7e444());
@@ -104,18 +104,18 @@ void fn_7100f87780() {
     fn_710009ec00(g_unk_71729e8c41, fn_7100f7f0e8());
     {
         CStrId n("base::global::CRntVector<CEnvironmentMusicData::SMusicTransition>", true);
-        fn_7100f7f1c4(&g_unk_71729e8c48, n, nullptr, nullptr);
+        fn_7100f7f1c4(&g_type_CRntVector_CEnvironmentMusicData_SMusicTransition, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71729e8c48, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729e8db8, &g_unk_71729e8c48);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_CEnvironmentMusicData_SMusicTransition, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729e8db8, &g_type_CRntVector_CEnvironmentMusicData_SMusicTransition);
     fn_710009ec00(g_unk_71729e8db9, fn_7100f7f3b8());
     fn_710009ec00(g_unk_71729e8dba, fn_7100f7f494());
     {
         CStrId n("CEnvironmentMusicData", true);
-        fn_7100f7fbb4(&g_unk_71729e8dc0, n, nullptr, nullptr, fn_7100f7f570, nullptr);
+        fn_7100f7fbb4(&g_type_CEnvironmentMusicData, n, nullptr, nullptr, fn_7100f7f570, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729e8dc0, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729e8ef8, &g_unk_71729e8dc0);
+    __cxa_atexit(fn_7100096604, &g_type_CEnvironmentMusicData, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729e8ef8, &g_type_CEnvironmentMusicData);
     fn_710009ec00(g_unk_71729e8ef9, fn_7100f7feb4());
     fn_710009ec00(g_unk_71729e8efa, fn_7100f7ff90());
     fn_710009ec00(g_unk_71729e8efb, fn_7100f8006c());

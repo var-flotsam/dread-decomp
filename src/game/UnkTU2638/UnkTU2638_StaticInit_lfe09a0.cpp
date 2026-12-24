@@ -21,7 +21,7 @@ void fn_7100fdfc94(UnkEnumType* type, const CStrId& name, void (*factory)(void*)
 void fn_7100fdffc0(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100fe04cc(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 
-extern UnkEnumType g_unk_71729f0a98;
+extern UnkEnumType g_type_SMusicPlayFlag;
 extern char g_unk_71729f0bb0[];
 extern TypeConverter g_unk_71729f0bb8;
 extern TypeConverter g_unk_71729f0bd8;
@@ -61,7 +61,7 @@ void fn_7100fe06d0(void* dst, const void* src) __attribute__((visibility("hidden
 
 void fn_7100fe09a0() {
     InitHeaderIds(&g_unk_71729f12d8);
-    InitEnum(&g_unk_71729f0a98, "SMusicPlayFlag", fn_7100fdee90, fn_7100fdeaa4, g_unk_71729f0bb0,
+    InitEnum(&g_type_SMusicPlayFlag, "SMusicPlayFlag", fn_7100fdee90, fn_7100fdeaa4, g_unk_71729f0bb0,
              &g_unk_71729f0bb8, fn_7100fe064c, &g_unk_71729f0bd8, fn_7100fe0658);
     InitEnum(&g_unk_71729f0bf8, "SMusicStopFlag", fn_7100fdf21c, fn_7100fdf010, g_unk_71729f0d10,
              &g_unk_71729f0d18, fn_7100fe0664, &g_unk_71729f0d38, fn_7100fe0670);

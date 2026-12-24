@@ -61,7 +61,7 @@ void fn_71005e93f4(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726f1080[];
 extern char g_unk_71726f1081[];
 UnkEnumType* fn_71005e9578();
-extern UnkEnumType g_unk_71726f1088;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CKraidSpinningNailsDef;
 void fn_71005e9654(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726f11f8[];
 extern char g_unk_71726f11f9[];
@@ -118,10 +118,10 @@ void CKraidSpinningNailsDef_InitStatics() {
     fn_710009ec00(g_unk_71726f1081, fn_71005e9578());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>", true);
-        fn_71005e9654(&g_unk_71726f1088, n, nullptr, nullptr);
+        fn_71005e9654(&g_type_CRntVector_std_unique_ptr_CKraidSpinningNailsDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726f1088, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726f11f8, &g_unk_71726f1088);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CKraidSpinningNailsDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726f11f8, &g_type_CRntVector_std_unique_ptr_CKraidSpinningNailsDef);
     fn_710009ec00(g_unk_71726f11f9, fn_71005e9834());
     fn_710009ec00(g_unk_71726f11fa, fn_71005e9910());
     {

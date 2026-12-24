@@ -20,4 +20,4 @@ struct EventType;
 struct UnkUnit36Object;
 void fn_710002d3e0(UnkUnit36Object* self, nn::os::EventType* done);  // src/base/UnkUnit36.cpp
 namespace gameeditor { enum class EEditorModeDataFlow : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
+template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_type_gameeditor_EEditorModeDataFlow");

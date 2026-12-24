@@ -17,7 +17,7 @@ template <> UnkEnumType base::reflection::TypeObject<EAIAnimationStates, UnkEnum
 enum class EDamageStrength : s32;
 template <> UnkEnumType base::reflection::TypeObject<EDamageStrength, UnkEnumType>::object asm("g_type_EDamageStrength");
 namespace media { enum class EMovieStatus : s32; }
-template <> UnkEnumType base::reflection::TypeObject<media::EMovieStatus, UnkEnumType>::object asm("g_unk_716e599948");
+template <> UnkEnumType base::reflection::TypeObject<media::EMovieStatus, UnkEnumType>::object asm("g_type_media_EMovieStatus");
 void fn_71003598f8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71009826c4();
 void fn_710095410c();

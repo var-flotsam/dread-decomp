@@ -81,7 +81,7 @@ UnkEnumType* fn_710076c990();
 extern UnkEnumType g_type_CRntVector_CCentralUnitComponent_SStartPointInfo;
 void fn_710076ca6c(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727147a0[];
-extern UnkEnumType g_unk_71727147a8;
+extern UnkEnumType g_type_CCentralUnitComponent_SStartPointInfo;
 void fn_710076cdd0(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_710076cc60();
 extern char g_unk_71727148e0[];
@@ -145,10 +145,10 @@ void InitCentralUnitComponentStatics() {
     InitClassId(&g_unk_71727153d8.field_0x28, "CentralUnit");
     {
         CStrId n("CCentralUnitComponent::SStartPointInfo", true);
-        fn_710076cdd0(&g_unk_71727147a8, n, nullptr, nullptr, fn_710076cc60, nullptr);
+        fn_710076cdd0(&g_type_CCentralUnitComponent_SStartPointInfo, n, nullptr, nullptr, fn_710076cc60, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71727147a8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727148e0, &g_unk_71727147a8);
+    __cxa_atexit(fn_7100096604, &g_type_CCentralUnitComponent_SStartPointInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727148e0, &g_type_CCentralUnitComponent_SStartPointInfo);
     fn_710076cf58();
     fn_710009ec00(g_unk_71727148e1, g_unk_71727153d8.field_0x170);
 }

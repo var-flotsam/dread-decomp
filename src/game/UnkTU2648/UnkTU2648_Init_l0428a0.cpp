@@ -37,7 +37,7 @@ extern char g_unk_71729fb701;
 extern UnkReflType g_unk_71729fb708;
 extern char g_unk_71729fb840;
 extern char g_unk_71729fb841;
-extern base::reflection::CType g_unk_71729fb848;
+extern base::reflection::CType g_type_CRntDictionary_CStrId_sound_CAudioPreset;
 extern char g_unk_71729fb9b8;
 extern char g_unk_71729fb9b9;
 extern char g_unk_71729fb9ba;
@@ -89,9 +89,9 @@ void fn_71010428a0() {
               fn_710103e7d8, fn_710103e454, AsUnk(&g_unk_7101d5e2e0));
     fn_710009ec00(&g_unk_71729fb840, &g_unk_71729fb708);
     fn_710009ec00(&g_unk_71729fb841, refl_TypeOf<fn_710103e95c>());
-    InitVector(AsUnk(&g_unk_71729fb848), "base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>",
+    InitVector(AsUnk(&g_type_CRntDictionary_CStrId_sound_CAudioPreset), "base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>",
                fn_710103ea38);
-    fn_710009ec00(&g_unk_71729fb9b8, &g_unk_71729fb848);
+    fn_710009ec00(&g_unk_71729fb9b8, &g_type_CRntDictionary_CStrId_sound_CAudioPreset);
     fn_710009ec00(&g_unk_71729fb9b9, refl_TypeOf<fn_710103ec08>());
     fn_710009ec00(&g_unk_71729fb9ba, refl_TypeOf<fn_710103ece4>());
 }

@@ -36,10 +36,10 @@ UnkReflType* fn_7100ca4fe0();
 UnkReflType* fn_7100ca55c4();
 UnkReflType* fn_7100ca5ba8();
 extern UnkReflType g_unk_71727966a0;
-extern UnkReflType g_unk_71727967e0;
+extern UnkReflType g_type_CBreakableTileManager_STileGroupGroup;
 extern UnkReflType g_unk_7172796978;
 extern UnkReflType g_unk_7172796ab8;
-extern UnkReflType g_unk_7172796bf8;
+extern UnkReflType g_type_CRntPooledDictionary_CStrId_CBreakableTileManager_STileGroupGroup;
 extern UnkTUHeader g_unk_7172797460 __attribute__((visibility("hidden")));
 extern UnkTunable g_tunable_breakable_tile_manager;
 extern base::global::CFilePathStrId g_unk_7172796d70[10];  // The breakable block models' paths.

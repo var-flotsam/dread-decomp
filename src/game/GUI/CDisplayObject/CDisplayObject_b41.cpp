@@ -9,7 +9,7 @@
 
 using base::reflection::UnkReflValue;
 
-UnkReflValue fn_71011d62fc(void*, char* obj) {
+UnkReflValue CDisplayObject_InvokeGetter_sSkinName(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     base::global::CStrId value = *reinterpret_cast<base::global::CStrId*>(target + 0x18);
     const base::reflection::CType* type = base::reflection::ValueType<base::global::CStrId>();
@@ -24,7 +24,7 @@ UnkReflValue fn_71011d62fc(void*, char* obj) {
 // The name (the first member) of the GUI frame the object's frame key (+0xb0) names
 // (fn_71011b7a4c on the GUI root), or the empty id when there is none, as a reflected string id.
 
-UnkReflValue fn_71011d3cec(void*, char* obj) {
+UnkReflValue CDisplayObject_InvokeGetter_StageID(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     UnkGuiFrame* frame = fn_71011b7a4c(g_unk_717271e8f8, *reinterpret_cast<s32*>(target + 0xb0));
     const base::global::CStrId* source =
@@ -44,7 +44,7 @@ UnkReflValue fn_71011d3cec(void*, char* obj) {
 void* fn_71011dccfc(void* self);
 base::global::CStrId fn_71011dcc54(void* self);
 
-UnkReflValue fn_71011d3e5c(void*, char* obj) {
+UnkReflValue CDisplayObject_InvokeGetter_State(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     void* parent = *reinterpret_cast<void**>(target + 0x128);
     base::global::CStrId value =

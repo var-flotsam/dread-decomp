@@ -19,7 +19,7 @@ struct UnkStatics_7100c0c3b0 {
     u8 field_0x2a0[8];
 };
 extern UnkStatics_7100c0c3b0 g_unk_717277cb38 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_717277b150;
+extern UnkEnumType g_type_CEditorRailSegment;
 void fn_7100bfe508(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100bfe300();
 extern char g_unk_717277b288[];
@@ -88,10 +88,10 @@ void fn_7100c0c3b0() {
     InitHeaderIds(&g_unk_717277cb38.ids);
     {
         CStrId n("CEditorRailSegment", true);
-        fn_7100bfe508(&g_unk_717277b150, n, nullptr, nullptr, fn_7100bfe300, nullptr);
+        fn_7100bfe508(&g_type_CEditorRailSegment, n, nullptr, nullptr, fn_7100bfe300, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_717277b150, g_unk_7101a19000);
-    fn_710009ec00(g_unk_717277b288, &g_unk_717277b150);
+    __cxa_atexit(fn_7100096604, &g_type_CEditorRailSegment, g_unk_7101a19000);
+    fn_710009ec00(g_unk_717277b288, &g_type_CEditorRailSegment);
     fn_7100bfe80c();
     fn_710009ec00(g_unk_717277b289, g_unk_717277cb38.field_0x30);
     fn_7100bff09c();

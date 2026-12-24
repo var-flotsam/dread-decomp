@@ -98,21 +98,21 @@ static inline UnkReflValue GetEnumName_b41a3(char* obj) {
     return r;
 }
 
-UnkReflValue fn_71011faaa0(void*, char* obj) {
+UnkReflValue CSprite_InvokeGetter_BlendMode(void*, char* obj) {
     return GetEnumName_b41a3<0x1b8, 1, g_unk_7101cb6858>(obj);
 }
 
-UnkReflValue fn_71011fabe8(void*, char* obj) {
+UnkReflValue CSprite_InvokeGetter_USelMode(void*, char* obj) {
     return GetEnumName_b41a3<0x1c0, 3, g_unk_7101cb6868>(obj);
 }
 
-UnkReflValue fn_71011fadf8(void*, char* obj) {
+UnkReflValue CSprite_InvokeGetter_VSelMode(void*, char* obj) {
     return GetEnumName_b41a3<0x1c4, 3, g_unk_7101cb6868>(obj);
 }
 
 // The id of the object at +0x1d8 (its first member), or an id of the empty string when there is
 // none, as a reflected string id.
-UnkReflValue fn_71011fa900(void*, char* obj) {
+UnkReflValue CSprite_InvokeGetter_SpriteSheetItem(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     const CStrId* source = *reinterpret_cast<const CStrId**>(target + 0x1d8);
     CStrId name = source ? CStrId(*source) : CStrId("", true);

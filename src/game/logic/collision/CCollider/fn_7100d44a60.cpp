@@ -83,7 +83,7 @@ void fn_7100d39d64();
 extern char g_unk_71727b0ed0[];
 extern char g_unk_71727b0ed1[];
 UnkEnumType* fn_7100d3a26c();
-extern UnkEnumType g_unk_71727b0ed8;
+extern UnkEnumType g_type_CRntVector_game_logic_collision_CCollider_ptr;
 void fn_7100d3a348(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727b1048[];
 extern char g_unk_71727b1049[];
@@ -177,10 +177,10 @@ void CCollider_InitStatics() {
     fn_710009ec00(g_unk_71727b0ed1, fn_7100d3a26c());
     {
         CStrId n("base::global::CRntVector<game::logic::collision::CCollider*>", true);
-        fn_7100d3a348(&g_unk_71727b0ed8, n, nullptr, nullptr);
+        fn_7100d3a348(&g_type_CRntVector_game_logic_collision_CCollider_ptr, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71727b0ed8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71727b1048, &g_unk_71727b0ed8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_game_logic_collision_CCollider_ptr, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71727b1048, &g_type_CRntVector_game_logic_collision_CCollider_ptr);
     fn_710009ec00(g_unk_71727b1049, fn_7100d3a538());
     fn_710009ec00(g_unk_71727b104a, fn_7100d3a614());
     {

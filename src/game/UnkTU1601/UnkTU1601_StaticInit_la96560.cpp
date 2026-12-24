@@ -25,7 +25,7 @@ extern UnkTUHeader g_unk_7172752700 __attribute__((visibility("hidden")));
 extern char g_unk_7172752730[] __attribute__((visibility("hidden")));  // the component's class
 
 // SDoorInfo.
-extern base::reflection::CType g_unk_7172751c28;
+extern base::reflection::CType g_type_SDoorInfo;
 void fn_7100a8fa54(CType* self, const CStrId& name, const CType* base, void* a, void (*init)(CClass*), void* b);
 void fn_7100a8f90c(CClass* cls);
 extern char g_unk_7172751d60[];
@@ -67,10 +67,10 @@ void InitThermalDeviceComponentStatics() {
 
     {
         CStrId name("SDoorInfo", true);
-        fn_7100a8fa54(&g_unk_7172751c28, name, nullptr, nullptr, fn_7100a8f90c, nullptr);
+        fn_7100a8fa54(&g_type_SDoorInfo, name, nullptr, nullptr, fn_7100a8f90c, nullptr);
     }
-    fn_7100000250(fn_7100096604, &g_unk_7172751c28, &g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172751d60, &g_unk_7172751c28);
+    fn_7100000250(fn_7100096604, &g_type_SDoorInfo, &g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172751d60, &g_type_SDoorInfo);
     fn_7100a8fbdc();
     fn_710009ec00(g_unk_7172751d61, g_unk_7172752730);
     fn_710009ec00(g_unk_7172751d62, const_cast<CType*>(fn_7100a90a80()));

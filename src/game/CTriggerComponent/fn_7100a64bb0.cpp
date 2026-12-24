@@ -64,7 +64,7 @@ extern TypeConverter g_unk_717274ddb0;
 void fn_7100a62edc(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100a62ee8(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CTriggerComponent { enum class EEvent : s32; }
-template <> UnkEnumType base::reflection::TypeObject<CTriggerComponent::EEvent, UnkEnumType>::object asm("g_unk_717274dc70");
+template <> UnkEnumType base::reflection::TypeObject<CTriggerComponent::EEvent, UnkEnumType>::object asm("g_type_CTriggerComponent_EEvent");
 extern char g_unk_717274dd88[];
 void fn_7100a5b92c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100a5b600();

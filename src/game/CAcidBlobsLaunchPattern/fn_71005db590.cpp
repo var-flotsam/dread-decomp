@@ -39,7 +39,7 @@ void fn_71005d4878(UnkEnumType* type, const CStrId& name, const base::reflection
 extern char g_unk_71726ed358[];
 extern char g_unk_71726ed359[];
 UnkEnumType* fn_71005d49fc();
-extern UnkEnumType g_unk_71726ed360;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern;
 void fn_71005d4ad8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726ed4d0[];
 extern char g_unk_71726ed4d1[];
@@ -92,10 +92,10 @@ void fn_71005db590() {
     fn_710009ec00(g_unk_71726ed359, fn_71005d49fc());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CAcidBlobsLaunchPattern>>", true);
-        fn_71005d4ad8(&g_unk_71726ed360, n, nullptr, nullptr);
+        fn_71005d4ad8(&g_type_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726ed360, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726ed4d0, &g_unk_71726ed360);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726ed4d0, &g_type_CRntVector_std_unique_ptr_CAcidBlobsLaunchPattern);
     fn_710009ec00(g_unk_71726ed4d1, fn_71005d4cb8());
     fn_710009ec00(g_unk_71726ed4d2, fn_71005d4d94());
     {

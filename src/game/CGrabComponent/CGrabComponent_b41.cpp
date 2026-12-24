@@ -12,7 +12,7 @@ struct UnkGrabLink_b41a3 {
     void* target;
 };
 
-UnkReflValue fn_710113f59c(void*, char* obj) {
+UnkReflValue CGrabComponent_InvokeGetter_bIsInGrab(void*, char* obj) {
     char* self = *reinterpret_cast<char**>(obj + 8);
     UnkGrabLink_b41a3* a = *reinterpret_cast<UnkGrabLink_b41a3**>(self + 0xc8);
     bool held;

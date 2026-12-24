@@ -75,7 +75,7 @@ extern char g_unk_71729f87f1[];
 extern base::reflection::CType g_unk_71729f87f8;
 extern char g_unk_71729f8930[];
 extern char g_unk_71729f8931[];
-extern base::reflection::CType g_unk_71729f8938;
+extern base::reflection::CType g_type_CRntSmallDictionary_CStrId_base_core_CAssetLink;
 extern char g_unk_71729f8aa8[];
 extern char g_unk_71729f8aa9[];
 extern char g_unk_71729f8aaa[];
@@ -140,10 +140,10 @@ void CSoundManager_InitStatics() {
     fn_710009ec00(g_unk_71729f8931, AsList(fn_7101021840()));
     {
         CStrId n("base::global::CRntSmallDictionary<base::global::CStrId, base::core::CAssetLink>", true);
-        fn_710102191c(&g_unk_71729f8938, n, nullptr, nullptr);
+        fn_710102191c(&g_type_CRntSmallDictionary_CStrId_base_core_CAssetLink, n, nullptr, nullptr);
     }
-    fn_7100000250(fn_710009891c, &g_unk_71729f8938, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729f8aa8, &g_unk_71729f8938);
+    fn_7100000250(fn_710009891c, &g_type_CRntSmallDictionary_CStrId_base_core_CAssetLink, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729f8aa8, &g_type_CRntSmallDictionary_CStrId_base_core_CAssetLink);
     fn_710009ec00(g_unk_71729f8aa9, AsList(fn_7101021b14()));
     fn_710009ec00(g_unk_71729f8aaa, AsList(fn_7101021bf0()));
     {

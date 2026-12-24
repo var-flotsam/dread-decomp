@@ -48,7 +48,7 @@ extern UnkEnumType g_unk_71726ac878;
 void fn_71002ea1d0();
 void fn_71002ea320(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71726ac9b0[];
-extern UnkEnumType g_unk_71726ac9b8;
+extern UnkEnumType g_type_CPlaythrough_SCheckpointData_SValidationInfo;
 void fn_71002ea494();
 void fn_71002ea654(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 extern char g_unk_71726acaf0[];
@@ -91,10 +91,10 @@ void CPlaythrough_InitStatics() {
     fn_710009ec00(g_unk_71726ac9b0, &g_unk_71726ac878);
     {
         CStrId n("CPlaythrough::SCheckpointData::SValidationInfo", true);
-        fn_71002ea654(&g_unk_71726ac9b8, n, nullptr, nullptr, fn_71002ea494, nullptr);
+        fn_71002ea654(&g_type_CPlaythrough_SCheckpointData_SValidationInfo, n, nullptr, nullptr, fn_71002ea494, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71726ac9b8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726acaf0, &g_unk_71726ac9b8);
+    __cxa_atexit(fn_7100096604, &g_type_CPlaythrough_SCheckpointData_SValidationInfo, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726acaf0, &g_type_CPlaythrough_SCheckpointData_SValidationInfo);
     fn_710009ec00(g_unk_71726acaf1, fn_71002ea7d8());
     fn_710009ec00(g_unk_71726acaf2, fn_71002ea9dc());
     fn_710009ec00(g_unk_71726acaf3, fn_71002eaab8());

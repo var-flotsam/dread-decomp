@@ -26,7 +26,7 @@ static inline UnkSubId_7100fc4b34 SubId(UnkMapNamedDef_b49& def, const CStrId& n
 struct UnkMinimapRectTag;
 template <>
 struct base::reflection::UnkFieldTraits<UnkMinimapRectTag> {
-    static const CType* type() { return reinterpret_cast<const CType*>(g_unk_7108b6d530); }
+    static const CType* type() { return reinterpret_cast<const CType*>(g_type_base_spatial_CAABox2D); }
 };
 
 UnkMinimapRect fn_7100e984a4(UnkMinimapOwner* /* self */, const CStrId* id) {

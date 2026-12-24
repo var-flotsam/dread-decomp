@@ -26,7 +26,7 @@ using unk_static_init::UnkEnumType;
 struct UnkRewardFlagsTag_lf15054;
 template <>
 struct base::reflection::UnkFieldTraits<UnkRewardFlagsTag_lf15054> {
-    static const CType* type() { return reinterpret_cast<const CType*>(&g_unk_7101d60e78); }
+    static const CType* type() { return reinterpret_cast<const CType*>(&g_type_CRntVector_bool); }
 };
 
 // One flag per reward; freed on destruction.

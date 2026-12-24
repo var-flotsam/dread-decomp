@@ -17,7 +17,7 @@ static inline void* ArgPtr_b43a2(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_7100876cfc(void*, char* obj, UnkReflValue* const* args) {
+UnkReflValue CChainReactionActionSwitcherComponent_InvokeChangeActionAndNavhMeshStage(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
     void* p0 = ArgPtr_b43a2(&a[0]);

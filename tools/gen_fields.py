@@ -220,6 +220,14 @@ def keyed_getters() -> dict[str, int]:
     return out
 
 
+def object_by_address(expr: str) -> str:
+    """A type object's name in data/global_names.csv (`&g_type_<Type>`) as its address, `&g_unk_<addr>`."""
+    from dread import global_names
+
+    a = global_names.mapped().by_name.get(expr[1:]) if re.fullmatch(r"&g_type_\w+", expr) else None
+    return expr if a is None else f"&{global_names.placeholder(a)}"
+
+
 def type_name(expr: str, getters: dict[int, str], objects: dict[int, str]) -> str:
     m = re.fullmatch(r"fn_(71[0-9a-f]{8})\(\)", expr)
     if m:
@@ -397,6 +405,8 @@ def main() -> int:
             handwritten += handwritten_members(text, add_fields)
             partial |= unread(text, add_fields)
     found += handwritten
+    found = [(c, off, member, object_by_address(e)) for c, off, member, e in found]
+    handwritten = [(c, off, member, object_by_address(e)) for c, off, member, e in handwritten]
     if args.version:
         unnamed = {int(m.group(1), 16) for _c, _o, _m, e in found
                    for m in [re.fullmatch(r"&g_unk_(71[0-9a-f]{8})", e)] if m} - set(objects)

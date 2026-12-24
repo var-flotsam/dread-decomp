@@ -510,8 +510,8 @@ void fn_7100408c20(CClass* cls) {
     CVariable* field87 = AddReflectedField(cls, CStrId("bForceOnCollisionStayProcess", true), base::reflection::ValueType<bool>(), 0x408, -1, -1);
     field87->attrs.Add<bool>(base::reflection::attr::DefaultValue(), false);
     field87->attrs.Add<const char*>(base::reflection::attr::Description(), "Force OnCollisionStay process even during invulnerability");
-    CVariable* field88 = AddReflectedField(cls, CStrId("tTrespassCollidersIds", true), &g_unk_7101d5c998, 0x3b8, -1, -1);
-    CVariable* field89 = AddReflectedField(cls, CStrId("tTrespassCollidersTags", true), &g_unk_7101d5c998, 0x3e0, -1, -1);
+    CVariable* field88 = AddReflectedField(cls, CStrId("tTrespassCollidersIds", true), &g_type_CRntVector_CStrId, 0x3b8, -1, -1);
+    CVariable* field89 = AddReflectedField(cls, CStrId("tTrespassCollidersTags", true), &g_type_CRntVector_CStrId, 0x3e0, -1, -1);
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bMeleeBigAIReaction_GetterFunction", true))) {
             fn->name.ReleaseAndTake(base::global::CStrId("_m_bMeleeBigAIReaction_GetterFunction", true));

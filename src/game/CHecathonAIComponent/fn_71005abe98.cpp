@@ -35,12 +35,12 @@ static inline UnkReflValue MakeValue(const CType* type, const void* value) {
     return result;
 }
 
-UnkReflValue fn_71005abe98() {
+UnkReflValue CHecathonAIComponent_InvokeGetter_FixedFloat() {
     u32 value = 0;
     return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
 
-UnkReflValue fn_71005abf48() {
+UnkReflValue CHecathonAIComponent_InvokeGetter_uMask() {
     u32 value = 0;
     return MakeValue(base::reflection::ValueType<u32>(), &value);
 }

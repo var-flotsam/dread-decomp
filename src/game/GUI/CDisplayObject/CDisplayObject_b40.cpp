@@ -6,7 +6,7 @@
 
 using base::reflection::UnkReflValue;
 
-UnkReflValue fn_71011d36a4(void*, char* obj, UnkReflValue* const* args) {
+UnkReflValue CDisplayObject_InvokeSetSortKeyOverride(void*, char* obj, UnkReflValue* const* args) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     void** vtable = *reinterpret_cast<void***>(target);
     auto fn = reinterpret_cast<void (*)(char*, f32, bool)>(vtable[0x70 / 8]);

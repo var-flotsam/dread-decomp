@@ -26,7 +26,7 @@ extern StrIdBase g_unk_7172a06900;
 extern void* g_unk_7101cb2a58[];
 void fn_710112f064(void* p);
 void fn_7101120afc(void* p);
-extern UnkEnumType g_unk_7172a06930;
+extern UnkEnumType g_type_CSpawnerActorBlueprint;
 void fn_7101120c4c(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7101120b74();
 extern char g_unk_7172a06a68[];
@@ -55,7 +55,7 @@ extern char g_unk_7172a06e61[];
 UnkEnumType* fn_7101121e00();
 extern char g_unk_7172a06e62[];
 UnkEnumType* fn_7101121edc();
-extern UnkEnumType g_unk_7172a06e68;
+extern UnkEnumType g_type_CGameLink_CSpawnPointComponent;
 void fn_7101122058(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 void fn_7101121fb8();
 extern char g_unk_7172a06fa0[];
@@ -114,10 +114,10 @@ void InitSpawnPointComponentStatics() {
     InitProperty(&g_unk_7172a06908, g_unk_7101cb2a58, g_unk_71726db788, "Enabled", TypeOf<base::reflection::ValueType<bool>>(), fn_710112f064, fn_7101120afc);
     {
         CStrId n("CSpawnerActorBlueprint", true);
-        fn_7101120c4c(&g_unk_7172a06930, n, nullptr, nullptr, fn_7101120b74, nullptr);
+        fn_7101120c4c(&g_type_CSpawnerActorBlueprint, n, nullptr, nullptr, fn_7101120b74, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_7172a06930, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172a06a68, &g_unk_7172a06930);
+    __cxa_atexit(fn_7100096604, &g_type_CSpawnerActorBlueprint, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172a06a68, &g_type_CSpawnerActorBlueprint);
     fn_710009ec00(g_unk_7172a06a69, fn_7101120dc0());
     fn_710009ec00(g_unk_7172a06a6a, fn_7101120e9c());
     fn_710009ec00(g_unk_7172a06a6b, fn_7101120f78());
@@ -145,11 +145,11 @@ void InitSpawnPointComponentStatics() {
     fn_710009ec00(g_unk_7172a06e62, fn_7101121edc());
     {
         CStrId n("CGameLink<CSpawnPointComponent>", true);
-        fn_7101122058(&g_unk_7172a06e68, n, &g_unk_71727bbe68, nullptr, fn_7101121fb8, nullptr);
+        fn_7101122058(&g_type_CGameLink_CSpawnPointComponent, n, &g_unk_71727bbe68, nullptr, fn_7101121fb8, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_7172a06e68, g_unk_7101a19000);
-    fn_710009ec00(g_unk_7172a06fa0, &g_unk_7172a06e68);
-    InitConversion(&g_unk_7172a06fa8, TypeOf<base::reflection::ValueType<base::global::CStrId>>, &g_unk_7172a06e68, reinterpret_cast<base::reflection::TypeConverter::Function>(&fn_7101130850));
+    __cxa_atexit(fn_7100096604, &g_type_CGameLink_CSpawnPointComponent, g_unk_7101a19000);
+    fn_710009ec00(g_unk_7172a06fa0, &g_type_CGameLink_CSpawnPointComponent);
+    InitConversion(&g_unk_7172a06fa8, TypeOf<base::reflection::ValueType<base::global::CStrId>>, &g_type_CGameLink_CSpawnPointComponent, reinterpret_cast<base::reflection::TypeConverter::Function>(&fn_7101130850));
     fn_710009ec00(g_unk_7172a06fc8, fn_7101122358());
     fn_710009ec00(g_unk_7172a06fc9, fn_7101122434());
     {

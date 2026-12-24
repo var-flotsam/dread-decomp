@@ -128,8 +128,8 @@ void fn_7100e07920() {
     InitEnum(&base::reflection::TypeObject<EEntryType, UnkReflType>::object, "EEntryType", fn_7100e06e8c, fn_7100e06ce0);
     fn_710009ec00(&g_unk_71727bf810, &base::reflection::TypeObject<EEntryType, UnkReflType>::object);
     InitEnumConverters(&base::reflection::TypeObject<EEntryType, UnkReflType>::object, g_unk_71727bf818, fn_7100e073d4, g_unk_71727bf838, fn_7100e073e0);
-    InitClass(&g_unk_71727bf858, "CGlobalEventManager::SMissionLogEntry", fn_7100e07250, fn_7100e0700c);
-    fn_710009ec00(&g_unk_71727bf990, &g_unk_71727bf858);
+    InitClass(&g_type_CGlobalEventManager_SMissionLogEntry, "CGlobalEventManager::SMissionLogEntry", fn_7100e07250, fn_7100e0700c);
+    fn_710009ec00(&g_unk_71727bf990, &g_type_CGlobalEventManager_SMissionLogEntry);
 }
 
 void fn_7100c93d60() {
@@ -192,8 +192,8 @@ void fn_7100d9caf0() {
     fn_710009ec00(&g_unk_71727ba598, &base::reflection::TypeObject<ELightAttachment, UnkReflType>::object);
     InitEnumConverters(&base::reflection::TypeObject<ELightAttachment, UnkReflType>::object, g_unk_71727ba5a0, fn_7100d9b7d4, g_unk_71727ba5c0, fn_7100d9b7e0);
     InitEnumConverters(&base::reflection::TypeObject<ELightAttachment, UnkReflType>::object, g_unk_71727ba5e0, fn_7100d9b7ec, g_unk_71727ba600, fn_7100d9b7f8, refl_TypeOf<base::reflection::ValueType<u32>>);
-    InitClass(&g_unk_71727ba620, "CLightInfo", fn_7100d99934, fn_7100d97db0);
-    fn_710009ec00(&g_unk_71727ba758, &g_unk_71727ba620);
+    InitClass(&g_type_CLightInfo, "CLightInfo", fn_7100d99934, fn_7100d97db0);
+    fn_710009ec00(&g_unk_71727ba758, &g_type_CLightInfo);
     fn_710009ec00(&g_unk_71727ba759, fn_7100d9af70());
     fn_710009ec00(&g_unk_71727ba75a, fn_7100d9b04c());
 }

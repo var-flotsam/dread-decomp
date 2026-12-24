@@ -38,7 +38,7 @@ void fn_7100122b2c(UnkInsertTarget* self, const UnkArgObj* point, u32 index);
 bool fn_71001176e8(UnkShakernautArea_b65a4* area, const base::math::CVector2D* pos, u32* out, void* filter, u32 flags, f32 radius);
 void fn_710011ddc0(base::reflection::CFunction* fn);
 void* fn_7100118950(UnkPointSet_b61* self, u32 index);
-extern base::reflection::CType g_unk_7108b6da30;
+extern base::reflection::CType g_type_base_spatial_SSegmentData;
 u32 fn_71001186d8(const UnkPolygon108* poly, u32 index, const base::math::CVector2D* v);
 // A probe's result point; copied through a user copy constructor, so it comes back in memory.
 struct UnkProbePoint_l9e6684 {

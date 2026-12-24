@@ -19,7 +19,7 @@ struct UnkStatics_7101061770 {
     u8 field_0x2a0[8];
 };
 extern UnkStatics_7101061770 g_unk_71729ffb60 __attribute__((visibility("hidden")));
-extern UnkEnumType g_unk_71729fe178;
+extern UnkEnumType g_type_CEditorPathSegment;
 void fn_710105402c(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7101053e24();
 extern char g_unk_71729fe2b0[];
@@ -88,10 +88,10 @@ void fn_7101061770() {
     InitHeaderIds(&g_unk_71729ffb60.ids);
     {
         CStrId n("CEditorPathSegment", true);
-        fn_710105402c(&g_unk_71729fe178, n, nullptr, nullptr, fn_7101053e24, nullptr);
+        fn_710105402c(&g_type_CEditorPathSegment, n, nullptr, nullptr, fn_7101053e24, nullptr);
     }
-    __cxa_atexit(fn_7100096604, &g_unk_71729fe178, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71729fe2b0, &g_unk_71729fe178);
+    __cxa_atexit(fn_7100096604, &g_type_CEditorPathSegment, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71729fe2b0, &g_type_CEditorPathSegment);
     fn_7101054330();
     fn_710009ec00(g_unk_71729fe2b1, g_unk_71729ffb60.field_0x30);
     fn_7101054c90();

@@ -7,4 +7,4 @@
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 namespace base::serialization { enum class EPersistence : s32; }
-template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
+template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_type_base_serialization_EPersistence");

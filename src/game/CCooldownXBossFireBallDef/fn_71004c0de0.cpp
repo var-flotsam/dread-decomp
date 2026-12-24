@@ -48,7 +48,7 @@ void fn_71004b6714();
 extern char g_unk_71726d5aa0[];
 extern char g_unk_71726d5aa1[];
 UnkEnumType* fn_71004b6c1c();
-extern UnkEnumType g_unk_71726d5aa8;
+extern UnkEnumType g_type_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef;
 void fn_71004b6cf8(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726d5c18[];
 extern char g_unk_71726d5c19[];
@@ -121,10 +121,10 @@ void CCooldownXBossFireBallDef_InitStatics() {
     fn_710009ec00(g_unk_71726d5aa1, fn_71004b6c1c());
     {
         CStrId n("base::global::CRntVector<std::unique_ptr<CCooldownXBossFireWallDef>>", true);
-        fn_71004b6cf8(&g_unk_71726d5aa8, n, nullptr, nullptr);
+        fn_71004b6cf8(&g_type_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef, n, nullptr, nullptr);
     }
-    __cxa_atexit(fn_710009891c, &g_unk_71726d5aa8, g_unk_7101a19000);
-    fn_710009ec00(g_unk_71726d5c18, &g_unk_71726d5aa8);
+    __cxa_atexit(fn_710009891c, &g_type_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef, g_unk_7101a19000);
+    fn_710009ec00(g_unk_71726d5c18, &g_type_CRntVector_std_unique_ptr_CCooldownXBossFireWallDef);
     fn_710009ec00(g_unk_71726d5c19, fn_71004b6ed8());
     fn_710009ec00(g_unk_71726d5c1a, fn_71004b6fb4());
     {

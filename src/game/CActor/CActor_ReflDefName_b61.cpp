@@ -26,7 +26,7 @@ struct UnkActorIds_b61 {
     ReflectedObject* def;                 // 0x28
 };
 
-UnkReflValue fn_710023e1ac(void*, char* obj) {
+UnkReflValue CActor_InvokeGetter_sActorDefName(void*, char* obj) {
     auto* self = *reinterpret_cast<UnkActorIds_b61**>(obj + 8);
     const base::global::CStrId* value = &base::global::CStrId::Empty();
     if (self->name != &g_string_pool->empty && self->path != &g_file_path_pool->empty) {
