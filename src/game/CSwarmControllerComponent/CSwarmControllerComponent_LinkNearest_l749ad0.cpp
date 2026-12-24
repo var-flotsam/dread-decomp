@@ -13,11 +13,6 @@ struct UnkSwarmPair_ovb6 {
     u32 b;
 };
 
-
-static inline bool operator==(const UnkSwarmPair_ovb6& x, const UnkSwarmPair_ovb6& y) {
-    return x.b == y.b && x.a == y.a;
-}
-
 using UnkSwarmWordsAndPairs_ovb6 = base::global::CRntSmallDictionary<UnkSwarmPair_ovb6, u32>;
 using UnkSwarmPairs2_ovb6 = base::global::CRntSmallDictionary<UnkSwarmPair_ovb6, UnkSwarmPair_ovb6>;
 void fn_710074e938(UnkSwarmWordsAndPairs_ovb6* self, u32 n);

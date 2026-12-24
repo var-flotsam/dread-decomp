@@ -62,7 +62,7 @@ struct UnkHigherTotal_l51cf50 {
 
 namespace {
 // The order of the open heap: the lowest total comes first.
-struct OpenOrder : UnkHigherTotal_l51cf50 {};
+struct OpenOrder_l51cf50 : UnkHigherTotal_l51cf50 {};
 }  // namespace
 
 typedef base::UnkCountedArray<UnkPathNode_l51cf50*, 100> UnkPathNodeRefs_l51cf50;
@@ -109,7 +109,7 @@ bool fn_710051cf50(UnkPathSearch_l51cf50* self, UnkPathNode_l51cf50* node) {
         open->parent = node;
         open->cost = cost;
         open->estimate = estimate;
-        std::make_heap(self->open.begin(), self->open.end(), OpenOrder());
+        std::make_heap(self->open.begin(), self->open.end(), OpenOrder_l51cf50());
         return true;
     }
 
@@ -129,6 +129,6 @@ bool fn_710051cf50(UnkPathSearch_l51cf50* self, UnkPathNode_l51cf50* node) {
     added->estimate = estimate;
     *self->open.end() = added;
     ++self->open.count;
-    std::push_heap(self->open.begin(), self->open.end(), OpenOrder());
+    std::push_heap(self->open.begin(), self->open.end(), OpenOrder_l51cf50());
     return true;
 }

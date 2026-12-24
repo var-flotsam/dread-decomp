@@ -30,8 +30,8 @@ address,size,name,name_source,subsystem,status
 0x7100802b1c,388,CAreaFXComponent::refl_InitClass,reflection,game/components,O
 0x7100802ca0,164,CAreaFXComponent_Destroy,inferred,game/components?,O
 0x7100802d44,172,CAreaFXComponent_DestroyAndDelete,inferred,game/components?,O
-0x7100802df0,596,fn_7100802df0,unknown,game/components?,U
-0x7100803044,848,fn_7100803044,unknown,game/components?,U
+0x7100802df0,596,fn_7100802df0,unknown,game/components?,O
+0x7100803044,848,fn_7100803044,unknown,game/components?,O
 0x7100803394,252,fn_7100803394,unknown,game/components?,O
 0x7100803490,348,CAreaFXComponent_InitFromCharClassAndLoadModel,inferred,game/components?,O
 0x71008035ec,188,CAreaFXComponent_ClearModelSlots,inferred,game/components?,O
@@ -173,8 +173,8 @@ address,size,name,name_source,subsystem,status
 0x710080706c,336,CChozombieFXComponent_CreateModel,inferred,game/components?,O
 0x71008071bc,516,fn_71008071bc,unknown,game/components?,M
 0x71008073c0,368,fn_71008073c0,unknown,game/components?,O
-0x7100807530,1128,fn_7100807530,unknown,game/components?,U
-0x7100807998,812,fn_7100807998,unknown,game/components?,U
+0x7100807530,1128,fn_7100807530,unknown,game/components?,O
+0x7100807998,812,fn_7100807998,unknown,game/components?,O
 0x7100807cc4,28,CChozombieFXComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100807ce0,132,fn_7100807ce0,unknown,game/components?,O
 0x7100807d64,4,fn_7100807d64,unknown,game/components?,O
@@ -201,7 +201,7 @@ address,size,name,name_source,subsystem,status
 0x710080c9bc,112,CHecathonPlanktonFXComponent_ClearModelParam,inferred,game/components?,O
 0x710080ca2c,1444,fn_710080ca2c,unknown,game/components?,O
 0x710080cfd0,84,fn_710080cfd0,unknown,game/components?,O
-0x710080d024,900,fn_710080d024,unknown,game/components?,U
+0x710080d024,900,fn_710080d024,unknown,game/components?,O
 0x710080d3a8,248,fn_710080d3a8,unknown,game/components?,O
 0x710080d4a0,6092,fn_710080d4a0,unknown,game/components?,O
 0x710080ec6c,28,CHecathonPlanktonFXComponent::refl_GetDynamicClass,reflection,game/components,O
@@ -224,7 +224,7 @@ address,size,name,name_source,subsystem,status
 0x710080f184,256,CScorpiusFXComponent_Destroy,inferred,game/components?,O
 0x710080f284,264,CScorpiusFXComponent_DestroyAndDelete,inferred,game/components?,O
 0x710080f38c,56,fn_710080f38c,unknown,game/components?,O
-0x710080f3c4,260,fn_710080f3c4,unknown,game/components?,U
+0x710080f3c4,260,fn_710080f3c4,unknown,game/components?,O
 0x710080f4c8,348,CScorpiusFXComponent_CreateGasEffects,inferred,game/components?,O
 0x710080f624,236,CScorpiusFXComponent_ReleaseGasEffects,inferred,game/components?,O
 0x710080f710,240,fn_710080f710,unknown,game/components?,O
@@ -900,7 +900,7 @@ address,size,name,name_source,subsystem,status
 0x710082a500,372,fn_710082a500,unknown,game/components?,O
 0x710082a674,200,fn_710082a674,unknown,game/components?,O
 0x710082a73c,320,fn_710082a73c,unknown,game/components?,O
-0x710082a87c,984,fn_710082a87c,unknown,game/components?,U
+0x710082a87c,984,fn_710082a87c,unknown,game/components?,O
 0x710082ac54,1112,fn_710082ac54,unknown,game/components?,U
 0x710082b0ac,28,CMovableGrapplePointComponent::refl_GetDynamicClass,reflection,game/components,O
 0x710082b0c8,132,fn_710082b0c8,unknown,game/components?,O
@@ -1390,7 +1390,7 @@ address,size,name,name_source,subsystem,status
 0x710083f32c,1140,fn_710083f32c,unknown,game/components?,O
 0x710083f7a0,16,fn_710083f7a0,unknown,game/components?,O
 0x710083f7b0,1348,fn_710083f7b0,unknown,game/components?,U
-0x710083fcf4,880,fn_710083fcf4,unknown,game/components?,U
+0x710083fcf4,880,fn_710083fcf4,unknown,game/components?,O
 0x7100840064,280,fn_7100840064,unknown,game/components?,O
 0x710084017c,304,fn_710084017c,unknown,game/components?,O
 0x71008402ac,504,fn_71008402ac,unknown,game/components?,O
@@ -2270,7 +2270,7 @@ address,size,name,name_source,subsystem,status
 0x710086b2bc,188,fn_710086b2bc,unknown,game/components?,m
 0x710086b378,2516,fn_710086b378,unknown,game/components?,U
 0x710086bd4c,532,fn_710086bd4c,unknown,game/components?,U
-0x710086bf60,696,fn_710086bf60,unknown,game/components?,U
+0x710086bf60,696,fn_710086bf60,unknown,game/components?,O
 0x710086c218,1360,fn_710086c218,unknown,game/components?,O
 0x710086c768,64,CHeatableShieldComponent_ResetAllEntries,inferred,game/components?,O
 0x710086c7a8,136,fn_710086c7a8,unknown,game/components?,O
@@ -3433,7 +3433,7 @@ address,size,name,name_source,subsystem,status
 0x710089e244,252,fn_710089e244,unknown,game/components?,O
 0x710089e340,184,CCharClassSteamJetComponent_CacheCharClassAndApplyDefaults,inferred,game/components?,O
 0x710089e3f8,968,fn_710089e3f8,unknown,game/components?,O
-0x710089e7c0,1040,fn_710089e7c0,unknown,game/components?,U
+0x710089e7c0,1040,fn_710089e7c0,unknown,game/components?,m
 0x710089ebd0,440,fn_710089ebd0,unknown,game/components?,m
 0x710089ed88,204,fn_710089ed88,unknown,game/components?,O
 0x710089ee54,124,fn_710089ee54,unknown,game/components?,O
@@ -4389,7 +4389,7 @@ address,size,name,name_source,subsystem,status
 0x71008d5e68,12,fn_71008d5e68,unknown,game/components?,O
 0x71008d5e74,1196,fn_71008d5e74,unknown,game/components?,O
 0x71008d6320,688,fn_71008d6320,unknown,game/components?,O
-0x71008d65d0,1124,fn_71008d65d0,unknown,game/components?,U
+0x71008d65d0,1124,fn_71008d65d0,unknown,game/components?,O
 0x71008d6a34,400,fn_71008d6a34,unknown,game/components?,O
 0x71008d6bc4,368,fn_71008d6bc4,unknown,game/components?,O
 0x71008d6d34,4,fn_71008d6d34,unknown,game/components?,O
@@ -4403,7 +4403,7 @@ address,size,name,name_source,subsystem,status
 0x71008d89b0,220,fn_71008d89b0,unknown,game/components?,O
 0x71008d8a8c,2988,fn_71008d8a8c,unknown,game/components?,O
 0x71008d9638,16,fn_71008d9638,unknown,game/components?,O
-0x71008d9648,1228,fn_71008d9648,unknown,game/components?,U
+0x71008d9648,1228,fn_71008d9648,unknown,game/components?,O
 0x71008d9b14,16,fn_71008d9b14,unknown,game/components?,O
 0x71008d9b24,56,fn_71008d9b24,unknown,game/components?,O
 0x71008d9b5c,1016,fn_71008d9b5c,unknown,game/components?,O

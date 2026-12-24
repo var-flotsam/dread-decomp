@@ -8,6 +8,7 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMatrix4_b0233.h"
+#include "game/UnkTimelineRun.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "../../../src/game_5821e4/UnkStatics_710113f730.h"
@@ -17,7 +18,6 @@ struct CGrabComponent;
 struct UnkGrabTarget_l13cf3c;
 struct UnkMoveState_l9788f4;
 struct UnkMoveSource_l9788f4;
-struct UnkTimelineEntries_ovb0044;
 
 struct UnkTimelineEntry_ovb0044 {
     void* vtable;
@@ -26,15 +26,13 @@ struct UnkTimelineEntry_ovb0044 {
     f32 end;    // 0x14
 };
 
-struct UnkTimelineRun_ovb0044 {
-    UnkTimelineEntry_ovb0044** first;
-    s64 count;
-
-    UnkTimelineRun_ovb0044(UnkTimelineEntry_ovb0044** f, s64 n) : first(f), count(n) {}
-    UnkTimelineRun_ovb0044(const UnkTimelineRun_ovb0044& o) : first(o.first), count(o.count) {}
+// The animation, as far as its timeline entries.
+struct UnkAnimEntries_l13e31c {
+    u8 pad_0x0[0x170];
+    UnkTimelineEntry_ovb0044** entries;  // 0x170, a vector's data and count
+    u32 count;
 };
 
-UnkTimelineRun_ovb0044 fn_710006b990(UnkTimelineEntries_ovb0044* self, u64 id);
 void CGrabComponent_ProbeTargetColliderPosition(CGrabComponent* self, Transform* out, UnkGrabTarget_l13cf3c* target, const Transform* from,
                    const base::math::Vector3* a, const base::math::Vector3* b, f32 radius);
 
@@ -178,7 +176,7 @@ void fn_710113e31c(UnkGrabComponent_l13e31c* self, f32 dt, UnkGrabTarget_l13e31c
         void* animation = fn_7101177d2c(target->animation, kGrabPositionOffsetTrack);
         u64 offset_track = reinterpret_cast<u64>(fn_7100bfded8());
         UnkTimelineRun_ovb0044 run = fn_710006b990(
-            reinterpret_cast<UnkTimelineEntries_ovb0044*>(static_cast<u8*>(animation) + 0x170), offset_track);
+            reinterpret_cast<UnkTimelineEntries_ovb0044*>(&static_cast<UnkAnimEntries_l13e31c*>(animation)->entries), offset_track);
         if (run.count) {
             const UnkTimelineEntry_ovb0044* track = *run.first;
             f32 start = track->start;

@@ -698,7 +698,7 @@ address,size,name,name_source,subsystem,status
 0x7100e3c3c4,220,fn_7100e3c3c4,unknown,unknown,O
 0x7100e3c4a0,500,base::reflection::refl_InitType<base::global::CRntVector<CMinimapData::SMovingMagnetSurfaceData>>,reflection,engine/reflection,O
 0x7100e3c6a0,812,fn_7100e3c6a0,unknown,game/core?,m
-0x7100e3c9d0,1296,fn_7100e3c9d0,unknown,game/components?,U
+0x7100e3c9d0,1296,fn_7100e3c9d0,unknown,game/components?,O
 0x7100e3cee0,408,fn_7100e3cee0,unknown,unknown,m
 0x7100e3d080,2088,fn_7100e3d080,unknown,unknown,O
 0x7100e3d8a8,356,fn_7100e3d8a8,unknown,game/world?,O
@@ -3238,7 +3238,7 @@ address,size,name,name_source,subsystem,status
 0x7100ebfa7c,720,fn_7100ebfa7c,unknown,unknown,O
 0x7100ebfd4c,580,fn_7100ebfd4c,unknown,ai/navmesh?,O
 0x7100ebff90,2292,fn_7100ebff90,unknown,ai/navmesh?,O
-0x7100ec0884,1180,fn_7100ec0884,unknown,ai/navmesh?,U
+0x7100ec0884,1180,fn_7100ec0884,unknown,ai/navmesh?,O
 0x7100ec0d20,164,fn_7100ec0d20,unknown,unknown,O
 0x7100ec0dc4,256,fn_7100ec0dc4,unknown,unknown,O
 0x7100ec0ec4,628,fn_7100ec0ec4,unknown,unknown,O

@@ -314,7 +314,7 @@ address,size,name,name_source,subsystem,status
 0x7100511f04,2056,fn_7100511f04,unknown,ai/behaviortree?,U
 0x710051270c,1160,fn_710051270c,unknown,ai/behaviortree?,U
 0x7100512b94,716,fn_7100512b94,unknown,ai/behaviortree?,O
-0x7100512e60,788,fn_7100512e60,unknown,ai/behaviortree?,U
+0x7100512e60,788,fn_7100512e60,unknown,ai/behaviortree?,O
 0x7100513174,264,fn_7100513174,unknown,ai/behaviortree?,O
 0x710051327c,556,fn_710051327c,unknown,ai/behaviortree?,O
 0x71005134a8,540,fn_71005134a8,unknown,ai/behaviortree?,O
@@ -380,7 +380,7 @@ address,size,name,name_source,subsystem,status
 0x71005154dc,368,fn_71005154dc,unknown,ai/behaviortree?,O
 0x710051564c,272,fn_710051564c,unknown,ai/behaviortree?,O
 0x710051575c,424,fn_710051575c,unknown,ai/behaviortree?,O
-0x7100515904,964,fn_7100515904,unknown,ai/behaviortree?,U
+0x7100515904,964,fn_7100515904,unknown,ai/behaviortree?,O
 0x7100515cc8,232,fn_7100515cc8,unknown,ai/behaviortree?,O
 0x7100515db0,8,fn_7100515db0,unknown,ai/behaviortree?,O
 0x7100515db8,288,fn_7100515db8,unknown,ai/behaviortree?,O
@@ -437,7 +437,7 @@ address,size,name,name_source,subsystem,status
 0x7100518ef4,340,fn_7100518ef4,unknown,ai/behaviortree?,O
 0x7100519048,464,fn_7100519048,unknown,ai/behaviortree?,O
 0x7100519218,392,CEmmySearchingAction_TryStartSearch,inferred,ai/behaviortree?,O
-0x71005193a0,1100,fn_71005193a0,unknown,ai/behaviortree?,U
+0x71005193a0,1100,fn_71005193a0,unknown,ai/behaviortree?,O
 0x71005197ec,8,fn_71005197ec,unknown,ai/behaviortree?,O
 0x71005197f4,852,fn_71005197f4,unknown,ai/behaviortree?,O
 0x7100519b48,172,fn_7100519b48,unknown,ai/behaviortree?,O
@@ -450,7 +450,7 @@ address,size,name,name_source,subsystem,status
 0x710051ade4,1196,fn_710051ade4,unknown,ai/behaviortree?,O
 0x710051b290,792,fn_710051b290,unknown,ai/behaviortree?,O
 0x710051b5a8,1372,fn_710051b5a8,unknown,ai/behaviortree?,O
-0x710051bb04,1152,fn_710051bb04,unknown,ai/behaviortree?,U
+0x710051bb04,1152,fn_710051bb04,unknown,ai/behaviortree?,O
 0x710051bf84,100,fn_710051bf84,unknown,ai/behaviortree?,O
 0x710051bfe8,48,fn_710051bfe8,unknown,ai/behaviortree?,O
 0x710051c018,1336,fn_710051c018,unknown,ai/behaviortree?,O
@@ -460,14 +460,14 @@ address,size,name,name_source,subsystem,status
 0x710051c5dc,96,fn_710051c5dc,unknown,ai/behaviortree?,O
 0x710051c63c,128,fn_710051c63c,unknown,ai/behaviortree?,O
 0x710051c6bc,84,fn_710051c6bc,unknown,ai/behaviortree?,O
-0x710051c710,672,fn_710051c710,unknown,ai/behaviortree?,U
+0x710051c710,672,fn_710051c710,unknown,ai/behaviortree?,O
 0x710051c9b0,396,fn_710051c9b0,unknown,ai/behaviortree?,O
 0x710051cb3c,268,fn_710051cb3c,unknown,ai/behaviortree?,O
 0x710051cc48,4,operator.delete,symbol,ai/behaviortree?,O
 0x710051cc4c,16,fn_710051cc4c,unknown,ai/behaviortree?,O
 0x710051cc5c,380,fn_710051cc5c,unknown,ai/behaviortree?,O
 0x710051cdd8,376,fn_710051cdd8,unknown,ai/behaviortree?,O
-0x710051cf50,996,fn_710051cf50,unknown,ai/behaviortree?,U
+0x710051cf50,996,fn_710051cf50,unknown,ai/behaviortree?,O
 0x710051d334,8,behaviortree::CEmmySearchingAction::refl_Equals,reflection,ai/behaviortree,O
 0x710051d33c,8,behaviortree::CEmmySearchingAction::refl_Hash,reflection,ai/behaviortree,O
 0x710051d344,28,behaviortree::CEmmySearchingAction::refl_TypeOf,reflection,ai/behaviortree,O
