@@ -29,20 +29,20 @@ struct Attributes;  // an element's attributes (base/reflection/ReflectedAttribu
 
 // Type-erased per-type functions a descriptor points to (CType+0x28..+0x68). Signatures are
 // inferred from the code shapes in main; the roles in the comments are guesses.
-using CopyConstructFn = void (*)(void* dst, const void* src);  // copy-constructs (0x30) / moves (0x38)
+using CopyConstructFn = void (*)(void* dst, const void* src);  // copy-constructs (0x30) / move-constructs (0x38)
 using DestroyFn = void (*)(void* obj);                         // destroys in place (complete dtor)
-using AssignFn = void* (*)(void* dst, const void* src);        // assigns; null when not assignable
-using EqualsFn = bool (*)(const void* a, const void* b);       // compares (identity or always false)
+using AssignFn = void* (*)(void* dst, const void* src);        // assigns, or returns null and assigns nothing
+using EqualsFn = bool (*)(const void* a, const void* b);       // whether two values are equal
 using HashFn = s32 (*)();                                      // returns -1 for every class
 using TypeOfFn = const CType& (*)(const void* obj);            // the object's dynamic class
 // The two functions a class getter passes in. Both receive the descriptor: the first
 // (CType+0x70) adds class attributes to the container at CType+0x80, the second (CClass+0xe0)
-// registers member fields. Most of them are empty.
+// registers member fields. Many of them are empty.
 using ClassSetupFn = void (*)(CClass* cls);
 
 // Stand-ins for a reflected object's virtual interface, as far as the helpers use it. Most
 // classes put the dynamic class getter in vtable slot 0 and the destructor after it; a few
-// (CAIAction and relatives) start with the destructor and have the getter in slot 3. The getter's
+// (the AI and Samus actions, the media streams) start with the destructor and have the getter in slot 3. The getter's
 // own name is not known: refl_GetDynamicClass says what it returns, the class of the object as
 // opposed to the class a static T::refl_GetClass names.
 struct ReflectedObject {
@@ -181,8 +181,8 @@ static_assert(sizeof(CClass) == 0x138, "descriptor stride observed in .bss");
 
 }  // namespace base::reflection
 
-// Adds a type to the list its translation unit's static initialiser registers it in (the list
-// is a byte array in the unit's data, after the type objects; fn_710009ec00 is in CType's unit).
+// Adds a type to the front of the registry's one list, linked through CType::m_nextRegistered. The first argument is
+// not used: each static initialiser passes the address of a byte of its own.
 void fn_710009ec00(void* list, void* type);
 
 // Declares the tag type for one reflected class. INIT is the address of its descriptor

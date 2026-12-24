@@ -516,3 +516,22 @@ CCharClassChozoCommanderEnergyShardsAttack*,0x8,0x8,class CCharClassChozoCommand
 CCharClassChozoCommanderSentenceSphereAttack*,0x8,0x8,class CCharClassChozoCommanderSentenceSphereAttack;,"The character class of a CChozoCommanderSentenceSphereAttack, kept under its own type (its `chozo_commander_sentence_sphere_char_class`)."
 CCharClassChozoCommanderLandingSlamAttack*,0x8,0x8,class CCharClassChozoCommanderLandingSlamAttack;,"The character class of a CChozoCommanderLandingSlamAttack, kept under its own type (its `chozo_commander_landing_slam_char_class`)."
 CTentacle,0x40,0x8,reflected/CTentacle.h,A reflected class held by value: CCharClassScourgeAIComponent's `oTongue`.
+MovementStep,0x118,0x8,game/MovementStep.h,"One step of a character's movement, from where to where (CCharacterMovement's `step`); game/MovementStep.h says what it is."
+CharacterSweep,0x8,0x8,game/CharacterSweep.h,The sweep that moves a character's collider through the level (CCharacterMovement's `sweep`).
+SweepCallback,0x10,0x8,game/CharacterSweep.h,A callback a sweep makes into the movement it runs for (CCharacterMovement's `on_sweep_contact` and `on_sweep_done`).
+base::global::CRntVector<IgnoredObject>,0x28,0x8,game/CharacterSweep.h,The objects a character passes through for a time (CCharacterMovement's `ignored_objects`).
+base::NamedValues,0xb0,0x8,base/NamedValues.h,"A number set by named askers, the newest of which applies (CCharacterMovement's distances to a border)."
+AnalogInput,0xc,0x4,game/ActionInput.h,"How a stick is pushed (CInputComponent's `move`, `last_move` and `look`)."
+NamedQueue<ActionEvent>,0x48,0x8,game/ActionInput.h,The actions of one update (CInputComponent's `events`).
+NamedQueue<EInputAction>,0x48,0x8,game/ActionInput.h,The actions one button is bound to (CInputComponent's `button_actions`).
+base::LinkedList<ActionListener*>,0x30,0x8,game/ActionInput.h,Who hears of the player's actions (CInputComponent's `action_listeners`).
+base::LinkedList<InputBlock>,0x30,0x8,game/ActionInput.h,What is kept from the listeners (CInputComponent's `blocks`).
+ActionListener,0x50,0x8,game/ActionInput.h,What a component hears of the player's actions (CGunComponent's `action_listener`).
+"std::array<bool, 5>",0x5,0x1,game/ActionInput.h,Five flags (CInputComponent's `field_0xb04`).
+base::global::CRntVector<GunGroup>,0x28,0x8,game/GunMembers.h,The guns of each place (CGunComponent's `primary_groups` and `secondary_groups`).
+FireListeners,0x88,0x8,game/GunMembers.h,Who hears of a shot (CGunComponent's `fire_listeners`).
+ItemPickedCallback,0x18,0x8,game/GunMembers.h,A callback called with an item's name (CGunComponent's `item_picked`).
+TrackQuery,0x18,0x8,game/TrackQuery.h,What an animation component is asked for (CGunComponent's `cant_fire_track` and the three after it).
+base::global::CRntVector<SpinAttackHit>,0x28,0x8,game/GunMembers.h,What Samus's spinning body has hit (CSamusGunComponent's `spin_attack_hits`).
+LavaDropPattern,0x40,0x8,game/LavaDropPattern.h,"One pattern of the Cooldown X boss's lava drops, a CCooldownXBossLavaDropsDef, which has no header of its own yet (CCharClassCooldownXBossLavaDropsAttack's field_0x128)."
+base::global::CRntVector<std::unique_ptr<LavaDropPattern>>,0x28,0x8,game/LavaDropPattern.h,The owned patterns the lava drops attack chooses from (CCharClassCooldownXBossLavaDropsAttack::patterns); the collection base::global::CRntVector<std::unique_ptr<CCooldownXBossLavaDropsDef>>.

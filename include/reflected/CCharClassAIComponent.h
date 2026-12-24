@@ -42,7 +42,7 @@ public:
     base::global::CRntVector<std::unique_ptr<CEnemyPreset>> tPresets;  // 0x58
     // Documented unknown: a string only the constructor and destructor touch (data/documented_unknowns.csv)
     base::global::CRntString field_0x80;  // 0x80
-    bool can_pass_path_ends = true;  // 0xb0: whether the AI's movement may go past the ends of its path; when clear it is stopped at them (the name is inferred)
+    bool can_pass_path_ends = true;  // 0xb0: whether the AI's movement may go past the ends of its path by more than path_end_margin when no track lets it (the name is inferred)
     f32 path_end_margin = 0.0f;  // 0xb4: how far past the ends of its path the AI may move when it may not pass them (the name is inferred)
     // Documented unknown: three subclasses set it and nothing found reads it (data/documented_unknowns.csv)
     bool field_0xb8 = false;  // 0xb8
@@ -58,7 +58,7 @@ public:
     bool field_0xd0 = false;  // 0xd0
     // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
     f32 field_0xd4 = 0.16f;  // 0xd4
-    bool bumps_by_world_side = false;  // 0xd8: whether the owner's animation for bumping into its target goes by the side the target is on, left or right, not by whether it is in front of the owner or behind it (the name is inferred)
+    bool bumps_by_world_side = false;  // 0xd8: whether the owner's bumped action, played when its attack has hurt someone, is picked by the side its target is on, left or right, not by whether it is in front or behind (the name is inferred)
     base::global::CStrId sDefeatedEnemyClass;  // 0xe0
     // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
     bool field_0xe8 = true;  // 0xe8
@@ -102,8 +102,8 @@ public:
     base::math::CVector3D vCrazyFXPositionOffset = {};  // 0x180
     base::math::CVector3D vCrazyFXRotationOffset = {};  // 0x18c
     bool bWantsRotateOnMeleeCrazy = true;  // 0x198
-    bool melee_only_from_front = false;  // 0x199: whether a melee attack reaches the AI only when it is in front of the attacker; nothing was found that sets it (the name is inferred)
-    bool hanging_melee_only_from_front = false;  // 0x19a: the same for an attacker that hangs (CCharClassHangTrack), even when the AI flies, for which it is not so otherwise; nothing was found that sets it (the name is inferred)
+    bool melee_only_from_front = false;  // 0x199: narrows the area in which a melee attack reaches the AI to the side the attacker faces; nothing was found that sets it (the name is inferred)
+    bool hanging_melee_only_from_front = false;  // 0x19a: the same as melee_only_from_front for an AI that flies, when the attacker is in a CCharClassHangTrack; nothing was found that sets it (the name is inferred)
     bool bMeleeBigAIReaction = false;  // 0x19b: the reflected property bMeleeBigAIReaction's storage (the name is the property's)
     bool bAllowMultipleMeleeHits;  // 0x19c: the reflected property bAllowMultipleMeleeHits's storage (the name is the property's)
     f32 hanging_target_extra_path_distance = 0.0f;  // 0x1a0: extra distance from its path at which a hanging target still counts as reachable (the name is inferred)
@@ -164,7 +164,7 @@ public:
     bool bEndCanSeeThroughOpticCamo = false;  // 0x39a
     // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
     f32 field_0x39c = 2.0f;  // 0x39c
-    // Documented unknown: gates the AI component's lookup of the target's navigation-mesh entry, whose table has no name (data/documented_unknowns.csv)
+    // Documented unknown: gates the AI component's lookup of its spawn point's navigable shape in a table of the navigation mesh that has no name (data/documented_unknowns.csv)
     bool field_0x3a0 = true;  // 0x3a0
     // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
     bool field_0x3a1 = false;  // 0x3a1
@@ -229,7 +229,7 @@ public:
     f32 debug_label_scale = 0.8f;  // 0x4e0: the scale of the AI manager's label for this AI (the name is inferred)
     bool bAllowBlindAttackOnPush = false;  // 0x4e4
     base::global::CStrId sBlindAttackName;  // 0x4e8
-    bool stops_attack_on_subarea_change = true;  // 0x4f0: whether a subarea change stops the AI's running attack (the name is inferred from the two track classes the handler tests)
+    bool stops_attack_on_subarea_change = true;  // 0x4f0: whether a subarea change may stop the AI's running attack (the name is inferred from the two track classes the handler tests)
     bool bComputeSupportOnPath = true;  // 0x4f1
     f32 fMinBackSpaceToOverrideMeleeAction = -1.0f;  // 0x4f4
     f32 fMinDist2TargetToOverrideMeleeAction = -1.0f;  // 0x4f8

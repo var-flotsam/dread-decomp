@@ -29,10 +29,10 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPlasmaBeamGun() override;
-    // Documented unknown: the 8 bytes the class adds are never written or read; that they hold a flag, as CPowerBeamGun's do, is a guess (data/documented_unknowns.csv)
-    bool field_0x1880;  // 0x1880
+    bool blast_damages_hit_actor;  // 0x1880: whether the blast of a diffusion shot also damages the actor the shot itself hit: a shot clears it, and slots 0x170 and 0x178 set it when they report a hit (the name is inferred)
 };
 static_assert(sizeof(CPlasmaBeamGun) == 0x1888, "CPlasmaBeamGun size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CPlasmaBeamGun, blast_damages_hit_actor) == 0x1880, "CPlasmaBeamGun::blast_damages_hit_actor");
 #pragma GCC diagnostic pop

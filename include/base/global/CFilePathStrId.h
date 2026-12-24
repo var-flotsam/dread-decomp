@@ -53,7 +53,7 @@ public:
     // own that only the code using it includes (game/sound/SoundPathCopyTag.h).
     template <class Tag>
     CFilePathStrId(Tag, const CFilePathStrId& other);
-    // As CStrId's (StrIdBase::MoveFrom), on this pool (CEnvironmentData's move, fn_7100f44fd8).
+    // As CStrId::ReleaseAndTake, on this pool (CEnvironmentData's move, fn_7100f44fd8).
     CFilePathStrId& operator=(CFilePathStrId&& other) {
         StringPool* pool = g_file_path_pool;
         if (pool) {

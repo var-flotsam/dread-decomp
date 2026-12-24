@@ -3,8 +3,8 @@
 // Reflection attributes: (key, typed value) pairs attached to a type (CType+0x80) or to a
 // member field. The keys are guarded static objects named by their own strings
 // ("Description", "TrackGroup", ...); their getters are declared here under those names
-// (base::reflection::attr::Description()); the two keys whose values are of their own enum type are
-// PersistenceKey() and EditorModeDataFlowKey(). A value is passed type-erased, as its type descriptor
+// (base::reflection::attr::Description()); two of the keys whose values are of an enum type,
+// PersistenceKey() and EditorModeDataFlowKey(), are paired with that type in ReflectedFields.h. A value is passed type-erased, as its type descriptor
 // plus a pointer.
 //
 // AttributeKey, Attributes and TypedValueRef are our names for what they hold; the engine's names
@@ -41,12 +41,12 @@ enum class EAttributeTarget : s32 {
 
 // An attribute key: a guarded static built by its getter (refl_GetAttrKey<G>, UnkReflStatics.h)
 // from its name and its value type's descriptor. The destructor is out of line. The attribute registry
-// keeps a copy of every key (fn_710008f3b0 hands each key's getter result to fn_71000a5174, which appends
+// keeps a copy of nearly every key (fn_710008f3b0 and fn_7101042cc0 hand the getters' results to fn_71000a5174, which appends
 // the key's five members to the registry's keys by name); the attribute insertion and the attribute digest
 // read the copies.
 struct AttributeKey {
     base::global::CStrId name;
-    const CType* type;  // the value type
+    const CType* type;  // the value type, or null
     // What the attribute may be attached to, a bit per EAttributeTarget. The insertion
     // (src/base/reflection/UnkReflAttrs.cpp) takes a new value only when the registry's copy has the bit of
     // the element's target; the keys' values are small masks: 0x2 (Variable) in most, then 0x1, 0x8, 0x6,
@@ -68,7 +68,7 @@ struct AttributeKey {
     ~AttributeKey();
 };
 static_assert(sizeof(AttributeKey) == 0x18, "AttributeKey layout");
-struct Attributes;   // an element's attributes (0x38 bytes), created on first use
+struct Attributes;   // an element's attributes (0x38 bytes)
 struct CVariable;    // a member field descriptor; its attributes are at +0x38
 // A reflected function (0xb8 bytes, in CClass+0x110). Getter/setter-backed fields register
 // one getter and one setter function and then a field that refers to them by index.
@@ -205,7 +205,7 @@ const u32& refl_GetEnumNot8() {
 
 // Attribute keys: guarded statics, each built by its getter from its name and value type.
 namespace base::reflection::attr {
-// The keys whose values are of their own enum type, "Persistence" and "EditorModeDataFlow"
+// Two keys whose values are of an enum type, "Persistence" and "EditorModeDataFlow"
 // (Persistence() and EditorModeDataFlow() in base/reflection/ReflectedFields.h pair each with that type).
 const AttributeKey& PersistenceKey();
 const AttributeKey& EditorModeDataFlowKey();
@@ -347,8 +347,8 @@ struct Attributes {
 static_assert(sizeof(Attributes) == 0x38, "Attributes layout");
 
 // A value of at most 8 bytes held in place, with its type (16 bytes; the name is inferred). Set through the type's
-// functions: the old value destroyed (CType::m_destroy), the new one constructed in `storage` (m_moveConstruct or
-// m_copyConstruct) and `type` set (fn_71000e8118, fn_71000e8180, fn_71000e7e54).
+// functions: the old value destroyed (CType::m_destroy), `type` set and the new value copy-constructed in `storage`
+// (fn_71000e8118, fn_71000e8180, fn_71000e7e54).
 struct InlineValue {
     u64 storage;
     const CType* type;
@@ -366,22 +366,21 @@ struct CVariable {
     u32 offset;
     const CType* type;
     // The property's accessors: first the index of each among the class's functions (CClass::m_functions; a u64,
-    // set by fn_71000e8118 and fn_71000e8180 when AddReflectedField is given one), then, once the class is set
+    // set by fn_71000e8118 and fn_71000e8180), then, once the class is set
     // up, a `const CFunction*` to it (fn_71000e7e54; null for index -1). Reading a property calls its getter's
     // Invoke; a field is writable, and so is a property with a setter, with a getter that returns a mutable
-    // reference, or with a getter and a type that is a pointer to something not const (fn_71000e7354).
+    // reference, or with a getter and a pointer type whose pointee has bit 1 of CType::m_flags clear (fn_71000e7354).
     InlineValue getter;
     InlineValue setter;
     // The field's attributes: their default type is the field's type.
     Attributes attrs;
-    // The attributes of a collection field's elements (no default type): the keys registered here are
-    // element-level ones (AfterElementDeserialization, TypeSelectionEnabled on vectors of pointers, eLinkTarget
-    // and bWeakLink on vectors of links, FileFilter, AssetType).
+    // The attributes of a collection field's elements (no default type), such as
+    // AfterElementDeserialization, TypeSelectionEnabled and eLinkTarget.
     Attributes element_attrs;
     // Two flags the field's constructor clears with one 16-bit store (fn_71000e6e4c) and the copy copies
-    // (fn_71000e6fd8). The first says the field is its parent class's (the name is inferred): the class's
-    // finalization (fn_7100096884) sets it, clearing the second with the same store, on each copy of a parent's
-    // field it adds to the class (CFunction::inherited is the same for functions). CDaivoAIComponent's fields set
+    // (fn_71000e6fd8). The first says the field is also its parent class's (the name is inferred): the class's
+    // finalization (fn_7100096884) sets it, clearing the second with the same store, on every field it takes from the
+    // parent, a copy or, through fn_71000e7f74, the class's own (CFunction::inherited is the same for functions). CDaivoAIComponent's fields set
     // the second on the inherited field they show under another name (fn_71004ded68); no function of the
     // reflection reads it, so what it means is not shown.
     bool inherited;
@@ -414,7 +413,7 @@ using FunctionInvoker = CTypedValue (*)(void* data, void* object, FunctionArgume
 
 // A reflected function (CFunction is the engine's name; 0xb8 bytes, CClass::m_functions). A polymorphic class:
 // its virtual table (0x7101a1b460) holds a type-info entry and 14 slots, and no other table derives from it. The
-// slots are matched as free functions under their addresses (the destructor in
+// slots are matched as free functions under their addresses (the destructor and Invoke in
 // src/base/reflection/reflection_FunctionAttrs_ovb0102.cpp, the rest generated); the virtual functions' names and
 // the member names are inferred from what each does.
 struct CFunction {  // vtable g_unk_7101a1b460
@@ -468,13 +467,12 @@ struct CFunction {  // vtable g_unk_7101a1b460
     // fn_710009b594, which adds the parent's attributes to the class's own, when it has one. No registration sets
     // it.
     bool inherited;
-    // Documented unknown (data/documented_unknowns.csv): cleared with `inherited`, copied by the move
+    // Documented unknown (data/documented_unknowns.csv): cleared with `inherited`, copied by the copy
     // constructor, read only by slot 4, set nowhere in the binary.
     bool field_0xb1;
-    // Two byte flags, at 0xb2 and 0xb3; the names are inferred. Four functions of the binary read them: the
+    // Two byte flags, at 0xb2 and 0xb3; the names are inferred. Three functions of the binary read them one by one: the
     // function's virtuals CFunction_ReturnsReference (slot 6: the first) and CFunction_ReturnsMutableReference
-    // (slot 7: the first and not the second), the move constructor, which copies both, and one unmatched
-    // function.
+    // (slot 7: the first and not the second), and the copy constructor (fn_710009a6e0), which copies both.
     // returns_reference: of the 1,117 registrations that set it, 1,116 have an invoker that ends by wrapping a
     // pointer to the result in place (the result constructor called with 1 as its last argument), and every
     // registration of a non-void function that leaves it clear has one that wraps a copy (0 there).

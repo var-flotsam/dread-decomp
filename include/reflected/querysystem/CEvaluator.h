@@ -27,7 +27,7 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CEvaluator();
-    base::global::CStrId name;  // 0x8: the evaluator's name, one per evaluator class (the name is inferred)
+    base::global::CStrId name;  // 0x8: the evaluator's name, "XXXX" unless the derived constructor sets another (the name is inferred)
     f32 fWeight;  // 0x10
     base::global::CStrId sFunction;  // 0x18
 };

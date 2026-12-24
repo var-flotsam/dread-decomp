@@ -92,7 +92,7 @@ static_assert(__builtin_offsetof(UnkHitData_lac7f08, flags) == 0x3c, "hit");
 struct UnkMovementConfig_lac7f08 {
     u8 pad_0x0[0xec];
     bool move_owner_to_hit;  // 0xec
-    bool keep_hit_to_self;   // 0xed
+    bool allow_multiple_hits;  // 0xed
 };
 
 struct UnkMovement_lac7f08 {
@@ -191,7 +191,7 @@ s32 fn_7100ac7f08(UnkGrappleBeamHit_ovb0047* self_, void* object_, UnkGrappleHit
         owner->SetTransform(owner->transform, UnkTransformChange_lac7f08(1));
         owner->field_0x3b0 = true;
     }
-    if (!self->config->keep_hit_to_self)
+    if (!self->config->allow_multiple_hits)
         self->OnHit(object, hit);
     return result;
 }

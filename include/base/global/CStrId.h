@@ -63,15 +63,15 @@ inline void EnsureStringPool() {
 
 // Tag for the string-id constructors' always-inline definitions (base/global/StrIdInline.h): a device
 // of this tree to choose between the two definitions, not an engine type. Game code calls the
-// constructor out of line (fn_71000003d4); a few base library getters (base::file, base::animation)
-// have it inlined, with the string length folded.
+// constructor out of line (fn_71000003d4); some code has it inlined, with the string length folded
+// (StrIdInline.h lists where).
 struct StrIdInline {};
 
 }  // namespace base::global
 
 namespace base::global {
 
-// What every string id shares: the pointer and the constructor (fn_71000003d4). Its destructor is
+// The base of the global pool's string ids: the pointer and the constructor (fn_71000003d4). Its destructor is
 // trivial; CStrId releases the string in its own.
 class StrIdBase {
 public:
@@ -137,7 +137,7 @@ public:
         MoveFrom(other);
         return *this;
     }
-    // Matched in refl_RegisterNamed (fn_7100072940): `data` is read before `other.data`, and the
+    // Matched in the tunables' registration (fn_7100072940): `data` is read before `other.data`, and the
     // released id is reloaded for the release call (the game is built without type-based alias analysis, so
     // a store to the count may change `data`).
     CStrId& operator=(const CStrId& other) {

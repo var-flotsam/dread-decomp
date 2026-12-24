@@ -36,21 +36,20 @@ public:
     f32 ignore_damage_time = 0.0f;  // 0x58: the time for which hits still do no damage (the name is inferred, after CCharClassIgnoreDamageTrack)
     bool bCurrentLifeLocked;  // 0x5c: the property bCurrentLifeLocked of its reflection, which the getter reads here (the name is the property's)
     f32 ignore_reaction_time = 0.0f;  // 0x60: the time for which the owner still does not react to hits (the name is inferred)
-    bool invulnerable = false;  // 0x64: whether nothing hurts the owner (the name is inferred)
-    f32 invulnerable_time = 0.0f;  // 0x68: the time for which nothing hurts the owner (the name is inferred)
-    // Documented unknown: a flag beside the invulnerability that nothing found sets (data/documented_unknowns.csv)
-    bool field_0x6c = false;  // 0x6c
+    bool invulnerable = false;  // 0x64: whether the owner was made invulnerable, as SetInvulnerable does (the name is that function's)
+    f32 invulnerable_time = 0.0f;  // 0x68: the time left of an invulnerability like SetInvulnerableFor's, counted down by the update (the name is that function's)
+    bool invulnerable_with_reaction = false;  // 0x6c: the flag the reflected function SetInvulnerableWithReaction sets (the name is that function's)
     u32 state = 1;  // 0x70: 1 while the owner lives, 2 once it is dead (the name is inferred)
     f32 alive_time = 0.0f;  // 0x74: the time the owner has lived (the name is inferred)
     f32 dead_time = 0.0f;  // 0x78: the time since the owner died (the name is inferred)
-    base::global::CRntString default_impact_node;  // 0x80: the name of the model's node where a hit without a point shows (the name is SetDefaultImpactNode's)
+    base::global::CRntString default_impact_node;  // 0x80: the text SetDefaultImpactNode sets, "DC_Root" by default (the name is that function's)
     base::global::CRntString on_damaged_callback;  // 0xb0: the script function called when the owner is hurt (the name is inferred)
     bool bWantsCameraFXPreset;  // 0xe0
-    base::math::CVector3D damage_fx_offset;  // 0xe4: how far from the hit its effect shows (the name is SetDamageFXOffset's)
+    base::math::CVector3D damage_fx_offset;  // 0xe4: the three numbers SetDamageFXOffset sets (the name is that function's)
     f32 last_player_damage_time = 0.0f;  // 0xf0: when the player was last hurt by EDamageType::FIRE damage, renewed at most once a second (the name is inferred)
-    base::math::CVector3D last_damage_position;  // 0xf4: where the last hit struck (the name is inferred)
-    base::math::CVector3D last_damage_direction;  // 0x100: which way the last hit came (the name is inferred)
-    bool spawn_point_told = false;  // 0x10c: whether spawn_point knows of the death (the name is inferred)
+    base::math::CVector3D last_damage_position;  // 0xf4: where the last hit that gave a position struck (the name is inferred)
+    base::math::CVector3D last_damage_direction;  // 0x100: which way the last hit that gave a direction came (the name is inferred)
+    bool spawn_point_told = false;  // 0x10c: set once spawn_point, if there is one, has been told of the death (the name is inferred)
     u32 death_damage_flags = 0;  // 0x110: the flags of the hit that killed the owner (the name is inferred)
     base::DeferredSet<LifeChangeCallback> on_life_changed;  // 0x118: who is told when the life changes (the name is inferred)
     base::DeferredSet<ActorCallback> on_dead;  // 0x198: who is told when the owner dies (the name is inferred)
@@ -68,6 +67,7 @@ static_assert(offsetof(CLifeComponent, bCurrentLifeLocked) == 0x5c, "CLifeCompon
 static_assert(offsetof(CLifeComponent, ignore_reaction_time) == 0x60, "CLifeComponent::ignore_reaction_time");
 static_assert(offsetof(CLifeComponent, invulnerable) == 0x64, "CLifeComponent::invulnerable");
 static_assert(offsetof(CLifeComponent, invulnerable_time) == 0x68, "CLifeComponent::invulnerable_time");
+static_assert(offsetof(CLifeComponent, invulnerable_with_reaction) == 0x6c, "CLifeComponent::invulnerable_with_reaction");
 static_assert(offsetof(CLifeComponent, state) == 0x70, "CLifeComponent::state");
 static_assert(offsetof(CLifeComponent, alive_time) == 0x74, "CLifeComponent::alive_time");
 static_assert(offsetof(CLifeComponent, dead_time) == 0x78, "CLifeComponent::dead_time");

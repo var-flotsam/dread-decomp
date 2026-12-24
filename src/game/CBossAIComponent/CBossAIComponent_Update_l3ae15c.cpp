@@ -1,6 +1,6 @@
 // CBossAIComponent unit: the boss's update step. Unless the flag object at +0x14908 says otherwise, it
 // refreshes the life bar at +0x148f0, runs the boss's timers and helpers and counts how long the owner
-// stays near its landmark height, then runs the behaviour tree's step. Names and layouts are placeholders.
+// stays near the arena's limit on its target's side, then runs the behaviour tree's step. Names and layouts are placeholders.
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
@@ -39,9 +39,9 @@ struct UnkBossFlags_l3ae15c {
     bool field_0x50e;
 };
 
-struct UnkBossHeight_l3ae15c {
+struct UnkBossLimit_l3ae15c {
     bool enabled;
-    f32 y;
+    f32 x;
     u8 pad_0x8[0x8];
 };
 
@@ -49,9 +49,9 @@ struct UnkBossAI_l3ae15c {
     u8 pad_0x0[0x30];
     UnkActor* owner;
     u8 pad_0x38[0x14700 - 0x38];
-    f32 height_tolerance;              // 0x14700
-    UnkBossHeight_l3ae15c heights[2];  // 0x14704: below, above
-    f32 near_height_time;  // 0x14724
+    f32 arena_limit_dist;              // 0x14700
+    UnkBossLimit_l3ae15c limits[2];  // 0x14704: left, right
+    f32 near_limit_time;  // 0x14724
     u8 pad_0x14728[0x147e9 - 0x14728];
     bool field_0x147e9;
     u8 pad_0x147ea[0x2];
@@ -70,23 +70,23 @@ struct UnkBossAI_l3ae15c {
     // The life bar as the release functions see it (its first 0x10 bytes).
     UnkRenderItemPair_b64a2* LifeBarPair() { return reinterpret_cast<UnkRenderItemPair_b64a2*>(&life_bar); }
 };
-static_assert(__builtin_offsetof(UnkBossAI_l3ae15c, near_height_time) == 0x14724, "layout");
+static_assert(__builtin_offsetof(UnkBossAI_l3ae15c, near_limit_time) == 0x14724, "layout");
 static_assert(__builtin_offsetof(UnkBossAI_l3ae15c, field_0x147f4) == 0x147f4, "layout");
 static_assert(__builtin_offsetof(UnkBossAI_l3ae15c, flags) == 0x14908, "layout");
 
-// Whether the owner is within the tolerance of the height on the target's side (above or below it).
-static inline bool NearHeight(UnkBossAI_l3ae15c* self, UnkActor* target) {
-    if (!self->heights[0].enabled && !self->heights[1].enabled)
+// Whether the owner is near the arena's limit on the target's side, left or right.
+static inline bool NearLimit(UnkBossAI_l3ae15c* self, UnkActor* target) {
+    if (!self->limits[0].enabled && !self->limits[1].enabled)
         return false;
-    f32 y = self->owner->field_0x44;
-    if (target->field_0x44 > y) {
-        if (!self->heights[1].enabled)
+    f32 x = self->owner->field_0x44;
+    if (target->field_0x44 > x) {
+        if (!self->limits[1].enabled)
             return false;
-        return __builtin_fabsf(y - self->heights[1].y) < self->height_tolerance;
+        return __builtin_fabsf(x - self->limits[1].x) < self->arena_limit_dist;
     }
-    if (!self->heights[0].enabled)
+    if (!self->limits[0].enabled)
         return false;
-    return __builtin_fabsf(y - self->heights[0].y) < self->height_tolerance;
+    return __builtin_fabsf(x - self->limits[0].x) < self->arena_limit_dist;
 }
 
 void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt) {
@@ -129,11 +129,11 @@ void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt) {
     fn_71003ae428(reinterpret_cast<UnkStruct_71003ae428*>(self), self->field_0x147f4, false, false);
 
     UnkActor* target = fn_7100d7c990(self->owner);
-    bool near = target && NearHeight(self, target);
+    bool near = target && NearLimit(self, target);
     if (near)
-        self->near_height_time += dt;
+        self->near_limit_time += dt;
     else
-        self->near_height_time = 0.0f;
+        self->near_limit_time = 0.0f;
 
     fn_7100369c44(reinterpret_cast<UnkSelf_7100369c44*>(self), dt);
     CBossAIComponent_UpdateDamageFX(reinterpret_cast<UnkBossBlinkAI_ovb0102*>(self), dt);

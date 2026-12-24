@@ -9,7 +9,7 @@
 //
 // The string is a heap copy from `allocator` (the default allocator when null), unless
 // `borrowed` is set: then it points at memory the string doesn't own (fn_710007ecb4) and
-// assignments leave it alone. An empty string is null or points at g_rnt_string_empty_text.
+// assignments leave it alone. An empty string's text is null, or a one-byte block of its own.
 
 #include "base/global/CRntVector.h"
 #include "types.h"
@@ -67,7 +67,7 @@ static_assert(sizeof(CRntString) == 0x30, "CRntString layout");
 // __cxa_atexit registers for global strings, and the second step of destroying a string with
 // inline storage (after fn_710007ed40).
 void CRntString_Destroy(base::global::CRntString* self);
-// Copies [str, str + length) in (fn_710007ebc8).
+// Replaces the text with a copy of `str` up to its terminator, in a block sized by `length` (fn_710007ebc8).
 void CRntString_SetText(base::global::CRntString* self, const char* str, u32 length, s64 key);
 void CRntString_AppendChars(base::global::CRntString* self, const char* str, u32 length);  // appends
 // Appends another string's text (fn_710007f3b4, through fn_710007f3e4 with its data and length);
@@ -93,7 +93,7 @@ void CRntString_InitWithAllocator(base::global::CRntString* self, base::IAllocat
 // through fn_710007ebc8.
 void CRntString_AssignCString(base::global::CRntString* self, const char* str);
 void CRntString_Assign(base::global::CRntString* self, const base::global::CRntString* other);
-// Move-constructs from `other`, which is left empty: the heap copy and allocator are taken over,
+// Move-constructs from `other`: the heap copy and allocator are taken over, leaving `other` no text,
 // unless `other` allocates from an allocator it doesn't own (inline storage), when the text is
 // copied instead.
 void CRntString_MoveConstruct(base::global::CRntString* self, base::global::CRntString* other);

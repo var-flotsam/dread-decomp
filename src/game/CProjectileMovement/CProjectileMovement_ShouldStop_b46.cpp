@@ -1,6 +1,6 @@
 // CProjectileMovement unit (tools/tu_map.py unit 1623): whether the movement should end: its
 // timer (+0x520) runs down by `dt` and ends it when it runs out; otherwise, unless the owner's
-// flag at +0x1b5 is set or the range (+0x480) is negative, it ends when the target (the weak
+// flag at +0x1b5 is set or the range (+0x480) is negative, it ends when the shooter (the weak
 // handle at +0x230) is out of range, or there is none, and the owner query fn_7100d7bea0 fails.
 // Names and layouts are placeholders.
 #include "game/UnkActor.h"
@@ -11,7 +11,7 @@ struct UnkProjectileMovement7_b46a3 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1f8];
-    WeakHandle* target;  // 0x230
+    WeakHandle* shooter;  // 0x230
     u8 pad_0x238[0x248];
     f32 range;  // 0x480
     u8 pad_0x484[0x9c];
@@ -28,7 +28,7 @@ u32 fn_7100ac43ec(UnkProjectileMovement7_b46a3* self, f32 dt) {
     if (!reinterpret_cast<u8*>(owner)[0x1b5]) {
         f32 range = self->range;
         if (range >= 0.0f) {
-            WeakHandle* h = self->target;
+            WeakHandle* h = self->shooter;
             bool far = true;
             if (h && h->target) {
                 UnkActor* t = reinterpret_cast<UnkActor*>(h->target);
