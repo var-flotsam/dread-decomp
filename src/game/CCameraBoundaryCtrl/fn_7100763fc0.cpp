@@ -7,14 +7,15 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/tunable/CTunable.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU311.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
-#include "game/UnkWeakRefAt.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 static const f64 kPi = 3.14159265358979323846;
@@ -41,15 +42,9 @@ struct UnkBoundaryCollider_l763fc0 {
     void* owner;
 };
 
-struct UnkBoundaryObject_l763fc0 {
-    u8 pad_0x0[0xc30];
-    WeakHandle* ref_0xc30;
-    WeakHandle* ref_0xc38;
-};
-
 struct UnkBoundaryOwner_l763fc0 {
     u8 pad_0x0[0x10];
-    UnkBoundaryObject_l763fc0* object;
+    CCameraComponent* object;
 };
 
 struct UnkCameraBoundaryCtrl_l763fc0 {
@@ -155,9 +150,9 @@ void fn_7100763fc0(UnkCameraBoundaryCtrl_l763fc0* self) {
     if (!self->active || self->disabled)
         return;
 
-    UnkBoundaryObject_l763fc0* object = self->owner->object;
-    UnkBoundaryCollider_l763fc0* first = Target(object->ref_0xc30);
-    UnkBoundaryCollider_l763fc0* second = Target(object->ref_0xc38);
+    CCameraComponent* object = self->owner->object;
+    UnkBoundaryCollider_l763fc0* first = Target(object->field_0xc30);
+    UnkBoundaryCollider_l763fc0* second = Target(object->field_0xc38);
     if (!second || !first)
         return;
 
@@ -165,7 +160,7 @@ void fn_7100763fc0(UnkCameraBoundaryCtrl_l763fc0* self) {
                                  fn_7100d36a2c(AsShape(second)));
     if (!(hit.bits & 1)) {
         UnkBoundaryOwner_l763fc0* owner = self->owner;
-        fn_71010e6038(reinterpret_cast<UnkWeakRefAt<0xc30>*>(owner ? owner->object : nullptr), nullptr);
+        fn_71010e6038(owner ? owner->object : nullptr, nullptr);
         return;
     }
 

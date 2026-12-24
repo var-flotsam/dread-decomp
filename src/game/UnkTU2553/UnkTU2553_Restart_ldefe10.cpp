@@ -10,6 +10,7 @@
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/CCameraComponent.h"
 #include "game/CLiquidSimulationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -39,7 +40,6 @@ struct CSubAreaManager;
 struct UnkSoundHolder;
 struct UnkRefPtrArray;
 
-void CCameraComponent_RemoveAllQueuedCameras(void* self);
 void fn_7100debf3c(UnkGameManager* self);
 void fn_7100da2774(UnkRefPtrArray* self);
 
@@ -164,7 +164,7 @@ void fn_7100defe10(UnkGameManager* self) {
     CSubAreaManager_Reset(static_cast<CSubAreaManager*>(Instance(reinterpret_cast<void*&>(g_unk_7101d47360), 0xae8,
                                                          fn_7100ee1f34)));
     if (UnkGameManagerTarget* target = fn_7100decab0(self))
-        if (void* object = target->field_0x248)
+        if (CCameraComponent* object = target->field_0x248)
             CCameraComponent_RemoveAllQueuedCameras(object);
     fn_7100debf3c(self);
     fn_7100de6ee8(self);

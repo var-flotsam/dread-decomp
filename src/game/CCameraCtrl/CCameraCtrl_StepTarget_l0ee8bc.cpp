@@ -1,6 +1,7 @@
 // CCameraCtrl (unit 2693): applies a blend time to each object fn_71010e383c hands out for the
 // controller's current source, stopping at the first that does not accept more. A negative time
 // starts it with no blend. Names and layouts are placeholders.
+#include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
 #include "types.h"
 
@@ -37,7 +38,7 @@ struct UnkCamObject_l0ee8bc {
 // The counted weak link to the camera's target.
 struct UnkCamSource_l0ee8bc {
     u8 pad_0x0[0x10];
-    char* target;  // 0x10
+    CCameraComponent* target;  // 0x10
 };
 
 struct UnkCamCtrl_l0ee8bc {
@@ -47,7 +48,6 @@ struct UnkCamCtrl_l0ee8bc {
     UnkCamSource_l0ee8bc* source;  // 0xb0
 };
 
-u64 fn_71010e383c(char* p0);
 
 // The camera object of the controller's target, if it has one.
 inline UnkCamObject_l0ee8bc* CurrentObject(const UnkCamCtrl_l0ee8bc* self) {

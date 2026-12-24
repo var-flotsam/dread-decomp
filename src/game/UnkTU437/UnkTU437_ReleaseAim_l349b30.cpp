@@ -167,7 +167,7 @@ void fn_7100349b30(UnkAimComponent_l349b30* self, UnkAimWeapon_l349b30* gun) {
         if (self->state && self->state->kind == 3 && self->target && self->target->target) {
             UnkMelee_l349b30* melee = reinterpret_cast<UnkAimedEntity_l349b30*>(self->target->target)->melee;
             if (melee && melee->State() == 0) {
-                void* holder = fn_7100defcec(g_unk_7101d47310);
+                CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
                 if (holder) {
                     UnkCameraCtrl* current = fn_71010e2080(holder);
                     if (current && fn_710009d50c(current->vf_0x0(), fn_7100927674()))

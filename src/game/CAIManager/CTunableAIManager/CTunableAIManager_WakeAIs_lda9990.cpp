@@ -16,6 +16,7 @@
 #include "game/UnkTU308.h"
 #include "game/UnkTU341.h"
 #include "game_s2/UnkChargeComponent.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -70,11 +71,6 @@ struct UnkCamera_lda9990 {
     UnkFrustumView* frustum;
 };
 
-struct UnkView_lda9990 {
-    u8 pad_0x0[0x40];
-    UnkCamera_lda9990* camera;
-};
-
 // The tunable's member read here.
 struct UnkViewTunable_lda9990 {
     u8 pad_0x0[0x24];
@@ -96,9 +92,10 @@ inline bool IsKindOf(ReflectedObject* object) {
     return fn_710009d50c(object->refl_GetDynamicClass(), GetClass());
 }
 
-inline s32 TestSphere(const UnkView_lda9990* view, f32 radius, const CVector3D& center) {
+inline s32 TestSphere(const CCameraComponent* view, f32 radius, const CVector3D& center) {
     UnkViewSphere_lda9990 sphere(center, radius);
-    return fn_71001bab30(view->camera->frustum, reinterpret_cast<UnkBoundSphere*>(&sphere.record), nullptr);
+    return fn_71001bab30(static_cast<const UnkCamera_lda9990*>(view->field_0x40)->frustum,
+                         reinterpret_cast<UnkBoundSphere*>(&sphere.record), nullptr);
 }
 
 }  // namespace
@@ -129,7 +126,7 @@ void fn_7100da9990(UnkAIManager_da92b0* self_, bool visible_only, bool skip_spec
             }
         }
         if (visible_only) {
-            if (auto* view = static_cast<UnkView_lda9990*>(fn_7100defcec(g_unk_7101d47310))) {
+            if (auto* view = fn_7100defcec(g_unk_7101d47310)) {
                 const f32 radius = reinterpret_cast<const UnkViewTunable_lda9990&>(g_tunable_emmy_ai_component).view_radius;
                 if (TestSphere(view, radius, actor->GetPosition()) != 1)
                     continue;

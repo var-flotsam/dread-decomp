@@ -12,6 +12,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -73,11 +74,6 @@ struct UnkActorList_leed550 {
     u32 count;
 };
 
-struct UnkCameraComponent_leed550 {
-    u8 pad_0x0[0xc38];
-    UnkActorRef_leed550* boundary;
-};
-
 struct UnkBoundaryCtrl_leed550 : UnkCameraCtrl {
     u8 pad_0x28[0x210];
     base::math::CVector3D field_0x238;  // its position
@@ -124,13 +120,13 @@ void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b
     void* camera = MainCamera();
     if (!camera)
         return;
-    base::reflection::ReflectedObject* component = fn_7100d786c0(camera);
+    auto* component = reinterpret_cast<CCameraComponent*>(fn_7100d786c0(camera));
     if (!component)
         return;
     UnkCameraCtrl* ctrl = fn_71010e2080(component);
     if (!ctrl || !fn_710009d50c(ctrl->vf_0x0(), fn_7100763c7c()))
         return;
-    UnkActorRef_leed550* ref = reinterpret_cast<UnkCameraComponent_leed550*>(component)->boundary;
+    auto* ref = reinterpret_cast<UnkActorRef_leed550*>(component->field_0xc38);
     if (!ref)
         return;
     UnkActor_leed550* boundary = ref->actor;

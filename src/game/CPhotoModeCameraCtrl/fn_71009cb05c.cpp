@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
 #include "game/UnkCameraCtrl.h"
@@ -18,6 +19,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTypedValue.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -44,16 +46,10 @@ static inline void SetValue(CBlackboard* blackboard, const CStrId& section, cons
 struct UnkListedItem_710119ba7c;
 struct UnkItemListTag;
 using UnkItemList = base::UnkSList<UnkItemListTag>;
-const void* fn_71010e53ac(void* holder);
-
-struct UnkPhotoTuning_l9cb05c {
-    u8 pad_0x0[0xe4];
-    u32 field_0xe4;
-};
 
 struct UnkPhotoHolder_l9cb05c {
     u8 pad_0x0[0x10];
-    UnkPhotoTuning_l9cb05c* tuning;
+    CCameraComponent* tuning;
 };
 
 struct UnkVec3_l9cb05c {
@@ -76,9 +72,9 @@ struct UnkPhotoModeCameraCtrl_l9cb05c {
     u8 field_0xbe0;
     bool field_0xbe1;
     u8 pad_0xbe2[2];
-    u32 field_0xbe4;
+    f32 field_0xbe4;
 
-    void* Tuning() { return holder ? holder->tuning : nullptr; }
+    CCameraComponent* Tuning() { return holder ? holder->tuning : nullptr; }
 };
 static_assert(__builtin_offsetof(UnkPhotoModeCameraCtrl_l9cb05c, field_0xbc8) == 0xbc8, "");
 static_assert(__builtin_offsetof(UnkPhotoModeCameraCtrl_l9cb05c, field_0xbe4) == 0xbe4, "");

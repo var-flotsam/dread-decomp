@@ -11,6 +11,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"
 #include "game/UnkVec3Bits.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct UnkBossOwner_b49;
@@ -25,11 +26,6 @@ struct UnkPlace;
 struct UnkCamera_l54bcb8 {
     u8 pad_0x0[0x130];
     UnkFrustumView* frustum;  // 0x130
-};
-
-struct UnkPlayer_l54bcb8 {
-    u8 pad_0x0[0x40];
-    UnkCamera_l54bcb8* camera;  // 0x40
 };
 
 // A bounding sphere built on the stack (fn_710021688c builds it, fn_7100216934 tears it down).
@@ -122,8 +118,8 @@ inline base::math::CVector3D TargetPosition_l54bcb8(UnkActor* owner) {
     return pos;
 }
 
-// Whether the player's camera sees the owner within the current detection range.
-static inline bool IsSeen(UnkEmmyAI_l54bcb8* self, UnkPlayer_l54bcb8* player) {
+// Whether the camera sees the owner within the current detection range.
+static inline bool IsSeen(UnkEmmyAI_l54bcb8* self, CCameraComponent* camera) {
     f32 range;
     if (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(self))) {
         range = self->ranges.rangeView;
@@ -140,7 +136,8 @@ static inline bool IsSeen(UnkEmmyAI_l54bcb8* self, UnkPlayer_l54bcb8* player) {
     UnkActor* owner = self->owner;
     UnkVec3Bits center = UnkVec3Bits::CopyBits(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     fn_710021688c(range, reinterpret_cast<UnkScaledRecord*>(&sphere), reinterpret_cast<const u32*>(&center));
-    s32 side = fn_71001bab30(player->camera->frustum, reinterpret_cast<UnkBoundSphere*>(&sphere), nullptr);
+    s32 side = fn_71001bab30(static_cast<UnkCamera_l54bcb8*>(camera->field_0x40)->frustum,
+                              reinterpret_cast<UnkBoundSphere*>(&sphere), nullptr);
     fn_7100216934(reinterpret_cast<char*>(&sphere));
     return side != 1;
 }
@@ -148,8 +145,8 @@ static inline bool IsSeen(UnkEmmyAI_l54bcb8* self, UnkPlayer_l54bcb8* player) {
 static inline bool IsOutOfView(UnkEmmyAI_l54bcb8* self) {
     if (!fn_7100d7b184(reinterpret_cast<UnkBossOwner_b49*>(self->owner)))
         return false;
-    UnkPlayer_l54bcb8* player = static_cast<UnkPlayer_l54bcb8*>(fn_7100defcec(g_unk_7101d47310));
-    if (player && IsSeen(self, player))
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
+    if (camera && IsSeen(self, camera))
         return false;
     if (!fn_7100d7c990(self->owner))
         return true;

@@ -11,6 +11,7 @@
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2677.h"
 #include "base/snd/SoundHandle.h"
+#include "game/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -21,12 +22,6 @@ struct UnkCutscene;
 
 void fn_710119770c(UnkObj_710119770c* self, UnkActor_710119770c* actor);
 void fn_7101197d1c(UnkObj_710119770c* self);
-u64 fn_71010e4a98(void* self);
-u64 fn_71010e4aa0(void* self);
-void fn_71010e4aa8(void* self);
-void fn_71010e4ab0(void* self);
-void fn_71010e1b40(void* self);
-void fn_71010e1b78(void* self);
 
 struct UnkCutsceneEntry_l06a57c {
     u8 pad_0x0[0x18];
@@ -108,7 +103,7 @@ void fn_710106a57c(UnkCutscene_l06a57c* self) {
         fn_7100105a80(ref->sound, 0.0f, 0.0f);
         self->sound = g_unk_7108b6c460;
     }
-    if (void* player = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* player = fn_7100defcec(g_unk_7101d47310)) {
         if (fn_71010e4a98(player) >= 2 && Director()->IsCurrent(current)) {
             fn_71010e4aa8(player);
             fn_71010e1b40(player);

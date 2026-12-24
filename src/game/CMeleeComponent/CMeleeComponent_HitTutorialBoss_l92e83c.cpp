@@ -33,6 +33,7 @@
 #include "game/UnkVec3fOps.h"
 #include "game/UnkWeakRefAt.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -43,7 +44,6 @@ using base::math::Vector3;
 
 struct UnkMelee;
 struct UnkGun_ovb0091;
-struct UnkCommanderAI_l450950;
 struct UnkBigFistAI_l3e84bc;
 bool fn_710083e250(UnkGun_ovb0091* self, f32 value, bool flag);
 void fn_71003e84bc(UnkBigFistAI_l3e84bc* self);
@@ -174,13 +174,9 @@ struct UnkCameraLink_l92e83c {
     UnkCameraTarget_l92e83c* target;  // 0x130
 };
 
-struct UnkCameraHolder_l92e83c {
-    u8 pad_0x0[0x40];
-    void* entity;  // 0x40
-
-    const UnkXformNode* Node() const { return &static_cast<UnkCameraEntity_l92e83c*>(entity)->node; }
-    const Vector3& Target() const { return static_cast<UnkCameraLink_l92e83c*>(entity)->target->position; }
-};
+static inline const UnkXformNode* Node_710092e83c(const CCameraComponent* component) {
+    return &static_cast<const UnkCameraEntity_l92e83c*>(component->field_0x40)->node;
+}
 
 struct UnkMeleeCamera_l92e83c {
     void** vtable;
@@ -239,7 +235,7 @@ static inline void AttachEffect_710092e83c(void* effects, UnkFxObject_ovb0041* f
 }
 
 // The current camera when it is the melee camera.
-static inline UnkMeleeCamera_l92e83c* MeleeCamera_710092e83c(UnkCameraHolder_l92e83c* holder) {
+static inline UnkMeleeCamera_l92e83c* MeleeCamera_710092e83c(CCameraComponent* holder) {
     UnkCameraCtrl* camera = fn_71010e2080(holder);
     if (camera && fn_710009d50c(camera->vf_0x0(), fn_7100927674()))
         return reinterpret_cast<UnkMeleeCamera_l92e83c*>(camera);
@@ -308,9 +304,9 @@ void fn_710092e83c(void* component) {
     aim->field_0x691 = true;
     fn_710083e250(self->owner->gun, 1.5f, true);
 
-    UnkCameraHolder_l92e83c* holder = static_cast<UnkCameraHolder_l92e83c*>(fn_7100defcec(manager));
-    Vector3 view = fn_7100206154(const_cast<UnkXformNode*>(holder->Node()));
-    fn_7100450950(reinterpret_cast<UnkCommanderAI_l450950*>(holder));
+    CCameraComponent* holder = fn_7100defcec(manager);
+    Vector3 view = fn_7100206154(const_cast<UnkXformNode*>(Node_710092e83c(holder)));
+    fn_7100450950(holder);
     UnkMeleeCamera_l92e83c* camera = MeleeCamera_710092e83c(holder);
     if (!camera) {
         fn_71010e4168(holder, &GameManagerIdTable().field_0x1780, false);
@@ -318,7 +314,7 @@ void fn_710092e83c(void* component) {
     }
     if (camera) {
         camera->field_0x28f = true;
-        camera->position = holder->Target();
+        camera->position = static_cast<const UnkCameraLink_l92e83c*>(holder->field_0x40)->target->position;
         camera->distance = view.z + 80.0f;
         camera->field_0x30c = 53.0f;
         camera->field_0x310 = 0.96f;

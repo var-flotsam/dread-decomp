@@ -5,8 +5,10 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CAutofocusAimCameraCtrl.h"
 #include "game/CCameraCtrl.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,21 +33,6 @@ struct UnkCam_l723120 {
     CStrId id;  // 0x20
 };
 
-struct UnkCamNode_l723120 {
-    UnkCam_l723120* value;
-    UnkCamNode_l723120* next;
-};
-
-struct UnkCameraOwner_l723120 {
-    u8 pad_0x0[0x40];
-    void* field_0x40;
-    u8 pad_0x48[0x10];
-    u32 count;  // 0x58
-    UnkCamNode_l723120* head;
-    UnkCamNode_l723120* tail;
-    base::IAllocator* allocator;
-};
-
 // The id table's slot at +0x1d30 (UnkGameManagerIdTable does not name it yet).
 struct UnkIdTableSlot1d30_l723120 {
     u8 pad_0x0[0x1d30];
@@ -65,12 +52,18 @@ static inline bool IsAutofocusAim(UnkCam_l723120* camera) {
     return cls == &g_unk_717270f9b8;
 }
 
+using CtrlList = base::LinkedList<CCameraCtrl*>;
+
+static inline UnkCam_l723120* Camera(const CtrlList::Node* node) {
+    return reinterpret_cast<UnkCam_l723120*>(node->value);
+}
+
 // Unlinks `node` and frees it; the node after it, or null when it is not in the list.
-static inline UnkCamNode_l723120* Erase(UnkCameraOwner_l723120* self, UnkCamNode_l723120* node) {
-    UnkCamNode_l723120* prev = nullptr;
-    UnkCamNode_l723120* cur = self->head;
-    UnkCamNode_l723120* next;
-    UnkCamNode_l723120* last = nullptr;
+static inline CtrlList::Node* Erase(CtrlList* list, CtrlList::Node* node) {
+    CtrlList::Node* prev = nullptr;
+    CtrlList::Node* cur = list->first;
+    CtrlList::Node* next;
+    CtrlList::Node* last = nullptr;
     for (;;) {
         if (!cur)
             return nullptr;
@@ -83,42 +76,42 @@ static inline UnkCamNode_l723120* Erase(UnkCameraOwner_l723120* self, UnkCamNode
     }
     if (prev) {
         prev->next = next;
-        if (self->tail == node)
-            self->tail = prev;
+        if (list->last == node)
+            list->last = prev;
     } else {
-        self->head = next;
+        list->first = next;
     }
-    if (--self->count == 0) {
-        self->head = nullptr;
-        self->tail = nullptr;
+    if (--list->count == 0) {
+        list->first = nullptr;
+        list->last = nullptr;
     }
-    self->allocator->Free(node);
+    list->allocator->Free(node);
     return next;
 }
 
-void fn_7100723120(void* owner) {
-    UnkCameraOwner_l723120* self = static_cast<UnkCameraOwner_l723120*>(owner);
-    UnkCamNode_l723120* node = self->head;
+void fn_7100723120(CCameraComponent* self) {
+    CtrlList& list = self->field_0x50;
+    CtrlList::Node* node = list.first;
     while (node) {
-        UnkCam_l723120* camera = node->value;
+        UnkCam_l723120* camera = Camera(node);
         if (!camera || !IsAutofocusAim(camera)) {
             node = node->next;
             continue;
         }
-        if (self->head != node) {
-            node = Erase(self, node);
+        if (list.first != node) {
+            node = Erase(&list, node);
             continue;
         }
-        node->value->vf_0x38();
-        UnkCam_l723120* stopped = node->value;
+        Camera(node)->vf_0x38();
+        UnkCam_l723120* stopped = Camera(node);
         const UnkIdTableSlot1d30_l723120& table =
             reinterpret_cast<const UnkIdTableSlot1d30_l723120&>(GameManagerIdTable());
         bool was_default = stopped->id.data == table.field_0x1d30.data;
-        node = Erase(self, node);
-        while (node && node->value->vf_0x60())
-            node = Erase(self, node);
-        if (node && !node->value->vf_0x60()) {
-            UnkCam_l723120* next = node->value;
+        node = Erase(&list, node);
+        while (node && Camera(node)->vf_0x60())
+            node = Erase(&list, node);
+        if (node && !Camera(node)->vf_0x60()) {
+            UnkCam_l723120* next = Camera(node);
             if (!was_default || !next->field_0x18)
                 fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(next), self->field_0x40, true);
         }

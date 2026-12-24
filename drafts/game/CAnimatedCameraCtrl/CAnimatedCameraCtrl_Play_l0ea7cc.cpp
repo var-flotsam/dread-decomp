@@ -176,7 +176,7 @@ static_assert(__builtin_offsetof(UnkCameraShot_l0ea7cc, frame_rate) == 0xd8, "la
 
 struct UnkCameraHolderRef_l0ea7cc {
     u8 pad_0x0[0x10];
-    void* holder;  // 0x10
+    CCameraComponent* holder;  // 0x10
 };
 
 // Where a camera stands and looks.

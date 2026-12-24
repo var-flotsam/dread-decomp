@@ -245,7 +245,7 @@ void fn_7100ee5588(CSubAreaManager* manager) {
     UnkSubAreaMgr_lee5588* self = reinterpret_cast<UnkSubAreaMgr_lee5588*>(manager);
     if (reinterpret_cast<UnkGameManager_lee5588*>(g_unk_7101d47310)->field_0x4a0)
         return;
-    if (void* camera = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310)) {
         if (ReflectedObject* ctrl = fn_71010e37f4(camera)) {
             if (IsA<fn_71010e7f90>(ctrl))
                 return;

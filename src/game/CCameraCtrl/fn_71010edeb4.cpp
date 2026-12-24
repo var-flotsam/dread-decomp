@@ -1,18 +1,12 @@
 // CCameraCtrl's unit (tools/tu_map.py, unit 2693): advances a camera controller by `dt`: its clock, the
 // shared timer of what it follows (in the modes that run on a period), its blend weight and progress,
 // then runs its update (vf_0x48) and its finish step (vf_0xd0). Names and layouts are placeholders.
+#include "reflected/CCameraComponent.h"
 #include "types.h"
-
-// What the controller follows: a rate and a timer.
-struct UnkCameraFollowed_l0edeb4 {
-    u8 pad_0x0[0x25c];
-    f32 rate;   // 0x25c
-    f32 timer;  // 0x260
-};
 
 struct UnkCameraFollow_l0edeb4 {
     u8 pad_0x0[0x10];
-    UnkCameraFollowed_l0edeb4* followed;  // 0x10
+    CCameraComponent* followed;  // 0x10
 };
 
 struct UnkCameraCtrl_l0edeb4 {
@@ -61,27 +55,27 @@ void fn_71010edeb4(UnkCameraCtrl_l0edeb4* self, f32 dt) {
     self->clock += dt;
     bool update = true;
     if (self->mode == 0) {
-        self->follow->followed->timer += dt;
-        if (self->follow->followed->timer < self->period) {
+        self->follow->followed->field_0x260 += dt;
+        if (self->follow->followed->field_0x260 < self->period) {
             update = false;
         } else {
-            self->follow->followed->timer -= self->period;
-            self->progress = self->follow->followed->timer;
+            self->follow->followed->field_0x260 -= self->period;
+            self->progress = self->follow->followed->field_0x260;
         }
     } else if (self->mode == 1) {
-        self->follow->followed->timer += dt;
-        if (self->follow->followed->timer < self->period)
+        self->follow->followed->field_0x260 += dt;
+        if (self->follow->followed->field_0x260 < self->period)
             update = false;
         else
-            self->follow->followed->timer = 0.0f;
+            self->follow->followed->field_0x260 = 0.0f;
     }
     if (update)
         self->vf_0x48(dt, false);
 
-    self->weight = self->follow->followed->rate * dt;
+    self->weight = self->follow->followed->fCurrentInterp * dt;
     if (self->mode == 0) {
         self->progress = (self->progress + dt) * (1.0f - self->period);
-        f32 progress = self->progress * self->follow->followed->rate;
+        f32 progress = self->progress * self->follow->followed->fCurrentInterp;
         self->progress = !(progress >= 1.0f) ? progress : 1.0f;
         self->weight = self->progress;
     } else if (self->mode == 2) {

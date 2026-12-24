@@ -12,6 +12,8 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU131.h"
 #include "game/UnkTU39.h"
+#include "reflected/CCameraComponent.h"
+#include "reflected/CCameraCtrl.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -156,52 +158,9 @@ struct UnkCamList_l0e3af0 {
     }
 };
 
-struct UnkCamState_l0e3af0 {
-    u8 pad_0x0[0x10];
-    bool active;
-};
-
-struct UnkCamStates_l0e3af0 {
-    UnkCamState_l0e3af0** values;
-    CStrId* keys;
-    u32 count;
-
-    UnkCamState_l0e3af0** Find(const CStrId& key) {
-        u32 i = 0;
-        for (; i < count; ++i) {
-            if (keys[i].data == key.data)
-                return &values[i];
-        }
-        return &values[count];
-    }
-};
-
-struct UnkCameraComponent_l0e3af0 {
-    u8 pad_0x0[0x40];
-    UnkCamScene_l0e3af0* scene;
-    u8 pad_0x48[0x8];
-    UnkCamList_l0e3af0<UnkCamera_l0e3af0> cameras;  // +0x50
-    u8 pad_0x78[0x8];
-    UnkCamStates_l0e3af0 states;  // +0x80
-    u8 pad_0x98[0x10];
-    UnkCamList_l0e3af0<UnkCamModifier_l0e3af0> modifiers;  // +0xa8
-    u8 pad_0xd0[0x20];
-    u8 slot_0xf0[0xb8];
-    u8 slot_0x1a8[0xb0];
-    f32 default_fov;  // +0x258
-    f32 fov;          // +0x25c
-    u8 pad_0x260[0x4];
-    f32 fov_speed;     // +0x264
-    f32 override_fov;  // +0x268
-    f32 override_time;  // +0x26c
-    bool check_state;   // +0x270
-    u8 pad_0x271[0x9af];
-    bool scaled;     // +0xc20
-    f32 lifetime;    // +0xc24
-};
-static_assert(__builtin_offsetof(UnkCameraComponent_l0e3af0, modifiers) == 0xa8, "layout");
-static_assert(__builtin_offsetof(UnkCameraComponent_l0e3af0, default_fov) == 0x258, "layout");
-static_assert(__builtin_offsetof(UnkCameraComponent_l0e3af0, scaled) == 0xc20, "layout");
+static inline UnkCamScene_l0e3af0* Scene(const CCameraComponent* self) {
+    return static_cast<UnkCamScene_l0e3af0*>(self->field_0x40);
+}
 
 // The id table's slot at +0x1080 (the header has no member for it yet).
 inline const CStrId& CameraStateId_l0e3af0() {
@@ -214,31 +173,32 @@ static inline f32 TimeScale_l0e3af0(const UnkGameManager* mgr) {
     return *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(mgr) + 0x6a4);
 }
 
-void fn_71010e3af0(UnkCameraComponent_l0e3af0* self, f32 dt) {
+void fn_71010e3af0(CCameraComponent* self, f32 dt) {
+    auto& cameras = reinterpret_cast<UnkCamList_l0e3af0<UnkCamera_l0e3af0>&>(self->field_0x50);
+    auto& modifiers = reinterpret_cast<UnkCamList_l0e3af0<UnkCamModifier_l0e3af0>&>(self->field_0xa8);
     if (!fn_710024fbc8(self))
         return;
-    if (self->lifetime > 0.0f) {
-        self->lifetime -= dt;
-        if (self->lifetime <= 0.0f) {
+    if (self->field_0xc24 > 0.0f) {
+        self->field_0xc24 -= dt;
+        if (self->field_0xc24 <= 0.0f) {
             fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(self), false);
             return;
         }
     }
-    if (self->scaled)
+    if (self->bIgnoreSlomo)
         dt /= TimeScale_l0e3af0(g_unk_7101d47310);
-    if (!self->scene)
+    if (!self->field_0x40)
         return;
 
-    if (self->check_state) {
-        UnkCamState_l0e3af0** it = self->states.Find(CameraStateId_l0e3af0());
-        if (it != &self->states.values[self->states.count] && (*it)->active)
-            fn_71010e41e0(reinterpret_cast<UnkCamComp2_ovb5*>(self),
-                          reinterpret_cast<UnkCamEntry_ovb5*>(*it), false);
+    if (self->field_0x270) {
+        CCameraCtrl** it = self->field_0x80.Find(CameraStateId_l0e3af0());
+        if (it != self->field_0x80.End() && (*it)->bEnabled)
+            fn_71010e41e0(self, *it, false);
     }
 
     // Drop the finished cameras at the front of the queue, applying the view of each.
     typedef UnkCamList_l0e3af0<UnkCamera_l0e3af0>::Node CamNode;
-    CamNode* node = self->cameras.head;
+    CamNode* node = cameras.head;
     if (!node)
         return;
     UnkCamera_l0e3af0* camera;
@@ -248,32 +208,32 @@ void fn_71010e3af0(UnkCameraComponent_l0e3af0* self, f32 dt) {
         if (camera) {
             if (!camera->IsDone()) {
                 if (dropped)
-                    fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(camera), self->scene, false);
+                    fn_71010ed948(reinterpret_cast<UnkCam_l450950*>(camera), self->field_0x40, false);
                 break;
             }
             if (camera->field_0x18) {
                 UnkCamVec3_l0e3af0 placement = camera->view.placement;
                 UnkCamVec3_l0e3af0 orientation = camera->view.orientation;
-                UnkCamScene_l0e3af0* scene = self->scene;
+                UnkCamScene_l0e3af0* scene = Scene(self);
                 if (!scene->sub->locked) {
                     UnkCamVec3_l0e3af0 position = camera->view.position;
                     u32 field_0x28 = camera->view.field_0x28;
                     f32 scale = camera->view.field_0x2c;
                     fn_7100145388(scene, &placement);
-                    fn_71001453c4(reinterpret_cast<UnkSceneObj_71010e2278*>(self->scene),
+                    fn_71001453c4(static_cast<UnkSceneObj_71010e2278*>(self->field_0x40),
                                   reinterpret_cast<UnkArg2_71010e2278*>(&orientation));
                     scale = scale > 1.0f ? scale : 1.0f;
-                    self->scene->sub->position = position;
-                    self->scene->SetField90(field_0x28);
-                    self->scene->SetScale(scale);
+                    Scene(self)->sub->position = position;
+                    Scene(self)->SetField90(field_0x28);
+                    Scene(self)->SetScale(scale);
                 }
                 camera->Finish();
             }
             node->value->Remove();
-            node = self->cameras.Erase(node);
+            node = cameras.Erase(node);
             dropped = true;
         } else {
-            node = self->cameras.Erase(node);
+            node = cameras.Erase(node);
         }
         if (!node) {
             if (!camera)
@@ -283,29 +243,29 @@ void fn_71010e3af0(UnkCameraComponent_l0e3af0* self, f32 dt) {
     }
 
     // Blend the field of view towards the camera's.
-    self->override_time -= dt;
+    self->field_0x26c -= dt;
     f32 target;
     if (camera->fov > 0.0f) {
         target = camera->fov;
-    } else if (self->override_time > 0.0f) {
-        target = self->override_fov;
+    } else if (self->field_0x26c > 0.0f) {
+        target = self->field_0x268;
     } else if (camera->GetFov() > 0.0f) {
         target = camera->GetFov();
     } else {
-        target = self->default_fov;
-        self->override_time = 0.0f;
+        target = self->fDefaultInterp;
+        self->field_0x26c = 0.0f;
     }
-    if (self->fov_speed >= 0.0f) {
-        f32 t = dt * self->fov_speed;
+    if (self->fCurrentInterpChangeSpeed >= 0.0f) {
+        f32 t = dt * self->fCurrentInterpChangeSpeed;
         f32 k = t > 0.0f ? (!(t >= 1.0f) ? t : 1.0f) : 0.0f;
-        target = self->fov + k * (target - self->fov);
+        target = self->fCurrentInterp + k * (target - self->fCurrentInterp);
     }
-    self->fov = target;
+    self->fCurrentInterp = target;
 
     // Update the front camera until it stays at the front.
     for (;;) {
         camera->Update(dt);
-        CamNode* head = self->cameras.head;
+        CamNode* head = cameras.head;
         UnkCamera_l0e3af0* front = head ? head->value : nullptr;
         if (camera == front)
             break;
@@ -318,13 +278,13 @@ void fn_71010e3af0(UnkCameraComponent_l0e3af0* self, f32 dt) {
     f32 fov = camera->view.fov;
     u32 field_0x28 = camera->view.field_0x28;
     f32 scale = camera->view.field_0x2c;
-    if (self->modifiers.count != 0) {
+    if (modifiers.count != 0) {
         typedef UnkCamList_l0e3af0<UnkCamModifier_l0e3af0>::Node ModNode;
-        for (ModNode* m = self->modifiers.head; m;) {
+        for (ModNode* m = modifiers.head; m;) {
             UnkCamModifier_l0e3af0* modifier = m->value;
-            modifier->Apply(dt, self->scene, &placement, &orientation, &fov, &field_0x28);
+            modifier->Apply(dt, Scene(self), &placement, &orientation, &fov, &field_0x28);
             if (modifier->IsDone()) {
-                m = self->modifiers.Erase(m);
+                m = modifiers.Erase(m);
                 modifier->Destroy();
             } else {
                 m = m->next;
@@ -332,16 +292,16 @@ void fn_71010e3af0(UnkCameraComponent_l0e3af0* self, f32 dt) {
         }
     }
 
-    UnkCamScene_l0e3af0* scene = self->scene;
+    UnkCamScene_l0e3af0* scene = Scene(self);
     if (scene->sub->locked)
         return;
-    f32 y = fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(self->slot_0xf0));
-    f32 z = fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(self->slot_0x1a8));
+    f32 y = fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(&self->field_0xf0));
+    f32 z = fn_7100030dec(reinterpret_cast<UnkFloatList_b46a1*>(&self->field_0x1a8));
     fn_7100205f98(reinterpret_cast<UnkUnit282Widget*>(scene->xform), fov, y, z, &placement);
-    fn_71001453c4(reinterpret_cast<UnkSceneObj_71010e2278*>(self->scene),
+    fn_71001453c4(static_cast<UnkSceneObj_71010e2278*>(self->field_0x40),
                   reinterpret_cast<UnkArg2_71010e2278*>(&orientation));
     scale = scale > 1.0f ? scale : 1.0f;
-    self->scene->sub->position = position;
-    self->scene->SetField90(field_0x28);
-    self->scene->SetScale(scale);
+    Scene(self)->sub->position = position;
+    Scene(self)->SetField90(field_0x28);
+    Scene(self)->SetScale(scale);
 }

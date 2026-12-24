@@ -6,8 +6,13 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
+#include "base/NamedValues.h"
+#include "base/input/InputListener.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/CameraLists.h"
 #include "types.h"
+
+struct WeakHandle;
 
 class CCameraComponent : public CComponent {
 public:
@@ -23,26 +28,74 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCameraComponent() override;
-    u8 pad_0x3d[0xaf];
+    // Pointee's class not known yet: the scene object the controllers are possessed with, of the kind CCameraCtrl's camera points at
+    void* field_0x40;  // 0x40
+    f32 field_0x48;  // 0x48
+    f32 field_0x4c;  // 0x4c
+    base::LinkedList<CCameraCtrl*> field_0x50;  // 0x50
+    base::global::CRntSmallDictionary<base::global::CStrId, CCameraCtrl*> field_0x80;  // 0x80
+    base::LinkedList<CCameraFX*> field_0xa8;  // 0xa8
+    f32 field_0xd8;  // 0xd8
+    f32 field_0xdc;  // 0xdc
+    f32 field_0xe0;  // 0xe0
+    f32 field_0xe4;  // 0xe4
+    f32 field_0xe8;  // 0xe8
     f32 fDefaultNear;  // 0xec
-    u8 pad_0xf0[0xb0];
+    base::NamedValues field_0xf0;  // 0xf0
     f32 fDefaultFar;  // 0x1a0
-    u8 pad_0x1a4[0xb4];
+    base::NamedValues field_0x1a8;  // 0x1a8
     f32 fDefaultInterp;  // 0x258
     f32 fCurrentInterp;  // 0x25c
-    u8 pad_0x260[0x4];
+    f32 field_0x260;  // 0x260
     f32 fCurrentInterpChangeSpeed;  // 0x264
-    u8 pad_0x268[0x9b8];
+    f32 field_0x268;  // 0x268
+    f32 field_0x26c;  // 0x26c
+    bool field_0x270;  // 0x270
+    u8 pad_0x271[0x7];
+    f32 field_0x278;  // 0x278
+    base::input::InputListener field_0x280;  // 0x280
     bool bIgnoreSlomo;  // 0xc20
-    u8 pad_0xc21[0x2f];
+    f32 field_0xc24;  // 0xc24
+    bool field_0xc28;  // 0xc28
+    u32 field_0xc2c;  // 0xc2c
+    WeakHandle* field_0xc30;  // 0xc30
+    WeakHandle* field_0xc38;  // 0xc38
+    f32 field_0xc40;  // 0xc40
+    WeakHandle* field_0xc48;  // 0xc48
 };
 static_assert(sizeof(CCameraComponent) == 0xc50, "CCameraComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CCameraComponent, field_0x40) == 0x40, "CCameraComponent::field_0x40");
+static_assert(offsetof(CCameraComponent, field_0x48) == 0x48, "CCameraComponent::field_0x48");
+static_assert(offsetof(CCameraComponent, field_0x4c) == 0x4c, "CCameraComponent::field_0x4c");
+static_assert(offsetof(CCameraComponent, field_0x50) == 0x50, "CCameraComponent::field_0x50");
+static_assert(offsetof(CCameraComponent, field_0x80) == 0x80, "CCameraComponent::field_0x80");
+static_assert(offsetof(CCameraComponent, field_0xa8) == 0xa8, "CCameraComponent::field_0xa8");
+static_assert(offsetof(CCameraComponent, field_0xd8) == 0xd8, "CCameraComponent::field_0xd8");
+static_assert(offsetof(CCameraComponent, field_0xdc) == 0xdc, "CCameraComponent::field_0xdc");
+static_assert(offsetof(CCameraComponent, field_0xe0) == 0xe0, "CCameraComponent::field_0xe0");
+static_assert(offsetof(CCameraComponent, field_0xe4) == 0xe4, "CCameraComponent::field_0xe4");
+static_assert(offsetof(CCameraComponent, field_0xe8) == 0xe8, "CCameraComponent::field_0xe8");
 static_assert(offsetof(CCameraComponent, fDefaultNear) == 0xec, "CCameraComponent::fDefaultNear");
+static_assert(offsetof(CCameraComponent, field_0xf0) == 0xf0, "CCameraComponent::field_0xf0");
 static_assert(offsetof(CCameraComponent, fDefaultFar) == 0x1a0, "CCameraComponent::fDefaultFar");
+static_assert(offsetof(CCameraComponent, field_0x1a8) == 0x1a8, "CCameraComponent::field_0x1a8");
 static_assert(offsetof(CCameraComponent, fDefaultInterp) == 0x258, "CCameraComponent::fDefaultInterp");
 static_assert(offsetof(CCameraComponent, fCurrentInterp) == 0x25c, "CCameraComponent::fCurrentInterp");
+static_assert(offsetof(CCameraComponent, field_0x260) == 0x260, "CCameraComponent::field_0x260");
 static_assert(offsetof(CCameraComponent, fCurrentInterpChangeSpeed) == 0x264, "CCameraComponent::fCurrentInterpChangeSpeed");
+static_assert(offsetof(CCameraComponent, field_0x268) == 0x268, "CCameraComponent::field_0x268");
+static_assert(offsetof(CCameraComponent, field_0x26c) == 0x26c, "CCameraComponent::field_0x26c");
+static_assert(offsetof(CCameraComponent, field_0x270) == 0x270, "CCameraComponent::field_0x270");
+static_assert(offsetof(CCameraComponent, field_0x278) == 0x278, "CCameraComponent::field_0x278");
+static_assert(offsetof(CCameraComponent, field_0x280) == 0x280, "CCameraComponent::field_0x280");
 static_assert(offsetof(CCameraComponent, bIgnoreSlomo) == 0xc20, "CCameraComponent::bIgnoreSlomo");
+static_assert(offsetof(CCameraComponent, field_0xc24) == 0xc24, "CCameraComponent::field_0xc24");
+static_assert(offsetof(CCameraComponent, field_0xc28) == 0xc28, "CCameraComponent::field_0xc28");
+static_assert(offsetof(CCameraComponent, field_0xc2c) == 0xc2c, "CCameraComponent::field_0xc2c");
+static_assert(offsetof(CCameraComponent, field_0xc30) == 0xc30, "CCameraComponent::field_0xc30");
+static_assert(offsetof(CCameraComponent, field_0xc38) == 0xc38, "CCameraComponent::field_0xc38");
+static_assert(offsetof(CCameraComponent, field_0xc40) == 0xc40, "CCameraComponent::field_0xc40");
+static_assert(offsetof(CCameraComponent, field_0xc48) == 0xc48, "CCameraComponent::field_0xc48");
 #pragma GCC diagnostic pop

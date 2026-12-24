@@ -6,6 +6,8 @@
 #include "base/math/CVector.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "reflected/CCameraComponent.h"
+#include "reflected/CCameraCtrl.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -19,7 +21,7 @@ struct UnkCamCtrl_ovb5 {
     bool hasOffsets;                // 0x20
     CVector3D field_0x24;  // 0x24
     CVector3D field_0x30;  // 0x30
-    u32 field_0x3c;
+    f32 field_0x3c;
     u8 pad_0x40[0x8];
     f32 field_0x48;
 };
@@ -60,73 +62,46 @@ struct UnkCamObject_l0e5da4 {
     virtual void vf_0xf0();
     virtual void vf_0xf8();
     virtual void vf_0x100(UnkCamCtrl_ovb5* ctrl);
-
-    u8 pad_0x8[0x8];
-    bool active;  // 0x10
-    u8 pad_0x11[0xf];
-    CStrId id;  // 0x20
 };
 
-// A reference to a controller through its slot: no slot, or a slot that may be empty.
-struct UnkCamRef_l0e5da4 {
-    UnkCamObject_l0e5da4** slot;
+// The component's current controller, or null without one.
+static inline CCameraCtrl* Current(const CCameraComponent* self) {
+    return self->field_0x50.first ? self->field_0x50.first->value : nullptr;
+}
 
-    UnkCamObject_l0e5da4* Get() const { return slot ? *slot : nullptr; }
-    bool IsNull() const { return Get() == nullptr; }
-};
-
-struct UnkCamComp6_ovb5 {
-    u8 pad_0x0[0x60];
-    UnkCamRef_l0e5da4 current;  // 0x60
-    u8 pad_0x68[0x18];
-    UnkCamObject_l0e5da4** values;  // 0x80
-    CStrId* keys;                   // 0x88
-    u32 count;                      // 0x90
-    u8 pad_0x94[0x50];
-    u32 field_0xe4;
-    u8 pad_0xe8[0x258 - 0xe8];
-    f32 field_0x258;
-
-    // The id of the current controller, the empty id without one.
-    const CStrId& CurrentId() const {
-        if (current.slot == nullptr)
-            return base::global::CStrId::Empty();
-        UnkCamObject_l0e5da4* object = *current.slot;
-        return object == nullptr ? base::global::CStrId::Empty() : object->id;
-    }
-};
-static_assert(__builtin_offsetof(UnkCamComp6_ovb5, field_0x258) == 0x258, "layout");
+// The id of the current controller, the empty id without one.
+static inline const CStrId& CurrentId(const CCameraComponent* self) {
+    CCameraCtrl* object = Current(self);
+    return object == nullptr ? base::global::CStrId::Empty() : object->name;
+}
 
 static inline bool SameId(const CStrId& a, const CStrId& b) {
     return a.data == b.data;
 }
 
-struct UnkCamComp2_ovb5;
-struct UnkCamEntry_ovb5;
-
-void fn_71010e5da4(UnkCamComp6_ovb5* self, UnkCamCtrl_ovb5* ctrl, bool flag, bool a, bool b) {
-    UnkCamObject_l0e5da4* object = UnkParallelFind(self, ctrl->id);
+void fn_71010e5da4(CCameraComponent* self, UnkCamCtrl_ovb5* ctrl, bool flag, bool a, bool b) {
+    CCameraCtrl* object = UnkParallelFind(&self->field_0x80, ctrl->id);
     if (ctrl->hasOffsets && object) {
-        object->vf_0xa0(&ctrl->field_0x24);
-        object->vf_0xa8(&ctrl->field_0x30);
+        reinterpret_cast<UnkCamObject_l0e5da4*>(object)->vf_0xa0(&ctrl->field_0x24);
+        reinterpret_cast<UnkCamObject_l0e5da4*>(object)->vf_0xa8(&ctrl->field_0x30);
     }
     self->field_0xe4 = ctrl->field_0x3c;
     if (a)
-        self->field_0x258 = ctrl->field_0x48;
+        self->fDefaultInterp = ctrl->field_0x48;
     if (object)
-        object->vf_0x100(ctrl);
+        reinterpret_cast<UnkCamObject_l0e5da4*>(object)->vf_0x100(ctrl);
 
-    const CStrId& currentId = self->CurrentId();
-    UnkCamObject_l0e5da4* current = self->current.Get();
-    bool noCurrent = self->current.IsNull();
+    const CStrId& currentId = CurrentId(self);
+    CCameraCtrl* current = Current(self);
+    bool noCurrent = !self->field_0x50.first || !self->field_0x50.first->value;
     if (!b)
         return;
     // Already current: nothing to do while it is active, except for the table's id at +0x7c8.
     if (!noCurrent && SameId(currentId, ctrl->id)) {
-        if (!SameId(currentId, GameManagerIdTable().field_0x7c8) && current->active)
+        if (!SameId(currentId, GameManagerIdTable().field_0x7c8) && current->bEnabled)
             return;
     }
-    UnkCamObject_l0e5da4** slot = UnkParallelFindSlot(self, ctrl->id);
-    if (slot != &self->values[self->count] && (*slot)->active)
-        fn_71010e41e0(reinterpret_cast<UnkCamComp2_ovb5*>(self), reinterpret_cast<UnkCamEntry_ovb5*>(*slot), flag);
+    CCameraCtrl** slot = UnkParallelFindSlot(&self->field_0x80, ctrl->id);
+    if (slot != self->field_0x80.End() && (*slot)->bEnabled)
+        fn_71010e41e0(self, *slot, flag);
 }

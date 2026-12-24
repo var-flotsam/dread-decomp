@@ -26,6 +26,7 @@
 #include "game/UnkTU344.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU57.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -74,23 +75,11 @@ struct UnkExitHandle {
     UnkExitActor* obj;
 };
 
-// The object fn_7100decab0 gives: +0x248 is a polymorphic object reset on exit.
-struct UnkExitTargetObj {
-    virtual void vf_0x0();
-    u8 pad_0x8[0xc20];
-    u8 field_0xc28;
-    u8 pad_0xc29[3];
-    u32 field_0xc2c;
-    void Reset() {
-        field_0xc28 = 0;
-        field_0xc2c = 0;
-        reinterpret_cast<void (***)(UnkExitTargetObj*)>(this)[0][0x168 / 8](this);
-    }
-};
-struct UnkExitTarget {
-    u8 pad_0x0[0x248];
-    UnkExitTargetObj* field_0x248;
-};
+static inline void Reset(CCameraComponent* camera) {
+    camera->field_0xc28 = false;
+    camera->field_0xc2c = 0;
+    reinterpret_cast<void (***)(CCameraComponent*)>(camera)[0][0x168 / 8](camera);
+}
 
 // The members of the game manager this function reads that the shared layout leaves as padding.
 struct UnkGameManagerExitView {
@@ -146,9 +135,9 @@ void fn_7100def930(UnkGameManager* self, u32 flags) {
         fn_71011a19a4(self->field_0x608);
         fn_7100de6ee8(self);
     }
-    if (UnkExitTarget* target = reinterpret_cast<UnkExitTarget*>(fn_7100decab0(self)))
-        if (UnkExitTargetObj* object = target->field_0x248)
-            object->Reset();
+    if (UnkGameManagerTarget* target = fn_7100decab0(self))
+        if (CCameraComponent* camera = target->field_0x248)
+            Reset(camera);
     if (flags & 2)
         fn_7101047ea8(view->field_0xeb8);
     fn_7100e2c28c(Instance(g_unk_71726eb3e8, 0xa0f8, fn_7100e211cc));

@@ -25,6 +25,7 @@
 #include "game/UnkTU315.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
+#include "reflected/CCameraComponent.h"
 
 using base::global::CStrId;
 
@@ -41,16 +42,9 @@ struct UnkFreeCameraCallback_b0058 {
     void (*fn)(void* context);
 };
 
-struct UnkFreeCameraTarget_b0058 {
-    u8 pad_0x0[0xe4];
-    f32 field_0xe4;
-    u8 pad_0xe8[0x270 - 0xe8];
-    bool field_0x270;
-};
-
 struct UnkFreeCameraOwner_b0058 {
     u8 pad_0x0[0x10];
-    UnkFreeCameraTarget_b0058* target;  // 0x10
+    CCameraComponent* target;  // 0x10
 };
 
 struct UnkFreeCameraEntry_b0058 {

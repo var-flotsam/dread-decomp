@@ -4,6 +4,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkFadeQuads_ovb0259.h"
@@ -23,7 +24,6 @@ struct UnkRenderItemPair_b64a2;
 void fn_71003adb60(UnkBossColorAI_ovb0102* self, f32 dt, bool counting);
 void CBossAIComponent_UpdateTimersAndRestoreDefaultCamera(UnkBossAITimers_ovb0102* self, f32 dt);
 void CBossAIComponent_UpdateDamageFX(UnkBossBlinkAI_ovb0102* self, f32 dt);
-bool fn_71010e390c(void* menu, const CStrId* id);
 bool fn_710110c4f8(void* self, bool flag);
 
 struct UnkBossLife_l3ae15c {

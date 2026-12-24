@@ -17,7 +17,7 @@ struct UnkMenuOwner_l188a08 {
 bool fn_7100219d08(UnkRenderManager* p0, u32 p1);
 
 static inline bool IsFreeCameraCurrent() {
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return false;
     UnkCameraCtrl* camera = fn_71010e2080(holder);

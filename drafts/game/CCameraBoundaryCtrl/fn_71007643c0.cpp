@@ -12,14 +12,13 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
 #include "game/CCameraBoundaryCtrl.h"
+#include "game/CCameraComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkCamComp8_ovb5;
 struct UnkCamTarget2_ovb5;
-void fn_71010e6278(UnkCamComp8_ovb5* self, UnkCamTarget2_ovb5* target, f32 a, f32 b, f32 time);
 
 struct UnkSubAreaManagerView_l7643c0;
 bool fn_7100eeb244(UnkSubAreaManagerView_l7643c0* self);
@@ -117,8 +116,8 @@ static inline UnkNamed_l7643c0* NamedOf(UnkCtrl_l7643c0* self) {
     return nullptr;
 }
 
-static inline UnkCamComp8_ovb5* CameraOf(UnkCtrl_l7643c0* self) {
-    return self->owner ? reinterpret_cast<UnkCamComp8_ovb5*>(self->owner->object) : nullptr;
+static inline CCameraComponent* CameraOf(UnkCtrl_l7643c0* self) {
+    return self->owner ? reinterpret_cast<CCameraComponent*>(self->owner->object) : nullptr;
 }
 
 void fn_71007643c0(UnkCtrl_l7643c0* self, bool reset) {

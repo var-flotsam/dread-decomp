@@ -24,6 +24,7 @@
 #include "game/UnkTU39.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -71,14 +72,6 @@ static_assert(__builtin_offsetof(UnkSubAreaMgr_lee5dcc, field_0x158) == 0x158, "
 static_assert(__builtin_offsetof(UnkSubAreaMgr_lee5dcc, field_0x3f0) == 0x3f0, "layout");
 static_assert(__builtin_offsetof(UnkSubAreaMgr_lee5dcc, field_0x938) == 0x938, "layout");
 static_assert(__builtin_offsetof(UnkSubAreaMgr_lee5dcc, field_0xae0) == 0xae0, "layout");
-
-struct UnkCameraHolder_lee5dcc {
-    u8 pad_0x0[0x258];
-    f32 field_0x258;
-    u8 pad_0x25c[0xc];
-    f32 field_0x268;
-    f32 field_0x26c;
-};
 
 struct UnkPlayerPart_lee5dcc {
     u8 pad_0x0[0x6c];
@@ -174,11 +167,10 @@ void fn_7100ee5dcc(CSubAreaManager* manager) {
         bool value = true;
         fn_71000303c0(&self->field_0x88, &value);
     }
-    if (void* cameras = fn_7100defcec(g_unk_7101d47310)) {
-        UnkCameraHolder_lee5dcc* holder = static_cast<UnkCameraHolder_lee5dcc*>(cameras);
-        holder->field_0x268 = holder->field_0x258;
-        holder->field_0x26c = -1.0f;
-        fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(cameras), true);
+    if (CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310)) {
+        cameras->field_0x268 = cameras->fDefaultInterp;
+        cameras->field_0x26c = -1.0f;
+        fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(cameras), true);
         if (UnkCameraCtrl* camera = fn_71010e2080(cameras))
             Place(camera, 0.0f, true);
     }

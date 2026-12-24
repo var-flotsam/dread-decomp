@@ -4,9 +4,11 @@
 // it). Names are placeholders.
 #include "types.h"
 
+class CCameraComponent;
+
 struct UnkCameraViewBox {
     f32 minX, minY, maxX, maxY;
 };
 
 // The view's bounds (false when there is none).
-bool fn_71010e53dc(void* camera, UnkCameraViewBox* box);
+bool fn_71010e53dc(CCameraComponent* self, UnkCameraViewBox* box);

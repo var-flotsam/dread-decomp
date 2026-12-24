@@ -15,6 +15,7 @@
 #include "base/tunable/CTunable.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CBossAIComponent.h"
+#include "game/CCameraComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
@@ -288,7 +289,6 @@ struct UnkColor_l1e1558 {
 struct UnkHud_1e50;
 struct UnkHud_l1e2190;
 struct UnkGuiParams_gdo;
-bool fn_71010e5cfc(void* arg);  // whether the camera's current controller is the one named ANIMATED
 ReflectedObject* fn_7100d7879c(void* owner);  // the owner's grab component
 void fn_71011e1e50(UnkHud_1e50* self, bool shown, bool keep, bool highlight);
 void fn_71011e2190(UnkHud_l1e2190* self);
@@ -324,7 +324,7 @@ static inline UnkBossCharClass_l1e1558* BossCharClass(UnkBossActor_l1e1558* acto
 }
 
 // The camera controller, when it is the free camera's.
-static inline UnkCameraCtrl* FreeCamera(void* camera) {
+static inline UnkCameraCtrl* FreeCamera(CCameraComponent* camera) {
     UnkCameraCtrl* control = fn_71010e2080(camera);
     if (!control)
         return nullptr;
@@ -370,7 +370,7 @@ static inline void ReadVisible(UnkHud_l1e1558* self, bool& visible) {
     }
 }
 
-static inline bool IsToBeShown(UnkHud_l1e1558* self, void* camera) {
+static inline bool IsToBeShown(UnkHud_l1e1558* self, CCameraComponent* camera) {
     if (UnkHudPlayer_l1e1558* player = Player()) {
         if (UnkAnimationComponent* animation = player->animation) {
             if (fn_710117b348(animation, CCharClassShowHUDTrack::refl_GetClass()))
@@ -476,7 +476,7 @@ static inline void UpdateMinimap(UnkHud_l1e1558* self) {
 
 void fn_71011e1558(UnkHud_l1e1558* self, f32 dt) {
     fn_71011d8fe4(reinterpret_cast<UnkNewGameScreen*>(self), dt);
-    void* camera = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
     if (self->field_0x235)
         self->skip_camera_checks = true;
     else if (camera && self->skip_camera_checks)

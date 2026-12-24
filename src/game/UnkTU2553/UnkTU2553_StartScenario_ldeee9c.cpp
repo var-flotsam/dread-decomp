@@ -51,7 +51,6 @@ void fn_7100defe10(UnkGameManager* self);
 void fn_7100df026c(UnkGameManager* self, const CFilePathStrId& path);
 void fn_7100df0544(UnkGameManager* self, const CFilePathStrId& path);
 void fn_7100df19c0(UnkGameManager* self);
-void fn_71010e21f0(char* p0);
 void fn_71011a5648(UnkObj_71011a50cc* self);
 
 // The text the language gives for a key.
@@ -205,10 +204,10 @@ void fn_7100deee9c(UnkGameManager* self) {
     fn_710008989c(Instance(g_unk_7101d4d828, 0x1348, fn_71000893a8));
     if (!IsViewer(view)) {
         if (UnkGameManagerTarget* target = fn_7100decab0(self)) {
-            if (void* camera = target->field_0x248) {
-                fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(camera), true);
-                fn_71010e21f0(static_cast<char*>(camera));
-                fn_71010e51e4(static_cast<UnkCamComp7_ovb5*>(camera));
+            if (CCameraComponent* camera = target->field_0x248) {
+                fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(camera), true);
+                fn_71010e21f0(camera);
+                fn_71010e51e4(camera);
             }
         }
     }

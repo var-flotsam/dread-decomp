@@ -12,6 +12,8 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -87,6 +89,10 @@ struct UnkAreaNode_leee1f8 {
     UnkNamedObject_leee1f8* object;  // 0x10
 };
 
+static inline UnkNamedObject_leee1f8* ObjectOf(const WeakHandle* handle) {
+    return handle ? reinterpret_cast<UnkNamedObject_leee1f8*>(handle->target) : nullptr;
+}
+
 static inline UnkNamedObject_leee1f8* ObjectOf(const UnkAreaNode_leee1f8* node) {
     return node ? node->object : nullptr;
 }
@@ -98,11 +104,6 @@ struct UnkAreaList_leee1f8 {
 
     UnkAreaNode_leee1f8** begin() const { return nodes; }
     UnkAreaNode_leee1f8** end() const { return nodes + count; }
-};
-
-struct UnkCameraHolder_leee1f8 {
-    u8 pad_0x0[0xc38];
-    UnkAreaNode_leee1f8* follow;  // 0xc38
 };
 
 struct UnkSubAreaMgr_leee1f8 {
@@ -206,16 +207,16 @@ void fn_7100eee1f8(void* manager, CStrId* subArea, const CStrId* setup, bool a, 
 
     if (entry != self->current || !entry->loaded)
         return;
-    auto* holder = static_cast<UnkCameraHolder_leee1f8*>(fn_7100defcec(g_unk_7101d47310));
-    if (!holder || !holder->follow || !holder->follow->object)
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
+    if (!holder || !holder->field_0xc38 || !holder->field_0xc38->target)
         return;
-    UnkSubAreaEntry_leee1f8* area = FindSubArea(self, &holder->follow->object->id);
+    UnkSubAreaEntry_leee1f8* area = FindSubArea(self, &ObjectOf(holder->field_0xc38)->id);
     if (!area) {
         if (!g_unk_7101d47310->field_0x608)
             return;
         base::math::CVector2D point;
         fn_710007b430(&point, static_cast<const base::math::CVector3D*>(fn_71010e537c(holder)));
-        UnkAreaObject_leee1f8* object = FindAreaObjectAt(self, point, ObjectOf(holder->follow));
+        UnkAreaObject_leee1f8* object = FindAreaObjectAt(self, point, ObjectOf(holder->field_0xc38));
         if (!object)
             return;
         area = FindSubArea(self, &object->id);

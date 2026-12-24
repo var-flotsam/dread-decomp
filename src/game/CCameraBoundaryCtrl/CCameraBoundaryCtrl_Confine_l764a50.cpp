@@ -8,6 +8,7 @@
 #include "base/math/Vector3.h"
 #include "base/tunable/CTunable.h"
 #include "game/CCameraBoundaryCtrl.h"
+#include "game/CCameraComponent.h"
 #include "game/UnkCamVec3_b0101.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -19,12 +20,12 @@
 #include "game/UnkTU55.h"
 #include "game/UnkVec3fOps.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::math::Vector3;
 
-struct UnkCamComp8_ovb5;
 struct UnkCamTarget2_ovb5;
 struct UnkCameraBoundary_l7659f8;
 struct UnkPairTable_A6_b72;
@@ -33,7 +34,6 @@ namespace base::math {
 struct CVector3D;
 }  // namespace base::math
 
-void fn_71010e6278(UnkCamComp8_ovb5* self, UnkCamTarget2_ovb5* target, f32 a, f32 b, f32 time);
 bool fn_7100eeb244(UnkSubAreaManagerView_l7643c0* self);
 bool CSubAreaManager_GetPositiveValuesByKeyPair(UnkPairTable_A6_b72* self, const u64* key0, const u64* key1,
                                                 f32* second, f32* first);
@@ -45,34 +45,26 @@ struct UnkArea_l764a50 {
     CStrId name;  // 0x20
 };
 
-struct UnkCameraObject_l764a50 {
-    u8 pad_0x0[0xc38];
-    WeakHandle* area;  // 0xc38
-
-    UnkArea_l764a50* Area() const { return area ? reinterpret_cast<UnkArea_l764a50*>(area->target) : nullptr; }
-};
+static inline UnkArea_l764a50* AreaOf(const CCameraComponent* object) {
+    return object->field_0xc38 ? reinterpret_cast<UnkArea_l764a50*>(object->field_0xc38->target) : nullptr;
+}
 
 struct UnkCameraOwner_l764a50 {
     u8 pad_0x0[0x10];
-    UnkCameraObject_l764a50* object;  // 0x10
+    CCameraComponent* object;  // 0x10
 };
 
 // The controller as its base class has it, with the component it drives.
-struct UnkComponent_l764a50 {
-    u8 pad_0x0[0x20];
-    bool enabled;  // 0x20
-};
-
 struct UnkComponentOwner_l764a50 {
     u8 pad_0x0[0x10];
-    UnkComponent_l764a50* component;  // 0x10
+    CCameraComponent* component;  // 0x10
 };
 
 struct UnkCtrlBase_l764a50 {
     u8 pad_0x0[0xb0];
     const UnkComponentOwner_l764a50* owner;  // 0xb0
 
-    bool IsEnabled() const { return owner->component->enabled; }
+    bool IsEnabled() const { return owner->component->bWantsEnabled; }
 };
 
 struct UnkPlacement_l764a50 {
@@ -145,11 +137,11 @@ struct UnkCtrl_l764a50 {
         return reinterpret_cast<R (*)(UnkCtrl_l764a50*, Args...)>(vtable[offset / 8])(this, args...);
     }
 
-    UnkCameraObject_l764a50* Object() const { return owner ? owner->object : nullptr; }
+    CCameraComponent* Object() const { return owner ? owner->object : nullptr; }
 
     UnkArea_l764a50* Area() const {
-        UnkCameraObject_l764a50* object = Object();
-        return object ? object->Area() : nullptr;
+        CCameraComponent* object = Object();
+        return object ? AreaOf(object) : nullptr;
     }
 
     // Whether a point is outside the area, and past which of its four limits (the first is the bottom).
@@ -215,9 +207,9 @@ void fn_7100764a50(UnkAnimatedCameraCtrl_b0101* ctrl, UnkCamVec3_b0101* from, Un
     self->outside = self->IsOutside(Vector3(from->x - x, from->y - y, from->z - z), limits);
     const bool ready = fn_7100eeb244(reinterpret_cast<UnkSubAreaManagerView_l7643c0*>(SubAreaManager()));
     if (self->owner && self->owner->object) {
-        if (self->area != self->owner->object->Area() &&
+        if (self->area != AreaOf(self->owner->object) &&
             reinterpret_cast<UnkAreaManager_l764a50*>(SubAreaManager())->state != 2)
-            self->area = self->owner->object->Area();
+            self->area = AreaOf(self->owner->object);
     }
     self->field_0x28c = ready;
     if (self->field_0x28f) {
@@ -237,7 +229,7 @@ void fn_7100764a50(UnkAnimatedCameraCtrl_b0101* ctrl, UnkCamVec3_b0101* from, Un
     if (change) {
         self->pending = false;
         if (self->Call<bool>(0x198)) {
-            fn_71010e6278(reinterpret_cast<UnkCamComp8_ovb5*>(self->Object()), target, 10.0f, -1.0f, 0.01f);
+            fn_71010e6278(self->Object(), target, 10.0f, -1.0f, 0.01f);
         } else {
             CStrId next(AreaName_l764a50(self));
             f32 time = 8.0f;
@@ -245,12 +237,12 @@ void fn_7100764a50(UnkAnimatedCameraCtrl_b0101* ctrl, UnkCamVec3_b0101* from, Un
             CSubAreaManager_GetPositiveValuesByKeyPair(reinterpret_cast<UnkPairTable_A6_b72*>(SubAreaManager()),
                                                        reinterpret_cast<const u64*>(&name),
                                                        reinterpret_cast<const u64*>(&next), &time, &blend);
-            fn_71010e6278(reinterpret_cast<UnkCamComp8_ovb5*>(self->Object()), target, 0.0f, -1.0f, 0.01f);
-            fn_71010e6278(reinterpret_cast<UnkCamComp8_ovb5*>(self->Object()), target, time, 4.0f, blend);
+            fn_71010e6278(self->Object(), target, 0.0f, -1.0f, 0.01f);
+            fn_71010e6278(self->Object(), target, time, 4.0f, blend);
         }
     }
 
-    if (!self->owner->object->Area())
+    if (!AreaOf(self->owner->object))
         return;
     if (limits[0] && self->min_y < from->y) {
         from->y = self->min_y;

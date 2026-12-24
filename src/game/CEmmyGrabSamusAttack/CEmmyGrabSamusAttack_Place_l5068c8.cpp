@@ -17,6 +17,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"
+#include "game/CCameraComponent.h"
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
 #include "game/CEmmyGrabSamusAttack.h"
@@ -50,7 +51,6 @@ struct UnkNode_710023307c;
 struct UnkXformRecord_710023307c;
 
 void fn_710023307c(UnkNode_710023307c* self, const UnkXformRecord_710023307c* src, bool notify);
-void fn_71010e4a78(void* camera, const void* settings, f32 time);
 u32 fn_7100510fc0(char* p0, char* p1);
 void fn_7101156fe8(void* obj);
 
@@ -267,7 +267,7 @@ void fn_71005068c8(UnkEmmyGrabAttack_A3_b67* attack, f32 a, f32 b, f32 c, bool d
     if (self->place.active) {
         fn_7100df31b8(g_unk_7101d47310, true, true, 1, CStrId::Empty(), true);
         if (self->place.camera) {
-            if (void* camera = fn_7100defcec(g_unk_7101d47310))
+            if (CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310))
                 fn_71010e4a78(camera, &g_unk_71726de5c0, 50.0f);
         } else if (UnkGrabTracker_l5068c8* tracker = self->owner->tracker) {
             if (void* entry = tracker->vf_0x2a8())

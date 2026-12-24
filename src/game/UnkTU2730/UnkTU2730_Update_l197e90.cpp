@@ -6,6 +6,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct UnkCutsceneManager_l19818c;
@@ -25,11 +26,6 @@ struct UnkCamera_l197e90 {
     UnkXformNode node;  // 0x20
     u8 pad_node[0x130 - 0x20 - sizeof(UnkXformNode)];
     UnkCameraDef_l197e90* def;  // 0x130
-};
-
-struct UnkCameraHolder_l197e90 {
-    u8 pad_0x0[0x40];
-    UnkCamera_l197e90* camera;  // 0x40
 };
 
 struct UnkPlayer_l197e90 {
@@ -130,8 +126,7 @@ struct UnkCutscene_l197e90 {
 static_assert(__builtin_offsetof(UnkCutscene_l197e90, snap_to_frames) == 0xb11, "layout");
 
 void fn_7101197e90(UnkCutscene_l197e90* self, f32 time) {
-    UnkCamera_l197e90* camera =
-        static_cast<UnkCameraHolder_l197e90*>(fn_7100defcec(g_unk_7101d47310))->camera;
+    auto* camera = static_cast<UnkCamera_l197e90*>(fn_7100defcec(g_unk_7101d47310)->field_0x40);
     self->cam_pos = fn_7100206154(&camera->node);
     self->cam_dir = camera->def->dir;
     self->cam_fov = camera->def->fov;

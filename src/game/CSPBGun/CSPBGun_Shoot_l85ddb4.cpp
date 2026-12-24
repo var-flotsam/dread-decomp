@@ -8,6 +8,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -83,16 +85,6 @@ struct UnkGun_l85ddb4 {
     UnkOwner_l85ddb4* owner;  // 0x18
 };
 
-struct UnkCameraArea_l85ddb4 {
-    u8 pad_0x0[0x10];
-    UnkAreaObject_b189* object;  // 0x10
-};
-
-struct UnkCameraHolder_l85ddb4 {
-    u8 pad_0x0[0xc38];
-    UnkCameraArea_l85ddb4* area;  // 0xc38
-};
-
 UnkAreaObject_b189* fn_7100eeb730(UnkAreaMgr_b189* self, const base::math::CVector2D* pos);
 bool fn_710082fab0(UnkBeamGun_l82fab0* self, const Vector3* pos, const Vector3* dir, UnkLineCheck_l82fab0* check,
                    bool use_tree);
@@ -121,8 +113,9 @@ static inline UnkAreaObject_b189* AreaAt(UnkManager* manager, const UnkBeamVec_o
 }
 
 static inline UnkAreaObject_b189* CameraArea() {
-    auto* holder = static_cast<UnkCameraHolder_l85ddb4*>(fn_7100defcec(g_unk_7101d47310));
-    return holder && holder->area ? holder->area->object : nullptr;
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
+    return camera && camera->field_0xc38 ? reinterpret_cast<UnkAreaObject_b189*>(camera->field_0xc38->target)
+                                         : nullptr;
 }
 
 // The owner's velocity as far as it goes the way of a shot fired along `dir` from the arm position `arm`.

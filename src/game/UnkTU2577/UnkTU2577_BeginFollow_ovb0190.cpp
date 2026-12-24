@@ -87,7 +87,7 @@ void fn_7100ee6ae4(UnkSubAreaMgr_b190_ovb0190* self) {
         UnkForcedMovementTarget_A5_b68* movement = player->field_0x200;
         void* target = player->field_0x1d8;
         if (movement && target && prev.data != cur.data) {
-            void* holder = fn_7100defcec(g_unk_7101d47310);
+            CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
             fn_7100eed9ec(holder, target);
             base::math::Vector3 angle = player->xform.GetAngle();
             self->field_0x144 = *(a_u32*)&angle.y;

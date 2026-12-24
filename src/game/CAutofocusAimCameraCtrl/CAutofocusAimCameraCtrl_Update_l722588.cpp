@@ -16,6 +16,8 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 #include "game/CAutofocusAimCameraCtrlTunable.h"
+#include "game/CCameraComponent.h"
+#include "reflected/CCameraComponent.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
@@ -26,9 +28,6 @@ struct UnkBeamVec_ovb0138;
 struct UnkAimCamera_l722588;
 void fn_71010edff0(UnkAimCamera_l722588* self, bool flag);
 struct UnkAimCtrl_l3525a4;
-struct UnkCamera_l0e6680;
-bool fn_71010e6680(UnkCamera_l0e6680* self, const CVector3D* position, const f32* facing, f32* ahead, f32* behind,
-                   f32* side);
 
 struct UnkAutofocusTunable_l722588 {
     u8 pad_0x0[0x68];
@@ -59,14 +58,9 @@ static_assert(__builtin_offsetof(UnkMetroidCamera_l722588, z) == 0x254, "layout"
 
 base::math::Vector3 fn_71007649ec(UnkMetroidCamera_l722588* camera);
 
-struct UnkAimCameraView_l722588 {
-    u8 pad_0x0[0xe4];
-    f32 fov;  // 0xe4
-};
-
 struct UnkAimCameraHolder_l722588 {
     u8 pad_0x0[0x10];
-    UnkAimCameraView_l722588* view;  // 0x10
+    CCameraComponent* view;  // 0x10
 };
 
 struct UnkMetroidCameraHolder_l722588 {
@@ -156,7 +150,7 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     UnkMetroidCamera_l722588* camera = self->metroid->camera;
     if (!camera)
         return;
-    f32 fov = self->holder->view->fov;
+    f32 fov = self->holder->view->field_0xe4;
     if (!fn_710009d50c(camera->vf_0x0(), fn_7100932fa4()))
         return;
     f32 half_fov = ToRadians(fov) * 0.5f;
@@ -215,7 +209,7 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     pos.z = z;
     const base::math::Vector3 dir(c, 0.0f, -s);
 
-    UnkAimCameraView_l722588* view = self->holder ? self->holder->view : nullptr;
+    CCameraComponent* view = self->holder ? self->holder->view : nullptr;
     CVector3D origin;
     origin.x = target.x;
     origin.y = target.y;
@@ -224,7 +218,7 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     ahead.x = facing;
     ahead.y = 0.0f;
     ahead.z = 0.0f;
-    if (fn_71010e6680(reinterpret_cast<UnkCamera_l0e6680*>(view), &origin, &ahead.x, &self->distance, &self->field_0x1fc, &self->field_0x200)) {
+    if (fn_71010e6680(view, &origin, &ahead.x, &self->distance, &self->field_0x1fc, &self->field_0x200)) {
         self->field_0x1f4 = self->distance;
         f32 d = self->distance;
         if (d < 430.0f) {

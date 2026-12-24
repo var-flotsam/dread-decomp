@@ -169,7 +169,7 @@ void fn_710118b488(UnkIngameMenu_l18b488* self, bool revive) {
     Game()->Notify(true);
 
     if (game_over) {
-        if (void* cameras = fn_7100defcec(g_unk_7101d47310))
+        if (CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310))
             fn_71010e4168(cameras, &GameManagerIdTable().field_0xd78, false);
         if (self->field_0x260 == 0) {
             UnkHandleRef_l18b488 enemy;

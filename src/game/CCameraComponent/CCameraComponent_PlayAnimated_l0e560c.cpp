@@ -15,6 +15,7 @@
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU56.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -33,15 +34,6 @@ struct UnkAnimatedCtrl_l0e560c : UnkCameraCtrl {
 static_assert(__builtin_offsetof(UnkAnimatedCtrl_l0e560c, field_0x34) == 0x34, "layout");
 static_assert(__builtin_offsetof(UnkAnimatedCtrl_l0e560c, field_0x2b8) == 0x2b8, "layout");
 static_assert(__builtin_offsetof(UnkAnimatedCtrl_l0e560c, field_0x598) == 0x598, "layout");
-
-// The holder's map of camera controllers by id.
-struct UnkReceiver {
-    u8 pad_0x0[0x80];
-    UnkAnimatedCtrl_l0e560c** values;  // 0x80
-    CStrId* keys;                      // 0x88
-    u32 count;                         // 0x90
-};
-static_assert(__builtin_offsetof(UnkReceiver, count) == 0x90, "layout");
 
 // A pair, as the controller takes it.
 static inline const UnkCameraCallback& Callback_l0e560c(const UnkBagPair& pair) {
@@ -66,11 +58,12 @@ static inline void ReadBool_l0e560c(PropertyBag& bag, const CStrId& id, bool* ou
     }
 }
 
-void fn_71010e560c(UnkReceiver* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a,
+void fn_71010e560c(CCameraComponent* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a,
                    const UnkBagPair& b) {
     if (!bag)
         return;
-    UnkAnimatedCtrl_l0e560c* ctrl = UnkParallelFind(receiver, GameManagerIdTable().field_0x7c8);
+    auto* ctrl = reinterpret_cast<UnkAnimatedCtrl_l0e560c*>(
+        UnkParallelFind(&receiver->field_0x80, GameManagerIdTable().field_0x7c8));
     if (!ctrl || ctrl->vf_0x0() != fn_71010e7f90())
         return;
     if (ctrl->field_0x34) {
@@ -94,5 +87,5 @@ void fn_71010e560c(UnkReceiver* receiver, PropertyBag* bag, void* target, void* 
     ctrl->field_0x599 = value_0x599;
     ctrl->field_0x59a = value_0x59a;
     ctrl->field_0x2b8.Reset();
-    fn_71010e41e0(reinterpret_cast<UnkCamComp2_ovb5*>(receiver), reinterpret_cast<UnkCamEntry_ovb5*>(ctrl), flag);
+    fn_71010e41e0(receiver, reinterpret_cast<CCameraCtrl*>(ctrl), flag);
 }

@@ -20,8 +20,7 @@ extern __attribute__((visibility("hidden"))) CStrId g_unk_71726eb478;
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726eb480;
 
 // Declared with this type in src/game/UnkTU883/UnkTU883_DropCameras_l5c0a3c.cpp.
-struct UnkHydrogigaCameras_l5c0a3c;
-void fn_71005c0a3c(UnkHydrogigaCameras_l5c0a3c* self);
+void fn_71005c0a3c(CCameraComponent* self);
 
 void fn_710086f0e0(UnkWeakRefAt<0x200>* self, UnkWeakTarget* other);
 
@@ -81,12 +80,12 @@ static inline CStrId& GrabCameraId() {
 }
 
 bool fn_71005c06fc(UnkHydrogigaAI_l5c06fc* self) {
-    void* holder = fn_7100defcec(g_unk_7101d47310);
+    CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return true;
     if (UnkCameraCtrl* current = fn_71010e2080(holder)) {
         if (fn_710009d50c(current->vf_0x0(), fn_710086e570()))
-            fn_71005c0a3c(static_cast<UnkHydrogigaCameras_l5c0a3c*>(holder));
+            fn_71005c0a3c(holder);
     }
     UnkCameraCtrl* ctrl = fn_71010e389c(holder, &GrabCameraId());
     if (!ctrl || ctrl->vf_0x0() != fn_710086e570())

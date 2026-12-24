@@ -36,7 +36,7 @@ void fn_71007d68ac(UnkAimCameraVisible_ac* self) {
     if (!player)
         return;
     ReflectedObject* ctrl = nullptr;
-    if (void* camera = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310)) {
         if (ReflectedObject* c = fn_71010e37f4(camera))
             ctrl = fn_710009d50c(c->refl_GetDynamicClass(), fn_71010e7f90()) ? c : nullptr;
     }

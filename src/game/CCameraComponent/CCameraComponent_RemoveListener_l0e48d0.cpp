@@ -1,6 +1,8 @@
 // CCameraComponent (unit 2691): removes an object from the component's list at +0xb0 and then calls
 // the object's virtual function 0x48. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/CCameraComponent.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct UnkCamListed_l0e48d0 {
@@ -16,32 +18,21 @@ struct UnkCamListed_l0e48d0 {
     virtual void vf_0x48();
 };
 
-struct UnkCamNode_l0e48d0 {
-    UnkCamListed_l0e48d0* value;
-    UnkCamNode_l0e48d0* next;
-};
-
-struct UnkCamComponent_l0e48d0 {
-    u8 pad_0x0[0xb0];
-    u32 count;
-    UnkCamNode_l0e48d0* head;
-    UnkCamNode_l0e48d0* tail;
-    base::IAllocator* allocator;
-};
-
-void fn_71010e48d0(UnkCamComponent_l0e48d0* self, UnkCamListed_l0e48d0* object) {
+void fn_71010e48d0(CCameraComponent* self, UnkCamListed_l0e48d0* object) {
+    using List = base::LinkedList<CCameraFX*>;
     if (!object)
         return;
-    UnkCamNode_l0e48d0* node = self->head;
+    List& list = self->field_0xa8;
+    List::Node* node = list.first;
     for (; node; node = node->next) {
-        if (node->value == object)
+        if (reinterpret_cast<UnkCamListed_l0e48d0*>(node->value) == object)
             break;
     }
     if (node) {
-        UnkCamNode_l0e48d0* prev = nullptr;
-        UnkCamNode_l0e48d0* cur = self->head;
-        UnkCamNode_l0e48d0* next;
-        UnkCamNode_l0e48d0* last = nullptr;
+        List::Node* prev = nullptr;
+        List::Node* cur = list.first;
+        List::Node* next;
+        List::Node* last = nullptr;
         for (;;) {
             if (!cur)
                 goto done;
@@ -54,16 +45,16 @@ void fn_71010e48d0(UnkCamComponent_l0e48d0* self, UnkCamListed_l0e48d0* object) 
         }
         if (prev) {
             prev->next = next;
-            if (self->tail == node)
-                self->tail = prev;
+            if (list.last == node)
+                list.last = prev;
         } else {
-            self->head = next;
+            list.first = next;
         }
-        if (--self->count == 0) {
-            self->head = nullptr;
-            self->tail = nullptr;
+        if (--list.count == 0) {
+            list.first = nullptr;
+            list.last = nullptr;
         }
-        self->allocator->Free(node);
+        list.allocator->Free(node);
     }
 done:
     object->vf_0x48();

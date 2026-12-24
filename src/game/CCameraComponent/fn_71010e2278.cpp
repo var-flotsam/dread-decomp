@@ -11,13 +11,13 @@
 #include "game/UnkTU315.h"
 #include "game/UnkTU39.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCameraComponent.h"
 
 #include <new>
 
 using namespace unk_handle;
 using namespace unk_prop;
 
-struct UnkOwner_71010e2278;
 struct UnkArg1_71010e2278;
 struct UnkArg2_71010e2278;
 
@@ -31,7 +31,7 @@ struct UnkState_71010e2278 {
     u8 unk_0x8[0x18];
     CStrId name;
 
-    void Init(UnkOwner_71010e2278* owner, const CStrId* key, UnkArg1_71010e2278* a1,
+    void Init(CCameraComponent* owner, const CStrId* key, UnkArg1_71010e2278* a1,
               UnkArg2_71010e2278* a2, f32 f0, f32 f1, f32 f2);  // fn_71010ed5d4
 };
 
@@ -60,23 +60,6 @@ STATE(710086e7c8, 0x208, )
 STATE(7100797cac, 0x300, )
 #undef STATE
 
-// The machine's states keyed by name (the layout of base::UnkCloneKeyedArray).
-// The values are union members (no type-based alias info): the original reloads the count after
-// storing one.
-struct UnkStateSlot_71010e2278 {
-    union {
-        UnkState_71010e2278* ptr;
-    };
-};
-
-struct UnkStateList_71010e2278 {
-    UnkStateSlot_71010e2278* values;
-    CStrId* keys;
-    u32 count;
-    u32 capacity;
-    u32 grow;
-};
-
 struct UnkSceneBase_71010e2278 {
     virtual void vf_0x0();
 };
@@ -92,97 +75,83 @@ struct UnkSceneObj_71010e2278 : UnkSceneBase_71010e2278, UnkSceneNode {
     UnkSceneXform_71010e2278 xform;
 };
 
-struct UnkOwner_71010e2278 {
-    u8 unk_0x0[0x40];
-    UnkSceneObj_71010e2278* scene;
-    f32 field_0x48;
-    u8 unk_0x4c[0x34];
-    UnkStateList_71010e2278 states;
-    u8 unk_0xa0[0x38];
-    base::math::Vector3 field_0xd8;
-    f32 field_0xe4;
-    f32 field_0xe8;
-    u8 unk_0xec[0x4];
-    u8 field_0xf0[0xb8];
-    u8 field_0x1a8[0x8];
+template <class T>
+static inline T* Create(CCameraComponent* self, CStrId UnkGameManagerIdTable::*name, UnkArg1_71010e2278* a1,
+                        UnkArg2_71010e2278* a2) {
+    T* s = new (AllocateObject(sizeof(T), 5)) T;
+    if (s)
+        s->vf_0x18();
+    s->Init(self, &(GameManagerIdTable().*name), a1, a2, self->field_0xe4, self->field_0xe8, self->field_0x48);
+    return s;
+}
 
-    template <class T>
-    inline T* Create(CStrId UnkGameManagerIdTable::*name, UnkArg1_71010e2278* a1,
-                     UnkArg2_71010e2278* a2) {
-        T* s = new (AllocateObject(sizeof(T), 5)) T;
-        if (s)
-            s->vf_0x18();
-        s->Init(this, &(GameManagerIdTable().*name), a1, a2, field_0xe4, field_0xe8, field_0x48);
-        return s;
-    }
+static inline void Add(CCameraComponent* self, UnkState_71010e2278* s) {
+    auto& states = self->field_0x80;
+    if (states.count == states.capacity)
+        fn_71010e7a04(&states, states.count + states.step);
+    // The name is copied as raw bytes, then retained: the original reloads the count after
+    // the copy on both paths.
+    CStrId* k = &states.keys[states.count];
+    __builtin_memcpy(k, &s->name, sizeof(*k));
+    if (&g_string_pool->empty != k->data)
+        ++k->data->ref_count;
+    states.values[states.count] = reinterpret_cast<CCameraCtrl*>(s);
+    ++states.count;
+}
 
-    void Add(UnkState_71010e2278* s) {
-        if (states.count == states.capacity)
-            fn_71010e7a04(&states, states.count + states.grow);
-        // The name is copied as raw bytes, then retained: the original reloads the count after
-        // the copy on both paths.
-        CStrId* k = &states.keys[states.count];
-        __builtin_memcpy(k, &s->name, sizeof(*k));
-        if (&g_string_pool->empty != k->data)
-            ++k->data->ref_count;
-        states.values[states.count].ptr = s;
-        ++states.count;
-    }
-};
-
-void CCameraComponent_CreateSceneObjectAndControllers(UnkOwner_71010e2278* self, UnkArg1_71010e2278* a1, UnkArg2_71010e2278* a2,
-                   f32 x, f32 y, f32 z) {
+void CCameraComponent_CreateSceneObjectAndControllers(CCameraComponent* self, UnkArg1_71010e2278* a1,
+                                                      UnkArg2_71010e2278* a2, f32 x, f32 y, f32 z) {
     UnkRenderManager* mgr = g_unk_7101d47300;
     UnkSceneObj_71010e2278* scene = nullptr;
     fn_7100e13928(mgr->field_0x218, nullptr, &scene, &base::global::CStrId::Empty());
     fn_7100219ae0(mgr, scene, 0);
-    self->scene = scene;
+    self->field_0x40 = scene;
     scene->xform.Set(x, y, z, a1);
-    fn_71001453c4(self->scene, a2);
+    fn_71001453c4(static_cast<UnkSceneObj_71010e2278*>(self->field_0x40), a2);
     self->field_0xe4 = x;
     self->field_0xe8 = 0.0f;
-    fn_7100030fc0(self->field_0xf0, g_unk_7172a045f0, y);
-    fn_7100030fc0(self->field_0x1a8, g_unk_7172a045f0 + 8, z);
-    self->field_0xd8.x = x;
-    self->field_0xd8.y = y;
-    self->field_0xd8.z = z;
-    fn_7100219bb4(g_unk_7101d47300, self->scene, 0);
+    fn_7100030fc0(&self->field_0xf0, g_unk_7172a045f0, y);
+    fn_7100030fc0(&self->field_0x1a8, g_unk_7172a045f0 + 8, z);
+    self->field_0xd8 = x;
+    self->field_0xdc = y;
+    self->field_0xe0 = z;
+    fn_7100219bb4(g_unk_7101d47300, static_cast<UnkSceneObj_71010e2278*>(self->field_0x40), 0);
 
-    auto* first = self->Create<UnkState_7100934724>(&UnkGameManagerIdTable::field_0x17e0, a1, a2);
+    auto* first = Create<UnkState_7100934724>(self, &UnkGameManagerIdTable::field_0x17e0, a1, a2);
     first->SetField26c(85.0f);
-    self->Add(first);
-    self->Add(self->Create<UnkState_71010f06bc>(&UnkGameManagerIdTable::field_0x1cf0, a1, a2));
-    self->Add(self->Create<UnkState_71010ef0ec>(&UnkGameManagerIdTable::field_0x1080, a1, a2));
-    self->Add(self->Create<UnkState_71009ca94c>(&UnkGameManagerIdTable::field_0x1c08, a1, a2));
-    self->Add(self->Create<UnkState_71010e81e8>(&UnkGameManagerIdTable::field_0x7c8, a1, a2));
-    self->Add(self->Create<UnkState_7100a20b10>(&UnkGameManagerIdTable::field_0x22a8, a1, a2));
-    self->Add(self->Create<UnkState_71009278cc>(&UnkGameManagerIdTable::field_0x1780, a1, a2));
-    self->Add(self->Create<UnkState_71007d324c>(&UnkGameManagerIdTable::field_0xee8, a1, a2));
-    self->Add(self->Create<UnkState_710074ef00>(&UnkGameManagerIdTable::field_0x998, a1, a2));
-    self->Add(self->Create<UnkState_71007af56c>(&UnkGameManagerIdTable::field_0xd78, a1, a2));
+    Add(self, first);
+    Add(self, Create<UnkState_71010f06bc>(self, &UnkGameManagerIdTable::field_0x1cf0, a1, a2));
+    Add(self, Create<UnkState_71010ef0ec>(self, &UnkGameManagerIdTable::field_0x1080, a1, a2));
+    Add(self, Create<UnkState_71009ca94c>(self, &UnkGameManagerIdTable::field_0x1c08, a1, a2));
+    Add(self, Create<UnkState_71010e81e8>(self, &UnkGameManagerIdTable::field_0x7c8, a1, a2));
+    Add(self, Create<UnkState_7100a20b10>(self, &UnkGameManagerIdTable::field_0x22a8, a1, a2));
+    Add(self, Create<UnkState_71009278cc>(self, &UnkGameManagerIdTable::field_0x1780, a1, a2));
+    Add(self, Create<UnkState_71007d324c>(self, &UnkGameManagerIdTable::field_0xee8, a1, a2));
+    Add(self, Create<UnkState_710074ef00>(self, &UnkGameManagerIdTable::field_0x998, a1, a2));
+    Add(self, Create<UnkState_71007af56c>(self, &UnkGameManagerIdTable::field_0xd78, a1, a2));
     {
-        auto* s = self->Create<UnkState_7100722124>(&UnkGameManagerIdTable::field_0x868, a1, a2);
+        auto* s = Create<UnkState_7100722124>(self, &UnkGameManagerIdTable::field_0x868, a1, a2);
         // Shares the first state's handle, creating it if needed.
         SetRef(s->Field228(), Handle(first));
-        self->Add(s);
+        Add(self, s);
     }
-    self->Add(self->Create<UnkState_71009d63bc>(&UnkGameManagerIdTable::field_0x1d30, a1, a2));
-    self->Add(self->Create<UnkState_71007e5dc0>(&UnkGameManagerIdTable::field_0x17e8, a1, a2));
+    Add(self, Create<UnkState_71009d63bc>(self, &UnkGameManagerIdTable::field_0x1d30, a1, a2));
+    Add(self, Create<UnkState_71007e5dc0>(self, &UnkGameManagerIdTable::field_0x17e8, a1, a2));
     {
-        auto* s = self->Create<UnkState_71007977dc>(&UnkGameManagerIdTable::field_0x17f0, a1, a2);
+        auto* s = Create<UnkState_71007977dc>(self, &UnkGameManagerIdTable::field_0x17f0, a1, a2);
         s->SetField1d8(3);
-        self->Add(s);
+        Add(self, s);
     }
     {
-        auto* s = self->Create<UnkState_71007977dc>(&UnkGameManagerIdTable::field_0x17f8, a1, a2);
+        auto* s = Create<UnkState_71007977dc>(self, &UnkGameManagerIdTable::field_0x17f8, a1, a2);
         s->SetField1d8(1);
-        self->Add(s);
+        Add(self, s);
     }
     {
-        auto* s = self->Create<UnkState_71007977dc>(&UnkGameManagerIdTable::field_0x1800, a1, a2);
+        auto* s = Create<UnkState_71007977dc>(self, &UnkGameManagerIdTable::field_0x1800, a1, a2);
         s->SetField1d8(2);
-        self->Add(s);
+        Add(self, s);
     }
-    self->Add(self->Create<UnkState_710086e7c8>(&UnkGameManagerIdTable::field_0x1380, a1, a2));
-    self->Add(self->Create<UnkState_7100797cac>(&UnkGameManagerIdTable::field_0xc10, a1, a2));
+    Add(self, Create<UnkState_710086e7c8>(self, &UnkGameManagerIdTable::field_0x1380, a1, a2));
+    Add(self, Create<UnkState_7100797cac>(self, &UnkGameManagerIdTable::field_0xc10, a1, a2));
 }

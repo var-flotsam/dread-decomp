@@ -1,6 +1,8 @@
 // CCameraComponent (unit 2691): shuts down and removes every object of the component's list at
 // +0x58 (count, head, tail, allocator), freeing each node. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/CCameraComponent.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 struct UnkCamListed_l0e3704 {
@@ -22,31 +24,24 @@ struct UnkCamListed_l0e3704 {
     virtual void vf_0x78();
 };
 
-struct UnkCamNode_l0e3704 {
-    UnkCamListed_l0e3704* value;
-    UnkCamNode_l0e3704* next;
-};
+using CtrlList = base::LinkedList<CCameraCtrl*>;
 
-struct UnkCamComponent_l0e3704 {
-    u8 pad_0x0[0x58];
-    u32 count;
-    UnkCamNode_l0e3704* head;
-    UnkCamNode_l0e3704* tail;
-    base::IAllocator* allocator;
-};
+static inline UnkCamListed_l0e3704* Listed(const CtrlList::Node* node) {
+    return reinterpret_cast<UnkCamListed_l0e3704*>(node->value);
+}
 
-void CCameraComponent_RemoveAllQueuedCameras(void* object) {
-    UnkCamComponent_l0e3704* self = static_cast<UnkCamComponent_l0e3704*>(object);
-    UnkCamNode_l0e3704* node = self->head;
+void CCameraComponent_RemoveAllQueuedCameras(CCameraComponent* self) {
+    CtrlList& list = self->field_0x50;
+    CtrlList::Node* node = list.first;
     while (node) {
         if (node->value)
-            node->value->vf_0x38();
+            Listed(node)->vf_0x38();
         if (node->value)
-            node->value->vf_0x78();
-        UnkCamNode_l0e3704* prev = nullptr;
-        UnkCamNode_l0e3704* cur = self->head;
-        UnkCamNode_l0e3704* next;
-        UnkCamNode_l0e3704* last = nullptr;
+            Listed(node)->vf_0x78();
+        CtrlList::Node* prev = nullptr;
+        CtrlList::Node* cur = list.first;
+        CtrlList::Node* next;
+        CtrlList::Node* last = nullptr;
         for (;;) {
             if (!cur)
                 return;
@@ -59,16 +54,16 @@ void CCameraComponent_RemoveAllQueuedCameras(void* object) {
         }
         if (prev) {
             prev->next = next;
-            if (self->tail == node)
-                self->tail = prev;
+            if (list.last == node)
+                list.last = prev;
         } else {
-            self->head = next;
+            list.first = next;
         }
-        if (--self->count == 0) {
-            self->head = nullptr;
-            self->tail = nullptr;
+        if (--list.count == 0) {
+            list.first = nullptr;
+            list.last = nullptr;
         }
-        self->allocator->Free(node);
+        list.allocator->Free(node);
         node = next;
     }
 }

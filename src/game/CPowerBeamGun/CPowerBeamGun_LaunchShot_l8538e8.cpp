@@ -9,6 +9,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
 #include "reflected/CPowerBeamGun/CTunablePowerBeam.h"
 #include "types.h"
 
@@ -82,14 +84,6 @@ struct UnkPowerBeamGun_l8538e8 {
     f32 vf_0x1a8() { return reinterpret_cast<f32 (*)(UnkPowerBeamGun_l8538e8*)>(vtable[0x1a8 / 8])(this); }
 };
 
-struct UnkBeamCameras_l8538e8 {
-    u8 pad_0x0[0xc38];
-    struct Handle {
-        u8 pad_0x0[0x10];
-        void* target;  // 0x10
-    }* area;  // 0xc38
-};
-
 struct UnkPowerBeamTunable_l8538e8 {
     u8 pad_0x0[0x38];
     f32 field_0x38;
@@ -155,8 +149,8 @@ static inline void* AreaAt(const Vector3& position) {
     fn_710007b430(&point, reinterpret_cast<const CVector3D*>(&position));
     if (UnkAreaObject_b189* area = fn_7100eeb730(reinterpret_cast<UnkAreaMgr_b189*>(manager), &point))
         return area;
-    auto* cameras = static_cast<UnkBeamCameras_l8538e8*>(fn_7100defcec(g_unk_7101d47310));
-    return cameras && cameras->area ? cameras->area->target : nullptr;
+    CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
+    return camera && camera->field_0xc38 ? camera->field_0xc38->target : nullptr;
 }
 
 bool fn_71008538e8(UnkPowerBeamGun_ovb0138* gun, UnkBeamShot_ovb0138* params, const UnkBeamVec_ovb0138& pos,

@@ -72,7 +72,7 @@ bool fn_71006004d4(void* component) {
         id.value = 0x80;
         fn_7101178564(animation, &id, true, true);
     }
-    if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
+    if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310)) {
         UnkCameraCtrl* camera = fn_71010e2080(holder);
         reinterpret_cast<void (*)(UnkCameraCtrl*)>(camera->vtable[0x88 / 8])(camera);
     }

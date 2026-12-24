@@ -97,7 +97,6 @@ static_assert(__builtin_offsetof(UnkAutofocusCtrl_l722ab8, pending) == 0x240, "l
 static_assert(__builtin_offsetof(UnkAutofocusCtrl_l722ab8, goal) == 0x204, "layout");
 
 f32 fn_7100345464(void* aim, u32 flags);
-bool fn_71010e6680(UnkAutofocusDef_l722ab8* def, const CVector3D* pos, const CVector3D* offset, f32* a, f32* b, f32* c);
 UnkAutofocusSlide_l722ab8* fn_71010ee8bc(UnkAutofocusCtrl_l722ab8* self, f32 dt);
 
 static inline char* IdTable() {
@@ -128,7 +127,7 @@ void fn_7100722ab8(UnkAutofocusCtrl_l722ab8* self, f32 dt) {
         CVector3D offset = *side_offset;
         UnkAutofocusDef_l722ab8* def = self->camera ? self->camera->def : nullptr;
         f32 side;
-        if (fn_71010e6680(def, &pos, &offset, &self->field_0x1f8, &self->field_0x1fc, &self->field_0x200)) {
+        if (fn_71010e6680(reinterpret_cast<CCameraComponent*>(def), &pos, &offset.x, &self->field_0x1f8, &self->field_0x1fc, &self->field_0x200)) {
             self->field_0x1f4 = self->field_0x1f8;
             side = self->field_0x1f8;
         } else {
@@ -207,7 +206,7 @@ void fn_7100722ab8(UnkAutofocusCtrl_l722ab8* self, f32 dt) {
         }
     }
     if (t > 1.0f && self->pending) {
-        void* holder = fn_7100defcec(g_unk_7101d47310);
+        CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
         fn_7100723120(holder);
         fn_71010e4168(holder, reinterpret_cast<const CStrId*>(IdTable() + 0x17e0), false);
     }

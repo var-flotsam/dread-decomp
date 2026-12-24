@@ -9,7 +9,6 @@
 // id at +0x7c8 (fn_71010ea4fc); and the shutdown step that unregisters +0x280 and drops the entries
 // and their ids. Names and layouts are placeholders.
 #include "base/UnkParallelFind.h"
-#include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -29,6 +28,8 @@
 #include "game/UnkTU2732.h"
 #include "game/UnkTU39.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCameraComponent.h"
+#include "reflected/CCameraCtrl.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -40,46 +41,31 @@ struct UnkCamTarget_ovb5 {
     f32 target_interp_speed;
 };
 
-struct UnkCamSlot_ovb5 {
-    u8 pad_0x0[0x10];
-    UnkCamTarget_ovb5* target;
-};
+static inline UnkCamTarget_ovb5* Current(CCameraComponent* self) {
+    return self->field_0xc48 ? reinterpret_cast<UnkCamTarget_ovb5*>(self->field_0xc48->target) : nullptr;
+}
 
-struct UnkCamComp_ovb5 {
-    u8 pad_0x0[0x25c];
-    f32 field_0x25c;
-    u8 pad_0x260[0x4];
-    f32 field_0x264;
-    u8 pad_0x268[0xc40 - 0x268];
-    f32 field_0xc40;
-    u8 pad_0xc44[0x4];
-    UnkCamSlot_ovb5* slot;  // 0xc48
-
-    UnkCamTarget_ovb5* Current() { return slot ? slot->target : nullptr; }
-};
-static_assert(__builtin_offsetof(UnkCamComp_ovb5, slot) == 0xc48, "layout");
-
-void fn_71010e6470(UnkCamComp_ovb5* self, UnkCamTarget_ovb5* target, bool both, f32 a, f32 b) {
-    if (self->Current() != target)
+void fn_71010e6470(CCameraComponent* self, UnkCamTarget_ovb5* target, bool both, f32 a, f32 b) {
+    if (Current(self) != target)
         return;
     self->field_0xc40 = -1.0f;
     target->target_interp_speed = a;
     if (both)
-        self->field_0x25c = a;
-    self->field_0x264 = b;
+        self->fCurrentInterp = a;
+    self->fCurrentInterpChangeSpeed = b;
 }
 
-bool fn_71010e63ec(UnkCamComp_ovb5* self, UnkCamTarget_ovb5* target, f32 a, f32, f32 dt) {
-    if (self->Current() != target)
+bool fn_71010e63ec(CCameraComponent* self, UnkCamTarget_ovb5* target, f32 a, f32, f32 dt) {
+    if (Current(self) != target)
         return false;
     f32 t = self->field_0xc40 - dt;
     self->field_0xc40 = !(t <= -1.0f) ? t : -1.0f;
     if (self->field_0xc40 > 0.0f)
         return false;
-    if (self->Current() == target) {
+    if (Current(self) == target) {
         self->field_0xc40 = -1.0f;
         target->target_interp_speed = a;
-        self->field_0x264 = -1.0f;
+        self->fCurrentInterpChangeSpeed = -1.0f;
     }
     return true;
 }
@@ -101,68 +87,31 @@ struct UnkCamListener_ovb5 {
     virtual void vf_0x68();
 };
 
-struct UnkCamEntry_ovb5 : UnkCamListener_ovb5 {
-    u8 pad_0x8[0x8];
-    bool field_0x10;
-};
-
-struct UnkRefCounted_ovb5 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 refcount;
-};
-
-struct UnkCamListTag_ovb5;
-
-struct UnkCamComp2_ovb5 {
-    u8 pad_0x0[0x80];
-    UnkCamEntry_ovb5** values;  // 0x80
-    CStrId* keys;              // 0x88
-    u32 count;                 // 0x90
-    u8 pad_0x94[0x14];
-    base::UnkSList<UnkCamListTag_ovb5> listeners;  // 0xa8
-    u8 pad_0xd8[0xc38 - 0xd8];
-    UnkRefCounted_ovb5* field_0xc38;
-};
-static_assert(__builtin_offsetof(UnkCamComp2_ovb5, field_0xc38) == 0xc38, "layout");
-
-void fn_71010e4168(UnkCamComp2_ovb5* self, const CStrId* id, bool flag) {
-    UnkCamEntry_ovb5** slot = UnkParallelFindSlot(self, *id);
-    if (slot != &self->values[self->count] && (*slot)->field_0x10)
+void fn_71010e4168(CCameraComponent* self, const CStrId* id, bool flag) {
+    CCameraCtrl** slot = UnkParallelFindSlot(&self->field_0x80, *id);
+    if (slot != self->field_0x80.End() && (*slot)->bEnabled)
         fn_71010e41e0(self, *slot, flag);
 }
 
-void fn_71010e20b0(UnkCamComp2_ovb5* self) {
-    using List = base::UnkSList<UnkCamListTag_ovb5>;
-    List& list = self->listeners;
-    for (List::Node* it = list.head; it; it = it->next)
+void fn_71010e20b0(CCameraComponent* self) {
+    using List = base::LinkedList<CCameraFX*>;
+    List& list = self->field_0xa8;
+    for (List::Node* it = list.first; it; it = it->next)
         reinterpret_cast<UnkCamListener_ovb5*>(it->value)->vf_0x48();
-    for (List::Node* it = list.head; it;) {
+    for (List::Node* it = list.first; it;) {
         List::Node* next = it->next;
         list.allocator->Free(it);
         it = next;
     }
     list.count = 0;
-    list.head = list.tail = nullptr;
-    for (UnkCamEntry_ovb5** it = self->values; it != self->values + self->count; ++it)
-        (*it)->vf_0x68();
-    if (UnkRefCounted_ovb5* p = self->field_0xc38) {
-        if (--p->refcount == 0)
-            p->vf_0x10();
-        self->field_0xc38 = nullptr;
-    }
+    list.first = list.last = nullptr;
+    for (CCameraCtrl** it = self->field_0x80.values; it != self->field_0x80.values + self->field_0x80.count; ++it)
+        reinterpret_cast<UnkCamListener_ovb5*>(*it)->vf_0x68();
+    ResetRef(&self->field_0xc38);
 }
 
 struct UnkPlayer;
 struct UnkDropCameraVec3;
-
-struct UnkCamComp3_ovb5 {
-    u8 pad_0x0[0x4c];
-    f32 field_0x4c;
-    u8 pad_0x50[0x278 - 0x50];
-    f32 field_0x278;
-};
 
 using base::math::CVector3D;
 
@@ -171,7 +120,8 @@ struct UnkPlayerView_ovb5 {
     UnkAnimationComponent* field_0x220;
 };
 
-f32 CCameraComponent_GetTargetDepthDistance(UnkCamComp3_ovb5* self, UnkPlayer* target, const CVector3D* pos, f32 margin) {
+f32 CCameraComponent_GetTargetDepthDistance(CCameraComponent* self, UnkPlayer* target, const CVector3D* pos,
+                                            f32 margin) {
     if (!(self->field_0x4c < 0.0f))
         return self->field_0x4c;
     if (!target)
@@ -189,23 +139,12 @@ f32 CCameraComponent_GetTargetDepthDistance(UnkCamComp3_ovb5* self, UnkPlayer* t
     return !(d <= 1.0f) ? d : 1.0f;
 }
 
-struct UnkCamComp7_ovb5 {
-    u8 pad_0x0[0x80];
-    UnkCameraCtrl** values;  // 0x80
-    CStrId* keys;            // 0x88
-    u32 count;               // 0x90
-};
-
-void fn_71010e51e4(UnkCamComp7_ovb5* self) {
-    UnkCameraCtrl* ctrl = UnkParallelFind(self, GameManagerIdTable().field_0x7c8);
+void fn_71010e51e4(CCameraComponent* self) {
+    auto* ctrl = reinterpret_cast<UnkCameraCtrl*>(
+        UnkParallelFind(&self->field_0x80, GameManagerIdTable().field_0x7c8));
     if (ctrl && ctrl->vf_0x0() == fn_71010e7f90())
         fn_71010ea4fc(ctrl);
 }
-
-struct UnkCamCtrl_ovb5;
-struct UnkCamComp6_ovb5;
-
-void fn_71010e5da4(UnkCamComp6_ovb5* self, UnkCamCtrl_ovb5* ctrl, bool flag, bool a, bool b);
 
 struct UnkCamBuiltId_ovb5 {
     union {
@@ -216,7 +155,7 @@ struct UnkCamBuiltId_ovb5 {
     ~UnkCamBuiltId_ovb5() { id.~CStrId(); }
 };
 
-void fn_71010e64a4(UnkCamComp6_ovb5* self, const CRntString& name, bool flag) {
+void fn_71010e64a4(CCameraComponent* self, const CRntString& name, bool flag) {
     UnkCamCtrl_ovb5* ctrl = fn_7100df2404(g_unk_7101d47310, UnkCamBuiltId_ovb5(name).id);
     if (ctrl)
         fn_71010e5da4(self, ctrl, flag, true, true);
@@ -232,7 +171,7 @@ static inline void* ArgPtr_ovb5(UnkReflValue* arg) {
 
 void fn_71010e76f0(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    auto* target = *reinterpret_cast<UnkCamComp6_ovb5**>(obj + 8);
+    auto* target = *reinterpret_cast<CCameraComponent**>(obj + 8);
     const CRntString* name = static_cast<const CRntString*>(ArgPtr_ovb5(&a[0]));
     const u8* flag = static_cast<const u8*>(ArgPtr_ovb5(&a[1]));
     fn_71010e64a4(target, *name, *flag);
@@ -244,29 +183,17 @@ struct UnkCamTarget2_ovb5 : UnkWeakTarget {
     f32 target_interp_speed;
 };
 
-struct UnkCamComp8_ovb5 {
-    u8 pad_0x0[0x25c];
-    f32 field_0x25c;
-    u8 pad_0x260[0x4];
-    f32 field_0x264;
-    u8 pad_0x268[0xc40 - 0x268];
-    f32 field_0xc40;
-    u8 pad_0xc44[0x4];
-    WeakHandle* target;  // 0xc48
-};
-static_assert(__builtin_offsetof(UnkCamComp8_ovb5, target) == 0xc48, "layout");
-
-void fn_71010e6278(UnkCamComp8_ovb5* self, UnkCamTarget2_ovb5* target, f32 a, f32 b, f32 time) {
-    UnkCamTarget2_ovb5* cur = self->target ? static_cast<UnkCamTarget2_ovb5*>(self->target->target) : nullptr;
+void fn_71010e6278(CCameraComponent* self, UnkCamTarget2_ovb5* target, f32 a, f32 b, f32 time) {
+    UnkCamTarget2_ovb5* cur = self->field_0xc48 ? static_cast<UnkCamTarget2_ovb5*>(self->field_0xc48->target) : nullptr;
     if (cur && cur != target)
         cur->target_interp_speed = cur->interp_speed;
     WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
-    AssignRef(&self->target, handle);
+    AssignRef(&self->field_0xc48, handle);
     self->field_0xc40 = time;
     target->target_interp_speed = a;
     if (b < 0.0f)
-        self->field_0x25c = a;
-    self->field_0x264 = b;
+        self->fCurrentInterp = a;
+    self->fCurrentInterpChangeSpeed = b;
 }
 
 struct UnkHandleOwner_71010c4230;
@@ -282,47 +209,32 @@ struct UnkCamObj_ovb5 {
     virtual void vf_0x38();
 };
 
-struct UnkCamComp9_ovb5 {
-    u8 pad_0x0[0x40];
-    char* field_0x40;  // a scene object; its item is at +8
-    u8 pad_0x48[0x18];
-    UnkCamObj_ovb5** field_0x60;  // the first controller's slot
-    u8 pad_0x68[0x18];
-    UnkCamObj_ovb5** values;  // 0x80
-    CStrId* keys;             // 0x88
-    u32 count;                // 0x90
-    u8 pad_0x94[0x5c];
-    u8 field_0xf0[0xb8];
-    u8 field_0x1a8[0xd8];
-    u8 field_0x280[0x8];
-};
-static_assert(__builtin_offsetof(UnkCamComp9_ovb5, field_0x280) == 0x280, "layout");
-
-void fn_71010e1ef4(UnkCamComp9_ovb5* self) {
+void fn_71010e1ef4(CCameraComponent* self) {
     if (!g_unk_7172729910) {
         void* p = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(p);
         g_unk_7172729910 = p;
     }
-    fn_710119ae24(g_unk_7172729910, self->field_0x280, true);
-    if (self->field_0x60) {
-        if (UnkCamObj_ovb5* first = *self->field_0x60)
+    fn_710119ae24(g_unk_7172729910, &self->field_0x280, true);
+    if (self->field_0x50.first) {
+        if (auto* first = reinterpret_cast<UnkCamObj_ovb5*>(self->field_0x50.first->value))
             first->vf_0x38();
     }
     UnkRenderManager* render = g_unk_7101d47300;
-    char* object = self->field_0x40;
+    char* object = static_cast<char*>(self->field_0x40);
     fn_71002199d8(render, reinterpret_cast<UnkItemBase_71011a91c4*>(object ? object + 8 : nullptr), 0);
     self->field_0x40 = nullptr;
-    for (UnkCamObj_ovb5** it = self->values; it != self->values + self->count; ++it) {
+    auto& ctrls = self->field_0x80;
+    for (CCameraCtrl** it = ctrls.values; it != ctrls.values + ctrls.count; ++it) {
         if (*it)
-            (*it)->vf_0x10();
+            reinterpret_cast<UnkCamObj_ovb5*>(*it)->vf_0x10();
     }
-    if (self->count && self->keys) {
-        for (u64 i = 0; i < self->count; ++i)
-            self->keys[i].Reset();
+    if (ctrls.count && ctrls.keys) {
+        for (u64 i = 0; i < ctrls.count; ++i)
+            ctrls.keys[i].Reset();
     }
-    self->count = 0;
-    fn_7100030ce0(self->field_0xf0);
-    fn_7100030ce0(self->field_0x1a8);
+    ctrls.count = 0;
+    fn_7100030ce0(&self->field_0xf0);
+    fn_7100030ce0(&self->field_0x1a8);
     fn_71010c4230(reinterpret_cast<UnkHandleOwner_71010c4230*>(self));
 }

@@ -6,22 +6,13 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCameraCtrl.h"
-#include "game/UnkCamNode_l450950.h"
+#include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkCam_l450950.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "reflected/CCameraComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkCommanderAI_l450950 {
-    u8 pad_0x0[0x40];
-    void* field_0x40;
-    u8 pad_0x48[0x10];
-    u32 count;  // 0x58
-    UnkCamNode_l450950* head;
-    UnkCamNode_l450950* tail;
-    base::IAllocator* allocator;
-};
 
 // The id table's slot at +0x1d30 (UnkGameManagerIdTable does not name it yet).
 struct UnkIdTableSlot1d30_l450950 {
@@ -29,12 +20,18 @@ struct UnkIdTableSlot1d30_l450950 {
     CStrId field_0x1d30;
 };
 
+using CtrlList = base::LinkedList<CCameraCtrl*>;
+
+static inline UnkCam_l450950* Camera(const CtrlList::Node* node) {
+    return reinterpret_cast<UnkCam_l450950*>(node->value);
+}
+
 // Unlinks `node` and frees it; the node after it, or null when it is not in the list.
-static inline UnkCamNode_l450950* Erase(UnkCommanderAI_l450950* self, UnkCamNode_l450950* node) {
-    UnkCamNode_l450950* prev = nullptr;
-    UnkCamNode_l450950* cur = self->head;
-    UnkCamNode_l450950* next;
-    UnkCamNode_l450950* last = nullptr;
+static inline CtrlList::Node* Erase(CtrlList* list, CtrlList::Node* node) {
+    CtrlList::Node* prev = nullptr;
+    CtrlList::Node* cur = list->first;
+    CtrlList::Node* next;
+    CtrlList::Node* last = nullptr;
     for (;;) {
         if (!cur)
             return nullptr;
@@ -47,41 +44,42 @@ static inline UnkCamNode_l450950* Erase(UnkCommanderAI_l450950* self, UnkCamNode
     }
     if (prev) {
         prev->next = next;
-        if (self->tail == node)
-            self->tail = prev;
+        if (list->last == node)
+            list->last = prev;
     } else {
-        self->head = next;
+        list->first = next;
     }
-    if (--self->count == 0) {
-        self->head = nullptr;
-        self->tail = nullptr;
+    if (--list->count == 0) {
+        list->first = nullptr;
+        list->last = nullptr;
     }
-    self->allocator->Free(node);
+    list->allocator->Free(node);
     return next;
 }
 
-void fn_7100450950(UnkCommanderAI_l450950* self) {
-    UnkCamNode_l450950* node = self->head;
+void fn_7100450950(CCameraComponent* self) {
+    CtrlList& list = self->field_0x50;
+    CtrlList::Node* node = list.first;
     while (node) {
-        UnkCam_l450950* camera = node->value;
+        UnkCam_l450950* camera = Camera(node);
         if (!camera || camera->vf_0x0() != fn_71010e7f90()) {
             node = node->next;
             continue;
         }
-        if (self->head != node) {
-            node = Erase(self, node);
+        if (list.first != node) {
+            node = Erase(&list, node);
             continue;
         }
-        node->value->vf_0x38();
-        UnkCam_l450950* stopped = node->value;
+        Camera(node)->vf_0x38();
+        UnkCam_l450950* stopped = Camera(node);
         const UnkIdTableSlot1d30_l450950& table =
             reinterpret_cast<const UnkIdTableSlot1d30_l450950&>(GameManagerIdTable());
         bool was_default = stopped->id.data == table.field_0x1d30.data;
-        node = Erase(self, node);
-        while (node && node->value->vf_0x60())
-            node = Erase(self, node);
-        if (node && !node->value->vf_0x60()) {
-            UnkCam_l450950* next = node->value;
+        node = Erase(&list, node);
+        while (node && Camera(node)->vf_0x60())
+            node = Erase(&list, node);
+        if (node && !Camera(node)->vf_0x60()) {
+            UnkCam_l450950* next = Camera(node);
             if (!was_default || !next->field_0x18)
                 fn_71010ed948(next, self->field_0x40, true);
         }

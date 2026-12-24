@@ -4,4 +4,5 @@
 // 0x7100720460-0x7100723910). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
-void fn_7100723120(void* owner);
+class CCameraComponent;
+void fn_7100723120(CCameraComponent* owner);
