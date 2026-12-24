@@ -127,7 +127,7 @@ struct UnkLifeState_ovb0000 {
     u8 pad_0x58[0x18];
     u32 state;  // 0x70
     u8 pad_0x74[0xa4];
-    u8 on_change[0x8];  // 0x118
+    u8 on_life_set[0x8];  // 0x118
 
     void vf_0x1d0(u32 state, void* arg) {
         reinterpret_cast<void (*)(UnkLifeState_ovb0000*, u32, void*)>(vtable[0x1d0 / 8])(this, state, arg);
@@ -149,7 +149,7 @@ void fn_7101160278(UnkLifeState_ovb0000* self, f32 value, bool) {
     if (self->state == 2 && self->life > 0.0f)
         self->vf_0x1d0(1, nullptr);
     UnkLifeChange_ovb0000 change(self->life, old < self->life);
-    fn_710116179c(self->on_change, &change);
+    fn_710116179c(self->on_life_set, &change);
 }
 
 struct UnkStruct_71008c0c74;

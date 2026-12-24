@@ -39,7 +39,7 @@ public:
     f32 blend_duration;  // 0x40: the length of the current blend
     bool blending;  // 0x44: whether a blend in or out is running
     f32 time_left;  // 0x48: the time before the control switches itself off; negative for never
-    bool stopping;  // 0x4c
+    bool blend_out_started;  // 0x4c
 };
 }  // namespace animtree
 static_assert(sizeof(animtree::CAnimTreeControl) == 0x50, "animtree::CAnimTreeControl size");
@@ -53,5 +53,5 @@ static_assert(offsetof(animtree::CAnimTreeControl, blend_elapsed) == 0x3c, "anim
 static_assert(offsetof(animtree::CAnimTreeControl, blend_duration) == 0x40, "animtree::CAnimTreeControl::blend_duration");
 static_assert(offsetof(animtree::CAnimTreeControl, blending) == 0x44, "animtree::CAnimTreeControl::blending");
 static_assert(offsetof(animtree::CAnimTreeControl, time_left) == 0x48, "animtree::CAnimTreeControl::time_left");
-static_assert(offsetof(animtree::CAnimTreeControl, stopping) == 0x4c, "animtree::CAnimTreeControl::stopping");
+static_assert(offsetof(animtree::CAnimTreeControl, blend_out_started) == 0x4c, "animtree::CAnimTreeControl::blend_out_started");
 #pragma GCC diagnostic pop

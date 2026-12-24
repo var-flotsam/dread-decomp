@@ -8,8 +8,9 @@
 class CActor;
 class DamageRequest;
 
-// What the callbacks of CLifeComponent's `on_life_changed` get, by value: the life after the change and whether
-// it went up (built by the life's setter, fn_7101160278, and handed out by fn_710116179c).
+// What the callbacks of CLifeComponent's `on_life_set` get, by value: the life as set, changed or not, and whether
+// it went up (built by the life's setter, fn_7101160278, and handed out by fn_710116179c; fn_7101165180 always
+// says not).
 struct LifeChange {
     f32 life;
     bool increased;

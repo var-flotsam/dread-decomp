@@ -51,7 +51,7 @@ public:
     GUI::CDisplayObject* samus_menu = nullptr;  // 0x2c0
     GUI::CDisplayObject* boss_rush_config_menu = nullptr;  // 0x2c8
     GUI::CDisplayObject* icons_hud = nullptr;  // 0x2d0
-    f32 input_hold_time = -1.0f;  // 0x2d8
+    f32 input_block_time_left = -1.0f;  // 0x2d8
     bool mute_closing_sounds = false;  // 0x2dc
     bool hid_pop_up;  // 0x2dd
     bool hid_tutorial;  // 0x2de
@@ -93,7 +93,7 @@ static_assert(offsetof(GUI::CIngameMenu, controls_menu) == 0x2b0, "GUI::CIngameM
 static_assert(offsetof(GUI::CIngameMenu, samus_menu) == 0x2c0, "GUI::CIngameMenu::samus_menu");
 static_assert(offsetof(GUI::CIngameMenu, boss_rush_config_menu) == 0x2c8, "GUI::CIngameMenu::boss_rush_config_menu");
 static_assert(offsetof(GUI::CIngameMenu, icons_hud) == 0x2d0, "GUI::CIngameMenu::icons_hud");
-static_assert(offsetof(GUI::CIngameMenu, input_hold_time) == 0x2d8, "GUI::CIngameMenu::input_hold_time");
+static_assert(offsetof(GUI::CIngameMenu, input_block_time_left) == 0x2d8, "GUI::CIngameMenu::input_block_time_left");
 static_assert(offsetof(GUI::CIngameMenu, mute_closing_sounds) == 0x2dc, "GUI::CIngameMenu::mute_closing_sounds");
 static_assert(offsetof(GUI::CIngameMenu, hid_pop_up) == 0x2dd, "GUI::CIngameMenu::hid_pop_up");
 static_assert(offsetof(GUI::CIngameMenu, hid_tutorial) == 0x2de, "GUI::CIngameMenu::hid_tutorial");

@@ -38,7 +38,7 @@ public:
     bool has_several_revealed = false;  // 0x255
     base::global::CRntVector<GUI::GalleryItem> items;  // 0x258
     base::global::CRntVector<s32> memories_to_reveal;  // 0x280
-    f32 input_hold_time = -1.0f;  // 0x2a8
+    f32 input_block_time_left = -1.0f;  // 0x2a8
     GUI::CArchivesInspectorComposition* inspector = nullptr;  // 0x2b0
 };
 }  // namespace GUI
@@ -53,6 +53,6 @@ static_assert(offsetof(GUI::CChozoGalleryBase, has_secret_item) == 0x254, "GUI::
 static_assert(offsetof(GUI::CChozoGalleryBase, has_several_revealed) == 0x255, "GUI::CChozoGalleryBase::has_several_revealed");
 static_assert(offsetof(GUI::CChozoGalleryBase, items) == 0x258, "GUI::CChozoGalleryBase::items");
 static_assert(offsetof(GUI::CChozoGalleryBase, memories_to_reveal) == 0x280, "GUI::CChozoGalleryBase::memories_to_reveal");
-static_assert(offsetof(GUI::CChozoGalleryBase, input_hold_time) == 0x2a8, "GUI::CChozoGalleryBase::input_hold_time");
+static_assert(offsetof(GUI::CChozoGalleryBase, input_block_time_left) == 0x2a8, "GUI::CChozoGalleryBase::input_block_time_left");
 static_assert(offsetof(GUI::CChozoGalleryBase, inspector) == 0x2b0, "GUI::CChozoGalleryBase::inspector");
 #pragma GCC diagnostic pop

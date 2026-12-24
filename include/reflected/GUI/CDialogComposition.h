@@ -33,7 +33,7 @@ public:
     ~CDialogComposition() override;
     base::DeferredCallback<bool> page_text_finished;  // 0x230
     base::DeferredCallback<bool> close_finished;  // 0x248
-    base::global::CStrId page_state;  // 0x260
+    base::global::CStrId page_close_state;  // 0x260
     base::DeferredSet<base::DeferredCallback<GUI::Event*>> on_closed;  // 0x268
     base::global::CStrId accept_script;  // 0x2e8
     GUI::ObjectCallback on_accept = {};  // 0x2f0
@@ -47,7 +47,7 @@ static_assert(sizeof(GUI::CDialogComposition) == 0x320, "GUI::CDialogComposition
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(GUI::CDialogComposition, page_text_finished) == 0x230, "GUI::CDialogComposition::page_text_finished");
 static_assert(offsetof(GUI::CDialogComposition, close_finished) == 0x248, "GUI::CDialogComposition::close_finished");
-static_assert(offsetof(GUI::CDialogComposition, page_state) == 0x260, "GUI::CDialogComposition::page_state");
+static_assert(offsetof(GUI::CDialogComposition, page_close_state) == 0x260, "GUI::CDialogComposition::page_close_state");
 static_assert(offsetof(GUI::CDialogComposition, on_closed) == 0x268, "GUI::CDialogComposition::on_closed");
 static_assert(offsetof(GUI::CDialogComposition, accept_script) == 0x2e8, "GUI::CDialogComposition::accept_script");
 static_assert(offsetof(GUI::CDialogComposition, on_accept) == 0x2f0, "GUI::CDialogComposition::on_accept");
