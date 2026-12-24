@@ -16,7 +16,12 @@
 using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkMotionAction {
+struct UnkMotionAction;
+struct UnkMovementState_l978740;
+struct UnkActor1449;
+
+// What this file reads of the action (UnkMotionAction).
+struct UnkMotionAction_l99b14c {
     u8 pad_0x0[0x10];
     UnkTimeline* timeline;  // 0x10
 };
@@ -24,7 +29,8 @@ struct UnkMotionAction {
 // Adds to the motion the action's own between the two ratios of its length, for the wanted parts.
 void fn_7100c9714c(UnkMotionAction* self, void* target, const u32* flags, f32 from_ratio, f32 to_ratio);
 
-struct UnkMovementState_l978740 {
+// What this file reads of the movement state (UnkMovementState_l978740).
+struct UnkMovementState_l99b14c {
     u8 pad_0x0[0x78];
     Matrix44 matrix;    // 0x78
     Transform initial;  // 0xb8
@@ -45,7 +51,8 @@ struct UnkGrappleLink_l99b14c {
     UnkGrappleMovement_l99b14c* movement;  // 0x8
 };
 
-struct UnkActor1449 {
+// What this file uses of the grapple movement (UnkActor1449).
+struct UnkGrappleActor_l99b14c {
     u8 pad_0x0[0x8];
     UnkGrappleLink_l99b14c* link;  // 0x8
     u8 pad_0x10[0xb20 - 0x10];
@@ -90,17 +97,19 @@ static inline Transform TransformOf(const Matrix44& matrix) {
     return transform;
 }
 
-static inline void AddWholeMotion(UnkMotionAction* action, UnkStruct_71007142e8* motion, u32 wanted_parts) {
+static inline void AddWholeMotion(UnkMotionAction_l99b14c* action, UnkStruct_71007142e8* motion, u32 wanted_parts) {
     alignas(8) u32 wanted = wanted_parts;
-    fn_7100c9714c(action, motion, &wanted, 0.0f, 1.0f);
+    fn_7100c9714c(reinterpret_cast<UnkMotionAction*>(action), motion, &wanted, 0.0f, 1.0f);
 }
 
 static inline void Turn(Transform& transform, const Matrix44& rotation) {
     transform = TransformOf(fn_71000127c8(transform.GetMatrix(), rotation));
 }
 
-bool fn_710099b14c(UnkActor1449* self, const ActionInsertRequest& request, const UnkMovementState_l978740& movement,
+bool fn_710099b14c(UnkActor1449* actor, const ActionInsertRequest& request, const UnkMovementState_l978740& state,
                    const Vector3& angles, f32 time) {
+    auto* self = reinterpret_cast<UnkGrappleActor_l99b14c*>(actor);
+    const auto& movement = reinterpret_cast<const UnkMovementState_l99b14c&>(state);
     constexpr u64 kTrack = 0xf4061ff25a2163d6;
 
     UnkAnimationComponent* animation = self->link->movement->owner->animation;
@@ -109,8 +118,8 @@ bool fn_710099b14c(UnkActor1449* self, const ActionInsertRequest& request, const
                           reinterpret_cast<const UnkRequest_7101176ea8*>(&request), kTrack))
         return false;
 
-    UnkMotionAction* action =
-        reinterpret_cast<UnkMotionAction*>(fn_710070d500(CAnimationComponent_FindTrackByNameHash(animation, kTrack)));
+    UnkMotionAction_l99b14c* action =
+        reinterpret_cast<UnkMotionAction_l99b14c*>(fn_710070d500(CAnimationComponent_FindTrackByNameHash(animation, kTrack)));
     UnkTimeline* timeline = action->timeline;
     if (timeline && (timeline->flags & 3)) {
         // Without a time, the turn takes as long as the action.

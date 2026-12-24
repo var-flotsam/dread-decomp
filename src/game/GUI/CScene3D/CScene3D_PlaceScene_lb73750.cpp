@@ -49,7 +49,7 @@ struct UnkSceneState_lb73750 {
     bool Visible() const { return active && shown && alpha > 0.0f; }
 };
 
-struct UnkModelPart_l1f48dc {
+struct UnkModelPart_lb73750 {
     u8 pad_0x0[0x50];
     void* model;  // 0x50
     u8 pad_0x58[0x8];
@@ -97,7 +97,7 @@ struct UnkSceneEntity_lb73750 {
     Transform xform;  // 0x38
     Vector3 scale;    // 0x94
     u8 pad_0xa0[0x188];
-    UnkModelPart_l1f48dc* part;  // 0x228
+    UnkModelPart_lb73750* part;  // 0x228
     u8 pad_0x230[0x50];
     UnkFXComponent_ovb51* fx;  // 0x280
     u8 pad_0x288[0x128];
@@ -299,7 +299,7 @@ void fn_7100b73750(UnkGuiScreen* scene) {
         self->entity->Show(state->Visible());
         if (state->Visible()) {
             f32 node_height = 0.0f;
-            if (UnkModelPart_l1f48dc* part = self->entity->part) {
+            if (UnkModelPart_lb73750* part = self->entity->part) {
                 if (self->target_node.data && *self->target_node.data) {
                     Vector3 node(0.0f, 0.0f, 0.0f);
                     u64 id;
@@ -311,11 +311,11 @@ void fn_7100b73750(UnkGuiScreen* scene) {
             }
             if (self->entity->fx && self->scale_entity)
                 fn_71011576dc(self->entity->fx, state->scale);
-            if (UnkModelPart_l1f48dc* part = self->entity->part) {
+            if (UnkModelPart_lb73750* part = self->entity->part) {
                 if (self->scale_entity)
                     part->SetScale(state->scale);
                 u64 id = GameManagerIdTable().field_0xd18.data->Key();
-                if (fn_71011735d0(part, &id))
+                if (fn_71011735d0(reinterpret_cast<UnkModelPart_l1f48dc*>(part), &id))
                     height = part->height;
             }
             if (!self->camera_animation)
@@ -358,7 +358,7 @@ void fn_7100b73750(UnkGuiScreen* scene) {
         prop->entity->SetRotation(&rotation, true);
 
         prop->entity->SetScale(prop->scale);
-        if (UnkModelPart_l1f48dc* part = prop->entity->part)
+        if (UnkModelPart_lb73750* part = prop->entity->part)
             part->SetScale(prop->scale);
     }
 

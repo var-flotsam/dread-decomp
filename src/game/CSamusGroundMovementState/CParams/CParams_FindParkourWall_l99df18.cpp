@@ -57,7 +57,7 @@ struct UnkShape_l99df18 {
 };
 
 // A capsule shape built on the stack; slot 16 recomputes it after its dimensions change.
-struct UnkCapsule_l9ea3e4 {
+struct UnkCapsule_l99df18 {
     void** vtable;
     u8 pad_0x8[0xa8 - 0x8];
     f32 center_x;     // 0xa8
@@ -66,8 +66,8 @@ struct UnkCapsule_l9ea3e4 {
     f32 radius;       // 0xb4
     u8 pad_0xb8[0x8];
 
-    UnkCapsule_l9ea3e4() { fn_7100d5ff7c(this); }
-    ~UnkCapsule_l9ea3e4() { fn_7100d6006c(this); }
+    UnkCapsule_l99df18() { fn_7100d5ff7c(this); }
+    ~UnkCapsule_l99df18() { fn_7100d6006c(this); }
     // Sets the capsule's length and radius about its centre and rebuilds it.
     void Set(f32 length, f32 r) {
         const f32 half = length * 0.5f;
@@ -75,11 +75,11 @@ struct UnkCapsule_l9ea3e4 {
         center_y = 0.0f;
         half_length = half;
         radius = r;
-        reinterpret_cast<void (*)(UnkCapsule_l9ea3e4*)>(vtable[16])(this);
+        reinterpret_cast<void (*)(UnkCapsule_l99df18*)>(vtable[16])(this);
     }
     UnkShape* Shape() { return reinterpret_cast<UnkShape*>(this); }
 };
-static_assert(sizeof(UnkCapsule_l9ea3e4) == 0xc0, "layout");
+static_assert(sizeof(UnkCapsule_l99df18) == 0xc0, "layout");
 
 struct UnkBody_l99df18 {
     u8 pad_0x0[0x244];
@@ -129,7 +129,7 @@ struct UnkHitRef_l99df18 {
 };
 
 // What the cast found.
-struct UnkCastHit_l9ea3e4 {
+struct UnkCastHit_l99df18 {
     UnkHitRef_l99df18 collider;
     UnkHitRef_l99df18 second;
     s32 index;
@@ -138,7 +138,7 @@ struct UnkCastHit_l9ea3e4 {
     Vector3 field_0x2c;
     Vector3 field_0x38;
 
-    UnkCastHit_l9ea3e4()
+    UnkCastHit_l99df18()
         : index(-1), point(0, 0, 0), field_0x20(0, 0, 0), field_0x2c(0, 0, 0), field_0x38(0, 0, 0) {}
 };
 
@@ -150,18 +150,21 @@ struct UnkMovement_l99df18 {
     Vector3 facing;  // 0x58
 };
 
-struct UnkSamusMovement_l9ea3e4 : UnkMovement_l99df18 {
+struct UnkSamusMovement_l99df18 : UnkMovement_l99df18 {
     u8 pad_0x64[0x128 - 0x64];
     WeakHandle* floor;  // 0x128
     u8 pad_0x130[0x3cc - 0x130];
     u32 mask;  // 0x3cc
 
     UnkCollider_l99df18* GetCollider() {
-        return reinterpret_cast<UnkCollider_l99df18* (*)(UnkSamusMovement_l9ea3e4*)>(vtable[0x2a8 / 8])(this);
+        return reinterpret_cast<UnkCollider_l99df18* (*)(UnkSamusMovement_l99df18*)>(vtable[0x2a8 / 8])(this);
     }
 };
 
 // Casts the capsule from `from` along `dir`.
+struct UnkSamusMovement_l9ea3e4;
+struct UnkCapsule_l9ea3e4;
+struct UnkCastHit_l9ea3e4;
 bool fn_71009ed53c(UnkSamusMovement_l9ea3e4* self, const base::math::Vector3* from, const base::math::Vector3* dir,
                    UnkCapsule_l9ea3e4* capsule, UnkCastHit_l9ea3e4* hit, f32 distance);
 
@@ -170,7 +173,7 @@ struct UnkGroundParams_l99df18 {
     UnkActor_l99df18* actor;        // 0x30
     UnkMovement_l99df18* movement;  // 0x38: Samus's
 
-    UnkSamusMovement_l9ea3e4* SamusMovement() const { return static_cast<UnkSamusMovement_l9ea3e4*>(movement); }
+    UnkSamusMovement_l99df18* SamusMovement() const { return static_cast<UnkSamusMovement_l99df18*>(movement); }
 };
 
 static inline UnkCollider_l99df18* Collider(const WeakHandle* handle) {
@@ -194,7 +197,7 @@ static inline UnkBody_l99df18* BodyOf(ReflectedObject* component) {
 }
 
 // Whether what was hit is a tile that the player's abilities break.
-static inline bool IsBreakableTile(UnkGroundParams_l99df18* self, UnkCastHit_l9ea3e4& hit) {
+static inline bool IsBreakableTile(UnkGroundParams_l99df18* self, UnkCastHit_l99df18& hit) {
     ReflectedObject* group = Collider(hit.collider.ptr)->component;
     if (!group || !fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484()))
         return false;
@@ -239,7 +242,7 @@ bool fn_710099df18(UnkGroundParams_l99df18* self, f32* distance) {
     if (!shape || type != 8)
         return false;
 
-    UnkCapsule_l9ea3e4 capsule;
+    UnkCapsule_l99df18 capsule;
     f32 length = fn_7100d60238(shape) * 2.0f;
     f32 radius = fn_7100d60230(shape);
     capsule.Set(length, radius);
@@ -247,8 +250,10 @@ bool fn_710099df18(UnkGroundParams_l99df18* self, f32* distance) {
 
     Vector3 from = self->actor->Position() + shape->GetOffset();
     f32 reach = tunable.Reach(fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)));
-    UnkCastHit_l9ea3e4 hit;
-    if (!fn_71009ed53c(self->SamusMovement(),&from, &direction, &capsule, &hit, reach))
+    UnkCastHit_l99df18 hit;
+    if (!fn_71009ed53c(reinterpret_cast<UnkSamusMovement_l9ea3e4*>(self->SamusMovement()), &from, &direction,
+                        reinterpret_cast<UnkCapsule_l9ea3e4*>(&capsule), reinterpret_cast<UnkCastHit_l9ea3e4*>(&hit),
+                        reach))
         return false;
     if (IsBreakableTile(self, hit))
         return false;

@@ -13,6 +13,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"
+#include "UnkPopUpHandler.h"
 
 using base::global::CRntString;
 using base::global::CRntVector;
@@ -61,20 +62,6 @@ struct UnkPopUpService_b5fde0 {
     virtual void vf_0x70();
 };
 
-// A callback: an object and a function to call on it.
-struct UnkPopUpHandler_b6032c {
-    void* object;
-    void (*function)(void*);
-
-    UnkPopUpHandler_b6032c(const UnkPopUpHandler_b6032c& other) : object(other.object), function(other.function) {}
-    UnkPopUpHandler_b6032c& operator=(const UnkPopUpHandler_b6032c& other) = default;
-
-    void Clear() {
-        function = nullptr;
-        object = nullptr;
-    }
-};
-
 // A string id that moves by taking the other's string, leaving it empty.
 struct UnkPopUpId_lb5f184 : StrIdBase {
     UnkPopUpId_lb5f184(const CStrId& other) : StrIdBase(other) {
@@ -89,13 +76,27 @@ struct UnkPopUpId_lb5f184 : StrIdBase {
     ~UnkPopUpId_lb5f184() { reinterpret_cast<CStrId*>(this)->Reset(); }
 };
 
+// The same callback (UnkPopUpHandler_b6032c), copied whole when assigned, as this file's functions do.
+struct UnkPopUpHandler_lb5f184 {
+    void* object;
+    void (*function)(void*);
+
+    UnkPopUpHandler_lb5f184(const UnkPopUpHandler_lb5f184& other) : object(other.object), function(other.function) {}
+    UnkPopUpHandler_lb5f184& operator=(const UnkPopUpHandler_lb5f184& other) = default;
+
+    void Clear() {
+        function = nullptr;
+        object = nullptr;
+    }
+};
+
 // A pop-up that waits for the one shown to close.
 struct UnkQueuedPopUp_lb5f184 {
     UnkPopUpId_lb5f184 text;
     UnkPopUpId_lb5f184 close_script;
-    UnkPopUpHandler_b6032c on_accept;
+    UnkPopUpHandler_lb5f184 on_accept;
 
-    UnkQueuedPopUp_lb5f184(const CStrId& message, const CStrId& script, const UnkPopUpHandler_b6032c& handler)
+    UnkQueuedPopUp_lb5f184(const CStrId& message, const CStrId& script, const UnkPopUpHandler_lb5f184& handler)
         : text(message), close_script(script), on_accept(handler) {}
     UnkQueuedPopUp_lb5f184(const UnkQueuedPopUp_lb5f184& other) = default;
     UnkQueuedPopUp_lb5f184(UnkQueuedPopUp_lb5f184&& other) = default;
@@ -113,9 +114,9 @@ struct UnkPopUpView_lb5f184 : UnkGuiDisplayObject {
     CRntVector<UnkQueuedPopUp_lb5f184> queue;  // 0x2f0
     u8 pad_0x318[0x10];
     CStrId close_script;                       // 0x328
-    UnkPopUpHandler_b6032c on_message_accept;  // 0x330
-    UnkPopUpHandler_b6032c on_accept;          // 0x340
-    UnkPopUpHandler_b6032c on_back;            // 0x350
+    UnkPopUpHandler_lb5f184 on_message_accept;  // 0x330
+    UnkPopUpHandler_lb5f184 on_accept;          // 0x340
+    UnkPopUpHandler_lb5f184 on_back;            // 0x350
     u8 pad_0x360[0x44];
     f32 panel_alpha;  // 0x3a4
 };
@@ -162,7 +163,7 @@ bool fn_7100b5f184(UnkPopUp_b6032c* popup, const CStrId* text, const CStrId* scr
     }
 
     if (self->field_0xb4 && !self->showing_queued) {
-        UnkQueuedPopUp_lb5f184 message(*text, *script, handler);
+        UnkQueuedPopUp_lb5f184 message(*text, *script, reinterpret_cast<const UnkPopUpHandler_lb5f184&>(handler));
         self->queue.EmplaceBack(UnkQueuedPopUp_lb5f184(message));
         return false;
     }
@@ -193,7 +194,7 @@ bool fn_7100b5f184(UnkPopUp_b6032c* popup, const CStrId* text, const CStrId* scr
     self->on_accept.Clear();
     self->on_message_accept.Clear();
     self->close_script = *script;
-    self->on_message_accept = handler;
+    self->on_message_accept = reinterpret_cast<const UnkPopUpHandler_lb5f184&>(handler);
     self->panel_alpha = -1.0f;
     fn_7100b5effc(reinterpret_cast<UnkPopUpComposition_ovb0085*>(popup), 1.0f);
     return true;

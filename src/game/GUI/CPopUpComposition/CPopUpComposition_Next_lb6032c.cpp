@@ -7,6 +7,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU0.h"
 #include "types.h"
+#include "UnkPopUpHandler.h"
 
 using base::global::CStrId;
 
@@ -27,24 +28,6 @@ struct UnkPopUpService_b5fde0 {
     virtual void vf_0x60();
     virtual bool vf_0x68();
     virtual void vf_0x70();
-};
-
-// A callback: an object and a function to call on it.
-struct UnkPopUpHandler_b6032c {
-    void* object;
-    void (*function)(void*);
-
-    UnkPopUpHandler_b6032c(const UnkPopUpHandler_b6032c& other) : object(other.object), function(other.function) {}
-    UnkPopUpHandler_b6032c& operator=(const UnkPopUpHandler_b6032c& other) {
-        object = other.object;
-        function = other.function;
-        return *this;
-    }
-
-    void Call() {
-        if (function)
-            function(object);
-    }
 };
 
 // A queued pop-up: its two texts and its callback.
