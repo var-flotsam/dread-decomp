@@ -1,0 +1,326 @@
+// CChozoCommanderKiGrabAttack unit (652): begins the grab. Works out where the grab happens, turns (and, when asked,
+// moves) the commander there, plays the grab's animation on both actors and hands the grab to the player's grab
+// component. Names and layouts are placeholders.
+#include "base/global/CStrId.h"
+#include "base/global/timeline/TLayers.h"
+#include "base/math/Matrix44.h"
+#include "base/math/Vector3.h"
+#include "base/reflection/CClass.h"
+#include "base/reflection/UnkClassGetters.h"
+#include "base/reflection/UnkReflCast.h"
+#include "base/UnkNoArg.h"
+#include "game/CAbilityGhostAura.h"
+#include "game/CActorComponent.h"
+#include "game/CAnimationComponent.h"
+#include "game/CChozoCommanderKiGrabAttack.h"
+#include "game/CEnemyMovement.h"
+#include "game/CGrabComponent.h"
+#include "game/UnkActionSend.h"
+#include "game/UnkEffectParams_b0117.h"
+#include "game/UnkGameManager.h"
+#include "game/UnkKiGrabAttack.h"
+#include "game/UnkTU2553.h"
+#include "game/UnkTU54.h"
+#include "game/UnkVec3fOps.h"
+#include "game/UnkXformNode.h"
+#include "game/behaviortree/CSetAnimDependsOnDirAction.h"
+#include "game_s2/WeakHandle.h"
+#include "types.h"
+
+using base::global::CStrId;
+using base::math::Matrix44;
+using base::math::Vector3;
+using base::reflection::CClass;
+using base::reflection::ReflectedObject;
+
+struct UnkNode_710023307c;
+struct UnkXformRecord_710023307c;
+void fn_710023307c(UnkNode_710023307c* self, const UnkXformRecord_710023307c* src, bool notify);
+void fn_7101156fe8(void* obj);
+u32 fn_7100434b04(char* p0, char* p1);
+u32 fn_7100434b1c(char* p0, char* p1);
+
+// As src/game/CChozoCommanderKiGrabAttack/CChozoCommanderKiGrabAttack_PlaceGrab_l431de4.cpp defines it; this caller
+// also passes a last argument it does not read, a false.
+struct UnkGrabAttack_l431de4;
+struct UnkGrabPoints_l431de4;
+void fn_7100431de4(UnkGrabAttack_l431de4* self, UnkGrabPoints_l431de4* out);
+
+// Where the grab happens, as that function fills it.
+struct UnkGrabPoints_l431294 {
+    bool valid = false;
+    bool snap = false;  // the commander moves there at once
+    Vector3 origin = Vector3(0.0f, 0.0f, 0.0f);
+    Vector3 start = Vector3(0.0f, 0.0f, 0.0f);
+    Vector3 ground = Vector3(0.0f, 0.0f, 0.0f);
+    Vector3 base = Vector3(0.0f, 0.0f, 0.0f);
+    Vector3 target_hold = Vector3(0.0f, 0.0f, 0.0f);
+    Vector3 back = Vector3(0.0f, 0.0f, 0.0f);
+    Vector3 owner_hold = Vector3(0.0f, 0.0f, 0.0f);  // 0x4c
+    Vector3 forward = Vector3(0.0f, 0.0f, 0.0f);     // 0x58
+    Vector3 up = Vector3(0.0f, 1.0f, 0.0f);          // 0x64
+    Vector3 field_0x70 = Vector3(0.0f, 0.0f, 0.0f);
+    Vector3 field_0x7c = Vector3(0.0f, 0.0f, 0.0f);
+};
+static_assert(sizeof(UnkGrabPoints_l431294) == 0x88, "layout");
+
+// Which of being on the ground and off it a grab wants.
+struct UnkGroundSet_l431294 {
+    u32 bits;
+    UnkGroundSet_l431294(const UnkGroundSet_l431294& other) : bits(other.bits) {}
+};
+
+struct UnkGrabLimits_l431294 {
+    Vector3 min;
+    Vector3 max;
+    f32 other_max_drop;
+    f32 owner_max_drop;
+    UnkGroundSet_l431294 other_ground;
+    UnkGroundSet_l431294 owner_ground;
+};
+
+// A grab (game/GrabDescription.h).
+struct UnkGrabDescription_l431294 {
+    s32 kind;
+    CStrId other_class;
+    CStrId action;
+    CStrId other_action;
+    bool send_actions;
+    u32 field_0x24;
+    bool field_0x28;
+    bool disabled;
+    bool field_0x2a;
+    bool field_0x2b;
+    bool field_0x2c;
+    s32 sync_mode;  // 0x30
+    UnkGrabLimits_l431294 limits;
+    UnkGrabLimits_l431294 start_limits;
+
+    UnkGrabDescription_l431294(const UnkGrabDescription_l431294& other) = default;
+    ~UnkGrabDescription_l431294();  // fn_7100431cec
+};
+static_assert(sizeof(UnkGrabDescription_l431294) == 0x88, "layout");
+
+struct UnkGrabCharClass_l431294 {
+    u8 pad_0x0[0x68];
+    UnkGrabDescription_l431294* grab;  // 0x68: the first of the grabs
+};
+
+struct UnkGrabComponent_l431294 {
+    u8 pad_0x0[0x10];
+    ReflectedObject* char_class;  // 0x10
+};
+
+// A callback registered with an animation, which it refers to weakly.
+struct UnkGrabAnimationLink_l431294 {
+    u8 pad_0x0[0x8];
+    void* object;                   // 0x8
+    u32 (*function)(char*, char*);  // 0x10
+    UnkWeakRef ref;                 // 0x18
+
+    void Disconnect() {
+        if (WeakHandle* handle = ref.handle) {
+            if (UnkWeakTarget* target = handle->target)
+                fn_710117b3f0(target, this);
+            ResetRef(&ref.handle);
+        }
+    }
+
+    void Connect(UnkWeakTarget* target) {
+        fn_7100316018(target, &ref);
+        fn_710117b3e8(ref.handle ? ref.handle->target : nullptr, this);
+    }
+};
+
+// What the actor's +0x1f8 component is asked for and given back.
+struct UnkGrabTracker_l431294 {
+    void** vtable;
+
+    void* vf_0x2a8() { return reinterpret_cast<void* (*)(UnkGrabTracker_l431294*)>(vtable[0x2a8 / 8])(this); }
+    void vf_0x2b0(void* entry) {
+        reinterpret_cast<void (*)(UnkGrabTracker_l431294*, void*)>(vtable[0x2b0 / 8])(this, entry);
+    }
+};
+
+struct UnkGrabActor_l431294 {
+    void** vtable;
+    u8 pad_0x8[0x30];
+    Transform xform;  // 0x38
+    u8 pad_0x94[0x1f0 - 0x94];
+    ReflectedObject* movement;        // 0x1f0
+    UnkGrabTracker_l431294* tracker;  // 0x1f8
+    u8 pad_0x200[0x218 - 0x200];
+    UnkEffectSink* effects;    // 0x218
+    UnkWeakTarget* animation;  // 0x220
+    u8 pad_0x228[0x260 - 0x228];
+    UnkGrabComponent_l431294* grab;  // 0x260
+    u8 pad_0x268[0x280 - 0x268];
+    void* field_0x280;
+    u8 pad_0x288[0x3b0 - 0x288];
+    bool moved;  // 0x3b0
+    u8 pad_0x3b1[0x3c0 - 0x3b1];
+    bool field_0x3c0;
+
+    void SetTransform(const Transform& to) {
+        fn_710023307c(reinterpret_cast<UnkNode_710023307c*>(this),
+                      reinterpret_cast<const UnkXformRecord_710023307c*>(&to), true);
+        field_0x3c0 = true;
+        moved = true;
+    }
+
+    void SetAngle(const Vector3& angle) {
+        xform.SetAngle(angle);
+        u32 changed = 2;
+        reinterpret_cast<void (*)(UnkGrabActor_l431294*, Transform*, const u32*)>(vtable[0x118 / 8])(this, &xform,
+                                                                                                     &changed);
+        field_0x3c0 = true;
+    }
+
+    void SetPosition(const Vector3& position) {
+        reinterpret_cast<void (*)(UnkGrabActor_l431294*, const Vector3*, bool)>(vtable[0xd0 / 8])(this, &position,
+                                                                                                  true);
+    }
+};
+static_assert(__builtin_offsetof(UnkGrabActor_l431294, field_0x3c0) == 0x3c0, "layout");
+
+struct UnkKiGrab_l431294 {
+    u8 pad_0x0[0x8];
+    UnkGrabActor_l431294* owner;  // 0x8
+    u8 pad_0x10[0x48 - 0x10];
+    UnkGrabAnimationLink_l431294 owner_link;   // 0x48
+    UnkGrabAnimationLink_l431294 player_link;  // 0x68
+    u8 pad_0x88[0x98 - 0x88];
+    UnkKiGrabLimit* stage;  // 0x98
+    u8 pad_0xa0[0x460 - 0xa0];
+    UnkGrabPoints_l431294 points;  // 0x460
+
+    // The hash of the animation for the stage the grab is in, from `table` when the stage has no name of its own.
+    u64 StageAnimation(const u64* table) {
+        return KiGrabHash(reinterpret_cast<UnkKiGrabAttack*>(this), stage ? stage->limit : 0x7fffffff, table);
+    }
+
+    UnkGrabPoints_l431294 PlaceGrab() {
+        typedef void (*PlaceFn)(UnkGrabAttack_l431de4*, UnkGrabPoints_l431de4*, UnkNoArg, UnkNoArg, bool);
+        UnkGrabPoints_l431294 result;
+        result.origin = owner->xform.GetTranslation();
+        reinterpret_cast<PlaceFn>(&fn_7100431de4)(reinterpret_cast<UnkGrabAttack_l431de4*>(this),
+                                                  reinterpret_cast<UnkGrabPoints_l431de4*>(&result), UnkNoArg(),
+                                                  UnkNoArg(), false);
+        return result;
+    }
+};
+static_assert(__builtin_offsetof(UnkKiGrab_l431294, points) == 0x460, "layout");
+
+// Whether the object is of the class `Type` answers.
+template <const CClass* (*Type)()>
+static inline bool Is_l431294(ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), Type());
+}
+
+// The transform of a matrix alone: the angles and the scale are derived on first use.
+static inline Transform TransformOf_l431294(const Matrix44& matrix) {
+    Transform transform;
+    base::math::CopyMatrix(reinterpret_cast<Matrix44*>(transform.m), matrix);
+    transform.angle.x = 0.0f;
+    transform.angle.y = 0.0f;
+    transform.angle.z = 0.0f;
+    transform.scale.x = 0.0f;
+    transform.scale.y = 0.0f;
+    transform.scale.z = 0.0f;
+    transform.flags = 8;
+    return transform;
+}
+
+template <u32 N>
+static inline void Clear_l431294(u8 (&bytes)[N]) {
+    for (u8& byte : bytes)
+        byte = 0;
+}
+
+static const u64 kBodyTrack_l431294 = 0xf4061ff25a2163d6;
+
+void fn_7100431294(UnkKiGrab_l431294* self, UnkNoArg, f32 distance, bool snap) {
+    ReflectedObject* object = self->owner->grab->char_class;
+    UnkGrabCharClass_l431294* char_class =
+        reinterpret_cast<UnkGrabCharClass_l431294*>(Is_l431294<fn_7100790104>(object) ? object : nullptr);
+    if (!char_class->grab)
+        return;
+
+    UnkGrabDescription_l431294 grab = *char_class->grab;
+    grab.sync_mode = 1;
+    grab.field_0x24 = 0;
+    grab.field_0x2c = false;
+
+    self->points = self->PlaceGrab();
+    if (snap)
+        self->points.snap = true;
+    if (!self->points.valid)
+        return;
+
+    fn_7100df31b8(g_unk_7101d47310, true, true, 1, CStrId::Empty(), true);
+    if (UnkGrabTracker_l431294* tracker = self->owner->tracker) {
+        if (void* entry = tracker->vf_0x2a8())
+            self->owner->tracker->vf_0x2b0(entry);
+    }
+
+    Matrix44 frame;
+    {
+        const Vector3& up = self->points.up;
+        const Vector3& forward = self->points.forward;
+        Vector3 side;
+        side.x = up.y * forward.z - up.z * forward.y;
+        side.y = up.z * forward.x - up.x * forward.z;
+        side.z = up.x * forward.y - up.y * forward.x;
+        fn_71000769f0(&frame, &side, &up, &forward, &self->points.owner_hold);
+    }
+    if (self->points.snap) {
+        self->owner->SetTransform(TransformOf_l431294(frame));
+        if (UnkEffectSink* effects = self->owner->effects) {
+            UnkEffectParams_b0117 params;
+            params.field_0xc = 0;
+            params.field_0x14 = 0;
+            Clear_l431294(params.field_0x18);
+            Clear_l431294(params.field_0x28);
+            params.vtable = g_unk_7101a24db8 + 2;
+            params.field_0x3d = 0;
+            params.field_0x3f = 0;
+            params.field_0x41 = 0;
+            params.field_0x52 = 0;
+            Clear_l431294(params.field_0x44);
+            params.field_0x38 = 1;
+            fn_71010c7e6c(effects, &params, 0);
+        }
+    }
+    self->owner->SetAngle(fn_7100076acc(reinterpret_cast<const Transform*>(&frame)));
+
+    UnkWeakTarget* animation = self->owner->animation;
+    if (UnkSendAction(animation, self->StageAnimation(g_unk_71016494b8), kBodyTrack_l431294, 10,
+                      base::global::timeline::AllLayers().bits)) {
+        self->owner_link.object = self;
+        self->owner_link.function = fn_7100434b04;
+        self->owner_link.Disconnect();
+        if (animation)
+            self->owner_link.Connect(animation);
+    }
+
+    ReflectedObject* movement = self->owner->movement;
+    if (movement && !Is_l431294<fn_71010c74e0>(movement))
+        movement = nullptr;
+    fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(movement), false);
+
+    UnkGrabActor_l431294* player = reinterpret_cast<UnkGrabActor_l431294*>(fn_7100dec788(g_unk_7101d47310));
+    player->SetPosition(player->xform.GetTranslation() + self->points.forward * distance);
+    u64 action = self->StageAnimation(g_unk_7101649478);
+    if (UnkWeakTarget* player_animation = player->animation) {
+        if (UnkSendAction(player_animation, action, kBodyTrack_l431294, 10, base::global::timeline::AllLayers().bits)) {
+            self->player_link.object = self;
+            self->player_link.function = fn_7100434b1c;
+            self->player_link.Disconnect();
+            self->player_link.Connect(player_animation);
+        }
+    }
+    if (player->field_0x280)
+        fn_7101156fe8(player->field_0x280);
+    if (player->grab)
+        fn_710113d940(player->grab, reinterpret_cast<UnkKraidGrab_b57a4*>(&grab), self->owner);
+}

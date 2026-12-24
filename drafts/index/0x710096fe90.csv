@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710096fe90,1564,drafts/game/UnkTU1442/UnkTU1442_Attach_l96fe90.cpp,operations,6.1,367,laneb5,same calls and control flow; 98.9% of opcodes in order: the optional bool at +0xcc1/+0xcc2 is normalised (cmp/

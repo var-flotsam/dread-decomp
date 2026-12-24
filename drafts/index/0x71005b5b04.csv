@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71005b5b04,1904,drafts/game/CHydrogigaPolypsAttack/CHydrogigaPolypsAttack_Fire_l5b5b04.cpp,operations,42.4,274,laneb5,draft is attempt 7: same size; 476 of 476 instructions; control flow equal; opcodes 94.5% in order; ours spill

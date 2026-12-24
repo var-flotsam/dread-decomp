@@ -3180,7 +3180,7 @@ address,size,name,name_source,subsystem,status
 0x7100195680,256,fn_7100195680,unknown,unknown,M
 0x7100195780,176,fn_7100195780,unknown,unknown,O
 0x7100195830,36,fn_7100195830,unknown,unknown,O
-0x7100195854,1544,fn_7100195854,unknown,gui?,U
+0x7100195854,1544,fn_7100195854,unknown,gui?,O
 0x7100195e5c,44,fn_7100195e5c,unknown,gui?,O
 0x7100195e88,44,fn_7100195e88,unknown,gui?,O
 0x7100195eb4,128,fn_7100195eb4,unknown,gui?,O

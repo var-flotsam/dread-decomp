@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71006ae948,1704,drafts/game/CShakernautAIComponent/CShakernautAIComponent_TurnToPath_l6ae948.cpp,control flow,49.5,214,laneb5,The two tests of the action's hash and of the turned flag are computed after the span loop; the original compu

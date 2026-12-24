@@ -2642,7 +2642,7 @@ address,size,name,name_source,subsystem,status
 0x7100d4b8f4,352,fn_7100d4b8f4,unknown,unknown,O
 0x7100d4ba54,280,fn_7100d4ba54,unknown,unknown,O
 0x7100d4bb70,140,fn_7100d4bb70,unknown,unknown,O
-0x7100d4bc00,1264,fn_7100d4bc00,unknown,game/characters?,U
+0x7100d4bc00,1264,fn_7100d4bc00,unknown,game/characters?,O
 0x7100d4c0f0,140,fn_7100d4c0f0,unknown,unknown,O
 0x7100d4c17c,20,fn_7100d4c17c,unknown,game/characters?,O
 0x7100d4c190,4,fn_7100d4c190,unknown,game/characters?,O
@@ -4816,7 +4816,7 @@ address,size,name,name_source,subsystem,status
 0x7100da8534,332,fn_7100da8534,unknown,game/ai?,O
 0x7100da8680,404,fn_7100da8680,unknown,game/ai?,O
 0x7100da8814,508,fn_7100da8814,unknown,game/ai?,O
-0x7100da8a10,1264,fn_7100da8a10,unknown,game/ai?,U
+0x7100da8a10,1264,fn_7100da8a10,unknown,game/ai?,O
 0x7100da8f00,280,fn_7100da8f00,unknown,game/ai?,O
 0x7100da9018,380,fn_7100da9018,unknown,game/ai?,m
 0x7100da9194,192,fn_7100da9194,unknown,game/ai?,O
@@ -5300,7 +5300,7 @@ address,size,name,name_source,subsystem,status
 0x7100dd6328,1348,fn_7100dd6328,unknown,unknown,O
 0x7100dd686c,292,fn_7100dd686c,unknown,gui?,O
 0x7100dd6990,536,fn_7100dd6990,unknown,unknown,O
-0x7100dd6ba8,2544,fn_7100dd6ba8,unknown,gui?,U
+0x7100dd6ba8,2544,fn_7100dd6ba8,unknown,gui?,O
 0x7100dd7598,440,fn_7100dd7598,unknown,unknown,O
 0x7100dd7750,420,fn_7100dd7750,unknown,gui?,O
 0x7100dd78f4,948,fn_7100dd78f4,unknown,gui?,m

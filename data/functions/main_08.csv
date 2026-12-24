@@ -1908,7 +1908,7 @@ address,size,name,name_source,subsystem,status
 0x7100858584,36,fn_7100858584,unknown,game/player?,O
 0x71008585a8,488,fn_71008585a8,unknown,game/player?,O
 0x7100858790,136,fn_7100858790,unknown,game/player?,O
-0x7100858818,3372,fn_7100858818,unknown,game/player?,U
+0x7100858818,3372,fn_7100858818,unknown,game/player?,O
 0x7100859544,216,fn_7100859544,unknown,game/player?,O
 0x710085961c,380,CSamusGunComponent_GetPrimaryWeaponKey,inferred,game/player?,O
 0x7100859798,296,CSamusGunComponent_GetSecondaryWeaponSelectKey,inferred,game/player?,O

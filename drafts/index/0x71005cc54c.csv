@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71005cc54c,1056,drafts/game/CInfesterAIComponent/fn_71005cc54c.cpp,control flow,14.6,225,lean-r2ki,stack frame 0x20 larger (loop edge segment does not share the direction filter's slot); loop rotation differs
+0x71005cc54c,1056,drafts/game/CInfesterAIComponent/fn_71005cc54c.cpp,match,100.0,0,laneb5,byte match; held: passes fn_710027b780's two callbacks by value where CNavMesh.h declares references (by reference: 71.6%)

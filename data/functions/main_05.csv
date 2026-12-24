@@ -2668,7 +2668,7 @@ address,size,name,name_source,subsystem,status
 0x710059a234,436,fn_710059a234,unknown,game/ai?,U
 0x710059a3e8,16,fn_710059a3e8,unknown,game/ai?,O
 0x710059a3f8,100,fn_710059a3f8,unknown,game/ai?,O
-0x710059a45c,1488,fn_710059a45c,unknown,game/ai?,U
+0x710059a45c,1488,fn_710059a45c,unknown,game/ai?,O
 0x710059aa2c,256,fn_710059aa2c,unknown,game/ai?,O
 0x710059ab2c,604,fn_710059ab2c,unknown,game/ai?,O
 0x710059ad88,240,fn_710059ad88,unknown,game/ai?,O
@@ -3848,7 +3848,7 @@ address,size,name,name_source,subsystem,status
 0x71005cbc14,80,fn_71005cbc14,unknown,game/ai?,O
 0x71005cbc64,80,fn_71005cbc64,unknown,game/ai?,O
 0x71005cbcb4,332,fn_71005cbcb4,unknown,game/ai?,O
-0x71005cbe00,1868,fn_71005cbe00,unknown,game/ai?,U
+0x71005cbe00,1868,fn_71005cbe00,unknown,game/ai?,O
 0x71005cc54c,1056,fn_71005cc54c,unknown,game/ai?,U
 0x71005cc96c,496,fn_71005cc96c,unknown,game/ai?,O
 0x71005ccb5c,232,CInfesterAIComponent_OnMessageClearScared,inferred,game/ai?,O
