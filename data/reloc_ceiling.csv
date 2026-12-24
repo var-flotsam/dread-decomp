@@ -5759,6 +5759,7 @@ generated:0x71012040c8,unresolved,3,
 0x710032b328,unresolved,14,
 0x710033462c,unresolved,10,
 0x710033e498,unresolved,14,"classes: inline-static 14; by: Claude; on: 2026-12-23; why: claude/cloud3-20261223: every instruction matches; own static s_desc and guard (0x7100fc8dec), UnkMaskOf<UnkMusicMaskTag> statics and guards (0x7100fd0998, as 0x7100ba8f08), EnsureStringPool's s_holder (0x7100fbff50), the shared NoFlags()::s_none (0x710033e498, as 0x710032b328)"
+0x7100346c38,unresolved,5,"classes: own-static 5; by: Claude; on: 2026-12-24; why: claude/lane-a5-20261224: every instruction matches; the functions' own statics and their guards, and in 0x7101136f2c EnsureStringPool's s_holder and its guard through the shared header"
 0x7100353a40,unresolved,1,
 0x7100353b74,unresolved,1,
 0x71003580d0,unresolved,5,
@@ -6334,6 +6335,7 @@ generated:0x71012040c8,unresolved,3,
 0x7101132350,unresolved,1,
 0x7101132a20,unresolved,2,
 0x7101132ba0,unresolved,5,
+0x7101136f2c,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a5-20261224: every instruction matches; the functions' own statics and their guards, and in 0x7101136f2c EnsureStringPool's s_holder and its guard through the shared header"
 0x710113af2c,unresolved,13,
 0x710113eb5c,unresolved,4,
 0x710114112c,unresolved,4,
@@ -6349,6 +6351,8 @@ generated:0x71012040c8,unresolved,3,
 0x71011785ec,unresolved,12,
 0x710117dbf0,unresolved,1,
 0x710117e030,unresolved,1,
+0x71011807ec,unresolved,27,"classes: own-static 27; by: Claude; on: 2026-12-24; why: claude/lane-a5-20261224: every instruction matches; the functions' own statics and their guards, and in 0x7101136f2c EnsureStringPool's s_holder and its guard through the shared header"
+0x7101181094,unresolved,14,"classes: own-static 14; by: Claude; on: 2026-12-24; why: claude/lane-a5-20261224: every instruction matches; the functions' own statics and their guards, and in 0x7101136f2c EnsureStringPool's s_holder and its guard through the shared header"
 0x7101184028,unresolved,10,
 0x7101184708,unresolved,10,"classes: inline-static 10; by: var-flotsam; on: 2026-12-20; why: PR #1287 (batch nodraft1220): byte matches whose only unchecked references are their own local static and guard (0x71004db05c) or header inline-helper statics and guards (EnsureStringPool with a destructor registration, UnkMaskOf<UnkMusicMaskTag>::All/None); standing classes own-static, inline-static-dtor, inline-static"
 0x7101187f44,unresolved,8,
