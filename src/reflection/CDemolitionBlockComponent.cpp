@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CDemolitionBlockComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,14 +19,13 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CDemolitionBlockComponent
-extern base::reflection::CType g_type_CRntVector_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CDemolitionBlockComponent::refl_AddAttributes(CClass*) {}
 void CDemolitionBlockComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vObjsToEnable", true), &g_type_CRntVector_CGameLink_CEntity, 0xe0, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("vObjsToDisable", true), &g_type_CRntVector_CGameLink_CEntity, 0x108, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "vObjsToEnable", offsetof(CDemolitionBlockComponent, vObjsToEnable), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "vObjsToDisable", offsetof(CDemolitionBlockComponent, vObjsToDisable), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CDemolitionBlockComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CDemolitionBlockComponent::refl_Hash() { return -1; }

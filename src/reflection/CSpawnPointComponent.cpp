@@ -20,14 +20,17 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CSpawnPointComponent
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 void fn_71011255e4(CFunction* fn, const char* name);
 extern base::reflection::CType g_type_void;
@@ -54,18 +57,13 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTimeToActivate", 0x10c, (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(s32, "iMaxNumToGenerate", 0x110, (DefaultValue, -1));
     DREAD_REFLECTED_FIELD(bool, "bAllowSpawnInFrustum", 0x114, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bStartEnabled", 0x115, (DefaultValue, true), (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bStartEnabled", 0x115, (DefaultValue, true), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "bAutomanaged", 0x27c, (DefaultValue, false));
-    CVariable* field11 = AddReflectedField(cls, CStrId("wpSceneShapeId", true), &g_type_CGameLink_CActor, 0x120, -1, -1);
-    field11->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    CVariable* field12 = AddReflectedField(cls, CStrId("wpCollisionSceneShapeId", true), &g_type_CGameLink_CActor, 0x170, -1, -1);
-    field12->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    CVariable* field13 = AddReflectedField(cls, CStrId("wpNavigableShape", true), &g_type_CGameLink_CActor, 0x1b8, -1, -1);
-    field13->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    CVariable* field14 = AddReflectedField(cls, CStrId("wpAreaOfInterest", true), &g_type_CGameLink_CActor, 0x1f8, -1, -1);
-    field14->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    CVariable* field15 = AddReflectedField(cls, CStrId("wpAreaOfInterestEnd", true), &g_type_CGameLink_CActor, 0x238, -1, -1);
-    field15->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpSceneShapeId", 0x120, (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpCollisionSceneShapeId", 0x170, (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpNavigableShape", 0x1b8, (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpAreaOfInterest", 0x1f8, (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpAreaOfInterestEnd", 0x238, (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
     DREAD_REFLECTED_FIELD(f32, "fTimeOnAOIEndToUseAsMainAOI", 0x278, (DefaultValue, -1.0f));
     DREAD_REFLECTED_FIELD(f32, "fSpawnFromXCellProbability", 0x2bc, (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fSpawnFromXCellProbabilityAfterFirst", 0x2c0, (DefaultValue, 0.0f));
@@ -78,11 +76,8 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("SetDynamicSpawnPositionOverride")
         fn_71011255e4(fn, "SetDynamicSpawnPositionOverride");
     DREAD_REFLECTED_FUNCTION_OF("ResetDynamicSpawnPositionOverride", &g_type_void, ByValue, fn_7101132780);
-    CVariable* field23 = AddReflectedField(cls, CStrId("tXCellTransformTargets", true), &g_type_CRntVector_CGameLink_CActor, 0x2c8, -1, -1);
-    field23->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field23->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
-    CVariable* field24 = AddReflectedField(cls, CStrId("wpXCellActivationAreaShape", true), &g_type_CGameLink_CActor, 0x2f0, -1, -1);
-    field24->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "tXCellTransformTargets", 0x2c8, (FixedCollection, false), (element::eLinkTarget, SLinkType::ELinkType::SPAWN_POINT_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpXCellActivationAreaShape", 0x2f0, (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
     DREAD_REFLECTED_FUNCTION_OF("_sCharClass_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71011327d8);
     DREAD_REFLECTED_FUNCTION("_sCharClass_SetterFunction")
         fn_7101125760(fn, "_sCharClass_SetterFunction");

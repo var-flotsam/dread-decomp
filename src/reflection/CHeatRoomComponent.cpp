@@ -9,6 +9,9 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/global/StrIdInline.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -20,8 +23,9 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CHeatRoomComponent
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 namespace CHeatRoomComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
@@ -29,10 +33,8 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CHeatRoomCoolConfig", "oCoolConfig", 0xc04);
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sEnterZoneSound", 0xc50, (DefaultValue, base::global::CFilePathStrId(base::global::StrIdInline{}, "levels/lava_pain_01.wav", true)));
     DREAD_REFLECTED_FIELD(CStrId, "sVisualPresetOverride", 0xc58, (DefaultValue, CStrId("HeatZone", true)));
-    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "pEnvironmentFXActor", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    CVariable* field5 = AddReflectedField(cls, CStrId("vEnvironmentFXActors", true), &g_type_CRntVector_CGameLink_CActor, 0xc28, -1, -1);
-    field5->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field5->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 10);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "pEnvironmentFXActor", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "vEnvironmentFXActors", 0xc28, (FixedCollection, false), (element::eLinkTarget, SLinkType::ELinkType::ACTIVATABLE));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

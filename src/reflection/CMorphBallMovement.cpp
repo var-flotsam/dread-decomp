@@ -19,6 +19,7 @@ using base::reflection::ClassDescription;
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CMorphBallMovement.h"
 #include "reflected/CMorphBallMovement/CTunableMorphBallMovement.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
@@ -30,9 +31,9 @@ base::reflection::CTypedValue CMorphBallMovement_InvokeGetter_bIsSamus(void* dat
 void CMorphBallMovement::refl_AddAttributes(CClass*) {}
 void CMorphBallMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bIsMorphBall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CMorphBallMovement_InvokeGetter_bIsMorphBall);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsMorphBall", (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsMorphBall", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_bIsSamus_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CMorphBallMovement_InvokeGetter_bIsSamus);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsSamus", (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsSamus", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FIELD(f32, "fRunningSpeedX", offsetof(CMorphBallMovement, fRunningSpeedX), (DefaultValue, 700.0f));
     DREAD_REFLECTED_FIELD(f32, "fSpiderRunningSpeedX", offsetof(CMorphBallMovement, fSpiderRunningSpeedX), (DefaultValue, 350.0f));
     DREAD_REFLECTED_FIELD(f32, "fSpiderImpulseSpeedX", offsetof(CMorphBallMovement, fSpiderImpulseSpeedX), (DefaultValue, 4000.0f));

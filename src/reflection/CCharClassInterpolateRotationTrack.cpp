@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassInterpolateRotationTrack.h"
+#include "reflected/CInterpolationComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -25,8 +26,8 @@ void CCharClassInterpolateRotationTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Interpolation", true));
 }
 void CCharClassInterpolateRotationTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CInterpolationComponent::EInterpolationType", "eType", offsetof(CCharClassInterpolateRotationTrack, eType), (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD_OF("CInterpolationComponent::EInterpDirection", "eDirection", offsetof(CCharClassInterpolateRotationTrack, eDirection), (DefaultValue, 2));
+    DREAD_REFLECTED_FIELD_OF("CInterpolationComponent::EInterpolationType", "eType", offsetof(CCharClassInterpolateRotationTrack, eType), (DefaultValue, CInterpolationComponent::EInterpolationType::ACCUMULATIVE));
+    DREAD_REFLECTED_FIELD_OF("CInterpolationComponent::EInterpDirection", "eDirection", offsetof(CCharClassInterpolateRotationTrack, eDirection), (DefaultValue, CInterpolationComponent::EInterpDirection::INDIR_Any));
     DREAD_REFLECTED_FIELD(f32, "fInterpolationSpeed", offsetof(CCharClassInterpolateRotationTrack, fInterpolationSpeed), (DefaultValue, 0.0f));
 }
 bool CCharClassInterpolateRotationTrack::refl_Equals(const void* a, const void* b) { return a == b; }

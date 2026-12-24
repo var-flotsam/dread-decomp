@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CPlayerInfo.h"
+#include "reflected/base/serialization/EPersistence.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
@@ -44,7 +45,7 @@ void CFunction_AddParameters_bool_CStrId(CFunction* fn);
 void CPlayerInfo::refl_AddAttributes(CClass*) {}
 void CPlayerInfo::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sInputPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CPlayerInfo_InvokeGetter_sInputPreset);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sInputPreset", (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sInputPreset", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION("SetInputPreset") {
         CPlayerInfo_DescribeSetInputPreset(fn, "SetInputPreset");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Input preset"));
@@ -56,7 +57,7 @@ void CPlayerInfo::refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION_OF("_iHazardousCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CPlayerInfo_InvokeGetter_iHazardousCount);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iHazardousCount", (Description, "Number of hazardous triggers active"), (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iHazardousCount", (Description, "Number of hazardous triggers active"), (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION("IncrementHazardousCount") {
         CPlayerInfo_DescribeIncrementHazardousCount(fn, "IncrementHazardousCount");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Increment the number of hazardous triggers active"));
@@ -73,7 +74,7 @@ void CPlayerInfo::refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION_OF("_iHeatZoneCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CPlayerInfo_InvokeGetter_iHeatZoneCount);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iHeatZoneCount", (Description, "Number of heat zone triggers active"), (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iHeatZoneCount", (Description, "Number of heat zone triggers active"), (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION("IncrementHeatZoneCount") {
         CPlayerInfo_DescribeIncrementHeatZoneCount(fn, "IncrementHeatZoneCount");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Increment the number of heat zone triggers active"));

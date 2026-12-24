@@ -8,6 +8,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -30,7 +32,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CMinimapGrid::SGridDef", "gridDef", 0x60);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SGeoData>", "aNavmeshGeos", 0x5fd8);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>", "mapOccluderGeos", 0x6000);
-    DREAD_REFLECTED_FIELD_OF("SGeoData", "oEmmyRoomGeo", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("SGeoData", "oEmmyRoomGeo", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, SGeoData>", "mapEmmyRoomGeos", 0x6028, (AfterElementDeserialization, "UpdateEmmyZoneLimits"));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, SGeoData>", "mapHeatRoomGeos", 0x6078);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntSmallDictionary<base::global::CStrId, SGeoData>", "mapFreezeRoomGeos", 0x60a0);

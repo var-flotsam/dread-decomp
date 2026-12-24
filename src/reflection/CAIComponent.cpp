@@ -17,6 +17,9 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CAIComponent.h"
+#include "reflected/IPath.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CAIComponent
@@ -25,8 +28,9 @@ base::reflection::CTypedValue CAIComponent_InvokeAddPresetLogicPath(void* data, 
 void CFunction_AddParameters_int_CStrId(CFunction* fn);
 void CAIComponent_DescribeAddIdleLogicPath(CFunction* fn, const char* name);
 void CAIComponent_DescribeAddBlackboardParam(CFunction* fn, const char* name);
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 base::reflection::CTypedValue CAIComponent_InvokeGetter_m_bIgnoreAttack(void* data, void* object, base::reflection::FunctionArguments* args);
 void CAIComponent_DescribeSetter_m_bIgnoreAttack(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
@@ -48,23 +52,22 @@ void CAIComponent::refl_AddFields(CClass* cls) {
     }
     DREAD_REFLECTED_FIELD(CStrId, "sForcedAttack", offsetof(CAIComponent, sForcedAttack), (DefaultValue, ""), (Description, "Forced attack"));
     DREAD_REFLECTED_FIELD(s32, "iForcedAttackPreset", offsetof(CAIComponent, iForcedAttackPreset), (DefaultValue, 0), (Description, "Forced attack preset"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeSinceTargetLastSeen", offsetof(CAIComponent, fTimeSinceTargetLastSeen), (DefaultValue, 100000000.0f), (Description, "Time since target was seen for the last time"), (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fTimeSinceLastDamage", offsetof(CAIComponent, fTimeSinceLastDamage), (DefaultValue, -1.0f), (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fTimeSinceLastFrozen", offsetof(CAIComponent, fTimeSinceLastFrozen), (DefaultValue, -1.0f), (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fTimeSinceTargetLastSeen", offsetof(CAIComponent, fTimeSinceTargetLastSeen), (DefaultValue, 100000000.0f), (Description, "Time since target was seen for the last time"), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fTimeSinceLastDamage", offsetof(CAIComponent, fTimeSinceLastDamage), (DefaultValue, -1.0f), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fTimeSinceLastFrozen", offsetof(CAIComponent, fTimeSinceLastFrozen), (DefaultValue, -1.0f), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fPathLeftCut", offsetof(CAIComponent, fPathLeftCut), (DefaultValue, 0.0f), (Description, "Desired left cut distance for this ground enemy's (patrol) path"));
     DREAD_REFLECTED_FIELD(f32, "fPathRightCut", offsetof(CAIComponent, fPathRightCut), (DefaultValue, 0.0f), (Description, "Desired right cut distance for this ground enemy's (patrol) path"));
     DREAD_REFLECTED_FIELD(f32, "fCutDistanceClockwise", offsetof(CAIComponent, fCutDistanceClockwise), (DefaultValue, -1.0f), (Description, "Desired navigable path cut distance [0,inf) for this ground enemy's only clockwise limit"));
     DREAD_REFLECTED_FIELD(f32, "fCutDistanceCounterClockwise", offsetof(CAIComponent, fCutDistanceCounterClockwise), (DefaultValue, -1.0f), (Description, "Desired navigable path cut distance [0,inf) for this ground enemy's only counter clockwise limit"));
-    CVariable* field9 = AddReflectedField(cls, CStrId("wpPathToFollow", true), &g_type_CGameLink_CActor, 0x1350, -1, -1);
-    field9->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpPathToFollow", offsetof(CAIComponent, wpPathToFollow), (eLinkTarget, SLinkType::ELinkType::ACTOR));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SFallBackPath>", "tFallbackPaths", offsetof(CAIComponent, tFallbackPaths));
-    DREAD_REFLECTED_FIELD_OF("IPath::EType", "ePathType", offsetof(CAIComponent, ePathType), (DefaultValue, 2));
+    DREAD_REFLECTED_FIELD_OF("IPath::EType", "ePathType", offsetof(CAIComponent, ePathType), (DefaultValue, IPath::EType::PingPong));
     DREAD_REFLECTED_FIELD(bool, "bIndividualRequiresActivationPerception", offsetof(CAIComponent, bIndividualRequiresActivationPerception), (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION_OF("_m_bIgnoreAttack_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CAIComponent_InvokeGetter_m_bIgnoreAttack);
     DREAD_REFLECTED_FUNCTION("_m_bIgnoreAttack_SetterFunction")
         CAIComponent_DescribeSetter_m_bIgnoreAttack(fn, "_m_bIgnoreAttack_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bIgnoreAttack", (DefaultValue, false), (Description, "Ignore Attack?"));
-    DREAD_REFLECTED_FIELD(bool, "bInBlindAttack", offsetof(CAIComponent, bInBlindAttack), (DefaultValue, false), (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bInBlindAttack", offsetof(CAIComponent, bInBlindAttack), (DefaultValue, false), (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
 }
 bool CAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CAIComponent::refl_Hash() { return -1; }

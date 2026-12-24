@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,15 +20,14 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CHydrogigaAIComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 namespace CHydrogigaAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpPresentationCutscenePlayer", true), &g_type_CGameLink_CEntity, 0x14d58, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpDeadCutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14d98, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpPresentationCutscenePlayer", 0x14d58, (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpDeadCutScenePlayer", 0x14d98, (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

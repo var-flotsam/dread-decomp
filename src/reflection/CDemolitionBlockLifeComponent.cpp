@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CDemolitionBlockLifeComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,8 +20,9 @@ using base::reflection::ClassDescription;
 
 // CDemolitionBlockLifeComponent
 void CDemolitionBlockLifeComponent_DescribeAddDamageSource(CFunction* fn, const char* name);
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CDemolitionBlockLifeComponent::refl_AddAttributes(CClass*) {}
 void CDemolitionBlockLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddDamageSource") {
@@ -27,8 +30,7 @@ void CDemolitionBlockLifeComponent::refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Add Damage source (POWER_BEAM, CHARGE_BEAM, ...)"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpOtherBlock", true), &g_type_CGameLink_CActor, 0x3a8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 12);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpOtherBlock", offsetof(CDemolitionBlockLifeComponent, wpOtherBlock), (eLinkTarget, SLinkType::ELinkType::DEMOLITIONBLOCK_LIFE_ACTOR));
 }
 bool CDemolitionBlockLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CDemolitionBlockLifeComponent::refl_Hash() { return -1; }

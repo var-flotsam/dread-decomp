@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CLogicActionTriggerComponent.h"
+#include "ReflectedTypes.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,11 +18,9 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CLogicActionTriggerComponent
-extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CTriggerLogicAction;
 void CLogicActionTriggerComponent::refl_AddAttributes(CClass*) {}
 void CLogicActionTriggerComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vLogicActions", true), &g_type_CRntVector_std_unique_ptr_CTriggerLogicAction, 0x40, -1, -1);
-    field0->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CTriggerLogicAction>>", "vLogicActions", offsetof(CLogicActionTriggerComponent, vLogicActions), (element::TypeSelectionEnabled, true));
 }
 bool CLogicActionTriggerComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CLogicActionTriggerComponent::refl_Hash() { return -1; }

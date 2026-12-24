@@ -14,6 +14,7 @@
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CAccessPointComponent.h"
 #include "reflected/CAccessPointComponent/CTunableAccessPointComponent.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -21,8 +22,9 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CAccessPointComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CAccessPointComponent_DescribeActiveDialogue(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -31,8 +33,7 @@ void CAccessPointComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "vDoorsToChange", offsetof(CAccessPointComponent, vDoorsToChange));
     DREAD_REFLECTED_FIELD(CStrId, "sInteractionLiteralID", offsetof(CAccessPointComponent, sInteractionLiteralID), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>", "tCaptionList", offsetof(CAccessPointComponent, tCaptionList));
-    CVariable* field3 = AddReflectedField(cls, CStrId("wpThermalDevice", true), &g_type_CGameLink_CEntity, 0x540, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpThermalDevice", offsetof(CAccessPointComponent, wpThermalDevice), (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FUNCTION("ActiveDialogue") {
         CAccessPointComponent_DescribeActiveDialogue(fn, "ActiveDialogue");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Active Dialogue in Access Point"));

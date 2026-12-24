@@ -27,7 +27,7 @@ void CVariable_SetGetterIndex(CVariable* field, u64 index);
 namespace game::logic::collision::CCollider {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("pShape", true), base::reflection::PointerType<game::logic::collision::CShape*>::Get(), 0xffffffff, -1, -1);
+    DREAD_REFLECTED_FIELD(game::logic::collision::CShape*, "pShape", base::reflection::NoOffset);
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("_m_pShape_GetterFunction", base::reflection::PointerType<game::logic::collision::CShape*>::Get(), ByValue, fn_7100d3f7f4);
     }();

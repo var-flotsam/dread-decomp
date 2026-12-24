@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassSetMeleeTrailFXEnabledEvent.h"
+#include "reflected/CMeleeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -25,7 +26,7 @@ void CCharClassSetMeleeTrailFXEnabledEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("FX", true));
 }
 void CCharClassSetMeleeTrailFXEnabledEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CMeleeComponent::EMeleeTrailFXType", "eEnabledFX", offsetof(CCharClassSetMeleeTrailFXEnabledEvent, eEnabledFX), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CMeleeComponent::EMeleeTrailFXType", "eEnabledFX", offsetof(CCharClassSetMeleeTrailFXEnabledEvent, eEnabledFX), (DefaultValue, CMeleeComponent::EMeleeTrailFXType::None));
 }
 bool CCharClassSetMeleeTrailFXEnabledEvent::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassSetMeleeTrailFXEnabledEvent::refl_Hash() { return -1; }

@@ -11,6 +11,8 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCentralUnitAIComponent.h"
+#include "reflected/CRinkaUnitComponent.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,21 +20,17 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCentralUnitAIComponent
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
-extern base::reflection::CType g_type_CGameLink_CEntity;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCentralUnitAIComponent::refl_AddAttributes(CClass*) {}
 void CCentralUnitAIComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("vSpawnPointActors", true), &g_type_CRntVector_CGameLink_CActor, 0x146d0, -1, -1);
-    field0->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field0->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 3);
-    DREAD_REFLECTED_FIELD_OF("CRinkaUnitComponent::ECentralUnitType", "eType", offsetof(CCentralUnitAIComponent, eType), (DefaultValue, 2147483647));
-    CVariable* field2 = AddReflectedField(cls, CStrId("wpDoorCentralUnit", true), &g_type_CGameLink_CEntity, 0x14790, -1, -1);
-    field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field3 = AddReflectedField(cls, CStrId("wpDeadCutScenePlayer", true), &g_type_CGameLink_CEntity, 0x14750, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "vSpawnPointActors", offsetof(CCentralUnitAIComponent, vSpawnPointActors), (FixedCollection, false), (element::eLinkTarget, SLinkType::ELinkType::SPAWN_POINT_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CRinkaUnitComponent::ECentralUnitType", "eType", offsetof(CCentralUnitAIComponent, eType), (DefaultValue, CRinkaUnitComponent::ECentralUnitType::Invalid));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpDoorCentralUnit", offsetof(CCentralUnitAIComponent, wpDoorCentralUnit), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpDeadCutScenePlayer", offsetof(CCentralUnitAIComponent, wpDeadCutScenePlayer), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CCentralUnitAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCentralUnitAIComponent::refl_Hash() { return -1; }

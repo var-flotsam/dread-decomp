@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -22,6 +24,8 @@ extern base::reflection::CType g_type_CGameLink_CEntity;
 base::reflection::CTypedValue fn_7100a1c60c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1bef8(CFunction* fn, const char* name);
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 extern base::reflection::CType g_type_CGameLink_CActor;
 base::reflection::CTypedValue fn_7100a1c878(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1c06c(CFunction* fn, const char* name);
@@ -31,13 +35,11 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_wpDoor_GetterFunction", &g_type_CGameLink_CEntity, ByConstReference, fn_7100a1c60c);
     DREAD_REFLECTED_FUNCTION("_m_wpDoor_SetterFunction")
         fn_7100a1bef8(fn, "_m_wpDoor_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpDoor", true), &g_type_CGameLink_CEntity, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_PROPERTY_OF("CGameLink<CEntity>", "wpDoor", (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FUNCTION_OF("_m_wpHomeLandmark_GetterFunction", &g_type_CGameLink_CActor, ByConstReference, fn_7100a1c878);
     DREAD_REFLECTED_FUNCTION("_m_wpHomeLandmark_SetterFunction")
         fn_7100a1c06c(fn, "_m_wpHomeLandmark_SetterFunction");
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpHomeLandmark", true), &g_type_CGameLink_CActor, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 6);
+    DREAD_REFLECTED_PROPERTY_OF("CGameLink<CActor>", "wpHomeLandmark", (eLinkTarget, SLinkType::ELinkType::LANDMARK));
     DREAD_REFLECTED_FIELD(bool, "bRightSideDoor", 0x438, (DefaultValue, false));
 }
 bool refl_Equals(const void*, const void*) { return false; }

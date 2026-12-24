@@ -17,6 +17,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CGrabComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CGrabComponent
@@ -26,7 +27,7 @@ base::reflection::CTypedValue CGrabComponent_InvokeGetter_bIsInGrab(void* data, 
 void CGrabComponent::refl_AddAttributes(CClass*) {}
 void CGrabComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bIsInGrab_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CGrabComponent_InvokeGetter_bIsInGrab);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsInGrab", (Persistence, 0), (EditorVisible, false));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsInGrab", (Persistence, base::serialization::EPersistence::Transient), (EditorVisible, false));
     DREAD_REFLECTED_FIELD_OF("CGrabComponent::ELinkMode", "eLinkModeAsGrabber", offsetof(CGrabComponent, eLinkModeAsGrabber), (DefaultValue, CGrabComponent::ELinkMode::RootToDC_Grab), (Description, "Link Node as Grabbed (DC_Grab, Usable)"));
 }
 bool CGrabComponent::refl_Equals(const void*, const void*) { return false; }

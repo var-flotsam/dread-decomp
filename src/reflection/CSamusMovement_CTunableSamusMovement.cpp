@@ -19,6 +19,8 @@ using base::reflection::ClassDescription;
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CSamusMovement.h"
 #include "reflected/CSamusMovement/CTunableSamusMovement.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CSamusMovement::CTunableSamusMovement
@@ -32,7 +34,7 @@ void CSamusMovement::CTunableSamusMovement::refl_AddFields(CClass* cls) {
     fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fFallEndTransitionSpeedOut", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fFallEndTransitionSpeedOut", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fFloorSlideDistance", offsetof(CTunableSamusMovement, fFloorSlideDistance), (DefaultValue, 900.0f));
     DREAD_REFLECTED_FIELD(f32, "fFloorSlideSpeedBoosterDistance", offsetof(CTunableSamusMovement, fFloorSlideSpeedBoosterDistance), (DefaultValue, 1500.0f));
     DREAD_REFLECTED_FIELD(f32, "fFloorSlideMinTunnelDistanceToExit", offsetof(CTunableSamusMovement, fFloorSlideMinTunnelDistanceToExit), (DefaultValue, 200.0f));
@@ -92,9 +94,9 @@ void CSamusMovement_DescribeForceDetachGrapple(CFunction* fn, const char* name);
 void CSamusMovement::refl_AddAttributes(CClass*) {}
 void CSamusMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_bIsMorphBall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSamusMovement_InvokeGetter_m_bIsMorphBall);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsMorphBall", (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsMorphBall", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_m_bIsSamus_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, CSamusMovement_InvokeGetter_m_bIsSamus);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsSamus", (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsSamus", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION("ForceDetachGrapple") {
         CSamusMovement_DescribeForceDetachGrapple(fn, "ForceDetachGrapple");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Force detach grapple"));

@@ -35,7 +35,7 @@ public:
     f32 AutorotateVelocity;  // 0x18c
     f32 DefaultCenterToFloorDist;  // 0x190
     bool ApplyScaleToEntities;  // 0x194
-    u32 pending_entity = 3;  // 0x198: which entity slot 0x230 is to make: 0 EntityDefCharClass's, 1 one with the inline model, 3 none
+    u32 pending_entity = 3;  // 0x198: which entity slot 0x230 is to make: 0 EntityDefCharClass's, 1 one with the inline model (nothing found asks for that), 3 none
     base::global::CStrId EntityDefCharClass;  // 0x1a0
     // Documented unknown: set by the constructor, and nothing found reads it (data/documented_unknowns.csv)
     bool field_0x1a8 = true;  // 0x1a8
@@ -57,7 +57,7 @@ public:
     base::math::CVector3D entity_offset;  // 0x24c: a second offset of the entity's place, zeroed for each entity
     bool snap_entity;  // 0x258: the entity is to be put in its place at once
     CEntity* entity = nullptr;  // 0x260: the entity shown
-    base::global::CStrId idle_action;  // 0x268: the action the entity plays now and then
+    base::global::CStrId idle_action;  // 0x268: the action the entity is to play now and then; nothing found sets it
     f32 idle_action_delay = -1.0f;  // 0x270: how long the entity waits before idle_action
     f32 idle_action_time = -1.0f;  // 0x274: how long the entity has waited
 };

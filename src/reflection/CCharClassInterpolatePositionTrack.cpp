@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassInterpolatePositionTrack.h"
+#include "reflected/CInterpolationComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -25,7 +26,7 @@ void CCharClassInterpolatePositionTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Interpolation", true));
 }
 void CCharClassInterpolatePositionTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CInterpolationComponent::EInterpolationType", "eType", offsetof(CCharClassInterpolatePositionTrack, eType), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CInterpolationComponent::EInterpolationType", "eType", offsetof(CCharClassInterpolatePositionTrack, eType), (DefaultValue, CInterpolationComponent::EInterpolationType::ACCUMULATIVE));
     DREAD_REFLECTED_FIELD(f32, "fInterpolationSpeed", offsetof(CCharClassInterpolatePositionTrack, fInterpolationSpeed), (DefaultValue, 1.0f));
 }
 bool CCharClassInterpolatePositionTrack::refl_Equals(const void* a, const void* b) { return a == b; }

@@ -10,6 +10,9 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CEmmySancAIComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -21,9 +24,9 @@ extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue CEmmySancAIComponent_InvokeStartSancShutterPerceptionModifier(void* data, void* object, base::reflection::FunctionArguments* args);
 void CFunction_AddParameters_CStrId_CStrId(CFunction* fn);
 base::reflection::CTypedValue CEmmySancAIComponent_InvokeStopSancShutterPerceptionModifier(void* data, void* object, base::reflection::FunctionArguments* args);
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
-extern base::reflection::CType g_type_CGameLink_CActor;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CEmmySancAIComponent::refl_AddAttributes(CClass*) {}
@@ -33,13 +36,10 @@ void CEmmySancAIComponent::refl_AddFields(CClass* cls) {
         CFunction_AddParameters_CStrId_CStrId(fn);
     }
     DREAD_REFLECTED_FUNCTION_OF("StopSancShutterPerceptionModifier", &g_type_void, ByValue, CEmmySancAIComponent_InvokeStopSancShutterPerceptionModifier);
-    CVariable* field0 = AddReflectedField(cls, CStrId("tFast4LegTransformationMagnet", true), &g_type_CRntVector_CGameLink_CActor, 0x2a700, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpForceEmmyPerceptionVisionConeOffShape", true), &g_type_CGameLink_CActor, 0x2a730, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    DREAD_REFLECTED_FIELD(bool, "bZipLine004Behavior", offsetof(CEmmySancAIComponent, bZipLine004Behavior), (DefaultValue, false), (EditorVisible, false), (Persistence, 0));
-    CVariable* field3 = AddReflectedField(cls, CStrId("wpPhase2HeatEnabledLogicShape", true), &g_type_CGameLink_CActor, 0x2a770, -1, -1);
-    field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "tFast4LegTransformationMagnet", offsetof(CEmmySancAIComponent, tFast4LegTransformationMagnet), (eLinkTarget, SLinkType::ELinkType::ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpForceEmmyPerceptionVisionConeOffShape", offsetof(CEmmySancAIComponent, wpForceEmmyPerceptionVisionConeOffShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD(bool, "bZipLine004Behavior", offsetof(CEmmySancAIComponent, bZipLine004Behavior), (DefaultValue, false), (EditorVisible, false), (Persistence, base::serialization::EPersistence::Transient));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpPhase2HeatEnabledLogicShape", offsetof(CEmmySancAIComponent, wpPhase2HeatEnabledLogicShape), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
 }
 bool CEmmySancAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEmmySancAIComponent::refl_Hash() { return -1; }

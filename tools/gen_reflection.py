@@ -1408,7 +1408,7 @@ def with_final_includes(text: str) -> str:
 
 # The declared-class form of a class block, as text (tools/dread/declared_class.py; tools/gen_classes.py
 # uses it too, without this module's binary dependencies).
-from dread.declared_class import CLASS_BLOCK, DECLARED_PARENT, declared_class_block  # noqa: E402,F401
+from dread.declared_class import CLASS_BLOCK, DECLARED_PARENT, NO_STORAGE, declared_class_block  # noqa: E402,F401
 
 def with_declared_classes(text: str, includes: dict[str, str], sizes: dict[str, int],
                           offsets: dict[tuple[str, str], int], bases: dict[str, list[str]] | None = None,
@@ -1513,6 +1513,180 @@ def enumerator_defaults() -> dict[tuple[str, str], tuple[str, dict[int, str]]]:
                 seen.setdefault(v, []).append(n)
             out[(cls, member)] = (typ, {v: ns[0] for v, ns in seen.items() if len(ns) == 1})
     return out
+
+
+# What tools/refl_attrs.py's one-line form (readable_fields) leaves as a statement of its own: a field whose type or
+# whose attributes that form has no name for. Read after the passes that name types, keys and functions.
+STATEMENT_FIELD_RE = re.compile(r'^    CVariable\* (field\d+) = AddReflectedField\(cls, CStrId\("(\w+)", true\), (.+), (0x[0-9a-f]+), '
+                                r"(-1|cls->m_functions\.size\(\) - 2), (-1|cls->m_functions\.size\(\) - 1)\);$")
+STATEMENT_ATTRIBUTE_RE = re.compile(r"^    (field\d+)->(attrs|element_attrs)\.Add<(.+?)>\(base::reflection::attr::(\w+)\(\), "
+                                    r"(?:&(\w+), )?(.*)\);$")
+VALUE_TYPE_RE = re.compile(r"&base::reflection::PrimitiveType<(.+)>::Get\(\)|base::reflection::PointerType<(.+)>::Get\(\)")
+SPELLED_TYPES = {"float": "f32", "int": "s32", "unsigned int": "u32", "base::global::CStrId": "CStrId"}  # as refl_attrs.FIELD_TYPES
+ELEMENT_KEY_RE = re.compile(r"^inline ElementAttrKey (\w+)\(\)", re.M)
+TYPE_NAME_RE = re.compile(r'^    if \(name == "(.+)"\)\n        return &(\w+);$', re.M)  # ReflectedTypes.h
+MACRO_LINE_RE = re.compile(r"^    DREAD_REFLECTED_(?:CLASS_FIELD|FIELD|(?:READ_ONLY_)?PROPERTY)(?:_OF)?\(.*\);$", re.M)
+OBJECT_LINE_RE = re.compile(r'^    DREAD_REFLECTED_(?:FIELD|PROPERTY)_OF\("([\w:]+)", .*\(DefaultValue, (-?\d+)\)')
+OBJECT_EXTERN_RE = re.compile(r"^extern base::reflection::CType (\w+);\n", re.M)
+# Functions registered through an inlined function of their own (refl_attrs.alternatives writes that as a lambda): one
+# function that returns nothing or an object's type, or a property's getter and setter.
+CALLED_FUNCTION_RE = re.compile(r'^    \[&\] \{\n        DREAD_REFLECTED_FUNCTION_OF\(("\w+"), (&\w+), ByValue, (\w+)\);\n    \}\(\);$', re.M)
+CALLED_ACCESSORS_RE = re.compile(r'^    \[&\] \{\n        DREAD_REFLECTED_FUNCTION_OF\(("\w+"), &base::reflection::PrimitiveType<([\w:]+)>::Get\(\), '
+                                 r'ByValue, (\w+)\);\n        DREAD_REFLECTED_FUNCTION\(("\w+")\)\n            (\w+)\(fn, \4\);\n    \}\(\);$', re.M)
+
+
+@dataclass(frozen=True)
+class RegistrationNames:
+    """What registrations_by_name spells by name."""
+    types: dict[str, str]                         # {type object: the name ReflectedTypes.h looks it up by}
+    objects: dict[str, str]                       # {type object: its enum}
+    enums: dict[str, tuple[str, dict[int, str]]]  # {enum: (the header that declares it, {value: enumerator})}
+    typed_keys: dict[str, str]                    # {typed attribute key: its enum}
+    element_keys: frozenset[str]                  # the keys ReflectedFields.h has for a collection's elements
+    offsets: dict[tuple[str, str], int]           # {(declared class, member): offset}
+
+
+def registration_names() -> RegistrationNames:
+    import gen_classes
+
+    header = (ROOT / "include" / "base" / "reflection" / "ReflectedFields.h").read_text(encoding="utf-8")
+    label = asmdiff.global_names.label
+    objects = {label(int(g[len("g_unk_"):], 16)): t for g, (kind, t) in enum_type_objects().items() if kind == "enum"}
+    headers = {e: gen_classes.include_of(e) for e in gen_classes.top_level_enums()}
+    includes = gen_classes.declared_includes()
+    headers.update((f"{cls}::{e}", includes[cls]) for cls, es in gen_classes.declared_nested(with_values=True).items()
+                   for e in es)
+    for e, values in gen_classes.enum_values().items():  # an enum a hand-written header declares with its enumerators
+        include = (gen_classes.SPELLINGS.get(e) or (None,) * 4)[3]
+        if e not in headers and include:
+            text = (ROOT / "include" / include).read_text(encoding="utf-8")
+            if all(re.search(rf"\b{re.escape(n)} = ", text) for n, _ in values):
+                headers[e] = include
+    enums = {}
+    for e, include in headers.items():
+        seen: dict[int, list[str]] = {}
+        for n, v in gen_classes.enum_values().get(e, []):
+            seen.setdefault(v, []).append(n)
+        enums[e] = (include, {v: ns[0] for v, ns in seen.items() if len(ns) == 1})
+    return RegistrationNames(
+        types={g: n for n, g in TYPE_NAME_RE.findall((OUT / "ReflectedTypes.h").read_text(encoding="utf-8"))},
+        objects=objects, enums=enums,
+        typed_keys={name: objects[obj] for name, obj in TYPED_KEY_RE.findall(header)},
+        element_keys=frozenset(ELEMENT_KEY_RE.findall(header)), offsets=gen_classes.offsets())
+
+
+def registrations_by_name(text: str, names: RegistrationNames) -> str:
+    """`text` with what its registrations still give as a statement or a number written by name, each the same
+    registration (base/reflection/ReflectedFields.h): a field statement as a field macro, an enum value as its
+    enumerator (the enum's header included), the offset of a field with no storage as NoOffset, and a function
+    registered in a lambda as a call. A function keyed by its address keeps its field statements (tools/gen_fields.py
+    reads them there). A value stays a number when no enumerator has it, or two do, or no header
+    declares its enum with its enumerators."""
+    includes: dict[str, str] = {}  # {enum: its header}
+    own: dict[str, str] = {}  # the enums whose values are added under their own type object: {object: enum}
+
+    def enumerator(enum: str, value: str) -> str | None:
+        include, by_value = names.enums.get(enum, ("", {}))
+        name = by_value.get(int(value) & 0xFFFFFFFF)
+        if name:
+            includes[enum] = include
+        return f"{enum}::{name}" if name else None
+
+    def field_line(m: re.Match, attributes: list[str], owner: str | None) -> str | None:
+        var, name, typ, offset, getter, setter = m.groups()
+        value_type = VALUE_TYPE_RE.fullmatch(typ)
+        obj = typ.removeprefix("&")
+        if not value_type and obj not in names.types:
+            return None
+        kind = "FIELD" if getter == "-1" else "PROPERTY"
+        if (kind == "PROPERTY") != (setter != "-1") or (kind == "PROPERTY" and offset != NO_STORAGE):
+            return None
+        first = macro_argument(value_type.group(1) or value_type.group(2)) if value_type else f'"{names.types[obj]}"'
+        if value_type and first.startswith("("):
+            return None  # a type with a comma is no macro argument
+        args = [SPELLED_TYPES.get(first, first), f'"{name}"']
+        if kind == "FIELD":
+            stored = names.offsets.get((owner, name)) if owner else None
+            if owner and stored != int(offset, 16) and offset != NO_STORAGE:
+                return None
+            args.append(f"offsetof({owner.split('::')[-1]}, {name})" if stored is not None else offset)
+        own_here: dict[str, str] = {}
+        for line in attributes:
+            a = STATEMENT_ATTRIBUTE_RE.match(line)
+            if not a or a.group(1) != var:
+                return None
+            _, holder, type_, key, under, value = a.groups()
+            if holder == "element_attrs":
+                if key not in names.element_keys:
+                    return None
+                key = f"element::{key}"
+            if under:
+                if type_ != "s32" or not re.fullmatch(r"-?\d+", value):
+                    return None
+                if under != obj or holder == "element_attrs":  # a value of another type than the field's
+                    value = enumerator(names.objects.get(under, ""), value)
+                    if not value:
+                        return None
+                    own_here[under] = names.objects[under]
+            elif key in names.typed_keys or (not value_type and type_ == "s32" and holder == "attrs"):
+                return None
+            elif not refl_attrs._deduced(type_, value):
+                if not re.fullmatch(r"[\w:]+", type_):
+                    return None
+                value = f"{type_}({value})"
+            args.append(f"({key}, {value})")
+        own.update(own_here)
+        return f"    DREAD_REFLECTED_{kind}{'' if value_type else '_OF'}({', '.join(args)});"
+
+    lines, out, in_class, owner, i = text.split(chr(10)), [], False, None, 0
+    while i < len(lines):
+        if lines[i].startswith("void ") or lines[i] == "}":  # a function keyed by its address keeps its statements
+            d = ADD_FIELDS_DEF_RE.match(lines[i])
+            owner = d.group(1) if d else None
+            in_class = owner is not None or lines[i] == "void refl_AddFields(CClass* cls) {"
+        m, j = STATEMENT_FIELD_RE.match(lines[i]) if in_class else None, i + 1
+        if m:
+            while j < len(lines) and re.search(rf"\b{m.group(1)}\b", lines[j]):
+                j += 1
+            new = field_line(m, lines[i + 1:j], owner)
+            if new:
+                out.append(new)
+                i = j
+                continue
+        out.append(lines[i])
+        i += 1
+
+    def values(m: re.Match) -> str:
+        line = m.group(0)
+        for key, enum in names.typed_keys.items():
+            line = re.sub(rf"\({key}, (-?\d+)\)", lambda v: f"({key}, {enumerator(enum, v.group(1)) or v.group(1)})", line)
+        d = OBJECT_LINE_RE.match(line)
+        if d and (name := enumerator(d.group(1), d.group(2))):
+            line = line.replace(f"(DefaultValue, {d.group(2)})", f"(DefaultValue, {name})")
+        return re.sub(rf'^(    DREAD_REFLECTED_\w+\([^"]*(?:"[^"]*", )?"\w+", ){NO_STORAGE}\b', r"\1base::reflection::NoOffset", line)
+    new = MACRO_LINE_RE.sub(values, chr(10).join(out))
+    new = CALLED_FUNCTION_RE.sub(r"    base::reflection::AddFunction(cls, \1, \2, &\3);", new)
+    new = CALLED_ACCESSORS_RE.sub(
+        lambda m: f"    base::reflection::AddAccessors<{SPELLED_TYPES.get(m.group(2), m.group(2))}>"
+                  f"(cls, {m.group(1)}, &{m.group(3)}, {m.group(4)}, &{m.group(5)});", new)
+    if new == text:
+        return text
+
+    def extern(m: re.Match) -> str:
+        obj = m.group(1)
+        if obj in own:
+            return (f"{m.group(0)}template <>{chr(10)}inline constexpr const base::reflection::CType* "
+                    f"base::reflection::EnumType<{own[obj]}> = &{obj};{chr(10)}")
+        return "" if len(re.findall(rf"\b{obj}\b", new)) == 1 and obj in names.types else m.group(0)
+    new = OBJECT_EXTERN_RE.sub(extern, new)
+    if any(f"EnumType<{e}>" not in new for e in own.values()):
+        return text  # the file declares the type object in another form
+    new = with_include(new, '#include "base/reflection/ReflectedFields.h"')
+    if "DREAD_REFLECTED_FIELD_OF(" in new or "DREAD_REFLECTED_PROPERTY_OF(" in new:
+        new = with_include(new, '#include "ReflectedTypes.h"')
+    for include in sorted({h for e, h in includes.items() if f"{e}::" in new}):
+        new = with_include(new, f'#include "{include}"')
+    return new
 
 
 def shared_descriptors(orig: asmdiff.Original, functions: list[int]) -> set[int]:
@@ -2383,13 +2557,21 @@ def main() -> int:
     # not declare the type).
     free = {int(r["address"], 16): r["name"] for r in name_map.read() if "::" not in r["name"]}
     getters = pointer_getters()
-    for f in sorted(OUT.glob("*.cpp")):
+    registered = registration_names()
+
+    def by_name(f: Path) -> None:
         old = f.read_text(encoding="utf-8")
         plain, new = functions_by_name(old, free, {}), functions_by_name(old, free, getters)
         if new != plain and not builds(f, new):
             new = plain
+        # What the passes above left as statements and numbers in the registrations, where the file builds with it.
+        named = registrations_by_name(new, registered)
+        if named != new and builds(f, named):
+            new = named
         if new != old:
             f.write_text(new, encoding="utf-8", newline=chr(10))
+    with ThreadPoolExecutor() as pool:
+        list(pool.map(by_name, sorted(OUT.glob("*.cpp"))))
     missed = unconverted_classes([f.read_text(encoding="utf-8") for f in OUT.glob("*.cpp")], declared[0])
     if missed:
         print(f"error: {len(missed)} classes tools/gen_classes.py declares kept the namespace form in "

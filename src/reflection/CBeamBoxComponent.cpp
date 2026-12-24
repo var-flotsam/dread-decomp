@@ -11,6 +11,8 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CBeamBoxComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -22,7 +24,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CBeamBoxComponent::refl_AddAttributes(CClass*) {}
 void CBeamBoxComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fDisplaceDist", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fDisplaceDist", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SBeamBoxActivatable>", "vActivatables", offsetof(CBeamBoxComponent, vActivatables));
     DREAD_REFLECTED_FIELD(CStrId, "sAnimationId", offsetof(CBeamBoxComponent, sAnimationId), (DefaultValue, CStrId(CStrId::Empty())));
 }

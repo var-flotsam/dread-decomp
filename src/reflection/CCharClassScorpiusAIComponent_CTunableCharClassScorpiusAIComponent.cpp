@@ -23,6 +23,8 @@
 #include "reflected/CCharClassScorpiusTailSmashAttack.h"
 #include "reflected/CCharClassScorpiusWhiplashAttack.h"
 #include "reflected/CDamageSourceFactor.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -40,7 +42,7 @@ void CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent::refl_A
     fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD_OF("EForceOpticCamouflageMode", "eForceOpticCamouflageDisabledMode", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("EForceOpticCamouflageMode", "eForceOpticCamouflageDisabledMode", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(s32, "iInitialStage", offsetof(CTunableCharClassScorpiusAIComponent, iInitialStage), (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(f32, "fMaskLife", offsetof(CTunableCharClassScorpiusAIComponent, fMaskLife), (DefaultValue, 1000.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Scorpius mask life"), (MinValue, 0.0f), (MaxValue, 100000.0f), (ControlFloatStep, 10.0f), (InternalTag, "Bosses"), (InternalDevTag, "Bosses|Scorpius"));
     DREAD_REFLECTED_FIELD(f32, "fHeadPosInterpolationSpeed", offsetof(CTunableCharClassScorpiusAIComponent, fHeadPosInterpolationSpeed), (DefaultValue, 2.0f), (ShowInDevConfig, true), (Description, "Scorpius head pos interpolation speed"), (MinValue, 0.1f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "Bosses|Scorpius"));

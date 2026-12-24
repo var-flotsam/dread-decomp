@@ -16,14 +16,18 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CSpawnGroupComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CSpawnGroupComponent
 extern base::reflection::CType g_type_void;
 base::reflection::CTypedValue CSpawnGroupComponent_InvokeEnableSpawnGroup(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue CSpawnGroupComponent_InvokeDisableSpawnGroup(void* data, void* object, base::reflection::FunctionArguments* args);
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 base::reflection::CTypedValue CSpawnGroupComponent_InvokeGetter_m_iNumDeaths(void* data, void* object, base::reflection::FunctionArguments* args);
 extern base::reflection::CType g_type_CRntVector_CGameLink_CSpawnPointComponent;
 #pragma GCC diagnostic push
@@ -52,16 +56,14 @@ void CSpawnGroupComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bSpawnPointsNotInFrustrum", offsetof(CSpawnGroupComponent, bSpawnPointsNotInFrustrum), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bGenerateEntitiesByOrder", offsetof(CSpawnGroupComponent, bGenerateEntitiesByOrder), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(CStrId, "sLogicCollisionShapeID", offsetof(CSpawnGroupComponent, sLogicCollisionShapeID), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field20 = AddReflectedField(cls, CStrId("wpAreaOfInterest", true), &g_type_CGameLink_CActor, 0xb8, -1, -1);
-    field20->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
-    CVariable* field21 = AddReflectedField(cls, CStrId("wpAreaOfInterestEnd", true), &g_type_CGameLink_CActor, 0xf8, -1, -1);
-    field21->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 4);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpAreaOfInterest", offsetof(CSpawnGroupComponent, wpAreaOfInterest), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpAreaOfInterestEnd", offsetof(CSpawnGroupComponent, wpAreaOfInterestEnd), (eLinkTarget, SLinkType::ELinkType::LOGIC_SHAPE_ACTOR));
     DREAD_REFLECTED_FIELD(f32, "fDropAmmoProb", offsetof(CSpawnGroupComponent, fDropAmmoProb), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(s32, "iInitToGenerate", offsetof(CSpawnGroupComponent, iInitToGenerate), (DefaultValue, 0));
     DREAD_REFLECTED_FIELD(CStrId, "sArenaId", offsetof(CSpawnGroupComponent, sArenaId), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(bool, "bCheckActiveDrops", offsetof(CSpawnGroupComponent, bCheckActiveDrops), (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION_OF("_m_iNumDeaths_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, CSpawnGroupComponent_InvokeGetter_m_iNumDeaths);
-    DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iNumDeaths", (DefaultValue, 0), (Persistence, 0));
+    DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iNumDeaths", (DefaultValue, 0), (Persistence, base::serialization::EPersistence::Transient));
     CVariable* field27 = AddReflectedField(cls, CStrId("vectSpawnPoints", true), &g_type_CRntVector_CGameLink_CSpawnPointComponent, 0x68, -1, -1);
     field27->attrs.Add<bool>(base::reflection::attr::DisableListAdd(), true);
     field27->element_attrs.Add<bool>(base::reflection::attr::bWeakLink(), true);

@@ -10,6 +10,10 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CWaterTriggerChangeComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,24 +21,22 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CWaterTriggerChangeComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CWaterTriggerChangeComponent::refl_AddAttributes(CClass*) {}
 void CWaterTriggerChangeComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpOriginWaterTrigger", true), &g_type_CGameLink_CEntity, 0xa8, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpTargetWaterTrigger", true), &g_type_CGameLink_CEntity, 0xe8, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpOriginWaterTrigger", offsetof(CWaterTriggerChangeComponent, wpOriginWaterTrigger), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpTargetWaterTrigger", offsetof(CWaterTriggerChangeComponent, wpTargetWaterTrigger), (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FIELD(f32, "fChangeTime", offsetof(CWaterTriggerChangeComponent, fChangeTime), (DefaultValue, 2.0f));
     DREAD_REFLECTED_FIELD(f32, "fDelay", offsetof(CWaterTriggerChangeComponent, fDelay), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(bool, "bDeactivateOnFinished", offsetof(CWaterTriggerChangeComponent, bDeactivateOnFinished), (DefaultValue, true));
-    CVariable* field5 = AddReflectedField(cls, CStrId("wpOtherWaterTriggerChange", true), &g_type_CGameLink_CEntity, 0x128, -1, -1);
-    field5->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    DREAD_REFLECTED_FIELD(f32, "fOriginChange", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fTargetChange", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sOnActivatedLuaCallback", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpOtherWaterTriggerChange", offsetof(CWaterTriggerChangeComponent, wpOtherWaterTriggerChange), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD(f32, "fOriginChange", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fTargetChange", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sOnActivatedLuaCallback", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
 }
 bool CWaterTriggerChangeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CWaterTriggerChangeComponent::refl_Hash() { return -1; }

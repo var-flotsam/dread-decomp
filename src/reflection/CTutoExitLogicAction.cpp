@@ -10,6 +10,10 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CTutoExitLogicAction.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,13 +21,13 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CTutoExitLogicAction
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CTutoExitLogicAction::refl_AddAttributes(CClass*) {}
 void CTutoExitLogicAction::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sMissionLogTutoId", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpTriggerToDisable", true), &g_type_CGameLink_CEntity, 0x10, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD(CStrId, "sMissionLogTutoId", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpTriggerToDisable", offsetof(CTutoExitLogicAction, wpTriggerToDisable), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CTutoExitLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CTutoExitLogicAction::refl_Hash() { return -1; }

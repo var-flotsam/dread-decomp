@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/ICharClassFXSetActiveEvent.h"
+#include "reflected/base/serialization/EPersistence.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -26,7 +27,7 @@ void ICharClassFXSetActiveEvent::refl_AddAttributes(CClass* cls) {
 void ICharClassFXSetActiveEvent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(ICharClassFXSetActiveEvent, sName), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(bool, "bActive", offsetof(ICharClassFXSetActiveEvent, bActive), (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bDisableOnEmpty", offsetof(ICharClassFXSetActiveEvent, bDisableOnEmpty), (DefaultValue, false), (Persistence, 0));
+    DREAD_REFLECTED_FIELD(bool, "bDisableOnEmpty", offsetof(ICharClassFXSetActiveEvent, bDisableOnEmpty), (DefaultValue, false), (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FIELD(bool, "bDeleteOnEmpty", offsetof(ICharClassFXSetActiveEvent, bDeleteOnEmpty), (DefaultValue, false));
 }
 bool ICharClassFXSetActiveEvent::refl_Equals(const void* a, const void* b) { return a == b; }

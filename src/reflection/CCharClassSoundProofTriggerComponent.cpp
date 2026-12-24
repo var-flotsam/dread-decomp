@@ -12,6 +12,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassSoundProofTriggerComponent.h"
 #include "reflected/CSoundProofTriggerComponent.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -45,8 +46,9 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassSoundProofTriggerComponent, CCharClassB
 const base::reflection::CClass* CCharClassSoundProofTriggerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CSoundProofTriggerComponent
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CSoundProofTriggerComponent::refl_AddAttributes(CClass*) {}
@@ -56,9 +58,7 @@ void CSoundProofTriggerComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fFadeOutTime", offsetof(CSoundProofTriggerComponent, fFadeOutTime), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(bool, "bMuteActors", offsetof(CSoundProofTriggerComponent, bMuteActors), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bFilterSpecificActors", offsetof(CSoundProofTriggerComponent, bFilterSpecificActors), (DefaultValue, false));
-    CVariable* field5 = AddReflectedField(cls, CStrId("vActorsToIgnore", true), &g_type_CRntVector_CGameLink_CActor, 0xac0, -1, -1);
-    field5->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field5->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 13);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "vActorsToIgnore", offsetof(CSoundProofTriggerComponent, vActorsToIgnore), (FixedCollection, false), (element::eLinkTarget, SLinkType::ELinkType::ANY));
 }
 bool CSoundProofTriggerComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CSoundProofTriggerComponent::refl_Hash() { return -1; }

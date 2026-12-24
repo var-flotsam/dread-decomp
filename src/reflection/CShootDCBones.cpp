@@ -24,17 +24,16 @@ using base::reflection::ClassDescription;
 #include "reflected/CCharClassNailongThornsAttack.h"
 #include "reflected/CCharClassNailuggerAcidBallsAttack.h"
 #include "base/reflection/ValueOps.h"
+#include "ReflectedTypes.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CShootDCBones
-extern base::reflection::CType g_type_CRntVector_CStrId;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CShootDCBones::refl_AddAttributes(CClass*) {}
 void CShootDCBones::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(CShootDCBones, sName), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field1 = AddReflectedField(cls, CStrId("tBoneNames", true), &g_type_CRntVector_CStrId, 0x10, -1, -1);
-    field1->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<base::global::CStrId>", "tBoneNames", offsetof(CShootDCBones, tBoneNames), (element::TypeSelectionEnabled, true));
 }
 bool CShootDCBones::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CShootDCBones::refl_Hash() { return -1; }
@@ -87,14 +86,12 @@ const base::reflection::CClass* COffset::refl_GetDynamicClass() const { return r
 #pragma GCC diagnostic pop
 
 // CPattern
-extern base::reflection::CType g_type_TPatterns;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPattern::refl_AddAttributes(CClass*) {}
 void CPattern::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sPatternName", offsetof(CPattern, sPatternName), (DefaultValue, CStrId(CStrId::Empty())));
-    CVariable* field1 = AddReflectedField(cls, CStrId("tOffsets", true), &g_type_TPatterns, 0x10, -1, -1);
-    field1->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("TPatterns", "tOffsets", offsetof(CPattern, tOffsets), (element::TypeSelectionEnabled, true));
 }
 bool CPattern::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CPattern::refl_Hash() { return -1; }
@@ -116,8 +113,6 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(CPattern);
 #pragma GCC diagnostic pop
 
 // CCharClassNailongAIComponent
-extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CShootDCBones;
-extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CPattern;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassNailongAIComponent::refl_AddAttributes(CClass*) {}
@@ -138,10 +133,8 @@ void CCharClassNailongAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fSlowSteeringAcceleration", offsetof(CCharClassNailongAIComponent, fSlowSteeringAcceleration), (DefaultValue, 2.5f));
     DREAD_REFLECTED_FIELD(f32, "fSlowMaxTargetDistanceToAccelerateCloseToTarget", offsetof(CCharClassNailongAIComponent, fSlowMaxTargetDistanceToAccelerateCloseToTarget), (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(f32, "fSlowMotionSpeed", offsetof(CCharClassNailongAIComponent, fSlowMotionSpeed), (DefaultValue, 250.0f));
-    CVariable* field16 = AddReflectedField(cls, CStrId("tShootDCBones", true), &g_type_CRntVector_std_unique_ptr_CShootDCBones, 0x770, -1, -1);
-    field16->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
-    CVariable* field17 = AddReflectedField(cls, CStrId("tLaunchConfig", true), &g_type_CRntVector_std_unique_ptr_CPattern, 0x798, -1, -1);
-    field17->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CShootDCBones>>", "tShootDCBones", offsetof(CCharClassNailongAIComponent, tShootDCBones), (element::TypeSelectionEnabled, true));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CPattern>>", "tLaunchConfig", offsetof(CCharClassNailongAIComponent, tLaunchConfig), (element::TypeSelectionEnabled, true));
 }
 bool CCharClassNailongAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CCharClassNailongAIComponent::refl_Hash() { return -1; }

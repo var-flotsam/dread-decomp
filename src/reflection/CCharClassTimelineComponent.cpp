@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassTimelineComponent.h"
+#include "reflected/CTimelineComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -24,7 +25,7 @@ extern base::reflection::CType g_type_timeline_TLayers;
 void CCharClassTimelineComponent::refl_AddAttributes(CClass*) {}
 void CCharClassTimelineComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sInitAction", offsetof(CCharClassTimelineComponent, sInitAction), (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("CTimelineComponent::ENextPolicy", "eNextPolicy", offsetof(CCharClassTimelineComponent, eNextPolicy), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CTimelineComponent::ENextPolicy", "eNextPolicy", offsetof(CCharClassTimelineComponent, eNextPolicy), (DefaultValue, CTimelineComponent::ENextPolicy::NEXT));
     DREAD_REFLECTED_FIELD(f32, "fMinDelayTime", offsetof(CCharClassTimelineComponent, fMinDelayTime), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxDelayTime", offsetof(CCharClassTimelineComponent, fMaxDelayTime), (DefaultValue, 0.0f));
     CVariable* field4 = AddReflectedField(cls, CStrId("eLayerInFrustumToLaunchInRandomDelayPolicy", true), &g_type_timeline_TLayers, 0x70, -1, -1);

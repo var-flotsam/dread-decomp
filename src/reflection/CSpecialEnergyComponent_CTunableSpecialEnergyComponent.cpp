@@ -86,7 +86,7 @@ void CSpecialEnergyComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_fMaxEnergy_SetterFunction")
         CSpecialEnergyComponent_DescribeSetter_fMaxEnergy(fn, "_fMaxEnergy_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxEnergy", (DefaultValue, -1.0f), (Description, "Max energy"));
-    DREAD_REFLECTED_FIELD(f32, "fEnergy", 0xffffffff, (DefaultValue, -1.0f), (Description, "Current energy"));
+    DREAD_REFLECTED_FIELD(f32, "fEnergy", base::reflection::NoOffset, (DefaultValue, -1.0f), (Description, "Current energy"));
     DREAD_REFLECTED_FUNCTION_OF("_fEnergy_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSpecialEnergyComponent_InvokeGetter_fEnergy);
     CVariable_SetGetterIndex(base::reflection::refl_FindField(cls, base::global::CName("fEnergy")), cls->m_functions.size() - 1);
     DREAD_REFLECTED_FUNCTION("_fEnergy_SetterFunction")

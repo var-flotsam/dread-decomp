@@ -17,6 +17,8 @@ using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CCharClassSwarmControllerComponent.h"
 #include "reflected/CDamageSourceFactor.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
@@ -56,10 +58,10 @@ void CCharClassSwarmControllerComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_iMaxChangingTargetSimul_SetterFunction")
         CCharClassSwarmControllerComponent_DescribeSetter_m_iMaxChangingTargetSimul(fn, "_m_iMaxChangingTargetSimul_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iMaxChangingTargetSimul", (DefaultValue, 3), (Description, "Max number of groups traveling to another node simultaneously [3]"));
-    DREAD_REFLECTED_FIELD(bool, "bWantsSpiraling", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(bool, "bWantsJellyfishMovement", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(bool, "bWantsFishMovement", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(bool, "bWantsInternalFlocking", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bWantsSpiraling", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bWantsJellyfishMovement", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bWantsFishMovement", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(bool, "bWantsInternalFlocking", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "bWantsMigration", offsetof(CCharClassSwarmControllerComponent, bWantsMigration), (DefaultValue, false));
     DREAD_REFLECTED_FIELD(f32, "fMaxDistToMigrate", offsetof(CCharClassSwarmControllerComponent, fMaxDistToMigrate), (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(bool, "bWantsBumpReaction", offsetof(CCharClassSwarmControllerComponent, bWantsBumpReaction), (DefaultValue, true));

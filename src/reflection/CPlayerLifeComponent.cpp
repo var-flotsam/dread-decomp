@@ -19,6 +19,8 @@ using base::reflection::ClassDescription;
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CPlayerLifeComponent.h"
 #include "reflected/CPlayerLifeComponent/CTunablePlayerLifeComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CPlayerLifeComponent
@@ -30,7 +32,7 @@ base::reflection::CTypedValue CPlayerLifeComponent_InvokeStopLifeAlarmSFX(void* 
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPlayerLifeComponent::refl_AddAttributes(CClass*) {}
 void CPlayerLifeComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fImpactInvulnerableTime", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fImpactInvulnerableTime", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sImpactHardAnim", offsetof(CPlayerLifeComponent, sImpactHardAnim), (DefaultValue, ""), (Description, "Impact hard animation"));
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sHardImpactFX", offsetof(CPlayerLifeComponent, sHardImpactFX), (DefaultValue, "system/fx/hits/hardimpact.bcptl"), (Description, "fx on hard impact"));
     DREAD_REFLECTED_FUNCTION_OF("_m_fLifeShards_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CPlayerLifeComponent_InvokeGetter_m_fLifeShards);

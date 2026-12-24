@@ -11,6 +11,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CCharClassShootActivatorHidrogigaComponent.h"
 #include "reflected/CShootActivatorHidrogigaComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -44,14 +46,13 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassShootActivatorHidrogigaComponent, CChar
 const base::reflection::CClass* CCharClassShootActivatorHidrogigaComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CShootActivatorHidrogigaComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CShootActivatorHidrogigaComponent::refl_AddAttributes(CClass*) {}
 void CShootActivatorHidrogigaComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpOtherActivator", true), &g_type_CGameLink_CEntity, 0x580, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpWaterNozzle", true), &g_type_CGameLink_CEntity, 0x5c0, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpOtherActivator", offsetof(CShootActivatorHidrogigaComponent, wpOtherActivator), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpWaterNozzle", offsetof(CShootActivatorHidrogigaComponent, wpWaterNozzle), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CShootActivatorHidrogigaComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CShootActivatorHidrogigaComponent::refl_Hash() { return -1; }

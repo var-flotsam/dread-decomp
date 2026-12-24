@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -22,6 +24,8 @@ extern base::reflection::CType g_type_CGameLink_CEntity;
 base::reflection::CTypedValue fn_7100a1a994(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1a1e8(CFunction* fn, const char* name);
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 base::reflection::CTypedValue fn_7100a1ac00(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1a35c(CFunction* fn, const char* name);
 namespace CGobblerSpawnPointComponent {
@@ -30,13 +34,11 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_wpDoor_GetterFunction", &g_type_CGameLink_CEntity, ByConstReference, fn_7100a1a994);
     DREAD_REFLECTED_FUNCTION("_m_wpDoor_SetterFunction")
         fn_7100a1a1e8(fn, "_m_wpDoor_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpDoor", true), &g_type_CGameLink_CEntity, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_PROPERTY_OF("CGameLink<CEntity>", "wpDoor", (eLinkTarget, SLinkType::ELinkType::ENTITY));
     DREAD_REFLECTED_FUNCTION_OF("_m_wpWeb_GetterFunction", &g_type_CGameLink_CEntity, ByConstReference, fn_7100a1ac00);
     DREAD_REFLECTED_FUNCTION("_m_wpWeb_SetterFunction")
         fn_7100a1a35c(fn, "_m_wpWeb_SetterFunction");
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpWeb", true), &g_type_CGameLink_CEntity, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_PROPERTY_OF("CGameLink<CEntity>", "wpWeb", (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

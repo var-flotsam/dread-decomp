@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/behaviortree/CXParasiteBehaviorCondition.h"
+#include "reflected/CXParasiteAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -22,7 +23,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void behaviortree::CXParasiteBehaviorCondition::refl_AddAttributes(CClass*) {}
 void behaviortree::CXParasiteBehaviorCondition::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CXParasiteAIComponent::EXParasiteBehaviorType", "eBehaviorType", offsetof(CXParasiteBehaviorCondition, eBehaviorType), (DefaultValue, 1), (Description, "Behavior (blackboard)"));
+    DREAD_REFLECTED_FIELD_OF("CXParasiteAIComponent::EXParasiteBehaviorType", "eBehaviorType", offsetof(CXParasiteBehaviorCondition, eBehaviorType), (DefaultValue, CXParasiteAIComponent::EXParasiteBehaviorType::EWanderThenFlee), (Description, "Behavior (blackboard)"));
 }
 bool behaviortree::CXParasiteBehaviorCondition::refl_Equals(const void*, const void*) { return false; }
 s32 behaviortree::CXParasiteBehaviorCondition::refl_Hash() { return -1; }

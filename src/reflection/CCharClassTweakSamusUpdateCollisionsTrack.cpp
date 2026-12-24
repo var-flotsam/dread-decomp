@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassTweakSamusUpdateCollisionsTrack.h"
+#include "reflected/CSamusMovement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -25,7 +26,7 @@ void CCharClassTweakSamusUpdateCollisionsTrack::refl_AddAttributes(CClass* cls) 
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::TrackGroup(), "Tweak");
 }
 void CCharClassTweakSamusUpdateCollisionsTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CSamusMovement::EUpdateCollisionsPhaseOrder", "eOrder", offsetof(CCharClassTweakSamusUpdateCollisionsTrack, eOrder), (DefaultValue, 0), (Description, "Order to calculate collisions"));
+    DREAD_REFLECTED_FIELD_OF("CSamusMovement::EUpdateCollisionsPhaseOrder", "eOrder", offsetof(CCharClassTweakSamusUpdateCollisionsTrack, eOrder), (DefaultValue, CSamusMovement::EUpdateCollisionsPhaseOrder::SinglePhaseVerticalHorizontal), (Description, "Order to calculate collisions"));
 }
 bool CCharClassTweakSamusUpdateCollisionsTrack::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassTweakSamusUpdateCollisionsTrack::refl_Hash() { return -1; }

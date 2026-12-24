@@ -11,6 +11,8 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CDoorShieldLifeComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -25,7 +27,7 @@ void CDoorShieldLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fDamageFXTime", offsetof(CDoorShieldLifeComponent, fDamageFXTime), (DefaultValue, 0.15f), (Description, "Damage FX Time"));
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sDamageSound", offsetof(CDoorShieldLifeComponent, sDamageSound), (DefaultValue, ""), (Description, "Sound on damaged"));
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sKillSound", offsetof(CDoorShieldLifeComponent, sKillSound), (DefaultValue, ""), (Description, "Sound on opened"));
-    DREAD_REFLECTED_FIELD_OF("CDoorShieldLifeComponent::EColor", "eColor", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD_OF("CDoorShieldLifeComponent::EColor", "eColor", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
 }
 bool CDoorShieldLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CDoorShieldLifeComponent::refl_Hash() { return -1; }

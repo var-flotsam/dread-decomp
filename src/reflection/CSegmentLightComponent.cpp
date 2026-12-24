@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CSegmentLightComponent.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
@@ -38,7 +39,7 @@ void CSegmentLightComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_vDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, CSegmentLightComponent_InvokeGetter_vDir);
     DREAD_REFLECTED_FUNCTION("_vDir_SetterFunction")
         CSegmentLightComponent_DescribeSetter_vDir(fn, "_vDir_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vDir", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, 1));
+    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vDir", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME));
     DREAD_REFLECTED_FUNCTION_OF("_fSegmentLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CSegmentLightComponent_InvokeGetter_fSegmentLength);
     DREAD_REFLECTED_FUNCTION("_fSegmentLength_SetterFunction")
         CSegmentLightComponent_DescribeSetter_fSegmentLength(fn, "_fSegmentLength_SetterFunction");

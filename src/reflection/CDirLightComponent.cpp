@@ -16,6 +16,8 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CDirLightComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -33,7 +35,7 @@ void CDirLightComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_vDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, CDirLightComponent_InvokeGetter_vDir);
     DREAD_REFLECTED_FUNCTION("_vDir_SetterFunction")
         CDirLightComponent_DescribeSetter_vDir(fn, "_vDir_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vDir", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, 3), (bSkipDataFlowOrder, true), (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vDir", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::BIDIRECTIONAL), (bSkipDataFlowOrder, true), (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_fAnimFrame_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, CDirLightComponent_InvokeGetter_fAnimFrame);
     DREAD_REFLECTED_FUNCTION("_fAnimFrame_SetterFunction")
         CDirLightComponent_DescribeSetter_fAnimFrame(fn, "_fAnimFrame_SetterFunction");

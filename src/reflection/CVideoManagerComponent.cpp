@@ -16,6 +16,8 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CVideoManagerComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();
 
@@ -29,8 +31,8 @@ base::reflection::CTypedValue CVideoManagerComponent_InvokePlayVideos(void* data
 base::reflection::CTypedValue CVideoManagerComponent_InvokeStopVideos(void* data, void* object, base::reflection::FunctionArguments* args);
 void CVideoManagerComponent::refl_AddAttributes(CClass*) {}
 void CVideoManagerComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sVideo_1_Path", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sVideo_2_Path", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sVideo_1_Path", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sVideo_2_Path", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_sVideoAux_1_Path_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, CVideoManagerComponent_InvokeGetter_sVideoAux_1_Path);
     DREAD_REFLECTED_FUNCTION("_sVideoAux_1_Path_SetterFunction")
         CVideoManagerComponent_DescribeSetter_sVideoAux_1_Path(fn, "_sVideoAux_1_Path_SetterFunction");

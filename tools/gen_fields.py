@@ -58,7 +58,7 @@ NAMESPACE = re.compile(r"^namespace ([\w:]+) \{\n(.*?)^\}  // namespace \1$", re
 ADD_FIELDS = re.compile(r"^void refl_AddFields\(CClass\* cls\) \{\n(.*?)^\}", re.M | re.S)
 DECLARED_ADD_FIELDS = re.compile(r"^void ([\w:]+)::refl_AddFields\(CClass\* cls\) \{\n(.*?)^\}", re.M | re.S)
 OFFSETOF = re.compile(r"offsetof\(\w+, (\w+)\)")
-FIELD_LINE = re.compile(r'^    (DREAD_REFLECTED_(?:FIELD|CLASS_FIELD|PROPERTY|READ_ONLY_PROPERTY|FIELD_OF))\('
+FIELD_LINE = re.compile(r'^    (DREAD_REFLECTED_(?:FIELD|CLASS_FIELD|PROPERTY|READ_ONLY_PROPERTY|FIELD_OF|PROPERTY_OF))\('
                         r'("[^"]*"|[^,]+), "([^"]+)"(?:, (0x[0-9a-f]+|\d+))?', re.M)
 
 
@@ -73,7 +73,7 @@ def readable_members(cls: str, body: str) -> list[tuple[str, int, str, str]]:
         offset = int(off, 0) if off else 0xFFFFFFFF
         if macro == "DREAD_REFLECTED_CLASS_FIELD":
             expr = typ
-        elif macro == "DREAD_REFLECTED_FIELD_OF":
+        elif macro in ("DREAD_REFLECTED_FIELD_OF", "DREAD_REFLECTED_PROPERTY_OF"):
             expr = typ.strip('"')
         else:
             expr = spelled.get(typ, typ)

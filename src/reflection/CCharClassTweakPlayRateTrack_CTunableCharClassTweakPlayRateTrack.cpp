@@ -13,6 +13,8 @@
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCharClassTweakPlayRateTrack.h"
 #include "reflected/CCharClassTweakPlayRateTrack/CTunableCharClassTweakPlayRateTrack.h"
+#include "reflected/base/serialization/EPersistence.h"
+#include "reflected/gameeditor/EEditorModeDataFlow.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -30,10 +32,10 @@ void CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_Add
     fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fCommanderUltimateGrabSpeed1", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fCommanderUltimateGrabSpeed2", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fWarriorXUltimateGrabSpeed1", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fWarriorXUltimateGrabSpeed2", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fCommanderUltimateGrabSpeed1", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fCommanderUltimateGrabSpeed2", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fWarriorXUltimateGrabSpeed1", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
+    DREAD_REFLECTED_FIELD(f32, "fWarriorXUltimateGrabSpeed2", base::reflection::NoOffset, (DeprecatedVar, true), (Persistence, base::serialization::EPersistence::Transient), (EditorModeDataFlow, gameeditor::EEditorModeDataFlow::EDITOR_TO_GAME), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fPlayRateFactor", offsetof(CTunableCharClassTweakPlayRateTrack, fPlayRateFactor), (DefaultValue, 0.5f));
     DREAD_REFLECTED_FIELD(f32, "fMagnetWallRunUp", offsetof(CTunableCharClassTweakPlayRateTrack, fMagnetWallRunUp), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move up"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
     DREAD_REFLECTED_FIELD(f32, "fMagnetWallRunDown", offsetof(CTunableCharClassTweakPlayRateTrack, fMagnetWallRunDown), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move down"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));

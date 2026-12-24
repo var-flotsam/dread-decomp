@@ -11,6 +11,9 @@
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CCharClassSoundTriggerComponent.h"
 #include "reflected/CSoundTrigger.h"
+#include "ReflectedTypes.h"
+#include "reflected/base/snd/ELowPassFilter.h"
+#include "reflected/base/snd/EReverbIntensity.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -55,13 +58,11 @@ void CSoundTrigger::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_eReverb_GetterFunction", &g_type_base_snd_EReverbIntensity, ByValue, CSoundTrigger_InvokeGetter_m_eReverb);
     DREAD_REFLECTED_FUNCTION("_m_eReverb_SetterFunction")
         CSoundTrigger_DescribeSetter_m_eReverb(fn, "_m_eReverb_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("eReverb", true), &g_type_base_snd_EReverbIntensity, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field0->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_base_snd_EReverbIntensity, 0);
+    DREAD_REFLECTED_PROPERTY_OF("base::snd::EReverbIntensity", "eReverb", (DefaultValue, base::snd::EReverbIntensity::NONE));
     DREAD_REFLECTED_FUNCTION_OF("_m_iLowPassFilter_GetterFunction", &g_type_base_snd_ELowPassFilter, ByValue, CSoundTrigger_InvokeGetter_m_iLowPassFilter);
     DREAD_REFLECTED_FUNCTION("_m_iLowPassFilter_SetterFunction")
         CSoundTrigger_DescribeSetter_m_iLowPassFilter(fn, "_m_iLowPassFilter_SetterFunction");
-    CVariable* field1 = AddReflectedField(cls, CStrId("iLowPassFilter", true), &g_type_base_snd_ELowPassFilter, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field1->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &g_type_base_snd_ELowPassFilter, 0);
+    DREAD_REFLECTED_PROPERTY_OF("base::snd::ELowPassFilter", "iLowPassFilter", (DefaultValue, base::snd::ELowPassFilter::LPF_DISABLED));
 }
 bool CSoundTrigger::refl_Equals(const void*, const void*) { return false; }
 s32 CSoundTrigger::refl_Hash() { return -1; }

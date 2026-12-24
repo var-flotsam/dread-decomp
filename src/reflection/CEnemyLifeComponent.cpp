@@ -19,6 +19,7 @@ using base::reflection::ClassDescription;
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CEnemyLifeComponent.h"
 #include "reflected/CEnemyLifeComponent/CTunableEnemyLifeComponent.h"
+#include "reflected/base/serialization/EPersistence.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
@@ -30,19 +31,19 @@ void CEnemyLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sImpactBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CEnemyLifeComponent_InvokeGetter_EmptyAnim);
     DREAD_REFLECTED_FUNCTION("_sImpactBackAnim_SetterFunction")
         CEnemyLifeComponent_DescribeSetter_EmptyAnim(fn, "_sImpactBackAnim_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(CStrId, "sImpactBackAnim", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(CStrId, "sImpactBackAnim", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_sDeadBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CEnemyLifeComponent_InvokeGetter_EmptyAnim);
     DREAD_REFLECTED_FUNCTION("_sDeadBackAnim_SetterFunction")
         CEnemyLifeComponent_DescribeSetter_EmptyAnim(fn, "_sDeadBackAnim_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(CStrId, "sDeadBackAnim", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(CStrId, "sDeadBackAnim", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_sDeadAirAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CEnemyLifeComponent_InvokeGetter_EmptyAnim);
     DREAD_REFLECTED_FUNCTION("_sDeadAirAnim_SetterFunction")
         CEnemyLifeComponent_DescribeSetter_EmptyAnim(fn, "_sDeadAirAnim_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(CStrId, "sDeadAirAnim", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(CStrId, "sDeadAirAnim", (Persistence, base::serialization::EPersistence::Transient));
     DREAD_REFLECTED_FUNCTION_OF("_sDeadAirBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, CEnemyLifeComponent_InvokeGetter_EmptyAnim);
     DREAD_REFLECTED_FUNCTION("_sDeadAirBackAnim_SetterFunction")
         CEnemyLifeComponent_DescribeSetter_EmptyAnim(fn, "_sDeadAirBackAnim_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(CStrId, "sDeadAirBackAnim", (Persistence, 0));
+    DREAD_REFLECTED_PROPERTY(CStrId, "sDeadAirBackAnim", (Persistence, base::serialization::EPersistence::Transient));
 }
 bool CEnemyLifeComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEnemyLifeComponent::refl_Hash() { return -1; }

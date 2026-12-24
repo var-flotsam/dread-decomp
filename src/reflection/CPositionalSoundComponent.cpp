@@ -45,19 +45,19 @@ void CPositionalSoundComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sSound1_GetterFunction", base::reflection::PointerType<base::global::CFilePathStrId const*>::Get(), ByValue, CPositionalSoundComponent_InvokeGetter_sSound1);
     DREAD_REFLECTED_FUNCTION("_sSound1_SetterFunction")
         CPositionalSoundComponent_DescribeSetter_sSound1(fn, "_sSound1_SetterFunction");
-    CVariable* field10 = AddReflectedField(cls, CStrId("sSound1", true), base::reflection::PointerType<base::global::CFilePathStrId const*>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId const*, "sSound1");
     DREAD_REFLECTED_FUNCTION_OF("_sSound2_GetterFunction", base::reflection::PointerType<base::global::CFilePathStrId const*>::Get(), ByValue, CPositionalSoundComponent_InvokeGetter_sSound2);
     DREAD_REFLECTED_FUNCTION("_sSound2_SetterFunction")
         CPositionalSoundComponent_DescribeSetter_sSound2(fn, "_sSound2_SetterFunction");
-    CVariable* field11 = AddReflectedField(cls, CStrId("sSound2", true), base::reflection::PointerType<base::global::CFilePathStrId const*>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId const*, "sSound2");
     DREAD_REFLECTED_FUNCTION_OF("_sSound3_GetterFunction", base::reflection::PointerType<base::global::CFilePathStrId const*>::Get(), ByValue, CPositionalSoundComponent_InvokeGetter_sSound3);
     DREAD_REFLECTED_FUNCTION("_sSound3_SetterFunction")
         CPositionalSoundComponent_DescribeSetter_sSound3(fn, "_sSound3_SetterFunction");
-    CVariable* field12 = AddReflectedField(cls, CStrId("sSound3", true), base::reflection::PointerType<base::global::CFilePathStrId const*>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId const*, "sSound3");
     DREAD_REFLECTED_FUNCTION_OF("_sSound4_GetterFunction", base::reflection::PointerType<base::global::CFilePathStrId const*>::Get(), ByValue, CPositionalSoundComponent_InvokeGetter_sSound4);
     DREAD_REFLECTED_FUNCTION("_sSound4_SetterFunction")
         CPositionalSoundComponent_DescribeSetter_sSound4(fn, "_sSound4_SetterFunction");
-    CVariable* field13 = AddReflectedField(cls, CStrId("sSound4", true), base::reflection::PointerType<base::global::CFilePathStrId const*>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId const*, "sSound4");
 }
 bool CPositionalSoundComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CPositionalSoundComponent::refl_Hash() { return -1; }

@@ -14,6 +14,7 @@
 #include "reflected/CCharClassHydrogigaPolypsAttack.h"
 #include "reflected/CPolypFallPattern.h"
 #include "base/reflection/ValueOps.h"
+#include "ReflectedTypes.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -50,7 +51,6 @@ const base::reflection::CClass* CPolypFallPattern::refl_GetDynamicClass() const 
 #pragma GCC diagnostic pop
 
 // CCharClassHydrogigaPolypsAttack
-extern base::reflection::CType g_type_CRntVector_std_unique_ptr_CPolypFallPattern;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassHydrogigaPolypsAttack::refl_AddAttributes(CClass*) {}
@@ -59,12 +59,9 @@ void CCharClassHydrogigaPolypsAttack::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTimeBetweenWaves", offsetof(CCharClassHydrogigaPolypsAttack, fTimeBetweenWaves), (DefaultValue, 5.0f));
     DREAD_REFLECTED_FIELD(u32, "uMinNumWaves", offsetof(CCharClassHydrogigaPolypsAttack, uMinNumWaves), (DefaultValue, 5));
     DREAD_REFLECTED_FIELD(u32, "uMaxNumWaves", offsetof(CCharClassHydrogigaPolypsAttack, uMaxNumWaves), (DefaultValue, 5));
-    CVariable* field4 = AddReflectedField(cls, CStrId("tUnbreakableFarPatterns", true), &g_type_CRntVector_std_unique_ptr_CPolypFallPattern, 0x100, -1, -1);
-    field4->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
-    CVariable* field5 = AddReflectedField(cls, CStrId("tUnbreakableMiddlePatterns", true), &g_type_CRntVector_std_unique_ptr_CPolypFallPattern, 0x128, -1, -1);
-    field5->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
-    CVariable* field6 = AddReflectedField(cls, CStrId("tUnbreakableClosePatterns", true), &g_type_CRntVector_std_unique_ptr_CPolypFallPattern, 0x150, -1, -1);
-    field6->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CPolypFallPattern>>", "tUnbreakableFarPatterns", offsetof(CCharClassHydrogigaPolypsAttack, tUnbreakableFarPatterns), (element::TypeSelectionEnabled, true));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CPolypFallPattern>>", "tUnbreakableMiddlePatterns", offsetof(CCharClassHydrogigaPolypsAttack, tUnbreakableMiddlePatterns), (element::TypeSelectionEnabled, true));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CPolypFallPattern>>", "tUnbreakableClosePatterns", offsetof(CCharClassHydrogigaPolypsAttack, tUnbreakableClosePatterns), (element::TypeSelectionEnabled, true));
 }
 bool CCharClassHydrogigaPolypsAttack::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassHydrogigaPolypsAttack::refl_Hash() { return -1; }

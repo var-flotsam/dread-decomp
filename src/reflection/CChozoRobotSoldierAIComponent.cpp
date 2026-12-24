@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CChozoRobotSoldierAIComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,19 +19,16 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CChozoRobotSoldierAIComponent
-extern base::reflection::CType g_type_CGameLink_CActor;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
-extern base::reflection::CType g_type_CRntVector_CGameLink_CActor;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CChozoRobotSoldierAIComponent::refl_AddAttributes(CClass*) {}
 void CChozoRobotSoldierAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bAlternativeSkin", offsetof(CChozoRobotSoldierAIComponent, bAlternativeSkin), (DefaultValue, false));
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpPatrolPath", true), &g_type_CGameLink_CActor, 0x14ad8, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 0);
-    CVariable* field2 = AddReflectedField(cls, CStrId("tShootingPositions", true), &g_type_CRntVector_CGameLink_CActor, 0x14b28, -1, -1);
-    field2->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Shooting positions"));
-    field2->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 6);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpPatrolPath", offsetof(CChozoRobotSoldierAIComponent, wpPatrolPath), (eLinkTarget, SLinkType::ELinkType::ACTOR));
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "tShootingPositions", offsetof(CChozoRobotSoldierAIComponent, tShootingPositions), (Description, base::global::CRntString("Shooting positions")), (element::eLinkTarget, SLinkType::ELinkType::LANDMARK));
 }
 bool CChozoRobotSoldierAIComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CChozoRobotSoldierAIComponent::refl_Hash() { return -1; }

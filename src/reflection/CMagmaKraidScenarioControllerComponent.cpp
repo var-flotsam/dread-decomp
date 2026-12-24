@@ -10,6 +10,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
 #include "reflected/CMagmaKraidScenarioControllerComponent.h"
+#include "ReflectedTypes.h"
+#include "reflected/SLinkType/ELinkType.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -17,14 +19,13 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CMagmaKraidScenarioControllerComponent
-extern base::reflection::CType g_type_CGameLink_CEntity;
 extern base::reflection::CType g_type_SLinkType_ELinkType;
+template <>
+inline constexpr const base::reflection::CType* base::reflection::EnumType<SLinkType::ELinkType> = &g_type_SLinkType_ELinkType;
 void CMagmaKraidScenarioControllerComponent::refl_AddAttributes(CClass*) {}
 void CMagmaKraidScenarioControllerComponent::refl_AddFields(CClass* cls) {
-    CVariable* field0 = AddReflectedField(cls, CStrId("wpBackGorundPipesEntity", true), &g_type_CGameLink_CEntity, 0x40, -1, -1);
-    field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
-    CVariable* field1 = AddReflectedField(cls, CStrId("wpPistonEntity", true), &g_type_CGameLink_CEntity, 0x80, -1, -1);
-    field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &g_type_SLinkType_ELinkType, 1);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpBackGorundPipesEntity", offsetof(CMagmaKraidScenarioControllerComponent, wpBackGorundPipesEntity), (eLinkTarget, SLinkType::ELinkType::ENTITY));
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CEntity>", "wpPistonEntity", offsetof(CMagmaKraidScenarioControllerComponent, wpPistonEntity), (eLinkTarget, SLinkType::ELinkType::ENTITY));
 }
 bool CMagmaKraidScenarioControllerComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CMagmaKraidScenarioControllerComponent::refl_Hash() { return -1; }

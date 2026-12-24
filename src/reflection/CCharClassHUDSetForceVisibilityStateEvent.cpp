@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassHUDSetForceVisibilityStateEvent.h"
+#include "reflected/GUI/CHUD.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -25,7 +26,7 @@ void CCharClassHUDSetForceVisibilityStateEvent::refl_AddAttributes(CClass* cls) 
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("HUD", true));
 }
 void CCharClassHUDSetForceVisibilityStateEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("GUI::CHUD::EForceVisibilityState", "eForceVisibilityState", offsetof(CCharClassHUDSetForceVisibilityStateEvent, eForceVisibilityState), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("GUI::CHUD::EForceVisibilityState", "eForceVisibilityState", offsetof(CCharClassHUDSetForceVisibilityStateEvent, eForceVisibilityState), (DefaultValue, GUI::CHUD::EForceVisibilityState::DONT_FORCE));
 }
 bool CCharClassHUDSetForceVisibilityStateEvent::refl_Equals(const void* a, const void* b) { return a == b; }
 s32 CCharClassHUDSetForceVisibilityStateEvent::refl_Hash() { return -1; }
