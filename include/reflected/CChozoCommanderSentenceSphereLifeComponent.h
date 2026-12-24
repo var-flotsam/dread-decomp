@@ -25,7 +25,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CChozoCommanderSentenceSphereLifeComponent() override;
-    base::math::CVector3D hit_direction = {};  // 0x27c: where the last hit came from
+    base::math::CVector3D hit_direction = {};  // 0x27c: the unit vector from where the last hit that did damage struck to the owner
 };
 static_assert(sizeof(CChozoCommanderSentenceSphereLifeComponent) == 0x288, "CChozoCommanderSentenceSphereLifeComponent size");
 #pragma GCC diagnostic push

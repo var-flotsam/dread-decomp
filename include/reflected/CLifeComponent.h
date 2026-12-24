@@ -34,25 +34,25 @@ public:
     WeakHandle* spawn_point = nullptr;  // 0x48: the spawn point that made the owner
     f32 fMaxLife;  // 0x50
     f32 fCurrentLife;  // 0x54
-    f32 ignore_damage_time = 0.0f;  // 0x58: the time for which hits still do no damage (named after CCharClassIgnoreDamageTrack)
+    f32 ignore_damage_time = 0.0f;  // 0x58: while it is above zero, the common taking of life refuses a hit (named after CCharClassIgnoreDamageTrack); the hits of items and blocks do not ask it
     bool bCurrentLifeLocked;  // 0x5c
-    f32 ignore_reaction_time = 0.0f;  // 0x60: the time for which the owner still does not react to hits
+    f32 ignore_reaction_time = 0.0f;  // 0x60: while it is above zero, an enemy does not react to hits, nor the player to one that does not force a reaction
     bool invulnerable = false;  // 0x64: whether the owner was made invulnerable, as SetInvulnerable does (the name is that function's)
     f32 invulnerable_time = 0.0f;  // 0x68: the time left of an invulnerability like SetInvulnerableFor's, counted down by the update (the name is that function's)
     bool invulnerable_with_reaction = false;  // 0x6c: the flag the reflected function SetInvulnerableWithReaction sets (the name is that function's)
-    u32 state = 1;  // 0x70: 1 while the owner lives, 2 once it is dead
-    f32 alive_time = 0.0f;  // 0x74: the time the owner has lived
-    f32 dead_time = 0.0f;  // 0x78: the time since the owner died
+    u32 state = 0;  // 0x70: 1 while the owner lives, 2 once it dies; an item, a door shield or a block that a hit breaks stays at 1
+    f32 alive_time = 0.0f;  // 0x74: how long state has been 1; a death, too, starts it again from zero
+    f32 dead_time = 0.0f;  // 0x78: how long state has been 2
     base::global::CRntString default_impact_node;  // 0x80: the text SetDefaultImpactNode sets, "DC_Root" by default (the name is that function's)
-    base::global::CRntString on_damaged_callback;  // 0xb0: the script function called when the owner is hurt
+    base::global::CRntString on_damaged_callback;  // 0xb0: the script function called when an enemy or the player is hurt; the other life components do not call it
     bool bWantsCameraFXPreset;  // 0xe0
     base::math::CVector3D damage_fx_offset;  // 0xe4: the three numbers SetDamageFXOffset sets (the name is that function's)
     f32 last_player_damage_time = 0.0f;  // 0xf0: when the player was last hurt by EDamageType::FIRE damage, renewed at most once a second
-    base::math::CVector3D last_damage_position;  // 0xf4: where the last hit that gave a position struck
-    base::math::CVector3D last_damage_direction;  // 0x100: which way the last hit that gave a direction came
+    base::math::CVector3D last_damage_position;  // 0xf4: where the last hit that an enemy or the player took struck, when it gave a position; the other life components do not store it
+    base::math::CVector3D last_damage_direction;  // 0x100: which way the last hit that an enemy took was moving, when it gave a direction; the player and the other life components do not store it
     bool spawn_point_told = false;  // 0x10c: set once spawn_point, if there is one, has been told of the death
     u32 death_damage_flags = 0;  // 0x110: the flags of the hit that killed the owner
-    base::DeferredSet<LifeChangeCallback> on_life_changed;  // 0x118: who is told when the life changes
+    base::DeferredSet<LifeChangeCallback> on_life_changed;  // 0x118: who is told each time the setter of the life runs, the player's only when the value changes
     base::DeferredSet<ActorCallback> on_dead;  // 0x198: who is told when the owner dies
     base::global::CRntVector<DamageRequest> queued_damage;  // 0x218: the hits to be taken at the next update
 };
