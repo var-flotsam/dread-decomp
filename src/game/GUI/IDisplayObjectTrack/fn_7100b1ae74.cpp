@@ -83,31 +83,31 @@ void fn_7100b1abb4(UnkWordIterValue<UnkWordMovedString>* self, UnkWordIterValue<
     new (self) UnkWordIterValue<UnkWordMovedString>(static_cast<UnkWordIterValue<UnkWordMovedString>&&>(*other));
 }
 
-// Erase at an iterator's index: the record is destroyed and each later one is moved down into
-// the gap (its word copied, its string moved, then destroyed).
-struct UnkWordStringArray {
-    UnkWordMovedString* data;
-    u32 count;
-};
+using UnkWordStringVector = base::global::CRntVector<UnkWordMovedString>;
 
-// NON_MATCHING(functional): Operations differ from the original (the original turns the index into a byte offset and divides it back, multiplying by the inverse of 0x38, and the loop's compares and registers differ); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100b1b030(UnkWordStringArray* self, const u32* index) {
-    u32 i = *index;
-    if (i < self->count) {
-        self->data[i].~UnkWordMovedString();
-        for (u64 j = i; j < self->count - 1; ++j) {
-            self->data[j].field_0x0 = self->data[j + 1].field_0x0;
-            new (&self->data[j].name) UnkString30(static_cast<UnkString30&&>(self->data[j + 1].name));
-            self->data[j + 1].~UnkWordMovedString();
-        }
-        --self->count;
+// Destroys the record at `index` and moves each later one down into the gap.
+static inline void EraseAt(UnkWordStringVector* self, u32 index) {
+    if (index >= self->count)
+        return;
+    self->data[index].~UnkWordMovedString();
+    for (u64 i = index; i < self->count - 1; ++i) {
+        UnkWordMovedString* next = &self->data[i] + 1;
+        new (next - 1) UnkWordMovedString(static_cast<UnkWordMovedString&&>(*next));
+        (&self->data[i] + 1)->~UnkWordMovedString();
     }
+    self->count = self->count - 1;
+}
+
+// Erase at an iterator's index. The index goes to a position counted from the vector's own address and back, as in
+// every reflected collection's erase.
+void fn_7100b1b030(UnkWordStringVector* self, const u32* index) {
+    UnkWordMovedString* origin = reinterpret_cast<UnkWordMovedString*>(self);
+    UnkWordMovedString* position = origin + *index;
+    EraseAt(self, (u32)(position - origin));
 }
 
 // base::global::CRntVector of the records: PushBack of a copy, and the copy constructor (which reserves
 // the source's capacity and pushes each record).
-using UnkWordStringVector = base::global::CRntVector<UnkWordMovedString>;
-
 void fn_7100b1a860(UnkWordStringVector* self, const UnkWordMovedString* value) { self->PushBackCopy(*value); }
 
 void fn_7100b1a74c(UnkWordStringVector* self, const UnkWordStringVector* other) {

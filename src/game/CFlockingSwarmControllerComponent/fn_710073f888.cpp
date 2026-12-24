@@ -156,7 +156,6 @@ struct UnkSwarmController_A5_b68;
 void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
 void fn_710073912c(UnkFlockingSwarm_l73f888* self, UnkSwarmMember_l73f888* member, s32 group);
 void fn_7100745f10(UnkSwarmMember_l73f888* member, f32 value);
-void fn_7101059318(UnkSwarmPath_l73f888* path, const UnkPathPointInit* point);
 
 // Whether v is outside [-0.1, 0.1] (or not a number).
 static inline bool NotNearZero(f32 v) {

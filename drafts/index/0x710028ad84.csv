@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x710028ad84,2464,drafts/game/UnkTU365/UnkTU365_AddDiagonals_l28ad84.cpp,control flow,27.4,445,lanea5,97.4% of the opcodes line up; the original makes 0xc and 0.99 again in the outline loop and keeps self and the tracker in registers; ours hoists the constants and spills those two; its last release block is after the loop

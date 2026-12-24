@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkComponent_l771064;
 struct UnkEntity_b0165;
 struct UnkCentralUnit_b49;
 struct UnkPair_7100778228;
@@ -42,3 +43,4 @@ void fn_71007754b8(UnkCentralUnit_b49* self);
 void* fn_710077368c(UnkEntity_b0165* entity);
 struct UnkProtoCentralUnitBase_ovb0265;
 void fn_71007744d0(UnkProtoCentralUnitBase_ovb0265* unit, s32 mode);
+void fn_7100771064(UnkComponent_l771064* self);

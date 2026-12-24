@@ -18,6 +18,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkTU2568.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU55.h"
@@ -34,11 +35,6 @@ struct UnkElem;
 struct Result;
 void fn_710035ded8(UnkPath_b0151* self, UnkSegment2D* seg, UnkElem* elem);
 void fn_710035e2c0(UnkPath_b0151* self, UnkSegment2D* seg, UnkElem* elem);
-
-struct UnkPathPair_l0fb43c {
-    u64 first;
-    u64 second;
-};
 
 struct UnkPathRequest_l0fab58 {
     base::global::CStrId name;
@@ -58,10 +54,10 @@ struct UnkPathRequest_l0fab58 {
     bool field_0x94;
     bool field_0x95;
     f32 field_0x98;
-    u8 field_0x9c;
-    void* link;   // 0xa0
+    bool field_0x9c;
+    UnkVertexList_lebff90* link;  // 0xa0
     void* group;  // 0xa8
-    u8 field_0xb0;
+    bool field_0xb0;
     u32 field_0xb4;
     UnkPathPair_l0fb43c field_0xb8;
     u32 field_0xc8;
@@ -70,9 +66,6 @@ struct UnkPathRequest_l0fab58 {
 static_assert(__builtin_offsetof(UnkPathRequest_l0fab58, widths) == 0x7c, "layout");
 static_assert(__builtin_offsetof(UnkPathRequest_l0fab58, link) == 0xa0, "layout");
 static_assert(__builtin_offsetof(UnkPathRequest_l0fab58, field_0xcc) == 0xcc, "layout");
-
-// A list of the mesh's cells.
-using UnkCellList_l0fb43c = base::FixedVector<u16, 0x800>;
 
 // Adds the cells of `other` at the end of `list`.
 static inline void AppendCells(UnkCellList_l0fb43c& list, UnkCellList_l0fb43c& other) {
@@ -110,53 +103,6 @@ enum UnkPathEnd_l0fb43c : u32 {
     kPathCloses = 5,  // came back to where it started
     kPathNone = 15,
 };
-
-// A walk along the mesh's sides from one of them, in one direction.
-struct UnkPathSearch_l0fb43c {
-    u16 cell;
-    u8 side;
-    const CVector2D* from;  // 0x8
-    const CVector3D* up;    // 0x10
-    bool forward;           // 0x18
-    bool field_0x19;
-    f32 limit;           // 0x1c
-    u32 layer;           // 0x20
-    CVector2D* point;    // 0x28, where it ended
-    f32 field_0x30;
-    void* link;                  // 0x38
-    CVector2D widths;            // 0x40
-    f32 field_0x48;
-    bool field_0x4c;
-    f32 field_0x50;
-    f32 field_0x54;
-    u8 field_0x58;
-    u32 field_0x5c;
-    UnkPathPair_l0fb43c field_0x60;
-    u8 field_0x70;
-    u32 mask;   // 0x74
-    u32 sides;  // 0x78
-    void* group;  // 0x80
-    u32 field_0x88;
-    u32 field_0x8c;
-    u16* end_cell;                // 0x90
-    u8* end_side;                 // 0x98
-    UnkCellList_l0fb43c* passed;  // 0xa0
-
-    UnkPathSearch_l0fb43c(u16 cell_, u8 side_, const CVector2D& from_, const CVector3D& up_, bool forward_, f32 limit_,
-                          u32 layer_, CVector2D* point_)
-        : cell(cell_), side(side_), from(&from_), up(&up_), forward(forward_), field_0x19(false), limit(limit_),
-          layer(layer_), point(point_), field_0x30(-1.0f), link(nullptr), widths{0.0f, 0.0f}, field_0x48(0.0f), field_0x4c(false),
-          field_0x50(0.0f), field_0x54(-1.0f), field_0x58(1), field_0x5c(0), field_0x60(), field_0x70(1), mask(0),
-          sides(0), group(nullptr), field_0x88(0), field_0x8c(0), end_cell(nullptr), end_side(nullptr),
-          passed(nullptr) {}
-
-    void SetLink(void* link_, UnkCellList_l0fb43c* passed_) {
-        passed = passed_;
-        link = link_;
-    }
-};
-static_assert(sizeof(UnkPathSearch_l0fb43c) == 0xa8, "UnkPathSearch_l0fb43c layout");
-u32 fn_7100ebff90(UnkNavMeshManager* self, const UnkPathSearch_l0fb43c* search);
 
 // ---- The probe that finds the side to start from ----
 
@@ -422,24 +368,24 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
                                   request->forward_limit, request->layer, &forward_point);
     forward.end_cell = &forward_cell;
     forward.end_side = &forward_side;
-    forward.field_0x30 = request->field_0x8;
-    forward.SetLink(request->link, &passed);
+    forward.slope = request->field_0x8;
+    forward.SetVertices(request->link, &passed);
     Copy(forward.widths, request->widths);
-    forward.field_0x48 = request->field_0x88;
+    forward.margin = request->field_0x88;
     forward.field_0x4c = request->field_0x94;
     forward.field_0x50 = request->field_0x90;
     forward.field_0x54 = request->field_0x98;
-    forward.field_0x58 = request->field_0xb0;
+    forward.doors = request->field_0xb0;
     forward.field_0x5c = request->field_0xb4;
-    forward.field_0x70 = request->field_0x9c;
-    forward.mask = mask;
+    forward.crosses = request->field_0x9c;
+    forward.side_mask = mask;
     forward.sides = request->sides;
     forward.group = request->group;
-    forward.field_0x19 = request->field_0x14;
-    forward.field_0x60 = request->field_0xb8;
-    forward.field_0x88 = request->field_0xc8;
-    forward.field_0x8c = request->field_0xcc;
-    *forward_end = fn_7100ebff90(manager, &forward);
+    forward.along_up = request->field_0x14;
+    forward.test = request->field_0xb8;
+    forward.neighbour_flags = request->field_0xc8;
+    forward.cell_flags = request->field_0xcc;
+    *forward_end = fn_7100ebff90(manager, forward);
 
     UnkPathSearch_l0fb43c backward(result.cell, result.side,
                                    UnkPathPoint_l0fb43c(reinterpret_cast<const CVector3D&>(result.points[0])), up,
@@ -447,24 +393,24 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
     if (*forward_end != kPathCloses) {
         backward.end_cell = &backward_cell;
         backward.end_side = &backward_side;
-        backward.field_0x30 = request->field_0x8;
-        backward.SetLink(request->link, &passed);
+        backward.slope = request->field_0x8;
+        backward.SetVertices(request->link, &passed);
         Copy(backward.widths, request->widths);
-        backward.field_0x48 = request->field_0x8c;
+        backward.margin = request->field_0x8c;
         backward.field_0x4c = request->field_0x95;
         backward.field_0x50 = request->field_0x90;
         backward.field_0x54 = request->field_0x98;
-        backward.field_0x58 = request->field_0xb0;
+        backward.doors = request->field_0xb0;
         backward.field_0x5c = request->field_0xb4;
-        backward.field_0x70 = request->field_0x9c;
-        backward.mask = mask;
+        backward.crosses = request->field_0x9c;
+        backward.side_mask = mask;
         backward.sides = request->sides;
         backward.group = request->group;
-        backward.field_0x19 = request->field_0x14;
-        backward.field_0x60 = request->field_0xb8;
-        backward.field_0x88 = request->field_0xc8;
-        backward.field_0x8c = request->field_0xcc;
-        *backward_end = fn_7100ebff90(manager, &backward);
+        backward.along_up = request->field_0x14;
+        backward.test = request->field_0xb8;
+        backward.neighbour_flags = request->field_0xc8;
+        backward.cell_flags = request->field_0xcc;
+        *backward_end = fn_7100ebff90(manager, backward);
     }
 
     if (*forward_end == kPathCloses) {

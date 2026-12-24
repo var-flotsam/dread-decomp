@@ -912,13 +912,13 @@ address,size,name,name_source,subsystem,status
 0x71003448cc,8,fn_71003448cc,unknown,game/components?,O
 0x71003448d4,24,fn_71003448d4,unknown,game/components?,O
 0x71003448ec,24,fn_71003448ec,unknown,game/components?,O
-0x7100344904,2172,fn_7100344904,unknown,game/components?,U
+0x7100344904,2172,fn_7100344904,unknown,game/components?,O
 0x7100345180,72,fn_7100345180,unknown,game/components?,O
 0x71003451c8,668,fn_71003451c8,unknown,game/components?,U
 0x7100345464,956,fn_7100345464,unknown,game/components?,U
-0x7100345820,2252,fn_7100345820,unknown,game/components?,U
+0x7100345820,2252,fn_7100345820,unknown,game/components?,O
 0x71003460ec,2892,fn_71003460ec,unknown,game/components?,U
-0x7100346c38,2312,fn_7100346c38,unknown,game/components?,U
+0x7100346c38,2312,fn_7100346c38,unknown,game/components?,O
 0x7100347540,804,fn_7100347540,unknown,game/components?,O
 0x7100347864,96,fn_7100347864,unknown,game/components?,O
 0x71003478c4,428,fn_71003478c4,unknown,game/components?,O

@@ -12,7 +12,6 @@ struct UnkCutsceneManager_l19818c;
 struct UnkEventSource_b0188;
 void fn_710119818c(UnkCutsceneManager_l19818c* self);
 void fn_7101198348(UnkEventSource_b0188* self);
-void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 
 struct UnkCameraDef_l197e90 {
     u8 pad_0x0[0x80];

@@ -29,7 +29,7 @@ static const f32 kTwoPi = 6.2831855f;
 // Spawns a burst at the target at fMainExplosionScale.
 static inline void SpawnBurst(CExplosionGfx* self, UnkExplosionTarget* target) {
     base::math::Vector3 scale(self->fMainExplosionScale, self->fMainExplosionScale, self->fMainExplosionScale);
-    fn_7100de0cb0(self, target, &target->pos, &scale, 0);
+    fn_7100de0cb0(self, target, &target->pos, &scale, false);
 }
 
 // Spawns the main burst at the target, then uAmount - 1 more: each at a random distance (fRadius,

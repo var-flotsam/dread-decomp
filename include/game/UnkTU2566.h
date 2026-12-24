@@ -9,6 +9,7 @@
 #include "types.h"
 #include "base/global/CRntVector.h"
 
+struct UnkMinimapModifiers;
 struct UnkSetFlagDef_b0200;
 struct UnkNamedId_b0200;
 struct UnkNamedDef_b0199;
@@ -24,6 +25,7 @@ struct UnkMinimapStatics;
 struct UnkNamedDef_b43a3;
 struct UnkMapData;
 struct UnkMapTimersView_b43a3;
+struct UnkMinimapManager_e9336c;
 struct UnkMinimapOwner;
 struct UnkMinimapInput_b0200;
 struct UnkMinimapRect;
@@ -73,7 +75,7 @@ void* fn_7100e94428(void* world, base::global::CStrId* id);
 struct UnkMinimapSetter_le8fb5c;
 void fn_7100e8fb5c(UnkMinimapSetter_le8fb5c* self, bool colors, bool area);
 UnkKeyIter_b0200 fn_7100eb39f0(UnkKeyBuckets_b0200* buckets, const base::global::CStrId* key);
-void fn_7100ea09a0(UnkMinimapOwner* self, void* record, u32 flag);
+void fn_7100ea09a0(UnkMinimapManager_e9336c* self, void* record, u32 flag);
 extern UnkPropertyEx<> g_unk_71727ca190;
 extern base::reflection::CType g_unk_71727cb000;
 void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
@@ -92,3 +94,4 @@ struct UnkShape_le91414;
 // The record of an icon kind (a name and its tiles, UnkTU2566_LoadTiles_le91414.cpp), added with the kind's
 // default when missing (UnkTU2566_SetKind_le98090.cpp).
 UnkShape_le91414* fn_7100e98090(UnkEntryTable_le98090* self, u32 kind);
+void fn_7100ea9b04(UnkMinimapModifiers* self, u32 size);  // resizes a list of modifiers

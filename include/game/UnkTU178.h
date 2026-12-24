@@ -5,5 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkFlipState_b0151;
+
 namespace base::math { struct Matrix44; }
 void fn_710015bf40(base::math::Matrix44*, f32);
+void fn_710015bf00(bool keep, UnkFlipState_b0151* state);

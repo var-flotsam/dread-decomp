@@ -4,4 +4,8 @@
 // 0x71007991c0-0x710079d314). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkCharClassCollision_ovb0107;
+
 extern void* g_unk_7101a6fd78[];
+u32 fn_710079a8b8(UnkCharClassCollision_ovb0107* self, void* key);

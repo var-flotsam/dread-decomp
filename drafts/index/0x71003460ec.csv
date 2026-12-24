@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71003460ec,2892,drafts/game/UnkTU437/UnkTU437_StepAim_l3460ec.cpp,operations,82.0,129,lanea5,one instruction short: the original stores the hit centre in two separate stores at 0x7100346a78; ours pairs them (about 25 forms of the store tried); one scratch register differs at 0x7100346524

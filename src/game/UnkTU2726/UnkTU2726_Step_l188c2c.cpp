@@ -25,6 +25,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU223.h"
 #include "game/UnkTU23.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2578.h"
@@ -47,7 +48,6 @@ using base::math::CVector4D;
 // As src/game/UnkTU2523/UnkTU2523_Misc_ovb0220.cpp defines it.
 struct UnkEntityUpd_b0220;
 void fn_7100d7b068(f32 dt, UnkEntityUpd_b0220* self, bool flag);
-void fn_7100d7b1c0(void* entity, u32 index, f32 dt);
 // As src/game/animtree/CAnimTreeNode/CAnimTreeNode_GlobalWeight_ovb0097.cpp defines it.
 struct UnkAnimTreeNode_ovb0097;
 // As src/game/UnkTU2726/UnkTU2726_Death_l18cdfc.cpp defines it.

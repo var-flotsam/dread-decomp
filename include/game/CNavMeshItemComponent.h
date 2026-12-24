@@ -7,6 +7,8 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
+struct UnkWaterPlatformNavItem_laa55a4;
+struct UnkWaterPlatformSource_laa55a4;
 struct UnkNavRefreshList;
 struct UnkMapNamedDef_ovb0203;
 struct UnkNavMeshNamedDef_b49;
@@ -41,3 +43,4 @@ base::reflection::ReflectedObject* fn_71009c0e24(void* owner, u64 id);
 extern UnkPropertyEx<> g_unk_717273e210;
 // An array of entries, each holding the object to refresh at +0x10.
 UnkNavRefreshList* fn_71009c0ba4();
+UnkWaterPlatformSource_laa55a4* fn_71009c0bbc(UnkWaterPlatformNavItem_laa55a4* self, u32 index);

@@ -12,6 +12,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFlockingSwarmControllerComponent.h"
+#include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNavMeshCell.h"
@@ -29,7 +30,6 @@ struct UnkCloneSubVecTag;
 struct UnkRedenkiNamedList_ovb0084;
 struct UnkSwarmController_l748424;
 struct UnkSwarmController_l74e028;
-void fn_710065b430(CRntVector<UnkRedenkiNamedList_ovb0084>* self, u32 n);
 
 template <class T>
 static inline void ReserveFor(CRntVector<T>& vector, u32 n) {

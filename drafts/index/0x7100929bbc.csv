@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x7100929bbc,2008,drafts/game/CMeleeComponent/CMeleeComponent_StartAttack_l929bbc.cpp,control flow,78.1,109,lanea5,99.7% of the opcodes line up; the stick-angle range test at 0x710092a1dc is two compares and branches in the original and one conditional compare here. Reading both limits through a struct of normal alignment gives the two branches but moves the block that loads the cached yaw

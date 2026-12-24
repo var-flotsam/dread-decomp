@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
+#include "game/CNavMeshItemComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshManager.h"
@@ -41,7 +42,6 @@ struct UnkWaterPlatformNavItem_laa55a4 {
     u32 source_count;  // 0x150
 };
 
-UnkWaterPlatformSource_laa55a4* fn_71009c0bbc(UnkWaterPlatformNavItem_laa55a4* self, u32 index);
 void fn_71002b2bac(void* block, void* item);
 
 struct UnkWaterPlatformUsable_laa55a4 {

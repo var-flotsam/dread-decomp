@@ -66,3 +66,4 @@ void fn_7100d7b068(f32 dt, UnkEntityUpd_b0220* self, bool flag);
 f32 fn_7100d7ce40(UnkFactorEntity* self);
 struct UnkEntityGuarded;
 void fn_7100d7b238(UnkEntityGuarded* self, void* a);
+void fn_7100d7b1c0(void* entity, u32 index, f32 dt);

@@ -17,16 +17,16 @@ inline namespace __1 {
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkTU365.h"
 #include "game/UnkTU57.h"
+#include "game/malloc.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::math::CVector2D;
 
 struct UnkEntry;
-bool fn_7100293b58(const UnkSegment2D* segment, UnkEntry* entry);
 struct UnkVec4fE;
-bool fn_7100125b70(const UnkVec4fE* a, const UnkVec4fE* b);
 
 // A list entry: a segment (its length not yet computed) and the next entry.
 struct UnkSegNode_2a9170 {

@@ -16,3 +16,5 @@ extern void* g_unk_7101a7e3c8[];
 extern UnkProperty g_unk_7172730cc0;  // "HuskRemoved"
 // The unit's other statics, merged into one block.
 extern UnkDemolitionBlockLifeTU g_unk_7172730d30 __attribute__((visibility("hidden")));
+// The colour of each phase, from the first to the third.
+extern const base::math::CVector4D g_unk_710164b020[3] __attribute__((visibility("hidden")));

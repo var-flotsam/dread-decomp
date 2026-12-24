@@ -1549,13 +1549,13 @@ address,size,name,name_source,subsystem,status
 0x71009401d8,492,fn_71009401d8,unknown,game?,O
 0x71009403c4,204,fn_71009403c4,unknown,game?,O
 0x7100940490,8384,fn_7100940490,unknown,game?,U
-0x7100942550,1004,fn_7100942550,unknown,game?,U
+0x7100942550,1004,fn_7100942550,unknown,game?,O
 0x710094293c,1240,fn_710094293c,unknown,game?,m
 0x7100942e14,772,fn_7100942e14,unknown,game?,O
 0x7100943118,460,fn_7100943118,unknown,game?,M
 0x71009432e4,200,fn_71009432e4,unknown,game?,O
 0x71009433ac,608,fn_71009433ac,unknown,game?,M
-0x710094360c,732,fn_710094360c,unknown,game?,U
+0x710094360c,732,fn_710094360c,unknown,game?,O
 0x71009438e8,244,fn_71009438e8,unknown,game?,O
 0x71009439dc,1376,fn_71009439dc,unknown,game?,U
 0x7100943f3c,3428,fn_7100943f3c,unknown,game?,U
@@ -1635,7 +1635,7 @@ address,size,name,name_source,subsystem,status
 0x710094de14,8,fn_710094de14,unknown,game?,O
 0x710094de1c,1236,fn_710094de1c,unknown,game?,U
 0x710094e2f0,3912,fn_710094e2f0,unknown,game?,U
-0x710094f238,1504,fn_710094f238,unknown,game?,U
+0x710094f238,1504,fn_710094f238,unknown,game?,O
 0x710094f818,132,fn_710094f818,unknown,game?,O
 0x710094f89c,84,fn_710094f89c,unknown,game?,O
 0x710094f8f0,132,fn_710094f8f0,unknown,game?,O
@@ -2138,7 +2138,7 @@ address,size,name,name_source,subsystem,status
 0x710096d788,800,fn_710096d788,unknown,unknown,U
 0x710096daa8,76,fn_710096daa8,unknown,unknown,O
 0x710096daf4,48,fn_710096daf4,unknown,unknown,O
-0x710096db24,1172,fn_710096db24,unknown,engine/reflection?,U
+0x710096db24,1172,fn_710096db24,unknown,engine/reflection?,O
 0x710096dfb8,1224,fn_710096dfb8,unknown,game/characters?,U
 0x710096e480,680,fn_710096e480,unknown,engine/reflection?,U
 0x710096e728,348,fn_710096e728,unknown,unknown,M
@@ -4784,7 +4784,7 @@ address,size,name,name_source,subsystem,status
 0x71009feb54,36,fn_71009feb54,unknown,game?,O
 0x71009feb78,452,CShotVariableAngleLaunchConfig_SetUpLaunch,inferred,game?,O
 0x71009fed3c,1584,fn_71009fed3c,unknown,game?,U
-0x71009ff36c,456,fn_71009ff36c,unknown,game?,U
+0x71009ff36c,456,fn_71009ff36c,unknown,game?,m
 0x71009ff534,28,CShotVariableAngleLaunchConfig::refl_GetDynamicClass,reflection,game,O
 0x71009ff550,12,CShotVariableAngleLaunchConfig::refl_Equals,reflection,game,O
 0x71009ff55c,8,CShotVariableAngleLaunchConfig::refl_Hash,reflection,game,O

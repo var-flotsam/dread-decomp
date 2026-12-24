@@ -3,6 +3,9 @@
 #include "types.h"
 #include "game/UnkTU258.h"
 
+struct UnkGfxPairEntry;  // engine/UnkGfxPairEntry.h
+namespace base::global { class CStrId; }
+
 struct UnkRenderItem_b0247 {
     u8 pad_0x0[0x18];
     u32 field_0x18;
@@ -74,6 +77,13 @@ struct UnkRenderEntry_b0247 {
     const base::math::Matrix44* field_0x30;
 };
 
+// The named textures: values beside the ids that name them (searched by base/UnkParallelFind.h).
+struct UnkTextureMap_b0247 {
+    UnkGfxPairEntry* values;
+    base::global::CStrId* keys;
+    u32 count;
+};
+
 struct UnkGfx258_b0247 {
     u8 pad_0x0[0x317a998];
     u32 field_0x317a998;
@@ -91,8 +101,15 @@ struct UnkGfx258_b0247 {
     u8 pad_0x317ae20[0x317af68 - 0x317ae20];
     struct UnkUniformTables* field_0x317af68;
     void* field_0x317af70;
-    u8 pad_0x317af78[0x3183650 - 0x317af78];
+    s32 field_0x317af78;
+    u8 pad_0x317af7c[0x3183628 - 0x317af7c];
+    UnkTextureMap_b0247 field_0x3183628;
+    u8 pad_0x3183640[0x3183650 - 0x3183640];
     s32 field_0x3183650;
-    u8 pad_0x3183654[0x318366b - 0x3183654];
+    u8 pad_0x3183654[0x3183667 - 0x3183654];
+    u8 field_0x3183667;
+    u8 pad_0x3183668[3];
     u8 field_0x318366b;
 };
+static_assert(__builtin_offsetof(UnkGfx258_b0247, field_0x3183650) == 0x3183650, "layout");
+static_assert(__builtin_offsetof(UnkGfx258_b0247, field_0x318366b) == 0x318366b, "layout");

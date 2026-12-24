@@ -1,6 +1,7 @@
 // CMorphBallMovement (unit 1428): damping the velocity at +0x1d8 along a direction. Names and
 // layouts are placeholders.
 #include "base/math/CVector.h"
+#include "game/UnkTU1428.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -18,7 +19,6 @@ struct UnkMorphBallDamp {
     bool field_0x23d6;
 };
 
-bool fn_71009438e8(UnkMorphBallDamp* self);
 
 static inline bool IsNearZero(f32 v) {
     return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;

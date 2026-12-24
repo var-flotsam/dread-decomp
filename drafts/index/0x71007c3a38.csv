@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71007c3a38,2208,drafts/game/CDropComponent/CDropComponent_DropXParasites_l7c3a38.cpp,control flow,3.6,508,lanea5,allocation: the original spills self and keeps the spawner and prey in registers; which also moves two duplicated blocks. Needs its struct pointer parameter and bool result: include/game/CDropComponent.h declares char* and void

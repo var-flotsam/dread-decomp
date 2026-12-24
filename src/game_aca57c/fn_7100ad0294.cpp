@@ -3,6 +3,7 @@
 // (at 0x68 of their object at 0x18). The answer comes from the navmesh manager
 // (game/UnkNavMeshManager.h), created on first use.
 #include "base/global/CRntVector.h"
+#include "base/reflection.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "types.h"
@@ -17,7 +18,6 @@ struct UnkEntity_ad0294 {
     UnkEntityObj* obj;
 };
 
-bool fn_7100ad00ac(UnkEntity_ad0294* entity, u32 mode);
 bool fn_7100ec1454(UnkNavMeshManager* manager, UnkModel* a, UnkModel* b, u32 flags, bool flag_b);
 
 static inline bool IsExcluded(UnkEntity_ad0294* entity) { return entity->obj && fn_71002b005c(reinterpret_cast<UnkNavMeshCell*>(entity->obj)); }

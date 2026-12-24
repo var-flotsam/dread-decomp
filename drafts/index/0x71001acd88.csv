@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001acd88,1908,drafts/game/msapi/res/CModelResource/CModelResource_Activate_l1acd88.cpp,operations,31.0,329,lanec10,the original keeps the unpack buffer's address in a register across the first two loops; ours rebuilds it

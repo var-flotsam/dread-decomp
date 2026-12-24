@@ -1,0 +1,2 @@
+address,size,file,difference,similarity,differing_instructions,from,note
+0x71001c6960,1592,drafts/game/UnkTU259/UnkTU259_ProjectSphere_l1c6960.cpp,operations,69.1,121,lanec10,the callee-saved float registers from +0x3dc on; two extra moves

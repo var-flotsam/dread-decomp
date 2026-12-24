@@ -4862,7 +4862,7 @@ address,size,name,name_source,subsystem,status
 0x7100fb9840,352,lua_bind::SetWorldGraphNodeEnabled,string,script/bindings,O
 0x7100fb99a0,532,lua_bind::AddWorldGraphLink,string,script/bindings,O
 0x7100fb9bc0,228,lua_bind::ClearWorldGraph,string,script/bindings,O
-0x7100fb9cb0,1856,lua_bind::AddPatrol,string,script/bindings,U
+0x7100fb9cb0,1856,lua_bind::AddPatrol,string,script/bindings,O
 0x7100fba3f0,1160,lua_bind::SetPatrolFinalNode,string,script/bindings,O
 0x7100fba880,1160,lua_bind::RemovePatrolFinalNode,string,script/bindings,O
 0x7100fbad10,404,lua_bind::SetPatrolGroupRepetitions,string,script/bindings,O
@@ -4922,7 +4922,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbdfd0,1448,fn_7100fbdfd0,unknown,unknown,O
 0x7100fbe580,556,fn_7100fbe580,unknown,engine/reflection?,O
 0x7100fbe7b0,1080,fn_7100fbe7b0,unknown,engine/reflection?,O
-0x7100fbebf0,1664,fn_7100fbebf0,unknown,engine/reflection?,U
+0x7100fbebf0,1664,fn_7100fbebf0,unknown,engine/reflection?,O
 0x7100fbf270,80,fn_7100fbf270,unknown,unknown,O
 0x7100fbf2c0,480,fn_7100fbf2c0,unknown,engine/reflection?,O
 0x7100fbf4a0,4,operator.delete,symbol,unknown,O
@@ -5027,7 +5027,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc4640,1268,fn_7100fc4640,unknown,unknown,O
 0x7100fc4b34,8408,fn_7100fc4b34,unknown,unknown,O
 0x7100fc6c0c,8,fn_7100fc6c0c,unknown,unknown,O
-0x7100fc6c14,292,fn_7100fc6c14,unknown,unknown,M
+0x7100fc6c14,292,fn_7100fc6c14,unknown,unknown,O
 0x7100fc6d38,212,fn_7100fc6d38,unknown,unknown,O
 0x7100fc6e0c,4,fn_7100fc6e0c,unknown,unknown,O
 0x7100fc6e10,4,fn_7100fc6e10,unknown,unknown,O
@@ -5080,7 +5080,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc9084,292,fn_7100fc9084,unknown,audio?,O
 0x7100fc91a8,104,fn_7100fc91a8,unknown,audio?,O
 0x7100fc9210,340,fn_7100fc9210,unknown,audio?,U
-0x7100fc9364,1188,fn_7100fc9364,unknown,audio?,U
+0x7100fc9364,1188,fn_7100fc9364,unknown,audio?,O
 0x7100fc9808,392,fn_7100fc9808,unknown,audio?,O
 0x7100fc9990,1000,fn_7100fc9990,unknown,audio?,O
 0x7100fc9d78,224,fn_7100fc9d78,unknown,audio?,O
@@ -5257,7 +5257,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd431c,240,fn_7100fd431c,unknown,audio?,O
 0x7100fd440c,36,fn_7100fd440c,unknown,audio?,O
 0x7100fd4430,276,fn_7100fd4430,unknown,audio?,O
-0x7100fd4544,2164,fn_7100fd4544,unknown,audio?,U
+0x7100fd4544,2164,fn_7100fd4544,unknown,audio?,O
 0x7100fd4db8,1000,fn_7100fd4db8,unknown,audio?,O
 0x7100fd51a0,424,fn_7100fd51a0,unknown,audio?,O
 0x7100fd5348,380,fn_7100fd5348,unknown,audio?,O

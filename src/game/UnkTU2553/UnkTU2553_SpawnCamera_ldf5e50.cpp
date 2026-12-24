@@ -7,6 +7,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCameraComponent.h"
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -33,7 +34,6 @@ CActorComponentDef* fn_7100df60c0(UnkOwner_7100df60c0* self);
 CActorComponentDef* fn_7100df63a4(UnkOwner_7100df60c0* self);
 void CCameraComponent_CreateSceneObjectAndControllers(UnkOwner_71010e2278* self, UnkArg1_71010e2278* a1, UnkArg2_71010e2278* a2,
                    f32 x, f32 y, f32 z);
-void fn_71010e530c(char* p0, char* p1);
 void fn_71010e5344(char* p0, char* p1);
 
 struct UnkReflObject_df5e50 {
