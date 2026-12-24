@@ -7,7 +7,6 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
-#include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -56,6 +55,7 @@ static_assert(sizeof(UnkNode_lc75684) == 0x28, "UnkNode_lc75684 layout");
 
 struct UnkNodeSearch_lc75684;
 struct UnkPathCopy_b0255;
+bool fn_7100118ef0(UnkPathCopy_b0255* path, void* target);
 UnkNode_lc75684 fn_7100c74e4c(UnkNodeSearch_lc75684* self, UnkNodePoint_lc75684 pos, void* owner, bool flag,
                               bool* found);
 
@@ -221,17 +221,23 @@ struct UnkCast_lc74e4c {
     UnkCast_lc74e4c(const CVector2D& a, const CVector2D& b) : from(a), to(b), delta(Sub(b, a)) {}
 };
 
+// The whole number nearest to x, halves away from zero.
+static inline f32 Round(f32 x) {
+    return x >= 0.0f ? floorf(x + 0.5f) : ceilf(x - 0.5f);
+}
+
 // x * scale rounded to a whole number, times `step`.
 static inline f32 RoundTo(f32 x, f32 scale, f32 step) {
-    f32 scaled = x * scale;
-    return (scaled >= 0.0f ? floorf(scaled + 0.5f) : ceilf(scaled - 0.5f)) * step;
+    return Round(x * scale) * step;
 }
 
 // x rounded to a millionth near +-1, to a thousandth elsewhere.
 static inline f32 Quantize(f32 x) {
     if (x > 0.97f || x < -0.97f)
-        return RoundTo(x, 1000000.0f, 0.000001f);
-    return RoundTo(x, 1000.0f, 0.001f);
+        x = RoundTo(x, 1000000.0f, 0.000001f);
+    else
+        x = RoundTo(x, 1000.0f, 0.001f);
+    return x;
 }
 
 // Places the node at a point of an outline; its layer is the cosine of its angle from the search's direction.
@@ -315,7 +321,11 @@ UnkNode_lc75684 fn_7100c74e4c(UnkNodeSearch_lc75684* search, UnkNodePoint_lc7568
             UnkQuery_lc74e4c met(pos, nullptr);
             const bool hit =
                 fn_7100d5c518(self->tree, self->mask, reinterpret_cast<const UnkBox*>(&into), &met, 2);
-            const CVector2D place = {hit ? met.hit.point.x : point.x, hit ? met.hit.point.y : point.y};
+            CVector2D place = point;
+            if (hit) {
+                place.x = met.hit.point.x;
+                place.y = met.hit.point.y;
+            }
             UnkNode_lc75684 node;
             return Place(node, self, place, outline, index);
         }

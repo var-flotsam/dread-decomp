@@ -10,6 +10,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CLineBombMovement/CTunableLineBombMovement.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -24,11 +25,7 @@ void fn_710094bfe8(UnkMorphBallMovement_laae780* movement, const CVector3D* pos,
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164b788[12];
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164b7e8[12];
 
-struct UnkPowerBombTuning_laae780 {
-    u8 pad_0x0[0x35];
-    bool field_0x35;
-};
-extern UnkPowerBombTuning_laae780 g_tunable_line_bomb_movement;
+extern CLineBombMovement::CTunableLineBombMovement g_tunable_line_bomb_movement;
 
 struct UnkPowerBombGame_laae780 {
     u8 pad_0x0[0xc4];
@@ -105,7 +102,7 @@ void fn_7100aae780(UnkPowerBombMovement_laae780* self, UnkPowerBombActor_laae780
     scale.x = 1.0f;
     scale.y = 1.0f;
     bool push = !handled;
-    if (g_tunable_line_bomb_movement.field_0x35) {
+    if (g_tunable_line_bomb_movement.bEachBombImpulsesPlayer) {
         scale.x = 0.7f;
         scale.y = 0.8f;
         for (s32 i = 0; i < 12; ++i) {

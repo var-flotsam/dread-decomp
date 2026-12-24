@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100309fd8,2016,drafts/game/CAbilityGhostAura/CAbilityGhostAura_SetState_l309fd8.cpp,operations,12.5,441,lanec10,the two base::FindState loops add the base in another place; one instruction each
+0x7100309fd8,2016,drafts/game/CAbilityGhostAura/CAbilityGhostAura_SetState_l309fd8.cpp,operations,98.0,10,lanec12,10 instructions in the two state searches: the original keeps [movement + offset from 0x2d1c] (no other functi

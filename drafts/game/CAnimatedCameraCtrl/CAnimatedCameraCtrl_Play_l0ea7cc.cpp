@@ -295,9 +295,8 @@ static inline bool FileExists_l0ea7cc(const CFilePathStrId& path) {
     return known;
 }
 
-void fn_71010ea7cc(UnkCameraCtrl* ctrl, PropertyBag* params, void* target, const CFilePathStrId* path,
+void fn_71010ea7cc(UnkAnimatedCamera_l0ea7cc* self, PropertyBag* params, void* target, const CFilePathStrId* path,
                    UnkShot_l06a9cc* shot, UnkCameraCallback on_start, UnkCameraCallback on_end) {
-    auto* self = reinterpret_cast<UnkAnimatedCamera_l0ea7cc*>(ctrl);
     auto* source = static_cast<UnkCameraSource_l0ea7cc*>(target);
     if (!params) {
         if (!source)
@@ -368,14 +367,13 @@ void fn_71010ea7cc(UnkCameraCtrl* ctrl, PropertyBag* params, void* target, const
     ReadNumber_l0ea7cc(bag, GameManagerIdTable().field_0xeb0, self->duration);
     self->exit_forces_entities = false;
     ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0xf78, &self->exit_forces_entities);
-    f32* offset = &self->offset.x;
-    self->offset.z = 0.0f;
     self->resets_on_possess = false;
     ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0x1de0, &self->resets_on_possess);
-    offset[0] = 0.0f;
-    offset[1] = 0.0f;
-    ReadNumber_l0ea7cc(bag, AnimPosOffsetXId(), offset[0]);
-    ReadNumber_l0ea7cc(bag, AnimPosOffsetYId(), offset[1]);
+    self->offset.x = 0.0f;
+    self->offset.y = 0.0f;
+    self->offset.z = 0.0f;
+    ReadNumber_l0ea7cc(bag, AnimPosOffsetXId(), self->offset.x);
+    ReadNumber_l0ea7cc(bag, AnimPosOffsetYId(), self->offset.y);
     ReadNumber_l0ea7cc(bag, AnimPosOffsetZId(), self->offset.z);
     s32 listener = 1;
     ReadInt_l0ea7cc(bag, SoundListenerId(), &listener);
@@ -383,9 +381,10 @@ void fn_71010ea7cc(UnkCameraCtrl* ctrl, PropertyBag* params, void* target, const
 
     self->field_0x2b8.Reset();
     self->path = *path;
+    bool owns_shot;
     if (shot) {
         self->shot = reinterpret_cast<UnkCameraShot_l0ea7cc*>(shot);
-        self->owns_shot = false;
+        owns_shot = false;
     } else {
         if (!FileExists_l0ea7cc(self->path)) {
             self->shot = nullptr;
@@ -397,8 +396,9 @@ void fn_71010ea7cc(UnkCameraCtrl* ctrl, PropertyBag* params, void* target, const
         fn_7100b74b9c(manager->field_0x218, &self->path, &node, &g_empty_str_id);
         fn_7100219ae0(manager, node, 0);
         self->shot = reinterpret_cast<UnkCameraShot_l0ea7cc*>(node);
-        self->owns_shot = true;
+        owns_shot = true;
     }
+    self->owns_shot = owns_shot;
 
     const char* name = nullptr;
     GetText_l0ea7cc(bag, GameManagerIdTable().field_0x7d8, &name);
@@ -468,7 +468,8 @@ void fn_71010ea7cc(UnkCameraCtrl* ctrl, PropertyBag* params, void* target, const
     if (frame > 0)
         self->time = self->shot->TimeOf(frame);
 
-    if (self->field_0x18 && fn_71010e2080(self->holder ? self->holder->holder : nullptr) == ctrl) {
+    if (self->field_0x18 && fn_71010e2080(self->holder ? self->holder->holder : nullptr) ==
+                                 reinterpret_cast<UnkCameraCtrl*>(self)) {
         fn_71010e8998(reinterpret_cast<UnkAnimatedCameraStart_b0101*>(self));
         self->from.position = self->place.position;
         self->from.direction = self->place.direction;

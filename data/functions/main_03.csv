@@ -275,7 +275,7 @@ address,size,name,name_source,subsystem,status
 0x710031833c,1052,fn_710031833c,unknown,game?,U
 0x7100318758,112,fn_7100318758,unknown,game?,O
 0x71003187c8,64,fn_71003187c8,unknown,game?,O
-0x7100318808,3668,fn_7100318808,unknown,game?,U
+0x7100318808,3668,fn_7100318808,unknown,game?,O
 0x710031965c,208,fn_710031965c,unknown,game?,O
 0x710031972c,556,fn_710031972c,unknown,game?,O
 0x7100319958,392,CAbilityMultiLockon_UpdateFadingObjects,inferred,game?,O
@@ -292,7 +292,7 @@ address,size,name,name_source,subsystem,status
 0x710031a818,56,fn_710031a818,unknown,game?,O
 0x710031a850,264,fn_710031a850,unknown,game?,O
 0x710031a958,900,fn_710031a958,unknown,game?,O
-0x710031acdc,5420,fn_710031acdc,unknown,game?,U
+0x710031acdc,5420,fn_710031acdc,unknown,game?,O
 0x710031c208,808,fn_710031c208,unknown,game?,U
 0x710031c530,616,fn_710031c530,unknown,game?,O
 0x710031c798,32,fn_710031c798,unknown,game?,O
@@ -778,7 +778,7 @@ address,size,name,name_source,subsystem,status
 0x710033c2e4,108,fn_710033c2e4,unknown,game?,O
 0x710033c350,380,fn_710033c350,unknown,game?,O
 0x710033c4cc,52,fn_710033c4cc,unknown,game?,O
-0x710033c500,2128,fn_710033c500,unknown,game?,U
+0x710033c500,2128,fn_710033c500,unknown,game?,O
 0x710033cd50,464,fn_710033cd50,unknown,game?,O
 0x710033cf20,32,fn_710033cf20,unknown,game?,O
 0x710033cf40,4,fn_710033cf40,unknown,game?,O

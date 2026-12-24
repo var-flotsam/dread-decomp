@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71010ea7cc,8348,drafts/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Play_l0ea7cc.cpp,operations,1.3,2060,lanec11,One source difference left; around zeroing the vector at +0x4a8 before its X/Y/Z reads (71010eb778); opcodes 9
+0x71010ea7cc,8348,drafts/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Play_l0ea7cc.cpp,operations,1.4,2057,lanec12,register allocation only: the original spills path and shot at entry (stp x3;x4;[sp;#0x10]); ours keeps them i

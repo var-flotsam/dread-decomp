@@ -9,6 +9,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CLineBombMovement/CTunableLineBombMovement.h"
 #include "types.h"
@@ -16,7 +17,7 @@
 using base::global::CStrId;
 using base::math::Vector3;
 
-struct UnkBombMovement_laaa1a0;
+struct UnkPbMovement_lab0ab0;
 struct UnkPowerBombCaster_laaef20;
 struct UnkWeaponMovement_lac77c4;
 struct UnkWeaponMovement_ovb0054;
@@ -56,8 +57,8 @@ static_assert(__builtin_offsetof(UnkLineBombMovement_laadd60, arm_radii) == 0x4f
 
 extern CLineBombMovement::CTunableLineBombMovement g_tunable_line_bomb_movement;
 
-extern CStrId g_unk_7172753e30 __attribute__((visibility("hidden")));      // the bomb's own collider
-extern CStrId g_unk_7172753e60[12] __attribute__((visibility("hidden")));  // each point's collider
+extern base::global::CStrId g_unk_7172753e30 __attribute__((visibility("hidden")));      // the bomb's own collider
+extern base::global::CStrId g_unk_7172753e60[12] __attribute__((visibility("hidden")));  // each point's collider
 // Each point's timeline.
 extern const u64 g_unk_710164b698;
 extern const u64 g_unk_710164b6a0;
@@ -72,15 +73,11 @@ extern const u64 g_unk_710164b6e0;
 extern const u64 g_unk_710164b6e8;
 extern const u64 g_unk_710164b6f0;
 
-void fn_7100aaa1a0(UnkBombMovement_laaa1a0* self, f32 dt);  // The bomb's update.
+void fn_7100aaa1a0(UnkPbMovement_lab0ab0* self, f32 dt);  // The bomb's update.
 void fn_7100ac773c(UnkWeaponMovement_ovb0054* self);        // Forgets the hits.
 void fn_7100ac77c4(UnkWeaponMovement_lac77c4* self);        // Drops the hits on actors that are gone.
 u32 fn_7100aaef20(UnkPowerBombCaster_laaef20* caster, u16 skipMask, const base::math::Vector3* pos, u16 a,
                   u16 b, u16 c);
-
-static inline Vector3 operator+(const Vector3& a, const Vector3& b) {
-    return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
-}
 
 static inline void EnableCollider(UnkLineBombMovement_laadd60* self, const CStrId& name, bool enable) {
     fn_7100d35a98(reinterpret_cast<UnkEntry*>(fn_71008640a4(self->owner->collision, &name)), enable);
@@ -108,16 +105,37 @@ static inline void StartArm(UnkLineBombMovement_laadd60* self, u32 arm, const u6
     EnableCollider(self, g_unk_7172753e60[arm], true);
 }
 
+// Grows the explosion at an open point up to its full radius and hits what it reaches there.
+static inline void GrowArm(UnkLineBombMovement_laadd60* self, u8 arm, f32 dt) {
+    if (!(self->open_arms & (1 << arm)))
+        return;
+    f32& radius = self->arm_radii[arm];
+    if (!(radius < g_tunable_line_bomb_movement.fExplosionRadius))
+        return;
+    radius += g_tunable_line_bomb_movement.fExplosionRadius * dt / g_tunable_line_bomb_movement.fExplosionExpansionTime;
+    if (radius >= g_tunable_line_bomb_movement.fExplosionRadius)
+        radius = g_tunable_line_bomb_movement.fExplosionRadius;
+    fn_7100ac77c4(reinterpret_cast<UnkWeaponMovement_lac77c4*>(self));
+    f32 source = 0.0f;
+    self->arm_radius = radius;
+    Transform& xform = self->owner->xform;
+    Vector3 origin = xform.GetTranslation();
+    origin.z = 0.0f;
+    Vector3 position = origin + RotateVec3ByAngles(g_unk_710164b6f8[arm], xform.GetAngle());
+    self->vf_0x2f8(0x814a0, &position, &source, 0x2b8, 1, 0x2b0, 1, self->arm_radius);
+    self->arm_radius = 0.0f;
+}
+
 void fn_7100aadd60(UnkLineBombMovement_laadd60* self, f32 dt) {
     // The base update must not see the step.
     u8 step = self->step;
     self->step = 0;
-    fn_7100aaa1a0(reinterpret_cast<UnkBombMovement_laaa1a0*>(self), dt);
+    fn_7100aaa1a0(reinterpret_cast<UnkPbMovement_lab0ab0*>(self), dt);
     self->step = step;
     if (!self->exploded)
         return;
 
-    if (self->step < 4 && self->time_to_next_step > 0.0f) {
+    if (self->time_to_next_step > 0.0f && self->step < 4) {
         self->time_to_next_step -= dt;
         if (self->time_to_next_step <= 0.0f) {
             ++self->step;
@@ -165,23 +183,6 @@ void fn_7100aadd60(UnkLineBombMovement_laadd60* self, f32 dt) {
         }
     }
 
-    for (u8 i = 0; i < self->step * 4; ++i) {
-        if (!(self->open_arms & (1 << i)))
-            continue;
-        f32& radius = self->arm_radii[i];
-        if (!(radius < g_tunable_line_bomb_movement.fExplosionRadius))
-            continue;
-        radius += g_tunable_line_bomb_movement.fExplosionRadius * dt / g_tunable_line_bomb_movement.fExplosionExpansionTime;
-        if (radius >= g_tunable_line_bomb_movement.fExplosionRadius)
-            radius = g_tunable_line_bomb_movement.fExplosionRadius;
-        fn_7100ac77c4(reinterpret_cast<UnkWeaponMovement_lac77c4*>(self));
-        f32 source = 0.0f;
-        self->arm_radius = radius;
-        Transform& xform = self->owner->xform;
-        Vector3 origin = xform.GetTranslation();
-        origin.z = 0.0f;
-        Vector3 position = origin + RotateVec3ByAngles(g_unk_710164b6f8[i], xform.GetAngle());
-        self->vf_0x2f8(0x814a0, &position, &source, 0x2b8, 1, 0x2b0, 1, self->arm_radius);
-        self->arm_radius = 0.0f;
-    }
+    for (u8 i = 0; i < self->step * 4; ++i)
+        GrowArm(self, i, dt);
 }

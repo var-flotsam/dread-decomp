@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710030dff4,3496,drafts/game/CAbilityGhostAura/CAbilityGhostAura_ClimbStep_l30dff4.cpp,operations,3.5,843,lanec11,counter of the loop that trims the points: ours counts from count-3; the original from count-1; which shifts t
+0x710030dff4,3496,drafts/game/CAbilityGhostAura/CAbilityGhostAura_ClimbStep_l30dff4.cpp,registers or order,98.2,16,lanec12,16 instructions; same instructions in another order: fsub before fcmp in the entry test; the two stores into h

@@ -19,7 +19,6 @@ struct UnkBallMovement_l94ac7c;
 struct UnkInputComponent_l872690;
 struct UnkInputValueList_l872690;
 
-bool fn_71009438e8(UnkMorphBallDamp* self);
 void fn_710094ac7c(UnkBallMovement_l94ac7c* self);
 Vector3 fn_710094aab8(UnkMorphBall_aab8* self, Vector3 dir);
 void fn_7100872690(UnkInputComponent_l872690* self, f32 dt, void* arg, const UnkInputValueList_l872690* values,
