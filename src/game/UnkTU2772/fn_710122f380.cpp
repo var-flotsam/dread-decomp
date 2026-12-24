@@ -1,5 +1,6 @@
 // UnkTU2772 (nn::atk): updates every emitter of the set's list, then runs the second step on every one.
 // Names and layouts are placeholders.
+#include "game/UnkAtkEmitter.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
 
@@ -17,7 +18,7 @@ struct UnkAtkEmitterSet_b0147 {
 };
 
 static inline UnkAtkEmitter_b0147* EmitterOf(UnkAtkLink_b0147* link) {
-    return reinterpret_cast<UnkAtkEmitter_b0147*>(reinterpret_cast<u8*>(link) - 0x288);
+    return reinterpret_cast<UnkAtkEmitter_b0147*>(reinterpret_cast<u8*>(link) - __builtin_offsetof(UnkAtkEmitter_b0147, link));
 }
 
 void fn_710122f380(UnkAtkEmitterSet_b0147* self) {

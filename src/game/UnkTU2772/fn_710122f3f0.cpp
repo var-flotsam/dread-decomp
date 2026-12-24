@@ -14,7 +14,7 @@ struct UnkAtkChannelOwner_b0148 {
 struct UnkAtkEmitterLink_l22f3f0 : UnkAtkListLink_b0148 {};
 
 static inline UnkAtkEmitter_b0147* ItemOf(UnkAtkListLink_b0148* link) {
-    return reinterpret_cast<UnkAtkEmitter_b0147*>(reinterpret_cast<u8*>(link) - 0x288);
+    return reinterpret_cast<UnkAtkEmitter_b0147*>(reinterpret_cast<u8*>(link) - __builtin_offsetof(UnkAtkEmitter_b0147, link));
 }
 
 void fn_710122f3f0(UnkAtkChannelOwner_b0148* self) {

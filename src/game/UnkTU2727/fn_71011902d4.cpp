@@ -26,7 +26,10 @@ struct UnkMenuText_l1902d4 {
 struct UnkMenuBuffer_l1902d4 {
     u8 bytes[0x25];
     u32 length;
-    UnkMenuBuffer_l1902d4() : length(0) { __builtin_memset(bytes, 0, sizeof(bytes)); }
+    UnkMenuBuffer_l1902d4() : length(0) {
+        for (u8& byte : bytes)
+            byte = 0;
+    }
 };
 
 // Four words of an entry's state, cleared together.
@@ -63,7 +66,8 @@ struct UnkMenuEntry_l1902d4 {
     bool field_0x138;
 
     UnkMenuEntry_l1902d4() {
-        __builtin_memset(field_0xb8, 0, sizeof(field_0xb8));
+        for (u8& byte : field_0xb8)
+            byte = 0;
         field_0x138 = false;
     }
 };

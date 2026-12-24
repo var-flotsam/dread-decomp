@@ -59,13 +59,12 @@ void fn_71001c9550(UnkGfxQ2_b0154* self, bool full) {
     u32 zero_a;
     u32 zero_b;
     CVector2D corner;
-    // The format has an 8-byte slot of its own in the original.
-    alignas(8) s32 format;
     if (cam->target) {
         fn_710015c250(cam->target);
         cam->target = nullptr;
     }
-    format = 2;
+    // The format has an 8-byte slot of its own in the original.
+    alignas(8) s32 format = 2;
     fn_710015c1e0(&cam->target, target_w, target_h, 3, format);
     UnkBoundTarget* target = reinterpret_cast<UnkBoundTarget*>(cam->target);
     zero_a = 0;

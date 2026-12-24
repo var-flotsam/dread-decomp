@@ -3,9 +3,6 @@
 // has external linkage, so std::__sort keeps __insertion_sort_3 out of line as the game's copy
 // does. Names and layouts are placeholders.
 //
-// The coordinates are union members: their access type is then char, so a copy reads them again
-// after each store as in the game.
-//
 // The two insertion sorts are not exact: the original's are a few instructions longer, and they hold the
 // moved entry's fields and the store addresses in other registers. Same behaviour.
 #include <algorithm>
@@ -18,12 +15,8 @@ struct UnkSub_7100c75e40 {
 };
 
 struct UnkEntry_7100c75e40 {
-    union {
-        f32 x;
-    };
-    union {
-        f32 y;
-    };
+    f32 x;
+    f32 y;
     UnkSub_7100c75e40 sub;
     u32 field_0x1c;
     u32 field_0x20;

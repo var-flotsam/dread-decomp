@@ -1452,6 +1452,12 @@ struct UnkAtkHandle {
     }
 };
 
+// The engine's player, as far as the level the start gives it.
+struct UnkAtkPlayer_lf4ebc {
+    u8 pad_0x0[0xb0];
+    f32 level;  // 0xb0
+};
+
 struct UnkSoundStart {
     f32 level;  // copied to +0x4 and the player
     f32 field_0x4;
@@ -1633,7 +1639,7 @@ bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b) {
     self->field_0x8 = b;
     self->field_0xc = a;
     self->field_0x10 = 0;
-    *reinterpret_cast<f32*>(self->player + 0xb0) = NotBelowZero(self->level);
+    reinterpret_cast<UnkAtkPlayer_lf4ebc*>(self->player)->level = NotBelowZero(self->level);
     bool looped = entry.field_0x18 > 1;
     info.field_0x108 = 0;
     info.field_0x10c = entry.field_0x10 < 0 ? 0 : entry.field_0x10;

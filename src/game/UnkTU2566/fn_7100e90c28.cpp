@@ -19,7 +19,7 @@ void fn_7100148128(UnkSceneObject* self, u32 mode, u32 count, const UnkSceneSpan
 
 // The render manager's node of a scene object, after the object's vtable.
 static inline UnkSceneNode* NodeOf(UnkSceneObject* object) {
-    return object ? reinterpret_cast<UnkSceneNode*>(reinterpret_cast<u8*>(object) + 8) : nullptr;
+    return object ? &object->field_0x8 : nullptr;
 }
 
 // Creates a scene object in the render pool, puts it on `layer` and hands it over to `out`.
