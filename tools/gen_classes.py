@@ -24,7 +24,8 @@ tables that this merges in (a header is never edited by hand), and a third file 
   data/class_members.csv  class,offset,type,name,init,source,note
       A member the reflection does not describe, at its offset: `type` is a spelling (f32, bool,
       base::math::CVector3D, ...) or a reflected type name, `name` its real name or a placeholder
-      (`field_0x50`) when none is known (the rules for names are CLAUDE.md's), `note` a comment written
+      (`field_0x50`) when none is known (the rules for names are CLAUDE.md's), `source` what they rest on, ending
+      in `(checked #N)` once a second reader has read name and note against the code, `note` a comment written
       after it (above it when it starts "Documented unknown": data/documented_unknowns.csv). A snake_case name
       is taken as inferred (INFERRED_NAMES): the note says so only of a name of another form, and says where a
       snake_case name that is not inferred comes from. A member whose
@@ -767,7 +768,8 @@ CLASS_NAMESPACE_NOTE = "is a class with no declaration yet; the namespace stands
 
 # Said once per header, not in each member's note: the names chosen here are in snake_case (the game's own are not).
 # A snake_case name with a source has it in its note; an inferred name of another form says so there.
-INFERRED_NAMES = "// A member's name in snake_case is inferred unless its comment says whose it is."
+INFERRED_NAMES = ("// A member's name in snake_case is inferred unless its comment says whose it is, and may be wrong:\n"
+                  "// data/class_members.csv says what it rests on and whether it was checked.")
 
 
 def inferred_form(m: Member) -> bool:

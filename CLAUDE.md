@@ -98,10 +98,10 @@ The detail is in `.claude/skills/dread-match`, `CONTRIBUTING.md` and `docs/refer
 
 - **Generated sources** (`.gitattributes` lists them) are regenerated only through
   `tools/verify.py --regen`, never hand-edited; a `RELOC` line in one is a generator bug.
-- **Names.** Unsure names keep a placeholder (`fn_<addr>`, `UnkStruct_0x40`, `field_0x18`). Real ones come from RTTI,
+- **Names.** With no evidence, a placeholder (`fn_<addr>`, `UnkStruct_0x40`, `field_0x18`). Real ones come from RTTI,
   reflection, strings, mercury-engine-data-structures or, for `nn::atk`, its relatives with symbols; an inferred one
-  only through `tools/rename.py`. A member the binary gives no meaning for is a "Documented unknown", with a row in
-  `data/documented_unknowns.csv`.
+  only through `tools/rename.py`, and it is uncertain until its evidence ends in `(checked #N)`. A member the binary
+  gives no meaning for is a "Documented unknown", with a row in `data/documented_unknowns.csv`.
 - **Matching standard.** `O` means the bytes match and `check.py` passes. A `proved` registers-only function stays in
   `src/`, marked `// NON_MATCHING(minor): <reason>` directly above it; any other new non-match goes to `drafts/`
   (`tools/drafts.py add`).
