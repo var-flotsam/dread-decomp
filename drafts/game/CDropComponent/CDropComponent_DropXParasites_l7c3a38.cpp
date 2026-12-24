@@ -139,7 +139,7 @@ struct UnkDropComp_l7c3a38 {
     UnkDropSettings_l7c3a38 normal;     // 0x40
     UnkDropSettings_l7c3a38 alternate;  // 0xd0: for a melee or charged shot
     u8 pad_0x160[8];
-    bool force_x_parasite_drop;           // 0x168
+    bool field_0x168;
     CCharClassDropComponent* drop_def;  // 0x170
 };
 static_assert(__builtin_offsetof(UnkDropComp_l7c3a38, drop_def) == 0x170, "layout");
@@ -277,10 +277,10 @@ bool fn_71007c3a38(UnkDropComp_l7c3a38* component, UnkActor* prey, const Vector3
             SetMode(parasite->AI(), 6);
         } else {
             if (i == 0) {
-                // The first one takes a behavior of the owner's, or goes back to its spawner.
+                // The first one takes a behavior of the owner's, or is given an actor its spawner makes.
                 bool respawn = true;
                 if (!g_tunable_drop_component.bForceXParasiteSelfSpawnLoop) {
-                    respawn = self->force_x_parasite_drop;
+                    respawn = self->field_0x168;
                     f32 pick = Random01();
                     f32 sum = 0.0f;
                     for (u32 j = 0; j < drop->vectBehaviors.count; ++j) {

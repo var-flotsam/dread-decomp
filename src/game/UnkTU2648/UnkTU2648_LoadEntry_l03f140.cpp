@@ -101,7 +101,7 @@ UnkEntry_l03f140* fn_710103f140(UnkIdMap_l03f140* self, const UnkResKey& key) {
         base::reflection::UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, &g_unk_7172756e50, g_unk_7172757530, true);
         fn_71000f0568(&target, &value, 0xb);
         fn_71000a1c60(&value);

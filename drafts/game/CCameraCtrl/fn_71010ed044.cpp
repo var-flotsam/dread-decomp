@@ -57,7 +57,7 @@ struct UnkCameraCtrl_l0ed044 {
     f32 field_0xc0;
     f32 field_0xc4;
     CStrId field_0xc8;
-    CStrId on_reset;  // 0xd0
+    CStrId sLuaCallbackOnUnPossess;  // 0xd0
     UnkCameraLists_l0ed044 field_0xd8;
     UnkCameraLists_l0ed044 field_0x158;
 };
@@ -114,7 +114,7 @@ void fn_71010ed044(UnkBase_7100763ed4* base) {
     self->field_0xc0 = -1.0f;
     self->field_0xc4 = -1.0f;
     new (&self->field_0xc8) CStrId(g_empty_str_id);
-    new (&self->on_reset) CStrId(g_empty_str_id);
+    new (&self->sLuaCallbackOnUnPossess) CStrId(g_empty_str_id);
     InitLists(&self->field_0xd8);
     InitLists(&self->field_0x158);
 }

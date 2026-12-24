@@ -25,7 +25,7 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
 static inline UnkReflValue ReturnPtr_b40a3(void*& v) {
     const CType* type = fn_7100fc036c();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);
@@ -81,7 +81,7 @@ UnkReflValue fn_71011dc848(void*, char* obj, UnkReflValue* const* args) {
     bool done = true;
     const CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &done, false);

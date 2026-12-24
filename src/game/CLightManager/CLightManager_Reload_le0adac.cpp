@@ -142,7 +142,7 @@ UnkLightHandle_le0adac fn_7100e0adac(UnkLightManager_le0adac* self, const UnkLig
         base::reflection::UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, &g_unk_7172756e50, g_unk_7172757530, true);
         fn_71000f0568(&target, &value, 0xb);
         fn_71000a1c60(&value);

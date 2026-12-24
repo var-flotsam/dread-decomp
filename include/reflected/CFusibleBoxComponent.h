@@ -29,11 +29,11 @@ public:
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CFusibleBoxComponent() override;
     CCharClassFusibleBoxComponent* fusible_box_def;  // 0x40
-    base::DeferredCallback<bool> cooldown_callback;  // 0x48
+    base::DeferredCallback<bool> cooldown_flag_callback;  // 0x48
 };
 static_assert(sizeof(CFusibleBoxComponent) == 0x60, "CFusibleBoxComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CFusibleBoxComponent, fusible_box_def) == 0x40, "CFusibleBoxComponent::fusible_box_def");
-static_assert(offsetof(CFusibleBoxComponent, cooldown_callback) == 0x48, "CFusibleBoxComponent::cooldown_callback");
+static_assert(offsetof(CFusibleBoxComponent, cooldown_flag_callback) == 0x48, "CFusibleBoxComponent::cooldown_flag_callback");
 #pragma GCC diagnostic pop

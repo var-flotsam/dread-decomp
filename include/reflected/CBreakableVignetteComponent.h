@@ -26,7 +26,7 @@ public:
     struct refl_Description;
     const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBreakableVignetteComponent() override;
-    bool broken;  // 0x39
+    bool vignette_disabled;  // 0x39
     bool bUnhideWhenPlayerInside;  // 0x3a
     bool bPreventVisibilityOnly;  // 0x3b
     bool bForceNotVisible;  // 0x3c
@@ -36,7 +36,7 @@ public:
 static_assert(sizeof(CBreakableVignetteComponent) == 0xe0, "CBreakableVignetteComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CBreakableVignetteComponent, broken) == 0x39, "CBreakableVignetteComponent::broken");
+static_assert(offsetof(CBreakableVignetteComponent, vignette_disabled) == 0x39, "CBreakableVignetteComponent::vignette_disabled");
 static_assert(offsetof(CBreakableVignetteComponent, bUnhideWhenPlayerInside) == 0x3a, "CBreakableVignetteComponent::bUnhideWhenPlayerInside");
 static_assert(offsetof(CBreakableVignetteComponent, bPreventVisibilityOnly) == 0x3b, "CBreakableVignetteComponent::bPreventVisibilityOnly");
 static_assert(offsetof(CBreakableVignetteComponent, bForceNotVisible) == 0x3c, "CBreakableVignetteComponent::bForceNotVisible");

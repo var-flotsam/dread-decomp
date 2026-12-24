@@ -1,5 +1,5 @@
 // GUI::CList unit: activating the list. Unless the event is already handled, hands it to the selected
-// entry (playing the selection sound when the list is not quiet) and, if the entry leaves it unhandled,
+// entry (playing the selection sound when bDebugBehaviour is not set) and, if the entry leaves it unhandled,
 // sends the list's handlers a kind-0x11 event naming the entry and "ActivationButton"; then marks the
 // event handled. Names and layouts are placeholders.
 #include "../../../game_s7/PropertyBagS7.h"
@@ -46,7 +46,7 @@ struct UnkList_l1ffb8c {
     u8 pad_0x1d8[0x6c];
     s32 selected;  // 0x244
     u8 pad_0x248[0x18];
-    bool quiet;  // 0x260
+    bool bDebugBehaviour;  // 0x260
 
     // The node at `index`, or null past the end.
     UnkListNode_l1ffb8c* NodeAt(u32 index) {
@@ -68,7 +68,7 @@ struct UnkList_l1ffb8c {
     }
 };
 static_assert(__builtin_offsetof(UnkList_l1ffb8c, count) == 0x1c8, "count");
-static_assert(__builtin_offsetof(UnkList_l1ffb8c, quiet) == 0x260, "quiet");
+static_assert(__builtin_offsetof(UnkList_l1ffb8c, bDebugBehaviour) == 0x260, "bDebugBehaviour");
 
 struct UnkGuiDisplayObject;
 struct UnkGuiEventData_ovb0182;
@@ -86,7 +86,7 @@ void CList_ActivateSelectedItem(UnkList_l1ffb8c* self, UnkListEvent_l1ffb8c* eve
         return;
     if (UnkListNode_l1ffb8c* node = self->NodeAt(self->selected)) {
         UnkListItem_l1ffb8c* item = node->item;
-        if (!self->quiet)
+        if (!self->bDebugBehaviour)
             fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172a10df0);
         item->vf_0xf0(event);
         if (!event->handled) {

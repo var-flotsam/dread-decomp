@@ -23,7 +23,7 @@ struct UnkArgValue : UnkReflValue {
     UnkArgValue() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
     UnkArgValue(const UnkArgValue& other) { fn_71000a179c(this, &other); }

@@ -1,6 +1,6 @@
 // CSamusAirMovementState unit (unit 1455 of tools/tu_map.py): fills a transition description. When
 // the owner's (+0x30) animation component (+0x220) plays a CCharClassInstantMorphballConversionTrack,
-// the target is a fixed state hash with the global blend setting g_anim_time_ref_from_player_fraction and the flag at
+// the target is a fixed state hash with the global blend setting g_anim_time_ref_from_playing_fraction and the flag at
 // +0x30 set; otherwise the target is the key of the id table's "fall2mb" string id (+0xfd8).
 // Returns true either way. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
@@ -31,7 +31,7 @@ static_assert(__builtin_offsetof(UnkAirTransition_b52, flag_0x30) == 0x30, "layo
 bool fn_710098d790(UnkAirState_b52* self, UnkAirTransition_b52* out) {
     UnkAnimationComponent* animation = self->owner->animation;
     if (animation && fn_710117b348(animation, fn_7100d14d38())) {
-        out->request.start = g_anim_time_ref_from_player_fraction;
+        out->request.start = g_anim_time_ref_from_playing_fraction;
         out->request.action = 0x75960bf29f3f6c1dull;
         out->flag_0x30 = true;
         return true;

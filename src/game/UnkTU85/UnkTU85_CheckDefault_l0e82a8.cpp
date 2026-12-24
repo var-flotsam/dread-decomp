@@ -54,7 +54,7 @@ inline UnkReflValue CopyValue(const UnkReflValue& from) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = from.kind;
+    r.alloc_flags = from.alloc_flags;
     fn_71000a18d4(&r, from.type, ValueData(from), false);
     return r;
 }

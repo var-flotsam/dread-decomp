@@ -263,9 +263,9 @@ void fn_710032995c(UnkShinesparkSelf_l32995c* self, s32 reason) {
     ResetModelColour(reinterpret_cast<UnkModelManager_l32995c*>(g_unk_7101d47310)->holder->actor->model_updater);
     if (self->field_0x441) {
         UnkCoolShinesparkMask_ovb0137 mask_a;
-        mask_a.bits = base::reflection::refl_GetEnumZero<0x71726b0940>();
+        mask_a.bits = base::reflection::refl_GetZeroValue<0x71726b0940>();
         UnkCoolShinesparkMask_ovb0137 mask_b;
-        mask_b.bits = base::reflection::refl_GetEnumZero<0x71726b0950>();
+        mask_b.bits = base::reflection::refl_GetZeroValue<0x71726b0950>();
         fn_710032a3b4(reinterpret_cast<ReflectedObject*>(self), &mask_a, &mask_b, true);
         self->field_0x410 = 0;
         fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.2f);

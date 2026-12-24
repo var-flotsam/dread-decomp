@@ -30,7 +30,7 @@ void fn_7100fd10cc(UnkEntry_0x150* self, s32 kind) {
     self->value.by_reference = 1;
     self->value.data = nullptr;
     self->value.type = nullptr;
-    self->value.kind = 2;
+    self->value.alloc_flags = 2;
     self->field_0x30 = false;
     self->vtable = &g_unk_7101cac0c0[2];
     self->field_0x8 = nullptr;

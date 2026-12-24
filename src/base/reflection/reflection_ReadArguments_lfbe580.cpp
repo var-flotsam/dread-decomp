@@ -39,14 +39,14 @@ struct UnkValue_lfbe7b0 : UnkReflValue {
     UnkValue_lfbe7b0() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
     // A reference to `object` as a value of `type`.
     UnkValue_lfbe7b0(const CType* object_type, const void* object) {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         fn_71000a18d4(this, object_type, object, true);
     }
     UnkValue_lfbe7b0(const UnkValue_lfbe7b0& other) { fn_71000a179c(this, &other); }

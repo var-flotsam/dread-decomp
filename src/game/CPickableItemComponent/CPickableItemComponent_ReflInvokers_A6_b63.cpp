@@ -32,7 +32,7 @@ static inline UnkReflValue InvokeInt2_A6_b63(char* obj, UnkReflValue* const* arg
     s32 result = fn(self, first, second);
     const CType* int_type = base::reflection::ValueType<s32>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, int_type, &result, false);

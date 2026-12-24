@@ -149,7 +149,7 @@ static inline UnkReflValue Empty() {
     UnkReflValue empty;
     empty.data = nullptr;
     empty.type = nullptr;
-    empty.kind = 2;
+    empty.alloc_flags = 2;
     empty.by_reference = 1;
     return empty;
 }

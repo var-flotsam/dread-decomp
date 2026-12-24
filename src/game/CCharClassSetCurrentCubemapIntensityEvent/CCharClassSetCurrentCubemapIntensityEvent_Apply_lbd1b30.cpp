@@ -44,7 +44,7 @@ struct UnkIntensityEvent_lbd1b30 {
     f32 intensity;
     f32 duration;
     u8 pad_0x14;
-    bool all_areas;
+    bool bInSameSubareaEntity;
 };
 
 // A cubemap host: whether it is switched on.
@@ -125,7 +125,7 @@ struct UnkTargetView_lbd1b30 {
 };
 
 void fn_7100bd1b30(UnkIntensityEvent_lbd1b30* self, UnkEventActor_lbd1b30* event) {
-    if (self->all_areas) {
+    if (self->bInSameSubareaEntity) {
         UnkSubAreaManager_lbd1b30* manager = SubAreaManager();
         UnkSubArea* found = nullptr;
         u16 matches = 0;

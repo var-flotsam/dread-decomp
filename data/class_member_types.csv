@@ -208,7 +208,7 @@ const DamageRequest*,0x8,0x8,class DamageRequest;,The hit that killed a componen
 ModelColorNode*,0x8,0x8,struct ModelColorNode;,"The first node of a model's resource, whose colour (+0x240) CDemolitionBlockLifeComponent and CItemLifeComponent change when the block is hit; the class name is inferred from that, its layout is not described, and the components' headers need only the name."
 SDropProbabilities,0x90,0x8,reflected/SDropProbabilities.h,"What an enemy or a block drops and how likely each thing is: CDropComponent's and CCharClassDropComponent's `oDropProbabilities` and `oMeleeChargeShotDropProbabilities`, CCharClassShelmitAIComponent's `oRegularShelmitMeleeChargeShotDropProbabilities`."
 "base::global::CRntDictionary<base::global::CStrId, f32*>",0x48,0x8,game/InventoryMaps.h,CInventoryComponent's `item_amounts`: an item's id to its amount.
-"base::global::CRntSmallDictionary<base::global::CStrId, bool>",0x28,0x8,game/InventoryMaps.h,CInventoryComponent's `reported_items`: an item's id to a flag.
+"base::global::CRntSmallDictionary<base::global::CStrId, bool>",0x28,0x8,game/InventoryMaps.h,CInventoryComponent's `item_is_ability`: an item's id to a flag.
 "base::global::CRntSmallDictionary<base::global::CStrId, AlternativeActionChance>",0x28,0x8,game/AlternativeActionChance.h,CAlternativeActionPlayerComponent's `actions`: an animation's id to its wait and chance.
 "base::global::CRntDictionary<CActor*, MultiLockOnPoint>",0x48,0x8,game/MultiLockOnPoint.h,CMultiLockOnBlockComponent's `points`: a point's actor to how it stands.
 "base::global::CRntSmallDictionary<base::global::CStrId, u32>",0x28,0x8,base/global/CRntSmallDictionary.h,"CEvacuationCountDown's field_0x88, a map by id whose values nothing found reads: u32 stands for them."
@@ -270,7 +270,7 @@ base::global::CRntVector<base::global::CName>,0x28,0x8,base/global/NameVector.h,
 "base::FixedVector<SceneEffect*, 50>",0x194,0x4,game/ScorpiusGasEffects.h,"A list of up to fifty effects, its 32-bit count first and the pointers in place after it (CScorpiusFXComponent's `gas_effects`)."
 GunListener,0x20,0x8,game/GunListener.h,An object's registration with an actor's gun component (CMorphBallLauncherComponent's `gun_listener`); game/GunListener.h lays it out.
 CCharClassMorphBallLauncherComponent*,0x8,0x8,class CCharClassMorphBallLauncherComponent;,"CMorphBallLauncherComponent's definition, the character class the component is set up from (its `launcher_def`); the component's header needs only the name."
-base::global::CRntVector<CEntity*>,0x28,0x8,game/EntityVector.h,A vector of entities (CCharClassSetDoorStateEvent's `door_entities`); the header needs only the name of the element's class.
+base::global::CRntVector<CEntity*>,0x28,0x8,game/EntityVector.h,A vector of entities (CCharClassSetDoorStateEvent's `entities`); the header needs only the name of the element's class.
 "std::array<sound::CAudioMaterial, 16>",0x500,0x8,game/AudioMaterial.h,"sound::CAudioPreset's arrMatFiles: the files of each of the sixteen base::snd::EMaterial, as the CArray it is reflected as holds them."
 GUI::SpriteBlendMode,0x4,0x4,game/GUI/DisplayModes.h,"How a sprite, a sprite grid or a text is blended (GUI::CSprite's, GUI::CSpriteGrid's, GUI::CLabel's and GUI::CText's `blend_mode`); game/GUI/DisplayModes.h gives the two values the game's names."
 GUI::TextureFit,0x4,0x4,game/GUI/DisplayModes.h,How a sprite's texture is fitted along one axis (GUI::CSprite's `u_sel_mode` and `v_sel_mode`); game/GUI/DisplayModes.h gives the four values the game's names.
@@ -284,7 +284,7 @@ SceneText*,0x8,0x8,class SceneText;,"The scene object that shows a text (GUI::CT
 SceneCameraAnimation*,0x8,0x8,class SceneCameraAnimation;,"The scene object that plays a camera animation file (GUI::CScene3D's `camera_animation`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
 GUI::CSpriteSheetItem*,0x8,0x8,namespace GUI { class CSpriteSheetItem; },"An image of a sprite sheet (GUI::CSprite's `sprite_sheet_item`), the class reflection names in GUI::CSpriteSheetItem*; the header needs only the name."
 GUI::Font*,0x8,0x8,namespace GUI { class Font; },"A font the GUI root loads by its id (GUI::CLabel's and GUI::CText's `font`); the class's name is inferred (no reflection, RTTI or string names it), and the header needs only the name."
-base::WideString,0x20,0x8,base/WideString.h,A text of 32-bit characters held by value (GUI::CLabel's `text`); base/WideString.h lays it out.
+base::WideString,0x20,0x8,base/WideString.h,A text of 32-bit characters held by value (GUI::CLabel's `localized_text`); base/WideString.h lays it out.
 base::DeferredSet<base::DeferredCallback<bool>>,0x80,0x8,base/DeferredSet.h,A set of callbacks called with a flag (GUI::CLabel's `on_typing_finished`).
 base::LinkedList<GUI::LabelPage*>,0x30,0x8,game/GUI/LabelPages.h,The pages of a label (GUI::CLabel's `pages`); game/GUI/LabelPages.h lays a page and its lines out.
 base::LinkedList<GUI::SceneProp*>,0x30,0x8,game/GUI/SceneProps.h,The entities a 3D scene shows beside its own (GUI::CScene3D's `props`); game/GUI/SceneProps.h lays one out.
@@ -298,7 +298,7 @@ GUI::CGlobalMapArea*,0x8,0x8,namespace GUI { class CGlobalMapArea; },An area of 
 GUI::CArchivesInspectorComposition*,0x8,0x8,namespace GUI { class CArchivesInspectorComposition; },The view of one archive (GUI::CChozoGalleryBase's `inspector`); the header needs only the name.
 base::DeferredCallback<GUI::Event*>,0x18,0x8,game/GUI/EventCallbacks.h,"A callback called with the event that closed a composition, or with none (GUI::CNewGameButton's `pop_up_closed`, GUI::CHUD's `optical_camo_pop_up_closed`)."
 base::DeferredSet<base::DeferredCallback<GUI::Event*>>,0x80,0x8,game/GUI/EventCallbacks.h,The callbacks of those who wait for a composition to close (GUI::CPopUpComposition's `on_closed`).
-GUI::ObjectCallback,0x10,0x8,game/GUI/CompositionMembers.h,A function and the object to call it with (GUI::CPopUpComposition's `on_accept`); game/GUI/CompositionMembers.h lays it out.
+GUI::ObjectCallback,0x10,0x8,game/GUI/CompositionMembers.h,A function and the object to call it with (GUI::CPopUpComposition's `on_prompt_accept`); game/GUI/CompositionMembers.h lays it out.
 base::global::CRntVector<GUI::MenuEntry*>,0x28,0x8,game/GUI/CompositionMembers.h,"The entries of a menu, owned (GUI::CMenuEntryDataSet's `entries`); game/GUI/CompositionMembers.h lays one out."
 base::global::CRntVector<GUI::LegendEntry*>,0x28,0x8,game/GUI/CompositionMembers.h,"The entries of a legend, owned (GUI::CLegendMenuEntryDataSet's `entries`); game/GUI/CompositionMembers.h lays one out."
 base::global::CRntVector<GUI::GalleryItem>,0x28,0x8,game/GUI/CompositionMembers.h,The memories of a gallery (GUI::CChozoGalleryBase's `items`); game/GUI/CompositionMembers.h lays one out.

@@ -57,7 +57,7 @@ static inline void InitCopy(UnkReflValue* out, const CType* type, const void* ob
     out->type = type;
     u64 size = type->m_size;
     if (size > 8) {
-        void* block = GetDefaultAllocator()->Allocate(size, 8, out->kind);
+        void* block = GetDefaultAllocator()->Allocate(size, 8, out->alloc_flags);
         out->data = block;
         if (!block)
             return;

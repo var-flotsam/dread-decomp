@@ -15,8 +15,8 @@ struct UnkInventory;
 
 struct UnkDropLife_b46a2 {
     u8 pad_0x0[0x50];
-    f32 current;
-    f32 max;
+    f32 fMaxLife;
+    f32 fCurrentLife;
 };
 
 struct UnkDropActor_b46a2 {
@@ -41,7 +41,7 @@ void fn_71007c46b4(UnkDrop_b46a2* self, UnkDropActor_b46a2* actor, UnkInventory*
     UnkDropLife_b46a2* life = actor->life;
     if (!life)
         return;
-    if (!(life->max >= life->current))
+    if (!(life->fCurrentLife >= life->fMaxLife))
         return;
     f32 missiles = fn_7101142928(inventory, ItemId_b46a2(g_unk_717275a1d8));
     f32 max_missiles = fn_7101142928(inventory, ItemId_b46a2(g_unk_717275a218));

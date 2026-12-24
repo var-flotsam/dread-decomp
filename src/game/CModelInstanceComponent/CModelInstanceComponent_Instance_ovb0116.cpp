@@ -1,5 +1,5 @@
 // CModelInstanceComponent's unit (tools/tu_map.py): the model instance. Updating (fn_710093704c): when
-// the component has an instance (+0x50, not the invalid id), the owner's transform (+0x30, its +0x38)
+// the component has an instance (+0x50, not 0xffffffff), the owner's transform (+0x30, its +0x38)
 // is copied, given the component's scale (+0x58) and its matrix passed to the render manager
 // (fn_7100219e64). Creating (fn_7100936da0): with a model path (+0x48) and no instance yet, the game
 // manager's model for the path (fn_7100e04a54) is instanced at that matrix (fn_7100219dd0) and shown

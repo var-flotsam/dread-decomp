@@ -53,7 +53,7 @@ void fn_71010e4798(CCameraComponent* self);
 bool fn_71010e4998(CCameraComponent* self, void* value);
 f32 CCameraComponent_GetTargetDepthDistance(CCameraComponent* self, UnkPlayer* target, const base::math::CVector3D* pos,
                                             f32 margin);
-void fn_71010e4a78(CCameraComponent* self, const void* settings, f32 time);
+void fn_71010e4a78(CCameraComponent* self, const void* id, f32 value);
 u64 fn_71010e4a98(CCameraComponent* self);
 u64 fn_71010e4aa0(CCameraComponent* self);
 void fn_71010e4aa8(CCameraComponent* self);

@@ -40,7 +40,7 @@ UnkReflValue refl_GetFieldValue(void*, char* obj) {
     T value = *reinterpret_cast<T*>(*reinterpret_cast<char**>(obj + 8) + Offset);
     const CType* type = UnkFieldTraits<Tag>::type();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);
@@ -57,7 +57,7 @@ UnkReflValue refl_GetIterElementValue(void*, char* obj) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, type, element, true);
     return r;
 }
@@ -72,7 +72,7 @@ UnkReflValue refl_GetIterElementDynValue(void*, char* obj) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, type, element, true);
     return r;
 }
@@ -90,7 +90,7 @@ UnkReflValue refl_SetFieldStrId(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }
@@ -107,7 +107,7 @@ UnkReflValue refl_SetFieldValue(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }
@@ -125,7 +125,7 @@ inline UnkReflValue refl_EmptyValue() {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }

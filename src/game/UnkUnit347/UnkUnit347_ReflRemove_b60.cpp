@@ -86,7 +86,7 @@ UnkReflValue fn_7100264100(void*, char* obj, UnkReflValue* const* args) {
     bool removed = Remove_b60(self, key);
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &removed, false);

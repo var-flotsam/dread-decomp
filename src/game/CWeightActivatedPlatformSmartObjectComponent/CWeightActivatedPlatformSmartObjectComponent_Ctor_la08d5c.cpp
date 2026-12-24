@@ -72,7 +72,7 @@ struct UnkWeightPlatform_la08d5c {
     UnkWapState_la08d5c states[7];    // 0x230
     u64 watch;                        // 0x540
     UnkWapDelegate_la08d5c delegate;  // 0x548
-    bool disabled;                    // 0x558
+    bool bDisableWhenEmmyNearby;      // 0x558
     u8 pad_0x559[0x560 - 0x559];
     u8 registry[0x40];  // 0x560
     u64 key;            // 0x5a0
@@ -133,7 +133,7 @@ void fn_7100a08d5c(UnkWeightPlatform_la08d5c* self) {
     self->watch = 0;
     self->delegate = {reinterpret_cast<UnkWeightPlatform_b49a4*>(self),
                       CWeightActivatedPlatformSmartObjectComponent_SetDisabledByEmmyNearby};
-    self->disabled = false;
+    self->bDisableWhenEmmyNearby = false;
     fn_7100a0cfe8(reinterpret_cast<char*>(self->registry));
     fn_7100066630(&self->key, &g_empty_rnt_string);
     self->field_0x5a8 = false;

@@ -70,8 +70,8 @@ struct UnkTentacle_l709f20 {
     UnkJoint_l709f20** joints;  // 0x10
     u32 joint_count;            // 0x18
     u8 pad_0x1c[0x1c];
-    f32 tip_length;    // 0x38: how far past the last joint it reaches, in joint distances
-    bool join_frames;  // 0x3c: also covers what each segment swept since the previous frame
+    f32 fExtraNodeLengthFactor;  // 0x38: how far past the last joint it reaches, in joint distances
+    bool join_frames;            // 0x3c: also covers what each segment swept since the previous frame
 };
 
 // The collider's polygons as they were before this frame.
@@ -208,11 +208,11 @@ u32 fn_7100709f20(UnkHydrogigaTarget_b62a3* target, UnkHydrogigaOwner_b62a3* own
         }
     }
 
-    if (self->joint_count >= 2 && found_to && found_from && self->tip_length > 0.001f) {
+    if (self->joint_count >= 2 && found_to && found_from && self->fExtraNodeLengthFactor > 0.001f) {
         CVector2D flat;
         Flatten(flat, to.Position() - from.Position());
         const f32 length = sqrtf(flat.x * flat.x + flat.y * flat.y);
-        const CVector3D reach = to.Axis() * self->tip_length;
+        const CVector3D reach = to.Axis() * self->fExtraNodeLengthFactor;
         const CVector3D tip = {length * reach.x + to.m[3], length * reach.y + to.m[7], length * reach.z + to.m[11]};
         UnkTileOutline outline;
         if (AddSegment(self, width, to.Position(), tip, range, outline))

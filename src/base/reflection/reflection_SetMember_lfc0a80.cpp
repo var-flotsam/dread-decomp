@@ -72,7 +72,7 @@ static inline const CVariable* FindField(const CClass* cls, u64 key) {
 static inline void Construct(UnkReflValue* value, const CType* type) {
     value->data = nullptr;
     value->type = nullptr;
-    value->kind = 2;
+    value->alloc_flags = 2;
     value->by_reference = 1;
     fn_71000a2014(value, type);
 }

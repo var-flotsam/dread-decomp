@@ -91,7 +91,7 @@ void fn_710036cf68(UnkSetAnimAction_l36cf68* self) {
             u32 flags = self->bForce;
             mode.id = self->bUpdateModel ? flags | 0x80 : flags;
             u64 action = name.Str()->key;
-            const void* start = self->bSyncWithCurrent ? static_cast<const void*>(&g_anim_time_ref_from_player_fraction)
+            const void* start = self->bSyncWithCurrent ? static_cast<const void*>(&g_anim_time_ref_from_playing_fraction)
                                                     : static_cast<const void*>(&g_anim_time_ref_start);
             mask.id = base::global::timeline::AllLayers().bits;
             if (CAnimationComponent_SendActionToTrack(animation, action, 0xf4061ff25a2163d6, &mode,

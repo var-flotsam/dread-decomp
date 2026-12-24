@@ -1834,10 +1834,10 @@ address,size,name,name_source,subsystem,status
 0x7100762cac,644,fn_7100762cac,unknown,game/components?,O
 0x7100762f30,52,fn_7100762f30,unknown,game/components?,O
 0x7100762f64,948,fn_7100762f64,unknown,game/components?,O
-0x7100763318,204,CBreakableVignetteComponent_ApplyBrokenStateAndLinkToManager,inferred,game/components?,O
+0x7100763318,204,CBreakableVignetteComponent_ApplyDisabledStateAndLinkToManager,inferred,game/components?,O
 0x71007633e4,48,fn_71007633e4,unknown,game/components?,O
 0x7100763414,264,CBreakableVignetteComponent_UpdateCheckPlayerInsideShape,inferred,game/components?,O
-0x710076351c,168,CBreakableVignetteComponent_Break,inferred,game/components?,O
+0x710076351c,168,CBreakableVignetteComponent_DisableVignette,inferred,game/components?,O
 0x71007635c4,28,CBreakableVignetteComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71007635e0,132,fn_71007635e0,unknown,game/components?,O
 0x7100763664,8,CBreakableVignetteComponent::refl_Equals,reflection,game/components,O

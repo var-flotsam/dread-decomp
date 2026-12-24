@@ -46,7 +46,7 @@ private:
     void Set(const CType* value_type, const void* value, bool by_ref) {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         fn_71000a18d4(this, value_type, value, by_ref);
     }
 };

@@ -160,7 +160,7 @@ void fn_7100349b30(UnkAimComponent_l349b30* self, UnkAimWeapon_l349b30* gun) {
         if (animation && gun->vf_0x1c0()) {
             u64 action = fn_7101177ae8(animation, kActionTrack)->data->Key();
             UnkSendAction(animation, action, kActionTrack, 2, g_action_blend_time_zero,
-                          g_anim_time_ref_from_player_fraction, base::global::timeline::AllLayers().bits);
+                          g_anim_time_ref_from_playing_fraction, base::global::timeline::AllLayers().bits);
             fn_7101176a88(reinterpret_cast<UnkActorTarget*>(animation), true);
         }
 

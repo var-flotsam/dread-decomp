@@ -70,7 +70,7 @@ void fn_710098f028(UnkAimState_l98f028* self) {
         return;
 
     ActionInsertRequest request(0x182a3d12989fdcbf, ActionInsertRequest::DefaultTime(),
-                                g_anim_time_ref_from_player_fraction, 0, base::global::timeline::AllLayers().bits);
+                                g_anim_time_ref_from_playing_fraction, 0, base::global::timeline::AllLayers().bits);
     UnkTrackQuery query = {fn_7100d2ffa8(), nullptr, -1.0f};
     if (UnkAnimationComponent* animation = self->owner->animation) {
         fn_710117b08c(animation, &query);

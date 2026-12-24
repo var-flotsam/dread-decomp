@@ -292,7 +292,7 @@ void fn_7100e10150(UnkUnit2557Obj* screen) {
     fn_71002199b0(g_unk_7101d47300);
     if (self->channel != 0x50 && song.data != &g_string_pool->empty)
         PlaySong_le10150(MusicManager_le10150(), ReadText_le10150(song),
-                         UnkMask(base::reflection::refl_GetEnumZero<0x717274f508>()));
+                         UnkMask(base::reflection::refl_GetZeroValue<0x717274f508>()));
     fn_71002199b4(g_unk_7101d47300);
     fn_71000810b0(100);
     self->open = true;

@@ -70,7 +70,7 @@ bool CPlaythroughDef_ReadFromFile(UnkPlaythroughDefFile_ovb0123* self, const Unk
         base::reflection::UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, self, true);
         fn_71000f0568(&target, &value, mode);
         fn_71000a1c60(&value);
@@ -117,7 +117,7 @@ UnkReflValue fn_71002f500c(void*, char* obj, UnkReflValue* const* args) {
     bool value = Find(self, id) != self->ids + self->count;
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);

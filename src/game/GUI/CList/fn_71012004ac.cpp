@@ -1,6 +1,6 @@
 // GUI::CList unit: lays out the visible entries (first to last): shows each one and, for buttons,
-// places it, its background and its label, sizing them to an equal share of the list when the list
-// stretches its entries (+0x260). Names and layouts are placeholders.
+// places it, its background and its label, sizing them to an equal share of the list when the list's
+// bDebugBehaviour (+0x260) is set. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -53,7 +53,7 @@ struct UnkListLayout_l2004ac {
     s32 first;  // 0x23c
     s32 last;  // 0x240
     u8 pad_0x244[0x260 - 0x244];
-    bool stretch;  // 0x260
+    bool bDebugBehaviour;  // 0x260
     bool field_0x261;
 
     // The node at `index`, or null past the end.
@@ -76,7 +76,7 @@ struct UnkListLayout_l2004ac {
     }
 };
 static_assert(__builtin_offsetof(UnkListLayout_l2004ac, count) == 0x1c8, "layout");
-static_assert(__builtin_offsetof(UnkListLayout_l2004ac, stretch) == 0x260, "layout");
+static_assert(__builtin_offsetof(UnkListLayout_l2004ac, bDebugBehaviour) == 0x260, "layout");
 
 static inline void Place(UnkGuiDisplayObject* object, const CVector2D& position, u32 h_mode, u32 v_mode) {
     fn_71011cde64(object, &position, h_mode, v_mode);
@@ -97,7 +97,7 @@ void fn_71012004ac(UnkList_ovb0059* self_) {
     f32 spacing_y = self->spacing_y;
     CVector2D size = {width - spacing_x, entry_height - spacing_y};
     CVector2D position = {0.0f, 0.0f};
-    if (self->stretch)
+    if (self->bDebugBehaviour)
         position = {spacing_x * 0.5f, spacing_y * 0.5f};
 
     UnkListNode_l2004ac* node = self->NodeAt(self->first);
@@ -109,7 +109,7 @@ void fn_71012004ac(UnkList_ovb0059* self_) {
             Place(fn_71011c0150(entry->Button()), {0.0f, 0.0f}, 0, 0);
             if (UnkGuiDisplayObject* label = fn_71011c08dc(entry->Button()))
                 Place(label, {0.0f, 0.0f}, 0, 0);
-            if (self->stretch) {
+            if (self->bDebugBehaviour) {
                 if (UnkGuiDisplayObject* label = fn_71011c08dc(entry->Button())) {
                     fn_71011cf8d0(label, &size);
                     Place(label, {0.0f, 0.0f}, 1, 1);
@@ -119,7 +119,7 @@ void fn_71012004ac(UnkList_ovb0059* self_) {
                 entry->vf_0x260();
             }
         }
-        position.y += self->stretch ? entry_height : node->item->height * node->item->scale_y + self->spacing_y;
+        position.y += self->bDebugBehaviour ? entry_height : node->item->height * node->item->scale_y + self->spacing_y;
         node = node->next;
     }
 }

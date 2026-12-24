@@ -418,7 +418,7 @@ void fn_710036f938(UnkSetAnimDependsOnDir_l36f938* self) {
         u32 flags = self->bForce;
         u64 action = self->anim_name.key;
         if (SendAction(animation, action, self->bUpdateModel ? flags | 0x80 : flags,
-                       self->bSyncWithCurrent ? static_cast<const void*>(&g_anim_time_ref_from_player_fraction)
+                       self->bSyncWithCurrent ? static_cast<const void*>(&g_anim_time_ref_from_playing_fraction)
                                               : static_cast<const void*>(&g_anim_time_ref_start),
                        base::global::timeline::AllLayers().bits)) {
             if (UnkTimeline* timeline = FindTimeline(self->owner->animation, action)) {

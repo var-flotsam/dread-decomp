@@ -1,6 +1,7 @@
 // CPositionalSoundComponent unit (tools/tu_map.py unit 2711): its update. While the listener is within the
-// component's range of the owner the playing sound follows the owner (or a model joint) and is stopped when
-// it drifts out; otherwise it is started after the repeat delay. Names and layouts are placeholders.
+// component's range of the owner, a looping sound (bLoop) follows the owner (or a model joint) and is stopped when
+// it drifts out; a sound that doesn't loop is launched again after each fLaunchEvery. Names and layouts are
+// placeholders.
 #include <math.h>
 
 #include "base/global/CFilePathStrId.h"
@@ -61,7 +62,7 @@ struct UnkPositionalUpdate_l14c068 {
     u8 pad_0x7c[8];
     f32 timer;     // 0x84
     base::snd::SoundHandle handles[2];  // 0x88
-    bool active;   // 0xa8
+    bool bLoop;    // 0xa8
     u8 pad_0xa9[7];
     CStrId joint;  // 0xb0
     u8 pad_0xb8[4];
@@ -162,9 +163,9 @@ void fn_710114c068(UnkPositionalUpdate_l14c068* self, f32 dt) {
     if (InRange_l14c068(self, listener, &square)) {
         f32 distance = sqrtf(square);
         base::snd::SoundHandle* handle = &self->handles[0];
-        bool active = self->active;
+        bool loop = self->bLoop;
         UnkSound* sound = GetSound_l14c068(handle);
-        if (active) {
+        if (loop) {
             if (sound) {
                 if (self->joint.data == &g_string_pool->empty) {
                     base::math::Vector3 position(self->owner->x, self->owner->y, self->owner->z);

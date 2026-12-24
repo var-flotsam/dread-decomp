@@ -154,7 +154,7 @@ void fn_71011f8800(UnkSprite_ovb0076* self, const CStrId& id) {
 }
 
 inline const u32& AllBits_ovb0076() {
-    static u32 s_value = ~base::reflection::refl_GetEnumZero<0x7172a1098c>() & 3;
+    static u32 s_value = ~base::reflection::refl_GetZeroValue<0x7172a1098c>() & 3;
     return s_value;
 }
 

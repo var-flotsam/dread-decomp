@@ -31,12 +31,12 @@ public:
     ~CInventoryComponent() override;
     base::global::CRntDictionary<base::global::CStrId, f32*> item_amounts;  // 0x40
     base::global::CStrId blackboard_section;  // 0x88
-    base::global::CRntSmallDictionary<base::global::CStrId, bool> reported_items;  // 0x90
+    base::global::CRntSmallDictionary<base::global::CStrId, bool> item_is_ability;  // 0x90
 };
 static_assert(sizeof(CInventoryComponent) == 0xb8, "CInventoryComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CInventoryComponent, item_amounts) == 0x40, "CInventoryComponent::item_amounts");
 static_assert(offsetof(CInventoryComponent, blackboard_section) == 0x88, "CInventoryComponent::blackboard_section");
-static_assert(offsetof(CInventoryComponent, reported_items) == 0x90, "CInventoryComponent::reported_items");
+static_assert(offsetof(CInventoryComponent, item_is_ability) == 0x90, "CInventoryComponent::item_is_ability");
 #pragma GCC diagnostic pop

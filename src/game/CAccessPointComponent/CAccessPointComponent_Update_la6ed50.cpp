@@ -50,7 +50,7 @@ extern const u64 g_unk_710164b550;
 extern const u64 g_unk_710164b558;
 
 inline const u32& AllMusicLayers_la6ed50() {
-    static u32 s_value = ~base::reflection::refl_GetEnumZero<0x71726c4090>() & 0x1ff;
+    static u32 s_value = ~base::reflection::refl_GetZeroValue<0x71726c4090>() & 0x1ff;
     return s_value;
 }
 

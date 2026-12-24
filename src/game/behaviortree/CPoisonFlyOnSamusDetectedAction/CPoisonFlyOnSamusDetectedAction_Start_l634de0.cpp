@@ -104,7 +104,7 @@ void fn_7100634de0(UnkPoisonFlyDetected_l634de0* self) {
         } else {
             self->anim = 0x0f844a14fa1bf449;
             if (fn_710117b348(static_cast<UnkAnimationComponent*>(animation), fn_7100d2b3a8())) {
-                UnkSendAction(animation, 0x0f844a14fa1bf449, 0xf4061ff25a2163d6, 0, g_action_blend_time_zero, g_anim_time_ref_from_player_fraction,
+                UnkSendAction(animation, 0x0f844a14fa1bf449, 0xf4061ff25a2163d6, 0, g_action_blend_time_zero, g_anim_time_ref_from_playing_fraction,
                           base::global::timeline::AllLayers().bits);
             } else {
                 UnkSendAction(animation, 0x0f844a14fa1bf449, 0xf4061ff25a2163d6, 0, g_action_blend_time_default, g_anim_time_ref_start,
@@ -123,7 +123,7 @@ void fn_7100634de0(UnkPoisonFlyDetected_l634de0* self) {
     } else {
         self->anim = 0x1e4b917f54b4f6f2;
         if (fn_710117b348(static_cast<UnkAnimationComponent*>(animation), fn_7100d2b3a8())) {
-            UnkSendAction(animation, 0x1e4b917f54b4f6f2, 0xf4061ff25a2163d6, 0, g_action_blend_time_zero, g_anim_time_ref_from_player_fraction,
+            UnkSendAction(animation, 0x1e4b917f54b4f6f2, 0xf4061ff25a2163d6, 0, g_action_blend_time_zero, g_anim_time_ref_from_playing_fraction,
                           base::global::timeline::AllLayers().bits);
         } else {
             UnkSendAction(animation, 0x1e4b917f54b4f6f2, 0xf4061ff25a2163d6, 0, g_action_blend_time_default, g_anim_time_ref_start,

@@ -131,13 +131,13 @@ void fn_710055b6ec(UnkEmmyAI_l55b6ec* self, UnkStruct_71007142e8* motion) {
                         self->speed_ratio = distance / before_length;
                     else
                         UnkSendAction(self->owner->animations, first->sAction.data->Key(), kActionTrack, 0,
-                                      g_action_blend_time_default, g_anim_time_ref_from_player_fraction,
+                                      g_action_blend_time_default, g_anim_time_ref_from_playing_fraction,
                                       base::global::timeline::AllLayers().bits);
                 } else if (second->sAction.data == &g_string_pool->empty) {
                     self->speed_ratio = distance / total;
                 } else {
                     UnkSendAction(self->owner->animations, second->sAction.data->Key(), kActionTrack, 0,
-                                  g_action_blend_time_default, g_anim_time_ref_from_player_fraction,
+                                  g_action_blend_time_default, g_anim_time_ref_from_playing_fraction,
                                   base::global::timeline::AllLayers().bits);
                 }
                 ScaleMotion(self, motion);
@@ -169,7 +169,7 @@ void fn_710055b6ec(UnkEmmyAI_l55b6ec* self, UnkStruct_71007142e8* motion) {
             const f32 rest_length = __builtin_fabsf(rest.xform.m[2][3]);
             if (distance > rest_length) {
                 UnkSendAction(self->owner->animations, request.action, kActionTrack, 0,
-                              g_action_blend_time_default, g_anim_time_ref_from_player_fraction,
+                              g_action_blend_time_default, g_anim_time_ref_from_playing_fraction,
                               base::global::timeline::AllLayers().bits);
             }
         }

@@ -111,7 +111,7 @@ void fn_7100aeb1e4(UnkGameBlackboard_laeb1e4* self) {
                 UnkTunableReflValue converted;
                 converted.data = nullptr;
                 converted.type = nullptr;
-                converted.kind = 2;
+                converted.alloc_flags = 2;
                 converted.by_reference = 1;
                 fn_71000a2014(&converted, (*decl)->vf_0x30());
                 UnkTypedRef src;

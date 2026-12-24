@@ -73,7 +73,7 @@ bool fn_71006cfab0(UnkTakumakuDash_ovb0135* attack) {
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;
         if (CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
-                                                  &g_anim_time_ref_from_player_frames, &mask)) {
+                                                  &g_anim_time_ref_from_playing_frames, &mask)) {
             self->started = true;
             if (target) {
                 UnkTakumakuQuery_b58 query;

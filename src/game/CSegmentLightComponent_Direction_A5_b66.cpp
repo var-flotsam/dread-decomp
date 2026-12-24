@@ -27,7 +27,7 @@ UnkReflValue CSegmentLightComponent_InvokeGetter_vDir(void*, char* obj) {
     value.z = z;
     const base::reflection::CType* type = base::reflection::ValueType<CVector3D>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);

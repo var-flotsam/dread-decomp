@@ -30,7 +30,8 @@ bool fn_7101136308(void* object);
 void fn_7101137c84(UnkLinkOwner_ain* owner, UnkListener_ain* listener);
 extern void* g_unk_7101cb2cb8[];
 extern void* g_unk_7101cb2ec0[];
-// Sets the action an actor's timeline (+0x258) plays (the set-action events, src/game/CCharClassSetActionEvent).
+// Sets the action an actor's attack component (+0x258) plays (the set-action events,
+// src/game/CCharClassSetActionEvent).
 struct UnkActionTimeline;
 void fn_7101137a38(UnkActionTimeline* timeline, const base::global::CStrId* action, bool flag, u32 value, f32 time);
 bool fn_71011368a0(UnkAttackComponent_l1368a0* self, UnkHit_l1368a0* hit, UnkDamageSource_l1368a0* query);

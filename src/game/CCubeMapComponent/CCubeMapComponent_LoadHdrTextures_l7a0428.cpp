@@ -63,11 +63,11 @@ static inline UnkTunableLine PathStem(UnkCubeMapLoader_l7a0428* self) {
 void fn_71007a0428(UnkCubeMapLoader_l7a0428* self) {
     UnkTunableLine diffuse = PathStem(self);
     char diffuse_suffix[] = "diffusehdr.bctex";
-    CRntString_AppendChars(diffuse.Str(), diffuse_suffix, strlen(diffuse_suffix));
+    CRntString_AppendText(diffuse.Str(), diffuse_suffix, strlen(diffuse_suffix));
 
     UnkTunableLine specular = PathStem(self);
     char specular_suffix[] = "specularhdr.bctex";
-    CRntString_AppendChars(specular.Str(), specular_suffix, strlen(specular_suffix));
+    CRntString_AppendText(specular.Str(), specular_suffix, strlen(specular_suffix));
 
     UnkPathSlot_l7a0428 path;
     path.Build(*diffuse.Str());

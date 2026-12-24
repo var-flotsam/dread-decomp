@@ -10,13 +10,15 @@
 //   slot 0  the destructor (the base's resets the vptr to the base vtable);
 //   slot 1  the deleting destructor;
 //   slot 2  Delete, a null-checked call of slot 1, shared by every derived class.
-// Whoever drops the last count calls Delete, never the destructors, so the tree writes p->Delete() where
+// The matched code that drops the last count calls Delete, not the destructors, so the tree writes p->Delete() where
 // the original calls slot 2.
 //
 // base::CountedRef (base/CountedRef.h) and base::UnkRefPtrMember (base/UnkDestructors.h) are the slots that
 // hold one. Other declarations of the same class remain, each with its count in a union and placeholder
 // names for the destructor slots: ::UnkRefCounted (game/UnkCallbackBase.h), UnkRefObject
 // (game_s2/UnkRefObject.h, the base of WeakHandle) and unk_handle::UnkRefCounted (src/game_s7/UnkHandleS7.h).
+//
+// Names, layouts and comments in this file: (checked #1409)
 #include "types.h"
 
 namespace base {

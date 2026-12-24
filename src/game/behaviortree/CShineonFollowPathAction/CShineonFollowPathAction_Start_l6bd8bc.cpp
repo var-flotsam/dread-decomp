@@ -162,7 +162,7 @@ void fn_71006bd8bc(UnkShineonFollowPathAction_l6bd8bc* self) {
     params.speed.Set(charclass->field_0x510);
     params.field_0x91.Set(false);
     params.field_0x93.Set(false);
-    params.max_distance.Set(charclass->field_0x50c);
+    params.acceleration.Set(charclass->field_0x50c);
     params.field_0x139 = true;
     params.has_0x139 = true;
     params.field_0x13b = true;

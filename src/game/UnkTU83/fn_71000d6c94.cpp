@@ -28,7 +28,7 @@ struct UnkEntry83 {
     UnkEntry83(const CStrId& id, const UnkReflValue& arg) : key(id) {
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = arg.kind;
+        value.alloc_flags = arg.alloc_flags;
         const void* data;
         if (!arg.type)
             data = nullptr;

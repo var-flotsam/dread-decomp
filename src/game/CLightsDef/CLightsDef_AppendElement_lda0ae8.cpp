@@ -29,7 +29,7 @@ base::reflection::UnkReflValue fn_7100da0ae8(void*, UnkLightsWrapper_da0ae8* sel
     base::reflection::UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, reinterpret_cast<const base::reflection::CType*>(&g_type_CLightInfo), last, true);
     return r;
 }

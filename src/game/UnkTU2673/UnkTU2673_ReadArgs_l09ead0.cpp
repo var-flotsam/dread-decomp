@@ -49,7 +49,7 @@ struct UnkValue_l09ead0 : UnkReflValue {
         const CType* object_type = TypeOf(object);
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         fn_71000a18d4(this, object_type, &object, false);
     }
     UnkValue_l09ead0(const UnkValue_l09ead0& other) { fn_71000a179c(this, &other); }

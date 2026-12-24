@@ -89,7 +89,7 @@ void fn_7100d8d854(UnkUnit2525_b51* manager, void* resource) {
             return;
     }
 
-    u32 mode = base::reflection::refl_GetEnumZero<0x717274f508>();
+    u32 mode = base::reflection::refl_GetZeroValue<0x717274f508>();
     f32 second = -1.0f;
     f32 first = -1.0f;
     u32 c = 0;

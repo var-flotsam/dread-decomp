@@ -4,8 +4,8 @@
 // The members: two registrations in deferred sets (+0x230, +0x248), three entry lists (+0x260; the entries
 // of the first point back at their owner), a closing flag (+0x2e1), the mode (+0x2e8), a record array
 // (+0x2f0, emptied by fn_7100b607f0), the panel (+0x318, refcounted), string and path ids, and the actions
-// for accept, select and back (+0x330, +0x340, +0x350) of which one becomes pending (+0x360). Names and
-// layouts are placeholders.
+// for a message's accept, a prompt's accept and back (+0x330, +0x340, +0x350) of which one becomes pending (+0x360).
+// Names and layouts are placeholders.
 #include <new>
 
 #include "base/DeferredSet.h"
@@ -180,10 +180,10 @@ struct UnkPopUpComposition_ovb0085 {
     base::UnkRefPtrMember panel;                         // 0x318
     base::UnkRefPtrMember field_0x320;
     UnkStrIdTwoStep id_0x328;
-    UnkPopUpAction_ovb0085 on_accept;  // 0x330
-    UnkPopUpAction_ovb0085 on_select;  // 0x340
-    UnkPopUpAction_ovb0085 on_back;    // 0x350
-    UnkPopUpAction_ovb0085 pending;    // 0x360
+    UnkPopUpAction_ovb0085 on_message_accept;  // 0x330
+    UnkPopUpAction_ovb0085 on_prompt_accept;   // 0x340
+    UnkPopUpAction_ovb0085 on_back;            // 0x350
+    UnkPopUpAction_ovb0085 pending;            // 0x360
     UnkPopUpIds_ovb0085 ids_0x370;
     u64 field_0x380;
     UnkPopUpIds_ovb0085 ids_0x388;
@@ -216,10 +216,10 @@ void fn_7100b5e5c0(UnkPopUpComposition_ovb0085* self) {
     self->pending.field_0x0 = nullptr;
     self->on_back.field_0x8 = nullptr;
     self->on_back.field_0x0 = nullptr;
-    self->on_select.field_0x8 = nullptr;
-    self->on_select.field_0x0 = nullptr;
-    self->on_accept.field_0x8 = nullptr;
-    self->on_accept.field_0x0 = nullptr;
+    self->on_prompt_accept.field_0x8 = nullptr;
+    self->on_prompt_accept.field_0x0 = nullptr;
+    self->on_message_accept.field_0x8 = nullptr;
+    self->on_message_accept.field_0x0 = nullptr;
     new (&self->ids_0x370.id) CStrId(base::global::CStrId::Empty());
     new (&self->ids_0x370.path) CFilePathStrId(g_empty_file_path_id);
     self->field_0x380 = 0;
@@ -258,7 +258,7 @@ static inline void Close(UnkPopUpComposition_ovb0085* self, const UnkPopUpAction
         self->pending = action;
 }
 
-// Mode 0: event 0x11 accepts unless the named label is not ready yet. Mode 1: event 0x11 selects and
+// Mode 0: event 0x11 accepts unless the named label is not ready yet. Mode 1: event 0x11 accepts and
 // 0x12 goes back. A handled event (also every event while closing) is marked.
 void fn_7100b5ed84(UnkPopUpComposition_ovb0085* self, UnkPopUpEvent_ovb0085* event) {
     if (event && event->handled)
@@ -271,7 +271,7 @@ void fn_7100b5ed84(UnkPopUpComposition_ovb0085* self, UnkPopUpEvent_ovb0085* eve
             auto* label =
                 reinterpret_cast<UnkPopUpLabel_ovb0085*>(AsLabel(FindByPath(self, CRntString(ChildName()))));
             if (!label || label->ready)
-                Close(self, self->on_accept);
+                Close(self, self->on_message_accept);
             break;
         }
         case 1:
@@ -279,7 +279,7 @@ void fn_7100b5ed84(UnkPopUpComposition_ovb0085* self, UnkPopUpEvent_ovb0085* eve
                 return;
             switch (event->kind) {
             case 0x11:
-                Close(self, self->on_select);
+                Close(self, self->on_prompt_accept);
                 break;
             case 0x12:
                 self->field_0x3a1 = false;

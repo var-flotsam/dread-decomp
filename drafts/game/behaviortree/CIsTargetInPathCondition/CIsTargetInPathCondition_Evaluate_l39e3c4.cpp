@@ -1,5 +1,5 @@
 // behaviortree::CIsTargetInPathCondition: whether the target has ground below it close to the AI's area,
-// unless (when asked) it stands higher and faces the same way as the actor. Names and layouts are placeholders.
+// unless (when asked) it hangs above the actor and faces the same way. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -98,9 +98,9 @@ struct UnkIsTargetInPath_l39e3c4 {
     u8 pad_0x0[0x18];
     UnkActor* actor;  // 0x18
     u8 pad_0x20[0x18];
-    f32 depth;          // 0x38
-    f32 radius;         // 0x3c
-    bool check_facing;  // 0x40
+    f32 depth;                             // 0x38
+    f32 radius;                            // 0x3c
+    bool bWantsFalseIfTargetHangingAbove;  // 0x40
 };
 
 static inline const Matrix44& Transform(const UnkActor* actor) {
@@ -140,7 +140,8 @@ bool fn_710039e3c4(UnkIsTargetInPath_l39e3c4* self) {
         }
     }
 
-    if (self->check_facing && has_target && target->field_0x208 && fn_71009e12d0(target->field_0x208) &&
+    if (self->bWantsFalseIfTargetHangingAbove && has_target && target->field_0x208 &&
+        fn_71009e12d0(target->field_0x208) &&
         self->actor->field_0x54 < target->field_0x54) {
         const Matrix44& own = Transform(self->actor);
         CVector3D forward = {own.m[2], own.m[6], own.m[10]};

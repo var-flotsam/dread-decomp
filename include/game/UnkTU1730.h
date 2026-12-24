@@ -11,11 +11,11 @@ extern ActionBlendTime g_action_blend_time_default;
 extern ActionBlendTime g_action_blend_time_zero;
 
 // InitActionEnumStatics' (0x7100b8e430) presets: each origin with each unit.
-extern AnimTimeRef g_anim_time_ref_start;                // absolute, frames, 0.0
-extern AnimTimeRef g_anim_time_ref_end;                  // absolute, fraction, 1.0
-extern AnimTimeRef g_anim_time_ref_from_player_frames;   // from the player, frames
-extern AnimTimeRef g_anim_time_ref_from_player_seconds;  // from the player, seconds
-extern AnimTimeRef g_anim_time_ref_from_player_fraction; // from the player, fraction
-extern AnimTimeRef g_anim_time_ref_to_end_frames;        // from the player to the end, frames
-extern AnimTimeRef g_anim_time_ref_to_end_seconds;       // from the player to the end, seconds
-extern AnimTimeRef g_anim_time_ref_to_end_fraction;      // from the player to the end, fraction
+extern AnimTimeRef g_anim_time_ref_start;                  // absolute, frames, 0.0
+extern AnimTimeRef g_anim_time_ref_end;                    // absolute, fraction, 1.0
+extern AnimTimeRef g_anim_time_ref_from_playing_frames;    // from the playing animation, frames
+extern AnimTimeRef g_anim_time_ref_from_playing_seconds;   // from the playing animation, seconds
+extern AnimTimeRef g_anim_time_ref_from_playing_fraction;  // from the playing animation, fraction
+extern AnimTimeRef g_anim_time_ref_to_end_frames;          // from the playing animation to its end, frames
+extern AnimTimeRef g_anim_time_ref_to_end_seconds;         // from the playing animation to its end, seconds
+extern AnimTimeRef g_anim_time_ref_to_end_fraction;        // from the playing animation to its end, fraction

@@ -9,13 +9,15 @@
 // StringPoolStorage, EnsureStringPool, StrIdInline, StrIdBase, and the globals g_string_pool,
 // g_file_path_pool, g_empty_text and g_empty_str_id. None is the engine's name. The pool an id's
 // entry lives in, base::global::StringPool, and the entry, StringPoolEntry, are base/global/StringPool.h.
+//
+// Names, layouts and comments in this file: (checked #1409)
 
 #include "base/global/CRntString.h"
 #include "base/global/StringPool.h"
 #include "types.h"
 
-// The empty text an id with no string reads as (also what the CRntString constructors pass to the
-// pool for a string with no text; fn_7100000850, src/base/global/fn_71000003d4.cpp).
+// The empty text an id with no string reads as (also what the constructor from a CRntString,
+// fn_7100000850 in src/base/global/fn_71000003d4.cpp, gives the pool for a null text with a length).
 // The three names below are inferred from what matched code does with the objects; data/global_names.csv
 // maps each to the original's object (tools/rename_global.py).
 extern const char g_empty_text[] __attribute__((visibility("hidden")));
@@ -223,8 +225,8 @@ public:
 }  // namespace base::global
 
 // The string-id constructor from a CRntString (fn_7100000850), out of line: the string's cached
-// CRC-64 (`key`) is the pool hash, so nothing is rehashed, and a string with no text is passed as
-// "". Defined in src/base/global/fn_71000003d4.cpp.
+// CRC-64 (`key`) is the pool hash, so nothing is rehashed. A string of length 0 gives the pool's
+// empty entry without a lookup. Defined in src/base/global/fn_71000003d4.cpp.
 void CStrId_ConstructFromRntString(base::global::StrIdBase* self, const base::global::CRntString& str, bool flag);
 inline base::global::CStrId::CStrId(const CRntString& str, bool flag) : StrIdBase(BuiltOutOfLine()) {
     CStrId_ConstructFromRntString(this, str, flag);

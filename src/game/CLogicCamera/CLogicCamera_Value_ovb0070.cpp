@@ -56,7 +56,7 @@ UnkReflValue fn_7101052e7c(UnkCameraHolder_ovb0070* holder) {
     }
     auto* type = reinterpret_cast<const base::reflection::CType*>(fn_71010510b4());
     UnkReflValue value;
-    value.kind = 2;
+    value.alloc_flags = 2;
     value.data = nullptr;
     value.type = nullptr;
     fn_71000a18d4(&value, type, &ref, 0);

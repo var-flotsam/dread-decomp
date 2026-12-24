@@ -69,7 +69,7 @@ bool fn_71009306cc(UnkMeleeFailComponent_l9306cc* self, UnkMeleeFailOther_l9306c
             AnimTimeRef& start = request.start;
             start = {kAnimTimeAbsolute, kAnimTimeFrames, static_cast<f32>(track->iFrame)};
             if (track->bMaintainFrame)
-                start = g_anim_time_ref_from_player_frames;
+                start = g_anim_time_ref_from_playing_frames;
         }
         request.insertFlags.bits |= 1;
         CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(animation),

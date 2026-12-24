@@ -63,7 +63,7 @@ bool CPlaythrough_ReadReflectedFieldsFromFile(UnkPlaythroughFile_l2ec894* self, 
         base::reflection::UnkReflValue value;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         fn_71000a18d4(&value, type, self, true);
         fn_71000f0568(&target, &value, mode);
         fn_71000a1c60(&value);

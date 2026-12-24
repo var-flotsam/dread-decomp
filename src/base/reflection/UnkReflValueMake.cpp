@@ -28,7 +28,7 @@ static inline void SetValue(UnkReflValue* out, const CType* type, const void* va
     out->type = type;
     u64 size = type->m_size;
     if (size > 8) {
-        void* block = GetDefaultAllocator()->Allocate(size, 8, out->kind);
+        void* block = GetDefaultAllocator()->Allocate(size, 8, out->alloc_flags);
         out->data = block;
         if (!block)
             return;
@@ -42,7 +42,7 @@ static inline void MakeValue(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref
                                     u32 kind) {
     out->data = nullptr;
     out->type = nullptr;
-    out->kind = kind;
+    out->alloc_flags = kind;
     out->by_reference = by_ref;
     if (const CType* type = v->type)
         SetValue(out, type, v->ptr, by_ref);
@@ -52,7 +52,7 @@ static inline void MakeDynamicValue(UnkReflValue* out, const UnkTypedRef* v,
                                            u32 by_ref, u32 kind) {
     out->data = nullptr;
     out->type = nullptr;
-    out->kind = kind;
+    out->alloc_flags = kind;
     out->by_reference = by_ref;
     const CType* type = v->type;
     if (!type)
@@ -79,7 +79,7 @@ void fn_71000a1a24(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 kind
 void fn_71000a1ae4(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 kind) {
     out->data = nullptr;
     out->type = nullptr;
-    out->kind = kind;
+    out->alloc_flags = kind;
     out->by_reference = by_ref;
     const CType* type = v->type;
     if (!type)

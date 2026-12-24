@@ -28,7 +28,7 @@ base::reflection::UnkReflValue CPoisonFlyAIComponent_InvokeStopAddingAttackOffse
     base::reflection::UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
-    result.kind = 2;
+    result.alloc_flags = 2;
     result.by_reference = 1;
     return result;
 }

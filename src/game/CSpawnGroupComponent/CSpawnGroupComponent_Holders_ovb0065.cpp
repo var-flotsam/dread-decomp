@@ -94,7 +94,7 @@ UnkReflValue fn_710112008c(UnkSpawnHolder_ovb0065* holder) {
     }
     auto* type = reinterpret_cast<const base::reflection::CType*>(fn_71011201e4());
     UnkReflValue value;
-    value.kind = 2;
+    value.alloc_flags = 2;
     value.data = nullptr;
     value.type = nullptr;
     fn_71000a18d4(&value, type, &ref, 0);
@@ -263,7 +263,7 @@ UnkReflValue CSpawnGroupComponent_InvokeEnableSpawnGroup(void*, UnkCollectArgs_o
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.by_reference = 1;
     return r;
 }
@@ -409,7 +409,7 @@ struct UnkSpawnGroupNotify_ovb0065 {
     u8 pad_0x8[0x28];
     UnkSpawnActor_ovb0065* owner;  // 0x30
     u8 pad_0x38[0x104];
-    bool count_spawns;  // 0x13c
+    bool bAutomanaged;  // 0x13c
     u8 pad_0x13d[0x7c];
     bool call_script;  // 0x1b9
     u8 pad_0x1ba[0x12e];
@@ -431,7 +431,7 @@ void fn_710111bb74(UnkSpawnGroupNotify_ovb0065* self, const char* event, UnkSpaw
         if (function && *function && self->call_script)
             fn_71009cde54(script, function, "sss", IdText(owner), event, IdText(spawned));
     }
-    if (self->count_spawns)
+    if (self->bAutomanaged)
         fn_7101119a5c(reinterpret_cast<UnkSpawnGroupCount_ovb0065*>(self), &g_unk_7101d47310->field_0x968);
     if (reinterpret_cast<bool (*)(UnkSpawnGroupNotify_ovb0065*)>(self->vtable[0x190 / 8])(self))
         fn_710111bc50(self);

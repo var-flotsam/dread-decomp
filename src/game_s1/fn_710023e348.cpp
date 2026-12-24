@@ -12,7 +12,7 @@ UnkReflValue CActor_InvokeGetter_vAng(void*, char* obj) {
     base::math::Vector3 value = x->GetAngle();
     const base::reflection::CType* type = base::reflection::ValueType<base::math::CVector3D>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, 0);

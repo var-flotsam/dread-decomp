@@ -12,7 +12,7 @@ UnkReflValue fn_7100f6f874(void*, char* obj) {
     base::global::CFilePathStrId value = *reinterpret_cast<base::global::CFilePathStrId*>(target + 0x8);
     const base::reflection::CType* type = base::reflection::ValueType<base::global::CFilePathStrId>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);

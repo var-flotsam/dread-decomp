@@ -32,7 +32,7 @@ UnkReflValue* fn_71000a1d34(UnkReflValue* self, const UnkTypedRef& ref);
 static inline void SetEmpty(UnkReflValue* value) {
     value->data = nullptr;
     value->type = nullptr;
-    value->kind = 2;
+    value->alloc_flags = 2;
     value->by_reference = 1;
 }
 

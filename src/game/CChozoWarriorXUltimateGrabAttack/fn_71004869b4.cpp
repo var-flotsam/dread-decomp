@@ -39,7 +39,7 @@ struct UnkUltimateGrabEntry_4869b4 {
         id = entry_id;
         value.data = nullptr;
         value.type = nullptr;
-        value.kind = 2;
+        value.alloc_flags = 2;
         value.by_reference = 1;
         for (int i = 0; i < 8; i++)
             block[i] = 0;

@@ -3,7 +3,8 @@
 // fn_710085b3d0 in its file: the compiler then sees that the state is only read there. fn_710085b3d0 reacts to
 // touching another actor: when the contact
 // is blocked (kind 2, or the actor has the part fn_71005012bc finds, as its AI may decide) any held grab is
-// released; otherwise an actor that may be pushed gets a knock-back away from the owner and its AI is told.
+// released; otherwise, when that actor is alive or its class sets +0x4d5, the gun's owner
+// is pushed away from it and its AI is told.
 // Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -139,7 +140,7 @@ struct UnkSamusGun_l85b3d0 {
 };
 static_assert(__builtin_offsetof(UnkSamusGun_l85b3d0, held_count) == 0x350, "layout");
 
-// Bosses whose class allows it are pushed harder.
+// The speed the owner is pushed back at: higher off a boss, unless its class sets +0x50c.
 static inline f32 PushSpeed(UnkReflected_l85b3d0* ai) {
     if (ai && IsA<fn_71003ab524>(ai)) {
         UnkCharClass_l85b3d0* boss = ai->char_class;
@@ -173,13 +174,13 @@ void fn_710085b3d0(UnkSamusGun_l85b3d0* self, UnkActor_l85b3d0* other, const s32
     }
 
     bool alive = other->life && other->life->state != 2;
-    bool pushable = false;
+    bool pushes_when_dead = false;
     if (UnkReflected_l85b3d0* ai = other->ai) {
         UnkCharClass_l85b3d0* charClass = ai->char_class;
         if (charClass && IsA<fn_7100408b2c>(charClass))
-            pushable = charClass->field_0x4d5;
+            pushes_when_dead = charClass->field_0x4d5;
     }
-    if (other->field_0x230 || !(alive || pushable))
+    if (other->field_0x230 || !(alive || pushes_when_dead))
         return;
 
     UnkDamageRequest_l85b3d0 request;

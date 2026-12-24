@@ -32,7 +32,7 @@ static inline void Bind(void* call, const base::reflection::CType* type, const v
     UnkReflValue v;
     v.data = nullptr;
     v.type = nullptr;
-    v.kind = kind;
+    v.alloc_flags = kind;
     fn_71000a18d4(&v, type, value, 1);
     fn_71000f3030(call, &v);
     fn_71000a1c60(&v);
@@ -59,7 +59,7 @@ u64 fn_71000f01d0(void* call, UnkReflCallOwner* owner, void*, const UnkEnumType*
                             ? key->data
                             : static_cast<const void*>(key);
             bound = 1;
-            Bind(call, type, value, key->kind);
+            Bind(call, type, value, key->alloc_flags);
             if (params.count < 2)
                 goto done;
         }

@@ -49,7 +49,7 @@ struct UnkScopedKey_l04bad0 : UnkReflValue {
     UnkScopedKey_l04bad0() {
         data = nullptr;
         type = nullptr;
-        kind = 2;
+        alloc_flags = 2;
         by_reference = 1;
     }
     ~UnkScopedKey_l04bad0() { fn_71000a1c60(this); }

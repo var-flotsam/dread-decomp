@@ -38,7 +38,7 @@ static inline UnkReflValue HasStrId_A6t_b63(char* obj, UnkReflValue* const* args
     s32 result = 1;
     const CType* int_type = base::reflection::ValueType<s32>();
     UnkReflValue r;
-    r.kind = 2;
+    r.alloc_flags = 2;
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, int_type, &result, false);

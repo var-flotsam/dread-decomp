@@ -326,7 +326,7 @@ void fn_710083d27c(UnkSamusGunComponent_b50* gun, bool alternative) {
             flags.id = 0;
             const AnimTimeRef* start;
             if (track->bBufferInputActionSynchronized)
-                start = &g_anim_time_ref_from_player_frames;
+                start = &g_anim_time_ref_from_playing_frames;
             else
                 start = &g_anim_time_ref_start;
             base::reflection::UnkReflTypeIdArg layers;

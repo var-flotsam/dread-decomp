@@ -31,7 +31,7 @@ base::reflection::CTypedValue fn_7100adeaf4(void* data, void* object, base::refl
     base::reflection::CTypedValue r;
     r.data = nullptr;
     r.type = nullptr;
-    r.kind = 2;
+    r.alloc_flags = 2;
     fn_71000a18d4(&r, type, last, true);
     return r;
 }

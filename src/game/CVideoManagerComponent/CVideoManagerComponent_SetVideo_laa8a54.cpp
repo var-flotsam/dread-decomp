@@ -57,7 +57,7 @@ void fn_7100aa8a54(UnkVideoManager_laa8a54* self, const CFilePathStrId& path) {
     } else {
         CRntString name("rom:");
         const CRntString& text = IdString(path);
-        CRntString_AppendChars(&name, text.data ? text.data : g_empty_text, text.length);
+        CRntString_AppendText(&name, text.data ? text.data : g_empty_text, text.length);
         self->video = static_cast<CStrId&&>(UnkBuiltStrId_laa8a54(name).id);
         self->path = static_cast<CFilePathStrId&&>(UnkBuiltPathId_laa8a54(IdString(self->video)).id);
     }

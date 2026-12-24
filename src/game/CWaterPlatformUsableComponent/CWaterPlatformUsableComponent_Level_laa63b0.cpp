@@ -1,7 +1,7 @@
-// CWaterPlatformUsableComponent unit (tools/tu_map.py): sets the platform's height (+0x5b8) from the water
-// level of the owner's bone-control entry (as fn_7100aa6898 reads it), eased ("qq") and scaled by +0x560,
-// sends the owner's +0x220 sub-object a fixed hash with mode 0 and runs fn_7100aa5980. Names and layouts are
-// placeholders.
+// CWaterPlatformUsableComponent unit (tools/tu_map.py): sets the delay before the platform moves (+0x5b8, a
+// countdown) from the water level of the owner's bone-control entry (as fn_7100aa6898 reads it), eased ("qq") and
+// scaled by +0x560, sends the owner's +0x220 sub-object a fixed hash with mode 0 and runs fn_7100aa5980. Names and
+// layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -24,11 +24,11 @@ struct UnkWaterPlatformLevel_laa63b0 {
     u8 pad_0x38[0x54c - 0x38];
     f32 full_level;  // 0x54c
     u8 pad_0x550[0x10];
-    f32 travel;  // 0x560
+    f32 fPlatformMovementDelaySinceUseStart;  // 0x560
     u8 pad_0x564[0x54];
-    f32 height;  // 0x5b8
+    f32 countdown;                            // 0x5b8
 };
-static_assert(__builtin_offsetof(UnkWaterPlatformLevel_laa63b0, height) == 0x5b8, "layout");
+static_assert(__builtin_offsetof(UnkWaterPlatformLevel_laa63b0, countdown) == 0x5b8, "layout");
 
 struct UnkWaterPlatform_A5_b73;
 
@@ -43,7 +43,7 @@ void fn_7100aa63b0(UnkWaterPlatformLevel_laa63b0* self) {
     UnkWaterLevel_b57 level = fn_71002e2958(FindEntry_laa63b0(self));
     f32 water = level.field_0x1c;
     f32 full = self->full_level;
-    self->height = self->travel * fn_7100076020((full + water * -0.01f) / full, "qq");
+    self->countdown = self->fPlatformMovementDelaySinceUseStart * fn_7100076020((full + water * -0.01f) / full, "qq");
     void* target = self->owner->field_0x220;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;

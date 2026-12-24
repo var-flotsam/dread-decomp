@@ -1,7 +1,7 @@
 // CProjectileMovement's unit (tools/tu_map.py, unit 1623): spawns the movement's burst effect (+0x488, or the
-// given path when it is set) through the model manager at a point raised by 20, pushes its node along the given
-// direction and sets a scaled record on it, then sends the definition's event (+0x5c8, +0xf0) if it has one.
-// Names and layouts are placeholders.
+// given path when it is set) through the model manager at a point raised by 20, sets its node's scale to fFXScl
+// times the given scale and sets a scaled record on it, then sends the definition's event (+0x5c8, +0xf0) if it
+// has one. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -50,8 +50,8 @@ struct UnkProjectileBurst_lac44a4 {
     u8 field_0x40[0x448];
     UnkBurstPath_lac44a4 effect;  // 0x488
     u8 pad_0x490[0x10];
-    f32 height;  // 0x4a0
-    f32 push;    // 0x4a4
+    f32 fFXAngZOffset;  // 0x4a0
+    f32 fFXScl;         // 0x4a4
     u8 pad_0x4a8[0x120];
     UnkBurstDef_lac44a4* def;  // 0x5c8
 };
@@ -67,10 +67,10 @@ static inline UnkModelManager* ModelManager() {
 }
 
 void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4* self, const base::math::Vector3* at, const base::math::Vector3* angle,
-                   const base::math::Vector3* dir, const UnkBurstPath_lac44a4* path) {
+                   const base::math::Vector3* fx_scale_mult, const UnkBurstPath_lac44a4* path) {
     if (self->effect.data != &g_file_path_pool->empty) {
         base::math::Vector3 angles = *angle;
-        angles.z += self->height;
+        angles.z += self->fFXAngZOffset;
         UnkModelManager* manager = ModelManager();
         const UnkBurstPath_lac44a4* effect = path->data == &g_file_path_pool->empty ? &self->effect : path;
         base::math::Vector3 position(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);
@@ -90,9 +90,9 @@ void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4*
             spawned->field_0x108 = 1.0f;
             UnkXformNode* node = &reinterpret_cast<UnkBurstFx_lac44a4*>(fx)->node;
             {
-                f32 push = self->push;
-                base::math::Vector3 offset(push * dir->x, push * dir->y, push * dir->z);
-                fn_7100208fa4(node, &offset);
+                f32 scale = self->fFXScl;
+                base::math::Vector3 fx_scale(scale * fx_scale_mult->x, scale * fx_scale_mult->y, scale * fx_scale_mult->z);
+                fn_7100208fa4(node, &fx_scale);
             }
             UnkScaledRecord record;
             base::math::Vector3 origin(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);

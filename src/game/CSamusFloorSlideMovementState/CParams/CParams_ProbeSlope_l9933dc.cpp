@@ -248,7 +248,7 @@ void fn_71009933dc(UnkFloorSlide_l9931f4* slide) {
                     return;
                 if (self->state == 1) {
                     UnkSendAction(animation, 0xa2829c68ac092d1c, kMainTrack, 1, g_action_blend_time_default,
-                                  g_anim_time_ref_from_player_seconds, base::global::timeline::AllLayers().bits);
+                                  g_anim_time_ref_from_playing_seconds, base::global::timeline::AllLayers().bits);
                 } else {
                     UnkSendAction(animation, 0xbb50d5bb5473c359, kMainTrack, 0,
                                   base::global::timeline::AllLayers().bits);
@@ -259,7 +259,7 @@ void fn_71009933dc(UnkFloorSlide_l9931f4* slide) {
                     return;
                 if (self->state == 1) {
                     ActionInsertRequest request(0x20ee4036297fa79b, ActionInsertRequest::DefaultTime(),
-                                                g_anim_time_ref_from_player_seconds, 1,
+                                                g_anim_time_ref_from_playing_seconds, 1,
                                                 base::global::timeline::AllLayers().bits);
                     UnkTrackQuery track = {fn_7100c57edc(), nullptr, -1.0f};
                     if (fn_710117b08c(animation, &track))
@@ -281,7 +281,7 @@ void fn_71009933dc(UnkFloorSlide_l9931f4* slide) {
                     return;
                 if (self->state == 1) {
                     UnkSendAction(animation, 0xa2829c68ac092d1c, kMainTrack, 1, g_action_blend_time_default,
-                                  g_anim_time_ref_from_player_seconds, base::global::timeline::AllLayers().bits);
+                                  g_anim_time_ref_from_playing_seconds, base::global::timeline::AllLayers().bits);
                 } else {
                     UnkSendAction(animation, 0x63a7d4cbea48447d, kMainTrack, 0,
                                   base::global::timeline::AllLayers().bits);
@@ -292,7 +292,7 @@ void fn_71009933dc(UnkFloorSlide_l9931f4* slide) {
                     return;
                 if (self->state == 1) {
                     UnkSendAction(animation, 0x135b897efe508968, kMainTrack, 1, g_action_blend_time_default,
-                                  g_anim_time_ref_from_player_seconds, base::global::timeline::AllLayers().bits);
+                                  g_anim_time_ref_from_playing_seconds, base::global::timeline::AllLayers().bits);
                 } else {
                     UnkSendAction(animation, 0xb1411bd3eaea3152, kMainTrack, 0,
                                   base::global::timeline::AllLayers().bits);

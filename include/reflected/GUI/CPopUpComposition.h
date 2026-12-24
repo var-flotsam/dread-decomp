@@ -47,7 +47,7 @@ public:
     WeakHandle* fade_screen = nullptr;  // 0x320
     base::global::CStrId close_script;  // 0x328
     GUI::ObjectCallback on_message_accept = {};  // 0x330
-    GUI::ObjectCallback on_accept = {};  // 0x340
+    GUI::ObjectCallback on_prompt_accept = {};  // 0x340
     GUI::ObjectCallback on_back = {};  // 0x350
     GUI::ObjectCallback close_callback = {};  // 0x360
     // Documented unknown (data/documented_unknowns.csv)
@@ -77,7 +77,7 @@ static_assert(offsetof(GUI::CPopUpComposition, panel) == 0x318, "GUI::CPopUpComp
 static_assert(offsetof(GUI::CPopUpComposition, fade_screen) == 0x320, "GUI::CPopUpComposition::fade_screen");
 static_assert(offsetof(GUI::CPopUpComposition, close_script) == 0x328, "GUI::CPopUpComposition::close_script");
 static_assert(offsetof(GUI::CPopUpComposition, on_message_accept) == 0x330, "GUI::CPopUpComposition::on_message_accept");
-static_assert(offsetof(GUI::CPopUpComposition, on_accept) == 0x340, "GUI::CPopUpComposition::on_accept");
+static_assert(offsetof(GUI::CPopUpComposition, on_prompt_accept) == 0x340, "GUI::CPopUpComposition::on_prompt_accept");
 static_assert(offsetof(GUI::CPopUpComposition, on_back) == 0x350, "GUI::CPopUpComposition::on_back");
 static_assert(offsetof(GUI::CPopUpComposition, close_callback) == 0x360, "GUI::CPopUpComposition::close_callback");
 static_assert(offsetof(GUI::CPopUpComposition, another_follows) == 0x3a1, "GUI::CPopUpComposition::another_follows");
