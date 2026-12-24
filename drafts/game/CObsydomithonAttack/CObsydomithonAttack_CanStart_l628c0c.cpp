@@ -169,23 +169,31 @@ inline UnkObsydomithonAI_l628c0c* AsObsydomithonAI_l628c0c(void* object) {
     return static_cast<UnkObsydomithonAI_l628c0c*>(ai);
 }
 
+// The angle to the target from the AI's stored offset; false when there is none.
+inline bool GetAngle_l628c0c(UnkObsydomithonAI_l628c0c* ai, f32* angle) {
+    *angle = -1.0f;
+    return CObsydomithonAIComponent_GetAngleToTargetWithStoredOffset(reinterpret_cast<UnkObsydomithonAI_b69a4*>(ai),
+                                                                     angle);
+}
+
 // Whether the target is far enough and at an angle the attack covers.
 inline bool CanHit_l628c0c(UnkObsydomithonAttack_l628c0c* self, UnkObsydomithonAI_l628c0c* ai, UnkActor* target) {
+    if (self->stage != 0)
+        return true;
+    f32 angle;
     UnkTargetLife_l628c0c* life = reinterpret_cast<UnkTargetView_l628c0c*>(target)->life;
     if (life && fn_7101161088(life) &&
         life->min_distance > fn_7100629368(reinterpret_cast<UnkObsydomithonAttack_b39*>(self)))
         return false;
     if (!ai)
         return true;
-    f32 angle = -1.0f;
-    if (!CObsydomithonAIComponent_GetAngleToTargetWithStoredOffset(reinterpret_cast<UnkObsydomithonAI_b69a4*>(ai), &angle))
+    if (!GetAngle_l628c0c(ai, &angle))
         return false;
     return fn_7100629600(reinterpret_cast<UnkObsydomithonAttack_l629600*>(self), angle);
 }
 
 // The pose for the angle, turned half a turn and moved to the owner.
-static inline Matrix44 PoseAt_l628c0c(UnkObsydomithonAttack_l628c0c* self, const f32& angle) {
-    Matrix44 pose;
+static inline void GetPose_l628c0c(UnkObsydomithonAttack_l628c0c* self, const f32& angle, Matrix44& pose) {
     base::math::CopyMatrix(&pose, g_unk_7101a1a680);
     auto* animation = static_cast<UnkAnimFlagsHolder_b47a3*>(self->owner->field_0x220);
     const u32 index = static_cast<s32>(__builtin_roundf(angle));
@@ -198,7 +206,6 @@ static inline Matrix44 PoseAt_l628c0c(UnkObsydomithonAttack_l628c0c* self, const
     pose.m[3] = position.x + pose.m[3];
     pose.m[7] = position.y + pose.m[7];
     pose.m[11] = position.z + pose.m[11];
-    return pose;
 }
 
 // An upright box of the sweep's size.
@@ -225,22 +232,21 @@ bool fn_7100628c0c(UnkObsydomithonAttack_l628c0c* self, void* arg, u32 mode) {
     bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(self), arg, mode);
     UnkObsydomithonAI_l628c0c* ai = AsObsydomithonAI_l628c0c(self->owner->field_0x240);
     UnkActor* target = fn_7100d7c990(self->owner);
-    bool valid = ok && target;
-    bool result = false;
-    if (target) {
-        const u32 stage = self->stage;
-        result = valid && (stage != 0 || CanHit_l628c0c(self, ai, target));
-    }
+    const u32 valid = ok & (target != nullptr);
+    if (!target)
+        ok = false;
+    else
+        ok = valid != 0 && CanHit_l628c0c(self, ai, target);
 
     UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
     if (!world)
-        return result;
-    bool ready = ai && result;
+        return ok;
+    bool ready = ai && ok;
     if (!target || !ready)
-        return result;
+        return ok;
     UnkTree* tree = static_cast<UnkTree*>(world->field_0x820);
     if (!tree)
-        return result;
+        return ok;
 
     UnkSweepBox_l628c0c& sweep = ai->sweep;
     UnkOffsetList_l628c0c offsets = sweep.offsets;
@@ -257,13 +263,14 @@ bool fn_7100628c0c(UnkObsydomithonAttack_l628c0c* self, void* arg, u32 mode) {
     for (UnkOffset_l628c0c* it = offsets.begin(); it != offsets.end(); ++it) {
         UnkOffset_l628c0c offset = *it;
         f32 angle = -1.0f;
+        Matrix44 pose;
+        CVector3D center;
         if (!CObsydomithonAIComponent_GetAngleToTargetWithOffset(reinterpret_cast<UnkObsydomithonAI_b69a4*>(ai),
                                                                 reinterpret_cast<const UnkVec2_b69a4*>(&offset), &angle))
             continue;
 
-        Matrix44 pose = PoseAt_l628c0c(self, angle);
+        GetPose_l628c0c(self, angle, pose);
         // The box lies half its width past the reach, along the pose's x axis.
-        CVector3D center;
         center.x = 0.0f;
         center.y = 0.0f;
         center.z = 0.0f;

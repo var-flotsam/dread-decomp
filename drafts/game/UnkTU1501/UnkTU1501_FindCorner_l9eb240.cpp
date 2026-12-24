@@ -78,11 +78,17 @@ static inline const Vector3& Vec(const UnkHitVec_ld5b268& v) {
     return reinterpret_cast<const Vector3&>(v);
 }
 
-// Up to eight hits in place.
-struct UnkHitStorage_l9eb240 {
+// Up to eight hits, collected by a query.
+struct UnkHitList_l9eb240 {
+    void** vtable;
     u32 count;
-    u8 storage[8 * sizeof(UnkHit_l9eb240)];
+    u8 storage[8 * sizeof(UnkHit_l9eb240)];  // 0xc
 
+    UnkHitList_l9eb240() : vtable(g_unk_7101a23478 + 2), count(0) {}
+    ~UnkHitList_l9eb240() {
+        vtable = g_unk_7101a23478 + 2;
+        DestroyAll();
+    }
 
     UnkHit_l9eb240* begin() { return reinterpret_cast<UnkHit_l9eb240*>(storage); }
     UnkHit_l9eb240* end() { return begin() + count; }
@@ -94,25 +100,7 @@ struct UnkHitStorage_l9eb240 {
         DestroyAll();
         count = 0;
     }
-};
-
-static inline void Erase(UnkHitStorage_l9eb240& hits, UnkHit_l9eb240* hit) {
-    fn_71009ebbd8(reinterpret_cast<UnkHitArray_l9ebbd8*>(&hits), hit);
-}
-
-// The hits of one query.
-struct UnkHitList_l9eb240 {
-    void** vtable;
-    UnkHitStorage_l9eb240 hits;  // 0x8
-
-    UnkHitList_l9eb240() {
-        vtable = g_unk_7101a23478 + 2;
-        hits.count = 0;
-    }
-    ~UnkHitList_l9eb240() {
-        vtable = g_unk_7101a23478 + 2;
-        hits.DestroyAll();
-    }
+    void Erase(UnkHit_l9eb240* hit) { fn_71009ebbd8(reinterpret_cast<UnkHitArray_l9ebbd8*>(&count), hit); }
 };
 
 // A circle shape around a point.
@@ -130,8 +118,10 @@ static inline bool Overlaps(UnkTree* tree, u32 mask, UnkCircle_l9eb240& circle, 
                                                          reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &query, 1);
 }
 
-static inline bool Within(f32 a, f32 b, f32 tolerance) {
-    return a + tolerance >= b && a - tolerance <= b;
+static inline bool Within(const f32& a, const f32& b, f32 tolerance) {
+    f32 low = a - tolerance;
+    f32 high = a + tolerance;
+    return (low <= b) & (high >= b);
 }
 
 static inline bool IsNear(const UnkHitVec_ld5b268& a, const UnkHitVec_ld5b268& b) {
@@ -197,16 +187,15 @@ bool fn_71009eb240(UnkHangMovement_l9a2a84* movement, const Vector3& position, c
     UnkGameManagerSub_0x608* collision = g_unk_7101d47310->field_0x608;
     UnkTree* tree = collision ? static_cast<UnkTree*>(collision->field_0x820) : nullptr;
 
-    UnkHitList_l9eb240 query;
-    UnkHitStorage_l9eb240& hits = query.hits;
+    UnkHitList_l9eb240 hits;
     UnkCircle_l9eb240 circle(position, radius);
-    if (!Overlaps(tree, movement->mask, circle, query))
+    if (!Overlaps(tree, movement->mask, circle, hits))
         return false;
     if (hits.count > 2) {
         // Too many: only what is closer.
         hits.Clear();
         UnkCircle_l9eb240 closer(position, radius * 0.5f);
-        if (!Overlaps(tree, movement->mask, closer, query))
+        if (!Overlaps(tree, movement->mask, closer, hits))
             return false;
     }
 
@@ -214,7 +203,7 @@ bool fn_71009eb240(UnkHangMovement_l9a2a84* movement, const Vector3& position, c
         // One hit for each place.
         for (UnkHit_l9eb240* other = hit + 1; other != hits.end(); ++other) {
             if (IsNear(hit->point, other->point) && IsNear(hit->normal, other->normal)) {
-                Erase(hits, other);
+                hits.Erase(other);
                 break;
             }
         }
@@ -238,30 +227,28 @@ bool fn_71009eb240(UnkHangMovement_l9a2a84* movement, const Vector3& position, c
         return false;
 
     Vector3 clear(0.0f, 0.0f, 0.0f);
-    Vector3 reach = Scaled(owner->field_0x37c, direction) * 2.0f;
-    Vector3 start = position - reach;
-    Vector3 end = position;
-    end = end + reach;
-    if (!CrossPlane(start, end, *wall, &clear))
-        return false;
+    {
+        Vector3 start = position - Scaled(owner->field_0x37c, direction) * 2.0f;
+        Vector3 end = position - Scaled(owner->field_0x37c, direction) * -2.0f;
+        if (!CrossPlane(start, end, *wall, &clear))
+            return false;
+    }
     clear = Scaled(owner->field_0x37c, Vec(wall->normal)) + clear;
     hits.Clear();
 
-    start = clear;
-    end = clear;
-    Vector3 up(0.0f, owner->field_0x37c * 3.0f, 0.0f);
-    start = start - up;
-    end = end + up;
-    if (!CrossPlane(start, end, *floor, &out_a))
-        return false;
-    start = Scaled(owner->field_0x37c, direction) + out_a;
     {
-        UnkCircle_l9eb240 beyond(start, owner->field_0x37c);
-        if (!Overlaps(tree, movement->mask, beyond, query))
+        Vector3 start = clear - Vector3(0.0f, owner->field_0x37c * 3.0f, 0.0f);
+        Vector3 end = clear - Vector3(-0.0f, owner->field_0x37c * -3.0f, -0.0f);
+        if (!CrossPlane(start, end, *floor, &out_a))
+            return false;
+    }
+    {
+        UnkCircle_l9eb240 beyond(Scaled(owner->field_0x37c, direction) + out_a, owner->field_0x37c);
+        if (!Overlaps(tree, movement->mask, beyond, hits))
             return false;
     }
     UnkCircle_l9eb240 around(clear, owner->field_0x37c * 0.5f);
-    if (Overlaps(tree, movement->mask, around, query))
+    if (Overlaps(tree, movement->mask, around, hits))
         return false;
     out_c = clear;
     out_b = Vec(wall->normal);
