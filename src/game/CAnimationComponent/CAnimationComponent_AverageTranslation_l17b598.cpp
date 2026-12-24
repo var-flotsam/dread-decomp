@@ -43,7 +43,7 @@ void fn_710117b598(void* animation, u64 id, u64 key, base::math::Vector3* out, b
         mtx.m[10] = 1;
         mtx.m[5] = 1;
         mtx.m[0] = 1;
-        fn_7101179878(anim, entry, 0, key, &mtx, 2, static_cast<f32>(frame));
+        fn_7101179878(anim, entry, 0, key, static_cast<f32>(frame), &mtx, 2);
         const base::math::Vector3 position(mtx.m[3], mtx.m[7], mtx.m[11]);
         ++samples;
         const base::math::Vector3 turned = fn_710007a320(&position, 1.5707964f);

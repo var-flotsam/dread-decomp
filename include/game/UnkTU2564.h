@@ -120,3 +120,5 @@ extern base::global::CStrId g_unk_71727c80a0;
 extern base::global::CStrId g_unk_71727c80f8;
 extern base::global::CStrId g_unk_71727c8100;
 extern base::global::CStrId g_unk_71727c81e0;
+u64 fn_7100e68f20(u32 p0);
+extern base::global::CStrId g_unk_71727c82c0;

@@ -20,7 +20,6 @@
 using base::global::CRntString;
 
 struct UnkDoorEmmyFX_b583c;
-void fn_71007b583c(UnkDoorEmmyFX_b583c* self, f32 dt);
 
 extern const u64 g_unk_710164aac0;
 extern const u64 g_unk_710164aae0;

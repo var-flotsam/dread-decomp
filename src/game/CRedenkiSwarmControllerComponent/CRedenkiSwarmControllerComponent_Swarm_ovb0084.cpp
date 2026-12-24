@@ -39,7 +39,6 @@ using base::math::CVector3D;
 // (+0x488, +0x500) and flags (+0x4d8) resized to the group count, +0x338 from g_unk_71726fc5ac. ----
 
 struct UnkRedenkiSwarmController;
-extern u32 g_unk_71726fc5ac;
 
 // The layout of a base::global::CRntVector, freed in place.
 struct UnkRedenkiSubList_ovb0084 {

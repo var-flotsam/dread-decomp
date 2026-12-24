@@ -2,13 +2,13 @@
 // id's index is looked up and the first kind-1 entry for it and the request's slot and kind is removed;
 // with no name every index is tried in turn. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CMaterialFXComponent.h"
 #include "game/UnkTU218.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkMaterialFX_b49a4;
-void fn_7100926494(UnkMaterialFX_b49a4* self, s32 index);
 bool fn_710080fb08(struct UnkKey* key);
 
 struct UnkMaterialFXEntry_l926cd4 {

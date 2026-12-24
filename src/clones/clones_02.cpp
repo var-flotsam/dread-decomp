@@ -4459,7 +4459,7 @@ template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_7100837e98>(
 struct UnkClone_fn_7100839ae8;
 template void base::refl_SetBool<UnkClone_fn_7100839ae8, 0x218>(char*, bool);
 struct UnkClone_fn_7100840b38;
-void fn_710083fcf4(char*, const void*);
+bool fn_710083fcf4(char*, const void*);
 const base::reflection::CType* fn_7100014768();
 template <> struct base::UnkCallTraits<UnkClone_fn_7100840b38> {
     static void call(char* t, const void* v) { fn_710083fcf4(t, v); }

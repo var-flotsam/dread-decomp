@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ec2b34,1024,drafts/game/UnkTU2568/fn_7100ec2b34.cpp,control flow,1.6,247,lean-r2ki,prologue: ours spills d15 where the original keeps 0.95 and &edge->end in x28/x27; frame 0xc0 vs 0xd0; shifts
+0x7100ec2b34,1024,drafts/game/UnkTU2568/UnkTU2568_Walk_lec2b34.cpp,control flow,23.0,196,lanea7,One instruction short (89% by aligned compare): the step/distance nearness test is an fcmp+fccmp in ours; two

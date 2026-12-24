@@ -13,6 +13,7 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/GetPositionPlusParentTranslationAndOffset.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"
@@ -39,7 +40,6 @@ extern char g_unk_710164a410[];
 
 CRntVector<UnkObj_710072a110*> fn_7100739f10(UnkSwarmUpdate_b65a4* update);
 void fn_710074c304(UnkSwarmList_A5_b65* self);
-void fn_7100745e74(UnkBillboardEntry_be* self, const CVector3D* target, bool keep_items);
 CRntVector<u32> fn_71006539fc(void* self, const CRntVector<UnkParent_71007455dc*>& members,
                               const CRntVector<CVector3D>& targets,
                               f32 (*evaluate)(const UnkVec3Result&, const CVector3D&));

@@ -12,22 +12,6 @@
 #include "game/UnkTU356.h"
 #include "types.h"
 
-// A 2D point, copied component by component.
-struct UnkPoint_l284cac {
-    f32 x, y;
-
-    UnkPoint_l284cac(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkPoint_l284cac(const UnkPoint_l284cac& other) : x(other.x), y(other.y) {}
-    UnkPoint_l284cac& operator=(const UnkPoint_l284cac& other) {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
-};
-
-// The point of a cell side a node on it stands at.
-UnkPoint_l284cac fn_71002860bc(UnkNavMeshQueryState* self, u16 cell, u8 side);
-
 // A link between two cells that do not touch: the side, cell and point at either end.
 struct UnkLink_l284cac {
     u8 field_0x0;

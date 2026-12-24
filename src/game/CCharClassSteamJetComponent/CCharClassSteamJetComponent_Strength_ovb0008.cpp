@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAudioComponent.h"
 #include "game/CCharClassBaseDamageTriggerComponent.h"
+#include "game/CCharClassSteamJetComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -92,8 +93,6 @@ struct UnkSteamJet_ovb0008 {
 static_assert(__builtin_offsetof(UnkSteamJet_ovb0008, field_0xc98) == 0xc98, "UnkSteamJet_ovb0008 layout");
 
 void fn_710089f390(UnkSteamJet_ovb0008* self);
-void fn_710089ebd0(UnkSteamJet_ovb0008* self);
-void fn_710089ed88(UnkSteamJet_ovb0008* self, bool on);
 
 void fn_710089dfe4(UnkSteamJet_ovb0008* self) {
     fn_7100a45a30(reinterpret_cast<UnkBaseDamageTrigger3*>(self));

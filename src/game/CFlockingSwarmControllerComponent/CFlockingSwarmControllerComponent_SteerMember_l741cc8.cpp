@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "base/math/CVectorOps.h"
+#include "game/GetPositionPlusParentTranslationAndOffset.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU83.h"
 #include "game/UnkVec3Result.h"
@@ -20,7 +21,6 @@ struct UnkFlockingSwarm_l742290;
 struct UnkSwarmLink_l742290;
 
 void fn_7100742290(UnkFlockingSwarm_l742290* self, UnkSwarmLink_l742290* link, CVector3D* pos);
-void fn_7100745e74(UnkBillboardEntry_be* self, const CVector3D* target, bool keep_items);
 
 struct UnkSwarmMember_l741cc8 {
     u8 pad_0x0[0x24];

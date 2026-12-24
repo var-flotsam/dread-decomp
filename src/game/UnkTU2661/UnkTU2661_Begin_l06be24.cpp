@@ -74,7 +74,6 @@ void fn_71010665e8(UnkCutsceneEntry_l0665e8* self, UnkCutscenePlayer_l0665e8* pl
 void fn_710070d7f0(UnkBoneFilter_ovb0138* self, void* skeleton);
 bool fn_710070dffc(UnkTrack* track, UnkAnimRequest* request);
 void fn_710070d778(UnkUnit1134_b64a4* self, bool value);
-void fn_7101069a6c(UnkCutscene_l0694f4* self, f32 frame, bool a, bool b);
 void fn_7101197290(UnkSceneManager_l197290* self, UnkScene_l197290* scene);
 UnkTarget2661* fn_710106bc20(void* link);
 const CStrId* fn_7100de9c14(UnkGameManager* self);

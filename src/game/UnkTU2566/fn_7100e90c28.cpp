@@ -14,8 +14,6 @@
 using base::global::CRntVector;
 
 // Restarts a scene object with a mode, a count and three lists (not defined by hand).
-void fn_7100148128(UnkSceneObject* self, u32 mode, u32 count, const UnkSceneSpan& positions,
-                   const UnkSceneSpan& colors, const UnkSceneSpan& indices);
 
 // The render manager's node of a scene object, after the object's vtable.
 static inline UnkSceneNode* NodeOf(UnkSceneObject* object) {

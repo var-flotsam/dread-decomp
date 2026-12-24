@@ -7,6 +7,8 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkFlockingSwarm_l73f888;
+struct UnkSwarmMember_l73f888;
 struct UnkController_l6504c0;
 struct UnkMember_l6504c0;
 struct UnkNodeKey_l6504c0;
@@ -46,3 +48,4 @@ struct UnkRec12_l738164 {
 void fn_7100738164(base::global::CRntVector<UnkRec12_l738164>* self, u32 n);
 UnkEntryList_fs* fn_7100738c9c(UnkArray_fs* array, u32 index);
 void fn_71007390d0(UnkController_l6504c0* self, UnkMember_l6504c0* member, const UnkNodeKey_l6504c0* key);
+void fn_710073912c(UnkFlockingSwarm_l73f888* swarm, UnkSwarmMember_l73f888* member, s32 index);

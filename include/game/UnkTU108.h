@@ -54,3 +54,4 @@ UnkProbePoint_l9e6684 fn_71001182bc(UnkStruct_0x48* polygon, f32 step, const bas
 f32 fn_7100110ca8(char* point, char* plane);
 bool fn_7100118b1c(const UnkUnit108List_A1_b73* self, const UnkUnit108Point_A1_b73* p, f32 r);
 bool fn_7100118ef0(UnkPathCopy_b0255* path, void* target);
+bool fn_7100118d4c(const UnkPolygon2D* polygon);

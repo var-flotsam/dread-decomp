@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkCachedSegment2D;
 struct UnkUnit110Segment;
 struct UnkUnit110Vec2;
 struct UnkVec4fE;
@@ -68,3 +69,5 @@ bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_7100
 void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag);
 bool fn_7100125b70(const UnkVec4fE* a, const UnkVec4fE* b);
 UnkUnit110Vec2 fn_71001261e8(const UnkUnit110Segment* seg, const UnkUnit110Vec2* p);
+f32 fn_7100126238(UnkCachedSegment2D* self);  // the squared length
+bool fn_71001263bc(char* p0, char* p1, f32 f0);

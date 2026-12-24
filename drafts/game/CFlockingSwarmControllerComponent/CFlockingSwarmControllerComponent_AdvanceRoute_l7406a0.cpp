@@ -22,7 +22,6 @@ struct UnkSwarmController_A5_b68;
 struct UnkSwarmMember_l73f888;
 
 void fn_7100748370(UnkSwarmController_A5_b68* self, void* member, u32 index);
-void fn_710073912c(UnkFlockingSwarm_l73f888* self, UnkSwarmMember_l73f888* member, s32 group);
 
 // A node of the swarm's node graph: its group and its index within it.
 struct UnkSwarmNodeKey_l7406a0 {

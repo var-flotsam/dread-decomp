@@ -8,7 +8,8 @@ struct UnkRedenkiSwarm_b64a4 {
     u32 state;
 };
 
-void fn_7100650d74(UnkRedenkiSwarm_b64a4* self, f32 dt);
+struct UnkRedenkiController_l650d74;
+void fn_7100650d74(UnkRedenkiController_l650d74* self, f32 dt);
 void fn_7100651168(UnkRedenkiSwarm_b64a4* self, f32 dt);
 
 // Every state's update gets `dt` (s0, untouched in the original; tools/forwarded_args.py).
@@ -19,7 +20,7 @@ void fn_7100650d20(UnkRedenkiSwarm_b64a4* self, f32 dt) {
         reinterpret_cast<Fn>(self->vtable[0x338 / 8])(self, dt);
         return;
     case 1:
-        fn_7100650d74(self, dt);
+        fn_7100650d74(reinterpret_cast<UnkRedenkiController_l650d74*>(self), dt);
         return;
     case 2:
         reinterpret_cast<Fn>(self->vtable[0x318 / 8])(self, dt);

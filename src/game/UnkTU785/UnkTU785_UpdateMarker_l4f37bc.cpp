@@ -13,7 +13,6 @@ struct UnkCone_l540dd0;
 struct UnkSelf_54b2b0;
 void fn_7100573ed0(UnkCone_l540dd0* self, f32 length);
 void fn_7100573ef0(UnkCone_l540dd0* self, f32 angle);
-char* fn_710054abc4(char* p0, UnkActor* actor);
 bool fn_710054b2b0(UnkSelf_54b2b0* self, void* a1);
 void fn_71005472d4(char* p0);
 

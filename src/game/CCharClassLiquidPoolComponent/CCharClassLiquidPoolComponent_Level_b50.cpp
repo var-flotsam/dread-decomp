@@ -2,6 +2,7 @@
 // moves the level (+0xc50) from its start (+0xc54) towards the target (+0xc58) over the duration at
 // +0xc5c, advancing the elapsed time (+0xc60) by `dt`, then applies it (fn_7100900928); nothing happens
 // once the level is within 1e-5 of the target. Names and layouts are placeholders.
+#include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "types.h"
 
@@ -14,10 +15,10 @@ struct UnkLiquidPoolLevel {
     f32 elapsed;   // 0xc60
 };
 
-void fn_7100a45ac4(UnkLiquidPoolLevel* self, f32 dt);
+struct UnkCharClassDamageTrigger_b0119;
 
 void fn_710090087c(UnkLiquidPoolLevel* self, f32 dt) {
-    fn_7100a45ac4(self, dt);
+    fn_7100a45ac4(reinterpret_cast<UnkCharClassDamageTrigger_b0119*>(self), dt);
     f32 level = self->level;
     f32 target = self->target;
     if (level - 1e-5f <= target && level + 1e-5f >= target)

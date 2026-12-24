@@ -647,7 +647,7 @@ static inline void CollectBlockedSides(UnkEmmyAI_l54d16c* self) {
     box.max = CVector2D{centre.x + 120.0f, centre.y + 120.0f};
     base::UnkCountedArray<u16, 1024> cells;
     cells.count = 0;
-    fn_710027a92c(mesh, reinterpret_cast<const UnkNavMeshBox*>(&box), 1, 0, 1,
+    fn_710027a92c(mesh, reinterpret_cast<const UnkNavMeshBox*>(&box), 1, false, true,
                   reinterpret_cast<UnkNavMeshIdList<1024>*>(&cells));
     for (u16 id : cells) {
         UnkNavMeshCell* cell = fn_710027a33c(mesh, id);
